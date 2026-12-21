@@ -29,5 +29,8 @@ Maakt extra Steam-collecties volgens regels die je aanvinkt: genre, speeltijdgro
 ## 🧹 Steam-restanten
 Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijderde games (standaard aan, `cleanup_steam_leftovers`). Knoppen *Steam-restanten nu opruimen* en *Steam herstarten*.
 
+## 🔎 Store zoeken (3.9.2)
+Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
+
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).

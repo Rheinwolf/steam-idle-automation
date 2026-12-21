@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "steam_tags.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -219,6 +219,7 @@ ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
+SERVER_STARTS = ("playtime", "achievements", "both", "resume", "none")   # v3.9.8 "steam-idle serve"
 CLOSE_ACTIONS = ("ask", "tray", "quit")
 # v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
 PROFILE_SCAN_SCOPES = ("library", "catalog")
@@ -425,6 +426,10 @@ DEFAULT_EXCLUDED = {
 }
 
 
+_STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
+                         "tags", "owned")
+
+
 @dataclass
 class Settings:
     api_key: str = ""
@@ -571,6 +576,18 @@ class Settings:
     save_editor_keys: bool = True          # search in names/paths
     save_editor_values: bool = True        # search in values
     save_editor_whole: bool = False        # search: whole value only
+    # v3.9.2 Store search tab (see store_search.py) – defaults = recommended
+    store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
+    store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
+    store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
+    store_search_live: bool = True         # search while typing
+    store_search_delay_ms: int = 400       # pause after the last key before searching
+    store_search_double: str = "store"     # double-click: store | steamdb | achievements | copy
+    store_search_tag_count: int = 3        # tags shown in the Tags column
+    store_search_mark_owned: bool = True   # owned apps in green
+    store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
+    store_search_tag_language: str = ""    # "" = the language of the app
     save_editor_hex_width: int = 16        # bytes per hex row
     save_editor_endian: str = "little"     # little | big (hex number search)
     save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
@@ -584,6 +601,16 @@ class Settings:
     schedule_modes: dict = field(default_factory=dict)      # {mode: {"outside": pause|stop|ignore, "auto_start": bool}}
     schedule_log: bool = True                               # write every change into the log
     schedule_apply_parallel: bool = True                    # rules may lower "games at the same time"
+    # v3.9.8 command line and server mode (see cli.py, headless.py)
+    cli_enabled: bool = True                # the window answers "steam-idle status/start/stop" of this user
+    cli_achievements: bool = True           # … and may start unlocking achievements (always needs --yes)
+    server_start: str = "playtime"          # what "serve" starts: playtime | achievements | both | resume | none
+    server_wait_minutes: float = 10.0       # wait so long for Steam and its login, 0 = forever
+    server_check_seconds: float = 60.0      # ask again whether Steam is still there, 0 = never
+    server_status_minutes: float = 30.0     # one status line every N minutes, 0 = never
+    server_exit_when_done: bool = False     # end the server when nothing is left to do
+    server_remote: bool = True              # serve the phone remote (when it is switched on)
+    server_ai: bool = True                  # serve the AI endpoint (when it is switched on)
     # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
     stats_editor_enabled: bool = True
     stats_confirm: str = "always"            # always | warnings | never
@@ -823,6 +850,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.itad_key = str(settings.itad_key or "").strip()
     except Exception:  # noqa: BLE001
         pass
+    try:
+        from . import store_search as _ss
+        for key, value in _ss.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
@@ -875,6 +908,14 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.autostart = settings.autostart is True
     from . import schedule as _schedule
     settings.schedule_enabled = settings.schedule_enabled is True
+    if settings.server_start not in SERVER_STARTS:
+        settings.server_start = "playtime"
+    for key, top in (("server_wait_minutes", 1440.0), ("server_check_seconds", 3600.0),
+                     ("server_status_minutes", 1440.0)):
+        try:
+            setattr(settings, key, max(0.0, min(float(getattr(settings, key)), top)))
+        except (TypeError, ValueError):
+            setattr(settings, key, getattr(Settings, key))
     settings.schedule_rules = _schedule.normalize_rules(settings.schedule_rules)
     settings.schedule_modes = _schedule.normalize_mode_options(settings.schedule_modes)
     settings.schedule_log = settings.schedule_log is not False

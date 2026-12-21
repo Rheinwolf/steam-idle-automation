@@ -344,6 +344,17 @@ jobs:
           $running.Refresh()
           if (-not $running.HasExited) { throw "the running program was not closed" }
           Write-Host "OK: running program closed before the update."
+          # v3.9.3: started by the program's own update window the Setup waits, then closes it without asking.
+          Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
+          $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
+          Start-Sleep 2
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Flutter-Dart-Setup.exe" -Wait -PassThru `
+            -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/SIAUPDATE',"/LOG=$env:RUNNER_TEMP\siaupdate.log"
+          if ($p.ExitCode) { throw "Flutter Setup (/SIAUPDATE) exit code $($p.ExitCode)" }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\siaupdate.log" -Pattern "started by the program itself")) { throw "/SIAUPDATE was not recognised" }
+          $running.Refresh()
+          if (-not $running.HasExited) { throw "the running program was not closed (/SIAUPDATE)" }
+          Write-Host "OK: Setup started from the update window waits instead of asking."
           # 2) A silent update without task options keeps the shortcut ...
           if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut lost during update" }
           # ... and unticking the desktop task removes it.

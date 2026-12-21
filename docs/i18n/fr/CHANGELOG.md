@@ -9,6 +9,24 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Corrigé – Fenêtre de mise à jour et mise à jour en un clic
+- **La fenêtre de mise à jour montre toutes les nouveautés :** d'abord les changements communs aux deux programmes, puis les siens. Avant, elle n'affichait que la section du programme – où il était le plus souvent écrit « Aucun changement propre ».
+- **Mise à jour en un clic pour les installations « tous les utilisateurs » :** dans *Program Files*, le programme ne peut pas modifier ses propres fichiers ; la mise à jour intégrée abandonnait et ne téléchargeait que le Setup. Désormais, Windows demande une fois si les modifications sont autorisées (*Oui*), les fichiers sont remplacés en quelques secondes et le programme redémarre – sans Setup, les jeux en cours continuent. *Non* ne change rien. Le fichier de mise à jour est vérifié une nouvelle fois (SHA-256) avant le remplacement.
+- **Plus de « le programme est en cours d'exécution, veuillez le fermer » :** là où un Setup reste nécessaire, le programme se ferme d'abord puis le lance ; le Setup attend au lieu de demander. Une version toute récente dont le fichier de mise à jour est encore en cours d'envoi est proposée dès que le fichier est là.
+- **Une app d'IA connectée ne compte plus comme « le programme est en cours d'exécution » :** Claude Desktop et les apps similaires gardent ouvert un petit pont invisible (`SteamIdleAutomation.exe --mcp`). Le Setup le prenait pour le programme, et sa fermeture faisait protester l'app d'IA. Il reste maintenant connecté pendant la mise à jour en un clic et pendant le Setup, et continue de fonctionner ensuite.
+- **Depuis 3.9.2 ou plus ancien :** l'ancienne version se met encore à jour à l'ancienne façon ; une installation « tous les utilisateurs » a donc besoin du Setup une dernière fois.
+
+## [3.9.2] – 2026-12-21
+
+### Ajouté – Onglet Recherche dans le Store
+- **Chercher dans tout le catalogue Steam :** un nouvel onglet principal parcourt hors ligne toutes les apps du Store en cache – filtres type, prix, remise, nombre de succès, note et nombre d'évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur, plus une ligne de recherche (`trophées>=5000 prix<=2`).
+- **Masquer les jeux possédés** (activé par défaut) et un préréglage pour les **vrais jeux les moins chers** qui augmentent le nombre de jeux Steam (pas de free-to-play, triés par prix, limite réglable) – contrairement aux Free Packages, ce sont de vrais jeux payants.
+- **Préréglages, préréglages personnels, export CSV**, colonnes au choix avec prix par succès, double-clic pour ouvrir la page du Store ; toutes les options dans `config.json` (`store_search_*`).
+- **Après la mise à jour :** le catalogue demande une fois à Steam les nouveaux champs (évaluations, date de sortie, plateformes, tags ; environ 25 minutes en arrière-plan). Les noms des tags viennent de Steam et restent 7 jours en cache.
+- **Tests :** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Ajouté – Les sauvegardes ont leur propre onglet

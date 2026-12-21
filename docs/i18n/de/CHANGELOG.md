@@ -9,6 +9,24 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Behoben – Update-Fenster und Ein-Klick-Update
+- **Das Update-Fenster zeigt alles Neue:** zuerst die Änderungen, die beide Programme betreffen, dann die eigenen. Bisher zeigte es nur den eigenen Abschnitt – und da stand meistens „Keine eigenen Änderungen“.
+- **Ein-Klick-Update auch bei Installation „für alle Benutzer“:** In *Programme* darf das Programm seine eigenen Dateien nicht ändern, deshalb gab der eingebaute Updater auf und lud nur das Setup. Jetzt fragt Windows einmal, ob Änderungen erlaubt sind (*Ja*), die Dateien werden in Sekunden getauscht und das Programm startet neu – ohne Setup, laufende Spiele laufen weiter. Bei *Nein* ändert sich nichts. Die Update-Datei wird vor dem Tausch noch einmal geprüft (SHA-256).
+- **Kein „Das Programm läuft, bitte schließen“ mehr:** Wo noch ein Setup nötig ist, schließt sich das Programm jetzt zuerst und startet es dann; das Setup wartet, statt zu fragen. Ein ganz frisches Release, dessen Update-Datei noch hochgeladen wird, wird angeboten, sobald die Datei da ist.
+- **Eine verbundene KI-App zählt nicht mehr als „Das Programm läuft“:** Claude Desktop und ähnliche Apps halten eine kleine, unsichtbare Brücke (`SteamIdleAutomation.exe --mcp`) offen. Das Setup hielt sie für das Programm, und beim Beenden meckerte die KI-App. Jetzt bleibt sie beim Ein-Klick-Update und beim Setup verbunden und funktioniert danach weiter.
+- **Von 3.9.2 oder älter kommend:** Die alte Version aktualisiert noch auf die alte Art, eine Installation „für alle Benutzer“ braucht also ein letztes Mal das Setup.
+
+## [3.9.2] – 2026-12-21
+
+### Neu – Reiter Store-Suche
+- **Den ganzen Steam-Katalog durchsuchen:** ein neuer Hauptreiter durchsucht alle zwischengespeicherten Store-Apps offline – Filter für Art, Preis, Rabatt, Achievement-Anzahl, Bewertung und Anzahl, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher, dazu eine Suchzeile (`trophäen>=5000 preis<=2`).
+- **Spiele aus der Bibliothek ausblenden** (standardmäßig an) und eine Vorlage für die **günstigsten echten Spiele**, die den Steam-Game-Count erhöhen (kein Free-to-play, nach Preis sortiert, Preisgrenze einstellbar) – anders als Free Packages sind das vollwertige Kaufspiele.
+- **Vorlagen, eigene Vorlagen, CSV-Export**, wählbare Spalten mit Preis pro Achievement, Doppelklick öffnet die Store-Seite; alle Optionen in `config.json` (`store_search_*`).
+- **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Neu – Spielstände bekommen einen eigenen Reiter

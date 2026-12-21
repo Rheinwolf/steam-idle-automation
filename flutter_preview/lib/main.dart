@@ -47,6 +47,7 @@ import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/handoff.dart';
+import 'core/elevate.dart';
 import 'core/self_update.dart';
 import 'core/schedule.dart';
 import 'core/settings_layout.dart';
@@ -64,11 +65,15 @@ import 'core/cache_manager.dart';
 import 'core/cache_store.dart';
 import 'core/ach_potential.dart';
 import 'core/catalog.dart';
+import 'core/store_search.dart';
+import 'core/store_search_texts.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.0';
+const String kAppVersion = '3.9.3';
 
 void main(List<String> args) {
+  // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
+  if (ElevatedUpdate.isHelperCall(args)) exit(ElevatedUpdate.helperMain(args));
   Autostart.launchArgs = args;
   _waitForPreviousVersion(args);
   WidgetsFlutterBinding.ensureInitialized();
@@ -365,6 +370,22 @@ class _PreviewShellState extends State<PreviewShell>
   int _saveKeep = Savegames.defaultKeep;
   LudOptions _ludOpts = LudOptions(); // v3.8.2: Ludusavi savegame places
   SedOptions _sedOpts = SedOptions(); // v3.8.4: savegame editor
+  // v3.9.2: Store search
+  SsOptions _ssOpts = SsOptions();
+  SsQuery _ssQuery = SsQuery();
+  SsResult? _ssResult;
+  SsTagNames? _ssTags;
+  bool _ssBusy = false;
+  bool _ssTagsBusy = false;
+  bool _ssAdvanced = false;
+  bool _ssOptsOpen = false;
+  int _ssGen = 0;
+  int _ssFormGen = 0;
+  String? _ssPresetSel;
+  Timer? _ssDebounce;
+  Timer? _ssSaveTimer;
+  final TextEditingController _ssTextCtrl = TextEditingController();
+  final ScrollController _ssHScroll = ScrollController();
   LudManifest? _ludManifest;
   bool _ludBusy = false;
   List<String> _collRules = const ['tag', 'playtime'];
@@ -442,6 +463,7 @@ class _PreviewShellState extends State<PreviewShell>
   int _updatePercent = -1;
   bool _closingForUpdate = false;
   Timer? _updateRecheckTimer;
+  Timer? _updatePendingTimer;
   static const Duration _updateRecheckEvery = Duration(hours: 6);
   bool _autostartOn = false;
   bool _autostartResume = true;
@@ -1219,6 +1241,15 @@ class _PreviewShellState extends State<PreviewShell>
       if (manual) _showToast(tr('✅ Du hast die neueste Version: v{0} ({1}).', [kAppVersion, AppUpdater.edition]));
       return;
     }
+    if (!manual && Platform.isWindows && SelfUpdate.detectCopy().canSwap && info.assetFor('Update') == null) {
+      // v3.9.3: brand-new release, its Update.zip is still being uploaded.
+      DebugLogger.instance.info('update', 'v${info.version} is out, its update file is not there yet - looking again later');
+      _updatePendingTimer?.cancel();
+      _updatePendingTimer = Timer(const Duration(minutes: 15), () {
+        if (mounted && !_disposed && _checkUpdates && _updateZipPath == null) unawaited(_checkForUpdates(manual: false));
+      });
+      return;
+    }
     final known = _updateInfo?.version == info.version;
     _updateInfo = info;
     if (!known) _addLog(tr('⬆ Update verfügbar: Steam Idle Automation v{0} ({1}).', [info.version, AppUpdater.edition]));
@@ -1250,7 +1281,7 @@ class _PreviewShellState extends State<PreviewShell>
     final folder = copy.folder;
     if (!copy.canSwap || folder == null) return null;
     if (copy.kind == SelfUpdateCopy.kindOnefile && SelfUpdate.dataNextTo(_dataDir, folder)) return null;
-    if (copy.kind == SelfUpdateCopy.kindFolder && !SelfUpdate.folderWritable(folder)) return null;
+    // A locked program folder (all-users Setup) is fine since v3.9.3: Windows asks once.
     return info.assetFor('Update');
   }
 
@@ -1291,21 +1322,33 @@ class _PreviewShellState extends State<PreviewShell>
       _workerMgr.activeCountForOwner('idle') + _workerMgr.activeCountForOwner('achievements');
 
   /// Swaps the program files, hands the running workers over, starts the new
-  /// version and closes this one – the games keep running.
-  Future<void> _applySelfUpdate(UpdateInfo info) async {
+  /// version and closes this one – the games keep running. Only returns when
+  /// something went wrong, with the text for the update window.
+  Future<String> _applySelfUpdate(UpdateInfo info) async {
     final zip = _updateZipPath;
-    if (zip == null || _closingForUpdate) return;
+    if (zip == null || _closingForUpdate) return '';
     final copy = SelfUpdate.detectCopy();
     _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
     String newExe;
     try {
-      newExe = SelfUpdate.install(zip, copy);
+      if (ElevatedUpdate.needed(copy)) {
+        DebugLogger.instance.info('update', '${copy.folder} needs admin rights, asking Windows');
+        final name = zip.split(Platform.pathSeparator).last;
+        newExe = await ElevatedUpdate.install(zip, copy, info.version, sha256: info.digests[name] ?? '');
+      } else {
+        newExe = SelfUpdate.install(zip, copy);
+      }
+    } on ElevationDeclined {
+      final msg = tr('Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.');
+      DebugLogger.instance.info('update', 'the Windows question was declined, nothing changed');
+      _addLog(msg);
+      return msg;
     } catch (e) {
       final msg = e is SelfUpdateError ? e.message : e.toString();
       DebugLogger.instance.warn('update', 'install failed: $msg');
       _addLog(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
-      return;
+      return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
     final modes = <String>[
       if (_playtimeRunning) 'playtime',
@@ -1343,7 +1386,7 @@ class _PreviewShellState extends State<PreviewShell>
           [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
       _showToast(tr('⚠ Die neue Version konnte nicht gestartet werden ({0}). Bitte die App von Hand neu öffnen – deine Spiele laufen noch {1} Minuten weiter.',
           [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
-      return;
+      return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [tr('siehe Protokoll')]);
     }
     DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes to v${info.version}');
     _closingForUpdate = true;
@@ -1502,6 +1545,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _showUpdateDialog(UpdateInfo info) async {
     final p = AppPalette.of(widget.preset);
     final selfAsset = _selfUpdateAsset(info);
+    final needsAdmin = selfAsset != null && ElevatedUpdate.needed(SelfUpdate.detectCopy());
     final setup = Platform.isWindows && selfAsset == null ? info.assetFor('Setup') : null;
     final installed = AppUpdater.isInstalledCopy();
     final running = _runningGameCount;
@@ -1546,6 +1590,13 @@ class _PreviewShellState extends State<PreviewShell>
                       : tr('„Jetzt aktualisieren“ tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu – ohne Installer.'),
                   style: TextStyle(color: p.muted, fontSize: 11.5),
                 ),
+                if (needsAdmin) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    tr('Das Programm ist für alle Benutzer installiert. Windows fragt deshalb einmal nach, ob es Änderungen vornehmen darf – bitte mit „Ja“ bestätigen.'),
+                    style: TextStyle(color: p.muted, fontSize: 11.5),
+                  ),
+                ],
               ],
               if (selfAsset == null && !installed) ...[
                 const SizedBox(height: 10),
@@ -1599,10 +1650,11 @@ class _PreviewShellState extends State<PreviewShell>
                           }
                         }
                         status.value = tr('⟳ Aktualisiere auf v{0} …', [info.version]);
-                        await _applySelfUpdate(info);
-                        // Only reached when something went wrong (otherwise the app restarts).
+                        // Only comes back when something went wrong (otherwise the app restarts).
+                        final problem = await _applySelfUpdate(info);
+                        if (!ctx.mounted) return;
                         busy.value = false;
-                        status.value = tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [tr('siehe Protokoll')]);
+                        status.value = problem;
                       },
                 child: Text(tr('⟳ Jetzt aktualisieren'), style: const TextStyle(fontWeight: FontWeight.w800)),
               ),
@@ -1624,8 +1676,10 @@ class _PreviewShellState extends State<PreviewShell>
                                 : tr('Setup wird geladen…');
                           });
                           DebugLogger.instance.info('update', 'starting installer $path');
-                          await Process.start(path, const [], mode: ProcessStartMode.detached);
+                          // v3.9.3: first let go of the games, then start the Setup and end at once;
+                          // /SIAUPDATE: the Setup waits for this window instead of asking to close it.
                           await _workerMgr.stopAll();
+                          await Process.start(path, const ['/SIAUPDATE'], mode: ProcessStartMode.detached);
                           exit(0);
                         } catch (e) {
                           status.value = tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [e.toString()]);
@@ -2485,6 +2539,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _updatePendingTimer?.cancel();
     _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
@@ -2492,6 +2547,10 @@ class _PreviewShellState extends State<PreviewShell>
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
     _cacheEveryCtrl.dispose();
+    _ssDebounce?.cancel();
+    _ssSaveTimer?.cancel();
+    _ssTextCtrl.dispose();
+    _ssHScroll.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
     _schedTimer?.cancel();
@@ -7066,6 +7125,10 @@ class _PreviewShellState extends State<PreviewShell>
           _ludOpts = LudOptions.fromConfig(userState.config.savegameLudusavi);
           _sedOpts = SedOptions.fromConfig(userState.config.saveEditor);
           _svtOpts = SaveTabOptions.fromConfig(userState.config.saveTab);
+          _ssOpts = SsOptions.fromConfig(userState.config.storeSearch);
+          _ssQuery = SsQuery.fromJson(_ssOpts.query);
+          _ssTextCtrl.text = _ssQuery.text;
+          _ssFormGen++;
           _collRules = userState.config.collectionsRules;
           _collPrefix = userState.config.collectionsPrefix;
           _wishHours = userState.config.wishlistCheckHours;
@@ -8772,6 +8835,7 @@ class _PreviewShellState extends State<PreviewShell>
                               NavTab.freePackages => _buildFreePackagesView(p),
                               NavTab.stats => _buildStatsView(p),
                               NavTab.saves => _buildSavesView(p),
+                              NavTab.storeSearch => _buildStoreSearchView(p),
                               NavTab.logs => _buildLogView(p),
                               NavTab.settings => _buildSettingsView(p),
                             },
@@ -8920,6 +8984,8 @@ class _PreviewShellState extends State<PreviewShell>
           ),
           _navItem(p, NavTab.stats, Icons.insights_rounded, tr('Statistik'), null, false),
           _navItem(p, NavTab.saves, Icons.save_rounded, tr('Spielstände'), null, false),
+          _navItem(p, NavTab.storeSearch, Icons.travel_explore_rounded,
+              ssT('ss_tab').replaceFirst(RegExp(r'^\S+\s+'), ''), null, _ssBusy),
           const SizedBox(height: 6),
           Divider(color: p.cardBorder),
           const SizedBox(height: 6),
@@ -9031,6 +9097,7 @@ class _PreviewShellState extends State<PreviewShell>
             setState(() => _tab = tab);
             if (tab == NavTab.stats) _loadStatsCache();
             if (tab == NavTab.saves && _svtOpts.autoscan) unawaited(_svtScan());
+            if (tab == NavTab.storeSearch) _ssOnShown();
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
@@ -11345,6 +11412,7 @@ class _PreviewShellState extends State<PreviewShell>
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
+        'steam_tags': 'Tag-Namen (Store-Suche)',
       }[doc] ??
       doc);
 
@@ -13048,6 +13116,867 @@ class _PreviewShellState extends State<PreviewShell>
         const SizedBox(height: 6),
         Text(status, key: const ValueKey('svt_status'), style: TextStyle(color: p.muted, fontSize: 12)),
       ]),
+    );
+  }
+
+  // -- v3.9.2: Store search (the whole Steam catalog, offline) ------------------------
+
+  /// Text of the Store search (same texts as the Python app); fills named placeholders.
+  String ssT(String key, [Map<String, Object?> args = const {}]) {
+    var s = tr(kSsDe[key] ?? key);
+    args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+    return s;
+  }
+
+  static const Map<String, double> _ssColWidth = {
+    'appid': 76, 'kind': 96, 'ach': 64, 'price': 96, 'orig': 84, 'discount': 64, 'ppa': 88,
+    'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'cards': 52,
+    'tags': 220, 'dev': 150, 'pub': 150, 'owned': 58,
+  };
+  static const Set<String> _ssRight = {'appid', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes'};
+  static const Map<String, String?> _ssColSort = {
+    'appid': 'appid', 'name': 'name', 'kind': 'kind', 'ach': 'ach', 'price': 'price', 'orig': 'orig',
+    'discount': 'discount', 'ppa': 'ppa', 'reviews': 'reviews', 'votes': 'votes', 'released': 'released',
+    'deck': 'deck', 'dev': 'dev', 'pub': 'pub', 'owned': 'owned', 'platforms': null, 'cards': null, 'tags': null,
+  };
+
+  SsTagNames _ssTagNames() => _ssTags ??= SsTagNames(CacheDir.file(_cacheDataDir, kSsTagsFile));
+
+  String _ssTagLanguage() => _ssOpts.tagLanguage.isNotEmpty ? _ssOpts.tagLanguage : L10n.steamLanguage;
+
+  void _ssSaveLater() {
+    _ssOpts.query = _ssQuery.toJson();
+    _ssSaveTimer?.cancel();
+    _ssSaveTimer = Timer(const Duration(seconds: 3), () => _saveUiPref(_ssOpts.toConfig()));
+  }
+
+  void _ssOnShown() {
+    if (!_catalogCache) return;
+    _ssRefreshTags();
+    if (_ssResult == null) _ssRun();
+  }
+
+  Future<void> _ssRefreshTags({bool force = false}) async {
+    final tags = _ssTagNames();
+    final lang = _ssTagLanguage();
+    if (_ssTagsBusy || (!force && !tags.isDue(lang))) return;
+    _ssTagsBusy = true;
+    try {
+      await tags.refresh(lang);
+      if (mounted) setState(() {});
+    } catch (e) {
+      _addLog(ssT('ss_tags_failed', {'error': e}), tag: 'store_search', severity: 'warn');
+    } finally {
+      _ssTagsBusy = false;
+    }
+  }
+
+  void _ssTyped() {
+    _ssQuery.text = _ssTextCtrl.text;
+    if (!_ssOpts.live) return;
+    _ssDebounce?.cancel();
+    _ssDebounce = Timer(Duration(milliseconds: _ssOpts.delayMs), _ssRun);
+  }
+
+  Future<void> _ssRun() async {
+    _ssDebounce?.cancel();
+    if (!_catalogCache) {
+      setState(() {});
+      return;
+    }
+    _ssQuery.text = _ssTextCtrl.text;
+    _ssSaveLater();
+    final gen = ++_ssGen;
+    final cat = _ensureCatalog();
+    final owned = {for (final g in _games) g.appid};
+    final query = SsQuery.fromJson(_ssQuery.toJson())..limit = 0;
+    setState(() => _ssBusy = true);
+    try {
+      final res = await ssSearch(cat, query, owned: owned, tags: _ssTagNames(), shouldStop: () => gen != _ssGen);
+      if (!mounted || gen != _ssGen) return;
+      setState(() {
+        _ssResult = res;
+        _ssBusy = false;
+      });
+    } catch (e) {
+      if (!mounted || gen != _ssGen) return;
+      setState(() => _ssBusy = false);
+      _showToast(ssT('ss_failed', {'error': e}));
+    }
+  }
+
+  List<SsHit> get _ssShown {
+    final hits = _ssResult?.hits ?? const <SsHit>[];
+    final lim = _ssOpts.limit;
+    return lim > 0 && hits.length > lim ? hits.sublist(0, lim) : hits;
+  }
+
+  void _ssSortBy(String key) {
+    final res = _ssResult;
+    setState(() {
+      if (_ssQuery.sort == key) {
+        _ssQuery.desc = !_ssQuery.desc;
+      } else {
+        _ssQuery.sort = key;
+        _ssQuery.desc = !const {'name', 'appid', 'kind', 'price', 'orig', 'ppa', 'dev', 'pub'}.contains(key);
+      }
+      if (res != null) {
+        _ssResult = SsResult(ssSortHits(List.of(res.hits), _ssQuery.sort, _ssQuery.desc), res.total,
+            res.searched, res.seconds, res.warnings, res.missingDetails);
+      }
+    });
+    _ssSaveLater();
+  }
+
+  void _ssApplyQuery(SsQuery q) {
+    setState(() {
+      _ssQuery = q;
+      _ssTextCtrl.text = q.text;
+      _ssFormGen++; // the form fields read their start values again
+    });
+    _ssRun();
+  }
+
+  void _ssApplyPreset(String? value) {
+    if (value == null || value.isEmpty) return;
+    setState(() => _ssPresetSel = value);
+    if (value.startsWith('own:')) {
+      final name = value.substring(4);
+      final p = _ssOpts.presets.where((x) => x['name'] == name).firstOrNull;
+      if (p != null) _ssApplyQuery(SsQuery.fromJson(p['query']));
+    } else {
+      _ssApplyQuery(ssPresetQuery(value, cheapMax: _ssOpts.cheapMax));
+    }
+  }
+
+  Future<void> _ssSavePreset() async {
+    final ctrl = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ssT('ss_preset_save')),
+        content: TextField(
+          key: const ValueKey('ss_preset_name'),
+          controller: ctrl,
+          autofocus: true,
+          decoration: InputDecoration(labelText: ssT('ss_preset_name')),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr('Speichern'))),
+        ],
+      ),
+    );
+    final n = (name ?? '').trim();
+    if (n.isEmpty) return;
+    final short = n.length > 80 ? n.substring(0, 80) : n;
+    _ssQuery.text = _ssTextCtrl.text;
+    setState(() {
+      _ssOpts.presets = [
+        for (final p in _ssOpts.presets)
+          if (p['name'] != short) p,
+        {'name': short, 'query': _ssQuery.toJson()},
+      ];
+      _ssPresetSel = 'own:$short';
+    });
+    _saveUiPref(_ssOpts.toConfig());
+    _addLog(ssT('ss_preset_saved', {'name': short}), tag: 'store_search');
+  }
+
+  void _ssDeletePreset() {
+    final sel = _ssPresetSel;
+    if (sel == null || !sel.startsWith('own:')) {
+      _showToast(ssT('ss_preset_only_own'));
+      return;
+    }
+    setState(() {
+      _ssOpts.presets = [for (final p in _ssOpts.presets) if (p['name'] != sel.substring(4)) p];
+      _ssPresetSel = null;
+    });
+    _saveUiPref(_ssOpts.toConfig());
+  }
+
+  Future<void> _ssExport() async {
+    final hits = _ssResult?.hits ?? const <SsHit>[];
+    if (hits.isEmpty) {
+      _showToast(ssT('ss_export_empty'));
+      return;
+    }
+    final now = DateTime.now();
+    String two(int v) => '$v'.padLeft(2, '0');
+    final stamp = '${now.year}${two(now.month)}${two(now.day)}_${two(now.hour)}${two(now.minute)}${two(now.second)}';
+    final path = '$_dataDir${Platform.pathSeparator}store_search_$stamp.csv';
+    try {
+      await File(path).writeAsString(ssCsv(hits, tags: _ssTagNames(), tagCount: 5));
+      _addLog(ssT('ss_exported', {'n': hits.length, 'path': path}), tag: 'store_search');
+      _showToast(ssT('ss_exported', {'n': hits.length, 'path': path}));
+    } catch (e) {
+      _showToast(ssT('ss_failed', {'error': e}));
+    }
+  }
+
+  void _ssOpenAchievements(SsHit h) {
+    final own = _games.where((g) => g.appid == h.appid).firstOrNull;
+    unawaited(_openAchievementView(own ??
+        PreviewGame(
+          appid: h.appid,
+          name: h.app.name,
+          playtimeMinutes: 0,
+          targetMinutes: 0,
+          achUnlocked: 0,
+          achTotal: h.app.achievements ?? 0,
+        )));
+  }
+
+  void _ssActivate(SsHit h) {
+    switch (_ssOpts.doubleAction) {
+      case 'steamdb':
+        _openSteamUrl('https://steamdb.info/app/${h.appid}/');
+      case 'achievements':
+        _ssOpenAchievements(h);
+      case 'copy':
+        unawaited(_copyToClipboard('${h.appid}', 'AppID'));
+      default:
+        _openSteamStore(h.appid);
+    }
+  }
+
+  Future<void> _ssContextMenu(Offset pos, SsHit h) async {
+    final choice = await _showCtxMenu(pos, [
+      _ctxItem('store', Icons.storefront_rounded, ssT('ss_ctx_store')),
+      _ctxItem('steamdb', Icons.dataset_rounded, ssT('ss_ctx_steamdb')),
+      _ctxItem('steam', Icons.sports_esports_rounded, ssT('ss_ctx_steam')),
+      _ctxItem('ach', Icons.emoji_events_rounded, ssT('ss_ctx_achievements'),
+          enabled: (h.app.achievements ?? 0) > 0 || h.app.storeAch == true),
+      const PopupMenuDivider(),
+      _ctxItem('id', Icons.tag_rounded, ssT('ss_ctx_copy_id')),
+      _ctxItem('name', Icons.title_rounded, ssT('ss_ctx_copy_name')),
+      _ctxItem('ids', Icons.copy_all_rounded, ssT('ss_ctx_copy_ids')),
+    ]);
+    switch (choice) {
+      case 'store':
+        _openSteamStore(h.appid);
+      case 'steamdb':
+        _openSteamUrl('https://steamdb.info/app/${h.appid}/');
+      case 'steam':
+        _openSteamUrl('steam://store/${h.appid}');
+      case 'ach':
+        _ssOpenAchievements(h);
+      case 'id':
+        await _copyToClipboard('${h.appid}', 'AppID');
+      case 'name':
+        await _copyToClipboard(h.app.name, 'Name');
+      case 'ids':
+        final ids = (_ssResult?.hits ?? const <SsHit>[]).map((x) => x.appid).join('\n');
+        await Clipboard.setData(ClipboardData(text: ids));
+        _showToast(tr('📋 {0} kopiert: {1}', ['AppIDs', '${_ssResult?.hits.length ?? 0}']));
+    }
+  }
+
+  void _ssShowHelp() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ssT('ss_help_title')),
+        content: SizedBox(
+          width: 720,
+          child: SingleChildScrollView(
+            child: SelectableText(ssT('ss_help'), style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.4)),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ssT('ss_close')))],
+      ),
+    );
+  }
+
+  String _ssCell(String col, SsHit h) {
+    final a = h.app;
+    final comma = L10n.decimalComma;
+    switch (col) {
+      case 'appid':
+        return '${h.appid}';
+      case 'name':
+        return a.name.isEmpty ? 'App ${h.appid}' : a.name;
+      case 'kind':
+        const rows = {...kSsKindChoices, 'no_store', 'unknown'};
+        return rows.contains(a.kindName) ? ssT('ss_row_kind_${a.kindName}') : a.kindName;
+      case 'ach':
+        return a.achievements == null ? '' : _fmtNum(a.achievements!);
+      case 'price':
+        return a.free && a.price < 0 ? ssT('ss_f2p_short') : ssFmtPrice(a.price.toDouble(), comma: comma);
+      case 'orig':
+        return ssFmtPrice((a.orig >= 0 ? a.orig : a.price).toDouble(), comma: comma);
+      case 'discount':
+        return a.discount == 0 ? '' : '-${a.discount} %';
+      case 'ppa':
+        return h.ppa == null ? '' : ssFmtPpa(h.ppa!, comma: comma);
+      case 'reviews':
+        return a.rvPct < 0 ? '' : '${a.rvPct} %';
+      case 'votes':
+        return a.rvCount == 0 ? '' : _fmtNum(a.rvCount);
+      case 'released':
+        return a.comingSoon == true ? ssT('ss_soon_short') : ssFmtDate(a.released);
+      case 'platforms':
+        return ssPlatformsText(a.platforms);
+      case 'deck':
+        return const {3: '✔', 2: '◐', 1: '✖'}[a.deck] ?? '';
+      case 'cards':
+        return a.cards ? '🃏' : '';
+      case 'tags':
+        final t = _ssTagNames();
+        return a.tags.take(_ssOpts.tagCount).map(t.tagName).join(', ');
+      case 'dev':
+        return a.dev;
+      case 'pub':
+        return a.pub;
+      case 'owned':
+        return h.owned ? '✔' : '';
+    }
+    return '';
+  }
+
+  /// A small number field with its label in front (like the Python form).
+  Widget _ssNumField(AppPalette p, String key, String label, num? value, ValueChanged<String> onChanged,
+      {double width = 70}) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (label.isNotEmpty) ...[_ssLabel(p, label), const SizedBox(width: 6)],
+        SizedBox(
+          width: width,
+          child: TextFormField(
+            key: ValueKey('ss_${key}_$_ssFormGen'),
+            initialValue: value == null ? '' : (value is double ? _ssG(value) : '$value'),
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            decoration: const InputDecoration(
+              isDense: true,
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            ),
+            onChanged: (v) {
+              onChanged(v);
+              _ssTyped();
+            },
+            onFieldSubmitted: (_) => _ssRun(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _ssG(double v) {
+    final s = v == v.roundToDouble() ? '${v.toInt()}' : '$v';
+    return L10n.decimalComma ? s.replaceAll('.', ',') : s;
+  }
+
+  int? _ssInt(String v) => ssNum(v)?.toInt();
+
+  Widget _ssLabel(AppPalette p, String text) =>
+      Text(text, style: TextStyle(color: p.muted, fontSize: 12, fontWeight: FontWeight.w600));
+
+  Widget _ssDrop<T>(AppPalette p, String keyName, String label, T value, Map<T, String> items, ValueChanged<T> onChanged) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _ssLabel(p, label),
+        const SizedBox(width: 6),
+        DropdownButton<T>(
+          key: ValueKey('ss_$keyName'),
+          value: value,
+          isDense: true,
+          dropdownColor: p.surface,
+          style: TextStyle(color: p.text, fontSize: 12.5),
+          items: [for (final e in items.entries) DropdownMenuItem<T>(value: e.key, child: Text(e.value))],
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() => onChanged(v));
+            _ssRun();
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _ssTri(AppPalette p, String key, String label, String value, ValueChanged<String> set) =>
+      _ssDrop<String>(p, key, label, value, {for (final k in kSsTri) k: ssT('ss_tri_$k')}, set);
+
+  List<int> _ssIds(String text, Set<int> Function(String) finder) => <int>{
+    for (final part in text.split(','))
+      if (part.trim().isNotEmpty) ...finder(part.trim()),
+  }.toList();
+
+  Widget _ssForm(AppPalette p) {
+    final q = _ssQuery;
+    final tags = _ssTagNames();
+    String names(List<int> ids, String Function(int) name) => ids.map(name).join(', ');
+    Widget textRow(String key, String label, String start, ValueChanged<String> set) => Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: TextFormField(
+        key: ValueKey('ss_${key}_$_ssFormGen'),
+        initialValue: start,
+        style: TextStyle(color: p.text, fontSize: 12.5),
+        decoration: InputDecoration(
+          isDense: true,
+          labelText: label,
+          labelStyle: TextStyle(color: p.muted, fontSize: 12.5),
+          border: const OutlineInputBorder(),
+        ),
+        onChanged: (v) {
+          set(v);
+          _ssTyped();
+        },
+        onFieldSubmitted: (_) => _ssRun(),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ssLabel(p, ssT('ss_kinds')),
+            for (final k in kSsKindChoices)
+              _miniToggleChip(p, ssT('ss_kind_$k'), q.kinds.contains(k), (v) {
+                setState(() => v ? q.kinds.add(k) : q.kinds.remove(k));
+                _ssRun();
+              }),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 10,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ssNumField(p, 'ach_min', ssT('ss_ach'), q.achMin, (v) => q.achMin = _ssInt(v)),
+            _ssNumField(p, 'ach_max', '–', q.achMax, (v) => q.achMax = _ssInt(v)),
+            _ssNumField(p, 'price_min', ssT('ss_price'), q.priceMin, (v) => q.priceMin = ssNum(v)),
+            _ssNumField(p, 'price_max', '–', q.priceMax, (v) => q.priceMax = ssNum(v)),
+            _ssNumField(p, 'discount_min', ssT('ss_discount_min'), q.discountMin, (v) => q.discountMin = _ssInt(v), width: 54),
+            _ssNumField(p, 'ppa_max', ssT('ss_ppa_max'), q.ppaMax, (v) => q.ppaMax = ssNum(v)),
+            _ssNumField(p, 'reviews_min', ssT('ss_reviews_min'), q.reviewsMin, (v) => q.reviewsMin = _ssInt(v), width: 54),
+            _ssNumField(p, 'votes_min', ssT('ss_votes_min'), q.votesMin, (v) => q.votesMin = _ssInt(v), width: 84),
+            _ssNumField(p, 'year_from', ssT('ss_year'), q.yearFrom, (v) => q.yearFrom = _ssInt(v), width: 64),
+            _ssNumField(p, 'year_to', '–', q.yearTo, (v) => q.yearTo = _ssInt(v), width: 64),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 16,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ssTri(p, 'owned', ssT('ss_owned'), q.owned, (v) => q.owned = v),
+            _ssTri(p, 'f2p', ssT('ss_f2p'), q.f2p, (v) => q.f2p = v),
+            _ssTri(p, 'free', ssT('ss_free'), q.free, (v) => q.free = v),
+            _ssTri(p, 'soon', ssT('ss_soon'), q.soon, (v) => q.soon = v),
+            _ssTri(p, 'cards', ssT('ss_cards'), q.cards, (v) => q.cards = v),
+            _ssTri(p, 'vr', ssT('ss_vr'), q.vr, (v) => q.vr = v),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ssLabel(p, ssT('ss_platforms')),
+            for (final k in const ['windows', 'mac', 'linux'])
+              _miniToggleChip(p, ssT('ss_plat_$k'), q.platforms.contains(k), (v) {
+                setState(() => v ? q.platforms.add(k) : q.platforms.remove(k));
+                _ssRun();
+              }),
+            const SizedBox(width: 10),
+            _ssDrop<String>(p, 'deck', ssT('ss_deck'), q.deck, {for (final k in kSsDeck) k: ssT('ss_deck_$k')},
+                (v) => q.deck = v),
+          ],
+        ),
+        textRow('tags_all', ssT('ss_tags_all'), names(q.tagsAll, tags.tagName),
+            (v) => q.tagsAll = _ssIds(v, tags.findTags)),
+        textRow('tags_none', ssT('ss_tags_none'), names(q.tagsNone, tags.tagName),
+            (v) => q.tagsNone = _ssIds(v, tags.findTags)),
+        textRow('cats_all', ssT('ss_cats_all'), names(q.catsAll, tags.catName),
+            (v) => q.catsAll = _ssIds(v, tags.findCats)),
+        Row(
+          children: [
+            Expanded(child: textRow('dev', ssT('ss_dev'), q.dev, (v) => q.dev = v)),
+            const SizedBox(width: 10),
+            Expanded(child: textRow('pub', ssT('ss_pub'), q.pub, (v) => q.pub = v)),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(ssT('ss_tags_hint'), style: TextStyle(color: p.muted, fontSize: 11)),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 14,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ssDrop<String>(p, 'sort', ssT('ss_sort'), q.sort, {for (final k in kSsSorts) k: ssT('ss_sort_$k')},
+                (v) => q.sort = v),
+            _miniToggleChip(p, ssT('ss_desc'), q.desc, (v) {
+              setState(() => q.desc = v);
+              _ssRun();
+            }),
+            _miniToggleChip(p, ssT('ss_needs_details'), q.needsDetails, (v) {
+              setState(() => q.needsDetails = v);
+              _ssRun();
+            }),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _ssOptions(AppPalette p) {
+    final o = _ssOpts;
+    void changed() {
+      setState(() {});
+      _saveUiPref(o.toConfig());
+    }
+
+    Widget num(String key, String label, String start, ValueChanged<String> set, {double width = 70}) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _ssLabel(p, label),
+        const SizedBox(width: 6),
+        SizedBox(
+          width: width,
+          child: TextFormField(
+            key: ValueKey('ss_opt_$key'),
+            initialValue: start,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            decoration: const InputDecoration(
+              isDense: true,
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            ),
+            onChanged: (v) {
+              set(v);
+              changed();
+            },
+          ),
+        ),
+      ],
+    );
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(p.cardRadius * 0.6),
+        border: Border.all(color: p.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              num('limit', ssT('ss_opt_limit'), '${o.limit}', (v) => o.limit = (_ssInt(v) ?? 5000).clamp(0, 1000000), width: 84),
+              _miniToggleChip(p, ssT('ss_opt_live'), o.live, (v) {
+                o.live = v;
+                changed();
+              }),
+              num('delay', ssT('ss_opt_delay'), '${o.delayMs}', (v) => o.delayMs = (_ssInt(v) ?? 400).clamp(0, 5000), width: 64),
+              num('tags', ssT('ss_opt_tag_count'), '${o.tagCount}', (v) => o.tagCount = (_ssInt(v) ?? 3).clamp(0, 20), width: 48),
+              _miniToggleChip(p, ssT('ss_opt_mark_owned'), o.markOwned, (v) {
+                o.markOwned = v;
+                changed();
+              }),
+              num('cheap', ssT('ss_opt_cheap_max'), _ssG(o.cheapMax),
+                  (v) => o.cheapMax = (ssNum(v) ?? 1.0).clamp(0.01, 1000.0).toDouble(), width: 64),
+              num('lang', ssT('ss_opt_tag_lang'), o.tagLanguage, (v) {
+                final l = v.trim().toLowerCase();
+                o.tagLanguage = RegExp(r'^[a-z]{0,20}$').hasMatch(l) ? l : '';
+              }, width: 110),
+              OutlinedButton(
+                onPressed: () => _ssRefreshTags(force: true),
+                child: Text(ssT('ss_tags_refresh')),
+              ),
+              _ssDrop<String>(p, 'double', ssT('ss_opt_double'), o.doubleAction,
+                  {for (final k in kSsDoubleActions) k: ssT('ss_dbl_$k')}, (v) {
+                o.doubleAction = v;
+                _saveUiPref(o.toConfig());
+              }),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _ssLabel(p, ssT('ss_opt_columns')),
+              for (final c in kSsColumns)
+                if (c != 'name')
+                  _miniToggleChip(p, ssT('ss_col_$c'), o.columns.contains(c), (v) {
+                    o.columns = [for (final x in kSsColumns) if (x == 'name' || (x == c ? v : o.columns.contains(x))) x];
+                    changed();
+                  }),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _ssTable(AppPalette p) {
+    final cols = [for (final c in _ssOpts.columns) if (kSsColumns.contains(c)) c];
+    final hits = _ssShown;
+    const nameWidth = 280.0;
+    final total = cols.fold<double>(0, (s, c) => s + (c == 'name' ? nameWidth : _ssColWidth[c] ?? 90)) + 16;
+    Widget cell(String c, Widget child) {
+      final w = c == 'name' ? null : _ssColWidth[c] ?? 90;
+      final aligned = Align(alignment: _ssRight.contains(c) ? Alignment.centerRight : Alignment.centerLeft, child: child);
+      final box = Padding(padding: const EdgeInsets.symmetric(horizontal: 5), child: aligned);
+      return w == null ? Expanded(child: box) : SizedBox(width: w, child: box);
+    }
+
+    return LayoutBuilder(builder: (context, box) {
+      final width = box.maxWidth > total ? box.maxWidth : total;
+      return Scrollbar(
+        controller: _ssHScroll,
+        child: SingleChildScrollView(
+          controller: _ssHScroll,
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: width,
+            child: Column(
+              children: [
+                Container(
+                  height: 30,
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.cardBorder))),
+                  child: Row(
+                    children: [
+                      for (final c in cols)
+                        cell(
+                          c,
+                          InkWell(
+                            onTap: _ssColSort[c] == null ? null : () => _ssSortBy(_ssColSort[c]!),
+                            child: Text(
+                              ssT('ss_col_$c') + (_ssQuery.sort == _ssColSort[c] ? (_ssQuery.desc ? ' ▾' : ' ▴') : ''),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: p.muted, fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    key: const ValueKey('ss_results'),
+                    itemCount: hits.length,
+                    itemExtent: 28,
+                    itemBuilder: (context, i) {
+                      final h = hits[i];
+                      final color = h.owned && _ssOpts.markOwned
+                          ? p.success
+                          : (h.app.comingSoon == true
+                              ? p.warning
+                              : (h.app.kind == kCatKindNoStore ? p.muted : p.text));
+                      return GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onDoubleTap: () => _ssActivate(h),
+                        onSecondaryTapDown: (d) => _ssContextMenu(d.globalPosition, h),
+                        onLongPressStart: (d) => _ssContextMenu(d.globalPosition, h),
+                        child: Container(
+                          color: i.isOdd ? p.card.withValues(alpha: 0.35) : Colors.transparent,
+                          child: Row(
+                            children: [
+                              for (final c in cols)
+                                cell(
+                                  c,
+                                  Text(
+                                    _ssCell(c, h),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: color, fontSize: 12.5),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget _buildStoreSearchView(AppPalette p) {
+    final res = _ssResult;
+    final cat = _catalogCache ? _catalog : null;
+    final waiting = cat == null
+        ? 0
+        : cat.apps.values.where((a) => a.kind != null && a.kind! >= 0 && a.dv < kCatDetailsVersion).length;
+    final status = StringBuffer();
+    if (_ssBusy) {
+      status.write(ssT('ss_searching'));
+    } else if (res != null) {
+      status.write(ssT('ss_status', {
+        'hits': _fmtNum(res.total),
+        'apps': _fmtNum(res.searched),
+        'sec': res.seconds.toStringAsFixed(2),
+      }));
+      if (_ssOpts.limit > 0 && res.total > _ssOpts.limit) {
+        status.write(' · ${ssT('ss_status_limit', {'n': _fmtNum(_ssOpts.limit)})}');
+      }
+      if (res.missingDetails > 0) status.write(' · ${ssT('ss_status_missing', {'n': _fmtNum(res.missingDetails)})}');
+      if (res.warnings.isNotEmpty) status.write(' · ${ssT('ss_status_unknown', {'words': res.warnings.join(' ')})}');
+    }
+    final presetItems = <String, String>{
+      for (final k in kSsPresets.keys) k: ssT('ss_preset_$k'),
+      for (final x in _ssOpts.presets) 'own:${x['name']}': '⭐ ${x['name']}',
+    };
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(ssT('ss_title'), style: TextStyle(color: p.text, fontSize: 15, fontWeight: FontWeight.w800)),
+              ),
+              if (!_catalogCache)
+                FilledButton(
+                  key: const ValueKey('ss_catalog_on'),
+                  onPressed: () {
+                    setState(() => _catalogCache = true);
+                    _saveUiPref({'catalog_cache': true});
+                    _ensureCatalog();
+                    unawaited(_maybeStartCatalog());
+                    _ssRun();
+                  },
+                  child: Text(ssT('ss_catalog_on')),
+                ),
+              const SizedBox(width: 8),
+              OutlinedButton(onPressed: _ssShowHelp, child: Text(ssT('ss_help_btn'))),
+              const SizedBox(width: 8),
+              OutlinedButton(key: const ValueKey('ss_export'), onPressed: _ssExport, child: Text(ssT('ss_export'))),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(_catalogCache ? ssT('ss_hint') : ssT('ss_need_catalog'),
+              style: TextStyle(color: _catalogCache ? p.accent : p.warning, fontSize: 11.5)),
+          if (waiting > 0)
+            Text(ssT('ss_upgrading', {'n': _fmtNum(waiting)}), style: TextStyle(color: p.accent, fontSize: 11.5)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _ssLabel(p, ssT('ss_presets')),
+              DropdownButton<String>(
+                key: const ValueKey('ss_preset'),
+                value: presetItems.containsKey(_ssPresetSel) ? _ssPresetSel : null,
+                hint: Text('–', style: TextStyle(color: p.muted)),
+                isDense: true,
+                dropdownColor: p.surface,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                items: [for (final e in presetItems.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+                onChanged: _ssApplyPreset,
+              ),
+              OutlinedButton(onPressed: _ssSavePreset, child: Text(ssT('ss_preset_save'))),
+              TextButton(onPressed: _ssDeletePreset, child: Text(ssT('ss_preset_delete'))),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const ValueKey('ss_line'),
+                  controller: _ssTextCtrl,
+                  style: TextStyle(color: p.text, fontSize: 13),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    labelText: ssT('ss_line').replaceAll(':', ''),
+                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                  ),
+                  onChanged: (_) => _ssTyped(),
+                  onSubmitted: (_) => _ssRun(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(key: const ValueKey('ss_search'), onPressed: _ssRun, child: Text(ssT('ss_search'))),
+              const SizedBox(width: 6),
+              TextButton(
+                onPressed: () {
+                  _ssPresetSel = null;
+                  _ssApplyQuery(SsQuery());
+                },
+                child: Text(ssT('ss_reset')),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 4),
+            child: Text(ssT('ss_line_hint'), style: TextStyle(color: p.muted, fontSize: 11)),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('ss_advanced'),
+                onPressed: () => setState(() => _ssAdvanced = !_ssAdvanced),
+                icon: Icon(_ssAdvanced ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
+                label: Text(ssT('ss_advanced').replaceFirst('▸ ', '')),
+              ),
+              TextButton.icon(
+                key: const ValueKey('ss_options'),
+                onPressed: () => setState(() => _ssOptsOpen = !_ssOptsOpen),
+                icon: Icon(_ssOptsOpen ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
+                label: Text(ssT('ss_options')),
+              ),
+            ],
+          ),
+          if (_ssAdvanced || _ssOptsOpen)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_ssAdvanced) _ssForm(p),
+                    if (_ssOptsOpen) _ssOptions(p),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 6),
+          Text(status.toString(), key: const ValueKey('ss_status'), style: TextStyle(color: p.accent, fontSize: 11.5)),
+          const SizedBox(height: 4),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(p.cardRadius * 0.6),
+                border: Border.all(color: p.cardBorder),
+              ),
+              child: _ssTable(p),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

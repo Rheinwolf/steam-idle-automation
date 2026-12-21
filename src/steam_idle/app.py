@@ -79,8 +79,9 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from .store_search_tab import StoreSearchTabMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -423,9 +424,10 @@ class _QuietMessages:
 
 
 UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6 hours
+UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App:
+class App(StoreSearchTabMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -628,14 +630,17 @@ class App:
         self.log_tab = ttk.Frame(self.tabs, padding=14)
         self.stats_tab = ttk.Frame(self.tabs, padding=14)
         self.savetab_tab = ttk.Frame(self.tabs, padding=14)
+        self.store_search_tab = ttk.Frame(self.tabs, padding=14)   # v3.9.2
         self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
+        self.tabs.add(self.store_search_tab, text=t("ss_tab"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
+        self._build_store_search(self.store_search_tab)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -1127,23 +1132,24 @@ class App:
         vscroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
 
-        def _on_wheel(event):
-            if self.tabs.select() == str(tab):
-                delta = getattr(event, "delta", 0)
-                if not delta:
-                    return
-                if sys.platform == "darwin":
-                    step = -int(delta)
-                else:
-                    step = int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
-                canvas.yview_scroll(step, "units")
+        # v3.9.1: bind_all sees every wheel event of the program, so only scroll when the
+        # mouse is over the settings page itself (not over a dialog, another window or an
+        # inner list/text box that scrolls by itself) - see wheel_scope.
+        def _mine(event) -> bool:
+            return self.tabs.select() == str(tab) and wheel_scope.owns_wheel(canvas, event)
 
-        def _on_x11_up(_event):
-            if self.tabs.select() == str(tab):
+        def _on_wheel(event):
+            if _mine(event):
+                step = wheel_scope.wheel_steps(getattr(event, "delta", 0), sys.platform == "darwin")
+                if step:
+                    canvas.yview_scroll(step, "units")
+
+        def _on_x11_up(event):
+            if _mine(event):
                 canvas.yview_scroll(-3, "units")
 
-        def _on_x11_down(_event):
-            if self.tabs.select() == str(tab):
+        def _on_x11_down(event):
+            if _mine(event):
                 canvas.yview_scroll(3, "units")
 
         canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
@@ -5140,6 +5146,8 @@ class App:
                 self._savetab_render()
                 if self.settings.savetab_autoscan:
                     self._savetab_scan()
+            elif self.tabs.select() == str(self.store_search_tab):
+                self._ss_on_tab_shown()
         except tk.TclError:
             pass
 
@@ -12408,16 +12416,25 @@ class App:
             if manual:
                 self._show_update_dialog(info)
             return
+        if not manual and self._update_files_pending(info):
+            dlog_info("update", f"v{info.version} is out, its update file is not there yet - looking again later")
+            self._schedule_next_update_check(UPDATE_PENDING_MS)
+            return
         self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
         if not manual and self.settings.update_auto_download and self._self_update_asset(info) is not None:
             self._start_update_download(info)  # quietly in the background, then the button appears
             return
         self._show_update_dialog(info)
 
-    def _schedule_next_update_check(self) -> None:
+    def _schedule_next_update_check(self, delay_ms: int = 0) -> None:
         """v3.6.8: look again every few hours while the program runs (not only at start)."""
-        if getattr(self, "_update_recheck_id", None) is not None or getattr(self, "_closing", False):
+        if getattr(self, "_closing", False):
             return
+        if getattr(self, "_update_recheck_id", None) is not None:
+            if not delay_ms:
+                return
+            self.root.after_cancel(self._update_recheck_id)  # sooner than planned
+            self._update_recheck_id = None
 
         def again() -> None:
             self._update_recheck_id = None
@@ -12425,7 +12442,7 @@ class App:
                 self.on_check_updates(manual=False)
 
         try:
-            self._update_recheck_id = self.root.after(UPDATE_RECHECK_MS, again)
+            self._update_recheck_id = self.root.after(delay_ms or UPDATE_RECHECK_MS, again)
         except tk.TclError:
             pass
 
@@ -12535,10 +12552,15 @@ class App:
             return None
         if copy.kind == self_update.KIND_ONEFILE and self_update.data_next_to(cfg.DATA_DIR, copy.exe.parent):
             return None  # data "next to the program": a new program folder would not find it
-        check = copy.folder if copy.kind == self_update.KIND_FOLDER else copy.exe.parent
-        if check is None or not self_update.folder_writable(check):
+        if copy.kind == self_update.KIND_ONEFILE and not self_update.folder_writable(copy.exe.parent):
             return None
+        # A locked program folder (all-users Setup) is fine since v3.9.3: Windows asks once.
         return info.asset_for("Update")
+
+    def _update_files_pending(self, info: "updater.ReleaseInfo") -> bool:
+        """v3.9.3: a brand-new release whose Update.zip is still being uploaded (takes up to an hour)."""
+        return (sys.platform == "win32" and self_update.detect_copy().can_swap
+                and info.asset_for("Update") is None)
 
     def _start_update_download(self, info: "updater.ReleaseInfo",
                                status: Optional[tk.StringVar] = None, then_apply: bool = False) -> None:
@@ -12648,6 +12670,8 @@ class App:
             hints = [t("update_self_hint_games", count=running) if running else t("update_self_hint")]
             if copy.kind == self_update.KIND_ONEFILE and copy.folder is not None:
                 hints.append(t("update_onefile_hint", folder=str(copy.folder)))
+            if self_update.needs_elevation(copy):
+                hints.append(t("update_admin_hint"))
             status.set("\n".join(hints))
             btn_now = ttk.Button(bar, text=t("update_now_btn"), style="Accent.TButton")
 
@@ -12656,10 +12680,13 @@ class App:
                 ready = self._update_ready
                 if ready is not None and ready[0].version == info.version and ready[1].is_file():
                     self._apply_self_update()
+                    if not self._update_applying:  # it did not work out: the button may be used again
+                        self._enable_widget(btn_now)
                 else:
                     self._start_update_download(info, status=status, then_apply=True)
 
             btn_now.configure(command=now)
+            self._update_now_btn = btn_now
             btn_now.pack(side="left")
         else:
             setup = info.asset_for("Setup") if sys.platform == "win32" else None
@@ -12683,7 +12710,8 @@ class App:
                             self.events.put(("call", lambda: (status.set(t("update_failed", error=err)),
                                                               btn_install.state(["!disabled"]))))
                             return
-                        self.events.put(("call", lambda: self._run_installer(path)))
+                        self.events.put(("call", lambda: (self._run_installer(path),
+                                                          self._enable_widget(btn_install))))
 
                     threading.Thread(target=work, name="update-download", daemon=True).start()
 
@@ -12718,14 +12746,53 @@ class App:
             self.root.update_idletasks()
         except tk.TclError:
             pass
+        if self_update.needs_elevation(copy):
+            # v3.9.3: all-users installation. Windows asks once; the window stays
+            # alive meanwhile and the games keep running whatever the answer is.
+            dlog_info("update", f"{copy.folder} needs admin rights, asking Windows")
+            digest = next((d for n, d in info.digests.items() if n == zip_path.name), "")
+
+            def work() -> None:
+                try:
+                    exe = self_update.install_elevated(zip_path, copy, info.version, digest)
+                except Exception as exc:  # noqa: BLE001
+                    err = exc  # "exc" is gone once the except block ends
+                    self.events.put(("call", lambda: self._on_self_update_failed(info, err)))
+                    return
+                self.events.put(("call", lambda: self._finish_self_update(info, copy, exe)))
+
+            threading.Thread(target=work, name="update-apply", daemon=True).start()
+            return
         try:
             new_exe = self_update.install(zip_path, copy)  # on failure nothing has changed
         except (self_update.SelfUpdateError, OSError) as exc:
-            self._update_applying = False
-            dlog_error("update", f"update could not be applied: {exc}")
-            self._set_update_button(self.t("update_btn_ready", version=info.version))
-            messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
+            self._on_self_update_failed(info, exc)
             return
+        self._finish_self_update(info, copy, new_exe)
+
+    @staticmethod
+    def _enable_widget(widget: "ttk.Button") -> None:
+        try:
+            widget.state(["!disabled"])
+        except tk.TclError:
+            pass  # its window is closed
+
+    def _on_self_update_failed(self, info: "updater.ReleaseInfo", exc: Exception) -> None:
+        self._update_applying = False
+        self._set_update_button(self.t("update_btn_ready", version=info.version))
+        btn = getattr(self, "_update_now_btn", None)
+        if btn is not None:
+            self._enable_widget(btn)
+        if isinstance(exc, self_update.ElevationDeclined):
+            dlog_info("update", "the Windows question was declined, nothing changed")
+            self.status.set(self.t("update_admin_declined"))
+            messagebox.showinfo(self.t("update_title"), self.t("update_admin_declined"))
+            return
+        dlog_error("update", f"update could not be applied: {exc}")
+        messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
+
+    def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
+        """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
@@ -12768,16 +12835,34 @@ class App:
                 pass
 
     def _run_installer(self, path: Path) -> None:
+        """The way with a Setup: close this program first, start the Setup as the very last step.
+
+        v3.9.3: it was the other way round. The Setup opened on top of the
+        "games are still running, quit?" question, found the program running
+        and asked to close it.
+        """
+        any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
+                      or self.pipeline_active or self._free_scan_active)
+        if any_active and not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
+            return
+        self._installer_path = path
+        self._closing_for_update = True
+        self.on_close()
+
+    def _launch_installer(self) -> None:
+        path = getattr(self, "_installer_path", None)
+        if path is None:
+            return
+        self._installer_path = None
         dlog_info("update", f"starting installer {path}")
         try:
             if sys.platform == "win32":
-                os.startfile(str(path))  # type: ignore[attr-defined]  # Windows shows the UAC prompt
+                # /SIAUPDATE: the Setup waits for this window to go instead of asking.
+                os.startfile(str(path), arguments="/SIAUPDATE")  # type: ignore[attr-defined,call-arg]
             else:
                 subprocess.Popen([str(path)])
         except OSError as exc:
             messagebox.showerror(self.t("update_title"), self.t("update_failed", error=str(exc)))
-            return
-        self.on_close()
 
     def on_close(self, *, defer_destroy_ms: int = 50) -> None:
         if getattr(self, "_closing", False):
@@ -12832,6 +12917,7 @@ class App:
                                    else "restart into the new version")
         finally:
             self._launch_new_version()
+            self._launch_installer()
             if defer_destroy_ms > 0:
                 try:
                     self.root.after(defer_destroy_ms, self._finish_destroy)

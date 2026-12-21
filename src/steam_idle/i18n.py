@@ -871,6 +871,8 @@ TEXTS = {
         "update_onefile_hint": "This Portable .exe becomes a program folder next to it: {folder}. Later updates then go even faster; the old .exe is deleted.",
         "update_applying": "Updating to v{version}…",
         "update_apply_failed": "The update could not be applied – the current version stays as it is.\n\n{error}",
+        "update_admin_hint": "The program is installed for all users. Windows therefore asks once whether it may make changes – please answer “Yes”.",
+        "update_admin_declined": "You answered the Windows question with “No”. Nothing was changed and running games keep running. You can try again at any time.",
         "update_restart_failed": "The new version is in place but could not be started. Please start it yourself:\n{path}\n\n{error}",
         "update_done_log": "Updated: v{old} → v{version}.",
         "update_games_kept": "{count} game(s) kept running through the update.",
@@ -2506,6 +2508,8 @@ TEXTS = {
         "update_onefile_hint": "Aus dieser Portable-EXE wird ein Programmordner daneben: {folder}. Spätere Updates gehen dann noch schneller; die alte EXE wird gelöscht.",
         "update_applying": "Aktualisiere auf v{version}…",
         "update_apply_failed": "Das Update konnte nicht eingespielt werden – die aktuelle Version bleibt, wie sie ist.\n\n{error}",
+        "update_admin_hint": "Das Programm ist für alle Benutzer installiert. Windows fragt deshalb einmal nach, ob es Änderungen vornehmen darf – bitte mit „Ja“ bestätigen.",
+        "update_admin_declined": "Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.",
         "update_restart_failed": "Die neue Version ist da, ließ sich aber nicht starten. Bitte starte sie selbst:\n{path}\n\n{error}",
         "update_done_log": "Aktualisiert: v{old} → v{version}.",
         "update_games_kept": "{count} Spiel(e) sind während des Updates weitergelaufen.",
@@ -3298,6 +3302,12 @@ for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
 from .i18n_qt import TEXTS as _QT_TEXTS  # noqa: E402
 
 for _lang, _texts in _QT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.2: Store search texts, also in their own file (all 17 languages)
+from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _STORE_SEARCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.

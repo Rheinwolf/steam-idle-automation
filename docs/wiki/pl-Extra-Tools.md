@@ -29,5 +29,8 @@ Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czas
 ## 🧹 Resztki Steam
 Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych gier (domyślnie włączone, `cleanup_steam_leftovers`). Przyciski *Wyczyść resztki Steam* i *Uruchom ponownie Steam*.
 
+## 🔎 Wyszukiwarka sklepu (3.9.2)
+Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
+
 ## 🔎 Szukanie w każdej kolumnie (3.0.2)
 Każda tabela ma pole wyszukiwania w każdej kolumnie: tekst, `!słowo` (bez), `>20`, `<5`, `5..10`, `a | b` (lub).

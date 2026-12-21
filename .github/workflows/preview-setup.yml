@@ -76,6 +76,14 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: All-users installation updates itself (v3.9.3)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" `
+            -Zip "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Exe "SteamIdleAutomation.exe" `
+            -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}" -AiBridge
+
   flutter-x64:
     runs-on: windows-latest
     steps:
@@ -137,6 +145,14 @@ jobs:
             dist/*-Flutter-Dart-windows-x64-Update.zip
           if-no-files-found: error
           retention-days: 1
+
+      - name: All-users installation updates itself (v3.9.3)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Setup.exe" `
+            -Zip "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip" -Exe "steam_idle_preview.exe" `
+            -AppId "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"
 
   windows-setup:
     needs: [python-x64, flutter-x64]

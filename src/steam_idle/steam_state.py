@@ -1,0 +1,70 @@
+"""Is Steam running and logged in? (v3.9.8, used by ``steam-idle check`` and the server mode)
+
+The question is asked by a short-lived worker process without an AppID, so no game
+appears as running and a long-running program never holds on to a Steam that is
+restarting or updating itself.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from .steamclient import find_steamclient
+
+OK = "ok"
+NO_LIBRARY = "no_library"      # Steam (its steamclient library) was not found
+NOT_RUNNING = "not_running"    # installed, but no Steam client answers
+LOGGED_OUT = "logged_out"      # Steam runs, nobody is logged in
+OFFLINE = "offline"            # logged in, but without a connection to Steam (offline mode)
+UNKNOWN = "unknown"
+READY = (OK, OFFLINE)          # workers can run
+
+TEXTS = {
+    OK: "Steam is running and logged in",
+    NO_LIBRARY: "Steam was not found on this computer",
+    NOT_RUNNING: "Steam is not running",
+    LOGGED_OUT: "Steam is running, but nobody is logged in",
+    OFFLINE: "Steam is logged in, but has no connection (offline mode)",
+    UNKNOWN: "Steam did not answer",
+}
+
+
+def classify(code: int, output: str) -> str:
+    if code == 0 and "STATUS probe ok" in output:
+        return OK
+    if "ConnectToGlobalUser" in output:
+        return LOGGED_OUT
+    if "CreateSteamPipe" in output:
+        return NOT_RUNNING
+    if code == 2:
+        return NO_LIBRARY
+    return UNKNOWN
+
+
+def _run(library: Path, timeout: float, appid: str = "") -> str:
+    from .worker_launch import worker_prefix
+    env = {k: v for k, v in os.environ.items() if k not in ("SteamAppId", "SteamGameId", "SteamOverlayGameId")}
+    if appid:
+        env["SteamAppId"] = env["SteamGameId"] = appid
+    if not getattr(sys, "frozen", False):
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parent.parent) + os.pathsep + env.get("PYTHONPATH", "")
+    env["PYTHONIOENCODING"] = "utf-8"
+    try:
+        res = subprocess.run([*worker_prefix(), "--appid", "480", "--probe", "--dll", str(library)], env=env,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.TimeoutExpired):
+        return UNKNOWN
+    return classify(res.returncode, res.stdout.decode("utf-8", "replace"))
+
+
+def probe(steam_path: str = "", timeout: float = 30.0) -> str:
+    library = find_steamclient(steam_path)
+    if library is None:
+        return NO_LIBRARY
+    state = _run(library, timeout)
+    if state == LOGGED_OUT and _run(library, timeout, "480") == OK:
+        return OFFLINE  # a worker gets through although Steam reports no connection
+    return state

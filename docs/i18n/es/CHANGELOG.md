@@ -9,6 +9,24 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Corregido – Ventana de actualización y actualización con un clic
+- **La ventana de actualización muestra todas las novedades:** primero los cambios comunes a los dos programas y luego los propios. Antes solo mostraba la sección propia, donde casi siempre ponía «Sin cambios propios».
+- **Actualización con un clic en instalaciones «para todos los usuarios»:** en *Archivos de programa* el programa no puede cambiar sus propios archivos, así que el actualizador integrado se rendía y solo descargaba el Setup. Ahora Windows pregunta una vez si se permiten cambios (*Sí*), los archivos se cambian en segundos y el programa se reinicia, sin Setup y con los juegos en marcha. Con *No* no cambia nada. El archivo de actualización se comprueba otra vez (SHA-256) antes de sustituir nada.
+- **Se acabó el «el programa se está ejecutando, ciérralo»:** donde aún hace falta un Setup, el programa se cierra primero y después lo inicia; el Setup espera en lugar de preguntar. Una versión recién publicada cuyo archivo de actualización aún se está subiendo se ofrece en cuanto el archivo está disponible.
+- **Una app de IA conectada ya no cuenta como «el programa se está ejecutando»:** Claude Desktop y apps parecidas mantienen abierto un pequeño puente invisible (`SteamIdleAutomation.exe --mcp`). El Setup lo confundía con el programa y, al cerrarlo, la app de IA se quejaba. Ahora sigue conectado durante la actualización con un clic y durante el Setup, y después continúa funcionando.
+- **Si vienes de 3.9.2 o anterior:** la versión antigua todavía se actualiza a la manera antigua, así que una instalación «para todos los usuarios» necesita el Setup por última vez.
+
+## [3.9.2] – 2026-12-21
+
+### Añadido – Pestaña Búsqueda en la tienda
+- **Buscar en todo el catálogo de Steam:** una nueva pestaña principal busca sin conexión en todas las apps de la tienda en caché: filtros de tipo, precio, descuento, número de logros, nota y número de reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, además de una línea de búsqueda (`trofeos>=5000 precio<=2`).
+- **Ocultar juegos de la biblioteca** (activado por defecto) y una plantilla para los **juegos reales más baratos** que suben el contador de juegos de Steam (sin free-to-play, ordenados por precio, límite ajustable); a diferencia de Free Packages son juegos de pago completos.
+- **Plantillas, plantillas propias, exportación CSV**, columnas a elegir con precio por logro, doble clic abre la página de la tienda; todas las opciones en `config.json` (`store_search_*`).
+- **Tras actualizar:** el catálogo pide una vez a Steam los campos nuevos (reseñas, fecha, plataformas, etiquetas; unos 25 minutos en segundo plano). Los nombres de etiquetas vienen de Steam y se guardan 7 días en caché.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Añadido – Las partidas guardadas tienen su propia pestaña

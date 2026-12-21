@@ -6,7 +6,9 @@ its own section of the release notes.
 
 Release notes are written with one ``## `` heading per edition, e.g.
 ``## 🐍 Python/Tkinter`` and ``## 🎯 Flutter/Dart``; :func:`edition_notes`
-returns the part that belongs to this edition.
+returns the part that belongs to this edition. Changes that concern both
+programs stand once under ``## ✨ What's new in both programs``;
+:func:`release_notes` puts that section in front (v3.9.3).
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ RELEASES_URL = f"https://github.com/{REPO}/releases/latest"
 EDITION = "Python/Tkinter"
 EDITION_TAG = "Python-Tkinter"  # part of every file name of this edition
 NOTES_MARKER = "python"         # word that identifies this edition's notes heading
+SHARED_MARKER = "in both programs"  # heading of the changes both programs share (since v3.6.4)
 
 _VERSION_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
 
@@ -151,6 +154,39 @@ def edition_notes(body: str, marker: str = NOTES_MARKER) -> str:
     return "\n".join(out).strip()
 
 
+def _section(body: str, marker: str) -> tuple[str, str]:
+    """``(heading, text)`` of the first ``## `` section whose heading contains ``marker``."""
+    heading, out = "", []
+    for line in (body or "").splitlines():
+        if line.startswith("## "):
+            if heading:
+                break
+            if marker.lower() in line.lower():
+                heading = line
+        elif heading:
+            out.append(line)
+    return heading, "\n".join(out).strip()
+
+
+def release_notes(body: str, marker: str = NOTES_MARKER) -> str:
+    """What the update window shows: the shared changes first, then this edition's own.
+
+    v3.9.3: since v3.6.4 shared changes are written only once, in their own
+    section. The window still cut out this edition's section alone and so
+    mostly said "No individual changes". The download hint ("Single files …")
+    is no news and is left out.
+    """
+    shared_head, shared = _section(body, SHARED_MARKER)
+    own_head, own = _section(body, marker)
+    own = "\n".join(l for l in own.splitlines() if not l.startswith("**Single files**")).strip()
+    if not shared:
+        return own if own_head else edition_notes(body, marker)
+    parts = [f"{shared_head}\n\n{shared}"]
+    if own:
+        parts.append(f"{own_head}\n\n{own}")
+    return "\n\n".join(parts)
+
+
 def plain_text(markdown: str) -> str:
     """Release notes without Markdown marks, for a plain text box."""
     lines = []
@@ -160,7 +196,7 @@ def plain_text(markdown: str) -> str:
         line = re.sub(r"^(\s*)[-*] ", r"\1• ", line)
         line = re.sub(r"^#+\s*", "", line)
         lines.append(line)
-    return "\n".join(lines).strip()
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def parse_release(data: dict) -> ReleaseInfo:
@@ -179,7 +215,7 @@ def parse_release(data: dict) -> ReleaseInfo:
     return ReleaseInfo(
         version=version,
         page_url=str(data.get("html_url") or RELEASES_URL),
-        notes=edition_notes(str(data.get("body") or "")),
+        notes=release_notes(str(data.get("body") or "")),
         assets=assets,
         digests=digests,
     )

@@ -29,5 +29,8 @@ Builds extra Steam collections by rules you tick: genre, playtime groups, instal
 ## 🧹 Steam leftovers
 Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
 
+## 🔎 Store search (3.9.2)
+Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
+
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).

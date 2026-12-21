@@ -17,6 +17,7 @@ const List<String> kCaches = [
   'store_tags_cache',
   'license_kinds_cache',
   'ludusavi_manifest',
+  'steam_tags', // v3.9.2: tag names of the Store search
 ];
 
 const String kCacheActionCatalog = 'catalog';
@@ -33,6 +34,7 @@ const Map<String, String> kCacheAction = {
   'store_tags_cache': kCacheActionEmpty,
   'license_kinds_cache': kCacheActionEmpty,
   'ludusavi_manifest': kCacheActionLudusavi,
+  'steam_tags': kCacheActionEmpty,
 };
 
 const String kCacheUnitAuto = 'auto';

@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "Bu taşınabilir .exe, yanında bir program klasörüne dönüşür: {folder}. Sonraki güncellemeler daha da hızlı olur; eski .exe kaldırılır.",
     "update_applying": "v{version} sürümüne güncelleniyor…",
     "update_apply_failed": "Güncelleme uygulanamadı – mevcut sürüm olduğu gibi kalıyor.\n\n{error}",
+    "update_admin_hint": "Program tüm kullanıcılar için kurulu. Bu yüzden Windows bir kez değişiklik yapıp yapamayacağını sorar – lütfen “Evet” de.",
+    "update_admin_declined": "Windows'un sorusuna “Hayır” dedin. Hiçbir şey değişmedi, çalışan oyunlar çalışmaya devam ediyor. İstediğin zaman tekrar deneyebilirsin.",
     "update_restart_failed": "Yeni sürüm yerinde ama başlamadı. Kendiniz başlatın:\n{path}\n\n{error}",
     "update_done_log": "Güncellendi: v{old} → v{version}.",
     "update_games_kept": "Güncelleme sırasında çalışmaya devam eden oyunlar: {count}.",

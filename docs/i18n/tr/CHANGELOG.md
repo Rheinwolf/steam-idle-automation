@@ -9,6 +9,24 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme
+- **Güncelleme penceresi tüm yenilikleri gösterir:** önce iki programı da ilgilendiren değişiklikler, sonra programın kendi değişiklikleri. Önceden yalnızca kendi bölümünü gösteriyordu – orada da çoğunlukla “Kendine ait değişiklik yok” yazıyordu.
+- **“Tüm kullanıcılar” kurulumlarında da tek tıkla güncelleme:** *Program Files* içinde program kendi dosyalarını değiştiremez; bu yüzden yerleşik güncelleyici vazgeçip yalnızca Setup'ı indiriyordu. Artık Windows bir kez değişikliklere izin verilip verilmediğini sorar (*Evet*), dosyalar saniyeler içinde değiştirilir ve program yeniden başlar – Setup olmadan, çalışan oyunlar sürer. *Hayır* hiçbir şeyi değiştirmez. Güncelleme dosyası değiştirmeden önce bir kez daha denetlenir (SHA-256).
+- **Artık “program çalışıyor, lütfen kapatın” yok:** hâlâ Setup gereken yerde program önce kapanır, sonra onu başlatır; Setup sormak yerine bekler. Güncelleme dosyası henüz yüklenmekte olan yepyeni bir sürüm, dosya hazır olur olmaz sunulur.
+- **Bağlı bir yapay zekâ uygulaması artık “program çalışıyor” sayılmaz:** Claude Desktop ve benzeri uygulamalar küçük, görünmez bir köprüyü (`SteamIdleAutomation.exe --mcp`) açık tutar. Setup bunu program sanıyordu ve kapatılınca yapay zekâ uygulaması şikâyet ediyordu. Artık tek tıkla güncelleme ve Setup sırasında bağlı kalır ve sonrasında çalışmaya devam eder.
+- **3.9.2 veya daha eskisinden gelirken:** eski sürüm hâlâ eski yolla güncellenir; “tüm kullanıcılar” kurulumu Setup'a son bir kez ihtiyaç duyar.
+
+## [3.9.2] – 2026-12-21
+
+### Eklendi – Mağaza araması sekmesi
+- **Tüm Steam kataloğunda arama:** yeni bir ana sekme önbellekteki tüm mağaza uygulamalarını çevrimdışı arar – tür, fiyat, indirim, başarım sayısı, inceleme puanı ve sayısı, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncı filtreleri ile bir arama satırı (`kupa>=5000 fiyat<=2`).
+- **Kütüphanedeki oyunları gizle** (varsayılan açık) ve Steam oyun sayısını artıran **en ucuz gerçek oyunlar** için hazır ayar (free-to-play yok, fiyata göre, fiyat sınırı ayarlanabilir) – Free Packages'ın aksine bunlar tam ücretli oyunlardır.
+- **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
+- **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
+- **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Eklendi – Kayıtların kendi sekmesi var

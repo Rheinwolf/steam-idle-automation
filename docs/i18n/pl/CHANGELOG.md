@@ -9,6 +9,24 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Naprawiono – Okno aktualizacji i aktualizacja jednym kliknięciem
+- **Okno aktualizacji pokazuje wszystkie nowości:** najpierw zmiany dotyczące obu programów, potem własne. Wcześniej pokazywało tylko własną sekcję – a tam zwykle było „Brak własnych zmian”.
+- **Aktualizacja jednym kliknięciem także przy instalacji „dla wszystkich użytkowników”:** w *Program Files* program nie może zmieniać własnych plików, więc wbudowany aktualizator się poddawał i pobierał tylko Setup. Teraz Windows pyta raz, czy zmiany są dozwolone (*Tak*), pliki są podmieniane w kilka sekund i program uruchamia się ponownie – bez Setup, a uruchomione gry działają dalej. *Nie* niczego nie zmienia. Plik aktualizacji jest przed podmianą sprawdzany jeszcze raz (SHA-256).
+- **Koniec z „program jest uruchomiony, zamknij go”:** tam, gdzie Setup jest nadal potrzebny, program najpierw się zamyka, a potem go uruchamia; Setup czeka zamiast pytać. Zupełnie nowe wydanie, którego plik aktualizacji jest jeszcze wysyłany, zostanie zaproponowane, gdy tylko plik się pojawi.
+- **Połączona aplikacja AI nie liczy się już jako „program jest uruchomiony”:** Claude Desktop i podobne aplikacje trzymają otwarty mały, niewidoczny mostek (`SteamIdleAutomation.exe --mcp`). Setup brał go za program, a po jego zamknięciu aplikacja AI zgłaszała błąd. Teraz pozostaje połączony podczas aktualizacji jednym kliknięciem i podczas Setup, a potem działa dalej.
+- **Przy przejściu z 3.9.2 lub starszej:** stara wersja aktualizuje się jeszcze po staremu, więc instalacja „dla wszystkich użytkowników” potrzebuje Setup ostatni raz.
+
+## [3.9.2] – 2026-12-21
+
+### Dodano – Karta Wyszukiwarka sklepu
+- **Przeszukiwanie całego katalogu Steam:** nowa główna karta przeszukuje offline wszystkie zapisane aplikacje sklepu – filtry typu, ceny, rabatu, liczby osiągnięć, oceny i liczby recenzji, daty wydania, platform, Steam Deck, tagów, kategorii, dewelopera i wydawcy oraz wiersz wyszukiwania (`trofea>=5000 cena<=2`).
+- **Ukryj gry z biblioteki** (domyślnie włączone) i szablon **najtańszych prawdziwych gier**, które zwiększają licznik gier Steam (bez free-to-play, posortowane po cenie, regulowany limit ceny) – w odróżnieniu od Free Packages to pełne płatne gry.
+- **Szablony, własne szablony, eksport CSV**, wybierane kolumny z ceną za osiągnięcie, dwuklik otwiera stronę sklepu; wszystkie opcje w `config.json` (`store_search_*`).
+- **Po aktualizacji:** katalog jednorazowo pyta Steam o nowe pola (recenzje, data wydania, platformy, tagi; około 25 minut w tle). Nazwy tagów pochodzą ze Steam i są przechowywane 7 dni.
+- **Testy:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Dodano – Zapisy gier mają własną kartę

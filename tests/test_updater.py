@@ -62,6 +62,23 @@ class UpdaterTests(unittest.TestCase):
     def test_notes_without_sections_fall_back_to_whole_body(self):
         self.assertEqual(updater.edition_notes("just text"), "just text")
 
+    def test_window_shows_shared_and_own_changes(self):
+        """v3.9.3: the shared section (since v3.6.4) was cut away, the window said "No individual changes"."""
+        body = ("## ✨ What's new in both programs\n\n### Fixed\n- Shared change\n\n"
+                "## 🐍 Python/Tkinter\n\n**Single files**: in the ZIP\n\n- Own change\n\n"
+                "## 🎯 Flutter/Dart\n\n- Flutter change\n")
+        notes = updater.parse_release({"tag_name": "v3.9.3", "body": body}).notes
+        self.assertLess(notes.index("Shared change"), notes.index("Own change"))
+        self.assertNotIn("Flutter change", notes)
+        self.assertNotIn("Single files", notes)
+        text = updater.plain_text(notes)
+        self.assertTrue(text.startswith("✨ What's new in both programs"))
+        self.assertNotIn("\n\n\n", text)
+
+    def test_window_notes_without_a_shared_section(self):
+        self.assertEqual(updater.release_notes(BODY), updater.edition_notes(BODY))
+        self.assertEqual(updater.release_notes("just text"), "just text")
+
     def test_plain_text(self):
         self.assertEqual(updater.plain_text("### Fixed\n- **Bold** `code` [link](https://x)"),
                          "Fixed\n• Bold code link")

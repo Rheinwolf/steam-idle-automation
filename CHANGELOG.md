@@ -9,6 +9,24 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Fixed – Update window and one-click update
+- **The update window shows everything that is new:** changes that concern both programs come first, then the program's own. Before, it only showed the program's own section – which mostly said “No individual changes”.
+- **One-click update for “all users” installations:** in *Program Files* the program may not change its own files, so the built-in updater gave up and only downloaded the Setup. Now Windows asks once whether changes are allowed (*Yes*), the files are swapped in seconds and the program restarts – without a Setup, and running games keep running. *No* changes nothing. The update file is checked again (SHA-256) before anything is replaced.
+- **No more “the program is running, please close it”:** where a Setup is still needed, the program now closes first and then starts it; the Setup waits instead of asking. A brand-new release whose update file is still being uploaded is offered as soon as the file is there.
+- **A connected AI app no longer counts as “the program is running”:** Claude Desktop and similar apps keep a small, invisible bridge (`SteamIdleAutomation.exe --mcp`) open. The Setup took it for the program, and closing it made the AI app complain. Now it stays connected during the one-click update and during the Setup, and works on afterwards.
+- **Coming from 3.9.2 or older:** the old version still updates the old way, so an “all users” installation needs the Setup one last time.
+
+## [3.9.2] – 2026-12-21
+
+### Added – Store search tab
+- **Search the whole Steam catalog:** a new main tab searches every cached store app offline – filters for type, price, discount, achievement count, review score and count, release date, platforms, Steam Deck, tags, categories, developer and publisher, plus a search line (`trophies>=5000 price<=2`).
+- **Hide owned games** (on by default) and a preset for the **cheapest real games** that raise the Steam game count (no free-to-play, sorted by price, price limit adjustable) – unlike Free Packages they are full paid games.
+- **Presets, own presets, CSV export**, selectable columns with price per achievement, double-click opens the store page; all options in `config.json` (`store_search_*`).
+- **After updating:** the catalog asks Steam once for the new fields (reviews, release date, platforms, tags; about 25 minutes in the background). Tag names come from Steam and are cached for 7 days.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Added – Savegames get their own tab

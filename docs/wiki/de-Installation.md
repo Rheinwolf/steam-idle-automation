@@ -40,9 +40,11 @@
 
 ## Updates
 
-Jedes Programm sucht beim Start nach einem neueren Release (abschaltbar: `check_updates`). Es zeigt nur seine eigenen Änderungen und lädt nur sein eigenes Setup.
+Jedes Programm sucht beim Start nach einem neueren Release (abschaltbar: `check_updates`). Es zeigt zuerst die gemeinsamen Änderungen beider Programme, dann die eigenen, und lädt nur seine eigenen Dateien.
 
-**Seit 3.6.8 – Update in Sekunden, ohne Installer:** Ein gefundenes Update wird im Hintergrund geladen (`…-Update.zip`, Einstellung `update_auto_download`). Dann erscheint **⟳ Jetzt aktualisieren**; ein Klick tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu. Laufende Spielzeit- und Achievement-Spiele laufen weiter und werden von der neuen Version übernommen. Eine Portable-Kopie zieht beim ersten Update in einen Ordner `Steam Idle Automation (Python)` / `(Flutter)` daneben. Eine für alle Benutzer installierte Kopie (Programme), eine Kopie mit den Daten direkt neben dem Programm und eine Kopie aus dem Quellcode nutzen weiter das Setup bzw. die Download-Seite.
+**Seit 3.6.8 – Update in Sekunden, ohne Installer:** Ein gefundenes Update wird im Hintergrund geladen (`…-Update.zip`, Einstellung `update_auto_download`). Dann erscheint **⟳ Jetzt aktualisieren**; ein Klick tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu. Laufende Spielzeit- und Achievement-Spiele laufen weiter und werden von der neuen Version übernommen. Eine Portable-Kopie zieht beim ersten Update in einen Ordner `Steam Idle Automation (Python)` / `(Flutter)` daneben.
+
+**Seit 3.9.3 – auch bei Installation für alle Benutzer (Programme):** Windows fragt einmal, ob das Programm Änderungen vornehmen darf; nach *Ja* läuft das Update genauso, ohne Setup und mit weiterlaufenden Spielen. Eine Kopie mit den Daten direkt neben dem Programm und eine Kopie aus dem Quellcode nutzen weiter das Setup bzw. die Download-Seite.
 
 ## Deinstallieren
 

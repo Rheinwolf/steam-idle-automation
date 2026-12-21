@@ -4,6 +4,16 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.3] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Corretto – La rotella scorreva due finestre insieme
+- **Scorre solo la finestra sotto il mouse:** con la scheda *Impostazioni* aperta, la rotella in una seconda finestra (salvataggi, obiettivi, elenchi, qualsiasi finestra di dialogo) faceva scorrere anche la pagina delle impostazioni dietro. La pagina ascoltava ogni evento della rotella dell'intero programma. Ora scorre solo quando il mouse è sopra di essa; una casella di testo o un elenco nella pagina che può ancora scorrere tiene la rotella, e un menu a tendina o un campo numerico non spostano più la pagina mentre cambia il valore.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

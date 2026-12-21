@@ -99,7 +99,15 @@ begin
   Result := '';
   if SiaInstallDir('{#UninstallKey}') = '' then exit;
   if not SiaCloseNow(SiaCloseDirs(), SiaSplit('{#CloseExes}')) then
-    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}']);
+    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}'])
+  else
+    SiaSetAside(SiaInstallDir('{#UninstallKey}'));  { v3.9.3: an AI app may keep its bridge running }
+end;
+
+<event('DeinitializeSetup')>
+procedure UpdateDeinitializeSetup;
+begin
+  SiaPutBack();
 end;
 
 function DesktopIconExists(): Boolean;

@@ -251,6 +251,9 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.8.8 | Poprawka: Free Packages nie pokazuje już niewydanych gier („Wkrótce”) | ✅ |
 | 3.8.9 | Pamięć podręczna i katalog Steam w jednym miejscu, sprawdzanie profilu nie zaczyna już od nowa od biblioteki | ✅ |
 | 3.9.0 | Własna karta Zapisy gier: przeszukiwanie całej biblioteki, edycja, kopia lub otwarcie zapisu jednym kliknięciem; prawy przycisk → Edytuj zapis | ✅ |
+| 3.9.1 | Poprawka: kółko myszy przewijało też okno za oknem dialogowym | ✅ |
+| 3.9.2 | Karta Wyszukiwarka sklepu: cały katalog Steam, filtry, szablony, ukrywanie posiadanych gier | ✅ |
+| 3.9.3 | Okno aktualizacji pokazuje wspólne zmiany; aktualizacja jednym kliknięciem przy instalacji dla wszystkich użytkowników | ✅ |
 
 ## Społeczność
 
