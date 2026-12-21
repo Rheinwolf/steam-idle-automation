@@ -19,7 +19,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, font as tkfont
 from tkinter import messagebox, scrolledtext, simpledialog, ttk
-from typing import Iterable, Optional
+from typing import Callable, Iterable, Optional
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -79,7 +79,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -5856,6 +5856,10 @@ class App:
             rewalk_free_searches(self._free_cache)
             self._start_free_scan(force_refresh=False)
             return True
+        if action == cache_manager.ACTION_LUDUSAVI:
+            if not manual and not self.settings.savegame_ludusavi:
+                return False
+            return self._ludusavi_update(force=False, notify=None)
         # caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
         # the next use asks Steam again; only "Delete" empties a cache
         self._forget_cache_objects(doc)
@@ -5883,6 +5887,8 @@ class App:
             self._catalog = None
         elif doc == "prices_cache":
             self._catalog_prices_stop = True
+        elif doc == "ludusavi_manifest":
+            self._ludusavi = None
 
     def on_cache_refresh(self) -> None:
         doc = self._selected_cache()
@@ -8688,6 +8694,91 @@ class App:
         custom = (self.settings.savegame_dir or "").strip()
         return Path(custom).expanduser() if custom else cfg.DATA_DIR / "savegames"
 
+    # -- v3.8.2: Ludusavi manifest (save places beyond Steam Cloud) ---------------------------
+    def _ludusavi_manifest(self) -> "ludusavi.Manifest":
+        man = getattr(self, "_ludusavi", None)
+        if man is None or man.path.parent != Path(cfg.CACHE_DIR):
+            man = ludusavi.Manifest(cfg.CACHE_DIR)
+            self._ludusavi = man
+        return man
+
+    def _ludusavi_update(self, force: bool = False, notify: Optional[Callable[[object], None]] = None) -> bool:
+        """Look for a new manifest in the background. False when an update is already running."""
+        if getattr(self, "_ludusavi_busy", False):
+            return False
+        self._ludusavi_busy = True
+        man = self._ludusavi_manifest()
+        url = ludusavi.options_from(self.settings).url
+
+        def work() -> None:
+            try:
+                res = man.update(url, force=force)
+            except Exception as exc:  # noqa: BLE001 – never let a download break the app
+                res = ludusavi.FetchResult(False, man.count, "", str(exc), True)
+            self._ludusavi_busy = False
+            if res.error:
+                msg = self.t("lud_update_failed", detail=res.detail)
+            elif res.changed:
+                msg = self.t("lud_updated", n=res.games)
+            else:
+                msg = self.t("lud_unchanged", n=res.games)
+            self.events.put(("call", lambda: self._append(msg, component="cache")))
+            if notify is not None:
+                self.events.put(("call", lambda: notify(res)))
+        threading.Thread(target=work, daemon=True).start()
+        return True
+
+    def _ludusavi_status(self) -> str:
+        man = self._ludusavi_manifest()
+        if man.count == 0:
+            return self.t("lud_status_none")
+        stamp = time.strftime("%d.%m.%Y %H:%M", time.localtime(man.fetched)) if man.fetched else "–"
+        return self.t("lud_status", n=f"{man.count:,}".replace(",", "."), date=stamp)
+
+    def _savegame_find(self, steam: Path, account: int, opts: "ludusavi.Options",
+                       progress: Optional[Callable[[int, int], None]] = None) -> list:
+        """Ludusavi places of the games in scope (worker thread)."""
+        from .library import library_folders
+        if not opts.enabled or opts.scope == ludusavi.SCOPE_OFF:
+            return []
+        man = self._ludusavi_manifest()
+        if man.count == 0:
+            return []
+        roots = library_folders(steam)
+        installdirs = ludusavi.installdirs_of(roots)
+        appids = set(installdirs)
+        if opts.scope == ludusavi.SCOPE_LIBRARY:
+            appids |= {g.appid for g in (self.games or [])}
+        skip = []
+        if opts.include_cloud:
+            for acc in ([account] if account else savegames.accounts(steam)):
+                skip.append(str(steam / "userdata" / str(acc)))
+        return ludusavi.find(sorted(appids), man, opts, steam=steam, steam_roots=roots, installdirs=installdirs,
+                             account=account, names=self._game_name, skip=skip, progress=progress)
+
+    def _show_save_places(self, parent: tk.Misc, save: "savegames.SaveSet") -> None:
+        t = self.t
+        win = tk.Toplevel(parent)
+        win.title(t("lud_places_title", name=save.name))
+        win.geometry("860x420")
+        win.transient(parent)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        cols = ("kind", "path", "portable", "files", "size")
+        tree = ttk.Treeview(frame, columns=cols, show="headings")
+        for col, width in zip(cols, (90, 330, 250, 60, 80)):
+            tree.heading(col, text=t(f"lud_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col in ("path", "portable") else "center")
+        tree.pack(fill="both", expand=True)
+        if save.path is not None:
+            tree.insert("", "end", values=(t("lud_kind_cloud"), str(save.path), "Steam Cloud", "", ""))
+        for loc in save.locations:
+            tree.insert("", "end", values=(t("lud_kind_" + loc.kind), loc.path, loc.portable, loc.files,
+                                           storage.human_size(loc.size)))
+        for key in save.registry:
+            tree.insert("", "end", values=(t("lud_kind_registry"), key.key, ", ".join(key.tags), "", ""))
+        ttk.Button(frame, text=t("free_skipped_close"), command=win.destroy).pack(anchor="e", pady=(8, 0))
+
     def _open_savegames(self) -> None:
         """Window: Steam Cloud saves per game, ZIP backups, restore (also from another PC)."""
         from .cleanup import steam_is_running
@@ -8700,7 +8791,7 @@ class App:
         account = savegames.account_id(self._wishlist_steam_id())
         win = tk.Toplevel(self.root)
         win.title(t("save_title"))
-        win.geometry("940x680")
+        win.geometry("980x820")
         win.transient(self.root)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
@@ -8715,19 +8806,82 @@ class App:
         v_keep = tk.StringVar(value=str(self.settings.savegame_keep))
         ttk.Spinbox(opts, from_=0, to=999, textvariable=v_keep, width=5).pack(side="left", padx=(6, 0))
         ttk.Label(frame, text=t("save_keep_hint"), style="Muted.TLabel").pack(anchor="w")
+        # v3.8.2: Ludusavi manifest – basic row + "Advanced" fold-out
+        st = self.settings
+        lud_box = ttk.LabelFrame(frame, text=t("lud_group"), padding=6)
+        lud_box.pack(fill="x", pady=(6, 0))
+        lud_row = ttk.Frame(lud_box)
+        lud_row.pack(fill="x")
+        v_lud = tk.BooleanVar(value=st.savegame_ludusavi)
+        ttk.Checkbutton(lud_row, text=t("lud_enable"), variable=v_lud).pack(side="left")
+        ttk.Label(lud_row, text=t("lud_scope")).pack(side="left", padx=(12, 0))
+        scope_names = {sc: t("lud_scope_" + sc) for sc in ludusavi.SCOPES}
+        v_scope = tk.StringVar(value=scope_names[ludusavi.normalize_scope(st.savegame_ludusavi_scope)])
+        ttk.Combobox(lud_row, textvariable=v_scope, values=list(scope_names.values()), state="readonly",
+                     width=34).pack(side="left", padx=(6, 0))
+        lud_status = tk.StringVar(value=self._ludusavi_status())
+        lud_row2 = ttk.Frame(lud_box)
+        lud_row2.pack(fill="x", pady=(4, 0))
+        ttk.Label(lud_row2, textvariable=lud_status, style="Muted.TLabel").pack(side="left")
+        adv_open = tk.BooleanVar(value=False)
+        adv = ttk.Frame(lud_box)
+        adv_btn = ttk.Button(lud_row2, text=t("lud_advanced") + " ▸")
+        adv_btn.pack(side="right")
+        v_flags = {name: tk.BooleanVar(value=getattr(st, "savegame_ludusavi_" + name))
+                   for name in ("save", "config", "untagged", "other_os", "proton", "registry", "cloud")}
+        grid = ttk.Frame(adv)
+        grid.pack(fill="x", pady=(4, 0))
+        for i, name in enumerate(v_flags):
+            ttk.Checkbutton(grid, text=t("lud_opt_" + name), variable=v_flags[name]).grid(
+                row=i // 2, column=i % 2, sticky="w", padx=(0, 18), pady=1)
+        nums = ttk.Frame(adv)
+        nums.pack(fill="x", pady=(4, 0))
+        ttk.Label(nums, text=t("lud_opt_max_files")).pack(side="left")
+        v_max_files = tk.StringVar(value=str(st.savegame_ludusavi_max_files))
+        ttk.Spinbox(nums, from_=1, to=1_000_000, textvariable=v_max_files, width=8).pack(side="left", padx=(6, 14))
+        ttk.Label(nums, text=t("lud_opt_max_mb")).pack(side="left")
+        v_max_mb = tk.StringVar(value=str(st.savegame_ludusavi_max_mb))
+        ttk.Spinbox(nums, from_=1, to=1_000_000, textvariable=v_max_mb, width=8).pack(side="left", padx=(6, 0))
+        roots_row = ttk.Frame(adv)
+        roots_row.pack(fill="x", pady=(4, 0))
+        ttk.Label(roots_row, text=t("lud_opt_roots")).pack(side="left")
+        v_roots = tk.StringVar(value="; ".join(st.savegame_ludusavi_extra_roots))
+        ttk.Entry(roots_row, textvariable=v_roots).pack(side="left", fill="x", expand=True, padx=(6, 0))
+        url_row = ttk.Frame(adv)
+        url_row.pack(fill="x", pady=(4, 0))
+        ttk.Label(url_row, text=t("lud_opt_url")).pack(side="left")
+        v_url = tk.StringVar(value=st.savegame_ludusavi_url or ludusavi.MANIFEST_URL)
+        ttk.Entry(url_row, textvariable=v_url).pack(side="left", fill="x", expand=True, padx=(6, 0))
+        lud_btns = ttk.Frame(adv)
+        lud_btns.pack(fill="x", pady=(4, 0))
+        ttk.Label(adv, text=t("lud_license", text=ludusavi.LICENSE_TEXT), style="Muted.TLabel",
+                  wraplength=880, justify="left").pack(anchor="w", pady=(4, 0))
+
+        def toggle_adv() -> None:
+            adv_open.set(not adv_open.get())
+            if adv_open.get():
+                adv.pack(fill="x")
+                adv_btn.configure(text=t("lud_advanced") + " ▾")
+            else:
+                adv.pack_forget()
+                adv_btn.configure(text=t("lud_advanced") + " ▸")
+        adv_btn.configure(command=toggle_adv)
+
+        def lud_options() -> "ludusavi.Options":
+            return ludusavi.options_from(self.settings)
         nb = ttk.Notebook(frame)
         nb.pack(fill="both", expand=True, pady=(6, 0))
         games_tab, backups_tab = ttk.Frame(nb, padding=4), ttk.Frame(nb, padding=4)
         nb.add(games_tab, text=t("save_tab_games"))
         nb.add(backups_tab, text=t("save_tab_backups"))
-        g_cols = ("name", "appid", "files", "size", "modified", "account")
-        games_tree = ttk.Treeview(games_tab, columns=g_cols, show="headings", selectmode="extended")
-        for col, width in zip(g_cols, (340, 80, 70, 90, 140, 100)):
+        g_cols = ("name", "appid", "source", "files", "size", "modified", "account")
+        games_tree = ttk.Treeview(games_tab, columns=g_cols, show="headings", selectmode="extended", height=8)
+        for col, width in zip(g_cols, (300, 70, 120, 60, 80, 130, 90)):
             games_tree.heading(col, text=t(f"save_col_{col}"))
             games_tree.column(col, width=width, anchor="w" if col == "name" else "center")
         games_tree.pack(fill="both", expand=True)
         b_cols = ("name", "appid", "created", "tag", "files", "size")
-        backups_tree = ttk.Treeview(backups_tab, columns=b_cols, show="headings", selectmode="browse")
+        backups_tree = ttk.Treeview(backups_tab, columns=b_cols, show="headings", selectmode="browse", height=8)
         for col, width in zip(b_cols, (320, 80, 150, 130, 70, 90)):
             backups_tree.heading(col, text=t(f"save_col_{col}"))
             backups_tree.column(col, width=width, anchor="w" if col == "name" else "center")
@@ -8747,6 +8901,17 @@ class App:
             default = cfg.DATA_DIR / "savegames"
             self.settings.savegame_dir = "" if not text or Path(text).expanduser() == default else text
             self.settings.savegame_keep = savegames.normalize_keep(v_keep.get())
+            self.settings.savegame_ludusavi = bool(v_lud.get())
+            back = {v: k for k, v in scope_names.items()}
+            self.settings.savegame_ludusavi_scope = back.get(v_scope.get(), ludusavi.SCOPE_LIBRARY)
+            for name, var in v_flags.items():
+                setattr(self.settings, "savegame_ludusavi_" + name, bool(var.get()))
+            self.settings.savegame_ludusavi_max_files = ludusavi.normalize_int(v_max_files.get(), 20000, 1, 1_000_000)
+            self.settings.savegame_ludusavi_max_mb = ludusavi.normalize_int(v_max_mb.get(), 4096, 1, 1_000_000)
+            self.settings.savegame_ludusavi_extra_roots = ludusavi.normalize_roots(v_roots.get())
+            url = v_url.get().strip()
+            self.settings.savegame_ludusavi_url = (url if url.startswith("https://") and url != ludusavi.MANIFEST_URL
+                                                   else "")
             try:
                 self._save_settings(self.settings)
             except OSError:
@@ -8760,7 +8925,8 @@ class App:
             games_tree.delete(*games_tree.get_children())
             for i, s in enumerate(saves):
                 games_tree.insert("", "end", iid=str(i), values=(
-                    s.name, s.appid, s.files, storage.human_size(s.size), when(s.modified), s.account))
+                    s.name, s.appid, t("lud_source_" + s.source), s.files, storage.human_size(s.size),
+                    when(s.modified), s.account or "–"))
             backups_tree.delete(*backups_tree.get_children())
             for i, b in enumerate(backups):
                 backups_tree.insert("", "end", iid=str(i), values=(
@@ -8769,6 +8935,7 @@ class App:
                     b.files, storage.human_size(b.size)))
             status.set(t("save_summary", n=len(saves), size=storage.human_size(sum(s.size for s in saves)),
                          b=len(backups)))
+            lud_status.set(self._ludusavi_status())
 
         def load() -> None:
             if state["busy"]:
@@ -8777,11 +8944,36 @@ class App:
             status.set(t("save_loading"))
             dest = self._savegame_dir()
 
+            opts = lud_options()
+
             def work() -> None:
-                saves = savegames.scan(steam, account, self._game_name)
+                saves = collect(opts)
                 backups = savegames.list_backups(dest)
                 self.events.put(("call", lambda: fill(saves, backups)))
             threading.Thread(target=work, daemon=True).start()
+
+        def collect(opts: "ludusavi.Options") -> list:
+            saves = savegames.scan(steam, account, self._game_name)
+            if opts.enabled and opts.scope != ludusavi.SCOPE_OFF:
+                man = self._ludusavi_manifest()
+                if man.count == 0 or man.due():
+                    try:
+                        man.update(opts.url)     # first use: download; later once a week (ETag)
+                    except Exception as exc:  # noqa: BLE001
+                        self.log(t("lud_update_failed", detail=str(exc)))
+
+                def progress(done: int, total: int) -> None:
+                    self.events.put(("call", lambda: win.winfo_exists() and status.set(
+                        t("lud_searching", done=done, total=total))))
+                try:
+                    found = self._savegame_find(steam, account, opts, progress)
+                except Exception as exc:  # noqa: BLE001
+                    self.log(t("lud_update_failed", detail=str(exc)))
+                    found = []
+                if not opts.include_cloud:
+                    saves = []
+                saves = savegames.merge(saves, found, account)
+            return saves
 
         def run_backups(items: list) -> None:
             if not items or state["busy"]:
@@ -8790,6 +8982,7 @@ class App:
                 return
             dest = apply_options()
             keep = self.settings.savegame_keep
+            opts = lud_options()
             state["busy"] = True
             status.set(t("save_loading"))
 
@@ -8797,13 +8990,16 @@ class App:
                 done, size = 0, 0
                 for item in items:
                     try:
-                        b = savegames.backup(item, dest, keep=keep)
+                        b = savegames.backup(item, dest, keep=keep, max_files=opts.max_files,
+                                             max_bytes=opts.max_mb * 1024 * 1024, registry=opts.registry)
                         done += 1
                         size += b.size
                         self.log(t("save_backup_log", name=item.name, appid=item.appid, path=str(b.path)))
+                    except savegames.TooBigError as exc:
+                        self.log(t("lud_too_big", name=item.name, appid=item.appid, detail=str(exc)))
                     except OSError as exc:
                         self.log(t("save_backup_failed", name=item.name, appid=item.appid, detail=str(exc)))
-                saves = savegames.scan(steam, account, self._game_name)
+                saves = collect(opts)
                 backups = savegames.list_backups(dest)
 
                 def after() -> None:
@@ -8838,9 +9034,20 @@ class App:
             if steam_is_running() and not messagebox.askyesno(t("save_title"), t("save_steam_running"), parent=win):
                 return
             dest = apply_options()
-            res = savegames.restore(item, savegames.target_for(steam, acc, item.appid), dest, account=acc)
+            opts = lud_options()
+            from .library import library_folders
+            roots = library_folders(steam)
+            resolve = ludusavi.resolver(item.appid, self._ludusavi_manifest(), steam_roots=roots,
+                                        extra_roots=opts.extra_roots, account=acc,
+                                        installdirs=ludusavi.installdirs_of(roots))
+            target = savegames.target_for(steam, acc, item.appid) if item.has_remote else None
+            res = savegames.restore(item, target, dest, account=acc, resolve=resolve, registry=opts.registry)
             if res.ok:
                 msg = t("save_restored", files=res.files, name=name, safety=str(res.safety_backup or "–"))
+                if res.skipped:
+                    msg += " " + t("lud_restore_skipped", n=res.skipped)
+                if res.registry:
+                    msg += " " + t("lud_restore_registry", n=res.registry)
             else:
                 msg = t("save_restore_failed", detail=res.detail)
             self.log(msg)
@@ -8886,6 +9093,51 @@ class App:
         ttk.Button(buttons, text=t("save_import_btn"), command=import_file).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("save_open_dir"), command=open_dir).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("save_reload"), command=load).pack(side="left", padx=(6, 0))
+
+        def show_places(_event=None) -> None:
+            sel = games_tree.selection()
+            if sel:
+                self._show_save_places(win, state["saves"][int(sel[0])])
+        games_tree.bind("<Double-1>", show_places)
+        ttk.Button(buttons, text=t("lud_places_btn"), command=show_places).pack(side="left", padx=(6, 0))
+
+        def lud_refresh(force: bool = False) -> None:
+            apply_options()
+            lud_status.set(t("lud_downloading"))
+
+            def done(_res: object) -> None:
+                if win.winfo_exists():
+                    lud_status.set(self._ludusavi_status())
+                    load()
+            if not self._ludusavi_update(force=force, notify=done):
+                lud_status.set(t("lud_busy"))
+
+        def lud_import() -> None:
+            path = filedialog.askopenfilename(parent=win, title=t("lud_import_btn"),
+                                              filetypes=[("YAML", "*.yaml *.yml"), ("*", "*")])
+            if not path:
+                return
+            try:
+                n = self._ludusavi_manifest().import_text(Path(path).read_text(encoding="utf-8", errors="replace"))
+            except (OSError, ValueError) as exc:
+                n, detail = 0, str(exc)
+            else:
+                detail = ""
+            status.set(t("lud_imported", n=n) if n else t("lud_update_failed", detail=detail or "0"))
+            lud_status.set(self._ludusavi_status())
+            if n:
+                load()
+
+        def open_link(url: str) -> None:
+            import webbrowser
+            webbrowser.open(url)
+        ttk.Button(lud_row2, text=t("lud_update_btn"), command=lud_refresh).pack(side="right", padx=(0, 6))
+        ttk.Button(lud_btns, text=t("lud_force_btn"), command=lambda: lud_refresh(True)).pack(side="left")
+        ttk.Button(lud_btns, text=t("lud_import_btn"), command=lud_import).pack(side="left", padx=(6, 0))
+        ttk.Button(lud_btns, text=t("lud_project_btn"),
+                   command=lambda: open_link(ludusavi.PROJECT_URL)).pack(side="left", padx=(6, 0))
+        ttk.Button(lud_btns, text=t("lud_source_btn"),
+                   command=lambda: open_link(ludusavi.DATA_SOURCE_URL)).pack(side="left", padx=(6, 0))
 
         def close() -> None:
             apply_options()

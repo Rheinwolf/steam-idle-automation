@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.2] – 2026-12-21
+
+### Toegevoegd – Savegames buiten Steam Cloud (Ludusavi-database)
+- **Savegames uit het open Ludusavi-manifest:** het savegame-venster vindt nu ook saves buiten Steam Cloud – AppData, Documenten, de spelmap, instellingsbestanden en (op Windows) registersleutels. De paden komen uit het [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; gegevens van PCGamingWiki, CC BY-NC-SA 3.0), op verzoek gedownload (ongeveer 18 MB, ~34.000 Steam-games), bewaard in de cachedatabase en eens per week alleen bij wijziging opnieuw gehaald (ETag).
+- **Back-ups gaan mee naar een andere pc:** elke locatie wordt met een overdraagbaar pad opgeslagen (`<winAppData>/Spel`, `<base>/saves` …), zodat terugzetten op een andere pc, gebruiker of schijf op de juiste plek belandt. Vóór elk terugzetten wordt de huidige stand eerst opgeslagen; locaties die niet bestaan worden overgeslagen en geteld.
+- **Veel opties, aanbevolen standaarden:** welke games, save/config-locaties, andere systemen, Proton-prefixen, register, Steams eigen cloudmap, veiligheidsremmen, extra spelmappen, eigen manifestadres, offline een manifestbestand laden. Basisweergave plus „Geavanceerd”.
+
 ## [3.8.1] – 2026-12-21
 
 ### Toegevoegd – Idle-schema's: bepaal zelf wanneer elke functie mag draaien

@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.2] – 2026-12-21
+
+### Neu – Spielstände außerhalb der Steam Cloud (Ludusavi-Datenbank)
+- **Spielstände aus dem offenen Ludusavi-Manifest:** Das Spielstand-Fenster findet jetzt auch Spielstände, die nicht in der Steam Cloud liegen – AppData, Dokumente, Spielordner, Einstellungsdateien und (unter Windows) Registry-Schlüssel. Die Pfade stammen aus dem [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; Daten von PCGamingWiki, CC BY-NC-SA 3.0). Es wird bei Bedarf geladen (etwa 18 MB, rund 34.000 Steam-Spiele), in der Cache-Datenbank abgelegt und einmal pro Woche nur dann neu geholt, wenn GitHub eine neuere Fassung hat (ETag); „Aktualisieren“ in der Cache-Liste macht dasselbe.
+- **Sicherungen wandern zwischen PCs:** Jeder gefundene Ort wird mit einem übertragbaren Pfad gespeichert (`<winAppData>/Spiel`, `<base>/saves` …), daher landet ein Zurückspielen auf einem anderen PC, mit anderem Benutzernamen oder anderem Laufwerk am richtigen Ort. Vor jedem Zurückspielen wird der aktuelle Stand wie bisher zuerst gesichert; Orte, die es auf dem PC nicht gibt, werden übersprungen und gezählt.
+- **Viele Optionen, empfohlene Standardwerte:** welche Spiele (Bibliothek / installierte / nur Steam Cloud), Spielstand- und Einstellungsorte, Orte ohne Kennzeichen, andere Betriebssysteme, Proton-Präfixe unter Linux, Registry, Steams eigener Cloud-Ordner, Sicherheitsbremsen (Dateien und MB pro Spiel), weitere Spieleordner, eigene Manifest-Adresse, Manifest-Datei offline laden. Grundansicht plus „Erweitert“. Eine Liste zeigt die Orte jedes Spiels.
+
 ## [3.8.1] – 2026-12-21
 
 ### Neu – Idle-Zeitpläne: selbst bestimmen, wann jede Funktion laufen darf

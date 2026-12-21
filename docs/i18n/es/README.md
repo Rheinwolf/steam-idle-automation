@@ -242,6 +242,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.7.9 | Cifrado AES-256 de todos los secretos en cada sistema + paquete de traslado (Argon2id) | ✅ |
 | 3.8.0 | Editor de estadísticas y logros (cambiar valores como SAM/SGI, copias de seguridad, 20 opciones) | ✅ |
 | 3.8.1 | Horarios de idle: cuándo puede funcionar cada función (reglas, por función, periodo) | ✅ |
+| 3.8.2 | Ubicaciones de partidas fuera de Steam Cloud desde la base Ludusavi | ✅ |
 
 ## Comunidad
 

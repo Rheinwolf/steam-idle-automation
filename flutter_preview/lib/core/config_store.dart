@@ -106,6 +106,7 @@ class AppConfig {
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
+    this.savegameLudusavi = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.wishlistCheckHours = 0,
@@ -315,6 +316,9 @@ class AppConfig {
   /// A: savegame backups folder ('' = <data folder>/savegames) and manual backups kept per game (0 = all).
   final String savegameDir;
   final int savegameKeep;
+
+  /// v3.8.2: the `savegame_ludusavi*` keys as stored (read through `LudOptions.fromConfig`).
+  final Map<String, dynamic> savegameLudusavi;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -703,6 +707,10 @@ class ConfigStore {
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
+            savegameLudusavi: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('savegame_ludusavi')) key: value
+            },
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],

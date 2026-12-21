@@ -242,6 +242,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.7.9 | AES-256-versleuteling van alle geheimen op elk systeem + verhuispakket (Argon2id) | ✅ |
 | 3.8.0 | Statistieken- & prestatie-editor (waarden wijzigen zoals SAM/SGI, back-ups, 20 opties) | ✅ |
 | 3.8.1 | Idle-schema's: wanneer elke functie mag draaien (regels, per functie, periode) | ✅ |
+| 3.8.2 | Savegame-locaties buiten Steam Cloud uit de Ludusavi-database | ✅ |
 
 ## Community
 

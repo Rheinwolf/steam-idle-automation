@@ -14,6 +14,8 @@ Cole várias chaves Steam de uma vez; o programa ativa uma por uma respeitando o
 ## 💾 Saves (3.2.2)
 Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhidos ou de todos em ZIP, mantenha os N mais recentes por jogo (`savegame_keep`) e restaure qualquer backup. Antes de cada restauração os arquivos atuais são salvos primeiro. Para levar a outro PC: copie a pasta de backups, escolha-a lá e restaure.
 
+**Saves fora do Steam Cloud (3.8.2):** com o banco Ludusavi (manifesto aberto, baixado sob demanda, em cache, atualizado semanalmente por ETag) a janela também encontra saves em AppData, Documentos, pasta do jogo e registro. Cada local é salvo de forma portátil (`<winAppData>/…`). Opções: jogos, locais, outros sistemas, Proton, registro, freios de segurança – visão básica mais "Avançado". Licença: Ludusavi Manifest MIT, dados PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Espaço em disco e instalações (3.2.0)
 Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
 
