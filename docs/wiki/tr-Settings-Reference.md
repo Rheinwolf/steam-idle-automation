@@ -103,6 +103,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (3.7.4) |
 | `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (3.7.4) |
 
+## Idle zamanlamaları
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `schedule_enabled` | `false` | zamanlamalar açık/kapalı (3.8.1) |
+| `schedule_rules` | `[]` | en fazla 50 kural: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = pazartesi), `start`/`end` (`HH:MM`, bitiş başlangıçtan önce = gece yarısını aşar, eşit = tüm gün), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`YYYY-AA-GG[ SS:DD]`), `max_parallel` (0 = değişmez) |
+| `schedule_modes` | `{}` | işlev başına: `outside` (`pause`, `stop`, `ignore`) ve `auto_start` |
+| `schedule_log` | `true` | her geçişi günlüğe yaz |
+| `schedule_apply_parallel` | `true` | kurallar aynı andaki oyun sayısını düşürebilir |
+
 ## Günlük
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

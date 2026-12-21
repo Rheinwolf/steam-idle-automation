@@ -8,6 +8,7 @@ import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'cache_dir.dart';
@@ -97,6 +98,11 @@ class AppConfig {
     this.cardsCheckMinutes = 20,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
+    this.scheduleEnabled = false,
+    this.scheduleRules = const [],
+    this.scheduleModes = const {},
+    this.scheduleLog = true,
+    this.scheduleApplyParallel = true,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -292,6 +298,13 @@ class AppConfig {
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
   final Set<int> pauseIgnore;
+
+  /// v3.8.1: idle schedules – when each function may run (see schedule.dart; same keys as Python).
+  final bool scheduleEnabled;
+  final List<ScheduleRule> scheduleRules;
+  final Map<String, ScheduleModeOption> scheduleModes;
+  final bool scheduleLog;
+  final bool scheduleApplyParallel;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -682,6 +695,11 @@ class ConfigStore {
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
+            scheduleEnabled: raw['schedule_enabled'] == true,
+            scheduleRules: scheduleRulesFromJson(raw['schedule_rules']),
+            scheduleModes: scheduleModeOptionsFromJson(raw['schedule_modes']),
+            scheduleLog: raw['schedule_log'] != false,
+            scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),

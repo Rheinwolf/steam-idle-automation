@@ -103,6 +103,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cache_refresh` | `{}` | reguła odświeżania dla każdej pamięci: `auto`, `never` lub co N `minutes`/`hours`/`days` po skompletowaniu; dolna granica 60 min (katalog, sprawdzanie profilu, Free Packages) lub 15 min (3.7.4) |
 | `catalog_prices` | `false` | zapisywanie aktualnej i historycznie najniższej ceny każdej płatnej aplikacji z katalogu, najwyżej raz dziennie (3.7.4) |
 
+## Harmonogramy idlowania
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `schedule_enabled` | `false` | harmonogramy wł./wył. (3.8.1) |
+| `schedule_rules` | `[]` | do 50 reguł: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = poniedziałek), `start`/`end` (`HH:MM`, koniec przed początkiem = przez północ, równe = cały dzień), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`RRRR-MM-DD[ HH:MM]`), `max_parallel` (0 = bez zmian) |
+| `schedule_modes` | `{}` | na funkcję: `outside` (`pause`, `stop`, `ignore`) i `auto_start` |
+| `schedule_log` | `true` | zapisuj każdą zmianę w dzienniku |
+| `schedule_apply_parallel` | `true` | reguły mogą zmniejszyć liczbę gier naraz |
+
 ## Dziennik
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|

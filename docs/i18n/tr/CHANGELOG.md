@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver
+- **Her işlev için kurallar:** *Ayarlar → Idle zamanlamaları* istediğin kadar kural alır (en fazla 50). Her kuralın haftanın günleri, dakikası dakikasına bir zaman aralığı (gece yarısını aşan ya da tüm gün de olabilir), geçerli olduğu işlevler (oyun süresi, başarımlar, koleksiyon kartları, Free Packages), *izin ver* veya *engelle*, isteğe bağlı bir tarih aralığı (ör. `2026-12-22 20:00`'ye kadar) ve isteğe bağlı olarak aynı anda daha az oyun ayarı vardır. Engelleme kuralı her zaman kazanır. Şablonlar (geceler, iş günleri, hafta sonu, akşamları engelle) yalnızca öneridir – hiçbir şey sabit değildir.
+- **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
+- İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
+
 ## [3.8.0] – 2026-12-21
 
 ### Eklendi – İstatistik ve başarım düzenleyici

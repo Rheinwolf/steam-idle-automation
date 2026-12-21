@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
 | `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
 
+## 掛機排程
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `schedule_enabled` | `false` | 排程開/關（3.8.1） |
+| `schedule_rules` | `[]` | 最多 50 條規則：`name`、`enabled`、`action`（`allow`/`block`）、`days`（0 = 星期一）、`start`/`end`（`HH:MM`，結束早於開始 = 跨午夜，相同 = 整天）、`modes`（`playtime`、`achievements`、`cards`、`free`）、`date_from`/`date_until`（`YYYY-MM-DD[ HH:MM]`）、`max_parallel`（0 = 不變） |
+| `schedule_modes` | `{}` | 依功能：`outside`（`pause`、`stop`、`ignore`）和 `auto_start` |
+| `schedule_log` | `true` | 每次切換寫入日誌 |
+| `schedule_apply_parallel` | `true` | 規則可以降低同時執行的遊戲數 |
+
 ## 日誌
 | 鍵 | 預設值 | 含義 |
 |---|---|---|

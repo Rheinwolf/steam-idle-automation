@@ -103,6 +103,15 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cache_refresh` | `{}` | regra de atualização por cache: `auto`, `never` ou a cada N `minutes`/`hours`/`days` quando completo; mínimo 60 min (catálogo, verificação do perfil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar o preço atual e o menor histórico de cada app pago do catálogo, no máximo uma vez por dia (3.7.4) |
 
+## Agendas de idle
+| Chave | Padrão | Significado |
+|---|---|---|
+| `schedule_enabled` | `false` | agendas ligadas/desligadas (3.8.1) |
+| `schedule_rules` | `[]` | até 50 regras: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = segunda), `start`/`end` (`HH:MM`, fim antes do início = passa da meia-noite, igual = dia todo), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-DD[ HH:MM]`), `max_parallel` (0 = sem mudança) |
+| `schedule_modes` | `{}` | por função: `outside` (`pause`, `stop`, `ignore`) e `auto_start` |
+| `schedule_log` | `true` | registrar cada troca no log |
+| `schedule_apply_parallel` | `true` | regras podem reduzir o número de jogos ao mesmo tempo |
+
 ## Registro
 | Chave | Padrão | Significado |
 |---|---|---|

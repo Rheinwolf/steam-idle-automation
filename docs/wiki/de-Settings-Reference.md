@@ -103,6 +103,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cache_refresh` | `{}` | Aktualisierungs-Regel pro Cache: `auto`, `never` oder alle N `minutes`/`hours`/`days`, sobald fertig; Untergrenze 60 Min. (Katalog, Profil-Prüfung, Free Packages) bzw. 15 Min. (3.7.4) |
 | `catalog_prices` | `false` | aktuellen und historisch tiefsten Preis jeder kostenpflichtigen App im Katalog speichern, höchstens einmal am Tag (3.7.4) |
 
+## Idle-Zeitpläne
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `schedule_enabled` | `false` | Zeitpläne an/aus (3.8.1) |
+| `schedule_rules` | `[]` | bis 50 Regeln: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = Montag), `start`/`end` (`HH:MM`, Ende vor Beginn = über Mitternacht, gleich = ganztags), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`JJJJ-MM-TT[ HH:MM]`), `max_parallel` (0 = unverändert) |
+| `schedule_modes` | `{}` | pro Funktion: `outside` (`pause`, `stop`, `ignore`) und `auto_start` |
+| `schedule_log` | `true` | jeden Wechsel ins Protokoll schreiben |
+| `schedule_apply_parallel` | `true` | Regeln dürfen die Zahl gleichzeitiger Spiele senken |
+
 ## Protokoll
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|

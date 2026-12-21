@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### 新增 – 掛機排程：自己決定每個功能何時執行
+- **每個功能的規則：** *設定 → 掛機排程* 可以新增任意多條規則（最多 50 條）。每條規則包含星期幾、精確到分鐘的時段（也可跨午夜或整天）、適用的功能（遊戲時數、成就、集換式卡牌、Free Packages）、*允許* 或 *禁止*、可選的日期範圍（例如到 `2026-12-22 20:00`），以及可選的較少同時執行遊戲數。禁止規則一律優先。範本（夜間、工作日、週末、晚上禁止）只是建議——沒有任何固定要求。
+- **依功能：** 在允許時間之外怎麼做——暫停並稍後繼續（建議）、完全停止，或繼續執行只顯示排程——以及時間開始時是否自動啟動。即時狀態顯示每個功能現在能否執行、何時改變；每次切換都會寫入日誌。
+- 兩個程式讀取 `config.json` 中相同的鍵（`schedule_enabled`、`schedule_rules`、`schedule_modes`、`schedule_log`、`schedule_apply_parallel`），在一個程式中做的排程在另一個程式中同樣有效。
+
 ## [3.8.0] – 2026-12-21
 
 ### 新增 – 統計與成就編輯器

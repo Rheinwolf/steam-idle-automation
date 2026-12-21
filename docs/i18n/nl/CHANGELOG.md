@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Toegevoegd – Idle-schema's: bepaal zelf wanneer elke functie mag draaien
+- **Regels voor elke functie:** *Instellingen → Idle-schema's* neemt zoveel regels als je wilt (tot 50). Elke regel heeft weekdagen, een tijdvak op de minuut (ook over middernacht of de hele dag), de functies waarvoor hij geldt (speeltijd, achievements, ruilkaarten, Free Packages), *toestaan* of *blokkeren*, een optionele periode (bijv. tot `2026-12-22 20:00`) en eventueel minder spellen tegelijk. Een blokkeerregel wint altijd. De sjablonen (nachten, werkdagen, weekend, avonden blokkeren) zijn alleen voorstellen – niets ligt vast.
+- **Per functie:** wat er buiten de toegestane tijd gebeurt – pauzeren en later verder (aanbevolen), helemaal stoppen of doorlopen en alleen het plan tonen – en of de functie vanzelf start als haar tijd begint. Een live-status toont per functie of ze nu mag draaien en wanneer dat verandert; elke wissel komt in het logboek.
+- Beide programma's lezen dezelfde sleutels in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): een schema uit het ene programma geldt ook in het andere.
+
 ## [3.8.0] – 2026-12-21
 
 ### Toegevoegd – Statistieken- & prestatie-editor

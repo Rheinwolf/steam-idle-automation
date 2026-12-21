@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | 每个缓存的刷新规则：`auto`、`never` 或完成后每 N `minutes`/`hours`/`days`；下限 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟 (3.7.4) |
 | `catalog_prices` | `false` | 保存目录中每个付费应用的当前价格和史低价格，每天最多一次 (3.7.4) |
 
+## 挂机计划
+| 键 | 默认值 | 含义 |
+|---|---|---|
+| `schedule_enabled` | `false` | 计划开/关（3.8.1） |
+| `schedule_rules` | `[]` | 最多 50 条规则：`name`、`enabled`、`action`（`allow`/`block`）、`days`（0 = 星期一）、`start`/`end`（`HH:MM`，结束早于开始 = 跨午夜，相同 = 全天）、`modes`（`playtime`、`achievements`、`cards`、`free`）、`date_from`/`date_until`（`YYYY-MM-DD[ HH:MM]`）、`max_parallel`（0 = 不变） |
+| `schedule_modes` | `{}` | 按功能：`outside`（`pause`、`stop`、`ignore`）和 `auto_start` |
+| `schedule_log` | `true` | 每次切换写入日志 |
+| `schedule_apply_parallel` | `true` | 规则可以降低同时运行的游戏数 |
+
 ## 日志
 | 键 | 默认值 | 含义 |
 |---|---|---|

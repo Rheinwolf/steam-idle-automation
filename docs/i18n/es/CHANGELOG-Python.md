@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.8.1] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +18 (`tests/test_schedule.py`)
+
 ## [3.8.0] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

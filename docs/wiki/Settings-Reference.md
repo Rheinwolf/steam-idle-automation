@@ -103,6 +103,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
 | `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
 
+## Idle schedules
+| Key | Default | Meaning |
+|---|---|---|
+| `schedule_enabled` | `false` | schedules on/off (3.8.1) |
+| `schedule_rules` | `[]` | up to 50 rules: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = Monday), `start`/`end` (`HH:MM`, end before start = over midnight, equal = whole day), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`), `max_parallel` (0 = unchanged) |
+| `schedule_modes` | `{}` | per function: `outside` (`pause`, `stop`, `ignore`) and `auto_start` |
+| `schedule_log` | `true` | write every switch into the log |
+| `schedule_apply_parallel` | `true` | rules may lower the number of games at the same time |
+
 ## Log
 | Key | Default | Meaning |
 |---|---|---|
