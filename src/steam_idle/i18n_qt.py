@@ -67,8 +67,8 @@ TEXTS = {
         "qt_group_basic": "Grundlagen",
         "qt_group_advanced": "Erweitert",
         "qt_group_advanced_hint": "Scrollen, Zeilen, Textgröße und der Scroll-Test",
-        "qt_theme": "Design",
-        "qt_theme_hint": "Hell, dunkel oder wie das System",
+        "qt_theme": "Hell oder dunkel",
+        "qt_theme_hint": "Gilt für „Fluent“ und „Eigene Farben“, die anderen Designs legen es selbst fest",
         "qt_theme_auto": "Wie das System",
         "qt_theme_light": "Hell",
         "qt_theme_dark": "Dunkel",
@@ -700,3 +700,8 @@ TEXTS = {
         "qt_off": "बंद",
     },
 }
+
+from .i18n_qt_design import TEXTS as _DESIGN_TEXTS  # noqa: E402
+
+for _lang, _texts in _DESIGN_TEXTS.items():
+    TEXTS[_lang].update(_texts)

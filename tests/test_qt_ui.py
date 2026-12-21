@@ -61,6 +61,47 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(len({g.appid for g in a}), 500)
 
 
+class DesignTest(unittest.TestCase):
+    def _settings(self, **kw):
+        from steam_idle.config import Settings
+        s = Settings()
+        for key, value in kw.items():
+            setattr(s, key, value)
+        return s
+
+    def test_designs_are_complete(self):
+        from steam_idle.qt_ui import designs
+        self.assertEqual(len(designs.BY_KEY), len(designs.DESIGNS))
+        for d in designs.DESIGNS:
+            for color in (*d.glow, d.accent, *(c for c in d.bg if c)):
+                self.assertEqual(designs.valid_color(color, "x"), color)
+        self.assertEqual(designs.get(self._settings(qt_design="gone")).key, "fluent")
+        # a design with fixed brightness wins, the others follow the light/dark option
+        self.assertEqual(designs.mode(self._settings(qt_design="ice", qt_theme="dark")), "light")
+        self.assertEqual(designs.mode(self._settings(qt_design="custom", qt_theme="dark")), "dark")
+        self.assertEqual(designs.background(self._settings(qt_design="custom", qt_bg1="nonsense"))[0], "#1d2233")
+
+    def test_every_choice_has_a_text(self):
+        from steam_idle.i18n import TEXTS
+        from steam_idle.qt_ui import designs
+        for lang, texts in TEXTS.items():
+            for attr, keys in (("qt_glow", designs.GLOW_TARGETS), ("qt_glow_style", designs.GLOW_STYLES),
+                               ("qt_glow_colors", designs.GLOW_COLORS)):
+                for key in keys:
+                    self.assertTrue(texts.get(f"{attr}_{key}"), f"{lang}: {attr}_{key}")
+
+    def test_glow_colours(self):
+        from steam_idle.qt_ui import designs
+        for kind in designs.GLOW_COLORS:
+            colors = designs.glow_palette(self._settings(qt_glow_colors=kind, qt_glow_c1="broken"))
+            self.assertGreaterEqual(len(colors), 2)
+            self.assertEqual(designs.palette_at(colors, 0.0), designs.palette_at(colors, 1.0))   # no seam
+        head = designs.glow_color("comet", colors, 0.5, 0.5, 0.3)
+        self.assertEqual(head, (*colors[0], 1.0))
+        self.assertEqual(designs.glow_color("comet", colors, 0.6, 0.5, 0.3)[3], 0.0)   # nothing in front of it
+        self.assertGreater(designs.glow_color("comet", colors, 0.4, 0.5, 0.3)[3], 0.0)
+
+
 class GpuGuardTest(unittest.TestCase):
     def test_classifies_libraries(self):
         mods = ["kernel32.dll", "D3D11.dll", "dxgi.dll", "opengl32.dll", "Qt6Widgets.dll"]
@@ -193,6 +234,58 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_theme", "light")
         win.set_option("qt_accent", "#ff8800")
         win.set_option("qt_font_scale", 120)
+        win.close()
+
+    def test_designs_apply(self):
+        from steam_idle.qt_ui import designs
+        from steam_idle.qt_ui.window import isDarkTheme
+        win = self._window(0)
+        win.show()
+        for d in designs.DESIGNS:
+            win.look._design_chosen(d.key)
+            self.app.processEvents()
+            if d.mode:
+                self.assertEqual(isDarkTheme(), d.mode == "dark", d.key)
+            if d.key != "custom":
+                self.assertEqual(win.settings.qt_accent, d.accent)
+        win.set_option("qt_bg1", "#ff0000")
+        win.set_option("qt_bg2", "#ff0000")
+        win.set_option("qt_glow", "off")
+        self.app.processEvents()
+        color = win.grab().toImage().pixelColor(3, 3)
+        self.assertEqual((color.red(), color.green(), color.blue()), (255, 0, 0))
+        win.close()
+
+    def test_running_light_only_repaints_its_frame(self):
+        from PySide6.QtCore import QPoint
+        win = self._window(3000)
+        win.resize(1180, 780)
+        win.show()
+        page, glow = win.overview, win.glow
+        self.assertTrue(self._wait(lambda: page.model.rowCount() >= 3000))
+        for where, frames in (("window", 1), ("cards", 4), ("table", 1), ("all", 6)):
+            win.set_option("qt_glow", where)
+            self.assertTrue(glow.running)
+            self.assertEqual(len(glow._targets), frames)
+            area = sum(r.width() * r.height() for r in glow.mask())
+            self.assertLess(area, 0.35 * win.width() * win.height(), where)
+            self.assertFalse(glow.mask().contains(page.table.mapTo(win, QPoint(400, 200))))
+        for style in ("loop", "comet", "pulse", "static"):
+            win.set_option("qt_glow_style", style)
+            glow.grab()
+        win.set_option("qt_glow_style", "loop")
+        win.set_option("qt_glow_only_active", False)   # a test window is not always in front
+        # stands still while the list scrolls, goes on afterwards
+        engine = page.table.scrollDelagate.verticalSmoothScroll.fixedStepScrollEngine
+        engine.stepsLeftQueue.append([0, 1])
+        before = glow.phase
+        glow.tick()
+        self.assertEqual(glow.phase, before)
+        engine.stepsLeftQueue.clear()
+        self.assertTrue(self._wait(lambda: glow.phase != before, 2000))
+        win.set_option("qt_glow", "off")
+        self.assertFalse(glow.running)
+        self.assertFalse(glow.isVisible())
         win.close()
 
     def test_scroll_glide_is_short_and_ends(self):

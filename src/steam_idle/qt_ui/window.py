@@ -8,26 +8,27 @@ import sys
 import threading
 from typing import Optional
 
-from PySide6.QtCore import QModelIndex, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter
+from PySide6.QtCore import QModelIndex, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPen, QPixmap, QStaticText
 from PySide6.QtWidgets import (QApplication, QHBoxLayout, QHeaderView, QStyleOptionViewItem,
                                QVBoxLayout, QWidget)
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ColorPickerButton, ComboBox,
-                                ExpandGroupSettingCard, FluentIcon as FIF, FluentWindow, InfoBar,
+                                ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
                                 InfoBarPosition, NavigationItemPosition, PrimaryPushButton,
                                 ProgressBar, PushButton, ScrollArea, SearchLineEdit, SegmentedWidget,
                                 SettingCard, SettingCardGroup, SimpleCardWidget, SpinBox, StrongBodyLabel,
                                 SwitchButton, TableItemDelegate, TableView, Theme,
-                                TitleLabel, isDarkTheme, setTheme, setThemeColor, themeColor)
+                                TitleLabel, getFont, isDarkTheme, setTheme, setThemeColor, themeColor)
 
 from .. import __version__
 from .. import config as cfg
 from ..config import Settings, save_settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game
-from . import gpu_guard, scrolling
-from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, PROGRESS_ROLE,
+from . import designs, gpu_guard, scrolling
+from .glow import GlowOverlay
+from .models import (CELL_ROLE, COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      LibraryFilter, LibraryModel)
 from .rows import STATE_DONE, STATE_OPEN, build_rows, demo_games
 
@@ -53,37 +54,85 @@ def clamp(value, low, high, default):
         return default
 
 
-class ProgressDelegate(TableItemDelegate):
-    """Draws a rounded progress bar behind the text of the progress column."""
+class LibraryDelegate(TableItemDelegate):
+    """Paints the library cells: row background, text, and the bar of the progress column.
 
-    def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:  # noqa: N802
-        super().initStyleOption(option, index)
-        if index.column() == COL_PROGRESS:
-            option.text = ""   # drawn below, next to the bar
+    QFluentWidgets' own delegate asks the model about ten times per cell and lays the
+    text out again on every frame. While scrolling that is most of the work, so this one
+    asks once per cell and keeps the finished text layouts.
+    """
+    CACHE = 6000
+
+    def __init__(self, parent) -> None:
+        super().__init__(parent)
+        self._texts: dict[tuple[str, int], QStaticText] = {}
+        self.set_font_scale(100)
+
+    def set_font_scale(self, percent: int) -> None:
+        self.font = getFont(round(13 * percent / 100))
+        self._metrics = QFontMetrics(self.font)
+        self._texts.clear()
+
+    def _layout(self, text: str, width: int) -> QStaticText:
+        key = (text, width)
+        found = self._texts.get(key)
+        if found is None:
+            if len(self._texts) >= self.CACHE:
+                self._texts.clear()
+            found = QStaticText(self._metrics.elidedText(text, Qt.TextElideMode.ElideRight, width))
+            found.setTextFormat(Qt.TextFormat.PlainText)
+            found.prepare(font=self.font)
+            self._texts[key] = found
+        return found
+
+    def _row_alpha(self, row: int, dark: bool) -> int:
+        pressed, hover = self.pressedRow == row, self.hoverRow == row
+        if row in self.selectedRows:
+            return (15 if dark else 9) if pressed else 25 if hover else 17
+        if pressed:
+            return 9 if dark else 6
+        if hover:
+            return 12
+        return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        super().paint(painter, option, index)   # row background, hover, selection
-        if index.column() != COL_PROGRESS:
+        cell = index.data(CELL_ROLE)
+        if cell is None:
             return
+        text, right, color, progress = cell
+        row, column = index.row(), index.column()
+        dark = isDarkTheme()
+        rect = option.rect
         painter.save()
+        painter.setClipRect(rect)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        value = float(index.data(PROGRESS_ROLE) or 0.0)
-        rect = QRectF(option.rect.adjusted(8, 0, -10, 0))
-        bar_h = 6.0
-        bar = QRectF(rect.left(), rect.center().y() - bar_h / 2, rect.width() * 0.5, bar_h)
-        track = QColor(255, 255, 255, 30) if isDarkTheme() else QColor(0, 0, 0, 25)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(track)
-        painter.drawRoundedRect(bar, 3, 3)
-        if value > 0:
-            fill = QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * value), bar_h)
-            painter.setBrush(QColor("#5fb85f") if value >= 1.0 else themeColor())
-            painter.drawRoundedRect(fill, 3, 3)
-        painter.setPen(QColor(230, 230, 230) if isDarkTheme() else QColor(30, 30, 30))
-        painter.setFont(option.font)
-        text_rect = QRectF(bar.right() + 10, rect.top(), rect.width() - bar.width() - 10, rect.height())
-        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft),
-                         str(index.data() or ""))
+        alpha = self._row_alpha(row, dark)
+        if alpha:
+            c = 255 if dark else 0
+            painter.setBrush(QColor(c, c, c, alpha))
+            option.rect = rect.adjusted(0, self.margin, 0, -self.margin)
+            self._drawBackground(painter, option, index)
+        if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
+            self._drawIndicator(painter, option, index)
+        left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
+        if column == COL_PROGRESS:
+            bar_h = 6.0
+            bar = QRectF(rect.left() + 8, rect.center().y() - bar_h / 2, (rect.width() - 18) * 0.5, bar_h)
+            painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
+            painter.drawRoundedRect(bar, 3, 3)
+            if progress > 0:
+                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
+                painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
+            left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
+        if text and width > 0:
+            layout = self._layout(text, width)
+            size = layout.size()
+            rtl = option.direction == Qt.LayoutDirection.RightToLeft and column != COL_PROGRESS
+            x = left + width - size.width() if right != rtl else left
+            painter.setPen(QColor(color) if color else QColor(255, 255, 255) if dark else QColor(0, 0, 0))
+            painter.setFont(self.font)
+            painter.drawStaticText(QPointF(x, rect.center().y() + 1 - size.height() / 2), layout)
         painter.restore()
 
 
@@ -146,6 +195,7 @@ class OverviewPage(QWidget):
         self.card_hours = StatCard(t("st_hours"), self)
         for c in (self.card_total, self.card_open, self.card_done, self.card_hours):
             cards.addWidget(c, 1)
+        self.cards = (self.card_total, self.card_open, self.card_done, self.card_hours)
         root.addLayout(cards)
 
         self.overall = ProgressBar(self)
@@ -185,7 +235,7 @@ class OverviewPage(QWidget):
         self.proxy = LibraryFilter(self)
         self.proxy.setSourceModel(self.model)
         self.table = TableView(self)
-        self.table.delegate = ProgressDelegate(self.table)
+        self.table.delegate = LibraryDelegate(self.table)
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.proxy)
         self.table.setSortingEnabled(True)
@@ -221,6 +271,7 @@ class OverviewPage(QWidget):
         s = self.win.settings
         self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
         self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
+        self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
         apply_scrolling(s, self.table.scrollDelagate, self.table,
                         row_px=self.table.verticalHeader().defaultSectionSize())
         self.table.viewport().update()
@@ -337,6 +388,59 @@ class PlaceholderPage(QWidget):
         lay.addStretch(1)
 
 
+class DesignTile(QWidget):
+    """Small picture of a design: background, two cards, a list and the accent colour."""
+    clicked = Signal(str)
+
+    def __init__(self, design: designs.Design, name: str, win: "MainWindow", parent=None) -> None:
+        super().__init__(parent)
+        self.design, self.name, self.win = design, name, win
+        self.setFixedSize(136, 104)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.setAccessibleName(name)
+        self.setToolTip(name)
+
+    def mouseReleaseEvent(self, e) -> None:  # noqa: N802
+        if e.button() == Qt.MouseButton.LeftButton and self.rect().contains(e.position().toPoint()):
+            self.clicked.emit(self.design.key)
+
+    def keyPressEvent(self, e) -> None:  # noqa: N802
+        if e.key() in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.clicked.emit(self.design.key)
+        else:
+            super().keyPressEvent(e)
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        s, d = self.win.settings, self.design
+        chosen = designs.get(s).key == d.key
+        dark = d.mode == "dark" or (not d.mode and isDarkTheme())
+        bg = designs.background(s) if d.key == "custom" else d.bg
+        c1, c2 = (QColor(c) for c in (bg if bg[0] else (("#202020", "#2b2b2b") if dark else ("#f3f3f3", "#e8ecf2"))))
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        box = QRectF(3, 3, self.width() - 6, 72)
+        grad = QLinearGradient(box.topLeft(), box.bottomRight())
+        grad.setColorAt(0, c1)
+        grad.setColorAt(1, c2)
+        focus = chosen or self.hasFocus()
+        p.setPen(QPen(themeColor() if focus else QColor(128, 128, 128, 90), 2.5 if focus else 1))
+        p.setBrush(grad)
+        p.drawRoundedRect(box, 7, 7)
+        ink = QColor(255, 255, 255) if dark else QColor(0, 0, 0)
+        p.setPen(Qt.PenStyle.NoPen)
+        ink.setAlpha(38)
+        p.setBrush(ink)
+        for x in (14, 48, 82):
+            p.drawRoundedRect(QRectF(x, 13, 29, 16), 3, 3)
+        for y in (46, 55, 64):
+            p.drawRoundedRect(QRectF(14, y, 97, 4), 2, 2)
+        p.setBrush(QColor(s.qt_accent if d.key == "custom" else d.accent))
+        p.drawRoundedRect(QRectF(14, 36, 58, 4), 2, 2)
+        p.setPen(QColor(235, 235, 235) if isDarkTheme() else QColor(30, 30, 30))
+        p.drawText(QRectF(0, 78, self.width(), 24), int(Qt.AlignmentFlag.AlignCenter), self.name)
+
+
 class LookSettingsPage(ScrollArea):
     def __init__(self, win: "MainWindow") -> None:
         super().__init__(win)
@@ -357,7 +461,27 @@ class LookSettingsPage(ScrollArea):
         hint.setWordWrap(True)
         lay.addWidget(hint)
 
+        # designs
+        lay.addWidget(StrongBodyLabel(t("qt_design"), body))
+        tiles = QWidget(body)
+        flow = FlowLayout(tiles)
+        flow.setContentsMargins(0, 0, 0, 0)
+        flow.setHorizontalSpacing(10)
+        flow.setVerticalSpacing(8)
+        self.tiles = []
+        for d in designs.DESIGNS:
+            tile = DesignTile(d, d.name or t("qt_design_custom"), win, tiles)
+            tile.clicked.connect(self._design_chosen)
+            flow.addWidget(tile)
+            self.tiles.append(tile)
+        lay.addWidget(tiles)
+
         basic = SettingCardGroup(t("qt_group_basic"), body)
+        self.bg_card = SettingCard(FIF.BACKGROUND_FILL, t("qt_bg"), t("qt_bg_hint"), basic)
+        for attr in ("qt_bg1", "qt_bg2"):
+            self.bg_card.hBoxLayout.addWidget(self._color(self.bg_card, attr, "qt_bg"), 0, Qt.AlignmentFlag.AlignRight)
+            self.bg_card.hBoxLayout.addSpacing(16)
+        basic.addSettingCard(self.bg_card)
         # theme
         card = SettingCard(FIF.BRUSH, t("qt_theme"), t("qt_theme_hint"), basic)
         self.theme = ComboBox(card)
@@ -378,6 +502,30 @@ class LookSettingsPage(ScrollArea):
         # mica
         basic.addSettingCard(self._switch(basic, FIF.TRANSPARENT, "qt_mica", "qt_mica_hint", "qt_mica"))
         lay.addWidget(basic)
+
+        # light running around the window
+        glow = SettingCardGroup(t("qt_glow"), body)
+        glow.addSettingCard(self._combo_card(glow, FIF.HIGHTLIGHT, "qt_glow_where", "qt_glow_where_hint", "qt_glow",
+                                             designs.GLOW_TARGETS))
+        glow.addSettingCard(self._combo_card(glow, FIF.PALETTE, "qt_glow_colors", "qt_glow_colors_hint",
+                                             "qt_glow_colors", designs.GLOW_COLORS))
+        lay.addWidget(glow)
+        more = ExpandGroupSettingCard(FIF.SPEED_HIGH, t("qt_glow_more"), t("qt_glow_more_hint"), body)
+        more.addGroupWidget(self._combo_row(more, "qt_glow_style", "qt_glow_style", designs.GLOW_STYLES))
+        more.addGroupWidget(self._spin_row(more, "qt_glow_seconds", "qt_glow_seconds", 1, 60, 6))
+        more.addGroupWidget(self._spin_row(more, "qt_glow_width", "qt_glow_width", 1, 8, 2))
+        more.addGroupWidget(self._spin_row(more, "qt_glow_soft", "qt_glow_soft", 0, 24, 8))
+        more.addGroupWidget(self._spin_row(more, "qt_glow_strength", "qt_glow_strength", 10, 100, 90, step=5))
+        more.addGroupWidget(self._spin_row(more, "qt_glow_tail", "qt_glow_tail", 5, 100, 35, step=5))
+        row, row_lay = self._row(more, "qt_glow_own")
+        for attr in ("qt_glow_c1", "qt_glow_c2", "qt_glow_c3"):
+            row_lay.addWidget(self._color(row, attr, "qt_glow_own"))
+        more.addGroupWidget(row)
+        more.addGroupWidget(self._spin_row(more, "qt_glow_fps", "qt_glow_fps", 10, 120, 30, step=5))
+        for key in ("qt_glow_reverse", "qt_glow_pause_scroll", "qt_glow_only_active"):
+            more.addGroupWidget(self._switch_row(more, key, key))
+        lay.addWidget(more)
+        self._sync_design()
 
         apply_scrolling(s, self.scrollDelagate, self)
         adv = ExpandGroupSettingCard(FIF.DEVELOPER_TOOLS, t("qt_group_advanced"), t("qt_group_advanced_hint"), body)
@@ -437,6 +585,44 @@ class LookSettingsPage(ScrollArea):
         lay.addWidget(sp)
         return w
 
+    def _combo(self, parent, attr, keys) -> ComboBox:
+        box = ComboBox(parent)
+        box.addItems([self.win.t(f"{attr}_{k}") for k in keys])
+        value = getattr(self.win.settings, attr)
+        box.setCurrentIndex(keys.index(value) if value in keys else 0)
+        box.currentIndexChanged.connect(lambda i, a=attr: self.win.set_option(a, keys[i]))
+        return box
+
+    def _combo_card(self, parent, icon, title_key, hint_key, attr, keys) -> SettingCard:
+        card = SettingCard(icon, self.win.t(title_key), self.win.t(hint_key), parent)
+        card.hBoxLayout.addWidget(self._combo(card, attr, keys), 0, Qt.AlignmentFlag.AlignRight)
+        card.hBoxLayout.addSpacing(16)
+        return card
+
+    def _combo_row(self, parent, title_key, attr, keys) -> QWidget:
+        w, lay = self._row(parent, title_key)
+        lay.addWidget(self._combo(w, attr, keys))
+        return w
+
+    def _color(self, parent, attr, title_key) -> ColorPickerButton:
+        btn = ColorPickerButton(QColor(getattr(self.win.settings, attr)), self.win.t(title_key), parent)
+        btn.colorChanged.connect(lambda c, a=attr: self.win.set_option(a, c.name()))
+        return btn
+
+    def _design_chosen(self, key: str) -> None:
+        design = designs.BY_KEY[key]
+        self.win.set_option("qt_design", key)
+        if key != "custom":   # the design brings its accent colour; it can be changed afterwards
+            self.win.set_option("qt_accent", design.accent)
+            self.accent.setColor(QColor(design.accent))
+        self._sync_design()
+
+    def _sync_design(self) -> None:
+        design = designs.get(self.win.settings)
+        self.theme.setEnabled(not design.mode)
+        for tile in self.tiles:
+            tile.update()
+
     def _theme_changed(self, i: int) -> None:
         self.win.set_option("qt_theme", self._theme_keys[i])
 
@@ -465,16 +651,72 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.look, FIF.SETTING, tr("qt_settings_title"), NavigationItemPosition.BOTTOM)
         self.navigationInterface.addItem("classic", FIF.LINK, tr("qt_btn_open_classic"), self.open_classic,
                                          selectable=False, position=NavigationItemPosition.BOTTOM)
+        self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
+        self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
+        self.glow.configure(settings)
         QTimer.singleShot(50, self.overview.load)
 
     def apply_mica(self) -> None:
-        self.setMicaEffectEnabled(bool(self.settings.qt_mica))
+        """Window background: Mica glass, or the two colours of the chosen design."""
+        plain_bg = not designs.background(self.settings)[0]
+        self.setMicaEffectEnabled(bool(self.settings.qt_mica) and plain_bg)
+        self._bg_pixmap = None
+        self.update()
+
+    def paintEvent(self, e) -> None:  # noqa: N802
+        c1, c2 = designs.background(self.settings)
+        if not c1:
+            super().paintEvent(e)
+            return
+        # drawn once per size: scrolling then only copies pixels instead of computing the gradient
+        ratio = self.devicePixelRatioF()
+        size = self.size() * ratio
+        if self._bg_pixmap is None or self._bg_pixmap.size() != size:
+            pix = QPixmap(size)
+            pix.setDevicePixelRatio(ratio)
+            grad = QLinearGradient(0, 0, self.width(), self.height())
+            grad.setColorAt(0, QColor(c1))
+            grad.setColorAt(1, QColor(c2))
+            painter = QPainter(pix)
+            painter.fillRect(self.rect(), grad)
+            painter.end()
+            self._bg_pixmap = pix
+        QPainter(self).drawPixmap(0, 0, self._bg_pixmap)
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        glow = getattr(self, "glow", None)
+        if glow is not None and glow.running:
+            glow.setGeometry(self.rect())
+            glow.refresh_targets(force=True)
+
+    def _glow_targets(self) -> list:
+        where = self.settings.qt_glow
+        out: list = []
+        if where in ("window", "all"):
+            rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
+            out.append((self.rect(), 8.0 if rounded else 0.0, True))
+        page = self.overview
+        if page.isVisible():
+            widgets = []
+            if where in ("cards", "all"):
+                widgets += [(c, 3.0) for c in page.cards]
+            if where in ("table", "all"):
+                widgets.append((page.table, 4.0))
+            out += [(QRect(w.mapTo(self, QPoint(0, 0)), w.size()), r, False) for w, r in widgets]
+        return out
+
+    def _scrolling(self) -> bool:
+        return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
+                   for d in (self.overview.table.scrollDelagate, self.look.scrollDelagate))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
-        if attr == "qt_theme":
-            setTheme(THEMES.get(value, Theme.AUTO))
+        if attr in ("qt_theme", "qt_design"):
+            setTheme(THEMES.get(designs.mode(self.settings), Theme.AUTO))
+            self.apply_mica()
+        elif attr in ("qt_bg1", "qt_bg2"):
             self.apply_mica()
         elif attr == "qt_accent":
             setThemeColor(QColor(value))
@@ -482,7 +724,11 @@ class MainWindow(FluentWindow):
             self.apply_mica()
         elif attr == "qt_font_scale":
             apply_font_scale(QApplication.instance(), value)
-        if attr in ("qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
+        if attr.startswith("qt_glow") or attr in ("qt_design", "qt_accent"):
+            self.glow.configure(self.settings)
+        for tile in self.look.tiles:
+            tile.update()
+        if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
             self.overview.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)

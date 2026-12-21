@@ -18,6 +18,7 @@ COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_PROGRESS, COL_STATE)
 PROGRESS_ROLE = Qt.ItemDataRole.UserRole + 1   # float 0..1 for the bar
 SORT_ROLE = Qt.ItemDataRole.UserRole + 2
 KIND_ROLE = Qt.ItemDataRole.UserRole + 3
+CELL_ROLE = Qt.ItemDataRole.UserRole + 4       # (text, right aligned, colour or "", progress) in one call
 
 
 class LibraryModel(QAbstractTableModel):
@@ -56,25 +57,30 @@ class LibraryModel(QAbstractTableModel):
             return self._headers[section]
         return None
 
+    def _text(self, r: Row, c: int) -> str:
+        if c == COL_NAME:
+            return r.name
+        if c == COL_APPID:
+            return str(r.appid)
+        if c == COL_KIND:
+            return self._kind_text.get(r.kind, r.kind)
+        if c == COL_PLAYED:
+            return f"{r.hours:,.1f}"
+        if c == COL_PROGRESS:
+            return r.progress_text
+        return self._state_text.get(r.state, r.state)
+
     def data(self, index, role=Qt.ItemDataRole.DisplayRole):
         if not index.isValid():
             return None
         r = self._rows[index.row()]
         c = index.column()
+        if role == CELL_ROLE:   # the delegate paints from this: one call per cell instead of about ten
+            return (self._text(r, c), c in (COL_APPID, COL_PLAYED),
+                    self.state_colors.get(r.state, "") if c == COL_STATE else "", r.progress)
         if role == Qt.ItemDataRole.DisplayRole:
-            if c == COL_NAME:
-                return r.name
-            if c == COL_APPID:
-                return str(r.appid)
-            if c == COL_KIND:
-                return self._kind_text.get(r.kind, r.kind)
-            if c == COL_PLAYED:
-                return f"{r.hours:,.1f}"
-            if c == COL_PROGRESS:
-                return r.progress_text
-            if c == COL_STATE:
-                return self._state_text.get(r.state, r.state)
-        elif role == SORT_ROLE:
+            return self._text(r, c)
+        if role == SORT_ROLE:
             return (r.name.casefold(), r.appid, r.kind, r.hours, r.progress, r.state)[c]
         elif role == PROGRESS_ROLE:
             return r.progress

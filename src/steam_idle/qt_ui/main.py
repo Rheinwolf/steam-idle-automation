@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     from .. import config as cfg
     from ..config import load_settings
     from ..i18n import Translator
+    from . import designs
     from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
 
     cfg.ensure_data_dir()
@@ -37,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     icon = _find_icon()
     if icon:
         app.setWindowIcon(QIcon(icon))
-    setTheme(THEMES.get(settings.qt_theme, THEMES["auto"]))
+    setTheme(THEMES.get(designs.mode(settings), THEMES["auto"]))
     setThemeColor(QColor(settings.qt_accent or "#66c0f4"))
     apply_font_scale(app, settings.qt_font_scale)
     win = MainWindow(settings, tr)
