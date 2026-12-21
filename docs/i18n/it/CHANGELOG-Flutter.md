@@ -32,7 +32,7 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 ## [3.9.3] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Test:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 

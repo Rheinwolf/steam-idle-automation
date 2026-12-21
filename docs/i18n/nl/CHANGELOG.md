@@ -45,6 +45,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
 - **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
 - **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+- **Overzichtelijkere releasepagina:** elk platform heeft één rij met een vak voor Setup en een voor Portable. Nieuw is één `…-Portable.zip` per platform met beide programma's.
 
 ## [3.9.3] – 2026-12-21
 

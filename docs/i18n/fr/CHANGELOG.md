@@ -45,6 +45,7 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Les playtests sont un type à part :** désactivé par défaut. Le programme rejoint directement les playtests ouverts ; pour les fermés, il ne demande l'accès que si vous l'autorisez. Ils ne comptent pas dans la limite d'activation de Steam.
 - **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
 - **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
+- **Page de version plus claire :** chaque plateforme a une ligne avec une case Setup et une case Portable. Nouveau : un `…-Portable.zip` par plateforme avec les deux programmes.
 
 ## [3.9.3] – 2026-12-21
 

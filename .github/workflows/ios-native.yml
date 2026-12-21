@@ -45,8 +45,9 @@ jobs:
           path: dist/SteamIdleAutomation-iOS-preview-unsigned.ipa
           retention-days: 7
 
-  # Whoever merges looks for "macOS passed (iPhone app)" on the newest commit. GitHub counts a skipped job
-  # as success, so this one always runs and says plainly when no Mac has checked the commit.
+  # GitHub counts a skipped job as success, so this one always runs and says plainly when no Mac has
+  # checked the commit. A merge does not wait for "macOS passed (iPhone app)": after every release the Macs
+  # check main instead, and retry-macs.yml starts them again if none was free.
   macos-gate:
     name: ${{ github.event.pull_request.draft && 'macOS NOT CHECKED yet, draft (iPhone app)' || 'macOS passed (iPhone app)' }}
     needs: [ios-native]

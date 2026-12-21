@@ -45,6 +45,7 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Los playtests son un tipo propio:** desactivado por defecto. El programa se une directamente a los playtests abiertos; en los cerrados solo solicita acceso si lo permites. No cuentan para el límite de activaciones de Steam.
 - **El canje se pausa mientras juegas:** si se ejecuta un juego que el programa no ha iniciado, el canje espera y sigue en cuanto lo cierras, si quieres tras unos minutos más. Activado por defecto.
 - **Después de actualizar:** el catálogo pregunta una vez a Steam por los idiomas de todos los títulos (unos 25 minutos en segundo plano). Todas las opciones están en `config.json` (`free_*`).
+- **Página de versión más ordenada:** cada plataforma tiene una fila con una casilla Setup y otra Portable. Nuevo: un `…-Portable.zip` por plataforma con los dos programas.
 
 ## [3.9.3] – 2026-12-21
 
