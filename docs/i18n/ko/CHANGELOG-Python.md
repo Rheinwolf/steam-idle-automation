@@ -4,6 +4,11 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [3.7.9] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
+
 ## [3.7.8] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

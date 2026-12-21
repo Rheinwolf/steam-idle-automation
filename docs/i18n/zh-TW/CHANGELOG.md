@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.9] – 2026-12-21
+
+### 新增 – 每個系統上的 AES-256 加密 + 搬家套件
+- **Windows、macOS 與 Linux 上所有機密皆為 AES-256-GCM：** Steam Web API 金鑰、手機配對、AI 金鑰、IsThereAnyDeal 金鑰與記住的 Steam 登入都以 `sia1:` 值儲存（以一把隨機主金鑰進行 AES-256-GCM）。只有主金鑰交給系統保險庫：Windows DPAPI、macOS 鑰匙圈、Linux Secret Service（GNOME 金鑰圈/KWallet）；沒有保險庫時，使用只有你的使用者可讀的金鑰檔（設定中會說明）。日常使用不需輸入密碼。舊的 `dpapi1:` 值會悄悄轉換。
+- **Steam 登入加密後移入 config.json：** 先前存放在 Windows 認證管理員中的 Cookie 會一次性以 `sia1:` 值移入 `config.json`，舊項目會被刪除——每個系統都一樣。
+- **搬家套件：** *設定 → 加密與搬家* 會建立一個包含所有機密（以及手機遙控器憑證）的 `.siapack` 檔，以你選擇的密碼保護（Argon2id 64 MiB + AES-256-GCM，只用久經考驗的程式庫）。在新電腦或新 Windows 帳戶上匯入即可；一個程式的套件在另一個程式中也能開啟。
+
 ## [3.7.8] – 2026-12-21
 
 ### 新增 – 在發布前試用新版本

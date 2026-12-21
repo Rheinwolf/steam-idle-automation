@@ -4,6 +4,11 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.7.9] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
+
 ## [3.7.8] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -8,7 +8,7 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 
 1. Tab 🎁 → **🌐 Steam Login**. A small browser window (Edge/Chrome/Brave) opens.
 2. Log in as usual (Steam Guard included). The window closes by itself.
-3. On Windows the cookies are stored in the **Windows Credential Manager** (entry `SteamIdleAutomation/FreePackagesCookies`), not in plain text. *Remember me* renews them every 24 hours in the background.
+3. The cookies are stored in `config.json`, encrypted with AES-256-GCM on every system (since 3.7.9; before, Windows kept them in the Credential Manager), never in plain text. *Remember me* renews them every 24 hours in the background.
 4. **Since 3.7.0** the login also survives updates and restarts: when the program starts without cookies, it reads them from the Mini-Browser in the background (it keeps its own Steam login). Closing the login window counts as *cancelled*.
 
 ## Search and filters

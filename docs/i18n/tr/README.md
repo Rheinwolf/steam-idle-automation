@@ -239,6 +239,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.7.6 | İki programda da her zaman en yeni SQLite, sürüm önbellek yönetiminde | ✅ |
 | 3.7.7 | Önbellek yönetimi canlı ve doğru, her türü içeren Free Packages önbelleği | ✅ |
 | 3.7.8 | Her pull request için ön izleme Windows kurulumu (yayından önce dene) | ✅ |
+| 3.7.9 | Her sistemde tüm gizli bilgiler için AES-256 şifreleme + taşıma paketi (Argon2id) | ✅ |
 
 ## Topluluk
 

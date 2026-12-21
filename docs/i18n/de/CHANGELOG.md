@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.9] – 2026-12-21
+
+### Neu – AES-256-Verschlüsselung auf jedem System + Umzugspaket
+- **Alle Geheimnisse als AES-256-GCM unter Windows, macOS und Linux:** Steam-Web-API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal-Schlüssel und die gemerkte Steam-Anmeldung liegen als `sia1:`-Werte (AES-256-GCM mit einem zufälligen Hauptschlüssel). Nur der Hauptschlüssel kommt in den Tresor des Systems: Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service (GNOME-Schlüsselbund/KWallet); ohne Tresor eine nur für deinen Benutzer lesbare Schlüsseldatei (die Einstellungen sagen das). Im Alltag tippt niemand ein Passwort. Alte `dpapi1:`-Werte werden still umgestellt.
+- **Steam-Anmeldung zieht verschlüsselt in config.json:** Die bisher in der Windows-Anmeldeinformationsverwaltung abgelegten Cookies wandern einmalig als `sia1:`-Werte in `config.json`, der alte Eintrag wird entfernt – auf jedem System gleich.
+- **Umzugspaket:** *Einstellungen → Verschlüsselung & Umzug* erstellt eine `.siapack`-Datei mit allen Geheimnissen (und dem Zertifikat der Handy-Fernbedienung), geschützt mit einem Passwort deiner Wahl (Argon2id 64 MiB + AES-256-GCM, nur bewährte Bibliotheken). Auf dem neuen PC oder Windows-Konto importieren; ein Paket des einen Programms öffnet auch das andere.
+
 ## [3.7.8] – 2026-12-21
 
 ### Neu – Neue Version schon vor dem Release ausprobieren

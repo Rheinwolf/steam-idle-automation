@@ -44,14 +44,14 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Gizli bilgiler
 
-- **Steam şifresi:** asla gerekmez, asla saklanmaz.
-- **Mağaza çerezleri:** Windows'ta Kimlik Bilgileri Yöneticisi'nde; başka yerlerde yalnızca *Beni hatırla* açıksa `config.json` içinde.
-- **API anahtarı:** `config.json` içinde. Günlük anahtarları, çerezleri ve kodları otomatik gizler.
-- `config.json` dosyasını veya ayarların ekran görüntülerini paylaşmayın.
+- **Steam parolası:** asla gerekmez, asla saklanmaz.
+- **Diğer tüm gizli bilgiler** (API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı, hatırlanan Steam girişi): `config.json` içinde, AES-256-GCM ile şifreli (`sia1:…`). Ana anahtar sistemin kasasında (Windows DPAPI, macOS anahtar zinciri, Linux Secret Service) ya da kasa yoksa yalnızca senin okuyabildiğin bir anahtar dosyasında (`master_key.json`) durur. Günlük, anahtarları, çerezleri ve kodları otomatik gizler.
+- **Yeni PC veya hesap (3.7.9):** *Ayarlar → Şifreleme ve taşıma → Taşıma paketi oluştur*, bir parola seç, veri klasörünü ve paketi kopyala, ardından yeni PC'de *Taşıma paketini içe aktar*.
+- `config.json` dosyasını veya ayarların ekran görüntülerini paylaşma.
 
 ## Her şeyi silin
 
-Programı kaldırın, ardından `Belgeler/Steam Idle Automation` klasörünü silin. Windows'ta Kimlik Bilgileri Yöneticisi'ndeki `SteamIdleAutomation/FreePackagesCookies` kaydını kaldırın.
+Programı kaldır, ardından `Belgeler/Steam Idle Automation` klasörünü ve ana anahtar klasörünü sil: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (ve anahtar zinciri kaydı `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## steam_cache.db'nin içine bakmak (3.7.4)
 
