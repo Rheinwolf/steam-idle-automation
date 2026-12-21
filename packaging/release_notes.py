@@ -1,7 +1,7 @@
 """Writes the text of a GitHub release (v3.9.4, before: a shell step in release.yml).
 
     python3 packaging/release_notes.py <version> <owner/name>
-    python3 packaging/release_notes.py --links <version> <owner/name> <release.json>
+    python3 packaging/release_notes.py --links <version> <owner/name> < release.json
 
 On top one row per platform with two boxes, "Setup" and "Portable". Below it the
 changes both programs share, then a section per program – only if it has changes
@@ -101,7 +101,7 @@ def build(version: str, repo: str, root: Path = ROOT) -> str:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1] == "--links":
-        release = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
+        release = json.loads(sys.stdin.buffer.read())
         names = {asset["name"] for asset in release["assets"] if asset.get("state", "uploaded") == "uploaded"}
         print(add_links(release["body"] or "", sys.argv[2], sys.argv[3], names), end="")
     else:
