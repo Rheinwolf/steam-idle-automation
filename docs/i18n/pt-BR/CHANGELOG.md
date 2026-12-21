@@ -17,6 +17,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Predefinições, predefinições próprias, exportação CSV**, colunas à escolha com preço por conquista, clique duplo abre a página da loja; todas as opções em `config.json` (`store_search_*`).
 - **Depois de atualizar:** o catálogo pede uma vez à Steam os novos campos (análises, lançamento, plataformas, tags; cerca de 25 minutos em segundo plano). Os nomes das tags vêm da Steam e ficam 7 dias em cache.
 - **Testes:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.8.9] – 2026-12-21
+
+### Alterado – Cache e catálogo da Steam em um só lugar
+- **Tudo em um grupo:** *Temas e configurações → Cache e catálogo da Steam* agora reúne a pasta e o armazenamento do cache, o catálogo da Steam (atualizar, reconstruir, preços), a verificação do perfil da Steam, as estatísticas do catálogo (expansíveis, sem janela separada) e a lista de todos os caches – numerados de ① a ⑤, cada um com uma breve explicação. Um clique em um cache da lista mostra o que ele contém e quando se enche. Regras de atualização, caches individuais e velocidade ficam em *Avançado*.
+- **Verificação do perfil da Steam corrigida:** é UMA verificação em duas etapas – primeiro sua biblioteca, depois o resto dos jogos da Steam com conquistas. Com uma regra de atualização mais curta que uma passada completa (por ex. a cada 6 horas), as respostas venciam antes de chegar à segunda etapa e a verificação recomeçava na biblioteca sem parar. Agora as respostas valem por pelo menos 7 dias, seja qual for a regra.
+- **Novas opções:** o que é verificado (*só minha biblioteca* ou *minha biblioteca, depois o resto do catálogo* – recomendado) e a pausa entre duas páginas da loja (1–60 s, recomendado 2). Ambas ficam em `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Poucas entradas em "Detalhes de apps" é normal:** esse cache só se enche quando necessário ao resgatar pacotes gratuitos, e só para apps que o catálogo não consegue responder (por ex. o jogo base de um mod). A explicação agora diz isso.
 
 ## [3.8.8] – 2026-12-21
 

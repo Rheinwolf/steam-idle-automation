@@ -249,6 +249,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.8.6 | Interface Flutter em 17 idiomas, segue o idioma do sistema | ✅ |
 | 3.8.7 | Correção: a janela do Python travava em "Procurar atualização" | ✅ |
 | 3.8.8 | Correção: Free Packages não lista mais jogos não lançados ("Em breve") | ✅ |
+| 3.8.9 | Cache e catálogo da Steam em um só lugar, verificação do perfil não recomeça mais na biblioteca | ✅ |
 | 3.9.2 | Aba Busca na loja: todo o catálogo Steam, filtros, predefinições, ocultar jogos que você já tem | ✅ |
 
 ## Comunidade

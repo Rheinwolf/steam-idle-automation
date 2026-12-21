@@ -295,6 +295,10 @@ class _PreviewShellState extends State<PreviewShell>
   String _cacheStorage = kCacheStorageFile;
   Map<String, dynamic> _cacheRules = {};
   bool _catalogPrices = false;
+  // v3.8.9: profile check scope (library / library + catalog) and pause between store pages
+  String _profileScanScope = 'catalog';
+  double _profilePageDelay = 2.0;
+  final TextEditingController _profileDelayCtrl = TextEditingController(text: '2');
   String _cacheSel = 'steam_catalog';
   Map<String, Map<String, num>> _cacheInfo = {};
   int _cacheDbSize = 0;
@@ -7129,6 +7133,9 @@ class _PreviewShellState extends State<PreviewShell>
           _cacheStorage = userState.config.cacheStorage;
           _cacheRules = Map<String, dynamic>.of(userState.config.cacheRefresh);
           _catalogPrices = userState.config.catalogPrices;
+          _profileScanScope = userState.config.profileScanScope;
+          _profilePageDelay = userState.config.profilePageDelay;
+          _profileDelayCtrl.text = _delayText(_profilePageDelay);
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -10853,7 +10860,8 @@ class _PreviewShellState extends State<PreviewShell>
     _applyCacheRules();
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return;
-    if (_catalogCache && _catalog != null) {
+    if (_catalogCache && _catalog != null && _profileScanScope == 'catalog') {
+      // v3.8.9: "only my library" stops here
       // v3.6.2: the rest of Steam after the own games (map order = library first)
       // v3.6.3: only apps that really have achievements (store details)
       _catalog!.profileCandidates().forEach((a, c) => totals.putIfAbsent(a, () => c));
@@ -10871,7 +10879,8 @@ class _PreviewShellState extends State<PreviewShell>
     var restart = false;
     try {
       await pfScan(totals, cache,
-          shouldStop: () => _disposed || !_achCountSteam || gen != _profileScanGen,
+          pageDelay: Duration(milliseconds: (_profilePageDelay * 1000).round()),
+          shouldStop: () => _disposed || !_achCountSteam || gen != _profileScanGen || _profileScanAgain,
           onProgress: (pr) {
             final now = DateTime.now();
             if (pr.running && now.difference(last).inSeconds < 3) return;
@@ -10914,7 +10923,7 @@ class _PreviewShellState extends State<PreviewShell>
       final done = sum.checked; // v3.6.2: library only, the catalog has its own line
       final total = sum.total;
       final left = total - done;
-      final minutes = (pfRemainingSeconds(left) / 60).round().clamp(1, 1 << 30);
+      final minutes = (pfRemainingSeconds(left, pageDelay: _pfDelay) / 60).round().clamp(1, 1 << 30);
       return tr('Steam-Profil-Prüfung: {0} von {1} Spielen geprüft – läuft, höchstens noch etwa {2} Min.',
           [_fmtNum(done), _fmtNum(total), _fmtNum(minutes)]);
     }
@@ -11244,53 +11253,6 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
-  Future<void> _showCatalogStats() async {
-    final p = AppPalette.of(widget.preset);
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setD) {
-          final rows = catalogStatsRows();
-          return AlertDialog(
-            backgroundColor: p.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(p.cardRadius),
-              side: BorderSide(color: p.cardBorder),
-            ),
-            title: Text(tr('Steam-Katalog-Statistik'), style: TextStyle(color: p.text)),
-            content: SizedBox(
-              width: 560,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final (what, count) in rows)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        child: Row(children: [
-                          Expanded(child: Text(what, style: TextStyle(color: p.text, fontSize: 13))),
-                          Text(count,
-                              style: TextStyle(color: p.text, fontSize: 13, fontFeatures: const [FontFeature.tabularFigures()])),
-                        ]),
-                      ),
-                    const SizedBox(height: 8),
-                    Text(tr('Alles stammt aus steam_catalog.json im Cache-Ordner. Preise und Rabatte sind die des deutschen Stores und werden einmal am Tag neu gelesen.'),
-                        style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
-                  ],
-                ),
-              ),
-            ),
-            actions: [
-              TextButton(onPressed: () => setD(() {}), child: Text(tr('Aktualisieren'))),
-              TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
   String _catalogStatusText() {
     if (!_catalogCache) return tr('Aus – nur die Spiele deiner Bibliothek werden geprüft und gecacht.');
     if (!_hasCatalogKey) {
@@ -11312,18 +11274,66 @@ class _PreviewShellState extends State<PreviewShell>
     }
     final cat = _catalog;
     if (cat == null || cat.apps.isEmpty) return tr('Noch nicht geladen – „Katalog aktualisieren“ drücken.');
-    final totals = cat.profileCandidates();
-    if (!_achCountSteam) {
-      return tr('Katalog: {0} Apps, {1} mit Achievements · die Profil-Prüfung ist aus (oben „Steam-Profil“ einschalten).',
-          [_fmtNum(cat.apps.length), _fmtNum(totals.length)]);
+    // v3.8.9: only the catalog itself here – the profile check has its own two lines (③)
+    return tr('Katalog: {0} Apps, davon {1} mit Achievements – vollständig.',
+        [_fmtNum(cat.apps.length), _fmtNum(cat.profileCandidates().length)]);
+  }
+
+  Duration get _pfDelay => Duration(milliseconds: (_profilePageDelay * 1000).round());
+
+  String _delayText(double v) {
+    final t = v == v.roundToDouble() ? '${v.round()}' : '$v';
+    return L10n.decimalComma ? t.replaceAll('.', ',') : t;
+  }
+
+  String _leftText(double secs) => secs >= 5400
+      ? tr('{0} Std.', [_fmtNum((secs / 3600).round())])
+      : tr('{0} Min.', [_fmtNum((secs / 60).round())]);
+
+  /// v3.8.9: second line of the profile check – the rest of the Steam catalog (own games excluded).
+  String _profileCatalogStatusText() {
+    if (!_achCountSteam) return '';
+    if (!_catalogCache) return tr('Rest von Steam: wird nicht geprüft – der Steam-Katalog (②) ist aus.');
+    if (_profileScanScope != 'catalog') {
+      return tr('Rest von Steam: wird nicht geprüft – „nur meine Bibliothek“ ist gewählt.');
     }
-    final sum = pfSummarize({for (final e in totals.entries) e.key: e.value}, _profileStatuses);
-    final secs = pfRemainingSeconds(sum.open);
-    final left = secs >= 5400
-        ? tr('{0} Std.', [_fmtNum((secs / 3600).round())])
-        : tr('{0} Min.', [_fmtNum((secs / 60).round())]);
-    return tr('Katalog: {0} Apps, {1} mit Achievements · Profil-Prüfung {2} von {1} erledigt ({3} „Steam lernt dieses Spiel noch kennen“) · noch etwa {4}',
-        [_fmtNum(cat.apps.length), _fmtNum(totals.length), _fmtNum(sum.checked), _fmtNum(sum.limited), left]);
+    final cat = _catalog;
+    if (cat == null || cat.apps.isEmpty) return tr('Rest von Steam: wartet, bis der Steam-Katalog geladen ist.');
+    final owned = {for (final g in _games) g.appid};
+    final rest = <int, int?>{
+      for (final e in cat.profileCandidates().entries)
+        if (!owned.contains(e.key)) e.key: e.value
+    };
+    final sum = pfSummarize(rest, _profileStatuses);
+    if (sum.open == 0) {
+      return tr('Rest von Steam: alle {0} Spiele mit Achievements geprüft – {1} zählt Steam nicht.',
+          [_fmtNum(sum.total), _fmtNum(sum.limited)]);
+    }
+    final left = _leftText(pfRemainingSeconds(sum.open, pageDelay: _pfDelay));
+    final libOpen = pfSummarize({for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal}, _profileStatuses).open;
+    return libOpen > 0
+        ? tr('Rest von Steam: {0} von {1} Spielen geprüft ({2} zählt Steam nicht) · geht weiter, sobald deine Bibliothek durch ist · noch etwa {3}.',
+            [_fmtNum(sum.checked), _fmtNum(sum.total), _fmtNum(sum.limited), left])
+        : tr('Rest von Steam: {0} von {1} Spielen geprüft ({2} zählt Steam nicht) · noch etwa {3}.',
+            [_fmtNum(sum.checked), _fmtNum(sum.total), _fmtNum(sum.limited), left]);
+  }
+
+  /// v3.8.9: scope or pause changed – save it and let the running check start again with it.
+  void _setProfileScanOptions({String? scope, double? delay}) {
+    final newScope = scope == null ? _profileScanScope : normalizeProfileScope(scope);
+    final newDelay = delay == null ? _profilePageDelay : normalizeProfilePageDelay(delay);
+    _profileDelayCtrl.text = _delayText(newDelay);
+    if (newScope == _profileScanScope && newDelay == _profilePageDelay) {
+      setState(() {});
+      return;
+    }
+    setState(() {
+      _profileScanScope = newScope;
+      _profilePageDelay = newDelay;
+    });
+    _saveUiPref({'profile_scan_scope': newScope, 'profile_page_delay': newDelay});
+    DebugLogger.instance.info('profile', 'scope $newScope, page delay $newDelay');
+    _restartProfileScanSoft();
   }
 
   // -- v3.7.4: cache overview (every cache in steam_cache.db) -------------------------
@@ -11356,7 +11366,9 @@ class _PreviewShellState extends State<PreviewShell>
     final span = cacheIntervalSeconds(doc, rule) ?? 0;
     var text = tr('alle {0} {1}', [_fmtNum(rule.every), _cacheUnitLabel(rule.unit)]);
     if (span > rule.every * kCacheUnitSeconds[rule.unit]!) {
-      text += tr(' (mindestens {0} Min.)', [_fmtNum(span ~/ 60)]);
+      text += span >= 86400 && span % 86400 == 0
+          ? tr(' (mindestens {0} Tage)', [_fmtNum(span ~/ 86400)]) // v3.8.9: profile check
+          : tr(' (mindestens {0} Min.)', [_fmtNum(span ~/ 60)]);
     }
     return text;
   }
@@ -11397,7 +11409,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Rules that act through the caches' own timers (the age of profile answers).
   void _applyCacheRules() {
-    _profileCache?.maxAge = cacheMaxAge(cacheRuleFor(_cacheRules, 'profile_features_cache'));
+    _profileCache?.maxAge = cacheMaxAge(cacheRuleFor(_cacheRules, 'profile_features_cache'), 'profile_features_cache');
   }
 
   Future<void> _setCacheRule(String doc, String unit, int every) async {
@@ -11734,12 +11746,7 @@ class _PreviewShellState extends State<PreviewShell>
             overflow: TextOverflow.ellipsis,
             style: TextStyle(color: color ?? p.text, fontSize: 12, fontWeight: w)));
     return [
-      const SizedBox(height: 14),
-      Divider(color: p.cardBorder, height: 1),
       const SizedBox(height: 10),
-      Text(tr('🗄️ Cache-Verwaltung (steam_cache.db)'),
-          style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 6),
       Wrap(
         spacing: 8,
         runSpacing: 6,
@@ -11762,6 +11769,137 @@ class _PreviewShellState extends State<PreviewShell>
       Text(
           tr('Alle Caches liegen in einer Datei, steam_cache.db (SQLite), im selben Format. Mit „Nur Arbeitsspeicher“ landet nichts auf der Platte; nach jedem Start baut sich alles neu auf.'),
           style: small),
+      // ② the whole Steam catalog
+      _cacheSectionTitle(p, tr('② Steam-Katalog – alle Apps auf Steam')),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          _miniToggleChip(p, tr('Ganzen Steam-Katalog cachen (alle Apps auf Steam, nicht nur meine Bibliothek)'),
+              _catalogCache, (v) {
+            setState(() => _catalogCache = v);
+            _saveUiPref({'catalog_cache': v});
+            if (v) {
+              _ensureCatalog();
+              unawaited(_maybeStartCatalog());
+              _restartProfileScanSoft();
+            } else {
+              _catalogStop = true;
+            }
+          }),
+          TextButton(
+            key: const ValueKey('catalog_update'),
+            onPressed: () => unawaited(_catalogUpdateClicked(rebuild: false)),
+            child: Text(tr('Katalog aktualisieren'), style: TextStyle(color: p.accent, fontSize: 12)),
+          ),
+          TextButton(
+            key: const ValueKey('catalog_rebuild'),
+            onPressed: () => unawaited(_catalogUpdateClicked(rebuild: true)),
+            child: Text(tr('Katalog neu erstellen …'), style: TextStyle(color: p.accent, fontSize: 12)),
+          ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(_catalogStatusText(), key: const ValueKey('catalog_status'), style: TextStyle(color: p.text, fontSize: 12)),
+      const SizedBox(height: 4),
+      Text(tr(kCatalogHintDe, [CacheDir.of(_cacheDataDir)]), style: small),
+      SwitchListTile(
+        key: const ValueKey('catalog_prices'),
+        contentPadding: EdgeInsets.zero,
+        activeThumbColor: p.accent,
+        title: Text(tr('Preise (aktuell + historisch tiefster) für den ganzen Katalog speichern'),
+            style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w600)),
+        value: _catalogPrices,
+        onChanged: (v) => unawaited(_onCatalogPricesToggle(v)),
+      ),
+      Text(
+          tr('Holt langsam (200 Apps, dann 2 Sekunden Pause) für jede kostenpflichtige App des Katalogs den Preis, höchstens einmal am Tag. Den historisch tiefsten Preis gibt es nur mit IsThereAnyDeal-Key. Braucht den fertigen Steam-Katalog.'),
+          style: small),
+      // ③ the Steam-profile check: ONE run, own library first, then the rest of the catalog
+      _cacheSectionTitle(p, tr('③ Steam-Profil-Prüfung – welche Spiele das Steam-Profil mitzählt')),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(tr('Prüfen:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          for (final item in [
+            ('library', tr('nur meine Bibliothek')),
+            ('catalog', tr('erst meine Bibliothek, dann den Rest des Steam-Katalogs (empfohlen)')),
+          ])
+            ChoiceChip(
+              key: ValueKey('profile_scope_${item.$1}'),
+              label: Text(item.$2, style: const TextStyle(fontSize: 11.5)),
+              selected: _profileScanScope == item.$1,
+              onSelected: (_) => _setProfileScanOptions(scope: item.$1),
+            ),
+        ],
+      ),
+      const SizedBox(height: 6),
+      Text(_profileStatusText(), key: const ValueKey('profile_scan_status'), style: TextStyle(color: p.text, fontSize: 12)),
+      if (_profileCatalogStatusText().isNotEmpty) ...[
+        const SizedBox(height: 2),
+        Text(_profileCatalogStatusText(),
+            key: const ValueKey('profile_catalog_status'), style: TextStyle(color: p.text, fontSize: 12)),
+      ],
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(
+          key: const ValueKey('profile_rescan'),
+          onPressed: _restartProfileScan,
+          child: Text(tr('Prüfung neu starten …'), style: TextStyle(color: p.accent, fontSize: 12)),
+        ),
+      ),
+      Text(
+          tr('Das ist EINE Prüfung in zwei Etappen, nicht zwei Prüfungen gleichzeitig: erst deine eigenen Spiele (erste Zeile), dann alle anderen Spiele auf Steam mit Achievements (zweite Zeile) – wie eine Volkszählung, die zuerst deine Straße zählt und danach den Rest des Landes. Die zweite Etappe braucht nur die Katalog-Statistik und das Achievement-Potenzial der Free Packages; für die Profil-Zahl im Achievements-Reiter reicht „nur meine Bibliothek“. Antworten gelten mindestens 7 Tage als frisch, auch wenn eine kürzere Aktualisierungsregel eingestellt ist – sonst finge die Prüfung wieder bei deiner Bibliothek an, bevor sie je beim Rest von Steam ankommt.'),
+          style: small),
+      const SizedBox(height: 4),
+      Text(tr(kPfScanHintDe), style: small),
+      // ④ catalog statistics, right here instead of an extra window
+      Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          key: const ValueKey('catalog_stats_tile'),
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 6),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          iconColor: p.accent,
+          collapsedIconColor: p.muted,
+          title: Text(tr('④ Katalog-Statistik'),
+              style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w800)),
+          children: [
+            if (!_catalogCache)
+              Text(tr('Aus – nur die Spiele deiner Bibliothek werden geprüft und gecacht.'), style: small)
+            else ...[
+              for (final (what, count) in catalogStatsRows())
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Row(children: [
+                    Expanded(child: Text(what, style: TextStyle(color: p.text, fontSize: 12))),
+                    Text(count,
+                        style: TextStyle(color: p.text, fontSize: 12, fontFeatures: const [FontFeature.tabularFigures()])),
+                  ]),
+                ),
+              const SizedBox(height: 4),
+              Text(tr('Alles stammt aus steam_catalog.json im Cache-Ordner. Preise und Rabatte sind die des deutschen Stores und werden einmal am Tag neu gelesen.'),
+                  style: small),
+            ],
+            Wrap(spacing: 8, children: [
+              TextButton(
+                onPressed: () => setState(() {}),
+                child: Text(tr('Aktualisieren'), style: TextStyle(color: p.accent, fontSize: 12)),
+              ),
+              TextButton(
+                onPressed: () => unawaited(_showAchPotential()),
+                child: Text(tr('Achievement-Potenzial …'), style: TextStyle(color: p.accent, fontSize: 12)),
+              ),
+            ]),
+          ],
+        ),
+      ),
+      // ⑤ every cache in one table, with what the selected one is for
+      _cacheSectionTitle(p, tr('⑤ Alle Caches im Überblick (Zeile anklicken für eine Erklärung)')),
       const SizedBox(height: 8),
       Row(children: [
         cell(tr('Cache'), flex: 4, color: p.muted, w: FontWeight.w700),
@@ -11808,6 +11946,24 @@ class _PreviewShellState extends State<PreviewShell>
             ),
         ]),
       ),
+      const SizedBox(height: 6),
+      Text('${_cacheName(_cacheSel)}: ${_cacheDesc(_cacheSel)}',
+          key: const ValueKey('cache_desc'), style: TextStyle(color: p.accent, fontSize: 12, height: 1.35)),
+      const SizedBox(height: 6),
+      Text(tr('{0} Caches • {1}', [_cacheInfo.length, where]),
+          key: const ValueKey('cache_summary'), style: TextStyle(color: p.accentSecondary, fontSize: 12)),
+      // Advanced (folded): refresh rules, single-cache buttons, page pause, SQLite details
+      Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          key: const ValueKey('cache_advanced'),
+          tilePadding: EdgeInsets.zero,
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          iconColor: p.accent,
+          collapsedIconColor: p.muted,
+          title: Text(tr('Erweitert: Aktualisierungsregeln, einzelne Caches, Tempo'),
+              style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          children: [
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
@@ -11885,31 +12041,71 @@ class _PreviewShellState extends State<PreviewShell>
           child: Text(tr('Übersicht neu laden'), style: const TextStyle(fontSize: 12)),
         ),
       ]),
-      const SizedBox(height: 6),
-      Text(tr('{0} Caches • {1}', [_cacheInfo.length, where]),
-          key: const ValueKey('cache_summary'), style: TextStyle(color: p.accentSecondary, fontSize: 12)),
       const SizedBox(height: 4),
       Text(
           tr('Ein eigener Takt gilt erst, wenn der Cache fertig ist und gerade nichts läuft. Zum Schutz vor Steam-Sperren gibt es eine Untergrenze: 60 Minuten für Katalog, Profil-Prüfung und Free-Packages-Suche, 15 Minuten für den Rest.'),
           style: small),
-      SwitchListTile(
-        key: const ValueKey('catalog_prices'),
-        contentPadding: EdgeInsets.zero,
-        activeThumbColor: p.accent,
-        title: Text(tr('Preise (aktuell + historisch tiefster) für den ganzen Katalog speichern'),
-            style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w600)),
-        value: _catalogPrices,
-        onChanged: (v) => unawaited(_onCatalogPricesToggle(v)),
+      const SizedBox(height: 4),
+      Text(tr('Ausnahme: Die Steam-Profil-Prüfung behält ihre Antworten mindestens 7 Tage, egal was die Regel sagt – ein kompletter Durchlauf durch den Katalog dauert etwa zwei Tage.'),
+          style: small),
+      const SizedBox(height: 10),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(tr('Pause zwischen zwei Store-Seiten der Profil-Prüfung (Sekunden, empfohlen: 2):'),
+              style: TextStyle(color: p.text, fontSize: 12.5)),
+          SizedBox(
+            width: 70,
+            child: TextField(
+              key: const ValueKey('profile_page_delay'),
+              controller: _profileDelayCtrl,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              style: TextStyle(color: p.text, fontSize: 12.5),
+              decoration: const InputDecoration(isDense: true),
+              onSubmitted: (v) => _setProfileScanOptions(delay: double.tryParse(v.trim().replaceAll(',', '.'))),
+            ),
+          ),
+        ],
       ),
-      Text(
-          tr('Holt langsam (200 Apps, dann 2 Sekunden Pause) für jede kostenpflichtige App des Katalogs den Preis, höchstens einmal am Tag. Den historisch tiefsten Preis gibt es nur mit IsThereAnyDeal-Key. Braucht den fertigen Steam-Katalog.'),
+      const SizedBox(height: 4),
+      Text(tr('Kürzer = schneller, aber Steam antwortet früher mit „zu viele Anfragen“, und dann muss die App sowieso 60 Sekunden warten. Länger = schonender. 2 Sekunden (plus etwa eine halbe Sekunde Ladezeit) ≈ 1.400 Spiele pro Stunde, etwa zwei Tage für den ganzen Katalog.'),
           style: small),
       const SizedBox(height: 4),
       Text(
           tr('Zum Ansehen und Durchsuchen: steam_cache.db mit „DB Browser for SQLite“ (kostenlos) öffnen – {0}. Anleitung im Wiki.', [dbFile]),
           style: small),
+          ],
+        ),
+      ),
     ];
   }
+
+  Widget _cacheSectionTitle(AppPalette p, String text) => Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 6),
+        child: Text(text, style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w800)),
+      );
+
+  /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
+  String _cacheDesc(String doc) => tr(const {
+        'steam_catalog':
+            'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',
+        'profile_features_cache':
+            'eine Antwort pro Spiel: Zählt das Steam-Profil seine Achievements mit oder nicht („Steam lernt dieses Spiel noch kennen“). Füllt die Profil-Prüfung (③), eine Store-Seite nach der anderen; Antworten bleiben mindestens 7 Tage.',
+        'free_cache':
+            'die kostenlosen Pakete, die die Store-Suche gefunden hat, je Typ (Spiele, DLC, Software …). Füllt die Suche im Free-Packages-Reiter; Aktualisieren durchsucht den Store erneut, die Liste bleibt.',
+        'appdetails_cache':
+            'füllt sich nur BEI BEDARF beim Einlösen von Free Packages, und nur für Apps, die der Steam-Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Mit eingeschaltetem Katalog bleibt er deshalb klein – ein paar Dutzend Einträge sind normal, kein Fehler. Eine Aktualisierungsregel markiert die Einträge nur als alt; geladen wird erst, wenn ein Einlösen sie braucht.',
+        'prices_cache':
+            'aktuelle und niedrigste Preise. Füllt sich bei Bedarf für das Preis-Ziel, und für den ganzen Katalog, wenn „Preise für den ganzen Katalog“ (②) an ist.',
+        'store_tags_cache':
+            'das Haupt-Tag deiner Spiele im Store, damit sie in Steam-Sammlungen einsortiert werden können. Füllt sich bei Bedarf beim Aufräumen der Sammlungen.',
+        'license_kinds_cache':
+            'was jede deiner Lizenzen ist (Spiel, Demo, DLC, Software …), für das Lizenz-Aufräumen. Füllt sich bei Bedarf.',
+        'ludusavi_manifest':
+            'wo Spiele ihre Spielstände ablegen (aus dem Ludusavi-Projekt). Wird einmal geladen; Aktualisieren fragt nur bei GitHub, ob es eine neuere Version gibt.',
+      }[doc] ?? '');
 
   /// v3.6.2: move every cache to [custom] ('' = `<data folder>\cache`) and read them from there.
   Future<void> _applyCacheDir(String custom) async {
@@ -13900,7 +14096,14 @@ class _PreviewShellState extends State<PreviewShell>
           ]),
 
           // Card 2: Cover Image Cache & Package Cache (in Documents)
-          _settingsCard(p, tr('🖼️ Bilder-Cache & Paket-Cache (in Dokumente)'), [
+          // v3.8.9: ONE place for every cache – folder, storage, covers, Steam catalog,
+          // profile check, catalog statistics, the cache table and (folded) the rules
+          _settingsCard(p, tr('🗄️ Cache & Steam-Katalog (steam_cache.db)'), [
+            Text(
+              tr('Alles, was sich die App von Steam merkt, damit sie nicht noch einmal fragen muss – an einem Platz. Stell es dir als Notizblock der App vor: Was hier steht, lässt sich jederzeit neu von Steam laden; Löschen kostet also nie Fortschritt. Deine Einstellungen und dein Fortschritt liegen NICHT hier.'),
+              style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
+            ),
+            _cacheSectionTitle(p, tr('① Wo die Caches liegen')),
             Text(
               tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und alle übrigen Caches in steam_cache.db.', [CacheDir.of(dataDir)]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
@@ -14381,61 +14584,10 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: _explainAchCounts,
                   child: Text(tr('Warum zwei Zahlen?'), style: TextStyle(color: p.accent, fontSize: 12)),
                 ),
-                TextButton(
-                  onPressed: _restartProfileScan,
-                  child: Text(tr('Prüfung neu starten …'), style: TextStyle(color: p.accent, fontSize: 12)),
-                ),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),
-            // v3.5.6: how far the Steam-profile check is + what it does
-            const SizedBox(height: 8),
-            Text(_profileStatusText(),
-                key: const ValueKey('profile_scan_status'), style: TextStyle(color: p.text, fontSize: 12)),
-            const SizedBox(height: 4),
-            Text(tr(kPfScanHintDe), style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
-            // v3.6.2: the same answers for EVERY app on Steam
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                _miniToggleChip(p, tr('Ganzen Steam-Katalog cachen (alle Apps auf Steam, nicht nur meine Bibliothek)'),
-                    _catalogCache, (v) {
-                  setState(() => _catalogCache = v);
-                  _saveUiPref({'catalog_cache': v});
-                  if (v) {
-                    _ensureCatalog();
-                    unawaited(_maybeStartCatalog());
-                    _restartProfileScanSoft();
-                  } else {
-                    _catalogStop = true;
-                  }
-                }),
-                TextButton(
-                  key: const ValueKey('catalog_update'),
-                  onPressed: () => unawaited(_catalogUpdateClicked(rebuild: false)),
-                  child: Text(tr('Katalog aktualisieren'), style: TextStyle(color: p.accent, fontSize: 12)),
-                ),
-                TextButton(
-                  key: const ValueKey('catalog_rebuild'),
-                  onPressed: () => unawaited(_catalogUpdateClicked(rebuild: true)),
-                  child: Text(tr('Katalog neu erstellen …'), style: TextStyle(color: p.accent, fontSize: 12)),
-                ),
-                TextButton(
-                  key: const ValueKey('catalog_stats'),
-                  onPressed: () => unawaited(_showCatalogStats()),
-                  child: Text(tr('Katalog-Statistik …'), style: TextStyle(color: p.accent, fontSize: 12)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(_catalogStatusText(),
-                key: const ValueKey('catalog_status'), style: TextStyle(color: p.text, fontSize: 12)),
-            const SizedBox(height: 4),
-            Text(tr(kCatalogHintDe, [CacheDir.of(_cacheDataDir)]),
-                style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
+            // v3.8.9: profile check + Steam catalog moved to the card "Cache & Steam catalog"
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,

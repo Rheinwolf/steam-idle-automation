@@ -76,6 +76,8 @@ class AppConfig {
     this.cacheStorage = 'file',
     this.cacheRefresh = const {},
     this.catalogPrices = false,
+    this.profileScanScope = 'catalog',
+    this.profilePageDelay = 2.0,
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
@@ -266,6 +268,12 @@ class AppConfig {
 
   /// v3.7.4: keep prices (current + lowest ever) for the whole catalog (`catalog_prices`).
   final bool catalogPrices;
+
+  /// v3.8.9: Steam-profile check: `library` only, or library first and then the `catalog`.
+  final String profileScanScope;
+
+  /// v3.8.9: seconds between two store pages of the profile check (1–60, default 2).
+  final double profilePageDelay;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
   final String playtimeOrder;
@@ -698,6 +706,8 @@ class ConfigStore {
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
             cacheRefresh: normalizeCacheRules(raw['cache_refresh']),
             catalogPrices: raw['catalog_prices'] == true,
+            profileScanScope: normalizeProfileScope(raw['profile_scan_scope']),
+            profilePageDelay: normalizeProfilePageDelay(raw['profile_page_delay']),
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,

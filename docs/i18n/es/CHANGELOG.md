@@ -17,6 +17,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Plantillas, plantillas propias, exportación CSV**, columnas a elegir con precio por logro, doble clic abre la página de la tienda; todas las opciones en `config.json` (`store_search_*`).
 - **Tras actualizar:** el catálogo pide una vez a Steam los campos nuevos (reseñas, fecha, plataformas, etiquetas; unos 25 minutos en segundo plano). Los nombres de etiquetas vienen de Steam y se guardan 7 días en caché.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.8.9] – 2026-12-21
+
+### Cambiado – Caché y catálogo de Steam en un solo lugar
+- **Todo en un grupo:** *Temas y ajustes → Caché y catálogo de Steam* reúne ahora la carpeta y el almacenamiento de la caché, el catálogo de Steam (actualizar, reconstruir, precios), la comprobación del perfil de Steam, las estadísticas del catálogo (desplegables, sin ventana aparte) y la lista de todas las cachés – numeradas de ① a ⑤, cada una con una breve explicación. Un clic en una caché de la lista muestra qué contiene y cuándo se llena. Las reglas de actualización, las cachés individuales y la velocidad están en *Avanzado*.
+- **Comprobación del perfil de Steam corregida:** es UNA comprobación en dos etapas – primero tu biblioteca, luego el resto de juegos de Steam con logros. Con una regla de actualización más corta que una pasada completa (p. ej. cada 6 horas), las respuestas caducaban antes de llegar a la segunda etapa y la comprobación volvía a empezar por la biblioteca una y otra vez. Ahora las respuestas siguen siendo válidas al menos 7 días, diga lo que diga la regla.
+- **Nuevas opciones:** qué se comprueba (*solo mi biblioteca* o *mi biblioteca y luego el resto del catálogo* – recomendado) y la pausa entre dos páginas de la tienda (1–60 s, recomendado 2). Ambas se guardan en `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Pocas entradas en «Detalles de apps» es normal:** esa caché solo se llena cuando hace falta al canjear paquetes gratuitos, y solo para apps que el catálogo no puede responder (p. ej. el juego base de un mod). La explicación ahora lo dice.
 
 ## [3.8.8] – 2026-12-21
 

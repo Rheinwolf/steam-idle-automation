@@ -1250,17 +1250,7 @@ class App(StoreSearchTabMixin):
         ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._update_storage_preview()
-        # v3.6.2: caches in a folder of their own (default <data folder>\cache, or any folder)
-        cache_row = ttk.Frame(source)
-        self.vars["cache_dir"] = tk.StringVar(value=str(cfg.CACHE_DIR))
-        ttk.Entry(cache_row, textvariable=self.vars["cache_dir"], width=48, state="readonly").pack(side="left")
-        ttk.Button(cache_row, text=t("storage_browse"), command=self.on_browse_cache_dir).pack(side="left", padx=(6, 0))
-        ttk.Button(cache_row, text=t("cache_dir_default_btn"), command=lambda: self._set_cache_dir("")
-                   ).pack(side="left", padx=(6, 0))
-        ttk.Button(cache_row, text=t("storage_open"), command=self.on_open_cache_dir).pack(side="left", padx=(6, 0))
-        field(source, 5, "cache_dir", cache_row)
-        ttk.Label(source, text=t("cache_dir_hint"), style="Muted.TLabel", wraplength=760, justify="left"
-                  ).grid(row=6, column=1, columnspan=2, sticky="w", pady=(0, 2))
+        # v3.8.9: the cache folder moved to the group "Cache & Steam catalog"
         self._steam_library_labels = {mode: t("steam_library_" + mode) for mode in ("steamclient", "game")}
         self.vars["steam_library"] = tk.StringVar(
             value=self._steam_library_labels.get(s.steam_library, self._steam_library_labels["steamclient"]))
@@ -1418,34 +1408,7 @@ class App(StoreSearchTabMixin):
         count_row.grid(row=17, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("ach_count_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=18, column=0, columnspan=3, sticky="w", pady=(0, 2))
-        # v3.5.6: how far the Steam-profile check is + start it over (cache deleted)
-        scan_row = ttk.Frame(extras)
-        self._profile_status_var = tk.StringVar(value=self._profile_status_text())
-        ttk.Label(scan_row, textvariable=self._profile_status_var).pack(side="left")
-        self.btn_profile_rescan = ttk.Button(scan_row, text=t("ach_scan_restart_btn"),
-                                             command=self.on_restart_profile_scan)
-        self.btn_profile_rescan.pack(side="left", padx=(12, 0))
-        scan_row.grid(row=19, column=0, columnspan=3, sticky="w", pady=(6, 2))
-        ttk.Label(extras, text=t("ach_scan_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=20, column=0, columnspan=3, sticky="w", pady=(0, 2))
-        # v3.6.2: the same answers for EVERY app on Steam (steam_catalog.json), update or rebuild
-        cat_row = ttk.Frame(extras)
-        self.vars["catalog_cache"] = tk.BooleanVar(value=s.catalog_cache)
-        ttk.Checkbutton(cat_row, text=t("catalog_cache"), variable=self.vars["catalog_cache"],
-                        command=self._on_catalog_toggle).pack(side="left")
-        self.btn_catalog_update = ttk.Button(cat_row, text=t("catalog_update_btn"),
-                                             command=lambda: self.on_catalog_update(rebuild=False))
-        self.btn_catalog_update.pack(side="left", padx=(12, 0))
-        self.btn_catalog_rebuild = ttk.Button(cat_row, text=t("catalog_rebuild_btn"),
-                                              command=lambda: self.on_catalog_update(rebuild=True))
-        self.btn_catalog_rebuild.pack(side="left", padx=(8, 0))
-        ttk.Button(cat_row, text=t("catalog_stats_btn"), command=self.on_catalog_stats).pack(side="left", padx=(8, 0))
-        cat_row.grid(row=21, column=0, columnspan=3, sticky="w", pady=(8, 2))
-        self._catalog_status_var = tk.StringVar(value=self._catalog_status_text())
-        ttk.Label(extras, textvariable=self._catalog_status_var, wraplength=820, justify="left"
-                  ).grid(row=22, column=0, columnspan=3, sticky="w", pady=(2, 2))
-        ttk.Label(extras, text=t("catalog_hint", folder=str(cfg.CACHE_DIR)), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=23, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # v3.8.9: profile check + catalog moved to the group "Cache & Steam catalog"
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -5467,7 +5430,8 @@ class App(StoreSearchTabMixin):
                   if g.achievements_total is not None and g.achievements_total > 0}
         if not totals:
             return
-        if self.settings.catalog_cache and self._catalog is not None:
+        if (self.settings.catalog_cache and self._catalog is not None
+                and self.settings.profile_scan_scope == "catalog"):   # v3.8.9: "library only" stops here
             # v3.6.2: the rest of Steam after the own games (dict order = library first)
             # v3.6.3: only apps that really have achievements (store details), no store-less ghosts twice
             for appid, count in self._catalog.profile_candidates().items():
@@ -5506,6 +5470,7 @@ class App(StoreSearchTabMixin):
                     self.events.put(("call", lambda: self._append(
                         self.t("ach_count_scan_start", n=len(todo)), component="profile")))
                 prog = profile_features.scan(totals, cache, on_progress=on_progress,
+                                             page_delay=float(self.settings.profile_page_delay),
                                              should_stop=lambda: self._profile_scan_stop
                                              or gen != self._profile_scan_gen
                                              or not self.settings.ach_count_steam)
@@ -5545,7 +5510,7 @@ class App(StoreSearchTabMixin):
         summ = profile_features.summarize(totals, self._profile_statuses)
         if self._profile_scan_running and summ.open:
             done, total = summ.checked, summ.total   # v3.6.2: library only, the catalog has its own line
-            minutes = max(1, round(profile_features.remaining_seconds(max(0, total - done)) / 60))
+            minutes = max(1, round(profile_features.remaining_seconds(max(0, total - done), float(self.settings.profile_page_delay)) / 60))
             return t("ach_scan_status_running", done=self._num(done), total=self._num(total),
                      minutes=self._num(minutes))
         if summ.open:
@@ -5553,11 +5518,81 @@ class App(StoreSearchTabMixin):
         return t("ach_scan_status_done", total=self._num(summ.total), full=self._num(summ.full),
                  limited=self._num(summ.limited), unknown=self._num(summ.unknown))
 
+    def _profile_catalog_status_text(self) -> str:
+        """v3.8.9: second line of the profile check – the rest of the Steam catalog (own games excluded)."""
+        t = self.t
+        if not self.settings.ach_count_steam:
+            return ""
+        if not self.settings.catalog_cache:
+            return t("profile_catalog_off_catalog")
+        if self.settings.profile_scan_scope != "catalog":
+            return t("profile_catalog_off_scope")
+        cat = self._catalog
+        if cat is None or not cat.apps:
+            return t("profile_catalog_wait")
+        owned = {g.appid for g in (self.games or [])}
+        rest = {a: c for a, c in cat.profile_candidates().items() if a not in owned}
+        summ = profile_features.summarize(rest, self._profile_statuses)
+        if not summ.open:
+            return t("profile_catalog_done", total=self._num(summ.total), limited=self._num(summ.limited))
+        secs = profile_features.remaining_seconds(summ.open, float(self.settings.profile_page_delay))
+        left = (t("catalog_left_h", n=self._num(round(secs / 3600))) if secs >= 5400
+                else t("catalog_left_min", n=self._num(max(0, round(secs / 60)))))
+        lib_open = profile_features.summarize(
+            {g.appid: g.achievements_total for g in (self.games or [])
+             if g.achievements_total is not None and g.achievements_total > 0}, self._profile_statuses).open
+        key = "profile_catalog_waits_library" if lib_open else "profile_catalog_running"
+        return t(key, done=self._num(summ.checked), total=self._num(summ.total),
+                 limited=self._num(summ.limited), left=left)
+
+    def _num_text(self, value: float) -> str:
+        """2.0 -> "2", 2.5 -> "2.5" (or "2,5" where the language writes a decimal comma)."""
+        text = f"{float(value):g}"
+        return text.replace(".", ",") if decimal_comma(self.t.language) else text
+
+    def _on_profile_scan_option(self) -> None:
+        """v3.8.9: scope (library / library + catalog) and the pause between two store pages."""
+        s = self.settings
+        changed = False
+        if "profile_scan_scope" in self.vars:
+            label = self.vars["profile_scan_scope"].get()
+            scope = next((k for k, v in getattr(self, "_profile_scope_labels", {}).items() if v == label),
+                         s.profile_scan_scope)
+            if scope != s.profile_scan_scope:
+                s.profile_scan_scope = scope
+                changed = True
+                dlog_info("profile", f"scope: {scope}")
+        if "profile_page_delay" in self.vars:
+            try:
+                delay = float(str(self.vars["profile_page_delay"].get()).replace(",", "."))
+            except ValueError:
+                delay = s.profile_page_delay
+            delay = min(cfg.PROFILE_PAGE_DELAY_MAX, max(cfg.PROFILE_PAGE_DELAY_MIN, delay))
+            if abs(delay - s.profile_page_delay) > 1e-9:
+                s.profile_page_delay = delay
+                changed = True
+                dlog_info("profile", f"page delay: {delay}")
+            self.vars["profile_page_delay"].set(self._num_text(s.profile_page_delay))
+        if changed:
+            self._save_settings(s)
+            if self._profile_scan_running:      # stop after the current page, start again with the new options
+                self._profile_scan_stop = True
+                self._profile_scan_again = True
+            else:
+                self._start_profile_scan()
+        self._refresh_profile_status()
+
     def _refresh_profile_status(self) -> None:
         var = self._profile_status_var
         if var is not None:
             try:
                 var.set(self._profile_status_text())
+            except tk.TclError:
+                pass
+        pvar = getattr(self, "_profile_catalog_var", None)
+        if pvar is not None:
+            try:
+                pvar.set(self._profile_catalog_status_text())
             except tk.TclError:
                 pass
         cvar = self._catalog_status_var
@@ -5615,19 +5650,128 @@ class App(StoreSearchTabMixin):
 
     # -- v3.7.4: every cache in one place (steam_cache.db) ----------------------------------
     def _build_cache_group(self, inner: ttk.Frame) -> None:
+        """v3.8.9: ONE place for everything about caches – folder, storage, Steam catalog,
+        Steam-profile check, catalog statistics and the table of every cache. Rules and the
+        rarely needed buttons sit folded under "Advanced"."""
         t, s = self.t, self.settings
         grp = ttk.Labelframe(inner, text=t("cache_group"), padding=(10, 6))
         grp.columnconfigure(1, weight=1)
         self._settings_groups["cache_group"] = grp
+        rows = iter(range(1000))
+
+        def put(widget, pady=(0, 2), sticky="we") -> None:
+            widget.grid(row=next(rows), column=0, columnspan=3, sticky=sticky, pady=pady)
+
+        def hint(text: str, pady=(0, 4)) -> None:
+            put(ttk.Label(grp, text=text, style="Muted.TLabel", wraplength=820, justify="left"), pady)
+
+        def section(key: str) -> None:
+            put(ttk.Label(grp, text=t(key), style="Section.TLabel"), (10, 2))
+
+        hint(t("cache_intro"))
+        # ① where and how
+        section("cache_sec_where")
+        cache_row = ttk.Frame(grp)
+        ttk.Label(cache_row, text=t("cache_dir")).pack(side="left")
+        self.vars["cache_dir"] = tk.StringVar(value=str(cfg.CACHE_DIR))
+        ttk.Entry(cache_row, textvariable=self.vars["cache_dir"], width=44, state="readonly").pack(side="left", padx=(8, 0))
+        ttk.Button(cache_row, text=t("storage_browse"), command=self.on_browse_cache_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("cache_dir_default_btn"), command=lambda: self._set_cache_dir("")
+                   ).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("storage_open"), command=self.on_open_cache_dir).pack(side="left", padx=(6, 0))
+        put(cache_row)
+        hint(t("cache_dir_hint"))
         st_row = ttk.Frame(grp)
         ttk.Label(st_row, text=t("cache_storage")).pack(side="left")
         self.vars["cache_storage"] = tk.StringVar(value=s.cache_storage)
         for value in cache_manager.STORAGES:
             ttk.Radiobutton(st_row, text=t("cache_storage_" + value), value=value, variable=self.vars["cache_storage"],
                             command=self._on_cache_storage).pack(side="left", padx=(10, 0))
-        st_row.grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 2))
-        ttk.Label(grp, text=t("cache_storage_hint"), style="Muted.TLabel", wraplength=820, justify="left"
-                  ).grid(row=1, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        put(st_row)
+        hint(t("cache_storage_hint"))
+        # ② the whole Steam catalog
+        section("cache_sec_catalog")
+        cat_row = ttk.Frame(grp)
+        self.vars["catalog_cache"] = tk.BooleanVar(value=s.catalog_cache)
+        ttk.Checkbutton(cat_row, text=t("catalog_cache"), variable=self.vars["catalog_cache"],
+                        command=self._on_catalog_toggle).pack(side="left")
+        self.btn_catalog_update = ttk.Button(cat_row, text=t("catalog_update_btn"),
+                                             command=lambda: self.on_catalog_update(rebuild=False))
+        self.btn_catalog_update.pack(side="left", padx=(12, 0))
+        self.btn_catalog_rebuild = ttk.Button(cat_row, text=t("catalog_rebuild_btn"),
+                                              command=lambda: self.on_catalog_update(rebuild=True))
+        self.btn_catalog_rebuild.pack(side="left", padx=(8, 0))
+        put(cat_row, (2, 2))
+        self._catalog_status_var = tk.StringVar(value=self._catalog_status_text())
+        put(ttk.Label(grp, textvariable=self._catalog_status_var, wraplength=820, justify="left"))
+        hint(t("catalog_hint", folder=str(cfg.CACHE_DIR)))
+        self.vars["catalog_prices"] = tk.BooleanVar(value=s.catalog_prices)
+        put(ttk.Checkbutton(grp, text=t("catalog_prices"), variable=self.vars["catalog_prices"],
+                            command=self._on_catalog_prices_toggle))
+        hint(t("catalog_prices_hint"))
+        # ③ the Steam-profile check (one run: own library first, then the rest of the catalog)
+        section("cache_sec_profile")
+        scope_row = ttk.Frame(grp)
+        ttk.Label(scope_row, text=t("profile_scope_label")).pack(side="left")
+        self._profile_scope_labels = {k: t("profile_scope_" + k) for k in cfg.PROFILE_SCAN_SCOPES}
+        self.vars["profile_scan_scope"] = tk.StringVar(
+            value=self._profile_scope_labels.get(s.profile_scan_scope, self._profile_scope_labels["catalog"]))
+        scope_box = ttk.Combobox(scope_row, values=list(self._profile_scope_labels.values()), width=52,
+                                 state="readonly", textvariable=self.vars["profile_scan_scope"])
+        scope_box.pack(side="left", padx=(8, 0))
+        scope_box.bind("<<ComboboxSelected>>", lambda _e: self._on_profile_scan_option())
+        put(scope_row, (2, 2))
+        self._profile_status_var = tk.StringVar(value=self._profile_status_text())
+        put(ttk.Label(grp, textvariable=self._profile_status_var, wraplength=820, justify="left"))
+        self._profile_catalog_var = tk.StringVar(value=self._profile_catalog_status_text())
+        put(ttk.Label(grp, textvariable=self._profile_catalog_var, wraplength=820, justify="left"))
+        scan_row = ttk.Frame(grp)
+        self.btn_profile_rescan = ttk.Button(scan_row, text=t("ach_scan_restart_btn"),
+                                             command=self.on_restart_profile_scan)
+        self.btn_profile_rescan.pack(side="left")
+        put(scan_row, (2, 2))
+        hint(t("profile_scan_explain"))
+        hint(t("ach_scan_hint"))
+        # ④ catalog statistics, right here instead of an extra window
+        stats_btn = ttk.Button(grp, text=t("cache_sec_stats") + " ▸", style="Compact.TButton")
+        put(stats_btn, (10, 2), "w")
+        stats = ttk.Frame(grp)
+        stats_tree = ttk.Treeview(stats, columns=("what", "count"), show="headings", height=18)
+        stats_tree.heading("what", text=t("catalog_stats_col_what"))
+        stats_tree.heading("count", text=t("catalog_stats_col_count"))
+        stats_tree.column("what", width=430, anchor="w")
+        stats_tree.column("count", width=170, anchor="e")
+        stats_tree.pack(fill="x")
+        ttk.Label(stats, text=t("catalog_stats_hint"), style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(fill="x", pady=(2, 2))
+        stats_bar = ttk.Frame(stats)
+        stats_bar.pack(fill="x")
+        self._catalog_stats_tree = stats_tree
+
+        def fill_stats() -> None:
+            stats_tree.delete(*stats_tree.get_children())
+            if not self.settings.catalog_cache:
+                stats_tree.insert("", "end", values=(t("catalog_status_off"), ""))
+                return
+            for what, count in self.catalog_stats_rows():
+                stats_tree.insert("", "end", values=(what, count))
+
+        ttk.Button(stats_bar, text=t("catalog_stats_refresh"), command=fill_stats).pack(side="left")
+        ttk.Button(stats_bar, text=t("ach_pot_btn"), command=self.on_ach_potential).pack(side="left", padx=(8, 0))
+        stats_row = next(rows)
+
+        def toggle_stats() -> None:
+            if stats.winfo_ismapped():
+                stats.grid_remove()
+                stats_btn.configure(text=t("cache_sec_stats") + " ▸")
+            else:
+                stats.grid(row=stats_row, column=0, columnspan=3, sticky="we", pady=(0, 4))
+                stats_btn.configure(text=t("cache_sec_stats") + " ▾")
+                fill_stats()
+
+        stats_btn.configure(command=toggle_stats)
+        # ⑤ every cache in one table, with what the selected one is for
+        section("cache_sec_table")
         cols = ("entries", "size", "changed", "rule")
         tree = ttk.Treeview(grp, columns=cols, show="tree headings", height=len(cache_manager.CACHES),
                             selectmode="browse")
@@ -5638,10 +5782,20 @@ class App(StoreSearchTabMixin):
             tree.column(col, width=width, stretch=col == "rule", anchor="e" if col in ("entries", "size") else "w")
         for doc in cache_manager.CACHES:
             tree.insert("", "end", iid=doc, text=t("cache_name_" + doc))
-        tree.grid(row=2, column=0, columnspan=3, sticky="we", pady=(0, 4))
+        put(tree, (0, 4))
         tree.bind("<<TreeviewSelect>>", lambda _e: self._on_cache_select())
         self._cache_tree = tree
-        rule_row = ttk.Frame(grp)
+        self._cache_desc_var = tk.StringVar(value="")
+        put(ttk.Label(grp, textvariable=self._cache_desc_var, style="Hint.TLabel", wraplength=820, justify="left"),
+            (0, 4))
+        self._cache_summary_var = tk.StringVar(value="")
+        put(ttk.Label(grp, textvariable=self._cache_summary_var, wraplength=820, justify="left"))
+        # Advanced (folded): refresh rules, single-cache buttons, page pause, SQLite details
+        adv_btn = ttk.Button(grp, text=t("cache_advanced") + " ▸", style="Compact.TButton")
+        put(adv_btn, (6, 2), "w")
+        adv = ttk.Frame(grp)
+        adv.columnconfigure(0, weight=1)
+        rule_row = ttk.Frame(adv)
         ttk.Label(rule_row, text=t("cache_rule")).pack(side="left")
         self._cache_unit_labels = {u: t("cache_unit_" + u) for u in cache_manager.UNITS}
         self.vars["cache_rule_unit"] = tk.StringVar(value=self._cache_unit_labels[cache_manager.UNIT_AUTO])
@@ -5656,32 +5810,48 @@ class App(StoreSearchTabMixin):
         spin.bind("<Return>", lambda _e: self._on_cache_rule_change())
         spin.bind("<FocusOut>", lambda _e: self._on_cache_rule_change())
         self._cache_every_spin = spin
-        rule_row.grid(row=3, column=0, columnspan=3, sticky="w", pady=(0, 2))
-        act_row = ttk.Frame(grp)
+        rule_row.pack(anchor="w", pady=(0, 2))
+        ttk.Label(adv, text=t("cache_rule_hint") + " " + t("cache_rule_profile_hint"), style="Muted.TLabel",
+                  wraplength=780, justify="left").pack(anchor="w", pady=(0, 4))
+        act_row = ttk.Frame(adv)
         for key, cmd in (("cache_refresh_btn", self.on_cache_refresh), ("cache_delete_btn", self.on_cache_delete),
                          ("cache_export_btn", self.on_cache_export)):
             ttk.Button(act_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
-        act_row.grid(row=4, column=0, columnspan=3, sticky="w", pady=(2, 2))
-        all_row = ttk.Frame(grp)
+        act_row.pack(anchor="w", pady=(2, 2))
+        all_row = ttk.Frame(adv)
         for key, cmd in (("cache_refresh_all_btn", self.on_cache_refresh_all),
                          ("cache_delete_all_btn", self.on_cache_delete_all),
                          ("cache_delete_catalog_btn", self.on_cache_delete_catalog),
                          ("cache_overview_reload_btn", self._refresh_cache_overview)):
             ttk.Button(all_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
-        all_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(2, 2))
-        self._cache_summary_var = tk.StringVar(value="")
-        ttk.Label(grp, textvariable=self._cache_summary_var, wraplength=820, justify="left"
-                  ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 2))
-        ttk.Label(grp, text=t("cache_rule_hint"), style="Muted.TLabel", wraplength=820, justify="left"
-                  ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 4))
-        self.vars["catalog_prices"] = tk.BooleanVar(value=s.catalog_prices)
-        ttk.Checkbutton(grp, text=t("catalog_prices"), variable=self.vars["catalog_prices"],
-                        command=self._on_catalog_prices_toggle).grid(row=8, column=0, columnspan=3, sticky="w")
-        ttk.Label(grp, text=t("catalog_prices_hint"), style="Muted.TLabel", wraplength=820, justify="left"
-                  ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(0, 4))
-        ttk.Label(grp, text=t("cache_sqlite_hint", file=str(cache_store.db_path(cfg.CACHE_DIR))),
-                  style="Muted.TLabel", wraplength=820, justify="left"
-                  ).grid(row=10, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        all_row.pack(anchor="w", pady=(2, 6))
+        delay_row = ttk.Frame(adv)
+        ttk.Label(delay_row, text=t("profile_delay_label")).pack(side="left")
+        self.vars["profile_page_delay"] = tk.StringVar(value=self._num_text(s.profile_page_delay))
+        delay_spin = ttk.Spinbox(delay_row, from_=cfg.PROFILE_PAGE_DELAY_MIN, to=cfg.PROFILE_PAGE_DELAY_MAX,
+                                 increment=0.5, width=6, textvariable=self.vars["profile_page_delay"],
+                                 command=self._on_profile_scan_option)
+        delay_spin.pack(side="left", padx=(8, 0))
+        delay_spin.bind("<Return>", lambda _e: self._on_profile_scan_option())
+        delay_spin.bind("<FocusOut>", lambda _e: self._on_profile_scan_option())
+        delay_row.pack(anchor="w", pady=(2, 2))
+        ttk.Label(adv, text=t("profile_delay_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        ttk.Label(adv, text=t("cache_sqlite_hint", file=str(cache_store.db_path(cfg.CACHE_DIR))),
+                  style="Muted.TLabel", wraplength=780, justify="left").pack(anchor="w", pady=(0, 2))
+        adv_row = next(rows)
+
+        def toggle_adv() -> None:
+            if adv.winfo_ismapped():
+                adv.grid_remove()
+                adv_btn.configure(text=t("cache_advanced") + " ▸")
+            else:
+                adv.grid(row=adv_row, column=0, columnspan=3, sticky="we", pady=(2, 0))
+                adv_btn.configure(text=t("cache_advanced") + " ▾")
+
+        adv_btn.configure(command=toggle_adv)
+        self._cache_adv_toggle = toggle_adv
+        self._cache_stats_toggle = toggle_stats
         tree.selection_set("steam_catalog")
         self._refresh_cache_overview()
         self.root.after(self.CACHE_OVERVIEW_TICK_MS, self._cache_overview_tick)
@@ -5761,6 +5931,9 @@ class App(StoreSearchTabMixin):
         if "cache_rule_unit" not in self.vars:
             return
         doc = self._selected_cache()
+        dvar = getattr(self, "_cache_desc_var", None)
+        if dvar is not None:   # v3.8.9: what the selected cache is for, when it fills, what a rule does
+            dvar.set(self.t("cache_name_" + doc) + ": " + self.t("cache_desc_" + doc))
         self._cache_rule_doc = doc   # v3.7.7: an edit belongs to the cache shown, not to a newer selection
         rule = cache_manager.rule_for(self.settings.cache_refresh, doc)
         self._cache_rule_loading = True
@@ -5798,7 +5971,8 @@ class App(StoreSearchTabMixin):
         """Rules that act through the caches' own timers (profile answers' age)."""
         if self._profile_cache is not None:
             self._profile_cache.max_age = cache_manager.max_age_for(
-                cache_manager.rule_for(self.settings.cache_refresh, "profile_features_cache"))
+                cache_manager.rule_for(self.settings.cache_refresh, "profile_features_cache"),
+                "profile_features_cache")
 
     def _cache_busy(self) -> dict[str, bool]:
         return {"steam_catalog": bool(self._catalog_running),
@@ -6333,15 +6507,9 @@ class App(StoreSearchTabMixin):
         cat = self._catalog
         if cat is None or not cat.apps:
             return t("catalog_status_empty")
-        totals = cat.profile_candidates()
-        summ = profile_features.summarize(totals, self._profile_statuses)
-        if not self.settings.ach_count_steam:
-            return t("catalog_status_ready_noscan", apps=self._num(len(cat.apps)), ach=self._num(len(totals)))
-        secs = profile_features.remaining_seconds(summ.open)
-        left = (t("catalog_left_h", n=self._num(round(secs / 3600))) if secs >= 5400
-                else t("catalog_left_min", n=self._num(max(0, round(secs / 60)))))
-        return t("catalog_status_ready", apps=self._num(len(cat.apps)), ach=self._num(len(totals)),
-                 checked=self._num(summ.checked), limited=self._num(summ.limited), left=left)
+        # v3.8.9: only the catalog itself here – the profile check has its own two lines (③)
+        return t("catalog_status_ready_short", apps=self._num(len(cat.apps)),
+                 ach=self._num(len(cat.profile_candidates())))
 
     def on_restart_profile_scan(self) -> None:
         """v3.5.6: forget every answer (profile_features_cache.json) and check all games again."""

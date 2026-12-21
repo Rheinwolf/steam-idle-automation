@@ -5,6 +5,11 @@
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
 
+## [3.8.9] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### Corretto – La finestra si bloccava su «Cerca aggiornamenti»

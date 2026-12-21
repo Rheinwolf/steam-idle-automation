@@ -220,6 +220,10 @@ LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
 CLOSE_ACTIONS = ("ask", "tray", "quit")
+# v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
+PROFILE_SCAN_SCOPES = ("library", "catalog")
+PROFILE_PAGE_DELAY_MIN = 1.0
+PROFILE_PAGE_DELAY_MAX = 60.0
 
 
 CACHE_SUBDIR = "cache"
@@ -447,6 +451,8 @@ class Settings:
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
+    profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
+    profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -821,6 +827,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    scope = str(settings.profile_scan_scope or "").strip().lower()
+    settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
+    try:
+        raw_delay = settings.profile_page_delay
+        delay = float(raw_delay.replace(",", ".") if isinstance(raw_delay, str) else raw_delay)
+    except (TypeError, ValueError):
+        delay = 2.0
+    if delay != delay:  # NaN
+        delay = 2.0
+    settings.profile_page_delay = min(PROFILE_PAGE_DELAY_MAX, max(PROFILE_PAGE_DELAY_MIN, delay))
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

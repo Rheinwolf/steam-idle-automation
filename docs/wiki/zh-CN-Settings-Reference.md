@@ -108,6 +108,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 仅内存，每次启动重新构建 (3.7.4) |
 | `cache_refresh` | `{}` | 每个缓存的刷新规则：`auto`、`never` 或完成后每 N `minutes`/`hours`/`days`；下限 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟 (3.7.4) |
 | `catalog_prices` | `false` | 保存目录中每个付费应用的当前价格和史低价格，每天最多一次 (3.7.4) |
+| `profile_scan_scope` | `catalog` | Steam 个人资料检查覆盖哪些游戏: `library` = 仅你的库，`catalog` = 先你的库，再 Steam 目录其余部分（推荐）；无论 `cache_refresh` 如何，答案至少 7 天内保持新鲜 (3.8.9) |
+| `profile_page_delay` | `2.0` | Steam 个人资料检查中两个商店页面之间的秒数，1–60 (3.8.9) |
 
 ## 挂机计划
 | 键 | 默认值 | 含义 |

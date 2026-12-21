@@ -44,7 +44,9 @@ const Map<String, int> kCacheUnitSeconds = {'minutes': 60, 'hours': 3600, 'days'
 const int kCacheEveryMax = 999;
 const Map<String, int> kCacheFloorMinutes = {
   'steam_catalog': 60,
-  'profile_features_cache': 60,
+  // v3.8.9: the profile check keeps its answers at least a week – one run through the whole
+  // catalog takes about two days, a shorter age made it start over at the library forever
+  'profile_features_cache': 7 * 24 * 60,
   'free_cache': 60,
   'ludusavi_manifest': 60,
 };
@@ -112,10 +114,36 @@ int? cacheIntervalSeconds(String doc, CacheRule rule) {
 }
 
 /// An answer's age limit by the rule: null = the cache's own timer, infinity = never too old.
-double? cacheMaxAge(CacheRule rule) {
+/// With [doc] the cache's floor applies too (v3.8.9: profile answers stay at least 7 days).
+double? cacheMaxAge(CacheRule rule, [String doc = '']) {
   if (rule.unit == kCacheUnitNever) return double.infinity;
   final per = kCacheUnitSeconds[rule.unit];
-  return per == null ? null : (rule.every * per).toDouble();
+  if (per == null) return null;
+  final age = (rule.every * per).toDouble();
+  if (doc.isEmpty) return age;
+  final floor = (kCacheFloorMinutes[doc] ?? kCacheDefaultFloorMinutes) * 60.0;
+  return age > floor ? age : floor;
+}
+
+/// v3.8.9: profile answers count as fresh for at least this long, whatever the rule says.
+const int kProfileMinAgeSeconds = 7 * 24 * 3600;
+
+/// v3.8.9: caches that only fill when something needs them (no background scan of their own).
+const Set<String> kCacheOnDemand = {'appdetails_cache', 'store_tags_cache', 'license_kinds_cache'};
+
+/// v3.8.9: how far the Steam-profile check reaches (`profile_scan_scope` in config.json).
+const List<String> kProfileScanScopes = ['library', 'catalog'];
+const double kProfilePageDelayMin = 1.0;
+const double kProfilePageDelayMax = 60.0;
+String normalizeProfileScope(Object? raw) {
+  final v = '${raw ?? ''}'.trim().toLowerCase();
+  return kProfileScanScopes.contains(v) ? v : 'catalog';
+}
+
+double normalizeProfilePageDelay(Object? raw) {
+  final v = raw is num ? raw.toDouble() : double.tryParse('${raw ?? ''}'.replaceAll(',', '.')) ?? 2.0;
+  if (v.isNaN) return 2.0;
+  return v < kProfilePageDelayMin ? kProfilePageDelayMin : (v > kProfilePageDelayMax ? kProfilePageDelayMax : v);
 }
 
 /// Seconds between two catalog updates: auto = once a day, never = only by hand (null).

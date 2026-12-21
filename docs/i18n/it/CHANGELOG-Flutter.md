@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.9] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### Aggiunto – Il programma Flutter parla 17 lingue

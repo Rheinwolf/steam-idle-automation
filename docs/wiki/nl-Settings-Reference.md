@@ -108,6 +108,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
+| `profile_scan_scope` | `catalog` | welke games de Steam-profielcontrole dekt: `library` = alleen je bibliotheek, `catalog` = eerst je bibliotheek, dan de rest van de Steam-catalogus (aanbevolen); de antwoorden blijven minstens 7 dagen vers, wat `cache_refresh` ook zegt (3.8.9) |
+| `profile_page_delay` | `2.0` | seconden tussen twee winkelpagina's van de Steam-profielcontrole, 1–60 (3.8.9) |
 
 ## Idle-schema's
 | Sleutel | Standaard | Betekenis |

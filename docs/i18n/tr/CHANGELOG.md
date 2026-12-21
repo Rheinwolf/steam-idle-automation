@@ -17,6 +17,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
 - **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
 - **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.8.9] – 2026-12-21
+
+### Değişti – Önbellek ve Steam kataloğu tek yerde
+- **Her şey tek grupta:** *Temalar ve Ayarlar → Önbellek ve Steam kataloğu* artık önbellek klasörünü ve depolamayı, Steam kataloğunu (güncelle, yeniden oluştur, fiyatlar), Steam profil kontrolünü, katalog istatistiklerini (açılır, ayrı pencere yok) ve tüm önbelleklerin listesini içeriyor – ① ile ⑤ arasında numaralı, her biri kısa bir açıklamayla. Listede bir önbelleğe tıklamak neyi tuttuğunu ve ne zaman dolduğunu gösterir. Yenileme kuralları, tek tek önbellekler ve hız *Gelişmiş* altında.
+- **Steam profil kontrolü düzeltildi:** bu iki aşamalı TEK bir kontroldür – önce kütüphanen, sonra başarımları olan diğer Steam oyunları. Tam bir turdan kısa bir yenileme kuralıyla (ör. 6 saatte bir) yanıtlar ikinci aşamaya varılmadan eskiyordu ve kontrol tekrar tekrar kütüphaneden başlıyordu. Yanıtlar artık kural ne derse desin en az 7 gün taze sayılır.
+- **Yeni seçenekler:** neyin kontrol edileceği (*yalnızca kütüphanem* veya *önce kütüphanem, sonra kataloğun geri kalanı* – önerilen) ve iki mağaza sayfası arasındaki bekleme (1–60 sn, önerilen 2). İkisi de `config.json` içinde tutulur (`profile_scan_scope`, `profile_page_delay`).
+- **"Uygulama ayrıntıları"nda az kayıt olması normal:** bu önbellek yalnızca ücretsiz paket alırken gerektiğinde ve yalnızca kataloğun yanıtlayamadığı uygulamalar için dolar (ör. bir modun ana oyunu). Açıklama artık bunu söylüyor.
 
 ## [3.8.8] – 2026-12-21
 

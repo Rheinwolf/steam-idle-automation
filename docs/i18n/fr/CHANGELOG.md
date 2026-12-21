@@ -17,6 +17,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Préréglages, préréglages personnels, export CSV**, colonnes au choix avec prix par succès, double-clic pour ouvrir la page du Store ; toutes les options dans `config.json` (`store_search_*`).
 - **Après la mise à jour :** le catalogue demande une fois à Steam les nouveaux champs (évaluations, date de sortie, plateformes, tags ; environ 25 minutes en arrière-plan). Les noms des tags viennent de Steam et restent 7 jours en cache.
 - **Tests :** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.8.9] – 2026-12-21
+
+### Modifié – Cache et catalogue Steam au même endroit
+- **Tout dans un seul groupe :** *Thèmes & Paramètres → Cache & catalogue Steam* regroupe désormais le dossier et le stockage du cache, le catalogue Steam (mettre à jour, reconstruire, prix), la vérification du profil Steam, les statistiques du catalogue (dépliables, plus de fenêtre séparée) et la liste de tous les caches – numérotés de ① à ⑤, chacun avec une courte explication. Un clic sur un cache de la liste montre ce qu'il contient et quand il se remplit. Règles d'actualisation, caches individuels et vitesse se trouvent sous *Avancé*.
+- **Vérification du profil Steam corrigée :** c'est UNE vérification en deux étapes – d'abord ta bibliothèque, puis le reste des jeux Steam avec succès. Avec une règle d'actualisation plus courte qu'un passage complet (par ex. toutes les 6 heures), les réponses vieillissaient avant d'atteindre la deuxième étape, et la vérification recommençait sans cesse à la bibliothèque. Les réponses restent désormais fraîches au moins 7 jours, quelle que soit la règle.
+- **Nouvelles options :** ce qui est vérifié (*seulement ma bibliothèque* ou *ma bibliothèque, puis le reste du catalogue* – recommandé) et la pause entre deux pages du Store (1–60 s, recommandé 2). Les deux sont enregistrées dans `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Peu d'entrées dans « Détails des apps », c'est normal :** ce cache ne se remplit qu'au besoin lors de la récupération de packages gratuits, et seulement pour les apps auxquelles le catalogue ne peut pas répondre (par ex. le jeu de base d'un mod). L'explication le dit maintenant.
 
 ## [3.8.8] – 2026-12-21
 

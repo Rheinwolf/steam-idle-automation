@@ -17,6 +17,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Presets, own presets, CSV export**, selectable columns with price per achievement, double-click opens the store page; all options in `config.json` (`store_search_*`).
 - **After updating:** the catalog asks Steam once for the new fields (reviews, release date, platforms, tags; about 25 minutes in the background). Tag names come from Steam and are cached for 7 days.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.8.9] – 2026-12-21
+
+### Changed – Cache and Steam catalog in one place
+- **Everything in one group:** *Themes & Settings → Cache & Steam catalog* now holds the cache folder and storage, the Steam catalog (update, rebuild, prices), the Steam-profile check, the catalog statistics (folded in, no extra window) and the list of all caches – numbered ① to ⑤, each with a short explanation. Click a cache in the list to see what it holds and when it fills. Refresh rules, single caches and the scan speed sit under *Advanced*.
+- **Steam-profile check fixed:** it is one check in two stages – first your library, then the rest of Steam's games with achievements. With a refresh rule shorter than a full pass (for example every 6 hours) the answers went stale before the second stage was reached, so the check started over at the library again and again. Answers now count as fresh for at least 7 days, whatever the rule says.
+- **New options:** what the check covers (*only my library* or *my library, then the rest of the catalog* – recommended) and the pause between two store pages (1–60 s, recommended 2). Both are kept in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Few entries in "App details" are normal:** that cache only fills on demand when claiming free packages, and only for apps the catalog cannot answer (for example the base game of a mod). The explanation now says so.
 
 ## [3.8.8] – 2026-12-21
 

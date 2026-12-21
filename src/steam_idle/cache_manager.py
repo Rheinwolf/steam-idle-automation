@@ -45,7 +45,15 @@ UNITS: tuple[str, ...] = (UNIT_AUTO, UNIT_NEVER, "minutes", "hours", "days")
 UNIT_SECONDS = {"minutes": 60, "hours": 3600, "days": 86400}
 EVERY_MAX = 999
 # the shortest interval per cache: Steam answers politely only when it is asked politely
-FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 60, "free_cache": 60, "ludusavi_manifest": 60}
+FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 7 * 24 * 60, "free_cache": 60,
+                 "ludusavi_manifest": 60}
+# v3.8.9: the profile check reads one store page per game (~70,000 with the catalog = about two
+# days). With "every 6 hours" every answer was old again before the run was through, so the check
+# started over at the own library again and again and never reached the rest of Steam. Its answers
+# now count as fresh for at least a week, whatever the rule says.
+PROFILE_MIN_AGE_SECONDS = FLOOR_MINUTES["profile_features_cache"] * 60
+# v3.8.9: caches that only fill when something needs them (no background scan of their own)
+ON_DEMAND: frozenset = frozenset({"appdetails_cache", "store_tags_cache", "license_kinds_cache"})
 DEFAULT_FLOOR_MINUTES = 15
 TICK_SECONDS = 60                # how often the apps look whether a cache is due
 
@@ -112,12 +120,18 @@ def interval_seconds(doc: str, rule: Rule) -> Optional[int]:
     return max(floor_seconds(doc), rule.every * per)
 
 
-def max_age_for(rule: Rule) -> Optional[float]:
-    """An answer's age limit by the rule: ``None`` = the cache's own timer, ``inf`` = never too old."""
+def max_age_for(rule: Rule, doc: str = "") -> Optional[float]:
+    """An answer's age limit by the rule: ``None`` = the cache's own timer, ``inf`` = never too old.
+
+    With ``doc`` the cache's floor applies too (v3.8.9: the profile check keeps answers a week).
+    """
     if rule.unit == UNIT_NEVER:
         return math.inf
     per = UNIT_SECONDS.get(rule.unit)
-    return None if per is None else float(rule.every * per)
+    if per is None:
+        return None
+    age = float(rule.every * per)
+    return max(age, float(floor_seconds(doc))) if doc else age
 
 
 def catalog_refresh_after(doc_rule: Rule, default: float = 24 * 3600.0) -> Optional[float]:
