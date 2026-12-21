@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Zaktualizowano: v{old} → v{version}.",
     "update_games_kept": "{count} gier działało dalej podczas aktualizacji.",
     "update_adopted": "Przejęte z poprzedniej wersji: {count} działających gier ({games}).",
+    "pill_takeover": "↻  {count} działa – przejmowanie",
+    "takeover_row": "Gry działające dalej, przejmowane właśnie z poprzedniej wersji: {count} …",
     "cleanup_steam_leftovers": "Automatycznie czyść pozostałości Steam po odinstalowanych grach (pusta pamięć shaderów i rejestr)",
     "cleanup_now_btn": "🧹 Wyczyść pozostałości Steam teraz",
     "restart_steam_btn": "🔄 Uruchom Steam ponownie",

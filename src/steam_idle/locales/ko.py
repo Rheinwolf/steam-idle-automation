@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "업데이트됨: v{old} → v{version}.",
     "update_games_kept": "게임 {count}개가 업데이트 중에도 계속 실행되었습니다.",
     "update_adopted": "이전 버전에서 이어받음: 실행 중인 게임 {count}개 ({games}).",
+    "pill_takeover": "↻  {count}개 실행 중 – 이어받는 중",
+    "takeover_row": "게임 {count}개가 계속 실행 중이며 이전 버전에서 이어받고 있습니다…",
     "cleanup_steam_leftovers": "삭제된 게임의 Steam 잔여물 자동 정리 (빈 셰이더 캐시 및 레지스트리)",
     "cleanup_now_btn": "🧹 지금 Steam 잔여물 정리",
     "restart_steam_btn": "🔄 Steam 다시 시작",
