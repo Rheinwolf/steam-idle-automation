@@ -17,10 +17,12 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import card_farming, config as cfg, other_device, price_target, steam_state
+from .. import card_farming, config as cfg, other_device, price_target, remote_server, steam_state
 from ..config import Settings
 from ..debug_log import get_logger
 from ..eta import load_eta_stats
+from ..free_engine import FreeEngine
+from ..freepackages import FreeItem
 from ..headless import ACHIEVEMENTS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
@@ -80,11 +82,22 @@ class QtEngine(Engine):
         self._protected_retry: set[int] = set()
         self._cert_seen = False
         self._schedule_first = False   # like the classic window: a schedule may start a run right away
+        self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
+        self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
+        self._active_since: Optional[float] = None
+        self.catalog = None
+        self.free = FreeEngine(
+            settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
+            games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
+            claimed=lambda item: self.post(lambda: self._free_claimed(item)),
+            new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
+            catalog_source=lambda: self.catalog)
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
         self._sync_secrets()
         self._sync_servers()
+        self.free.start()
         next_tick = 0.0
         try:
             while not self.stop_event.is_set():
@@ -109,6 +122,76 @@ class QtEngine(Engine):
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
 
+    def _shutdown(self) -> None:
+        self.free.close(wait=5.0)
+        super()._shutdown()
+
+    def _tick(self, now: float) -> None:
+        super()._tick(now)
+        self.free.tick(now)
+        if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
+            if self._active_since is not None:
+                self.eta_stats.record_activity(max(0.0, min(10.0, now - self._active_since)))
+            self._active_since = now
+        else:
+            self._active_since = None
+        if self._feed_at and now >= self._feed_at:
+            self._feed_at = 0.0
+            if self.games is not None:
+                self._feed(self.games)
+        if self._reload_at and now >= self._reload_at and not self.loading:
+            self._reload_at = 0.0
+            if self.games is not None:
+                self._load_library(None, silent=True)
+
+    # -- free packages ------------------------------------------------------------
+    def _free_claimed(self, item: FreeItem) -> None:
+        """A package was just added: its game goes straight into the lists and the running runs."""
+        now = time.monotonic()
+        if not item.appid:       # only a SubID is known: Steam's library tells which game it is
+            self._reload_at = self._reload_at or now + 12.0
+            return
+        total = item.achievements
+        game = Game(appid=item.appid, name=item.display_name, playtime_minutes=0, has_stats=total is None or total > 0,
+                    kind="free", achievements_unlocked=0, achievements_total=total)
+        self._new_games[game.appid] = game
+        if total is None:
+            self._reload_at = self._reload_at or now + 20.0
+        if self.games is None:
+            return
+        if all(g.appid != game.appid for g in self.games):
+            self.games = sorted([*self.games, game], key=lambda g: g.name.lower())
+            self.log(self.t("free_realtime_pushed", name=game.name, appid=game.appid))
+            self._emit("library", self.games)
+        # Steam needs a moment until its client knows the new licence.
+        self._feed_at = self._feed_at or now + 2.5
+
+    def _merge(self, fresh: list[Game]) -> list[Game]:
+        merged = super()._merge(fresh)
+        known = {g.appid for g in merged}
+        for appid in known & set(self._new_games):
+            del self._new_games[appid]
+        return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
+
+    def remote_status(self) -> dict:
+        return {**super().remote_status(), "free": self.free.remote_status()}
+
+    def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
+        if list_name == "free":
+            return remote_server.page(self.free.remote_rows(flt, query), offset, limit)
+        return super().remote_list(list_name, flt, query, offset, limit)
+
+    def remote_action(self, action: str, body: dict) -> dict:
+        if action == "free_start" and not self.stop_event.is_set():
+            why = self.free.start_claiming()
+            if why in ("", "busy"):
+                return {"ok": True, "message": self.t("remote_msg_free_started")}
+            return {"ok": False, "error": self.t("free_need_cookies" if why == "login" else "free_need_source")}
+        if action == "free_stop":
+            self.free.stop_claiming()
+            return {"ok": True, "message": self.t("remote_msg_free_stopped")}
+        return super().remote_action(action, body)
+
     def _check_steam(self, now: float) -> None:
         """Asking Steam starts a small helper process: only do it when a run needs the answer."""
         if self._want or self.runners:
@@ -129,6 +212,8 @@ class QtEngine(Engine):
         if self._protected_retry:
             fresh = without_protected(fresh, self._protected_retry) or []
         super()._loaded(fresh, targets, silent)
+        self.free.forget_owned()
+        self.free._changed()
 
     # -- settings ---------------------------------------------------------------
     def options_changed(self, keys: set[str]) -> None:
@@ -140,6 +225,7 @@ class QtEngine(Engine):
         if all(k.startswith("qt_") for k in keys):
             return
         self._sync_secrets()
+        self.free.options_changed(keys)
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -341,6 +427,10 @@ class Live(QObject):
     steam = Signal(str)
     snapshot = Signal(object)         # Snapshot
     answer = Signal(str)              # text for a small notice
+    free_view = Signal(object)        # free_engine.FreeView
+    free_status = Signal(object)      # free_engine.FreeStatus
+    free_notice = Signal(str, bool)   # text, is it an error?
+    free_login = Signal(str, str)     # renewed cookies: session id, login token
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -350,11 +440,12 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind == "run":
-                self.run_changed.emit(*data)
+            if kind in ("run", "free_notice", "free_login"):
+                {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login
+                 }[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
-                 "steam": self.steam}[kind].emit(data)
+                 "steam": self.steam, "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
 
@@ -374,7 +465,7 @@ class Live(QObject):
             self._thread.join(timeout=wait)
 
     def busy(self) -> bool:
-        return any(r.is_alive() for r in list(self.engine.runners.values()))
+        return self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
