@@ -19,6 +19,13 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **Only wishlist**, skip ignored apps, skip what you own.
 - Paste a list of SubIDs from **SteamDB**.
 
+### Fine filter for Free Packages (3.9.4)
+
+- **Filter by rating, tags and language:** Free Packages can be narrowed down by minimum rating (share of positive reviews, minimum number of reviews), wanted and unwanted tags, and languages, if you like only with full audio. For DLC and demos without reviews of their own the base game's rating counts. Nothing is thrown away: relax the filter and the titles are back at once.
+- **Playtests are a type of their own:** switched off by default. Open playtests are joined directly, closed ones are only requested if you allow it. They do not count towards Steam's activation limit.
+- **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
+- **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
+
 ## Checks before claiming (3.0.5)
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.

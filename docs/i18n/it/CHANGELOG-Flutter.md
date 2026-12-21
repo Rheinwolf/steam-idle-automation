@@ -9,6 +9,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +17 (`flutter_preview/test/other_device_test.dart`)
 
+## [3.9.4] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

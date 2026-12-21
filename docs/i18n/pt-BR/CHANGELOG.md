@@ -16,6 +16,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Duas fontes:** seus dispositivos Steam conectados (login da Steam; mostra o dispositivo e funciona até quando o Deck roda justamente o jogo em idle aqui) e seu perfil Steam (chave Web API, perfil público). Falta de resposta nunca vale como «não está jogando».
 - **Ajustável** em *Configurações → Jogando em outro dispositivo*: pausar ou só registrar, por função (tempo de jogo, conquistas, cartas), intervalo, tempo de espera, o que fazer se a Steam não responder, jogos fora da Steam, dispositivos que não contam. *Verificar agora* mostra o que a Steam informa. Todas as opções em `config.json` (`other_device_*`).
 
+## [3.9.4] – 2026-12-21
+
+### Adicionado – Filtro fino para Free Packages
+- **Filtrar por avaliação, tags e idioma:** O Free Packages pode ser refinado por avaliação mínima (parcela de análises positivas, número mínimo de análises), tags desejadas e indesejadas e idiomas, se quiser só com dublagem completa. Em DLC e demos sem análises próprias vale a avaliação do jogo base. Nada é jogado fora: afrouxe o filtro e os títulos voltam na hora.
+- **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
+- **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
+- **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Corrigido – Janela de atualização e atualização com um clique

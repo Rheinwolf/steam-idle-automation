@@ -9,6 +9,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Testy:** +28 (`tests/test_other_device.py`)
 
+## [3.9.4] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
