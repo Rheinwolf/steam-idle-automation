@@ -265,6 +265,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.9.0 | Own Savegames tab: search the whole library, edit, back up or open saves in one click; right-click → Edit save | ✅ |
 | 3.9.1 | Fix: mouse wheel scrolled the window behind a dialog as well | ✅ |
 | 3.9.2 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
+| 3.9.3 | Update window shows shared changes; one-click update for all-users installations | ✅ |
 
 ## For developers
 

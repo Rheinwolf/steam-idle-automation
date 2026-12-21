@@ -28,6 +28,7 @@ const
   SiaUninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
   SiaPoliteWaitMs = 6000;
   SiaFirmWaitMs = 5000;
+  SiaUpdaterWaitMs = 15000;
 
 { Folder of an existing installation (all users or current user), '' if none. }
 function SiaInstallDir(const UninstallKey: String): String;
@@ -215,6 +216,17 @@ begin
   Result := SiaWaitGone(Dirs, Exes, SiaFirmWaitMs);
 end;
 
+{ v3.9.3: started by the program's own update window (/SIAUPDATE). The program
+  is closing itself right now and the user already agreed: do not ask again. }
+function SiaFromUpdater(): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/SIAUPDATE') = 0 then Result := True;
+end;
+
 { The whole check: nothing running -> True. Running -> ask (if Ask), close,
   True when it worked. False means: do not install. }
 function SiaAskAndClose(const Name: String; const Dirs, Exes: TArrayOfString; Ask: Boolean): Boolean;
@@ -231,7 +243,10 @@ begin
   if not AnyDir then exit;
   if not SiaRunning(Dirs, Exes, Pids, ByName) then exit;
   Log('Running-program check: ' + Name + ' is running (' + Trim(Pids) + ')');
-  if Ask then
+  if SiaFromUpdater() then begin
+    Log('Running-program check: started by the program itself, waiting for it to close');
+    if SiaWaitGone(Dirs, Exes, SiaUpdaterWaitMs) then exit;
+  end else if Ask then
     if SuppressibleMsgBox(FmtMessage(CustomMessage('SiaRunningAsk'), [Name]),
                           mbConfirmation, MB_YESNO, IDYES) <> IDYES then begin
       SuppressibleMsgBox(CustomMessage('SiaRunningCancelled'), mbInformation, MB_OK, IDOK);

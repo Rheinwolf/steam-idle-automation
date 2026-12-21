@@ -253,6 +253,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.9.0 | Kendi Kayıtlar sekmesi: tüm kitaplıkta arama, kayıtları tek tıkla düzenleme, yedekleme veya açma; sağ tık → Kaydı düzenle | ✅ |
 | 3.9.1 | Düzeltme: fare tekerleği bir iletişim kutusunun arkasındaki pencereyi de kaydırıyordu | ✅ |
 | 3.9.2 | Mağaza araması sekmesi: tüm Steam kataloğu, filtreler, hazır ayarlar, sahip olunan oyunları gizleme | ✅ |
+| 3.9.3 | Güncelleme penceresi ortak değişiklikleri gösterir; tüm kullanıcılar kurulumunda tek tıkla güncelleme | ✅ |
 
 ## Topluluk
 

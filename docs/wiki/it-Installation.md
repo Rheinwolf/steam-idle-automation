@@ -40,9 +40,11 @@ Apri [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e s
 
 ## Aggiornamenti
 
-Ogni programma cerca una nuova release all'avvio (disattivabile: `check_updates`). Mostra solo le proprie novità e scarica solo il proprio Setup.
+Ogni programma cerca una nuova release all'avvio (disattivabile: `check_updates`). Mostra prima le modifiche comuni ai due programmi, poi le proprie, e scarica solo i propri file.
 
-**Dalla 3.6.8 – aggiornamento in pochi secondi, senza installer:** un aggiornamento trovato viene scaricato in background (`…-Update.zip`, impostazione `update_auto_download`). Poi compare **⟳ Update now**; un clic sostituisce i file del programma e riavvia l'app in pochi secondi. I giochi di Tempo di gioco e Obiettivi in corso continuano e vengono ripresi dalla nuova versione. Una copia portable passa in una cartella `Steam Idle Automation (Python)` / `(Flutter)` accanto al primo aggiornamento. Una copia installata per tutti gli utenti (Program Files), una copia con i dati accanto al programma e una copia avviata dai sorgenti continuano a usare il Setup o la pagina di download.
+**Dalla 3.6.8 – aggiornamento in pochi secondi, senza installer:** un aggiornamento trovato viene scaricato in background (`…-Update.zip`, impostazione `update_auto_download`). Poi compare **⟳ Update now**; un clic sostituisce i file del programma e riavvia l'app in pochi secondi. I giochi di Tempo di gioco e Obiettivi in corso continuano e vengono ripresi dalla nuova versione. Una copia portable passa in una cartella `Steam Idle Automation (Python)` / `(Flutter)` accanto al primo aggiornamento.
+
+**Dalla 3.9.3 – anche se installato per tutti gli utenti (Programmi):** Windows chiede una volta se il programma può apportare modifiche; dopo *Sì* l'aggiornamento funziona allo stesso modo, senza Setup e con i giochi in corso. Una copia con i dati accanto al programma e una copia avviata dal codice sorgente usano ancora il Setup o la pagina di download.
 
 ## Disinstallare
 

@@ -30,6 +30,9 @@ class AppUpdater {
   static const String editionTag = 'Flutter-Dart';
   static const String notesMarker = 'flutter';
 
+  /// Heading of the changes both programs share (one section since v3.6.4).
+  static const String sharedMarker = 'in both programs';
+
   static final RegExp _versionRe = RegExp(r'(\d+)\.(\d+)(?:\.(\d+))?');
 
   /// Downloads only come from GitHub over HTTPS (release files redirect to these hosts).
@@ -92,6 +95,32 @@ class AppUpdater {
     return found ? out.join('\n').trim() : body.trim();
   }
 
+  /// `(heading, text)` of the first `## ` section whose heading contains [marker].
+  static (String, String) _section(String body, String marker) {
+    var heading = '';
+    final out = <String>[];
+    for (final line in const LineSplitter().convert(body)) {
+      if (line.startsWith('## ')) {
+        if (heading.isNotEmpty) break;
+        if (line.toLowerCase().contains(marker.toLowerCase())) heading = line;
+      } else if (heading.isNotEmpty) {
+        out.add(line);
+      }
+    }
+    return (heading, out.join('\n').trim());
+  }
+
+  /// What the update window shows (v3.9.3): the shared changes first, then this
+  /// edition's own. Before, the shared section was missing and the window
+  /// mostly said "No individual changes". The download hint is no news.
+  static String releaseNotes(String body, {String marker = notesMarker}) {
+    final (sharedHead, shared) = _section(body, sharedMarker);
+    final (ownHead, ownRaw) = _section(body, marker);
+    final own = ownRaw.split('\n').where((l) => !l.startsWith('**Single files**')).join('\n').trim();
+    if (shared.isEmpty) return ownHead.isEmpty ? editionNotes(body, marker: marker) : own;
+    return ['$sharedHead\n\n$shared', if (own.isNotEmpty) '$ownHead\n\n$own'].join('\n\n');
+  }
+
   /// Release notes without Markdown marks, for plain text in a dialog.
   static String plainText(String markdown) {
     return const LineSplitter()
@@ -102,6 +131,7 @@ class AppUpdater {
             .replaceFirstMapped(RegExp(r'^(\s*)[-*] '), (m) => '${m.group(1)}• ')
             .replaceFirst(RegExp(r'^#+\s*'), ''))
         .join('\n')
+        .replaceAll(RegExp(r'\n{3,}'), '\n\n')
         .trim();
   }
 
@@ -119,7 +149,7 @@ class AppUpdater {
     return UpdateInfo(
       version: parseVersion(tag).join('.'),
       pageUrl: (data['html_url'] ?? releasesPage).toString(),
-      notes: editionNotes((data['body'] ?? '').toString()),
+      notes: releaseNotes((data['body'] ?? '').toString()),
       assets: assets,
       digests: digests,
     );

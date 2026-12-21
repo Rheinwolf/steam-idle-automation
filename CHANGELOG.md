@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Fixed – Update window and one-click update
+- **The update window shows everything that is new:** changes that concern both programs come first, then the program's own. Before, it only showed the program's own section – which mostly said “No individual changes”.
+- **One-click update for “all users” installations:** in *Program Files* the program may not change its own files, so the built-in updater gave up and only downloaded the Setup. Now Windows asks once whether changes are allowed (*Yes*), the files are swapped in seconds and the program restarts – without a Setup, and running games keep running. *No* changes nothing. The update file is checked again (SHA-256) before anything is replaced.
+- **No more “the program is running, please close it”:** where a Setup is still needed, the program now closes first and then starts it; the Setup waits instead of asking. A brand-new release whose update file is still being uploaded is offered as soon as the file is there.
+- **Coming from 3.9.2 or older:** the old version still updates the old way, so an “all users” installation needs the Setup one last time.
+
 ## [3.9.2] – 2026-12-21
 
 ### Added – Store search tab

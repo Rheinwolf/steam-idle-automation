@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.9.3] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +10 (`tests/test_self_update.py`, `tests/test_updater.py`)
+
 ## [3.9.1] – 2026-12-21
 
 ### Fixed – Mouse wheel scrolled two windows at once

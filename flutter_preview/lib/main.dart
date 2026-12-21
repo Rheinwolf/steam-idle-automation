@@ -47,6 +47,7 @@ import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/handoff.dart';
+import 'core/elevate.dart';
 import 'core/self_update.dart';
 import 'core/schedule.dart';
 import 'core/settings_layout.dart';
@@ -68,9 +69,11 @@ import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.2';
+const String kAppVersion = '3.9.3';
 
 void main(List<String> args) {
+  // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
+  if (ElevatedUpdate.isHelperCall(args)) exit(ElevatedUpdate.helperMain(args));
   Autostart.launchArgs = args;
   _waitForPreviousVersion(args);
   WidgetsFlutterBinding.ensureInitialized();
@@ -460,6 +463,7 @@ class _PreviewShellState extends State<PreviewShell>
   int _updatePercent = -1;
   bool _closingForUpdate = false;
   Timer? _updateRecheckTimer;
+  Timer? _updatePendingTimer;
   static const Duration _updateRecheckEvery = Duration(hours: 6);
   bool _autostartOn = false;
   bool _autostartResume = true;
@@ -1237,6 +1241,15 @@ class _PreviewShellState extends State<PreviewShell>
       if (manual) _showToast(tr('✅ Du hast die neueste Version: v{0} ({1}).', [kAppVersion, AppUpdater.edition]));
       return;
     }
+    if (!manual && Platform.isWindows && SelfUpdate.detectCopy().canSwap && info.assetFor('Update') == null) {
+      // v3.9.3: brand-new release, its Update.zip is still being uploaded.
+      DebugLogger.instance.info('update', 'v${info.version} is out, its update file is not there yet - looking again later');
+      _updatePendingTimer?.cancel();
+      _updatePendingTimer = Timer(const Duration(minutes: 15), () {
+        if (mounted && !_disposed && _checkUpdates && _updateZipPath == null) unawaited(_checkForUpdates(manual: false));
+      });
+      return;
+    }
     final known = _updateInfo?.version == info.version;
     _updateInfo = info;
     if (!known) _addLog(tr('⬆ Update verfügbar: Steam Idle Automation v{0} ({1}).', [info.version, AppUpdater.edition]));
@@ -1268,7 +1281,7 @@ class _PreviewShellState extends State<PreviewShell>
     final folder = copy.folder;
     if (!copy.canSwap || folder == null) return null;
     if (copy.kind == SelfUpdateCopy.kindOnefile && SelfUpdate.dataNextTo(_dataDir, folder)) return null;
-    if (copy.kind == SelfUpdateCopy.kindFolder && !SelfUpdate.folderWritable(folder)) return null;
+    // A locked program folder (all-users Setup) is fine since v3.9.3: Windows asks once.
     return info.assetFor('Update');
   }
 
@@ -1309,21 +1322,33 @@ class _PreviewShellState extends State<PreviewShell>
       _workerMgr.activeCountForOwner('idle') + _workerMgr.activeCountForOwner('achievements');
 
   /// Swaps the program files, hands the running workers over, starts the new
-  /// version and closes this one – the games keep running.
-  Future<void> _applySelfUpdate(UpdateInfo info) async {
+  /// version and closes this one – the games keep running. Only returns when
+  /// something went wrong, with the text for the update window.
+  Future<String> _applySelfUpdate(UpdateInfo info) async {
     final zip = _updateZipPath;
-    if (zip == null || _closingForUpdate) return;
+    if (zip == null || _closingForUpdate) return '';
     final copy = SelfUpdate.detectCopy();
     _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
     String newExe;
     try {
-      newExe = SelfUpdate.install(zip, copy);
+      if (ElevatedUpdate.needed(copy)) {
+        DebugLogger.instance.info('update', '${copy.folder} needs admin rights, asking Windows');
+        final name = zip.split(Platform.pathSeparator).last;
+        newExe = await ElevatedUpdate.install(zip, copy, info.version, sha256: info.digests[name] ?? '');
+      } else {
+        newExe = SelfUpdate.install(zip, copy);
+      }
+    } on ElevationDeclined {
+      final msg = tr('Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.');
+      DebugLogger.instance.info('update', 'the Windows question was declined, nothing changed');
+      _addLog(msg);
+      return msg;
     } catch (e) {
       final msg = e is SelfUpdateError ? e.message : e.toString();
       DebugLogger.instance.warn('update', 'install failed: $msg');
       _addLog(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
-      return;
+      return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
     final modes = <String>[
       if (_playtimeRunning) 'playtime',
@@ -1361,7 +1386,7 @@ class _PreviewShellState extends State<PreviewShell>
           [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
       _showToast(tr('⚠ Die neue Version konnte nicht gestartet werden ({0}). Bitte die App von Hand neu öffnen – deine Spiele laufen noch {1} Minuten weiter.',
           [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
-      return;
+      return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [tr('siehe Protokoll')]);
     }
     DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes to v${info.version}');
     _closingForUpdate = true;
@@ -1520,6 +1545,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _showUpdateDialog(UpdateInfo info) async {
     final p = AppPalette.of(widget.preset);
     final selfAsset = _selfUpdateAsset(info);
+    final needsAdmin = selfAsset != null && ElevatedUpdate.needed(SelfUpdate.detectCopy());
     final setup = Platform.isWindows && selfAsset == null ? info.assetFor('Setup') : null;
     final installed = AppUpdater.isInstalledCopy();
     final running = _runningGameCount;
@@ -1564,6 +1590,13 @@ class _PreviewShellState extends State<PreviewShell>
                       : tr('„Jetzt aktualisieren“ tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu – ohne Installer.'),
                   style: TextStyle(color: p.muted, fontSize: 11.5),
                 ),
+                if (needsAdmin) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    tr('Das Programm ist für alle Benutzer installiert. Windows fragt deshalb einmal nach, ob es Änderungen vornehmen darf – bitte mit „Ja“ bestätigen.'),
+                    style: TextStyle(color: p.muted, fontSize: 11.5),
+                  ),
+                ],
               ],
               if (selfAsset == null && !installed) ...[
                 const SizedBox(height: 10),
@@ -1617,10 +1650,11 @@ class _PreviewShellState extends State<PreviewShell>
                           }
                         }
                         status.value = tr('⟳ Aktualisiere auf v{0} …', [info.version]);
-                        await _applySelfUpdate(info);
-                        // Only reached when something went wrong (otherwise the app restarts).
+                        // Only comes back when something went wrong (otherwise the app restarts).
+                        final problem = await _applySelfUpdate(info);
+                        if (!ctx.mounted) return;
                         busy.value = false;
-                        status.value = tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [tr('siehe Protokoll')]);
+                        status.value = problem;
                       },
                 child: Text(tr('⟳ Jetzt aktualisieren'), style: const TextStyle(fontWeight: FontWeight.w800)),
               ),
@@ -1642,8 +1676,10 @@ class _PreviewShellState extends State<PreviewShell>
                                 : tr('Setup wird geladen…');
                           });
                           DebugLogger.instance.info('update', 'starting installer $path');
-                          await Process.start(path, const [], mode: ProcessStartMode.detached);
+                          // v3.9.3: first let go of the games, then start the Setup and end at once;
+                          // /SIAUPDATE: the Setup waits for this window instead of asking to close it.
                           await _workerMgr.stopAll();
+                          await Process.start(path, const ['/SIAUPDATE'], mode: ProcessStartMode.detached);
                           exit(0);
                         } catch (e) {
                           status.value = tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [e.toString()]);
@@ -2503,6 +2539,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _updatePendingTimer?.cancel();
     _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
