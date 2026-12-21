@@ -111,6 +111,25 @@ class CacheStoreTests(unittest.TestCase):
         self.assertEqual(cache_store.load(legacy), {"a": 1})
         self.assertTrue(legacy.exists())
 
+    def test_switch_storage_keeps_the_caches(self) -> None:
+        cache_store.save(self.path, {"apps": {"1": 1}})
+        cache_store.switch_storage(self.dir, True, delete_file=True)
+        self.assertTrue(cache_store.memory_only())
+        self.assertFalse((self.dir / "steam_cache.db").exists())
+        self.assertEqual(cache_store.load(self.path), {"apps": {"1": 1}})
+        cache_store.save(self.path, {"apps": {"1": 2}})
+        cache_store.switch_storage(self.dir, False)
+        self.assertFalse(cache_store.memory_only())
+        self.assertTrue((self.dir / "steam_cache.db").exists())
+        cache_store.close_all()
+        self.assertEqual(cache_store.load(self.path), {"apps": {"1": 2}})
+
+    def test_meta_notes(self) -> None:
+        self.assertEqual(cache_store.get_meta(self.dir, "refreshed:steam_catalog", "0"), "0")
+        cache_store.set_meta(self.dir, "refreshed:steam_catalog", "123.5")
+        cache_store.close_all()
+        self.assertEqual(cache_store.get_meta(self.dir, "refreshed:steam_catalog"), "123.5")
+
     def test_delete_and_delete_all(self) -> None:
         other = self.dir / "prices_cache.json"
         cache_store.save(self.path, {"apps": {"1": 1}})

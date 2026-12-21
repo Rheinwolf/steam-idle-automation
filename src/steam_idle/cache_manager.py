@@ -1,0 +1,201 @@
+"""v3.7.3: the cache overview in the settings – one list for every cache in ``steam_cache.db``.
+
+Every cache gets the same buttons (refresh, delete, export as JSON) and its own refresh rule:
+
+* ``auto``  – the cache's own timer, as before (catalog once a day, profile answers 7–60 days …),
+* ``never`` – only when you press "Refresh",
+* every N ``minutes`` / ``hours`` / ``days`` – once the cache is complete, refreshed again
+  after that time. Each cache has a floor (:data:`FLOOR_MINUTES`) so Steam is never hammered:
+  the catalog and the scans that read Steam page by page wait at least an hour.
+
+What "refresh" means depends on the cache (:data:`ACTION`): the catalog runs an update, the
+profile check starts again softly, the Free Packages search runs again, and the caches that
+fill themselves on demand (App details, prices, tags, license kinds) are emptied – their next
+use asks Steam again.
+
+The same rules are in ``flutter_preview/lib/core/cache_manager.dart``.
+"""
+
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import dataclass
+from typing import Any, Iterable, Mapping, Optional
+
+# the documents in steam_cache.db, in the order the settings list them
+CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cache", "appdetails_cache",
+                           "prices_cache", "store_tags_cache", "license_kinds_cache")
+
+ACTION_CATALOG = "catalog"       # run a catalog update
+ACTION_PROFILE = "profile"       # restart the profile check softly
+ACTION_FREE = "free"             # search the store for free packages again
+ACTION_EMPTY = "empty"           # empty it, the next use fills it again
+ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
+          "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
+          "license_kinds_cache": ACTION_EMPTY}
+
+UNIT_AUTO = "auto"
+UNIT_NEVER = "never"
+UNITS: tuple[str, ...] = (UNIT_AUTO, UNIT_NEVER, "minutes", "hours", "days")
+UNIT_SECONDS = {"minutes": 60, "hours": 3600, "days": 86400}
+EVERY_MAX = 999
+# the shortest interval per cache: Steam answers politely only when it is asked politely
+FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 60, "free_cache": 60}
+DEFAULT_FLOOR_MINUTES = 15
+TICK_SECONDS = 60                # how often the apps look whether a cache is due
+
+STORAGE_FILE = "file"
+STORAGE_MEMORY = "memory"
+STORAGES = (STORAGE_FILE, STORAGE_MEMORY)
+
+META_REFRESHED = "refreshed:"    # cache_store meta key: when a cache was last refreshed by a rule
+
+
+@dataclass(frozen=True)
+class Rule:
+    unit: str = UNIT_AUTO
+    every: int = 1
+
+    def to_json(self) -> dict:
+        return {"unit": self.unit, "every": self.every}
+
+
+def normalize_storage(value: object) -> str:
+    text = str(value or "").strip().lower()
+    return text if text in STORAGES else STORAGE_FILE
+
+
+def normalize_rule(raw: object) -> Rule:
+    if isinstance(raw, Rule):
+        raw = raw.to_json()
+    if not isinstance(raw, Mapping):
+        return Rule()
+    unit = str(raw.get("unit") or UNIT_AUTO).strip().lower()
+    if unit not in UNITS:
+        unit = UNIT_AUTO
+    try:
+        every = int(float(raw.get("every", 1)))
+    except (TypeError, ValueError):
+        every = 1
+    return Rule(unit, max(1, min(EVERY_MAX, every)))
+
+
+def normalize_rules(raw: object) -> dict[str, dict]:
+    """Only known caches, only valid rules; ``auto`` (the default) is left out to keep config.json short."""
+    out: dict[str, dict] = {}
+    if isinstance(raw, Mapping):
+        for doc in CACHES:
+            rule = normalize_rule(raw.get(doc))
+            if rule.unit != UNIT_AUTO:
+                out[doc] = rule.to_json()
+    return out
+
+
+def rule_for(rules: Mapping[str, Any], doc: str) -> Rule:
+    return normalize_rule((rules or {}).get(doc))
+
+
+def floor_seconds(doc: str) -> int:
+    return FLOOR_MINUTES.get(doc, DEFAULT_FLOOR_MINUTES) * 60
+
+
+def interval_seconds(doc: str, rule: Rule) -> Optional[int]:
+    """Seconds between two refreshes by the rule; ``None`` for ``auto`` and ``never``."""
+    per = UNIT_SECONDS.get(rule.unit)
+    if per is None:
+        return None
+    return max(floor_seconds(doc), rule.every * per)
+
+
+def max_age_for(rule: Rule) -> Optional[float]:
+    """An answer's age limit by the rule: ``None`` = the cache's own timer, ``inf`` = never too old."""
+    if rule.unit == UNIT_NEVER:
+        return math.inf
+    per = UNIT_SECONDS.get(rule.unit)
+    return None if per is None else float(rule.every * per)
+
+
+def catalog_refresh_after(doc_rule: Rule, default: float = 24 * 3600.0) -> Optional[float]:
+    """Seconds between two catalog updates: auto = once a day, never = only by hand (``None``)."""
+    if doc_rule.unit == UNIT_NEVER:
+        return None
+    span = interval_seconds("steam_catalog", doc_rule)
+    return default if span is None else float(span)
+
+
+def is_due(doc: str, rule: Rule, last_refreshed: float, *, complete: bool = True, busy: bool = False,
+           now: Optional[float] = None) -> bool:
+    """True when the rule asks for a refresh now.
+
+    Only a complete cache counts ("once the cache is finished"): a catalog still loading or a
+    profile check still running is never started again from the outside. ``last_refreshed``
+    0 = never refreshed by a rule – then the time is counted from the first look (the caller
+    stores ``now`` as the start), so switching a rule on does not refresh everything at once.
+    """
+    span = interval_seconds(doc, rule)
+    if span is None or busy or not complete or last_refreshed <= 0:
+        return False
+    stamp = time.time() if now is None else now
+    return stamp - last_refreshed >= span
+
+
+def describe_bytes(size: int) -> str:
+    size = max(0, int(size))
+    if size < 1024:
+        return f"{size} B"
+    units = ("KB", "MB", "GB", "TB")
+    value = float(size)
+    for unit in units:
+        value /= 1024.0
+        if value < 1024 or unit == units[-1]:
+            return f"{value:.1f} {unit}" if value < 100 else f"{int(round(value))} {unit}"
+    return f"{size} B"
+
+
+def entries_of(doc: str, info: Mapping[str, Mapping[str, Any]]) -> int:
+    """Rows the overview shows: the entries of the cache's big map(s)."""
+    return int((info.get(doc) or {}).get("rows", 0))
+
+
+def age_text(updated_at: float, now: Optional[float] = None) -> str:
+    """"3 min", "5 h", "2 d" – short ages for the overview ("" = never written)."""
+    if not updated_at:
+        return ""
+    stamp = time.time() if now is None else now
+    secs = max(0.0, stamp - updated_at)
+    if secs < 90:
+        return f"{int(secs)} s"
+    if secs < 90 * 60:
+        return f"{int(round(secs / 60))} min"
+    if secs < 36 * 3600:
+        return f"{int(round(secs / 3600))} h"
+    return f"{int(math.floor(secs / 86400))} d"
+
+
+def due_caches(rules: Mapping[str, Any], refreshed: Mapping[str, float], *, complete: Mapping[str, bool],
+               busy: Mapping[str, bool], now: Optional[float] = None) -> list[str]:
+    """Which caches the timer refreshes now, in the overview's order."""
+    out = []
+    for doc in CACHES:
+        rule = rule_for(rules, doc)
+        if is_due(doc, rule, float(refreshed.get(doc, 0.0) or 0.0), complete=complete.get(doc, True),
+                  busy=busy.get(doc, False), now=now):
+            out.append(doc)
+    return out
+
+
+# -- v3.7.3: prices for the whole catalog (optional, off by default) ------------------------
+
+CATALOG_PRICE_CHUNK = 200                 # IsThereAnyDeal takes 200 ids per request
+CATALOG_PRICE_PAUSE_SECONDS = 2.0         # between two chunks: ~100 apps a second at most
+
+
+def catalog_price_apps(apps: Mapping[int, Any], have: Iterable[int] = ()) -> list[int]:
+    """Apps of the catalog that cost money (games, DLC, software …), those without a price first."""
+    known = set(int(a) for a in have)
+    paid = [int(a) for a, e in apps.items()
+            if getattr(e, "kind", None) is not None and getattr(e, "kind", -1) >= 0
+            and not getattr(e, "free", False) and getattr(e, "price", -1) > 0]
+    paid.sort()
+    return [a for a in paid if a not in known] + [a for a in paid if a in known]

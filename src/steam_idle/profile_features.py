@@ -73,6 +73,7 @@ class ProfileFeaturesCache:
         self.path = path
         self._items: dict[int, Entry] = {}
         self._dirty = False
+        self.max_age: Optional[float] = None   # v3.7.3: rule from the settings (None = the TTLs below)
         if path is not None:
             try:
                 raw = cache_store.load(path, {}) or {}
@@ -97,7 +98,17 @@ class ProfileFeaturesCache:
         if entry is None:
             return False
         stamp = time.time() if now is None else now
-        return stamp - entry.checked_at <= TTL_SECONDS.get(entry.status, 0)
+        ttl = TTL_SECONDS.get(entry.status, 0)
+        if self.max_age is not None:
+            ttl = self.max_age
+        return stamp - entry.checked_at <= ttl
+
+    def expire_all(self) -> int:
+        """v3.7.3 "Refresh": every answer is asked again, but stays known until the new one arrives."""
+        for entry in self._items.values():
+            entry.checked_at = 0.0
+        self._dirty = bool(self._items)
+        return len(self._items)
 
     def put(self, appid: int, status: str, now: Optional[float] = None) -> None:
         self._items[appid] = Entry(status, time.time() if now is None else now)

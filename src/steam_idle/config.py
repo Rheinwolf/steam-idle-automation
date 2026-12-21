@@ -440,6 +440,9 @@ class Settings:
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
+    cache_storage: str = "file"              # v3.7.3: "file" = steam_cache.db · "memory" = RAM only, gone at exit
+    cache_refresh: dict = field(default_factory=dict)  # v3.7.3: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_prices: bool = False             # v3.7.3: keep prices (current + lowest ever) for the whole catalog
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -704,6 +707,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.ach_count_steam = bool(settings.ach_count_steam)
     settings.catalog_cache = bool(settings.catalog_cache)
     settings.cache_dir = str(settings.cache_dir or "").strip()
+    from . import cache_manager
+    settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
+    settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
+    settings.catalog_prices = bool(settings.catalog_prices)
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

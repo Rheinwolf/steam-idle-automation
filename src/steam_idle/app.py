@@ -25,7 +25,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     __package__ = "steam_idle"  # noqa: A001
 
-from . import __version__, cache_store, config as cfg, safe_store
+from . import __version__, cache_manager, cache_store, config as cfg, safe_store
 from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
                                plan_changes, run_worker, summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
@@ -368,13 +368,13 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "group_run", "group_library", "group_extras",
+    1: [["group_account", "group_run", "group_library", "group_extras", "cache_group",
          "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "group_run", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "group_run"],
         ["group_library", "group_extras"],
-        ["remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+        ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -440,6 +440,8 @@ class App:
         # v3.6.2: caches in a folder of their own; old ones in the data folder move there once
         cfg.set_cache_dir(self.settings.cache_dir)
         moved_caches = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
+        # v3.7.3: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
+        cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
         self._dlog = get_logger()
         self._show_debug_in_window_flag = False
         self._sync_log_secrets()
@@ -561,6 +563,7 @@ class App:
         if moved_caches:
             self._append(self.t("cache_dir_moved", path=str(cfg.CACHE_DIR), files=", ".join(moved_caches)))
         self.root.after(5000, self._maybe_start_catalog)   # v3.6.2: also without a loaded library
+        self.root.after(cache_manager.TICK_SECONDS * 1000, self._cache_tick)   # v3.7.3: cache rules
         self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
         self._window_init()
         self._tray_sync()
@@ -1525,6 +1528,7 @@ class App:
 
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
+        self._build_cache_group(inner)
 
         actions = ttk.Frame(inner)
         actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
@@ -5174,6 +5178,7 @@ class App:
             self._profile_cache = profile_features.ProfileFeaturesCache(
                 cfg.CACHE_DIR / "profile_features_cache.json")
             self._profile_statuses = self._profile_cache.statuses()
+        self._apply_cache_rules()   # v3.7.3: "refresh every N days" = the answers' age limit
         totals = {g.appid: g.achievements_total for g in self.games
                   if g.achievements_total is not None and g.achievements_total > 0}
         if not totals:
@@ -5298,7 +5303,9 @@ class App:
         if not self.settings.catalog_cache or self._catalog_running:
             return
         cat = self._ensure_catalog()
-        if cat.is_due() and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
+        refresh_after = cache_manager.catalog_refresh_after(
+            cache_manager.rule_for(self.settings.cache_refresh, "steam_catalog"))
+        if cat.is_due(refresh_after=refresh_after) and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
             self._start_catalog_update()
 
     def _on_catalog_toggle(self) -> None:
@@ -5321,6 +5328,422 @@ class App:
             self._profile_scan_again = True
         else:
             self._start_profile_scan()
+
+    # -- v3.7.3: every cache in one place (steam_cache.db) ----------------------------------
+    def _build_cache_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("cache_group"), padding=(10, 6))
+        grp.columnconfigure(1, weight=1)
+        self._settings_groups["cache_group"] = grp
+        st_row = ttk.Frame(grp)
+        ttk.Label(st_row, text=t("cache_storage")).pack(side="left")
+        self.vars["cache_storage"] = tk.StringVar(value=s.cache_storage)
+        for value in cache_manager.STORAGES:
+            ttk.Radiobutton(st_row, text=t("cache_storage_" + value), value=value, variable=self.vars["cache_storage"],
+                            command=self._on_cache_storage).pack(side="left", padx=(10, 0))
+        st_row.grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        ttk.Label(grp, text=t("cache_storage_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=1, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        cols = ("entries", "size", "changed", "rule")
+        tree = ttk.Treeview(grp, columns=cols, show="tree headings", height=len(cache_manager.CACHES),
+                            selectmode="browse")
+        tree.heading("#0", text=t("cache_col_name"), anchor="w")
+        tree.column("#0", width=210, stretch=False)
+        for col, width in (("entries", 90), ("size", 80), ("changed", 90), ("rule", 260)):
+            tree.heading(col, text=t("cache_col_" + col), anchor="w")
+            tree.column(col, width=width, stretch=col == "rule", anchor="e" if col in ("entries", "size") else "w")
+        for doc in cache_manager.CACHES:
+            tree.insert("", "end", iid=doc, text=t("cache_name_" + doc))
+        tree.grid(row=2, column=0, columnspan=3, sticky="we", pady=(0, 4))
+        tree.bind("<<TreeviewSelect>>", lambda _e: self._on_cache_select())
+        self._cache_tree = tree
+        rule_row = ttk.Frame(grp)
+        ttk.Label(rule_row, text=t("cache_rule")).pack(side="left")
+        self._cache_unit_labels = {u: t("cache_unit_" + u) for u in cache_manager.UNITS}
+        self.vars["cache_rule_unit"] = tk.StringVar(value=self._cache_unit_labels[cache_manager.UNIT_AUTO])
+        unit_box = ttk.Combobox(rule_row, values=list(self._cache_unit_labels.values()), width=28, state="readonly",
+                                textvariable=self.vars["cache_rule_unit"])
+        unit_box.pack(side="left", padx=(6, 6))
+        unit_box.bind("<<ComboboxSelected>>", lambda _e: self._on_cache_rule_change())
+        self.vars["cache_rule_every"] = tk.StringVar(value="1")
+        spin = ttk.Spinbox(rule_row, from_=1, to=cache_manager.EVERY_MAX, increment=1, width=5,
+                           textvariable=self.vars["cache_rule_every"], command=self._on_cache_rule_change)
+        spin.pack(side="left")
+        spin.bind("<Return>", lambda _e: self._on_cache_rule_change())
+        spin.bind("<FocusOut>", lambda _e: self._on_cache_rule_change())
+        self._cache_every_spin = spin
+        rule_row.grid(row=3, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        act_row = ttk.Frame(grp)
+        for key, cmd in (("cache_refresh_btn", self.on_cache_refresh), ("cache_delete_btn", self.on_cache_delete),
+                         ("cache_export_btn", self.on_cache_export)):
+            ttk.Button(act_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
+        act_row.grid(row=4, column=0, columnspan=3, sticky="w", pady=(2, 2))
+        all_row = ttk.Frame(grp)
+        for key, cmd in (("cache_refresh_all_btn", self.on_cache_refresh_all),
+                         ("cache_delete_all_btn", self.on_cache_delete_all),
+                         ("cache_delete_catalog_btn", self.on_cache_delete_catalog),
+                         ("cache_overview_reload_btn", self._refresh_cache_overview)):
+            ttk.Button(all_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
+        all_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(2, 2))
+        self._cache_summary_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self._cache_summary_var, wraplength=820, justify="left"
+                  ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 2))
+        ttk.Label(grp, text=t("cache_rule_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        self.vars["catalog_prices"] = tk.BooleanVar(value=s.catalog_prices)
+        ttk.Checkbutton(grp, text=t("catalog_prices"), variable=self.vars["catalog_prices"],
+                        command=self._on_catalog_prices_toggle).grid(row=8, column=0, columnspan=3, sticky="w")
+        ttk.Label(grp, text=t("catalog_prices_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        ttk.Label(grp, text=t("cache_sqlite_hint", file=str(cache_store.db_path(cfg.CACHE_DIR))),
+                  style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=10, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        tree.selection_set("steam_catalog")
+        self._refresh_cache_overview()
+
+    def _selected_cache(self) -> str:
+        tree = getattr(self, "_cache_tree", None)
+        sel = tree.selection() if tree is not None else ()
+        return sel[0] if sel else "steam_catalog"
+
+    def _cache_rule_text(self, doc: str) -> str:
+        rule = cache_manager.rule_for(self.settings.cache_refresh, doc)
+        if rule.unit in (cache_manager.UNIT_AUTO, cache_manager.UNIT_NEVER):
+            return self.t("cache_unit_" + rule.unit)
+        span = cache_manager.interval_seconds(doc, rule) or 0
+        text = self.t("cache_rule_every_text", n=self._num(rule.every), unit=self.t("cache_unit_" + rule.unit))
+        if span > rule.every * cache_manager.UNIT_SECONDS[rule.unit]:   # below the cache's floor
+            text += self.t("cache_rule_floor_suffix", dur=format_eta_duration(self.t, span))
+        return text
+
+    def _refresh_cache_overview(self) -> None:
+        tree = getattr(self, "_cache_tree", None)
+        if tree is None:
+            return
+        try:
+            info = cache_store.info(cfg.CACHE_DIR)
+            size = cache_store.file_size(cfg.CACHE_DIR)
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("cache", f"overview failed: {exc}")
+            info, size = {}, 0
+        busy = self._cache_busy()
+        for doc in cache_manager.CACHES:
+            row = info.get(doc) or {}
+            changed = cache_manager.age_text(float(row.get("updated_at") or 0.0))
+            if busy.get(doc):
+                changed = self.t("cache_running")
+            try:
+                tree.item(doc, values=(self._num(int(row.get("rows", 0))) if row else "–",
+                                       cache_manager.describe_bytes(int(row.get("bytes", 0))) if row else "–",
+                                       changed or "–", self._cache_rule_text(doc)))
+            except tk.TclError:
+                return
+        where = (self.t("cache_summary_memory") if cache_store.memory_only()
+                 else self.t("cache_summary_file", size=cache_manager.describe_bytes(size),
+                             file=str(cache_store.db_path(cfg.CACHE_DIR))))
+        legacy = cache_store.legacy_json_files(cfg.CACHE_DIR, [d + ".json" for d in cache_manager.CACHES])
+        if legacy:
+            where += " " + self.t("cache_summary_legacy", n=len(legacy))
+        self._cache_summary_var.set(self.t("cache_summary", n=len(info), where=where))
+        self._on_cache_select()
+
+    def _on_cache_select(self) -> None:
+        if "cache_rule_unit" not in self.vars:
+            return
+        rule = cache_manager.rule_for(self.settings.cache_refresh, self._selected_cache())
+        self._cache_rule_loading = True
+        try:
+            self.vars["cache_rule_unit"].set(self._cache_unit_labels[rule.unit])
+            self.vars["cache_rule_every"].set(str(rule.every))
+            self._cache_every_spin.configure(state="normal" if rule.unit in cache_manager.UNIT_SECONDS else "disabled")
+        finally:
+            self._cache_rule_loading = False
+
+    def _on_cache_rule_change(self) -> None:
+        if getattr(self, "_cache_rule_loading", False):
+            return
+        doc = self._selected_cache()
+        label = self.vars["cache_rule_unit"].get()
+        unit = next((u for u, lbl in self._cache_unit_labels.items() if lbl == label), cache_manager.UNIT_AUTO)
+        try:
+            every = int(float(str(self.vars["cache_rule_every"].get()).replace(",", ".")))
+        except ValueError:
+            every = 1
+        rule = cache_manager.normalize_rule({"unit": unit, "every": every})
+        rules = dict(self.settings.cache_refresh)
+        rules[doc] = rule.to_json()
+        rules = cache_manager.normalize_rules(rules)
+        if rules != self.settings.cache_refresh:
+            self.settings.cache_refresh = rules
+            self._save_settings(self.settings)
+            if rule.unit in cache_manager.UNIT_SECONDS:   # count from now, no refresh burst
+                self._cache_mark_refreshed(doc)
+            dlog_info("cache", f"rule {doc}: {rule.unit} {rule.every}")
+            self._apply_cache_rules()
+        self._refresh_cache_overview()
+
+    def _apply_cache_rules(self) -> None:
+        """Rules that act through the caches' own timers (profile answers' age)."""
+        if self._profile_cache is not None:
+            self._profile_cache.max_age = cache_manager.max_age_for(
+                cache_manager.rule_for(self.settings.cache_refresh, "profile_features_cache"))
+
+    def _cache_busy(self) -> dict[str, bool]:
+        return {"steam_catalog": bool(self._catalog_running),
+                "profile_features_cache": bool(self._profile_scan_running),
+                "free_cache": bool(self._free_scan_active or self.pipeline_active),
+                "prices_cache": bool(getattr(self, "_catalog_prices_running", False))}
+
+    def _cache_mark_refreshed(self, doc: str) -> None:
+        try:
+            cache_store.set_meta(cfg.CACHE_DIR, cache_manager.META_REFRESHED + doc, f"{time.time():.1f}")
+        except OSError:
+            pass
+
+    def _cache_refreshed_at(self, doc: str) -> float:
+        try:
+            return float(cache_store.get_meta(cfg.CACHE_DIR, cache_manager.META_REFRESHED + doc, "0") or 0)
+        except (OSError, ValueError):
+            return 0.0
+
+    def _cache_tick(self) -> None:
+        """Every minute: refresh the caches whose rule is due (only complete, idle caches)."""
+        try:
+            rules = self.settings.cache_refresh
+            if rules:
+                refreshed = {}
+                for doc in rules:
+                    stamp = self._cache_refreshed_at(doc)
+                    if stamp <= 0 and cache_manager.rule_for(rules, doc).unit in cache_manager.UNIT_SECONDS:
+                        self._cache_mark_refreshed(doc)   # first look: count from now
+                    refreshed[doc] = stamp
+                complete = {"steam_catalog": self._catalog is not None and self._catalog.complete}
+                for doc in cache_manager.due_caches(rules, refreshed, complete=complete, busy=self._cache_busy()):
+                    dlog_info("cache", f"{doc}: refresh by rule")
+                    self._refresh_cache(doc, manual=False)
+            self._maybe_start_catalog_prices()
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("cache", f"timer: {exc}")
+        self.root.after(cache_manager.TICK_SECONDS * 1000, self._cache_tick)
+
+    def _refresh_cache(self, doc: str, manual: bool = True) -> bool:
+        """Refresh one cache the way that fits it (see cache_manager.ACTION). True when started."""
+        action = cache_manager.ACTION.get(doc)
+        self._cache_mark_refreshed(doc)
+        if action == cache_manager.ACTION_CATALOG:
+            if manual:
+                self.on_catalog_update(rebuild=False)
+                return True
+            if self.settings.catalog_cache and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
+                self._ensure_catalog()
+                self._start_catalog_update()
+                return True
+            return False
+        if action == cache_manager.ACTION_PROFILE:
+            if self._profile_cache is None:
+                self._profile_cache = profile_features.ProfileFeaturesCache(
+                    cfg.CACHE_DIR / "profile_features_cache.json")
+            if manual:
+                self._profile_cache.expire_all()
+                self._profile_cache.save()
+            self._restart_profile_scan_soft()
+            return True
+        if action == cache_manager.ACTION_FREE:
+            if self._free_scan_active or self.pipeline_active:
+                return False
+            self._wipe_free_caches(search=True, details=False, auto_skips=False, manual_skips=False)
+            self._start_free_scan(force_refresh=True)
+            return True
+        # caches that fill themselves on demand: empty them, the next use asks Steam again
+        self._forget_cache_objects(doc)
+        cache_store.delete(cfg.CACHE_DIR / f"{doc}.json")
+        return True
+
+    def _forget_cache_objects(self, doc: str) -> None:
+        if doc == "appdetails_cache":
+            self._appdetails_cache = None
+            self._store_userdata = None
+        elif doc == "free_cache":
+            self._free_cache = FreePackageCache()
+        elif doc == "profile_features_cache":
+            self._profile_scan_gen += 1
+            if self._profile_cache is not None:
+                self._profile_cache.detach()
+            self._profile_cache = None
+            self._profile_statuses = {}
+            self._profile_scan = None
+        elif doc == "steam_catalog":
+            self._catalog_gen += 1
+            self._catalog_stop = True
+            if self._catalog is not None:
+                self._catalog.detach()
+            self._catalog = None
+        elif doc == "prices_cache":
+            self._catalog_prices_stop = True
+
+    def on_cache_refresh(self) -> None:
+        doc = self._selected_cache()
+        if self._refresh_cache(doc, manual=True):
+            self._append(self.t("cache_refreshed", name=self.t("cache_name_" + doc)), component="cache")
+        self.root.after(1500, self._refresh_cache_overview)
+
+    def on_cache_refresh_all(self) -> None:
+        if not messagebox.askyesno(self.t("cache_group"), self.t("cache_refresh_all_confirm"), parent=self.root):
+            return
+        started = [doc for doc in cache_manager.CACHES if self._refresh_cache(doc, manual=True)]
+        self._append(self.t("cache_refreshed_all", n=len(started)), component="cache")
+        self.root.after(1500, self._refresh_cache_overview)
+
+    def on_cache_delete(self) -> None:
+        doc = self._selected_cache()
+        name = self.t("cache_name_" + doc)
+        if not messagebox.askyesno(self.t("cache_group"), self.t("cache_delete_confirm", name=name), parent=self.root):
+            return
+        self._forget_cache_objects(doc)
+        removed = cache_store.delete(cfg.CACHE_DIR / f"{doc}.json")
+        cache_store.vacuum(cfg.CACHE_DIR)
+        dlog_info("cache", f"{doc} deleted by user ({removed})")
+        self._append(self.t("cache_deleted", name=name), component="cache")
+        self._refresh_profile_status()
+        self._refresh_cache_overview()
+
+    def on_cache_delete_catalog(self) -> None:
+        if not messagebox.askyesno(self.t("cache_group"), self.t("cache_delete_catalog_confirm"), parent=self.root):
+            return
+        self._forget_cache_objects("steam_catalog")
+        cache_store.delete(self._catalog_path())
+        cache_store.vacuum(cfg.CACHE_DIR)
+        dlog_info("cache", "catalog deleted by user")
+        self._append(self.t("cache_deleted", name=self.t("cache_name_steam_catalog")), component="cache")
+        self._refresh_profile_status()
+        self._refresh_cache_overview()
+
+    def on_cache_delete_all(self) -> None:
+        if not messagebox.askyesno(self.t("cache_group"), self.t("cache_delete_all_confirm"), parent=self.root):
+            return
+        for doc in cache_manager.CACHES:
+            self._forget_cache_objects(doc)
+        for doc in cache_manager.CACHES:   # left-over JSON files too
+            cache_store.delete(cfg.CACHE_DIR / f"{doc}.json")
+        n = cache_store.delete_all(cfg.CACHE_DIR)
+        dlog_info("cache", f"all caches deleted by user ({n})")
+        self._append(self.t("cache_deleted_all", n=n), component="cache")
+        self._refresh_profile_status()
+        self._refresh_cache_overview()
+
+    def on_cache_export(self) -> None:
+        doc = self._selected_cache()
+        self._save_pending_caches()
+        target = filedialog.asksaveasfilename(parent=self.root, title=self.t("cache_export_btn"),
+                                              initialdir=str(cfg.CACHE_DIR), initialfile=f"{doc}.json",
+                                              defaultextension=".json", filetypes=[("JSON", "*.json")])
+        if not target:
+            return
+        try:
+            ok = cache_store.export_json(cfg.CACHE_DIR / f"{doc}.json", Path(target))
+        except Exception as exc:  # noqa: BLE001
+            messagebox.showerror(self.t("cache_group"), str(exc), parent=self.root)
+            return
+        msg = self.t("cache_exported", file=target) if ok else self.t("cache_export_empty")
+        self._append(msg, component="cache")
+        messagebox.showinfo(self.t("cache_group"), msg, parent=self.root)
+
+    def _save_pending_caches(self) -> None:
+        """Write what the open cache objects still hold, so the export/overview is current."""
+        for obj in (self._catalog, self._profile_cache):
+            if obj is not None:
+                try:
+                    obj.save()
+                except Exception:  # noqa: BLE001
+                    pass
+        try:
+            save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
+        except OSError:
+            pass
+
+    def _on_cache_storage(self) -> None:
+        value = cache_manager.normalize_storage(self.vars["cache_storage"].get())
+        if value == self.settings.cache_storage:
+            return
+        memory = value == cache_manager.STORAGE_MEMORY
+        delete_file = False
+        if memory:
+            answer = messagebox.askyesnocancel(self.t("cache_group"), self.t("cache_storage_to_memory_confirm"),
+                                               parent=self.root)
+            if answer is None:
+                self.vars["cache_storage"].set(self.settings.cache_storage)
+                return
+            delete_file = bool(answer)
+        self._save_pending_caches()
+        try:
+            cache_store.switch_storage(cfg.CACHE_DIR, memory, delete_file=delete_file)
+        except OSError as exc:
+            messagebox.showerror(self.t("cache_group"), str(exc), parent=self.root)
+            self.vars["cache_storage"].set(self.settings.cache_storage)
+            return
+        self.settings.cache_storage = value
+        self._save_settings(self.settings)
+        dlog_info("cache", f"storage -> {value} (file deleted: {delete_file})")
+        self._append(self.t("cache_storage_changed_" + value), component="cache")
+        self._refresh_cache_overview()
+
+    # -- v3.7.3: prices for the whole catalog (optional) ------------------------------------
+    def _on_catalog_prices_toggle(self) -> None:
+        on = bool(self.vars["catalog_prices"].get())
+        if on != self.settings.catalog_prices:
+            self.settings.catalog_prices = on
+            self._save_settings(self.settings)
+        if on:
+            self._maybe_start_catalog_prices()
+        else:
+            self._catalog_prices_stop = True
+
+    def _maybe_start_catalog_prices(self) -> None:
+        """Fill prices_cache.json for every paid app of the catalog, slowly, once a day at most."""
+        if (not self.settings.catalog_prices or getattr(self, "_catalog_prices_running", False)
+                or self._catalog is None or not self._catalog.complete or self._catalog_running):
+            return
+        last = self._cache_refreshed_at("catalog_prices")
+        if last and time.time() - last < price_target.CACHE_MAX_AGE:
+            return
+        cat = self._catalog
+        have = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME)
+        fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
+                 and (p.lowest is not None or not self.settings.itad_key.strip())}
+        todo = [a for a in cache_manager.catalog_price_apps(cat.apps, have) if a not in fresh]
+        if not todo:
+            self._cache_mark_refreshed("catalog_prices")
+            return
+        s = self.settings
+        source = price_target.SOURCE_LOWEST if s.itad_key.strip() else price_target.SOURCE_REGULAR
+        country, key, folder = s.price_country or "DE", s.itad_key, cfg.CACHE_DIR
+        self._catalog_prices_running = True
+        self._catalog_prices_stop = False
+        dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
+
+        def work() -> None:
+            done = 0
+            try:
+                for start in range(0, len(todo), cache_manager.CATALOG_PRICE_CHUNK):
+                    if self._catalog_prices_stop or not self.settings.catalog_prices:
+                        break
+                    chunk = todo[start:start + cache_manager.CATALOG_PRICE_CHUNK]
+                    price_target.refresh_prices(chunk, folder, source=source, country=country, itad_key=key,
+                                                log=lambda m: dlog_debug("cache", m))
+                    done += len(chunk)
+                    time.sleep(cache_manager.CATALOG_PRICE_PAUSE_SECONDS)
+            except Exception as exc:  # noqa: BLE001
+                dlog_warn("cache", f"catalog prices: {exc}")
+            finally:
+                def finish() -> None:
+                    self._catalog_prices_running = False
+                    if done >= len(todo):
+                        self._cache_mark_refreshed("catalog_prices")
+                    dlog_info("cache", f"catalog prices: {done} of {len(todo)} apps")
+                    self._refresh_cache_overview()
+                self.events.put(("call", finish))
+
+        threading.Thread(target=work, daemon=True).start()
 
     def on_catalog_update(self, rebuild: bool = False) -> None:
         """"Update" = only new/changed apps · "Rebuild" = delete catalog + profile cache, start from zero."""
@@ -8511,9 +8934,24 @@ class App:
         api_key, steam_id = s.api_key, s.steam_id
         self.free_status_var.set(self.t("free_searching_ach") if flt.sort_by == SORT_MOST_ACHIEVEMENTS
                                  else self.t("free_searching"))
+        # v3.7.3: what the catalog already knows shows up at once (a demo filter switched on is
+        # there instantly); the Store search adds the rest while it runs.
+        try:
+            catalog_items = self._catalog_free_items(flt)
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("free", f"catalog items: {exc}")
+            catalog_items = []
+        if catalog_items:
+            with self._free_lock:
+                base = [] if force_refresh else self._free_catalog_items
+                self._free_catalog_items = self._with_catalog_items(base, catalog_items, flt.sort_by)
+                self._free_total_matches = max(self._free_total_matches, len(self._free_catalog_items))
+            self._render_free_table(force=True)
+            self.free_status_var.set(self.t("free_catalog_instant", n=self._num(len(catalog_items))))
 
         def on_page(loaded: int, total: int, _new_items: list[FreeItem],
                     sorted_all: list[FreeItem], complete: bool) -> None:
+            sorted_all = self._with_catalog_items(sorted_all, catalog_items, flt.sort_by)
             with self._free_lock:
                 self._free_catalog_items = list(sorted_all)
                 self._free_total_matches = max(total, loaded)
@@ -8614,10 +9052,10 @@ class App:
         self._free_scan_thread = threading.Thread(target=work, daemon=True)
         self._free_scan_thread.start()
 
-    def _merge_catalog_free_candidates(self, flt: FreeSearchFilter, entry) -> int:
-        """v3.6.3: free items the whole-Steam catalog knows but the store search did not list."""
+    def _catalog_free_items(self, flt: FreeSearchFilter) -> list[FreeItem]:
+        """v3.6.3/v3.7.3: free items of the whole-Steam catalog that fit the filter (no Store request)."""
         if not self.settings.catalog_cache or self._catalog is None:
-            return 0
+            return []
         wanted = {catalog.FREE_KINDS[k] for k, on in (
             ("games", flt.include_games), ("demos", flt.include_demos), ("dlc", flt.include_dlc),
             ("software", flt.include_software), ("soundtracks", flt.include_soundtracks),
@@ -8625,19 +9063,29 @@ class App:
         found = catalog.free_candidates(self._catalog, wanted, only_achievements=flt.only_achievements,
                                         only_cards=flt.only_trading_cards, term=flt.term)
         if not found:
-            return 0
+            return []
         owned_apps, _owned_subs, hist = self._owned_sets_fast()
-        seen = {it.appid for it in entry.items if it.appid is not None}
         counts = self._catalog.known_counts()
-        added = 0
-        for appid, package, name in found:
-            if appid in seen or (flt.skip_owned and (appid in owned_apps or appid in hist.appids)):
-                continue
-            entry.items.append(FreeItem(appid=appid, subid=package or None, name=name, source="catalog",
-                                        achievements=counts.get(appid)))
-            added += 1
+        return [FreeItem(appid=appid, subid=package or None, name=name, source="catalog",
+                         achievements=counts.get(appid))
+                for appid, package, name in found
+                if not (flt.skip_owned and (appid in owned_apps or appid in hist.appids))]
+
+    @staticmethod
+    def _with_catalog_items(items: list[FreeItem], extra: list[FreeItem], sort_by: str) -> list[FreeItem]:
+        if not extra:
+            return list(items)
+        seen = {it.appid for it in items if it.appid is not None}
+        add = [it for it in extra if it.appid not in seen]
+        return sort_free_items(list(items) + add, sort_by) if add else list(items)
+
+    def _merge_catalog_free_candidates(self, flt: FreeSearchFilter, entry) -> int:
+        """v3.6.3: free items the whole-Steam catalog knows but the store search did not list."""
+        extra = self._catalog_free_items(flt)
+        merged = self._with_catalog_items(entry.items, extra, flt.sort_by)
+        added = len(merged) - len(entry.items)
         if added:
-            entry.items[:] = sort_free_items(entry.items, flt.sort_by)
+            entry.items[:] = merged
             try:
                 save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
             except OSError:

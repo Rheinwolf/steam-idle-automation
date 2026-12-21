@@ -231,11 +231,16 @@ class SteamCatalog:
                        checked_at=entry.details_at, is_free=True if entry.free else False,
                        discount=entry.discount, price_final=entry.price, price_text=price_text)
 
-    def is_due(self, now: Optional[float] = None) -> bool:
-        """True when the catalog was never finished, something is still missing or the last update is a day old."""
+    def is_due(self, now: Optional[float] = None, refresh_after: Optional[float] = REFRESH_AFTER_SECONDS) -> bool:
+        """True when the catalog was never finished, something is still missing or the last update is a day old.
+
+        v3.7.3: ``refresh_after`` comes from the cache rule in the settings (``None`` = "never": a
+        finished catalog is only updated by hand, an unfinished one is still completed).
+        """
         stamp = time.time() if now is None else now
-        return (not self.complete or bool(self.needs_counts()) or bool(self.needs_details(stamp))
-                or stamp - self.synced_at > REFRESH_AFTER_SECONDS)
+        if not self.complete or bool(self.needs_counts()) or bool(self.needs_details(stamp)):
+            return True
+        return refresh_after is not None and stamp - self.synced_at > refresh_after
 
     # -- writing ---------------------------------------------------------------------------
     def merge_app(self, appid: int, name: str, modified: int) -> bool:

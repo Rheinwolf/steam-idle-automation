@@ -266,21 +266,21 @@ class StartOver(unittest.TestCase):
                     with mock.patch.object(App, "_start_profile_scan", lambda self: started.append(1)), \
                             mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: False):
                         app.on_restart_profile_scan()  # "No": nothing happens
-                    self.assertTrue(cache_file.exists())
+                    self.assertTrue(cache_store.exists(cache_file))
                     self.assertEqual(started, [])
                     detached = app._profile_cache
                     gen = app._profile_scan_gen
                     with mock.patch.object(App, "_start_profile_scan", lambda self: started.append(1)), \
                             mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True):
                         app.on_restart_profile_scan()
-                    self.assertFalse(cache_file.exists())
+                    self.assertFalse(cache_store.exists(cache_file))
                     self.assertEqual(started, [1])
                     self.assertEqual(app._profile_statuses, {})
                     self.assertIsNone(app._profile_cache)
                     self.assertEqual(app._profile_scan_gen, gen + 1)
                     detached.put(9, pf.FULL)
                     detached.save()  # an old scan still running may not bring the file back
-                    self.assertFalse(cache_file.exists())
+                    self.assertFalse(cache_store.exists(cache_file))
                     self.assertIn("0 of 3", app._profile_status_text())  # nothing known any more
                     app._profile_scan_running = True
                     self.assertIn("running", app._profile_status_text())

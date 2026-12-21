@@ -87,28 +87,59 @@ def close_all() -> None:
         _rows.clear()
 
 
+def _open(folder: Path, memory: bool) -> sqlite3.Connection:
+    if memory:
+        conn = sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None)
+    else:
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(db_path(folder)), timeout=BUSY_TIMEOUT_MS / 1000,
+                               check_same_thread=False, isolation_level=None)
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA synchronous=NORMAL")
+    conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
+    conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    conn.execute("CREATE TABLE IF NOT EXISTS docs (doc TEXT NOT NULL, part TEXT NOT NULL, "
+                 "key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (doc, part, key)) WITHOUT ROWID")
+    conn.execute("CREATE TABLE IF NOT EXISTS doc_info (doc TEXT PRIMARY KEY, updated_at REAL NOT NULL)")
+    conn.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
+    return conn
+
+
 def _connect(folder: Path) -> sqlite3.Connection:
     key = _folder_key(folder)
     with _lock:
         conn = _conns.get(key)
-        if conn is not None:
-            return conn
-        if _memory_only:
-            conn = sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None)
-        else:
-            Path(folder).mkdir(parents=True, exist_ok=True)
-            conn = sqlite3.connect(str(db_path(folder)), timeout=BUSY_TIMEOUT_MS / 1000,
-                                   check_same_thread=False, isolation_level=None)
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA synchronous=NORMAL")
-        conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
-        conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-        conn.execute("CREATE TABLE IF NOT EXISTS docs (doc TEXT NOT NULL, part TEXT NOT NULL, "
-                     "key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (doc, part, key)) WITHOUT ROWID")
-        conn.execute("CREATE TABLE IF NOT EXISTS doc_info (doc TEXT PRIMARY KEY, updated_at REAL NOT NULL)")
-        conn.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
-        _conns[key] = conn
+        if conn is None:
+            conn = _open(folder, _memory_only)
+            _conns[key] = conn
         return conn
+
+
+def switch_storage(folder: Path, memory: bool, delete_file: bool = False) -> None:
+    """Move the caches of ``folder`` between the file and RAM without losing them (settings switch).
+
+    File → RAM copies the database into memory (``delete_file`` then removes steam_cache.db to free
+    the disk); RAM → file writes everything to steam_cache.db. Other folders are simply closed.
+    """
+    global _memory_only
+    with _lock:
+        if bool(memory) == _memory_only:
+            return
+        try:
+            src = _connect(folder)
+            dst = _open(folder, bool(memory))
+            src.backup(dst)
+        except sqlite3.Error as exc:
+            raise OSError(f"cache database: {exc}") from exc
+        close_all()
+        _memory_only = bool(memory)
+        _conns[_folder_key(folder)] = dst
+        if memory and delete_file:
+            for suffix in ("", "-wal", "-shm"):
+                try:
+                    os.remove(str(db_path(folder)) + suffix)
+                except OSError:
+                    pass
 
 
 def _doc_rows(payload: dict) -> dict[tuple[str, str], str]:
@@ -325,3 +356,18 @@ def file_size(folder: Path) -> int:
 def legacy_json_files(folder: Path, names: Iterable[str]) -> list[str]:
     """Old JSON caches still lying in ``folder`` (taken over at their first use)."""
     return [n for n in names if (Path(folder) / n).is_file()]
+
+
+def get_meta(folder: Path, key: str, default: str = "") -> str:
+    """A small note stored with the caches (e.g. when a cache was last refreshed by its rule)."""
+    with _lock:
+        row = _connect(folder).execute("SELECT value FROM meta WHERE key=?", (str(key),)).fetchone()
+        return str(row[0]) if row else default
+
+
+def set_meta(folder: Path, key: str, value: str) -> None:
+    try:
+        with _lock:
+            _connect(folder).execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", (str(key), str(value)))
+    except sqlite3.Error as exc:
+        raise OSError(f"cache database: {exc}") from exc
