@@ -1,6 +1,6 @@
 # Native iPhone app (SwiftUI) – generated into an Xcode project with XcodeGen:
 #   brew install xcodegen && xcodegen generate && open SIARemote.xcodeproj
-# The CI does the same (.github/workflows/ios-native.yml, release.yml).
+# The CI does the same (.github/workflows/mac-files.yml).
 name: SIARemote
 options:
   bundleIdPrefix: io.github.rheinwolf.steamidle

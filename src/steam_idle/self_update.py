@@ -38,6 +38,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -375,6 +376,21 @@ def _run_as_admin(exe: Path, args: list[str]) -> int:
         kernel32.CloseHandle(info.hProcess)
 
 
+def _downloaded_zip(path: str) -> str:
+    """The update file as a real path in a temp or user folder, else :class:`SelfUpdateError`.
+
+    The admin rights must not be usable to open just any file (another
+    program's folder, a network share). The user folders count as a whole:
+    whoever answers Windows with another account has another temp folder.
+    """
+    real = os.path.realpath(path)
+    for allowed in (tempfile.gettempdir(), os.path.dirname(os.path.expanduser("~"))):
+        root = os.path.realpath(allowed)
+        if real.startswith(root + os.sep):
+            return real
+    raise SelfUpdateError("the update file is not in a temp or user folder")
+
+
 def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
     """The part with admin rights: ``<zip> <sha256> <version>`` → exit code.
 
@@ -386,7 +402,7 @@ def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
     info = info or detect_copy()
     if len(argv) != 3 or info.kind != KIND_FOLDER or info.folder is None:
         return HELPER_BAD_CALL
-    source, expected, version = Path(argv[0]), argv[1].strip().lower(), argv[2]
+    source, expected, version = argv[0], argv[1].strip().lower(), argv[2]
     if not re.fullmatch(r"[0-9a-f]{64}", expected) or not re.fullmatch(r"\d{1,4}\.\d{1,4}\.\d{1,4}", version):
         return HELPER_BAD_CALL
     if sys.platform == "win32":  # load everything now: after the swap this .exe is no longer the running one
@@ -396,7 +412,7 @@ def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
     sweep_leftovers(folder)  # the normal program may not delete here
     copy = folder / STAGE_ZIP_NAME
     try:
-        shutil.copyfile(source, copy)
+        shutil.copyfile(_downloaded_zip(source), copy)
         if not hmac.compare_digest(file_sha256(copy), expected):
             return HELPER_CHECKSUM
         install(copy, info)

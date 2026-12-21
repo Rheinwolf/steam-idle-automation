@@ -1,0 +1,39 @@
+name: Catch up on Mac jobs
+
+# v3.9.4: pull requests and releases never use a Mac (GitHub has too few). When no release is being
+# built, this starts mac-files.yml once for the newest release, and starts jobs again that GitHub
+# cancelled because no Mac was free (packaging/retry_macs.py).
+on:
+  workflow_run:
+    workflows: ["Release and package", "Mac and iPhone files"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: retry-macs
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD
+      - name: Start missing Mac work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 packaging/retry_macs.py
