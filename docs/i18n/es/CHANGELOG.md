@@ -16,6 +16,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Un clic hasta el editor:** *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*.
 - **Clic derecho en la lista de juegos:** *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado.
 - **Opciones en «Avanzado», valores recomendados:** buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia; en el programa Flutter, pulsación larga). Se guardan en `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Cambiado – Caché y catálogo de Steam en un solo lugar
+- **Todo en un grupo:** *Temas y ajustes → Caché y catálogo de Steam* reúne ahora la carpeta y el almacenamiento de la caché, el catálogo de Steam (actualizar, reconstruir, precios), la comprobación del perfil de Steam, las estadísticas del catálogo (desplegables, sin ventana aparte) y la lista de todas las cachés – numeradas de ① a ⑤, cada una con una breve explicación. Un clic en una caché de la lista muestra qué contiene y cuándo se llena. Las reglas de actualización, las cachés individuales y la velocidad están en *Avanzado*.
+- **Comprobación del perfil de Steam corregida:** es UNA comprobación en dos etapas – primero tu biblioteca, luego el resto de juegos de Steam con logros. Con una regla de actualización más corta que una pasada completa (p. ej. cada 6 horas), las respuestas caducaban antes de llegar a la segunda etapa y la comprobación volvía a empezar por la biblioteca una y otra vez. Ahora las respuestas siguen siendo válidas al menos 7 días, diga lo que diga la regla.
+- **Nuevas opciones:** qué se comprueba (*solo mi biblioteca* o *mi biblioteca y luego el resto del catálogo* – recomendado) y la pausa entre dos páginas de la tienda (1–60 s, recomendado 2). Ambas se guardan en `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Pocas entradas en «Detalles de apps» es normal:** esa caché solo se llena cuando hace falta al canjear paquetes gratuitos, y solo para apps que el catálogo no puede responder (p. ej. el juego base de un mod). La explicación ahora lo dice.
+
 ## [3.8.8] – 2026-12-21
 
 ### Corregido – Free Packages mostraba juegos no publicados

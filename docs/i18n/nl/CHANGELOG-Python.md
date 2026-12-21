@@ -15,6 +15,11 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
+## [3.8.9] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### Opgelost – Venster bevroor bij "Naar updates zoeken"

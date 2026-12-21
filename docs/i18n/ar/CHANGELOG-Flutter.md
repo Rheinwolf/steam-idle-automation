@@ -9,6 +9,11 @@
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
 - **الاختبارات:** +4 (`flutter_preview/test/save_browser_test.dart`)
 
+## [3.8.9] – 2026-12-21
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### أُضيف – برنامج Flutter يتحدث 17 لغة

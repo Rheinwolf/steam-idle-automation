@@ -9,6 +9,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +4 (`flutter_preview/test/save_browser_test.dart`)
 
+## [3.8.9] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### 新增 – Flutter 程序支持 17 种语言

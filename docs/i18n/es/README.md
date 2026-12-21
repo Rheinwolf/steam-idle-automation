@@ -249,6 +249,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.8.6 | Interfaz de Flutter en 17 idiomas, sigue el idioma del sistema | ✅ |
 | 3.8.7 | Corrección: la ventana de Python se congelaba en «Buscar actualización» | ✅ |
 | 3.8.8 | Corrección: Free Packages ya no muestra juegos no publicados («Próximamente») | ✅ |
+| 3.8.9 | Caché y catálogo de Steam en un solo lugar, la comprobación del perfil ya no reinicia en la biblioteca | ✅ |
 | 3.9.0 | Pestaña Partidas propia: buscar en toda la biblioteca, editar, copiar o abrir partidas con un clic; clic derecho → Editar partida | ✅ |
 | 3.9.1 | Corrección: la rueda del ratón también desplazaba la ventana detrás de un diálogo | ✅ |
 

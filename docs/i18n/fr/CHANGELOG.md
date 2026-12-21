@@ -16,6 +16,15 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Un clic vers l'éditeur :** *✏ Modifier la sauvegarde…*, *💾 Sauvegarder maintenant*, *📂 Ouvrir le dossier* et *Afficher les emplacements* agissent sur le jeu choisi ; *📄 Ouvrir un fichier…* ouvre une sauvegarde que la recherche n'a pas trouvée. Avant, l'éditeur était caché à quatre clics sous *Paramètres → Extras → Sauvegardes*.
 - **Clic droit dans la liste des jeux :** *✏ Modifier la sauvegarde…* ouvre directement l'éditeur pour ce jeu, *🗂 Sauvegardes …* ouvre la fenêtre de sauvegarde avec le jeu déjà sélectionné.
 - **Options sous « Avancé », valeurs recommandées par défaut :** chercher automatiquement à l'ouverture de l'onglet, lister aussi les sauvegardes de jeux hors bibliothèque, afficher les copies, et l'action du double-clic (modifier, emplacements, dossier, sauvegarder ; appui long dans le programme Flutter). Enregistré dans `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Modifié – Cache et catalogue Steam au même endroit
+- **Tout dans un seul groupe :** *Thèmes & Paramètres → Cache & catalogue Steam* regroupe désormais le dossier et le stockage du cache, le catalogue Steam (mettre à jour, reconstruire, prix), la vérification du profil Steam, les statistiques du catalogue (dépliables, plus de fenêtre séparée) et la liste de tous les caches – numérotés de ① à ⑤, chacun avec une courte explication. Un clic sur un cache de la liste montre ce qu'il contient et quand il se remplit. Règles d'actualisation, caches individuels et vitesse se trouvent sous *Avancé*.
+- **Vérification du profil Steam corrigée :** c'est UNE vérification en deux étapes – d'abord ta bibliothèque, puis le reste des jeux Steam avec succès. Avec une règle d'actualisation plus courte qu'un passage complet (par ex. toutes les 6 heures), les réponses vieillissaient avant d'atteindre la deuxième étape, et la vérification recommençait sans cesse à la bibliothèque. Les réponses restent désormais fraîches au moins 7 jours, quelle que soit la règle.
+- **Nouvelles options :** ce qui est vérifié (*seulement ma bibliothèque* ou *ma bibliothèque, puis le reste du catalogue* – recommandé) et la pause entre deux pages du Store (1–60 s, recommandé 2). Les deux sont enregistrées dans `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Peu d'entrées dans « Détails des apps », c'est normal :** ce cache ne se remplit qu'au besoin lors de la récupération de packages gratuits, et seulement pour les apps auxquelles le catalogue ne peut pas répondre (par ex. le jeu de base d'un mod). L'explication le dit maintenant.
+
 ## [3.8.8] – 2026-12-21
 
 ### Corrigé – Free Packages listait des jeux non sortis

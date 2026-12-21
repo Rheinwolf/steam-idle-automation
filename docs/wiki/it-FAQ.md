@@ -45,6 +45,8 @@ Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano,
 | Free Packages: HTTP 403 | Pacchetto bloccato per il tuo account/regione; viene saltato. Se falliscono *tutti*: accedi di nuovo. |
 | La finestra di accesso si chiude subito | Aggiornamento di Edge/Chrome; riprova o usa un altro browser. |
 | La finestra si blocca su *Cerca aggiornamenti* (Python, 3.6.8–3.8.6) | Corretto in 3.8.7. Installa 3.8.7 una volta con il Setup di Windows dalla pagina delle release (non dalla finestra di aggiornamento). |
+| Il controllo del profilo Steam ricomincia sempre dalla mia libreria | Corretto in 3.8.9: le risposte restano valide almeno 7 giorni. *Temi e impostazioni → Cache e catalogo Steam* ③ mostra entrambe le fasi. |
+| La cache «Dettagli app» ha solo qualche decina di voci | Normale: si riempie solo al bisogno quando si riscattano pacchetti gratuiti, per le app a cui il catalogo Steam non sa rispondere. |
 | Il telefono non si collega | Stessa Wi-Fi? Firewall consentito? Telecomando attivo? Indirizzo giusto (non 127.0.0.1)? Fuori casa: Tailscale. |
 | Il browser avvisa del certificato | Normale (certificato autofirmato). Continua una volta. |
 | Defender / SmartScreen / l'antivirus avvisa («Trojan», «Wacatac») | Falso allarme: il programma non è firmato ed è impacchettato con PyInstaller. Scarica solo dalla pagina Releases ufficiale e confronta lo SHA-256 mostrato. Poi *Consenti* in Sicurezza di Windows e segnalalo su [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
