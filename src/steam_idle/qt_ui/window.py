@@ -1,369 +1,35 @@
-"""Main window of the Qt preview: Fluent look, navigation on the left."""
+"""Main window of the Qt interface: Fluent look, navigation on the left."""
 from __future__ import annotations
 
 import contextlib
 import io
 import subprocess
 import sys
-import threading
 from typing import Optional
 
-from PySide6.QtCore import QModelIndex, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPen, QPixmap, QStaticText
-from PySide6.QtWidgets import (QApplication, QHBoxLayout, QHeaderView, QStyleOptionViewItem,
-                               QVBoxLayout, QWidget)
+from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen, QPixmap
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ColorPickerButton, ComboBox,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
-                                InfoBarPosition, NavigationItemPosition, PrimaryPushButton,
-                                ProgressBar, PushButton, ScrollArea, SearchLineEdit, SegmentedWidget,
-                                SettingCard, SettingCardGroup, SimpleCardWidget, SpinBox, StrongBodyLabel,
-                                SwitchButton, TableItemDelegate, TableView, Theme,
-                                TitleLabel, getFont, isDarkTheme, setTheme, setThemeColor, themeColor)
+                                MessageBox, NavigationItemPosition, ScrollArea, SettingCard, SettingCardGroup,
+                                SpinBox, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
+                                setThemeColor, themeColor)
 
 from .. import __version__
-from .. import config as cfg
 from ..config import Settings, save_settings
-from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game
-from . import designs, gpu_guard, scrolling
-from .common import apply_scrolling, clamp, mnemonic_safe, plain
+from ..library import Game
+from . import designs, scrolling
+from .common import apply_scrolling, clamp, plain
 from .glow import GlowOverlay
+from .live import Live
 from .log_page import LogPage
-from .models import (CELL_ROLE, COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE,
-                     LibraryFilter, LibraryModel)
+from .overview_page import OverviewPage
 from .stats_page import StatsPage
-from .rows import STATE_DONE, STATE_OPEN, build_rows, demo_games
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
-
-
-class LibraryDelegate(TableItemDelegate):
-    """Paints the library cells: row background, text, and the bar of the progress column.
-
-    QFluentWidgets' own delegate asks the model about ten times per cell and lays the
-    text out again on every frame. While scrolling that is most of the work, so this one
-    asks once per cell and keeps the finished text layouts.
-    """
-    CACHE = 6000
-
-    def __init__(self, parent) -> None:
-        super().__init__(parent)
-        self._texts: dict[tuple[str, int], QStaticText] = {}
-        self.set_font_scale(100)
-
-    def set_font_scale(self, percent: int) -> None:
-        self.font = getFont(round(13 * percent / 100))
-        self._metrics = QFontMetrics(self.font)
-        self._texts.clear()
-
-    def _layout(self, text: str, width: int) -> QStaticText:
-        key = (text, width)
-        found = self._texts.get(key)
-        if found is None:
-            if len(self._texts) >= self.CACHE:
-                self._texts.clear()
-            found = QStaticText(self._metrics.elidedText(text, Qt.TextElideMode.ElideRight, width))
-            found.setTextFormat(Qt.TextFormat.PlainText)
-            found.prepare(font=self.font)
-            self._texts[key] = found
-        return found
-
-    def _row_alpha(self, row: int, dark: bool) -> int:
-        pressed, hover = self.pressedRow == row, self.hoverRow == row
-        if row in self.selectedRows:
-            return (15 if dark else 9) if pressed else 25 if hover else 17
-        if pressed:
-            return 9 if dark else 6
-        if hover:
-            return 12
-        return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
-
-    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        cell = index.data(CELL_ROLE)
-        if cell is None:
-            return
-        text, right, color, progress = cell
-        row, column = index.row(), index.column()
-        dark = isDarkTheme()
-        rect = option.rect
-        painter.save()
-        painter.setClipRect(rect)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(Qt.PenStyle.NoPen)
-        alpha = self._row_alpha(row, dark)
-        if alpha:
-            c = 255 if dark else 0
-            painter.setBrush(QColor(c, c, c, alpha))
-            option.rect = rect.adjusted(0, self.margin, 0, -self.margin)
-            self._drawBackground(painter, option, index)
-        if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
-            self._drawIndicator(painter, option, index)
-        left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
-        if column == COL_PROGRESS:
-            bar_h = 6.0
-            bar = QRectF(rect.left() + 8, rect.center().y() - bar_h / 2, (rect.width() - 18) * 0.5, bar_h)
-            painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
-            painter.drawRoundedRect(bar, 3, 3)
-            if progress > 0:
-                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
-                painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
-            left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
-        if text and width > 0:
-            layout = self._layout(text, width)
-            size = layout.size()
-            rtl = option.direction == Qt.LayoutDirection.RightToLeft and column != COL_PROGRESS
-            x = left + width - size.width() if right != rtl else left
-            painter.setPen(QColor(color) if color else QColor(255, 255, 255) if dark else QColor(0, 0, 0))
-            painter.setFont(self.font)
-            painter.drawStaticText(QPointF(x, rect.center().y() + 1 - size.height() / 2), layout)
-        painter.restore()
-
-
-class StatCard(SimpleCardWidget):
-    def __init__(self, title: str, parent=None) -> None:
-        super().__init__(parent)
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(16, 10, 16, 10)
-        lay.setSpacing(2)
-        self.title = CaptionLabel(title.upper(), self)
-        self.value = TitleLabel("–", self)
-        self.sub = CaptionLabel("", self)
-        for w in (self.title, self.value, self.sub):
-            lay.addWidget(w)
-        self.sub.hide()
-
-    def set(self, value: str, sub: str = "") -> None:
-        self.value.setText(value)
-        self.sub.setText(sub)
-        self.sub.setVisible(bool(sub))
-
-
-class OverviewPage(QWidget):
-    loaded = Signal(object, object)   # games (list[Game] | None), error text
-
-    def __init__(self, win: "MainWindow") -> None:
-        super().__init__(win)
-        self.setObjectName("overview")
-        self.win = win
-        t = win.t
-        self.mode = "playtime"
-        self.games: list[Game] = []
-        self.load_error = ""
-
-        root = QVBoxLayout(self)
-        root.setContentsMargins(28, 20, 28, 16)
-        root.setSpacing(12)
-
-        # title row + mode switch
-        top = QHBoxLayout()
-        top.addWidget(TitleLabel(plain(t("tab_dashboard")), self))
-        top.addStretch(1)
-        self.modes = SegmentedWidget(self)
-        self.modes.addItem("playtime", t("view_playtime"), lambda: self.set_mode("playtime"))
-        self.modes.addItem("achievements", t("view_achievements"), lambda: self.set_mode("achievements"))
-        self.modes.setCurrentItem("playtime")
-        top.addWidget(self.modes)
-        root.addLayout(top)
-
-        banner = CaptionLabel("💡 " + t("qt_preview_banner"), self)
-        banner.setWordWrap(True)
-        root.addWidget(banner)
-
-        # stat cards
-        cards = QHBoxLayout()
-        cards.setSpacing(10)
-        self.card_total = StatCard(t("st_games"), self)
-        self.card_open = StatCard(t("qt_state_open"), self)
-        self.card_done = StatCard(plain(t("state_finished")), self)
-        self.card_hours = StatCard(t("st_hours"), self)
-        for c in (self.card_total, self.card_open, self.card_done, self.card_hours):
-            cards.addWidget(c, 1)
-        self.cards = (self.card_total, self.card_open, self.card_done, self.card_hours)
-        root.addLayout(cards)
-
-        self.overall = ProgressBar(self)
-        self.overall.setRange(0, 1000)
-        self.overall.setFixedHeight(6)
-        root.addWidget(self.overall)
-
-        # filters
-        flt = QHBoxLayout()
-        flt.addWidget(StrongBodyLabel(t("library"), self))
-        flt.addSpacing(10)
-        self.kind_boxes: dict[str, CheckBox] = {}
-        s = win.settings
-        for kind, key in ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"),
-                          (KIND_APP, "include_apps"), (KIND_EXTRA, "include_extra")):
-            box = CheckBox(mnemonic_safe(t(key)), self)
-            box.setChecked(bool(getattr(s, key, True)))
-            box.stateChanged.connect(self._kinds_changed)
-            flt.addWidget(box)
-            self.kind_boxes[kind] = box
-        flt.addStretch(1)
-        self.reload_btn = PushButton(FIF.SYNC, plain(t("reload")), self)
-        self.reload_btn.clicked.connect(lambda: self.load(force=True))
-        flt.addWidget(self.reload_btn)
-        self.search = SearchLineEdit(self)
-        self.search.setPlaceholderText(t("qt_search_placeholder"))
-        self.search.setFixedWidth(260)
-        self.search.setText(s.name_filter or "")
-        self._search_timer = QTimer(self, singleShot=True, interval=120)
-        self._search_timer.timeout.connect(lambda: self._apply_search())
-        self.search.textChanged.connect(lambda _t: self._search_timer.start())
-        flt.addWidget(self.search)
-        root.addLayout(flt)
-
-        # the table
-        self.model = LibraryModel(t, self)
-        self.proxy = LibraryFilter(self)
-        self.proxy.setSourceModel(self.model)
-        self.table = TableView(self)
-        self.table.delegate = LibraryDelegate(self.table)
-        self.table.setItemDelegate(self.table.delegate)
-        self.table.setModel(self.proxy)
-        self.table.setSortingEnabled(True)
-        self.table.setBorderVisible(True)
-        self.table.setBorderRadius(8)
-        self.table.setWordWrap(False)
-        self.table.verticalHeader().hide()
-        self.table.setEditTriggers(TableView.EditTrigger.NoEditTriggers)
-        hh = self.table.horizontalHeader()
-        hh.setSectionResizeMode(COL_NAME, QHeaderView.ResizeMode.Stretch)
-        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_PLAYED, 90), (COL_PROGRESS, 230),
-                           (COL_STATE, 150)):
-            hh.setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
-            self.table.setColumnWidth(col, width)
-        self.table.sortByColumn(COL_NAME, Qt.SortOrder.AscendingOrder)
-        self.table.doubleClicked.connect(self._open_store)
-        root.addWidget(self.table, 1)
-
-        bottom = QHBoxLayout()
-        self.count_label = CaptionLabel("", self)
-        bottom.addWidget(self.count_label)
-        bottom.addStretch(1)
-        self.render_label = CaptionLabel("", self)
-        bottom.addWidget(self.render_label)
-        root.addLayout(bottom)
-
-        self.loaded.connect(self._on_loaded)
-        self._kinds_changed()
-        self.apply_look()
-
-    # -- look -------------------------------------------------------------------
-    def apply_look(self) -> None:
-        s = self.win.settings
-        self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
-        self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
-        self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
-        apply_scrolling(s, self.table.scrollDelagate, self.table,
-                        row_px=self.table.verticalHeader().defaultSectionSize())
-        self.table.viewport().update()
-
-    # -- data -------------------------------------------------------------------
-    def load(self, force: bool = False) -> None:
-        s = self.win.settings
-        self.reload_btn.setEnabled(False)
-        self.count_label.setText(self.win.t("loading"))
-        demo = clamp(s.qt_demo_rows, 0, 200_000, 0)
-
-        def work() -> None:
-            games: Optional[list[Game]] = None
-            err = ""
-            if s.api_key or s.steam_path or not s.validate():
-                try:
-                    from ..library import fetch_library
-                    games = fetch_library(s.api_key, s.steam_id, s.steam_path, s.extra_appids)
-                except Exception as exc:  # noqa: BLE001 – shown in the window
-                    err = str(exc)
-            games = list(games or [])
-            if demo:
-                games += demo_games(demo)
-            self.loaded.emit(games, err)
-
-        threading.Thread(target=work, name="qt-load-library", daemon=True).start()
-
-    def _on_loaded(self, games, err) -> None:
-        self.games = games or []
-        self.load_error = err
-        self.reload_btn.setEnabled(True)
-        if self.win.stats.isVisible():
-            self.win.stats.render_stats()
-        if err:
-            InfoBar.warning(self.win.t("library"), err, duration=8000, position=InfoBarPosition.TOP_RIGHT,
-                            parent=self.win)
-        self.rebuild()
-
-    def rebuild(self) -> None:
-        s = self.win.settings
-        done = cfg.load_done(cfg.DONE_FILE) if self.mode == "playtime" else set()
-        ach_done = cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE) if self.mode == "achievements" else set()
-        rows = build_rows(self.games, mode=self.mode, done=done, ach_done=ach_done,
-                          excluded=set(s.excluded or []), target_hours=float(s.hours_per_game or 0),
-                          skip_above_hours=float(s.skip_above_hours or 0))
-        self.model.set_rows(rows)
-        self.table.sortByColumn(self.table.horizontalHeader().sortIndicatorSection(),
-                                self.table.horizontalHeader().sortIndicatorOrder())
-        self._update_numbers()
-
-    def _update_numbers(self) -> None:
-        t = self.win.t
-        kinds = self.proxy.kinds()
-        rows = [r for r in self.model.rows() if r.kind in kinds]
-        total = len(rows)
-        done = sum(1 for r in rows if r.state == STATE_DONE)
-        open_ = sum(1 for r in rows if r.state == STATE_OPEN)
-        hours = sum(r.hours for r in rows)
-        self.card_total.set(f"{total:,}".replace(",", "."))
-        self.card_open.set(f"{open_:,}".replace(",", "."))
-        self.card_done.set(f"{done:,}".replace(",", "."), f"{(done / total * 100) if total else 0:.1f} %")
-        self.card_hours.set(f"{hours:,.0f} h".replace(",", "."))
-        self.overall.setValue(int(1000 * done / total) if total else 0)
-        shown = self.proxy.rowCount()
-        if not self.model.rows() and not self.load_error:
-            self.count_label.setText(t("qt_not_loaded"))
-        else:
-            self.count_label.setText(t("qt_rows_shown", shown=f"{shown:,}".replace(",", "."),
-                                       total=f"{len(self.model.rows()):,}".replace(",", ".")))
-        gpu = gpu_guard.gpu_render_modules()
-        self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
-                                  else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
-
-    def set_mode(self, mode: str) -> None:
-        if mode != self.mode:
-            self.mode = mode
-            self.rebuild()
-
-    def _kinds_changed(self, *_a) -> None:
-        self.proxy.set_kinds({k for k, b in self.kind_boxes.items() if b.isChecked()})
-        self._update_numbers()
-
-    def _apply_search(self) -> None:
-        self.proxy.set_search(self.search.text())
-        self._update_numbers()
-
-    def _open_store(self, index: QModelIndex) -> None:
-        appid = self.proxy.index(index.row(), COL_APPID).data()
-        if appid and int(appid) < 9_000_000:
-            import webbrowser
-            webbrowser.open(f"https://store.steampowered.com/app/{appid}/")
-
-
-class PlaceholderPage(QWidget):
-    def __init__(self, name: str, title: str, win: "MainWindow") -> None:
-        super().__init__(win)
-        self.setObjectName(name)
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(28, 20, 28, 20)
-        lay.addWidget(TitleLabel(plain(title), self))
-        text = BodyLabel(win.t("qt_coming_soon"), self)
-        text.setWordWrap(True)
-        lay.addWidget(text)
-        btn = PrimaryPushButton(FIF.LINK, win.t("qt_btn_open_classic"), self)
-        btn.clicked.connect(win.open_classic)
-        btn.setFixedWidth(260)
-        lay.addWidget(btn)
-        lay.addStretch(1)
 
 
 class DesignTile(QWidget):
@@ -618,6 +284,8 @@ class MainWindow(FluentWindow):
         self.setMinimumSize(900, 600)
         self._save_timer = QTimer(self, singleShot=True, interval=500)
         self._save_timer.timeout.connect(self._save)
+        self._changed: set[str] = set()
+        self.live = Live(settings, self)
 
         self.overview = OverviewPage(self)
         self.stats = StatsPage(self)
@@ -633,10 +301,19 @@ class MainWindow(FluentWindow):
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
         self.glow.configure(settings)
-        QTimer.singleShot(50, self.overview.load)
+        self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
+        self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
+        self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
+        QTimer.singleShot(50, self._begin)
+
+    def _begin(self) -> None:
+        self.live.start()
+        self.overview.refresh()
+        self.overview.load()
 
     def games(self) -> list[Game]:
-        return self.overview.games
+        engine = self.live.engine
+        return (engine.games or []) + engine.demo
 
     def apply_mica(self) -> None:
         """Window background: Mica glass, or the two colours of the chosen design."""
@@ -714,21 +391,18 @@ class MainWindow(FluentWindow):
             self.overview.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
+        self._changed.add(attr)
         self._save_timer.start()
-        if attr == "qt_demo_rows":
-            self._demo_timer = getattr(self, "_demo_timer", None) or QTimer(self, singleShot=True, interval=700)
-            try:
-                self._demo_timer.timeout.disconnect()
-            except (RuntimeError, TypeError):
-                pass
-            self._demo_timer.timeout.connect(self.overview.load)
-            self._demo_timer.start()
 
     def _save(self) -> None:
         try:
             save_settings(self.settings)
         except Exception as exc:  # noqa: BLE001
             InfoBar.error("config.json", str(exc), duration=6000, parent=self)
+        changed, self._changed = self._changed, set()
+        self.live.options_changed(changed)
+        if "qt_demo_rows" in changed:
+            self.overview.refresh()
 
     def open_classic(self) -> None:
         """Start the classic Tk window (same program, without --qt-preview)."""
@@ -747,9 +421,13 @@ class MainWindow(FluentWindow):
             InfoBar.error(self.t("qt_btn_open_classic"), str(exc), duration=6000, parent=self)
 
     def closeEvent(self, e) -> None:  # noqa: N802
+        if self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec():
+            e.ignore()
+            return
         if self._save_timer.isActive():
             self._save_timer.stop()
             self._save()
+        self.live.stop()   # main() waits until every game is closed properly
         super().closeEvent(e)
 
 

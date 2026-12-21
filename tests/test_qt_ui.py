@@ -11,48 +11,41 @@ import sys
 import unittest
 from pathlib import Path
 
-from steam_idle.library import KIND_APP, KIND_GAME, Game
+from steam_idle.library import KIND_APP, KIND_GAME
 from steam_idle.qt_ui import gpu_guard
-from steam_idle.qt_ui.rows import STATE_DONE, STATE_EXCLUDED, STATE_NO_ACH, STATE_OPEN, STATE_SKIPPED, \
-    build_rows, demo_games
+from steam_idle.progress import Row
+from steam_idle.qt_ui.rows import JOB_TEXTS, ROW_TEXTS, STATE_COLORS, demo_games, progress_text, state_text
 
 QT_DIR = Path(__file__).resolve().parents[1] / "src" / "steam_idle" / "qt_ui"
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 
 
 class RowsTest(unittest.TestCase):
-    def test_playtime_states(self):
-        games = [Game(1, "Done", 13 * 60), Game(2, "Open", 60), Game(3, "Too long", 200 * 60),
-                 Game(4, "Excluded", 0), Game(5, "Marked done", 0)]
-        rows = {r.appid: r for r in build_rows(games, mode="playtime", done={5}, ach_done=set(), excluded={4},
-                                               target_hours=12, skip_above_hours=100)}
-        self.assertEqual(rows[1].state, STATE_DONE)
-        self.assertEqual(rows[1].progress, 1.0)
-        self.assertEqual(rows[2].state, STATE_OPEN)
-        self.assertAlmostEqual(rows[2].progress, 1 / 12)
-        self.assertEqual(rows[2].progress_text, "1.0 / 12 h")
-        # 200 h is above the 12 h goal, so it already counts as done before the skip rule
-        self.assertEqual(rows[3].state, STATE_DONE)
-        self.assertEqual(rows[4].state, STATE_EXCLUDED)
-        self.assertEqual(rows[5].state, STATE_DONE)
+    def test_every_state_has_a_text(self):
+        from steam_idle import progress
+        from steam_idle.i18n import TEXTS
+        states = {v for k, v in vars(progress).items() if k.startswith("ROW_")}
+        self.assertEqual(set(ROW_TEXTS), states)
+        self.assertLessEqual(set(STATE_COLORS), states)
+        for key in (*ROW_TEXTS.values(), *JOB_TEXTS.values()):
+            self.assertIn(key, TEXTS["en"])
+        self.assertEqual(state_text(Row(1, "a", KIND_GAME, "running", 0, 0, "saving"), str), "state_saving")
+        self.assertEqual(state_text(Row(1, "a", KIND_GAME, "open", 0, 0), str), "row_open")
 
-    def test_skip_above_hours_without_goal(self):
-        rows = build_rows([Game(1, "Long", 200 * 60)], mode="playtime", done=set(), ach_done=set(),
-                          excluded=set(), target_hours=0, skip_above_hours=100)
-        self.assertEqual(rows[0].state, STATE_SKIPPED)
-
-    def test_achievement_states(self):
-        games = [Game(1, "Half", achievements_unlocked=5, achievements_total=10),
-                 Game(2, "None", achievements_total=0),
-                 Game(3, "Unknown"),
-                 Game(4, "Protected rest", achievements_unlocked=8, achievements_total=10, achievements_protected=2)]
-        rows = {r.appid: r for r in build_rows(games, mode="achievements", done=set(), ach_done=set(),
-                                               excluded=set(), target_hours=12, skip_above_hours=0)}
-        self.assertEqual(rows[1].progress_text, "5 / 10")
-        self.assertAlmostEqual(rows[1].progress, 0.5)
-        self.assertEqual(rows[2].state, STATE_NO_ACH)
-        self.assertEqual(rows[3].progress_text, "–")
-        self.assertEqual(rows[4].state, STATE_DONE)
+    def test_progress_texts(self):
+        def text(state="open", ach=False, **kw):
+            endless, loading = kw.pop("endless", ""), kw.pop("loading", False)
+            return progress_text(Row(1, "a", KIND_GAME, state, 1.0, 0.1, **kw), achievements=ach, endless=endless,
+                                 loading=loading)
+        self.assertEqual(text(target=12.0), "1.0 / 12 h")
+        self.assertEqual(text(target=2.5), "1.0 / 2.5 h")
+        self.assertEqual(text(), "1.0 h")
+        self.assertEqual(text("running", endless="∞"), "∞")
+        self.assertEqual(text(ach=True, unlocked=5, total_achievements=10), "5 / 10")
+        self.assertEqual(text(ach=True, unlocked=8, total_achievements=10, protected=2), "8 / 10  (🔒 2)")
+        self.assertEqual(text(ach=True), "?")
+        self.assertEqual(text(ach=True, loading=True), "…")
+        self.assertEqual(text("no_achievements", ach=True), "–")
 
     def test_demo_games_are_marked_and_stable(self):
         a, b = demo_games(500), demo_games(500)
@@ -192,6 +185,9 @@ class QtWindowTest(unittest.TestCase):
         settings.language = "de"
         win = qw.MainWindow(settings, Translator("de"))
         win._save = lambda: None   # never touch the real config.json from a test
+        engine = win.live.engine
+        engine._shutdown = lambda: None              # no eta_stats.json either
+        engine._load_library = lambda *_a, **_k: setattr(engine, "games", []) or engine._emit("library", [])
         return win
 
     def _wait(self, cond, ms=15000):
@@ -202,24 +198,63 @@ class QtWindowTest(unittest.TestCase):
             self.app.processEvents()
         return cond()
 
+    def test_new_numbers_keep_the_selected_game(self):
+        from PySide6.QtCore import Qt
+        from steam_idle.qt_ui.models import COL_APPID, LibraryModel
+        model = LibraryModel(str)
+        from PySide6.QtCore import QPersistentModelIndex
+        rows = [Row(i, f"g{i}", KIND_GAME, "open", 1.0, 0.0) for i in (1, 2, 3)]
+        model.set_rows(rows)
+        resets, moved, changed = [], [], []
+        model.modelReset.connect(lambda: resets.append(1))
+        model.layoutChanged.connect(lambda *_a: moved.append(1))
+        model.dataChanged.connect(lambda *_a: changed.append(1))
+        mark = QPersistentModelIndex(model.index(2, COL_APPID))
+        model.set_rows([Row(i, f"g{i}", KIND_GAME, "running", 2.0, 0.5) for i in (1, 2, 3)])
+        self.assertEqual((resets, moved, changed), ([], [], [1]))
+        model.set_rows([Row(i, f"g{i}", KIND_GAME, "running", 2.0, 0.5) for i in (3, 1, 2)])   # one climbs up
+        self.assertEqual((resets, moved), ([], [1]))
+        self.assertEqual((mark.row(), mark.data()), (0, "3"))
+        model.sort(COL_APPID, Qt.SortOrder.DescendingOrder)
+        self.assertEqual([r.appid for r in model.rows()], [3, 2, 1])
+
     def test_big_table_filters_and_sorts(self):
+        from PySide6.QtCore import Qt
+        from steam_idle.qt_ui.models import COL_NAME, COL_PROGRESS, NO_SORT
         win = self._window(20000)
         win.show()
         page = win.overview
         self.assertTrue(self._wait(lambda: page.model.rowCount() >= 20000), "rows did not load")
-        self.assertEqual(page.proxy.rowCount(), page.model.rowCount())
         page.search.setText("Castle Castle 1")
-        page._apply_search()
-        self.assertGreater(page.proxy.rowCount(), 0)
-        self.assertLess(page.proxy.rowCount(), 20000)
+        page.apply_search()
+        self.assertGreater(page.model.rowCount(), 0)
+        self.assertLess(page.model.rowCount(), 20000)
         page.search.setText("")
-        page._apply_search()
+        page.apply_search()
         page.kind_boxes[KIND_APP].setChecked(False)
-        kinds = {page.proxy.index(i, 0).data(page.proxy.sortRole() + 1) for i in range(min(500, page.proxy.rowCount()))}
+        kinds = {r.kind for r in page.model.rows()}
         self.assertNotIn(KIND_APP, kinds)
         self.assertIn(KIND_GAME, kinds)
+        page.kind_boxes[KIND_APP].setChecked(True)
         page.set_mode("achievements")
+        self.assertTrue(self._wait(lambda: page.model.achievements), "achievements view did not arrive")
         self.assertEqual(page.model.rowCount(), 20000)
+        page.set_tab("done")
+        self.assertTrue(all(r.state == "done" for r in page.model.rows()))
+        self.assertGreater(page.model.rowCount(), 0)
+        page.set_tab("all")
+        # one search box per column, sorting by a click, back to the order of the run
+        page.column_search.boxes[COL_PROGRESS].setText("5..10")
+        page.apply_search()
+        self.assertTrue(page.model.rows())
+        self.assertTrue(all(5 <= r.unlocked <= 10 for r in page.model.rows()))
+        page.column_search.boxes[COL_PROGRESS].setText("")
+        page.apply_search()
+        page.table.sortByColumn(COL_NAME, Qt.SortOrder.DescendingOrder)
+        names = [r.name.casefold() for r in page.model.rows()]
+        self.assertEqual(names, sorted(names, reverse=True))
+        page.table.horizontalHeader().setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
+        self.assertEqual(page.model.rows(), page.model.all_rows())
         # scrolling to the end only asks for the visible rows – must be instant
         page.table.scrollToBottom()
         self.app.processEvents()

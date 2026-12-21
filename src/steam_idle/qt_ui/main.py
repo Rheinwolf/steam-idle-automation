@@ -56,8 +56,7 @@ def main(argv: list[str] | None = None) -> int:
 
         QTimer.singleShot(4000, report)
     code = app.exec()
-    from ..debug_log import get_logger
-    get_logger().end_session()
+    win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
     return code
 
 
