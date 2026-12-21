@@ -267,6 +267,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.9.2 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
 | 3.9.3 | Update window shows shared changes; one-click update for all-users installations | ✅ |
 | 3.9.4 | Free Packages: fine filter by rating, tags and language, playtests, pause while you play | ✅ |
+| 3.9.5 | Idling pauses while you play on another device (e.g. Steam Deck) | ✅ |
 
 ## For developers
 

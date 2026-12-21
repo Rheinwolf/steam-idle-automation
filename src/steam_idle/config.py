@@ -569,6 +569,17 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.9.5 playing on another device (see other_device.py)
+    other_device_enabled: bool = True
+    other_device_action: str = "pause"     # pause | notify (log only)
+    other_device_modes: list[str] = field(default_factory=lambda: ["playtime", "achievements", "cards"])
+    other_device_profile: bool = True      # ask the Steam profile (Web API key)
+    other_device_devices: bool = True      # ask the signed-in Steam clients (Steam login)
+    other_device_check_seconds: int = 60   # 30-1800
+    other_device_resume_minutes: int = 2   # wait after the game ends, 0-240
+    other_device_error_minutes: int = 15   # go on after N minutes without an answer, 0 = keep waiting
+    other_device_nonsteam: bool = False    # count non-Steam games too (device list only)
+    other_device_skip_devices: list[str] = field(default_factory=list)  # device names that do not count
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -839,6 +850,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
+    from . import other_device
+    for key, value in other_device.options_from(settings).items():
+        setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
     from .stats_editor import options_from

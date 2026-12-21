@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.5] – 2026-12-21
+
+### Neu – Pause, wenn du auf einem anderen Gerät spielst
+- **Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft,** und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
+- **Zwei Quellen:** deine angemeldeten Steam-Geräte (Steam-Login; nennt das Gerät und klappt sogar, wenn auf dem Deck genau das Spiel läuft, das hier geidlet wird) und dein Steam-Profil (Web-API-Key, öffentliches Profil). Bleibt die Antwort aus, gilt das nie als „spielt nicht“.
+- **Einstellbar** unter *Einstellungen → Spielen auf einem anderen Gerät*: pausieren oder nur protokollieren, je Funktion (Spielzeit, Achievements, Karten), Prüfabstand, Wartezeit, Verhalten bei Funkstille von Steam, Nicht-Steam-Spiele, Geräte, die nicht zählen. *Jetzt prüfen* zeigt, was Steam meldet. Alle Optionen in `config.json` (`other_device_*`).
+
 ## [3.9.4] – 2026-12-21
 
 ### Neu – Feinfilter für Free Packages

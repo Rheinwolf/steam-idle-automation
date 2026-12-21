@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / порожньо | ціль «ціна за годину» |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
 | `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | увімк. / `pause` (`notify`) / `playtime, achievements, cards` | Гра на іншому пристрої |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд між перевірками / Хвилин очікування після завершення гри / Продовжити через стільки хвилин без відповіді (0 = чекати далі) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | увімк. / увімк. / вимк. / порожньо | Питати мої пристрої в мережі Steam (вхід у Steam) / Питати профіль Steam (ключ Web API) / Враховувати й ігри не зі Steam (лише список пристроїв) / Пристрої, які не враховуються |
 
 ## Досягнення
 | Ключ | Типово | Значення |

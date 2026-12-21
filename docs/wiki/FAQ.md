@@ -9,7 +9,7 @@ Idling itself is the same thing Steam sees when a game runs in the background. V
 No. Only *one* installed game is useful, because its `steam_api64.dll` is borrowed – and even that isn't needed any more since 3.1.7 (Steam's own `steamclient64.dll`).
 
 **Can I play normally in the meantime?**
-Yes. Since 3.1.6 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends.
+Yes. Since 3.1.6 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends. Since 3.9.5 also while you play on another device, e.g. a Steam Deck.
 
 **Why 30 games and not more?**
 Steam allows 32 at once per account. 30 leaves room for you.

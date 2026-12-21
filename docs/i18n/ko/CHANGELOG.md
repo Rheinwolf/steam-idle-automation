@@ -9,6 +9,13 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.5] – 2026-12-21
+
+### 추가 – 다른 기기에서 플레이하는 동안 일시 정지
+- **Steam Deck, 노트북 또는 두 번째 PC에서 게임이 실행되면 아이들이 일시 정지되고** 게임을 닫은 지 2분 뒤에 이어집니다. 이 프로그램이 직접 아이들하는 게임은 Steam에 "플레이 중"으로 표시되더라도 절대 세지 않습니다.
+- **두 가지 출처:** 로그인된 Steam 기기(Steam 로그인, 기기 이름을 알려 주며 여기서 아이들 중인 바로 그 게임이 Deck에서 실행되어도 인식)와 Steam 프로필(Web API 키, 공개 프로필). 응답이 없다고 해서 "플레이하지 않음"으로 보지 않습니다.
+- **조정 가능**(*설정 → 다른 기기에서 플레이*): 일시 정지 또는 기록만, 기능별(플레이 시간, 도전 과제, 카드), 확인 간격, 대기 시간, Steam이 응답하지 않을 때의 동작, 비 Steam 게임, 세지 않을 기기. *지금 확인*을(를) 누르면 Steam의 응답이 표시됩니다. 모든 옵션은 `config.json`(`other_device_*`)에 있습니다.
+
 ## [3.9.4] – 2026-12-21
 
 ### 추가 – Free Packages 세부 필터

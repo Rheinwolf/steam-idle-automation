@@ -37,6 +37,7 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 - **Aggiornamento automatico** (ogni 3 minuti per impostazione predefinita): ricarica la libreria, i nuovi giochi si aggiungono da soli.
 - **Attesa:** quando tutto è finito, il programma aspetta nuovi giochi invece di terminare (`watch_for_new_games`).
 - **Pausa mentre giochi** (3.1.6): se avvii tu un gioco vero, l'idle si mette in pausa e poi riprende.
+- **Gioco su un altro dispositivo** (3.9.5): L'idle va in pausa quando un gioco è in esecuzione sul tuo Steam Deck, portatile o secondo PC e riprende due minuti dopo la chiusura. I giochi in idle di questo programma non contano mai, anche se Steam li mostra come «in gioco».
 - **Clic destro** su un gioco: avvia solo questo, salta, apri la pagina del negozio, copia l'AppID, imposta un prezzo.
 
 ## Protezione

@@ -9,6 +9,13 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.5] – 2026-12-21
+
+### 新增 – 在其他设备上玩游戏时暂停
+- **当你的 Steam Deck、笔记本或第二台电脑上运行游戏时，挂机会暂停，**并在关闭游戏两分钟后继续。本程序自己挂机的游戏从不计入，尽管 Steam 也会把它们显示为“正在玩”。
+- **两个来源：** 你已登录的 Steam 设备（Steam 登录；会显示设备名称，即使 Deck 上运行的正是这里挂机的游戏也能识别）和你的 Steam 个人资料（Web API 密钥、公开资料）。没有回应绝不会被当作“没在玩”。
+- **可调整**（*设置 → 在其他设备上玩游戏*）：暂停或仅记录日志、按功能（游戏时间、成就、卡牌）、检查间隔、等待时间、Steam 无回应时的处理、非 Steam 游戏、不计入的设备。*立即检查*会显示 Steam 的回答。所有选项都在 `config.json`（`other_device_*`）中。
+
 ## [3.9.4] – 2026-12-21
 
 ### 新增 – Free Packages 精细筛选
