@@ -101,6 +101,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="Steam folder (for the protected-achievement list; found automatically if empty)")
     parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
+    parser.add_argument("--probe", action="store_true",
+                        help="only ask whether Steam is running and logged in, then exit (starts no game)")
     parser.add_argument("--debug", action="store_true", help="emit verbose DEBUG lines for full trace logging")
     args = parser.parse_args(argv)
     if args.appid <= 0:
@@ -288,6 +290,32 @@ def _global_rates(appid: int) -> dict[str, float]:
         return fetch_global_percentages(appid)
     except Exception:
         return {}
+
+
+def probe(args: argparse.Namespace) -> int:
+    """v3.9.8: is Steam running and logged in? Connects without an AppID, so no game shows up.
+
+    Second opinion (``SteamAppId`` set by the caller): the connection a real worker makes,
+    which also works while Steam is in offline mode."""
+    try:
+        steam = SteamClientSession(find_dll(args.dll, steam_path=args.steam_path), log=lambda _m: None)
+        try:
+            steam.init()
+        except SteamworksError as exc:
+            status(0, "error", str(exc))
+            return EXIT_INIT
+        try:
+            online = bool(os.environ.get("SteamAppId")) or steam.logged_on()
+        finally:
+            steam.shutdown()
+        if not online:
+            status(0, "error", "ConnectToGlobalUser: nobody is signed in, or Steam has no connection")
+            return EXIT_INIT
+    except SteamworksError as exc:
+        status(0, "error", str(exc))
+        return EXIT_DLL
+    status(0, "probe", "ok")
+    return EXIT_OK
 
 
 def run(args: argparse.Namespace) -> int:
@@ -500,6 +528,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     _configure_utf8_stdio()
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parse_args(argv)
+    if args.probe:
+        return probe(args)
     if os.environ.get("SteamAppId") != str(args.appid):
         return relaunch_with_environment(argv, args.appid)
     signal.signal(signal.SIGINT, _request_stop)
