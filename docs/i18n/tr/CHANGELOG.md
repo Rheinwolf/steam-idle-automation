@@ -15,6 +15,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Açık Ludusavi manifestinden kayıtlar:** kayıt penceresi artık Steam Cloud dışındaki kayıtları da bulur – AppData, Belgeler, oyun klasörü, ayar dosyaları ve (Windows'ta) kayıt defteri anahtarları. Yollar [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) dosyasından gelir (MIT, Matthew T. Kennerly; veriler PCGamingWiki, CC BY-NC-SA 3.0); gerektiğinde indirilir (yaklaşık 18 MB, ~34.000 Steam oyunu), önbellek veritabanında tutulur ve haftada bir yalnızca değiştiyse yenilenir (ETag).
 - **Yedekler PC'ler arasında taşınır:** bulunan her konum taşınabilir bir yolla kaydedilir (`<winAppData>/Oyun`, `<base>/saves` …); böylece başka bir PC'de, kullanıcı adında veya sürücüde geri yükleme doğru yere gider. Her geri yüklemeden önce mevcut durum yedeklenir; bulunmayan konumlar atlanır ve sayılır.
 - **Çok sayıda seçenek, önerilen varsayılanlar:** hangi oyunlar, save/config konumları, diğer sistemler, Proton önekleri, kayıt defteri, Steam'in kendi bulut klasörü, güvenlik frenleri, ek oyun klasörleri, kendi manifest adresi, çevrimdışı dosya yükleme. Temel görünüm artı „Gelişmiş”.
+## [3.8.1] – 2026-12-21
+
+### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver
+- **Her işlev için kurallar:** *Ayarlar → Idle zamanlamaları* istediğin kadar kural alır (en fazla 50). Her kuralın haftanın günleri, dakikası dakikasına bir zaman aralığı (gece yarısını aşan ya da tüm gün de olabilir), geçerli olduğu işlevler (oyun süresi, başarımlar, koleksiyon kartları, Free Packages), *izin ver* veya *engelle*, isteğe bağlı bir tarih aralığı (ör. `2026-12-22 20:00`'ye kadar) ve isteğe bağlı olarak aynı anda daha az oyun ayarı vardır. Engelleme kuralı her zaman kazanır. Şablonlar (geceler, iş günleri, hafta sonu, akşamları engelle) yalnızca öneridir – hiçbir şey sabit değildir.
+- **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
+- İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
 
 ## [3.8.0] – 2026-12-21
 

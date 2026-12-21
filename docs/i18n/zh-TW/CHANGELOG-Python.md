@@ -8,6 +8,10 @@
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +12 (`tests/test_ludusavi.py`)
+## [3.8.1] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +18 (`tests/test_schedule.py`)
 
 ## [3.8.0] – 2026-12-21
 

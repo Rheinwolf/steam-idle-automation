@@ -15,6 +15,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Zapisy z otwartego manifestu Ludusavi:** okno zapisów znajduje teraz także zapisy poza Steam Cloud – AppData, Dokumenty, folder gry, pliki ustawień i (w Windows) klucze rejestru. Ścieżki pochodzą z [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; dane z PCGamingWiki, CC BY-NC-SA 3.0), pobieranego na żądanie (ok. 18 MB, ~34 000 gier Steam), trzymanego w bazie pamięci podręcznej i aktualizowanego raz w tygodniu tylko po zmianie (ETag).
 - **Kopie przechodzą między komputerami:** każde miejsce jest zapisywane z przenośną ścieżką (`<winAppData>/Gra`, `<base>/saves` …), więc przywracanie na innym PC, innym użytkowniku lub dysku trafia we właściwe miejsce. Przed każdym przywróceniem obecny stan jest najpierw zapisywany; nieistniejące miejsca są pomijane i liczone.
 - **Wiele opcji, zalecane wartości:** które gry, miejsca save/config, inne systemy, prefiksy Proton, rejestr, własny folder chmury Steam, hamulce bezpieczeństwa, dodatkowe foldery gier, własny adres manifestu, wczytanie pliku offline. Widok podstawowy plus „Zaawansowane”.
+## [3.8.1] – 2026-12-21
+
+### Dodano – Harmonogramy idlowania: sam decydujesz, kiedy działa każda funkcja
+- **Reguły dla każdej funkcji:** *Ustawienia → Harmonogramy idlowania* przyjmuje dowolnie wiele reguł (do 50). Każda ma dni tygodnia, okno czasowe co do minuty (także przez północ lub cały dzień), funkcje, których dotyczy (czas gry, osiągnięcia, karty kolekcjonerskie, Free Packages), *zezwól* lub *zablokuj*, opcjonalny okres (np. do `2026-12-22 20:00`) i opcjonalnie mniej gier naraz. Reguła blokująca zawsze wygrywa. Szablony (noce, dni robocze, weekend, blokada wieczorem) to tylko propozycje – nic nie jest narzucone.
+- **Dla każdej funkcji:** co dzieje się poza dozwolonym czasem – pauza i dalej później (zalecane), całkowite zatrzymanie albo dalsza praca i tylko pokazanie planu – oraz czy funkcja sama startuje na początku swojego czasu. Status na żywo pokazuje dla każdej funkcji, czy może teraz działać i kiedy to się zmieni; każda zmiana trafia do dziennika.
+- Oba programy czytają te same klucze w `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): plan z jednego programu działa też w drugim.
 
 ## [3.8.0] – 2026-12-21
 

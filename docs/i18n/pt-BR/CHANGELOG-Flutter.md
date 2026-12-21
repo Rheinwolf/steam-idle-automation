@@ -8,6 +8,10 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +10 (`flutter_preview/test/ludusavi_test.dart`)
+## [3.8.1] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +11 (`test/schedule_test.dart`)
 
 ## [3.8.0] – 2026-12-21
 

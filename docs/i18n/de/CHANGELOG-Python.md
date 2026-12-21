@@ -8,6 +8,10 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +12 (`tests/test_ludusavi.py`)
+## [3.8.1] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +18 (`tests/test_schedule.py`)
 
 ## [3.8.0] – 2026-12-21
 

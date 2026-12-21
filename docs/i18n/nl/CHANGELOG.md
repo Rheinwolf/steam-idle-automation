@@ -15,6 +15,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Savegames uit het open Ludusavi-manifest:** het savegame-venster vindt nu ook saves buiten Steam Cloud – AppData, Documenten, de spelmap, instellingsbestanden en (op Windows) registersleutels. De paden komen uit het [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; gegevens van PCGamingWiki, CC BY-NC-SA 3.0), op verzoek gedownload (ongeveer 18 MB, ~34.000 Steam-games), bewaard in de cachedatabase en eens per week alleen bij wijziging opnieuw gehaald (ETag).
 - **Back-ups gaan mee naar een andere pc:** elke locatie wordt met een overdraagbaar pad opgeslagen (`<winAppData>/Spel`, `<base>/saves` …), zodat terugzetten op een andere pc, gebruiker of schijf op de juiste plek belandt. Vóór elk terugzetten wordt de huidige stand eerst opgeslagen; locaties die niet bestaan worden overgeslagen en geteld.
 - **Veel opties, aanbevolen standaarden:** welke games, save/config-locaties, andere systemen, Proton-prefixen, register, Steams eigen cloudmap, veiligheidsremmen, extra spelmappen, eigen manifestadres, offline een manifestbestand laden. Basisweergave plus „Geavanceerd”.
+## [3.8.1] – 2026-12-21
+
+### Toegevoegd – Idle-schema's: bepaal zelf wanneer elke functie mag draaien
+- **Regels voor elke functie:** *Instellingen → Idle-schema's* neemt zoveel regels als je wilt (tot 50). Elke regel heeft weekdagen, een tijdvak op de minuut (ook over middernacht of de hele dag), de functies waarvoor hij geldt (speeltijd, achievements, ruilkaarten, Free Packages), *toestaan* of *blokkeren*, een optionele periode (bijv. tot `2026-12-22 20:00`) en eventueel minder spellen tegelijk. Een blokkeerregel wint altijd. De sjablonen (nachten, werkdagen, weekend, avonden blokkeren) zijn alleen voorstellen – niets ligt vast.
+- **Per functie:** wat er buiten de toegestane tijd gebeurt – pauzeren en later verder (aanbevolen), helemaal stoppen of doorlopen en alleen het plan tonen – en of de functie vanzelf start als haar tijd begint. Een live-status toont per functie of ze nu mag draaien en wanneer dat verandert; elke wissel komt in het logboek.
+- Beide programma's lezen dezelfde sleutels in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): een schema uit het ene programma geldt ook in het andere.
 
 ## [3.8.0] – 2026-12-21
 

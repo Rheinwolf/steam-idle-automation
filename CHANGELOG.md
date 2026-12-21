@@ -15,6 +15,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Savegames from the open Ludusavi manifest:** the savegame window now also finds saves that are not in Steam Cloud – AppData, Documents, the game folder, settings files and (on Windows) registry keys. The paths come from the [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; data from PCGamingWiki, CC BY-NC-SA 3.0). It is downloaded on demand (about 18 MB, about 34,000 Steam games), kept in the cache database and updated once a week only when GitHub has a newer one (ETag); "Update" in the cache list does the same.
 - **Backups move between PCs:** every found place is stored with a portable path (`<winAppData>/Game`, `<base>/saves` …), so a restore on another PC, another user name or another drive lands in the right place. Before every restore the current state is backed up first, as before; places without meaning on the PC are skipped and counted.
 - **Many options, recommended defaults:** which games (library / installed / Steam Cloud only), save and config places, untagged places, other operating systems, Proton prefixes on Linux, registry, Steam's own cloud folder, safety brakes (files and MB per game), more game folders, own manifest address, loading a manifest file offline. Basic view plus "Advanced". A list shows the places of each game.
+## [3.8.1] – 2026-12-21
+
+### Added – Idle schedules: decide when each function may run
+- **Rules for every function:** *Settings → Idle schedules* takes any number of rules (up to 50). Each has weekdays, a time window to the minute (also over midnight or the whole day), the functions it is for (Playtime, Achievements, card farming, Free Packages), *allow* or *block*, an optional date range (e.g. until `2026-12-22 20:00`) and an optional lower number of games at the same time. A block rule always wins. The templates (nights, workdays, weekend, block evenings) are only suggestions – nothing is fixed.
+- **Per function:** what happens outside the allowed time – pause and continue later (recommended), stop completely, or keep running and only show the plan – and whether the function starts by itself when its time begins. A live status shows for every function whether it may run now and when that changes; every switch is written to the log.
+- Both programs read the same keys in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`), so a plan made in one program works in the other.
 
 ## [3.8.0] – 2026-12-21
 
