@@ -209,9 +209,10 @@ def read_stat_schema(steam: Optional[Path], appid: int, language: str = "english
     """Stat definitions of one game from Steam's local schema cache (empty when unknown)."""
     if steam is None:
         return []
-    path = steam / "appcache" / "stats" / f"UserGameStatsSchema_{int(appid)}.bin"
     try:
-        return parse_stat_schema(path.read_bytes(), int(appid), language)
+        path = _inside(steam, os.path.join("appcache", "stats", f"UserGameStatsSchema_{int(appid)}.bin"))
+        with open(path, "rb") as fh:
+            return parse_stat_schema(fh.read(), int(appid), language)
     except (OSError, ValueError, struct.error, IndexError, KeyError):
         return []
 
@@ -515,8 +516,17 @@ def run_worker(appid: int, *, list_all: bool = False, plan: Iterable[PlannedChan
 
 # -- backups ---------------------------------------------------------------------------------
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"not a file inside {base!r}: {name!r}")
+    return full
+
+
 def backup_dir(data_dir: Path, appid: int) -> Path:
-    return Path(data_dir) / "stats_backups" / str(int(appid))
+    return Path(_inside(Path(data_dir), os.path.join("stats_backups", str(int(appid)))))
 
 
 def save_backup(data_dir: Path, appid: int, game: str, rows: Iterable[StatRow], keep: int = 20,
@@ -529,20 +539,20 @@ def save_backup(data_dir: Path, appid: int, game: str, rows: Iterable[StatRow], 
     if not values:
         return None
     folder = backup_dir(data_dir, appid)
-    folder.mkdir(parents=True, exist_ok=True)
+    os.makedirs(folder, exist_ok=True)
     name = time.strftime("%Y%m%d-%H%M%S", time.localtime(stamp))
-    path = folder / f"{name}.json"
+    path = Path(_inside(folder, f"{name}.json"))
     n = 1
-    while path.exists():
+    while os.path.exists(path):
         n += 1
-        path = folder / f"{name}-{n}.json"
+        path = Path(_inside(folder, f"{name}-{n}.json"))
     safe_store.atomic_write_json(path, {"appid": int(appid), "game": game, "time": int(stamp),
                                         "reason": reason, "stats": values}, keep_backup=False)
     if keep > 0:
         for old in list_backups(data_dir, appid)[keep:]:
             try:
-                old.path.unlink()
-            except OSError:
+                os.remove(_inside(folder, old.path.name))
+            except (OSError, ValueError):
                 pass
     return path
 
@@ -559,11 +569,15 @@ def list_backups(data_dir: Path, appid: int) -> list[Backup]:
     """Backups of one game, newest first."""
     folder = backup_dir(data_dir, appid)
     out: list[Backup] = []
-    if not folder.is_dir():
+    if not os.path.isdir(folder):
         return out
-    for path in folder.glob("*.json"):
+    for entry in sorted(os.listdir(folder)):
+        if not entry.endswith(".json"):
+            continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            path = Path(_inside(folder, entry))
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
         except (OSError, ValueError):
             continue
         stats = data.get("stats") if isinstance(data, dict) else None
