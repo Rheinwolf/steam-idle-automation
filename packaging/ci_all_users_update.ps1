@@ -22,7 +22,7 @@ Write-Host "installed for all users: $dir"
 if (-not $dir.StartsWith($env:ProgramFiles) -or -not (Test-Path $prog)) { throw "not installed in Program Files" }
 
 # The same program plus one extra file, so a swap can be told apart.
-$new = Join-Path $env:RUNNER_TEMP "all users update.zip"   # with spaces: checks the quoting too
+$new = Join-Path $env:TEMP "all users update.zip"   # where the program downloads to; with spaces: checks the quoting too
 Copy-Item $Zip $new -Force
 $marker = Join-Path $env:RUNNER_TEMP "update_marker.txt"
 Set-Content $marker "9.9.9"
