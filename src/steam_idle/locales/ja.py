@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "オフ = 読み取り専用。操作を許可しても、AI は実績を解除する前にあなたに確認する必要があります。キー、Cookie、スマホのコードは決して渡しません。",
     "ai_connect_claude": "Claude Desktop に接続",
     "ai_other_apps": "その他の AI アプリ…",
-    "ai_connect_hint": "ワンクリック：Claude Desktop の設定に項目が追加されます。その後 Claude Desktop を完全に終了し（トレイアイコン → 終了）、再起動してください。",
     "ai_address": "アドレス",
     "ai_copy": "コピー",
     "ai_key": "キー",

@@ -430,6 +430,10 @@ _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "p
                          "tags", "owned")
 
 
+# AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
+AI_LIMITS = (("ai_max_page", 10, 1000, 200), ("ai_lock_tries", 3, 100, 10), ("ai_lock_seconds", 10, 3600, 60))
+
+
 @dataclass
 class Settings:
     api_key: str = ""
@@ -507,6 +511,11 @@ class Settings:
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
     ai_key: str = ""                      # Bearer key of the MCP endpoint, made when first turned on
+    ai_blocked_tools: list[str] = field(default_factory=list)  # v3.9.9: MCP tools the AI may not use
+    ai_max_page: int = 200                # most rows one search answer may hold (10–1000)
+    ai_lock_tries: int = 10               # wrong keys until the endpoint locks (3–100) …
+    ai_lock_seconds: int = 60             # … for this long (10–3600)
+    ai_plugin_link: bool = False          # ai-connection.json for the Claude plugin/extension ("Connect Claude")
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -604,6 +613,16 @@ class Settings:
     savetab_backups: bool = True           # show backup count + date of the last backup
     savetab_sort: str = "name"             # name | modified | size | appid
     savetab_double: str = "edit"           # double-click: edit | places | folder | backup
+    # v4.0.0 plain-text savegames + cheat menu (see game_cheats.DEFAULTS)
+    cheats_prefer: bool = True             # "Edit save" opens the plain view first when the game supports it
+    cheats_only_library: bool = False      # list only games of the own library
+    cheats_confirm: bool = True            # list the changes and ask before writing
+    cheats_verify: bool = True             # read the file again after writing and compare
+    cheats_clamp: bool = True              # keep values inside the range the game can handle
+    cheats_check_running: bool = True      # refuse to write while the game is running
+    cheats_group_digits: bool = True       # 1.000.000 instead of 1000000
+    cheats_mod_updates: bool = True        # ask GitHub for the newest mod version when a game is opened
+    cheats_own_file: str = ""              # own game descriptions (JSON, same layout as game_cheats.json)
     # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
     save_editor_backup: bool = True        # copy every file before it is changed
     save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
@@ -872,6 +891,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
+        from . import game_cheats as _gc
+        for key, value in _gc.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         from . import save_editor as _se
         o = _se.options_from(settings)
         for name, value in o.__dict__.items():
@@ -1011,11 +1036,19 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.remote_pair_secret = str(settings.remote_pair_secret or "").strip()
     settings.ai_enabled = settings.ai_enabled is True
     settings.ai_control = settings.ai_control is True
+    settings.ai_plugin_link = settings.ai_plugin_link is True
     try:
         settings.ai_port = max(1024, min(int(settings.ai_port), 65535))
     except (TypeError, ValueError):
         settings.ai_port = 8766
     settings.ai_key = str(settings.ai_key or "").strip()
+    raw_blocked = settings.ai_blocked_tools
+    settings.ai_blocked_tools = sorted({str(x) for x in raw_blocked}) if isinstance(raw_blocked, list) else []
+    for key, low, high, default in AI_LIMITS:
+        try:
+            setattr(settings, key, max(low, min(int(getattr(settings, key)), high)))
+        except (TypeError, ValueError):
+            setattr(settings, key, default)
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

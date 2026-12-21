@@ -105,6 +105,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | Savegame-Editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Spielstände (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Spielstände im Klartext, Cheat-Menü und Mods (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | Sammlungen aufräumen |
 | `collections_auto_rules` | [] | eigene Auto-Regeln für Sammlungen (3.9.6) |
 | `collections_min_size` | 2 | kleinste Sammlung der eingebauten Regeln (3.9.6) |
@@ -125,6 +126,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_control` | aus | Steuern erlauben (aus = nur lesen) |
 | `ai_port` | 8766 | Port (nur 127.0.0.1) |
 | `ai_key` | – | Schlüssel der Schnittstelle |
+| `ai_blocked_tools` | `[]` | Was eine KI nutzen darf: Haken weg, und keine KI-App sieht es mehr. Alle an = empfohlen. |
+| `ai_max_page` | 200 | Höchstens Einträge je Antwort (10–1000) |
+| `ai_lock_tries` | 10 | Falsche Schlüssel bis zur Sperre (3–100) |
+| `ai_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
+| `ai_plugin_link` | aus | Claude-Erweiterung/-Plugin findet Adresse und Schlüssel selbst (Datei nur für dein Benutzerkonto) |
 
 ## Kommandozeile & Server-Modus (3.9.8)
 | Schlüssel | Standard | Bedeutung |

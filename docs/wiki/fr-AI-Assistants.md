@@ -6,23 +6,31 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 
 Voyez MCP comme une prise universelle : le programme est la prise, chaque application d'IA apporte la même fiche.
 
-> Édition Python (depuis 3.5.3). L'édition Flutter suivra.
+> Dans les deux programmes : Python depuis 3.5.3, Flutter depuis 3.9.9.
 
 ## Activer (2 clics)
 
 1. *Paramètres → Assistants IA (MCP) → Autoriser les assistants IA.*
-2. Cliquez sur **Connecter Claude Desktop** – ou **Autres applis IA…**, choisissez votre appli et copiez le texte affiché.
-3. Quittez complètement l'appli d'IA et relancez-la. Demandez : *« Où en est Steam Idle Automation ? »*
+2. Clique sur **Connecter Claude** → **Ouvrir l'extension dans Claude** et confirme *Installer* dans Claude. Autre app d'IA : **Autres apps d'IA…**, choisis-la et copie le texte affiché.
+3. La fenêtre montre trois voyants ; le troisième passe au vert dès que Claude est venu. Demande à Claude : *« Où en est ma bibliothèque Steam ? »*
 
 Laissez le programme ouvert : l'IA lui parle tant qu'il tourne. S'il est fermé, l'IA reçoit une réponse claire « veuillez démarrer le programme ».
 
-Depuis 3.5.4, le bouton trouve aussi les versions récentes de Claude Desktop, qui rangent leurs réglages dans `%LOCALAPPDATA%\Claude-Data\claude_<id>\` au lieu de `%APPDATA%\Claude\`.
+Depuis 3.9.9, Claude se connecte par sa propre petite extension. Elle ne démarre ni ne bloque jamais le programme et ne peut donc pas gêner une mise à jour. Le fichier le plus récent est dans chaque version (*Claude extension*, `.mcpb`).
+
+**Autre méthode : comme plugin (Claude Code, onglet Code):** Dans Claude : + → Plugins → Ajouter une marketplace, colle `Rheinwolf/steam-idle-automation`, puis Installer. Ou dans un terminal : `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### Ligne d'état et `/sia-reload`
+
+- **Ligne d'état** (Claude Code et l'onglet *Code* de l'app Claude) : au-dessus de la saisie, tu lis *Steam Idle Automation chargé et actif* et un petit aperçu, dans la langue du programme. `/sia-bar` affiche toutes les options : compact ou complet, quels chiffres, fréquence, langue. La fenêtre de chat normale de Claude ne peut pas afficher une telle ligne.
+- **`/sia-reload`** contacte le programme, et Claude te dit en direct, dans ta langue, ce qui marche et ce qui ne marche pas. Dans le chat normal, demande simplement : *« Vérifie la connexion à Steam Idle Automation. »*
+- **Mises à jour :** le plugin et l'extension continuent de tourner pendant que le programme est fermé ou mis à jour, puis le retrouvent tout seuls. Un Claude qui ne connaît pas le programme en reçoit une courte présentation, même s'il est fermé.
 
 ## Quelle appli, quelle méthode ?
 
 | Appli IA | Comment | Où |
 |---|---|---|
-| Claude Desktop | bouton *Connecter Claude Desktop* | écrit pour vous |
+| Claude Desktop | bouton *Connecter Claude* | extension, rien à taper |
 | Claude Code | une ligne dans un terminal (`claude mcp add …`) | *Autres applis IA…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | coller le JSON dans leur `mcp.json`/`settings.json` | *Autres applis IA…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *Autres applis IA…* |
@@ -54,6 +62,6 @@ Les sites dans le cloud (chatgpt.com, gemini.google.com) ne peuvent pas joindre 
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 Détails pour les développeurs: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

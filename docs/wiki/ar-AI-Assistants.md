@@ -6,23 +6,31 @@
 
 تخيّل MCP كمقبس كهرباء عالمي: البرنامج هو المقبس، وكل تطبيق ذكاء اصطناعي يأتي بالقابس نفسه.
 
-> إصدار Python (منذ 3.5.3). إصدار Flutter لاحقًا.
+> في البرنامجين: Python منذ 3.5.3، وFlutter منذ 3.9.9.
 
 ## التشغيل (نقرتان)
 
 1. *الإعدادات ← مساعدو الذكاء الاصطناعي (MCP) ← السماح لمساعدي الذكاء الاصطناعي.*
-2. انقر **ربط Claude Desktop** – أو **تطبيقات ذكاء اصطناعي أخرى…**، واختر تطبيقك وانسخ النص المعروض.
-3. أغلق تطبيق الذكاء الاصطناعي تمامًا ثم شغّله من جديد. اسأل: *«إلى أين وصل Steam Idle Automation؟»*
+2. انقر **ربط Claude** ← **فتح الإضافة في Claude** وأكّد *تثبيت* في Claude. تطبيق ذكاء اصطناعي آخر: **تطبيقات ذكاء اصطناعي أخرى…**، اختره وانسخ النص المعروض.
+3. تعرض النافذة ثلاثة مصابيح؛ يصبح الثالث أخضر حالما يتصل Claude. اسأل Claude: *«إلى أين وصلت مكتبة Steam الخاصة بي؟»*
 
 اترك البرنامج يعمل: يتحدث الذكاء الاصطناعي معه ما دام مفتوحًا. إن كان مغلقًا يتلقى الذكاء الاصطناعي ردًا واضحًا «يرجى تشغيل البرنامج».
 
-منذ 3.5.4 يجد الزر أيضًا الإصدارات الأحدث من Claude Desktop التي تحفظ إعداداتها في `%LOCALAPPDATA%\Claude-Data\claude_<id>\` بدلًا من `%APPDATA%\Claude\`.
+منذ 3.9.9 يتصل Claude عبر إضافة صغيرة خاصة به. لا تشغّل البرنامج ولا تقفله أبدًا، فلا يمكنها تعطيل التحديث. أحدث ملف موجود في كل إصدار (*Claude extension*، ‏`.mcpb`).
+
+**طريقة أخرى: كملحق (Claude Code، تبويب Code):** في Claude: ‏+ ← Plugins ← Add marketplace، الصق `Rheinwolf/steam-idle-automation` ثم Install. أو في الطرفية: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### سطر الحالة و`/sia-reload`
+
+- **سطر الحالة** (Claude Code وتبويب *Code* في تطبيق Claude): فوق حقل الكتابة تقرأ *Steam Idle Automation محمّل ويعمل* مع نظرة عامة صغيرة بلغة البرنامج. يعرض `/sia-bar` كل الخيارات: مختصر أو كامل، أي أرقام، عدد مرات الفحص، اللغة. لا تستطيع نافذة الدردشة العادية في Claude عرض سطر كهذا.
+- **`/sia-reload`** ينادي البرنامج، ويخبرك Claude مباشرةً وبلغتك بما يعمل وما لا يعمل. في الدردشة العادية اطلب فقط: *«تحقّق من الاتصال بـ Steam Idle Automation.»*
+- **التحديثات:** تستمر الإضافة والامتداد في العمل بينما البرنامج مغلق أو قيد التحديث، ثم يعثران عليه تلقائيًا. ويحصل أي Claude لم يسمع بالبرنامج من قبل على تعريف قصير به حتى وهو مغلق.
 
 ## أي تطبيق، وأي طريقة؟
 
 | تطبيق الذكاء الاصطناعي | كيف | أين |
 |---|---|---|
-| Claude Desktop | زر *ربط Claude Desktop* | يُكتب نيابةً عنك |
+| Claude Desktop | زر *ربط Claude* | إضافة، لا شيء لكتابته |
 | Claude Code | سطر واحد في الطرفية (`claude mcp add …`) | *تطبيقات ذكاء اصطناعي أخرى…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | الصق JSON في ملف `mcp.json`/`settings.json` الخاص بها | *تطبيقات ذكاء اصطناعي أخرى…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *تطبيقات ذكاء اصطناعي أخرى…* |
@@ -54,6 +62,6 @@
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 تفاصيل للمطورين: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

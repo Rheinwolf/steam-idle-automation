@@ -86,7 +86,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -2635,6 +2635,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         # v3.9.0: savegame editor straight from the game list
         menu.add_command(label=t("sed_open_btn"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid, edit=True))
+        if game_cheats.Definitions.load().game(int(appid)) is not None:
+            menu.add_command(label=game_cheats.menu_label(t.language), command=lambda aid=int(appid): self._open_cheats(aid))
         menu.add_command(label=t("save_open"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid))
 
@@ -3567,8 +3569,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self.ai_body = body
         steps = ttk.Frame(body)
         steps.pack(anchor="w", fill="x")
-        ttk.Button(steps, text="⚡ " + t("ai_connect_claude"), style="Accent.TButton",
-                   command=self._ai_connect_claude).pack(side="left")
+        ttk.Button(steps, text="⚡ " + t("ai_wiz_title"), style="Accent.TButton",
+                   command=lambda: ai_connect.open_window(self, PANEL)).pack(side="left")
         ttk.Button(steps, text="🧩 " + t("ai_other_apps"), command=self._ai_setup_dialog).pack(side="left", padx=(8, 0))
         ttk.Label(body, text=t("ai_connect_hint"), style="Hint.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w", pady=(2, 6))
@@ -3596,7 +3598,116 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         ttk.Label(body, textvariable=self.ai_client_var, style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
         ttk.Label(body, text=t("ai_safety"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w", pady=(4, 0))
+        self._build_ai_advanced(body)
         self._ai_refresh_ui()
+
+    def _build_ai_advanced(self, body: ttk.Frame) -> None:
+        """v3.9.9, folded: which tools an AI may use, limits, the plugin's file, test, the old way to connect."""
+        t, s = self.t, self.settings
+        btn = ttk.Button(body, text=t("ai_advanced") + " ▸", style="Compact.TButton")
+        btn.pack(anchor="w", pady=(6, 0))
+        adv = ttk.Frame(body)
+        ttk.Label(adv, text=t("ai_tools_title")).pack(anchor="w", pady=(4, 0))
+        ttk.Label(adv, text=t("ai_tools_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", pady=(0, 2))
+        grid = ttk.Frame(adv)
+        grid.pack(anchor="w")
+        self._ai_tool_vars: dict[str, tk.BooleanVar] = {}
+        for i, name in enumerate(mcp_core.tool_names()):
+            var = self._ai_tool_vars[name] = tk.BooleanVar(value=name not in s.ai_blocked_tools)
+            mark = "🎮 " if name in mcp_core.CONTROL_TOOLS else "👁 "
+            ttk.Checkbutton(grid, text=mark + t("ai_tool_" + name), variable=var, command=self._ai_apply_advanced
+                            ).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 18), pady=1)
+        for key, low, high, best in cfg.AI_LIMITS:
+            row = ttk.Frame(adv)
+            row.pack(anchor="w", pady=(4, 0))
+            self.vars[key] = tk.StringVar(value=str(getattr(s, key)))
+            box = ttk.Spinbox(row, from_=low, to=high, increment=1, width=6, textvariable=self.vars[key],
+                              command=self._ai_apply_advanced)
+            box.pack(side="left")
+            box.bind("<FocusOut>", lambda _e: self._ai_apply_advanced())
+            box.bind("<Return>", lambda _e: self._ai_apply_advanced())
+            ttk.Label(row, text=t(key, n=best)).pack(side="left", padx=(6, 0))
+        self.vars["ai_plugin_link"] = tk.BooleanVar(value=s.ai_plugin_link)
+        link = ttk.Frame(adv)
+        link.pack(anchor="w", pady=(6, 0))
+        ttk.Checkbutton(link, variable=self.vars["ai_plugin_link"],
+                        command=lambda: self.ai_link_plugin(bool(self.vars["ai_plugin_link"].get()))
+                        ).pack(side="left", anchor="n")
+        ttk.Label(link, text=t("ai_plugin_link"), wraplength=600, justify="left").pack(side="left")
+        row = ttk.Frame(adv)
+        row.pack(anchor="w", pady=(6, 0))
+        ttk.Button(row, text="🩺 " + t("ai_test"), style="Compact.TButton", command=self._ai_test).pack(side="left")
+        ttk.Button(row, text=t("ai_direct"), style="Compact.TButton", command=self._ai_connect_claude
+                   ).pack(side="left", padx=(8, 0))
+        self.ai_test_var = tk.StringVar(value="")
+        ttk.Label(adv, textvariable=self.ai_test_var, style="Hint.TLabel").pack(anchor="w", pady=(2, 0))
+
+        def toggle() -> None:
+            if adv.winfo_manager():
+                adv.pack_forget()
+                btn.configure(text=t("ai_advanced") + " ▸")
+            else:
+                adv.pack(anchor="w", fill="x")
+                btn.configure(text=t("ai_advanced") + " ▾")
+
+        btn.configure(command=toggle)
+        self._ai_adv_toggle = toggle
+
+    def _ai_apply_advanced(self) -> None:
+        s = self.settings
+        blocked = sorted(name for name, var in self._ai_tool_vars.items() if not var.get())
+        changed = blocked != s.ai_blocked_tools
+        s.ai_blocked_tools = blocked
+        for key, low, high, _best in cfg.AI_LIMITS:
+            try:
+                value = max(low, min(int(str(self.vars[key].get()).strip()), high))
+            except ValueError:
+                value = getattr(s, key)
+            self.vars[key].set(str(value))
+            changed = changed or value != getattr(s, key)
+            setattr(s, key, value)
+        self._ai_push_limits()
+        if changed:
+            self._save_settings(s)
+
+    def _ai_push_limits(self) -> None:
+        server = getattr(self, "_ai_server", None)
+        if server is not None:
+            server.max_failures = self.settings.ai_lock_tries
+            server.lockout_seconds = float(self.settings.ai_lock_seconds)
+
+    def ai_link_plugin(self, on: bool) -> None:
+        """Writes/removes the file in which the Claude plugin/extension finds port and key. Raises OSError."""
+        s = self.settings
+        if s.ai_plugin_link != on:
+            s.ai_plugin_link = on
+            self._save_settings(s)
+        if "ai_plugin_link" in self.vars:
+            self.vars["ai_plugin_link"].set(on)
+        self._ai_sync_link()
+
+    def _ai_sync_link(self) -> None:
+        s = self.settings
+        if s.ai_enabled and s.ai_plugin_link and s.ai_key:
+            mcp_setup.write_connection(s.ai_port, s.ai_key)
+        else:
+            mcp_setup.remove_connection()
+
+    def _ai_test(self) -> None:
+        port, key = int(self.settings.ai_port), self.settings.ai_key
+        self.ai_test_var.set("…")
+
+        def show(result: tuple[bool, str]) -> None:
+            ok, info = result
+            self.ai_test_var.set("✔ " + self.t("ai_wiz_answers", n=info) if ok else
+                                 "✖ " + self.t("ai_wiz_no_answer", error=info))
+
+        def run() -> None:
+            result = ai_server.self_test(port, key)
+            self.events.put(("call", lambda: show(result)))
+
+        threading.Thread(target=run, name="ai-self-test", daemon=True).start()
 
     def _ai_refresh_ui(self) -> None:
         if not hasattr(self, "ai_state_var"):
@@ -3623,9 +3734,10 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self.ai_show_btn.configure(text=("🙈 " + t("ai_hide")) if self._ai_key_visible else ("👁 " + t("ai_show")))
         if server is not None and server.last_client:
             when = time.strftime("%H:%M", time.localtime(server.last_seen)) if server.last_seen else "–"
-            self.ai_client_var.set(t("ai_last_client", client=server.last_client, time=when))
+            lamp = "✔ " if time.time() - server.last_seen < 600 else "○ "
+            self.ai_client_var.set(lamp + t("ai_last_client", client=server.last_client, time=when))
         else:
-            self.ai_client_var.set(t("ai_no_client"))
+            self.ai_client_var.set("○ " + t("ai_no_client"))
 
     def _ai_start(self) -> None:
         s = self.settings
@@ -3636,11 +3748,19 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
             bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
             self._ai_server = ai_server.AiServer(bridge, version=__version__,
                                                  control_allowed=lambda: bool(self.settings.ai_enabled
-                                                                              and self.settings.ai_control))
+                                                                              and self.settings.ai_control),
+                                                 blocked=lambda: self.settings.ai_blocked_tools,
+                                                 max_page=lambda: self.settings.ai_max_page,
+                                                 language=lambda: self.t.language)
+        self._ai_push_limits()
         try:
             self._ai_server.start(int(s.ai_port), s.ai_key)
             self._ai_error = ""
             self._append(self.t("ai_log_started", url=ai_server.endpoint_url(s.ai_port)), component="remote")
+            try:
+                self._ai_sync_link()
+            except (OSError, ValueError) as exc:
+                self._append(self.t("ai_wiz_failed", error=exc), level=LVL_WARN, component="remote")
             if not getattr(self, "_ai_ui_timer", None):
                 self._ai_ui_timer = self.root.after(10_000, self._ai_ui_tick)
         except OSError as exc:
@@ -3669,6 +3789,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
             self._ai_start()
         else:
             self._ai_stop()
+            mcp_setup.remove_connection()
             self._ai_error = ""
             self._append(self.t("ai_log_stopped"), component="remote")
             self._ai_refresh_ui()
@@ -9254,6 +9375,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         btns.pack(fill="x", pady=(8, 0))
         ttk.Button(btns, text=t("sed_open_btn"), style="Accent.TButton",
                    command=lambda: self._savetab_action("edit")).pack(side="left")
+        ttk.Button(btns, text=game_cheats.menu_label(t.language), command=self._savetab_cheats).pack(side="left",
+                                                                                                    padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_backup"),
                    command=lambda: self._savetab_action("backup")).pack(side="left", padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_folder"),
@@ -9438,6 +9561,14 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 self._open_path(Path(folder))
         elif action == "backup":
             self._savetab_backup(save)
+
+    def _savetab_cheats(self) -> None:
+        row = self._savetab_selected()
+        self._open_cheats(row.appid if row is not None else 0)
+
+    def _open_cheats(self, appid: int = 0, save=None, parent: Optional[tk.Misc] = None) -> "cheat_window.CheatWindow":
+        """v4.0.0: values in plain words, ready-made cheats, the game's own codes and mods."""
+        return cheat_window.CheatWindow(self, parent or self.root, appid, save)
 
     def _savetab_backup(self, save) -> None:
         t = self.t
@@ -9961,11 +10092,21 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         return self._savegame_dir() / "editor"
 
     def _open_save_editor(self, parent: tk.Misc, save: Optional["savegames.SaveSet"] = None,
-                          file: Optional[Path] = None) -> None:
-        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex)."""
+                          file: Optional[Path] = None, *, plain: bool = True) -> None:
+        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex).
+
+        Games described in game_cheats.json open in the plain view first (``plain``), online games read-only."""
         t = self.t
         st = self.settings
         appid = int(getattr(save, "appid", 0) or 0)
+        defs = game_cheats.Definitions.load()
+        if plain and save is not None and st.cheats_prefer and (defs.game(appid) or {}).get("fields"):
+            self._open_cheats(appid, save, parent)
+            return
+        locked = defs.lock_reason(appid)
+        if appid and not locked:
+            from .library import find_steam_folder
+            locked = defs.lock_reason(appid, cheat_window.install_folder(find_steam_folder(st.steam_path), appid))
         title = save.name if save is not None else (file.name if file else "")
         win = tk.Toplevel(parent)
         win.title(t("sed_title", name=title))
@@ -9973,7 +10114,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         win.transient(parent)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text=t("sed_hint"), style="Muted.TLabel", wraplength=1220,
+        ttk.Label(frame, text=("🔒 " + defs.text("locked_" + locked, t.language)) if locked else t("sed_hint"),
+                  style="Muted.TLabel", wraplength=1220,
                   justify="left").pack(anchor="w", pady=(0, 6))
 
         # ---- options: basic row + "Advanced" fold-out (all saved in config.json)
@@ -10163,6 +10305,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
             except (OSError, save_editor.EditorError) as exc:
                 messagebox.showwarning(t("sed_title", name=title), t("sed_open_failed", detail=str(exc)), parent=win)
                 return
+            if locked:
+                doc.readonly = True
             state["doc"] = doc
             state["hits"] = None
             if doc.fmt == "hex":

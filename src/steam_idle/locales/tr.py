@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "Kapalı = salt okunur. Kontrol açıkken bile yapay zekâ başarımların kilidini açmadan önce size sormalı. Anahtarlar, çerezler ve telefon kodu asla verilmez.",
     "ai_connect_claude": "Claude Desktop'u bağla",
     "ai_other_apps": "Diğer yapay zekâ uygulamaları…",
-    "ai_connect_hint": "Tek tık: kayıt Claude Desktop ayarlarına eklenir. Sonra Claude Desktop'u tamamen kapatın (tepsi simgesi → Çık) ve yeniden başlatın.",
     "ai_address": "Adres",
     "ai_copy": "Kopyala",
     "ai_key": "Anahtar",

@@ -15,7 +15,7 @@ keep() {
   case "$1" in
     steam-idle-automation-*.zip) return 0 ;;
     *-Windows-Setup.exe|*-Linux-*-Setup.run|*-macOS-Setup.dmg) return 0 ;;
-    *-Android.apk|*-iOS-unsigned.ipa|*-Update.zip|*-All-Files.zip) return 0 ;;
+    *-Android.apk|*-iOS-unsigned.ipa|*-Update.zip|*-All-Files.zip|*-Claude-Extension.mcpb) return 0 ;;
   esac
   return 1
 }

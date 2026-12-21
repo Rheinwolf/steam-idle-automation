@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.0.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/game_cheats_test.dart`)
+
+## [3.9.9] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +13 (`flutter_preview/test/mcp_test.dart`)
 ## [3.9.7] – 2026-12-21
 
 ### Fixed

@@ -92,15 +92,15 @@ Chiedi a un'IA invece di scorrere liste: *«A che punto è la mia libreria?»*, 
 Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capiscono Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio e molti altri. Un'unica interfaccia per ogni IA – nessuna ne ha bisogno di una propria.
 
 1. *Impostazioni → Assistenti IA (MCP) → Consenti assistenti IA.*
-2. Clicca **Collega Claude Desktop** – oppure **Altre app IA…**, scegli la tua app e copia il testo mostrato.
-3. Chiudi completamente l'app di IA e riaprila. Chiedi: *«A che punto è Steam Idle Automation?»*
+2. Fai clic su **Connetti Claude** → **Apri l'estensione in Claude** e conferma *Installa* in Claude. Altra app di IA: **Altre app di IA…**, sceglila e copia il testo mostrato.
+3. La finestra mostra tre spie; la terza diventa verde appena Claude è passato. Chiedi a Claude: *«A che punto è la mia libreria di Steam?»*
 
 - **Sempre (sola lettura):** stato delle tre modalità con tempo residuo · ricerca nelle grandi liste (migliaia di giochi) per nome, stato, avanzamento, ore o obiettivi mancanti · statistiche di una lista · trovare un gioco ovunque · il registro (segreti filtrati) · eventi (ciclo finito, obiettivo raggiunto, pacchetti aggiunti) · questo manuale in 17 lingue.
 - **Solo con *Consenti controllo*:** avviare/fermare Tempo di gioco, Obiettivi e Free Packages · ricaricare la libreria · giochi in contemporanea · avviare/fermare un gioco. Gli obiettivi richiedono inoltre il tuo *sì* in chat: l'IA deve chiedere prima.
 - **Disattivato di default.** Il controllo è un secondo interruttore separato (chiede conferma).
 - Ascolta **solo su 127.0.0.1** – niente nella tua rete o su Internet può raggiungerlo.
 - Non consegna mai la chiave Steam Web API, i cookie di accesso, il codice del telefono o il suo segreto. Le righe del registro vengono filtrate.
-- 📖 [Wiki: Assistenti IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/it-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: Assistenti IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/it-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 ## ⌨️ Riga di comando e modalità server (novità in 3.9.8)
 
@@ -271,6 +271,8 @@ steam-idle serve playtime
 | 3.9.6 | Le raccolte si riempiono da sole in base a regole (demo, 100 %, genere, tag, valutazione …), con anteprima e backup | ✅ |
 | 3.9.7 | Ritmo di sblocco come una vera partita: ordine e pause dalle percentuali mondiali o dal profilo pubblico di un amico | ✅ |
 | 3.9.8 | Riga di comando e modalità server senza finestra, più un'immagine Docker con Steam | ✅ |
+| 3.9.9 | Assistenti IA anche nel programma Flutter; vero plugin per Claude in ogni versione; finestra di connessione con spie | ✅ |
+| 4.0.0 | Salvataggi in chiaro, menu trucchi per 20 giochi, mod dal proprio repository GitHub (solo giochi offline) | ✅ |
 
 ## Comunità
 

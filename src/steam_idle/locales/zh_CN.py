@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "关闭 = 只读。即使允许控制，AI 在解锁成就前也必须先问您。密钥、Cookie 和手机代码永远不会提供。",
     "ai_connect_claude": "连接 Claude Desktop",
     "ai_other_apps": "其他 AI 应用…",
-    "ai_connect_hint": "一键：在 Claude Desktop 的设置中添加一项。然后完全退出 Claude Desktop（托盘图标 → 退出）并重新启动。",
     "ai_address": "地址",
     "ai_copy": "复制",
     "ai_key": "密钥",

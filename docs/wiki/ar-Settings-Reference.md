@@ -105,6 +105,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | ملفات حفظ بنص واضح وقائمة غش وتعديلات (4.0.0) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
@@ -125,6 +126,11 @@
 | `ai_control` | معطّل | السماح بالتحكم (إيقاف = قراءة فقط) |
 | `ai_port` | 8766 | المنفذ (127.0.0.1 فقط) |
 | `ai_key` | – | مفتاح الواجهة |
+| `ai_blocked_tools` | `[]` | ما الذي يجوز للذكاء الاصطناعي استخدامه: أزل العلامة فلا يراه أي تطبيق ذكاء اصطناعي بعد ذلك. الكل محدد = موصى به. |
+| `ai_max_page` | 200 | أقصى عدد من العناصر في الإجابة (10–1000) |
+| `ai_lock_tries` | 10 | المفاتيح الخاطئة حتى القفل (3–100) |
+| `ai_lock_seconds` | 60 | مدة القفل بالثواني (10–3600) |
+| `ai_plugin_link` | معطّل | دع إضافة/ملحق Claude يجد العنوان والمفتاح بنفسه (ملف خاص بحساب المستخدم لديك فقط) |
 
 ## سطر الأوامر ووضع الخادم (3.9.8)
 | المفتاح | الافتراضي | المعنى |

@@ -105,6 +105,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
 | `collections_auto_rules` | [] | own auto rules for collections (3.9.6) |
 | `collections_min_size` | 2 | smallest collection of the built-in rules (3.9.6) |
@@ -125,6 +126,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_control` | off | allow control (off = read-only) |
 | `ai_port` | 8766 | port (127.0.0.1 only) |
 | `ai_key` | – | key of the endpoint |
+| `ai_blocked_tools` | `[]` | What an AI may use: Untick something and no AI app sees it any more. All ticked = recommended. |
+| `ai_max_page` | 200 | Most entries per answer (10–1000) |
+| `ai_lock_tries` | 10 | Wrong keys until it locks (3–100) |
+| `ai_lock_seconds` | 60 | Lock time in seconds (10–3600) |
+| `ai_plugin_link` | off | Let the Claude extension/plugin find address and key by itself (a file only for your user account) |
 
 ## Command line & server mode (3.9.8)
 | Key | Default | Meaning |

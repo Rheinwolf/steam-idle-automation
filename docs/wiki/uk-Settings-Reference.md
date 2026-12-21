@@ -105,6 +105,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор збережень (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Збереження (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Збереження зрозумілою мовою, меню читів і моди (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
 | `collections_auto_rules` | [] | власні автоправила для колекцій (3.9.6) |
 | `collections_min_size` | 2 | найменша колекція вбудованих правил (3.9.6) |
@@ -125,6 +126,11 @@
 | `ai_control` | вимк. | дозволити керування (вимк. = лише читання) |
 | `ai_port` | 8766 | порт (лише 127.0.0.1) |
 | `ai_key` | – | ключ інтерфейсу |
+| `ai_blocked_tools` | `[]` | Що може використовувати ШІ: Зніміть позначку, і жоден ШІ-застосунок цього більше не побачить. Усі ввімкнені = рекомендовано. |
+| `ai_max_page` | 200 | Найбільше записів у відповіді (10–1000) |
+| `ai_lock_tries` | 10 | Неправильних ключів до блокування (3–100) |
+| `ai_lock_seconds` | 60 | Час блокування в секундах (10–3600) |
+| `ai_plugin_link` | вимк. | Розширення/плагін Claude саме знаходить адресу й ключ (файл лише для вашого облікового запису) |
 
 ## Командний рядок і режим сервера (3.9.8)
 | Ключ | Типово | Значення |

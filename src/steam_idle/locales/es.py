@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "Desactivado = solo lectura. Incluso con el control activado, una IA debe preguntarte antes de desbloquear logros. Las claves, las cookies y el código del móvil nunca se entregan.",
     "ai_connect_claude": "Conectar Claude Desktop",
     "ai_other_apps": "Otras apps de IA…",
-    "ai_connect_hint": "Un clic: la entrada se escribe en los ajustes de Claude Desktop. Luego cierra Claude Desktop por completo (icono de la bandeja → Salir) y vuelve a abrirlo.",
     "ai_address": "Dirección",
     "ai_copy": "Copiar",
     "ai_key": "Clave",

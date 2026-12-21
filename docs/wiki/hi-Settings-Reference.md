@@ -105,6 +105,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | सरल शब्दों में सेव फ़ाइलें, चीट मेनू और मॉड (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
@@ -125,6 +126,11 @@
 | `ai_control` | बंद | नियंत्रण की अनुमति (बंद = केवल पढ़ना) |
 | `ai_port` | 8766 | पोर्ट (सिर्फ़ 127.0.0.1) |
 | `ai_key` | – | इंटरफ़ेस की कुंजी |
+| `ai_blocked_tools` | `[]` | AI क्या इस्तेमाल कर सकता है: निशान हटाएँ, फिर कोई AI ऐप उसे नहीं देखेगा। सब चुने हुए = अनुशंसित। |
+| `ai_max_page` | 200 | हर जवाब में अधिकतम प्रविष्टियाँ (10–1000) |
+| `ai_lock_tries` | 10 | लॉक होने तक ग़लत कुंजियाँ (3–100) |
+| `ai_lock_seconds` | 60 | लॉक का समय, सेकंड में (10–3600) |
+| `ai_plugin_link` | बंद | Claude एक्सटेंशन/प्लगइन पता और कुंजी खुद ढूँढे (फ़ाइल सिर्फ़ आपके उपयोगकर्ता खाते के लिए) |
 
 ## कमांड लाइन और सर्वर मोड (3.9.8)
 | कुंजी | डिफ़ॉल्ट | अर्थ |

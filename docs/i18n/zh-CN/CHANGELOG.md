@@ -9,6 +9,22 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### 新增 – 明文存档、作弊菜单和模组
+- **看得懂的金钱,而不是乱码:** 金钱、经验、饼干或宝珠都显示为普通数值,配有快捷按钮(+1,000,000、×10、最大)和现成的作弊,例如“全部修理”或“全部技能”。首批游戏:Euro Truck Simulator 2、American Truck Simulator、Cookie Clicker、Geometry Dash、Buckshot Roulette、Farming Simulator 17。
+- **🎮 作弊与明文:** 存档标签页中的这个新按钮还会列出游戏自带的代码、控制台命令和启动选项(GTA IV、Skyrim、Fallout 4、Half-Life 2 等,共 20 款游戏),并可放入已通关的存档(Tomb Raider 2013、Just Cause 2)。
+- **来自独立 GitHub 仓库的模组:** 一键安装、更新和移除,首个是 Buckshot Mod Menu。只有校验和与 GitHub 给出的一致时才会启动安装程序。
+- **仅限离线:** 联网游戏和带反作弊的游戏保持锁定。每次更改前都会备份存档,之后再重新读取核对。卡车数值已用真实存档检查,但尚未在运行中的游戏里测试。选项:`config.json` 中的 `cheats_*`,也支持自己的游戏描述。
+
+## [3.9.9] – 2026-12-21
+
+### 新增 – 两个程序都有 AI 助手，并带有真正的 Claude 插件
+- **Flutter 版也有了：** Flutter 程序现在拥有与 Python 程序相同的 AI 接口和相同的规则：仅限本机、独立密钥、控制默认关闭、成就只有在您说*是*之后才会解锁。
+- **连接按钮会显示进展：** 一个带三盏灯的小窗口会测试程序、把扩展交给 Claude，并在 Claude 真正连接后变绿。以前按钮默默工作，看起来像坏了。
+- **真正的插件：** Claude 应用的扩展（`.mcpb`，一键安装）和 Claude Code 的插件（市场 `Rheinwolf/steam-idle-automation`）。它从不让程序保持打开，因此不再妨碍更新。每个版本都附带最新文件，并有单独的下载链接。
+- *高级* 中有**更多选项：** AI 可以使用哪些工具、每次回答的条目数、锁定前的错误密钥次数、锁定时长、测试按钮。除旧版本外，还支持最新的 MCP 版本（2026-07-28）。
+- **状态行、`/sia-reload`、不怕更新：** Claude Code 显示 *Steam Idle Automation 已加载并正在运行* 和一个小概览（17 种语言，选项用 `/sia-bar`）。`/sia-reload` 会呼叫程序，Claude 用你的语言实时说明哪些正常。插件和扩展在更新期间继续运行，自动重新连接，并向不了解本程序的 Claude 介绍它。
 ## [3.9.7] – 2026-12-21
 
 ### 新增 – 像真实通关一样的解锁节奏

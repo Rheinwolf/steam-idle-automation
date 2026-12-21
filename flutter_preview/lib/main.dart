@@ -8,6 +8,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ai_panel.dart';
 import 'core/achievement_view.dart';
 import 'core/stats_editor.dart';
 import 'core/safe_store.dart';
@@ -25,6 +26,7 @@ import 'core/free_filter.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'core/game_cheats.dart';
 import 'core/other_device.dart';
 import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
@@ -71,13 +73,14 @@ import 'core/cache_manager.dart';
 import 'core/cache_store.dart';
 import 'core/ach_potential.dart';
 import 'core/catalog.dart';
+import 'cheat_dialog.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.8';
+const String kAppVersion = '4.0.0';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -649,6 +652,9 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
     });
+    unawaited(CheatDefinitions.load().then((d) {
+      if (mounted) setState(() => _cheatDefs = d);
+    }));
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) {
       unawaited(_checkOwnPlay());
       unawaited(_checkOtherDevice());
@@ -668,6 +674,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_selfUpdateInit());
       unawaited(_initRemoteFromConfig());
+      unawaited(_ai.load());
       unawaited(_autostartBegin());
       // Own update check of the Flutter/Dart edition (can be turned off in Settings).
       Future.delayed(const Duration(seconds: 5), () async {
@@ -1037,7 +1044,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async {
     if (_disposed) return {'ok': false, 'error': 'closing'};
-    _addLog('Fernbedienung: $action', tag: 'remote');
+    _addLog('${body['source'] == 'ai' ? 'KI-Assistent' : 'Fernbedienung'}: $action', tag: 'remote');
     switch (action) {
       case 'playtime_start':
         if (!_playtimeRunning) await _togglePlaytimeBatch();
@@ -1083,6 +1090,13 @@ class _PreviewShellState extends State<PreviewShell>
     }
     return {'ok': false, 'error': 'unknown action'};
   }
+
+  // -- AI assistants (v3.9.9) --------------------------------------------------
+  late final AiController _ai = AiController(
+    bridge: this,
+    version: kAppVersion,
+    log: (text, {warn = false}) => _addLog(text, tag: 'remote', severity: warn ? 'warn' : 'info'),
+  );
 
   Widget _remoteSettingsCard(AppPalette p) {
     final running = _remote?.running == true;
@@ -1434,6 +1448,7 @@ class _PreviewShellState extends State<PreviewShell>
     _closingForUpdate = true;
     try {
       await _remote?.stop().timeout(const Duration(seconds: 2));
+      await _ai.stop().timeout(const Duration(seconds: 2));
     } catch (_) {}
     if (DesktopShell.supported) {
       try {
@@ -2611,6 +2626,7 @@ class _PreviewShellState extends State<PreviewShell>
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
+    _ai.dispose();
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());
     _ambientCtrl.dispose();
@@ -3114,6 +3130,7 @@ class _PreviewShellState extends State<PreviewShell>
             enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
       _ctxItem('save_edit', Icons.edit_note_rounded, tr('✏ Spielstand bearbeiten…'), enabled: _usingRealSteam),
+      if (_cheatDefs?.game(g.appid) != null) _ctxItem('cheats', Icons.auto_fix_high_rounded, _cheatMenuLabel, enabled: _usingRealSteam),
       _ctxItem('savegames', Icons.save_alt_rounded, tr('Spielstände …'), enabled: _usingRealSteam),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
@@ -3154,6 +3171,8 @@ class _PreviewShellState extends State<PreviewShell>
         _openSteamStore(g.appid);
       case 'save_edit':
         await _openSavegames(focusAppid: g.appid, edit: true);
+      case 'cheats':
+        await _openCheats(appid: g.appid);
       case 'savegames':
         await _openSavegames(focusAppid: g.appid);
       case 'copy':
@@ -5403,9 +5422,69 @@ class _PreviewShellState extends State<PreviewShell>
     return res;
   }
 
-  Future<void> _openSaveEditor(SaveSet? save, {String? file}) async {
+  // -- v4.0.0: values in plain words, ready-made cheats, the game's own codes and mods ------------
+  Map<String, Object> _cheatOpts = Map.of(kCheatDefaults);
+  CheatDefinitions? _cheatDefs;
+  String get _cheatMenuLabel => _cheatDefs?.text('menu', L10n.language) ?? 'Cheats …';
+
+  /// The Steam folder of an installed game.
+  Future<String?> _installFolder(int appid) async {
+    final steam = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (steam == null) return null;
+    for (final root in await StorageScan.libraryFolders(steam.path)) {
+      final name = Ludusavi.installdirsOf([root])[appid];
+      if (name == null) continue;
+      final dir = [root, 'steamapps', 'common', name].join(Platform.pathSeparator);
+      if (Directory(dir).existsSync()) return dir;
+    }
+    return null;
+  }
+
+  Future<void> _openCheats({int appid = 0, SaveSet? save}) => CheatDialog.show(
+        context,
+        CheatHost(
+          palette: AppPalette.of(widget.preset),
+          language: L10n.language,
+          options: _cheatOpts,
+          saveOptions: (o) async {
+            _cheatOpts = Map.of(o);
+            await ConfigStore.savePatch({...o});
+          },
+          library: {for (final g in _games) g.appid},
+          saves: () async {
+            while (_svtBusy) {
+              await Future<void>.delayed(const Duration(milliseconds: 200));
+            }
+            if (!_svtScanned) await _svtScan();
+            return _svtSaves;
+          },
+          sedOptions: _sedOpts,
+          backupRoot: _saveEditorRoot,
+          runningGames: () async => (await PlayDetect.runningAppIds()).difference({
+            for (final o in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(o),
+          }),
+          installFolder: _installFolder,
+          openUrl: _openWebUrl,
+          confirm: (title, message) => _confirm(title: title, message: message),
+          askPath: (title) => _sedAsk(title, tr('Datei'), ''),
+          openExpert: (s, file) => _openSaveEditor(s, file: s == null ? file : null, plain: false),
+          log: (m) => _addLog(m, tag: 'savegames'),
+        ),
+        appid: appid,
+        save: save,
+      );
+
+  Future<void> _openSaveEditor(SaveSet? save, {String? file, bool plain = true}) async {
     final p = AppPalette.of(widget.preset);
     final appid = save?.appid ?? 0;
+    final cheatDefs = await CheatDefinitions.load();
+    if (plain && save != null && _cheatOpts['cheats_prefer'] != false && ((cheatDefs.game(appid)?['fields'] as List?) ?? const []).isNotEmpty) {
+      await _openCheats(appid: appid, save: save);
+      return;
+    }
+    // online games and games with anti-cheat: look, but do not change anything
+    final locked = appid == 0 ? '' : cheatDefs.lockReason(appid, await _installFolder(appid));
+    if (!mounted) return;
     final title = save?.name ?? (file ?? '').split(RegExp(r'[\\/]')).last;
     var o = _sedOpts.copy();
     final keepCtrl = TextEditingController(text: '${o.backupKeep}');
@@ -5515,6 +5594,7 @@ class _PreviewShellState extends State<PreviewShell>
           await apply();
           try {
             final d = kind == 'registry' ? SaveEditor.openRegistry(target, o) : SaveEditor.openFile(target, o, fmt);
+            if (locked.isNotEmpty) d.readonly = true;
             setD(() {
               doc = d;
               hits = null;
@@ -5710,7 +5790,7 @@ class _PreviewShellState extends State<PreviewShell>
             : '${d.label.isNotEmpty ? d.label : d.path}\n${[
                 fmtName(d.fmt),
                 if (d.wrap.isNotEmpty) tr('gepackt mit {0}', [d.wrap]),
-                if (d.readonly) tr('nur lesen (zu groß)'),
+                if (d.readonly) locked.isNotEmpty ? '🔒' : tr('nur lesen (zu groß)'),
                 if (d.dirty) tr('{0} ungespeicherte Änderungen', ['${d.changes.length}']),
               ].join(' · ')}';
         final groups = <String, List<SedFile>>{};
@@ -5725,7 +5805,7 @@ class _PreviewShellState extends State<PreviewShell>
             height: 740,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                  tr('Links eine Datei wählen, einen Wert doppelt anklicken und ändern, dann Speichern drücken. Jede Datei wird vor dem Schreiben kopiert (Rückgängig holt sie zurück). Spiel vorher schließen – ein laufendes Spiel überschreibt deine Änderungen oder bemerkt sie. JSON, INI/CFG, XML, plist, SQLite, die Registry (Unity-PlayerPrefs) und gzip/zlib-gepackte Spielstände werden in ihrem eigenen Format bearbeitet, alles andere öffnet die Hex-Ansicht.'),
+                  locked.isNotEmpty ? '🔒 ${cheatDefs.text('locked_$locked', L10n.language)}' : tr('Links eine Datei wählen, einen Wert doppelt anklicken und ändern, dann Speichern drücken. Jede Datei wird vor dem Schreiben kopiert (Rückgängig holt sie zurück). Spiel vorher schließen – ein laufendes Spiel überschreibt deine Änderungen oder bemerkt sie. JSON, INI/CFG, XML, plist, SQLite, die Registry (Unity-PlayerPrefs) und gzip/zlib-gepackte Spielstände werden in ihrem eigenen Format bearbeitet, alles andere öffnet die Hex-Ansicht.'),
                   style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                 check(tr('Datei vor jedem Speichern sichern (empfohlen)'), o.backup, (v) => o.backup = v, key: const ValueKey('sed_backup')),
@@ -7070,6 +7150,11 @@ class _PreviewShellState extends State<PreviewShell>
       _openSteamUrl('https://store.steampowered.com/app/$appid/');
 
   void _openSteamUrl(String url) {
+    _openWebUrl(url);
+    _showToast(tr('🌐 Öffne Steam Store …'));
+  }
+
+  void _openWebUrl(String url) {
     if (Platform.isWindows) {
       unawaited(Process.run('cmd', ['/c', 'start', '', url]));
     } else if (Platform.isMacOS) {
@@ -7077,7 +7162,6 @@ class _PreviewShellState extends State<PreviewShell>
     } else {
       unawaited(Process.run('xdg-open', [url]));
     }
-    _showToast(tr('🌐 Öffne Steam Store …'));
   }
 
   Future<void> _loadRealSteamLibrary({bool silentIfEmpty = false}) async {
@@ -7225,6 +7309,7 @@ class _PreviewShellState extends State<PreviewShell>
           _ludOpts = LudOptions.fromConfig(userState.config.savegameLudusavi);
           _sedOpts = SedOptions.fromConfig(userState.config.saveEditor);
           _svtOpts = SaveTabOptions.fromConfig(userState.config.saveTab);
+          _cheatOpts = cheatOptions(userState.config.cheats);
           _ssOpts = SsOptions.fromConfig(userState.config.storeSearch);
           _ssQuery = SsQuery.fromJson(_ssOpts.query);
           _ssTextCtrl.text = _ssQuery.text;
@@ -13435,6 +13520,10 @@ class _PreviewShellState extends State<PreviewShell>
             label: Text(tr('✏ Spielstand bearbeiten…')),
           ),
           OutlinedButton(
+              key: const ValueKey('svt_btn_cheats'),
+              onPressed: () => unawaited(_openCheats(appid: sel?.appid ?? 0)),
+              child: Text(_cheatMenuLabel)),
+          OutlinedButton(
               key: const ValueKey('svt_btn_backup'),
               onPressed: () => unawaited(_svtAction('backup', sel)),
               child: Text(tr('💾 Jetzt sichern'))),
@@ -15560,6 +15649,10 @@ class _PreviewShellState extends State<PreviewShell>
               apiKey: () => _apiKeyCtrl.text.trim(),
               maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
             ),
+          ]),
+          // Card 12 (v3.9.9): AI assistants (MCP)
+          _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
+            AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),
           ]),
         ],

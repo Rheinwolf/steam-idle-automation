@@ -92,15 +92,15 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 이 프로그램은 **MCP**(Model Context Protocol)를 사용합니다. Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio 등 많은 앱이 이해하는 개방형 표준입니다. 모든 AI에 인터페이스 하나 – 따로 만들 필요가 없습니다.
 
 1. *설정 → AI 어시스턴트(MCP) → AI 어시스턴트 허용.*
-2. **Claude Desktop 연결**을 클릭하거나 **다른 AI 앱…**에서 앱을 골라 표시된 텍스트를 복사하세요.
-3. AI 앱을 완전히 종료한 뒤 다시 시작하세요. 이렇게 물어보세요: *“Steam Idle Automation 진행 상황은?”*
+2. **Claude 연결** → **Claude에서 확장 프로그램 열기**을(를) 클릭하고 Claude에서 *설치*를 확인하세요. 다른 AI 앱: **다른 AI 앱…**에서 앱을 고르고 표시된 텍스트를 복사하세요.
+3. 창에 램프 세 개가 있으며, Claude가 연결되면 세 번째가 초록색이 됩니다. Claude에게 물어보세요: *"내 Steam 라이브러리는 얼마나 진행됐어?"*
 
 - **항상 (읽기 전용):** 세 모드의 상태와 남은 시간 · 큰 목록(수천 개 게임)을 이름·상태·진행률·시간·남은 도전 과제로 검색 · 목록 통계 · 모든 목록에서 게임 찾기 · 로그(비밀 정보 제거) · 이벤트(실행 완료, 목표 도달, 패키지 추가) · 17개 언어로 된 이 설명서.
 - **「제어 허용」 시에만:** 플레이 시간·도전 과제·Free Packages 시작/중지 · 라이브러리 다시 불러오기 · 동시 게임 수 · 게임 하나 시작/중지. 도전 과제는 채팅에서 당신의 *예*가 추가로 필요합니다: AI가 먼저 물어봐야 합니다.
 - **기본값은 꺼짐.** 제어는 별도의 두 번째 스위치입니다(한 번 확인).
 - **127.0.0.1에서만** 대기 – 네트워크나 인터넷에서는 접근할 수 없습니다.
 - Steam Web API 키, 로그인 쿠키, 휴대폰 코드나 그 비밀 값은 절대 넘기지 않습니다. 로그 줄은 필터링됩니다.
-- 📖 [Wiki: AI 어시스턴트 (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AI 어시스턴트 (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 ## ⌨️ 명령줄 및 서버 모드 (3.9.8 신규)
 
@@ -271,6 +271,8 @@ steam-idle serve playtime
 | 3.9.6 | 규칙에 따라 저절로 채워지는 컬렉션(데모, 100 %, 장르, 태그, 평가 등), 미리보기와 백업 포함 | ✅ |
 | 3.9.7 | 실제 플레이 같은 해제 속도: 전 세계 해제율 또는 친구의 공개 프로필에서 가져온 순서와 간격 | ✅ |
 | 3.9.8 | 명령줄과 창 없는 서버 모드, 그리고 Steam이 포함된 Docker 이미지 | ✅ |
+| 3.9.9 | Flutter 프로그램에도 AI 도우미; 모든 릴리스에 진짜 Claude 플러그인; 램프가 있는 연결 창 | ✅ |
+| 4.0.0 | 알아보기 쉬운 세이브, 20개 게임용 치트 메뉴, 자체 GitHub 저장소의 모드(오프라인 게임만) | ✅ |
 
 ## 커뮤니티
 

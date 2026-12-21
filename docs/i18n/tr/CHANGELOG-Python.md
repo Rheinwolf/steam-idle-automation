@@ -4,6 +4,16 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +26 (`tests/test_game_cheats.py`)
+
+## [3.9.9] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Eklendi – Komut satırı ve sunucu modu
@@ -44,11 +54,6 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.1] – 2026-12-21
-
-### Düzeltildi – Fare tekerleği iki pencereyi birden kaydırıyordu
-- **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
-- **Tests:** +11 (`tests/test_wheel_scope.py`)
 ## [3.9.0] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

@@ -9,6 +9,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar
+- **Anlamsız karakterler yerine para:** para, deneyim, kurabiye veya küreler sade değerler olarak görünür; hızlı düğmeler (+1.000.000, ×10, Maks.) ve “her şeyi onar” ya da “tüm beceriler” gibi hazır hileler vardır. İlk oyunlar: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Hileler ve düz metin:** kayıtlar sekmesindeki bu yeni düğme, oyunların kendi kodlarını, konsol komutlarını ve başlatma seçeneklerini de gösterir (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, toplam 20 oyun) ve tamamlanmış bir kaydı yerine koyar (Tomb Raider 2013, Just Cause 2).
+- **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
+- **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
+
+## [3.9.9] – 2026-12-21
+
+### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi
+- **Flutter'da da:** Flutter programı artık Python programıyla aynı yapay zekâ arayüzüne ve aynı kurallara sahip: yalnızca bu bilgisayar, kendi anahtarı, denetim varsayılan olarak kapalı, başarımlar yalnızca siz *evet* dedikten sonra.
+- **Bağlan düğmesi ne olduğunu gösterir:** üç lambalı küçük bir pencere programı sınar, uzantıyı Claude'a verir ve Claude gerçekten bağlandığında yeşil olur. Önceden düğme sessizce çalışıyor ve bozuk görünüyordu.
+- **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
+- *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
+- **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
 ## [3.9.7] – 2026-12-21
 
 ### Eklendi – Gerçek bir oynanış gibi açma temposu

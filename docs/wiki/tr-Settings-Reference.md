@@ -105,6 +105,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | kayıt düzenleyici (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Kayıtlar (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Anlaşılır oyun kayıtları, hile menüsü ve modlar (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
 | `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |
@@ -125,6 +126,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_control` | kapalı | kontrole izin ver (kapalı = salt okunur) |
 | `ai_port` | 8766 | port (yalnızca 127.0.0.1) |
 | `ai_key` | – | arayüz anahtarı |
+| `ai_blocked_tools` | `[]` | Bir yapay zekâ neleri kullanabilir: İşareti kaldırın, hiçbir yapay zekâ uygulaması onu artık görmez. Hepsi işaretli = önerilen. |
+| `ai_max_page` | 200 | Yanıt başına en çok kayıt (10–1000) |
+| `ai_lock_tries` | 10 | Kilitlenene kadar yanlış anahtar (3–100) |
+| `ai_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
+| `ai_plugin_link` | kapalı | Claude uzantısı/eklentisi adresi ve anahtarı kendisi bulsun (yalnızca kullanıcı hesabınıza ait bir dosya) |
 
 ## Komut satırı ve sunucu modu (3.9.8)
 | Anahtar | Varsayılan | Anlamı |

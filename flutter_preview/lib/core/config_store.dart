@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'collection_rules.dart';
+import 'mcp_core.dart' show cleanBlockedTools, kAiLimits;
 import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
@@ -50,6 +51,16 @@ class AppConfig {
     this.remoteCertEvery = 30,
     this.remoteCertUnit = 'days',
     this.remotePairSecret = '',
+    // AI assistants (MCP)
+    this.aiEnabled = false,
+    this.aiControl = false,
+    this.aiPort = 8766,
+    this.aiKey = '',
+    this.aiBlockedTools = const [],
+    this.aiMaxPage = 200,
+    this.aiLockTries = 10,
+    this.aiLockSeconds = 60,
+    this.aiPluginLink = false,
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -121,6 +132,7 @@ class AppConfig {
     this.savegameLudusavi = const {},
     this.saveEditor = const {},
     this.saveTab = const {},
+    this.cheats = const {},
     this.storeSearch = const {},
     this.freeFilter = const {},
     this.collectionsRules = const ['tag', 'playtime'],
@@ -227,6 +239,18 @@ class AppConfig {
   final int remoteCertEvery;
   final String remoteCertUnit;
   final String remotePairSecret;
+
+  /// AI assistants (`ai_enabled`, `ai_control`, `ai_port`, `ai_key`, `ai_blocked_tools`, `ai_max_page`,
+  /// `ai_lock_tries`, `ai_lock_seconds`, `ai_plugin_link`), shared with the Python app (v3.9.9).
+  final bool aiEnabled;
+  final bool aiControl;
+  final int aiPort;
+  final String aiKey;
+  final List<String> aiBlockedTools;
+  final int aiMaxPage;
+  final int aiLockTries;
+  final int aiLockSeconds;
+  final bool aiPluginLink;
 
   final bool includeGames;
   final bool includeFree;
@@ -361,6 +385,7 @@ class AppConfig {
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
   final Map<String, dynamic> saveTab; // v3.9.0: savegame tab options (savetab_*)
+  final Map<String, dynamic> cheats; // v4.0.0: plain-text values and cheats (cheats_*)
 
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
@@ -698,6 +723,15 @@ class ConfigStore {
             remoteCertEvery: _toInt(raw['remote_cert_every'], 30).clamp(1, 999),
             remoteCertUnit: raw['remote_cert_unit'] == 'weeks' ? 'weeks' : 'days',
             remotePairSecret: (raw['remote_pair_secret'] ?? '').toString().trim(),
+            aiEnabled: raw['ai_enabled'] == true,
+            aiControl: raw['ai_control'] == true,
+            aiPort: _toInt(raw['ai_port'], 8766).clamp(1024, 65535),
+            aiKey: (raw['ai_key'] ?? '').toString().trim(),
+            aiBlockedTools: cleanBlockedTools(raw['ai_blocked_tools']),
+            aiMaxPage: _aiLimit(raw, 'ai_max_page'),
+            aiLockTries: _aiLimit(raw, 'ai_lock_tries'),
+            aiLockSeconds: _aiLimit(raw, 'ai_lock_seconds'),
+            aiPluginLink: raw['ai_plugin_link'] == true,
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,
@@ -775,6 +809,10 @@ class ConfigStore {
             saveTab: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('savetab_')) key: value
+            },
+            cheats: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('cheats_')) key: value
             },
             storeSearch: {
               for (final MapEntry(:key, :value) in raw.entries)
@@ -984,6 +1022,11 @@ class ConfigStore {
   static String _choice(Object? v, List<String> allowed, String fallback) {
     final t = (v ?? '').toString().trim();
     return allowed.contains(t) ? t : fallback;
+  }
+
+  static int _aiLimit(Map raw, String key) {
+    final (low, high, best) = kAiLimits[key]!;
+    return _toInt(raw[key], best).clamp(low, high);
   }
 
   static int _toInt(dynamic v, int fallback) {

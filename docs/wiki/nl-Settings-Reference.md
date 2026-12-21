@@ -105,6 +105,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in gewone taal, cheatmenu en mods (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `collections_auto_rules` | [] | eigen automatische regels voor collecties (3.9.6) |
 | `collections_min_size` | 2 | kleinste collectie van de ingebouwde regels (3.9.6) |
@@ -125,6 +126,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ai_control` | uit | besturen toestaan (uit = alleen lezen) |
 | `ai_port` | 8766 | poort (alleen 127.0.0.1) |
 | `ai_key` | – | sleutel van de koppeling |
+| `ai_blocked_tools` | `[]` | Wat een AI mag gebruiken: Haal een vinkje weg en geen enkele AI-app ziet het nog. Alles aan = aanbevolen. |
+| `ai_max_page` | 200 | Hoogstens items per antwoord (10–1000) |
+| `ai_lock_tries` | 10 | Foute sleutels tot vergrendeling (3–100) |
+| `ai_lock_seconds` | 60 | Vergrendeltijd in seconden (10–3600) |
+| `ai_plugin_link` | uit | Claude-extensie/-plugin vindt adres en sleutel zelf (een bestand alleen voor jouw gebruikersaccount) |
 
 ## Opdrachtregel en servermodus (3.9.8)
 | Sleutel | Standaard | Betekenis |

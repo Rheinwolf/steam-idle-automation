@@ -6,23 +6,31 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 
 MCP'yi evrensel bir priz gibi düşünün: program priz, her yapay zekâ uygulaması aynı fişi getirir.
 
-> Python sürümü (3.5.3'ten beri). Flutter sürümü daha sonra gelecek.
+> Her iki programda: Python 3.5.3'ten, Flutter 3.9.9'dan beri.
 
 ## Açmak (2 tık)
 
 1. *Ayarlar → Yapay zekâ asistanları (MCP) → Yapay zekâ asistanlarına izin ver.*
-2. **Claude Desktop'ı bağla**'ya tıklayın – ya da **Diğer yapay zekâ uygulamaları…**, uygulamanızı seçin ve gösterilen metni kopyalayın.
-3. Yapay zekâ uygulamasını tamamen kapatıp yeniden başlatın. Sorun: *“Steam Idle Automation ne durumda?”*
+2. **Claude'u bağla** → **Uzantıyı Claude'da aç** düğmesine tıklayın ve Claude'da *Yükle*'yi onaylayın. Başka bir yapay zekâ uygulaması: **Diğer yapay zekâ uygulamaları…**, uygulamayı seçin ve gösterilen metni kopyalayın.
+3. Pencere üç lamba gösterir; Claude bağlanır bağlanmaz üçüncüsü yeşil olur. Claude'a sorun: *"Steam kütüphanem ne durumda?"*
 
 Programı açık bırakın: yapay zekâ, program açıkken onunla konuşur. Kapalıysa yapay zekâ net bir “lütfen programı başlatın” yanıtı alır.
 
-3.5.4'ten beri düğme, ayarlarını `%APPDATA%\Claude\` yerine `%LOCALAPPDATA%\Claude-Data\claude_<id>\` içinde tutan yeni Claude Desktop sürümlerini de bulur.
+3.9.9'dan beri Claude kendi küçük uzantısıyla bağlanır. Uzantı programı asla başlatmaz veya kilitlemez, bu yüzden güncellemeyi engelleyemez. En yeni dosya her sürümde bulunur (*Claude extension*, `.mcpb`).
+
+**Başka bir yol: eklenti olarak (Claude Code, Code sekmesi):** Claude'da: + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` yapıştırın, sonra Install. Ya da terminalde: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### Durum satırı ve `/sia-reload`
+
+- **Durum satırı** (Claude Code ve Claude uygulamasının *Code* sekmesi): giriş alanının üstünde programın dilinde *Steam Idle Automation yüklendi ve çalışıyor* ve küçük bir özet görürsün. `/sia-bar` tüm seçenekleri gösterir: kısa ya da tam, hangi sayılar, ne sıklıkla baktığı, dil. Claude'un normal sohbet penceresi böyle bir satır gösteremez.
+- **`/sia-reload`** programa seslenir ve Claude neyin çalışıp neyin çalışmadığını canlı olarak senin dilinde söyler. Normal sohbette şunu istemen yeterli: *“Steam Idle Automation bağlantısını kontrol et.”*
+- **Güncellemeler:** eklenti ve uzantı, program kapalıyken veya güncellenirken çalışmaya devam eder ve sonra onu kendiliğinden bulur. Programı hiç duymamış bir Claude, program kapalıyken bile kısa bir tanıtım alır.
 
 ## Hangi uygulama, hangi yol?
 
 | YZ uygulaması | Nasıl | Nerede |
 |---|---|---|
-| Claude Desktop | *Claude Desktop'ı bağla* düğmesi | sizin için yazılır |
+| Claude Desktop | *Claude'u bağla* düğmesi | uzantı, yazılacak bir şey yok |
 | Claude Code | terminalde tek satır (`claude mcp add …`) | *Diğer yapay zekâ uygulamaları…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | JSON'u `mcp.json`/`settings.json` dosyalarına yapıştırın | *Diğer yapay zekâ uygulamaları…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *Diğer yapay zekâ uygulamaları…* |
@@ -54,6 +62,6 @@ Buluttaki siteler (chatgpt.com, gemini.google.com) bilgisayarınıza doğrudan u
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 Geliştiriciler için ayrıntılar: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

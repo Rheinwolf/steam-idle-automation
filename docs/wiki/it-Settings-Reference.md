@@ -105,6 +105,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor dei salvataggi (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Salvataggi (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Salvataggi in chiaro, menu trucchi e mod (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |
@@ -125,6 +126,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ai_control` | no | consenti controllo (no = sola lettura) |
 | `ai_port` | 8766 | porta (solo 127.0.0.1) |
 | `ai_key` | – | chiave dell'interfaccia |
+| `ai_blocked_tools` | `[]` | Cosa può usare un'IA: Togli una spunta e nessuna app IA la vede più. Tutto spuntato = consigliato. |
+| `ai_max_page` | 200 | Voci massime per risposta (10–1000) |
+| `ai_lock_tries` | 10 | Chiavi errate prima del blocco (3–100) |
+| `ai_lock_seconds` | 60 | Durata del blocco in secondi (10–3600) |
+| `ai_plugin_link` | no | L'estensione/il plugin di Claude trova da solo indirizzo e chiave (un file solo per il tuo account utente) |
 
 ## Riga di comando e modalità server (3.9.8)
 | Chiave | Predefinito | Significato |

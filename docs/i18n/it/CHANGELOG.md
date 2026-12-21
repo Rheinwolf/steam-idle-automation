@@ -9,6 +9,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### Novità – Salvataggi in chiaro, menu trucchi e mod
+- **Denaro invece di geroglifici:** denaro, esperienza, biscotti o sfere appaiono come valori semplici, con pulsanti rapidi (+1.000.000, ×10, Max) e trucchi pronti come «ripara tutto» o «tutte le abilità». Primi giochi: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trucchi e testo chiaro:** questo nuovo pulsante nella scheda dei salvataggi mostra anche i codici, i comandi della console e le opzioni di avvio dei giochi stessi (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 giochi in tutto) e inserisce un salvataggio completato (Tomb Raider 2013, Just Cause 2).
+- **Mod dal proprio repository GitHub:** installate, aggiornate e rimosse con un clic, per prima il Buckshot Mod Menu. Un programma di installazione parte solo se il suo checksum corrisponde a quello di GitHub.
+- **Solo offline:** i giochi online o con anti-cheat restano bloccati. Ogni salvataggio viene copiato prima di una modifica e riletto dopo. I valori dei camion sono stati verificati con salvataggi reali, ma non ancora nel gioco in esecuzione. Opzioni: `cheats_*` in `config.json`, comprese descrizioni di giochi proprie.
+
+## [3.9.9] – 2026-12-21
+
+### Novità – Assistenti IA in entrambi i programmi, con un vero plugin per Claude
+- **Anche in Flutter:** il programma Flutter ha ora la stessa interfaccia IA del programma Python, con le stesse regole: solo questo PC, chiave propria, controllo disattivato per impostazione predefinita, obiettivi solo dopo il tuo *sì*.
+- **Il pulsante di connessione mostra cosa succede:** una piccola finestra con tre spie prova il programma, passa l'estensione a Claude e diventa verde appena Claude è davvero arrivato. Prima il pulsante lavorava in silenzio e sembrava rotto.
+- **Un vero plugin:** un'estensione per l'app Claude (`.mcpb`, un clic) e un plugin per Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Non tiene mai aperto il programma, quindi non disturba più gli aggiornamenti. Il file più recente è allegato a ogni versione, con un proprio link.
+- **Più opzioni** in *Avanzate*: quali strumenti può usare un'IA, voci per risposta, chiavi errate fino al blocco, durata del blocco, pulsante di prova. La versione più recente di MCP (2026-07-28) è supportata accanto alle precedenti.
+- **Riga di stato, `/sia-reload`, a prova di aggiornamento:** Claude Code mostra *Steam Idle Automation caricato e attivo* con un piccolo riepilogo (17 lingue, opzioni con `/sia-bar`). `/sia-reload` contatta il programma e Claude commenta in diretta, nella tua lingua, che cosa funziona. Plugin ed estensione superano un aggiornamento, si riconnettono da soli e spiegano il programma a un Claude che non lo conosce.
 ## [3.9.7] – 2026-12-21
 
 ### Aggiunto – Ritmo di sblocco come una vera partita

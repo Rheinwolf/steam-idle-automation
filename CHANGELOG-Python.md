@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.0.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +26 (`tests/test_game_cheats.py`)
+
+## [3.9.9] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Added – Command line & server mode
@@ -44,11 +54,6 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Only the window under the mouse scrolls:** with the *Settings* tab open, turning the mouse wheel in a second window (savegames, achievements, lists, any dialog) also scrolled the settings page behind it. The settings page listened to every wheel event of the whole program. Now it only scrolls when the mouse is over the page itself; a text box or list inside the page that can still scroll keeps the wheel, and a drop-down list or number box no longer moves the page while its value changes.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.1] – 2026-12-21
-
-### Fixed – Mouse wheel scrolled two windows at once
-- **Only the window under the mouse scrolls:** with the *Settings* tab open, turning the mouse wheel in a second window (savegames, achievements, lists, any dialog) also scrolled the settings page behind it. The settings page listened to every wheel event of the whole program. Now it only scrolls when the mouse is over the page itself; a text box or list inside the page that can still scroll keeps the wheel, and a drop-down list or number box no longer moves the page while its value changes.
-- **Tests:** +11 (`tests/test_wheel_scope.py`)
 ## [3.9.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

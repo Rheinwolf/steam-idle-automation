@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "Wył. = tylko odczyt. Nawet ze sterowaniem AI musi zapytać cię przed odblokowaniem osiągnięć. Klucze, ciasteczka i kod telefonu nigdy nie są wydawane.",
     "ai_connect_claude": "Połącz Claude Desktop",
     "ai_other_apps": "Inne aplikacje AI…",
-    "ai_connect_hint": "Jedno kliknięcie: wpis trafia do ustawień Claude Desktop. Potem całkowicie zamknij Claude Desktop (ikona w zasobniku → Zakończ) i uruchom ponownie.",
     "ai_address": "Adres",
     "ai_copy": "Kopiuj",
     "ai_key": "Klucz",

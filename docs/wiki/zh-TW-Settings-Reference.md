@@ -105,6 +105,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
 | `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
@@ -125,6 +126,11 @@
 | `ai_control` | 關 | 允許控制（關 = 唯讀） |
 | `ai_port` | 8766 | 連接埠（僅 127.0.0.1） |
 | `ai_key` | – | 介面金鑰 |
+| `ai_blocked_tools` | `[]` | AI 可以使用什麼: 取消勾選後，任何 AI 應用都不再看到它。全部勾選 = 建議。 |
+| `ai_max_page` | 200 | 每次回答的最多項目 (10–1000) |
+| `ai_lock_tries` | 10 | 鎖定前允許的錯誤金鑰次數 (3–100) |
+| `ai_lock_seconds` | 60 | 鎖定時間，秒 (10–3600) |
+| `ai_plugin_link` | 關 | 讓 Claude 擴充功能/外掛自動找到位址和金鑰（僅限你的使用者帳戶的檔案） |
 
 ## 命令列與伺服器模式 (3.9.8)
 | 鍵 | 預設值 | 含義 |
