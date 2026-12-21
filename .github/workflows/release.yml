@@ -65,6 +65,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Flutter analyze & tests
         working-directory: flutter_preview
         run: |
@@ -285,6 +288,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Run Flutter & Dart regression tests
         shell: pwsh
         run: |
@@ -491,6 +497,9 @@ jobs:
           & "$root\bin\flutter.bat" precache --windows
           if (-not (Test-Path "$root\bin\cache\artifacts\engine\windows-arm64-release")) { throw "windows-arm64 engine missing" }
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build Flutter Windows ARM64 Release
         shell: pwsh
         run: |
@@ -700,6 +709,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
         run: |
           v="${{ needs.release.outputs.version }}"
@@ -793,6 +805,9 @@ jobs:
           git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build the Flutter app (Linux), its package and the Linux Setup
         run: |
           set -euo pipefail

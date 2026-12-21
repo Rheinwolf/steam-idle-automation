@@ -41,7 +41,7 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 ## SQLite (3.7.6)
 
-两个程序都使用固定在 `third_party/sqlite` 中的 SQLite(`VERSION.json` 记录版本以及来自 sqlite.org 的每个文件的 SHA3-256)。Flutter 应用通过 `flutter_preview/pubspec.yaml` 的 `hooks` 部分编译 `sqlite3.c`;Python 应用的 Windows 构建使用该版本的官方 `sqlite3.dll`。当 sqlite.org 有更新版本时,CI 任务 *SQLite is the newest release* 会变红:运行 `python packaging/sqlite_latest.py --update` 并提交 `third_party/sqlite`。
+两个程序都使用固定在 `third_party/sqlite` 中的 SQLite(`VERSION.json` 记录版本以及来自 sqlite.org 的每个文件的 SHA3-256)。Flutter 应用通过 `flutter_preview/pubspec.yaml` 的 `hooks` 部分编译 `sqlite3.c`;Python 应用的 Windows 构建使用该版本的官方 `sqlite3.dll`。当 sqlite.org 有更新版本时,CI 任务 *SQLite is the newest release* 会变红:运行 `python packaging/sqlite_latest.py --update` 并提交 `third_party/sqlite`。 `sqlite3.c` 和 `sqlite3.h` 不存放在 git 中（否则代码扫描会把 SQLite 的代码当成我们的）：`python packaging/sqlite_latest.py --fetch` 会在每次 Flutter 构建前下载它们并按固定的 SHA3-256 校验——本地也请先运行一次。
 
 ## 保持本 Wiki 最新
 

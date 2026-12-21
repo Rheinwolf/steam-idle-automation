@@ -1,13 +1,16 @@
 """Keep both apps on the newest SQLite (v3.7.6).
 
 The Flutter app compiles SQLite from the official amalgamation in ``third_party/sqlite``
-(see the ``hooks`` section of flutter_preview/pubspec.yaml). The Windows Python app
+(see the ``hooks`` section of flutter_preview/pubspec.yaml). Only ``VERSION.json`` is in
+git: ``--fetch`` downloads ``sqlite3.c``/``sqlite3.h`` of the pinned version (SHA3-checked)
+before every Flutter build, so code scanners do not report upstream SQLite code as ours. The Windows Python app
 replaces the ``sqlite3.dll`` of the Python it is built with by the official DLL of the
 same version. ``third_party/sqlite/VERSION.json`` pins that version and the SHA3-256 of
 every file taken from sqlite.org, so every build is reproducible and checked.
 
     python packaging/sqlite_latest.py --check            # exit 1 if sqlite.org has a newer release
-    python packaging/sqlite_latest.py --update           # fetch the newest amalgamation + hashes
+    python packaging/sqlite_latest.py --update           # pin the newest release + its hashes
+    python packaging/sqlite_latest.py --fetch            # sqlite3.c/.h of the pinned version
     python packaging/sqlite_latest.py --windows-dll x64 DIR   # official sqlite3.dll of the pinned version
 """
 
@@ -79,16 +82,35 @@ def _fetch_checked(entry: dict) -> bytes:
     return data
 
 
-def update() -> str:
-    info = latest()
+def _has_version(path: Path, version: str) -> bool:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return f'#define SQLITE_VERSION        "{version}"' in text
+
+
+def fetch() -> str:
+    """Put ``sqlite3.c`` and ``sqlite3.h`` of the pinned version into third_party/sqlite."""
+    info = pinned()
+    version = info["version"]
+    if all(_has_version(VENDOR / n, version) for n in ("sqlite3.c", "sqlite3.h")):
+        return version
     data = _fetch_checked(info["files"]["amalgamation"])
     VENDOR.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for name in ("sqlite3.c", "sqlite3.h"):
             member = next(n for n in z.namelist() if n.endswith("/" + name))
             (VENDOR / name).write_bytes(z.read(member))
+    if not _has_version(VENDOR / "sqlite3.c", version):
+        raise ValueError(f"amalgamation is not SQLite {version}")
+    return version
+
+
+def update() -> str:
+    info = latest()
     PINNED.write_text(json.dumps(info, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return info["version"]
+    return fetch()
 
 
 def windows_dll(arch: str, target: Path) -> Path:
@@ -106,10 +128,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--update", action="store_true")
+    ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--windows-dll", nargs=2, metavar=("ARCH", "DIR"))
     args = ap.parse_args(argv)
     if args.update:
         print(f"third_party/sqlite: SQLite {update()}")
+        return 0
+    if args.fetch:
+        print(f"third_party/sqlite: SQLite {fetch()} (sqlite3.c, sqlite3.h)")
         return 0
     if args.windows_dll:
         print(windows_dll(args.windows_dll[0], Path(args.windows_dll[1])))

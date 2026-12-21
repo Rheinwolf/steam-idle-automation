@@ -15,10 +15,15 @@ import sqlite_latest  # noqa: E402
 class SqliteVendorTests(unittest.TestCase):
     def test_amalgamation_matches_pinned_version(self) -> None:
         pinned = json.loads((ROOT / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))
-        header = (ROOT / "third_party" / "sqlite" / "sqlite3.h").read_text(encoding="utf-8", errors="replace")
-        self.assertIn(f'#define SQLITE_VERSION        "{pinned["version"]}"', header)
-        self.assertIn(f'#define SQLITE_VERSION        "{pinned["version"]}"',
-                      (ROOT / "third_party" / "sqlite" / "sqlite3.c").read_text(encoding="utf-8", errors="replace"))
+        self.assertRegex(pinned["version"], r"^3\.\d+\.\d+$")
+        # sqlite3.c/.h are fetched before Flutter builds, never committed (code scanning)
+        ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("third_party/sqlite/sqlite3.c", ignored)
+        self.assertIn("third_party/sqlite/sqlite3.h", ignored)
+        for name in ("sqlite3.c", "sqlite3.h"):
+            path = ROOT / "third_party" / "sqlite" / name
+            if path.exists():  # fetched: must be the pinned version
+                self.assertTrue(sqlite_latest._has_version(path, pinned["version"]), name)
         for key in ("amalgamation", "dll-x64", "dll-arm64"):
             self.assertRegex(pinned["files"][key]["sha3"], r"^[0-9a-f]{64}$")
             self.assertIn(pinned["version"].replace(".", "")[:3], pinned["files"][key]["url"])

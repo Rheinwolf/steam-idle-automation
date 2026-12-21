@@ -41,7 +41,7 @@ cd flutter_preview && flutter test
 
 ## SQLite (3.7.6)
 
-Обидві програми використовують SQLite, закріплений у `third_party/sqlite` (`VERSION.json` містить версію та SHA3-256 кожного файлу з sqlite.org). Застосунок Flutter компілює `sqlite3.c` через розділ `hooks` у `flutter_preview/pubspec.yaml`; збірка застосунку Python для Windows бере офіційну `sqlite3.dll` цієї версії. Завдання CI *SQLite is the newest release* стає червоним, коли на sqlite.org з’являється новіша: виконайте `python packaging/sqlite_latest.py --update` і закомітьте `third_party/sqlite`.
+Обидві програми використовують SQLite, закріплений у `third_party/sqlite` (`VERSION.json` містить версію та SHA3-256 кожного файлу з sqlite.org). Застосунок Flutter компілює `sqlite3.c` через розділ `hooks` у `flutter_preview/pubspec.yaml`; збірка застосунку Python для Windows бере офіційну `sqlite3.dll` цієї версії. Завдання CI *SQLite is the newest release* стає червоним, коли на sqlite.org з’являється новіша: виконайте `python packaging/sqlite_latest.py --update` і закомітьте `third_party/sqlite`. `sqlite3.c` і `sqlite3.h` не зберігаються в git (сканери коду вважали б код SQLite нашим): `python packaging/sqlite_latest.py --fetch` завантажує їх із перевіркою закріпленого SHA3-256 перед кожною збіркою Flutter – локально теж виконайте його один раз.
 
 ## Як підтримувати цю вікі актуальною
 

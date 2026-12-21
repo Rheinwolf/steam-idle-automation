@@ -41,7 +41,7 @@ Una release viene costruita solo dopo che il job `verify` (tutti i test Python e
 
 ## SQLite (3.7.6)
 
-Entrambi i programmi usano lo SQLite fissato in `third_party/sqlite` (`VERSION.json` contiene la versione e lo SHA3-256 di ogni file di sqlite.org). L’app Flutter compila `sqlite3.c` tramite la sezione `hooks` di `flutter_preview/pubspec.yaml`; la build Windows dell’app Python prende il `sqlite3.dll` ufficiale di quella versione. Il job CI *SQLite is the newest release* diventa rosso quando sqlite.org ne ha uno più recente: esegui `python packaging/sqlite_latest.py --update` e fai il commit di `third_party/sqlite`.
+Entrambi i programmi usano lo SQLite fissato in `third_party/sqlite` (`VERSION.json` contiene la versione e lo SHA3-256 di ogni file di sqlite.org). L’app Flutter compila `sqlite3.c` tramite la sezione `hooks` di `flutter_preview/pubspec.yaml`; la build Windows dell’app Python prende il `sqlite3.dll` ufficiale di quella versione. Il job CI *SQLite is the newest release* diventa rosso quando sqlite.org ne ha uno più recente: esegui `python packaging/sqlite_latest.py --update` e fai il commit di `third_party/sqlite`. `sqlite3.c` e `sqlite3.h` non sono in git (gli scanner del codice segnalerebbero il codice SQLite come nostro): `python packaging/sqlite_latest.py --fetch` li scarica, verificati con lo SHA3-256 fissato, prima di ogni build Flutter – eseguilo una volta anche in locale.
 
 ## Tenere aggiornata questa wiki
 

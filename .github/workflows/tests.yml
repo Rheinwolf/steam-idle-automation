@@ -108,6 +108,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Analyze & run Flutter/Dart tests
         working-directory: flutter_preview
         shell: bash
@@ -480,6 +483,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev xvfb
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build the Flutter app and its Steam helper
         shell: bash
         working-directory: flutter_preview
@@ -654,6 +660,9 @@ jobs:
           if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
           & "$root\bin\flutter.bat" precache --windows
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build Flutter Windows ARM64
         shell: pwsh
         run: |

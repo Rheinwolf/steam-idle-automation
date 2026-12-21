@@ -41,7 +41,7 @@ cd flutter_preview && flutter test
 
 ## SQLite (3.7.6)
 
-두 프로그램은 `third_party/sqlite`에 고정된 SQLite를 사용합니다(`VERSION.json`에 버전과 sqlite.org 각 파일의 SHA3-256이 있습니다). Flutter 앱은 `flutter_preview/pubspec.yaml`의 `hooks` 섹션으로 `sqlite3.c`를 컴파일하고, Python 앱의 Windows 빌드는 그 버전의 공식 `sqlite3.dll`을 사용합니다. sqlite.org에 더 새 버전이 나오면 CI 작업 *SQLite is the newest release*가 빨간색이 됩니다. `python packaging/sqlite_latest.py --update`를 실행하고 `third_party/sqlite`를 커밋하세요.
+두 프로그램은 `third_party/sqlite`에 고정된 SQLite를 사용합니다(`VERSION.json`에 버전과 sqlite.org 각 파일의 SHA3-256이 있습니다). Flutter 앱은 `flutter_preview/pubspec.yaml`의 `hooks` 섹션으로 `sqlite3.c`를 컴파일하고, Python 앱의 Windows 빌드는 그 버전의 공식 `sqlite3.dll`을 사용합니다. sqlite.org에 더 새 버전이 나오면 CI 작업 *SQLite is the newest release*가 빨간색이 됩니다. `python packaging/sqlite_latest.py --update`를 실행하고 `third_party/sqlite`를 커밋하세요. `sqlite3.c`와 `sqlite3.h`는 git에 두지 않습니다(코드 스캐너가 SQLite 코드를 우리 코드로 보고하기 때문). `python packaging/sqlite_latest.py --fetch`가 Flutter 빌드 전마다 고정된 SHA3-256으로 확인하며 내려받습니다. 로컬에서도 한 번 실행하세요.
 
 ## 이 위키를 최신으로 유지하기
 
