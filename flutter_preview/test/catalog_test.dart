@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/cache_dir.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 
 /// v3.6.2: same behaviour as tests/test_catalog.py in the Python app.
@@ -64,7 +65,7 @@ void main() {
     expect(cat.knownCounts()[10], 0);
     final again = SteamCatalog.load(path);
     expect(again.complete, isTrue);
-    expect((jsonDecode(File(path).readAsStringSync())['apps'] as Map).keys.toList(), ['10', '20', '620', '877360']);
+    expect((CacheStore.load(path)!['apps'] as Map).keys.toList(), ['10', '20', '620', '877360']);
     final apps2 = [...apps, {'appid': 3000000, 'name': 'New Game', 'last_modified': 9000}];
     apps2[2] = {...apps2[2], 'last_modified': 8000};
     final calls2 = <Uri>[];

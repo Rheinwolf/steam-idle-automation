@@ -53,6 +53,8 @@ import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
 import 'core/cache_dir.dart';
+import 'core/cache_manager.dart';
+import 'core/cache_store.dart';
 import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
@@ -273,6 +275,18 @@ class _PreviewShellState extends State<PreviewShell>
   bool _catalogRunning = false;
   bool _catalogStop = false;
   int _catalogGen = 0;
+  // v3.7.4: every cache in steam_cache.db, managed in the settings
+  String _cacheStorage = kCacheStorageFile;
+  Map<String, dynamic> _cacheRules = {};
+  bool _catalogPrices = false;
+  String _cacheSel = 'steam_catalog';
+  Map<String, Map<String, num>> _cacheInfo = {};
+  int _cacheDbSize = 0;
+  int _cacheLegacy = 0;
+  Timer? _cacheTimer;
+  bool _catalogPricesRunning = false;
+  bool _catalogPricesStop = false;
+  final TextEditingController _cacheEveryCtrl = TextEditingController(text: '1');
   final TextEditingController _cacheDirCtrl = TextEditingController();
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
@@ -533,6 +547,7 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunWishlistCheck();
     });
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
+    _cacheTimer = Timer.periodic(const Duration(seconds: kCacheTickSeconds), (_) => _cacheTick());
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -2422,6 +2437,9 @@ class _PreviewShellState extends State<PreviewShell>
     _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
+    _cacheTimer?.cancel();
+    _catalogPricesStop = true;
+    _cacheEveryCtrl.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
@@ -4815,6 +4833,9 @@ class _PreviewShellState extends State<PreviewShell>
           _achCountSteam = userState.config.achCountSteam;
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
+          _cacheStorage = userState.config.cacheStorage;
+          _cacheRules = Map<String, dynamic>.of(userState.config.cacheRefresh);
+          _catalogPrices = userState.config.catalogPrices;
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -4831,6 +4852,7 @@ class _PreviewShellState extends State<PreviewShell>
         unawaited(_updateRefundGuard(announce: true));
         unawaited(_refreshPriceTargets());
         unawaited(_restoreLoginFromProfile());
+        _refreshCacheOverview();
         _showToast(
           freeRes.packages.isNotEmpty
               ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
@@ -8531,6 +8553,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _startProfileScan() async {
     if (!_achCountSteam || _profileScanRunning || _games.isEmpty) return;
     final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
+    _applyCacheRules();
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return;
     if (_catalogCache && _catalog != null) {
@@ -8695,7 +8718,8 @@ class _PreviewShellState extends State<PreviewShell>
     final firstLoad = _catalog == null;
     final cat = _ensureCatalog();
     if (firstLoad && mounted) _mergeCatalogFreeCandidates();
-    if (cat.isDue() && _hasCatalogKey) unawaited(_startCatalogUpdate());
+    final after = catalogRefreshAfter(cacheRuleFor(_cacheRules, 'steam_catalog'));
+    if (cat.isDue(refreshAfter: after) && _hasCatalogKey) unawaited(_startCatalogUpdate());
   }
 
   void _restartProfileScanSoft() {
@@ -9003,6 +9027,581 @@ class _PreviewShellState extends State<PreviewShell>
         : tr('{0} Min.', [_fmtNum((secs / 60).round())]);
     return tr('Katalog: {0} Apps, {1} mit Achievements · Profil-Prüfung {2} von {1} erledigt ({3} „Steam lernt dieses Spiel noch kennen“) · noch etwa {4}',
         [_fmtNum(cat.apps.length), _fmtNum(totals.length), _fmtNum(sum.checked), _fmtNum(sum.limited), left]);
+  }
+
+  // -- v3.7.4: cache overview (every cache in steam_cache.db) -------------------------
+
+  String _cacheName(String doc) => tr(const {
+        'steam_catalog': 'Steam-Katalog',
+        'profile_features_cache': 'Steam-Profil-Prüfung',
+        'free_cache': 'Free-Packages-Suche',
+        'appdetails_cache': 'Store-Details (Apps)',
+        'prices_cache': 'Preise',
+        'store_tags_cache': 'Store-Tags',
+        'license_kinds_cache': 'Lizenzarten',
+      }[doc] ??
+      doc);
+
+  String _cacheUnitLabel(String unit) => tr(const {
+        kCacheUnitAuto: 'Automatisch (wie bisher)',
+        kCacheUnitNever: 'Nie (nur von Hand)',
+        'minutes': 'Minuten',
+        'hours': 'Stunden',
+        'days': 'Tage',
+      }[unit] ??
+      unit);
+
+  String _cacheRuleText(String doc) {
+    final rule = cacheRuleFor(_cacheRules, doc);
+    if (rule.unit == kCacheUnitAuto || rule.unit == kCacheUnitNever) return _cacheUnitLabel(rule.unit);
+    final span = cacheIntervalSeconds(doc, rule) ?? 0;
+    var text = tr('alle {0} {1}', [_fmtNum(rule.every), _cacheUnitLabel(rule.unit)]);
+    if (span > rule.every * kCacheUnitSeconds[rule.unit]!) {
+      text += tr(' (mindestens {0} Min.)', [_fmtNum(span ~/ 60)]);
+    }
+    return text;
+  }
+
+  Map<String, bool> _cacheBusy() => {
+        'steam_catalog': _catalogRunning,
+        'profile_features_cache': _profileScanRunning,
+        'free_cache': _scanningFreeStore || _freeRunning,
+        'prices_cache': _catalogPricesRunning,
+      };
+
+  void _refreshCacheOverview() {
+    final dir = CacheDir.of(_cacheDataDir);
+    try {
+      _cacheInfo = CacheStore.info(dir);
+      _cacheDbSize = CacheStore.fileSize(dir);
+      _cacheLegacy = CacheStore.legacyJsonFiles(dir, [for (final d in kCaches) '$d.json']).length;
+    } catch (e) {
+      DebugLogger.instance.warn('cache', 'overview failed: $e');
+    }
+    if (mounted) setState(() {});
+  }
+
+  void _cacheMarkRefreshed(String doc) {
+    try {
+      CacheStore.setMeta(CacheDir.of(_cacheDataDir), '$kCacheMetaRefreshed$doc',
+          (DateTime.now().millisecondsSinceEpoch / 1000).toStringAsFixed(1));
+    } catch (_) {}
+  }
+
+  double _cacheRefreshedAt(String doc) {
+    try {
+      return double.tryParse(CacheStore.getMeta(CacheDir.of(_cacheDataDir), '$kCacheMetaRefreshed$doc', '0')) ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  /// Rules that act through the caches' own timers (the age of profile answers).
+  void _applyCacheRules() {
+    _profileCache?.maxAge = cacheMaxAge(cacheRuleFor(_cacheRules, 'profile_features_cache'));
+  }
+
+  Future<void> _setCacheRule(String doc, String unit, int every) async {
+    final rule = CacheRule.from({'unit': unit, 'every': every});
+    final rules = normalizeCacheRules({..._cacheRules, doc: rule.toJson()});
+    if (jsonEncode(rules) == jsonEncode(normalizeCacheRules(_cacheRules))) return;
+    setState(() => _cacheRules = rules);
+    await ConfigStore.savePatch({'cache_refresh': rules});
+    if (kCacheUnitSeconds.containsKey(rule.unit)) _cacheMarkRefreshed(doc); // count from now, no burst
+    DebugLogger.instance.info('cache', 'rule $doc: ${rule.unit} ${rule.every}');
+    _applyCacheRules();
+    _refreshCacheOverview();
+  }
+
+  /// Every minute: refresh the caches whose rule is due (only complete, idle caches).
+  void _cacheTick() {
+    if (_disposed) return;
+    try {
+      if (_cacheRules.isNotEmpty) {
+        final refreshed = <String, double>{};
+        for (final doc in _cacheRules.keys) {
+          final stamp = _cacheRefreshedAt(doc);
+          if (stamp <= 0 && kCacheUnitSeconds.containsKey(cacheRuleFor(_cacheRules, doc).unit)) {
+            _cacheMarkRefreshed(doc); // first look: count from now
+          }
+          refreshed[doc] = stamp;
+        }
+        final complete = {'steam_catalog': _catalog != null && _catalog!.complete};
+        for (final doc in dueCaches(_cacheRules, refreshed, complete: complete, busy: _cacheBusy())) {
+          DebugLogger.instance.info('cache', '$doc: refresh by rule');
+          unawaited(_refreshCache(doc, manual: false));
+        }
+      }
+      unawaited(_maybeStartCatalogPrices());
+    } catch (e) {
+      DebugLogger.instance.warn('cache', 'timer: $e');
+    }
+  }
+
+  void _forgetCacheObjects(String doc) {
+    switch (doc) {
+      case 'appdetails_cache':
+        _appDetailsCache = null;
+      case 'profile_features_cache':
+        _profileScanGen++;
+        _profileCache?.detach();
+        _profileCache = null;
+        _profileStatuses = {};
+      case 'steam_catalog':
+        _catalogGen++;
+        _catalogStop = true;
+        _catalog?.detach();
+        _catalog = null;
+      case 'prices_cache':
+        _catalogPricesStop = true;
+    }
+  }
+
+  /// Refresh one cache the way that fits it (see [kCacheAction]). True when something started.
+  Future<bool> _refreshCache(String doc, {bool manual = true}) async {
+    final action = kCacheAction[doc];
+    final dir = CacheDir.of(_cacheDataDir);
+    _cacheMarkRefreshed(doc);
+    switch (action) {
+      case kCacheActionCatalog:
+        if (manual) {
+          await _catalogUpdateClicked(rebuild: false);
+          return true;
+        }
+        if (!_catalogCache || !_hasCatalogKey) return false;
+        _ensureCatalog();
+        unawaited(_startCatalogUpdate());
+        return true;
+      case kCacheActionProfile:
+        final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
+        if (manual) {
+          cache.expireAll();
+          cache.save();
+        }
+        _restartProfileScanSoft();
+        return true;
+      case kCacheActionFree:
+        if (_scanningFreeStore || _freeRunning) return false;
+        CacheStore.delete(CacheDir.file(_cacheDataDir, 'free_cache.json'));
+        unawaited(_startFreeStoreScan(tr('Cache-Regel')));
+        return true;
+    }
+    // caches that fill themselves on demand: empty them, the next use asks Steam again
+    _forgetCacheObjects(doc);
+    CacheStore.delete('$dir${Platform.pathSeparator}$doc.json');
+    return true;
+  }
+
+  Future<void> _onCacheRefresh(String doc) async {
+    if (await _refreshCache(doc)) _addLog(tr('Cache „{0}“ wird aktualisiert.', [_cacheName(doc)]), tag: 'cache');
+    Timer(const Duration(milliseconds: 1500), _refreshCacheOverview);
+  }
+
+  Future<void> _onCacheRefreshAll() async {
+    final ok = await _confirm(
+      title: tr('Alle Caches aktualisieren?'),
+      message: tr('Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung und die Free-Packages-Suche laufen neu, die übrigen Caches werden geleert und füllen sich beim nächsten Gebrauch. Das kann eine Weile dauern.'),
+      okLabel: tr('Aktualisieren'),
+    );
+    if (!ok || !mounted) return;
+    var started = 0;
+    for (final doc in kCaches) {
+      if (await _refreshCache(doc)) started++;
+    }
+    _addLog(tr('{0} Caches werden aktualisiert.', [started]), tag: 'cache');
+    Timer(const Duration(milliseconds: 1500), _refreshCacheOverview);
+  }
+
+  Future<void> _onCacheDelete(String doc) async {
+    final name = _cacheName(doc);
+    final ok = await _confirm(
+      title: tr('Cache löschen?'),
+      message: tr('„{0}“ wird aus steam_cache.db gelöscht. Er baut sich beim nächsten Gebrauch neu auf.', [name]),
+      okLabel: tr('Löschen'),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final dir = CacheDir.of(_cacheDataDir);
+    _forgetCacheObjects(doc);
+    CacheStore.delete('$dir${Platform.pathSeparator}$doc.json');
+    CacheStore.vacuum(dir);
+    if (doc == 'free_cache') setState(() => _freePackages = []);
+    DebugLogger.instance.info('cache', '$doc deleted by user');
+    _addLog(tr('Cache „{0}“ gelöscht.', [name]), tag: 'cache');
+    _refreshCacheOverview();
+  }
+
+  Future<void> _onCacheDeleteCatalog() async {
+    final ok = await _confirm(
+      title: tr('Katalog löschen?'),
+      message: tr('Der Steam-Katalog wird gelöscht und Platz frei. Ist der Katalog-Cache an, baut er sich beim nächsten Start neu auf – wer nur im Arbeitsspeicher arbeiten will, stellt oben „Nur Arbeitsspeicher“ ein.'),
+      okLabel: tr('Katalog löschen'),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final dir = CacheDir.of(_cacheDataDir);
+    _forgetCacheObjects('steam_catalog');
+    CacheStore.delete(_catalogPath());
+    CacheStore.vacuum(dir);
+    DebugLogger.instance.info('cache', 'catalog deleted by user');
+    _addLog(tr('Cache „{0}“ gelöscht.', [_cacheName('steam_catalog')]), tag: 'cache');
+    _refreshCacheOverview();
+  }
+
+  Future<void> _onCacheDeleteAll() async {
+    final ok = await _confirm(
+      title: tr('Alle Caches löschen?'),
+      message: tr('Alle Caches in steam_cache.db werden gelöscht (Katalog, Profil-Prüfung, Free-Packages-Suche, Store-Details, Preise, Tags, Lizenzarten). Deine Einstellungen, Logins und Listen bleiben.'),
+      okLabel: tr('Alle löschen'),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final dir = CacheDir.of(_cacheDataDir);
+    for (final doc in kCaches) {
+      _forgetCacheObjects(doc);
+      CacheStore.delete('$dir${Platform.pathSeparator}$doc.json'); // left-over JSON files too
+    }
+    final n = CacheStore.deleteAll(dir);
+    setState(() => _freePackages = []);
+    DebugLogger.instance.info('cache', 'all caches deleted by user ($n)');
+    _addLog(tr('Alle Caches gelöscht ({0} Einträge).', [_fmtNum(n)]), tag: 'cache');
+    _refreshCacheOverview();
+  }
+
+  void _savePendingCaches() {
+    try {
+      _catalog?.save();
+      _profileCache?.save();
+    } catch (_) {}
+  }
+
+  /// Export as readable JSON into `<cache folder>\export\<cache>.json`.
+  Future<void> _onCacheExport(String doc) async {
+    _savePendingCaches();
+    final dir = CacheDir.of(_cacheDataDir);
+    final sep = Platform.pathSeparator;
+    final outDir = Directory('$dir${sep}export');
+    final target = '${outDir.path}$sep$doc.json';
+    try {
+      outDir.createSync(recursive: true);
+      final ok = CacheStore.exportJson('$dir$sep$doc.json', target);
+      if (!ok) {
+        _showToast(tr('Dieser Cache ist leer – nichts zu exportieren.'));
+        return;
+      }
+    } catch (e) {
+      _showToast(tr('Export fehlgeschlagen: {0}', ['$e']));
+      return;
+    }
+    _addLog(tr('Cache als JSON exportiert: {0}', [target]), tag: 'cache');
+    _showToast(tr('📤 Exportiert: {0}', [target]));
+    _openFolder(outDir.path);
+  }
+
+  Future<void> _onCacheStorage(String value) async {
+    value = normalizeCacheStorage(value);
+    if (value == _cacheStorage) return;
+    final memory = value == kCacheStorageMemory;
+    var deleteFile = false;
+    if (memory) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) {
+          final p = AppPalette.of(widget.preset);
+          return AlertDialog(
+            backgroundColor: p.surface,
+            title: Text(tr('Nur im Arbeitsspeicher arbeiten?'), style: TextStyle(color: p.text)),
+            content: SizedBox(
+              width: 460,
+              child: Text(
+                  tr('Ab jetzt schreibt die App keinen Cache mehr auf die Platte; bei jedem Start baut sich alles neu auf (auch der Fortschritt der Steam-Profil-Prüfung). Soll die vorhandene steam_cache.db gelöscht werden, um Platz zu sparen?'),
+                  style: TextStyle(color: p.muted, fontSize: 13, height: 1.4)),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.of(ctx).pop(''), child: Text(tr('Abbrechen'))),
+              TextButton(onPressed: () => Navigator.of(ctx).pop('keep'), child: Text(tr('Datei behalten'))),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: p.danger, foregroundColor: p.bg),
+                onPressed: () => Navigator.of(ctx).pop('delete'),
+                child: Text(tr('Datei löschen')),
+              ),
+            ],
+          );
+        },
+      );
+      if (choice == null || choice.isEmpty || !mounted) return;
+      deleteFile = choice == 'delete';
+    }
+    _savePendingCaches();
+    try {
+      CacheStore.switchStorage(CacheDir.of(_cacheDataDir), memory, deleteFile: deleteFile);
+    } catch (e) {
+      _showToast('$e');
+      return;
+    }
+    setState(() => _cacheStorage = value);
+    await ConfigStore.savePatch({'cache_storage': value});
+    DebugLogger.instance.info('cache', 'storage -> $value (file deleted: $deleteFile)');
+    _addLog(
+        memory
+            ? tr('Caches liegen jetzt nur im Arbeitsspeicher.')
+            : tr('Caches liegen jetzt wieder in steam_cache.db.'),
+        tag: 'cache');
+    _refreshCacheOverview();
+  }
+
+  Future<void> _onCatalogPricesToggle(bool on) async {
+    setState(() => _catalogPrices = on);
+    await ConfigStore.savePatch({'catalog_prices': on});
+    if (on) {
+      unawaited(_maybeStartCatalogPrices());
+    } else {
+      _catalogPricesStop = true;
+    }
+  }
+
+  /// Fill prices_cache for every paid app of the catalog, slowly, once a day at most.
+  Future<void> _maybeStartCatalogPrices() async {
+    final cat = _catalog;
+    if (!_catalogPrices || _catalogPricesRunning || cat == null || !cat.complete || _catalogRunning) return;
+    final now = DateTime.now().millisecondsSinceEpoch / 1000;
+    final last = _cacheRefreshedAt('catalog_prices');
+    if (last > 0 && now - last < PriceTarget.cacheMaxAge) return;
+    final itad = _userConfig.itadKey.trim();
+    Map<int, StorePrice> have = {};
+    try {
+      final stored = CacheStore.load(CacheDir.file(_cacheDataDir, PriceTarget.cacheFile));
+      if (stored != null) have = PriceTarget.decodeCache(jsonEncode(stored));
+    } catch (_) {}
+    final fresh = {
+      for (final e in have.entries)
+        if (now - e.value.fetched < PriceTarget.cacheMaxAge && (e.value.lowestCents != null || itad.isEmpty)) e.key
+    };
+    final todo = [for (final a in catalogPriceApps(cat.apps, have.keys)) if (!fresh.contains(a)) a];
+    if (todo.isEmpty) {
+      _cacheMarkRefreshed('catalog_prices');
+      return;
+    }
+    final source = itad.isNotEmpty ? PriceTarget.sourceLowest : PriceTarget.sourceRegular;
+    _catalogPricesRunning = true;
+    _catalogPricesStop = false;
+    DebugLogger.instance.info('cache', 'catalog prices: ${todo.length} apps ($source)');
+    var done = 0;
+    try {
+      for (var start = 0; start < todo.length; start += kCatalogPriceChunk) {
+        if (_disposed || _catalogPricesStop || !_catalogPrices) break;
+        final chunk = todo.sublist(start, math.min(todo.length, start + kCatalogPriceChunk));
+        await PriceTarget.refreshPrices(chunk, _cacheDataDir,
+            source: source,
+            country: _userConfig.priceCountry,
+            itadKey: itad,
+            log: (m) => DebugLogger.instance.debug('cache', m));
+        done += chunk.length;
+        await Future<void>.delayed(const Duration(milliseconds: kCatalogPricePauseMs));
+      }
+    } catch (e) {
+      DebugLogger.instance.warn('cache', 'catalog prices: $e');
+    }
+    _catalogPricesRunning = false;
+    if (done >= todo.length) _cacheMarkRefreshed('catalog_prices');
+    DebugLogger.instance.info('cache', 'catalog prices: $done of ${todo.length} apps');
+    if (!_disposed) _refreshCacheOverview();
+  }
+
+  /// The cache overview of the settings card (v3.7.4).
+  List<Widget> _cacheOverviewWidgets(AppPalette p) {
+    final busy = _cacheBusy();
+    final rule = cacheRuleFor(_cacheRules, _cacheSel);
+    final dir = CacheDir.of(_cacheDataDir);
+    final dbFile = CacheStore.dbPath(dir);
+    var where = CacheStore.memoryOnly
+        ? tr('nur im Arbeitsspeicher')
+        : tr('{0} in {1}', [describeBytes(_cacheDbSize), dbFile]);
+    if (_cacheLegacy > 0) where += tr(' • {0} alte JSON-Datei(en) werden beim nächsten Gebrauch übernommen', [_cacheLegacy]);
+    final small = TextStyle(color: p.muted, fontSize: 11.5, height: 1.35);
+    final head = TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700);
+    Widget cell(String t, {int flex = 2, TextAlign align = TextAlign.left, Color? color, FontWeight? w}) => Expanded(
+        flex: flex,
+        child: Text(t,
+            textAlign: align,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: color ?? p.text, fontSize: 12, fontWeight: w)));
+    return [
+      const SizedBox(height: 14),
+      Divider(color: p.cardBorder, height: 1),
+      const SizedBox(height: 10),
+      Text(tr('🗄️ Cache-Verwaltung (steam_cache.db)'),
+          style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(tr('Speicherort:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          for (final item in [
+            (kCacheStorageFile, tr('Datei (steam_cache.db)')),
+            (kCacheStorageMemory, tr('Nur Arbeitsspeicher')),
+          ])
+            ChoiceChip(
+              key: ValueKey('cache_storage_${item.$1}'),
+              label: Text(item.$2, style: const TextStyle(fontSize: 11.5)),
+              selected: _cacheStorage == item.$1,
+              onSelected: (_) => unawaited(_onCacheStorage(item.$1)),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+          tr('Alle Caches liegen in einer Datei, steam_cache.db (SQLite), im selben Format. Mit „Nur Arbeitsspeicher“ landet nichts auf der Platte; nach jedem Start baut sich alles neu auf.'),
+          style: small),
+      const SizedBox(height: 8),
+      Row(children: [
+        cell(tr('Cache'), flex: 4, color: p.muted, w: FontWeight.w700),
+        cell(tr('Einträge'), align: TextAlign.right, color: p.muted, w: FontWeight.w700),
+        cell(tr('Größe'), align: TextAlign.right, color: p.muted, w: FontWeight.w700),
+        cell(tr('Geändert'), align: TextAlign.right, color: p.muted, w: FontWeight.w700),
+        const SizedBox(width: 10),
+        cell(tr('Aktualisieren'), flex: 4, color: p.muted, w: FontWeight.w700),
+      ]),
+      DefaultTextStyle(
+        style: head,
+        child: Column(children: [
+          for (final doc in kCaches)
+            InkWell(
+              key: ValueKey('cache_row_$doc'),
+              onTap: () => setState(() {
+                _cacheSel = doc;
+                _cacheEveryCtrl.text = '${cacheRuleFor(_cacheRules, doc).every}';
+              }),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
+                decoration: BoxDecoration(
+                  color: _cacheSel == doc ? p.accent.withValues(alpha: 0.15) : null,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Row(children: [
+                  cell(_cacheName(doc), flex: 4, w: FontWeight.w600),
+                  cell(_cacheInfo[doc] == null ? '–' : _fmtNum((_cacheInfo[doc]!['rows'] ?? 0).toInt()),
+                      align: TextAlign.right),
+                  cell(_cacheInfo[doc] == null ? '–' : describeBytes((_cacheInfo[doc]!['bytes'] ?? 0).toInt()),
+                      align: TextAlign.right),
+                  cell(
+                      busy[doc] == true
+                          ? tr('läuft …')
+                          : (cacheAgeText((_cacheInfo[doc]?['updated_at'] ?? 0).toDouble()).isEmpty
+                              ? '–'
+                              : cacheAgeText((_cacheInfo[doc]?['updated_at'] ?? 0).toDouble())),
+                      align: TextAlign.right,
+                      color: busy[doc] == true ? p.accentSecondary : null),
+                  const SizedBox(width: 10),
+                  cell(_cacheRuleText(doc), flex: 4, color: p.muted),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(tr('„{0}“ aktualisieren:', [_cacheName(_cacheSel)]),
+              style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          DropdownButton<String>(
+            key: const ValueKey('cache_rule_unit'),
+            value: rule.unit,
+            dropdownColor: p.surface,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            items: [for (final u in kCacheUnits) DropdownMenuItem(value: u, child: Text(_cacheUnitLabel(u)))],
+            onChanged: (u) {
+              if (u == null) return;
+              unawaited(_setCacheRule(_cacheSel, u, int.tryParse(_cacheEveryCtrl.text.trim()) ?? rule.every));
+            },
+          ),
+          if (kCacheUnitSeconds.containsKey(rule.unit))
+            SizedBox(
+              width: 70,
+              child: TextField(
+                key: const ValueKey('cache_rule_every'),
+                controller: _cacheEveryCtrl,
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: InputDecoration(isDense: true, labelText: tr('alle')),
+                onSubmitted: (v) => unawaited(_setCacheRule(_cacheSel, rule.unit, int.tryParse(v.trim()) ?? rule.every)),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        OutlinedButton.icon(
+          key: const ValueKey('cache_refresh_btn'),
+          onPressed: () => unawaited(_onCacheRefresh(_cacheSel)),
+          icon: const Icon(Icons.refresh_rounded, size: 15),
+          label: Text(tr('Aktualisieren'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('cache_delete_btn'),
+          onPressed: () => unawaited(_onCacheDelete(_cacheSel)),
+          style: OutlinedButton.styleFrom(foregroundColor: p.warning),
+          icon: const Icon(Icons.delete_outline_rounded, size: 15),
+          label: Text(tr('Löschen'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('cache_export_btn'),
+          onPressed: () => unawaited(_onCacheExport(_cacheSel)),
+          icon: const Icon(Icons.file_download_outlined, size: 15),
+          label: Text(tr('Als JSON exportieren'), style: const TextStyle(fontSize: 12)),
+        ),
+      ]),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        OutlinedButton(
+          onPressed: () => unawaited(_onCacheRefreshAll()),
+          child: Text(tr('Alle aktualisieren'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton(
+          onPressed: () => unawaited(_onCacheDeleteAll()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.danger),
+          child: Text(tr('Alle löschen'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton(
+          key: const ValueKey('cache_delete_catalog_btn'),
+          onPressed: () => unawaited(_onCacheDeleteCatalog()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.danger),
+          child: Text(tr('Katalog löschen'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton(
+          onPressed: _refreshCacheOverview,
+          child: Text(tr('Übersicht neu laden'), style: const TextStyle(fontSize: 12)),
+        ),
+      ]),
+      const SizedBox(height: 6),
+      Text(tr('{0} Caches • {1}', [_cacheInfo.length, where]),
+          key: const ValueKey('cache_summary'), style: TextStyle(color: p.accentSecondary, fontSize: 12)),
+      const SizedBox(height: 4),
+      Text(
+          tr('Ein eigener Takt gilt erst, wenn der Cache fertig ist und gerade nichts läuft. Zum Schutz vor Steam-Sperren gibt es eine Untergrenze: 60 Minuten für Katalog, Profil-Prüfung und Free-Packages-Suche, 15 Minuten für den Rest.'),
+          style: small),
+      SwitchListTile(
+        key: const ValueKey('catalog_prices'),
+        contentPadding: EdgeInsets.zero,
+        activeThumbColor: p.accent,
+        title: Text(tr('Preise (aktuell + historisch tiefster) für den ganzen Katalog speichern'),
+            style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w600)),
+        value: _catalogPrices,
+        onChanged: (v) => unawaited(_onCatalogPricesToggle(v)),
+      ),
+      Text(
+          tr('Holt langsam (200 Apps, dann 2 Sekunden Pause) für jede kostenpflichtige App des Katalogs den Preis, höchstens einmal am Tag. Den historisch tiefsten Preis gibt es nur mit IsThereAnyDeal-Key. Braucht den fertigen Steam-Katalog.'),
+          style: small),
+      const SizedBox(height: 4),
+      Text(
+          tr('Zum Ansehen und Durchsuchen: steam_cache.db mit „DB Browser for SQLite“ (kostenlos) öffnen – {0}. Anleitung im Wiki.', [dbFile]),
+          style: small),
+    ];
   }
 
   /// v3.6.2: move every cache to [custom] ('' = `<data folder>\cache`) and read them from there.
@@ -9399,8 +9998,8 @@ class _PreviewShellState extends State<PreviewShell>
     final dir = _priceDataDir;
     Map<int, StorePrice> store = {};
     try {
-      final f = File(CacheDir.file(dir, PriceTarget.cacheFile));
-      if (await f.exists()) store = PriceTarget.decodeCache(await f.readAsString());
+      final stored = CacheStore.load(CacheDir.file(dir, PriceTarget.cacheFile)); // v3.7.4: steam_cache.db
+      if (stored != null) store = PriceTarget.decodeCache(jsonEncode(stored));
     } catch (_) {}
     final own = await PriceTarget.loadOwn(dir);
     if (!mounted) return;
@@ -9993,7 +10592,7 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 2: Cover Image Cache & Package Cache (in Documents)
           _settingsCard(p, tr('🖼️ Bilder-Cache & Paket-Cache (in Dokumente)'), [
             Text(
-              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und Pakete in free_cache.json.', [CacheDir.of(dataDir)]),
+              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und alle übrigen Caches in steam_cache.db.', [CacheDir.of(dataDir)]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
             // v3.6.2: caches in a folder of their own
@@ -10109,10 +10708,9 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
-                    final f = File(CacheDir.file(dataDir, 'free_cache.json'));
-                    if (await f.exists()) await f.delete();
+                    CacheStore.delete(CacheDir.file(dataDir, 'free_cache.json')); // v3.7.4: steam_cache.db
                     setState(() => _freePackages = buildDemoFreePackages());
-                    _showToast(tr('🗑 Paket-Cache (free_cache.json) geleert.'));
+                    _showToast(tr('🗑 Paket-Cache (Free-Packages-Suche) geleert.'));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.delete_forever_rounded, size: 15),
@@ -10126,6 +10724,7 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
               ],
             ),
+            ..._cacheOverviewWidgets(p),
           ]),
 
           // Card 3: Steam Account, Storage & Test
@@ -11343,11 +11942,7 @@ class _PreviewShellState extends State<PreviewShell>
         if (choice['details']!) 'appdetails_cache.json',
       ]) {
         try {
-          final f = File(CacheDir.file(_userConfig.dataDirPath, name));
-          if (await f.exists()) {
-            await f.delete();
-            removed++;
-          }
+          if (CacheStore.delete(CacheDir.file(_userConfig.dataDirPath, name))) removed++; // v3.7.4
         } catch (_) {}
       }
       if (choice['details']!) _appDetailsCache = null;
@@ -11364,6 +11959,11 @@ class _PreviewShellState extends State<PreviewShell>
       _freeScanStatusReason = tr('🔍 Starte Steam-Store-Scan ({0})…', [filterSummary]);
     });
     _showToast(tr('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ({0}) …', [filterSummary]));
+    // v3.7.4: what the whole-Steam catalog already knows shows up at once, the store search adds the rest
+    final instant = _mergeCatalogFreeCandidates();
+    if (instant > 0) {
+      setState(() => _freeScanStatusReason = tr('📚 {0} Einträge sofort aus dem Steam-Katalog übernommen – die Store-Suche ergänzt den Rest …', [_fmtNum(instant)]));
+    }
     final existing = _freePackages.map((x) => x.appid).toSet();
     final added = await FreePackagesService.scanAllStorePackages(
       dataDir: _userConfig.dataDirPath,

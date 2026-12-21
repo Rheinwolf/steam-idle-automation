@@ -9,6 +9,8 @@ import 'price_target.dart';
 import 'safe_store.dart';
 import 'secret_box.dart';
 import 'cache_dir.dart';
+import 'cache_manager.dart';
+import 'cache_store.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
@@ -63,6 +65,9 @@ class AppConfig {
     this.achCountSteam = true,
     this.catalogCache = false,
     this.cacheDir = '',
+    this.cacheStorage = 'file',
+    this.cacheRefresh = const {},
+    this.catalogPrices = false,
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
@@ -224,6 +229,15 @@ class AppConfig {
 
   /// v3.6.2: own folder for all caches ('' = `<data folder>\cache`), shared with the Python app.
   final String cacheDir;
+
+  /// v3.7.4: 'file' = steam_cache.db · 'memory' = RAM only, gone at exit (`cache_storage`).
+  final String cacheStorage;
+
+  /// v3.7.4: refresh rule per cache, `{cache: {"unit": never|minutes|hours|days, "every": N}}`.
+  final Map<String, dynamic> cacheRefresh;
+
+  /// v3.7.4: keep prices (current + lowest ever) for the whole catalog (`catalog_prices`).
+  final bool catalogPrices;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
   final String playtimeOrder;
@@ -626,6 +640,9 @@ class ConfigStore {
             achCountSteam: raw['ach_count_steam'] != false,
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
+            cacheStorage: normalizeCacheStorage(raw['cache_storage']),
+            cacheRefresh: normalizeCacheRules(raw['cache_refresh']),
+            catalogPrices: raw['catalog_prices'] == true,
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,
@@ -734,6 +751,10 @@ class ConfigStore {
     final previous = CacheDir.of(config.dataDirPath);
     CacheDir.setDataDir(config.dataDirPath);
     CacheDir.custom = config.cacheDir;
+    if (_cacheApplied.isEmpty) {
+      // v3.7.4: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
+      CacheStore.setMemoryOnly(config.cacheStorage == kCacheStorageMemory);
+    }
     if (_cacheApplied == key && !force) return const [];
     _cacheApplied = key;
     final target = CacheDir.of(config.dataDirPath);

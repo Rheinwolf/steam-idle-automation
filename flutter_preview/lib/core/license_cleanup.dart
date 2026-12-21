@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'config_store.dart';
-import 'safe_store.dart';
+import 'cache_store.dart';
 import 'cache_dir.dart';
 
 /// Clean up free licenses (#14 of the comparison checklist).
@@ -189,8 +189,8 @@ class LicenseCleanup {
     final file = File(CacheDir.file(dataDir, kindCacheFile));
     var cache = <String, dynamic>{};
     try {
-      final raw = jsonDecode(await file.readAsString());
-      if (raw is Map) cache = Map<String, dynamic>.from(raw);
+      final raw = CacheStore.load(file.path); // v3.7.4: steam_cache.db
+      if (raw != null) cache = Map<String, dynamic>.from(raw);
     } catch (_) {}
     final fresh = <int, Map>{};
     cache.forEach((k, v) {
@@ -202,8 +202,7 @@ class LicenseCleanup {
       final got = await fetchPackageKinds(missing, get: get, pause: pause);
       got.forEach((id, v) => fresh[id] = {'k': v.$1, 'a': v.$2, 'ids': v.$3, 't': t});
       try {
-        await SafeStore.atomicWriteJson(file.path, {for (final e in fresh.entries) '${e.key}': e.value},
-            indent: null, keepBackup: false);
+        CacheStore.save(file.path, {for (final e in fresh.entries) '${e.key}': e.value});
       } catch (_) {
         // Cache only; refetched next time (logged by SafeStore).
       }

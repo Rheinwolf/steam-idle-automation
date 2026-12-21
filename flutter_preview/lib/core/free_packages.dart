@@ -9,7 +9,7 @@ import 'config_store.dart';
 import 'debug_log.dart';
 import 'l10n.dart';
 import 'purchase_result.dart';
-import 'readable_json.dart';
+import 'cache_store.dart';
 import 'safe_store.dart';
 import 'cache_dir.dart';
 
@@ -363,7 +363,7 @@ class FreePackagesService {
       } catch (_) {}
     }
 
-    if (!await cacheFile.exists()) {
+    if (!CacheStore.exists(cacheFile.path) && !await cacheFile.exists()) {
       return FreeCacheLoadResult(
         packages: const [],
         skippedCount: skippedReasons.length,
@@ -374,11 +374,12 @@ class FreePackagesService {
     final pkgs = <PreviewFreePackage>[];
     var repairedCacheNames = false;
     try {
-      final raw = jsonDecode(await cacheFile.readAsString());
-      final itemsMap = (raw is Map<String, dynamic>) ? raw['items'] : null;
+      final raw = CacheStore.load(cacheFile.path); // v3.7.4: steam_cache.db
+      if (raw == null) throw const FormatException('no free cache');
+      final itemsMap = raw['items'];
       // v1.x stores achievement counts under `achievements`; support legacy `achievement_counts` too!
       final achMap = <String, dynamic>{};
-      if (raw is Map<String, dynamic>) {
+      {
         if (raw['achievement_counts'] is Map) {
           achMap.addAll(Map<String, dynamic>.from(raw['achievement_counts'] as Map));
         }
@@ -450,9 +451,9 @@ class FreePackagesService {
         }
       }
       // Persist repaired HTML-entity names back to free_cache.json cleanly once
-      if (repairedCacheNames && raw is Map<String, dynamic>) {
+      if (repairedCacheNames) {
         try {
-          await SafeStore.atomicWriteJson(cacheFile.path, raw, text: readableJson(raw), keepBackup: false);
+          CacheStore.save(cacheFile.path, raw);
         } catch (_) {
           // Cache only: the repaired names are simply repaired again on the next load (logged by SafeStore).
         }
@@ -1198,10 +1199,8 @@ class FreePackagesService {
     final file = File(CacheDir.file(dataDir, 'free_cache.json'));
     try {
       final root = <String, dynamic>{'items': <String, dynamic>{}, 'achievements': <String, dynamic>{}};
-      if (await file.exists()) {
-        final decoded = jsonDecode(await file.readAsString());
-        if (decoded is Map<String, dynamic>) root.addAll(decoded);
-      }
+      final decoded = CacheStore.load(file.path); // v3.7.4: steam_cache.db
+      if (decoded != null) root.addAll(decoded);
       final achMap = (root['achievements'] is Map)
           ? Map<String, dynamic>.from(root['achievements'] as Map)
           : <String, dynamic>{};
@@ -1210,7 +1209,7 @@ class FreePackagesService {
         if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
       });
       root['achievements'] = achMap;
-      await SafeStore.atomicWriteJson(file.path, root, text: readableJson(root), keepBackup: false);
+      CacheStore.save(file.path, root);
     } catch (_) {
       // Cache only (rebuilt from Steam); the failure is logged by SafeStore.
     }
@@ -1450,10 +1449,8 @@ class FreePackagesService {
         'items': <String, dynamic>{},
         'achievements': <String, dynamic>{},
       };
-      if (await file.exists()) {
-        final decoded = jsonDecode(await file.readAsString());
-        if (decoded is Map<String, dynamic>) root.addAll(decoded);
-      }
+      final decoded = CacheStore.load(file.path); // v3.7.4: steam_cache.db
+      if (decoded != null) root.addAll(decoded);
       final items = (root['items'] is Map)
           ? Map<String, dynamic>.from(root['items'] as Map)
           : <String, dynamic>{};
@@ -1481,7 +1478,7 @@ class FreePackagesService {
       }
       root['items'] = items;
       root['achievements'] = achMap;
-      await SafeStore.atomicWriteJson(file.path, root, text: readableJson(root), keepBackup: false);
+      CacheStore.save(file.path, root);
     } catch (_) {
       // Cache only (rebuilt from Steam); the failure is logged by SafeStore.
     }

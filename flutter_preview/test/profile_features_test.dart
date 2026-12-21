@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/profile_features.dart';
 
 const _limited = '<div id="category_block"><img src="x/ico_learning_about_game.png">'
@@ -51,10 +52,13 @@ void main() {
     expect(todo, isEmpty);
     expect(needed, 4);
     // Old caches (no version) forget their "counts" answers once; the rest stays.
+    // v3.7.4: an old JSON file is taken over only while steam_cache.db has no such cache yet.
+    CacheStore.delete(path);
     File(path).writeAsStringSync('{"apps": {"1": {"status": "full", "checked_at": 9999999999}, '
         '"2": {"status": "limited", "checked_at": 9999999999}}}');
     expect(ProfileFeaturesCache.load(path).statuses(), {2: kPfLimited});
     // Python writes checked_at as a float: still read.
+    CacheStore.delete(path);
     File(path).writeAsStringSync('{"apps": {"7": {"status": "limited", "checked_at": 1797727779.5}}}');
     expect(ProfileFeaturesCache.load(path).peek(7), kPfLimited);
     dir.deleteSync(recursive: true);
@@ -82,14 +86,17 @@ void main() {
       File('$path.bak').writeAsStringSync('{}');
       File('$path.123.abcd.tmp').writeAsStringSync('{}');
       File('${dir.path}${Platform.pathSeparator}config.json').writeAsStringSync('{}');
-      expect(pfDeleteCache(path), 3);
+      expect(pfDeleteCache(path), greaterThanOrEqualTo(1)); // v3.7.4: the cache row + old side files
       expect(File(path).existsSync(), isFalse);
-      expect(dir.listSync().map((e) => e.uri.pathSegments.last).toList(), ['config.json']);
+      expect(CacheStore.exists(path), isFalse);
+      expect(
+          dir.listSync().map((e) => e.uri.pathSegments.last).where((n) => !n.startsWith(CacheStore.dbName)).toList(),
+          ['config.json']);
       expect(pfDeleteCache(path), 0);
       cache.detach();
       cache.put(11, kPfFull);
       cache.save();
-      expect(File(path).existsSync(), isFalse);
+      expect(CacheStore.exists(path), isFalse);
     } finally {
       dir.deleteSync(recursive: true);
     }

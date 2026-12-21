@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'config_store.dart';
+import 'cache_store.dart';
 import 'safe_store.dart';
 import 'cache_dir.dart';
 
@@ -390,7 +391,8 @@ class PriceTarget {
     final file = File(CacheDir.file(dataDir, cacheFile));
     Map<int, StorePrice> cache;
     try {
-      cache = decodeCache(await file.readAsString());
+      final stored = CacheStore.load(file.path); // v3.7.4: steam_cache.db
+      cache = stored == null ? {} : decodeCache(jsonEncode(stored));
     } catch (_) {
       cache = {};
     }
@@ -419,7 +421,7 @@ class PriceTarget {
     }
     if (changed) {
       try {
-        await SafeStore.atomicWriteJson(file.path, null, text: encodeCache(cache), keepBackup: false);
+        CacheStore.save(file.path, jsonDecode(encodeCache(cache)) as Map);
       } catch (e) {
         log?.call('[price] cache not saved: $e');
       }
