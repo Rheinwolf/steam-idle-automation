@@ -80,7 +80,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1124,23 +1124,24 @@ class App:
         vscroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
 
-        def _on_wheel(event):
-            if self.tabs.select() == str(tab):
-                delta = getattr(event, "delta", 0)
-                if not delta:
-                    return
-                if sys.platform == "darwin":
-                    step = -int(delta)
-                else:
-                    step = int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
-                canvas.yview_scroll(step, "units")
+        # v3.9.1: bind_all sees every wheel event of the program, so only scroll when the
+        # mouse is over the settings page itself (not over a dialog, another window or an
+        # inner list/text box that scrolls by itself) - see wheel_scope.
+        def _mine(event) -> bool:
+            return self.tabs.select() == str(tab) and wheel_scope.owns_wheel(canvas, event)
 
-        def _on_x11_up(_event):
-            if self.tabs.select() == str(tab):
+        def _on_wheel(event):
+            if _mine(event):
+                step = wheel_scope.wheel_steps(getattr(event, "delta", 0), sys.platform == "darwin")
+                if step:
+                    canvas.yview_scroll(step, "units")
+
+        def _on_x11_up(event):
+            if _mine(event):
                 canvas.yview_scroll(-3, "units")
 
-        def _on_x11_down(_event):
-            if self.tabs.select() == str(tab):
+        def _on_x11_down(event):
+            if _mine(event):
                 canvas.yview_scroll(3, "units")
 
         canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
