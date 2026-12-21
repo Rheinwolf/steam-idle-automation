@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle.freepackages import (CLAIM_OK, ClaimedHistory, FreeItem, SKIP_CAT_BASE_GAME,  # noqa: E402
                                      SteamWebSession, claim_free_batch, preset_filter)
 from steam_idle.store_userdata import (FILTER_IGNORED, FILTER_NOT_WISHLIST, PRE_BASE_GAME,  # noqa: E402
@@ -83,7 +84,7 @@ class PrecheckTests(unittest.TestCase):
             self.assertEqual(calls, [70])
             again = AppDetailsCache(path)
             self.assertIsNotNone(again.get(70))
-            self.assertIn("70", json.loads(path.read_text(encoding="utf-8"))["apps"])
+            self.assertIn("70", cache_store.load(path)["apps"])
 
 
 class BatchPrecheckTests(unittest.TestCase):

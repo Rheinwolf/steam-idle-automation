@@ -15,7 +15,7 @@ from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import catalog, config as cfg  # noqa: E402
+from steam_idle import cache_store, catalog, config as cfg  # noqa: E402
 
 KEY = "A" * 32
 SID = "76561198000000000"
@@ -83,7 +83,7 @@ class CatalogTests(unittest.TestCase):
             # saved, sorted 0 to infinity, and loaded again
             again = catalog.SteamCatalog(path)
             self.assertEqual(again.achievement_totals(), {620: 51, 877360: 5000})
-            self.assertEqual(list(json.loads(path.read_text("utf-8"))["apps"]), ["10", "20", "620", "877360"])
+            self.assertEqual(list(cache_store.load(path)["apps"]), ["10", "20", "620", "877360"])
             self.assertFalse(again.is_due(now=10000.0 + 3600))
             self.assertTrue(again.is_due(now=10000.0 + catalog.REFRESH_AFTER_SECONDS + 1))
             # update: one changed game, one new game -> only those are counted again
@@ -177,7 +177,7 @@ class StoreDetailsTests(unittest.TestCase):
             again = catalog.SteamCatalog(path)
             self.assertEqual(again.apps[620].package, 7877)
             self.assertEqual(again.apps[21].kind, 1)
-            self.assertNotIn("price", json.loads(path.read_text("utf-8"))["apps"]["20"])
+            self.assertNotIn("price", cache_store.load(path)["apps"]["20"])
             self.assertFalse(again.needs_details(now=10000.0 + 3600))
             self.assertEqual(len(again.needs_details(now=10000.0 + catalog.DETAILS_TTL_SECONDS + 1)), 5)
 
@@ -240,6 +240,22 @@ class CacheFolderTests(unittest.TestCase):
             self.assertTrue((data / "config.json").is_file())     # settings stay where they are
             self.assertFalse((data / "free_cache.json").exists())
             self.assertEqual(cfg.move_cache_files(cfg.CACHE_DIR, [data]), [])
+
+    def test_cache_database_moves_with_its_log(self) -> None:
+        """v3.7.3: steam_cache.db moves with -wal/-shm; data written before is still there."""
+        with tempfile.TemporaryDirectory() as tmp:
+            data, own = Path(tmp) / "data", Path(tmp) / "elsewhere"
+            (data / "cache").mkdir(parents=True)
+            own.mkdir()
+            cfg.set_data_dir(data)
+            old = cfg.CACHE_DIR
+            cache_store.save(old / "steam_catalog.json", {"apps": {"10": {"n": "CS"}}})
+            cfg.set_cache_dir(str(own))
+            moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
+            self.assertEqual(moved, ["steam_cache.db"])
+            self.assertFalse((old / "steam_cache.db").exists())
+            self.assertEqual(cache_store.load(own / "steam_catalog.json"), {"apps": {"10": {"n": "CS"}}})
+            cache_store.close_all()
 
     def test_custom_folder_never_overwrites(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

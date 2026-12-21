@@ -36,7 +36,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import safe_store
+from . import cache_store, safe_store
 
 TARGET_HOURS = "hours"
 TARGET_PRICE = "price"
@@ -179,7 +179,7 @@ def _write_json(path: Path, data: Any) -> None:
 
 def load_cache(path: Path) -> dict[int, StorePrice]:
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = cache_store.load(path, {})
     except (OSError, ValueError):
         return {}
     apps = raw.get("apps", {}) if isinstance(raw, dict) else {}
@@ -204,7 +204,8 @@ def save_cache(path: Path, cache: Mapping[int, StorePrice]) -> None:
     for appid, p in sorted(cache.items()):
         apps[str(appid)] = {"final": p.final, "regular": p.regular, "free": p.free,
                             "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
-    _write_json(path, {"version": 1, "apps": apps})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cache_store.save(path, {"version": 1, "apps": apps})   # v3.7.3: steam_cache.db
 
 
 def load_own(path: Path) -> dict[int, float]:

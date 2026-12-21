@@ -25,7 +25,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     __package__ = "steam_idle"  # noqa: A001
 
-from . import __version__, config as cfg, safe_store
+from . import __version__, cache_store, config as cfg, safe_store
 from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
                                plan_changes, run_worker, summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
@@ -8725,11 +8725,9 @@ class App:
             paths.append(cfg.CACHE_DIR / "appdetails_cache.json")
         for path in paths:
             try:
-                path.unlink()
-                removed += 1
-            except FileNotFoundError:
-                pass
-            except OSError as exc:
+                if cache_store.delete(path):   # v3.7.3: the caches live in steam_cache.db
+                    removed += 1
+            except Exception as exc:  # noqa: BLE001
                 dlog_warn("free", f"Could not delete cache {path.name}: {exc}")
         if details:
             self._appdetails_cache = None

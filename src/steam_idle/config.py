@@ -29,7 +29,8 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
-               "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json")
+               "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
+               "steam_cache.db")   # v3.7.3: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -294,6 +295,11 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
     the cache is simply loaded again from Steam).
     """
     moved: list[str] = []
+    try:   # v3.7.3: the database must be closed before it can move
+        from . import cache_store
+        cache_store.close_all()
+    except Exception:  # noqa: BLE001
+        pass
     checked_target = check_cache_dir(str(target))      # only folders inside the known roots
     if checked_target is None:
         return moved
@@ -313,7 +319,10 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
         except OSError:
             continue
         for name in CACHE_FILES:
-            for src_file in [src / name] + sorted(src.glob(glob_escape(name) + ".*")):
+            sides = sorted(src.glob(glob_escape(name) + ".*")) + sorted(src.glob(glob_escape(name) + "-*"))
+            if name.endswith(".db") and (target / name).exists():
+                continue   # never mix the write-ahead log of one database with another one
+            for src_file in [src / name] + sides:
                 dst_file = target / src_file.name
                 if not src_file.is_file() or src_file.is_symlink() or dst_file.exists():
                     continue

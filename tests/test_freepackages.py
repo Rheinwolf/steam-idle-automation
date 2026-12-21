@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.freepackages import (
     CLAIM_AUTH_ERROR,
@@ -505,7 +506,7 @@ class FreePackagesTests(unittest.TestCase):
             self.assertFalse(entry1.complete)
             self.assertEqual(len(entry1.items), 10)
             self.assertEqual(entry1.next_offset, 10)
-            self.assertTrue(cache_file.is_file())
+            self.assertTrue(cache_store.exists(cache_file))
 
             # Reload from disk and resume streaming from offset=10 -> 25!
             cache2 = load_free_cache(cache_file)

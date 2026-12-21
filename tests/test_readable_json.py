@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle.freepackages import (CachedSearch, FreeItem, FreePackageCache,  # noqa: E402
                                      load_free_cache, save_free_cache)
 from steam_idle import safe_store  # noqa: E402
@@ -37,7 +38,9 @@ class ReadableJsonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "free_cache.json"
             save_free_cache(cache, path)
-            text = path.read_text(encoding="utf-8")
+            # v3.7.3: the cache lives in steam_cache.db; its JSON export stays readable
+            self.assertTrue(cache_store.export_json(path, Path(tmp) / "export.json"))
+            text = (Path(tmp) / "export.json").read_text(encoding="utf-8")
             back = load_free_cache(path)
         self.assertGreater(len(text.splitlines()), 50)                 # not one endless line
         self.assertIn('[7, 1007, "Game 7"]', text)
@@ -52,7 +55,8 @@ class ReadableJsonTests(unittest.TestCase):
                                   checked_at=time.time()))
             cache.put(6, AppInfo(ok=True, type="dlc", parent=5, checked_at=time.time()))
             cache.save()
-            text = path.read_text(encoding="utf-8")
+            self.assertTrue(cache_store.export_json(path, Path(tmp) / "export.json"))
+            text = (Path(tmp) / "export.json").read_text(encoding="utf-8")
             self.assertEqual(len([ln for ln in text.splitlines() if '"type"' in ln]), 2)
             again = AppDetailsCache(path)
             self.assertEqual(again.get(5).price_text, "17,49€")
@@ -96,7 +100,7 @@ class SortedJsonTests(unittest.TestCase):
             cache.save()
             cache.put(440, "none", 200.0)  # checked later, AppID in the middle
             cache.save()
-            apps = list(json.loads(path.read_text(encoding="utf-8"))["apps"])
+            apps = list(cache_store.load(path)["apps"])
         self.assertEqual(apps, ["10", "440", "730", "1691280"])
 
     def test_config_id_lists_are_sorted(self) -> None:

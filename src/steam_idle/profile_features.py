@@ -39,7 +39,7 @@ from glob import escape as glob_escape
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import safe_store
+from . import cache_store, safe_store
 from .debug_log import dlog_debug
 
 FULL = "full"          # counts on the profile
@@ -75,7 +75,7 @@ class ProfileFeaturesCache:
         self._dirty = False
         if path is not None:
             try:
-                raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
+                raw = cache_store.load(path, {}) or {}
                 old = int(raw.get("version") or 1) < CACHE_VERSION
                 for key, val in (raw.get("apps") or {}).items():
                     status = str(val.get("status") or "")
@@ -118,7 +118,7 @@ class ProfileFeaturesCache:
                          for k, v in sorted(self._items.items())}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            safe_store.atomic_write_json(self.path, data, keep_backup=False)
+            cache_store.save(self.path, data)
             self._dirty = False
         except OSError:
             pass  # cache only: written again with the next batch
@@ -302,6 +302,11 @@ def delete_cache(path: Path) -> int:
             except OSError:
                 pass
     safe_store.forget(path)
+    try:
+        if cache_store.delete(path):   # v3.7.3: the rows in steam_cache.db
+            removed += 1
+    except Exception:  # noqa: BLE001 - deleting a cache never breaks the app
+        pass
     return removed
 
 

@@ -7,6 +7,7 @@ import unittest
 import urllib.error
 from pathlib import Path
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle import profile_features as pf
 from steam_idle.config import Settings, load_settings, save_settings
 
@@ -129,7 +130,7 @@ class Scan(unittest.TestCase):
             cache = pf.ProfileFeaturesCache(path)
             self.assertEqual(cache.statuses(), {2: pf.LIMITED, 3: pf.UNKNOWN})
             cache.save()
-            self.assertEqual(json.loads(path.read_text())["version"], pf.CACHE_VERSION)
+            self.assertEqual(cache_store.load(path)["version"], pf.CACHE_VERSION)
             cache.put(4, pf.FULL)
             cache.save()
             self.assertEqual(pf.ProfileFeaturesCache(path).peek(4), pf.FULL)  # new answers stay
@@ -175,7 +176,8 @@ class StartOver(unittest.TestCase):
             other.write_text("{}")
             self.assertEqual(pf.delete_cache(path), 3)
             self.assertFalse(path.exists())
-            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["config.json"])
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir() if not p.name.startswith("steam_cache.db")),
+                             ["config.json"])
             self.assertEqual(pf.ProfileFeaturesCache(path).statuses(), {})
             self.assertEqual(pf.delete_cache(path), 0)  # nothing there: no error
 

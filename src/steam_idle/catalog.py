@@ -43,7 +43,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import safe_store
+from . import cache_store
 from .debug_log import dlog_debug
 
 FILE_NAME = "steam_catalog.json"
@@ -166,7 +166,7 @@ class SteamCatalog:
         self.resume_appid = 0         # where an interrupted app-list run goes on
         self._dirty = False
         if path is not None:
-            raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
+            raw = cache_store.load(path, {}) or {}
             try:
                 self.synced_at = float(raw.get("synced_at") or 0.0)
                 self.complete = bool(raw.get("complete", False))
@@ -331,8 +331,7 @@ class SteamCatalog:
         }
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            # big cache: no .bak copy, it can always be loaded again from Steam
-            safe_store.atomic_write_json(self.path, data, keep_backup=False)
+            cache_store.save(self.path, data)   # v3.7.3: only the changed rows of steam_cache.db
             self._dirty = False
         except OSError as exc:
             dlog_debug("catalog", f"save failed: {exc}")

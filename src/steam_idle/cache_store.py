@@ -1,0 +1,327 @@
+"""v3.7.3: every cache in ONE SQLite file, the same format for all (shared with Flutter).
+
+Before, each cache was a JSON file of its own (``steam_catalog.json`` alone ~50 MB, rewritten
+completely at every save). Now they all live in ``steam_cache.db`` next to where the JSON files
+were. A cache is a *document* with the same JSON shape as before; its big maps are stored one
+entry per row, so a save only writes the rows that changed:
+
+``docs(doc, part, key, value)``
+    ``part = ''``  → a top-level key of the document (``key``) with its JSON value,
+    ``part = X``   → one entry ``key`` of the top-level map ``X`` (e.g. ``apps`` → ``"620"``).
+
+A top-level value counts as a *map* (split into rows) when it is a JSON object with more than
+:data:`SPLIT_MIN` entries. Reading puts the document together again, so the cache classes keep
+their JSON shapes – :func:`load` / :func:`save` replace ``safe_store.read_json`` /
+``atomic_write_json`` for cache files.
+
+The database file is ``<folder of the cache file>/steam_cache.db``: every folder has its own (the
+tests run in temporary folders). :func:`set_memory_only` keeps everything in RAM instead – nothing
+is written to disk, and a restart starts from zero.
+
+Old JSON caches are taken over once (:func:`load` finds ``<name>.json`` when the document is
+missing) and then deleted.
+
+The schema is pinned by ``tests/test_cache_store.py`` and ``flutter_preview/test/cache_store_test.dart``.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import threading
+import time
+from pathlib import Path
+from typing import Any, Iterable, Optional
+
+from .readable_json import natural_key
+
+DB_NAME = "steam_cache.db"
+SCHEMA_VERSION = 1
+SPLIT_MIN = 32            # maps with more entries are stored one entry per row
+BUSY_TIMEOUT_MS = 10000
+
+_lock = threading.RLock()
+_conns: dict[str, sqlite3.Connection] = {}
+_rows: dict[tuple[str, str], dict[tuple[str, str], str]] = {}   # last written text per row
+_memory_only = False
+
+
+def _dumps(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def db_path(folder: Path) -> Path:
+    return Path(folder) / DB_NAME
+
+
+def _folder_key(folder: Path) -> str:
+    try:
+        return str(Path(folder).resolve())
+    except OSError:
+        return str(Path(folder).absolute())
+
+
+def set_memory_only(on: bool) -> None:
+    """Keep the caches in RAM only (closes the open databases; the next access starts fresh)."""
+    global _memory_only
+    with _lock:
+        if bool(on) == _memory_only:
+            return
+        close_all()
+        _memory_only = bool(on)
+
+
+def memory_only() -> bool:
+    return _memory_only
+
+
+def close_all() -> None:
+    with _lock:
+        for conn in _conns.values():
+            try:
+                conn.close()
+            except sqlite3.Error:
+                pass
+        _conns.clear()
+        _rows.clear()
+
+
+def _connect(folder: Path) -> sqlite3.Connection:
+    key = _folder_key(folder)
+    with _lock:
+        conn = _conns.get(key)
+        if conn is not None:
+            return conn
+        if _memory_only:
+            conn = sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None)
+        else:
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            conn = sqlite3.connect(str(db_path(folder)), timeout=BUSY_TIMEOUT_MS / 1000,
+                                   check_same_thread=False, isolation_level=None)
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+        conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
+        conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        conn.execute("CREATE TABLE IF NOT EXISTS docs (doc TEXT NOT NULL, part TEXT NOT NULL, "
+                     "key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (doc, part, key)) WITHOUT ROWID")
+        conn.execute("CREATE TABLE IF NOT EXISTS doc_info (doc TEXT PRIMARY KEY, updated_at REAL NOT NULL)")
+        conn.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
+        _conns[key] = conn
+        return conn
+
+
+def _doc_rows(payload: dict) -> dict[tuple[str, str], str]:
+    rows: dict[tuple[str, str], str] = {}
+    for top, value in payload.items():
+        if isinstance(value, dict) and len(value) > SPLIT_MIN:
+            rows[("", str(top))] = '{"__map__":true}'
+            for k, v in value.items():
+                rows[(str(top), str(k))] = _dumps(v)
+        else:
+            rows[("", str(top))] = _dumps(value)
+    return rows
+
+
+def _natural(value: Any) -> Any:
+    """Dict keys 0 to infinity, A to Z (json.dumps(sort_keys=True) would put "440" after "1691280")."""
+    if isinstance(value, dict):
+        return {k: _natural(value[k]) for k in sorted(value, key=natural_key)}
+    return value
+
+
+def _rows_to_doc(rows: Iterable[tuple[str, str, str]]) -> dict:
+    doc: dict[str, Any] = {}
+    maps: dict[str, dict] = {}
+    for part, key, text in rows:
+        value = json.loads(text)
+        if part == "":
+            if value == {"__map__": True}:
+                maps.setdefault(key, {})
+                doc[key] = maps[key]
+            else:
+                doc[key] = _natural(value)
+        else:
+            maps.setdefault(part, {})[key] = value
+            doc.setdefault(part, maps[part])
+    for name, entries in maps.items():   # 0 to infinity, A to Z – like the JSON files before
+        doc[name] = {k: entries[k] for k in sorted(entries, key=natural_key)}
+    return doc
+
+
+def _split(path: Path) -> tuple[Path, str]:
+    path = Path(path)
+    name = path.name[:-5] if path.name.endswith(".json") else path.name
+    return path.parent, name
+
+
+def exists(path: Path) -> bool:
+    folder, doc = _split(path)
+    with _lock:
+        conn = _connect(folder)
+        return conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
+
+
+def load(path: Path, default: Any = None) -> Any:
+    """The document for the cache file ``path`` (``…/steam_catalog.json``), or ``default``.
+
+    A JSON file left from before v3.7.3 is taken over once and then deleted.
+    """
+    folder, doc = _split(path)
+    with _lock:
+        conn = _connect(folder)
+        known = conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
+        if not known:
+            legacy = folder / f"{doc}.json"
+            if legacy.is_file() and _import_legacy(conn, folder, doc, legacy):
+                known = True
+        if not known:
+            return default
+        rows = conn.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key", (doc,)).fetchall()
+        _rows[(_folder_key(folder), doc)] = {(p, k): v for p, k, v in rows}
+        try:
+            return _rows_to_doc(rows)
+        except ValueError:
+            return default
+
+
+def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: Path) -> bool:
+    try:
+        raw = json.loads(legacy.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(raw, dict):
+        return False
+    _write(conn, folder, doc, raw)
+    if _memory_only:
+        return True   # RAM only: never touch the files on disk
+    for extra in [legacy] + sorted(folder.glob(f"{doc}.json.*")):   # .bak, .corrupt, stray .tmp
+        try:
+            extra.unlink()
+        except OSError:
+            pass
+    return True
+
+
+def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict) -> int:
+    key = (_folder_key(folder), doc)
+    new = _doc_rows(payload)
+    old = _rows.get(key)
+    if old is None:
+        old = {(p, k): v for p, k, v in
+               conn.execute("SELECT part, key, value FROM docs WHERE doc=?", (doc,)).fetchall()}
+    gone = [(doc, p, k) for (p, k) in old if (p, k) not in new]
+    changed = [(doc, p, k, v) for (p, k), v in new.items() if old.get((p, k)) != v]
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        if gone:
+            conn.executemany("DELETE FROM docs WHERE doc=? AND part=? AND key=?", gone)
+        if changed:
+            conn.executemany("INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)", changed)
+        conn.execute("INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)", (doc, time.time()))
+        conn.execute("COMMIT")
+    except sqlite3.Error:
+        conn.execute("ROLLBACK")
+        _rows.pop(key, None)
+        raise
+    _rows[key] = new
+    return len(gone) + len(changed)
+
+
+def save(path: Path, payload: dict) -> int:
+    """Store ``payload`` as the document of the cache file ``path``. Returns how many rows changed."""
+    folder, doc = _split(path)
+    try:
+        with _lock:
+            return _write(_connect(folder), folder, doc, payload)
+    except sqlite3.Error as exc:
+        raise OSError(f"cache database: {exc}") from exc
+
+
+def delete(path: Path) -> bool:
+    """Forget one cache. True when there was something to forget (the old JSON file counts too)."""
+    folder, doc = _split(path)
+    removed = False
+    with _lock:
+        conn = _connect(folder)
+        cur = conn.execute("DELETE FROM docs WHERE doc=?", (doc,))
+        info = conn.execute("DELETE FROM doc_info WHERE doc=?", (doc,))
+        removed = bool(cur.rowcount or info.rowcount)
+        _rows.pop((_folder_key(folder), doc), None)
+    if not _memory_only:
+        legacy = folder / f"{doc}.json"
+        for extra in [legacy] + sorted(folder.glob(f"{doc}.json.*")):
+            try:
+                extra.unlink()
+                removed = True
+            except OSError:
+                pass
+    return removed
+
+
+def delete_all(folder: Path) -> int:
+    """Forget every cache in ``folder`` and shrink the database file. Returns how many there were."""
+    with _lock:
+        conn = _connect(folder)
+        docs = [r[0] for r in conn.execute("SELECT doc FROM doc_info").fetchall()]
+        conn.execute("DELETE FROM docs")
+        conn.execute("DELETE FROM doc_info")
+        for doc in docs:
+            _rows.pop((_folder_key(folder), doc), None)
+        vacuum(folder)
+    return len(docs)
+
+
+def vacuum(folder: Path) -> None:
+    """Give the space of deleted rows back to the disk."""
+    with _lock:
+        conn = _connect(folder)
+        if not _memory_only:
+            try:
+                conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                conn.execute("VACUUM")
+            except sqlite3.Error:
+                pass
+
+
+def export_json(path: Path, target: Path) -> bool:
+    """Write one cache as a readable JSON file (for DB-less tools, sharing, a quick look)."""
+    data = load(path)
+    if data is None:
+        return False
+    from . import safe_store
+    safe_store.atomic_write_json(Path(target), data, keep_backup=False)
+    return True
+
+
+def info(folder: Path) -> dict[str, dict]:
+    """``{doc: {"rows": n, "bytes": size of the values, "updated_at": t}}`` for the settings."""
+    with _lock:
+        conn = _connect(folder)
+        out: dict[str, dict] = {}
+        for doc, updated in conn.execute("SELECT doc, updated_at FROM doc_info").fetchall():
+            out[doc] = {"rows": 0, "bytes": 0, "updated_at": float(updated)}
+        for doc, rows, size in conn.execute(
+                "SELECT doc, COUNT(*), SUM(LENGTH(value)) FROM docs WHERE part<>'' GROUP BY doc").fetchall():
+            if doc in out:
+                out[doc]["rows"] = int(rows)
+                out[doc]["bytes"] = int(size or 0)
+        return out
+
+
+def file_size(folder: Path) -> int:
+    """Bytes the database takes on disk (with its write-ahead log); 0 in RAM-only mode."""
+    if _memory_only:
+        return 0
+    total = 0
+    for suffix in ("", "-wal", "-shm"):
+        try:
+            total += os.path.getsize(str(db_path(folder)) + suffix)
+        except OSError:
+            pass
+    return total
+
+
+def legacy_json_files(folder: Path, names: Iterable[str]) -> list[str]:
+    """Old JSON caches still lying in ``folder`` (taken over at their first use)."""
+    return [n for n in names if (Path(folder) / n).is_file()]

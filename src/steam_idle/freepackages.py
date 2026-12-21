@@ -31,7 +31,7 @@ from typing import Callable, Iterable, Optional
 
 from . import purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
-from . import safe_store
+from . import cache_store, safe_store
 
 STORE_SEARCH_URL = "https://store.steampowered.com/search/results/"
 STORE_APP_URL = "https://store.steampowered.com/app/{appid}/"
@@ -493,7 +493,7 @@ class FreePackageCache:
 def load_free_cache(path: Path) -> FreePackageCache:
     cache = FreePackageCache()
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = cache_store.load(path, {})
     except (OSError, ValueError):
         return cache
     if not isinstance(raw, dict):
@@ -549,9 +549,8 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
         "achievements": {str(k): v for k, v in cache.achievements.items()},
         "searches": searches_payload,
     }
-    # One item per line (readable in any text editor) – still fast for 66,000 items.
-    # Large cache: no .bak copy (it is rebuilt from Steam if lost).
-    safe_store.atomic_write_json(path, payload, keep_backup=False)
+    # v3.7.3: steam_cache.db – one search / count per row, only changed rows are written
+    cache_store.save(path, payload)
 
 
 def apply_cached_achievements(items: Iterable[FreeItem], cache: FreePackageCache) -> None:
