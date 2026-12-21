@@ -32,6 +32,7 @@ from .glow import GlowOverlay
 from .log_page import LogPage
 from .models import (CELL_ROLE, COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      LibraryFilter, LibraryModel)
+from .stats_page import StatsPage
 from .rows import STATE_DONE, STATE_OPEN, build_rows, demo_games
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
@@ -286,6 +287,8 @@ class OverviewPage(QWidget):
         self.games = games or []
         self.load_error = err
         self.reload_btn.setEnabled(True)
+        if self.win.stats.isVisible():
+            self.win.stats.render_stats()
         if err:
             InfoBar.warning(self.win.t("library"), err, duration=8000, position=InfoBarPosition.TOP_RIGHT,
                             parent=self.win)
@@ -617,7 +620,7 @@ class MainWindow(FluentWindow):
         self._save_timer.timeout.connect(self._save)
 
         self.overview = OverviewPage(self)
-        self.stats = PlaceholderPage("stats", tr("tab_stats"), self)
+        self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
@@ -631,6 +634,9 @@ class MainWindow(FluentWindow):
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
         self.glow.configure(settings)
         QTimer.singleShot(50, self.overview.load)
+
+    def games(self) -> list[Game]:
+        return self.overview.games
 
     def apply_mica(self) -> None:
         """Window background: Mica glass, or the two colours of the chosen design."""
@@ -684,7 +690,7 @@ class MainWindow(FluentWindow):
 
     def _scrolling(self) -> bool:
         return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
-                   for d in (self.overview.table.scrollDelagate, self.look.scrollDelagate))
+                   for d in (self.overview.table.scrollDelagate, self.look.scrollDelagate, self.stats.scrollDelagate))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -706,6 +712,7 @@ class MainWindow(FluentWindow):
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
             self.overview.apply_look()
+            self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
         self._save_timer.start()
         if attr == "qt_demo_rows":

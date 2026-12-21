@@ -5085,9 +5085,7 @@ class App:
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
         self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
-        layout = (("st_games", "st_played", "st_hours", "st_avg"),
-                  ("st_value", "st_unplayed_value", "st_per_hour", "st_at_goal"),
-                  ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
+        layout = stats_dashboard.CARD_ROWS
         for r, row in enumerate(layout):
             for c, key in enumerate(row):
                 cards.columnconfigure(c, weight=1, uniform="stats")
@@ -5167,30 +5165,9 @@ class App:
         source = price_target.normalize_source(self.settings.price_source)
         st = stats_dashboard.compute(games, store, own, source)
         self._stats_last = st
-        cur = st.currency
-        money = lambda v: stats_dashboard.money(v, cur, de)  # noqa: E731
+        money = lambda v: stats_dashboard.money(v, st.currency, de)  # noqa: E731
         hrs = lambda v: stats_dashboard.hours_text(v, de)  # noqa: E731
-        pct = lambda a, b: f"{(a / b * 100):.0f} %" if b else "–"  # noqa: E731
-        kinds = ", ".join(f"{t('st_kind_' + k)} {n}" for k, n in sorted(st.by_kind.items()) if n)
-        cards = {
-            "st_games": (str(st.total), kinds),
-            "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
-            "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
-            "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
-            "st_value": ((money(st.value_chosen) if st.priced else "–"),
-                         t("st_value_sub", regular=money(st.value_regular), current=money(st.value_current),
-                           lowest=(money(st.value_lowest) if st.lowest_known else "–"))),
-            "st_unplayed_value": ((money(st.value_unplayed) if st.priced else "–"), t("st_unplayed_value_sub")),
-            "st_per_hour": ((money(st.per_hour) + " / h") if st.per_hour is not None else "–",
-                            t("st_per_hour_sub", priced=st.priced)),
-            "st_at_goal": (str(st.at_goal), t("st_at_goal_sub")),
-            "st_ach": ((f"{st.ach_unlocked:,}".replace(",", "." if de else ",") + f" / {st.ach_total:,}".replace(",", "." if de else ","))
-                       if st.ach_total else "–", pct(st.ach_unlocked, st.ach_total) if st.ach_total else t("st_ach_missing")),
-            "st_perfect": (str(st.ach_perfect), t("st_perfect_sub", games=st.ach_games)),
-            "st_started": (str(st.ach_started), t("st_started_sub")),
-            "st_ach_avg": ((f"{st.ach_avg_percent:.1f} %".replace(".", "," if de else ".")) if st.ach_games else "–",
-                           t("st_ach_avg_sub")),
-        }
+        cards = stats_dashboard.card_texts(st, t, de)
         for key, (value, sub) in cards.items():
             self.stats_cards[key][0].set(value)
             self.stats_cards[key][1].set(sub)

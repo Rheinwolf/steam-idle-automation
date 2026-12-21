@@ -292,6 +292,19 @@ class QtWindowTest(unittest.TestCase):
         finally:
             logger.set_level(old)
 
+    def test_stats_page(self):
+        win = self._window(800)
+        win.show()
+        self.assertTrue(self._wait(lambda: win.overview.model.rowCount() >= 800))
+        win.switchTo(win.stats)
+        self.assertTrue(self._wait(lambda: win.stats.last is not None, 3000))
+        self.assertEqual(win.stats.cards["st_games"].value.text(), "800")
+        self.assertGreater(win.stats.top_model.rowCount(), 0)
+        self.assertEqual(sum(n for _k, n in win.stats.chart.buckets), 800)
+        win.stats._show_values("closest")
+        win.stats.grab()
+        win.close()
+
     def test_running_light_only_repaints_its_frame(self):
         from PySide6.QtCore import QPoint
         win = self._window(3000)
