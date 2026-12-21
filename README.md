@@ -243,6 +243,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.2.5 | Update in seconds without an installer: background download, one click, running games keep going | ✅ |
 | 1.2.6 | Flutter program on Linux and macOS, one Setup each for Linux (.run) and macOS (.dmg) | ✅ |
 | 1.2.7 | Steam login survives updates, closing the login window no longer jams the button | ✅ |
+| 1.2.8 | Steam-profile check covers the whole catalog again (counts first, 429 slows down) | ✅ |
 
 ## For developers
 

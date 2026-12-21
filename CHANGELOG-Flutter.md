@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.2.8] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +2 (`test/catalog_test.dart`)
+
 ## [1.2.7] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
