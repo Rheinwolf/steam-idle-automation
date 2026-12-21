@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [1.5.4] – 2026-12-21
+
+### Behoben
+- **Ein gestoppter Achievements-Lauf gilt nicht mehr als fertig:** mittendrin gestoppte Spiele bleiben offen und laufen beim nächsten Start weiter.
+- **Tests:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
 ## [1.5.3] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

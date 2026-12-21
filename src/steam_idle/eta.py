@@ -23,7 +23,7 @@ from .config import Settings
 from .library import Game
 from .scheduler import (Snapshot, estimate_remaining, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
-from . import safe_store
+from . import safe_store, unlock_pacing
 
 # Keep hourly buckets for three weeks: enough to learn the daily rhythm, short
 # enough that old habits fade out.
@@ -474,6 +474,10 @@ def estimate_achievement_game_seconds(
     else:
         open_ach = int(round(avg_unknown_ach))
     planned = min(open_ach, settings.achievements_max) if settings.achievements_max > 0 else open_ach
+    pace = unlock_pacing.options_from(settings)
+    if unlock_pacing.is_active(pace):
+        return max(4.0, overhead_sec + unlock_pacing.estimate_seconds(
+            open_ach, game.achievements_total or 0, pace, settings.achievements_max))
     if sec_per_ach is None:
         sec_per_ach = max(0.05, settings.achievements_delay_seconds + 0.04)
     if getattr(settings, "achievements_natural", False):
@@ -554,7 +558,9 @@ def estimate_achievements_eta(
     est.low_seconds = calendar_seconds(rem * (1 - rel / 2), now, rhythm, active)
     est.high_seconds = calendar_seconds(rem * (1 + rel), now, rhythm, active)
     if inflow is not None:
-        per_new = overhead + inflow.avg_achievements * per_ach
+        per_new = estimate_achievement_game_seconds(
+            Game(0, "", 0, achievements_total=max(1, int(round(inflow.avg_achievements)))),
+            settings, overhead, inflow.avg_achievements, per_ach)
         infl = _with_inflow(rem, total_work, slots, per_new, inflow, inflow.ach_share)
         if infl is not None and infl > rem + 60:
             est.inflow_seconds = calendar_seconds(infl, now, rhythm, active)

@@ -257,6 +257,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.5.1 | Free Packages: filtro fino por avaliação, tags e idioma, playtests, pausa enquanto você joga | ✅ |
 | 1.5.2 | O idle pausa enquanto você joga em outro dispositivo (ex.: Steam Deck) | ✅ |
 | 1.5.3 | As coleções se enchem sozinhas por regras (demos, 100 %, gênero, tags, avaliação …), com prévia e backup | ✅ |
+| 1.5.4 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |
 
 ## Comunidade
 

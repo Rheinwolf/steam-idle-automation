@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import handoff, price_target, refund_guard
+from . import handoff, price_target, refund_guard, unlock_pacing
 from .library import Game
 from .steamworks import environment_for
 
@@ -377,7 +377,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
                    stop_file: Optional[str], achievements_only: bool = False,
                    frozen: Optional[bool] = None, achievements_max: int = 0,
                    achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "",
-                   achievements_natural: bool = False, achievements_delay_max: float = 0.0) -> list[str]:
+                   achievements_natural: bool = False, achievements_delay_max: float = 0.0,
+                   achievements_pacing: str = "") -> list[str]:
     from .worker_launch import worker_prefix
 
     prefix = worker_prefix(frozen)
@@ -396,6 +397,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
             cmd += ["--achievements-delay-max", f"{achievements_delay_max:g}"]
         if achievements_natural:
             cmd.append("--achievements-natural")
+        if achievements_pacing:
+            cmd += ["--achievements-pacing", achievements_pacing]
     if dll:
         cmd += ["--dll", dll]
     if stop_file:
@@ -481,7 +484,7 @@ class Job:
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
                  achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
                  achievements_natural: bool = False, achievements_delay_max: float = 0.0,
-                 steam_path: str = "") -> None:
+                 steam_path: str = "", achievements_pacing: str = "", pacing_key: str = "") -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -498,10 +501,13 @@ class Job:
             env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
+        env.pop(unlock_pacing.KEY_ENV, None)
+        if pacing_key:
+            env[unlock_pacing.KEY_ENV] = pacing_key
         cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
                              achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug,
                              achievements_natural=achievements_natural, achievements_delay_max=achievements_delay_max,
-                             steam_path=steam_path)
+                             steam_path=steam_path, achievements_pacing=achievements_pacing)
         self.process = subprocess.Popen(
             cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -1070,6 +1076,12 @@ class Scheduler:
         if self.fixed_seconds is not None:
             return self.fixed_seconds
         if self.mode == MODE_ACHIEVEMENTS:
+            pace = unlock_pacing.options_from(self.settings)
+            if unlock_pacing.is_active(pace):
+                total = game.achievements_total or 0
+                open_count = max(0, total - game.achievements_unlocked) if total else 12
+                return ACHIEVEMENT_SECONDS + unlock_pacing.estimate_seconds(
+                    open_count, total, pace, self.settings.achievements_max)
             if self.settings.achievements_delay_seconds > 0:
                 est_count = self.settings.achievements_max if self.settings.achievements_max > 0 else 10
                 delay = self.settings.achievements_delay_seconds
@@ -1250,6 +1262,9 @@ class Scheduler:
                                    and game.achievements_unlocked >= game.achievements_total)
                     allow_ach = self.settings.unlock_achievements if self.allow_achievements is None else self.allow_achievements
                     want_ach = allow_ach and game.has_achievements and not already_100
+                    pace = unlock_pacing.options_from(self.settings)
+                    pacing = unlock_pacing.encode_options(pace) if unlock_pacing.is_active(pace) else ""
+                    friend_mode = bool(pacing) and pace["ach_pace_mode"] == unlock_pacing.MODE_FRIEND
                     self.jobs.append(Job(game, self.seconds_for(game), want_ach,
                                          self.dll, self._stop_dir, self._on_line,
                                          achievements_only=ach_only,
@@ -1258,7 +1273,10 @@ class Scheduler:
                                          achievements_natural=bool(getattr(self.settings, "achievements_natural", False)),
                                          achievements_delay_max=float(getattr(self.settings, "achievements_delay_max_seconds", 0.0) or 0.0),
                                          debug=is_debug_all(),
-                                         steam_path=getattr(self.settings, "steam_path", "") or ""))
+                                         steam_path=getattr(self.settings, "steam_path", "") or "",
+                                         achievements_pacing=pacing,
+                                         pacing_key=self.settings.api_key if friend_mode and (ach_only or want_ach)
+                                         else ""))
                     started = True
                 except OSError as exc:
                     if self.slot_pool is not None:

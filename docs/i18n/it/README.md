@@ -257,6 +257,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.5.1 | Free Packages: filtro fine per valutazione, tag e lingua, playtest, pausa mentre giochi | ✅ |
 | 1.5.2 | L'idle va in pausa mentre giochi su un altro dispositivo (es. Steam Deck) | ✅ |
 | 1.5.3 | Le raccolte si riempiono da sole in base a regole (demo, 100 %, genere, tag, valutazione …), con anteprima e backup | ✅ |
+| 1.5.4 | Ritmo di sblocco come una vera partita: ordine e pause dalle percentuali mondiali o dal profilo pubblico di un amico | ✅ |
 
 ## Comunità
 

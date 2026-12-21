@@ -81,6 +81,9 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="natural unlocking: most common achievements first (worldwide unlock rate)")
     parser.add_argument("--achievements-delay-max", type=float, default=0.0,
                         help="random pause between --achievements-delay and this many seconds")
+    parser.add_argument("--achievements-pacing", default="", metavar="mode=global;hours=10;…",
+                        help="playthrough pace: order and pauses from the worldwide unlock rates or a public "
+                             "profile (replaces the delay options, see unlock_pacing.py)")
     parser.add_argument("--list-achievements", action="store_true",
                         help="print every achievement as 'ACH_ITEM <json>' and exit")
     parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
@@ -290,6 +293,42 @@ def _global_rates(appid: int) -> dict[str, float]:
         return {}
 
 
+def _pacing_planner(args: argparse.Namespace):
+    """The ``planner`` for :meth:`Steamworks.unlock_achievements`, or None without a pace mode."""
+    text = getattr(args, "achievements_pacing", "")
+    if not text:
+        return None
+    if __package__ in (None, ""):
+        from steam_idle import unlock_pacing as pacing
+    else:
+        from . import unlock_pacing as pacing
+    options = pacing.decode_options(text)
+    if not pacing.is_active(options):
+        return None
+    appid = args.appid
+
+    def planner(locked: list[str], names: list[str]) -> list[tuple[str, float]]:
+        times = None
+        if options["ach_pace_mode"] == pacing.MODE_FRIEND:
+            try:
+                times = pacing.fetch_friend_times(os.environ.get(pacing.KEY_ENV, ""),
+                                                  options["ach_pace_friend"], appid)
+                say(appid, f"Playthrough pace: {len(times)} unlock time(s) read from the profile")
+            except pacing.FriendError as exc:
+                say(appid, f"Playthrough pace: profile not usable for this game ({exc.code}), "
+                           + ("game left alone" if options["ach_pace_fallback"] == "skip"
+                              else "using the worldwide unlock rates"))
+        rates = _global_rates(appid)
+        plan = pacing.build_plan(locked, names, rates, options, times)
+        if args.achievements_max > 0:
+            plan = plan[:args.achievements_max]
+        say(appid, f"Playthrough pace: {len(plan)} achievement(s) over about "
+                   f"{format_duration(sum(wait for _, wait in plan))} ({len(rates)} worldwide unlock rate(s))")
+        return plan
+
+    return planner
+
+
 def run(args: argparse.Namespace) -> int:
     global _handoff_file, _out_file
     appid = args.appid
@@ -352,7 +391,8 @@ def run(args: argparse.Namespace) -> int:
         if args.achievements:
             status(appid, "achievements")
             try:
-                if args.achievements_delay > 0:
+                planner = _pacing_planner(args)
+                if args.achievements_delay > 0 or planner is not None:
                     on_unlock = lambda n, planned, name: say(appid, f"Achievement {n}/{planned}: {name}")
                 elif debug:
                     on_unlock = lambda n, planned, name: say(appid, f"DEBUG Achievement {n}/{planned}: {name}")
@@ -363,7 +403,7 @@ def run(args: argparse.Namespace) -> int:
                     say(appid, f"{len(protected)} protected achievement(s) skipped "
                                "(server-only, Steam ignores a client unlock)")
                 order = None
-                if getattr(args, "achievements_natural", False):
+                if planner is None and getattr(args, "achievements_natural", False):
                     order = _global_rates(appid)
                     say(appid, f"Natural unlocking: {len(order)} worldwide unlock rate(s), most common first"
                                if order else "Natural unlocking: no worldwide unlock rates, game order kept")
@@ -375,6 +415,9 @@ def run(args: argparse.Namespace) -> int:
                     skip=protected,
                     order=order,
                     delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
+                    planner=planner,
+                    on_wait=lambda n, planned, wait: say(
+                        appid, f"Next achievement ({n}/{planned}) in {format_duration(wait)}"),
                 )
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
                            f"{steam.last_protected} protected")

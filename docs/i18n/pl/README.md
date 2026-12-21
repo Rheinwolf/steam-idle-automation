@@ -257,6 +257,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.5.1 | Free Packages: filtr dokładny według ocen, tagów i języka, playtesty, pauza podczas gry | ✅ |
 | 1.5.2 | Idle wstrzymuje się, gdy grasz na innym urządzeniu (np. Steam Deck) | ✅ |
 | 1.5.3 | Kolekcje same się wypełniają według reguł (dema, 100 %, gatunek, tagi, ocena …), z podglądem i kopią zapasową | ✅ |
+| 1.5.4 | Tempo odblokowywania jak przy prawdziwej grze: kolejność i przerwy ze wskaźników światowych lub publicznego profilu znajomego | ✅ |
 
 ## Społeczność
 

@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.5.4] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +20 (`tests/test_unlock_pacing.py`)
+
 ## [1.5.3] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
