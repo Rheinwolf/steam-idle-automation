@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Corregido – La comprobación del perfil de Steam vuelve a cubrir todo el catálogo
+- **Primero el número de logros:** el catálogo pide ahora el número de logros justo después de la lista de aplicaciones, antes de los detalles de la tienda. Antes llegaban al final, y unas cuantas respuestas *HTTP 429* de la tienda o la actualización diaria de unos 300 000 detalles impedían que llegaran. La comprobación del perfil se quedaba en la propia biblioteca.
+- **Comprobación sin número conocido:** los juegos marcados con *Logros de Steam* en la tienda se comprueban aunque aún falte su número exacto, y la comprobación incluye todo el catálogo en cuanto llegan los números, sin esperar a los detalles de la tienda.
+- **HTTP 429 frena en vez de parar:** la fase de detalles espera 1, 2, 3 … hasta 5 minutos y solo pregunta una vez por segundo en lugar de rendirse tras cinco rechazos; las aplicaciones nunca consultadas van antes que las que solo tienen un día.
+
 ## [3.7.0] – 2026-12-21
 
 ### Corregido – El inicio de sesión de Steam sobrevive a actualizaciones y reinicios

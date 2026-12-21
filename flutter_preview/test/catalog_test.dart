@@ -152,9 +152,11 @@ void main() {
     expect(cat.apps[21]?.kindName, 'demo');
     expect(cat.apps[21]?.parent, 20);
     expect(cat.apps[620]?.cards, isTrue);
+    // v3.7.1: counts come BEFORE the store details; the demo found later (21) is not counted
     final countCalls = calls.where((u) => u.path.contains('GetTopAchievements')).toList();
     expect(countCalls.length, 1);
-    expect(countCalls.first.queryParameters.values.contains('10'), isFalse);
+    expect(calls.indexOf(countCalls.first), lessThan(calls.indexWhere((u) => u.path.contains('GetItems'))));
+    expect(countCalls.first.queryParameters.values.contains('21'), isFalse);
     expect(cat.profileCandidates(), {620: 51, 877360: 5000});
     final again = SteamCatalog.load(path);
     expect(again.apps[620]?.package, 7877);
@@ -172,5 +174,40 @@ void main() {
     expect(st.achievementsTotal, 5051);
     expect(st.ownedWithAchievements, 1);
     dir.deleteSync(recursive: true);
+  });
+
+  test('v3.7.1: HTTP 429 on details keeps the counts and slows down', () async {
+    final calls = <Uri>[];
+    final base = fake(apps, {620: 51, 877360: 5000}, calls);
+    final cat = SteamCatalog.load(null);
+    final waits = <Duration>[];
+    final prog = await catalogUpdate(cat, key, sid, get: (uri) async {
+      if (uri.path.contains('GetItems')) {
+        calls.add(uri);
+        throw CatalogError('HTTP 429');
+      }
+      return base(uri);
+    }, sleep: (d) async => waits.add(d), now: 10000);
+    expect(cat.achievementTotals(), {620: 51, 877360: 5000});
+    expect(prog.error, kCatErrNetwork);
+    expect(calls.where((u) => u.path.contains('GetItems')).length, kCatalogDetailsMaxFailures);
+    expect([for (final w in waits) if (w.inSeconds >= 60) w.inSeconds].take(3).toList(), [60, 120, 180]);
+    expect(waits.every((w) => w.inSeconds <= 300), isTrue);
+  });
+
+  test('v3.7.1: profile candidates and details order', () {
+    final cat = SteamCatalog.load(null);
+    cat.apps[1] = CatalogApp(name: 'counted', modified: 1, achievements: 12);
+    cat.apps[2] = CatalogApp(name: 'yes', modified: 1, storeAch: true, detailsAt: 5, kind: 0);
+    cat.apps[3] = CatalogApp(name: 'no', modified: 1, storeAch: false, detailsAt: 5, kind: 0);
+    cat.apps[4] = CatalogApp(name: 'not asked', modified: 1);
+    cat.apps[5] = CatalogApp(name: 'none', modified: 1, achievements: 0);
+    expect(cat.profileCandidates(), {1: 12, 2: 1});
+    final d = SteamCatalog.load(null);
+    d.apps[9] = CatalogApp(detailsAt: 100);
+    d.apps[5] = CatalogApp(detailsAt: 50);
+    d.apps[7] = CatalogApp();
+    d.apps[3] = CatalogApp(detailsAt: kCatalogDetailsTtlSec + 900);
+    expect(d.needsDetails(now: kCatalogDetailsTtlSec + 1000), [7, 5, 9]);
   });
 }

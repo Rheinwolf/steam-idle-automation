@@ -39,4 +39,6 @@ API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'dek
 
 **Her şey katalogda** (3.6.3): katalog her uygulamanın mağaza bilgilerini de saklar – tür (oyun, demo, DLC, mod, yazılım, film müziği …), fiyat, indirim ve başarım ya da koleksiyon kartı olup olmadığı. Başarım sayıları ve profil denetimi yalnızca başarımı olan uygulamalar için sorulur. *Katalog istatistikleri …* toplamları gösterir.
 
+**Steam profil denetimi yine tüm kataloğu kapsıyor (önce sayılar, 429 yavaşlatır)** (3.7.1): mağazada *Steam Başarımları* işareti olan oyunlar, tam sayıları henüz bilinmese de denetlenir; denetim sayılar gelir gelmez mağaza ayrıntılarını beklemeden tüm kataloğu alır.
+
 **Başarım potansiyeli** (3.6.3): Başarımlar sekmesi artık tüm free package'lar etkinleştirilip içlerindeki her başarım açılsa kaç başarımın olacağını da gösteriyor (*Potansiyel …*: başarımların, henüz sahip olmadığın free package'lar, onların başarımları, toplam, kalanlar ve en çok başarımı olan free package'lar). Zaten sahip olduğun uygulamalar bir kez sayılır.

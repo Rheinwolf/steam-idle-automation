@@ -39,4 +39,6 @@ With an API key you see *unlocked / total* for every game at once, and games at 
 
 **Everything in the catalog** (3.6.3): the catalog also keeps the store details of every app – kind (game, demo, DLC, mod, software, soundtrack …), price, discount and whether it has achievements or trading cards. Achievement counts and the Steam-profile check are only asked for apps with achievements. *Catalog statistics …* shows the totals.
 
+**Steam-profile check covers the whole catalog again (counts first, 429 slows down)** (3.7.1): games the store marks with *Steam Achievements* are checked even while their exact count is still unknown, and the check takes the whole catalog in as soon as the counts are in instead of waiting for the store details.
+
 **Achievement potential** (3.6.3): the Achievements tab now also shows how many achievements you could have with every free package redeemed and every achievement in it unlocked (*Potential …*: your achievements, the free packages you do not own yet, their achievements, the total, what is still open and the free packages with the most achievements). Apps you already own are counted once.

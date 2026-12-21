@@ -39,4 +39,6 @@ Con una chiave API vedi *sbloccati / totali* per ogni gioco subito, e i giochi a
 
 **Tutto nel catalogo** (3.6.3): il catalogo conserva anche i dati del negozio di ogni app – tipo (gioco, demo, DLC, mod, software, colonna sonora …), prezzo, sconto e se ha obiettivi o carte collezionabili. Il numero di obiettivi e il controllo del profilo vengono chiesti solo per le app con obiettivi. *Statistiche del catalogo …* mostra i totali.
 
+**Il controllo del profilo Steam copre di nuovo tutto il catalogo (prima i numeri, 429 rallenta)** (3.7.1): i giochi con *Obiettivi di Steam* nello store vengono controllati anche se il numero esatto manca ancora, e il controllo include tutto il catalogo appena arrivano i numeri, senza aspettare i dettagli dello store.
+
 **Potenziale di obiettivi** (3.6.3): la scheda Obiettivi mostra anche quanti obiettivi avresti con ogni free package riscattato e ogni obiettivo sbloccato (*Potenziale …*: i tuoi obiettivi, i free package che non possiedi ancora, i loro obiettivi, il totale, quanto resta aperto e i free package con più obiettivi). Le app che possiedi già contano una volta sola.

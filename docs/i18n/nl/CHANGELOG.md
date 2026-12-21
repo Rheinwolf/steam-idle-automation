@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Opgelost – De Steam-profielcontrole omvat weer de hele catalogus
+- **Eerst het aantal prestaties:** de catalogus vraagt het aantal prestaties nu direct na de app-lijst op, vóór de winkeldetails. Eerder kwamen ze als laatste – en een paar *HTTP 429*-antwoorden van de winkel of de dagelijkse vernieuwing van zo'n 300.000 details lieten ze nooit aankomen. De profielcontrole bleef dan bij de eigen bibliotheek.
+- **Controle zonder bekend aantal:** games met *Steam-prestaties* in de winkel worden ook gecontroleerd zolang hun precieze aantal nog ontbreekt, en de controle neemt de hele catalogus op zodra de aantallen er zijn, zonder op de winkeldetails te wachten.
+- **HTTP 429 remt af in plaats van te stoppen:** de detailfase wacht 1, 2, 3 … tot 5 minuten en vraagt nog maar eens per seconde in plaats van na vijf weigeringen op te geven; nooit gevraagde apps gaan voor apps met details van een dag oud.
+
 ## [3.7.0] – 2026-12-21
 
 ### Opgelost – De Steam-aanmelding overleeft updates en herstarts
