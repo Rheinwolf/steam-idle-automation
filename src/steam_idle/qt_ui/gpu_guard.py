@@ -1,18 +1,22 @@
-"""Which graphics libraries does this process have loaded? (no Qt needed)
+"""Does this process render through the GPU? (no Qt needed)
 
 Overlays like MSI Afterburner / RivaTuner (RTSS) hook the *presenting* of a
 Direct3D, OpenGL or Vulkan frame. A program that never creates such a device
-never gets the overlay. Qt Widgets paint in software (raster), so the only
-graphics library that matters must not even be loaded by our own code:
+never shows the overlay. Qt Widgets paint in software (raster).
 
-* ``opengl32.dll`` / ``vulkan-1.dll`` / ``d3d9.dll`` / ``d3d12.dll`` – loaded
-  only when something renders through them (QOpenGLWidget, Qt Quick, …).
-* ``d3d11.dll`` / ``dxgi.dll`` – Windows itself loads these into many plain
-  desktop programs (DWM, text rendering, the Mica backdrop), so they are
-  reported but not counted as a problem.
+Merely *loaded* Direct3D libraries say nothing: Qt6Gui.dll links d3d11, d3d12
+and dxgi, and the Windows platform plugin links d3d9 (to read the GPU name),
+so they are in every Qt process, unused. What does show real rendering is the
+library that only comes in once a device exists:
 
-On Linux ``libGL``/``libEGL`` are linked into QtGui itself and say nothing about
-rendering, so the check only means something on Windows.
+* the graphics driver's user-mode part (NVIDIA ``nvwgf2umx``/``nvd3dumx``/
+  ``nvoglv64``, AMD ``amdxx64``/``aticfx64``…, Intel ``igd10iumd64``…), or
+  ``d3d10warp.dll`` (Microsoft's software GPU, used on machines without one),
+* ``D3D12Core.dll`` (loaded by D3D12CreateDevice),
+* ``opengl32.dll``, ``vulkan-1.dll``, ANGLE's ``libEGL``/``libGLESv2``.
+
+On Linux ``libGL``/``libEGL`` are linked into QtGui itself, so the check only
+means something on Windows.
 """
 from __future__ import annotations
 
@@ -20,11 +24,18 @@ import os
 import sys
 from typing import Iterable
 
-# Rendering libraries whose presence means "something draws through the GPU".
-GPU_RENDER_DLLS = ("opengl32.dll", "vulkan-1.dll", "d3d9.dll", "d3d12.dll", "d3d12core.dll",
-                   "libglesv2.dll", "libegl.dll", "nvoglv64.dll", "atioglxx.dll", "ig9icd64.dll")
-# Loaded by Windows into ordinary desktop programs too: shown, never an error.
-SYSTEM_GRAPHICS_DLLS = ("d3d11.dll", "dxgi.dll", "d2d1.dll", "dcomp.dll", "d3d10warp.dll")
+# Libraries that are only loaded once something really renders through the GPU.
+GPU_RENDER_DLLS = (
+    "opengl32.dll", "vulkan-1.dll", "libglesv2.dll", "libegl.dll", "d3d12core.dll", "d3d10warp.dll",
+    # NVIDIA
+    "nvwgf2umx.dll", "nvwgf2um.dll", "nvd3dumx.dll", "nvd3dum.dll", "nvoglv64.dll", "nvoglv32.dll",
+    # AMD
+    "amdxx64.dll", "amdxc64.dll", "aticfx64.dll", "atidxx64.dll", "atiumd64.dll", "atioglxx.dll", "amdvlk64.dll",
+    # Intel
+    "igd10iumd64.dll", "igd12umd64.dll", "igdumdim64.dll", "ig9icd64.dll", "igxelpicd64.dll", "igvk64.dll",
+)
+# Linked by Qt itself or loaded by Windows into plain desktop programs: shown, never an error.
+SYSTEM_GRAPHICS_DLLS = ("d3d9.dll", "d3d11.dll", "d3d12.dll", "dxgi.dll", "d2d1.dll", "dcomp.dll")
 
 
 def loaded_modules() -> list[str]:
@@ -73,7 +84,7 @@ def _windows_modules() -> list[str]:
 
 
 def gpu_render_modules(modules: Iterable[str] | None = None) -> list[str]:
-    """The loaded libraries that mean GPU rendering (empty list = overlay-safe)."""
+    """Loaded libraries that mean a GPU device was created (empty list = overlay-safe)."""
     mods = loaded_modules() if modules is None else [m.lower() for m in modules]
     return sorted(m for m in mods if m in GPU_RENDER_DLLS)
 

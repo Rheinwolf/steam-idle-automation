@@ -66,7 +66,11 @@ class GpuGuardTest(unittest.TestCase):
         mods = ["kernel32.dll", "D3D11.dll", "dxgi.dll", "opengl32.dll", "Qt6Widgets.dll"]
         self.assertEqual(gpu_guard.gpu_render_modules(mods), ["opengl32.dll"])
         self.assertEqual(gpu_guard.system_graphics_modules(mods), ["d3d11.dll", "dxgi.dll"])
-        self.assertEqual(gpu_guard.gpu_render_modules(["kernel32.dll", "d3d11.dll"]), [])
+        # Qt6Gui links d3d11/d3d12/dxgi and qwindows links d3d9 – loaded, but no device
+        self.assertEqual(gpu_guard.gpu_render_modules(["d3d9.dll", "d3d11.dll", "d3d12.dll", "dxgi.dll"]), [])
+        # a created device pulls in the driver (or WARP without a GPU)
+        self.assertEqual(gpu_guard.gpu_render_modules(["d3d11.dll", "nvwgf2umx.dll"]), ["nvwgf2umx.dll"])
+        self.assertEqual(gpu_guard.gpu_render_modules(["d3d11.dll", "d3d10warp.dll"]), ["d3d10warp.dll"])
 
     def test_loaded_modules_works_here(self):
         mods = gpu_guard.loaded_modules()
@@ -84,6 +88,30 @@ class GpuGuardTest(unittest.TestCase):
             os.environ.pop("QT_WIDGETS_RHI", None)
             if old is not None:
                 os.environ["QT_WIDGETS_RHI"] = old
+
+    @unittest.skipUnless(sys.platform == "win32", "Direct3D only on Windows")
+    def test_detector_sees_a_real_direct3d_device(self):
+        """Positive control: once a Direct3D 11 device exists (GPU driver, or WARP on
+        machines without a GPU), the guard must notice – otherwise its 'no GPU' is worthless."""
+        import subprocess
+        code = (
+            "import ctypes, sys\n"
+            "sys.path.insert(0, 'src')\n"
+            "from steam_idle.qt_ui import gpu_guard\n"
+            "assert not gpu_guard.gpu_render_modules(), gpu_guard.gpu_render_modules()\n"
+            "d3d = ctypes.WinDLL('d3d11')\n"
+            "dev = ctypes.c_void_p(); ctx = ctypes.c_void_p(); lvl = ctypes.c_uint()\n"
+            "for driver in (1, 5):  # HARDWARE, then WARP\n"
+            "    hr = d3d.D3D11CreateDevice(None, driver, None, 0, None, 0, 7,\n"
+            "        ctypes.byref(dev), ctypes.byref(lvl), ctypes.byref(ctx))\n"
+            "    if hr == 0: break\n"
+            "print('HR', hr, 'GPU', ','.join(gpu_guard.gpu_render_modules()))\n"
+        )
+        root = Path(__file__).resolve().parents[1]
+        out = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("HR 0", out.stdout)
+        self.assertNotRegex(out.stdout.strip(), r"GPU $", "device created but the guard saw no driver library")
 
     def test_no_gpu_rendering_code_in_the_qt_interface(self):
         """Qt Quick/QML, OpenGL or WebEngine would draw through the GPU and wake up
