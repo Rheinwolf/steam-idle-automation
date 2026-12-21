@@ -259,5 +259,5 @@ jobs:
       - name: Turn "later" on the release page into links
         run: |
           gh api "repos/$GH_REPO/releases/tags/v$VERSION" > release.json
-          python3 packaging/release_notes.py --links "$VERSION" "$GH_REPO" release.json > notes.md
+          python3 packaging/release_notes.py --links "$VERSION" "$GH_REPO" < release.json > notes.md
           gh release edit "v$VERSION" --notes-file notes.md
