@@ -6,7 +6,8 @@
 
 ``python packaging/gen_mcp_files.py`` writes them, ``--check`` only compares (CI, tests/test_mcp_plugin.py).
 The extension carries the program's version (VERSION). ``--check`` ignores an older version number, so a new
-release needs no commit for it: the builds and the release make fresh files (``--mcpb <file>`` = only that one).
+release needs no commit for it: the builds and the release make fresh files (``--mcpb`` = only that one,
+as ``SteamIdleAutomation-v<version>-Claude-Extension.mcpb`` in the main folder, for the release page).
 """
 from __future__ import annotations
 
@@ -126,9 +127,9 @@ def main() -> int:
         return 1 if old else 0
     if "--mcpb" in sys.argv[1:]:
         version = program_version()
-        target = Path(sys.argv[sys.argv.index("--mcpb") + 1])
+        target = ROOT / f"SteamIdleAutomation-v{version}-Claude-Extension.mcpb"
         target.write_bytes(mcpb(offline_json(version), version))
-        print(f"{target}  v{version}")
+        print(target.name)
         return 0
     for path, raw in outputs(program_version()).items():
         path.parent.mkdir(parents=True, exist_ok=True)

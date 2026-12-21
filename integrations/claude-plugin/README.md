@@ -19,6 +19,6 @@ Nothing to type in. The key stays on this PC, the plugin only talks to `127.0.0.
 | `server/offline.json` | what Claude sees while the program is closed (generated) |
 | `skills/steam-idle-automation/SKILL.md` | teaches Claude to use the tools well: status first, statistics instead of paging through thousands of games, always ask before achievements |
 | `.claude-plugin/plugin.json`, `.mcp.json` | the plugin |
-| `manifest.json`, `icon.png` | the Claude Desktop extension (`python packaging/gen_mcp_files.py --mcpb <file>`) |
+| `manifest.json`, `icon.png` | the Claude Desktop extension (`python packaging/gen_mcp_files.py --mcpb`) |
 
 Other AI apps (ChatGPT, Gemini, Cursor …) need none of this: *Other AI apps…* in the program shows the text to copy. More: [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants) · [docs/MCP.md](../../docs/MCP.md).

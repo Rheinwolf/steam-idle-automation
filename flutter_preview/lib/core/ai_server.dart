@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data' show BytesBuilder;
 
 import 'mcp_core.dart';
 import 'mcp_tools.dart';
@@ -178,6 +179,19 @@ class AiServer {
     await res.close();
   }
 
+  /// The body, or null when it is too big. The rest of a too big one is read and thrown away (up to a
+  /// limit): hanging up in the middle would cost the sender the answer – Windows drops it then.
+  static Future<String?> _readBody(HttpRequest req) async {
+    final buf = BytesBuilder(copy: false);
+    var size = 0;
+    await for (final chunk in req) {
+      size += chunk.length;
+      if (size > kAiMaxBody * 8) return null;
+      if (size <= kAiMaxBody) buf.add(chunk);
+    }
+    return size > kAiMaxBody ? null : utf8.decode(buf.takeBytes(), allowMalformed: true);
+  }
+
   Future<void> _handle(HttpRequest req) async {
     try {
       String? header(String name) => req.headers[name]?.first;
@@ -200,7 +214,7 @@ class AiServer {
           return await _send(
               req, 401, {'error': 'wrong or missing key'}, {'WWW-Authenticate': 'Bearer realm="steam-idle"'});
       }
-      final raw = await RemoteServer.readLimitedBody(req, kAiMaxBody);
+      final raw = await _readBody(req);
       if (raw == null) return await _send(req, 413, {'error': 'bad body'});
       if (raw.isEmpty) return await _send(req, 400, {'error': 'bad body'});
       final Object? payload;

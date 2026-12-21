@@ -106,7 +106,7 @@ jobs:
 
       - name: Claude extension (.mcpb, v3.9.9)
         # The newest plugin file goes into every release by itself, with its own link in the notes.
-        run: python3 packaging/gen_mcp_files.py --mcpb "SteamIdleAutomation-v${{ steps.v.outputs.version }}-Claude-Extension.mcpb"
+        run: python3 packaging/gen_mcp_files.py --mcpb
 
       - name: Build release notes (one section per edition)
         env:
