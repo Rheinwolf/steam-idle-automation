@@ -349,9 +349,8 @@ def export_extension() -> Path:
     src = bundled_extension()
     if src is None:
         raise SetupError(f"{EXTENSION_NAME} is missing")
-    folder = key_vault.key_dir()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = Path(key_vault._inside(folder, EXTENSION_NAME))
+    target = Path(key_vault._inside(key_vault.key_dir(), EXTENSION_NAME))
+    target.parent.mkdir(parents=True, exist_ok=True)
     raw = src.read_bytes()
     if not target.is_file() or target.read_bytes() != raw:
         target.write_bytes(raw)
