@@ -10,6 +10,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
+## [3.8.9] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### 已修复 – 点击“检查更新”时窗口卡死

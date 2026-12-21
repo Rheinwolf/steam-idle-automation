@@ -10,6 +10,11 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
+## [3.8.9] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### Corrigé – La fenêtre se figeait sur « Rechercher une mise à jour »

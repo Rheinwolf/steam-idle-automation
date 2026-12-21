@@ -10,6 +10,11 @@
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
+## [3.8.9] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### 已修正 – 按下「檢查更新」時視窗凍結

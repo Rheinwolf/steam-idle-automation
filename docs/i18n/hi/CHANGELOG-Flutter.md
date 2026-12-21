@@ -9,6 +9,11 @@
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 - **टेस्ट:** +4 (`flutter_preview/test/save_browser_test.dart`)
 
+## [3.8.9] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### जोड़ा गया – Flutter प्रोग्राम 17 भाषाएँ बोलता है

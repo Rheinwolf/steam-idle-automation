@@ -10,6 +10,11 @@
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 - **テスト:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
+## [3.8.9] – 2026-12-21
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### 修正 – 「アップデートを確認」で画面が固まる問題

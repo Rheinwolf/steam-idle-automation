@@ -16,6 +16,15 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **One click to the editor:** *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*.
 - **Right-click in the game list:** *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected.
 - **Options under Advanced, recommended defaults:** search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Changed – Cache and Steam catalog in one place
+- **Everything in one group:** *Themes & Settings → Cache & Steam catalog* now holds the cache folder and storage, the Steam catalog (update, rebuild, prices), the Steam-profile check, the catalog statistics (folded in, no extra window) and the list of all caches – numbered ① to ⑤, each with a short explanation. Click a cache in the list to see what it holds and when it fills. Refresh rules, single caches and the scan speed sit under *Advanced*.
+- **Steam-profile check fixed:** it is one check in two stages – first your library, then the rest of Steam's games with achievements. With a refresh rule shorter than a full pass (for example every 6 hours) the answers went stale before the second stage was reached, so the check started over at the library again and again. Answers now count as fresh for at least 7 days, whatever the rule says.
+- **New options:** what the check covers (*only my library* or *my library, then the rest of the catalog* – recommended) and the pause between two store pages (1–60 s, recommended 2). Both are kept in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Few entries in "App details" are normal:** that cache only fills on demand when claiming free packages, and only for apps the catalog cannot answer (for example the base game of a mod). The explanation now says so.
+
 ## [3.8.8] – 2026-12-21
 
 ### Fixed – Free Packages listed unreleased games
