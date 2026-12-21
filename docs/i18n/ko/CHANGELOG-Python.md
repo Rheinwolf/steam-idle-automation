@@ -12,7 +12,7 @@
 ## [3.9.3] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +10 (`tests/test_self_update.py`, `tests/test_updater.py`)
+- **테스트:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

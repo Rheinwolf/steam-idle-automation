@@ -144,6 +144,27 @@ class WindowsBackend extends SetupBackend {
     }
   }
 
+  /// v3.9.3: "running" means a window (or a game worker), not the bridge an AI
+  /// app keeps open (`SteamIdleAutomation.exe --mcp`): the Setup leaves that one alone.
+  static bool onlyBridges(String commandLines) {
+    final lines = const LineSplitter().convert(commandLines).where((l) => l.trim().isNotEmpty);
+    return lines.isNotEmpty && lines.every((l) => l.contains(' --mcp'));
+  }
+
+  Future<bool> _onlyBridgesRun(String exeName) async {
+    try {
+      final r = await Process.run('powershell', [
+        '-NoProfile',
+        '-NonInteractive',
+        '-Command',
+        "Get-CimInstance Win32_Process -Filter \"Name='$exeName'\" | ForEach-Object { \"> \$(\$_.CommandLine)\" }",
+      ]).timeout(const Duration(seconds: 10));
+      return onlyBridges(r.stdout.toString());
+    } catch (_) {
+      return false;
+    }
+  }
+
   bool _shortcutOnDesktop(AppKind kind) {
     final env = Platform.environment;
     final dirs = [
@@ -169,7 +190,7 @@ class WindowsBackend extends SetupBackend {
           location: found?.$1,
           adminInstall: found?.$3 ?? false,
           installedArch: found == null ? null : peArch('${found.$1}\\$exeName'),
-          running: running.contains(exeName.toLowerCase()),
+          running: running.contains(exeName.toLowerCase()) && !(kind == AppKind.python && await _onlyBridgesRun(exeName)),
           desktopShortcut: _shortcutOnDesktop(kind),
           setupBytes: setup.existsSync() ? setup.lengthSync() : 0,
           expectedFiles: kind == AppKind.python ? pyFiles : flFiles,
