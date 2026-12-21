@@ -31,9 +31,13 @@ class ReleaseWorkflowTest(unittest.TestCase):
         m = re.search(r"\n  deploy:\n((?:    .*\n|\n)*)", self.text)
         self.assertIsNotNone(m, "release.yml needs a deploy job")
         job = m.group(1)
-        self.assertIn("name: release", job)
-        self.assertIn("releases/tag/v${{ needs.release.outputs.version }}", job)
+        self.assertIn("bash packaging/record_deployment.sh", job)
+        self.assertIn("VERSION: ${{ needs.release.outputs.version }}", job)
         self.assertIn("deployments: write", job)
+        # v3.7.3: a failed build still records the version (as "failure"), no gap
+        self.assertIn("needs.release.result == 'success'", job)
+        # the job key `environment:` would add a second, unnamed deployment on "main"
+        self.assertNotIn("environment:", job)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         self.assertGreaterEqual(len(builds), 7)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
@@ -71,7 +75,8 @@ class ReleaseWorkflowTest(unittest.TestCase):
     def test_manual_deployment_workflow(self):
         text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", text)
-        self.assertIn("name: release", text)
+        self.assertIn("bash tools/packaging/record_deployment.sh", text)
+        self.assertNotIn("    environment:", text)
         self.assertIn("deployments: write", text)
         # The typed version reaches the shell only as an environment variable.
         runs = re.findall(r"run: \|\n((?:          .*\n|\n)*)", text)
@@ -79,6 +84,27 @@ class ReleaseWorkflowTest(unittest.TestCase):
         for run in runs:
             self.assertNotIn("${{", run)
         self.assertIn('VERSION: ${{ inputs.version }}', text)
+        self.assertIn('NOTE: ${{ inputs.note }}', text)
+
+    def test_deployments_are_told_apart(self):
+        """v3.7.3: every deployment names its version (ref = tag, description)
+        instead of all reading "release" on "main"."""
+        script = (WORKFLOW.parents[2] / "packaging" / "record_deployment.sh").read_text(encoding="utf-8")
+        self.assertIn('tag="v$version"', script)
+        self.assertIn("ref: $ref", script)
+        self.assertIn('--arg ref "$tag"', script)
+        self.assertIn('description="Steam Idle Automation $tag"', script)
+        self.assertIn('environment: "release"', script)
+        self.assertIn("required_contexts: []", script)
+        self.assertIn("environment_url: $url", script)
+        self.assertIn('release_url="https://github.com/$repo/releases/tag/$tag"', script)
+        self.assertIn("*[!0-9.]*", script)  # only digits and dots reach the API
+        # the one-off rebuild records every release oldest first, after a typed confirmation
+        rebuild = (WORKFLOW.parent / "rebuild-deployments.yml").read_text(encoding="utf-8")
+        self.assertIn('"$CONFIRM" != "REPLACE"', rebuild)
+        self.assertIn("sort -V -u", rebuild)
+        self.assertIn("bash packaging/record_deployment.sh", rebuild)
+        self.assertLess(rebuild.index("List every release"), rebuild.index("Delete all existing"))
 
     def test_manual_deployment_adds_a_missing_package(self):
         text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")

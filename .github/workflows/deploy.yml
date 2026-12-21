@@ -1,7 +1,8 @@
 name: Record a deployment
 
-# Records an EXISTING release as a GitHub deployment (environment "release")
-# without building the programs again. If that version has no package on
+# Records an EXISTING release as a GitHub deployment (environment "release",
+# ref = the release tag, description = the version; see
+# packaging/record_deployment.sh) without building the programs again. If that version has no package on
 # ghcr.io yet, it is built once from the release tag and pushed. New releases do this on their own (job
 # "deploy" in release.yml); this is for versions released before that, or when
 # a build job had to be re-run.
@@ -11,6 +12,10 @@ on:
       version:
         description: "Version without the v, e.g. 3.5.6"
         required: true
+      note:
+        description: "Optional note for the description, e.g. 'Flutter downloads missing'"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -22,9 +27,6 @@ jobs:
       contents: read
       deployments: write
       packages: write
-    environment:
-      name: release
-      url: https://github.com/${{ github.repository }}/releases/tag/v${{ inputs.version }}
     steps:
       - name: Check that the release exists
         env:
@@ -66,3 +68,22 @@ jobs:
           fi
           docker build -t "$image" .
           docker push "$image"
+
+      - name: Check out the deployment script (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 tools
+          cd tools
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Record the deployment (environment "release")
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NOTE: ${{ inputs.note }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          bash tools/packaging/record_deployment.sh "$VERSION" success "$NOTE"

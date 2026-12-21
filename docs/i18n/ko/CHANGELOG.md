@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.3] – 2026-12-21
+
+### 변경 – 모든 배포가 자신의 버전을 표시
+- **구분 가능:** GitHub 페이지의 *Deployments* 아래 각 항목에 이제 릴리스 태그(예: `v3.7.3`)와 설명 "Steam Idle Automation v3.7.3"이 표시됩니다. 이전에는 모두 "main"의 "release"로만 보였습니다.
+- **빠짐 없음:** 다운로드 하나를 빌드하지 못해도 해당 버전은 (실패로 표시되어) 기록되며 빠지지 않습니다. 배포가 없던 v3.6.5와 v3.6.7은 나중에 추가했습니다.
+
 ## [3.7.2] – 2026-12-21
 
 ### 변경 – 이제 어디서나 Steam 자체 steamclient64.dll이 기본값
