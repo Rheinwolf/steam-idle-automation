@@ -3,7 +3,7 @@ name: Release and package
 # Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
 # both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
 # programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
-# program and the phone app, "nothing new" in one sentence (packaging/release_notes.py, v3.9.9):
+# program and the phone app, "No individual changes" if there are none (packaging/release_notes.py, v3.9.9):
 # - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
 #   server image with a Steam client (:X.Y.Z-server, :server)
 # - Windows: ONE animated Windows Setup (v3.6.7) for both programs and both

@@ -36,9 +36,8 @@ class ReleaseNotesTest(unittest.TestCase):
     def write(self, name, text):
         (self.root / name).write_text(f"# C\n\n## [1.2.3] – x\n\n{text}\n\n## [1.2.2] – x\n\nolder\n", encoding="utf-8")
 
-    def test_sections_without_own_changes_say_so_in_one_sentence(self):
+    def test_sections_without_own_changes_say_so_without_a_reference(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
-        self.assertNotIn("No individual changes", text)
         self.assertNotIn("Single files", text)
         self.assertNotIn("Tests:", text)
         self.assertNotIn("older", text)
@@ -48,12 +47,12 @@ class ReleaseNotesTest(unittest.TestCase):
         self.assertIn("## 🎯 Flutter/Dart\n\n#### Fixed – Y", text)
         self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
 
-    def test_without_shared_changes_nothing_points_upwards(self):
+    def test_without_shared_changes_the_section_is_left_out(self):
         (self.root / "CHANGELOG.md").write_text("# C\n\n## [1.2.2]\n\nold\n", encoding="utf-8")
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertNotIn("✨", text)
-        self.assertNotIn("above", text)
-        self.assertEqual(text.count(release_notes.NOTHING_AT_ALL), 2)
+        self.assertNotIn("shared change log", text)
+        self.assertEqual(text.count(release_notes.NOTHING_NEW), 2)
 
     def test_download_table(self):
         table = release_notes.downloads("1.2.3", "o/r")

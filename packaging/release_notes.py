@@ -7,7 +7,7 @@ On top a table: the platform on the left, on the right one box for the Setup and
 one for the Portable, each with links and a short description (v3.9.9; GitHub
 needs HTML for the tall platform cell). Below it the changes both programs share,
 then a section per program and for the phone app. A program without changes of its
-own gets one short sentence; lists of new tests stay in the change logs.
+own just says "No individual changes"; lists of new tests stay in the change logs.
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
@@ -28,34 +28,36 @@ SHARED = ("## ✨ What's new in both programs", "CHANGELOG.md")
 OWN = (("## 🐍 Python/Tkinter", "CHANGELOG-Python.md"),
        ("## 🎯 Flutter/Dart", "CHANGELOG-Flutter.md"),
        ("## 📱 Phone app (Android + iPhone)", "CHANGELOG-Mobile.md"))
-NOTHING_NEW = "Nothing new here, only the general changes above."
-NOTHING_AT_ALL = "Nothing new here this time."
-_UNZIP = "Unzip and start, nothing is installed. Both programs in one ZIP."
+NOTHING_NEW = "No individual changes."
+_UNZIP = "both programs in one ZIP: unzip it anywhere and start the one you want, nothing is installed"
 # platform, [(box, [(label, file)], description)]; packaging/pack_portables.sh makes the Portable ZIPs
 DOWNLOADS = (
-    ("🪟 <b>Windows</b>", [
+    ("🪟&nbsp;<b>Windows</b><br>(x64&nbsp;+&nbsp;ARM64)", [
         ("📦 Setup", [("Windows Setup (.exe)", "Windows-Setup.exe")],
-         "One Setup for both programs: choose Python, Flutter or both. Picks x64 or ARM64 by itself."),
+         "one animated Setup for both programs: choose Python, Flutter or both; it picks x64 or ARM64 by itself and "
+         "shows what is new and what gets updated (from which version to which)"),
         ("🎒 Portable", [("x64 (.zip)", "Windows-x64-Portable.zip"), ("ARM64 (.zip)", "Windows-arm64-Portable.zip")],
          _UNZIP)]),
-    ("🐧 <b>Linux</b>", [
+    ("🐧&nbsp;<b>Linux</b>", [
         ("📦 Setup", [("x86_64 (.run)", "Linux-x86_64-Setup.run"), ("ARM64 (.run)", "Linux-arm64-Setup.run")],
-         "One Setup for both programs: start it with <code>sh file.run</code>."),
+         "one Setup for both programs: start it with <code>sh file.run</code> (or make it executable and "
+         "double-click), pick Python, Flutter or both; it shows new install or update"),
         ("🎒 Portable", [("x86_64 (.zip)", "Linux-x86_64-Portable.zip"), ("ARM64 (.zip)", "Linux-arm64-Portable.zip")],
          _UNZIP)]),
-    ("🍏 <b>macOS</b><br>(Apple Silicon)", [
+    ("🍏&nbsp;<b>macOS</b><br>(Apple&nbsp;Silicon)", [
         ("📦 Setup", [("macOS Setup (.dmg)", "macOS-Setup.dmg")],
-         "Both programs in one disk image: drag the one(s) you want into <i>Applications</i>."),
+         "both programs in one disk image: drag the one(s) you want into <i>Applications</i>"),
         ("🎒 Portable", [("macOS Portable (.zip)", "macOS-Portable.zip")], _UNZIP)]),
-    ("📱 <b>Android</b>", [
-        ("📱 App", [("Android app (.apk)", "Android.apk")], "Remote control for the PC programs.")]),
-    ("📲 <b>iPhone</b>", [
+    ("📱&nbsp;<b>Android</b><br>(phone&nbsp;app)", [
+        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the PC programs")]),
+    ("📲&nbsp;<b>iPhone</b><br>(phone&nbsp;app)", [
         ("📲 App", [("iPhone app (.ipa)", "iOS-unsigned.ipa")],
-         "Remote control for the PC programs. Unsigned: install it with Sideloadly (iOS 17 or newer).")]),
-    ("🤖 <b>Claude</b>", [
+         "remote control for the PC programs: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
+         "install it with Sideloadly")]),
+    ("🤖&nbsp;<b>Claude</b>", [
         ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],
-         "Connects the Claude app with the programs: open the file, click <i>Install</i>, then press "
-         "<i>Connect Claude</i> under <i>Settings → AI assistants</i>.")]),
+         "connects the Claude app with the programs: open the file, click <i>Install</i>, then press "
+         "<i>Connect Claude</i> under <i>Settings → AI assistants</i>")]),
 )
 # built after the release by mac-files.yml
 LATER = ("macOS-Setup.dmg", "macOS-Portable.zip", "iOS-unsigned.ipa")
@@ -100,7 +102,7 @@ def downloads(version: str, repo: str) -> str:
             left = f"<td{tall}>{platform}</td>" if i == 0 else ""
             links = " · ".join(LATER_BOX.format(label=label, name=name) if name in LATER
                                else box(version, repo, label, name) for label, name in files)
-            rows.append(f"<tr>{left}<td><b>{title}:</b> {links}<br>{text}</td></tr>")
+            rows.append(f"<tr>{left}<td><b>{title}:</b> {links} – {text}</td></tr>")
     rows += ["</table>", "", "<sub>Mac and iPhone files follow after the release. You don't need the "
              "<code>…-Update.zip</code> files, the built-in updater uses them.</sub>"]
     return "\n".join(rows)
@@ -117,7 +119,7 @@ def build(version: str, repo: str, root: Path = ROOT) -> str:
     if shared:
         parts += [SHARED[0], shared]
     for heading, name in OWN:
-        parts += [heading, own_changes(read(name)) or (NOTHING_NEW if shared else NOTHING_AT_ALL)]
+        parts += [heading, own_changes(read(name)) or NOTHING_NEW]
     return "\n\n".join(parts) + "\n"
 
 
