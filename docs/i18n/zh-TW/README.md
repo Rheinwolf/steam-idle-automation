@@ -92,15 +92,15 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 本程式使用 **MCP**（Model Context Protocol），這是 Claude、ChatGPT/Codex、Gemini CLI、Cursor、VS Code、Windsurf、LM Studio 等眾多應用程式都能理解的開放標準。一個介面適用所有 AI——沒有哪個需要專屬介面。
 
 1. *設定 → AI 助理（MCP）→ 允許 AI 助理。*
-2. 點擊 **連接 Claude Desktop**——或點 **其他 AI 應用程式…**，選擇你的應用程式並複製顯示的文字。
-3. 完全結束 AI 應用程式並重新啟動。問它：「Steam Idle Automation 進度如何？」
+2. 點選 **連線 Claude** → **在 Claude 中開啟擴充功能**，並在 Claude 中確認 *安裝*。其他 AI 應用：**其他 AI 應用…**，選擇應用並複製顯示的文字。
+3. 視窗顯示三盞燈；Claude 連線後第三盞燈變綠。問 Claude：*「我的 Steam 收藏庫進展如何？」*
 
 - **隨時可用（唯讀）：** 三種模式的狀態與剩餘時間 · 依名稱、狀態、進度、時數或未解鎖成就搜尋大型清單（數千款遊戲）· 清單統計 · 在所有清單中尋找某款遊戲 · 記錄（已過濾機密）· 事件（執行結束、達到目標、新增遊戲包）· 17 種語言的本手冊。
 - **僅在 *允許控制* 時：** 啟動/停止遊戲時數、成就與 Free Packages · 重新載入收藏庫 · 同時執行的遊戲數 · 啟動/停止單一遊戲。成就還需要你在聊天中說 *可以*：AI 必須先詢問。
 - **預設關閉。** 控制是第二個獨立開關（會確認一次）。
 - **只監聽 127.0.0.1**——你的網路和網際網路上的任何東西都連不到它。
 - 絕不洩漏 Steam Web API 金鑰、登入 Cookie、手機配對碼或其密鑰。記錄行會被過濾。
-- 📖 [Wiki: AI 助理（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-TW-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AI 助理（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-TW-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 
 ## 路線圖

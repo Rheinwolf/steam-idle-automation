@@ -94,15 +94,15 @@
 يتحدث البرنامج **MCP** (Model Context Protocol)، المعيار المفتوح الذي تفهمه Claude وChatGPT/Codex وGemini CLI وCursor وVS Code وWindsurf وLM Studio وغيرها كثير. واجهة واحدة لكل ذكاء اصطناعي – لا يحتاج أيٌّ منها واجهته الخاصة.
 
 1. *الإعدادات ← مساعدو الذكاء الاصطناعي (MCP) ← السماح لمساعدي الذكاء الاصطناعي.*
-2. انقر **ربط Claude Desktop** – أو **تطبيقات ذكاء اصطناعي أخرى…**، واختر تطبيقك وانسخ النص المعروض.
-3. أغلق تطبيق الذكاء الاصطناعي تمامًا ثم شغّله من جديد. اسأل: *«إلى أين وصل Steam Idle Automation؟»*
+2. انقر **ربط Claude** ← **فتح الإضافة في Claude** وأكّد *تثبيت* في Claude. تطبيق ذكاء اصطناعي آخر: **تطبيقات ذكاء اصطناعي أخرى…**، اختره وانسخ النص المعروض.
+3. تعرض النافذة ثلاثة مصابيح؛ يصبح الثالث أخضر حالما يتصل Claude. اسأل Claude: *«إلى أين وصلت مكتبة Steam الخاصة بي؟»*
 
 - **دائمًا (قراءة فقط):** حالة الأوضاع الثلاثة مع الوقت المتبقي · البحث في القوائم الكبيرة (آلاف الألعاب) بالاسم أو الحالة أو التقدم أو الساعات أو الإنجازات المتبقية · إحصاءات قائمة · العثور على لعبة في كل القوائم · السجل (مع حجب الأسرار) · الأحداث (انتهاء جولة، بلوغ الهدف، إضافة حزم) · هذا الدليل بـ 17 لغة.
 - **فقط مع *السماح بالتحكم*:** بدء/إيقاف وقت اللعب والإنجازات وFree Packages · إعادة تحميل المكتبة · عدد الألعاب معًا · بدء/إيقاف لعبة واحدة. تحتاج الإنجازات أيضًا إلى *موافقتك* في المحادثة: يجب أن يسأل الذكاء الاصطناعي أولًا.
 - **مُطفأ افتراضيًا.** التحكم مفتاح ثانٍ منفصل (يطلب التأكيد مرة).
 - يستمع على **127.0.0.1 فقط** – لا شيء في شبكتك أو على الإنترنت يصل إليه.
 - لا يسلّم أبدًا مفتاح Steam Web API ولا ملفات تعريف الدخول ولا رمز الهاتف أو سرّه. تُرشَّح أسطر السجل.
-- 📖 [Wiki: مساعدو الذكاء الاصطناعي (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: مساعدو الذكاء الاصطناعي (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 
 ## خارطة الطريق

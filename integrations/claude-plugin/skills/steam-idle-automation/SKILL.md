@@ -7,7 +7,7 @@ description: Answer questions about and control the user's Steam Idle Automation
 
 The user runs **Steam Idle Automation**, a desktop program that idles their own Steam games for playtime, can unlock achievements and claims free Steam packages. It is connected as the MCP server `steam-idle` (tools `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help`, and – only if the user allowed control – `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game`).
 
-If these tools are missing, tell the user to turn on *Settings → AI assistants (MCP) → Allow AI assistants* in the program and click *Connect Claude Desktop* (or follow the wiki page *AI assistants*), then restart this app.
+If these tools are missing, tell the user to turn on *Settings → AI assistants (MCP) → Allow AI assistants* in the program and click *Connect Claude* there (or follow the wiki page *AI assistants*).
 
 ## How to answer
 

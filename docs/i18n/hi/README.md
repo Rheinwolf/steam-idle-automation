@@ -92,15 +92,15 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 प्रोग्राम **MCP** (Model Context Protocol) बोलता है – वह खुला मानक जिसे Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio और कई अन्य समझते हैं। हर AI के लिए एक ही इंटरफ़ेस – किसी को अपना अलग नहीं चाहिए।
 
 1. *सेटिंग्स → AI असिस्टेंट (MCP) → AI असिस्टेंट की अनुमति दें।*
-2. **Claude Desktop जोड़ें** पर क्लिक करें – या **अन्य AI ऐप…** में अपना ऐप चुनें और दिखाया गया टेक्स्ट कॉपी करें।
-3. AI ऐप को पूरी तरह बंद करके फिर से शुरू करें। पूछें: *“Steam Idle Automation कितना आगे है?”*
+2. **Claude जोड़ें** → **एक्सटेंशन को Claude में खोलें** पर क्लिक करें और Claude में *Install* की पुष्टि करें। दूसरा AI ऐप: **अन्य AI ऐप…**, उसे चुनें और दिखाया गया टेक्स्ट कॉपी करें।
+3. विंडो में तीन लैंप हैं; Claude के जुड़ते ही तीसरा हरा हो जाता है। Claude से पूछें: *"मेरी Steam लाइब्रेरी कहाँ तक पहुँची?"*
 
 - **हमेशा (केवल पढ़ना):** तीनों मोड की स्थिति और बचा समय · बड़ी सूचियों (हज़ारों गेम) में नाम, स्थिति, प्रगति, घंटे या बचे अचीवमेंट से खोज · किसी सूची के आँकड़े · किसी गेम को हर जगह ढूँढना · लॉग (गुप्त जानकारी हटाई गई) · घटनाएँ (रन पूरा, लक्ष्य पूरा, पैकेज जुड़े) · 17 भाषाओं में यह मैनुअल।
 - **केवल *नियंत्रण की अनुमति* के साथ:** प्लेटाइम, अचीवमेंट और Free Packages शुरू/बंद · लाइब्रेरी फिर से लोड · एक साथ गेम · एक गेम शुरू/बंद। अचीवमेंट के लिए चैट में आपकी *हाँ* भी ज़रूरी है: AI को पहले पूछना होगा।
 - **डिफ़ॉल्ट रूप से बंद।** नियंत्रण एक दूसरा, अलग स्विच है (एक बार पूछता है)।
 - **सिर्फ़ 127.0.0.1** पर सुनता है – आपके नेटवर्क या इंटरनेट से कोई नहीं पहुँच सकता।
 - Steam Web API कुंजी, लॉगिन कुकीज़, फ़ोन कोड या उसका सीक्रेट कभी नहीं देता। लॉग पंक्तियाँ फ़िल्टर होती हैं।
-- 📖 [Wiki: AI असिस्टेंट (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AI असिस्टेंट (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 
 ## रोडमैप

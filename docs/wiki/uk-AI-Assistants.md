@@ -6,23 +6,25 @@
 
 Уявіть MCP як універсальну розетку: програма – розетка, кожен ШІ-застосунок приносить ту саму вилку.
 
-> Версія Python (з 3.5.3). Версія Flutter з'явиться згодом.
+> В обох програмах: Python з 3.5.3, Flutter з 3.9.9.
 
 ## Увімкнення (2 кліки)
 
 1. *Налаштування → ШІ-асистенти (MCP) → Дозволити ШІ-асистентів.*
-2. Натисніть **Під'єднати Claude Desktop** – або **Інші ШІ-застосунки…**, виберіть застосунок і скопіюйте показаний текст.
-3. Повністю закрийте ШІ-застосунок і запустіть знову. Запитайте: *«Як справи у Steam Idle Automation?»*
+2. Натисніть **Під'єднати Claude** → **Відкрити розширення в Claude** і підтвердьте *Встановити* в Claude. Інший ШІ-застосунок: **Інші ШІ-застосунки…**, виберіть його і скопіюйте показаний текст.
+3. Вікно показує три лампочки; третя стає зеленою, щойно Claude звернувся до програми. Запитайте Claude: *«Як справи з моєю бібліотекою Steam?»*
 
 Не закривайте програму: ШІ спілкується з нею, поки вона працює. Якщо вона закрита, ШІ отримує зрозумілу відповідь «запустіть програму».
 
-З версії 3.5.4 кнопка знаходить і нові версії Claude Desktop, які зберігають налаштування в `%LOCALAPPDATA%\Claude-Data\claude_<id>\`, а не в `%APPDATA%\Claude\`.
+Від 3.9.9 Claude під'єднується через власне маленьке розширення. Воно ніколи не запускає і не блокує програму, тому не заважає оновленню. Найновіший файл є в кожному випуску (*Claude extension*, `.mcpb`).
+
+**Інший спосіб: як плагін (Claude Code, вкладка Code):** У Claude: + → Plugins → Add marketplace, вставте `Rheinwolf/steam-idle-automation`, потім Install. Або в терміналі: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
 ## Який застосунок, який спосіб?
 
 | ШІ-застосунок | Як | Де |
 |---|---|---|
-| Claude Desktop | кнопка *Під'єднати Claude Desktop* | записується за вас |
+| Claude Desktop | кнопка *Під'єднати Claude* | розширення, нічого вводити не треба |
 | Claude Code | один рядок у терміналі (`claude mcp add …`) | *Інші ШІ-застосунки…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | вставити JSON у їхній `mcp.json`/`settings.json` | *Інші ШІ-застосунки…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *Інші ШІ-застосунки…* |
@@ -54,6 +56,6 @@
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 Подробиці для розробників: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).
