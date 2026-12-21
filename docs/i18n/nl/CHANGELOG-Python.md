@@ -4,6 +4,16 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.0.1] – 2026-12-22
+
+### Gewijzigd – Nieuw venster (Qt)
+- **Vloeiend en modern:** het programma opent met een nieuw venster. Lijsten scrollen vloeiend en stoppen op hele rijen, en het ziet er op Windows, macOS en Linux hetzelfde uit. Alle pagina's en alle opties zijn verhuisd.
+- **Designs en rondlopend licht:** kant-en-klare designs of eigen kleuren, plus een gekleurd licht dat rond het venster, de kaarten of de tabel loopt. Alles is instelbaar en kan uit.
+- **Geen grafische overlay:** het venster tekent zonder Direct3D en OpenGL, dus MSI Afterburner en RivaTuner blijven buiten beeld.
+- **Het klassieke venster blijft voorlopig:** *Klassiek venster* linksonder start het programma daarmee opnieuw, *Nieuw venster (Qt)* in de instellingen daarvan brengt je terug. Lopende games gaan door.
+- **Goed om te weten:** de download is groter omdat Qt wordt meegeleverd. Waar het nieuwe venster niet kan openen (bijvoorbeeld macOS vóór 14), opent vanzelf het klassieke.
+- **Tests:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

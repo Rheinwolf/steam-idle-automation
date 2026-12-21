@@ -25,6 +25,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
+| `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `test_appid` | 480 | game for the test button |
 
 ## Library
