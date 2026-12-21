@@ -9,6 +9,7 @@ import 'dart:math' as math;
 // ignore_for_file: avoid_relative_lib_imports
 import '../lib/core/ach_schema.dart';
 import '../lib/core/achievement_view.dart';
+import '../lib/core/stats_editor.dart';
 import '../lib/core/steam_ffi.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
@@ -302,6 +303,135 @@ Future<void> _manageAchievements(
   }
 }
 
+/// Stats editor (B): reset / set / list numeric stats (`STAT_*` lines, same as the Python worker).
+Future<void> _manageStats(
+  SteamStats? api,
+  VoidDart runCallbacks, {
+  required int appid,
+  required String steamPath,
+  required bool listAll,
+  required List<(String, String, double)> changes,
+  required bool reset,
+  required bool resetAchievements,
+  required double saveWait,
+}) async {
+  if (api == null) {
+    _say('STATUS error No ISteamUserStats interface found in this DLL.');
+    return;
+  }
+  final stats = api.self;
+  try {
+    api.request?.call(stats);
+  } catch (_) {}
+  final allocated = <Pointer<Uint8>>[];
+  Pointer<Uint8> cstr(String text) {
+    final bytes = utf8.encode(text);
+    final p = NativeMem.alloc(bytes.length + 1);
+    p.asTypedList(bytes.length).setAll(0, bytes);
+    allocated.add(p);
+    return p;
+  }
+
+  final buf = NativeMem.alloc(8);
+  allocated.add(buf);
+  double? read(String name, String kind) {
+    final n = cstr(name);
+    if (kind == kStatInt) {
+      final f = api.getStatInt;
+      if (f == null) return null;
+      buf.cast<Int32>()[0] = 0;
+      return f(stats, n, buf.cast<Int32>()) != 0 ? buf.cast<Int32>()[0].toDouble() : null;
+    }
+    final f = api.getStatFloat;
+    if (f == null) return null;
+    buf.cast<Float>()[0] = 0;
+    return f(stats, n, buf.cast<Float>()) != 0 ? buf.cast<Float>()[0] : null;
+  }
+
+  Future<void> store() async {
+    runCallbacks();
+    if (api.storeStats(stats) == 0) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      runCallbacks();
+      api.storeStats(stats);
+    }
+    runCallbacks();
+  }
+
+  try {
+    final defs = listAll ? (steamPath.isEmpty ? <StatDef>[] : StatsEditor.readSchemaSync(Directory(steamPath), appid))
+        : <StatDef>[];
+    // Wait until Steam has delivered the user's stats (first stat or achievement readable).
+    final probe = changes.isNotEmpty ? (changes.first.$1, changes.first.$2)
+        : (defs.isNotEmpty ? (defs.first.name, defs.first.kind == kStatInt ? kStatInt : kStatFloat) : null);
+    for (var i = 0; i < 75; i++) {
+      runCallbacks();
+      if (probe != null ? read(probe.$1, probe.$2) != null : api.getNum(stats) > 0) break;
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    var changed = false;
+    if (reset) {
+      final f = api.resetAll;
+      final ok = f != null && f(stats, resetAchievements ? 1 : 0) != 0;
+      if (ok) await store();
+      _say('STAT_RESET ${ok ? 'ok' : 'failed'}');
+      changed = changed || ok;
+    }
+    if (changes.isNotEmpty) {
+      var count = 0;
+      for (final (name, kind, value) in changes) {
+        final current = read(name, kind);
+        String result;
+        if (current != null && (kind == kStatInt ? current.toInt() == value.toInt() : (current - value).abs() < 1e-9)) {
+          result = 'unchanged';
+        } else {
+          final n = cstr(name);
+          final ok = kind == kStatInt
+              ? (api.setStatInt?.call(stats, n, value.toInt()) ?? 0) != 0
+              : (api.setStatFloat?.call(stats, n, value) ?? 0) != 0;
+          result = ok ? 'set' : 'failed';
+          if (ok) count++;
+        }
+        _say('STAT_SET $result $name');
+      }
+      if (count > 0) await store();
+      _say('STAT_SET_DONE $count/${changes.length}');
+      changed = changed || count > 0;
+    }
+    if (listAll) {
+      for (final d in defs) {
+        final v = read(d.name, d.kind == kStatInt ? kStatInt : kStatFloat);
+        _say('STAT_ITEM ${jsonEncode({
+              'name': d.name,
+              'display': d.display,
+              'kind': d.kind,
+              'value': v,
+              'ok': v != null,
+              'default': d.defaultValue,
+              'min': d.min,
+              'max': d.max,
+              'max_change': d.maxChange,
+              'increment_only': d.incrementOnly,
+              'protected': d.protectedStat,
+            })}');
+      }
+      _say('STAT_LIST_DONE ${defs.length}');
+    }
+    if (changed) {
+      // Give Steam time to send the change to its servers.
+      final end = DateTime.now().add(Duration(milliseconds: (saveWait * 1000).round()));
+      while (DateTime.now().isBefore(end)) {
+        runCallbacks();
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+    }
+  } finally {
+    for (final p in allocated) {
+      NativeMem.free(p);
+    }
+  }
+}
+
 List<String> splitNames(String text) {
   final out = <String>[];
   for (final part in text.split(',')) {
@@ -340,6 +470,12 @@ Future<void> _main(List<String> args) async {
   var listAll = false;
   var unlockNames = <String>[];
   var lockNames = <String>[];
+  var allowProtected = false;
+  var listStats = false;
+  final statChanges = <(String, String, double)>[];
+  var resetStats = false;
+  var resetAchievements = false;
+  var saveWait = 5.0;
 
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
@@ -369,6 +505,23 @@ Future<void> _main(List<String> args) async {
       unlockNames = splitNames(args[++i]);
     } else if (a == '--lock' && i + 1 < args.length) {
       lockNames = splitNames(args[++i]);
+    } else if (a == '--allow-protected') {
+      allowProtected = true;
+    } else if (a == '--list-stats') {
+      listStats = true;
+    } else if (a == '--set-stat' && i + 1 < args.length) {
+      final parsed = StatsEditor.parseSetStat(args[++i]);
+      if (parsed == null) {
+        _say('ERROR --set-stat expects NAME=i:123 or NAME=f:1.5');
+        exit(2);
+      }
+      statChanges.add(parsed);
+    } else if (a == '--reset-stats') {
+      resetStats = true;
+    } else if (a == '--reset-achievements-too') {
+      resetAchievements = true;
+    } else if (a == '--save-wait' && i + 1 < args.length) {
+      saveWait = double.tryParse(args[++i]) ?? 5.0;
     }
   }
 
@@ -405,14 +558,28 @@ Future<void> _main(List<String> args) async {
   }
 
   try {
-    if (listAll || unlockNames.isNotEmpty || lockNames.isNotEmpty) {
+    if (listStats || statChanges.isNotEmpty || resetStats) {
+      await _manageStats(
+        session.stats(),
+        runCallbacks,
+        appid: appid,
+        steamPath: steamPath,
+        listAll: listStats,
+        changes: statChanges,
+        reset: resetStats,
+        resetAchievements: resetAchievements,
+        saveWait: saveWait,
+      );
+    } else if (listAll || unlockNames.isNotEmpty || lockNames.isNotEmpty) {
       await _manageAchievements(
         session.stats(),
         runCallbacks,
         listAll: listAll,
         unlock: unlockNames,
         lock: lockNames,
-        protectedNames: steamPath.isEmpty ? const {} : AchSchema.readProtectedSync(Directory(steamPath), appid),
+        protectedNames: steamPath.isEmpty || allowProtected
+            ? const {}
+            : AchSchema.readProtectedSync(Directory(steamPath), appid),
       );
     } else if (achievementsOnly) {
       await _unlockAchievements(

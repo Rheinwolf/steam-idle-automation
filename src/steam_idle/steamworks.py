@@ -22,7 +22,7 @@ import platform as _platform
 import struct
 import sys
 import time
-from ctypes import POINTER, c_bool, c_char_p, c_int, c_int32, c_uint32, c_void_p, create_string_buffer
+from ctypes import POINTER, c_bool, c_char_p, c_float, c_int, c_int32, c_uint32, c_void_p, create_string_buffer
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
@@ -644,6 +644,113 @@ class Steamworks:
             self._store_stats(stats, store)
         self.run_callbacks()
         return results
+
+    # -- stats (stats editor, B) -------------------------------------------
+    def _stat_functions(self):
+        """``(get_int, get_float, set_int, set_float)``; a missing one is None.
+
+        Modern flat API: ``GetStatInt32``/``GetStatFloat``/``SetStatInt32``/``SetStatFloat``;
+        SDKs before 1.49 exported the overloads as ``GetStat`` (int32) and ``GetStat0`` (float).
+        """
+        def pick(modern: str, old: str, restype, argtypes):
+            return self._stats_fn(modern, restype, argtypes) or self._stats_fn(old, restype, argtypes)
+
+        return (pick("GetStatInt32", "GetStat", c_bool, [c_char_p, POINTER(c_int32)]),
+                pick("GetStatFloat", "GetStat0", c_bool, [c_char_p, POINTER(c_float)]),
+                pick("SetStatInt32", "SetStat", c_bool, [c_char_p, c_int32]),
+                pick("SetStatFloat", "SetStat0", c_bool, [c_char_p, c_float]))
+
+    def _read_stat(self, stats: int, name: bytes, kind: str, get_i, get_f) -> Optional[float]:
+        if kind == "int":
+            if get_i is None:
+                return None
+            out = c_int32(0)
+            return float(out.value) if get_i(stats, name, ctypes.byref(out)) else None
+        if get_f is None:
+            return None
+        outf = c_float(0.0)
+        return float(outf.value) if get_f(stats, name, ctypes.byref(outf)) else None
+
+    def load_user_stats(self, probe: Iterable[tuple[str, str]] = (), timeout: float = 15.0) -> None:
+        """Ask Steam for the user's stats and wait until the first ``probe`` stat answers."""
+        stats = self._user_stats()
+        request = self._stats_fn("RequestCurrentStats", c_bool)
+        if request is not None:
+            request(stats)
+        get_i, get_f, _, _ = self._stat_functions()
+        probe = list(probe)
+        get_num = self._stats_fn("GetNumAchievements", c_uint32)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            self.run_callbacks()
+            if probe:
+                name, kind = probe[0]
+                if self._read_stat(stats, name.encode("utf-8"), kind, get_i, get_f) is not None:
+                    return
+            elif get_num is not None and get_num(stats):
+                return
+            time.sleep(0.2)
+
+    def list_stats(self, defs: Iterable[tuple[str, str]]) -> list[tuple[str, Optional[float]]]:
+        """Current value of every ``(name, kind)`` stat; None = Steam did not answer."""
+        defs = list(defs)
+        self.load_user_stats(defs)
+        stats = self._user_stats()
+        get_i, get_f, _, _ = self._stat_functions()
+        if get_i is None and get_f is None:
+            raise SteamworksError("GetStat is missing in this DLL.")
+        kinds = {"int": "int", "float": "float", "avgrate": "float"}
+        return [(name, self._read_stat(stats, name.encode("utf-8"), kinds.get(kind, "int"), get_i, get_f))
+                for name, kind in defs]
+
+    def set_stats(self, changes: Iterable[tuple[str, str, float]]) -> list[tuple[str, str]]:
+        """Set every ``(name, kind, value)`` stat, then save once.
+
+        Returns ``(name, result)`` pairs, result = ``set``, ``unchanged`` or ``failed``.
+        """
+        changes = list(changes)
+        self.load_user_stats([(n, k) for n, k, _ in changes])
+        stats = self._user_stats()
+        get_i, get_f, set_i, set_f = self._stat_functions()
+        store = self._stats_fn("StoreStats", c_bool)
+        if store is None or (set_i is None and set_f is None):
+            raise SteamworksError("SetStat/StoreStats is missing in this DLL.")
+        results: list[tuple[str, str]] = []
+        changed = 0
+        for name, kind, value in changes:
+            key = name.encode("utf-8")
+            current = self._read_stat(stats, key, kind, get_i, get_f)
+            if kind == "int":
+                want = int(value)
+                if current is not None and int(current) == want:
+                    results.append((name, "unchanged"))
+                    continue
+                ok = bool(set_i and set_i(stats, key, c_int32(want)))
+            else:
+                if current is not None and abs(current - float(value)) < 1e-9:
+                    results.append((name, "unchanged"))
+                    continue
+                ok = bool(set_f and set_f(stats, key, c_float(float(value))))
+            results.append((name, "set" if ok else "failed"))
+            changed += int(ok)
+        if changed:
+            self._store_stats(stats, store)
+        self.run_callbacks()
+        return results
+
+    def reset_all_stats(self, achievements_too: bool = False) -> bool:
+        """Steam's ``ResetAllStats``: every stat back to its default (optionally every achievement too)."""
+        self.load_user_stats()
+        stats = self._user_stats()
+        reset = self._stats_fn("ResetAllStats", c_bool, [c_bool])
+        store = self._stats_fn("StoreStats", c_bool)
+        if reset is None or store is None:
+            raise SteamworksError("ResetAllStats is missing in this DLL.")
+        if not reset(stats, bool(achievements_too)):
+            return False
+        self._store_stats(stats, store)
+        self.run_callbacks()
+        return True
 
     def unlock_all_achievements(self) -> tuple[int, int]:
         """Unlock every achievement at once. Returns (newly_unlocked, total)."""

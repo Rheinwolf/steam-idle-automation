@@ -240,6 +240,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.3.4 | Cachebeheer live en correct, Free Packages-cache met alle soorten | ✅ |
 | 1.3.5 | Voorbeeld-Windows-setup voor elke pull request (testen vóór de release) | ✅ |
 | 1.3.6 | AES-256-versleuteling van alle geheimen op elk systeem + verhuispakket (Argon2id) | ✅ |
+| 1.3.7 | Statistieken- & prestatie-editor (waarden wijzigen zoals SAM/SGI, back-ups, 20 opties) | ✅ |
 
 ## Community
 

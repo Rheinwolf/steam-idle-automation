@@ -38,6 +38,18 @@ typedef GetAchTimeDart = int Function(
 typedef _GetAttrNative = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
 typedef GetAttrDart = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
 
+// stats (stats editor, B)
+typedef _GetStatIntNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Int32> out);
+typedef GetStatIntDart = int Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Int32> out);
+typedef _GetStatFloatNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Float> out);
+typedef GetStatFloatDart = int Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Float> out);
+typedef _SetStatIntNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name, Int32 value);
+typedef SetStatIntDart = int Function(Pointer<Void> self, Pointer<Uint8> name, int value);
+typedef _SetStatFloatNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name, Float value);
+typedef SetStatFloatDart = int Function(Pointer<Void> self, Pointer<Uint8> name, double value);
+typedef _ResetAllNative = Uint8 Function(Pointer<Void> self, Uint8 achievementsToo);
+typedef ResetAllDart = int Function(Pointer<Void> self, int achievementsToo);
+
 // steamclient exports + ISteamClient017 methods
 typedef _CreateInterfaceNative = Pointer<Void> Function(Pointer<Uint8> name, Pointer<Int32> code);
 typedef _CreateInterfaceDart = Pointer<Void> Function(Pointer<Uint8> name, Pointer<Int32> code);
@@ -114,6 +126,11 @@ class SteamStats {
     this.request,
     this.getTime,
     this.getAttr,
+    this.getStatInt,
+    this.getStatFloat,
+    this.setStatInt,
+    this.setStatFloat,
+    this.resetAll,
   });
 
   final Pointer<Void> self;
@@ -126,6 +143,11 @@ class SteamStats {
   final BoolSelfDart storeStats;
   final GetAchTimeDart? getTime;
   final GetAttrDart? getAttr;
+  final GetStatIntDart? getStatInt;
+  final GetStatFloatDart? getStatFloat;
+  final SetStatIntDart? setStatInt;
+  final SetStatFloatDart? setStatFloat;
+  final ResetAllDart? resetAll;
 }
 
 /// True when [path] names Steam's own client library rather than a game's steam_api.
@@ -238,6 +260,20 @@ class FlatSteamSession extends SteamSession {
       getAttr: has('GetAchievementDisplayAttribute')
           ? lib.lookupFunction<_GetAttrNative, GetAttrDart>('${p}GetAchievementDisplayAttribute')
           : null,
+      // SDKs before 1.49 exported the overloads as GetStat (int32) / GetStat0 (float)
+      getStatInt: has('GetStatInt32')
+          ? lib.lookupFunction<_GetStatIntNative, GetStatIntDart>('${p}GetStatInt32')
+          : (has('GetStat') ? lib.lookupFunction<_GetStatIntNative, GetStatIntDart>('${p}GetStat') : null),
+      getStatFloat: has('GetStatFloat')
+          ? lib.lookupFunction<_GetStatFloatNative, GetStatFloatDart>('${p}GetStatFloat')
+          : (has('GetStat0') ? lib.lookupFunction<_GetStatFloatNative, GetStatFloatDart>('${p}GetStat0') : null),
+      setStatInt: has('SetStatInt32')
+          ? lib.lookupFunction<_SetStatIntNative, SetStatIntDart>('${p}SetStatInt32')
+          : (has('SetStat') ? lib.lookupFunction<_SetStatIntNative, SetStatIntDart>('${p}SetStat') : null),
+      setStatFloat: has('SetStatFloat')
+          ? lib.lookupFunction<_SetStatFloatNative, SetStatFloatDart>('${p}SetStatFloat')
+          : (has('SetStat0') ? lib.lookupFunction<_SetStatFloatNative, SetStatFloatDart>('${p}SetStat0') : null),
+      resetAll: has('ResetAllStats') ? lib.lookupFunction<_ResetAllNative, ResetAllDart>('${p}ResetAllStats') : null,
     );
   }
 }
@@ -251,7 +287,15 @@ class SteamClientSession extends SteamSession {
   static const userStatsVersion = 'STEAMUSERSTATS_INTERFACE_VERSION012';
   static const slotCreatePipe = 0, slotReleasePipe = 1, slotConnect = 2, slotReleaseUser = 4, slotUserStats = 13;
   static const slotRequest = 0, slotGetAch = 6, slotSetAch = 7, slotClearAch = 8, slotGetTime = 9;
-  static const slotStore = 10, slotGetAttr = 12, slotGetNum = 14, slotGetName = 15;
+  static const slotStore = 10, slotGetAttr = 12, slotGetNum = 14, slotGetName = 15, slotResetAll = 21;
+
+  /// GetStat/SetStat overloads: MSVC puts overloaded virtual methods in reverse order
+  /// (float before int32, like Steam Achievement Manager on Windows); GCC/Clang keep
+  /// the header order (int32 first). Same table as Python `steamclient.py`.
+  static int get slotGetStatInt => Platform.isWindows ? 2 : 1;
+  static int get slotGetStatFloat => Platform.isWindows ? 1 : 2;
+  static int get slotSetStatInt => Platform.isWindows ? 4 : 3;
+  static int get slotSetStatFloat => Platform.isWindows ? 3 : 4;
 
   final DynamicLibrary lib;
   Pointer<Void> _client = nullptr;
@@ -372,6 +416,15 @@ class SteamClientSession extends SteamSession {
       storeStats: _slot(self, slotStore).cast<NativeFunction<_BoolSelfNative>>().asFunction<BoolSelfDart>(),
       getTime: _slot(self, slotGetTime).cast<NativeFunction<_GetAchTimeNative>>().asFunction<GetAchTimeDart>(),
       getAttr: _slot(self, slotGetAttr).cast<NativeFunction<_GetAttrNative>>().asFunction<GetAttrDart>(),
+      getStatInt:
+          _slot(self, slotGetStatInt).cast<NativeFunction<_GetStatIntNative>>().asFunction<GetStatIntDart>(),
+      getStatFloat:
+          _slot(self, slotGetStatFloat).cast<NativeFunction<_GetStatFloatNative>>().asFunction<GetStatFloatDart>(),
+      setStatInt:
+          _slot(self, slotSetStatInt).cast<NativeFunction<_SetStatIntNative>>().asFunction<SetStatIntDart>(),
+      setStatFloat:
+          _slot(self, slotSetStatFloat).cast<NativeFunction<_SetStatFloatNative>>().asFunction<SetStatFloatDart>(),
+      resetAll: _slot(self, slotResetAll).cast<NativeFunction<_ResetAllNative>>().asFunction<ResetAllDart>(),
     );
   }
 }

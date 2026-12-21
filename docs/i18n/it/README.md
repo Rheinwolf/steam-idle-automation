@@ -240,6 +240,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.3.4 | Gestione cache in tempo reale e corretta, cache Free Packages con tutti i tipi | ✅ |
 | 1.3.5 | Setup di Windows di anteprima per ogni pull request (provare prima del rilascio) | ✅ |
 | 1.3.6 | Cifratura AES-256 di tutti i segreti su ogni sistema + pacchetto di trasloco (Argon2id) | ✅ |
+| 1.3.7 | Editor di statistiche e obiettivi (modificare valori come SAM/SGI, backup, 20 opzioni) | ✅ |
 
 ## Comunità
 

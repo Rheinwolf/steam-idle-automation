@@ -138,9 +138,10 @@ class AchievementView {
       );
 
   /// Names among [selected] that would really change (protected ones are left out).
-  static List<String> planChanges(List<AchievementRow> rows, Set<String> selected, {required bool unlock}) => [
+  static List<String> planChanges(List<AchievementRow> rows, Set<String> selected,
+          {required bool unlock, bool allowProtected = false}) => [
         for (final r in rows)
-          if (selected.contains(r.name) && !r.protectedAch && r.achieved != unlock) r.name,
+          if (selected.contains(r.name) && (allowProtected || !r.protectedAch) && r.achieved != unlock) r.name,
       ];
 
   static String formatUnlockTime(int stamp) {
@@ -164,6 +165,7 @@ class AchievementView {
     List<String> unlock = const [],
     List<String> lock = const [],
     String steamPath = '',
+    bool allowProtected = false,
   }) =>
       [
         '--appid',
@@ -173,6 +175,7 @@ class AchievementView {
         if (listAll) '--list-achievements',
         if (unlock.isNotEmpty) ...['--unlock', unlock.join(',')],
         if (lock.isNotEmpty) ...['--lock', lock.join(',')],
+        if (allowProtected && (unlock.isNotEmpty || lock.isNotEmpty)) '--allow-protected',
         if (steamPath.trim().isNotEmpty) ...['--steam-path', steamPath.trim()],
       ];
 
@@ -186,6 +189,7 @@ class AchievementView {
     List<String> lock = const [],
     String steamPath = '',
     Duration timeout = const Duration(seconds: 90),
+    bool allowProtected = false,
   }) async {
     final env = Map<String, String>.from(Platform.environment);
     env['SteamAppId'] = '$appid';
@@ -193,7 +197,14 @@ class AchievementView {
     try {
       final res = await Process.run(
         workerExe,
-        manageArgs(appid: appid, dllPath: dllPath, listAll: listAll, unlock: unlock, lock: lock, steamPath: steamPath),
+        manageArgs(
+            appid: appid,
+            dllPath: dllPath,
+            listAll: listAll,
+            unlock: unlock,
+            lock: lock,
+            steamPath: steamPath,
+            allowProtected: allowProtected),
         environment: env,
         stdoutEncoding: const Utf8Codec(allowMalformed: true),
       ).timeout(timeout);

@@ -34,9 +34,21 @@ static bool us_store(object_t *self) { stored++; return true; }
 static const char *us_attr(object_t *self, const char *n, const char *key) { return strcmp(key, "name") == 0 ? n : ""; }
 static uint32_t us_num(object_t *self) { return 3; }
 static const char *us_name(object_t *self, uint32_t i) { return i < 3 ? names[i] : NULL; }
-static void *stats_vtable[16] = {
-    (void *)us_request, 0, 0, 0, 0, 0, (void *)us_get, (void *)us_set, (void *)us_clear, (void *)us_get_time,
+/* stats (stats editor): slots 1-4 in GCC order (int32 first), 21 ResetAllStats */
+static int32_t stat_kills = 7; static float stat_feet = 1.5f; static int resets = 0;
+int fake_stat_kills(void) { return stat_kills; }
+float fake_stat_feet(void) { return stat_feet; }
+int fake_resets(void) { return resets; }
+static bool us_get_i(object_t *self, const char *n, int32_t *o) { if (strcmp(n, "KILLS")) return false; *o = stat_kills; return true; }
+static bool us_get_f(object_t *self, const char *n, float *o) { if (strcmp(n, "FEET")) return false; *o = stat_feet; return true; }
+static bool us_set_i(object_t *self, const char *n, int32_t v) { if (strcmp(n, "KILLS")) return false; stat_kills = v; return true; }
+static bool us_set_f(object_t *self, const char *n, float v) { if (strcmp(n, "FEET")) return false; stat_feet = v; return true; }
+static bool us_reset(object_t *self, bool ach) { resets++; stat_kills = 0; stat_feet = 0.0f; if (ach) { achieved[0] = achieved[1] = achieved[2] = false; } return true; }
+static void *stats_vtable[22] = {
+    (void *)us_request, (void *)us_get_i, (void *)us_get_f, (void *)us_set_i, (void *)us_set_f, 0,
+    (void *)us_get, (void *)us_set, (void *)us_clear, (void *)us_get_time,
     (void *)us_store, 0, (void *)us_attr, 0, (void *)us_num, (void *)us_name,
+    0, 0, 0, 0, 0, (void *)us_reset,
 };
 static object_t stats_obj = {stats_vtable};
 

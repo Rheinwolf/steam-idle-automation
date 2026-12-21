@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.3.7] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [1.3.6] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -50,7 +50,7 @@ CLIENT_SLOTS = {
 # ISteamUserStats v012 (v011 had the same order; v013 dropped slot 0)
 USER_STATS_SLOTS = {
     "RequestCurrentStats": 0,
-    # 1–4 GetStat/SetStat overloads, 5 UpdateAvgRateStat
+    # 1–4 GetStat/SetStat overloads (see below), 5 UpdateAvgRateStat
     "GetAchievement": 6,
     "SetAchievement": 7,
     "ClearAchievement": 8,
@@ -61,7 +61,17 @@ USER_STATS_SLOTS = {
     # 13 IndicateAchievementProgress
     "GetNumAchievements": 14,
     "GetAchievementName": 15,
+    # 16 RequestUserStats, 17–18 GetUserStat overloads, 19–20 GetUserAchievement(+Time)
+    "ResetAllStats": 21,
 }
+
+# The GetStat/SetStat overloads (slots 1–4). MSVC puts overloaded virtual methods in
+# reverse order (float before int32, the order Steam Achievement Manager uses on
+# Windows); GCC/Clang (Linux, macOS) keep the header order (int32 first).
+if sys.platform == "win32":
+    USER_STATS_SLOTS.update({"GetStatFloat": 1, "GetStatInt32": 2, "SetStatFloat": 3, "SetStatInt32": 4})
+else:
+    USER_STATS_SLOTS.update({"GetStatInt32": 1, "GetStatFloat": 2, "SetStatInt32": 3, "SetStatFloat": 4})
 
 FUNCTYPE = getattr(ctypes, "WINFUNCTYPE", ctypes.CFUNCTYPE)  # identical on x64
 

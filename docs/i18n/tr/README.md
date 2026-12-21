@@ -240,6 +240,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.3.4 | Önbellek yönetimi canlı ve doğru, her türü içeren Free Packages önbelleği | ✅ |
 | 1.3.5 | Her pull request için ön izleme Windows kurulumu (yayından önce dene) | ✅ |
 | 1.3.6 | Her sistemde tüm gizli bilgiler için AES-256 şifreleme + taşıma paketi (Argon2id) | ✅ |
+| 1.3.7 | İstatistik ve başarım düzenleyici (SAM/SGI gibi değer değiştirme, yedekler, 20 seçenek) | ✅ |
 
 ## Topluluk
 

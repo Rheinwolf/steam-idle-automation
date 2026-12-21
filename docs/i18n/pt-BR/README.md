@@ -240,6 +240,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.3.4 | Gerenciamento de caches ao vivo e correto, cache de Free Packages com todos os tipos | ✅ |
 | 1.3.5 | Instalador de prévia do Windows para cada pull request (testar antes do lançamento) | ✅ |
 | 1.3.6 | Criptografia AES-256 de todos os segredos em todo sistema + pacote de mudança (Argon2id) | ✅ |
+| 1.3.7 | Editor de estatísticas e conquistas (alterar valores como SAM/SGI, backups, 20 opções) | ✅ |
 
 ## Comunidade
 

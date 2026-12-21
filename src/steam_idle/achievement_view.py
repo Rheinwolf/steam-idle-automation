@@ -124,11 +124,12 @@ def summary(rows: Iterable[AchievementRow]) -> tuple[int, int, int]:
     return sum(1 for r in rows if r.achieved), len(rows), sum(1 for r in rows if r.protected)
 
 
-def plan_changes(rows: Iterable[AchievementRow], selected: Iterable[str], unlock: bool) -> list[str]:
-    """Names among ``selected`` that would really change (protected ones are left out)."""
+def plan_changes(rows: Iterable[AchievementRow], selected: Iterable[str], unlock: bool,
+                 allow_protected: bool = False) -> list[str]:
+    """Names among ``selected`` that would really change (protected ones are left out unless allowed)."""
     chosen = set(selected)
     return [r.name for r in rows
-            if r.name in chosen and not r.protected and r.achieved != unlock]
+            if r.name in chosen and (allow_protected or not r.protected) and r.achieved != unlock]
 
 
 def format_unlock_time(stamp: int) -> str:
@@ -139,7 +140,7 @@ def format_unlock_time(stamp: int) -> str:
 
 def manage_command(appid: int, *, list_all: bool = False, unlock: Iterable[str] = (),
                    lock: Iterable[str] = (), dll: Optional[str] = None, steam_path: str = "",
-                   frozen: Optional[bool] = None) -> list[str]:
+                   frozen: Optional[bool] = None, allow_protected: bool = False) -> list[str]:
     from .worker_launch import worker_prefix
 
     prefix = worker_prefix(frozen)
@@ -151,6 +152,8 @@ def manage_command(appid: int, *, list_all: bool = False, unlock: Iterable[str] 
         cmd += ["--unlock", ",".join(unlock)]
     if lock:
         cmd += ["--lock", ",".join(lock)]
+    if allow_protected and (unlock or lock):
+        cmd.append("--allow-protected")
     if dll:
         cmd += ["--dll", dll]
     if steam_path.strip():
@@ -160,7 +163,7 @@ def manage_command(appid: int, *, list_all: bool = False, unlock: Iterable[str] 
 
 def run_worker(appid: int, *, list_all: bool = False, unlock: Iterable[str] = (), lock: Iterable[str] = (),
                dll: Optional[str] = None, steam_path: str = "", timeout: float = 90.0,
-               on_line: Optional[Callable[[str], None]] = None) -> WorkerResult:
+               on_line: Optional[Callable[[str], None]] = None, allow_protected: bool = False) -> WorkerResult:
     """Run the worker once (blocking – call it from a thread) and parse what it printed."""
     from .scheduler import CREATE_NO_WINDOW, SRC_DIR
     from .steamworks import environment_for
@@ -170,7 +173,8 @@ def run_worker(appid: int, *, list_all: bool = False, unlock: Iterable[str] = ()
         env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUNBUFFERED"] = "1"
-    cmd = manage_command(appid, list_all=list_all, unlock=unlock, lock=lock, dll=dll, steam_path=steam_path)
+    cmd = manage_command(appid, list_all=list_all, unlock=unlock, lock=lock, dll=dll, steam_path=steam_path,
+                         allow_protected=allow_protected)
     try:
         proc = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               stdin=subprocess.DEVNULL, timeout=timeout, creationflags=CREATE_NO_WINDOW)

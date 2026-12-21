@@ -192,8 +192,13 @@ class AchievementViewTests(unittest.TestCase):
                         self.assertEqual(tree.set("B", "percent"), "7.5 %")
                         self.assertEqual(tree.set("P", "state"), "🔒✗")
                         tree.selection_set(["A", "P"])
-                        buttons = [w for w in win.winfo_children()[-1].winfo_children()]
-                        lock_btn = [b for b in buttons if "✗" in str(b.cget("text"))][0]
+                        def buttons_of(widget):
+                            for child in widget.winfo_children():
+                                if child.winfo_class() == "TButton":
+                                    yield child
+                                yield from buttons_of(child)
+
+                        lock_btn = [b for b in buttons_of(win) if str(b.cget("text")).startswith("✗")][0]
                         lock_btn.invoke()
                         pump(lambda: len(calls) >= 3)
                         self.assertEqual(calls[1].get("lock"), ["A"])  # protected one left out
