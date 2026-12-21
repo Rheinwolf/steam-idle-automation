@@ -21,13 +21,12 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SettingCard, SettingCardGroup, SimpleCardWidget, SpinBox, StrongBodyLabel,
                                 SwitchButton, TableItemDelegate, TableView, Theme,
                                 TitleLabel, isDarkTheme, setTheme, setThemeColor, themeColor)
-    from qfluentwidgets.common.smooth_scroll import SmoothMode
 
 from .. import __version__
 from .. import config as cfg
 from ..config import Settings, save_settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game
-from . import gpu_guard
+from . import gpu_guard, scrolling
 from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, PROGRESS_ROLE,
                      LibraryFilter, LibraryModel)
 from .rows import STATE_DONE, STATE_OPEN, build_rows, demo_games
@@ -222,10 +221,7 @@ class OverviewPage(QWidget):
         s = self.win.settings
         self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
         self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
-        mode = SmoothMode.COSINE if s.qt_smooth_scroll else SmoothMode.NO_SMOOTH
-        sd = self.table.scrollDelagate
-        sd.verticalSmoothScroll.setSmoothMode(mode)
-        sd.horizonSmoothScroll.setSmoothMode(mode)
+        apply_scrolling(s, self.table.scrollDelagate, self.table)
         self.table.viewport().update()
 
     # -- data -------------------------------------------------------------------
@@ -315,6 +311,12 @@ class OverviewPage(QWidget):
             webbrowser.open(f"https://store.steampowered.com/app/{appid}/")
 
 
+def apply_scrolling(s: Settings, delegate, widget) -> None:
+    scrolling.apply(delegate, widget, enabled=bool(s.qt_smooth_scroll),
+                    duration_ms=clamp(s.qt_scroll_ms, 0, 600, scrolling.DEFAULT_MS),
+                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel))
+
+
 class PlaceholderPage(QWidget):
     def __init__(self, name: str, title: str, win: "MainWindow") -> None:
         super().__init__(win)
@@ -374,8 +376,12 @@ class LookSettingsPage(ScrollArea):
         basic.addSettingCard(self._switch(basic, FIF.TRANSPARENT, "qt_mica", "qt_mica_hint", "qt_mica"))
         lay.addWidget(basic)
 
+        apply_scrolling(s, self.scrollDelagate, self)
         adv = ExpandGroupSettingCard(FIF.DEVELOPER_TOOLS, t("qt_group_advanced"), t("qt_group_advanced_hint"), body)
         adv.addGroupWidget(self._switch_row(adv, "qt_smooth_scroll", "qt_smooth_scroll"))
+        adv.addGroupWidget(self._spin_row(adv, "qt_scroll_ms", "qt_scroll_ms", 0, 600, scrolling.DEFAULT_MS, step=20))
+        adv.addGroupWidget(self._spin_row(adv, "qt_scroll_fps", "qt_scroll_fps", 0, 360, 0, step=1))
+        adv.addGroupWidget(self._switch_row(adv, "qt_scroll_accel", "qt_scroll_accel"))
         adv.addGroupWidget(self._switch_row(adv, "qt_alt_rows", "qt_alt_rows"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
         adv.addGroupWidget(self._spin_row(adv, "qt_font_scale", "qt_font_scale", 80, 150, 100))
@@ -469,8 +475,10 @@ class MainWindow(FluentWindow):
             self.apply_mica()
         elif attr == "qt_font_scale":
             apply_font_scale(QApplication.instance(), value)
-        if attr in ("qt_row_height", "qt_alt_rows", "qt_smooth_scroll"):
+        if attr in ("qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
+                    "qt_scroll_accel"):
             self.overview.apply_look()
+            apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
         self._save_timer.start()
         if attr == "qt_demo_rows":
             self._demo_timer = getattr(self, "_demo_timer", None) or QTimer(self, singleShot=True, interval=700)

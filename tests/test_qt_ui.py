@@ -195,6 +195,43 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_font_scale", 120)
         win.close()
 
+    def test_scroll_glide_is_short_and_ends(self):
+        """Tobias: the list 'dragged behind' the wheel. One notch must finish within the
+        configured glide and move exactly one notch, also at 144 Hz (17.28 ticks -> 17)."""
+        from PySide6.QtCore import QElapsedTimer, QPoint, QPointF, Qt
+        from PySide6.QtGui import QWheelEvent
+        from qfluentwidgets.common.smooth_scroll import SmoothMode
+        from steam_idle.qt_ui import scrolling
+
+        win = self._window(3000)
+        win.resize(1000, 700)
+        win.show()
+        page = win.overview
+        self.assertTrue(self._wait(lambda: page.model.rowCount() >= 3000))
+        win.set_option("qt_scroll_fps", 144)
+        vs = page.table.scrollDelagate.verticalSmoothScroll
+        engine = vs.fixedStepScrollEngine
+        self.assertIsInstance(engine, scrolling.PreciseScrollEngine)
+        self.assertEqual((engine.fps, engine.duration, engine.acceleration), (144, 120, 0))
+        self.assertEqual(vs.smoothMode, SmoothMode.COSINE)
+        bar = page.table.verticalScrollBar()
+        bar.setValue(0)
+        self.app.processEvents()
+        pos = QPointF(200, 200)
+        ev = QWheelEvent(pos, page.table.viewport().mapToGlobal(pos), QPoint(0, 0), QPoint(0, -120),
+                         Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.NoScrollPhase,
+                         False)
+        timer = QElapsedTimer()
+        timer.start()
+        vs.wheelEvent(ev)
+        self.assertEqual(engine.stepsTotal, 17)
+        self.assertTrue(self._wait(lambda: not engine.stepsLeftQueue, 2000), "glide never finished")
+        self.assertLess(timer.elapsed(), 600)
+        self.assertGreater(bar.value(), 0)
+        win.set_option("qt_scroll_ms", 0)
+        self.assertEqual(vs.smoothMode, SmoothMode.NO_SMOOTH)
+        win.close()
+
     def test_no_gpu_rendering_library_loaded(self):
         """MSI Afterburner/RivaTuner only appear for Direct3D/OpenGL/Vulkan rendering."""
         win = self._window(2000)

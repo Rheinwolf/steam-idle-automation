@@ -3,6 +3,9 @@ from __future__ import annotations
 
 TEXTS = {
     "en": {
+        "qt_scroll_ms": "Glide per wheel notch (ms, 0 = none, 120 recommended)",
+        "qt_scroll_fps": "Scroll frame rate (0 = like the monitor, recommended)",
+        "qt_scroll_accel": "Speed up when the wheel spins fast",
         "qt_preview_tag": "preview",
         "qt_preview_banner": "Preview of the new interface (Qt). It shows your library but starts nothing yet – idling keeps running in the classic window.",
         "qt_coming_soon": "This page moves over in a later step. Until then, use the classic window.",
@@ -39,6 +42,9 @@ TEXTS = {
         "qt_off": "Off",
     },
     "de": {
+        "qt_scroll_ms": "Gleiten pro Mausrad-Rasten (ms, 0 = aus, 120 empfohlen)",
+        "qt_scroll_fps": "Scroll-Bildrate (0 = wie der Monitor, empfohlen)",
+        "qt_scroll_accel": "Schneller werden, wenn das Rad schnell dreht",
         "qt_preview_tag": "Vorschau",
         "qt_preview_banner": "Vorschau der neuen Oberfläche (Qt). Sie zeigt deine Bibliothek, startet aber noch nichts – das Idlen läuft weiter im klassischen Fenster.",
         "qt_coming_soon": "Diese Seite zieht in einem späteren Schritt um. Bis dahin bitte das klassische Fenster nutzen.",
@@ -75,6 +81,9 @@ TEXTS = {
         "qt_off": "Aus",
     },
     "fr": {
+        "qt_scroll_ms": "Glissement par cran de molette (ms, 0 = aucun, 120 recommandé)",
+        "qt_scroll_fps": "Fréquence d'images du défilement (0 = comme l'écran, recommandé)",
+        "qt_scroll_accel": "Accélérer quand la molette tourne vite",
         "qt_preview_tag": "aperçu",
         "qt_preview_banner": "Aperçu de la nouvelle interface (Qt). Elle affiche ta bibliothèque mais ne lance encore rien – l'idle continue dans la fenêtre classique.",
         "qt_coming_soon": "Cette page sera migrée plus tard. D'ici là, utilise la fenêtre classique.",
@@ -111,6 +120,9 @@ TEXTS = {
         "qt_off": "Désactivé",
     },
     "es": {
+        "qt_scroll_ms": "Deslizamiento por paso de rueda (ms, 0 = ninguno, 120 recomendado)",
+        "qt_scroll_fps": "Fotogramas del desplazamiento (0 = como el monitor, recomendado)",
+        "qt_scroll_accel": "Acelerar cuando la rueda gira rápido",
         "qt_preview_tag": "vista previa",
         "qt_preview_banner": "Vista previa de la nueva interfaz (Qt). Muestra tu biblioteca pero aún no inicia nada – el idle sigue en la ventana clásica.",
         "qt_coming_soon": "Esta página se migrará más adelante. Hasta entonces, usa la ventana clásica.",
@@ -147,6 +159,9 @@ TEXTS = {
         "qt_off": "No",
     },
     "it": {
+        "qt_scroll_ms": "Scorrimento per scatto della rotella (ms, 0 = nessuno, 120 consigliato)",
+        "qt_scroll_fps": "Frequenza dello scorrimento (0 = come il monitor, consigliato)",
+        "qt_scroll_accel": "Accelera quando la rotella gira veloce",
         "qt_preview_tag": "anteprima",
         "qt_preview_banner": "Anteprima della nuova interfaccia (Qt). Mostra la tua libreria ma non avvia ancora nulla – l'idle continua nella finestra classica.",
         "qt_coming_soon": "Questa pagina verrà spostata in un passo successivo. Fino ad allora usa la finestra classica.",
@@ -183,6 +198,9 @@ TEXTS = {
         "qt_off": "Spento",
     },
     "pt-BR": {
+        "qt_scroll_ms": "Deslize por clique da roda (ms, 0 = nenhum, 120 recomendado)",
+        "qt_scroll_fps": "Taxa de quadros da rolagem (0 = como o monitor, recomendado)",
+        "qt_scroll_accel": "Acelerar quando a roda gira rápido",
         "qt_preview_tag": "prévia",
         "qt_preview_banner": "Prévia da nova interface (Qt). Ela mostra sua biblioteca, mas ainda não inicia nada – o idle continua na janela clássica.",
         "qt_coming_soon": "Esta página será migrada em uma etapa posterior. Até lá, use a janela clássica.",
@@ -219,6 +237,9 @@ TEXTS = {
         "qt_off": "Desligado",
     },
     "nl": {
+        "qt_scroll_ms": "Glijden per scrollwielklik (ms, 0 = geen, 120 aanbevolen)",
+        "qt_scroll_fps": "Beeldsnelheid bij scrollen (0 = zoals de monitor, aanbevolen)",
+        "qt_scroll_accel": "Versnellen als het wiel snel draait",
         "qt_preview_tag": "voorvertoning",
         "qt_preview_banner": "Voorvertoning van de nieuwe interface (Qt). Toont je bibliotheek maar start nog niets – idlen gaat door in het klassieke venster.",
         "qt_coming_soon": "Deze pagina verhuist in een latere stap. Gebruik tot dan het klassieke venster.",
@@ -255,6 +276,9 @@ TEXTS = {
         "qt_off": "Uit",
     },
     "pl": {
+        "qt_scroll_ms": "Płynięcie na jeden skok kółka (ms, 0 = brak, zalecane 120)",
+        "qt_scroll_fps": "Liczba klatek przewijania (0 = jak monitor, zalecane)",
+        "qt_scroll_accel": "Przyspieszaj, gdy kółko kręci się szybko",
         "qt_preview_tag": "podgląd",
         "qt_preview_banner": "Podgląd nowego interfejsu (Qt). Pokazuje twoją bibliotekę, ale jeszcze nic nie uruchamia – idlowanie działa dalej w klasycznym oknie.",
         "qt_coming_soon": "Ta strona zostanie przeniesiona w późniejszym kroku. Do tego czasu używaj klasycznego okna.",
@@ -291,6 +315,9 @@ TEXTS = {
         "qt_off": "Wył.",
     },
     "ru": {
+        "qt_scroll_ms": "Плавность на один щелчок колеса (мс, 0 = нет, рекомендуется 120)",
+        "qt_scroll_fps": "Частота кадров прокрутки (0 = как у монитора, рекомендуется)",
+        "qt_scroll_accel": "Ускорять при быстром вращении колеса",
         "qt_preview_tag": "предпросмотр",
         "qt_preview_banner": "Предпросмотр нового интерфейса (Qt). Он показывает твою библиотеку, но пока ничего не запускает – фарм продолжается в классическом окне.",
         "qt_coming_soon": "Эта страница переедет на следующем шаге. До тех пор используй классическое окно.",
@@ -327,6 +354,9 @@ TEXTS = {
         "qt_off": "Выкл.",
     },
     "uk": {
+        "qt_scroll_ms": "Плавність на один клік колеса (мс, 0 = немає, рекомендовано 120)",
+        "qt_scroll_fps": "Частота кадрів прокручування (0 = як у монітора, рекомендовано)",
+        "qt_scroll_accel": "Пришвидшувати при швидкому обертанні колеса",
         "qt_preview_tag": "попередній перегляд",
         "qt_preview_banner": "Попередній перегляд нового інтерфейсу (Qt). Він показує твою бібліотеку, але поки нічого не запускає – фарм триває в класичному вікні.",
         "qt_coming_soon": "Ця сторінка переїде на наступному кроці. До того часу користуйся класичним вікном.",
@@ -363,6 +393,9 @@ TEXTS = {
         "qt_off": "Вимк.",
     },
     "tr": {
+        "qt_scroll_ms": "Tekerlek adımı başına kayma (ms, 0 = yok, önerilen 120)",
+        "qt_scroll_fps": "Kaydırma kare hızı (0 = monitör gibi, önerilen)",
+        "qt_scroll_accel": "Tekerlek hızlı dönünce hızlan",
         "qt_preview_tag": "önizleme",
         "qt_preview_banner": "Yeni arayüzün (Qt) önizlemesi. Kütüphaneni gösterir ama henüz hiçbir şey başlatmaz – idle klasik pencerede devam eder.",
         "qt_coming_soon": "Bu sayfa sonraki bir adımda taşınacak. O zamana kadar klasik pencereyi kullan.",
@@ -399,6 +432,9 @@ TEXTS = {
         "qt_off": "Kapalı",
     },
     "ja": {
+        "qt_scroll_ms": "ホイール 1 ノッチあたりのスクロール時間（ms、0 = なし、推奨 120）",
+        "qt_scroll_fps": "スクロールのフレームレート（0 = モニターに合わせる、推奨）",
+        "qt_scroll_accel": "ホイールを速く回したら加速する",
         "qt_preview_tag": "プレビュー",
         "qt_preview_banner": "新しいインターフェイス（Qt）のプレビューです。ライブラリは表示されますが、まだ何も起動しません。アイドルは従来のウィンドウで続きます。",
         "qt_coming_soon": "このページは後の段階で移行します。それまでは従来のウィンドウを使ってください。",
@@ -435,6 +471,9 @@ TEXTS = {
         "qt_off": "オフ",
     },
     "zh-CN": {
+        "qt_scroll_ms": "每格滚轮的滑动时间（毫秒，0 = 无，推荐 120）",
+        "qt_scroll_fps": "滚动帧率（0 = 跟随显示器，推荐）",
+        "qt_scroll_accel": "滚轮转得快时加速",
         "qt_preview_tag": "预览",
         "qt_preview_banner": "新界面（Qt）的预览。它会显示你的游戏库，但暂时不会启动任何东西——挂机仍在经典窗口中运行。",
         "qt_coming_soon": "此页面将在后续步骤中迁移。在此之前，请使用经典窗口。",
@@ -471,6 +510,9 @@ TEXTS = {
         "qt_off": "关",
     },
     "zh-TW": {
+        "qt_scroll_ms": "每格滾輪的滑動時間（毫秒，0 = 無，建議 120）",
+        "qt_scroll_fps": "捲動影格率（0 = 跟隨顯示器，建議）",
+        "qt_scroll_accel": "滾輪轉得快時加速",
         "qt_preview_tag": "預覽",
         "qt_preview_banner": "新介面（Qt）的預覽。它會顯示你的遊戲庫，但暫時不會啟動任何東西——掛機仍在經典視窗中執行。",
         "qt_coming_soon": "此頁面將在後續步驟中遷移。在此之前，請使用經典視窗。",
@@ -507,6 +549,9 @@ TEXTS = {
         "qt_off": "關",
     },
     "ko": {
+        "qt_scroll_ms": "휠 한 칸당 미끄러짐(ms, 0 = 없음, 권장 120)",
+        "qt_scroll_fps": "스크롤 프레임 속도(0 = 모니터와 같게, 권장)",
+        "qt_scroll_accel": "휠을 빠르게 돌리면 가속",
         "qt_preview_tag": "미리 보기",
         "qt_preview_banner": "새 인터페이스(Qt)의 미리 보기입니다. 라이브러리는 보여 주지만 아직 아무것도 시작하지 않습니다. 아이들은 기존 창에서 계속 실행됩니다.",
         "qt_coming_soon": "이 페이지는 다음 단계에서 옮겨집니다. 그때까지는 기존 창을 사용하세요.",
@@ -543,6 +588,9 @@ TEXTS = {
         "qt_off": "끔",
     },
     "ar": {
+        "qt_scroll_ms": "الانزلاق لكل نقرة عجلة (مللي ثانية، 0 = بدون، 120 موصى به)",
+        "qt_scroll_fps": "معدل إطارات التمرير (0 = مثل الشاشة، موصى به)",
+        "qt_scroll_accel": "التسريع عند تدوير العجلة بسرعة",
         "qt_preview_tag": "معاينة",
         "qt_preview_banner": "معاينة للواجهة الجديدة (Qt). تعرض مكتبتك لكنها لا تشغّل أي شيء بعد – التشغيل الخامل يستمر في النافذة الكلاسيكية.",
         "qt_coming_soon": "ستنتقل هذه الصفحة في خطوة لاحقة. حتى ذلك الحين استخدم النافذة الكلاسيكية.",
@@ -579,6 +627,9 @@ TEXTS = {
         "qt_off": "إيقاف",
     },
     "hi": {
+        "qt_scroll_ms": "हर व्हील क्लिक पर स्लाइड (ms, 0 = बंद, 120 अनुशंसित)",
+        "qt_scroll_fps": "स्क्रॉल फ़्रेम दर (0 = मॉनिटर जैसी, अनुशंसित)",
+        "qt_scroll_accel": "व्हील तेज़ घूमने पर तेज़ करें",
         "qt_preview_tag": "पूर्वावलोकन",
         "qt_preview_banner": "नए इंटरफ़ेस (Qt) का पूर्वावलोकन। यह आपकी लाइब्रेरी दिखाता है पर अभी कुछ शुरू नहीं करता – आइडल क्लासिक विंडो में चलता रहता है।",
         "qt_coming_soon": "यह पेज बाद के चरण में आएगा। तब तक क्लासिक विंडो का उपयोग करें।",
