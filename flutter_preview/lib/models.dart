@@ -65,6 +65,7 @@ class PreviewFreePackage {
     required this.isDemo,
     this.itemType = 'game',
     this.hasTradingCards = false,
+    this.playtestOf = 0,
     this.state = FreePkgState.waiting,
     this.detail = 'Bereit zum Hinzufügen',
   });
@@ -74,13 +75,24 @@ class PreviewFreePackage {
   final String name;
   int achievements;
   final bool isDemo;
-  /// 'game' | 'demo' | 'dlc' | 'software' | 'soundtrack' | 'mod' | 'unknown'
+  /// 'game' | 'demo' | 'dlc' | 'software' | 'soundtrack' | 'mod' | 'playtest' | 'unknown'
   final String itemType;
   final bool hasTradingCards;
+  /// v3.9.4: the playtest of this base game (then [appid] and [subid] are 0).
+  final int playtestOf;
   FreePkgState state;
   String detail;
 
+  bool get isPlaytest => playtestOf > 0;
+
+  /// The app whose rating, tags, languages, wishlist … count (a playtest: its base game).
+  int get filterAppid => appid > 0 ? appid : playtestOf;
+
+  /// Key in claimed_free.json (same as the Python app).
+  String get key => appid > 0 ? 'app:$appid' : (isPlaytest ? 'pt:$playtestOf' : 'sub:$subid');
+
   String get normalizedType {
+    if (isPlaytest) return 'playtest';
     final t = itemType.trim().toLowerCase();
     if (isDemo || t == 'demo') return 'demo';
     if (t == 'dlc' || t == 'downloadable content') return 'dlc';
@@ -96,7 +108,7 @@ class PreviewFreePackage {
   }
 
   String get headerUrl =>
-      'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/header.jpg';
+      'https://cdn.cloudflare.steamstatic.com/steam/apps/$filterAppid/header.jpg';
 }
 
 List<PreviewGame> buildDemoGames() {

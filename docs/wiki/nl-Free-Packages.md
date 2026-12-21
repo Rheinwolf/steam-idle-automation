@@ -19,6 +19,13 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 - **Alleen verlanglijst**, genegeerde overslaan, bezit overslaan.
 - Een lijst SubID's van **SteamDB** plakken.
 
+### Fijnfilter voor Free Packages (3.9.4)
+
+- **Filteren op beoordeling, tags en taal:** Free Packages kun je verfijnen op minimale beoordeling (aandeel positieve recensies, minimaal aantal recensies), gewenste en ongewenste tags en talen, desgewenst alleen met volledige spraak. Bij DLC en demo's zonder eigen recensies telt de beoordeling van het basisspel. Er wordt niets weggegooid: versoepel het filter en de titels zijn meteen terug.
+- **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
+- **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
+- **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+
 ## Controles vóór het claimen (3.0.5)
 
 Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.

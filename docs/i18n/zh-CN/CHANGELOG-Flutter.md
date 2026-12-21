@@ -25,6 +25,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +17 (`flutter_preview/test/other_device_test.dart`)
 
+## [3.9.4] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
