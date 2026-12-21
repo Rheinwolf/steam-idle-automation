@@ -1,11 +1,14 @@
 """Draws the iPhone app icon (1024 px) in every look iOS asks for: light, dark, tinted, and the
 layers for Icon Composer (iOS 26 Liquid Glass icons). Same motif as assets/icon.png: a progress ring + play."""
-import math, json, os, sys
+import math, json, os
 from PIL import Image, ImageDraw, ImageFilter
 
 S = 1024
 SS = 4  # supersampling
-out = sys.argv[1]
+# Always writes straight into the app's resources (no path from outside).
+RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "SIARemote", "Resources")
+SET = os.path.join(RES, "Assets.xcassets", "AppIcon.appiconset")
+ICON = os.path.join(RES, "AppIcon.icon", "Assets")
 N = S * SS
 
 def lerp(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(len(a)))
@@ -62,15 +65,15 @@ ring_g, play_g = down(ring_layer(gray=True)), down(play_layer(gray=True))
 fg = Image.alpha_composite(ring, play)
 fg_g = Image.alpha_composite(ring_g, play_g)
 
-os.makedirs(f"{out}/appiconset", exist_ok=True)
+os.makedirs(SET, exist_ok=True)
 # light / any: full icon, no transparency (App Store rule)
-Image.alpha_composite(background(), fg).convert("RGB").save(f"{out}/appiconset/AppIcon-1024.png")
+Image.alpha_composite(background(), fg).convert("RGB").save(os.path.join(SET, "AppIcon-1024.png"))
 # dark: the system puts it on its own dark background -> transparent background
-fg.save(f"{out}/appiconset/AppIcon-1024-dark.png")
+fg.save(os.path.join(SET, "AppIcon-1024-dark.png"))
 # tinted: grayscale on transparent, the system colours it
-fg_g.save(f"{out}/appiconset/AppIcon-1024-tinted.png")
+fg_g.save(os.path.join(SET, "AppIcon-1024-tinted.png"))
 # Icon Composer layers (iOS 26 Liquid Glass): background is a fill in icon.json
-os.makedirs(f"{out}/icon/Assets", exist_ok=True)
-ring.save(f"{out}/icon/Assets/ring.png")
-play.save(f"{out}/icon/Assets/play.png")
+os.makedirs(ICON, exist_ok=True)
+ring.save(os.path.join(ICON, "ring.png"))
+play.save(os.path.join(ICON, "play.png"))
 print("ok")
