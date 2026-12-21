@@ -29,7 +29,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import purchase_result
+from . import free_filter, purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from . import cache_store, safe_store
 
@@ -54,6 +54,7 @@ CAT_DLC = 21
 CAT_SOFTWARE = 994
 CAT_SOUNDTRACKS = 990
 CAT_MODS = 997
+CAT_PLAYTESTS = 989   # v3.9.4 – the listed app is the base game, not the playtest itself
 
 # Steam Store category2 codes (features)
 FEAT_ACHIEVEMENTS = 22
@@ -139,6 +140,8 @@ class FreeSearchFilter:
     include_software: bool = True
     include_soundtracks: bool = False
     include_mods: bool = False
+    # v3.9.4: a kind of its own; never part of "all types", because joining is no licence claim
+    include_playtests: bool = False
     only_achievements: bool = True
     only_trading_cards: bool = False
     term: str = ""
@@ -163,6 +166,8 @@ class FreeSearchFilter:
             cats.append(CAT_SOUNDTRACKS)
         if self.include_mods:
             cats.append(CAT_MODS)
+        if self.include_playtests:
+            cats.append(CAT_PLAYTESTS)
         return cats
 
     def selected_category2(self) -> list[int]:
@@ -183,10 +188,13 @@ class FreeSearchFilter:
         }
         if self.term.strip():
             params["term"] = self.term.strip()
+        if self.include_playtests:
+            # Playtests hang on their base game, and most of those cost money: 4,180 instead of 479.
+            params.pop("maxprice")
         # Client-side sort key (achievements_desc) is applied after fetching exact achievement counts
         if self.sort_by.strip() and self.sort_by.strip() != SORT_MOST_ACHIEVEMENTS:
             params["sort_by"] = self.sort_by.strip()
-        if not self.all_types_selected():
+        if self.include_playtests or not self.all_types_selected():
             cats = self.selected_category1()
             if cats:
                 params["category1"] = ",".join(str(c) for c in cats)
@@ -231,11 +239,20 @@ class FreeItem:
     name: str = ""
     source: str = "store"  # "store" | "import"
     achievements: Optional[int] = None
+    # v3.9.4: the playtest of this base game (then ``appid`` and ``subid`` are empty)
+    playtest_of: Optional[int] = None
+
+    @property
+    def filter_appid(self) -> Optional[int]:
+        """The app whose rating, tags, languages, wishlist … count (a playtest: its base game)."""
+        return self.appid if self.appid is not None else self.playtest_of
 
     @property
     def display_name(self) -> str:
         if self.name:
             return self.name
+        if self.playtest_of is not None:
+            return f"Playtest {self.playtest_of}"
         if self.subid is not None:
             return f"SubID {self.subid}"
         return f"AppID {self.appid}"
@@ -244,6 +261,8 @@ class FreeItem:
     def key(self) -> str:
         if self.appid is not None:
             return f"app:{self.appid}"
+        if self.playtest_of is not None:
+            return f"pt:{self.playtest_of}"
         return f"sub:{self.subid}"
 
 
@@ -374,6 +393,17 @@ def wait_for_internet(
 
 # -- search & parsing --------------------------------------------------------
 
+def as_playtests(items: Iterable[FreeItem]) -> list[FreeItem]:
+    """Rows of the playtest search name the base game: turn them into its playtest."""
+    return [FreeItem(name=playtest_name(it.name), source=it.source, playtest_of=it.appid)
+            for it in items if it.appid is not None]
+
+
+def playtest_name(name: str) -> str:
+    name = (name or "").strip()
+    return name if not name or name.lower().endswith("playtest") else f"{name} Playtest"
+
+
 def parse_search_results_html(results_html: str) -> list[FreeItem]:
     """Extract free items (AppID, optional SubID, Name) from Steam search HTML."""
     items: list[FreeItem] = []
@@ -458,6 +488,8 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
         raise FreePackagesError("Steam Store search returned invalid JSON.", retryable=True) from exc
     total = int(payload.get("total_count") or 0)
     items = parse_search_results_html(str(payload.get("results_html") or ""))
+    if flt.selected_category1() == [CAT_PLAYTESTS]:
+        items = as_playtests(items)
     dlog_debug("free", f"search_free_store_page OK start={start} count={count} got={len(items)} total={total} sort={params.get('sort_by', '')} ms={(time.monotonic() - t0) * 1000:.0f}")
     return total, items
 
@@ -520,7 +552,11 @@ def load_free_cache(path: Path) -> FreePackageCache:
                 sid = int(row[1]) if row[1] is not None else None
                 name = str(row[2] or "")
                 ach = cache.achievements.get(aid) if aid is not None else None
-                items.append(FreeItem(appid=aid, subid=sid, name=name, source="store", achievements=ach))
+                pt = int(row[3]) if len(row) > 3 and row[3] is not None else None
+                if aid is None and sid is None and pt is None:
+                    continue
+                items.append(FreeItem(appid=aid, subid=sid, name=name, source="store", achievements=ach,
+                                      playtest_of=pt))
             cache.searches[str(key)] = CachedSearch(
                 total=int(entry.get("total") or 0),
                 next_offset=int(entry.get("next_offset") or 0),
@@ -542,7 +578,8 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
             "complete": cs.complete,
             "updated_at": round(cs.updated_at, 1),
             "deterministic": cs.deterministic,
-            "items": [[it.appid, it.subid, it.name] for it in cs.items],
+            "items": [[it.appid, it.subid, it.name] if it.playtest_of is None
+                      else [None, None, it.name, it.playtest_of] for it in cs.items],
         }
     payload = {
         "version": 1,
@@ -740,6 +777,7 @@ def stream_all_store_packages(
             include_software=flt.include_software,
             include_soundtracks=flt.include_soundtracks,
             include_mods=flt.include_mods,
+            include_playtests=flt.include_playtests,
             only_achievements=flt.only_achievements,
             only_trading_cards=flt.only_trading_cards,
             term=flt.term,
@@ -956,6 +994,7 @@ def stream_all_store_packages(
 FREE_KIND_FLAGS: tuple[tuple[str, int], ...] = (
     ("include_games", CAT_GAMES), ("include_dlc", CAT_DLC), ("include_software", CAT_SOFTWARE),
     ("include_mods", CAT_MODS), ("include_soundtracks", CAT_SOUNDTRACKS), ("include_demos", CAT_DEMOS),
+    ("include_playtests", CAT_PLAYTESTS),
 )
 
 
@@ -973,7 +1012,7 @@ def kind_scan_order(flt: FreeSearchFilter) -> list[str]:
 
 def selected_kind_flags(flt: FreeSearchFilter) -> list[str]:
     on = [name for name, _cat in FREE_KIND_FLAGS if getattr(flt, name)]
-    return on or [name for name, _cat in FREE_KIND_FLAGS]
+    return on or [name for name, _cat in FREE_KIND_FLAGS if name != "include_playtests"]
 
 
 def cached_kinds_view(flt: FreeSearchFilter, cache: FreePackageCache) -> CachedSearch:
@@ -1768,6 +1807,72 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
         return CLAIM_OFFLINE, f"network error: {exc}"
 
 
+# -- playtests (v3.9.4) -------------------------------------------------------
+
+PLAYTEST_GRANTED = "granted"
+PLAYTEST_REQUESTED = "requested"
+PLAYTEST_GRANTED_TEXT = "playtest joined – it is in your library"
+PLAYTEST_REQUESTED_TEXT = "access requested – the developer lets players in"
+PLAYTEST_DONE_TEXT = "already joined or requested on the store page"
+PLAYTEST_CLOSED_TEXT = "no open playtest right now – looked at again in a week"
+PLAYTEST_REQUEST_ONLY_TEXT = ("closed playtest – only a request is possible; switch on "
+                              "\"also request access\" in the fine filter to send it")
+
+
+def join_playtest(appid: int, session: SteamWebSession, *, request_access: bool = False,
+                  opener: Optional[Callable[..., object]] = None) -> tuple[str, str, str]:
+    """Join the playtest of base game ``appid`` the way the button on its store page does.
+
+    Returns ``(status, detail, state)``; ``state`` is ``"granted"``, ``"requested"`` or ``""``.
+    """
+    if not session.is_configured:
+        return CLAIM_AUTH_ERROR, "sessionid / steamLoginSecure missing", ""
+    fetch = session.open if opener is None else opener
+    page_url = STORE_APP_URL.format(appid=appid)
+    try:
+        req = urllib.request.Request(page_url, headers={"User-Agent": USER_AGENT,
+                                                        "Referer": "https://store.steampowered.com/"})
+        with fetch(req, timeout=20) as resp:  # type: ignore[operator]
+            final_url = str(getattr(resp, "geturl", lambda: "")())
+            page = resp.read().decode("utf-8", errors="replace")
+        if "/login" in final_url.lower() or ("account_pulldown" not in page and "login_btn_signin" in page.lower()):
+            return CLAIM_AUTH_ERROR, "session expired / invalid", ""
+        offer = free_filter.playtest_state(page)
+        if offer == free_filter.PLAYTEST_DONE:
+            return CLAIM_OWNED, PLAYTEST_DONE_TEXT, PLAYTEST_REQUESTED
+        if offer == free_filter.PLAYTEST_NONE:
+            return CLAIM_SKIPPED, PLAYTEST_CLOSED_TEXT, ""
+        if offer == free_filter.PLAYTEST_REQUEST and not request_access:
+            return CLAIM_SKIPPED, PLAYTEST_REQUEST_ONLY_TEXT, ""
+        body = urllib.parse.urlencode({"sessionid": session.current_sessionid()}).encode("utf-8")
+        req = urllib.request.Request(
+            free_filter.PLAYTEST_URL.format(appid=appid), data=body, method="POST",
+            headers={"User-Agent": USER_AGENT, "Referer": page_url, "Origin": "https://store.steampowered.com",
+                     "X-Requested-With": "XMLHttpRequest",
+                     "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
+        with fetch(req, timeout=20) as resp:  # type: ignore[operator]
+            if "/login" in str(getattr(resp, "geturl", lambda: "")()).lower():
+                return CLAIM_AUTH_ERROR, "session expired / invalid", ""
+            answer = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        code = exc.code
+        exc.close()
+        if code == 429:
+            return CLAIM_RATE_LIMITED, "HTTP 429 – Steam asks for a break", ""
+        if code == 401:
+            return CLAIM_AUTH_ERROR, "session expired / invalid", ""
+        return CLAIM_ERROR, f"HTTP {code} for the playtest", ""
+    except ValueError:
+        return CLAIM_ERROR, "Steam's answer for the playtest was unreadable", ""
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+        return CLAIM_OFFLINE, f"network error: {exc}", ""
+    if not isinstance(answer, dict) or answer.get("success", 1) not in (1, True):
+        return CLAIM_ERROR, "Steam did not accept the playtest request", ""
+    if answer.get("granted"):
+        return CLAIM_OK, PLAYTEST_GRANTED_TEXT, PLAYTEST_GRANTED
+    return CLAIM_OK, PLAYTEST_REQUESTED_TEXT, PLAYTEST_REQUESTED
+
+
 # -- claimed history persistence ---------------------------------------------
 
 @dataclass
@@ -1825,6 +1930,16 @@ class ClaimedHistory:
     # Unix times of recent successful activations (shared with the Flutter app through
     # claimed_free.json) – the basis for Steam's rolling activation window.
     activations: list[float] = field(default_factory=list)
+    # v3.9.4: playtests joined ("granted") or asked for ("requested"), by base game AppID
+    playtests: dict[int, tuple[str, float]] = field(default_factory=dict)
+
+    def record_playtest(self, item: FreeItem, state: str, now: Optional[float] = None) -> None:
+        """Playtests are no licence activation: they never count towards Steam's limit."""
+        if item.playtest_of is None:
+            return
+        self.playtests[item.playtest_of] = (state, time.time() if now is None else float(now))
+        self.fail_counts.pop(item.key, None)
+        self.skipped.pop(item.key, None)
 
     def record_success(self, item: FreeItem, now: Optional[float] = None) -> None:
         if item.subid is not None:
@@ -1908,12 +2023,15 @@ class ClaimedHistory:
             self.unskip(k)
         return len(keys)
 
-    def revivable_keys(self, owned_apps: set[int], now: Optional[float] = None) -> list[str]:
+    def revivable_keys(self, owned_apps: set[int], now: Optional[float] = None,
+                       request_access: bool = False) -> list[str]:
         """Skips that no longer hold and should go back to "Open".
 
         * "needs the base game X (AppID N)" once the account owns N (bought it, or added the
           free base game in the Steam client).
         * "costs money" after a week – a later -100 % giveaway can make the game free.
+        * "this playtest is closed" after a week – it may take players again.
+        * "only a request is possible" at once when requests are allowed now (``request_access``).
         """
         stamp = time.time() if now is None else now
         keys: list[str] = []
@@ -1924,11 +2042,16 @@ class ClaimedHistory:
                     keys.append(key)
             elif entry.category == SKIP_CAT_PAID and stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS:
                 keys.append(key)
+            elif (key.startswith("pt:") and entry.category == SKIP_CAT_NO_FREE_SUB
+                  and (stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS
+                       or (request_access and entry.reason == PLAYTEST_REQUEST_ONLY_TEXT))):
+                keys.append(key)   # playtests open and close all the time
         return keys
 
-    def revive_skips(self, owned_apps: set[int], now: Optional[float] = None) -> list[str]:
+    def revive_skips(self, owned_apps: set[int], now: Optional[float] = None,
+                     request_access: bool = False) -> list[str]:
         """Unskip what :meth:`revivable_keys` finds; returns the keys."""
-        keys = self.revivable_keys(owned_apps, now)
+        keys = self.revivable_keys(owned_apps, now, request_access)
         for k in keys:
             self.unskip(k)
         return keys
@@ -1980,8 +2103,17 @@ def load_claimed(path: Path) -> ClaimedHistory:
                 activations.append(float(v))
             except (TypeError, ValueError):
                 pass
+    playtests: dict[int, tuple[str, float]] = {}
+    raw_pt = raw.get("playtests")
+    if isinstance(raw_pt, dict):
+        for k, v in raw_pt.items():
+            try:
+                playtests[int(k)] = (PLAYTEST_GRANTED if v.get("state") == PLAYTEST_GRANTED else PLAYTEST_REQUESTED,
+                                     float(v.get("time") or 0.0))
+            except (TypeError, ValueError, AttributeError):
+                pass
     history = ClaimedHistory(subids=subs, appids=apps, skipped=skipped, fail_counts=fail_counts,
-                             activations=sorted(activations))
+                             activations=sorted(activations), playtests=playtests)
     history.prune_activations()
     return history
 
@@ -2007,6 +2139,7 @@ def save_claimed(history: ClaimedHistory, path: Path) -> None:
         "skipped": skipped_out,
         "fail_counts": fails_out,
         "activations": [round(t, 3) for t in sorted(history.activations)],
+        "playtests": {str(k): {"state": st, "time": round(ts, 3)} for k, (st, ts) in sorted(history.playtests.items())},
     }
     safe_store.atomic_write_json(path, payload)
 
@@ -2079,6 +2212,8 @@ def claim_free_batch(
     on_offline: Optional[Callable[[bool, float], None]] = None,
     offline_first_interval: float = OFFLINE_POLL_FIRST,
     offline_max_interval: float = OFFLINE_POLL_MAX,
+    playtest_fn: Optional[Callable[[int, SteamWebSession], tuple[str, str, str]]] = None,
+    pause_gate: Optional[Callable[[], None]] = None,
 ) -> BatchClaimStats:
     """Claim free packages with full per-item status, cooldown detection & auto-skip.
 
@@ -2103,6 +2238,8 @@ def claim_free_batch(
       if the internet is down the claimer waits (``on_offline(True, seconds)`` once per second,
       ``on_offline(False, seconds)`` when it is back) and retries the *same* package. Outages
       never count as errors, never trigger the cooldown guess and never skip a package.
+    * ``pause_gate()`` is called before every package and may block (v3.9.4: you are playing).
+    * Playtests go through ``playtest_fn``: no licence, so no activation limit and no SubID.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
@@ -2270,6 +2407,8 @@ def claim_free_batch(
             if cand is None:
                 return "cooldown"
             exclude.add(cand.key)
+            if cand.playtest_of is not None and cand.appid is None:
+                continue   # a playtest says nothing about the activation limit
             deep_probe_tried.add(cand.key)
             if skipped_by_precheck(cand):
                 continue
@@ -2430,7 +2569,12 @@ def claim_free_batch(
     def handle_one(item: FreeItem) -> bool:
         blips = 0
         while True:
-            res = attempt_one(item, allow_offline=blips < 2)
+            if pause_gate is not None:
+                pause_gate()
+            if item.playtest_of is not None and item.appid is None:
+                res = attempt_playtest(item, allow_offline=blips < 2)
+            else:
+                res = attempt_one(item, allow_offline=blips < 2)
             if res is not _RETRY:
                 return bool(res)
             blips += 1
@@ -2440,6 +2584,80 @@ def claim_free_batch(
         if not connectivity_fn():
             return _RETRY if wait_offline(item) else False
         return None
+
+    def attempt_playtest(item: FreeItem, allow_offline: bool) -> object:
+        if stop.is_set():
+            return False
+        base = int(item.playtest_of or 0)
+        if flt.skip_owned and base in history.playtests:
+            stats.already_owned += 1
+            emit(item, CLAIM_OWNED, PLAYTEST_GRANTED_TEXT if history.playtests[base][0] == PLAYTEST_GRANTED
+                 else PLAYTEST_REQUESTED_TEXT)
+            return True
+        if skipped_by_precheck(item):
+            return True
+        emit(item, CLAIM_CLAIMING, "joining the playtest …")
+        notify(f"Playtest: {item.display_name} …")
+        status, detail, state = (playtest_fn or join_playtest)(base, session)
+        if status == CLAIM_OFFLINE:
+            verdict = offline_verdict(item)
+            if verdict is not None:
+                return verdict
+            if allow_offline:
+                sleep_coop(min(3.0, max(1.0, request_delay)))
+                return _RETRY
+            status = CLAIM_ERROR
+        if status == CLAIM_AUTH_ERROR:
+            stats.auth_error = True
+            emit(item, CLAIM_AUTH_ERROR, detail)
+            log(f"Free Packages: ✖ Steam session invalid/expired ({detail}).")
+            return False
+        if status == CLAIM_RATE_LIMITED:
+            stats.rate_limited = True
+            stats.rate_limit_reason = detail
+            record_rejected(item)
+            emit(item, CLAIM_RATE_LIMITED, detail)
+            log(f"Free Packages: ⏸ Steam Cooldown detected ({detail}) – switching to cooldown timer.")
+            return False
+        if status == CLAIM_OK:
+            stats.claimed += 1
+            stats.claimed_items.append(item)
+            history.record_playtest(item, state)
+            persist()
+            emit(item, CLAIM_OK, detail)
+            log(f"Free Packages: 🧪 + {item.display_name} – {detail}")
+            notify(f"✔ + {item.display_name}")
+            sleep_coop(request_delay)
+            return True
+        if status == CLAIM_OWNED:
+            stats.already_owned += 1
+            history.record_playtest(item, state or PLAYTEST_REQUESTED)
+            persist()
+            emit(item, CLAIM_OWNED, detail)
+            return True
+        if status == CLAIM_SKIPPED:
+            stats.skipped += 1
+            history.record_skipped(item, detail, category=SKIP_CAT_NO_FREE_SUB)
+            persist()
+            emit(item, CLAIM_SKIPPED, detail)
+            log(f"Free Packages: skipped {item.display_name}: {detail}")
+            sleep_coop(min(1.0, request_delay))
+            return True
+        # An error with a playtest says nothing about the activation limit: count it for this one only.
+        stats.errors += 1
+        count = history.fail_counts.get(item.key, 0) + 1
+        history.fail_counts[item.key] = count
+        if max_rej and count >= max_rej:
+            stats.skipped += 1
+            history.record_skipped(item, f"{count}× rejected by Steam ({detail})", category=SKIP_CAT_REJECTED,
+                                   attempts=count)
+            emit(item, CLAIM_SKIPPED, detail)
+        else:
+            emit(item, CLAIM_ERROR, detail)
+        persist()
+        log(f"Free Packages: ✖ {item.display_name}: {detail}")
+        sleep_coop(request_delay)
+        return True
 
     def attempt_one(item: FreeItem, allow_offline: bool) -> object:
         nonlocal consecutive_errors
