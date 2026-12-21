@@ -233,6 +233,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.7.0 | El inicio de sesión de Steam sobrevive a actualizaciones, cerrar la ventana ya no bloquea el botón | ✅ |
 | 3.7.1 | La comprobación del perfil de Steam vuelve a cubrir todo el catálogo (números primero, 429 frena) | ✅ |
 | 3.7.2 | El steamclient64.dll propio de Steam es el predeterminado en todas partes (DLL del juego = opción de depuración) | ✅ |
+| 3.7.3 | Cada despliegue indica su versión, sin huecos | ✅ |
 
 ## Comunidad
 

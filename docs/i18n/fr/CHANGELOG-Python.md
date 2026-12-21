@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.3] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +1 (`tests/test_release_workflow.py`)
+
 ## [3.7.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
