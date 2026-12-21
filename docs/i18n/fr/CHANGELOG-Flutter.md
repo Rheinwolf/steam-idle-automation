@@ -8,7 +8,6 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +13 (`flutter_preview/test/mcp_test.dart`)
-
 ## [3.9.7] – 2026-12-21
 
 ### Corrigé

@@ -8,7 +8,6 @@
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +13 (`flutter_preview/test/mcp_test.dart`)
-
 ## [3.9.7] – 2026-12-21
 
 ### Düzeltildi

@@ -102,6 +102,18 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 - Ne divulgue jamais la clé Steam Web API, les cookies de connexion, le code du téléphone ni son secret. Les lignes du journal sont filtrées.
 - 📖 [Wiki: Assistants IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Ligne de commande et mode serveur (nouveau dans 3.9.8)
+
+Démarre, arrête et surveille tout en tapant des commandes, ou laisse le programme tourner sans fenêtre, par exemple sur un serveur à la maison. Steam doit y tourner et être connecté. Seuls cet ordinateur et ton compte utilisateur peuvent s'en servir.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Image Docker :** `ghcr.io/rheinwolf/steam-idle-automation:server` avec Steam et une fenêtre de navigateur pour se connecter. Vous vous connectez vous-même. La connexion et le temps de jeu dans le conteneur n'ont pas encore été testés avec un vrai compte.
+- 📖 [Wiki: Ligne de commande et mode serveur](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-Command-Line-and-Server)
 
 ## Feuille de route
 
@@ -258,6 +270,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.9.5 | L'idle se met en pause quand vous jouez sur un autre appareil (p. ex. Steam Deck) | ✅ |
 | 3.9.6 | Les collections se remplissent selon des règles (démos, 100 %, genre, tags, évaluation …), avec aperçu et sauvegarde | ✅ |
 | 3.9.7 | Rythme de déblocage comme une vraie partie : ordre et pauses d'après les taux mondiaux ou le profil public d'un ami | ✅ |
+| 3.9.8 | Ligne de commande et mode serveur sans fenêtre, plus une image Docker avec Steam | ✅ |
 | 3.9.9 | Assistants IA aussi dans le programme Flutter ; vrai plugin Claude dans chaque version ; fenêtre de connexion avec voyants | ✅ |
 
 ## Communauté

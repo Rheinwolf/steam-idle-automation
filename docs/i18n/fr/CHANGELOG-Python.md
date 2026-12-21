@@ -9,6 +9,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
+## [3.9.8] – 2026-12-21
+
+### Ajouté – Ligne de commande et mode serveur
+- **Taper au lieu de cliquer :** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` et d'autres pilotent le programme en cours, avec `--json` et des codes de retour pour les scripts.
+- **Mode serveur :** `steam-idle serve` tourne sans aucune fenêtre, avec les mêmes réglages, plannings, pauses, télécommande et accès IA. Il attend Steam, se met en pause quand Steam est absent et s'arrête proprement.
+- **Image Docker :** `ghcr.io/rheinwolf/steam-idle-automation:server` avec Steam et une fenêtre de navigateur pour se connecter. Vous vous connectez vous-même. La connexion et le temps de jeu dans le conteneur n'ont pas encore été testés avec un vrai compte.
+- **Réglable :** nouveau groupe *Ligne de commande et mode serveur* (`cli_*`, `server_*` dans `config.json`). Les succès exigent `--yes` à chaque fois.
+- **Tests :** +24 (`tests/test_server_mode.py`)
+
 ## [3.9.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

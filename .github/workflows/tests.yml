@@ -72,6 +72,29 @@ jobs:
           PY="${PYTHON_BIN:-python}"
           "$PY" -m unittest discover -s tests -v
 
+  server-image:
+    # v3.9.8: the Docker image with Steam + server mode starts, answers and ends cleanly
+    name: server image (Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Build
+        run: docker build -q -f packaging/server/Dockerfile -t steam-idle-server .
+
+      - name: Start, ask, stop
+        run: packaging/server/smoke.sh steam-idle-server
+
   flutter-test:
     name: flutter test (${{ matrix.label }})
     runs-on: ${{ matrix.os }}

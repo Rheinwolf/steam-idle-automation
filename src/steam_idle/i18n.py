@@ -3326,6 +3326,12 @@ from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
 for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.9.8: command line and server mode, also in their own file (all 17 languages)
+from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
+
+for _lang, _texts in _SERVER_MODE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.9: Claude assistant and advanced AI options, also in their own file (all 17 languages)
 from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
 

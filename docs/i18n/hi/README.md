@@ -102,6 +102,18 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 - Steam Web API कुंजी, लॉगिन कुकीज़, फ़ोन कोड या उसका सीक्रेट कभी नहीं देता। लॉग पंक्तियाँ फ़िल्टर होती हैं।
 - 📖 [Wiki: AI असिस्टेंट (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ कमांड लाइन और सर्वर मोड (3.9.8 में नया)
+
+टेक्स्ट कमांड से सब कुछ शुरू करें, रोकें और देखें, या प्रोग्राम को बिना विंडो चलाएँ, जैसे घर के सर्वर पर। वहाँ Steam चालू और लॉग इन होना चाहिए। इसे केवल यह कंप्यूटर और आपका यूज़र खाता इस्तेमाल कर सकता है।
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker इमेज:** `ghcr.io/rheinwolf/steam-idle-automation:server` में Steam और लॉगिन के लिए ब्राउज़र विंडो है। लॉगिन आप ख़ुद करते हैं। कंटेनर में लॉगिन और समय जोड़ना अभी असली अकाउंट से जाँचा नहीं गया है।
+- 📖 [Wiki: कमांड लाइन और सर्वर मोड](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-Command-Line-and-Server)
 
 ## रोडमैप
 
@@ -258,6 +270,7 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | 3.9.5 | दूसरे डिवाइस (जैसे Steam Deck) पर खेलते समय आइडल रुकता है | ✅ |
 | 3.9.6 | संग्रह नियमों से अपने आप भरते हैं (डेमो, 100 %, शैली, टैग, रेटिंग …), पूर्वावलोकन और बैकअप के साथ | ✅ |
 | 3.9.7 | असली प्लेथ्रू जैसी अनलॉक गति: क्रम और विराम दुनिया भर की दरों या दोस्त की सार्वजनिक प्रोफ़ाइल से | ✅ |
+| 3.9.8 | कमांड लाइन और बिना विंडो का सर्वर मोड, साथ में Steam वाली Docker इमेज | ✅ |
 | 3.9.9 | Flutter प्रोग्राम में भी AI सहायक; हर रिलीज़ में असली Claude प्लगइन; लैंप वाली कनेक्ट विंडो | ✅ |
 
 ## समुदाय

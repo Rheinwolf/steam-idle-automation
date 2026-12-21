@@ -131,6 +131,19 @@
 | `ai_lock_seconds` | 60 | 잠금 시간 (10–3600) |
 | `ai_plugin_link` | 꺼짐 | Claude 확장 프로그램/플러그인이 주소와 키를 스스로 찾기(내 사용자 계정 전용 파일) |
 
+## 명령줄 및 서버 모드 (3.9.8)
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `cli_enabled` | 켜짐 | 이 창이 명령줄에 응답함 (권장) |
+| `cli_achievements` | 켜짐 | 명령으로 도전 과제 해제를 시작할 수 있음 (매번 --yes 필요) |
+| `server_start` | `playtime` | 서버 모드 시작 항목 `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | 시작할 때 Steam과 로그인을 기다리는 시간(분, 0 = 무제한) |
+| `server_check_seconds` | 60 | Steam이 아직 실행 중인지 확인하는 간격(초, 0 = 안 함) |
+| `server_status_minutes` | 30 | 로그에 상태를 기록하는 간격(분, 0 = 안 함) |
+| `server_exit_when_done` | 꺼짐 | 할 일이 없으면 서버 모드 종료 |
+| `server_remote` | 켜짐 | 서버 모드에서도 휴대폰 리모컨 사용 (켜져 있을 때) |
+| `server_ai` | 켜짐 | 서버 모드에서도 AI 어시스턴트 사용 (켜져 있을 때) |
+
 ## 캐시
 | 키 | 기본값 | 의미 |
 |---|---|---|

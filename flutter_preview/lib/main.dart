@@ -2612,11 +2612,11 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer?.cancel();
     _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
+    _ffTimer?.cancel();
     _odSkipCtrl.dispose();
     for (final c in _odNumCtrl.values) {
       c.dispose();
     }
-    _ffTimer?.cancel();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();

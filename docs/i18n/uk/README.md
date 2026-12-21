@@ -102,6 +102,18 @@ Steam Idle Automation випускається як **дві незалежні 
 - Ніколи не видає ключ Steam Web API, cookies входу, код телефона чи його секрет. Рядки журналу фільтруються.
 - 📖 [Wiki: ШІ-асистенти (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/uk-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Командний рядок і режим сервера (нове у 3.9.8)
+
+Запускайте, зупиняйте й відстежуйте все текстовими командами або залиште програму працювати без вікна, наприклад на домашньому сервері. Steam має бути там запущений, а вхід виконано. Користуватися цим може лише цей комп'ютер і ваш обліковий запис.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Образ Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` зі Steam і вікном у браузері для входу. Входите ви самі. Вхід і накопичення часу в контейнері ще не перевірені зі справжнім обліковим записом.
+- 📖 [Wiki: Командний рядок і режим сервера](https://github.com/Rheinwolf/steam-idle-automation/wiki/uk-Command-Line-and-Server)
 
 ## План розвитку
 
@@ -258,6 +270,7 @@ Steam Idle Automation випускається як **дві незалежні 
 | 3.9.5 | Айдл на паузі, поки ви граєте на іншому пристрої (наприклад, Steam Deck) | ✅ |
 | 3.9.6 | Колекції заповнюються самі за правилами (демо, 100 %, жанр, позначки, оцінка …), з переглядом і резервною копією | ✅ |
 | 3.9.7 | Темп відкриття як під час справжнього проходження: порядок і паузи за світовими відсотками або відкритим профілем друга | ✅ |
+| 3.9.8 | Командний рядок і режим сервера без вікна, а також образ Docker зі Steam | ✅ |
 | 3.9.9 | ШІ-асистенти і в програмі Flutter; справжній плагін Claude у кожному випуску; вікно під'єднання з лампочками | ✅ |
 
 ## Спільнота

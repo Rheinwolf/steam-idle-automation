@@ -131,6 +131,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
 | `ai_plugin_link` | kapalı | Claude uzantısı/eklentisi adresi ve anahtarı kendisi bulsun (yalnızca kullanıcı hesabınıza ait bir dosya) |
 
+## Komut satırı ve sunucu modu (3.9.8)
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `cli_enabled` | açık | Bu pencere komut satırına yanıt verir (önerilir) |
+| `cli_achievements` | açık | Komutlar başarım açmayı başlatabilir (her seferinde yalnızca --yes ile) |
+| `server_start` | `playtime` | Sunucu modu şunu başlatır `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Başlangıçta Steam ve oturum için beklenecek dakika (0 = sınırsız) |
+| `server_check_seconds` | 60 | Steam'in hâlâ açık olup olmadığını kontrol aralığı, saniye (0 = asla) |
+| `server_status_minutes` | 30 | Günlükteki iki durum satırı arasındaki dakika (0 = asla) |
+| `server_exit_when_done` | kapalı | Yapacak bir şey kalmayınca sunucu modunu bitir |
+| `server_remote` | açık | Sunucu modu telefon kumandasını da sunar (açıksa) |
+| `server_ai` | açık | Sunucu modu yapay zekâ asistanlarını da sunar (açıksa) |
+
 ## Önbellekler
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

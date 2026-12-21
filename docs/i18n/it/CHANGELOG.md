@@ -17,7 +17,6 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Un vero plugin:** un'estensione per l'app Claude (`.mcpb`, un clic) e un plugin per Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Non tiene mai aperto il programma, quindi non disturba più gli aggiornamenti. Il file più recente è allegato a ogni versione, con un proprio link.
 - **Più opzioni** in *Avanzate*: quali strumenti può usare un'IA, voci per risposta, chiavi errate fino al blocco, durata del blocco, pulsante di prova. La versione più recente di MCP (2026-07-28) è supportata accanto alle precedenti.
 - **Riga di stato, `/sia-reload`, a prova di aggiornamento:** Claude Code mostra *Steam Idle Automation caricato e attivo* con un piccolo riepilogo (17 lingue, opzioni con `/sia-bar`). `/sia-reload` contatta il programma e Claude commenta in diretta, nella tua lingua, che cosa funziona. Plugin ed estensione superano un aggiornamento, si riconnettono da soli e spiegano il programma a un Claude che non lo conosce.
-
 ## [3.9.7] – 2026-12-21
 
 ### Aggiunto – Ritmo di sblocco come una vera partita

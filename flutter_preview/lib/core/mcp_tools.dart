@@ -425,6 +425,7 @@ const _json = r'''
  "wikiPages": [
   "AI-Assistants",
   "Achievements",
+  "Command-Line-and-Server",
   "Data-and-Privacy",
   "Developer-Guide",
   "Extra-Tools",

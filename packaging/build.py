@@ -126,6 +126,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
     # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
+    cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)
+    cmd += ["--hidden-import", "steam_idle.headless"]
     if _X64_WORKER is not None:
         # Windows ARM64: Valve's Steam DLL is x64-only, so workers run in this bundled x64 helper
         cmd += ["--add-binary", f"{_X64_WORKER}{os.pathsep}."]
@@ -272,6 +274,11 @@ def build_portable(version: str) -> Path:
     return DIST / f"{name}.exe"
 
 
+# v3.9.8: the command line next to the program. The .exe is a window program; inside a
+# batch file cmd.exe waits for it, so output and exit code arrive as from any other tool.
+STEAM_IDLE_CMD = '@"%~dp0SteamIdleAutomation.exe" --cli %*\r\n@exit /b %ERRORLEVEL%\r\n'
+
+
 def build_onedir(version: str, *, windowed: bool = True) -> Path:
     cmd = [
         *_pyinstaller_common(version, windowed=windowed),
@@ -284,6 +291,8 @@ def build_onedir(version: str, *, windowed: bool = True) -> Path:
         str(ENTRY),
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
+    if sys.platform == "win32":
+        (DIST / "SteamIdleAutomation" / "steam-idle.cmd").write_bytes(STEAM_IDLE_CMD.encode("ascii"))
     return DIST / "SteamIdleAutomation"
 
 
@@ -460,18 +469,23 @@ cat > "$BIN_DIR/steam-idle-automation" <<'EOF'
 #!/usr/bin/env bash
 exec "${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation/SteamIdleAutomation" "$@"
 EOF
-chmod +x "$BIN_DIR/steam-idle-automation"
+cat > "$BIN_DIR/steam-idle" <<'EOF'
+#!/usr/bin/env bash
+exec "${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation/SteamIdleAutomation" --cli "$@"
+EOF
+chmod +x "$BIN_DIR/steam-idle-automation" "$BIN_DIR/steam-idle"
 cp "$SRC/icon.png" "$ICON_DIR/steam-idle-automation.png"
 sed "s|^Exec=.*|Exec=$BIN_DIR/steam-idle-automation|" "$SRC/steam-idle-automation.desktop" > "$APPS_DIR/steam-idle-automation.desktop"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS_DIR" || true
 echo "Installed Steam Idle Automation to $APP_DIR"
 echo "Run via your application menu or: $BIN_DIR/steam-idle-automation"
+echo "Command line and server mode: $BIN_DIR/steam-idle --help"
 """
     uninstall_sh = """#!/usr/bin/env bash
 set -euo pipefail
 APP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation"
 rm -rf "$APP_DIR"
-rm -f "$HOME/.local/bin/steam-idle-automation"
+rm -f "$HOME/.local/bin/steam-idle-automation" "$HOME/.local/bin/steam-idle"
 rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/steam-idle-automation.desktop"
 rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps/steam-idle-automation.png"
 echo "Uninstalled Steam Idle Automation (settings in ~/Documents/Steam Idle Automation were kept)."
@@ -566,6 +580,10 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
         encoding="utf-8", newline="\n",
     )
     wrapper.chmod(0o755)
+    short = bin_dir / "steam-idle"  # v3.9.8: command line + server mode
+    short.write_text("#!/usr/bin/env bash\nexec /opt/steam-idle-automation/SteamIdleAutomation --cli \"$@\"\n",
+                     encoding="utf-8", newline="\n")
+    short.chmod(0o755)
     (opt_dir / "SteamIdleAutomation").chmod(0o755)
 
     desktop = apps_dir / "steam-idle-automation.desktop"
@@ -639,6 +657,35 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
     if mcp:
         _smoke_self_check(label, exe, extra_env)
         _smoke_mcp(label, exe, extra_env)
+        _smoke_cli(label, exe, extra_env)
+
+
+def _smoke_cli(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+    """v3.9.8: ``--cli`` prints and returns exit codes (also the windowed .exe, also through steam-idle.cmd),
+    and the server mode starts and ends by itself. Steam is not there on a build machine."""
+    env = dict(os.environ, **(extra_env or {}))
+
+    def run(prefix: list[str], *args: str) -> tuple[int, str]:
+        proc = subprocess.run([*prefix, *args], env=env, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", stdin=subprocess.DEVNULL, timeout=120)
+        return proc.returncode, proc.stdout + proc.stderr
+
+    starts = [[str(exe), "--cli"]]
+    short = exe.parent / "steam-idle.cmd"
+    if sys.platform == "win32" and exe.name == "SteamIdleAutomation.exe":
+        starts.append(["cmd", "/c", str(short)])
+    for prefix in starts:
+        code, text = run(prefix, "version")
+        if code != 0 or read_version() not in text:
+            raise RuntimeError(f"Command line failed for {label} {prefix}: exit={code}, {text!r}")
+        code, text = run(prefix, "status")
+        if code != 3 or "not running" not in text:
+            raise RuntimeError(f"Exit code of the command line is wrong for {label} {prefix}: exit={code}, {text!r}")
+    if os.environ.get("CI"):  # writes a data folder, so not on a developer's machine
+        code, text = run(starts[-1], "serve", "none", "--duration", "0.002", "--no-remote", "--no-ai")
+        if code != 0 or "server mode" not in text or "Stopped." not in text:
+            raise RuntimeError(f"Server mode failed for {label}: exit={code}, {text!r}")
+    print(f"Smoke test OK: {label} (--cli)")
 
 
 def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
