@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+
+## [3.8.7] – 2026-12-21
+
+### Corretto – La finestra si bloccava su «Cerca aggiornamenti»
+- **Niente più blocchi:** quando Windows non permette al programma di scrivere nella propria cartella (di solito un'installazione per tutti gli utenti in Programmi), *Cerca aggiornamenti* – e il controllo automatico ogni 6 ore – bloccava l'intera finestra appena trovava una nuova versione. I giochi continuavano in background fino alla chiusura del programma. La causa era il test di scrittura dell'aggiornamento integrato: Windows risponde «accesso negato» e la funzione di Python per i file temporanei lo interpreta come «nome già usato» e prova il nome successivo, fino a circa due miliardi di volte. Ora il test scrive un solo file di prova e risponde subito.
+- **Importante per 3.8.1–3.8.6:** installa 3.8.7 una volta con il `…-Windows-Setup.exe` dalla pagina delle release; la finestra di aggiornamento della vecchia versione si bloccherebbe di nuovo.
+- **Test:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

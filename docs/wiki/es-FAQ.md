@@ -44,6 +44,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 | Free Packages: «rate limited» | Límite de Steam (≈30 cada 90 min). El programa espera solo. |
 | Free Packages: HTTP 403 | Paquete bloqueado para tu cuenta/región; se omite. Si fallan *todos*: vuelve a iniciar sesión. |
 | La ventana de inicio de sesión se cierra al instante | Actualización de Edge/Chrome; reintenta o usa otro navegador. |
+| La ventana se congela en *Buscar actualización* (Python, 3.6.8–3.8.6) | Corregido en 3.8.7. Instala 3.8.7 una vez con el Setup de Windows de la página de versiones (no desde la ventana de actualización). |
 | El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: Tailscale. |
 | El navegador avisa del certificado | Normal (certificado autofirmado). Continúa una vez. |
 | Defender / SmartScreen / el antivirus avisa («Trojan», «Wacatac») | Falsa alarma: el programa no está firmado y está empaquetado con PyInstaller. Descárgalo solo de la página oficial de Releases y compara el SHA-256 que muestra. Luego *Permitir* en Seguridad de Windows y notifícalo en [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |

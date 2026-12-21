@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+
+## [3.8.7] – 2026-12-21
+
+### Behoben – Fenster fror bei „Update suchen“ ein
+- **Kein Einfrieren mehr:** Wenn Windows dem Programm das Schreiben in den eigenen Ordner verbietet (meist eine Installation für alle Benutzer unter „Programme“), fror *Update suchen* – und die automatische Prüfung alle 6 Stunden – das ganze Fenster ein, sobald eine neue Version gefunden wurde. Die Spiele liefen im Hintergrund weiter, bis das Programm geschlossen wurde. Ursache war der Schreibtest des eingebauten Updaters: Windows antwortet „Zugriff verweigert“, und Pythons Funktion für temporäre Dateien hält das für „Name schon vergeben“ und probiert den nächsten Namen – bis zu rund zwei Milliarden Mal. Der Test schreibt jetzt eine einzige Probedatei und antwortet sofort.
+- **Wichtig für 3.8.1–3.8.6:** 3.8.7 einmal mit der `…-Windows-Setup.exe` von der Release-Seite installieren; das Update-Fenster der alten Version würde wieder einfrieren.
+- **Tests:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

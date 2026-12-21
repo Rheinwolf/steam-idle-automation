@@ -9,6 +9,7 @@ import tempfile
 import textwrap
 import time
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -254,6 +255,55 @@ OLD_APP = textwrap.dedent("""
 
 
 @unittest.skipUnless(CC and sys.platform != "win32", "needs a C compiler on Linux/macOS")
+class FolderWritableTests(unittest.TestCase):
+    """v3.8.7: "Check for updates" froze the window with an all-users installation."""
+
+    def test_writable_folder_and_no_probe_left(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(self_update.folder_writable(Path(tmp)))
+            self.assertEqual(os.listdir(tmp), [])
+
+    def test_access_denied_answers_at_once(self) -> None:
+        # What Windows does in Program Files: every create is "access denied" while
+        # os.access still says "writable" - tempfile.mkstemp then retried 2**31 times.
+        calls = []
+
+        def denied(*args, **kwargs):
+            calls.append(args)
+            raise PermissionError(13, "Access is denied")
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                unittest.mock.patch.object(self_update.os, "open", denied), \
+                unittest.mock.patch.object(self_update.os, "access", lambda *a, **k: True):
+            start = time.monotonic()
+            self.assertFalse(self_update.folder_writable(Path(tmp)))
+            self.assertLess(time.monotonic() - start, 1.0)
+        self.assertEqual(len(calls), 1)
+
+    def test_name_clashes_are_limited(self) -> None:
+        def exists(*args, **kwargs):
+            raise FileExistsError(17, "exists")
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                unittest.mock.patch.object(self_update.os, "open", exists):
+            self.assertFalse(self_update.folder_writable(Path(tmp)))
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows ACLs")
+    def test_real_denied_folder_on_windows(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            locked = Path(tmp) / "locked"
+            locked.mkdir()
+            user = os.environ.get("USERNAME", "")
+            subprocess.run(["icacls", str(locked), "/deny", f"{user}:(W,AD)"],
+                           check=True, capture_output=True)
+            try:
+                start = time.monotonic()
+                self.assertFalse(self_update.folder_writable(locked))
+                self.assertLess(time.monotonic() - start, 5.0)
+            finally:
+                subprocess.run(["icacls", str(locked), "/remove:d", user], capture_output=True)
+
+
 class HandoverWithRealWorkersTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -44,6 +44,7 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 | Free Packages: "rate limited" | Steam'in sınırı (≈90 dakikada 30). Program kendiliğinden bekler. |
 | Free Packages: HTTP 403 | Paket hesabınız/bölgeniz için engelli; atlanır. *Hepsi* başarısızsa: yeniden giriş yapın. |
 | Giriş penceresi hemen kapanıyor | Edge/Chrome güncellemesi; tekrar deneyin veya başka bir tarayıcı. |
+| Pencere *Güncellemeleri denetle*de donuyor (Python, 3.6.8–3.8.6) | 3.8.7'de düzeltildi. 3.8.7'yi bir kez sürüm sayfasındaki Windows Setup ile kurun (güncelleme penceresiyle değil). |
 | Telefon bağlanamıyor | Aynı Wi-Fi mı? Güvenlik duvarına izin verildi mi? Kumanda açık mı? Doğru adres mi (127.0.0.1 değil)? Yolda: Tailscale. |
 | Tarayıcı sertifika hakkında uyarıyor | Beklenen durum (kendi yapımı sertifika). Bir kez devam edin. |
 | Defender / SmartScreen / antivirüs uyarıyor ("Trojan", "Wacatac") | Yanlış alarm: program kod imzalı değil ve PyInstaller ile paketlendi. Yalnızca resmî Releases sayfasından indirin ve orada gösterilen SHA-256'yı karşılaştırın. Sonra Windows Güvenliği'nde *İzin ver* deyin ve [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) adresinde bildirin (*Incorrectly detected*). |

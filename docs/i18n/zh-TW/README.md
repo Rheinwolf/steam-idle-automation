@@ -247,6 +247,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | 3.8.4 | 存檔編輯器（JSON/INI/XML/plist/SQLite/登錄檔/十六進位，每次修改前備份，22 個選項） | ✅ |
 | 3.8.5 | 支援 Liquid Glass（iOS 26）的原生 iPhone App，新圖示，26 項外觀選項 | ✅ |
 | 3.8.6 | Flutter 介面支援 17 種語言，跟隨系統語言 | ✅ |
+| 3.8.7 | 修正：Python 版按下「檢查更新」時視窗凍結 | ✅ |
 
 ## 社群
 

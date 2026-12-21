@@ -44,6 +44,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 | Free Packages: „rate limited” | Limit Steam (≈30 na 90 min). Program czeka sam. |
 | Free Packages: HTTP 403 | Pakiet zablokowany dla twojego konta/regionu; zostaje pominięty. Jeśli zawodzą *wszystkie*: zaloguj się ponownie. |
 | Okno logowania od razu się zamyka | Aktualizacja Edge/Chrome; spróbuj ponownie lub użyj innej przeglądarki. |
+| Okno zawiesza się przy *Sprawdź aktualizacje* (Python, 3.6.8–3.8.6) | Naprawione w 3.8.7. Zainstaluj 3.8.7 raz za pomocą instalatora Windows ze strony wydań (nie przez okno aktualizacji). |
 | Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: Tailscale. |
 | Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |
 | Defender / SmartScreen / antywirus ostrzega („Trojan”, „Wacatac”) | Fałszywy alarm: program nie ma podpisu cyfrowego i jest spakowany PyInstallerem. Pobieraj tylko z oficjalnej strony Releases i porównaj podany tam SHA-256. Potem *Zezwól* w Zabezpieczeniach Windows i zgłoś plik na [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |

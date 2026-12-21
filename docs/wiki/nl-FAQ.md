@@ -44,6 +44,7 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 | Free Packages: „rate limited” | Steams limiet (≈30 per 90 min). Het programma wacht vanzelf. |
 | Free Packages: HTTP 403 | Pakket geblokkeerd voor je account/regio; wordt overgeslagen. Als *alles* mislukt: opnieuw inloggen. |
 | Loginvenster sluit meteen | Edge/Chrome-update; opnieuw proberen of andere browser. |
+| Venster bevriest bij *Naar updates zoeken* (Python, 3.6.8–3.8.6) | Opgelost in 3.8.7. Installeer 3.8.7 één keer met de Windows-Setup van de releasepagina (niet via het updatevenster). |
 | Telefoon maakt geen verbinding | Zelfde wifi? Firewall toegestaan? Bediening aan? Juist adres (niet 127.0.0.1)? Onderweg: Tailscale. |
 | Browser waarschuwt over certificaat | Normaal (zelfgemaakt certificaat). Eén keer doorgaan. |
 | Defender / SmartScreen / virusscanner waarschuwt ("Trojan", "Wacatac") | Vals alarm: het programma is niet code-ondertekend en verpakt met PyInstaller. Download alleen van de officiële Releases-pagina en vergelijk de SHA-256 die daar staat. Daarna *Toestaan* in Windows-beveiliging en melden op [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |

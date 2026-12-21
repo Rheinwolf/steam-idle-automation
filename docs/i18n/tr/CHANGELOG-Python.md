@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+
+## [3.8.7] – 2026-12-21
+
+### Düzeltildi – Pencere "Güncellemeleri denetle"de donuyordu
+- **Artık donma yok:** Windows programın kendi klasörüne yazmasına izin vermediğinde (genellikle Program Files'a tüm kullanıcılar için kurulum), *Güncellemeleri denetle* – ve 6 saatte bir otomatik denetim – yeni bir sürüm bulunur bulunmaz tüm pencereyi donduruyordu. Oyunlar program kapatılana kadar arka planda devam ediyordu. Nedeni yerleşik güncelleyicinin yazma testiydi: Windows "erişim reddedildi" yanıtını veriyor, Python'un geçici dosya işlevi bunu "ad zaten kullanılıyor" sanıp sıradaki adı deniyordu – yaklaşık iki milyar kez. Test artık tek bir deneme dosyası yazıyor ve hemen yanıt veriyor.
+- **3.8.1–3.8.6 için önemli:** 3.8.7'yi bir kez sürüm sayfasındaki `…-Windows-Setup.exe` ile kurun; eski sürümün güncelleme penceresi yine donardı.
+- **Testler:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

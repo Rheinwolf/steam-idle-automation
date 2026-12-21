@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+
+## [3.8.7] – 2026-12-21
+
+### Opgelost – Venster bevroor bij "Naar updates zoeken"
+- **Geen bevriezing meer:** als Windows het programma niet in zijn eigen map laat schrijven (meestal een installatie voor alle gebruikers in Program Files), bevroor *Naar updates zoeken* – en de automatische controle elke 6 uur – het hele venster zodra er een nieuwe versie was. De games liepen op de achtergrond door tot het programma werd gesloten. De oorzaak was de schrijftest van de ingebouwde updater: Windows antwoordt "toegang geweigerd" en de tijdelijke-bestandenfunctie van Python leest dat als "naam al bezet" en probeert de volgende naam – tot zo'n twee miljard keer. De test schrijft nu één proefbestand en antwoordt meteen.
+- **Belangrijk voor 3.8.1–3.8.6:** installeer 3.8.7 één keer met de `…-Windows-Setup.exe` van de releasepagina; het updatevenster van de oude versie zou weer bevriezen.
+- **Tests:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

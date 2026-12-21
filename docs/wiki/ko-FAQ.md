@@ -44,6 +44,7 @@ Python 프로그램은 17개 언어를 지원합니다: 영어, 독일어, 프�
 | Free Packages: "rate limited" | Steam 한도(90분에 약 30). 프로그램이 알아서 기다립니다. |
 | Free Packages: HTTP 403 | 계정/지역에서 차단된 패키지라 건너뜁니다. *전부* 실패하면: 다시 로그인하세요. |
 | 로그인 창이 바로 닫힘 | Edge/Chrome 업데이트. 다시 시도하거나 다른 브라우저를 쓰세요. |
+| *업데이트 확인*에서 창이 멈춤 (Python, 3.6.8–3.8.6) | 3.8.7에서 수정됨. 릴리스 페이지의 Windows Setup으로 3.8.7을 한 번 설치하세요(업데이트 창이 아니라). |
 | 휴대폰이 연결되지 않음 | 같은 Wi-Fi? 방화벽 허용? 리모컨 켜짐? 올바른 주소(127.0.0.1 아님)? 외출 중: Tailscale. |
 | 브라우저가 인증서 경고 | 정상입니다(자체 서명 인증서). 한 번 계속하세요. |
 | Defender / SmartScreen / 백신이 경고함("Trojan", "Wacatac") | 오탐입니다. 프로그램은 코드 서명이 없고 PyInstaller로 패키징되어 있습니다. 공식 Releases 페이지에서만 받고 표시된 SHA-256과 비교하세요. 그런 다음 Windows 보안에서 *허용*하고 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission)에 신고하세요(*Incorrectly detected*). |

@@ -247,6 +247,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.8.4 | Savegame-editor (JSON/INI/XML/plist/SQLite/register/hex, back-up vóór elke wijziging, 22 opties) | ✅ |
 | 3.8.5 | Native iPhone-app met Liquid Glass (iOS 26), nieuwe app-iconen, 26 ontwerpopties | ✅ |
 | 3.8.6 | Flutter-interface in 17 talen, volgt de systeemtaal | ✅ |
+| 3.8.7 | Fix: Python-venster bevroor bij "Naar updates zoeken" | ✅ |
 
 ## Community
 
