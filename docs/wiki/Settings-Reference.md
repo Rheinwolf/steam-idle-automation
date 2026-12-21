@@ -47,6 +47,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
 
 ## Achievements
 | Key | Default | Meaning |

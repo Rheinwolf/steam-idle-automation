@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.5] – 2026-12-21
+
+### Eklendi – Başka bir cihazda oynarken duraklatma
+- **Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar** ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
+- **İki kaynak:** oturum açık Steam cihazlarınız (Steam girişi; cihazın adını verir ve Deck'te tam da burada idle edilen oyun çalışsa bile işler) ve Steam profiliniz (Web API anahtarı, herkese açık profil). Yanıt gelmemesi asla "oynamıyor" sayılmaz.
+- **Ayarlanabilir:** *Ayarlar → Başka bir cihazda oynama* altında duraklatma veya yalnızca günlüğe yazma, işlev başına (oynama süresi, başarımlar, kartlar), kontrol aralığı, bekleme süresi, Steam yanıt vermezse ne olacağı, Steam dışı oyunlar, sayılmayacak cihazlar. *Şimdi denetle* Steam'in ne bildirdiğini gösterir. Tüm seçenekler `config.json` içinde (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme

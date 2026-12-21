@@ -37,6 +37,7 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 - **Auto-Aktualisierung** (standardmäßig alle 3 Minuten) lädt die Bibliothek neu, neu geholte Spiele kommen automatisch dazu.
 - **Bereitschaft:** Wenn alles fertig ist, wartet der Lauf auf neue Spiele, statt zu enden (`watch_for_new_games`).
 - **Pause beim Selberspielen** (3.1.6): Startest du selbst ein echtes Spiel, pausiert das Idlen und läuft danach weiter.
+- **Spielen auf einem anderen Gerät** (3.9.5): Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft, und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
 - **Rechtsklick** auf ein Spiel: nur dieses starten, überspringen, Store-Seite öffnen, AppID kopieren, eigenen Preis festlegen.
 
 ## Schutz

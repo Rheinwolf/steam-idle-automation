@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |

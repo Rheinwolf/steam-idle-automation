@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / пусто | цель «цена за час» |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | вкл / 14 / 2.0 | защита возврата |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | вкл / `pause` (`notify`) / `playtime, achievements, cards` | Игра на другом устройстве |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд между проверками / Минут ожидания после окончания игры / Продолжить через столько минут без ответа (0 = ждать дальше) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | вкл / вкл / выкл / пусто | Спрашивать мои устройства в сети Steam (вход в Steam) / Спрашивать профиль Steam (ключ Web API) / Учитывать и игры не из Steam (только список устройств) / Устройства, которые не учитываются |
 
 ## Достижения
 | Ключ | По умолчанию | Значение |

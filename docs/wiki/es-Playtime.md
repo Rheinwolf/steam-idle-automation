@@ -37,6 +37,7 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 - **Actualización automática** (cada 3 minutos por defecto): recarga la biblioteca, los juegos nuevos se añaden solos.
 - **Espera:** cuando todo termina, el programa espera nuevos juegos en lugar de finalizar (`watch_for_new_games`).
 - **Pausa mientras juegas** (3.1.6): si abres un juego real, el idle se pausa y luego continúa.
+- **Jugar en otro dispositivo** (3.9.5): El idle se pausa cuando un juego se ejecuta en tu Steam Deck, portátil o segundo PC y continúa dos minutos después de cerrarlo. Los juegos que este programa mantiene en idle nunca cuentan, aunque Steam también los muestre como «jugando».
 - **Clic derecho** en un juego: iniciar solo este, omitir, abrir la tienda, copiar el AppID, fijar un precio propio.
 
 ## Protección
