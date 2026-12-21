@@ -154,7 +154,14 @@ jobs:
 
       - name: Build check (debug APK)
         working-directory: mobile
-        run: flutter build apk --debug
+        # v3.7.1: Maven Central / the Gradle plugin portal answer HTTP 429 now and then
+        run: |
+          for try in 1 2 3; do
+            if flutter build apk --debug; then exit 0; fi
+            if [ "$try" = 3 ]; then exit 1; fi
+            echo "::warning::APK build failed (try $try), waiting $((try * 60)) s before the next try"
+            sleep $((try * 60))
+          done
 
   credential-store-windows:
     name: Credential Manager self test (windows-x64, Dart)

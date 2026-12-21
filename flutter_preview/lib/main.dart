@@ -57,7 +57,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.0';
+const String kAppVersion = '3.7.1';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -8748,11 +8748,19 @@ class _PreviewShellState extends State<PreviewShell>
     _catalogRunning = true;
     _catalogStop = false;
     var last = DateTime.fromMillisecondsSinceEpoch(0);
+    var phase = kCatPhaseIdle;
     _addLog(tr('Steam-Katalog: lade neue und geänderte Apps …'), tag: 'catalog');
     CatalogProgress prog;
     try {
       prog = await catalogUpdate(cat, _apiKeyCtrl.text, _steamIdCtrl.text,
           shouldStop: () => _disposed || _catalogStop || gen != _catalogGen, onProgress: (pr) {
+        // v3.7.1: the counts are in – the Steam-profile check takes the whole catalog now,
+        // not only after the (long) store-details phase
+        if (phase == kCatPhaseCounts && pr.phase != kCatPhaseCounts && mounted &&
+            gen == _catalogGen && _catalogCache) {
+          _restartProfileScanSoft();
+        }
+        phase = pr.phase;
         final now = DateTime.now();
         if (pr.running && now.difference(last).inSeconds < 2) return;
         last = now;

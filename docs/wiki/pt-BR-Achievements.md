@@ -39,4 +39,6 @@ Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos
 
 **Tudo no catálogo** (3.6.3): o catálogo também guarda os dados da loja de cada app – tipo (jogo, demo, DLC, mod, software, trilha sonora …), preço, desconto e se tem conquistas ou cartas colecionáveis. O número de conquistas e a verificação do perfil só são pedidos para apps com conquistas. *Estatísticas do catálogo …* mostra os totais.
 
+**Verificação do perfil Steam volta a cobrir todo o catálogo (números primeiro, 429 desacelera)** (3.7.1): jogos com *Conquistas Steam* na loja são verificados mesmo sem o número exato, e a verificação inclui todo o catálogo assim que os números chegam, sem esperar os detalhes da loja.
+
 **Potencial de conquistas** (3.6.3): a aba Conquistas mostra também quantas conquistas você teria com todos os free packages resgatados e cada conquista desbloqueada (*Potencial …*: suas conquistas, os free packages que você ainda não tem, as conquistas deles, o total, o que falta e os free packages com mais conquistas). Apps que você já tem contam só uma vez.

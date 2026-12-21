@@ -39,4 +39,6 @@ Con clave API ves *desbloqueados / total* de cada juego al instante, y los juego
 
 **Todo en el catálogo** (3.6.3): el catálogo guarda también los datos de la tienda de cada aplicación – tipo (juego, demo, DLC, mod, software, banda sonora …), precio, descuento y si tiene logros o cromos. El número de logros y la comprobación del perfil solo se piden para aplicaciones con logros. *Estadísticas del catálogo …* muestra los totales.
 
+**La comprobación del perfil de Steam vuelve a cubrir todo el catálogo (números primero, 429 frena)** (3.7.1): los juegos marcados con *Logros de Steam* en la tienda se comprueban aunque aún falte su número exacto, y la comprobación incluye todo el catálogo en cuanto llegan los números, sin esperar a los detalles de la tienda.
+
 **Potencial de logros** (3.6.3): la pestaña Logros muestra también cuántos logros tendrías con todos los free packages canjeados y cada logro desbloqueado (*Potencial …*: tus logros, los free packages que aún no tienes, sus logros, el total, lo que queda pendiente y los free packages con más logros). Las aplicaciones que ya tienes cuentan una sola vez.

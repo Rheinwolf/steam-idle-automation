@@ -165,10 +165,13 @@ class StoreDetailsTests(unittest.TestCase):
             self.assertEqual(cat.apps[21].parent, 20)
             self.assertEqual(cat.apps[877360].kind_name, "dlc")
             self.assertTrue(cat.apps[620].cards)
-            # only apps with achievements in the store are counted (10, 20, 21 are not asked)
+            # v3.7.1: counts come BEFORE the store details; the demo the details found (21)
+            # has no achievements in the store and is not counted afterwards
             count_calls = [u for u in steam.calls if u.startswith(catalog.TOP_ACHIEVEMENTS_URL)]
             self.assertEqual(len(count_calls), 1)
-            self.assertNotIn("appids%5B0%5D=10&", count_calls[0] + "&")
+            first_details = next(i for i, u in enumerate(steam.calls) if u.startswith(catalog.STORE_ITEMS_URL))
+            self.assertLess(steam.calls.index(count_calls[0]), first_details)
+            self.assertNotIn("appids%5B4%5D", count_calls[0])
             self.assertEqual(cat.achievement_totals(), {620: 51, 877360: 5000})
             self.assertEqual(cat.profile_candidates(), {620: 51, 877360: 5000})
             again = catalog.SteamCatalog(path)
@@ -274,3 +277,45 @@ class CacheFolderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CountsFirstTests(unittest.TestCase):
+    """v3.7.1: the Steam-profile check no longer waits for the store details of every app."""
+
+    def test_429_on_details_keeps_counts_and_slows_down(self) -> None:
+        class Throttling(FakeSteam):
+            def __call__(self, req, timeout=0):
+                if req.full_url.startswith(catalog.STORE_ITEMS_URL):
+                    self.calls.append(req.full_url)
+                    import urllib.error
+                    raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+                return super().__call__(req, timeout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = catalog.SteamCatalog(Path(tmp) / catalog.FILE_NAME)
+            steam = Throttling(APPS, COUNTS, items=ITEMS)
+            waits: list[float] = []
+            prog = catalog.update(cat, KEY, SID, opener=steam, sleep=waits.append, now=10000.0)
+            self.assertEqual(cat.achievement_totals(), {620: 51, 877360: 5000})   # counted anyway
+            self.assertEqual(prog.error, catalog.ERR_NETWORK)
+            details = [u for u in steam.calls if u.startswith(catalog.STORE_ITEMS_URL)]
+            self.assertEqual(len(details), catalog.DETAILS_MAX_FAILURES)
+            self.assertEqual([w for w in waits if w >= 60][:3], [60.0, 120.0, 180.0])   # slows down minute by minute
+            self.assertLessEqual(max(waits), 300.0)
+
+    def test_profile_candidates_take_store_achievements_without_count(self) -> None:
+        cat = catalog.SteamCatalog(None)
+        cat.apps[1] = catalog.CatalogApp("counted", 1, 12)
+        cat.apps[2] = catalog.CatalogApp("store says yes", 1, None, store_ach=True, details_at=5.0, kind=0)
+        cat.apps[3] = catalog.CatalogApp("store says no", 1, None, store_ach=False, details_at=5.0, kind=0)
+        cat.apps[4] = catalog.CatalogApp("not asked yet", 1, None)
+        cat.apps[5] = catalog.CatalogApp("none", 1, 0)
+        self.assertEqual(cat.profile_candidates(), {1: 12, 2: 1})
+
+    def test_needs_details_never_asked_first_then_oldest(self) -> None:
+        cat = catalog.SteamCatalog(None)
+        cat.apps[9] = catalog.CatalogApp("old", details_at=100.0)
+        cat.apps[5] = catalog.CatalogApp("older", details_at=50.0)
+        cat.apps[7] = catalog.CatalogApp("never")
+        cat.apps[3] = catalog.CatalogApp("fresh", details_at=catalog.DETAILS_TTL_SECONDS + 900.0)
+        self.assertEqual(cat.needs_details(now=catalog.DETAILS_TTL_SECONDS + 1000.0), [7, 5, 9])

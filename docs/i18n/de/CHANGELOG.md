@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Behoben – Die Steam-Profil-Prüfung umfasst wieder den ganzen Katalog
+- **Erfolgszahlen zuerst:** Der Katalog fragt die Erfolgszahlen jetzt direkt nach der App-Liste ab, vor den Store-Details. Vorher kamen sie zuletzt – und ein paar *HTTP 429* vom Store oder die tägliche Erneuerung von rund 300.000 Store-Details ließen sie nie ankommen. Die Steam-Profil-Prüfung blieb dann bei der eigenen Bibliothek.
+- **Profil-Prüfung ohne bekannte Anzahl:** Spiele, die im Store *Steam-Errungenschaften* haben, werden auch geprüft, solange ihre genaue Anzahl noch fehlt, und die Prüfung nimmt den ganzen Katalog auf, sobald die Zahlen da sind, statt auf die Store-Details zu warten.
+- **HTTP 429 bremst statt abzubrechen:** Die Store-Details warten 1, 2, 3 … bis 5 Minuten und fragen nur noch jede Sekunde, statt nach fünf Absagen aufzugeben; nie gefragte Apps kommen vor Apps, deren Details nur einen Tag alt sind.
+
 ## [3.7.0] – 2026-12-21
 
 ### Behoben – Die Steam-Anmeldung übersteht Updates und Neustarts

@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Düzeltildi – Steam profil denetimi yine tüm kataloğu kapsıyor
+- **Önce başarım sayıları:** katalog artık başarım sayılarını uygulama listesinin hemen ardından, mağaza ayrıntılarından önce soruyor. Eskiden en sona kalıyorlardı; mağazadan gelen birkaç *HTTP 429* yanıtı ya da ~300.000 ayrıntının günlük yenilenmesi hiç gelmemelerine yol açıyordu. Profil denetimi de kendi kütüphanede kalıyordu.
+- **Sayı bilinmeden denetim:** mağazada *Steam Başarımları* işareti olan oyunlar, tam sayıları henüz bilinmese de denetlenir; denetim sayılar gelir gelmez mağaza ayrıntılarını beklemeden tüm kataloğu alır.
+- **HTTP 429 durdurmak yerine yavaşlatır:** ayrıntı aşaması beş retten sonra vazgeçmek yerine 1, 2, 3 … 5 dakikaya kadar bekler ve yalnızca saniyede bir sorar; hiç sorulmamış uygulamalar, ayrıntıları bir günlük olanlardan önce gelir.
+
 ## [3.7.0] – 2026-12-21
 
 ### Düzeltildi – Steam girişi güncellemelerden ve yeniden başlatmalardan sonra da kalır

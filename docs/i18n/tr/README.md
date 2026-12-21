@@ -231,6 +231,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.6.8 | Yükleyici olmadan saniyeler içinde güncelleme: arka planda indirme, tek tık, oyunlar devam eder | ✅ |
 | 3.6.9 | Flutter programı Linux ve macOS'ta, Linux (.run) ve macOS (.dmg) için birer Setup | ✅ |
 | 3.7.0 | Steam girişi güncellemelerden sonra kalır, giriş penceresini kapatmak düğmeyi kilitlemez | ✅ |
+| 3.7.1 | Steam profil denetimi yine tüm kataloğu kapsıyor (önce sayılar, 429 yavaşlatır) | ✅ |
 
 ## Topluluk
 

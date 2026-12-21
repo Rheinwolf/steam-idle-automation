@@ -39,4 +39,6 @@ Met een API-key zie je *ontgrendeld / totaal* voor elke game direct, en games op
 
 **Alles in de catalogus** (3.6.3): de catalogus bewaart ook de winkelgegevens van elke app – soort (game, demo, DLC, mod, software, soundtrack …), prijs, korting en of hij prestaties of ruilkaarten heeft. Aantallen en de profielcontrole worden alleen gevraagd voor apps met prestaties. *Catalogusstatistiek …* toont de totalen.
 
+**Steam-profielcontrole omvat weer de hele catalogus (aantallen eerst, 429 remt af)** (3.7.1): games met *Steam-prestaties* in de winkel worden ook gecontroleerd zolang hun precieze aantal nog ontbreekt, en de controle neemt de hele catalogus op zodra de aantallen er zijn, zonder op de winkeldetails te wachten.
+
 **Prestatiepotentieel** (3.6.3): het tabblad Prestaties toont nu ook hoeveel prestaties je zou hebben als elk free package ingewisseld en elke prestatie ontgrendeld is (*Potentieel …*: jouw prestaties, de free packages die je nog niet hebt, hun prestaties, het totaal, wat nog openstaat en de free packages met de meeste prestaties). Apps die je al hebt tellen één keer.

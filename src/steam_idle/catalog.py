@@ -56,7 +56,8 @@ PAGE_SIZE = 50000
 COUNT_BATCH = 100
 COUNT_DELAY_SECONDS = 0.3       # ~3 requests a second: far below the Web API's daily limit
 DETAILS_BATCH = 200             # GetItems answers 200 apps in well under a second
-DETAILS_DELAY_SECONDS = 0.5
+DETAILS_DELAY_SECONDS = 1.0     # v3.7.1: 0.5 s drew an HTTP 429 every two minutes
+DETAILS_MAX_FAILURES = 8        # failed requests in a row before the details phase gives up
 DETAILS_TTL_SECONDS = 24 * 3600  # store details (price, discount …) are asked again once a day
 DETAILS_FRESH_FOR_FREE = 48 * 3600   # Free Packages trusts catalog prices this long
 STORE_COUNTRY = "DE"
@@ -191,12 +192,29 @@ class SteamCatalog:
         return sorted(a for a, e in self.apps.items() if e.achievements is None and e.store_ach is not False)
 
     def needs_details(self, now: Optional[float] = None) -> list[int]:
+        """Apps whose store details are missing (first) or older than a day (after them, oldest first)."""
         stamp = time.time() if now is None else now
-        return sorted(a for a, e in self.apps.items() if not e.details_at or stamp - e.details_at > DETAILS_TTL_SECONDS)
+        never = sorted(a for a, e in self.apps.items() if not e.details_at)
+        old = sorted((e.details_at, a) for a, e in self.apps.items()
+                     if e.details_at and stamp - e.details_at > DETAILS_TTL_SECONDS)
+        return never + [a for _, a in old]
 
     def profile_candidates(self) -> dict[int, int]:
-        """Apps the Steam-profile check should visit: achievements counted, and not a store app without them."""
-        return {a: e.achievements for a, e in self.apps.items() if e.achievements and e.store_ach is not False}
+        """Apps the Steam-profile check should visit -> their achievement count.
+
+        v3.7.1: also apps the store says have achievements whose count is not known yet
+        (value 1 = "some"); before, the check stayed on the own library until every count
+        was in. Store apps without achievements are left out.
+        """
+        out: dict[int, int] = {}
+        for a, e in list(self.apps.items()):   # the update thread may add demos meanwhile
+            if e.store_ach is False:
+                continue
+            if e.achievements:
+                out[a] = e.achievements
+            elif e.achievements is None and e.store_ach:
+                out[a] = 1
+        return out
 
     def app_info(self, appid: int, now: Optional[float] = None, max_age: float = DETAILS_FRESH_FOR_FREE):
         """The store details of one app as Free Packages' ``AppInfo`` (None = unknown or too old)."""
@@ -467,8 +485,54 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
         report()
         return prog
 
-    # 2. store details: kind, price, base game, demos, achievements / cards (no key needed)
     clock = (lambda: now) if now is not None else time.time
+
+    def run_counts() -> None:
+        """Achievement counts of every app not counted yet (store apps without achievements are skipped)."""
+        todo = catalog.needs_counts()
+        if not todo:
+            return
+        prog.phase, prog.done, prog.total = PHASE_COUNTS, 0, len(todo)
+        report()
+        failures = 0
+        i = 0
+        while i < len(todo) and not should_stop():
+            chunk = todo[i:i + COUNT_BATCH]
+            try:
+                counts = fetch_counts(key, sid, chunk, opener)
+            except CatalogError as exc:
+                dlog_debug("catalog", f"counts: {exc}")
+                failures += 1
+                if failures >= 5:
+                    prog.error = ERR_NETWORK
+                    break
+                sleep(60.0 if "429" in str(exc) else 10.0 * failures)
+                continue
+            failures = 0
+            for appid, count in counts.items():
+                catalog.set_count(appid, count)
+            i += len(chunk)
+            prog.done = i
+            if (i // COUNT_BATCH) % 20 == 0:
+                catalog.save()
+            prog.with_achievements = len(catalog.achievement_totals())
+            report()
+            sleep(count_delay)
+        catalog.save()
+        prog.with_achievements = len(catalog.achievement_totals())
+
+    # 2. v3.7.1: achievement counts FIRST – the Steam-profile check waits for them. Before
+    #    v3.7.1 they came after the store details of all ~300,000 apps, which a few HTTP 429
+    #    (or the daily refresh of those details) kept from ever finishing.
+    run_counts()
+    if should_stop():
+        prog.phase = PHASE_DONE
+        report()
+        return prog
+    count_error, prog.error = prog.error, ""
+
+    # 3. store details: kind, price, base game, demos, achievements / cards (no key needed).
+    #    Apps never asked come before apps whose details are only old.
     todo = catalog.needs_details(clock())
     prog.phase, prog.done, prog.total = PHASE_DETAILS, 0, len(todo)
     report()
@@ -481,10 +545,11 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
         except CatalogError as exc:
             dlog_debug("catalog", f"details: {exc}")
             failures += 1
-            if failures >= 5:
+            if failures >= DETAILS_MAX_FAILURES:
                 prog.error = ERR_NETWORK
                 break
-            sleep(60.0 if "429" in str(exc) else 10.0 * failures)
+            # v3.7.1: a 429 slows down (1, 2, 3 … minutes) instead of ending the run after five
+            sleep(min(300.0, 60.0 * failures) if "429" in str(exc) else 10.0 * failures)
             continue
         failures = 0
         stamp = clock()
@@ -501,41 +566,16 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
         report()
         sleep(details_delay)
     catalog.save()
-    if should_stop() or prog.error:
+    details_error = prog.error
+    if should_stop():
         prog.phase = PHASE_DONE
         report()
         return prog
 
-    # 3. achievement counts of every app not counted yet
-    todo = catalog.needs_counts()
-    prog.phase, prog.done, prog.total = PHASE_COUNTS, 0, len(todo)
-    report()
-    failures = 0
-    for i in range(0, len(todo), COUNT_BATCH):
-        if should_stop():
-            break
-        chunk = todo[i:i + COUNT_BATCH]
-        try:
-            counts = fetch_counts(key, sid, chunk, opener)
-        except CatalogError as exc:
-            dlog_debug("catalog", f"counts: {exc}")
-            failures += 1
-            if failures >= 5:
-                prog.error = ERR_NETWORK
-                break
-            sleep(10.0 * failures)
-            continue
-        failures = 0
-        for appid, count in counts.items():
-            catalog.set_count(appid, count)
-        prog.done += len(chunk)
-        if (i // COUNT_BATCH) % 20 == 19:
-            catalog.save()
-        prog.with_achievements = len(catalog.achievement_totals())
-        report()
-        sleep(count_delay)
-    catalog.save()
-    prog.with_achievements = len(catalog.achievement_totals())
+    # 4. counts of the apps the details found (demos, store apps that changed)
+    prog.error = ""
+    run_counts()
+    prog.error = prog.error or details_error or count_error
     prog.phase = PHASE_DONE
     report()
     return prog

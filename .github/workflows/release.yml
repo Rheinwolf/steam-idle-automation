@@ -864,7 +864,16 @@ jobs:
             echo "::warning::No release key (secret SIA_ANDROID_KEYSTORE_B64) – the APK is signed with a throw-away debug key and cannot update an installed app."
           fi
           flutter pub get
-          flutter build apk --release --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
+          # v3.7.1: Maven Central / the Gradle plugin portal answer HTTP 429 now and then –
+          # try again after a pause instead of failing the whole release
+          for try in 1 2 3; do
+            if flutter build apk --release --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"; then
+              break
+            fi
+            if [ "$try" = 3 ]; then exit 1; fi
+            echo "::warning::APK build failed (try $try), waiting $((try * 60)) s before the next try"
+            sleep $((try * 60))
+          done
           mkdir -p ../dist
           cp build/app/outputs/flutter-apk/app-release.apk "../dist/SteamIdleAutomation-v$v-Android.apk"
 

@@ -5364,8 +5364,17 @@ class App:
         self._catalog_running = True
         self._catalog_stop = False
         last = [0.0]
+        phase = [catalog.PHASE_IDLE]
 
         def on_progress(prog: catalog.CatalogProgress) -> None:
+            if phase[0] == catalog.PHASE_COUNTS and prog.phase != catalog.PHASE_COUNTS:
+                # v3.7.1: the counts are in – the Steam-profile check takes the whole catalog
+                # now, not only after the (long) store-details phase
+                def counted() -> None:
+                    if gen == self._catalog_gen and self.settings.catalog_cache:
+                        self._restart_profile_scan_soft()
+                self.events.put(("call", counted))
+            phase[0] = prog.phase
             now = time.monotonic()
             if prog.running and now - last[0] < 2.0:
                 return
