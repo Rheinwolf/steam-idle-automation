@@ -1,15 +1,20 @@
 """Writes the text of a GitHub release (v3.9.4, before: a shell step in release.yml).
 
     python3 packaging/release_notes.py <version> <owner/name>
+    python3 packaging/release_notes.py --links <version> <owner/name> <release.json>
 
 On top one row per platform with two boxes, "Setup" and "Portable". Below it the
 changes both programs share, then a section per program – only if it has changes
 of its own. "No individual changes" and lists of new tests are left out; they stay
 in the change logs.
+
+Mac and iPhone files are built after the release (mac-files.yml). Until then their
+boxes say "later"; ``--links`` turns them into links once the files are there.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -32,6 +37,10 @@ DOWNLOADS = (
     ("📱 **Android** (remote control)", [("App", "Android.apk")], []),
     ("📲 **iPhone** (remote control)", [("App", "iOS-unsigned.ipa")], []),
 )
+# built after the release by mac-files.yml
+LATER = ("macOS-Setup.dmg", "macOS-Portable.zip", "iOS-unsigned.ipa")
+LATER_BOX = "<kbd>⏳ {label} (later)</kbd><!-- {name} -->"
+_LATER_RE = re.compile(r"<kbd>⏳ ([^<]*) \(later\)</kbd><!-- (\S+) -->")
 
 
 def section(log: str, version: str) -> str:
@@ -47,17 +56,31 @@ def own_changes(text: str) -> str:
     return "\n".join(lines).strip()
 
 
-def downloads(version: str, repo: str) -> str:
-    base = f"https://github.com/{repo}/releases/download/v{version}/SteamIdleAutomation-v{version}-"
+def box(version: str, repo: str, label: str, name: str) -> str:
+    return (f"[<kbd>⬇️ {label}</kbd>](https://github.com/{repo}/releases/download/"
+            f"v{version}/SteamIdleAutomation-v{version}-{name})")
 
+
+def add_links(body: str, version: str, repo: str, assets: set[str]) -> str:
+    """The same text, with a link in every "later" box whose file is on the release by now."""
+    def link(match: re.Match) -> str:
+        label, name = match.groups()
+        there = f"SteamIdleAutomation-v{version}-{name}" in assets
+        return box(version, repo, label, name) if there else match.group(0)
+
+    return _LATER_RE.sub(link, body)
+
+
+def downloads(version: str, repo: str) -> str:
     def boxes(files: list[tuple[str, str]]) -> str:
-        return " ".join(f"[<kbd>⬇️ {label}</kbd>]({base}{name})" for label, name in files) or "–"
+        return " ".join(LATER_BOX.format(label=label, name=name) if name in LATER else box(version, repo, label, name)
+                        for label, name in files) or "–"
 
     rows = ["| Platform | 📦 Setup | 🎒 Portable |", "|---|---|---|"]
     rows += [f"| {platform} | {boxes(setup)} | {boxes(portable)} |" for platform, setup, portable in DOWNLOADS]
     rows += ["", "<sub>**Windows Setup** picks x64 or ARM64 by itself. **Portable:** unzip and start, nothing is installed. "
              "**Linux Setup:** start it with <code>sh file.run</code>. **iPhone:** unsigned, install with Sideloadly. "
-             "Mac and iPhone files can arrive later than the rest. You don't need the <code>…-Update.zip</code> files, "
+             "Mac and iPhone files follow after the release. You don't need the <code>…-Update.zip</code> files, "
              "the built-in updater uses them.</sub>"]
     return "\n".join(rows)
 
@@ -77,4 +100,9 @@ def build(version: str, repo: str, root: Path = ROOT) -> str:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(build(sys.argv[1], sys.argv[2]), end="")
+    if sys.argv[1] == "--links":
+        release = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
+        names = {asset["name"] for asset in release["assets"] if asset.get("state", "uploaded") == "uploaded"}
+        print(add_links(release["body"] or "", sys.argv[2], sys.argv[3], names), end="")
+    else:
+        print(build(sys.argv[1], sys.argv[2]), end="")
