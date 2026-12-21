@@ -7,7 +7,7 @@ Both programs share one version number and come in the same release. A version t
 ## [3.9.9] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -36,7 +36,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +34 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
@@ -210,6 +210,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Packages for every release:** the *Record a deployment* workflow now also checks that the version has its package on ghcr.io. If it is missing, it builds it once from that version's tag and publishes it. Only 0.1.1 was missing; every other release already had one.
 - **Deployments for every release:** all 111 releases, from 0.1.1 to 3.5.7, are now recorded as GitHub deployments that link to their release page.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Changed – Windows .exe files no longer look like malware to Microsoft Defender
@@ -266,6 +267,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Two counts, each can be switched on or off:** *Whole library* adds up every achievement of every game you own (as before). *Like the Steam profile* leaves out the games whose store page says "Steam is learning about this game" – Steam does not count them in the profile's achievement and completed-games numbers, which is why the profile showed fewer. Both switches sit in the Settings next to *Natural unlocking*; *Why two numbers?* explains it in detail.
 - **How the app finds out:** more than 100 achievements or Steam Trading Cards always count; otherwise the store page is read once (one page every 2 seconds, so Steam never blocks) and remembered in `profile_features_cache.json` (shared by both programs).
 - **Tests:** 9 new tests (`test_profile_features.py`), 579 in total.
+
 ## [3.5.1] – 2026-12-20
 
 ### Added – Combined target: paid games by price, everything else by playtime
@@ -280,6 +282,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **One finish time for everything:** A new *Total ETA (all modes)* strip at the top of the Overview tells you how long it takes until Free Packages has claimed everything, every achievement is unlocked and every game has reached its target hours. The modes run side by side, so it is not the sum of the three ETAs but the moment the slowest mode is done – the *bottleneck*, named right next to the date.
 - **Parallel on purpose:** claimed games arrive at the measured Free Packages speed, a game with achievements is unlocked first and idled afterwards, Achievements and Playtime keep their own limits and share Steam's 32 places. Your daily rhythm turns the running time into a real date. With nothing running it previews the Free Packages steps you ticked. Hover it for the step-by-step calculation.
 - **Tests:** 13 new tests (`test_total_eta.py`, cases shared with the Flutter program), 564 in total.
+
 ## [3.4.9] – 2026-12-20
 
 ### Changed – the Settings page uses the width of big screens
@@ -428,6 +431,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **New Statistics page:** titles, played vs. never started, total playtime, average and median per played game, a playtime distribution chart and your most played games. Achievements: unlocked of total, perfect games, started games and average completion.
 - **Account value like SteamDB:** the value of your library at regular price, current price and lowest price ever (IsThereAnyDeal key), the value of games you never played, your overall price per hour, how many games already round to 0.00 €/h and two lists: most expensive hours and games almost at 0.00 €/h. *Load prices* fetches store prices without an API key; own prices always win.
 - **Tests:** 6 new tests (`test_stats_dashboard.py`), 396 in total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Security – Safer updates and phone remote
@@ -600,6 +604,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **macOS Portable ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip` holds the same signed-ad-hoc `SteamIdleAutomation.app` as the `.dmg` plus a short *First Launch* note. Unzip, keep it anywhere, start it (first time: right-click → *Open*).
 - **Data folder next to the AppImage:** an AppImage runs from a temporary folder that changes on every start. The program now uses the folder that holds the `.AppImage` file as its own folder, so *Data folder → Next to program* and a `libsteam_api.so` placed next to it work.
 - **Checked in every pull request:** a new check builds and smoke-tests the AppImage (x86_64 + ARM64) and the macOS ZIP. 4 new tests (`test_portable_builds.py`).
+
 ## [3.0.3] – 2026-12-19
 
 ### Fixed – Free Packages: Steam's real limit and clear error messages

@@ -100,6 +100,7 @@ class MacSetupNamesTest(unittest.TestCase):
 
     def test_release_ships_desktop_setups(self):
         wf = ((ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+              + (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: Macs come later
               + (ROOT / "packaging/release_notes.py").read_text(encoding="utf-8"))  # v3.9.4: the links
         for needle in ("macos_setup.py setup", "linux_setup.py setup", "macOS-Setup.dmg",
                        "Linux-x86_64-Setup.run", "Linux-arm64-Setup.run"):

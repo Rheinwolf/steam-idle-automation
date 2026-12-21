@@ -1,6 +1,6 @@
 name: Tests
 
-# Linux and Windows, on every push. Everything that needs a Mac: tests-macos.yml.
+# Linux and Windows, on every push. Everything that needs a Mac: mac-files.yml.
 on:
   pull_request:
   push:
@@ -468,7 +468,7 @@ jobs:
 
   flutter-desktop:
     # v3.6.9: the Flutter edition also for Linux, plus the combo Setup there (one
-    # self-extracting .run). macOS (one .dmg with both apps): tests-macos.yml.
+    # self-extracting .run). macOS (one .dmg with both apps): mac-files.yml.
     name: Flutter desktop + Setup (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:

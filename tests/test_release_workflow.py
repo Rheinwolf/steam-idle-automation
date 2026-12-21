@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "release.yml"
-PORTABLES = {"pack-portables-windows", "pack-portables-linux", "pack-portables-macos"}
+PORTABLES = {"pack-portables-windows", "pack-portables-linux"}
 sys.path.insert(0, str(WORKFLOW.parents[2] / "packaging"))
 sys.path.insert(0, str(WORKFLOW.parents[2] / "src"))
 import release_notes  # noqa: E402
@@ -22,7 +22,7 @@ from steam_idle import updater  # noqa: E402
 
 
 class ReleaseNotesTest(unittest.TestCase):
-    """v3.9.4: a grid with Setup and Portable per platform, no filler lines."""
+    """v3.9.9: per platform one box for the Setup and one for the Portable; every program has its section."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -36,16 +36,33 @@ class ReleaseNotesTest(unittest.TestCase):
     def write(self, name, text):
         (self.root / name).write_text(f"# C\n\n## [1.2.3] – x\n\n{text}\n\n## [1.2.2] – x\n\nolder\n", encoding="utf-8")
 
-    def test_sections_without_own_changes_are_left_out(self):
+    def test_sections_without_own_changes_say_so_in_one_sentence(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertNotIn("No individual changes", text)
         self.assertNotIn("Single files", text)
         self.assertNotIn("Tests:", text)
         self.assertNotIn("older", text)
-        self.assertNotIn("## 🐍", text)
-        self.assertNotIn("## 📱", text)
+        self.assertNotIn("shared change log", text)
+        self.assertIn(f"## 🐍 Python/Tkinter\n\n{release_notes.NOTHING_NEW}\n", text)
+        self.assertIn(f"## 📱 Phone app (Android + iPhone)\n\n{release_notes.NOTHING_NEW}\n", text)
         self.assertIn("## 🎯 Flutter/Dart\n\n#### Fixed – Y", text)
         self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
+
+    def test_without_shared_changes_nothing_points_upwards(self):
+        (self.root / "CHANGELOG.md").write_text("# C\n\n## [1.2.2]\n\nold\n", encoding="utf-8")
+        text = release_notes.build("1.2.3", "o/r", self.root)
+        self.assertNotIn("✨", text)
+        self.assertNotIn("above", text)
+        self.assertEqual(text.count(release_notes.NOTHING_AT_ALL), 2)
+
+    def test_download_table(self):
+        table = release_notes.downloads("1.2.3", "o/r")
+        table = table[:table.index("</table>")]
+        self.assertNotIn("\n\n", table)  # a blank line would end the HTML table
+        self.assertNotIn("](", table)  # Markdown links are not rendered in it
+        self.assertEqual(table.count('<td rowspan="2">'), 3)
+        self.assertEqual(table.count("<tr>"), 1 + sum(len(boxes) for _, boxes in release_notes.DOWNLOADS))
+        self.assertEqual(table.count("(later)"), len(release_notes.LATER))
 
     def test_the_update_window_understands_the_notes(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
@@ -55,7 +72,8 @@ class ReleaseNotesTest(unittest.TestCase):
 
     def test_every_link_is_a_file_that_stays_on_the_page(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
-        files = re.findall(r"/v1\.2\.3/([^)]+)\)", text)
+        text = release_notes.add_links(text, "1.2.3", "o/r", {f"SteamIdleAutomation-v1.2.3-{n}" for n in release_notes.LATER})
+        files = re.findall(r'/v1\.2\.3/([^"]+)"', text)
         self.assertEqual(len(files), 12)
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         keep = script[script.index("keep() {"):script.index("\n}\n") + 3]
@@ -69,8 +87,8 @@ class ReleaseNotesTest(unittest.TestCase):
     def test_portable_names_match_the_packing_script(self):
         script = (WORKFLOW.parents[2] / "packaging" / "pack_portables.sh").read_text(encoding="utf-8")
         self.assertIn('"$out/$p-$1-Portable.zip"', script)
-        for _, _, portable in release_notes.DOWNLOADS:
-            for _, name in portable:
+        for name in [n for _, boxes in release_notes.DOWNLOADS for _, files, _ in boxes for _, n in files]:
+            if name.endswith("-Portable.zip"):
                 system, _, arch = name.removesuffix("-Portable.zip").partition("-")
                 self.assertIn(f'pack "{system}-$a"' if arch else f"pack {system}", script)
                 self.assertIn(arch, script)
@@ -103,7 +121,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         # the job key `environment:` would add a second, unnamed deployment on "main"
         self.assertNotIn("environment:", job)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
-        self.assertGreaterEqual(len(builds), 7)
+        self.assertGreaterEqual(len(builds), 6)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
         self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"} | PORTABLES)
 
@@ -135,7 +153,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         """v3.9.9: the newest AI plugin file is attached by itself, with its own link near the top."""
         self.assertIn("run: python3 packaging/gen_mcp_files.py --mcpb\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 2)  # create + upload again
-        self.assertIn("-Claude-Extension.mcpb)", release_notes.downloads("1.2.3", "o/r"))
+        self.assertIn("-Claude-Extension.mcpb\">", release_notes.downloads("1.2.3", "o/r"))
         flutter_builds = self.text.split("\n  build-windows:\n")[1]
         self.assertEqual(flutter_builds.count("sqlite_latest.py --fetch ||"),
                          flutter_builds.count("gen_mcp_files.py ||"))
