@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.8] – 2026-12-21
+
+### 已修正 – Free Packages 列出了尚未發行的遊戲
+- **少了約 4,600 個無效項目：** 完整 Steam 目錄會把 Steam 標為「免費」的所有應用程式加入 Free Packages 清單——包括數千個只公布為 *即將推出* 卻從未發行的遊戲。它們沒有任何可以加入帳號的內容，因此即使試玩版篩選已關閉（清單裡並沒有試玩版），清單也從約 24,700 增加到約 29,400。目錄現在也會儲存發行狀態；未發行的應用程式留在快取中，Steam 發行當天會自動出現在 Free Packages 中——無需重新掃描。
+- **狀態列只計算顯示的內容：** 隱藏的試玩版掃描執行時（它為試玩版開關預先準備試玩版），請求限制提示顯示的是試玩版的數字（「35,425 / 35,425」）。現在顯示的是可見清單的數字。
+- **更新之後：** 目錄會向 Steam 詢問一次其免費應用程式的發行狀態（背景幾分鐘）；在此之前，這些來自目錄的補充項目暫不顯示。
+- **測試：** Python +3（`tests/test_catalog.py`、`tests/test_free_all_kinds.py`），Flutter +1（`test/catalog_test.dart`）
+
 ## [3.8.5] – 2026-12-21
 
 ### 新增 – 全新原生 iPhone App，支援 Liquid Glass

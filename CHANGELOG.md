@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.8] – 2026-12-21
+
+### Fixed – Free Packages listed unreleased games
+- **About 4,600 fewer dead entries:** the whole-Steam catalog added every app Steam calls "free" to the Free Packages list – including thousands of games that are announced as *Coming soon* and were never released. There is nothing to add to an account for them, so the list grew from about 24,700 to about 29,400 although the demo filter was off (no demos were in it). The catalog now also stores the release state; unreleased apps stay in the cache and appear in Free Packages by themselves on the day Steam releases them – no new scan.
+- **Status line counts only what is shown:** while the hidden demo scan ran (it keeps demos ready for the demo switch), a rate-limit message showed the demo numbers ("35,425 / 35,425"). It now shows the numbers of the visible list.
+- **After updating:** the catalog asks Steam once for the release state of its free apps (a few minutes, in the background); until then those catalog extras are left out.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Added – New native iPhone app with Liquid Glass
