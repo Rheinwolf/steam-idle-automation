@@ -11,7 +11,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `steam_id` | auto | votre SteamID64 à 17 chiffres |
 | `language` | auto | langue du programme |
 | `steam_path` | auto | dossier Steam |
-| `steam_library` | `auto` | `auto` = le `steam_api64.dll` d'un jeu, sinon le `steamclient64.dll` de Steam ; `steamclient` = toujours celui de Steam |
+| `steam_library` | `steamclient` | `steamclient` = le `steamclient64.dll` de Steam (recommandé) ; `game` = débogage : le `steam_api64.dll` d'un jeu, sinon celui de Steam. L'ancien `auto` devient `steamclient` |
 | `check_updates` | activé | chercher une nouvelle version au démarrage |
 | `update_auto_download` | activé | télécharger la mise à jour en arrière-plan ; ⟳ Update now l'applique en quelques secondes (3.6.8) |
 | `autostart` | désactivé | démarrer avec le PC (une entrée de connexion par édition) |

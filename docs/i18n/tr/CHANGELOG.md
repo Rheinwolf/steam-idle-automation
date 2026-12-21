@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.2] – 2026-12-21
+
+### Değişti – Steam'in kendi steamclient64.dll dosyası artık her yerde varsayılan
+- **Varsayılan:** iki program da artık Steam'in kendi `steamclient64.dll` dosyasını (`steamclient.so` / `steamclient.dylib`) kullanıyor. Kurulu bir oyuna ihtiyaç duymaz ve her oyun için aynıdır. Bir oyunun `steam_api64.dll` dosyası yalnızca Steam'in kendi kütüphanesi bulunamazsa kullanılır.
+- **Eski ayarlar da geçer:** eski "Otomatik" ayarı (önce bir oyunun DLL'si) ilk açılışta kendiliğinden yeni varsayılana dönüşür.
+- **Hata ayıklama seçeneği:** bir oyunun `steam_api64.dll` dosyası sorun gidermek için hâlâ seçilebilir – Python: Ayarlar → *Steam kütüphanesi* → "Debug: bir oyunun steam_api64.dll dosyası"; Flutter: testin yanındaki "Debug: bir oyunun steam_api64.dll dosyası …" düğmesi.
+
 ## [3.7.1] – 2026-12-21
 
 ### Düzeltildi – Steam profil denetimi yine tüm kataloğu kapsıyor

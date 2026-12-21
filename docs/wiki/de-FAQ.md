@@ -35,7 +35,7 @@ Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assis
 |---|---|
 | Test zeigt nichts in Steam | Läuft Steam und bist du angemeldet? Gleicher Windows-Benutzer? Im 📜-Protokoll nachsehen. |
 | „Steam init failed“ (Exit-Code 3) | Steam läuft nicht, oder dieses Spiel lehnt ab (manche Spiele). Es wird übersprungen. |
-| „DLL-Problem“ (Exit-Code 2) | Keine `steam_api64.dll` gefunden → `steam_library` auf `steamclient` stellen oder irgendein kleines Steam-Spiel installieren. |
+| „DLL-Problem“ (Exit-Code 2) | Steams `steamclient64.dll` nicht gefunden → Steam-Ordner in den Einstellungen prüfen oder `steam_library` auf `game` stellen und irgendein kleines Steam-Spiel installieren. |
 | Nur ~600 Spiele statt aller | Auf 2.8.1+ aktualisieren (Steams neue appinfo-Teildateien). API-Key für volle Genauigkeit eintragen. |
 | Spielzeiten zu hoch angezeigt | Nur Anzeige – in 3.2.3 behoben. Steams eigene Zahl stimmt. |
 | Free Packages: „rate limited“ | Steams Grenze (≈30 pro 90 Min.). Das Programm wartet von selbst. |

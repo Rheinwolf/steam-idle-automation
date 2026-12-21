@@ -36,7 +36,7 @@
 
 - **Steam 客戶端**，已執行並登入（用於掛機和成就）。
 - 可選：用於精確雲端遊戲時間的 **Steam Web API 金鑰**——見[入門](zh-TW-Getting-Started)。
-- Steam 的函式庫檔案（`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`）會在已安裝的遊戲中**自動**找到。如果一個都沒有，程式會使用 Steam 自己的 `steamclient64.dll`。
+- 程式會**自動**使用 Steam 自己的 `steamclient64.dll`（`steamclient.so` / `steamclient.dylib`），無需安裝任何遊戲。某款遊戲的 `steam_api64.dll` 只是設定中的除錯選項。
 
 ## 更新
 

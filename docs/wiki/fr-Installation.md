@@ -36,7 +36,7 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 
 - Le **client Steam**, lancé et connecté (pour le temps de jeu et les succès).
 - Facultatif : une **clé Steam Web API** pour des temps de jeu cloud exacts – voir [Premiers pas](fr-Getting-Started).
-- La bibliothèque de Steam (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) est trouvée **automatiquement** dans vos jeux installés. À défaut, le programme utilise le `steamclient64.dll` de Steam.
+- Le programme utilise **automatiquement** le `steamclient64.dll` de Steam (`steamclient.so` / `steamclient.dylib`) – aucun jeu n'a besoin d'être installé. Le `steam_api64.dll` d'un jeu n'est plus qu'une option de débogage dans les paramètres.
 
 ## Mises à jour
 

@@ -36,7 +36,7 @@
 
 - **Steam 客户端**，已运行并登录（用于挂机和成就）。
 - 可选：用于精确云端游戏时间的 **Steam Web API 密钥**——见[入门](zh-CN-Getting-Started)。
-- Steam 的库文件（`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`）会在已安装的游戏中**自动**找到。如果一个都没有，程序会使用 Steam 自己的 `steamclient64.dll`。
+- 程序会**自动**使用 Steam 自己的 `steamclient64.dll`（`steamclient.so` / `steamclient.dylib`），无需安装任何游戏。某款游戏的 `steam_api64.dll` 只是设置中的调试选项。
 
 ## 更新
 

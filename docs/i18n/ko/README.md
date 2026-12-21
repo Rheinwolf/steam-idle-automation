@@ -232,6 +232,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.6.9 | Flutter 프로그램 Linux·macOS 지원, Linux(.run)와 macOS(.dmg)용 Setup 각각 하나 | ✅ |
 | 3.7.0 | Steam 로그인이 업데이트 후에도 유지, 로그인 창을 닫아도 버튼이 멈추지 않음 | ✅ |
 | 3.7.1 | Steam 프로필 확인이 다시 전체 카탈로그 대상 (수 먼저, 429는 늦춤) | ✅ |
+| 3.7.2 | 어디서나 Steam 자체 steamclient64.dll이 기본값(게임 DLL = 디버그 옵션) | ✅ |
 
 ## 커뮤니티
 

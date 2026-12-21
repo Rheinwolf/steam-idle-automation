@@ -232,6 +232,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | 3.6.9 | Flutter 版が Linux と macOS に対応、Linux（.run）と macOS（.dmg）にそれぞれ Setup | ✅ |
 | 3.7.0 | Steam ログインが更新後も残り、ログイン画面を閉じてもボタンが固まらない | ✅ |
 | 3.7.1 | Steam プロフィール確認が再びカタログ全体に（実績数を先に、429 は減速） | ✅ |
+| 3.7.2 | Steam 自身の steamclient64.dll がすべてで既定（ゲームの DLL = デバッグ用オプション） | ✅ |
 
 ## コミュニティ
 

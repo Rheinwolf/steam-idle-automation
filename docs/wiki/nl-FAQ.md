@@ -35,7 +35,7 @@ Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistan
 |---|---|
 | Test toont niets in Steam | Draait Steam en ben je ingelogd? Zelfde Windows-gebruiker? Kijk in het 📜 Logboek. |
 | „Steam init failed” (code 3) | Steam draait niet, of deze game weigert (sommige games). Hij wordt overgeslagen. |
-| „DLL-probleem” (code 2) | Geen `steam_api64.dll` gevonden → zet `steam_library` op `steamclient` of installeer een kleine Steam-game. |
+| „DLL-probleem” (code 2) | Steams `steamclient64.dll` niet gevonden → controleer de Steam-map in de instellingen, of zet `steam_library` op `game` en installeer een kleine Steam-game. |
 | Maar ~600 games in plaats van alle | Update naar 2.8.1+ (Steams nieuwe appinfo-delen). Voeg een API-key toe voor volledige nauwkeurigheid. |
 | Speeltijden te hoog weergegeven | Alleen weergave – opgelost in 3.2.3. Steams eigen getal klopt. |
 | Free Packages: „rate limited” | Steams limiet (≈30 per 90 min). Het programma wacht vanzelf. |

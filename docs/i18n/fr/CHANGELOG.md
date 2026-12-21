@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.2] – 2026-12-21
+
+### Modifié – le steamclient64.dll de Steam est désormais la valeur par défaut partout
+- **Par défaut :** les deux programmes utilisent désormais le `steamclient64.dll` de Steam (`steamclient.so` / `steamclient.dylib`). Il ne demande aucun jeu installé et est le même pour tous les jeux. Le `steam_api64.dll` d'un jeu n'est utilisé que si la bibliothèque de Steam est introuvable.
+- **Les anciens réglages suivent :** l'ancien réglage « Automatique » (d'abord la DLL d'un jeu) devient tout seul la nouvelle valeur par défaut au premier démarrage.
+- **Option de débogage :** le `steam_api64.dll` d'un jeu reste disponible pour le dépannage – Python : Paramètres → *Bibliothèque Steam* → « Debug : steam_api64.dll d'un jeu » ; Flutter : la puce « Debug : steam_api64.dll d'un jeu … » à côté du test.
+
 ## [3.7.1] – 2026-12-21
 
 ### Corrigé – La vérification du profil Steam couvre de nouveau tout le catalogue

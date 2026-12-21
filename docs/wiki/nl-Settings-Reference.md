@@ -11,7 +11,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `steam_id` | auto | je 17-cijferige SteamID64 |
 | `language` | auto | taal van het programma |
 | `steam_path` | auto | Steam-map |
-| `steam_library` | `auto` | `auto` = `steam_api64.dll` van een game, anders Steams `steamclient64.dll`; `steamclient` = altijd die van Steam |
+| `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
 | `update_auto_download` | aan | update op de achtergrond downloaden; ⟳ Update now zet hem in seconden over (3.6.8) |
 | `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |

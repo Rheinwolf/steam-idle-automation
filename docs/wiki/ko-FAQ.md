@@ -35,7 +35,7 @@ Steam은 계정당 동시에 32개를 허용합니다. 30개면 직접 쓸 여�
 |---|---|
 | 테스트해도 Steam에 아무것도 안 보임 | Steam이 실행 중이고 로그인했나요? 같은 Windows 사용자인가요? 📜 로그 탭을 보세요. |
 | "Steam init failed"(종료 코드 3) | Steam이 실행 중이 아니거나, 이 게임이 거부합니다(일부 게임). 건너뜁니다. |
-| "DLL 문제"(종료 코드 2) | `steam_api64.dll`을 찾지 못함 → `steam_library`를 `steamclient`로 바꾸거나 작은 Steam 게임을 아무거나 설치하세요. |
+| "DLL 문제"(종료 코드 2) | Steam의 `steamclient64.dll`을 찾지 못함 → 설정에서 Steam 폴더를 확인하거나, `steam_library`를 `game`으로 바꾸고 작은 Steam 게임을 아무거나 설치하세요. |
 | 전부가 아니라 약 600개만 보임 | 2.8.1 이상으로 업데이트(Steam의 새 appinfo 샤드). 완전한 정확도를 원하면 API 키를 추가하세요. |
 | 플레이 시간이 너무 높아 보임 | 표시만의 문제 – 3.2.3에서 수정됨. Steam 자체 숫자가 맞습니다. |
 | Free Packages: "rate limited" | Steam 한도(90분에 약 30). 프로그램이 알아서 기다립니다. |
