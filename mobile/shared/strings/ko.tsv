@@ -120,3 +120,55 @@ shown_title	목록에 표시할 PC
 shown_hint	숨긴 PC도 페어링이 유지되고 알림도 계속 옵니다.
 hidden_show	숨긴 PC %1$d대 보기
 hidden_hide	다시 숨기기
+ios_recommended	(권장)
+ios_stop_confirm	%1$s을(를) 정말 중지할까요?
+ios_design	디자인
+ios_design_hint	앱의 모양입니다. 강제되는 것은 없으며 권장 값만 표시됩니다.
+ios_advanced	고급
+ios_look	스타일
+ios_look_auto	자동
+ios_look_glass	Liquid Glass
+ios_look_material	반투명 유리
+ios_look_solid	불투명 카드
+ios_look_glass_note	Liquid Glass는 iOS 26이 필요합니다. 이 iPhone은 iOS %1$s이므로 반투명 유리를 사용합니다.
+ios_glass_variant	유리
+ios_glass_regular	일반
+ios_glass_clear	투명
+ios_tint	상태 색으로 유리 물들이기
+ios_accent	강조 색상
+ios_acc_steam	Steam 블루
+ios_acc_purple	보라
+ios_acc_green	초록
+ios_acc_orange	주황
+ios_acc_pink	분홍
+ios_acc_teal	청록
+ios_background	배경
+ios_bg_aurora	움직이는 오로라
+ios_bg_gradient	고정 그라데이션
+ios_bg_art	실행 중인 게임 표지
+ios_bg_plain	단색
+ios_scheme	화면 모드
+ios_scheme_dark	다크
+ios_scheme_light	라이트
+ios_scheme_system	iPhone 설정 따름
+ios_haptics	탭할 때 진동
+ios_interactive	유리가 터치에 반응
+ios_morph	유리가 합쳐지는 애니메이션
+ios_radius	모서리 반경
+ios_spacing	카드 간격
+ios_bg_speed	배경 애니메이션 속도
+ios_tab_minimize	스크롤 시 탭 막대 축소 (iOS 26)
+ios_accessory	탭 위 상태 막대 (iOS 26)
+ios_covers	게임 표지 표시
+ios_progress	진행률 표시
+ios_progress_ring	링
+ios_progress_bar	막대
+ios_refresh	새로 고침 간격
+ios_seconds_n	%1$d초
+ios_log_lines	로그 줄 수
+ios_log_size	로그 글자 크기
+ios_confirm_stop	중지 전에 확인
+ios_reset_design	디자인을 권장값으로 초기화
+ios_notify_kinds	알림 받을 항목
+ios_preview	미리보기
+ios_done	완료

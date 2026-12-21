@@ -120,3 +120,55 @@ shown_title	一覧に表示するPC
 shown_hint	非表示にしたPCもペアリングは保たれ、通知も届きます。
 hidden_show	非表示のPCを表示（%1$d台）
 hidden_hide	再び非表示にする
+ios_recommended	（推奨）
+ios_stop_confirm	%1$sを本当に停止しますか？
+ios_design	デザイン
+ios_design_hint	アプリの見た目。何も強制されません。推奨値には印が付いているだけです。
+ios_advanced	詳細設定
+ios_look	表示スタイル
+ios_look_auto	自動
+ios_look_glass	Liquid Glass
+ios_look_material	すりガラス
+ios_look_solid	不透明カード
+ios_look_glass_note	Liquid GlassにはiOS 26が必要です。このiPhoneはiOS %1$sのため、すりガラスを使います。
+ios_glass_variant	ガラス
+ios_glass_regular	標準
+ios_glass_clear	クリア
+ios_tint	状態の色でガラスを着色
+ios_accent	アクセントカラー
+ios_acc_steam	Steamブルー
+ios_acc_purple	パープル
+ios_acc_green	グリーン
+ios_acc_orange	オレンジ
+ios_acc_pink	ピンク
+ios_acc_teal	ティール
+ios_background	背景
+ios_bg_aurora	動くオーロラ
+ios_bg_gradient	静止グラデーション
+ios_bg_art	実行中のゲームの画像
+ios_bg_plain	単色
+ios_scheme	外観モード
+ios_scheme_dark	ダーク
+ios_scheme_light	ライト
+ios_scheme_system	iPhoneに合わせる
+ios_haptics	タップで振動
+ios_interactive	ガラスがタッチに反応
+ios_morph	ガラスが溶け合うアニメーション
+ios_radius	角の丸み
+ios_spacing	カードの間隔
+ios_bg_speed	背景アニメの速さ
+ios_tab_minimize	スクロール時にタブバーを縮小（iOS 26）
+ios_accessory	タブの上にステータスバー（iOS 26）
+ios_covers	ゲーム画像を表示
+ios_progress	進捗の表示
+ios_progress_ring	リング
+ios_progress_bar	バー
+ios_refresh	更新間隔
+ios_seconds_n	%1$d 秒
+ios_log_lines	ログの行数
+ios_log_size	ログの文字サイズ
+ios_confirm_stop	停止前に確認
+ios_reset_design	デザインを推奨値に戻す
+ios_notify_kinds	通知する内容
+ios_preview	プレビュー
+ios_done	完了

@@ -120,3 +120,55 @@ shown_title	PC en la lista
 shown_hint	Los PC ocultos siguen emparejados y siguen enviando avisos.
 hidden_show	Mostrar %1$d PC ocultos
 hidden_hide	Ocultarlos de nuevo
+ios_recommended	(recomendado)
+ios_stop_confirm	¿Detener %1$s de verdad?
+ios_design	Diseño
+ios_design_hint	Cómo se ve la app. Nada es obligatorio: los valores recomendados solo están marcados.
+ios_advanced	Avanzado
+ios_look	Estilo
+ios_look_auto	Automático
+ios_look_glass	Liquid Glass
+ios_look_material	Vidrio esmerilado
+ios_look_solid	Tarjetas sólidas
+ios_look_glass_note	Liquid Glass necesita iOS 26. Este iPhone tiene iOS %1$s, así que se usa vidrio esmerilado.
+ios_glass_variant	Vidrio
+ios_glass_regular	Normal
+ios_glass_clear	Transparente
+ios_tint	Teñir el vidrio con el color del estado
+ios_accent	Color de acento
+ios_acc_steam	Azul Steam
+ios_acc_purple	Morado
+ios_acc_green	Verde
+ios_acc_orange	Naranja
+ios_acc_pink	Rosa
+ios_acc_teal	Turquesa
+ios_background	Fondo
+ios_bg_aurora	Aurora animada
+ios_bg_gradient	Degradado fijo
+ios_bg_art	Portada de un juego en marcha
+ios_bg_plain	Liso
+ios_scheme	Apariencia
+ios_scheme_dark	Oscuro
+ios_scheme_light	Claro
+ios_scheme_system	Como el iPhone
+ios_haptics	Vibrar al tocar
+ios_interactive	El vidrio reacciona al tacto
+ios_morph	Animaciones de vidrio que se fusionan
+ios_radius	Radio de las esquinas
+ios_spacing	Espacio entre tarjetas
+ios_bg_speed	Velocidad de la animación del fondo
+ios_tab_minimize	Reducir la barra de pestañas al desplazar (iOS 26)
+ios_accessory	Barra de estado sobre las pestañas (iOS 26)
+ios_covers	Mostrar portadas de juegos
+ios_progress	Indicador de progreso
+ios_progress_ring	Anillo
+ios_progress_bar	Barra
+ios_refresh	Actualizar cada
+ios_seconds_n	%1$d s
+ios_log_lines	Líneas del registro
+ios_log_size	Tamaño del texto del registro
+ios_confirm_stop	Preguntar antes de detener
+ios_reset_design	Restablecer el diseño recomendado
+ios_notify_kinds	De qué avisar
+ios_preview	Vista previa
+ios_done	Listo

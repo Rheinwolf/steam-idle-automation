@@ -120,3 +120,55 @@ shown_title	Listedeki PC'ler
 shown_hint	Gizlenen PC'ler eşleşmiş kalır ve bildirim göndermeye devam eder.
 hidden_show	%1$d gizli PC'yi göster
 hidden_hide	Yeniden gizle
+ios_recommended	(önerilen)
+ios_stop_confirm	%1$s gerçekten durdurulsun mu?
+ios_design	Tasarım
+ios_design_hint	Uygulamanın görünümü. Hiçbir şey zorunlu değil, önerilen değerler yalnızca işaretli.
+ios_advanced	Gelişmiş
+ios_look	Görünüm
+ios_look_auto	Otomatik
+ios_look_glass	Liquid Glass
+ios_look_material	Buzlu cam
+ios_look_solid	Düz kartlar
+ios_look_glass_note	Liquid Glass için iOS 26 gerekir. Bu iPhone'da iOS %1$s var, bu yüzden buzlu cam kullanılıyor.
+ios_glass_variant	Cam
+ios_glass_regular	Normal
+ios_glass_clear	Şeffaf
+ios_tint	Camı durum rengiyle renklendir
+ios_accent	Vurgu rengi
+ios_acc_steam	Steam mavisi
+ios_acc_purple	Mor
+ios_acc_green	Yeşil
+ios_acc_orange	Turuncu
+ios_acc_pink	Pembe
+ios_acc_teal	Turkuaz
+ios_background	Arka plan
+ios_bg_aurora	Hareketli kutup ışığı
+ios_bg_gradient	Sabit geçiş
+ios_bg_art	Çalışan bir oyunun kapağı
+ios_bg_plain	Düz
+ios_scheme	Görünüm modu
+ios_scheme_dark	Koyu
+ios_scheme_light	Açık
+ios_scheme_system	iPhone ile aynı
+ios_haptics	Dokunuşta titret
+ios_interactive	Cam dokunmaya tepki verir
+ios_morph	Birleşen cam animasyonları
+ios_radius	Köşe yarıçapı
+ios_spacing	Kartlar arası boşluk
+ios_bg_speed	Arka plan animasyon hızı
+ios_tab_minimize	Kaydırırken sekme çubuğunu küçült (iOS 26)
+ios_accessory	Sekmelerin üstünde durum çubuğu (iOS 26)
+ios_covers	Oyun kapaklarını göster
+ios_progress	İlerleme göstergesi
+ios_progress_ring	Halka
+ios_progress_bar	Çubuk
+ios_refresh	Yenileme aralığı
+ios_seconds_n	%1$d sn
+ios_log_lines	Günlük satırları
+ios_log_size	Günlük yazı boyutu
+ios_confirm_stop	Durdurmadan önce sor
+ios_reset_design	Tasarımı önerilene sıfırla
+ios_notify_kinds	Neler için bildirim
+ios_preview	Önizleme
+ios_done	Bitti

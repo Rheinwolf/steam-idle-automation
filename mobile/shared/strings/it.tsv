@@ -120,3 +120,55 @@ shown_title	PC nell'elenco
 shown_hint	I PC nascosti restano associati e continuano a inviare notifiche.
 hidden_show	Mostra %1$d PC nascosti
 hidden_hide	Nascondili di nuovo
+ios_recommended	(consigliato)
+ios_stop_confirm	Fermare davvero %1$s?
+ios_design	Aspetto
+ios_design_hint	Come appare l'app. Nulla è imposto: i valori consigliati sono solo indicati.
+ios_advanced	Avanzate
+ios_look	Stile
+ios_look_auto	Automatico
+ios_look_glass	Liquid Glass
+ios_look_material	Vetro smerigliato
+ios_look_solid	Schede piene
+ios_look_glass_note	Liquid Glass richiede iOS 26. Questo iPhone ha iOS %1$s, quindi si usa il vetro smerigliato.
+ios_glass_variant	Vetro
+ios_glass_regular	Normale
+ios_glass_clear	Trasparente
+ios_tint	Colora il vetro con il colore dello stato
+ios_accent	Colore di accento
+ios_acc_steam	Blu Steam
+ios_acc_purple	Viola
+ios_acc_green	Verde
+ios_acc_orange	Arancione
+ios_acc_pink	Rosa
+ios_acc_teal	Turchese
+ios_background	Sfondo
+ios_bg_aurora	Aurora animata
+ios_bg_gradient	Sfumatura fissa
+ios_bg_art	Copertina di un gioco in corso
+ios_bg_plain	Tinta unita
+ios_scheme	Tema
+ios_scheme_dark	Scuro
+ios_scheme_light	Chiaro
+ios_scheme_system	Come l'iPhone
+ios_haptics	Vibra al tocco
+ios_interactive	Il vetro reagisce al tocco
+ios_morph	Animazioni di vetro che si fondono
+ios_radius	Raggio degli angoli
+ios_spacing	Spazio tra le schede
+ios_bg_speed	Velocità dell'animazione di sfondo
+ios_tab_minimize	Riduci la barra delle schede scorrendo (iOS 26)
+ios_accessory	Barra di stato sopra le schede (iOS 26)
+ios_covers	Mostra copertine dei giochi
+ios_progress	Indicatore di avanzamento
+ios_progress_ring	Anello
+ios_progress_bar	Barra
+ios_refresh	Aggiorna ogni
+ios_seconds_n	%1$d s
+ios_log_lines	Righe del registro
+ios_log_size	Dimensione testo del registro
+ios_confirm_stop	Chiedi prima di fermare
+ios_reset_design	Ripristina l'aspetto consigliato
+ios_notify_kinds	Di cosa avvisare
+ios_preview	Anteprima
+ios_done	Fine

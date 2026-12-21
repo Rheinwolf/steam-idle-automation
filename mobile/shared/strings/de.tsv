@@ -120,3 +120,55 @@ shown_title	PCs in der Übersicht
 shown_hint	Ausgeblendete PCs bleiben gekoppelt und melden sich weiter.
 hidden_show	%1$d ausgeblendete PCs zeigen
 hidden_hide	Wieder ausblenden
+ios_recommended	(empfohlen)
+ios_stop_confirm	%1$s wirklich stoppen?
+ios_design	Design
+ios_design_hint	So sieht die App aus. Nichts ist vorgegeben – die empfohlenen Werte sind nur markiert.
+ios_advanced	Erweitert
+ios_look	Darstellung
+ios_look_auto	Automatisch
+ios_look_glass	Liquid Glass
+ios_look_material	Milchglas
+ios_look_solid	Feste Karten
+ios_look_glass_note	Liquid Glass braucht iOS 26. Dieses iPhone hat iOS %1$s, deshalb wird Milchglas verwendet.
+ios_glass_variant	Glas
+ios_glass_regular	Normal
+ios_glass_clear	Klar
+ios_tint	Glas in der Statusfarbe tönen
+ios_accent	Akzentfarbe
+ios_acc_steam	Steam-Blau
+ios_acc_purple	Lila
+ios_acc_green	Grün
+ios_acc_orange	Orange
+ios_acc_pink	Pink
+ios_acc_teal	Türkis
+ios_background	Hintergrund
+ios_bg_aurora	Animiertes Polarlicht
+ios_bg_gradient	Ruhiger Verlauf
+ios_bg_art	Bild eines laufenden Spiels
+ios_bg_plain	Einfarbig
+ios_scheme	Erscheinungsbild
+ios_scheme_dark	Dunkel
+ios_scheme_light	Hell
+ios_scheme_system	Wie das iPhone
+ios_haptics	Vibration bei Tippen
+ios_interactive	Glas reagiert auf Berührung
+ios_morph	Verschmelzende Glas-Animationen
+ios_radius	Eckenradius
+ios_spacing	Abstand zwischen Karten
+ios_bg_speed	Tempo der Hintergrund-Animation
+ios_tab_minimize	Tab-Leiste beim Scrollen verkleinern (iOS 26)
+ios_accessory	Statusleiste über den Tabs (iOS 26)
+ios_covers	Spielbilder zeigen
+ios_progress	Fortschrittsanzeige
+ios_progress_ring	Ring
+ios_progress_bar	Balken
+ios_refresh	Aktualisieren alle
+ios_seconds_n	%1$d s
+ios_log_lines	Protokollzeilen
+ios_log_size	Schriftgröße im Protokoll
+ios_confirm_stop	Vor dem Stoppen fragen
+ios_reset_design	Design auf Empfehlung zurücksetzen
+ios_notify_kinds	Worüber benachrichtigen
+ios_preview	Vorschau
+ios_done	Fertig

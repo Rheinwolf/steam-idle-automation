@@ -120,3 +120,55 @@ shown_title	列表中的电脑
 shown_hint	隐藏的电脑仍保持配对，并继续发送通知。
 hidden_show	显示 %1$d 台隐藏的电脑
 hidden_hide	再次隐藏
+ios_recommended	（推荐）
+ios_stop_confirm	确定停止%1$s？
+ios_design	外观
+ios_design_hint	应用的外观。没有强制项，推荐值只是做了标记。
+ios_advanced	高级
+ios_look	风格
+ios_look_auto	自动
+ios_look_glass	Liquid Glass（液态玻璃）
+ios_look_material	磨砂玻璃
+ios_look_solid	实色卡片
+ios_look_glass_note	Liquid Glass 需要 iOS 26。此 iPhone 为 iOS %1$s，因此使用磨砂玻璃。
+ios_glass_variant	玻璃
+ios_glass_regular	常规
+ios_glass_clear	透明
+ios_tint	按状态颜色给玻璃着色
+ios_accent	强调色
+ios_acc_steam	Steam 蓝
+ios_acc_purple	紫色
+ios_acc_green	绿色
+ios_acc_orange	橙色
+ios_acc_pink	粉色
+ios_acc_teal	青绿色
+ios_background	背景
+ios_bg_aurora	动态极光
+ios_bg_gradient	静态渐变
+ios_bg_art	运行中游戏的封面
+ios_bg_plain	纯色
+ios_scheme	外观模式
+ios_scheme_dark	深色
+ios_scheme_light	浅色
+ios_scheme_system	跟随 iPhone
+ios_haptics	点按时振动
+ios_interactive	玻璃响应触摸
+ios_morph	玻璃融合动画
+ios_radius	圆角半径
+ios_spacing	卡片间距
+ios_bg_speed	背景动画速度
+ios_tab_minimize	滚动时缩小标签栏（iOS 26）
+ios_accessory	标签上方的状态栏（iOS 26）
+ios_covers	显示游戏封面
+ios_progress	进度显示
+ios_progress_ring	圆环
+ios_progress_bar	进度条
+ios_refresh	刷新间隔
+ios_seconds_n	%1$d 秒
+ios_log_lines	日志行数
+ios_log_size	日志字号
+ios_confirm_stop	停止前询问
+ios_reset_design	将外观重置为推荐值
+ios_notify_kinds	通知内容
+ios_preview	预览
+ios_done	完成

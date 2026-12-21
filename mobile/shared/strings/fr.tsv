@@ -120,3 +120,55 @@ shown_title	PC dans la liste
 shown_hint	Les PC masqués restent appairés et continuent d'envoyer des notifications.
 hidden_show	Afficher %1$d PC masqués
 hidden_hide	Les masquer à nouveau
+ios_recommended	(recommandé)
+ios_stop_confirm	Vraiment arrêter %1$s ?
+ios_design	Apparence
+ios_design_hint	L'apparence de l'app. Rien n'est imposé : les valeurs recommandées sont seulement signalées.
+ios_advanced	Avancé
+ios_look	Style
+ios_look_auto	Automatique
+ios_look_glass	Liquid Glass
+ios_look_material	Verre dépoli
+ios_look_solid	Cartes pleines
+ios_look_glass_note	Liquid Glass nécessite iOS 26. Cet iPhone a iOS %1$s, le verre dépoli est donc utilisé.
+ios_glass_variant	Verre
+ios_glass_regular	Normal
+ios_glass_clear	Transparent
+ios_tint	Teinter le verre selon l'état
+ios_accent	Couleur d'accent
+ios_acc_steam	Bleu Steam
+ios_acc_purple	Violet
+ios_acc_green	Vert
+ios_acc_orange	Orange
+ios_acc_pink	Rose
+ios_acc_teal	Turquoise
+ios_background	Arrière-plan
+ios_bg_aurora	Aurore animée
+ios_bg_gradient	Dégradé fixe
+ios_bg_art	Image d'un jeu en cours
+ios_bg_plain	Uni
+ios_scheme	Thème
+ios_scheme_dark	Sombre
+ios_scheme_light	Clair
+ios_scheme_system	Comme l'iPhone
+ios_haptics	Vibrer au toucher
+ios_interactive	Le verre réagit au toucher
+ios_morph	Animations de verre fusionnant
+ios_radius	Arrondi des coins
+ios_spacing	Espace entre les cartes
+ios_bg_speed	Vitesse de l'animation du fond
+ios_tab_minimize	Réduire la barre d'onglets en défilant (iOS 26)
+ios_accessory	Barre d'état au-dessus des onglets (iOS 26)
+ios_covers	Afficher les images des jeux
+ios_progress	Affichage de la progression
+ios_progress_ring	Anneau
+ios_progress_bar	Barre
+ios_refresh	Actualiser toutes les
+ios_seconds_n	%1$d s
+ios_log_lines	Lignes du journal
+ios_log_size	Taille du texte du journal
+ios_confirm_stop	Demander avant d'arrêter
+ios_reset_design	Rétablir l'apparence recommandée
+ios_notify_kinds	Quoi notifier
+ios_preview	Aperçu
+ios_done	OK

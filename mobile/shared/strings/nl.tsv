@@ -120,3 +120,55 @@ shown_title	Pc's in het overzicht
 shown_hint	Verborgen pc's blijven gekoppeld en sturen nog meldingen.
 hidden_show	%1$d verborgen pc's tonen
 hidden_hide	Weer verbergen
+ios_recommended	(aanbevolen)
+ios_stop_confirm	%1$s echt stoppen?
+ios_design	Uiterlijk
+ios_design_hint	Hoe de app eruitziet. Niets is verplicht: de aanbevolen waarden zijn alleen gemarkeerd.
+ios_advanced	Geavanceerd
+ios_look	Stijl
+ios_look_auto	Automatisch
+ios_look_glass	Liquid Glass
+ios_look_material	Matglas
+ios_look_solid	Effen kaarten
+ios_look_glass_note	Liquid Glass vereist iOS 26. Deze iPhone heeft iOS %1$s, dus wordt matglas gebruikt.
+ios_glass_variant	Glas
+ios_glass_regular	Normaal
+ios_glass_clear	Helder
+ios_tint	Glas kleuren met de statuskleur
+ios_accent	Accentkleur
+ios_acc_steam	Steam-blauw
+ios_acc_purple	Paars
+ios_acc_green	Groen
+ios_acc_orange	Oranje
+ios_acc_pink	Roze
+ios_acc_teal	Turquoise
+ios_background	Achtergrond
+ios_bg_aurora	Bewegend noorderlicht
+ios_bg_gradient	Vast verloop
+ios_bg_art	Afbeelding van een lopend spel
+ios_bg_plain	Effen
+ios_scheme	Weergave
+ios_scheme_dark	Donker
+ios_scheme_light	Licht
+ios_scheme_system	Zoals de iPhone
+ios_haptics	Trillen bij tikken
+ios_interactive	Glas reageert op aanraking
+ios_morph	Samensmeltende glasanimaties
+ios_radius	Hoekradius
+ios_spacing	Ruimte tussen kaarten
+ios_bg_speed	Snelheid achtergrondanimatie
+ios_tab_minimize	Tabbalk verkleinen bij scrollen (iOS 26)
+ios_accessory	Statusbalk boven de tabbladen (iOS 26)
+ios_covers	Spelafbeeldingen tonen
+ios_progress	Voortgangsweergave
+ios_progress_ring	Ring
+ios_progress_bar	Balk
+ios_refresh	Verversen elke
+ios_seconds_n	%1$d s
+ios_log_lines	Logregels
+ios_log_size	Tekstgrootte log
+ios_confirm_stop	Vragen voor het stoppen
+ios_reset_design	Uiterlijk terugzetten naar aanbevolen
+ios_notify_kinds	Waarover melden
+ios_preview	Voorbeeld
+ios_done	Gereed

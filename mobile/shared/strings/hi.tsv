@@ -120,3 +120,55 @@ shown_title	सूची में पीसी
 shown_hint	छिपाए गए पीसी जुड़े रहते हैं और सूचनाएँ भेजते रहते हैं।
 hidden_show	%1$d छिपे पीसी दिखाएँ
 hidden_hide	फिर से छिपाएँ
+ios_recommended	(अनुशंसित)
+ios_stop_confirm	क्या सच में %1$s रोकें?
+ios_design	डिज़ाइन
+ios_design_hint	ऐप कैसा दिखता है। कुछ भी अनिवार्य नहीं, अनुशंसित मान केवल चिह्नित हैं।
+ios_advanced	उन्नत
+ios_look	रूप
+ios_look_auto	स्वचालित
+ios_look_glass	Liquid Glass
+ios_look_material	धुंधला कांच
+ios_look_solid	ठोस कार्ड
+ios_look_glass_note	Liquid Glass के लिए iOS 26 चाहिए। इस iPhone पर iOS %1$s है, इसलिए धुंधला कांच उपयोग होता है।
+ios_glass_variant	कांच
+ios_glass_regular	सामान्य
+ios_glass_clear	पारदर्शी
+ios_tint	स्थिति के रंग से कांच रंगें
+ios_accent	एक्सेंट रंग
+ios_acc_steam	Steam नीला
+ios_acc_purple	बैंगनी
+ios_acc_green	हरा
+ios_acc_orange	नारंगी
+ios_acc_pink	गुलाबी
+ios_acc_teal	फ़िरोज़ी
+ios_background	पृष्ठभूमि
+ios_bg_aurora	चलती ध्रुवीय ज्योति
+ios_bg_gradient	स्थिर ग्रेडिएंट
+ios_bg_art	चल रहे गेम का कवर
+ios_bg_plain	सादा
+ios_scheme	रूप-रंग
+ios_scheme_dark	डार्क
+ios_scheme_light	लाइट
+ios_scheme_system	iPhone जैसा
+ios_haptics	टैप पर कंपन
+ios_interactive	कांच स्पर्श पर प्रतिक्रिया दे
+ios_morph	कांच के घुलने वाले एनिमेशन
+ios_radius	कोनों की गोलाई
+ios_spacing	कार्डों के बीच दूरी
+ios_bg_speed	पृष्ठभूमि एनिमेशन की गति
+ios_tab_minimize	स्क्रॉल करते समय टैब बार छोटा करें (iOS 26)
+ios_accessory	टैब के ऊपर स्थिति पट्टी (iOS 26)
+ios_covers	गेम कवर दिखाएँ
+ios_progress	प्रगति प्रदर्शन
+ios_progress_ring	वलय
+ios_progress_bar	पट्टी
+ios_refresh	हर इतने में ताज़ा करें
+ios_seconds_n	%1$d से.
+ios_log_lines	लॉग पंक्तियाँ
+ios_log_size	लॉग टेक्स्ट आकार
+ios_confirm_stop	रोकने से पहले पूछें
+ios_reset_design	डिज़ाइन को अनुशंसित पर रीसेट करें
+ios_notify_kinds	किस बारे में सूचना दें
+ios_preview	पूर्वावलोकन
+ios_done	हो गया

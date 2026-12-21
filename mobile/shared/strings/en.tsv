@@ -120,3 +120,55 @@ shown_title	PCs in the overview
 shown_hint	Hidden PCs stay paired and keep sending notifications.
 hidden_show	Show %1$d hidden PCs
 hidden_hide	Hide them again
+ios_recommended	(recommended)
+ios_stop_confirm	Really stop %1$s?
+ios_design	Design
+ios_design_hint	How the app looks. Nothing is forced: the recommended values are only marked.
+ios_advanced	Advanced
+ios_look	Look
+ios_look_auto	Automatic
+ios_look_glass	Liquid Glass
+ios_look_material	Frosted glass
+ios_look_solid	Solid cards
+ios_look_glass_note	Liquid Glass needs iOS 26. This iPhone runs iOS %1$s, so frosted glass is used.
+ios_glass_variant	Glass
+ios_glass_regular	Regular
+ios_glass_clear	Clear
+ios_tint	Tint glass with the status colour
+ios_accent	Accent colour
+ios_acc_steam	Steam blue
+ios_acc_purple	Purple
+ios_acc_green	Green
+ios_acc_orange	Orange
+ios_acc_pink	Pink
+ios_acc_teal	Teal
+ios_background	Background
+ios_bg_aurora	Animated aurora
+ios_bg_gradient	Still gradient
+ios_bg_art	Cover of a running game
+ios_bg_plain	Plain
+ios_scheme	Appearance
+ios_scheme_dark	Dark
+ios_scheme_light	Light
+ios_scheme_system	Like the iPhone
+ios_haptics	Vibrate on taps
+ios_interactive	Glass reacts to touch
+ios_morph	Morphing glass animations
+ios_radius	Corner radius
+ios_spacing	Spacing between cards
+ios_bg_speed	Background animation speed
+ios_tab_minimize	Shrink the tab bar while scrolling (iOS 26)
+ios_accessory	Status bar above the tabs (iOS 26)
+ios_covers	Show game covers
+ios_progress	Progress display
+ios_progress_ring	Ring
+ios_progress_bar	Bar
+ios_refresh	Refresh every
+ios_seconds_n	%1$d s
+ios_log_lines	Log lines
+ios_log_size	Log text size
+ios_confirm_stop	Ask before stopping
+ios_reset_design	Reset design to recommended
+ios_notify_kinds	What to notify about
+ios_preview	Preview
+ios_done	Done

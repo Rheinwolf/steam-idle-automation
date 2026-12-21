@@ -1,0 +1,202 @@
+import Foundation
+
+/// Data of the phone remote API v1 (docs/REMOTE_API.md). Every field has a default and
+/// unknown fields are ignored, because the PC may add fields at any time inside API 1.
+typealias JSON = [String: Any]
+
+enum J {
+    static func i(_ v: Any?, _ d: Int = 0) -> Int {
+        if let n = v as? NSNumber, !(v is Bool) { return n.intValue }
+        if let s = v as? String { return Int(s) ?? d }
+        return d
+    }
+    static func d(_ v: Any?, _ def: Double = 0) -> Double {
+        if let n = v as? NSNumber, !(v is Bool) { return n.doubleValue }
+        if let s = v as? String { return Double(s) ?? def }
+        return def
+    }
+    static func dn(_ v: Any?) -> Double? { (v as? NSNumber).flatMap { v is Bool ? nil : $0.doubleValue } }
+    static func s(_ v: Any?, _ d: String = "") -> String {
+        guard let v, !(v is NSNull) else { return d }
+        if let s = v as? String { return s }
+        return "\(v)"
+    }
+    static func b(_ v: Any?, _ d: Bool = false) -> Bool {
+        if let n = v as? NSNumber, CFGetTypeID(n) == CFBooleanGetTypeID() { return n.boolValue }
+        if let b = v as? Bool { return b }
+        return d
+    }
+    static func m(_ v: Any?) -> JSON { v as? JSON ?? [:] }
+    static func ml(_ v: Any?) -> [JSON] { (v as? [Any])?.compactMap { $0 as? JSON } ?? [] }
+}
+
+/// One paired PC, as stored on the phone (same JSON as the Flutter app, so pairings move over).
+struct PC: Codable, Equatable, Identifiable {
+    var id: String
+    var host: String
+    var port: Int
+    var token: String
+    var name: String
+    var app: String = ""
+    var version: String = ""
+    var notify: Bool = true
+    var lastSeq: Int = -1
+    /// Pinned SHA-256 fingerprint of the PC's certificate (hex); empty = plain HTTP.
+    var fp: String = ""
+    /// Pairing secret: lets the phone check a renewed certificate without a new QR code.
+    var secret: String = ""
+    var offlineAlarm: Bool = true
+    var offlineMinutes: Int = 30
+    var lastOkMs: Int = 0
+    var offlineAlerted: Bool = false
+
+    init(id: String, host: String, port: Int, token: String, name: String? = nil) {
+        self.id = id; self.host = host; self.port = port; self.token = token; self.name = name ?? host
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id, host, port, token, name, app, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = (try? c.decode(String.self, forKey: .id)) ?? UUID().uuidString
+        host = (try? c.decode(String.self, forKey: .host)) ?? ""
+        port = (try? c.decode(Int.self, forKey: .port)) ?? 8765
+        token = (try? c.decode(String.self, forKey: .token)) ?? ""
+        name = (try? c.decode(String.self, forKey: .name)) ?? host
+        app = (try? c.decode(String.self, forKey: .app)) ?? ""
+        version = (try? c.decode(String.self, forKey: .version)) ?? ""
+        notify = (try? c.decode(Bool.self, forKey: .notify)) ?? true
+        lastSeq = (try? c.decode(Int.self, forKey: .lastSeq)) ?? -1
+        fp = (try? c.decode(String.self, forKey: .fp)) ?? ""
+        secret = (try? c.decode(String.self, forKey: .secret)) ?? ""
+        offlineAlarm = (try? c.decode(Bool.self, forKey: .offlineAlarm)) ?? true
+        offlineMinutes = min(24 * 60, max(15, (try? c.decode(Int.self, forKey: .offlineMinutes)) ?? 30))
+        lastOkMs = (try? c.decode(Int.self, forKey: .lastOkMs)) ?? 0
+        offlineAlerted = (try? c.decode(Bool.self, forKey: .offlineAlerted)) ?? false
+    }
+
+    var encrypted: Bool { !fp.isEmpty }
+    var baseURL: String { "\(encrypted ? "https" : "http")://\(host.contains(":") ? "[\(host)]" : host):\(port)" }
+    var programLabel: String {
+        switch app { case "python": return "Python/Tkinter"; case "flutter": return "Flutter/Dart"; default: return app }
+    }
+}
+
+struct Ping {
+    var app = "", version = "", name = ""
+    var api = 1
+    var tls = false
+    var capabilities: Set<String> = []
+
+    /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
+    func can(_ action: String) -> Bool { capabilities.isEmpty || capabilities.contains("action:\(action)") }
+
+    init() {}
+    init(_ j: JSON) {
+        app = J.s(j["app"]); version = J.s(j["version"]); api = J.i(j["api"], 1); name = J.s(j["name"]); tls = J.b(j["tls"])
+        capabilities = Set(((j["capabilities"] as? [Any]) ?? []).map { "\($0)" })
+    }
+}
+
+struct Library { var total = 0; var loading = false; var source = "" }
+
+struct Playtime {
+    var running = false, standby = false
+    var slots = 0, active = 0, open = 0, done = 0, total = 0
+    var progress = 0.0
+    var eta = "", etaSub = ""
+}
+
+struct Achievements {
+    var running = false, standby = false
+    var slots = 0, active = 0, openGames = 0, unlocked = 0, total = 0
+    var eta = "", etaSub = ""
+    var progress: Double { total > 0 ? Double(unlocked) / Double(total) : 0 }
+}
+
+struct Free {
+    var running = false, available = true
+    var waiting = 0, claimed = 0, skipped = 0, total = 0, claimedSession = 0
+    var pauseReason = ""
+    var pauseUntil: Int? = nil
+}
+
+/// One row of a list: a playtime/achievements game or a free package.
+struct Game: Identifiable, Equatable {
+    var appid: Int
+    var name: String
+    var mode = "", state = "", detail = ""
+    var hours: Double? = nil, targetHours: Double? = nil
+    var progress = 0.0
+    var achUnlocked = 0, achTotal = -1, subid = 0
+
+    var id: String { "\(appid)-\(subid)-\(mode)" }
+    var headerURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/header.jpg") }
+    var capsuleURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_184x69.jpg") }
+
+    init(appid: Int, name: String) { self.appid = appid; self.name = name }
+    init(_ j: JSON) {
+        appid = J.i(j["appid"]); name = J.s(j["name"], "\(J.i(j["appid"]))"); mode = J.s(j["mode"]); state = J.s(j["state"])
+        hours = J.dn(j["hours"]); targetHours = J.dn(j["target_hours"]); progress = J.d(j["progress"])
+        achUnlocked = J.i(j["ach_unlocked"]); achTotal = J.i(j["ach_total"], -1); subid = J.i(j["subid"]); detail = J.s(j["detail"])
+    }
+}
+
+struct Status {
+    var app = "", version = "", host = ""
+    var time = 0
+    var library = Library()
+    var playtime = Playtime()
+    var achievements = Achievements()
+    var free = Free()
+    var active: [Game] = []
+
+    init() {}
+    init(_ j: JSON) {
+        app = J.s(j["app"]); version = J.s(j["version"]); host = J.s(j["host"]); time = J.i(j["time"])
+        let lib = J.m(j["library"]), pt = J.m(j["playtime"]), ach = J.m(j["achievements"]), fr = J.m(j["free"])
+        library = Library(total: J.i(lib["total"]), loading: J.b(lib["loading"]), source: J.s(lib["source"]))
+        playtime = Playtime(running: J.b(pt["running"]), standby: J.b(pt["standby"]), slots: J.i(pt["slots"]), active: J.i(pt["active"]),
+                            open: J.i(pt["open"]), done: J.i(pt["done"]), total: J.i(pt["total"]), progress: J.d(pt["progress"]),
+                            eta: J.s(pt["eta"]), etaSub: J.s(pt["eta_sub"]))
+        achievements = Achievements(running: J.b(ach["running"]), standby: J.b(ach["standby"]), slots: J.i(ach["slots"]),
+                                    active: J.i(ach["active"]), openGames: J.i(ach["open_games"]), unlocked: J.i(ach["unlocked"]),
+                                    total: J.i(ach["total"]), eta: J.s(ach["eta"]), etaSub: J.s(ach["eta_sub"]))
+        free = Free(running: J.b(fr["running"]), available: J.b(fr["available"], true), waiting: J.i(fr["waiting"]),
+                    claimed: J.i(fr["claimed"]), skipped: J.i(fr["skipped"]), total: J.i(fr["total"]),
+                    claimedSession: J.i(fr["claimed_session"]), pauseReason: J.s(fr["pause_reason"]),
+                    pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue)
+        active = J.ml(j["active"]).map(Game.init)
+    }
+}
+
+struct GamePage { var total: Int; var offset: Int; var items: [Game] }
+
+struct RemoteEvent {
+    var seq = 0, time = 0, appid = 0, count = 0
+    var kind = "", name = "", mode = ""
+    init(_ j: JSON) {
+        seq = J.i(j["seq"]); time = J.i(j["time"]); kind = J.s(j["kind"]); appid = J.i(j["appid"])
+        name = J.s(j["name"]); mode = J.s(j["mode"]); count = J.i(j["count"])
+    }
+}
+
+struct EventPage { var seq: Int; var events: [RemoteEvent] }
+
+/// The lists of `GET /api/v1/games` and their filter values.
+enum GameList: String, CaseIterable, Identifiable {
+    case playtime, achievements, free
+    var id: String { rawValue }
+    var filters: [String] {
+        switch self {
+        case .playtime: return ["all", "running", "open", "done"]
+        case .achievements: return ["all", "open", "done", "checked", "skipped"]
+        case .free: return ["all", "waiting", "claimed", "cooldown", "skipped"]
+        }
+    }
+    var label: String {
+        switch self { case .playtime: return t("sec_playtime"); case .achievements: return t("sec_achievements"); case .free: return t("sec_free") }
+    }
+}

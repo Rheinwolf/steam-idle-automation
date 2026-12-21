@@ -245,6 +245,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.3.9 | Emplacements de sauvegarde hors de Steam Cloud via la base Ludusavi | ✅ |
 | 1.4.0 | Interface Python en 17 langues, suit la langue du système | ✅ |
 | 1.4.1 | Éditeur de sauvegardes (JSON/INI/XML/plist/SQLite/registre/hex, copie avant chaque modification, 22 options) | ✅ |
+| 1.4.2 | App iPhone native avec Liquid Glass (iOS 26), nouvelles icônes, 26 options d'apparence | ✅ |
 
 ## Communauté
 

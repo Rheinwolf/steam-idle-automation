@@ -120,3 +120,55 @@ shown_title	ПК в списке
 shown_hint	Скрытые ПК остаются сопряжёнными и продолжают присылать уведомления.
 hidden_show	Показать скрытые ПК: %1$d
 hidden_hide	Снова скрыть
+ios_recommended	(рекомендуется)
+ios_stop_confirm	Действительно остановить %1$s?
+ios_design	Оформление
+ios_design_hint	Как выглядит приложение. Ничего не навязано: рекомендуемые значения только отмечены.
+ios_advanced	Дополнительно
+ios_look	Стиль
+ios_look_auto	Автоматически
+ios_look_glass	Liquid Glass
+ios_look_material	Матовое стекло
+ios_look_solid	Сплошные карточки
+ios_look_glass_note	Для Liquid Glass нужна iOS 26. На этом iPhone iOS %1$s, поэтому используется матовое стекло.
+ios_glass_variant	Стекло
+ios_glass_regular	Обычное
+ios_glass_clear	Прозрачное
+ios_tint	Окрашивать стекло цветом состояния
+ios_accent	Цвет акцента
+ios_acc_steam	Синий Steam
+ios_acc_purple	Фиолетовый
+ios_acc_green	Зелёный
+ios_acc_orange	Оранжевый
+ios_acc_pink	Розовый
+ios_acc_teal	Бирюзовый
+ios_background	Фон
+ios_bg_aurora	Анимированное сияние
+ios_bg_gradient	Статичный градиент
+ios_bg_art	Обложка запущенной игры
+ios_bg_plain	Однотонный
+ios_scheme	Тема
+ios_scheme_dark	Тёмная
+ios_scheme_light	Светлая
+ios_scheme_system	Как на iPhone
+ios_haptics	Вибрация при нажатии
+ios_interactive	Стекло реагирует на касание
+ios_morph	Анимации слияния стекла
+ios_radius	Скругление углов
+ios_spacing	Отступ между карточками
+ios_bg_speed	Скорость анимации фона
+ios_tab_minimize	Уменьшать панель вкладок при прокрутке (iOS 26)
+ios_accessory	Строка состояния над вкладками (iOS 26)
+ios_covers	Показывать обложки игр
+ios_progress	Индикатор прогресса
+ios_progress_ring	Кольцо
+ios_progress_bar	Полоса
+ios_refresh	Обновлять каждые
+ios_seconds_n	%1$d с
+ios_log_lines	Строк журнала
+ios_log_size	Размер текста журнала
+ios_confirm_stop	Спрашивать перед остановкой
+ios_reset_design	Сбросить оформление на рекомендуемое
+ios_notify_kinds	О чём уведомлять
+ios_preview	Предпросмотр
+ios_done	Готово
