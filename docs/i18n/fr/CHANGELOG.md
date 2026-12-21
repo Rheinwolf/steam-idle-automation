@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.6] – 2026-12-21
+
+### Ajouté – Des collections qui se remplissent selon des règles
+- **« Toutes les démos », « tous les jeux à 100 % de succès », « tout ce qui est noté 90 % ou plus » :** dans *🏷 Ranger les collections*, chaque règle remplit une collection Steam – ou une par genre, tag principal, évaluation, type, année de sortie ou développeur.
+- **Modèles et éditeur de règles :** 11 règles prêtes sous *Depuis un modèle*, ou les tiennes à partir de 23 conditions (type, genre, tags, évaluation, succès, temps de jeu, prix, Steam Deck, propres collections …), reliées par « toutes » ou « au moins une ». Taille minimale, « seulement les 20 meilleurs » et exceptions se trouvent sous *Avancé* ; le nombre de jeux concernés s'affiche en direct.
+- **Rien sans aperçu ni sauvegarde :** l'aperçu nomme chaque jeu qui entre (＋) ou sort (−), seules les collections modifiées sont écrites et la sauvegarde est d'abord comparée à l'original. Tant que des données du Store manquent, l'écriture est verrouillée. Tes propres collections ne sont jamais touchées.
+
 ## [3.9.5] – 2026-12-21
 
 ### Ajouté – Pause quand vous jouez sur un autre appareil

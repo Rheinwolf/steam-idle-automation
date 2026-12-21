@@ -23,8 +23,10 @@ it). Every write first copies the files to a time-stamped backup folder, which
 """
 from __future__ import annotations
 
+import filecmp
 import hashlib
 import json
+import os
 import shutil
 import time
 import urllib.error
@@ -82,6 +84,7 @@ class Plan:
     """What a write would do: collections to create/update and own ones to delete."""
     write: list[Collection]
     delete: list[str]
+    same: list[Collection] = field(default_factory=list)   # already in Steam exactly like this (v3.9.6)
 
 
 def cloud_dir(steam: Path, account: int) -> Path:
@@ -162,8 +165,28 @@ def build(games: Iterable[Game], rules: Iterable[str], *, prefix: str = DEFAULT_
 
 
 def plan(existing: list[Collection], wanted: list[Collection]) -> Plan:
+    """Only what really changes is written, so Steam has little to sync."""
     keep = {c.cid for c in wanted}
-    return Plan(wanted, sorted(c.cid for c in existing if c.own and c.cid not in keep))
+    now = {c.cid: (c.name, set(c.added)) for c in existing if c.own}
+    same = [c for c in wanted if now.get(c.cid) == (c.name, set(c.added))]
+    done = {c.cid for c in same}
+    return Plan([c for c in wanted if c.cid not in done],
+                sorted(c.cid for c in existing if c.own and c.cid not in keep), same)
+
+
+def change(old: Optional[Collection], new: Optional[Collection]) -> tuple[int, int]:
+    """(games that come in, games that go out) between the collection in Steam and the wanted one."""
+    a, b = set(old.added if old else ()), set(new.added if new else ())
+    return len(b - a), len(a - b)
+
+
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when it would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"{name!r} is not inside {base}")
+    return full
 
 
 def backup(folder: Path, dest_root: Path, now: Optional[float] = None) -> Path:
@@ -175,8 +198,11 @@ def backup(folder: Path, dest_root: Path, now: Optional[float] = None) -> Path:
         i += 1
     target.mkdir(parents=True)
     for name in (NS_FILE, MODIFIED_FILE, NAMESPACES_FILE):
-        if (folder / name).is_file():
-            shutil.copy2(folder / name, target / name)
+        src, copy = _inside(folder, name), _inside(target, name)
+        if os.path.isfile(src):
+            shutil.copy2(src, copy)
+        if name == NS_FILE and not filecmp.cmp(src, copy, shallow=False):
+            raise OSError(f"backup {target} is not identical to the original")   # callers then write nothing
     return target
 
 

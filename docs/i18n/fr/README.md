@@ -256,6 +256,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.9.3 | La fenêtre de mise à jour montre les changements communs ; mise à jour en un clic pour les installations tous utilisateurs | ✅ |
 | 3.9.4 | Free Packages : filtre fin par évaluation, tags et langue, playtests, pause pendant que vous jouez | ✅ |
 | 3.9.5 | L'idle se met en pause quand vous jouez sur un autre appareil (p. ex. Steam Deck) | ✅ |
+| 3.9.6 | Les collections se remplissent selon des règles (démos, 100 %, genre, tags, évaluation …), avec aperçu et sauvegarde | ✅ |
 
 ## Communauté
 

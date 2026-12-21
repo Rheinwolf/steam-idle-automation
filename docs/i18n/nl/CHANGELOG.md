@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.6] – 2026-12-21
+
+### Toegevoegd – Collecties die zichzelf vullen met regels
+- **“Alle demo's”, “alles met 100 % achievements”, “alles vanaf 90 % beoordeling”:** in *🏷 Collecties opruimen* houdt elke regel één Steam-collectie gevuld – of één per genre, hoofdtag, beoordeling, soort, releasejaar of ontwikkelaar.
+- **Sjablonen en regeleditor:** 11 kant-en-klare regels onder *Uit sjabloon*, of eigen regels uit 23 voorwaarden (soort, genre, tags, beoordeling, achievements, speeltijd, prijs, Steam Deck, eigen collecties …), gekoppeld met “alle” of “minstens één”. Minimale grootte, “alleen de beste 20” en uitzonderingen staan onder *Geavanceerd*; hoeveel games passen, zie je live.
+- **Niets zonder voorbeeld en back-up:** het voorbeeld noemt elke game die erbij komt (＋) of eruit gaat (−), alleen gewijzigde collecties worden geschreven en de back-up wordt eerst met het origineel vergeleken. Zolang storegegevens ontbreken, is schrijven geblokkeerd. Je eigen collecties worden nooit aangeraakt.
+
 ## [3.9.5] – 2026-12-21
 
 ### Toegevoegd – Pauze terwijl je op een ander apparaat speelt

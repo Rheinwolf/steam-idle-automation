@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'collection_rules.dart';
 import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
@@ -122,6 +123,8 @@ class AppConfig {
     this.freeFilter = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
+    this.collectionsAutoRules = const [],
+    this.collectionsMinSize = 2,
     this.wishlistCheckHours = 0,
     this.wishlistMinDiscount = 50,
     this.wishlistMaxPrice = 0.0,
@@ -362,6 +365,8 @@ class AppConfig {
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
   final String collectionsPrefix;
+  final List<CollRule> collectionsAutoRules; // v3.9.6: own rules (core/collection_rules.dart)
+  final int collectionsMinSize; // v3.9.6: built-in rules leave out smaller collections
   final int wishlistMinDiscount;
   final double wishlistMaxPrice;
   final String wishlistCountry;
@@ -774,6 +779,8 @@ class ConfigStore {
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],
             collectionsPrefix: CollectionsTidy.normalizePrefix(raw['collections_prefix'] ?? CollectionsTidy.defaultPrefix),
+            collectionsAutoRules: normalizeAutoRules(raw['collections_auto_rules']),
+            collectionsMinSize: collWhole(raw['collections_min_size'], 1, 9999, 2),
             wishlistCheckHours: _toInt(raw['wishlist_check_hours'], 0).clamp(0, 168),
             wishlistMinDiscount: _toInt(raw['wishlist_min_discount'], 50).clamp(0, 100),
             wishlistMaxPrice: _toDouble(raw['wishlist_max_price'], 0.0).clamp(0.0, 100000.0),

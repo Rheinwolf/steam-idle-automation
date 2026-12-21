@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.9.6] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +13 (`tests/test_collection_rules.py`)
+
 ## [3.9.5] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
