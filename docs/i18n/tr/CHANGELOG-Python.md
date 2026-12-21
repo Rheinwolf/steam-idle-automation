@@ -9,6 +9,11 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +12 (`tests/test_ludusavi.py`)
 
+## [3.8.1] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +18 (`tests/test_schedule.py`)
+
 ## [3.8.0] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

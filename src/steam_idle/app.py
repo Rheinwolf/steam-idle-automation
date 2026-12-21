@@ -79,7 +79,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -376,11 +376,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "group_library", "group_extras", "editor_group",
+    1: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "group_extras", "editor_group",
          "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "group_library", "remote_group", "ai_group"],
+    2: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "remote_group", "ai_group"],
         ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "security_group", "group_run"],
+    3: [["group_account", "security_group", "group_run", "schedule_group"],
         ["group_library", "group_extras", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -479,6 +479,11 @@ class App:
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        # v3.8.1: idle schedules
+        self._schedule_watcher = schedule.ScheduleWatcher()
+        self._schedule_paused: set[str] = set()
+        self._schedule_next_check = time.monotonic() + 20.0  # let an autostart resume first
+        self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
         self.ach_scheduler: Optional[Scheduler] = None
@@ -1539,6 +1544,7 @@ class App:
         self._build_editor_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
+        self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
         actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
@@ -2896,6 +2902,7 @@ class App:
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._check_schedule(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -7820,11 +7827,7 @@ class App:
             self._set_own_play_pause(False, set())
         elif det.paused:
             # a run started while you play waits too
-            for runner in self._idle_runners():
-                if not runner.is_paused:
-                    runner.pause()
-            if self.card_farmer is not None and not self.card_farmer.paused:
-                self.card_farmer.set_paused(True)
+            self._apply_pauses()
 
     def _game_name(self, appid: int) -> str:
         for g in self.games or []:
@@ -7832,14 +7835,27 @@ class App:
                 return g.name
         return f"App {appid}"
 
-    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
-        for runner in self._idle_runners():
-            if paused:
+    def _apply_pauses(self) -> None:
+        """Pause or resume each runner: paused while you play yourself (#16) or while an
+        idle schedule (v3.8.1) keeps its function outside the allowed time."""
+        own = self._play_detector.paused
+        sched = getattr(self, "_schedule_paused", set())
+        for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
+            if runner is None:
+                continue
+            want = own or mode in sched
+            if want and not runner.is_paused:
                 runner.pause()
-            else:
+            elif not want and runner.is_paused:
                 runner.resume()
-        if self.card_farmer is not None:
-            self.card_farmer.set_paused(paused)
+        farmer = getattr(self, "card_farmer", None)
+        if farmer is not None:
+            want = own or "cards" in sched
+            if want != farmer.paused:
+                farmer.set_paused(want)
+
+    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
+        self._apply_pauses()
         if paused:
             names = ", ".join(f"{self._game_name(a)} ({a})" for a in sorted(playing))
             self._append(self.t("play_paused", games=names))
@@ -7847,6 +7863,483 @@ class App:
         else:
             self._append(self.t("play_resumed"))
             self.status.set(self.t("play_resumed"))
+
+    # -- Idle schedules (v3.8.1) ----------------------------------------------
+    def _schedule_running(self, mode: str) -> bool:
+        if mode == "playtime":
+            return self.playtime_scheduler is not None
+        if mode == "achievements":
+            return self.ach_scheduler is not None
+        if mode == "cards":
+            return getattr(self, "card_farmer", None) is not None
+        return bool(getattr(self, "pipeline_active", False))
+
+    def _schedule_quiet(self, fn) -> None:
+        """Run ``fn`` with message boxes answered silently (nobody sits at the PC at 3 a.m.)."""
+        quiet = _QuietMessages()
+        global messagebox
+        real_box, messagebox = messagebox, quiet
+        try:
+            fn()
+        except Exception as exc:  # noqa: BLE001 - a schedule must never break the timer
+            quiet.messages.append(f"{exc.__class__.__name__}: {exc}")
+        finally:
+            messagebox = real_box
+        for msg in quiet.messages:
+            self._append(self.t("schedule_problem", text=msg))
+
+    def _schedule_start(self, mode: str) -> None:
+        if self._schedule_running(mode) or self.loading:
+            return
+        if mode == "playtime":
+            self._schedule_quiet(lambda: self._remote_do("playtime_start", {}))
+        elif mode == "achievements":
+            self._schedule_quiet(lambda: self._remote_do("achievements_start", {"confirm": True}))
+        elif mode == "cards":
+            self._schedule_quiet(self._start_card_farming)
+        else:
+            self._schedule_quiet(self.on_start_pipeline)
+
+    def _schedule_stop(self, mode: str) -> None:
+        if not self._schedule_running(mode):
+            return
+        if mode == "playtime":
+            self._schedule_quiet(lambda: self._remote_do("playtime_stop", {}))
+        elif mode == "achievements":
+            self._schedule_quiet(lambda: self._remote_do("achievements_stop", {}))
+        elif mode == "cards":
+            self._schedule_quiet(self._stop_card_farming)
+        else:
+            self._schedule_quiet(self.on_stop_free)
+
+    def _schedule_when(self, moment) -> str:
+        import datetime as _dt
+        if moment is None:
+            return self.t("schedule_no_change")
+        today = _dt.datetime.now().date()
+        if moment.date() == today:
+            return self.t("schedule_today", time=moment.strftime("%H:%M"))
+        if moment.date() == today + _dt.timedelta(days=1):
+            return self.t("schedule_tomorrow", time=moment.strftime("%H:%M"))
+        day = self.t("schedule_days_short").split(",")[moment.weekday()]
+        return f"{day} {moment.strftime('%d.%m. %H:%M')}"
+
+    def _check_schedule(self, now: float, force: bool = False) -> None:
+        s = self.settings
+        rules = schedule.normalize_rules(s.schedule_rules)
+        if not s.schedule_enabled or not rules:
+            if self._schedule_paused:
+                self._schedule_paused = set()
+                self._apply_pauses()
+                self._append(self.t("schedule_off_resumed"))
+            for runner in (self.playtime_scheduler, self.ach_scheduler):
+                if runner is not None:
+                    runner.set_schedule_cap(0)
+            self._schedule_watcher.reset()
+            if force:
+                self._schedule_status_refresh()
+            return
+        if not force and now < self._schedule_next_check:
+            return
+        self._schedule_next_check = now + schedule.CHECK_SECONDS
+        import datetime as _dt
+        wall = _dt.datetime.now()
+        opts = schedule.normalize_mode_options(s.schedule_modes)
+        first = self._schedule_first
+        self._schedule_first = False
+        for mode, state in self._schedule_watcher.check(rules, wall, report_start=first):
+            o = opts[mode]
+            name = self.t("schedule_mode_" + mode)
+            if state == "allowed":
+                if not first and s.schedule_log:
+                    self._append(self.t("schedule_log_allowed", mode=name,
+                                        until=self._schedule_when(schedule.next_change(rules, mode, wall))))
+                if o["auto_start"]:
+                    if not self._schedule_running(mode):
+                        self._append(self.t("schedule_log_autostart", mode=name))
+                        self._schedule_start(mode)
+            elif not first:
+                if s.schedule_log:
+                    self._append(self.t("schedule_log_blocked", mode=name,
+                                        until=self._schedule_when(schedule.next_change(rules, mode, wall))))
+                if o["outside"] == "stop" and self._schedule_running(mode):
+                    self._append(self.t("schedule_log_stopped", mode=name))
+                    self._schedule_stop(mode)
+        paused = {m for m in schedule.PAUSABLE
+                  if opts[m]["outside"] == "pause" and not schedule.is_allowed(rules, m, wall)}
+        if paused != self._schedule_paused:
+            newly = paused - self._schedule_paused
+            self._schedule_paused = paused
+            for m in sorted(newly):
+                if self._schedule_running(m):
+                    self.status.set(self.t("schedule_status_paused", mode=self.t("schedule_mode_" + m),
+                                           until=self._schedule_when(schedule.next_change(rules, m, wall))))
+        self._apply_pauses()
+        for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
+            if runner is not None:
+                cap = schedule.parallel_limit(rules, mode, wall) if s.schedule_apply_parallel else 0
+                runner.set_schedule_cap(cap)
+        self._schedule_status_refresh(rules, wall)
+
+    def _schedule_status_lines(self, rules: Optional[list] = None, wall=None) -> list[str]:
+        import datetime as _dt
+        s = self.settings
+        rules = schedule.normalize_rules(s.schedule_rules) if rules is None else rules
+        wall = wall or _dt.datetime.now()
+        if not s.schedule_enabled:
+            return [self.t("schedule_state_off")]
+        if not rules:
+            return [self.t("schedule_state_norules")]
+        lines = []
+        for mode in schedule.MODES:
+            name = self.t("schedule_mode_" + mode)
+            if not schedule.has_rules(rules, mode):
+                lines.append(self.t("schedule_state_free", mode=name))
+                continue
+            allowed = schedule.is_allowed(rules, mode, wall)
+            when = self._schedule_when(schedule.next_change(rules, mode, wall))
+            key = "schedule_state_allowed" if allowed else "schedule_state_blocked"
+            line = self.t(key, mode=name, when=when)
+            cap = schedule.parallel_limit(rules, mode, wall) if mode in ("playtime", "achievements") else 0
+            if allowed and cap and s.schedule_apply_parallel:
+                line += " · " + self.t("schedule_rule_parallel", n=cap)
+            lines.append(line)
+        return lines
+
+    def _schedule_status_refresh(self, rules: Optional[list] = None, wall=None) -> None:
+        var = getattr(self, "schedule_state_var", None)
+        if var is None:
+            return
+        try:
+            var.set("\n".join(self._schedule_status_lines(rules, wall)))
+        except tk.TclError:
+            pass
+
+    def _schedule_texts(self) -> dict:
+        t = self.t
+        return {"every_day": t("schedule_every_day"), "no_days": t("schedule_no_days"),
+                "whole_day": t("schedule_whole_day"), "no_modes": t("schedule_no_modes"),
+                "parallel": t("schedule_rule_parallel", n="{n}")}
+
+    def _schedule_mode_names(self) -> dict:
+        return {m: self.t("schedule_mode_" + m) for m in schedule.MODES}
+
+    def _schedule_describe(self, rule: dict) -> str:
+        return schedule.describe_rule(rule, self.t("schedule_days_short").split(","),
+                                      self._schedule_mode_names(), self._schedule_texts())
+
+    def _build_schedule_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        s.schedule_rules = schedule.normalize_rules(s.schedule_rules)
+        s.schedule_modes = schedule.normalize_mode_options(s.schedule_modes)
+        grp = ttk.Labelframe(inner, text=t("schedule_group"), padding=(10, 6))
+        self._settings_groups["schedule_group"] = grp
+        grp.columnconfigure(0, weight=1)
+        ttk.Label(grp, text=t("schedule_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=0, column=0, sticky="w", pady=(0, 4))
+        self.vars["schedule_enabled"] = tk.BooleanVar(value=s.schedule_enabled)
+        ttk.Checkbutton(grp, text=t("schedule_enable"), variable=self.vars["schedule_enabled"],
+                        command=self._schedule_save).grid(row=1, column=0, sticky="w")
+        self.schedule_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.schedule_state_var, style="Hint.TLabel", wraplength=820,
+                  justify="left").grid(row=2, column=0, sticky="w", pady=(4, 6))
+
+        # rule list
+        ttk.Label(grp, text=t("schedule_rules")).grid(row=3, column=0, sticky="w")
+        box = ttk.Frame(grp)
+        box.grid(row=4, column=0, sticky="we")
+        box.columnconfigure(0, weight=1)
+        cols = ("on", "name", "action", "when")
+        tree = ttk.Treeview(box, columns=cols, show="headings", height=5, selectmode="browse")
+        for col, width, stretch in (("on", 40, False), ("name", 140, False), ("action", 90, False), ("when", 380, True)):
+            tree.heading(col, text=t("schedule_col_" + col))
+            tree.column(col, width=width, stretch=stretch, anchor="w")
+        tree.grid(row=0, column=0, sticky="we")
+        tree.bind("<Double-1>", lambda _e: self._schedule_edit_selected())
+        self._schedule_tree = tree
+        bar = ttk.Frame(grp)
+        bar.grid(row=5, column=0, sticky="w", pady=(4, 4))
+        ttk.Button(bar, text=t("schedule_add"), style="Compact.TButton",
+                   command=lambda: self._schedule_edit(None)).pack(side="left", padx=(0, 4))
+        presets = ttk.Menubutton(bar, text=t("schedule_presets"), style="Compact.TButton")
+        menu = tk.Menu(presets, tearoff=False)
+        for key in schedule.PRESETS:
+            menu.add_command(label=t("schedule_preset_" + key), command=lambda k=key: self._schedule_add_preset(k))
+        presets["menu"] = menu
+        presets.pack(side="left", padx=(0, 4))
+        for key, fn in (("schedule_edit", self._schedule_edit_selected),
+                        ("schedule_duplicate", lambda: self._schedule_modify("dup")),
+                        ("schedule_toggle", lambda: self._schedule_modify("toggle")),
+                        ("schedule_up", lambda: self._schedule_modify("up")),
+                        ("schedule_down", lambda: self._schedule_modify("down")),
+                        ("schedule_delete", lambda: self._schedule_modify("delete"))):
+            ttk.Button(bar, text=t(key), style="Compact.TButton", command=fn).pack(side="left", padx=(0, 4))
+
+        # per function
+        per = ttk.Labelframe(grp, text=t("schedule_per_mode"), padding=(8, 4))
+        per.grid(row=6, column=0, sticky="we", pady=(4, 4))
+        ttk.Label(per, text=t("schedule_outside"), style="Muted.TLabel").grid(row=0, column=1, sticky="w", padx=(8, 0))
+        ttk.Label(per, text=t("schedule_auto_start"), style="Muted.TLabel").grid(row=0, column=2, sticky="w", padx=(8, 0))
+        self._schedule_outside_labels = {o: t("schedule_outside_" + o) for o in schedule.OUTSIDE}
+        for i, mode in enumerate(schedule.MODES, start=1):
+            ttk.Label(per, text=t("schedule_mode_" + mode)).grid(row=i, column=0, sticky="w", pady=1)
+            choices = [o for o in schedule.OUTSIDE if mode in schedule.PAUSABLE or o != "pause"]
+            var = tk.StringVar(value=self._schedule_outside_labels[s.schedule_modes[mode]["outside"]])
+            self.vars["schedule_outside_" + mode] = var
+            combo = ttk.Combobox(per, textvariable=var, state="readonly", width=34,
+                                 values=[self._schedule_outside_labels[o] for o in choices])
+            combo.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=1)
+            combo.bind("<<ComboboxSelected>>", lambda _e: self._schedule_save())
+            av = tk.BooleanVar(value=s.schedule_modes[mode]["auto_start"])
+            self.vars["schedule_auto_" + mode] = av
+            ttk.Checkbutton(per, variable=av, command=self._schedule_save).grid(row=i, column=2, sticky="w", padx=(8, 0))
+        ttk.Label(per, text=t("schedule_per_mode_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=len(schedule.MODES) + 1, column=0, columnspan=3, sticky="w", pady=(4, 0))
+
+        # advanced (folded)
+        adv_btn = ttk.Button(grp, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
+        adv_btn.grid(row=7, column=0, sticky="w", pady=(2, 0))
+        adv = ttk.Frame(grp)
+        self.vars["schedule_log"] = tk.BooleanVar(value=s.schedule_log)
+        ttk.Checkbutton(adv, text=t("schedule_log"), variable=self.vars["schedule_log"],
+                        command=self._schedule_save).pack(anchor="w")
+        self.vars["schedule_apply_parallel"] = tk.BooleanVar(value=s.schedule_apply_parallel)
+        ttk.Checkbutton(adv, text=t("schedule_apply_parallel"), variable=self.vars["schedule_apply_parallel"],
+                        command=self._schedule_save).pack(anchor="w")
+        ttk.Label(adv, text=t("schedule_rules_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", pady=(4, 0))
+
+        def toggle_adv() -> None:
+            if adv.winfo_ismapped():
+                adv.grid_remove()
+                adv_btn.configure(text=t("schedule_advanced") + " ▸")
+            else:
+                adv.grid(row=8, column=0, sticky="w", pady=(2, 0))
+                adv_btn.configure(text=t("schedule_advanced") + " ▾")
+        adv_btn.configure(command=toggle_adv)
+        self._schedule_fill_tree()
+        self._schedule_status_refresh()
+
+    def _schedule_fill_tree(self, select: Optional[int] = None) -> None:
+        tree = getattr(self, "_schedule_tree", None)
+        if tree is None:
+            return
+        tree.delete(*tree.get_children())
+        for i, rule in enumerate(self.settings.schedule_rules):
+            tree.insert("", "end", iid=str(i), values=(
+                "✔" if rule["enabled"] else "–",
+                rule["name"] or self.t("schedule_unnamed", n=i + 1),
+                self.t("schedule_action_" + rule["action"]),
+                self._schedule_describe(rule)))
+        if select is not None and 0 <= select < len(self.settings.schedule_rules):
+            tree.selection_set(str(select))
+            tree.see(str(select))
+
+    def _schedule_selected(self) -> Optional[int]:
+        tree = getattr(self, "_schedule_tree", None)
+        sel = tree.selection() if tree is not None else ()
+        return int(sel[0]) if sel else None
+
+    def _schedule_save(self) -> None:
+        s = self.settings
+        if "schedule_enabled" in self.vars:
+            s.schedule_enabled = bool(self.vars["schedule_enabled"].get())
+            s.schedule_log = bool(self.vars["schedule_log"].get())
+            s.schedule_apply_parallel = bool(self.vars["schedule_apply_parallel"].get())
+            reverse = {v: k for k, v in self._schedule_outside_labels.items()}
+            modes = {}
+            for mode in schedule.MODES:
+                modes[mode] = {"outside": reverse.get(self.vars["schedule_outside_" + mode].get(), "pause"),
+                               "auto_start": bool(self.vars["schedule_auto_" + mode].get())}
+            s.schedule_modes = schedule.normalize_mode_options(modes)
+        s.schedule_rules = schedule.normalize_rules(s.schedule_rules)
+        self._save_settings(s)
+        self._schedule_watcher.reset()
+        self._schedule_first = False
+        self._schedule_watcher.check(s.schedule_rules, __import__("datetime").datetime.now())
+        self._check_schedule(time.monotonic(), force=True)
+
+    def _schedule_modify(self, what: str) -> None:
+        idx = self._schedule_selected()
+        rules = self.settings.schedule_rules
+        if idx is None or idx >= len(rules):
+            return
+        if what == "dup" and len(rules) < schedule.MAX_RULES:
+            copy = dict(rules[idx])
+            copy["name"] = (copy["name"] + " " + self.t("schedule_copy")).strip()
+            rules.insert(idx + 1, copy)
+            idx += 1
+        elif what == "toggle":
+            rules[idx]["enabled"] = not rules[idx]["enabled"]
+        elif what == "up" and idx > 0:
+            rules[idx - 1], rules[idx] = rules[idx], rules[idx - 1]
+            idx -= 1
+        elif what == "down" and idx < len(rules) - 1:
+            rules[idx + 1], rules[idx] = rules[idx], rules[idx + 1]
+            idx += 1
+        elif what == "delete":
+            if not messagebox.askyesno(self.t("title"), self.t("schedule_delete_ask",
+                                                                name=rules[idx]["name"] or str(idx + 1))):
+                return
+            rules.pop(idx)
+            idx = min(idx, len(rules) - 1)
+        self._schedule_save()
+        self._schedule_fill_tree(idx)
+
+    def _schedule_add_preset(self, key: str) -> None:
+        if len(self.settings.schedule_rules) >= schedule.MAX_RULES:
+            return
+        rule = dict(schedule.PRESETS[key], name=self.t("schedule_preset_" + key), modes=list(schedule.MODES))
+        self._schedule_edit(None, template=schedule.normalize_rule(rule))
+
+    def _schedule_edit_selected(self) -> None:
+        idx = self._schedule_selected()
+        if idx is not None:
+            self._schedule_edit(idx)
+
+    def _schedule_edit(self, idx: Optional[int], template: Optional[dict] = None) -> None:
+        """Dialog for one rule (new when ``idx`` is None)."""
+        import datetime as _dt
+        t = self.t
+        rules = self.settings.schedule_rules
+        if idx is None and len(rules) >= schedule.MAX_RULES:
+            messagebox.showinfo(t("title"), t("schedule_too_many", n=schedule.MAX_RULES))
+            return
+        rule = dict(rules[idx]) if idx is not None else (template or schedule.normalize_rule(
+            {"name": "", "action": "allow", "days": list(schedule.WEEKDAYS), "start": "22:00", "end": "08:00",
+             "modes": ["playtime"]}))
+        win = tk.Toplevel(self.root)
+        win.title(t("schedule_dialog_title"))
+        win.configure(bg=BG)
+        win.transient(self.root)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        body.columnconfigure(1, weight=1)
+        r = 0
+        name = tk.StringVar(value=rule["name"])
+        ttk.Label(body, text=t("schedule_f_name")).grid(row=r, column=0, sticky="w", pady=2)
+        ttk.Entry(body, textvariable=name, width=30).grid(row=r, column=1, sticky="we", pady=2)
+        r += 1
+        enabled = tk.BooleanVar(value=rule["enabled"])
+        ttk.Checkbutton(body, text=t("schedule_f_enabled"), variable=enabled).grid(row=r, column=1, sticky="w")
+        r += 1
+        action = tk.StringVar(value=rule["action"])
+        ttk.Label(body, text=t("schedule_f_action")).grid(row=r, column=0, sticky="nw", pady=2)
+        af = ttk.Frame(body)
+        af.grid(row=r, column=1, sticky="w")
+        for a in schedule.ACTIONS:
+            ttk.Radiobutton(af, text=t("schedule_action_long_" + a), value=a, variable=action).pack(anchor="w")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_days")).grid(row=r, column=0, sticky="nw", pady=2)
+        df = ttk.Frame(body)
+        df.grid(row=r, column=1, sticky="w")
+        day_names = t("schedule_days_short").split(",")
+        day_vars = [tk.BooleanVar(value=d in rule["days"]) for d in schedule.WEEKDAYS]
+        for d in schedule.WEEKDAYS:
+            ttk.Checkbutton(df, text=day_names[d], variable=day_vars[d]).grid(row=0, column=d, padx=(0, 4))
+        quick = ttk.Frame(df)
+        quick.grid(row=1, column=0, columnspan=7, sticky="w", pady=(2, 0))
+
+        def set_days(days) -> None:
+            for d in schedule.WEEKDAYS:
+                day_vars[d].set(d in days)
+        for key, days in (("schedule_days_all", schedule.WEEKDAYS), ("schedule_days_work", (0, 1, 2, 3, 4)),
+                          ("schedule_days_weekend", (5, 6)), ("schedule_days_none", ())):
+            ttk.Button(quick, text=t(key), style="Compact.TButton",
+                       command=lambda ds=days: set_days(ds)).pack(side="left", padx=(0, 4))
+        r += 1
+        times = [f"{h:02d}:{m:02d}" for h in range(24) for m in (0, 15, 30, 45)]
+        start = tk.StringVar(value=rule["start"])
+        end = tk.StringVar(value=rule["end"])
+        ttk.Label(body, text=t("schedule_f_time")).grid(row=r, column=0, sticky="w", pady=2)
+        tf = ttk.Frame(body)
+        tf.grid(row=r, column=1, sticky="w")
+        ttk.Combobox(tf, textvariable=start, values=times, width=7).pack(side="left")
+        ttk.Label(tf, text=" – ").pack(side="left")
+        ttk.Combobox(tf, textvariable=end, values=times, width=7).pack(side="left")
+        whole = tk.BooleanVar(value=rule["start"] == rule["end"])
+        ttk.Checkbutton(tf, text=t("schedule_whole_day"), variable=whole).pack(side="left", padx=(10, 0))
+        r += 1
+        ttk.Label(body, text=t("schedule_f_time_hint"), style="Muted.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=1, sticky="w")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_modes")).grid(row=r, column=0, sticky="nw", pady=2)
+        mf = ttk.Frame(body)
+        mf.grid(row=r, column=1, sticky="w")
+        mode_vars = {m: tk.BooleanVar(value=m in rule["modes"]) for m in schedule.MODES}
+        for m in schedule.MODES:
+            ttk.Checkbutton(mf, text=t("schedule_mode_" + m), variable=mode_vars[m]).pack(anchor="w")
+        r += 1
+        dfrom = tk.StringVar(value=rule["date_from"])
+        duntil = tk.StringVar(value=rule["date_until"])
+        ttk.Label(body, text=t("schedule_f_dates")).grid(row=r, column=0, sticky="w", pady=2)
+        dtf = ttk.Frame(body)
+        dtf.grid(row=r, column=1, sticky="w")
+        ttk.Entry(dtf, textvariable=dfrom, width=17).pack(side="left")
+        ttk.Label(dtf, text=" → ").pack(side="left")
+        ttk.Entry(dtf, textvariable=duntil, width=17).pack(side="left")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_dates_hint"), style="Muted.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=1, sticky="w")
+        r += 1
+        par = tk.StringVar(value=str(rule["max_parallel"]))
+        ttk.Label(body, text=t("schedule_f_parallel")).grid(row=r, column=0, sticky="w", pady=2)
+        pf = ttk.Frame(body)
+        pf.grid(row=r, column=1, sticky="w")
+        ttk.Spinbox(pf, from_=0, to=32, width=5, textvariable=par).pack(side="left")
+        ttk.Label(pf, text=t("schedule_f_parallel_hint"), style="Muted.TLabel").pack(side="left", padx=(8, 0))
+        r += 1
+        preview = tk.StringVar(value="")
+        ttk.Label(body, textvariable=preview, style="Hint.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=0, columnspan=2, sticky="w", pady=(8, 4))
+        r += 1
+
+        def collect() -> dict:
+            st = schedule.parse_time(start.get(), rule["start"])
+            en = st if whole.get() else schedule.parse_time(end.get(), rule["end"])
+            try:
+                p = int(par.get() or 0)
+            except ValueError:
+                p = 0
+            return schedule.normalize_rule({
+                "name": name.get(), "enabled": enabled.get(), "action": action.get(),
+                "days": [d for d in schedule.WEEKDAYS if day_vars[d].get()], "start": st, "end": en,
+                "modes": [m for m in schedule.MODES if mode_vars[m].get()],
+                "date_from": dfrom.get(), "date_until": duntil.get(), "max_parallel": p})
+
+        def update(*_a) -> None:
+            new = collect()
+            now = _dt.datetime.now()
+            covers = schedule.window_covers(new, now) and schedule._date_ok(new, now)
+            bad = [x for x, v in (("date_from", dfrom.get()), ("date_until", duntil.get()))
+                   if v.strip() and not new[x]]
+            text = self._schedule_describe(new) + "\n" + t("schedule_preview_now_" + ("in" if covers else "out"))
+            if bad:
+                text += "\n" + t("schedule_bad_date")
+            if not new["days"] or not new["modes"]:
+                text += "\n" + t("schedule_warn_empty")
+            preview.set(text)
+        for v in [name, enabled, action, start, end, whole, dfrom, duntil, par, *day_vars, *mode_vars.values()]:
+            v.trace_add("write", update)
+        update()
+
+        def ok() -> None:
+            new = collect()
+            if idx is None:
+                rules.append(new)
+                pos = len(rules) - 1
+            else:
+                rules[idx] = new
+                pos = idx
+            win.destroy()
+            self._schedule_save()
+            self._schedule_fill_tree(pos)
+        btns = ttk.Frame(body)
+        btns.grid(row=r, column=0, columnspan=2, sticky="e", pady=(6, 0))
+        ttk.Button(btns, text=t("schedule_ok"), style="Accent.TButton", command=ok).pack(side="right")
+        ttk.Button(btns, text=t("schedule_cancel"), command=win.destroy).pack(side="right", padx=(0, 6))
+        win.bind("<Escape>", lambda _e: win.destroy())
+        win.grab_set()
 
     # -- Trading card farming (#15) -------------------------------------------
     def _card_session(self) -> tuple[Optional["card_farming.CommunitySession"], Optional[int]]:

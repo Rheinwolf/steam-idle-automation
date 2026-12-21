@@ -16,6 +16,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Las copias pasan entre PCs:** cada ubicación se guarda con una ruta portable (`<winAppData>/Juego`, `<base>/saves` …), así que restaurar en otro PC, con otro usuario u otra unidad acierta el lugar. Antes de cada restauración se guarda el estado actual; los lugares que no existen se omiten y se cuentan.
 - **Muchas opciones, valores recomendados:** qué juegos, lugares save/config, otros sistemas, prefijos Proton, registro, carpeta cloud de Steam, frenos de seguridad, carpetas de juegos extra, dirección del manifiesto, cargar un archivo sin conexión. Vista básica más «Avanzado».
 
+## [3.8.1] – 2026-12-21
+
+### Añadido – Horarios de idle: decide cuándo puede funcionar cada función
+- **Reglas para cada función:** *Ajustes → Horarios de idle* admite tantas reglas como quieras (hasta 50). Cada una tiene días de la semana, una franja horaria al minuto (también pasando la medianoche o todo el día), las funciones a las que se aplica (tiempo de juego, logros, cromos, Free Packages), *permitir* o *bloquear*, un periodo opcional (p. ej. hasta `2026-12-22 20:00`) y, si quieres, menos juegos a la vez. Una regla de bloqueo siempre gana. Las plantillas (noches, días laborables, fin de semana, bloquear tardes) son solo sugerencias: nada es fijo.
+- **Por función:** qué pasa fuera del tiempo permitido – pausar y seguir más tarde (recomendado), detener del todo o seguir y solo mostrar el plan – y si la función arranca sola al empezar su franja. Un estado en vivo muestra para cada función si puede funcionar ahora y cuándo cambia; cada cambio queda en el registro.
+- Ambos programas leen las mismas claves en `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): un horario hecho en uno vale también en el otro.
+
 ## [3.8.0] – 2026-12-21
 
 ### Añadido – Editor de estadísticas y logros

@@ -542,6 +542,12 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.8.1: idle schedules – when each function (playtime, achievements, cards, free) may run
+    schedule_enabled: bool = False
+    schedule_rules: list = field(default_factory=list)      # see schedule.normalize_rule
+    schedule_modes: dict = field(default_factory=dict)      # {mode: {"outside": pause|stop|ignore, "auto_start": bool}}
+    schedule_log: bool = True                               # write every change into the log
+    schedule_apply_parallel: bool = True                    # rules may lower "games at the same time"
     # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
     stats_editor_enabled: bool = True
     stats_confirm: str = "always"            # always | warnings | never
@@ -776,6 +782,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.remote_enabled = settings.remote_enabled is True
     settings.autostart = settings.autostart is True
+    from . import schedule as _schedule
+    settings.schedule_enabled = settings.schedule_enabled is True
+    settings.schedule_rules = _schedule.normalize_rules(settings.schedule_rules)
+    settings.schedule_modes = _schedule.normalize_mode_options(settings.schedule_modes)
+    settings.schedule_log = settings.schedule_log is not False
+    settings.schedule_apply_parallel = settings.schedule_apply_parallel is not False
     settings.autostart_resume = settings.autostart_resume is not False
     settings.autostart_minimized = settings.autostart_minimized is not False
     try:

@@ -9,6 +9,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +12 (`tests/test_ludusavi.py`)
 
+## [3.8.1] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +18 (`tests/test_schedule.py`)
+
 ## [3.8.0] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

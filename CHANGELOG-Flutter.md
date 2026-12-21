@@ -9,6 +9,11 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
+## [3.8.1] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +11 (`test/schedule_test.dart`)
+
 ## [3.8.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

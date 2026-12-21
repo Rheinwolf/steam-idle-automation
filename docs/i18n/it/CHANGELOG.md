@@ -16,6 +16,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **I backup passano tra PC:** ogni posizione è salvata con un percorso portabile (`<winAppData>/Gioco`, `<base>/saves` …), quindi il ripristino su un altro PC, utente o disco va al posto giusto. Prima di ogni ripristino lo stato attuale viene salvato; le posizioni inesistenti vengono saltate e contate.
 - **Molte opzioni, valori consigliati:** quali giochi, posizioni save/config, altri sistemi, prefissi Proton, registro, cartella cloud di Steam, freni di sicurezza, cartelle di giochi extra, indirizzo del manifesto, caricamento offline di un file. Vista base più «Avanzate».
 
+## [3.8.1] – 2026-12-21
+
+### Aggiunto – Pianificazioni di idle: decidi quando può girare ogni funzione
+- **Regole per ogni funzione:** *Impostazioni → Pianificazioni di idle* accetta tutte le regole che vuoi (fino a 50). Ognuna ha giorni della settimana, una fascia oraria al minuto (anche oltre la mezzanotte o tutto il giorno), le funzioni a cui vale (tempo di gioco, obiettivi, carte collezionabili, Free Packages), *consenti* o *blocca*, un periodo facoltativo (ad es. fino al `2026-12-22 20:00`) e, se vuoi, meno giochi contemporaneamente. Una regola di blocco vince sempre. I modelli (notti, giorni feriali, fine settimana, blocca la sera) sono solo suggerimenti: nulla è imposto.
+- **Per funzione:** cosa succede fuori dal tempo consentito – pausa e riprendi dopo (consigliato), ferma del tutto oppure continua e mostra solo il piano – e se la funzione parte da sola all'inizio della sua fascia. Uno stato dal vivo mostra per ogni funzione se ora può girare e quando cambia; ogni cambio finisce nel registro.
+- Entrambi i programmi leggono le stesse chiavi in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): un piano fatto in uno vale anche nell'altro.
+
 ## [3.8.0] – 2026-12-21
 
 ### Aggiunto – Editor di statistiche e obiettivi
