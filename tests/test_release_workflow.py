@@ -99,6 +99,12 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn("environment_url: $url", script)
         self.assertIn('release_url="https://github.com/$repo/releases/tag/$tag"', script)
         self.assertIn("*[!0-9.]*", script)  # only digits and dots reach the API
+        # the one-off rebuild records every release oldest first, after a typed confirmation
+        rebuild = (WORKFLOW.parent / "rebuild-deployments.yml").read_text(encoding="utf-8")
+        self.assertIn('"$CONFIRM" != "REPLACE"', rebuild)
+        self.assertIn("sort -V -u", rebuild)
+        self.assertIn("bash packaging/record_deployment.sh", rebuild)
+        self.assertLess(rebuild.index("List every release"), rebuild.index("Delete all existing"))
 
     def test_manual_deployment_adds_a_missing_package(self):
         text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")

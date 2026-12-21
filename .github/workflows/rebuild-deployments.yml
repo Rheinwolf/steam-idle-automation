@@ -1,0 +1,94 @@
+# One-off (v3.7.3): replaces EVERY deployment with one named entry per release,
+# recorded in version order from the oldest (0.1.1) to the newest, so the list
+# under "Deployments" reads in one row and the newest version is the active one.
+# Up to v3.7.2 all entries read "release" on "main" (no version), two versions
+# were recorded twice and v3.6.5/v3.6.7 were missing. Tobias asked for this on
+# 2026-12-21 ("alle ersetzen und von 0 an hochzählen").
+# Do not start it while "Release and package" is still running.
+name: Rebuild all deployments (one-off)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type REPLACE to delete all deployments and record every release again"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deployments
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Check confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "REPLACE" ]; then
+            echo "Type REPLACE to run this."; exit 1
+          fi
+
+      - name: Check out the deployment script (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: List every release, oldest first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > versions.txt
+          page=1
+          while :; do
+            batch=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" --jq '.[] | select(.draft | not) | .tag_name')
+            [ -z "$batch" ] && break
+            echo "$batch" >> versions.txt
+            page=$((page + 1))
+          done
+          grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' versions.txt | sed 's/^v//' | sort -V -u > sorted.txt
+          echo "$(wc -l < sorted.txt) releases, $(head -1 sorted.txt) … $(tail -1 sorted.txt)"
+          [ -s sorted.txt ] || { echo "No releases found – nothing is deleted."; exit 1; }
+
+      - name: Delete all existing deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > ids.txt
+          page=1
+          while :; do
+            batch=$(gh api "repos/$GITHUB_REPOSITORY/deployments?per_page=100&page=$page" --jq '.[].id')
+            [ -z "$batch" ] && break
+            echo "$batch" >> ids.txt
+            page=$((page + 1))
+          done
+          echo "$(wc -l < ids.txt) deployments to delete"
+          while read -r id; do
+            # only inactive deployments can be deleted
+            gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --method POST -f state=inactive --silent
+            gh api "repos/$GITHUB_REPOSITORY/deployments/$id" --method DELETE --silent
+          done < ids.txt
+
+      - name: Record every release in version order
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          while read -r version; do
+            case "$version" in
+              # build jobs failed for these two; the release page lacks some downloads
+              3.6.5|3.6.7) bash packaging/record_deployment.sh "$version" failure "some downloads could not be built" ;;
+              *) bash packaging/record_deployment.sh "$version" success ;;
+            esac
+          done < sorted.txt
