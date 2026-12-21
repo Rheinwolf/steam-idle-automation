@@ -244,6 +244,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.8.1 | Horarios de idle: cuándo puede funcionar cada función (reglas, por función, periodo) | ✅ |
 | 3.8.2 | Ubicaciones de partidas fuera de Steam Cloud desde la base Ludusavi | ✅ |
 | 3.8.3 | Interfaz de Python en 17 idiomas, sigue el idioma del sistema | ✅ |
+| 3.8.6 | Interfaz de Flutter en 17 idiomas, sigue el idioma del sistema | ✅ |
 
 ## Comunidad
 

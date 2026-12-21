@@ -8,8 +8,100 @@ import 'package:steam_idle_preview/main.dart';
 void main() {
   tearDown(() {
     L10n.debugLocaleOverride = 'de_DE';
+    L10n.setOptions(fallback: 'en', direction: 'auto', numberFormat: 'auto', storeLanguage: 'auto');
     L10n.setLanguage('');
   });
+
+  test('v3.8.6: system locales map to the 17 languages like the Python app', () {
+    const cases = {
+      'fr_FR': 'fr', 'French_France': 'fr', 'es_MX': 'es', 'it_IT': 'it', 'pt_PT': 'pt-BR', 'pt_BR': 'pt-BR',
+      'nl_NL': 'nl', 'pl_PL': 'pl', 'ru_RU': 'ru', 'uk_UA': 'uk', 'tr_TR': 'tr', 'ja_JP': 'ja',
+      'zh_CN': 'zh-CN', 'zh_Hans_CN': 'zh-CN', 'zh_TW': 'zh-TW', 'zh_Hant_TW': 'zh-TW', 'zh_HK': 'zh-TW',
+      'Chinese (Traditional)_Taiwan': 'zh-TW', 'ko_KR': 'ko', 'ar_SA': 'ar', 'hi_IN': 'hi', 'en_GB': 'en',
+      'de_CH': 'de', 'german': 'de', 'sv_SE': '', '': '',
+    };
+    cases.forEach((loc, want) => expect(L10n.fromLocale(loc), want, reason: loc));
+    expect(L10n.normalize('pt_br'), 'pt-BR');
+    expect(L10n.normalize('ZH-tw'), 'zh-TW');
+    expect(L10n.normalize('xx'), '');
+    expect(L10n.languageNames.length, 17);
+    expect(L10n.tables.length, 16, reason: 'every language but German has a table');
+  });
+
+  test('v3.8.6: every language has every text with the same placeholders', () {
+    final ph = RegExp(r'\{\d+\}');
+    List<String> marks(String t) => ph.allMatches(t).map((m) => m[0]!).toList()..sort();
+    for (final MapEntry(key: lang, value: table) in L10n.tables.entries) {
+      final missing = [for (final k in enTexts.keys) if (!table.containsKey(k)) k];
+      final extra = [for (final k in table.keys) if (!enTexts.containsKey(k)) k];
+      expect(missing, isEmpty, reason: '$lang lacks ${missing.length} texts, e.g. ${missing.take(3)}');
+      expect(extra, isEmpty, reason: '$lang has texts enTexts does not know: ${extra.take(3)}');
+      for (final e in table.entries) {
+        expect(marks(e.value), marks(e.key), reason: '$lang: ${e.key}');
+        expect(e.value.trim(), isNotEmpty, reason: '$lang: ${e.key}');
+      }
+    }
+  });
+
+  test('v3.8.6: tr() in other languages, fallback, numbers, direction, store language', () {
+    L10n.setLanguage('fr');
+    expect(tr('Steam-Seite öffnen'), isNot('Open Steam page'));
+    expect(tr('Steam-Seite öffnen'), isNot('Steam-Seite öffnen'));
+    expect(tr('Völlig neuer Text'), 'Völlig neuer Text');
+    expect(L10n.decimalComma, isTrue);
+    expect(L10n.rtl, isFalse);
+    expect(L10n.steamLanguage, 'french');
+    L10n.setLanguage('ja');
+    expect(L10n.decimalComma, isFalse);
+    expect(L10n.steamLanguage, 'japanese');
+    L10n.setLanguage('hi');
+    expect(L10n.steamLanguage, 'english', reason: 'Steam has no Hindi');
+    L10n.setLanguage('ar');
+    expect(L10n.rtl, isTrue);
+    expect(L10n.textDirection, TextDirection.rtl);
+    L10n.setOptions(direction: 'ltr');
+    expect(L10n.rtl, isFalse);
+    L10n.setOptions(direction: 'rtl', numberFormat: 'comma', storeLanguage: 'english');
+    L10n.setLanguage('en');
+    expect(L10n.rtl, isTrue);
+    expect(L10n.decimalComma, isTrue);
+    expect(L10n.steamLanguage, 'english');
+    L10n.setOptions(direction: 'nonsense', numberFormat: 'point');
+    expect(L10n.direction, 'auto');
+    expect(L10n.decimalSeparator, '.');
+    // Fallback for a text a table does not have yet.
+    expect(L10n.lookup('Steam-Seite öffnen', 'xx'), 'Open Steam page');
+    L10n.setOptions(fallback: 'de');
+    expect(L10n.lookup('Steam-Seite öffnen', 'xx'), 'Steam-Seite öffnen');
+    // Stored German details are shown in the chosen language.
+    L10n.setOptions(fallback: 'en');
+    L10n.setLanguage('es');
+    expect(trDyn('Manuell übersprungen'), L10n.tables['es']!['Manuell übersprungen']);
+  });
+
+  // Every language, not just a sample: long words (de, ru, fr) and other scripts (ar, hi, ja) must fit.
+  for (final lang in L10n.tables.keys) {
+    testWidgets('v3.8.6: the whole app works in $lang, all tabs without overflow', (tester) async {
+      L10n.setLanguage(lang);
+      tester.view.physicalSize = const Size(1600, 960);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(const SteamIdlePreviewApp(autoLoadRealLibrary: false));
+      await tester.pump(const Duration(milliseconds: 100));
+      final settings = tr('Themes & Settings');
+      expect(find.text(settings), findsWidgets);
+      for (final tab in ['Achievements', 'Free Packages', 'Statistik', 'Themes & Settings', 'Spielzeit']) {
+        await tester.tap(find.text(tr(tab)).first);
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text(tr('🌐 Sprache:')), findsOneWidget);
+      if (lang == 'ar') {
+        expect(Directionality.of(tester.element(find.text(tr('🌐 Sprache:')))), TextDirection.rtl);
+      }
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
 
   test('automatic language follows the system like the Python app', () {
     L10n.setLanguage('', localeName: 'de_DE');
@@ -17,6 +109,8 @@ void main() {
     L10n.setLanguage('', localeName: 'en_US');
     expect(L10n.language, 'en');
     L10n.setLanguage('', localeName: 'fr_FR');
+    expect(L10n.language, 'fr');
+    L10n.setLanguage('', localeName: 'sv_SE');
     expect(L10n.language, 'en');
     L10n.setLanguage('de', localeName: 'en_US');
     expect(L10n.language, 'de');

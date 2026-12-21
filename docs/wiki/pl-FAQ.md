@@ -30,7 +30,7 @@ Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issu
 Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants).
 
 **Jakie języki zna program?**
-Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (3.8.3). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu. Program Flutter zna angielski i niemiecki.
+Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (3.8.3). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu. Od 3.8.6 program Flutter zna te same 17 języków; zmiana działa w nim od razu, a w *Zaawansowanych* ustawisz język zapasowy dla jeszcze nieprzetłumaczonych tekstów, kierunek tekstu, format liczb i język danych sklepu Steam.
 
 ## Problemy
 

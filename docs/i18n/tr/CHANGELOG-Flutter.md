@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.8.6] – 2026-12-21
+
+### Eklendi – Flutter programı 17 dil konuşuyor
+- **15 yeni dil:** Python programında olduğu gibi (3.8.3) İngilizce ve Almancaya Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (basitleştirilmiş), Çince (geleneksel), Korece, Arapça ve Hintçe eklenir – programın yaklaşık 1.400 metninin tümü, aynı yer tutucularla (bir test hepsini denetler). Python programında zaten olan bir metnin çevirisi aynen alınır; böylece iki program aynı sözcükleri kullanır.
+- **Sistem dilini izler:** *Temalar ve ayarlar → Dil* *Auto / System* (önerilen) ile başlar ve sistem dili 17 dilden biri değilse İngilizceyi seçer. Değişiklik yeniden başlatmadan hemen geçerli olur.
+- **Gelişmiş:** henüz çevrilmemiş metinler için yedek dil (İngilizce, önerilen, ya da Almanca özgün metin), metin yönü (otomatik: Arapça sağdan sola), sayı biçimi (dile göre, 1.234,5 ya da 1,234.5) ve Steam mağaza verilerinin dili (uygulama dili, önerilen, ya da her zaman İngilizce). Hepsi `config.json` içinde durur.
+- **Testler:** +19 (`flutter_preview/test/l10n_test.dart`, her dil her sekmeyi taşma olmadan açar)
+
 ## [3.8.2] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

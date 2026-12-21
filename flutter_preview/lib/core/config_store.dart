@@ -25,6 +25,10 @@ class AppConfig {
     this.steamPath = '',
     this.testAppId = 480,
     this.language = '',
+    this.languageFallback = 'en',
+    this.textDirection = 'auto',
+    this.numberFormat = 'auto',
+    this.storeLanguage = 'auto',
     this.checkUpdates = true,
     this.updateAutoDownload = true,
     this.autostartResume = true,
@@ -163,6 +167,14 @@ class AppConfig {
   final String steamPath;
   final int testAppId;
   final String language;
+  /// v3.8.6: language for texts not translated yet ('en' recommended, or 'de').
+  final String languageFallback;
+  /// v3.8.6: 'auto' (right-to-left for Arabic, recommended), 'ltr' or 'rtl'.
+  final String textDirection;
+  /// v3.8.6: 'auto' (like the language, recommended), 'comma' (1.234,5) or 'point' (1,234.5).
+  final String numberFormat;
+  /// v3.8.6: Steam store data (genre names …): 'auto' = app language (recommended) or 'english'.
+  final String storeLanguage;
 
   /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
   final bool checkUpdates;
@@ -627,6 +639,10 @@ class ConfigStore {
             steamPath: (raw['steam_path'] ?? '').toString().trim(),
             testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
             language: (raw['language'] ?? '').toString().trim(),
+            languageFallback: _choice(raw['language_fallback'], const ['en', 'de'], 'en'),
+            textDirection: _choice(raw['text_direction'], const ['auto', 'ltr', 'rtl'], 'auto'),
+            numberFormat: _choice(raw['number_format'], const ['auto', 'comma', 'point'], 'auto'),
+            storeLanguage: _choice(raw['store_language'], const ['auto', 'english'], 'auto'),
             checkUpdates: raw['check_updates'] != false,
             updateAutoDownload: raw['update_auto_download'] != false,
             autostartResume: raw['autostart_resume'] != false,
@@ -906,6 +922,12 @@ class ConfigStore {
   static double _toDouble(dynamic v, double fallback) {
     if (v is num) return v.toDouble();
     return double.tryParse(v?.toString() ?? '') ?? fallback;
+  }
+
+  /// A stored text option, or [fallback] when it is missing or unknown.
+  static String _choice(Object? v, List<String> allowed, String fallback) {
+    final t = (v ?? '').toString().trim();
+    return allowed.contains(t) ? t : fallback;
   }
 
   static int _toInt(dynamic v, int fallback) {

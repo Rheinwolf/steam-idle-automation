@@ -9,7 +9,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
-| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter knows `en` and `de`; applies after a restart (3.8.3) |
+| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter also knows all 17 since 3.8.6 and switches at once; applies after a restart (3.8.3, Flutter 3.8.6) |
+| `language_fallback` | `en` | Flutter (3.8.6): texts not translated yet appear in `en` (recommended) or `de` (the German original) |
+| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arabic right to left (recommended), `ltr` = always left to right, `rtl` = always right to left |
+| `number_format` | `auto` | Flutter (3.8.6): `auto` = like the language (recommended), `comma` = 1.234,5, `point` = 1,234.5 |
+| `store_language` | `auto` | Flutter (3.8.6): Steam store data (genres, names) in the app language (`auto`, recommended) or always `english`; Hindi always gets English |
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | look for a new release on start |

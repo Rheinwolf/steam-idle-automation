@@ -256,6 +256,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.8.1 | Idle schedules: when each function may run (rules, per function, date range) | ✅ |
 | 3.8.2 | Save places beyond Steam Cloud from the Ludusavi database | ✅ |
 | 3.8.3 | Python interface in 17 languages, follows the system language | ✅ |
+| 3.8.6 | Flutter interface in 17 languages, follows the system language | ✅ |
 
 ## For developers
 

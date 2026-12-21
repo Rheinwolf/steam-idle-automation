@@ -244,6 +244,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.8.1 | Harmonogramy idlowania: kiedy działa każda funkcja (reguły, na funkcję, okres) | ✅ |
 | 3.8.2 | Miejsca zapisów poza Steam Cloud z bazy Ludusavi | ✅ |
 | 3.8.3 | Interfejs Pythona w 17 językach, podąża za językiem systemu | ✅ |
+| 3.8.6 | Interfejs Flutter w 17 językach, podąża za językiem systemu | ✅ |
 
 ## Społeczność
 

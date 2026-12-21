@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.8.6] – 2026-12-21
+
+### Añadido – El programa Flutter habla 17 idiomas
+- **15 idiomas nuevos:** como el programa Python (3.8.3), francés, español, italiano, portugués (Brasil), neerlandés, polaco, ruso, ucraniano, turco, japonés, chino (simplificado), chino (tradicional), coreano, árabe e hindi se suman al inglés y al alemán – los unos 1.400 textos del programa, con los mismos marcadores (una prueba los revisa todos). Donde el programa Python ya tenía un texto se reutiliza su traducción, para que ambos programas usen las mismas palabras.
+- **Sigue el idioma del sistema:** *Temas y ajustes → Idioma* empieza en *Auto / System* (recomendado) y usa inglés si el idioma del sistema no es uno de los 17. Un cambio se aplica al instante, sin reiniciar.
+- **Avanzado:** el idioma de respaldo de los textos aún no traducidos (inglés, recomendado, o el original alemán), la dirección del texto (automática: árabe de derecha a izquierda), el formato de números (como el idioma, 1.234,5 o 1,234.5) y el idioma de los datos de la tienda de Steam (idioma de la app, recomendado, o siempre inglés). Todo se guarda en `config.json`.
+- **Pruebas:** +19 (`flutter_preview/test/l10n_test.dart`, cada idioma abre cada pestaña sin desbordes)
+
 ## [3.8.2] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

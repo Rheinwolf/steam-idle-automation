@@ -249,6 +249,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.8.1 | Idle-Zeitpläne: wann jede Funktion laufen darf (Regeln, pro Funktion, Zeitraum) | ✅ |
 | 3.8.2 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
 | 3.8.3 | Python-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
+| 3.8.6 | Flutter-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 
 ## Community
 
