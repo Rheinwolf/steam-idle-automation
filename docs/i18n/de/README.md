@@ -248,6 +248,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.3.7 | Statistik- & Achievement-Editor (Werte ändern wie SAM/SGI, Sicherungen, 20 Optionen) | ✅ |
 | 1.3.8 | Idle-Zeitpläne: wann jede Funktion laufen darf (Regeln, pro Funktion, Zeitraum) | ✅ |
 | 1.3.9 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
+| 1.4.0 | Python-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 
 ## Community
 

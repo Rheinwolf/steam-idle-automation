@@ -243,6 +243,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.3.7 | Edytor statystyk i osiągnięć (zmiana wartości jak SAM/SGI, kopie zapasowe, 20 opcji) | ✅ |
 | 1.3.8 | Harmonogramy idlowania: kiedy działa każda funkcja (reguły, na funkcję, okres) | ✅ |
 | 1.3.9 | Miejsca zapisów poza Steam Cloud z bazy Ludusavi | ✅ |
+| 1.4.0 | Interfejs Pythona w 17 językach, podąża za językiem systemu | ✅ |
 
 ## Społeczność
 
