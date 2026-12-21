@@ -40,7 +40,7 @@ CLIENT_PLACES = {
     "claude_code": "Terminal / PowerShell",
     "cursor": "%USERPROFILE%\\.cursor\\mcp.json",
     "vscode": ".vscode\\mcp.json  (or: MCP: Add Server…)",
-    "windsurf": "%USERPROFILE%\\.codeium\\windsurf\\mcp_config.json",
+    "windsurf": "MCP → Open MCP config file  (%APPDATA%\\devin\\mcp_config.json)",
     "lm_studio": "LM Studio → Program → Install → Edit mcp.json",
     "gemini_cli": "%USERPROFILE%\\.gemini\\settings.json",
     "codex": "%USERPROFILE%\\.codex\\config.toml",

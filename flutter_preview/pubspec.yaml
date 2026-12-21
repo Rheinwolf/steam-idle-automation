@@ -69,6 +69,8 @@ flutter:
   # v3.5.5: icon for the notification area next to the clock (tray_manager loads it from flutter_assets)
   assets:
     - assets/tray_icon.ico
+    # v3.9.9: the Claude extension, made by packaging/gen_mcp_files.py
+    - assets/steam-idle.mcpb
 
   # To add assets to your application, add an assets section, like this:
   # assets:
