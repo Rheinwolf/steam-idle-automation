@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Añadido – Las partidas guardadas tienen su propia pestaña
+- **Nueva pestaña principal *💾 Partidas*:** cada juego de tu biblioteca en una lista, junto a las partidas encontradas en este PC (carpetas de Steam Cloud y ubicaciones de Ludusavi): origen, archivos, tamaño, último cambio y copias hechas. Busca por nombre o AppID, muestra todos los juegos, solo los que tienen partidas o solo los que no, y ordena por nombre, último cambio, tamaño o AppID, se esté idleando lo que sea.
+- **Un clic hasta el editor:** *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*.
+- **Clic derecho en la lista de juegos:** *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado.
+- **Opciones en «Avanzado», valores recomendados:** buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia; en el programa Flutter, pulsación larga). Se guardan en `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Cambiado – Caché y catálogo de Steam en un solo lugar

@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Dodano – Zapisy gier mają własną kartę
+- **Nowa karta główna *💾 Zapisy gier*:** każda gra z biblioteki na jednej liście, obok zapisy znalezione na tym PC (foldery Steam Cloud i lokalizacje Ludusavi): źródło, pliki, rozmiar, ostatnia zmiana i dotychczasowe kopie. Szukaj po nazwie lub AppID, pokazuj wszystkie gry, tylko z zapisami albo tylko bez, i sortuj po nazwie, ostatniej zmianie, rozmiarze lub AppID – niezależnie od tego, co jest idlowane.
+- **Jedno kliknięcie do edytora:** *✏ Edytuj zapis…*, *💾 Zrób kopię teraz*, *📂 Otwórz folder* i *Pokaż lokalizacje* działają na wybranej grze; *📄 Otwórz dowolny plik…* otwiera zapis, którego wyszukiwanie nie znalazło. Wcześniej edytor był cztery kliknięcia w głąb: *Ustawienia → Dodatki → Zapisy gier*.
+- **Prawy przycisk na liście gier:** *✏ Edytuj zapis…* od razu otwiera edytor tej gry, *🗂 Zapisy gier …* otwiera okno kopii z już zaznaczoną grą.
+- **Opcje w „Zaawansowane”, zalecane wartości domyślne:** szukaj automatycznie po otwarciu karty, pokazuj też zapisy gier spoza biblioteki, pokazuj kopie i co robi podwójne kliknięcie (edycja, lokalizacje, folder, kopia; w programie Flutter długie naciśnięcie). Zapisywane w `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Zmienione – Pamięć podręczna i katalog Steam w jednym miejscu

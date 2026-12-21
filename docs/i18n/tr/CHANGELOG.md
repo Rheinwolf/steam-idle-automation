@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Eklendi – Kayıtların kendi sekmesi var
+- **Yeni ana sekme *💾 Kayıtlar*:** kitaplığındaki her oyun tek listede, yanında bu bilgisayarda bulunan kayıtlar (Steam Cloud klasörleri ve Ludusavi konumları): kaynak, dosyalar, boyut, son değişiklik ve şimdiye kadarki yedekler. Ada veya AppID'ye göre ara, tüm oyunları, yalnızca kayıtlı ya da yalnızca kayıtsız olanları göster ve ada, son değişikliğe, boyuta veya AppID'ye göre sırala – o an ne idle'da olursa olsun.
+- **Düzenleyiciye tek tık:** *✏ Kaydı düzenle…*, *💾 Şimdi yedekle*, *📂 Klasörü aç* ve *Konumları göster* seçili oyun için çalışır; *📄 Herhangi bir dosya aç…* aramanın bulamadığı bir kaydı açar. Önceden düzenleyici dört tık derinde, *Ayarlar → Ekstralar → Kayıtlar* altındaydı.
+- **Oyun listesinde sağ tık:** *✏ Kaydı düzenle…* o oyunun düzenleyicisini hemen açar, *🗂 Kayıtlar …* yedek penceresini oyun seçili olarak açar.
+- **„Gelişmiş“ altında seçenekler, önerilen varsayılanlar:** sekme açılınca otomatik ara, kitaplıkta olmayan oyunların kayıtlarını da listele, yedekleri göster ve çift tıkın ne yapacağı (düzenle, konumlar, klasör, yedek; Flutter programında uzun basma). `config.json` içinde saklanır (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Değişti – Önbellek ve Steam kataloğu tek yerde

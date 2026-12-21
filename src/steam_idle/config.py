@@ -548,6 +548,13 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
+    savetab_show: str = "all"              # all | with | without (saves on this PC)
+    savetab_autoscan: bool = True          # look for saves the first time the tab is opened
+    savetab_extra: bool = True             # also list saves of games that are not in the library
+    savetab_backups: bool = True           # show backup count + date of the last backup
+    savetab_sort: str = "name"             # name | modified | size | appid
+    savetab_double: str = "edit"           # double-click: edit | places | folder | backup
     # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
     save_editor_backup: bool = True        # copy every file before it is changed
     save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
@@ -749,6 +756,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.savegame_ludusavi_extra_roots = _lud.normalize_roots(settings.savegame_ludusavi_extra_roots)
         url = str(settings.savegame_ludusavi_url or "").strip()
         settings.savegame_ludusavi_url = url if url.startswith("https://") and url != _lud.MANIFEST_URL else ""
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import save_browser as _sb
+        for key, value in _sb.options_from(settings).items():
+            setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass
     try:

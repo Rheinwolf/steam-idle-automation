@@ -9,6 +9,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Aggiunto – I salvataggi hanno una scheda tutta loro
+- **Nuova scheda principale *💾 Salvataggi*:** ogni gioco della libreria in un elenco, accanto ai salvataggi trovati su questo PC (cartelle Steam Cloud e percorsi Ludusavi): origine, file, dimensione, ultima modifica e backup già fatti. Cerca per nome o AppID, mostra tutti i giochi, solo quelli con o senza salvataggi, e ordina per nome, ultima modifica, dimensione o AppID, qualunque cosa sia in idle.
+- **Un clic fino all'editor:** *✏ Modifica salvataggio…*, *💾 Backup ora*, *📂 Apri cartella* e *Mostra percorsi* valgono per il gioco scelto; *📄 Apri un file qualsiasi…* apre un salvataggio che la ricerca non ha trovato. Prima l'editor era a quattro clic sotto *Impostazioni → Extra → Salvataggi*.
+- **Clic destro nell'elenco giochi:** *✏ Modifica salvataggio…* apre subito l'editor per quel gioco, *🗂 Salvataggi …* apre la finestra dei backup con il gioco già selezionato.
+- **Opzioni in «Avanzate», valori consigliati:** cerca automaticamente all'apertura della scheda, elenca anche i salvataggi di giochi fuori libreria, mostra i backup e cosa fa il doppio clic (modifica, percorsi, cartella, backup; nel programma Flutter pressione lunga). Salvate in `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Modificato – Cache e catalogo Steam in un unico posto

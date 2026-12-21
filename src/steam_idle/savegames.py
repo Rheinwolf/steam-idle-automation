@@ -472,5 +472,14 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
     return RestoreResult(True, written, safety, "", skipped, imported)
 
 
+def find_index(saves: list, appid: int) -> Optional[int]:
+    """Position of the save set of ``appid`` in ``saves`` (the one with the most files if there are several,
+    e.g. one per Steam account), or None."""
+    hits = [i for i, s in enumerate(saves) if int(getattr(s, "appid", 0) or 0) == int(appid)]
+    if not hits:
+        return None
+    return max(hits, key=lambda i: (int(getattr(saves[i], "files", 0) or 0), -i))
+
+
 def target_for(steam: Path, account: int, appid: int) -> Path:
     return steam / "userdata" / str(account) / str(appid) / "remote"
