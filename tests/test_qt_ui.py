@@ -1,0 +1,185 @@
+"""Qt interface preview (PySide6 + QFluentWidgets).
+
+The row logic and the GPU check run everywhere. The window tests need PySide6
+and are skipped without it (the normal test matrix does not install Qt; the
+"Qt preview" workflow does, on Windows, where the overlay check matters).
+"""
+import importlib.util
+import os
+import re
+import sys
+import unittest
+from pathlib import Path
+
+from steam_idle.library import KIND_APP, KIND_GAME, Game
+from steam_idle.qt_ui import gpu_guard
+from steam_idle.qt_ui.rows import STATE_DONE, STATE_EXCLUDED, STATE_NO_ACH, STATE_OPEN, STATE_SKIPPED, \
+    build_rows, demo_games
+
+QT_DIR = Path(__file__).resolve().parents[1] / "src" / "steam_idle" / "qt_ui"
+HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
+
+
+class RowsTest(unittest.TestCase):
+    def test_playtime_states(self):
+        games = [Game(1, "Done", 13 * 60), Game(2, "Open", 60), Game(3, "Too long", 200 * 60),
+                 Game(4, "Excluded", 0), Game(5, "Marked done", 0)]
+        rows = {r.appid: r for r in build_rows(games, mode="playtime", done={5}, ach_done=set(), excluded={4},
+                                               target_hours=12, skip_above_hours=100)}
+        self.assertEqual(rows[1].state, STATE_DONE)
+        self.assertEqual(rows[1].progress, 1.0)
+        self.assertEqual(rows[2].state, STATE_OPEN)
+        self.assertAlmostEqual(rows[2].progress, 1 / 12)
+        self.assertEqual(rows[2].progress_text, "1.0 / 12 h")
+        # 200 h is above the 12 h goal, so it already counts as done before the skip rule
+        self.assertEqual(rows[3].state, STATE_DONE)
+        self.assertEqual(rows[4].state, STATE_EXCLUDED)
+        self.assertEqual(rows[5].state, STATE_DONE)
+
+    def test_skip_above_hours_without_goal(self):
+        rows = build_rows([Game(1, "Long", 200 * 60)], mode="playtime", done=set(), ach_done=set(),
+                          excluded=set(), target_hours=0, skip_above_hours=100)
+        self.assertEqual(rows[0].state, STATE_SKIPPED)
+
+    def test_achievement_states(self):
+        games = [Game(1, "Half", achievements_unlocked=5, achievements_total=10),
+                 Game(2, "None", achievements_total=0),
+                 Game(3, "Unknown"),
+                 Game(4, "Protected rest", achievements_unlocked=8, achievements_total=10, achievements_protected=2)]
+        rows = {r.appid: r for r in build_rows(games, mode="achievements", done=set(), ach_done=set(),
+                                               excluded=set(), target_hours=12, skip_above_hours=0)}
+        self.assertEqual(rows[1].progress_text, "5 / 10")
+        self.assertAlmostEqual(rows[1].progress, 0.5)
+        self.assertEqual(rows[2].state, STATE_NO_ACH)
+        self.assertEqual(rows[3].progress_text, "–")
+        self.assertEqual(rows[4].state, STATE_DONE)
+
+    def test_demo_games_are_marked_and_stable(self):
+        a, b = demo_games(500), demo_games(500)
+        self.assertEqual([g.name for g in a], [g.name for g in b])
+        self.assertTrue(all(g.name.startswith("[Test]") and g.appid >= 9_000_000 for g in a))
+        self.assertEqual(len({g.appid for g in a}), 500)
+
+
+class GpuGuardTest(unittest.TestCase):
+    def test_classifies_libraries(self):
+        mods = ["kernel32.dll", "D3D11.dll", "dxgi.dll", "opengl32.dll", "Qt6Widgets.dll"]
+        self.assertEqual(gpu_guard.gpu_render_modules(mods), ["opengl32.dll"])
+        self.assertEqual(gpu_guard.system_graphics_modules(mods), ["d3d11.dll", "dxgi.dll"])
+        self.assertEqual(gpu_guard.gpu_render_modules(["kernel32.dll", "d3d11.dll"]), [])
+
+    def test_loaded_modules_works_here(self):
+        mods = gpu_guard.loaded_modules()
+        self.assertIsInstance(mods, list)
+        if sys.platform == "win32" or sys.platform.startswith("linux"):
+            self.assertTrue(mods)
+
+    def test_render_backend_reports_rhi_override(self):
+        old = os.environ.pop("QT_WIDGETS_RHI", None)
+        try:
+            self.assertEqual(gpu_guard.qt_render_backend(), "raster")
+            os.environ["QT_WIDGETS_RHI"] = "1"
+            self.assertTrue(gpu_guard.qt_render_backend().startswith("rhi"))
+        finally:
+            os.environ.pop("QT_WIDGETS_RHI", None)
+            if old is not None:
+                os.environ["QT_WIDGETS_RHI"] = old
+
+    def test_no_gpu_rendering_code_in_the_qt_interface(self):
+        """Qt Quick/QML, OpenGL or WebEngine would draw through the GPU and wake up
+        MSI Afterburner/RivaTuner again. The preview must stay pure Qt Widgets."""
+        banned = re.compile(r"QtQuick|QtQml|QQuick|QQml|QOpenGL|QtOpenGL|QtWebEngine|QRhiWidget|QtGraphs|QtCharts|Qt3D")
+        for path in QT_DIR.glob("*.py"):
+            code = "\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
+                             if not line.lstrip().startswith("#"))
+            code = re.sub(r'"""[\s\S]*?"""', "", code)   # docstrings explain why, they do not import
+            self.assertIsNone(banned.search(code), f"{path.name}: {banned.search(code)}")
+
+    def test_package_imports_without_qt(self):
+        """The build's self-check imports every module of steam_idle; qt_ui itself must not need Qt."""
+        text = (QT_DIR / "__init__.py").read_text(encoding="utf-8")
+        self.assertNotIn("import PySide6", text)
+        self.assertNotIn("from PySide6", text)
+
+
+@unittest.skipUnless(HAVE_QT, "PySide6 + PySide6-Fluent-Widgets not installed")
+class QtWindowTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        for var in ("QT_WIDGETS_RHI", "QT_WIDGETS_RHI_BACKEND"):
+            os.environ.pop(var, None)
+        from PySide6.QtWidgets import QApplication
+        cls.app = QApplication.instance() or QApplication([])
+
+    def _window(self, demo_rows=20000):
+        from steam_idle.config import Settings
+        from steam_idle.i18n import Translator
+        from steam_idle.qt_ui import window as qw
+
+        settings = Settings()
+        settings.qt_demo_rows = demo_rows
+        settings.language = "de"
+        win = qw.MainWindow(settings, Translator("de"))
+        win._save = lambda: None   # never touch the real config.json from a test
+        return win
+
+    def _wait(self, cond, ms=15000):
+        from PySide6.QtCore import QElapsedTimer
+        timer = QElapsedTimer()
+        timer.start()
+        while not cond() and timer.elapsed() < ms:
+            self.app.processEvents()
+        return cond()
+
+    def test_big_table_filters_and_sorts(self):
+        win = self._window(20000)
+        win.show()
+        page = win.overview
+        self.assertTrue(self._wait(lambda: page.model.rowCount() >= 20000), "rows did not load")
+        self.assertEqual(page.proxy.rowCount(), page.model.rowCount())
+        page.search.setText("Castle Castle 1")
+        page._apply_search()
+        self.assertGreater(page.proxy.rowCount(), 0)
+        self.assertLess(page.proxy.rowCount(), 20000)
+        page.search.setText("")
+        page._apply_search()
+        page.kind_boxes[KIND_APP].setChecked(False)
+        kinds = {page.proxy.index(i, 0).data(page.proxy.sortRole() + 1) for i in range(min(500, page.proxy.rowCount()))}
+        self.assertNotIn(KIND_APP, kinds)
+        self.assertIn(KIND_GAME, kinds)
+        page.set_mode("achievements")
+        self.assertEqual(page.model.rowCount(), 20000)
+        # scrolling to the end only asks for the visible rows – must be instant
+        page.table.scrollToBottom()
+        self.app.processEvents()
+        win.close()
+
+    def test_options_apply(self):
+        win = self._window(0)
+        win.set_option("qt_row_height", 44)
+        self.assertEqual(win.overview.table.verticalHeader().defaultSectionSize(), 44)
+        win.set_option("qt_alt_rows", False)
+        self.assertFalse(win.overview.table.alternatingRowColors())
+        win.set_option("qt_theme", "light")
+        win.set_option("qt_accent", "#ff8800")
+        win.set_option("qt_font_scale", 120)
+        win.close()
+
+    def test_no_gpu_rendering_library_loaded(self):
+        """MSI Afterburner/RivaTuner only appear for Direct3D/OpenGL/Vulkan rendering."""
+        win = self._window(2000)
+        win.show()
+        self._wait(lambda: win.overview.model.rowCount() >= 2000)
+        win.overview.table.scrollToBottom()
+        self.app.processEvents()
+        if sys.platform == "win32":
+            self.assertEqual(gpu_guard.gpu_render_modules(), [],
+                             "GPU rendering library loaded: " + ", ".join(gpu_guard.gpu_render_modules()))
+        self.assertEqual(gpu_guard.qt_render_backend(), "raster")
+        win.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -614,6 +614,15 @@ class Settings:
     pipeline_achievements: bool = False
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
+    # Qt interface preview (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    qt_theme: str = "auto"                  # auto (like the system) · light · dark
+    qt_accent: str = "#66c0f4"              # accent colour (buttons, progress bars, selection)
+    qt_mica: bool = True                    # Mica glass background on Windows 11 (drawn by Windows itself)
+    qt_smooth_scroll: bool = True           # animated scrolling in tables and pages
+    qt_row_height: int = 30                 # table row height in pixels (20–60)
+    qt_alt_rows: bool = True                # alternate row colours in tables
+    qt_font_scale: int = 100                # text size in percent (80–150)
+    qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property
     def has_web_api(self) -> bool:
