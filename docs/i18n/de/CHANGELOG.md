@@ -9,6 +9,27 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Neu – Freischalt-Tempo wie durchgespielt
+- **Reihenfolge und Pausen aus den weltweiten Freischaltquoten:** häufige Achievements zuerst, und je seltener das nächste ist, desto länger die Pause. Du gibst die Stunden pro Spiel oder die durchschnittlichen Minuten pro Achievement vor.
+- **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
+- **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
+
+## [3.9.6] – 2026-12-21
+
+### Neu – Sammlungen füllen sich nach Regeln von selbst
+- **„Alle Demos“, „alle mit 100 % Achievements“, „alles ab 90 % Bewertung“:** In *🏷 Sammlungen aufräumen* hält jede Regel eine Steam-Sammlung gefüllt – oder je eine pro Genre, Haupt-Tag, Bewertung, Art, Erscheinungsjahr oder Entwickler.
+- **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
+- **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
+
+## [3.9.5] – 2026-12-21
+
+### Neu – Pause, wenn du auf einem anderen Gerät spielst
+- **Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft,** und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
+- **Zwei Quellen:** deine angemeldeten Steam-Geräte (Steam-Login; nennt das Gerät und klappt sogar, wenn auf dem Deck genau das Spiel läuft, das hier geidlet wird) und dein Steam-Profil (Web-API-Key, öffentliches Profil). Bleibt die Antwort aus, gilt das nie als „spielt nicht“.
+- **Einstellbar** unter *Einstellungen → Spielen auf einem anderen Gerät*: pausieren oder nur protokollieren, je Funktion (Spielzeit, Achievements, Karten), Prüfabstand, Wartezeit, Verhalten bei Funkstille von Steam, Nicht-Steam-Spiele, Geräte, die nicht zählen. *Jetzt prüfen* zeigt, was Steam meldet. Alle Optionen in `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Behoben – Update-Fenster und Ein-Klick-Update

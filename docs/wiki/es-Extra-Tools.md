@@ -26,6 +26,11 @@ Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por 
 ## 🗂 Ordenar colecciones (3.2.4, opcional)
 Crea colecciones de Steam adicionales según reglas que marques: género, grupos de tiempo de juego, instalados, licencias gratuitas, logros al 100 %. **Por defecto no pasa nada.** Tus colecciones nunca se tocan – el programa solo escribe colecciones con su prefijo (`SIA · `). Steam debe estar cerrado; antes se hace una copia, *Restaurar copia* lo deshace.
 
+### Colecciones que se llenan solas según reglas (3.9.6)
+- **«Todas las demos», «todos con el 100 % de logros», «todo con un 90 % o más de reseñas positivas»:** en *🏷 Ordenar colecciones* cada regla mantiene llena una colección de Steam, o una por género, etiqueta principal, valoración, tipo, año de lanzamiento o desarrollador.
+- **Plantillas y editor de reglas:** 11 reglas listas en *Desde plantilla* o las tuyas con 23 condiciones (tipo, género, etiquetas, valoración, logros, tiempo de juego, precio, Steam Deck, colecciones propias …), unidas con «todas» o «al menos una». El tamaño mínimo, «solo los 20 mejores» y las excepciones están en *Avanzado*; el número de juegos que encajan se muestra en directo.
+- **Nada sin vista previa ni copia de seguridad:** la vista previa nombra cada juego que entra (＋) o sale (−), solo se escriben las colecciones que cambian y la copia se compara antes con el original. Mientras falten datos de la tienda, la escritura está bloqueada. Tus propias colecciones nunca se tocan.
+
 ## 🧹 Restos de Steam
 Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos desinstalados (activado por defecto, `cleanup_steam_leftovers`). Botones *Limpiar restos de Steam* y *Reiniciar Steam*.
 

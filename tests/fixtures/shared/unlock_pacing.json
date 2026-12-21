@@ -1,0 +1,902 @@
+{
+ "plans": [
+  {
+   "name": "global defaults",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "C",
+     2397.442866
+    ],
+    [
+     "B",
+     6197.412975
+    ],
+    [
+     "E",
+     1500.0
+    ],
+    [
+     "D",
+     10800.0
+    ],
+    [
+     "F",
+     1950.0
+    ]
+   ]
+  },
+  {
+   "name": "global, half done",
+   "locked": [
+    "B",
+    "D",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_jitter": 0
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "B",
+     300.0
+    ],
+    [
+     "D",
+     10800.0
+    ],
+    [
+     "F",
+     1500.0
+    ]
+   ]
+  },
+  {
+   "name": "global, no limit, no spread",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_max_gap_minutes": 0,
+    "ach_pace_jitter": 0,
+    "ach_pace_even_share": 0
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "C",
+     2566.557839
+    ],
+    [
+     "B",
+     7721.432118
+    ],
+    [
+     "E",
+     20.0
+    ],
+    [
+     "D",
+     25162.920156
+    ],
+    [
+     "F",
+     20.0
+    ]
+   ]
+  },
+  {
+   "name": "global per achievement",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_basis": "achievement",
+    "ach_pace_minutes": 3
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "C",
+     71.923286
+    ],
+    [
+     "B",
+     185.922389
+    ],
+    [
+     "E",
+     45.0
+    ],
+    [
+     "D",
+     702.840559
+    ],
+    [
+     "F",
+     58.5
+    ]
+   ]
+  },
+  {
+   "name": "global without rates",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {},
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_hours": 1
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "B",
+     420.0
+    ],
+    [
+     "C",
+     510.0
+    ],
+    [
+     "D",
+     600.0
+    ],
+    [
+     "E",
+     690.0
+    ],
+    [
+     "F",
+     780.0
+    ]
+   ]
+  },
+  {
+   "name": "shortest pause wins",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_hours": 0.1,
+    "ach_pace_min_gap_seconds": 120
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "C",
+     120.0
+    ],
+    [
+     "B",
+     120.0
+    ],
+    [
+     "E",
+     120.0
+    ],
+    [
+     "D",
+     234.280186
+    ],
+    [
+     "F",
+     120.0
+    ]
+   ]
+  },
+  {
+   "name": "friend, missing afterwards",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "somebody"
+   },
+   "friend_times": {
+    "C": 1700000000,
+    "A": 1700003600,
+    "E": 1700003600,
+    "D": 1700100000,
+    "X": 1700000001
+   },
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "C",
+     300.0
+    ],
+    [
+     "A",
+     2520.0
+    ],
+    [
+     "E",
+     20.0
+    ],
+    [
+     "D",
+     10800.0
+    ],
+    [
+     "B",
+     8384.735202
+    ],
+    [
+     "F",
+     1950.0
+    ]
+   ]
+  },
+  {
+   "name": "friend, missing stay locked",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "somebody",
+    "ach_pace_missing": "skip",
+    "ach_pace_friend_speed": 4,
+    "ach_pace_max_gap_minutes": 0
+   },
+   "friend_times": {
+    "C": 1700000000,
+    "A": 1700003600,
+    "E": 1700003600,
+    "D": 1700100000,
+    "X": 1700000001
+   },
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "C",
+     300.0
+    ],
+    [
+     "A",
+     630.0
+    ],
+    [
+     "E",
+     20.0
+    ],
+    [
+     "D",
+     24100.0
+    ]
+   ]
+  },
+  {
+   "name": "friend unreadable, global",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "somebody"
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "C",
+     2397.442866
+    ],
+    [
+     "B",
+     6197.412975
+    ],
+    [
+     "E",
+     1500.0
+    ],
+    [
+     "D",
+     10800.0
+    ],
+    [
+     "F",
+     1950.0
+    ]
+   ]
+  },
+  {
+   "name": "friend unreadable, game left alone",
+   "locked": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "somebody",
+    "ach_pace_fallback": "skip"
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": []
+  },
+  {
+   "name": "friend without unlock times",
+   "locked": [
+    "A",
+    "B"
+   ],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "somebody"
+   },
+   "friend_times": {
+    "A": 0,
+    "B": 0
+   },
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": [
+    [
+     "A",
+     300.0
+    ],
+    [
+     "B",
+     20.0
+    ]
+   ]
+  },
+  {
+   "name": "nothing locked",
+   "locked": [],
+   "names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "rates": {
+    "A": 90.0,
+    "B": 12.5,
+    "C": 55.0,
+    "D": 0.0,
+    "E": 12.5
+   },
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "friend_times": null,
+   "random": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "plan": []
+  }
+ ],
+ "friends": [
+  [
+   "76561197960287930",
+   [
+    "id",
+    "76561197960287930"
+   ]
+  ],
+  [
+   " https://steamcommunity.com/profiles/76561197960287930/ ",
+   [
+    "id",
+    "76561197960287930"
+   ]
+  ],
+  [
+   "https://steamcommunity.com/id/some_body/?l=german",
+   [
+    "vanity",
+    "some_body"
+   ]
+  ],
+  [
+   "steamcommunity.com/id/x-y",
+   [
+    "vanity",
+    "x-y"
+   ]
+  ],
+  [
+   "somebody",
+   [
+    "vanity",
+    "somebody"
+   ]
+  ],
+  [
+   "7656",
+   [
+    "vanity",
+    "7656"
+   ]
+  ],
+  [
+   "https://steamcommunity.com/profiles/123",
+   null
+  ],
+  [
+   "https://example.com/id/me",
+   null
+  ],
+  [
+   "a b",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "x",
+   null
+  ],
+  [
+   "a;b=c",
+   null
+  ]
+ ],
+ "encoded": [
+  [
+   {},
+   "mode=manual;basis=game;hours=10;minutes=15;even_share=25;jitter=30;min_gap_seconds=20;max_gap_minutes=180;first_delay_minutes=5;friend=;friend_speed=1;missing=global;fallback=global"
+  ],
+  [
+   {
+    "ach_pace_mode": "global"
+   },
+   "mode=global;basis=game;hours=10;minutes=15;even_share=25;jitter=30;min_gap_seconds=20;max_gap_minutes=180;first_delay_minutes=5;friend=;friend_speed=1;missing=global;fallback=global"
+  ],
+  [
+   {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "https://steamcommunity.com/id/some_body/",
+    "ach_pace_hours": 12.5,
+    "ach_pace_friend_speed": 2
+   },
+   "mode=friend;basis=game;hours=12.5;minutes=15;even_share=25;jitter=30;min_gap_seconds=20;max_gap_minutes=180;first_delay_minutes=5;friend=some_body;friend_speed=2;missing=global;fallback=global"
+  ],
+  [
+   {
+    "ach_pace_mode": "friend",
+    "ach_pace_friend": "a;b=c"
+   },
+   "mode=friend;basis=game;hours=10;minutes=15;even_share=25;jitter=30;min_gap_seconds=20;max_gap_minutes=180;first_delay_minutes=5;friend=;friend_speed=1;missing=global;fallback=global"
+  ]
+ ],
+ "normalized": [
+  [
+   {
+    "ach_pace_mode": "x",
+    "ach_pace_hours": "7,5",
+    "ach_pace_jitter": 500,
+    "ach_pace_even_share": "33.7",
+    "ach_pace_min_gap_seconds": 0,
+    "ach_pace_friend": null,
+    "ach_pace_missing": 5
+   },
+   {
+    "ach_pace_mode": "manual",
+    "ach_pace_basis": "game",
+    "ach_pace_hours": 10.0,
+    "ach_pace_minutes": 15.0,
+    "ach_pace_even_share": 33,
+    "ach_pace_jitter": 90,
+    "ach_pace_min_gap_seconds": 1.0,
+    "ach_pace_max_gap_minutes": 180.0,
+    "ach_pace_first_delay_minutes": 5.0,
+    "ach_pace_friend": "",
+    "ach_pace_friend_speed": 1.0,
+    "ach_pace_missing": "global",
+    "ach_pace_fallback": "global"
+   }
+  ],
+  [
+   {
+    "ach_pace_hours": "nan",
+    "ach_pace_minutes": "inf",
+    "ach_pace_max_gap_minutes": -3,
+    "ach_pace_friend": " me "
+   },
+   {
+    "ach_pace_mode": "manual",
+    "ach_pace_basis": "game",
+    "ach_pace_hours": 10.0,
+    "ach_pace_minutes": 15.0,
+    "ach_pace_even_share": 25,
+    "ach_pace_jitter": 30,
+    "ach_pace_min_gap_seconds": 20.0,
+    "ach_pace_max_gap_minutes": 0.0,
+    "ach_pace_first_delay_minutes": 5.0,
+    "ach_pace_friend": "me",
+    "ach_pace_friend_speed": 1.0,
+    "ach_pace_missing": "global",
+    "ach_pace_fallback": "global"
+   }
+  ]
+ ],
+ "estimates": [
+  {
+   "open": 40,
+   "total": 40,
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "max_count": 0,
+   "seconds": 35400.0
+  },
+  {
+   "open": 20,
+   "total": 40,
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "max_count": 0,
+   "seconds": 17400.0
+  },
+  {
+   "open": 40,
+   "total": 40,
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "max_count": 5,
+   "seconds": 3900.0
+  },
+  {
+   "open": 0,
+   "total": 40,
+   "options": {
+    "ach_pace_mode": "global"
+   },
+   "max_count": 0,
+   "seconds": 0.0
+  },
+  {
+   "open": 12,
+   "total": 0,
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_basis": "achievement"
+   },
+   "max_count": 0,
+   "seconds": 10200.0
+  },
+  {
+   "open": 500,
+   "total": 500,
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_hours": 1
+   },
+   "max_count": 0,
+   "seconds": 10280.0
+  },
+  {
+   "open": 5,
+   "total": 5,
+   "options": {
+    "ach_pace_mode": "global",
+    "ach_pace_hours": 2000
+   },
+   "max_count": 0,
+   "seconds": 43500.0
+  }
+ ]
+}

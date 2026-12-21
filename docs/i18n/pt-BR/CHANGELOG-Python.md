@@ -4,6 +4,21 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.7] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +28 (`tests/test_other_device.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

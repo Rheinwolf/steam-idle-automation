@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / пусто | цель «цена за час» |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | вкл / 14 / 2.0 | защита возврата |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | вкл / `pause` (`notify`) / `playtime, achievements, cards` | Игра на другом устройстве |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд между проверками / Минут ожидания после окончания игры / Продолжить через столько минут без ответа (0 = ждать дальше) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | вкл / вкл / выкл / пусто | Спрашивать мои устройства в сети Steam (вход в Steam) / Спрашивать профиль Steam (ключ Web API) / Учитывать и игры не из Steam (только список устройств) / Устройства, которые не учитываются |
 
 ## Достижения
 | Ключ | По умолчанию | Значение |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | максимум на игру, 0 = все |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | пауза между достижениями |
 | `achievements_natural` | выкл | сначала частые |
+| `ach_pace_mode` | `manual` | Порядок и паузы: `manual` = Вручную (своя пауза в секундах) / `global` = По мировому проценту получения / `friend` = Как в открытом профиле друга |
+| `ach_pace_basis` | `game` | Время задаётся как `game` = часы на игру / `achievement` = минут на достижение в среднем |
+| `ach_pace_hours` | 10 | Часов на все достижения игры |
+| `ach_pace_minutes` | 15 | Минут на достижение (в среднем) |
+| `ach_pace_even_share` | 25 | Доля времени, распределённая поровну (%) |
+| `ach_pace_jitter` | 30 | Случайное отклонение каждой паузы (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Самая короткая пауза (секунды) |
+| `ach_pace_max_gap_minutes` | 180 | Самая длинная пауза (минуты, 0 = без ограничения) |
+| `ach_pace_first_delay_minutes` | 5 | Ожидание перед первым достижением (минуты) |
+| `ach_pace_friend` | – | Друг (SteamID64, ссылка на профиль или имя в ссылке) |
+| `ach_pace_friend_speed` | 1 | Скорость (2 = вдвое быстрее друга) |
+| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `skip` = оставить закрытыми |
+| `ach_pace_fallback` | `global` | Если в профиле нет данных об игре: `global` = использовать мировой процент / `skip` = не трогать игру |
 | `ach_count_library` | вкл. | считать все достижения библиотеки |
 | `ach_count_steam` | вкл. | считать как профиль Steam (3.5.2) |
 | `catalog_cache` | выкл. | кэшировать ответы для каждого приложения Steam, а не только вашей библиотеки (3.6.2) |
@@ -85,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок в коллекциях |
+| `collections_auto_rules` | [] | свои автоправила для коллекций (3.9.6) |
+| `collections_min_size` | 2 | наименьшая коллекция встроенных правил (3.9.6) |
 | `cleanup_steam_leftovers` | вкл | остатки Steam |
 
 ## Пульт с телефона

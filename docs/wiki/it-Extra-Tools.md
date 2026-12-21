@@ -26,6 +26,11 @@ Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dim
 ## 🗂 Riordinare le collezioni (3.2.4, facoltativo)
 Crea collezioni Steam aggiuntive secondo le regole che spunti: genere, fasce di ore, installati, licenze gratuite, obiettivi al 100 %. **Per impostazione predefinita non succede nulla.** Le tue collezioni non vengono mai toccate – il programma scrive solo collezioni con il proprio prefisso (`SIA · `). Steam deve essere chiuso; prima si fa un backup, *Ripristina backup* annulla.
 
+### Raccolte che si riempiono da sole in base a regole (3.9.6)
+- **«Tutte le demo», «tutti i giochi al 100 % di achievement», «tutto ciò che ha almeno il 90 % di recensioni positive»:** in *🏷 Riordina raccolte* ogni regola tiene piena una raccolta di Steam – oppure una per genere, tag principale, valutazione, tipo, anno di uscita o sviluppatore.
+- **Modelli ed editor di regole:** 11 regole pronte in *Da modello*, oppure le tue con 23 condizioni (tipo, genere, tag, valutazione, achievement, tempo di gioco, prezzo, Steam Deck, raccolte proprie …), unite con «tutte» o «almeno una». Dimensione minima, «solo i 20 migliori» ed eccezioni sono in *Avanzate*; il numero di giochi adatti si vede in tempo reale.
+- **Niente senza anteprima e backup:** l'anteprima nomina ogni gioco che entra (＋) o esce (−), vengono scritte solo le raccolte cambiate e il backup viene prima confrontato con l'originale. Finché mancano dati dello Store, la scrittura è bloccata. Le tue raccolte non vengono mai toccate.
+
 ## 🧹 Residui di Steam
 Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disinstallati (attivo per impostazione predefinita, `cleanup_steam_leftovers`). Pulsanti *Pulisci residui di Steam* e *Riavvia Steam*.
 
