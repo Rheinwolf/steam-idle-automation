@@ -273,6 +273,18 @@ class AllUsersUpdateTests(unittest.TestCase):
         self.assertEqual(self._helper(str(self.tmp / "gone.zip"), self.sha, "3.9.4"), self_update.HELPER_FAILED)
         self.assertEqual(self.info.exe.read_text(), "old")
 
+    def test_helper_only_opens_files_of_the_temp_and_user_folders(self):
+        home = self.tmp / "users" / "me"
+        with unittest.mock.patch.object(self_update.tempfile, "gettempdir", return_value=str(self.tmp / "t")), \
+                unittest.mock.patch.object(self_update.os.path, "expanduser", return_value=str(home)):
+            self.assertEqual(self._helper(str(self.zip), self.sha, "3.9.4"), self_update.HELPER_FAILED)
+            self.assertEqual(self.info.exe.read_text(), "old")
+            other = self.tmp / "users" / "other" / "u.zip"  # the admin account is not the one at the PC
+            other.parent.mkdir(parents=True)
+            shutil.copyfile(self.zip, other)
+            self.assertEqual(self._helper(str(other), self.sha, "3.9.4"), self_update.HELPER_OK)
+        self.assertEqual(self.info.exe.read_text(), "new")
+
     def test_window_side_asks_and_reports(self):
         calls = []
 

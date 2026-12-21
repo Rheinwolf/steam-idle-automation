@@ -13,6 +13,7 @@
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +13 (`flutter_preview/test/mcp_test.dart`)
+
 ## [3.9.7] – 2026-12-21
 
 ### 수정
@@ -37,7 +38,7 @@
 ## [3.9.3] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **테스트:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 

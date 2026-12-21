@@ -41,6 +41,14 @@ class SharedChangelogTest(unittest.TestCase):
                 with self.subTest(base=str(base.relative_to(ROOT)), version=version):
                     self.assertEqual(bullets(py[version]) & bullets(fl[version]), set())
 
+    def test_every_version_stands_only_once(self):
+        """v3.9.4: merging main into a waiting branch can double a section without a conflict."""
+        for base in self.bases():
+            for path in sorted(base.glob("CHANGELOG*.md")):
+                found = re.findall(r"^## \[([^\]]+)\]", path.read_text(encoding="utf-8"), re.M)
+                with self.subTest(path=str(path.relative_to(ROOT))):
+                    self.assertEqual(sorted({v for v in found if found.count(v) > 1}), [])
+
     def test_current_version_has_a_shared_section(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         for base in self.bases():
