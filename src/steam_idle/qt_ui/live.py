@@ -17,18 +17,22 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import config as cfg, steam_state
+from .. import card_farming, config as cfg, other_device, price_target, steam_state
 from ..config import Settings
+from ..debug_log import get_logger
+from ..eta import load_eta_stats
 from ..headless import ACHIEVEMENTS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
-from ..library import Game
+from ..library import Game, detect_local_steam_id, find_steam_folder
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
 from ..scheduler import MODE_ACHIEVEMENTS, Scheduler
+from .common import Reply
 from .rows import demo_games
 
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
+QUIET_KEYS = {"ai_control"}        # … except this one: it counts at once without a restart
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
@@ -74,6 +78,7 @@ class QtEngine(Engine):
         self.demo: list[Game] = []
         self.listeners.append(emit)
         self._protected_retry: set[int] = set()
+        self._cert_seen = False
         self._schedule_first = False   # like the classic window: a schedule may start a run right away
 
     # The window has already opened the log file, so this is Engine.run() without that part.
@@ -101,7 +106,6 @@ class QtEngine(Engine):
         try:
             fn()
         except Exception as exc:  # noqa: BLE001
-            from ..debug_log import get_logger
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
 
@@ -146,8 +150,71 @@ class QtEngine(Engine):
             self._retarget()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
-        if any(k.startswith(SERVER_KEYS) for k in keys):
+        if any(k.startswith("other_device_") for k in keys):
+            self._other_next_check = 0.0
+            self._apply_pauses()
+        if any(k.startswith(SERVER_KEYS) and k not in QUIET_KEYS for k in keys):
             self._sync_servers()
+
+    def _certificate(self, starting: bool):
+        """"Renew at every start" means the start of the program, not every restart of the remote."""
+        starting, self._cert_seen = starting and not self._cert_seen, True
+        return super()._certificate(starting)
+
+    def reload_prices(self) -> None:
+        """Ask for all prices again, however fresh the saved ones are."""
+        s, ids = replace(self.settings), [g.appid for g in self.games or [] if g.kind != "free"]
+
+        def work() -> None:
+            try:
+                price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
+                                            itad_key=s.itad_key, log=self._show, max_age=0)
+            except Exception as exc:  # noqa: BLE001 - prices are a bonus
+                self.log(f"{exc.__class__.__name__}: {exc}")
+            self.post(lambda: self._load_library(lambda _games: self._retarget(), silent=True))
+
+        self.log(self.t("price_loading", count=len(ids)))
+        threading.Thread(target=work, name="prices", daemon=True).start()
+
+    def forget_done(self) -> None:
+        """Empty both "done" lists."""
+        for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
+            done.clear()
+            cfg.save_done(done, file)
+        self.log(self.t("reset_done"))
+
+    def move_data(self, mode: str, custom: str) -> None:
+        """Another data folder: files and caches move along. Only while nothing is running."""
+        old, old_cache = cfg.DATA_DIR, cfg.CACHE_DIR
+        new = cfg.resolve_data_dir(mode=mode, custom_dir=custom)
+        cfg.migrate_data_files(new, [old], overwrite=False)
+        cfg.save_storage_choice(mode, custom)
+        cfg.set_data_dir(new)
+        cfg.move_cache_files(cfg.CACHE_DIR, [old_cache, old])
+        get_logger().set_path(cfg.LOG_FILE)
+        for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
+            fresh = cfg.load_done(file)
+            done.clear()
+            done.update(fresh)
+        self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
+        self.log(self.t("storage_changed", path=str(new)))
+
+    def move_cache(self, custom: str) -> None:
+        old = cfg.CACHE_DIR
+        cfg.set_cache_dir(custom)
+        moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
+        self.settings.cache_dir = custom
+        cfg.save_settings(self.settings)
+        self.log(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
+
+    def probe_other(self) -> other_device.Result:
+        """The "test now" button; runs on a thread of the window."""
+        s = replace(self.settings)
+        steam_id = (s.steam_id.strip() or str(card_farming.steamid_from_login_secure(s.free_steam_login_secure) or "")
+                    or detect_local_steam_id(find_steam_folder(s.steam_path)))
+        return self._other_prober.probe(other_device.options_from(s), api_key=s.api_key, steam_id=steam_id,
+                                        sessionid=s.free_sessionid, login_secure=s.free_steam_login_secure,
+                                        ours=set(self.slot_pool.active_appids()), ignored=set(s.pause_ignore))
 
     def set_demo(self, count: int) -> None:
         count = max(0, min(int(count or 0), 200_000))
@@ -309,9 +376,37 @@ class Live(QObject):
     def busy(self) -> bool:
         return any(r.is_alive() for r in list(self.engine.runners.values()))
 
+    def playtime_running(self) -> bool:
+        """A real playtime run (not the two-minute test) that a new target would change."""
+        runner = self.engine.runners.get(PLAYTIME)
+        return runner is not None and runner.is_alive() and not runner.fixed_seconds
+
     # -- orders from the window -----------------------------------------------------
     def post(self, fn: Callable[[], Any]) -> None:
         self.engine.post(fn)
+
+    def call(self, fn: Callable[[], Any], owner: QObject, done: Callable[[Any], None]) -> None:
+        """Run ``fn`` on the engine thread and hand its answer (or its error) back to the window."""
+        reply = Reply(owner, done)
+
+        def work() -> None:
+            try:
+                value = fn()
+            except Exception as exc:  # noqa: BLE001 - the caller decides what an error means
+                value = exc
+            try:
+                reply.result.emit(value)
+            except RuntimeError:
+                pass
+
+        self.post(work)
+
+    def reload_prices(self) -> None:
+        self.post(self.engine.reload_prices)
+
+    def refresh_targets(self) -> None:
+        """Own prices or caches changed: work out again what every game still needs."""
+        self.post(lambda: self.engine._load_library(lambda _games: self.engine._retarget(), silent=True))
 
     def ask(self, mode: str) -> None:
         """Send a fresh :class:`Snapshot`; a second question waits for the first answer."""

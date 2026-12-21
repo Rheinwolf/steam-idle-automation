@@ -15,19 +15,21 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
                                 MessageBox, NavigationItemPosition, ScrollArea, SettingCard, SettingCardGroup,
-                                SpinBox, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
+                                StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
                                 setThemeColor, themeColor)
 
 from .. import __version__
 from ..config import Settings, save_settings
 from ..library import Game
 from . import designs, scrolling
-from .common import apply_scrolling, clamp, plain
+from .common import IntBox, apply_scrolling, clamp, guard_wheel, plain
 from .glow import GlowOverlay
 from .live import Live
 from .log_page import LogPage
 from .overview_page import OverviewPage
+from .settings_page import SettingsPage
 from .stats_page import StatsPage
+from .steam_login import SteamLogin
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
 
@@ -220,7 +222,7 @@ class LookSettingsPage(ScrollArea):
 
     def _spin_row(self, parent, title_key, attr, low, high, default, step=1) -> QWidget:
         w, lay = self._row(parent, title_key)
-        sp = SpinBox(w)
+        sp = IntBox(w)
         sp.setRange(low, high)
         sp.setSingleStep(step)
         sp.setValue(clamp(getattr(self.win.settings, attr), low, high, default))
@@ -235,6 +237,7 @@ class LookSettingsPage(ScrollArea):
         value = getattr(self.win.settings, attr)
         box.setCurrentIndex(keys.index(value) if value in keys else 0)
         box.currentIndexChanged.connect(lambda i, a=attr: self.win.set_option(a, keys[i]))
+        guard_wheel(box)
         return box
 
     def _combo_card(self, parent, icon, title_key, hint_key, attr, keys) -> SettingCard:
@@ -286,15 +289,17 @@ class MainWindow(FluentWindow):
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
         self.live = Live(settings, self)
+        self.steam_login = SteamLogin(self)
 
         self.overview = OverviewPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
+        self.settings_page = SettingsPage(self, self.look)
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
-        self.addSubInterface(self.look, FIF.SETTING, tr("qt_settings_title"), NavigationItemPosition.BOTTOM)
+        self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
         self.navigationInterface.addItem("classic", FIF.LINK, tr("qt_btn_open_classic"), self.open_classic,
                                          selectable=False, position=NavigationItemPosition.BOTTOM)
         self._bg_pixmap: Optional[QPixmap] = None
@@ -310,6 +315,7 @@ class MainWindow(FluentWindow):
         self.live.start()
         self.overview.refresh()
         self.overview.load()
+        QTimer.singleShot(3000, self.steam_login.restore)
 
     def games(self) -> list[Game]:
         engine = self.live.engine
@@ -367,7 +373,7 @@ class MainWindow(FluentWindow):
 
     def _scrolling(self) -> bool:
         return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
-                   for d in (self.overview.table.scrollDelagate, self.look.scrollDelagate, self.stats.scrollDelagate))
+                   for d in (self.overview.table.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -391,6 +397,7 @@ class MainWindow(FluentWindow):
             self.overview.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
+            self.settings_page.apply_look()
         self._changed.add(attr)
         self._save_timer.start()
 
@@ -403,6 +410,15 @@ class MainWindow(FluentWindow):
         self.live.options_changed(changed)
         if "qt_demo_rows" in changed:
             self.overview.refresh()
+
+    def flush(self) -> None:
+        """Save now: take over a text that is still being typed, then everything that waits for the timer."""
+        field = self.focusWidget()
+        if field is not None:
+            field.clearFocus()
+        if self._save_timer.isActive():
+            self._save_timer.stop()
+            self._save()
 
     def open_classic(self) -> None:
         """Start the classic Tk window (same program, without --qt-preview)."""
@@ -424,9 +440,8 @@ class MainWindow(FluentWindow):
         if self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec():
             e.ignore()
             return
-        if self._save_timer.isActive():
-            self._save_timer.stop()
-            self._save()
+        self.flush()
+        self.steam_login.stop()
         self.live.stop()   # main() waits until every game is closed properly
         super().closeEvent(e)
 

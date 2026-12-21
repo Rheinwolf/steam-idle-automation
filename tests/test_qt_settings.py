@@ -1,0 +1,275 @@
+"""Settings of the Qt window: the list of options, and the real page with every block built."""
+import importlib.util
+import os
+import re
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from steam_idle import schedule
+from steam_idle.config import Settings
+from steam_idle.i18n import TEXTS, Translator
+from steam_idle.qt_ui import schedule_text, settings_fields as sf
+
+HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
+LANGS = list(TEXTS)
+FIELDS = [i for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Field)]
+
+
+class FieldListTest(unittest.TestCase):
+    def test_every_option_exists_with_the_right_type(self):
+        self.assertEqual(len({f.key for f in FIELDS}), len(FIELDS), "an option is listed twice")
+        s = Settings()
+        for f in FIELDS:
+            value = getattr(s, f.key)
+            self.assertEqual(value, f.default, f.key)
+            if f.kind == sf.SWITCH:
+                self.assertIsInstance(value, bool, f.key)
+            elif f.kind == sf.NUMBER:
+                self.assertNotIsInstance(value, bool, f.key)
+                self.assertTrue(f.low <= value <= f.high, f"{f.key}: {value}")
+                self.assertTrue(f.digits or isinstance(value, int), f"{f.key} would lose its decimals")
+            elif f.kind == sf.CHOICE:
+                self.assertIn(value, [v for v, _k in f.choices], f.key)
+
+    def test_every_text_exists_in_every_language(self):
+        for lang in LANGS:
+            t = Translator(lang)
+            for g in sf.GROUPS:
+                self.assertTrue(sf.short_title(t(g.title)), g.key)
+                for section, item in g.items():
+                    for key in (section.title, section.hint):
+                        self.assertTrue(not key or t(key), key)
+                    self.assertEqual(sf.search_words(t, g, item), sf.search_words(t, g, item).lower())
+                    if isinstance(item, sf.Field):
+                        self.assertTrue(t(item.text) and (not item.hint or t(item.hint)), item.key)
+                        self.assertTrue(sf.value_text(t, item, item.default), item.key)
+
+    def test_schedule_in_words(self):
+        import datetime as dt
+        t = Translator("en")
+        s = Settings()
+        self.assertEqual(schedule_text.status(t, s), t("schedule_state_off"))
+        s.schedule_enabled = True
+        self.assertEqual(schedule_text.status(t, s), t("schedule_state_norules"))
+        s.schedule_rules = [{"action": "allow", "days": list(range(7)), "start": "22:00", "end": "08:00",
+                             "modes": ["playtime"], "enabled": True}]
+        text = schedule_text.status(t, s, dt.datetime(2026, 12, 21, 23, 0))
+        self.assertIn("08:00", text.splitlines()[0])
+        self.assertEqual(len(text.splitlines()), len(schedule.MODES))
+
+
+@unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
+class SettingsPageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        from steam_idle.qt_ui import window as qw
+        self.saved = []
+        for p in (mock.patch.object(qw.MainWindow, "_begin", lambda _self: None),
+                  mock.patch.object(qw, "save_settings", lambda s: self.saved.append(s))):
+            p.start()
+            self.addCleanup(p.stop)
+        self.s = Settings(language="en")
+        self.win = qw.MainWindow(self.s, Translator("en"))
+        self.page = self.win.settings_page
+        self.win.show()
+        self.win.switchTo(self.page)
+        self.app.processEvents()
+
+    def tearDown(self):
+        self.win.close()
+        self.win.deleteLater()
+        self.pump(0.05)
+
+    def pump(self, seconds=0.0, until=None):
+        end = time.monotonic() + seconds
+        while True:
+            self.app.processEvents()
+            if time.monotonic() >= end or (until and until()):
+                return
+            time.sleep(0.005)
+
+    def test_every_group_shows_every_option(self):
+        from steam_idle.qt_ui import settings_parts
+        seen, parts = set(), set()
+        for key in self.page.keys:
+            self.page.open(key)
+            self.app.processEvents()
+            if key != "look":
+                group = self.page.pages[key]
+                seen |= set(group.rows())
+                parts |= set(group.parts())
+                group.set_open(True)
+                self.app.processEvents()
+                self.assertLessEqual(group.widget().minimumSizeHint().width(), 640, f"{key} is too wide")
+        self.assertEqual(seen, {f.key for f in FIELDS})
+        self.assertEqual(parts, set(settings_parts.PARTS))
+        self.assertEqual(self.win._changed, set(), "only looking must not change anything")
+        self.assertEqual(self.s, Settings(language="en"))
+
+    def test_a_change_counts_at_once_and_can_be_taken_back(self):
+        self.page.open("run")
+        rows = self.page.pages["run"].rows()
+        rows["max_parallel"].control.setValue(7)
+        self.assertEqual(self.s.max_parallel, 7)
+        self.assertFalse(rows["max_parallel"].back.isHidden())
+        rows["max_parallel"].back.click()
+        self.assertEqual(self.s.max_parallel, Settings().max_parallel)
+        self.assertTrue(rows["max_parallel"].back.isHidden())
+        self.assertTrue(rows["price_goal"].isHidden())
+        rows["target_mode"].control.setCurrentIndex(1)
+        self.assertFalse(rows["price_goal"].isHidden(), "price options appear with the price target")
+        rows["price_goal"].control.setValue(0.25)
+        self.assertEqual(self.s.price_goal, 0.25)
+        self.pump(2, lambda: self.saved)
+        self.assertTrue(self.saved)
+
+    def test_texts_are_checked(self):
+        self.page.open("account")
+        row = self.page.pages["account"].rows()["steam_id"]
+        row.control.setText("12")
+        row.control.editingFinished.emit()
+        self.assertEqual(self.s.steam_id, "")
+        self.assertTrue(row.control.isError())
+        row.control.setText(" 76561198000000000 ")
+        row.control.editingFinished.emit()
+        self.assertEqual(self.s.steam_id, "76561198000000000")
+        self.page.open("library")
+        row = self.page.pages["library"].rows()["extra_appids"]
+        row.control.setText("440, 730")
+        row.control.editingFinished.emit()
+        self.assertEqual(sorted(self.s.extra_appids), [440, 730])
+
+    def test_search(self):
+        self.page.search.setText("price hour")
+        self.pump(1, lambda: self.page.results is not None)
+        self.assertIn("price_goal", self.page.results.rows())
+        self.page.results.rows()["target_mode"].control.setCurrentIndex(1)
+        self.assertEqual(self.s.target_mode, "price")
+        self.page.search.setText("qwertzuiop")
+        self.pump(0.4)
+        self.assertEqual(self.page.results.rows(), {})
+        self.page.open("run")
+        self.assertEqual(self.page.search.text(), "")
+        self.assertIs(self.page.stack.currentWidget(), self.page.pages["run"])
+
+    def test_ai_control_and_running_target_ask_first(self):
+        from steam_idle.qt_ui import settings_page as sp
+        with mock.patch.object(sp, "ask", return_value=False) as ask:
+            self.page.change("ai_control", True)
+            self.assertFalse(self.s.ai_control)
+            with mock.patch.object(self.win.live, "playtime_running", return_value=True):
+                before = self.s.skip_above_hours
+                self.page.change("skip_above_hours", 7.0)
+                self.assertEqual(self.s.skip_above_hours, before)
+            self.assertEqual(ask.call_count, 2)
+        self.page.change("skip_above_hours", 7.0)   # nothing runs: no question
+        self.assertEqual(self.s.skip_above_hours, 7.0)
+
+    def test_schedule_rules(self):
+        from steam_idle.qt_ui import part_schedule as ps
+        self.page.open("schedule")
+        part = self.page.pages["schedule"].parts()["schedule"]
+        dialog = ps.RuleDialog(self.win, schedule.normalize_rule({"name": "x", "days": [0], "start": "01:15",
+                                                                  "end": "02:30", "modes": ["cards"]}))
+        rule = dialog.rule()
+        self.assertEqual((rule["name"], rule["days"], rule["start"], rule["end"], rule["modes"]),
+                         ("x", [0], "01:15", "02:30", ["cards"]))
+        dialog.whole.setChecked(True)
+        self.assertEqual(dialog.rule()["end"], "01:15")
+        dialog.date_from.setText("nonsense")
+        self.assertTrue(dialog.date_from.isError())
+        dialog.close()
+        with mock.patch.object(ps.RuleDialog, "exec", return_value=1):
+            part.add_preset("nights")
+            part.add_preset("weekend")
+        self.assertEqual(len(self.s.schedule_rules), 2)
+        self.assertEqual(part.selected(), 1)
+        first = self.s.schedule_rules[0]["name"]
+        part.modify("up")
+        self.assertEqual(self.s.schedule_rules[1]["name"], first)
+        part.modify("duplicate")
+        part.modify("toggle")
+        self.assertEqual([r["enabled"] for r in self.s.schedule_rules], [True, False, True])
+        with mock.patch.object(ps, "ask", return_value=True):
+            part.modify("delete")
+        self.assertEqual(part.table.rowCount(), 2)
+        part.set_mode("playtime", outside="stop", auto_start=True)
+        self.assertEqual(self.s.schedule_modes["playtime"], {"outside": "stop", "auto_start": True})
+
+    def test_cache_table_and_rules(self):
+        from steam_idle import cache_manager as cm, cache_store, config as cfg
+        from steam_idle.qt_ui import part_cache as pc
+        for lang in LANGS:
+            names = pc.three_answers(Translator(lang)("cache_storage_to_memory_confirm"))
+            self.assertEqual(len(names), 3, lang)
+            self.assertTrue(all(0 < len(n) < 25 for n in names), f"{lang}: {names}")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
+            cache_store.save(Path(tmp) / "prices_cache.json", {"apps": {str(i): {"p": i} for i in range(40)}})
+            self.page.open("cache")
+            part = self.page.pages["cache"].parts()["cache_table"]
+            row = cm.CACHES.index("prices_cache")
+            self.pump(3, lambda: part.table.item(row, 1).text() == "40")
+            self.assertEqual(part.table.item(row, 1).text(), "40")
+            part.table.selectRow(row)
+            part.unit.setCurrentIndex(cm.UNITS.index("hours"))
+            part.every.setValue(6)
+            self.assertEqual(self.s.cache_refresh["prices_cache"], {"unit": "hours", "every": 6})
+            with mock.patch.object(pc, "ask", return_value=True):
+                part._delete()
+            self.pump(3, lambda: part.table.item(row, 1).text() == "–")
+            self.assertEqual(part.table.item(row, 1).text(), "–")
+            self.pump(1, lambda: not part._reading)
+            cache_store.close_all()
+
+    def test_dialogs_and_qr(self):
+        from steam_idle import remote_tls
+        from steam_idle.qt_ui import settings_parts as parts
+        d = parts.PasswordDialog(self.win, confirm=True)
+        d.edits[0].setText("short")
+        self.assertFalse(d.validate())
+        d.edits[0].setText("long enough 123")
+        self.assertFalse(d.validate())
+        d.edits[1].setText("long enough 123")
+        self.assertTrue(d.validate())
+        d.close()
+        d = parts.SecretDialog(self.win)
+        self.assertFalse(d.yesButton.isEnabled())
+        d.edit.setText(remote_tls.generate_password())
+        self.assertTrue(d.yesButton.isEnabled())
+        d.close()
+        self.s.ai_key = "secret-key"
+        d = parts.AiAppsDialog(self.win)
+        for i in range(d.app.count()):
+            d.app.setCurrentIndex(i)
+            self.assertTrue(d.text.toPlainText())
+        self.assertIn("secret-key", d.text.toPlainText())
+        d.close()
+        pix = parts.qr_pixmap("https://192.168.0.2:8765/#t=ABCD", 196, 1.25)
+        self.assertEqual(pix.width(), 245)
+        image = pix.toImage()
+        self.assertEqual(image.pixelColor(2, 2).name(), "#ffffff")
+
+    def test_no_emoji_in_front_of_labels(self):
+        from steam_idle.qt_ui.common import plain
+        self.assertEqual(plain("ℹ️ Pros & Cons"), "Pros & Cons")
+        self.assertEqual(plain("① Where"), "Where")
+        self.assertEqual(plain("„Zitat“"), "„Zitat“")
+        self.assertEqual(plain("7 days"), "7 days")
+        for lang in LANGS:
+            t = Translator(lang)
+            for f in FIELDS:
+                self.assertTrue(re.match(r"\w|[(\[\"'„“«「]", plain(t(f.text))), (lang, f.key))
+
+
+if __name__ == "__main__":
+    unittest.main()
