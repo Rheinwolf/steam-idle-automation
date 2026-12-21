@@ -17,6 +17,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
 - **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
 - **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Eklendi – Kayıtların kendi sekmesi var

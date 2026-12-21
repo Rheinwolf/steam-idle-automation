@@ -17,6 +17,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Voorinstellingen, eigen voorinstellingen, CSV-export**, kiesbare kolommen met prijs per achievement, dubbelklik opent de Store-pagina; alle opties in `config.json` (`store_search_*`).
 - **Na de update:** de catalogus vraagt Steam eenmalig om de nieuwe velden (recensies, releasedatum, platforms, tags; ongeveer 25 minuten op de achtergrond). Tagnamen komen van Steam en blijven 7 dagen in de cache.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Toegevoegd – Savegames krijgen een eigen tabblad

@@ -17,6 +17,7 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Vorlagen, eigene Vorlagen, CSV-Export**, wählbare Spalten mit Preis pro Achievement, Doppelklick öffnet die Store-Seite; alle Optionen in `config.json` (`store_search_*`).
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Neu – Spielstände bekommen einen eigenen Reiter

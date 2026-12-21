@@ -17,6 +17,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Szablony, własne szablony, eksport CSV**, wybierane kolumny z ceną za osiągnięcie, dwuklik otwiera stronę sklepu; wszystkie opcje w `config.json` (`store_search_*`).
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o nowe pola (recenzje, data wydania, platformy, tagi; około 25 minut w tle). Nazwy tagów pochodzą ze Steam i są przechowywane 7 dni.
 - **Testy:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Dodano – Zapisy gier mają własną kartę

@@ -17,6 +17,7 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - **프리셋, 사용자 프리셋, CSV 내보내기**, 도전 과제당 가격을 포함한 선택 가능한 열, 더블클릭으로 상점 페이지 열기; 모든 옵션은 `config.json`(`store_search_*`)에.
 - **업데이트 후:** 카탈로그가 새 항목(평가, 출시일, 플랫폼, 태그)을 Steam에 한 번 요청합니다(백그라운드에서 약 25분). 태그 이름은 Steam에서 가져와 7일간 캐시합니다.
 - **테스트:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### 추가 – 세이브 전용 탭

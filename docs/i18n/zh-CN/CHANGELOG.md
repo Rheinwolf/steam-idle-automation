@@ -17,6 +17,7 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - **预设、自定义预设、CSV 导出**，可选列（含每个成就的价格），双击打开商店页面；所有选项保存在 `config.json`（`store_search_*`）。
 - **更新后：** 目录会向 Steam 一次性请求新字段（评测、发行日期、平台、标签；后台约 25 分钟）。标签名称来自 Steam，缓存 7 天。
 - **测试：** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### 新增 – 存档有了自己的标签页

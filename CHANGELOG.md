@@ -17,6 +17,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Presets, own presets, CSV export**, selectable columns with price per achievement, double-click opens the store page; all options in `config.json` (`store_search_*`).
 - **After updating:** the catalog asks Steam once for the new fields (reviews, release date, platforms, tags; about 25 minutes in the background). Tag names come from Steam and are cached for 7 days.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Added – Savegames get their own tab

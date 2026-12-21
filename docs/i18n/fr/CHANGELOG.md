@@ -17,6 +17,7 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Préréglages, préréglages personnels, export CSV**, colonnes au choix avec prix par succès, double-clic pour ouvrir la page du Store ; toutes les options dans `config.json` (`store_search_*`).
 - **Après la mise à jour :** le catalogue demande une fois à Steam les nouveaux champs (évaluations, date de sortie, plateformes, tags ; environ 25 minutes en arrière-plan). Les noms des tags viennent de Steam et restent 7 jours en cache.
 - **Tests :** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Ajouté – Les sauvegardes ont leur propre onglet

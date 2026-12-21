@@ -17,6 +17,7 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - **プリセット、自作プリセット、CSV 書き出し**、実績あたりの価格を含む選べる列、ダブルクリックでストアページ。すべてのオプションは `config.json`（`store_search_*`）。
 - **アップデート後:** カタログが新しい項目（レビュー、発売日、プラットフォーム、タグ）を Steam に一度だけ問い合わせます（バックグラウンドで約 25 分）。タグ名は Steam から取得し、7 日間キャッシュします。
 - **テスト:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### 追加 – セーブデータ専用のタブ
