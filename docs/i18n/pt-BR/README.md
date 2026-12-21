@@ -252,6 +252,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.4.6 | Cache e catálogo da Steam em um só lugar, verificação do perfil não recomeça mais na biblioteca | ✅ |
 | 1.4.7 | Aba Saves própria: buscar na biblioteca inteira, editar, fazer backup ou abrir saves com um clique; clique direito → Editar save | ✅ |
 | 1.4.8 | Correção: a roda do mouse também rolava a janela atrás de um diálogo | ✅ |
+| 1.4.9 | Aba Busca na loja: todo o catálogo Steam, filtros, predefinições, ocultar jogos que você já tem | ✅ |
 
 ## Comunidade
 

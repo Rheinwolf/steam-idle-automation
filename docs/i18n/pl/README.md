@@ -252,6 +252,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.4.6 | Pamięć podręczna i katalog Steam w jednym miejscu, sprawdzanie profilu nie zaczyna już od nowa od biblioteki | ✅ |
 | 1.4.7 | Własna karta Zapisy gier: przeszukiwanie całej biblioteki, edycja, kopia lub otwarcie zapisu jednym kliknięciem; prawy przycisk → Edytuj zapis | ✅ |
 | 1.4.8 | Poprawka: kółko myszy przewijało też okno za oknem dialogowym | ✅ |
+| 1.4.9 | Karta Wyszukiwarka sklepu: cały katalog Steam, filtry, szablony, ukrywanie posiadanych gier | ✅ |
 
 ## Społeczność
 

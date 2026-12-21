@@ -252,6 +252,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.4.6 | Cache & Steam-catalogus op één plek, profielcontrole begint niet meer opnieuw bij de bibliotheek | ✅ |
 | 1.4.7 | Eigen tabblad Savegames: hele bibliotheek doorzoeken, savegames met één klik bewerken, back-uppen of openen; rechtsklik → Savegame bewerken | ✅ |
 | 1.4.8 | Fix: muiswiel scrolde ook het venster achter een dialoog | ✅ |
+| 1.4.9 | Tabblad Store zoeken: hele Steam-catalogus, filters, voorinstellingen, eigen games verbergen | ✅ |
 
 ## Community
 
