@@ -36,7 +36,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 - De **Steam-client**, gestart en ingelogd (voor speeltijd en prestaties).
 - Optioneel: een **Steam Web API-key** voor exacte cloud-speeltijden – zie [Aan de slag](nl-Getting-Started).
-- Steams bibliotheekbestand (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) wordt **automatisch** gevonden in je geïnstalleerde games. Ontbreekt het, dan gebruikt het programma Steams eigen `steamclient64.dll`.
+- Het programma gebruikt **automatisch** Steams eigen `steamclient64.dll` (`steamclient.so` / `steamclient.dylib`) – er hoeft geen game geïnstalleerd te zijn. De `steam_api64.dll` van een game is alleen nog een debugoptie in de instellingen.
 
 ## Updates
 

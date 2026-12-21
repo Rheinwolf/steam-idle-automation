@@ -35,7 +35,7 @@ Steam 每個賬戶最多同時 32 款。30 款給你留出餘地。
 |---|---|
 | 測試時 Steam 裡什麼都沒顯示 | Steam 在執行並已登入嗎？是同一個 Windows 使用者嗎？檢視 📜 日誌 選項卡。 |
 | 「Steam init failed」（退出程式碼 3） | Steam 沒執行，或這款遊戲拒絕（部分遊戲）。會被跳過。 |
-| 「DLL 問題」（退出程式碼 2） | 找不到 `steam_api64.dll` → 把 `steam_library` 設為 `steamclient`，或隨便安裝一款小型 Steam 遊戲。 |
+| 「DLL 問題」（退出程式碼 2） | 找不到 Steam 的 `steamclient64.dll` → 在設定中檢查 Steam 資料夾，或把 `steam_library` 設為 `game` 並隨便安裝一款小型 Steam 遊戲。 |
 | 只有約 600 款而不是全部 | 更新到 2.8.1+（Steam 新的 appinfo 分片）。新增 API 金鑰以獲得完全準確的結果。 |
 | 遊戲時間看起來太高 | 只是顯示問題——已在 3.2.3 修復。Steam 自己的數字是對的。 |
 | Free Packages：「rate limited」 | Steam 的限制（約 90 分鐘 30 次）。程式會自動等待。 |

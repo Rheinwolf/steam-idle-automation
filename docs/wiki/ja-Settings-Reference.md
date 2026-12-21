@@ -11,7 +11,7 @@
 | `steam_id` | 自動 | 17 桁の SteamID64 |
 | `language` | 自動 | プログラムの言語 |
 | `steam_path` | 自動 | Steam フォルダー |
-| `steam_library` | `auto` | `auto` = いずれかのゲームの `steam_api64.dll`、なければ Steam の `steamclient64.dll`。`steamclient` = 常に Steam 自身のもの |
+| `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | 起動時に新しいリリースを確認 |
 | `update_auto_download` | オン | 更新をバックグラウンドでダウンロード。⟳ Update now で数秒で入れ替え (3.6.8) |
 | `autostart` | オフ | PC と一緒に起動（エディションごとにサインイン項目を 1 つ） |

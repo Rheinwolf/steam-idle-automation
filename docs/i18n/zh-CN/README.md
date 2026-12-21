@@ -232,6 +232,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 3.6.9 | Flutter 程序支持 Linux 和 macOS，Linux（.run）与 macOS（.dmg）各一个安装程序 | ✅ |
 | 3.7.0 | Steam 登录在更新后保留，关闭登录窗口不再卡住按钮 | ✅ |
 | 3.7.1 | Steam 个人资料检查再次覆盖整个目录（先取数量，429 减速） | ✅ |
+| 3.7.2 | 各处默认使用 Steam 自己的 steamclient64.dll（游戏 DLL = 调试选项） | ✅ |
 
 ## 社区
 

@@ -35,7 +35,7 @@ Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanlar
 |---|---|
 | Test Steam'de hiçbir şey göstermiyor | Steam açık ve oturum açılmış mı? Aynı Windows kullanıcısı mı? 📜 Günlük sekmesine bakın. |
 | "Steam init failed" (çıkış kodu 3) | Steam çalışmıyor veya bu oyun reddediyor (bazı oyunlar). Atlanır. |
-| "DLL sorunu" (çıkış kodu 2) | `steam_api64.dll` bulunamadı → `steam_library` ayarını `steamclient` yapın veya küçük bir Steam oyunu kurun. |
+| "DLL sorunu" (çıkış kodu 2) | Steam'in `steamclient64.dll` dosyası bulunamadı → ayarlardaki Steam klasörünü kontrol edin ya da `steam_library` ayarını `game` yapıp küçük bir Steam oyunu kurun. |
 | Tümü yerine yalnızca ~600 oyun | 2.8.1+ sürümüne güncelleyin (Steam'in yeni appinfo parçaları). Tam doğruluk için API anahtarı ekleyin. |
 | Oyun süreleri çok yüksek görünüyor | Yalnızca görüntüleme – 3.2.3'te düzeltildi. Steam'in kendi sayısı doğrudur. |
 | Free Packages: "rate limited" | Steam'in sınırı (≈90 dakikada 30). Program kendiliğinden bekler. |

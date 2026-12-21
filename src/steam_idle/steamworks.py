@@ -211,13 +211,14 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 16,
 
 def find_dll(explicit: Optional[str] = None, steam_path: str = "",
              *, platform: Optional[str] = None, machine: Optional[str] = None,
-             mode: str = "auto") -> Path:
+             mode: str = "steamclient") -> Path:
     """Return the path to the Steamworks shared library for the current OS & CPU architecture.
 
-    Search order: ``explicit`` argument, user data folder, executable/project folder,
-    current working directory, package folder, and installed Steam games. When none
-    of those has a ``steam_api`` library, the Steam client's own ``steamclient64.dll``
-    is used instead. ``mode="steamclient"`` goes straight to the Steam client library.
+    ``mode="steamclient"`` (the default) uses the Steam client's own ``steamclient64.dll``
+    and only searches for a game's ``steam_api`` library when Steam's own is missing.
+    ``mode="game"`` (debug option) searches the ``explicit`` argument, user data folder,
+    executable/project folder, current working directory, package folder and installed
+    Steam games for a ``steam_api`` library first and falls back to Steam's own library.
     """
     if explicit:
         path = Path(explicit)
@@ -232,10 +233,8 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
         own = steamclient.find_steamclient(steam_path, plat=plat)
         if own is not None:
             return own
-        raise SteamworksError(
-            f"{steamclient.library_names(plat)[0]} not found – is Steam installed? "
-            "Set the Steam folder in Settings or switch the Steam library back to automatic."
-        )
+        # Steam's own library is missing (unusual Steam folder?) – try a game's steam_api
+        # library before giving up, so the default never fails where the old one worked.
     names = platform_library_names(plat)
     here = Path(__file__).resolve().parent
     seen: set[Path] = set()

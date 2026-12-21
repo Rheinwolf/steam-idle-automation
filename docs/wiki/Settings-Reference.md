@@ -11,7 +11,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `steam_id` | auto | your 17-digit SteamID64 |
 | `language` | auto | program language |
 | `steam_path` | auto | Steam folder |
-| `steam_library` | `auto` | `auto` = a game's `steam_api64.dll`, else Steam's `steamclient64.dll`; `steamclient` = always Steam's own |
+| `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | look for a new release on start |
 | `update_auto_download` | on | download a found update in the background; ⟳ Update now then swaps it in seconds (3.6.8) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |

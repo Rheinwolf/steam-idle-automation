@@ -11,7 +11,7 @@
 | `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
 | `language` | تلقائي | لغة البرنامج |
 | `steam_path` | تلقائي | مجلد Steam |
-| `steam_library` | `auto` | ‏`auto` = ملف `steam_api64.dll` من إحدى الألعاب، وإلا `steamclient64.dll` من Steam؛ `steamclient` = دائمًا مكتبة Steam نفسها |
+| `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | البحث عن إصدار جديد عند التشغيل |
 | `update_auto_download` | مفعّل | تنزيل التحديث في الخلفية؛ ثم يبدّله ⟳ Update now خلال ثوانٍ (3.6.8) |
 | `autostart` | معطّل | التشغيل مع الحاسوب (إدخال تسجيل دخول واحد لكل إصدار) |

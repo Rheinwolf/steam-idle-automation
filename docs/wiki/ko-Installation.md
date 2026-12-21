@@ -36,7 +36,7 @@
 
 - 실행 중이고 로그인된 **Steam 클라이언트**(아이들과 도전 과제용).
 - 선택: 정확한 클라우드 플레이 시간을 위한 **Steam Web API 키** – [시작하기](ko-Getting-Started) 참고.
-- Steam 라이브러리 파일(`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`)은 설치된 게임에서 **자동으로** 찾습니다. 하나도 없으면 Steam 자체의 `steamclient64.dll`을 사용합니다.
+- 프로그램은 Steam 자체 `steamclient64.dll`(`steamclient.so` / `steamclient.dylib`)을 **자동으로** 사용합니다. 게임을 설치할 필요가 없습니다. 게임의 `steam_api64.dll`은 설정의 디버그 옵션일 뿐입니다.
 
 ## 업데이트
 
