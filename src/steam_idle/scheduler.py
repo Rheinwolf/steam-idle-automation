@@ -838,7 +838,29 @@ class Scheduler:
 
     @property
     def parallel_limit(self) -> int:
-        return self.settings.achievements_max_parallel if self.mode == MODE_ACHIEVEMENTS else self.settings.max_parallel
+        base = self.settings.achievements_max_parallel if self.mode == MODE_ACHIEVEMENTS else self.settings.max_parallel
+        cap = getattr(self, "schedule_cap", 0)
+        return max(1, min(base, cap)) if cap and cap > 0 else base
+
+    def set_schedule_cap(self, cap: int) -> None:
+        """v3.8.1: an idle schedule may lower the number of games at the same time (0 = no cap).
+
+        Games above the new limit are stopped and go back to the front of the queue."""
+        cap = max(0, int(cap or 0))
+        if cap == getattr(self, "schedule_cap", 0):
+            return
+        self.schedule_cap = cap
+        extra = []
+        with self._lock:
+            over = len(self.jobs) - self.parallel_limit
+            if over > 0:
+                extra = list(self.jobs)[-over:]
+                self._requeue.update(j.game.appid for j in extra)
+        for job in extra:
+            job.request_stop()
+        dlog_info("sched", f"Schedule cap mode={self.mode} cap={cap} stopping={len(extra)}")
+        self._wake.set()
+        self._notify()
 
     def is_alive(self) -> bool:
         return self._thread.is_alive()
