@@ -1,0 +1,31 @@
+name: Repro update dialog (temporary)
+on:
+  push:
+    branches: [claude/project-thread-lbwe2i]
+permissions:
+  contents: read
+jobs:
+  repro:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [plain, folder, installed]
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "cryptography>=44"
+      - name: Repro
+        shell: bash
+        timeout-minutes: 3
+        run: python tools/_repro/update_dialog_repro.py ${{ matrix.variant }}
