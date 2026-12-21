@@ -2,7 +2,7 @@
 ///
 /// Card numbers follow the one-column order of the page:
 /// 0 phone remote, 1 themes, 2 caches, 3 Steam account, 4 library,
-/// 5 playtime/achievements, 6 Free Packages, 7 debug log.
+/// 5 playtime/achievements, 6 Free Packages, 7 debug log, 8 stats & achievement editor (v3.8.0).
 library;
 
 /// Columns for a Settings page that is [width] logical pixels wide.
@@ -16,15 +16,15 @@ int settingsColumnsFor(double width) {
 /// to another column when something inside it opens or closes.
 const Map<int, List<List<int>>> kSettingsColumns = {
   1: [
-    [0, 1, 2, 3, 4, 5, 6, 7],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8],
   ],
   2: [
     [3, 4, 5, 7],
-    [0, 6, 1, 2],
+    [0, 6, 8, 1, 2],
   ],
   3: [
     [3, 4, 2, 7],
-    [5, 0],
+    [5, 8, 0],
     [6, 1],
   ],
 };

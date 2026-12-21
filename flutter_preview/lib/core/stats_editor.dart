@@ -102,11 +102,11 @@ class StatRow {
       name: '${j['name'] ?? ''}',
       display: '${j['display'] ?? j['name'] ?? ''}',
       kind: kStatKinds.contains(kind) ? kind : kStatInt,
-      value: (j['ok'] ?? true) == true ? StatsEditor.num(j['value']) : null,
-      defaultValue: StatsEditor.num(j['default']) ?? 0,
-      min: StatsEditor.num(j['min']),
-      max: StatsEditor.num(j['max']),
-      maxChange: StatsEditor.num(j['max_change']) ?? 0,
+      value: (j['ok'] ?? true) == true ? StatsEditor.toNum(j['value']) : null,
+      defaultValue: StatsEditor.toNum(j['default']) ?? 0,
+      min: StatsEditor.toNum(j['min']),
+      max: StatsEditor.toNum(j['max']),
+      maxChange: StatsEditor.toNum(j['max_change']) ?? 0,
       incrementOnly: j['increment_only'] == true,
       protectedStat: j['protected'] == true,
     );
@@ -173,7 +173,7 @@ class StatsEditor {
   }
 
   // -- numbers --------------------------------------------------------------------------
-  static double? num(Object? v) {
+  static double? toNum(Object? v) {
     double? d;
     if (v is num) {
       d = v.toDouble();
@@ -261,15 +261,15 @@ class StatsEditor {
       final name = '${sdef['name'] ?? ''}'.trim();
       if (kind == null || name.isEmpty) continue;
       final display = sdef['display'];
-      final perm = (num(sdef['permission']) ?? 0).toInt();
+      final perm = (toNum(sdef['permission']) ?? 0).toInt();
       out.add(StatDef(
         name: name,
         display: _localized(display is Map ? display['name'] : null, language, name),
         kind: kind,
-        defaultValue: num(sdef['default']) ?? 0,
-        min: num(sdef['min']),
-        max: num(sdef['max']),
-        maxChange: (num(sdef['maxchange']) ?? 0).abs(),
+        defaultValue: toNum(sdef['default']) ?? 0,
+        min: toNum(sdef['min']),
+        max: toNum(sdef['max']),
+        maxChange: (toNum(sdef['maxchange']) ?? 0).abs(),
         incrementOnly: _flag(sdef['incrementonly']),
         protectedStat: perm & 2 != 0,
       ));
@@ -600,11 +600,11 @@ class StatsEditor {
         final values = <String, (String, double)>{};
         (data['stats'] as Map).forEach((name, item) {
           if (item is! Map) return;
-          final v = num(item['value']);
+          final v = toNum(item['value']);
           final kind = '${item['kind'] ?? kStatInt}';
           if (v != null && (kind == kStatInt || kind == kStatFloat)) values['$name'] = (kind, v);
         });
-        out.add(StatsBackup(ent.path, (num(data['time']) ?? 0).toInt(), '${data['reason'] ?? ''}', values));
+        out.add(StatsBackup(ent.path, (toNum(data['time']) ?? 0).toInt(), '${data['reason'] ?? ''}', values));
       } catch (_) {}
     }
     out.sort((a, b) {
