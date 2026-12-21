@@ -261,6 +261,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.8.6 | Flutter interface in 17 languages, follows the system language | ✅ |
 | 3.8.7 | Fix: Python window froze on "Check for updates" | ✅ |
 | 3.8.8 | Fix: Free Packages no longer lists unreleased ("Coming soon") games | ✅ |
+| 3.9.2 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
 
 ## For developers
 

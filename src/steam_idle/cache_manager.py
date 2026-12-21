@@ -26,7 +26,8 @@ from typing import Any, Iterable, Mapping, Optional
 
 # the documents in steam_cache.db, in the order the settings list them
 CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cache", "appdetails_cache",
-                           "prices_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest")
+                           "prices_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest",
+                           "steam_tags")
 
 ACTION_CATALOG = "catalog"       # run a catalog update
 ACTION_PROFILE = "profile"       # restart the profile check softly
@@ -35,7 +36,8 @@ ACTION_EMPTY = "empty"           # empty it, the next use fills it again
 ACTION_LUDUSAVI = "ludusavi"     # v3.8.2: look for a new Ludusavi manifest (ETag, mostly "unchanged")
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
-          "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI}
+          "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,
+          "steam_tags": ACTION_EMPTY}
 
 UNIT_AUTO = "auto"
 UNIT_NEVER = "never"

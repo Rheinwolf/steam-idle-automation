@@ -249,6 +249,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.8.6 | 17 dilde Flutter arayüzü, sistem dilini izler | ✅ |
 | 3.8.7 | Düzeltme: Python penceresi "Güncellemeleri denetle"de donuyordu | ✅ |
 | 3.8.8 | Düzeltme: Free Packages artık çıkmamış ("Çok yakında") oyunları listelemiyor | ✅ |
+| 3.9.2 | Mağaza araması sekmesi: tüm Steam kataloğu, filtreler, hazır ayarlar, sahip olunan oyunları gizleme | ✅ |
 
 ## Topluluk
 

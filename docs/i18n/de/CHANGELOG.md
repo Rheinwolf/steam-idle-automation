@@ -9,6 +9,15 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### Neu – Reiter Store-Suche
+- **Den ganzen Steam-Katalog durchsuchen:** ein neuer Hauptreiter durchsucht alle zwischengespeicherten Store-Apps offline – Filter für Art, Preis, Rabatt, Achievement-Anzahl, Bewertung und Anzahl, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher, dazu eine Suchzeile (`trophäen>=5000 preis<=2`).
+- **Spiele aus der Bibliothek ausblenden** (standardmäßig an) und eine Vorlage für die **günstigsten echten Spiele**, die den Steam-Game-Count erhöhen (kein Free-to-play, nach Preis sortiert, Preisgrenze einstellbar) – anders als Free Packages sind das vollwertige Kaufspiele.
+- **Vorlagen, eigene Vorlagen, CSV-Export**, wählbare Spalten mit Preis pro Achievement, Doppelklick öffnet die Store-Seite; alle Optionen in `config.json` (`store_search_*`).
+- **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.8.8] – 2026-12-21
 
 ### Behoben – Free Packages listete unveröffentlichte Spiele

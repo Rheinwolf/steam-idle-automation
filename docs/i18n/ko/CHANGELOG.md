@@ -9,6 +9,15 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### 추가 – 상점 검색 탭
+- **Steam 카탈로그 전체 검색:** 새 메인 탭이 캐시된 모든 상점 앱을 오프라인으로 검색합니다 – 유형, 가격, 할인, 도전 과제 수, 평가 점수와 수, 출시일, 플랫폼, Steam Deck, 태그, 카테고리, 개발사, 배급사 필터와 검색 줄(`트로피>=5000 가격<=2`).
+- **라이브러리의 게임 숨기기**(기본 켜짐)와 Steam 게임 수를 늘리는 **가장 싼 진짜 게임** 프리셋(free-to-play 제외, 가격순, 가격 한도 조정 가능) – Free Packages와 달리 완전한 유료 게임입니다.
+- **프리셋, 사용자 프리셋, CSV 내보내기**, 도전 과제당 가격을 포함한 선택 가능한 열, 더블클릭으로 상점 페이지 열기; 모든 옵션은 `config.json`(`store_search_*`)에.
+- **업데이트 후:** 카탈로그가 새 항목(평가, 출시일, 플랫폼, 태그)을 Steam에 한 번 요청합니다(백그라운드에서 약 25분). 태그 이름은 Steam에서 가져와 7일간 캐시합니다.
+- **테스트:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.8.8] – 2026-12-21
 
 ### 수정됨 – Free Packages에 출시되지 않은 게임이 표시됨

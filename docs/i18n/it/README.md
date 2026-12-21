@@ -249,6 +249,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.8.6 | Interfaccia Flutter in 17 lingue, segue la lingua di sistema | ✅ |
 | 3.8.7 | Correzione: la finestra Python si bloccava su «Cerca aggiornamenti» | ✅ |
 | 3.8.8 | Fix: Free Packages non elenca più giochi non usciti («Prossimamente») | ✅ |
+| 3.9.2 | Scheda Ricerca nello Store: tutto il catalogo Steam, filtri, preset, nascondi giochi posseduti | ✅ |
 
 ## Comunità
 

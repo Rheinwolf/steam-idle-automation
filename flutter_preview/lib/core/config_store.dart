@@ -112,6 +112,7 @@ class AppConfig {
     this.savegameKeep = 10,
     this.savegameLudusavi = const {},
     this.saveEditor = const {},
+    this.storeSearch = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.wishlistCheckHours = 0,
@@ -335,6 +336,9 @@ class AppConfig {
 
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
+
+  /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
+  final Map<String, dynamic> storeSearch;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -734,6 +738,10 @@ class ConfigStore {
             saveEditor: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('save_editor_')) key: value
+            },
+            storeSearch: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('store_search_')) key: value
             },
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])

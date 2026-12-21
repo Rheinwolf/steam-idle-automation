@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "steam_tags.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -421,6 +421,10 @@ DEFAULT_EXCLUDED = {
 }
 
 
+_STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
+                         "tags", "owned")
+
+
 @dataclass
 class Settings:
     api_key: str = ""
@@ -558,6 +562,18 @@ class Settings:
     save_editor_keys: bool = True          # search in names/paths
     save_editor_values: bool = True        # search in values
     save_editor_whole: bool = False        # search: whole value only
+    # v3.9.2 Store search tab (see store_search.py) – defaults = recommended
+    store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
+    store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
+    store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
+    store_search_live: bool = True         # search while typing
+    store_search_delay_ms: int = 400       # pause after the last key before searching
+    store_search_double: str = "store"     # double-click: store | steamdb | achievements | copy
+    store_search_tag_count: int = 3        # tags shown in the Tags column
+    store_search_mark_owned: bool = True   # owned apps in green
+    store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
+    store_search_tag_language: str = ""    # "" = the language of the app
     save_editor_hex_width: int = 16        # bytes per hex row
     save_editor_endian: str = "little"     # little | big (hex number search)
     save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
@@ -770,6 +786,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import store_search as _ss
+        for key, value in _ss.options_from(settings).items():
+            setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))

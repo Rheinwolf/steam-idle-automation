@@ -249,6 +249,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.8.6 | Interfejs Flutter w 17 językach, podąża za językiem systemu | ✅ |
 | 3.8.7 | Poprawka: okno Pythona zawieszało się przy „Sprawdź aktualizacje” | ✅ |
 | 3.8.8 | Poprawka: Free Packages nie pokazuje już niewydanych gier („Wkrótce”) | ✅ |
+| 3.9.2 | Karta Wyszukiwarka sklepu: cały katalog Steam, filtry, szablony, ukrywanie posiadanych gier | ✅ |
 
 ## Społeczność
 

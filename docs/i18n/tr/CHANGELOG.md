@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### Eklendi – Mağaza araması sekmesi
+- **Tüm Steam kataloğunda arama:** yeni bir ana sekme önbellekteki tüm mağaza uygulamalarını çevrimdışı arar – tür, fiyat, indirim, başarım sayısı, inceleme puanı ve sayısı, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncı filtreleri ile bir arama satırı (`kupa>=5000 fiyat<=2`).
+- **Kütüphanedeki oyunları gizle** (varsayılan açık) ve Steam oyun sayısını artıran **en ucuz gerçek oyunlar** için hazır ayar (free-to-play yok, fiyata göre, fiyat sınırı ayarlanabilir) – Free Packages'ın aksine bunlar tam ücretli oyunlardır.
+- **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
+- **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
+- **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.8.8] – 2026-12-21
 
 ### Düzeltildi – Free Packages çıkmamış oyunları listeliyordu
