@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.2] – 2026-12-21
+
+### Adicionado – Saves fora do Steam Cloud (banco Ludusavi)
+- **Saves do manifesto aberto Ludusavi:** a janela de saves também encontra saves fora do Steam Cloud – AppData, Documentos, pasta do jogo, arquivos de configuração e (no Windows) chaves do registro. Os caminhos vêm do [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; dados do PCGamingWiki, CC BY-NC-SA 3.0), baixado sob demanda (cerca de 18 MB, ~34.000 jogos Steam), guardado no banco do cache e atualizado uma vez por semana só se mudou (ETag).
+- **Backups passam entre PCs:** cada local é salvo com um caminho portátil (`<winAppData>/Jogo`, `<base>/saves` …), então restaurar em outro PC, usuário ou unidade cai no lugar certo. Antes de cada restauração o estado atual é salvo; locais que não existem são pulados e contados.
+- **Muitas opções, padrões recomendados:** quais jogos, locais save/config, outros sistemas, prefixos Proton, registro, pasta cloud da Steam, freios de segurança, pastas de jogos extras, endereço do manifesto, carregar arquivo offline. Visão básica mais "Avançado".
+
 ## [3.7.8] – 2026-12-21
 
 ### Adicionado – Testar uma versão nova antes do lançamento

@@ -239,6 +239,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.7.6 | Sempre lo SQLite più recente in entrambi i programmi, versione nella gestione cache | ✅ |
 | 3.7.7 | Gestione cache in tempo reale e corretta, cache Free Packages con tutti i tipi | ✅ |
 | 3.7.8 | Setup di Windows di anteprima per ogni pull request (provare prima del rilascio) | ✅ |
+| 3.8.2 | Percorsi dei salvataggi fuori da Steam Cloud dal database Ludusavi | ✅ |
 
 ## Comunità
 

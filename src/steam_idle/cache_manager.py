@@ -9,7 +9,8 @@ Every cache gets the same buttons (refresh, delete, export as JSON) and its own 
   the catalog and the scans that read Steam page by page wait at least an hour.
 
 What "refresh" means depends on the cache (:data:`ACTION`): the catalog runs an update, the
-profile check starts again softly, the Free Packages search runs again, and the caches that
+profile check starts again softly, the Free Packages search runs again, the Ludusavi
+savegame manifest (v3.8.2) is downloaded again when GitHub has a newer one, and the caches that
 fill themselves on demand (App details, prices, tags, license kinds) are emptied – their next
 use asks Steam again.
 
@@ -25,15 +26,16 @@ from typing import Any, Iterable, Mapping, Optional
 
 # the documents in steam_cache.db, in the order the settings list them
 CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cache", "appdetails_cache",
-                           "prices_cache", "store_tags_cache", "license_kinds_cache")
+                           "prices_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest")
 
 ACTION_CATALOG = "catalog"       # run a catalog update
 ACTION_PROFILE = "profile"       # restart the profile check softly
 ACTION_FREE = "free"             # search the store for free packages again
 ACTION_EMPTY = "empty"           # empty it, the next use fills it again
+ACTION_LUDUSAVI = "ludusavi"     # v3.8.2: look for a new Ludusavi manifest (ETag, mostly "unchanged")
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
-          "license_kinds_cache": ACTION_EMPTY}
+          "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI}
 
 UNIT_AUTO = "auto"
 UNIT_NEVER = "never"
@@ -41,7 +43,7 @@ UNITS: tuple[str, ...] = (UNIT_AUTO, UNIT_NEVER, "minutes", "hours", "days")
 UNIT_SECONDS = {"minutes": 60, "hours": 3600, "days": 86400}
 EVERY_MAX = 999
 # the shortest interval per cache: Steam answers politely only when it is asked politely
-FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 60, "free_cache": 60}
+FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 60, "free_cache": 60, "ludusavi_manifest": 60}
 DEFAULT_FLOOR_MINUTES = 15
 TICK_SECONDS = 60                # how often the apps look whether a cache is due
 

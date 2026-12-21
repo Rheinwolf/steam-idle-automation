@@ -244,6 +244,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.7.6 | Immer die neueste SQLite in beiden Programmen, Version in der Cache-Verwaltung | ✅ |
 | 3.7.7 | Cache-Verwaltung live und korrekt, Free-Packages-Cache mit allen Arten | ✅ |
 | 3.7.8 | Vorab-Windows-Setup für jeden Pull Request (vor dem Release testen) | ✅ |
+| 3.8.2 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
 
 ## Community
 

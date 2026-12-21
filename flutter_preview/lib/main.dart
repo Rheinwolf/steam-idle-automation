@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
@@ -34,6 +35,7 @@ import 'core/profile_features.dart';
 import 'core/live_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
+import 'core/ludusavi.dart';
 import 'core/savegames.dart';
 import 'core/stats_dashboard.dart';
 import 'core/autostart.dart';
@@ -59,7 +61,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.8';
+const String kAppVersion = '3.8.2';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -344,6 +346,9 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _freeWatchTimer;
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
+  LudOptions _ludOpts = LudOptions(); // v3.8.2: Ludusavi savegame places
+  LudManifest? _ludManifest;
+  bool _ludBusy = false;
   List<String> _collRules = const ['tag', 'playtime'];
   String _collPrefix = CollectionsTidy.defaultPrefix;
   int _wishHours = 0;
@@ -3482,6 +3487,120 @@ class _PreviewShellState extends State<PreviewShell>
     return '${two(d.day)}.${two(d.month)}.${d.year} ${two(d.hour)}:${two(d.minute)}';
   }
 
+  // -- v3.8.2: Ludusavi manifest (save places beyond Steam Cloud) ------------------------
+
+  LudManifest _lud() {
+    final dir = CacheDir.of(_cacheDataDir);
+    final m = _ludManifest;
+    if (m != null && m.cacheDir == dir) return m;
+    return _ludManifest = LudManifest(dir);
+  }
+
+  /// Looks for a new manifest (ETag). False when an update is already running.
+  Future<bool> _ludUpdate({bool force = false, void Function(LudFetchResult)? done}) async {
+    if (_ludBusy) return false;
+    _ludBusy = true;
+    final man = _lud();
+    unawaited(() async {
+      LudFetchResult res;
+      try {
+        res = await man.update(_ludOpts.url, force: force);
+      } catch (e) {
+        res = LudFetchResult(false, games: man.count, detail: '$e', error: true);
+      }
+      _ludBusy = false;
+      _addLog(
+          res.error
+              ? tr('Ludusavi-Datenbank konnte nicht geladen werden: {0}', [res.detail])
+              : res.changed
+                  ? tr('Ludusavi-Datenbank aktualisiert: {0} Steam-Spiele mit bekannten Spielstand-Orten.', ['${res.games}'])
+                  : tr('Ludusavi-Datenbank ist aktuell ({0} Steam-Spiele).', ['${res.games}']),
+          tag: 'cache',
+          severity: res.error ? 'warn' : 'info');
+      done?.call(res);
+    }());
+    return true;
+  }
+
+  String _ludStatus() {
+    final m = _lud();
+    if (m.count == 0) {
+      return tr('Datenbank noch nicht geladen – sie wird beim ersten Füllen der Liste geholt (etwa 18 MB).');
+    }
+    return tr('Datenbank: {0} Steam-Spiele mit bekannten Spielstand-Orten · Stand {1}', [_fmtNum(m.count), _saveWhen(m.fetched)]);
+  }
+
+  /// Ludusavi places of the games in scope (the file search runs in a background isolate).
+  Future<List<LudFound>> _ludFind(String steam, int account, LudOptions o) async {
+    if (!o.enabled || o.scope == kLudScopeOff) return [];
+    final man = _lud();
+    if (man.count == 0 || man.due()) await man.update(o.url);
+    if (man.count == 0) return [];
+    final roots = await StorageScan.libraryFolders(steam);
+    final installdirs = Ludusavi.installdirsOf(roots);
+    final ids = <int>{...installdirs.keys};
+    if (o.scope == kLudScopeLibrary) ids.addAll(_games.map((g) => g.appid));
+    final entries = <int, Map<String, dynamic>>{};
+    for (final id in ids) {
+      final e = man.get(id);
+      if (e != null) entries[id] = e;
+    }
+    final accounts = account != 0 ? [account] : await Savegames.accounts(steam);
+    final skip = o.includeCloud ? [for (final a in accounts) [steam, 'userdata', '$a'].join(Platform.pathSeparator)] : <String>[];
+    final names = {for (final id in entries.keys) id: _gameName(id)};
+    final found = await Isolate.run(() {
+      final ctx = Ludusavi.systemContext(roots, o.extraRoots, account: account);
+      final out = <LudFound>[];
+      for (final e in entries.entries) {
+        final f = Ludusavi.locate(e.key, e.value, ctx, o, installdirs: installdirs, skip: skip);
+        if (o.proton && ctx.os == 'linux') {
+          for (final root in roots) {
+            final p = Ludusavi.protonContext(root, e.key, account: account);
+            if (p == null) continue;
+            final more = Ludusavi.locate(e.key, e.value, p, o,
+                installdirs: installdirs, skip: [...skip, ...f.locations.map((l) => l.path)]);
+            for (final l in more.locations) {
+              if (l.portable.startsWith('<')) l.portable = '<proton>${l.portable}';
+            }
+            f.locations.addAll(more.locations);
+          }
+        }
+        final label = names[e.key] ?? '';
+        if (label.isNotEmpty && !label.startsWith('App ')) f.name = label;
+        if (f.locations.isNotEmpty || f.registry.isNotEmpty) out.add(f);
+      }
+      return out;
+    });
+    return found;
+  }
+
+  Future<void> _showSavePlaces(SaveSet s) async {
+    final p = AppPalette.of(widget.preset);
+    TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+    final rows = <Widget>[
+      if (s.path != null)
+        ListTile(dense: true, title: Text(s.path!, style: cell()), subtitle: Text(tr('Cloud-Ordner'), style: cell(p.muted))),
+      for (final l in s.locations)
+        ListTile(
+            dense: true,
+            title: Text(l.path, style: cell()),
+            subtitle: Text(
+                '${l.kind == 'dir' ? tr('Ordner') : tr('Datei')} · ${l.portable} · ${l.files} ${tr('Dateien')} · ${StorageScan.humanSize(l.size)}',
+                style: cell(p.muted))),
+      for (final r in s.registry)
+        ListTile(dense: true, title: Text(r.key, style: cell()), subtitle: Text(tr('Registry'), style: cell(p.muted))),
+    ];
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        title: Text(tr('Spielstand-Orte – {0}', [s.name]), style: TextStyle(color: p.text)),
+        content: SizedBox(width: 760, height: 380, child: ListView(children: rows)),
+        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen')))],
+      ),
+    );
+  }
+
   Future<void> _openSavegames() async {
     final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
     if (!mounted) return;
@@ -3502,13 +3621,40 @@ class _PreviewShellState extends State<PreviewShell>
     var tab = 0;
     var status = tr('Lese Spielstände …');
     var started = false;
+    var lud = _ludOpts;
+    var ludStatus = _ludStatus();
+    final ludMaxFilesCtrl = TextEditingController(text: '${lud.maxFiles}');
+    final ludMaxMbCtrl = TextEditingController(text: '${lud.maxMb}');
+    final ludRootsCtrl = TextEditingController(text: lud.extraRoots.join('; '));
+    final ludUrlCtrl = TextEditingController(text: lud.url);
+    final ludFileCtrl = TextEditingController();
+
+    LudOptions ludRead({bool? enabled, String? scope, bool? save, bool? config, bool? untagged, bool? otherOs,
+            bool? proton, bool? registry, bool? cloud}) =>
+        LudOptions(
+          enabled: enabled ?? lud.enabled,
+          scope: scope ?? lud.scope,
+          tagSave: save ?? lud.tagSave,
+          tagConfig: config ?? lud.tagConfig,
+          untagged: untagged ?? lud.untagged,
+          otherOs: otherOs ?? lud.otherOs,
+          proton: proton ?? lud.proton,
+          registry: registry ?? lud.registry,
+          includeCloud: cloud ?? lud.includeCloud,
+          maxFiles: Ludusavi.normalizeInt(ludMaxFilesCtrl.text, 20000, 1, 1000000),
+          maxMb: Ludusavi.normalizeInt(ludMaxMbCtrl.text, 4096, 1, 1000000),
+          extraRoots: Ludusavi.normalizeRoots(ludRootsCtrl.text),
+          url: Ludusavi.normalizeUrl(ludUrlCtrl.text),
+        );
 
     Future<void> applyOptions() async {
       final text = dirCtrl.text.trim();
       final def = '$_dataDir${Platform.pathSeparator}savegames';
       _saveDir = text == def ? '' : text;
       _saveKeep = Savegames.normalizeKeep(keepCtrl.text);
-      await ConfigStore.savePatch({'savegame_dir': _saveDir, 'savegame_keep': _saveKeep});
+      lud = ludRead();
+      _ludOpts = lud;
+      await ConfigStore.savePatch({'savegame_dir': _saveDir, 'savegame_keep': _saveKeep, ...lud.toConfig()});
     }
 
     await showDialog<void>(
@@ -3525,10 +3671,21 @@ class _PreviewShellState extends State<PreviewShell>
             busy = true;
             status = tr('Lese Spielstände …');
           });
-          final s = await Savegames.scan(steamDir.path, account: account, names: _gameName);
+          var s = await Savegames.scan(steamDir.path, account: account, names: _gameName);
+          final o = ludRead();
+          if (o.enabled && o.scope != kLudScopeOff) {
+            setD(() => status = tr('Suche Spielstand-Orte …'));
+            try {
+              final found = await _ludFind(steamDir.path, account, o);
+              s = Savegames.merge(o.includeCloud ? s : [], found, account: account);
+            } catch (e) {
+              _addLog(tr('Ludusavi-Datenbank konnte nicht geladen werden: {0}', ['$e']), tag: 'savegames', severity: 'warn');
+            }
+          }
           final b = await Savegames.listBackups(_saveDirPath);
           if (!ctx.mounted) return;
           setD(() {
+            ludStatus = _ludStatus();
             saves = s;
             backups = b;
             picked.clear();
@@ -3552,10 +3709,17 @@ class _PreviewShellState extends State<PreviewShell>
           var size = 0;
           for (final item in items) {
             try {
-              final b = await Savegames.backup(item, _saveDirPath, keep: _saveKeep);
+              final b = await Savegames.backup(item, _saveDirPath,
+                  keep: _saveKeep, maxFiles: lud.maxFiles, maxBytes: lud.maxMb * 1024 * 1024, registry: lud.registry);
               done++;
               size += b.size;
               _addLog(tr('Spielstände: Sicherung von {0} ({1}) -> {2}', [item.name, '${item.appid}', b.path]), tag: 'savegames');
+            } on SaveTooBig catch (e) {
+              _addLog(
+                  tr('Nicht gesichert: {0} ({1}) ist größer als die Sicherheitsbremse erlaubt ({2}). Stimmt das, unter „Erweitert“ hochsetzen.',
+                      [item.name, '${item.appid}', e.detail]),
+                  tag: 'savegames',
+                  severity: 'warn');
             } on FileSystemException catch (e) {
               _addLog(tr('Spielstände: Sicherung von {0} ({1}) fehlgeschlagen: {2}', [item.name, '${item.appid}', e.message]),
                   tag: 'savegames', severity: 'warn');
@@ -3611,10 +3775,19 @@ class _PreviewShellState extends State<PreviewShell>
             if (!ok) return;
           }
           await applyOptions();
-          final res = await Savegames.restore(item, Savegames.targetFor(steamDir.path, acc, item.appid), _saveDirPath, account: acc);
-          final msg = res.ok
+          final roots = await StorageScan.libraryFolders(steamDir.path);
+          final resolve = Ludusavi.resolver(item.appid, _lud(),
+              steamRoots: roots, extraRoots: lud.extraRoots, account: acc, installdirs: Ludusavi.installdirsOf(roots));
+          final res = await Savegames.restore(
+              item, item.hasRemote ? Savegames.targetFor(steamDir.path, acc, item.appid) : null, _saveDirPath,
+              account: acc, resolve: resolve, registry: lud.registry);
+          var msg = res.ok
               ? tr('{0} Dateien von {1} zurückgespielt. Sicherheitskopie: {2}', ['${res.files}', name, res.safetyBackup ?? '–'])
               : tr('Zurückspielen fehlgeschlagen: {0}', [res.detail]);
+          if (res.ok && res.skipped > 0) {
+            msg += ' ${tr('{0} Dateien übersprungen (ihr Ort existiert auf diesem PC nicht).', ['${res.skipped}'])}';
+          }
+          if (res.ok && res.registry > 0) msg += ' ${tr('{0} Registry-Dateien importiert.', ['${res.registry}'])}';
           _addLog(msg, tag: 'savegames', severity: res.ok ? 'info' : 'warn');
           await load();
           if (!ctx.mounted) return;
@@ -3630,11 +3803,11 @@ class _PreviewShellState extends State<PreviewShell>
           backgroundColor: p.surface,
           title: Text(tr('Spielstände (Steam Cloud)'), style: TextStyle(color: p.text)),
           content: SizedBox(
-            width: 880,
-            height: 560,
+            width: 900,
+            height: 680,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                  tr('Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.'),
+                  '${tr('Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.')} ${tr('Mit der Ludusavi-Datenbank umfasst die Sicherung auch Spielstände außerhalb der Steam Cloud (AppData, Dokumente, Spielordner, Registry).')}',
                   style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
               const SizedBox(height: 8),
               Row(children: [
@@ -3665,6 +3838,170 @@ class _PreviewShellState extends State<PreviewShell>
               Text(tr('(0 = alle behalten; Sicherheitskopien vor dem Zurückspielen werden nie gelöscht)'),
                   style: TextStyle(color: p.muted, fontSize: 11)),
               const SizedBox(height: 6),
+              // v3.8.2: Ludusavi – basic row + "Erweitert"
+              Text(tr('Spielstände außerhalb der Steam Cloud (Ludusavi-Datenbank)'),
+                  style: TextStyle(color: p.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+              Row(children: [
+                Checkbox(
+                    key: const ValueKey('lud_enable'),
+                    value: lud.enabled,
+                    onChanged: busy ? null : (v) => setD(() => lud = ludRead(enabled: v == true))),
+                Expanded(
+                    child: Text(tr('Ludusavi-Datenbank nutzen (Spielstand-Ordner, Einstellungen, Registry-Schlüssel)'),
+                        style: cell())),
+                Text(tr('Prüfen:'), style: cell()),
+                const SizedBox(width: 6),
+                DropdownButton<String>(
+                  key: const ValueKey('lud_scope'),
+                  value: lud.scope,
+                  dropdownColor: p.surface,
+                  style: cell(),
+                  items: [
+                    DropdownMenuItem(value: kLudScopeLibrary, child: Text(tr('alle Spiele der Bibliothek (empfohlen)'))),
+                    DropdownMenuItem(value: kLudScopeInstalled, child: Text(tr('nur installierte Spiele'))),
+                    DropdownMenuItem(value: kLudScopeOff, child: Text(tr('nur Steam-Cloud-Ordner'))),
+                  ],
+                  onChanged: busy ? null : (v) => setD(() => lud = ludRead(scope: v)),
+                ),
+              ]),
+              Row(children: [
+                Expanded(child: Text(ludStatus, key: const ValueKey('lud_status'), style: TextStyle(color: p.muted, fontSize: 11.5))),
+                TextButton(
+                  key: const ValueKey('lud_update'),
+                  onPressed: () async {
+                    await applyOptions();
+                    setD(() => ludStatus = tr('Suche nach einer neuen Ludusavi-Datenbank …'));
+                    final ok = await _ludUpdate(done: (_) {
+                      if (ctx.mounted) {
+                        setD(() => ludStatus = _ludStatus());
+                        unawaited(load());
+                      }
+                    });
+                    if (!ok) setD(() => ludStatus = tr('Die Datenbank wird gerade schon aktualisiert.'));
+                  },
+                  child: Text(tr('Datenbank aktualisieren')),
+                ),
+              ]),
+              Theme(
+                data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  key: const ValueKey('lud_advanced'),
+                  dense: true,
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(tr('Erweitert'), style: cell(p.accent)),
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 230),
+                      child: SingleChildScrollView(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Wrap(spacing: 4, children: [
+                            for (final (label, value, set) in [
+                              (tr('Orte mit Kennzeichen „save“ (empfohlen)'), lud.tagSave, (bool v) => ludRead(save: v)),
+                              (tr('Orte mit Kennzeichen „config“ – Einstellungen, Tastenbelegung (empfohlen)'), lud.tagConfig,
+                                  (bool v) => ludRead(config: v)),
+                              (tr('Orte ohne Kennzeichen (empfohlen)'), lud.untagged, (bool v) => ludRead(untagged: v)),
+                              (tr('Auch Orte prüfen, die für ein anderes Betriebssystem eingetragen sind'), lud.otherOs,
+                                  (bool v) => ludRead(otherOs: v)),
+                              (tr('Linux: in Proton-Präfixen suchen (empfohlen)'), lud.proton, (bool v) => ludRead(proton: v)),
+                              (tr('Windows: Registry-Schlüssel sichern und zurückspielen (empfohlen)'), lud.registry,
+                                  (bool v) => ludRead(registry: v)),
+                              (tr('Steams eigenen Cloud-Ordner weiter mitsichern (empfohlen)'), lud.includeCloud,
+                                  (bool v) => ludRead(cloud: v)),
+                            ])
+                              SizedBox(
+                                width: 420,
+                                child: CheckboxListTile(
+                                  dense: true,
+                                  contentPadding: EdgeInsets.zero,
+                                  controlAffinity: ListTileControlAffinity.leading,
+                                  value: value,
+                                  title: Text(label, style: cell()),
+                                  onChanged: (v) => setD(() => lud = set(v == true)),
+                                ),
+                              ),
+                          ]),
+                          Row(children: [
+                            SizedBox(
+                                width: 260,
+                                child: TextField(
+                                    controller: ludMaxFilesCtrl,
+                                    style: cell(),
+                                    keyboardType: TextInputType.number,
+                                    decoration: InputDecoration(
+                                        labelText: tr('Sicherheitsbremse – höchstens Dateien pro Spiel:'), isDense: true))),
+                            const SizedBox(width: 12),
+                            SizedBox(
+                                width: 200,
+                                child: TextField(
+                                    controller: ludMaxMbCtrl,
+                                    style: cell(),
+                                    keyboardType: TextInputType.number,
+                                    decoration: InputDecoration(labelText: tr('höchstens MB pro Spiel:'), isDense: true))),
+                          ]),
+                          TextField(
+                              controller: ludRootsCtrl,
+                              style: cell(),
+                              decoration:
+                                  InputDecoration(labelText: tr('Weitere Spieleordner (<root>, mit ; getrennt):'), isDense: true)),
+                          TextField(
+                              controller: ludUrlCtrl,
+                              style: cell(),
+                              decoration: InputDecoration(labelText: tr('Manifest-Adresse (nur https):'), isDense: true)),
+                          Row(children: [
+                            Expanded(
+                              child: TextField(
+                                  controller: ludFileCtrl,
+                                  style: cell(),
+                                  decoration: InputDecoration(labelText: tr('Manifest-Datei (Pfad)'), isDense: true)),
+                            ),
+                            TextButton(
+                              onPressed: () async {
+                                var n = 0;
+                                try {
+                                  n = _lud().importText(await File(ludFileCtrl.text.trim()).readAsString());
+                                } catch (_) {}
+                                if (!ctx.mounted) return;
+                                setD(() {
+                                  ludStatus = _ludStatus();
+                                  status = n > 0
+                                      ? tr('Manifest-Datei geladen: {0} Steam-Spiele.', ['$n'])
+                                      : tr('Ludusavi-Datenbank konnte nicht geladen werden: {0}', ['0']);
+                                });
+                                if (n > 0) unawaited(load());
+                              },
+                              child: Text(tr('Manifest-Datei laden …')),
+                            ),
+                          ]),
+                          Wrap(spacing: 6, children: [
+                            TextButton(
+                              onPressed: () async {
+                                await applyOptions();
+                                setD(() => ludStatus = tr('Suche nach einer neuen Ludusavi-Datenbank …'));
+                                await _ludUpdate(
+                                    force: true,
+                                    done: (_) {
+                                      if (ctx.mounted) {
+                                        setD(() => ludStatus = _ludStatus());
+                                        unawaited(load());
+                                      }
+                                    });
+                              },
+                              child: Text(tr('Komplett neu laden')),
+                            ),
+                            TextButton(onPressed: () => _openSteamUrl(kLudProjectUrl), child: const Text('Ludusavi Manifest (GitHub)')),
+                            TextButton(onPressed: () => _openSteamUrl(kLudDataSourceUrl), child: const Text('PCGamingWiki')),
+                          ]),
+                          Text(
+                              tr('Spielstand-Pfade: {0}. Die Datenbank wird von GitHub geladen und im Cache abgelegt; sie gehört nicht zur App.',
+                                  [kLudLicenseText]),
+                              style: TextStyle(color: p.muted, fontSize: 11)),
+                        ]),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
               Row(children: [
                 ChoiceChip(
                     key: const ValueKey('save_tab_games'),
@@ -3692,8 +4029,14 @@ class _PreviewShellState extends State<PreviewShell>
                             onChanged: busy ? null : (v) => setD(() => v == true ? picked.add(i) : picked.remove(i)),
                             title: Text('${s.name} · AppID ${s.appid}', style: cell()),
                             subtitle: Text(
-                                '${s.files} ${tr('Dateien')} · ${StorageScan.humanSize(s.size)} · ${tr('Letzte Änderung')}: ${_saveWhen(s.modified)}',
+                                '${{'cloud': tr('Steam Cloud'), 'ludusavi': 'Ludusavi', 'both': tr('Cloud + Ludusavi')}[s.source]} · ${s.files} ${tr('Dateien')} · ${StorageScan.humanSize(s.size)} · ${tr('Letzte Änderung')}: ${_saveWhen(s.modified)}',
                                 style: cell(p.muted)),
+                            secondary: IconButton(
+                              key: ValueKey('save_places_$i'),
+                              tooltip: tr('Orte anzeigen'),
+                              icon: Icon(Icons.folder_open, size: 18, color: p.muted),
+                              onPressed: () => unawaited(_showSavePlaces(s)),
+                            ),
                           );
                         })
                     : ListView.builder(
@@ -3756,6 +4099,11 @@ class _PreviewShellState extends State<PreviewShell>
     );
     dirCtrl.dispose();
     keepCtrl.dispose();
+    ludMaxFilesCtrl.dispose();
+    ludMaxMbCtrl.dispose();
+    ludRootsCtrl.dispose();
+    ludUrlCtrl.dispose();
+    ludFileCtrl.dispose();
   }
 
   // -- Library tidy-up: Steam collections (D) -----------------------------------
@@ -4783,6 +5131,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freeWatchClaim = userState.config.freeWatchClaim;
           _saveDir = userState.config.savegameDir;
           _saveKeep = userState.config.savegameKeep;
+          _ludOpts = LudOptions.fromConfig(userState.config.savegameLudusavi);
           _collRules = userState.config.collectionsRules;
           _collPrefix = userState.config.collectionsPrefix;
           _wishHours = userState.config.wishlistCheckHours;
@@ -9045,6 +9394,7 @@ class _PreviewShellState extends State<PreviewShell>
         'prices_cache': 'Preise',
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
+        'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
       }[doc] ??
       doc);
 
@@ -9160,6 +9510,8 @@ class _PreviewShellState extends State<PreviewShell>
         _catalog = null;
       case 'prices_cache':
         _catalogPricesStop = true;
+      case 'ludusavi_manifest':
+        _ludManifest = null;
     }
   }
 
@@ -9191,6 +9543,9 @@ class _PreviewShellState extends State<PreviewShell>
         // v3.7.7: keep the list, walk the Store again and add what is new
         unawaited(_startFreeStoreScan(tr('Cache-Regel')));
         return true;
+      case kCacheActionLudusavi:
+        if (!manual && !_ludOpts.enabled) return false;
+        return _ludUpdate();
     }
     // caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
     // the next use asks Steam again; only "Löschen" empties a cache
@@ -9739,6 +10094,7 @@ class _PreviewShellState extends State<PreviewShell>
       'wishlist_country': _wishCountry,
       'savegame_dir': _saveDir,
       'savegame_keep': _saveKeep,
+      ..._ludOpts.toConfig(),
       'collections_rules': _collRules,
       'collections_prefix': _collPrefix,
       'cards_parallel': _cardsParallel,

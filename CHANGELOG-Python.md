@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.8.2] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +12 (`tests/test_ludusavi.py`)
+
 ## [3.7.8] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -14,11 +14,19 @@ Safety rules:
 
 The backup folder can live anywhere (USB stick, cloud drive), which is how saves
 move to another PC: copy the folder, pick it there, restore.
+
+v3.8.2: besides Steam's cloud folder a backup can hold the save locations the Ludusavi
+manifest names (see :mod:`ludusavi`): ``files/<n>/…`` per found file/folder, each recorded in
+``backup.json`` with its *portable* path (``<winAppData>/Game``), and on Windows the game's
+registry keys as ``registry/<n>.reg`` (``reg export`` / ``reg import``).
 """
 from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
+import tempfile
 import time
 import zipfile
 from dataclasses import dataclass, field
@@ -38,11 +46,20 @@ SKIP_APPIDS = {7, 760, 241100}
 class SaveSet:
     account: int
     appid: int
-    path: Path
+    path: Optional[Path]          # Steam's cloud folder (.../remote); None = only Ludusavi places
     files: int = 0
     size: int = 0
     modified: float = 0.0
     name: str = ""
+    locations: list = field(default_factory=list)   # ludusavi.Location
+    registry: list = field(default_factory=list)    # ludusavi.RegistryKey
+
+    @property
+    def source(self) -> str:
+        """"cloud", "ludusavi" or "both" – shown in the list."""
+        cloud = self.path is not None
+        extra = bool(self.locations or self.registry)
+        return "both" if cloud and extra else ("ludusavi" if extra else "cloud")
 
 
 @dataclass
@@ -54,6 +71,9 @@ class Backup:
     size: int = 0
     tag: str = TAG_MANUAL
     name: str = ""
+    locations: list = field(default_factory=list)   # [{"n", "portable", "original", "kind"}]
+    registry: list = field(default_factory=list)    # [{"n", "key"}]
+    has_remote: bool = True
 
 
 @dataclass
@@ -62,6 +82,12 @@ class RestoreResult:
     files: int = 0
     safety_backup: Optional[Path] = None
     detail: str = ""
+    skipped: int = 0              # files whose place has no meaning on this PC
+    registry: int = 0             # registry files imported
+
+
+class TooBigError(OSError):
+    """A game's saves are larger than the safety brake allows."""
 
 
 def normalize_keep(value) -> int:
@@ -156,32 +182,133 @@ def _unique(path: Path) -> Path:
     return path
 
 
+def merge(saves: list[SaveSet], found: Iterable, account: int = 0) -> list[SaveSet]:
+    """Add the Ludusavi finds (``ludusavi.Found``) to the cloud folders, one row per game."""
+    by_app: dict[int, SaveSet] = {}
+    out = list(saves)
+    for s in out:
+        by_app.setdefault(s.appid, s)
+    for f in found:
+        s = by_app.get(f.appid)
+        if s is None:
+            s = SaveSet(account, f.appid, None, name=f.name)
+            by_app[f.appid] = s
+            out.append(s)
+        s.locations = list(f.locations)
+        s.registry = list(f.registry)
+        s.files += f.files
+        s.size += f.size
+        s.modified = max(s.modified, f.modified)
+        if (not s.name or s.name.startswith("App ")) and f.name:
+            s.name = f.name
+    out.sort(key=lambda s: (s.name.lower(), s.account))
+    return out
+
+
+def _location_files(loc) -> Iterable[tuple[Path, str]]:
+    """(file, path inside files/<n>/) for one Ludusavi location."""
+    root = Path(loc.path)
+    if loc.kind == "file":
+        if root.is_file():
+            yield root, root.name
+        return
+    for p in _iter_files(root):
+        yield p, p.relative_to(root).as_posix()
+
+
+def _reg_export(key: str, out: Path) -> bool:
+    """``reg export`` one key (Windows only). False when the key is missing or reg.exe fails."""
+    if not sys.platform.startswith("win"):
+        return False
+    try:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        res = subprocess.run(["reg", "export", key.replace("/", "\\"), str(out), "/y"],
+                             capture_output=True, timeout=60, creationflags=flags)
+        return res.returncode == 0 and out.is_file()
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _reg_import(path: Path) -> bool:
+    if not sys.platform.startswith("win"):
+        return False
+    try:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        res = subprocess.run(["reg", "import", str(path)], capture_output=True, timeout=60, creationflags=flags)
+        return res.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int = DEFAULT_KEEP,
-           now: Optional[float] = None) -> Backup:
-    """Pack ``save.path`` into ``dest_root/<appid>/<stamp>.zip``."""
+           now: Optional[float] = None, max_files: int = 0, max_bytes: int = 0,
+           registry: bool = True) -> Backup:
+    """Pack ``save.path`` (+ its Ludusavi places) into ``dest_root/<appid>/<stamp>.zip``."""
     now = time.time() if now is None else now
+    if max_files and save.files > max_files:
+        raise TooBigError(f"{save.files} files > {max_files}")
+    if max_bytes and save.size > max_bytes:
+        raise TooBigError(f"{save.size} bytes > {max_bytes}")
     folder = dest_root / str(save.appid)
     folder.mkdir(parents=True, exist_ok=True)
     suffix = "" if tag == TAG_MANUAL else f"-{tag}"
     target = _unique(folder / f"{_stamp(now)}{suffix}.zip")
     files = size = 0
+    locations: list[dict] = []
+    reg_meta: list[dict] = []
     tmp = target.with_suffix(".part")
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for p in _iter_files(save.path):
-            rel = p.relative_to(save.path).as_posix()
-            zf.write(p, f"remote/{rel}")
-            files += 1
-            try:
-                size += p.stat().st_size
-            except OSError:
-                pass
-        zf.writestr(MANIFEST, json.dumps({
-            "appid": save.appid, "name": save.name, "account": save.account, "created": now,
-            "files": files, "size": size, "tag": tag, "tool": "Steam Idle Automation"}, indent=1))
+    try:
+        with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            if save.path is not None:
+                for p in _iter_files(save.path):
+                    rel = p.relative_to(save.path).as_posix()
+                    zf.write(p, f"remote/{rel}")
+                    files += 1
+                    try:
+                        size += p.stat().st_size
+                    except OSError:
+                        pass
+            for n, loc in enumerate(save.locations):
+                count = 0
+                for p, rel in _location_files(loc):
+                    try:
+                        zf.write(p, f"files/{n}/{rel}")
+                    except OSError:
+                        continue
+                    count += 1
+                    files += 1
+                    try:
+                        size += p.stat().st_size
+                    except OSError:
+                        pass
+                locations.append({"n": n, "portable": loc.portable, "original": loc.path,
+                                  "kind": loc.kind, "files": count})
+            if registry and save.registry:
+                with tempfile.TemporaryDirectory() as td:
+                    for n, key in enumerate(save.registry):
+                        out = Path(td) / f"{n}.reg"
+                        if _reg_export(key.key, out):
+                            zf.write(out, f"registry/{n}.reg")
+                            reg_meta.append({"n": n, "key": key.key})
+            meta = {"appid": save.appid, "name": save.name, "account": save.account, "created": now,
+                    "files": files, "size": size, "tag": tag, "tool": "Steam Idle Automation",
+                    "remote": save.path is not None}
+            if locations:
+                meta["locations"] = locations
+            if reg_meta:
+                meta["registry"] = reg_meta
+            zf.writestr(MANIFEST, json.dumps(meta, indent=1, sort_keys=True))
+    except BaseException:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
     tmp.replace(target)
     if keep > 0:
         prune(dest_root, save.appid, keep)
-    return Backup(target, save.appid, now, files, size, tag, save.name)
+    return Backup(target, save.appid, now, files, size, tag, save.name, locations, reg_meta,
+                  save.path is not None)
 
 
 def read_backup(path: Path) -> Optional[Backup]:
@@ -191,9 +318,12 @@ def read_backup(path: Path) -> Optional[Backup]:
     except (OSError, KeyError, ValueError, zipfile.BadZipFile):
         return None
     try:
+        locs = [x for x in (meta.get("locations") or []) if isinstance(x, dict)]
+        regs = [x for x in (meta.get("registry") or []) if isinstance(x, dict)]
         return Backup(path, int(meta.get("appid", 0)), float(meta.get("created", 0)),
                       int(meta.get("files", 0)), int(meta.get("size", 0)),
-                      str(meta.get("tag", TAG_MANUAL)), str(meta.get("name", "")))
+                      str(meta.get("tag", TAG_MANUAL)), str(meta.get("name", "")),
+                      locs, regs, bool(meta.get("remote", True)))
     except (TypeError, ValueError):
         return None
 
@@ -228,49 +358,118 @@ def prune(dest_root: Path, appid: int, keep: int) -> list[Path]:
     return removed
 
 
-def _safe_member(name: str) -> Optional[PurePosixPath]:
-    if not name.startswith("remote/") or name.endswith("/"):
+def _safe_rel(name: str, prefix: str) -> Optional[PurePosixPath]:
+    if not name.startswith(prefix) or name.endswith("/"):
         return None
-    rel = PurePosixPath(name[len("remote/"):])
-    if rel.is_absolute() or ".." in rel.parts or not rel.parts or ":" in rel.parts[0]:
+    rel = PurePosixPath(name[len(prefix):])
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts or ":" in rel.parts[0] or "\\" in name:
         return None
     return rel
 
 
-def restore(item: Backup, target: Path, dest_root: Path, *, account: int = 0,
-            now: Optional[float] = None) -> RestoreResult:
-    """Unpack ``item`` into ``target`` (a ``.../remote`` folder) after a safety backup."""
+def _loc_n(loc: dict) -> int:
+    try:
+        return int(loc.get("n", -1))
+    except (TypeError, ValueError):
+        return -1
+
+
+def _safe_member(name: str) -> Optional[PurePosixPath]:
+    return _safe_rel(name, "remote/")
+
+
+def _extract(zf: zipfile.ZipFile, m: zipfile.ZipInfo, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with zf.open(m) as src, open(out, "wb") as dst:
+        dst.write(src.read())
+    ts = time.mktime(m.date_time + (0, 0, -1))
+    try:
+        os.utime(out, (ts, ts))
+    except (OSError, OverflowError, ValueError):
+        pass
+
+
+def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: int = 0,
+            now: Optional[float] = None, resolve: Optional[Callable[[dict], Optional[Path]]] = None,
+            registry: bool = True) -> RestoreResult:
+    """Unpack ``item`` after a safety backup of everything it will overwrite.
+
+    ``target`` is the ``.../remote`` folder for Steam's cloud files. ``resolve`` turns one
+    recorded Ludusavi location (``{"portable", "original", "kind"}``) into its place on this PC;
+    without it the original path is used. Locations it cannot place are skipped and counted.
+    """
+    places: dict[int, Optional[Path]] = {}
+    for loc in item.locations:
+        n = _loc_n(loc)
+        if n < 0:
+            continue
+        place = resolve(loc) if resolve else None
+        if place is None and not resolve:
+            orig = str(loc.get("original") or "")
+            place = Path(orig) if orig and os.path.isabs(orig) else None
+        places[n] = place
     safety: Optional[Path] = None
-    if target.is_dir() and any(_iter_files(target)):
-        current = SaveSet(account, item.appid, target, name=item.name)
+    current = SaveSet(account, item.appid, target if (target is not None and target.is_dir()
+                                                      and any(_iter_files(target))) else None, name=item.name)
+    from .ludusavi import Location
+    for loc in item.locations:
+        place = places.get(_loc_n(loc))
+        if place is not None and place.exists():
+            current.locations.append(Location(str(place), str(loc.get("portable") or ""),
+                                              "dir" if place.is_dir() else "file"))
+    if current.path is not None or current.locations:
         try:
-            safety = backup(current, dest_root, tag=TAG_BEFORE_RESTORE, keep=0, now=now).path
+            safety = backup(current, dest_root, tag=TAG_BEFORE_RESTORE, keep=0, now=now, registry=False).path
         except OSError as exc:
             return RestoreResult(False, detail=f"safety backup failed: {exc}")
-    written = 0
+    written = skipped = imported = 0
     try:
         with zipfile.ZipFile(item.path) as zf:
-            members = [(m, _safe_member(m.filename)) for m in zf.infolist()]
-            if any(rel is None and m.filename.startswith("remote/") and not m.filename.endswith("/")
-                   for m, rel in members):
-                return RestoreResult(False, safety_backup=safety, detail="unsafe path in backup")
-            target.mkdir(parents=True, exist_ok=True)
-            for m, rel in members:
-                if rel is None:
+            infos = zf.infolist()
+            for m in infos:
+                name = m.filename
+                if name.endswith("/") or name == MANIFEST:
                     continue
-                out = target.joinpath(*rel.parts)
-                out.parent.mkdir(parents=True, exist_ok=True)
-                with zf.open(m) as src, open(out, "wb") as dst:
-                    dst.write(src.read())
-                ts = time.mktime(m.date_time + (0, 0, -1))
-                try:
-                    os.utime(out, (ts, ts))
-                except (OSError, OverflowError, ValueError):
-                    pass
-                written += 1
+                ok = (_safe_rel(name, "remote/") if name.startswith("remote/") else
+                      _safe_rel(name, "files/") if name.startswith("files/") else
+                      _safe_rel(name, "registry/") if name.startswith("registry/") else True)
+                if ok is None:
+                    return RestoreResult(False, safety_backup=safety, detail="unsafe path in backup")
+            for m in infos:
+                name = m.filename
+                if name.endswith("/"):
+                    continue
+                if name.startswith("remote/"):
+                    if target is None:
+                        skipped += 1
+                        continue
+                    rel = _safe_rel(name, "remote/")
+                    target.mkdir(parents=True, exist_ok=True)
+                    _extract(zf, m, target.joinpath(*rel.parts))
+                    written += 1
+                elif name.startswith("files/"):
+                    rel = _safe_rel(name, "files/")
+                    if len(rel.parts) < 2 or not rel.parts[0].isdigit():
+                        continue
+                    n = int(rel.parts[0])
+                    place = places.get(n)
+                    if place is None:
+                        skipped += 1
+                        continue
+                    kind = next((str(l.get("kind")) for l in item.locations
+                                 if str(l.get("n")) == str(n)), "dir")
+                    out = place if kind == "file" else place.joinpath(*rel.parts[1:])
+                    _extract(zf, m, out)
+                    written += 1
+                elif name.startswith("registry/") and registry and name.endswith(".reg"):
+                    with tempfile.TemporaryDirectory() as td:
+                        tmp = Path(td) / "import.reg"
+                        tmp.write_bytes(zf.read(m))
+                        if _reg_import(tmp):
+                            imported += 1
     except (OSError, zipfile.BadZipFile) as exc:
-        return RestoreResult(False, written, safety, str(exc))
-    return RestoreResult(True, written, safety)
+        return RestoreResult(False, written, safety, str(exc), skipped, imported)
+    return RestoreResult(True, written, safety, "", skipped, imported)
 
 
 def target_for(steam: Path, account: int, appid: int) -> Path:

@@ -516,6 +516,20 @@ class Settings:
     wishlist_country: str = ""             # E: store country for prices ("" = from the system language)
     savegame_dir: str = ""                 # A: savegame backups ("" = <data folder>/savegames)
     savegame_keep: int = 10                # A: manual backups kept per game, 0 = all
+    # v3.8.2: save places from the open Ludusavi manifest (see ludusavi.py)
+    savegame_ludusavi: bool = True         # use the Ludusavi database (downloaded on demand, ~18 MB)
+    savegame_ludusavi_scope: str = "library"  # library | installed | cloud (= Steam Cloud folders only)
+    savegame_ludusavi_save: bool = True    # places tagged "save"
+    savegame_ludusavi_config: bool = True  # places tagged "config" (settings, key bindings)
+    savegame_ludusavi_untagged: bool = True  # places without a tag
+    savegame_ludusavi_other_os: bool = False  # also check places the manifest names for another system
+    savegame_ludusavi_proton: bool = True  # Linux: look inside Proton prefixes
+    savegame_ludusavi_registry: bool = True  # Windows: back up / restore the game's registry keys
+    savegame_ludusavi_cloud: bool = True   # keep backing up Steam's own cloud folder as well
+    savegame_ludusavi_max_files: int = 20000  # safety brake per game
+    savegame_ludusavi_max_mb: int = 4096   # safety brake per game (MB)
+    savegame_ludusavi_extra_roots: list[str] = field(default_factory=list)  # more game folders (<root>)
+    savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
     target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
@@ -666,6 +680,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import savegames as _sg
         settings.savegame_keep = _sg.normalize_keep(settings.savegame_keep)
         settings.savegame_dir = str(settings.savegame_dir or "").strip()
+        from . import ludusavi as _lud
+        for name in ("savegame_ludusavi", "savegame_ludusavi_save", "savegame_ludusavi_config",
+                     "savegame_ludusavi_untagged", "savegame_ludusavi_other_os", "savegame_ludusavi_proton",
+                     "savegame_ludusavi_registry", "savegame_ludusavi_cloud"):
+            setattr(settings, name, bool(getattr(settings, name)))
+        settings.savegame_ludusavi_scope = _lud.normalize_scope(settings.savegame_ludusavi_scope)
+        settings.savegame_ludusavi_max_files = _lud.normalize_int(settings.savegame_ludusavi_max_files,
+                                                                  20000, 1, 1_000_000)
+        settings.savegame_ludusavi_max_mb = _lud.normalize_int(settings.savegame_ludusavi_max_mb, 4096, 1, 1_000_000)
+        settings.savegame_ludusavi_extra_roots = _lud.normalize_roots(settings.savegame_ludusavi_extra_roots)
+        url = str(settings.savegame_ludusavi_url or "").strip()
+        settings.savegame_ludusavi_url = url if url.startswith("https://") and url != _lud.MANIFEST_URL else ""
     except Exception:  # noqa: BLE001
         pass
     try:

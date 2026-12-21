@@ -14,6 +14,8 @@ Paste many Steam keys at once; the program redeems them one by one and respects 
 ## 💾 Savegames (3.2.2)
 Lists every game with Steam Cloud saves on this PC. Back up selected or all games as ZIP, keep the newest N per game (`savegame_keep`), restore any backup. Before every restore the current files are backed up first. To move saves to another PC: copy the backup folder, choose it there, restore.
 
+**Save places beyond Steam Cloud (3.8.2):** with the Ludusavi database (open manifest, downloaded on demand, cached, updated weekly by ETag) the window also finds saves in AppData, Documents, the game folder and the registry. Each place is stored portably (`<winAppData>/…`), so a restore works on another PC. Options: which games, save/config places, other systems, Proton, registry, safety brakes, more game folders – basic view plus "Advanced". Licence: Ludusavi Manifest MIT, data PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Disk space & installs (3.2.0)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 

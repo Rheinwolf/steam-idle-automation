@@ -239,6 +239,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.7.6 | Zawsze najnowszy SQLite w obu programach, wersja w zarządzaniu pamięcią podręczną | ✅ |
 | 3.7.7 | Zarządzanie pamięcią podręczną na żywo i poprawne, pamięć Free Packages ze wszystkimi rodzajami | ✅ |
 | 3.7.8 | Podglądowy instalator Windows dla każdego pull requesta (test przed wydaniem) | ✅ |
+| 3.8.2 | Miejsca zapisów poza Steam Cloud z bazy Ludusavi | ✅ |
 
 ## Społeczność
 
