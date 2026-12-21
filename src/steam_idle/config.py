@@ -752,6 +752,12 @@ class Settings:
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
+    qt_saves_panel: bool = True             # Savegames: the options panel is open
+    qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
+    qt_editor_panel: bool = False           # Savegame editor: the options panel is open
+    qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
+    qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
+    qt_cheats_open: list[str] = field(default_factory=lambda: ["basic"])   # its unfolded parts
     qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property

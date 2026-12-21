@@ -258,6 +258,7 @@ class QtWindowTest(unittest.TestCase):
         # scrolling to the end only asks for the visible rows – must be instant
         page.table.scrollToBottom()
         self.app.processEvents()
+        win._leaving = True     # no questions
         win.close()
 
     def test_options_apply(self):
@@ -269,6 +270,7 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_theme", "light")
         win.set_option("qt_accent", "#ff8800")
         win.set_option("qt_font_scale", 120)
+        win._leaving = True     # no questions
         win.close()
 
     def test_designs_apply(self):
@@ -289,6 +291,7 @@ class QtWindowTest(unittest.TestCase):
         self.app.processEvents()
         color = win.grab().toImage().pixelColor(3, 3)
         self.assertEqual((color.red(), color.green(), color.blue()), (255, 0, 0))
+        win._leaving = True     # no questions
         win.close()
 
     def test_log_page(self):
@@ -323,6 +326,7 @@ class QtWindowTest(unittest.TestCase):
             page.split_on.setChecked(False)
             self.assertEqual(win.settings.log_rotate_mb, 0)
             self.assertFalse(page.keep.isEnabled())
+            win._leaving = True     # no questions
             win.close()
         finally:
             logger.set_level(old)
@@ -338,6 +342,7 @@ class QtWindowTest(unittest.TestCase):
         self.assertEqual(sum(n for _k, n in win.stats.chart.buckets), 800)
         win.stats._show_values("closest")
         win.stats.grab()
+        win._leaving = True     # no questions
         win.close()
 
     def test_running_light_only_repaints_its_frame(self):
@@ -370,6 +375,7 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_glow", "off")
         self.assertFalse(glow.running)
         self.assertFalse(glow.isVisible())
+        win._leaving = True     # no questions
         win.close()
 
     def test_scroll_glide_is_short_and_ends(self):
@@ -421,6 +427,7 @@ class QtWindowTest(unittest.TestCase):
         self.assertEqual(vs.smoothMode, SmoothMode.NO_SMOOTH)
         from PySide6.QtWidgets import QAbstractItemView
         self.assertEqual(page.table.verticalScrollMode(), QAbstractItemView.ScrollMode.ScrollPerItem)
+        win._leaving = True     # no questions
         win.close()
 
     def test_no_gpu_rendering_library_loaded(self):
@@ -434,6 +441,7 @@ class QtWindowTest(unittest.TestCase):
             self.assertEqual(gpu_guard.gpu_render_modules(), [],
                              "GPU rendering library loaded: " + ", ".join(gpu_guard.gpu_render_modules()))
         self.assertEqual(gpu_guard.qt_render_backend(), "raster")
+        win._leaving = True     # no questions
         win.close()
 
 

@@ -16,12 +16,13 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import config as cfg
+    from .. import config as cfg, update_tools
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
     from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
 
+    update_tools.wait_for_old_version(sys.argv[1:])
     cfg.ensure_data_dir()
     settings = load_settings()
     try:
@@ -43,7 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     setThemeColor(QColor(settings.qt_accent or "#66c0f4"))
     apply_font_scale(app, settings.qt_font_scale)
     win = MainWindow(settings, tr)
-    win.show()
+    app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
+    win.left.connect(app.quit)
+    win.start(sys.argv[1:])
     if "--qt-smoke-test" in sys.argv:
         from PySide6.QtCore import QTimer
         from . import gpu_guard
@@ -57,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         QTimer.singleShot(4000, report)
     code = app.exec()
     win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
+    win.updates.finish()     # the new version or its Setup, if that is why we end
     return code
 
 

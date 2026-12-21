@@ -71,6 +71,7 @@ class StorePageTest(unittest.TestCase):
         done(work())
 
     def tearDown(self):
+        self.win._leaving = True     # no questions
         self.win.close()
         self.win.deleteLater()
         self.spin()

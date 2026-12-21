@@ -86,6 +86,7 @@ class SettingsPageTest(unittest.TestCase):
         self.app.processEvents()
 
     def tearDown(self):
+        self.win._leaving = True     # no questions
         self.win.close()
         self.win.deleteLater()
         self.pump(0.05)

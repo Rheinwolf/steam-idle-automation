@@ -16,6 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as lc, wishlist
 from ..freepackages import SteamWebSession, parse_subid_import
+from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
 from .common import DecimalBox, IntBox, ask, in_background, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
@@ -44,7 +45,7 @@ class ToolDialog(MessageBoxBase):
         self.closed = False
         self.finished.connect(self._finished)
         self.viewLayout.setSpacing(8)
-        self.viewLayout.addWidget(SubtitleLabel(plain(self.t(title)), self))
+        self.viewLayout.addWidget(SubtitleLabel(plain(self.t(title) if title in TEXTS["en"] else title), self))
         if hint:
             label = CaptionLabel(self.t(hint), self)
             label.setWordWrap(True)

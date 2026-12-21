@@ -22,6 +22,7 @@ from ..config import Settings
 from ..debug_log import get_logger
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
+from ..engine_lifecycle import LifecycleMixin
 from ..eta import load_eta_stats
 from ..free_engine import FreeEngine
 from ..freepackages import FreeItem
@@ -74,7 +75,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(CatalogMixin, ExtrasMixin, Engine):
+class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -88,6 +89,7 @@ class QtEngine(CatalogMixin, ExtrasMixin, Engine):
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self._active_since: Optional[float] = None
+        self._lifecycle_init()
         self._catalog_init()
         self.free = FreeEngine(
             settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
@@ -127,12 +129,14 @@ class QtEngine(CatalogMixin, ExtrasMixin, Engine):
             self._show(f"{exc.__class__.__name__}: {exc}")
 
     def _shutdown(self) -> None:
+        self._control_stop()
         self.free.close(wait=5.0)
         self._catalog_shutdown()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
         super()._tick(now)
+        self._lifecycle_tick(now)
         self._reap_cards()
         self._extras_tick(now)
         self._catalog_tick(now)
@@ -254,6 +258,8 @@ class QtEngine(CatalogMixin, ExtrasMixin, Engine):
         if any(k.startswith("other_device_") for k in keys):
             self._other_next_check = 0.0
             self._apply_pauses()
+        if "cli_enabled" in keys:
+            self._control_sync()
         if any(k.startswith(SERVER_KEYS) and k not in QUIET_KEYS for k in keys):
             self._sync_servers()
 

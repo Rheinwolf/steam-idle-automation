@@ -19,20 +19,24 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
                                 setThemeColor, themeColor)
 
-from .. import __version__
+from .. import __version__, autostart, control
 from ..config import Settings, save_settings
 from ..library import Game
 from . import designs, scrolling
-from .common import IntBox, apply_scrolling, clamp, guard_wheel, plain, tell
+from .background import Background
+from .cheat_dialog import CheatDialog
+from .common import IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, plain, tell
 from .free_page import FreePage
 from .glow import GlowOverlay
 from .live import Live
 from .log_page import LogPage
 from .overview_page import OverviewPage
+from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
 from .store_page import StorePage
+from .updates import Updates
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
 
@@ -281,6 +285,8 @@ class LookSettingsPage(ScrollArea):
 
 
 class MainWindow(FluentWindow):
+    left = Signal()     # closed for good; hidden next to the clock does not count
+
     def __init__(self, settings: Settings, tr) -> None:
         super().__init__()
         self.settings = settings
@@ -293,6 +299,9 @@ class MainWindow(FluentWindow):
         self._changed: set[str] = set()
         self.live = Live(settings, self)
         self.steam_login = SteamLogin(self)
+        self.background = Background(self)
+        self.updates = Updates(self)
+        self._leaving = False        # no more questions while closing
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
@@ -301,6 +310,7 @@ class MainWindow(FluentWindow):
         self.overview = OverviewPage(self)
         self.free = FreePage(self)
         self.store = StorePage(self)
+        self.saves = SavesPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
@@ -308,6 +318,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
         self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")))
         self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")))
+        self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
@@ -327,6 +338,39 @@ class MainWindow(FluentWindow):
         self.overview.refresh()
         self.overview.load()
         QTimer.singleShot(3000, self.steam_login.restore)
+        self.background.sync()
+        self.updates.begin()
+        in_background(self, control.find_running, self._other_program)
+
+    def _other_program(self, client) -> None:
+        """Two programs must not idle the same games: a running server mode is asked to end first."""
+        live = self.live
+        if isinstance(client, Exception) or client is None or client.kind != control.KIND_SERVER:
+            live.post(live.engine.allow_control)
+        elif self.isVisible() and not self.isMinimized() and ask(self, self.t("cli_server_ask")):
+            in_background(self, lambda: _end_server(client), lambda _res: live.post(
+                lambda: (live.engine.log(self.t("cli_server_ended")), live.engine.allow_control())))
+        else:   # its control file stays: the command line keeps talking to the server
+            live.post(lambda: live.engine.log(self.t("cli_server_runs")))
+
+    def start(self, argv: list[str]) -> None:
+        """Show the window as the start asks for it, and carry on with what the last program left behind."""
+        from .. import update_tools
+        live = self.live
+        updated, baton = update_tools.after_update(argv, self.settings)
+        self.background.restore_window()
+        if updated:
+            old = (baton.version_from if baton else "") or "?"
+            live.post(lambda: live.engine.log(self.t("update_done_log", version=__version__, old=old)))
+        if baton is not None:
+            live.post(lambda: live.engine.take_over(baton))
+        by_system = autostart.started_by_autostart(argv)
+        if by_system:
+            live.post(live.engine.resume_after_sign_in)
+        if by_system and self.settings.autostart_minimized:
+            self.background.start_quietly()
+        else:
+            self.show()
 
     def _login_renewed(self, sessionid: str, secure: str) -> None:
         self.set_option("free_sessionid", sessionid)
@@ -342,6 +386,13 @@ class MainWindow(FluentWindow):
     def open_settings(self, group: str) -> None:
         self.switchTo(self.settings_page)
         self.settings_page.open(group)
+
+    def open_saves(self, appid: int, edit: bool = False) -> None:
+        self.switchTo(self.saves)
+        self.saves.focus(appid, edit)
+
+    def open_cheats(self, appid: int = 0) -> None:
+        CheatDialog(self, appid).exec()
 
     def open_achievements(self, appid: int, _name: str) -> None:
         """The achievements of the own account on Steam's site."""
@@ -392,7 +443,7 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free, self.store) and page.isVisible():
+        if page in (self.overview, self.free, self.store, self.saves) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
@@ -405,7 +456,8 @@ class MainWindow(FluentWindow):
         return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
                    for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
                              self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
-                             self.store.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
+                             self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
+                             self.saves.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -429,9 +481,12 @@ class MainWindow(FluentWindow):
             self.overview.apply_look()
             self.free.apply_look()
             self.store.apply_look()
+            self.saves.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()
+        if attr in ("close_action", "minimize_to_tray"):
+            self.background.sync()
         self._changed.add(attr)
         self._save_timer.start()
 
@@ -471,13 +526,38 @@ class MainWindow(FluentWindow):
             InfoBar.error(self.t("qt_btn_open_classic"), str(exc), duration=6000, parent=self)
 
     def closeEvent(self, e) -> None:  # noqa: N802
-        if self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec():
-            e.ignore()
-            return
+        app = QApplication.instance()
+        if not self._leaving and not app.isSavingSession():     # signing out of the system: no questions
+            if self.background.closing() != "quit" or (
+                    self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec()):
+                e.ignore()
+                return
+        self._leaving = True
+        self.background.save_window()
+        self.background.remove_icon()
         self.flush()
         self.steam_login.stop()
         self.live.stop()   # main() waits until every game is closed properly
         super().closeEvent(e)
+        self.left.emit()
+
+    def leave(self, *, ask_first: bool = True) -> None:
+        """End the program, whatever the X would do."""
+        if self._leaving or (ask_first and self.live.busy() and not ask(self, self.t("confirm_quit"))):
+            return
+        self._leaving = True
+        self.close()
+
+
+def _end_server(client) -> None:
+    import time
+    try:
+        client.call("quit")
+        until = time.monotonic() + 45
+        while control.find_running() is not None and time.monotonic() < until:
+            time.sleep(0.5)
+    except control.NotRunning:
+        pass
 
 
 def apply_font_scale(app: QApplication, percent) -> None:

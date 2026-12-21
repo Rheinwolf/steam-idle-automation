@@ -9,17 +9,18 @@ from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidgetItem, QSizePolicy, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, ListWidget,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, LineEdit, ListWidget,
                                 MessageBoxBase, PushButton, ScrollArea, SearchLineEdit, SubtitleLabel,
                                 TransparentPushButton)
 
 from .. import config as cfg
+from ..i18n import TEXTS
 from .common import IntBox, apply_scrolling, guard_wheel, mnemonic_safe, plain
 
 
 def name_of(t, key: str) -> str:
     """Label of the classic window without its icon and the colon at the end."""
-    text = plain(t(key)).rstrip(" :")
+    text = plain(t(key)).rstrip(" :：")
     return text[:1].upper() + text[1:]
 
 
@@ -97,6 +98,9 @@ class PickDialog(MessageBoxBase):
         return sorted(it.data(Qt.ItemDataRole.UserRole) for it in items if it.checkState() == Qt.CheckState.Checked)
 
 
+TITLE_WIDTH = 250       # a longer heading would push the whole column out of view
+
+
 class Fold(QWidget):
     """A heading that opens and closes the options below it."""
     toggled = Signal(bool)
@@ -106,7 +110,12 @@ class Fold(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 4)
         lay.setSpacing(2)
-        self.head = TransparentPushButton(FIF.CHEVRON_RIGHT, mnemonic_safe(title), self)
+        self.head = TransparentPushButton(FIF.CHEVRON_RIGHT, "", self)
+        short = self.head.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, TITLE_WIDTH)
+        self.head.setText(mnemonic_safe(short))
+        self.head.setAccessibleName(title)
+        if short != title:
+            self.head.setToolTip(title)
         self.head.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self.head.clicked.connect(lambda: self.toggled.emit(self.body.isHidden()))
         self.hint = CaptionLabel("", self)
@@ -144,6 +153,7 @@ class SidePanel(ScrollArea):
         self.checks: dict[str, CheckLine] = {}
         self.numbers: dict[str, IntBox] = {}
         self.choices: dict[str, ComboBox] = {}
+        self.lines: dict[str, LineEdit] = {}
         self.setFixedWidth(self.WIDTH)
         self.setWidgetResizable(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -200,10 +210,10 @@ class SidePanel(ScrollArea):
         fold.lay.addWidget(label)
         return label
 
-    def _number(self, fold: Fold, key: str, text: str, high: int, step: int = 1) -> None:
+    def _number(self, fold: Fold, key: str, text: str, high: int, step: int = 1, low: int = 0) -> None:
         self._label(fold, name_of(self.t, text))
         box = self.numbers[key] = IntBox(fold)
-        box.setRange(0, high)
+        box.setRange(low, high)
         box.setSingleStep(step)
         box.setAccessibleName(name_of(self.t, text))
         box.valueChanged.connect(lambda v: self.change(key, int(v)))
@@ -216,13 +226,24 @@ class SidePanel(ScrollArea):
 
         self._syncs.append(show)
 
+    def _line(self, fold: Fold, key: str, text: str) -> None:
+        """A text that counts once typing is finished."""
+        self._label(fold, name_of(self.t, text))
+        box = self.lines[key] = LineEdit(fold)
+        box.setAccessibleName(name_of(self.t, text))
+        box.editingFinished.connect(lambda: self.change(key, box.text().strip()))
+        fold.lay.addWidget(box)
+        self._syncs.append(lambda: box.setText(str(self.value(key))) if box.text() != str(self.value(key)) else None)
+
     def _choice(self, fold: Fold, key: str, texts: dict[str, str], title: str = "") -> None:
+        """``texts``: value -> text key, or the text itself if there is no such key."""
         if title:
             self._label(fold, name_of(self.t, title))
         box, values = ComboBox(fold), list(texts)
         self.choices[key] = box
-        box.addItems([plain(self.t(texts[v])) for v in values])
+        box.addItems([plain(self.t(texts[v])) if texts[v] in TEXTS["en"] else texts[v] for v in values])
         box.currentIndexChanged.connect(lambda i: self.change(key, values[i]) if i >= 0 else None)
+        box.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)     # long entries never widen the column
         guard_wheel(box)
         fold.lay.addWidget(box)
 
@@ -237,6 +258,8 @@ class SidePanel(ScrollArea):
     def _button(self, fold: Fold, text: str, fn: Callable[[], Any], icon=None) -> PushButton:
         label = mnemonic_safe(name_of(self.t, text))
         btn = PushButton(icon, label, fold) if icon is not None else PushButton(label, fold)
+        btn.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        btn.setToolTip(name_of(self.t, text))
         btn.clicked.connect(lambda _c=False: fn())
         fold.lay.addWidget(btn)
         return btn

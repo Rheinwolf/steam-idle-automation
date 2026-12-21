@@ -44,6 +44,7 @@ class FreePageTest(unittest.TestCase):
         self.spin()
 
     def tearDown(self):
+        self.win._leaving = True     # no questions
         self.win.close()
         self.win.deleteLater()
         self.spin()

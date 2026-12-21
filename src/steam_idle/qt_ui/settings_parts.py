@@ -180,6 +180,11 @@ class DoneLists(Part):
             self.win.live.post(self.win.live.engine.forget_done)
 
 
+class UpdateCheck(Part):
+    def build(self) -> None:
+        self.row(self.button("check_updates_now_btn", lambda: self.win.updates.check(manual=True), FIF.SYNC))
+
+
 class Autostart(Part):
     def build(self) -> None:
         self.box = SwitchButton(self)
@@ -693,7 +698,7 @@ class Security(Part):
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
-    "autostart": Autostart, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
+    "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
 }

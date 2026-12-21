@@ -338,6 +338,7 @@ GROUPS: tuple[Group, ...] = (
         Section("check_updates", (
             switch("check_updates"),
             switch("update_auto_download"),
+            Part("update_check", ("check_updates_now_btn",)),
         )),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),

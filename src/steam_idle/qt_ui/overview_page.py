@@ -16,6 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
+from .. import game_cheats
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
@@ -469,6 +470,12 @@ class OverviewPage(QWidget):
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
         menu.addSeparator()
         add(FIF.GLOBE, "free_ctx_open_steam", lambda: self._open_store(row))
+        if row.appid < FIRST_DEMO_APPID:
+            add(FIF.EDIT, "sed_open_btn", lambda: self.win.open_saves(row.appid, True))
+            if game_cheats.Definitions.load().game(row.appid) is not None:
+                menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
+                                      triggered=lambda *_a: self.win.open_cheats(row.appid)))
+            add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
         add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
         return menu
 

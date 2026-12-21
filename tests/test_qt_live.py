@@ -72,6 +72,7 @@ wait(lambda: running() == {400}, "one single game")
 win.live.stop_mode("playtime")
 wait(lambda: not page.last.playtime.on, "single game stopped")
 assert not win.live.busy()
+win._leaving = True     # no questions
 win.close()
 win.live.stop(wait=30)
 assert not win.live.running
