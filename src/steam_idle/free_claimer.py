@@ -64,6 +64,8 @@ class ClaimMixin:
     # -- start and stop --------------------------------------------------------------------------
     def start_claiming(self) -> str:
         """Start adding packages. Returns "" or why not: "busy", "login", "source"."""
+        if self._blocked():
+            return "busy"
         flt, session, use_store = self.current_filter(), self.session(), self.has_source()
         if not session.is_configured and not cfg.LOGIN_PROFILE_DIR.is_dir():
             return "login"
@@ -250,6 +252,8 @@ class ClaimMixin:
     # -- one package you picked --------------------------------------------------------------------------
     def claim_single(self, item: FreeItem) -> bool:
         """Add this package now. ``False``: you are not signed in."""
+        if self._blocked():
+            return True
         session = self.session()
         if not session.is_configured:
             return False

@@ -559,6 +559,12 @@ class ProfileStore:
         value = str(data.get("active", ""))
         return value if valid_steam_id(value) else ""
 
+    def owner(self, steam_id: str, accounts: Iterable[Account]) -> str:
+        """Whose lists are loaded: the noted account, else the SteamID in the settings, else Steam's."""
+        steam_id = steam_id.strip()
+        known = self.active() or (steam_id if valid_steam_id(steam_id) else "")
+        return known or next((a.steam_id for a in accounts if a.most_recent), "")
+
     def set_active(self, steam_id: str) -> None:
         self.folder(steam_id)
         safe_store.atomic_write_json(inside(self.root, INDEX_FILE), {"active": steam_id}, keep_backup=False)

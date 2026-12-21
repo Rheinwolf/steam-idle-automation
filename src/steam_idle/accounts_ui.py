@@ -40,10 +40,7 @@ class AccountsMixin:
         return find_steam_folder(self.settings.steam_path)
 
     def _accounts_owner(self, accounts: list) -> str:
-        """Whose lists are loaded: the noted account, else the SteamID in the settings, else Steam's."""
-        sid = self.settings.steam_id.strip()
-        known = self._accounts_store().active() or (sid if acc.valid_steam_id(sid) else "")
-        return known or next((a.steam_id for a in accounts if a.most_recent), "")
+        return self._accounts_store().owner(self.settings.steam_id, accounts)
 
     def _account_blocked(self) -> bool:
         """Nothing may start while the account changes."""

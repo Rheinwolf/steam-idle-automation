@@ -302,10 +302,12 @@ class MainWindow(FluentWindow):
         self.background = Background(self)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
+        self.account_dialog = None   # progress of a change of the Steam account
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
         self.live.free_login.connect(self._login_renewed)
+        self.live.account.connect(self._account_news)
 
         self.overview = OverviewPage(self)
         self.free = FreePage(self)
@@ -375,6 +377,21 @@ class MainWindow(FluentWindow):
     def _login_renewed(self, sessionid: str, secure: str) -> None:
         self.set_option("free_sessionid", sessionid)
         self.set_option("free_steam_login_secure", secure)
+
+    def _account_news(self, news) -> None:
+        """A switch of the Steam account goes on or is over (see engine_accounts)."""
+        if self.account_dialog is not None:
+            self.account_dialog.show_news(news)
+        elif news.done:
+            tell(self, news.text, error=not news.good, title=self.t("acc_title"))
+        if news.changed:
+            self.last_wishlist = None
+            self.overview.reread()
+            self.free.sync()
+            QTimer.singleShot(1500, self.steam_login.restore)
+        if news.done:
+            self.settings_page.sync()
+            self.overview.refresh()
 
     def _wishlist_checked(self, res) -> None:
         if not res.error:
@@ -491,6 +508,9 @@ class MainWindow(FluentWindow):
         self._save_timer.start()
 
     def _save(self) -> None:
+        if self.live.engine.account_moved():      # config.json belongs to another account right now
+            self._save_timer.start()
+            return
         try:
             save_settings(self.settings)
         except Exception as exc:  # noqa: BLE001
