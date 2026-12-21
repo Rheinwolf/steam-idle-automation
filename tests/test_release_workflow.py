@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "release.yml"
-PORTABLES = {"pack-portables-windows", "pack-portables-linux", "pack-portables-macos"}
+PORTABLES = {"pack-portables-windows", "pack-portables-linux"}
 sys.path.insert(0, str(WORKFLOW.parents[2] / "packaging"))
 sys.path.insert(0, str(WORKFLOW.parents[2] / "src"))
 import release_notes  # noqa: E402
@@ -55,6 +55,7 @@ class ReleaseNotesTest(unittest.TestCase):
 
     def test_every_link_is_a_file_that_stays_on_the_page(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
+        text = release_notes.add_links(text, "1.2.3", "o/r", {f"SteamIdleAutomation-v1.2.3-{n}" for n in release_notes.LATER})
         files = re.findall(r"/v1\.2\.3/([^)]+)\)", text)
         self.assertEqual(len(files), 11)
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
@@ -103,7 +104,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         # the job key `environment:` would add a second, unnamed deployment on "main"
         self.assertNotIn("environment:", job)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
-        self.assertGreaterEqual(len(builds), 7)
+        self.assertGreaterEqual(len(builds), 6)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
         self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"} | PORTABLES)
 

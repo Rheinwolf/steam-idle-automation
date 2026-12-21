@@ -23,7 +23,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Playtests are a type of their own:** switched off by default. Open playtests are joined directly, closed ones are only requested if you allow it. They do not count towards Steam's activation limit.
 - **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
 - **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
-- **Tidier release page:** each platform has one row with a Setup and a Portable box. New is one `…-Portable.zip` per platform with both programs.
+- **Tidier release page:** each platform has one row with a Setup and a Portable box. New is one `…-Portable.zip` per platform with both programs. Mac and iPhone files follow after the release.
 
 ## [3.9.3] – 2026-12-21
 

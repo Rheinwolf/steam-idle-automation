@@ -22,6 +22,8 @@ name: Release and package
 # - ONE Setup per platform with both programs: Windows Setup.exe, Linux
 #   x86_64/arm64 Setup.run (self-extracting), macOS Setup.dmg (v3.6.9)
 # - ONE Portable ZIP per platform with both programs (packaging/pack_portables.sh, v3.9.4)
+# Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
+# few Macs. mac-files.yml adds those files to the finished release later.
 # On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Update ZIPs
 # and source. Every other single file is packed into ONE "All-Files" ZIP by
 # the last job (pack-all-files, v3.6.7: shorter, clearer release page).
@@ -125,6 +127,16 @@ jobs:
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 
+      # Several releases may be built at the same time (v3.9.4): the highest version stays "Latest".
+      - name: Keep "Latest" on the highest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          newest="$(bash packaging/newest_release.sh)"
+          echo "newest: $newest"
+          gh release edit "$newest" --latest
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
@@ -133,11 +145,16 @@ jobs:
           password: ${{ github.token }}
 
       - name: Publish package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" .
           docker push "$image:${{ steps.v.outputs.version }}"
-          docker push "$image:latest"
+          if [ "$(bash packaging/newest_release.sh)" = "v${{ steps.v.outputs.version }}" ]; then
+            docker push "$image:latest"
+          fi
 
   build-windows:
     needs: release
@@ -617,75 +634,6 @@ jobs:
           v="${{ needs.release.outputs.version }}"
           gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Windows-Setup.exe" --clobber
 
-  build-macos-arm64:
-    needs: release
-    runs-on: macos-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Python 3.12 + Tkinter + PyInstaller (Apple Silicon)
-        run: |
-          brew install python@3.12 python-tk@3.12
-          PY="$(brew --prefix python@3.12)/libexec/bin/python3"
-          "$PY" -m venv .venv
-          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography
-
-      - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip
-        run: .venv/bin/python packaging/build.py --smoke-test
-
-      - name: Upload macOS ARM64 DMG + Portable ZIP to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64.dmg" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64-Portable.zip" \
-            --clobber
-
-      # v3.6.9: the Flutter edition for macOS and ONE Setup .dmg with both programs.
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          (cd flutter_preview && flutter pub get && flutter build macos --release --build-name "$v" \
-            && cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
-          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
-          python3 packaging/macos_setup.py flutter-app --version "$v" --app "$app" --worker flutter_preview/build/steam_worker
-          python3 packaging/macos_setup.py setup --version "$v" --python-app dist/SteamIdleAutomation.app --flutter-app "$app"
-          # smoke test: the app keeps running (perl alarm = exit 142 after 20 s)
-          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
-          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
-
-      - name: Upload the Flutter macOS Portable and the macOS Setup to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-macos-arm64-Portable.zip" \
-            "dist/SteamIdleAutomation-v$v-macOS-Setup.dmg" \
-            --clobber
-
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release
@@ -853,58 +801,6 @@ jobs:
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Android.apk" --clobber
 
-  build-mobile-ios:
-    # The phone app for the iPhone, built WITHOUT a signature (no Apple developer
-    # account). Sideloadly/AltStore sign it with the user's own Apple ID when installing.
-    needs: release
-    runs-on: macos-latest
-    timeout-minutes: 60
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-
-      # v3.8.5: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
-      # and is THE "-iOS-unsigned.ipa". The Flutter build of the same app stays available as
-      # "-iOS-Flutter-classic.ipa" in the All-Files ZIP (e.g. for iPhones older than iOS 17).
-      - name: Build the native iPhone app (unsigned IPA)
-        run: bash packaging/build_ios_native.sh "${{ needs.release.outputs.version }}" "$PWD/dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa"
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Build the classic Flutter IPA
-        working-directory: mobile
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          IFS=. read -r a b c <<< "$v"
-          flutter pub get
-          flutter build ios --release --no-codesign --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
-          rm -rf Payload && mkdir Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          mkdir -p ../dist
-          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-Flutter-classic.ipa" Payload
-
-      - name: Upload to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-Flutter-classic.ipa" --clobber
-
-  # v3.9.4: one job per system, so that Windows and Linux do not wait for a Mac.
   pack-portables-windows:
     needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64]
     runs-on: ubuntu-latest
@@ -945,33 +841,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: bash packaging/pack_portables.sh "${{ needs.release.outputs.version }}" linux
 
-  pack-portables-macos:
-    needs: [release, build-macos-arm64]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-      - name: One Portable ZIP per platform, both programs inside
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: bash packaging/pack_portables.sh "${{ needs.release.outputs.version }}" macos
-
   pack-all-files:
     # Keeps the release page short (v3.6.7, Tobias' wish): on top only the
     # Setups for Windows, Linux (x86_64/arm64) and macOS (v3.6.9), the phone apps, the Update ZIPs for the built-in updater
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios, pack-portables-windows, pack-portables-linux, pack-portables-macos]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -1000,7 +876,7 @@ jobs:
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios, pack-portables-windows, pack-portables-linux, pack-portables-macos, pack-all-files]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
