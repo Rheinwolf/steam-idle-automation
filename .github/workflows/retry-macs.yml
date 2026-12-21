@@ -1,0 +1,39 @@
+name: Catch up on Mac jobs
+
+# v3.9.4: releases do not wait for a Mac. The Mac and iPhone checks run on main after every
+# release, and the release adds its Mac and iPhone files when they are ready. Jobs GitHub
+# cancelled because no Mac was free are started again here (see packaging/retry_macs.py).
+on:
+  workflow_run:
+    workflows: ["Release and package", "Tests (macOS)", "iPhone app (native)"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: retry-macs
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD
+      - name: Start Mac jobs again that never got a Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 packaging/retry_macs.py

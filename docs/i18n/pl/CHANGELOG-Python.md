@@ -12,12 +12,12 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Testy:** +29 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Testy:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

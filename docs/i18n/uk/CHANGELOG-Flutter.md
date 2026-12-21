@@ -17,7 +17,7 @@
 ## [3.9.3] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Тести:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 
