@@ -7,11 +7,16 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ## [3.8.3] – 2026-12-21
 
 ### Ajouté – Le programme parle 17 langues
-- **15 nouvelles langues :** le français, l'espagnol, l'italien, le portugais (Brésil), le néerlandais, le polonais, le russe, l'ukrainien, le turc, le japonais, le chinois (simplifié), le chinois (traditionnel), le coréen, l'arabe et le hindi rejoignent l'anglais et l'allemand – les quelque 1 480 textes du programme, avec les mêmes paramètres (un test vérifie chacun d'eux).
+- **15 nouvelles langues :** le français, l'espagnol, l'italien, le portugais (Brésil), le néerlandais, le polonais, le russe, l'ukrainien, le turc, le japonais, le chinois (simplifié), le chinois (traditionnel), le coréen, l'arabe et le hindi rejoignent l'anglais et l'allemand – les quelque 1 530 textes du programme, avec les mêmes paramètres (un test vérifie chacun d'eux).
 - **Suit la langue du système :** *Paramètres → Langue* démarre sur *Auto / System* (recommandé). Le programme utilise alors la langue d'affichage de Windows (sous macOS/Linux la locale du système) et revient à l'anglais si cette langue ne fait pas partie des 17. Chaque langue peut aussi être choisie à la main ; `config.json` la garde sous `language` (vide = automatique). Un changement s'applique après un redémarrage, et le programme le signale.
 - **Nombres et textes Steam assortis :** les langues qui écrivent 1,5 ont une virgule décimale, et les pages Steam et noms de succès sont demandés dans la langue choisie (le hindi utilise l'anglais, car Steam n'a pas de hindi).
 - L'arabe s'affiche de gauche à droite, car Tkinter n'a pas de mise en page de droite à gauche. Le programme Flutter parle toujours anglais et allemand.
 - **Tests :** +11 (`tests/test_i18n_detect.py`)
+
+## [3.8.2] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +12 (`tests/test_ludusavi.py`)
 
 ## [3.8.1] – 2026-12-21
 

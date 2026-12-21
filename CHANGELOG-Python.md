@@ -7,11 +7,16 @@ Both programs share one version number and come in the same release. A version t
 ## [3.8.3] – 2026-12-21
 
 ### Added – The program speaks 17 languages
-- **15 new languages:** French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified), Chinese (Traditional), Korean, Arabic and Hindi join English and German – all of the program's roughly 1,480 texts, with the same placeholders (a test checks every one).
+- **15 new languages:** French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified), Chinese (Traditional), Korean, Arabic and Hindi join English and German – all of the program's roughly 1,530 texts, with the same placeholders (a test checks every one).
 - **Follows the system language:** *Settings → Language* starts on *Auto / System* (recommended). The program then uses the Windows display language (on macOS/Linux the system locale) and falls back to English if that language is not one of the 17. Any language can also be picked by hand; `config.json` keeps it as `language` (empty = automatic). A change applies after a restart, and the program says so.
 - **Numbers and Steam texts match:** languages that write 1,5 get a decimal comma, and Steam pages and achievement names are requested in the chosen language (Hindi uses English, because Steam has no Hindi).
 - Arabic is shown left to right, because Tkinter has no right-to-left layout. The Flutter program still speaks English and German.
 - **Tests:** +11 (`tests/test_i18n_detect.py`)
+
+## [3.8.2] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +12 (`tests/test_ludusavi.py`)
 
 ## [3.8.1] – 2026-12-21
 

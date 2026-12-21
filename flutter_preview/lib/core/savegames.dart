@@ -7,27 +7,62 @@
 // ("before-restore"); entries with ".." or absolute paths are refused; old manual
 // backups beyond `keep` are pruned, safety backups never. Same ZIP format as the
 // Python app, so both apps can restore each other's backups.
+//
+// v3.8.2: a backup can also hold the save places of the Ludusavi manifest (ludusavi.dart):
+// `files/<n>/…` per found file/folder (recorded in backup.json with its portable path) and on
+// Windows the registry keys as `registry/<n>.reg` (reg export / reg import).
 
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
 
+import 'ludusavi.dart';
+
 const int kSteamId64Base = 76561197960265728;
 
 class SaveSet {
-  SaveSet({required this.account, required this.appid, required this.path, this.files = 0, this.size = 0, this.modified = 0, this.name = ''});
+  SaveSet(
+      {required this.account,
+      required this.appid,
+      required this.path,
+      this.files = 0,
+      this.size = 0,
+      this.modified = 0,
+      this.name = '',
+      List<LudLocation>? locations,
+      List<LudRegistryKey>? registry})
+      : locations = locations ?? [],
+        registry = registry ?? [];
   final int account;
   final int appid;
-  final String path;
-  final int files;
-  final int size;
-  final double modified; // seconds since epoch
-  final String name;
+  final String? path; // Steam's cloud folder (.../remote); null = only Ludusavi places
+  int files;
+  int size;
+  double modified; // seconds since epoch
+  String name;
+  List<LudLocation> locations;
+  List<LudRegistryKey> registry;
+
+  /// "cloud", "ludusavi" or "both".
+  String get source {
+    final extra = locations.isNotEmpty || registry.isNotEmpty;
+    return path != null && extra ? 'both' : (extra ? 'ludusavi' : 'cloud');
+  }
 }
 
 class SaveBackup {
-  SaveBackup({required this.path, required this.appid, required this.created, this.files = 0, this.size = 0, this.tag = Savegames.tagManual, this.name = ''});
+  SaveBackup(
+      {required this.path,
+      required this.appid,
+      required this.created,
+      this.files = 0,
+      this.size = 0,
+      this.tag = Savegames.tagManual,
+      this.name = '',
+      this.locations = const [],
+      this.registry = const [],
+      this.hasRemote = true});
   final String path;
   final int appid;
   final double created;
@@ -35,14 +70,27 @@ class SaveBackup {
   final int size;
   final String tag;
   final String name;
+  final List<Map> locations; // [{n, portable, original, kind}]
+  final List<Map> registry; // [{n, key}]
+  final bool hasRemote;
 }
 
 class RestoreResult {
-  RestoreResult(this.ok, {this.files = 0, this.safetyBackup, this.detail = ''});
+  RestoreResult(this.ok, {this.files = 0, this.safetyBackup, this.detail = '', this.skipped = 0, this.registry = 0});
   final bool ok;
   final int files;
   final String? safetyBackup;
   final String detail;
+  final int skipped;
+  final int registry;
+}
+
+/// A game's saves are larger than the safety brake allows.
+class SaveTooBig implements Exception {
+  SaveTooBig(this.detail);
+  final String detail;
+  @override
+  String toString() => detail;
 }
 
 class Savegames {
@@ -157,9 +205,89 @@ class Savegames {
     return path;
   }
 
-  /// Packs `save.path` into `destRoot/<appid>/<stamp>.zip`.
-  static Future<SaveBackup> backup(SaveSet save, String destRoot, {String tag = tagManual, int keep = defaultKeep, double? now}) async {
+  /// Adds the Ludusavi finds to the cloud folders, one row per game.
+  static List<SaveSet> merge(List<SaveSet> saves, Iterable<LudFound> found, {int account = 0}) {
+    final out = [...saves];
+    final byApp = <int, SaveSet>{};
+    for (final s in out) {
+      byApp.putIfAbsent(s.appid, () => s);
+    }
+    for (final f in found) {
+      var s = byApp[f.appid];
+      if (s == null) {
+        s = SaveSet(account: account, appid: f.appid, path: null, name: f.name);
+        byApp[f.appid] = s;
+        out.add(s);
+      }
+      s.locations = [...f.locations];
+      s.registry = [...f.registry];
+      s.files += f.files;
+      s.size += f.size;
+      for (final l in f.locations) {
+        final m = _newest(l.path);
+        if (m > s.modified) s.modified = m;
+      }
+      if ((s.name.isEmpty || s.name.startsWith('App ')) && f.name.isNotEmpty) s.name = f.name;
+    }
+    out.sort((a, b) {
+      final c = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return c != 0 ? c : a.account.compareTo(b.account);
+    });
+    return out;
+  }
+
+  static double _newest(String path) {
+    var best = 0.0;
+    try {
+      final type = FileSystemEntity.typeSync(path);
+      final items = type == FileSystemEntityType.directory
+          ? Directory(path).listSync(recursive: true, followLinks: false).whereType<File>()
+          : [File(path)];
+      for (final f in items) {
+        final m = f.statSync().modified.millisecondsSinceEpoch / 1000;
+        if (m > best) best = m;
+      }
+    } catch (_) {}
+    return best;
+  }
+
+  static Future<bool> _regExport(String key, String out) async {
+    if (!Platform.isWindows) return false;
+    try {
+      final r = await Process.run('reg', ['export', key.replaceAll('/', r'\'), out, '/y']);
+      return r.exitCode == 0 && File(out).existsSync();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> _regImport(String path) async {
+    if (!Platform.isWindows) return false;
+    try {
+      return (await Process.run('reg', ['import', path])).exitCode == 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<ArchiveFile> _entry(File f, String name) async {
+    final bytes = await f.readAsBytes();
+    final entry = ArchiveFile.bytes(name, bytes);
+    try {
+      entry.lastModTime = (await f.lastModified()).millisecondsSinceEpoch ~/ 1000;
+    } on FileSystemException {
+      // keep default time
+    }
+    return entry;
+  }
+
+  /// Packs `save.path` (+ its Ludusavi places) into `destRoot/<appid>/<stamp>.zip`.
+  static Future<SaveBackup> backup(SaveSet save, String destRoot,
+      {String tag = tagManual, int keep = defaultKeep, double? now, int maxFiles = 0, int maxBytes = 0,
+      bool registry = true}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
+    if (maxFiles > 0 && save.files > maxFiles) throw SaveTooBig('${save.files} files > $maxFiles');
+    if (maxBytes > 0 && save.size > maxBytes) throw SaveTooBig('${save.size} bytes > $maxBytes');
     final folder = Directory('$destRoot$_sep${save.appid}');
     await folder.create(recursive: true);
     final suffix = tag == tagManual ? '' : '-$tag';
@@ -167,28 +295,69 @@ class Savegames {
     final archive = Archive();
     var count = 0;
     var size = 0;
-    for (final f in await _files(save.path)) {
-      final bytes = await f.readAsBytes();
-      final entry = ArchiveFile.bytes('remote/${_rel(save.path, f.path)}', bytes);
-      try {
-        entry.lastModTime = (await f.lastModified()).millisecondsSinceEpoch ~/ 1000;
-      } on FileSystemException {
-        // keep default time
+    final remote = save.path;
+    if (remote != null) {
+      for (final f in await _files(remote)) {
+        final e = await _entry(f, 'remote/${_rel(remote, f.path)}');
+        archive.addFile(e);
+        count++;
+        size += e.size;
       }
-      archive.addFile(entry);
-      count++;
-      size += bytes.length;
     }
-    final meta = const JsonEncoder.withIndent(' ').convert({
-      'appid': save.appid, 'name': save.name, 'account': save.account, 'created': t,
-      'files': count, 'size': size, 'tag': tag, 'tool': 'Steam Idle Automation'});
+    final locations = <Map<String, Object>>[];
+    for (var n = 0; n < save.locations.length; n++) {
+      final loc = save.locations[n];
+      var c = 0;
+      if (loc.kind == 'file') {
+        final f = File(loc.path);
+        if (await f.exists()) {
+          final e = await _entry(f, 'files/$n/${loc.path.split(RegExp(r'[\\/]')).last}');
+          archive.addFile(e);
+          c++;
+          size += e.size;
+        }
+      } else {
+        for (final f in await _files(loc.path)) {
+          final e = await _entry(f, 'files/$n/${_rel(loc.path, f.path)}');
+          archive.addFile(e);
+          c++;
+          size += e.size;
+        }
+      }
+      count += c;
+      locations.add({'n': n, 'portable': loc.portable, 'original': loc.path, 'kind': loc.kind, 'files': c});
+    }
+    final regMeta = <Map<String, Object>>[];
+    if (registry && save.registry.isNotEmpty) {
+      final td = await Directory.systemTemp.createTemp('sia_reg');
+      try {
+        for (var n = 0; n < save.registry.length; n++) {
+          final out = '${td.path}$_sep$n.reg';
+          if (await _regExport(save.registry[n].key, out)) {
+            archive.addFile(await _entry(File(out), 'registry/$n.reg'));
+            regMeta.add({'n': n, 'key': save.registry[n].key});
+          }
+        }
+      } finally {
+        await td.delete(recursive: true);
+      }
+    }
+    final metaMap = <String, Object>{
+      'account': save.account, 'appid': save.appid, 'created': t, 'files': count, 'name': save.name,
+      'remote': remote != null, 'size': size, 'tag': tag, 'tool': 'Steam Idle Automation',
+      if (locations.isNotEmpty) 'locations': locations,
+      if (regMeta.isNotEmpty) 'registry': regMeta,
+    };
+    final meta = const JsonEncoder.withIndent(' ').convert(metaMap);
     archive.addFile(ArchiveFile.string(manifest, meta));
     final data = ZipEncoder().encode(archive);
     final tmp = File('$target.part');
     await tmp.writeAsBytes(data, flush: true);
     await tmp.rename(target);
     if (keep > 0) await prune(destRoot, save.appid, keep);
-    return SaveBackup(path: target, appid: save.appid, created: t, files: count, size: size, tag: tag, name: save.name);
+    return SaveBackup(
+        path: target, appid: save.appid, created: t, files: count, size: size, tag: tag, name: save.name,
+        locations: locations, registry: regMeta, hasRemote: remote != null);
   }
 
   static Future<SaveBackup?> readBackup(String path) async {
@@ -206,6 +375,9 @@ class Savegames {
         size: int.tryParse('${meta['size'] ?? 0}') ?? 0,
         tag: '${meta['tag'] ?? tagManual}',
         name: '${meta['name'] ?? ''}',
+        locations: [for (final x in (meta['locations'] is List ? meta['locations'] as List : const [])) if (x is Map) x],
+        registry: [for (final x in (meta['registry'] is List ? meta['registry'] as List : const [])) if (x is Map) x],
+        hasRemote: meta['remote'] != false,
       );
     } catch (_) {
       return null;
@@ -253,53 +425,115 @@ class Savegames {
     return removed;
   }
 
-  /// `remote/<relative path>` of a ZIP entry, or null when it must not be written.
-  static List<String>? safeMember(String name) {
-    if (!name.startsWith('remote/') || name.endsWith('/')) return null;
-    final parts = name.substring(7).split('/').where((p) => p.isNotEmpty).toList();
-    if (parts.isEmpty || parts.contains('..') || parts.first.contains(':') || name.substring(7).startsWith('/')) return null;
+  /// `<prefix><relative path>` of a ZIP entry, or null when it must not be written.
+  static List<String>? safeRel(String name, String prefix) {
+    if (!name.startsWith(prefix) || name.endsWith('/')) return null;
+    final rest = name.substring(prefix.length);
+    final parts = rest.split('/').where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty || parts.contains('..') || parts.first.contains(':') || rest.startsWith('/') || name.contains(r'\')) {
+      return null;
+    }
     return parts;
   }
 
-  /// Unpacks `item` into `target` (a .../remote folder) after a safety backup.
-  static Future<RestoreResult> restore(SaveBackup item, String target, String destRoot, {int account = 0, double? now}) async {
-    String? safety;
-    if ((await _files(target)).isNotEmpty) {
+  /// `remote/<relative path>` of a ZIP entry, or null when it must not be written.
+  static List<String>? safeMember(String name) => safeRel(name, 'remote/');
+
+  static int _locN(Map loc) => int.tryParse('${loc['n'] ?? -1}') ?? -1;
+
+  static Future<void> _write(ArchiveFile f, String path) async {
+    final out = File(path);
+    await out.parent.create(recursive: true);
+    await out.writeAsBytes(f.content, flush: true);
+    if (f.lastModTime > 0) {
       try {
-        safety = (await backup(SaveSet(account: account, appid: item.appid, path: target, name: item.name), destRoot,
-                tag: tagBeforeRestore, keep: 0, now: now))
-            .path;
+        await out.setLastModified(DateTime.fromMillisecondsSinceEpoch(f.lastModTime * 1000));
+      } on FileSystemException {
+        // not important
+      }
+    }
+  }
+
+  /// Unpacks `item` after a safety backup of everything it will overwrite. `target` is the
+  /// .../remote folder; `resolve` places a recorded Ludusavi location on this PC (null = skip).
+  static Future<RestoreResult> restore(SaveBackup item, String? target, String destRoot,
+      {int account = 0, double? now, String? Function(Map loc)? resolve, bool registry = true}) async {
+    final places = <int, String?>{};
+    for (final loc in item.locations) {
+      final n = _locN(loc);
+      if (n < 0) continue;
+      String? place = resolve?.call(loc);
+      if (place == null && resolve == null) {
+        final orig = '${loc['original'] ?? ''}';
+        place = orig.isNotEmpty ? orig : null;
+      }
+      places[n] = place;
+    }
+    String? safety;
+    final current = SaveSet(
+        account: account, appid: item.appid, path: target != null && (await _files(target)).isNotEmpty ? target : null,
+        name: item.name);
+    for (final loc in item.locations) {
+      final place = places[_locN(loc)];
+      if (place == null) continue;
+      final type = FileSystemEntity.typeSync(place);
+      if (type == FileSystemEntityType.notFound) continue;
+      current.locations.add(LudLocation(place, '${loc['portable'] ?? ''}', type == FileSystemEntityType.directory ? 'dir' : 'file'));
+    }
+    if (current.path != null || current.locations.isNotEmpty) {
+      try {
+        safety = (await backup(current, destRoot, tag: tagBeforeRestore, keep: 0, now: now, registry: false)).path;
       } on FileSystemException catch (e) {
         return RestoreResult(false, detail: 'safety backup failed: ${e.message}');
       }
     }
-    var written = 0;
+    var written = 0, skipped = 0, imported = 0;
     try {
       final archive = ZipDecoder().decodeBytes(await File(item.path).readAsBytes());
       for (final f in archive.files) {
-        if (f.isFile && f.name.startsWith('remote/') && safeMember(f.name) == null) {
-          return RestoreResult(false, safetyBackup: safety, detail: 'unsafe path in backup');
+        if (!f.isFile || f.name == manifest) continue;
+        for (final prefix in const ['remote/', 'files/', 'registry/']) {
+          if (f.name.startsWith(prefix) && safeRel(f.name, prefix) == null) {
+            return RestoreResult(false, safetyBackup: safety, detail: 'unsafe path in backup');
+          }
         }
       }
       for (final f in archive.files) {
-        final parts = f.isFile ? safeMember(f.name) : null;
-        if (parts == null) continue;
-        final out = File([target, ...parts].join(_sep));
-        await out.parent.create(recursive: true);
-        await out.writeAsBytes(f.content, flush: true);
-        if (f.lastModTime > 0) {
+        if (!f.isFile) continue;
+        if (f.name.startsWith('remote/')) {
+          if (target == null) {
+            skipped++;
+            continue;
+          }
+          await _write(f, [target, ...safeRel(f.name, 'remote/')!].join(_sep));
+          written++;
+        } else if (f.name.startsWith('files/')) {
+          final parts = safeRel(f.name, 'files/')!;
+          final n = int.tryParse(parts.first);
+          if (parts.length < 2 || n == null) continue;
+          final place = places[n];
+          if (place == null) {
+            skipped++;
+            continue;
+          }
+          final kind = '${item.locations.firstWhere((l) => _locN(l) == n, orElse: () => const {'kind': 'dir'})['kind']}';
+          await _write(f, kind == 'file' ? place : [place, ...parts.skip(1)].join(_sep));
+          written++;
+        } else if (f.name.startsWith('registry/') && f.name.endsWith('.reg') && registry) {
+          final td = await Directory.systemTemp.createTemp('sia_reg');
           try {
-            await out.setLastModified(DateTime.fromMillisecondsSinceEpoch(f.lastModTime * 1000));
-          } on FileSystemException {
-            // not important
+            final tmp = File('${td.path}${_sep}import.reg');
+            await tmp.writeAsBytes(f.content);
+            if (await _regImport(tmp.path)) imported++;
+          } finally {
+            await td.delete(recursive: true);
           }
         }
-        written++;
       }
     } catch (e) {
-      return RestoreResult(false, files: written, safetyBackup: safety, detail: '$e');
+      return RestoreResult(false, files: written, safetyBackup: safety, detail: '$e', skipped: skipped, registry: imported);
     }
-    return RestoreResult(true, files: written, safetyBackup: safety);
+    return RestoreResult(true, files: written, safetyBackup: safety, skipped: skipped, registry: imported);
   }
 
   /// True when the Steam client runs (restoring while it runs can be overwritten by the cloud copy).

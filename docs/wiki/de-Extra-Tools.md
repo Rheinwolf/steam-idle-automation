@@ -14,6 +14,8 @@ Viele Steam-Keys auf einmal einfügen; das Programm löst sie nacheinander ein u
 ## 💾 Spielstände (3.2.2)
 Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte oder alle Spiele als ZIP sichern, die neuesten N pro Spiel behalten (`savegame_keep`), jede Sicherung wiederherstellen. Vor jedem Wiederherstellen werden die aktuellen Dateien zuerst gesichert. Spielstände auf einen anderen PC: Sicherungsordner kopieren, dort auswählen, wiederherstellen.
 
+**Spielstände außerhalb der Steam Cloud (3.8.2):** Mit der Ludusavi-Datenbank (offenes Manifest, bei Bedarf geladen, im Cache, wöchentlich per ETag aktualisiert) findet das Fenster auch Spielstände in AppData, Dokumente, Spielordner und Registry. Jeder Ort wird übertragbar gespeichert (`<winAppData>/…`), daher klappt das Zurückspielen auch auf einem anderen PC. Optionen: welche Spiele, Spielstand-/Einstellungsorte, andere Systeme, Proton, Registry, Sicherheitsbremsen, weitere Spieleordner – Grundansicht plus „Erweitert“. Lizenz: Ludusavi Manifest MIT, Daten PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Speicherplatz & Installationen (3.2.0)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 

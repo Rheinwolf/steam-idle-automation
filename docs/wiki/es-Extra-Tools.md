@@ -14,6 +14,8 @@ Pega muchas claves de Steam a la vez; el programa las activa una a una respetand
 ## 💾 Partidas guardadas (3.2.2)
 Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos elegidos o de todos en ZIP, conserva las N más recientes por juego (`savegame_keep`) y restaura cualquier copia. Antes de cada restauración se copian primero los archivos actuales. Para llevar partidas a otro PC: copia la carpeta de copias, elígela allí y restaura.
 
+**Partidas fuera de Steam Cloud (3.8.2):** con la base Ludusavi (manifiesto abierto, descargado bajo demanda, en caché, actualizado cada semana por ETag) la ventana también encuentra partidas en AppData, Documentos, la carpeta del juego y el registro. Cada lugar se guarda de forma portable (`<winAppData>/…`). Opciones: juegos, lugares, otros sistemas, Proton, registro, frenos de seguridad – vista básica más «Avanzado». Licencia: Ludusavi Manifest MIT, datos PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Espacio en disco e instalaciones (3.2.0)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 

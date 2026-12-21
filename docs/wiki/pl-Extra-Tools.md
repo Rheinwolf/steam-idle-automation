@@ -14,6 +14,8 @@ Wklej wiele kluczy Steam naraz; program aktywuje je po kolei, z poszanowaniem li
 ## 💾 Zapisy gier (3.2.2)
 Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wybranych lub wszystkich gier jako ZIP, trzymaj N najnowszych na grę (`savegame_keep`), przywróć dowolną kopię. Przed każdym przywróceniem bieżące pliki są najpierw kopiowane. Na inny komputer: skopiuj folder kopii, wybierz go tam i przywróć.
 
+**Zapisy poza Steam Cloud (3.8.2):** z bazą Ludusavi (otwarty manifest, pobierany na żądanie, w pamięci podręcznej, aktualizowany co tydzień przez ETag) okno znajduje też zapisy w AppData, Dokumentach, folderze gry i rejestrze. Każde miejsce zapisywane jest przenośnie (`<winAppData>/…`). Opcje: gry, miejsca, inne systemy, Proton, rejestr, hamulce bezpieczeństwa – widok podstawowy plus „Zaawansowane”. Licencja: Ludusavi Manifest MIT, dane PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Miejsce na dysku i instalacje (3.2.0)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 
