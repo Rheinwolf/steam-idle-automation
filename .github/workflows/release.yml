@@ -231,7 +231,7 @@ jobs:
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography
+          python -m pip install --upgrade pip wheel cryptography -r requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -425,7 +425,7 @@ jobs:
         # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography
+          python -m pip install --upgrade pip wheel cryptography -r requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -717,10 +717,10 @@ jobs:
       - name: Install Python 3 + Tkinter + PyInstaller + packaging tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils dpkg-dev
+          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 dpkg-dev
           python3 -m venv .venv
           .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
 
       - name: Get appimagetool
         run: |

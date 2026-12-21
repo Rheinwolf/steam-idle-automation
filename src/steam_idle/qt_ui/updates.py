@@ -215,7 +215,10 @@ class Updates(QObject):
             tell(self.win, t("update_apply_failed", error=str(exe)), error=True, title=t("update_title"))
             return
         dlog_info("update", f"v{info.version} is in place, handing over and restarting")
-        cmd = tools.restart_command(exe)
+        self.restart(tools.restart_command(exe))
+
+    def restart(self, cmd: list[str]) -> None:
+        """End this program and start ``cmd``, which carries on with the running games."""
         self.win.live.call(self.win.live.engine.hand_over, self, lambda baton: self._handed_over(baton, cmd))
 
     def _handed_over(self, baton: Any, cmd: list[str]) -> None:

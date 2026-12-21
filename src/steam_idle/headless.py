@@ -655,6 +655,13 @@ class Engine:
             return set()
         return set(s.other_device_modes)
 
+    def _other_games(self) -> str:
+        """What runs where: "Portal 2 on Steam Deck"."""
+        t, known = self.t, {g.appid: g.name for g in self.games or []}
+        return ", ".join(t("od_on", game=h.name or known.get(h.appid) or
+                           (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
+                           device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+
     def _check_other_device(self, now: float) -> None:
         if not self.settings.other_device_enabled or play_detect.env_disabled() or not self.runners:
             self._other_next_check = 0.0
@@ -698,10 +705,7 @@ class Engine:
         action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
         pausing = s.other_device_action == "pause"
         if action == "pause":
-            known = {g.appid: g.name for g in self.games or []}
-            games = ", ".join(t("od_on", game=h.name or known.get(h.appid) or
-                                (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
-                                device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+            games = self._other_games()
             self.log(t("od_paused" if pausing else "od_noticed", games=games))
         elif action and pausing:
             self.log(t("od_resumed") if action == "resume" else t("od_gave_up", minutes=s.other_device_error_minutes))

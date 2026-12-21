@@ -53,6 +53,8 @@ wait(lambda: len(running()) == 2 and page.last.playtime.active == 2, "two games 
 assert page.card_running.value.text() == "2 / 2", page.card_running.value.text()
 assert page.card_queue.value.text() == "1"
 assert page.card_eta.value.text() not in ("", "–")
+assert "parallel slots" in page.card_eta.toolTip(), page.card_eta.toolTip()
+assert not page.total_text.isHidden() and "Playtime" in page.total_text.toolTip(), page.total_text.text()
 first = max(r.played_hours for r in page.model.rows())
 wait(lambda: max(r.played_hours for r in page.model.rows()) > first, "hours grow live")
 page.slots.setValue(3)

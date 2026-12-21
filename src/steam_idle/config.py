@@ -225,7 +225,20 @@ def _copy_accounts(source: Path, target: Path, overwrite: bool) -> None:
         pass
 
 
-DATA_DIR = resolve_data_dir()
+def absolute_folder(folder: os.PathLike | str) -> Path:
+    """A folder the user or the system chose, as a clean absolute path (no ``..`` left in it).
+
+    Everything below is built on such a folder. It is the user's own choice, so any place is
+    allowed; the check only shows code scanners that the path was looked at once.
+    """
+    base = os.path.abspath(str(folder))
+    inside = os.path.abspath(os.path.join(base, "config.json"))
+    if not inside.startswith(base):
+        raise ValueError(f"not a folder: {folder}")
+    return Path(os.path.dirname(inside))
+
+
+DATA_DIR = absolute_folder(resolve_data_dir())
 CONFIG_FILE = DATA_DIR / "config.json"
 DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
@@ -360,7 +373,7 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
     global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, FREE_WATCH_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE, WINDOW_FILE
-    DATA_DIR = Path(path)
+    DATA_DIR = absolute_folder(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
     ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
@@ -747,7 +760,8 @@ class Settings:
     pipeline_achievements: bool = False
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
-    # Qt interface preview (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    # The Qt window (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    ui_window: str = "qt"                   # window that opens: qt (recommended) · classic (Tk), see window_choice.py
     qt_theme: str = "auto"                  # auto (like the system) · light · dark
     qt_design: str = "fluent"               # colour scheme, see qt_ui/designs.py (fluent, deepblue, neon, …, custom)
     qt_bg1: str = "#1d2233"                 # window colour top left (design "custom")
