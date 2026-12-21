@@ -12,7 +12,7 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 ## [3.9.3] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-- **Tests:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Tests:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 

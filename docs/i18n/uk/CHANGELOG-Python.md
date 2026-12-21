@@ -12,7 +12,7 @@
 ## [3.9.3] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Тести:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 
