@@ -176,7 +176,9 @@ class SavegameWindowTests(unittest.TestCase):
                 apply_theme(root)
                 app = App(root)
                 try:
+                    # never download the real Ludusavi manifest here: with network it takes longer than the wait below
                     with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
+                            mock.patch("steam_idle.ludusavi.Manifest.update", side_effect=OSError("offline in tests")), \
                             mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
                         app._open_savegames()
                         win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]

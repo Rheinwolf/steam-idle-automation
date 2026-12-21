@@ -248,6 +248,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.8.0 | Statistik- & Achievement-Editor (Werte ändern wie SAM/SGI, Sicherungen, 20 Optionen) | ✅ |
 | 3.8.1 | Idle-Zeitpläne: wann jede Funktion laufen darf (Regeln, pro Funktion, Zeitraum) | ✅ |
 | 3.8.2 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
+| 3.8.4 | Savegame-Editor (JSON/INI/XML/plist/SQLite/Registry/Hex, Sicherung vor jeder Änderung, 22 Optionen) | ✅ |
 
 ## Community
 

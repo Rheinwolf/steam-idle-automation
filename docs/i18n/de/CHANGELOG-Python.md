@@ -4,10 +4,16 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.8.4] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +22 (`tests/test_save_editor.py`)
+
 ## [3.8.2] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +12 (`tests/test_ludusavi.py`)
+
 ## [3.8.1] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

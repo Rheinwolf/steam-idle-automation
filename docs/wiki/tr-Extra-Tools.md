@@ -16,6 +16,8 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 
 **Steam Cloud dışındaki kayıtlar (3.8.2):** Ludusavi veritabanı (açık manifest, gerektiğinde indirilir, önbellekte, ETag ile haftalık güncellenir) sayesinde pencere AppData, Belgeler, oyun klasörü ve kayıt defterindeki kayıtları da bulur. Her konum taşınabilir saklanır (`<winAppData>/…`). Seçenekler: oyunlar, konumlar, diğer sistemler, Proton, kayıt defteri, güvenlik frenleri – temel görünüm artı „Gelişmiş”. Lisans: Ludusavi Manifest MIT, veriler PCGamingWiki CC BY-NC-SA 3.0.
 
+**Kayıt dosyası düzenleyici (3.8.4):** *✏ Kaydı düzenle…* seçilen oyunun kayıt dosyalarını açar ve tek tek değerleri değiştirir: JSON, INI/CFG, XML, plist, SQLite, kayıt defterindeki Unity PlayerPrefs ve gzip/zlib kayıtları kendi biçiminde, geri kalanı hex olarak (sayı ve metin arama, bayt değiştirme). Yalnızca değiştirilen değerler yazılır, geri kalanı bayt bayt aynı kalır. Her kaydetmeden önce dosya `savegames/editor/<AppID>/` klasörüne kopyalanır (*Geri al* onu geri getirir); oyun dosyayı bu arada değiştirdiyse hiçbir şey yazılmaz. Önce oyunu kapatın. 22 seçenek (`save_editor_*`).
+
 ## 💽 Disk alanı ve kurulumlar (3.2.0)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 

@@ -16,6 +16,8 @@ Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte ode
 
 **Spielstände außerhalb der Steam Cloud (3.8.2):** Mit der Ludusavi-Datenbank (offenes Manifest, bei Bedarf geladen, im Cache, wöchentlich per ETag aktualisiert) findet das Fenster auch Spielstände in AppData, Dokumente, Spielordner und Registry. Jeder Ort wird übertragbar gespeichert (`<winAppData>/…`), daher klappt das Zurückspielen auch auf einem anderen PC. Optionen: welche Spiele, Spielstand-/Einstellungsorte, andere Systeme, Proton, Registry, Sicherheitsbremsen, weitere Spieleordner – Grundansicht plus „Erweitert“. Lizenz: Ludusavi Manifest MIT, Daten PCGamingWiki CC BY-NC-SA 3.0.
 
+**Savegame-Editor (3.8.4):** *✏ Spielstand bearbeiten…* öffnet die Spielstand-Dateien des gewählten Spiels und ändert einzelne Werte: JSON, INI/CFG, XML, plist, SQLite, Unity-PlayerPrefs in der Registry und gzip/zlib-gepackte Spielstände im eigenen Format, alles andere als Hex (Suche nach Zahlen und Text, Bytes ändern). Geschrieben werden nur die geänderten Werte, der Rest bleibt Byte für Byte. Vor jedem Speichern wird die Datei nach `savegames/editor/<AppID>/` kopiert (*Rückgängig* holt sie zurück); hat das Spiel die Datei inzwischen geändert, wird nichts geschrieben. Spiel vorher schließen. 22 Optionen (`save_editor_*`).
+
 ## 💽 Speicherplatz & Installationen (3.2.0)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 

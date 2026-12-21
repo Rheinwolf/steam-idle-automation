@@ -243,6 +243,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.8.0 | İstatistik ve başarım düzenleyici (SAM/SGI gibi değer değiştirme, yedekler, 20 seçenek) | ✅ |
 | 3.8.1 | Idle zamanlamaları: her işlevin ne zaman çalışacağı (kurallar, işlev başına, tarih aralığı) | ✅ |
 | 3.8.2 | Ludusavi veritabanından Steam Cloud dışı kayıt konumları | ✅ |
+| 3.8.4 | Kayıt dosyası düzenleyici (JSON/INI/XML/plist/SQLite/kayıt defteri/hex, her değişiklikten önce yedek, 22 seçenek) | ✅ |
 
 ## Topluluk
 

@@ -9,12 +9,20 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Ajouté – Éditeur de sauvegardes
+- **Modifier des valeurs dans les sauvegardes :** dans la fenêtre des sauvegardes, choisir un jeu → *✏ Modifier la sauvegarde…*. L'éditeur liste les fichiers de sauvegarde (Steam Cloud et emplacements Ludusavi, clés du registre sous Windows) et ouvre JSON, INI/CFG, XML, plist (XML et binaire), SQLite, les PlayerPrefs Unity du registre et les sauvegardes compressées gzip/zlib dans leur propre format ; le reste s'ouvre en vue hexadécimale avec recherche de nombres (8–64 bits, float, double) et de texte. Seules les valeurs modifiées sont touchées – le reste du fichier reste identique octet par octet.
+- **Sûr par défaut :** chaque fichier est copié avant l'écriture (*Annuler* restaure la dernière copie), l'éditeur s'arrête si le jeu a modifié le fichier entre-temps, l'écriture est atomique et les changements sont listés avant l'enregistrement. Rechercher et remplacer agissent sur les noms et les valeurs (casse, expressions régulières, valeur entière).
+- **22 options, valeurs recommandées :** sauvegardes par jeu, sauvegarde ZIP complète, contrôle des types, limites de taille, largeur hex, ordre des octets, indentation JSON, encodage, registre, règles de format propres (`sav=json; dat=hex`) – vue de base plus « Avancé », tout dans `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Ajouté – Sauvegardes hors de Steam Cloud (base Ludusavi)
 - **Sauvegardes depuis le manifeste ouvert Ludusavi :** la fenêtre des sauvegardes trouve aussi les sauvegardes hors de Steam Cloud – AppData, Documents, dossier du jeu, fichiers de réglages et (sous Windows) clés de registre. Les chemins viennent du [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly ; données de PCGamingWiki, CC BY-NC-SA 3.0), téléchargé à la demande (environ 18 Mo, ~34 000 jeux Steam), gardé dans la base du cache et mis à jour une fois par semaine seulement s'il a changé (ETag).
 - **Les sauvegardes passent d'un PC à l'autre :** chaque emplacement est enregistré avec un chemin portable (`<winAppData>/Jeu`, `<base>/saves` …) ; la restauration atterrit au bon endroit même avec un autre nom d'utilisateur ou un autre lecteur. L'état actuel est toujours sauvegardé avant ; les emplacements inexistants sont ignorés et comptés.
 - **Beaucoup d'options, valeurs recommandées :** quels jeux, emplacements save/config, autres systèmes, préfixes Proton, registre, dossier cloud de Steam, freins de sécurité, dossiers de jeux supplémentaires, adresse du manifeste, chargement d'un fichier hors ligne. Vue de base plus « Avancé ».
+
 ## [3.8.1] – 2026-12-21
 
 ### Ajouté – Plannings d'idle : décider quand chaque fonction peut tourner

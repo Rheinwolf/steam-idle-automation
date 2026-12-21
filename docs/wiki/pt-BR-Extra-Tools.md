@@ -16,6 +16,8 @@ Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhi
 
 **Saves fora do Steam Cloud (3.8.2):** com o banco Ludusavi (manifesto aberto, baixado sob demanda, em cache, atualizado semanalmente por ETag) a janela também encontra saves em AppData, Documentos, pasta do jogo e registro. Cada local é salvo de forma portátil (`<winAppData>/…`). Opções: jogos, locais, outros sistemas, Proton, registro, freios de segurança – visão básica mais "Avançado". Licença: Ludusavi Manifest MIT, dados PCGamingWiki CC BY-NC-SA 3.0.
 
+**Editor de saves (3.8.4):** *✏ Editar save…* abre os arquivos de save do jogo escolhido e altera valores isolados: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs do Unity no registro e saves gzip/zlib no próprio formato, o resto em hexadecimal (busca de números e texto, alterar bytes). Só os valores alterados são gravados, o resto fica byte a byte. Antes de cada gravação o arquivo é copiado para `savegames/editor/<AppID>/` (*Desfazer* o traz de volta); se o jogo mudou o arquivo nesse meio-tempo, nada é gravado. Feche o jogo antes. 22 opções (`save_editor_*`).
+
 ## 💽 Espaço em disco e instalações (3.2.0)
 Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
 

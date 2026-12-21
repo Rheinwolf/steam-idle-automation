@@ -9,12 +9,20 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Toegevoegd – Savegame-editor
+- **Waarden in savegames wijzigen:** kies in het savegame-venster een spel → *✏ Savegame bewerken…*. De editor toont de savebestanden (Steam Cloud en Ludusavi-plekken, registersleutels op Windows) en opent JSON, INI/CFG, XML, plist (XML en binair), SQLite, Unity-PlayerPrefs in het register en met gzip/zlib ingepakte saves in hun eigen formaat; al het andere opent in een hex-weergave met zoeken naar getallen (8–64 bit, float, double) en tekst. Alleen de gewijzigde waarden worden aangeraakt – de rest van het bestand blijft byte voor byte zoals het was.
+- **Standaard veilig:** elk bestand wordt gekopieerd voordat het wordt geschreven (*Ongedaan maken* zet de laatste kopie terug), de editor stopt als het spel het bestand intussen heeft gewijzigd, schrijven gebeurt atomair en de wijzigingen worden vóór het opslaan getoond. Zoeken en vervangen werken op namen en waarden (hoofdletters, reguliere expressies, hele waarde).
+- **22 opties, aanbevolen standaardwaarden:** back-ups per spel, volledige ZIP-back-up, typecontrole, groottegrenzen, hex-breedte, bytevolgorde, JSON-inspringing, tekstcodering, register, eigen formaatregels (`sav=json; dat=hex`) – basisweergave plus "Geavanceerd", alles in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Toegevoegd – Savegames buiten Steam Cloud (Ludusavi-database)
 - **Savegames uit het open Ludusavi-manifest:** het savegame-venster vindt nu ook saves buiten Steam Cloud – AppData, Documenten, de spelmap, instellingsbestanden en (op Windows) registersleutels. De paden komen uit het [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; gegevens van PCGamingWiki, CC BY-NC-SA 3.0), op verzoek gedownload (ongeveer 18 MB, ~34.000 Steam-games), bewaard in de cachedatabase en eens per week alleen bij wijziging opnieuw gehaald (ETag).
 - **Back-ups gaan mee naar een andere pc:** elke locatie wordt met een overdraagbaar pad opgeslagen (`<winAppData>/Spel`, `<base>/saves` …), zodat terugzetten op een andere pc, gebruiker of schijf op de juiste plek belandt. Vóór elk terugzetten wordt de huidige stand eerst opgeslagen; locaties die niet bestaan worden overgeslagen en geteld.
 - **Veel opties, aanbevolen standaarden:** welke games, save/config-locaties, andere systemen, Proton-prefixen, register, Steams eigen cloudmap, veiligheidsremmen, extra spelmappen, eigen manifestadres, offline een manifestbestand laden. Basisweergave plus „Geavanceerd”.
+
 ## [3.8.1] – 2026-12-21
 
 ### Toegevoegd – Idle-schema's: bepaal zelf wanneer elke functie mag draaien

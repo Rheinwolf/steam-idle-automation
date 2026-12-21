@@ -9,12 +9,20 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Eklendi – Kayıt dosyası düzenleyici
+- **Kayıtların içindeki değerleri değiştirme:** kayıt penceresinde bir oyun seçin → *✏ Kaydı düzenle…*. Düzenleyici oyunun kayıt dosyalarını (Steam Cloud ve Ludusavi konumları, Windows'ta kayıt defteri anahtarları) listeler ve JSON, INI/CFG, XML, plist (XML ve ikili), SQLite, kayıt defterindeki Unity PlayerPrefs ile gzip/zlib ile paketlenmiş kayıtları kendi biçimlerinde açar; geri kalan her şey sayı (8–64 bit, float, double) ve metin aramalı bir hex görünümünde açılır. Yalnızca değiştirilen değerlere dokunulur – dosyanın geri kalanı bayt bayt aynı kalır.
+- **Varsayılan olarak güvenli:** her dosya yazılmadan önce kopyalanır (*Geri al* son kopyayı geri getirir), oyun dosyayı bu arada değiştirdiyse düzenleyici durur, yazma atomiktir ve kaydetmeden önce değişiklikler listelenir. Bul ve değiştir adlar ve değerler üzerinde çalışır (büyük/küçük harf, düzenli ifadeler, tam değer).
+- **22 seçenek, önerilen varsayılanlar:** oyun başına yedek, tam ZIP yedeği, tür denetimi, boyut sınırları, hex genişliği, bayt sırası, JSON girintisi, metin kodlaması, kayıt defteri, kendi biçim kuralları (`sav=json; dat=hex`) – temel görünüm artı "Gelişmiş", hepsi `config.json` içinde.
+
 ## [3.8.2] – 2026-12-21
 
 ### Eklendi – Steam Cloud dışındaki kayıtlar (Ludusavi veritabanı)
 - **Açık Ludusavi manifestinden kayıtlar:** kayıt penceresi artık Steam Cloud dışındaki kayıtları da bulur – AppData, Belgeler, oyun klasörü, ayar dosyaları ve (Windows'ta) kayıt defteri anahtarları. Yollar [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) dosyasından gelir (MIT, Matthew T. Kennerly; veriler PCGamingWiki, CC BY-NC-SA 3.0); gerektiğinde indirilir (yaklaşık 18 MB, ~34.000 Steam oyunu), önbellek veritabanında tutulur ve haftada bir yalnızca değiştiyse yenilenir (ETag).
 - **Yedekler PC'ler arasında taşınır:** bulunan her konum taşınabilir bir yolla kaydedilir (`<winAppData>/Oyun`, `<base>/saves` …); böylece başka bir PC'de, kullanıcı adında veya sürücüde geri yükleme doğru yere gider. Her geri yüklemeden önce mevcut durum yedeklenir; bulunmayan konumlar atlanır ve sayılır.
 - **Çok sayıda seçenek, önerilen varsayılanlar:** hangi oyunlar, save/config konumları, diğer sistemler, Proton önekleri, kayıt defteri, Steam'in kendi bulut klasörü, güvenlik frenleri, ek oyun klasörleri, kendi manifest adresi, çevrimdışı dosya yükleme. Temel görünüm artı „Gelişmiş”.
+
 ## [3.8.1] – 2026-12-21
 
 ### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver

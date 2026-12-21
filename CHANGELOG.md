@@ -9,12 +9,20 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Added – Savegame editor
+- **Change values inside savegames:** in the savegame window pick a game → *✏ Edit save…*. The editor lists the game's save files (Steam Cloud and Ludusavi places, registry keys on Windows) and opens JSON, INI/CFG, XML, plist (XML and binary), SQLite, Unity PlayerPrefs in the registry and gzip/zlib-packed saves in their own format; anything else opens in a hex view with a search for numbers (8–64 bit, float, double) and text. Only the changed values are touched – the rest of the file stays byte for byte as it was.
+- **Safe by default:** every file is copied before it is written (*Undo* restores the last copy), the editor stops when the game changed the file meanwhile, writing is atomic, and the changes are listed before saving. Search and replace work on names and values (match case, regular expressions, whole value).
+- **22 options, recommended defaults:** backups per game, full ZIP backup, type checks, size limits, hex width, byte order, JSON indent, text encoding, registry, own format rules (`sav=json; dat=hex`) – basic view plus "Advanced", all stored in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Added – Save places beyond Steam Cloud (Ludusavi database)
 - **Savegames from the open Ludusavi manifest:** the savegame window now also finds saves that are not in Steam Cloud – AppData, Documents, the game folder, settings files and (on Windows) registry keys. The paths come from the [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; data from PCGamingWiki, CC BY-NC-SA 3.0). It is downloaded on demand (about 18 MB, about 34,000 Steam games), kept in the cache database and updated once a week only when GitHub has a newer one (ETag); "Update" in the cache list does the same.
 - **Backups move between PCs:** every found place is stored with a portable path (`<winAppData>/Game`, `<base>/saves` …), so a restore on another PC, another user name or another drive lands in the right place. Before every restore the current state is backed up first, as before; places without meaning on the PC are skipped and counted.
 - **Many options, recommended defaults:** which games (library / installed / Steam Cloud only), save and config places, untagged places, other operating systems, Proton prefixes on Linux, registry, Steam's own cloud folder, safety brakes (files and MB per game), more game folders, own manifest address, loading a manifest file offline. Basic view plus "Advanced". A list shows the places of each game.
+
 ## [3.8.1] – 2026-12-21
 
 ### Added – Idle schedules: decide when each function may run

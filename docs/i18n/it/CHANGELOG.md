@@ -9,12 +9,20 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Aggiunto – Editor dei salvataggi
+- **Modificare valori nei salvataggi:** nella finestra dei salvataggi scegli un gioco → *✏ Modifica salvataggio…*. L'editor elenca i file di salvataggio (Steam Cloud e percorsi Ludusavi, chiavi di registro su Windows) e apre JSON, INI/CFG, XML, plist (XML e binario), SQLite, PlayerPrefs di Unity nel registro e salvataggi compressi gzip/zlib nel loro formato; il resto si apre in vista esadecimale con ricerca di numeri (8–64 bit, float, double) e testo. Vengono toccati solo i valori modificati – il resto del file resta identico byte per byte.
+- **Sicuro di default:** ogni file viene copiato prima della scrittura (*Annulla* ripristina l'ultima copia), l'editor si ferma se il gioco ha cambiato il file nel frattempo, la scrittura è atomica e le modifiche vengono elencate prima di salvare. Cerca e sostituisci agiscono su nomi e valori (maiuscole, espressioni regolari, valore intero).
+- **22 opzioni, valori consigliati:** copie per gioco, backup ZIP completo, controllo dei tipi, limiti di dimensione, larghezza hex, ordine dei byte, rientro JSON, codifica, registro, regole di formato proprie (`sav=json; dat=hex`) – vista base più «Avanzate», tutto in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Aggiunto – Salvataggi fuori da Steam Cloud (database Ludusavi)
 - **Salvataggi dal manifesto aperto Ludusavi:** la finestra dei salvataggi trova anche quelli fuori da Steam Cloud – AppData, Documenti, cartella del gioco, file di impostazioni e (su Windows) chiavi di registro. I percorsi vengono dal [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; dati da PCGamingWiki, CC BY-NC-SA 3.0), scaricato su richiesta (circa 18 MB, ~34.000 giochi Steam), tenuto nel database della cache e aggiornato una volta a settimana solo se cambiato (ETag).
 - **I backup passano tra PC:** ogni posizione è salvata con un percorso portabile (`<winAppData>/Gioco`, `<base>/saves` …), quindi il ripristino su un altro PC, utente o disco va al posto giusto. Prima di ogni ripristino lo stato attuale viene salvato; le posizioni inesistenti vengono saltate e contate.
 - **Molte opzioni, valori consigliati:** quali giochi, posizioni save/config, altri sistemi, prefissi Proton, registro, cartella cloud di Steam, freni di sicurezza, cartelle di giochi extra, indirizzo del manifesto, caricamento offline di un file. Vista base più «Avanzate».
+
 ## [3.8.1] – 2026-12-21
 
 ### Aggiunto – Pianificazioni di idle: decidi quando può girare ogni funzione

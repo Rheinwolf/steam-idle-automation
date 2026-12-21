@@ -243,6 +243,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.8.0 | Editor de estatísticas e conquistas (alterar valores como SAM/SGI, backups, 20 opções) | ✅ |
 | 3.8.1 | Agendas de idle: quando cada função pode rodar (regras, por função, período) | ✅ |
 | 3.8.2 | Locais de saves fora do Steam Cloud pelo banco Ludusavi | ✅ |
+| 3.8.4 | Editor de saves (JSON/INI/XML/plist/SQLite/registro/hex, cópia antes de cada mudança, 22 opções) | ✅ |
 
 ## Comunidade
 

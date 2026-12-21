@@ -4,10 +4,16 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.8.4] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +18 (`flutter_preview/test/save_editor_test.dart`)
+
 ## [3.8.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +10 (`flutter_preview/test/ludusavi_test.dart`)
+
 ## [3.8.1] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

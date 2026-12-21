@@ -243,6 +243,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.8.0 | Editor di statistiche e obiettivi (modificare valori come SAM/SGI, backup, 20 opzioni) | ✅ |
 | 3.8.1 | Pianificazioni di idle: quando può girare ogni funzione (regole, per funzione, periodo) | ✅ |
 | 3.8.2 | Percorsi dei salvataggi fuori da Steam Cloud dal database Ludusavi | ✅ |
+| 3.8.4 | Editor dei salvataggi (JSON/INI/XML/plist/SQLite/registro/hex, copia prima di ogni modifica, 22 opzioni) | ✅ |
 
 ## Comunità
 

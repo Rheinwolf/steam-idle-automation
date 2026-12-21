@@ -9,12 +9,20 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Añadido – Editor de partidas guardadas
+- **Cambiar valores dentro de las partidas:** en la ventana de partidas elige un juego → *✏ Editar partida…*. El editor lista los archivos de guardado (Steam Cloud y lugares de Ludusavi, claves del registro en Windows) y abre JSON, INI/CFG, XML, plist (XML y binario), SQLite, PlayerPrefs de Unity en el registro y partidas comprimidas con gzip/zlib en su propio formato; lo demás se abre en una vista hexadecimal con búsqueda de números (8–64 bits, float, double) y texto. Solo se tocan los valores cambiados – el resto del archivo queda byte a byte como estaba.
+- **Seguro por defecto:** cada archivo se copia antes de escribirlo (*Deshacer* recupera la última copia), el editor se detiene si el juego cambió el archivo mientras tanto, la escritura es atómica y los cambios se listan antes de guardar. Buscar y reemplazar actúan sobre nombres y valores (mayúsculas, expresiones regulares, valor completo).
+- **22 opciones, valores recomendados:** copias por juego, copia ZIP completa, control de tipos, límites de tamaño, ancho hex, orden de bytes, sangría JSON, codificación, registro, reglas de formato propias (`sav=json; dat=hex`) – vista básica más «Avanzado», todo en `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Añadido – Partidas guardadas fuera de Steam Cloud (base Ludusavi)
 - **Partidas desde el manifiesto abierto de Ludusavi:** la ventana de partidas guardadas también encuentra partidas fuera de Steam Cloud – AppData, Documentos, la carpeta del juego, archivos de ajustes y (en Windows) claves de registro. Las rutas vienen del [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; datos de PCGamingWiki, CC BY-NC-SA 3.0), descargado cuando hace falta (unos 18 MB, ~34 000 juegos de Steam), guardado en la base de caché y actualizado una vez por semana solo si cambió (ETag).
 - **Las copias pasan entre PCs:** cada ubicación se guarda con una ruta portable (`<winAppData>/Juego`, `<base>/saves` …), así que restaurar en otro PC, con otro usuario u otra unidad acierta el lugar. Antes de cada restauración se guarda el estado actual; los lugares que no existen se omiten y se cuentan.
 - **Muchas opciones, valores recomendados:** qué juegos, lugares save/config, otros sistemas, prefijos Proton, registro, carpeta cloud de Steam, frenos de seguridad, carpetas de juegos extra, dirección del manifiesto, cargar un archivo sin conexión. Vista básica más «Avanzado».
+
 ## [3.8.1] – 2026-12-21
 
 ### Añadido – Horarios de idle: decide cuándo puede funcionar cada función
