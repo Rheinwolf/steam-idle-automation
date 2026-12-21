@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [1.3.1] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +10 (`flutter_preview/test/cache_store_test.dart`, `flutter_preview/test/cache_manager_test.dart`)
+
 ## [1.3.0] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

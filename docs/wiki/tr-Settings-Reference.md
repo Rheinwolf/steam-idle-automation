@@ -96,6 +96,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_port` | 8766 | port (yalnızca 127.0.0.1) |
 | `ai_key` | – | arayüz anahtarı |
 
+## Önbellekler
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (1.3.1) |
+| `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (1.3.1) |
+| `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (1.3.1) |
+
 ## Günlük
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

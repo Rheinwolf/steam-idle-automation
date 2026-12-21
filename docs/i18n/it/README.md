@@ -234,6 +234,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.2.8 | Il controllo del profilo Steam copre di nuovo tutto il catalogo (prima i numeri, 429 rallenta) | ✅ |
 | 1.2.9 | Lo steamclient64.dll di Steam è il predefinito ovunque (DLL del gioco = opzione di debug) | ✅ |
 | 1.3.0 | Ogni deployment indica la sua versione, niente più buchi | ✅ |
+| 1.3.1 | Tutte le cache in un unico file SQLite (steam_cache.db), gestione cache nelle impostazioni | ✅ |
 
 ## Comunità
 

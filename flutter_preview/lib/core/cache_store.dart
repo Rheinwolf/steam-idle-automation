@@ -1,0 +1,380 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:sqlite3/sqlite3.dart';
+
+import 'readable_json.dart';
+
+/// Every cache in ONE SQLite file, the same format for all – the twin of
+/// `src/steam_idle/cache_store.py` (same file name, tables and rules, so both apps read
+/// each other's `steam_cache.db`).
+///
+/// A cache is a *document* with the same JSON shape as its old file. Its big maps are
+/// stored one entry per row, so a save only writes the rows that changed:
+///
+/// `docs(doc, part, key, value)` –
+///   `part = ''`: a top-level key of the document with its JSON value,
+///   `part = X`: one entry `key` of the top-level map `X` (e.g. `apps` → `"620"`).
+///
+/// A top-level value counts as a map (split into rows) when it is a JSON object with more
+/// than [splitMin] entries. The database is `<folder of the cache file>/steam_cache.db`.
+/// [setMemoryOnly] keeps everything in RAM. Old JSON caches are taken over once and deleted.
+class CacheStore {
+  static const String dbName = 'steam_cache.db';
+  static const int schemaVersion = 1;
+  static const int splitMin = 32;
+  static const int busyTimeoutMs = 10000;
+  static const String mapMarker = '{"__map__":true}';
+
+  static final Map<String, Database> _conns = {};
+  static final Map<String, Map<String, String>> _rows = {}; // "<folder>|<doc>" -> "part\u0000key" -> text
+  static bool _memoryOnly = false;
+
+  static String get _sep => Platform.pathSeparator;
+
+  static String dbPath(String folder) => '$folder$_sep$dbName';
+
+  static String _folderKey(String folder) {
+    try {
+      return Directory(folder).absolute.path.replaceAll('\\', '/').replaceAll(RegExp(r'/+$'), '');
+    } catch (_) {
+      return folder;
+    }
+  }
+
+  static bool get memoryOnly => _memoryOnly;
+
+  /// Keep the caches in RAM only (closes the open databases; the next access starts fresh).
+  static void setMemoryOnly(bool on) {
+    if (on == _memoryOnly) return;
+    closeAll();
+    _memoryOnly = on;
+  }
+
+  static void closeAll() {
+    for (final db in _conns.values) {
+      try {
+        db.close();
+      } catch (_) {}
+    }
+    _conns.clear();
+    _rows.clear();
+  }
+
+  static Database _open(String folder, bool memory) {
+    final Database db;
+    if (memory) {
+      db = sqlite3.openInMemory();
+    } else {
+      Directory(folder).createSync(recursive: true);
+      db = sqlite3.open(dbPath(folder));
+      db.execute('PRAGMA journal_mode=WAL');
+      db.execute('PRAGMA synchronous=NORMAL');
+    }
+    _prepare(db);
+    return db;
+  }
+
+  static void _prepare(Database db) {
+    db.execute('PRAGMA busy_timeout=$busyTimeoutMs');
+    db.execute('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    db.execute('CREATE TABLE IF NOT EXISTS docs (doc TEXT NOT NULL, part TEXT NOT NULL, '
+        'key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (doc, part, key)) WITHOUT ROWID');
+    db.execute('CREATE TABLE IF NOT EXISTS doc_info (doc TEXT PRIMARY KEY, updated_at REAL NOT NULL)');
+    db.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema', ?)", ['$schemaVersion']);
+  }
+
+  static Database _connect(String folder) {
+    final key = _folderKey(folder);
+    return _conns[key] ??= _open(folder, _memoryOnly);
+  }
+
+  /// JSON text like Python's `json.dumps(sort_keys=True, separators=(",", ":"))`.
+  static String dumps(Object? value) => jsonEncode(_canon(value));
+
+  static Object? _canon(Object? value) {
+    if (value is Map) {
+      final keys = value.keys.map((k) => k.toString()).toList()..sort();
+      return {for (final k in keys) k: _canon(value[k])};
+    }
+    if (value is List) return [for (final v in value) _canon(v)];
+    return value;
+  }
+
+  static Map<String, String> docRows(Map payload) {
+    final rows = <String, String>{};
+    payload.forEach((top, value) {
+      if (value is Map && value.length > splitMin) {
+        rows['\u0000$top'] = mapMarker;
+        value.forEach((k, v) => rows['$top\u0000$k'] = dumps(v));
+      } else {
+        rows['\u0000$top'] = dumps(value);
+      }
+    });
+    return rows;
+  }
+
+  static Object? _natural(Object? value) {
+    if (value is Map) {
+      final keys = value.keys.map((k) => k.toString()).toList()..sort(naturalCompare);
+      return {for (final k in keys) k: _natural(value[k])};
+    }
+    return value;
+  }
+
+  static Map<String, dynamic> _rowsToDoc(Iterable<(String, String, String)> rows) {
+    final doc = <String, dynamic>{};
+    final maps = <String, Map<String, dynamic>>{};
+    for (final (part, key, text) in rows) {
+      if (part.isEmpty) {
+        if (text == mapMarker) {
+          maps.putIfAbsent(key, () => <String, dynamic>{});
+          doc[key] = maps[key];
+        } else {
+          doc[key] = _natural(jsonDecode(text));
+        }
+      } else {
+        maps.putIfAbsent(part, () => <String, dynamic>{})[key] = jsonDecode(text);
+        doc.putIfAbsent(part, () => maps[part]);
+      }
+    }
+    for (final e in maps.entries) {
+      final keys = e.value.keys.toList()..sort(naturalCompare);
+      doc[e.key] = {for (final k in keys) k: e.value[k]};
+    }
+    return doc;
+  }
+
+  static (String, String) _split(String path) {
+    final i = path.lastIndexOf(RegExp(r'[\\/]'));
+    final folder = i < 0 ? '.' : path.substring(0, i);
+    var name = i < 0 ? path : path.substring(i + 1);
+    if (name.endsWith('.json')) name = name.substring(0, name.length - 5);
+    return (folder, name);
+  }
+
+  static bool exists(String path) {
+    final (folder, doc) = _split(path);
+    return _connect(folder).select('SELECT 1 FROM doc_info WHERE doc=?', [doc]).isNotEmpty;
+  }
+
+  /// The document for the cache file [path] (`…/steam_catalog.json`), or null.
+  /// A JSON file left from before is taken over once and then deleted.
+  static Map<String, dynamic>? load(String path) {
+    final (folder, doc) = _split(path);
+    try {
+      final db = _connect(folder);
+      var known = db.select('SELECT 1 FROM doc_info WHERE doc=?', [doc]).isNotEmpty;
+      if (!known) {
+        final legacy = File('$folder$_sep$doc.json');
+        if (legacy.existsSync() && _importLegacy(db, folder, doc, legacy)) known = true;
+      }
+      if (!known) return null;
+      final rs = db.select('SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key', [doc]);
+      final rows = [for (final r in rs) (r['part'] as String, r['key'] as String, r['value'] as String)];
+      _rows['${_folderKey(folder)}|$doc'] = {for (final (p, k, v) in rows) '$p\u0000$k': v};
+      return _rowsToDoc(rows);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static bool _importLegacy(Database db, String folder, String doc, File legacy) {
+    Object? raw;
+    try {
+      raw = jsonDecode(legacy.readAsStringSync());
+    } catch (_) {
+      return false;
+    }
+    if (raw is! Map) return false;
+    _write(db, folder, doc, raw);
+    if (_memoryOnly) return true; // RAM only: never touch the files on disk
+    _deleteLegacy(folder, doc);
+    return true;
+  }
+
+  static bool _deleteLegacy(String folder, String doc) {
+    var removed = false;
+    final dir = Directory(folder);
+    if (!dir.existsSync()) return false;
+    for (final e in dir.listSync(followLinks: false)) {
+      final name = e.path.split(RegExp(r'[\\/]')).last;
+      if (e is File && (name == '$doc.json' || name.startsWith('$doc.json.'))) {
+        try {
+          e.deleteSync();
+          removed = true;
+        } catch (_) {}
+      }
+    }
+    return removed;
+  }
+
+  static int _write(Database db, String folder, String doc, Map payload) {
+    final key = '${_folderKey(folder)}|$doc';
+    final fresh = docRows(payload);
+    var old = _rows[key];
+    if (old == null) {
+      old = <String, String>{};
+      for (final r in db.select('SELECT part, key, value FROM docs WHERE doc=?', [doc])) {
+        old['${r['part']}\u0000${r['key']}'] = r['value'] as String;
+      }
+    }
+    final gone = [for (final k in old.keys) if (!fresh.containsKey(k)) k];
+    final changed = [for (final e in fresh.entries) if (old[e.key] != e.value) e];
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      if (gone.isNotEmpty) {
+        final del = db.prepare('DELETE FROM docs WHERE doc=? AND part=? AND key=?');
+        for (final k in gone) {
+          final i = k.indexOf('\u0000');
+          del.execute([doc, k.substring(0, i), k.substring(i + 1)]);
+        }
+        del.close();
+      }
+      if (changed.isNotEmpty) {
+        final ins = db.prepare('INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)');
+        for (final e in changed) {
+          final i = e.key.indexOf('\u0000');
+          ins.execute([doc, e.key.substring(0, i), e.key.substring(i + 1), e.value]);
+        }
+        ins.close();
+      }
+      db.execute('INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)',
+          [doc, DateTime.now().millisecondsSinceEpoch / 1000.0]);
+      db.execute('COMMIT');
+    } catch (_) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (_) {}
+      _rows.remove(key);
+      rethrow;
+    }
+    _rows[key] = fresh;
+    return gone.length + changed.length;
+  }
+
+  /// Stores [payload] as the document of the cache file [path]. Returns how many rows changed.
+  static int save(String path, Map payload) {
+    final (folder, doc) = _split(path);
+    try {
+      return _write(_connect(folder), folder, doc, payload);
+    } on SqliteException catch (e) {
+      throw FileSystemException('cache database: ${e.message}', dbPath(folder));
+    }
+  }
+
+  /// Forget one cache (the old JSON file counts too).
+  static bool delete(String path) {
+    final (folder, doc) = _split(path);
+    final db = _connect(folder);
+    db.execute('DELETE FROM docs WHERE doc=?', [doc]);
+    var removed = db.updatedRows > 0;
+    db.execute('DELETE FROM doc_info WHERE doc=?', [doc]);
+    removed = removed || db.updatedRows > 0;
+    _rows.remove('${_folderKey(folder)}|$doc');
+    if (!_memoryOnly && _deleteLegacy(folder, doc)) removed = true;
+    return removed;
+  }
+
+  /// Forget every cache in [folder] and shrink the file. Returns how many there were.
+  static int deleteAll(String folder) {
+    final db = _connect(folder);
+    final docs = [for (final r in db.select('SELECT doc FROM doc_info')) r['doc'] as String];
+    db.execute('DELETE FROM docs');
+    db.execute('DELETE FROM doc_info');
+    for (final d in docs) {
+      _rows.remove('${_folderKey(folder)}|$d');
+    }
+    vacuum(folder);
+    return docs.length;
+  }
+
+  static void vacuum(String folder) {
+    final db = _connect(folder);
+    if (_memoryOnly) return;
+    try {
+      db.execute('PRAGMA wal_checkpoint(TRUNCATE)');
+      db.execute('VACUUM');
+    } catch (_) {}
+  }
+
+  /// Writes one cache as a readable JSON file.
+  static bool exportJson(String path, String target) {
+    final data = load(path);
+    if (data == null) return false;
+    final f = File(target);
+    f.parent.createSync(recursive: true);
+    f.writeAsStringSync(readableJson(data));
+    return true;
+  }
+
+  /// `{doc: {"rows": n, "bytes": size, "updated_at": t}}` for the settings.
+  static Map<String, Map<String, num>> info(String folder) {
+    final db = _connect(folder);
+    final out = <String, Map<String, num>>{};
+    for (final r in db.select('SELECT doc, updated_at FROM doc_info')) {
+      out[r['doc'] as String] = {'rows': 0, 'bytes': 0, 'updated_at': (r['updated_at'] as num).toDouble()};
+    }
+    for (final r in db.select(
+        "SELECT doc, COUNT(*) AS n, SUM(LENGTH(value)) AS b FROM docs WHERE part<>'' GROUP BY doc")) {
+      final m = out[r['doc'] as String];
+      if (m == null) continue;
+      m['rows'] = r['n'] as int;
+      m['bytes'] = (r['b'] as int?) ?? 0;
+    }
+    return out;
+  }
+
+  /// Bytes the database takes on disk (with its write-ahead log); 0 in RAM-only mode.
+  static int fileSize(String folder) {
+    if (_memoryOnly) return 0;
+    var total = 0;
+    for (final s in ['', '-wal', '-shm']) {
+      try {
+        total += File('${dbPath(folder)}$s').lengthSync();
+      } catch (_) {}
+    }
+    return total;
+  }
+
+  static List<String> legacyJsonFiles(String folder, Iterable<String> names) =>
+      [for (final n in names) if (File('$folder$_sep$n').existsSync()) n];
+
+  static String getMeta(String folder, String key, [String fallback = '']) {
+    final rs = _connect(folder).select('SELECT value FROM meta WHERE key=?', [key]);
+    return rs.isEmpty ? fallback : rs.first['value'] as String;
+  }
+
+  static void setMeta(String folder, String key, String value) =>
+      _connect(folder).execute('INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)', [key, value]);
+
+  /// Moves the caches of [folder] between the file and RAM without losing them.
+  static void switchStorage(String folder, bool memory, {bool deleteFile = false}) {
+    if (memory == _memoryOnly) return;
+    final src = _connect(folder);
+    final Database dst;
+    if (memory) {
+      dst = sqlite3.copyIntoMemory(src);
+      _prepare(dst);
+    } else {
+      Directory(folder).createSync(recursive: true);
+      for (final s in ['', '-wal', '-shm']) {
+        try {
+          File('${dbPath(folder)}$s').deleteSync();
+        } catch (_) {}
+      }
+      src.execute('VACUUM INTO ?', [dbPath(folder)]);
+      dst = _open(folder, false);
+    }
+    closeAll();
+    _memoryOnly = memory;
+    _conns[_folderKey(folder)] = dst;
+    if (memory && deleteFile) {
+      for (final s in ['', '-wal', '-shm']) {
+        try {
+          File('${dbPath(folder)}$s').deleteSync();
+        } catch (_) {}
+      }
+    }
+  }
+}

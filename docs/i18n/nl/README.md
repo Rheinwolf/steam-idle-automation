@@ -234,6 +234,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.2.8 | Steam-profielcontrole omvat weer de hele catalogus (aantallen eerst, 429 remt af) | ✅ |
 | 1.2.9 | Steams eigen steamclient64.dll is overal de standaard (game-DLL = debugoptie) | ✅ |
 | 1.3.0 | Elke deployment noemt zijn versie, geen gaten meer | ✅ |
+| 1.3.1 | Alle caches in één SQLite-bestand (steam_cache.db), cachebeheer in de instellingen | ✅ |
 
 ## Community
 

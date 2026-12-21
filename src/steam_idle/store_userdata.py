@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import safe_store
+from . import cache_store, safe_store
 from .debug_log import dlog_debug
 
 USERDATA_URL = "https://store.steampowered.com/dynamicstore/userdata/"
@@ -207,7 +207,7 @@ class AppDetailsCache:
         self.fallback: Optional[Callable[[int], Optional[AppInfo]]] = None
         if path is not None:
             try:
-                raw = json.loads(path.read_text(encoding="utf-8"))
+                raw = cache_store.load(path, {}) or {}
                 for key, val in (raw.get("apps") or {}).items():
                     self._items[int(key)] = AppInfo(
                         ok=bool(val.get("ok")), type=str(val.get("type") or ""),
@@ -251,7 +251,7 @@ class AppDetailsCache:
                          for k, v in self._items.items()}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            safe_store.atomic_write_json(self.path, data, keep_backup=False)
+            cache_store.save(self.path, data)
             self._dirty = False
         except OSError:
             pass  # cache only: stays dirty and is written again on the next save (error is logged)

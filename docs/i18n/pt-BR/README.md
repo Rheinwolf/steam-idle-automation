@@ -234,6 +234,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.2.8 | Verificação do perfil Steam volta a cobrir todo o catálogo (números primeiro, 429 desacelera) | ✅ |
 | 1.2.9 | O steamclient64.dll da própria Steam é o padrão em todo lugar (DLL do jogo = opção de depuração) | ✅ |
 | 1.3.0 | Cada implantação mostra sua versão, sem lacunas | ✅ |
+| 1.3.1 | Todos os caches em um único arquivo SQLite (steam_cache.db), gerenciamento de caches nas configurações | ✅ |
 
 ## Comunidade
 

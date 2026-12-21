@@ -461,11 +461,11 @@ jobs:
           flutter pub get
           if [ "$RUNNER_OS" = Linux ]; then
             flutter build linux --release --build-name 0.0.1
-            dart compile exe bin/steam_worker.dart -o build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
+            (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/linux/${{ matrix.bundle }}/release/bundle/steam_worker)
             file build/linux/${{ matrix.bundle }}/release/bundle/steam_idle_preview build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
           else
             flutter build macos --release --build-name 0.0.1
-            dart compile exe bin/steam_worker.dart -o build/steam_worker
+            (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
             ls build/macos/Build/Products/Release
           fi
 

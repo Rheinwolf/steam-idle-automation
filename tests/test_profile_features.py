@@ -7,6 +7,7 @@ import unittest
 import urllib.error
 from pathlib import Path
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle import profile_features as pf
 from steam_idle.config import Settings, load_settings, save_settings
 
@@ -129,7 +130,7 @@ class Scan(unittest.TestCase):
             cache = pf.ProfileFeaturesCache(path)
             self.assertEqual(cache.statuses(), {2: pf.LIMITED, 3: pf.UNKNOWN})
             cache.save()
-            self.assertEqual(json.loads(path.read_text())["version"], pf.CACHE_VERSION)
+            self.assertEqual(cache_store.load(path)["version"], pf.CACHE_VERSION)
             cache.put(4, pf.FULL)
             cache.save()
             self.assertEqual(pf.ProfileFeaturesCache(path).peek(4), pf.FULL)  # new answers stay
@@ -175,7 +176,8 @@ class StartOver(unittest.TestCase):
             other.write_text("{}")
             self.assertEqual(pf.delete_cache(path), 3)
             self.assertFalse(path.exists())
-            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["config.json"])
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir() if not p.name.startswith("steam_cache.db")),
+                             ["config.json"])
             self.assertEqual(pf.ProfileFeaturesCache(path).statuses(), {})
             self.assertEqual(pf.delete_cache(path), 0)  # nothing there: no error
 
@@ -264,21 +266,21 @@ class StartOver(unittest.TestCase):
                     with mock.patch.object(App, "_start_profile_scan", lambda self: started.append(1)), \
                             mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: False):
                         app.on_restart_profile_scan()  # "No": nothing happens
-                    self.assertTrue(cache_file.exists())
+                    self.assertTrue(cache_store.exists(cache_file))
                     self.assertEqual(started, [])
                     detached = app._profile_cache
                     gen = app._profile_scan_gen
                     with mock.patch.object(App, "_start_profile_scan", lambda self: started.append(1)), \
                             mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True):
                         app.on_restart_profile_scan()
-                    self.assertFalse(cache_file.exists())
+                    self.assertFalse(cache_store.exists(cache_file))
                     self.assertEqual(started, [1])
                     self.assertEqual(app._profile_statuses, {})
                     self.assertIsNone(app._profile_cache)
                     self.assertEqual(app._profile_scan_gen, gen + 1)
                     detached.put(9, pf.FULL)
                     detached.save()  # an old scan still running may not bring the file back
-                    self.assertFalse(cache_file.exists())
+                    self.assertFalse(cache_store.exists(cache_file))
                     self.assertIn("0 of 3", app._profile_status_text())  # nothing known any more
                     app._profile_scan_running = True
                     self.assertIn("running", app._profile_status_text())
