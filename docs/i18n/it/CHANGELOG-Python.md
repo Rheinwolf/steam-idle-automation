@@ -19,6 +19,11 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +28 (`tests/test_other_device.py`)
 
+## [3.9.4] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

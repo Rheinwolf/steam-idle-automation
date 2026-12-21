@@ -254,6 +254,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.9.1 | Correção: a roda do mouse também rolava a janela atrás de um diálogo | ✅ |
 | 3.9.2 | Aba Busca na loja: todo o catálogo Steam, filtros, predefinições, ocultar jogos que você já tem | ✅ |
 | 3.9.3 | Janela de atualização mostra mudanças comuns; atualização com um clique em instalações para todos os usuários | ✅ |
+| 3.9.4 | Free Packages: filtro fino por avaliação, tags e idioma, playtests, pausa enquanto você joga | ✅ |
 | 3.9.5 | O idle pausa enquanto você joga em outro dispositivo (ex.: Steam Deck) | ✅ |
 | 3.9.6 | As coleções se enchem sozinhas por regras (demos, 100 %, gênero, tags, avaliação …), com prévia e backup | ✅ |
 | 3.9.7 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |

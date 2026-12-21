@@ -20,6 +20,11 @@
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 - **टेस्ट:** +17 (`flutter_preview/test/other_device_test.dart`)
 
+## [3.9.4] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
