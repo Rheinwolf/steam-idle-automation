@@ -231,7 +231,8 @@ def _app_from_json(val: dict) -> CatalogApp:
 class SteamCatalog:
     """``steam_catalog.json``: ``{"apps": {"<appid>": {"ach": …, "modified": …, "name": …}}, …}``."""
 
-    def __init__(self, path: Optional[Path]) -> None:
+    def __init__(self, path: Optional[Path], gentle: bool = False) -> None:
+        """``gentle``: for a background thread, pauses often so that the window stays usable."""
         self.path = path
         self.apps: dict[int, CatalogApp] = {}
         self.synced_at = 0.0          # start time of the last complete app-list run
@@ -239,12 +240,14 @@ class SteamCatalog:
         self.resume_appid = 0         # where an interrupted app-list run goes on
         self._dirty = False
         if path is not None:
-            raw = cache_store.load(path, {}) or {}
+            raw = cache_store.load(path, {}, gentle=gentle) or {}
             try:
                 self.synced_at = float(raw.get("synced_at") or 0.0)
                 self.complete = bool(raw.get("complete", False))
                 self.resume_appid = int(raw.get("resume_appid") or 0)
-                for key, val in (raw.get("apps") or {}).items():
+                for count, (key, val) in enumerate((raw.get("apps") or {}).items(), 1):
+                    if gentle and count % cache_store.GENTLE_ROWS == 0:
+                        time.sleep(0.001)
                     if not isinstance(val, dict):
                         continue
                     self.apps[int(key)] = _app_from_json(val)

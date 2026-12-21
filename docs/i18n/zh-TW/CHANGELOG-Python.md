@@ -21,8 +21,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-- **Tests:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### 修正 – 更新後重新啟動
+- **視窗立即可用：** 商店目錄和價格清單在背景讀取。以前啟動後程式可能會顯示約十秒「沒有回應」。
+- **執行中的遊戲不再顯示為已停止：** 在新版本接管之前，程式會顯示正在接管。在此期間*開始*保持鎖定，避免同一遊戲執行兩次。
+- **正確的螢幕：** 最大化的視窗會在原來的螢幕上開啟，而不是主螢幕。
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 

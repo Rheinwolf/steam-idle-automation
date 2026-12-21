@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "已更新：v{old} → v{version}。",
     "update_games_kept": "更新期间继续运行的游戏：{count} 个。",
     "update_adopted": "已从上一版本接管：{count} 个运行中的游戏（{games}）。",
+    "pill_takeover": "↻  {count} 个运行中 – 正在接管",
+    "takeover_row": "{count} 个游戏仍在运行，正在从上一版本接管…",
     "cleanup_steam_leftovers": "自动清理已卸载游戏的 Steam 残留（空的着色器缓存和注册表）",
     "cleanup_now_btn": "🧹 立即清理 Steam 残留",
     "restart_steam_btn": "🔄 重启 Steam",
