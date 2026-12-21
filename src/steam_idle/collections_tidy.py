@@ -23,8 +23,10 @@ it). Every write first copies the files to a time-stamped backup folder, which
 """
 from __future__ import annotations
 
+import filecmp
 import hashlib
 import json
+import os
 import shutil
 import time
 import urllib.error
@@ -178,6 +180,15 @@ def change(old: Optional[Collection], new: Optional[Collection]) -> tuple[int, i
     return len(b - a), len(a - b)
 
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when it would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"{name!r} is not inside {base}")
+    return full
+
+
 def backup(folder: Path, dest_root: Path, now: Optional[float] = None) -> Path:
     stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(time.time() if now is None else now))
     target = dest_root / BACKUP_DIR / stamp
@@ -187,10 +198,11 @@ def backup(folder: Path, dest_root: Path, now: Optional[float] = None) -> Path:
         i += 1
     target.mkdir(parents=True)
     for name in (NS_FILE, MODIFIED_FILE, NAMESPACES_FILE):
-        if (folder / name).is_file():
-            shutil.copy2(folder / name, target / name)
-    if (target / NS_FILE).read_bytes() != (folder / NS_FILE).read_bytes():
-        raise OSError(f"backup {target} is not identical to the original")   # callers then write nothing
+        src, copy = _inside(folder, name), _inside(target, name)
+        if os.path.isfile(src):
+            shutil.copy2(src, copy)
+        if name == NS_FILE and not filecmp.cmp(src, copy, shallow=False):
+            raise OSError(f"backup {target} is not identical to the original")   # callers then write nothing
     return target
 
 
