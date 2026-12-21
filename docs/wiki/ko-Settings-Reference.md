@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 비어 있음 | 시간당 가격 목표 |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |
@@ -98,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
+| `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
+| `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

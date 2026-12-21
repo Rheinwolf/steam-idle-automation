@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |
@@ -98,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
+| `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
+| `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف

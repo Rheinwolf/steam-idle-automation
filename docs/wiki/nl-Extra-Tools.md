@@ -26,6 +26,11 @@ Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte
 ## 🗂 Collecties opruimen (3.2.4, optioneel)
 Maakt extra Steam-collecties volgens regels die je aanvinkt: genre, speeltijdgroepen, geïnstalleerd, gratis licenties, 100 % prestaties. **Standaard gebeurt er niets.** Je eigen collecties worden nooit aangeraakt – het programma schrijft alleen collecties met zijn eigen voorvoegsel (`SIA · `). Steam moet gesloten zijn; eerst wordt een back-up gemaakt, *Back-up terugzetten* maakt het ongedaan.
 
+### Collecties die zichzelf vullen met regels (3.9.6)
+- **“Alle demo's”, “alles met 100 % achievements”, “alles vanaf 90 % beoordeling”:** in *🏷 Collecties opruimen* houdt elke regel één Steam-collectie gevuld – of één per genre, hoofdtag, beoordeling, soort, releasejaar of ontwikkelaar.
+- **Sjablonen en regeleditor:** 11 kant-en-klare regels onder *Uit sjabloon*, of eigen regels uit 23 voorwaarden (soort, genre, tags, beoordeling, achievements, speeltijd, prijs, Steam Deck, eigen collecties …), gekoppeld met “alle” of “minstens één”. Minimale grootte, “alleen de beste 20” en uitzonderingen staan onder *Geavanceerd*; hoeveel games passen, zie je live.
+- **Niets zonder voorbeeld en back-up:** het voorbeeld noemt elke game die erbij komt (＋) of eruit gaat (−), alleen gewijzigde collecties worden geschreven en de back-up wordt eerst met het origineel vergeleken. Zolang storegegevens ontbreken, is schrijven geblokkeerd. Je eigen collecties worden nooit aangeraakt.
+
 ## 🧹 Steam-restanten
 Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijderde games (standaard aan, `cleanup_steam_leftovers`). Knoppen *Steam-restanten nu opruimen* en *Steam herstarten*.
 

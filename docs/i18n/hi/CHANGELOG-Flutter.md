@@ -10,6 +10,16 @@
 - **रोका गया अचीवमेंट रन अब पूरा नहीं माना जाता:** बीच में रोके गए गेम खुले रहते हैं और अगली शुरुआत पर आगे बढ़ते हैं।
 - **टेस्ट:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
 
+## [3.9.6] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

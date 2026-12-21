@@ -556,6 +556,8 @@ class Settings:
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
+    collections_auto_rules: list = field(default_factory=list)   # v3.9.6: own rules (see collection_rules.py)
+    collections_min_size: int = 2          # v3.9.6: built-in rules leave out smaller collections
     target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
     price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | own
     price_goal: float = 0.0                # price per hour to reach, rounded to cents (0.00 = below 0.005)
@@ -566,6 +568,17 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.9.5 playing on another device (see other_device.py)
+    other_device_enabled: bool = True
+    other_device_action: str = "pause"     # pause | notify (log only)
+    other_device_modes: list[str] = field(default_factory=lambda: ["playtime", "achievements", "cards"])
+    other_device_profile: bool = True      # ask the Steam profile (Web API key)
+    other_device_devices: bool = True      # ask the signed-in Steam clients (Steam login)
+    other_device_check_seconds: int = 60   # 30-1800
+    other_device_resume_minutes: int = 2   # wait after the game ends, 0-240
+    other_device_error_minutes: int = 15   # go on after N minutes without an answer, 0 = keep waiting
+    other_device_nonsteam: bool = False    # count non-Steam games too (device list only)
+    other_device_skip_devices: list[str] = field(default_factory=list)  # device names that do not count
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -805,6 +818,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import collections_tidy as _ct
         settings.collections_rules = _ct.normalize_rules(settings.collections_rules)
         settings.collections_prefix = _ct.normalize_prefix(settings.collections_prefix)
+        from . import collection_rules as _cr
+        settings.collections_auto_rules = _cr.normalize_auto_rules(settings.collections_auto_rules)
+        settings.collections_min_size = _cr._whole(settings.collections_min_size, 1, 9999, 2)
         from . import price_target as _pt
         settings.target_mode = _pt.normalize_mode(settings.target_mode)
         settings.price_source = _pt.normalize_source(settings.price_source)
@@ -830,6 +846,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
+    from . import other_device
+    for key, value in other_device.options_from(settings).items():
+        setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
     from .stats_editor import options_from

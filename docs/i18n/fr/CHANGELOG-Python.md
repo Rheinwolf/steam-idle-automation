@@ -9,6 +9,16 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +20 (`tests/test_unlock_pacing.py`)
 
+## [3.9.6] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +28 (`tests/test_other_device.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -47,6 +47,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |
@@ -98,6 +101,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | edytor zapisów (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Zapisy gier (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
+| `collections_auto_rules` | [] | własne reguły automatyczne dla kolekcji (3.9.6) |
+| `collections_min_size` | 2 | najmniejsza kolekcja reguł wbudowanych (3.9.6) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

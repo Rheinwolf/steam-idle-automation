@@ -16,6 +16,20 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
 - **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
 
+## [3.9.6] – 2026-12-21
+
+### Eklendi – Kurallara göre kendiliğinden dolan koleksiyonlar
+- **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
+- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
+- **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
+
+## [3.9.5] – 2026-12-21
+
+### Eklendi – Başka bir cihazda oynarken duraklatma
+- **Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar** ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
+- **İki kaynak:** oturum açık Steam cihazlarınız (Steam girişi; cihazın adını verir ve Deck'te tam da burada idle edilen oyun çalışsa bile işler) ve Steam profiliniz (Web API anahtarı, herkese açık profil). Yanıt gelmemesi asla "oynamıyor" sayılmaz.
+- **Ayarlanabilir:** *Ayarlar → Başka bir cihazda oynama* altında duraklatma veya yalnızca günlüğe yazma, işlev başına (oynama süresi, başarımlar, kartlar), kontrol aralığı, bekleme süresi, Steam yanıt vermezse ne olacağı, Steam dışı oyunlar, sayılmayacak cihazlar. *Şimdi denetle* Steam'in ne bildirdiğini gösterir. Tüm seçenekler `config.json` içinde (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme

@@ -23,7 +23,7 @@ String pacePreview(Map<String, Object> o, {int maxCount = 0}) {
   return paceT('pace_preview_active', {'time': RunControl.formatDuration(seconds)});
 }
 
-/// v3.9.7, settings card 10: order and pauses of the achievements like a real playthrough.
+/// v3.9.7, settings card 11: order and pauses of the achievements like a real playthrough.
 class UnlockPacingCard extends StatefulWidget {
   const UnlockPacingCard({
     super.key,

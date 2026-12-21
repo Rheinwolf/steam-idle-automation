@@ -10,6 +10,16 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Ein gestoppter Achievements-Lauf gilt nicht mehr als fertig:** mittendrin gestoppte Spiele bleiben offen und laufen beim nächsten Start weiter.
 - **Tests:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
 
+## [3.9.6] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

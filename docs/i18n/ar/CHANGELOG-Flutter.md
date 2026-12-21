@@ -10,6 +10,16 @@
 - **تشغيل الإنجازات المتوقف لم يعد يُحسب مكتملًا:** الألعاب المتوقفة في منتصفها تبقى مفتوحة وتُستكمل عند البدء التالي.
 - **الاختبارات:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
 
+## [3.9.6] – 2026-12-21
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

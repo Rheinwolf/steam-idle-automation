@@ -10,6 +10,16 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Uma execução de conquistas parada não conta mais como concluída:** jogos parados no meio continuam abertos e seguem no próximo início.
 - **Testes:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
 
+## [3.9.6] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

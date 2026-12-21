@@ -37,6 +37,7 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 - **Otomatik yenileme** (varsayılan her 3 dakikada) kütüphaneyi yeniden yükler, böylece yeni alınan oyunlar otomatik katılır.
 - **Bekleme modu:** her şey bittiğinde program bitmek yerine yeni oyunları bekler (`watch_for_new_games`).
 - **Siz oynarken duraklat** (3.1.6): kendiniz gerçek bir oyun başlatırsanız idle duraklar ve sonra devam eder.
+- **Başka bir cihazda oynama** (3.9.5): Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
 - Bir oyuna **sağ tık**: yalnızca bunu başlat, atla, mağaza sayfasını aç, AppID'yi kopyala, kendi fiyatını belirle.
 
 ## Koruma

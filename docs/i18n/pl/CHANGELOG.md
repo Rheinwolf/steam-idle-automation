@@ -16,6 +16,20 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
 - **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
 
+## [3.9.6] – 2026-12-21
+
+### Dodano – Kolekcje, które same się wypełniają według reguł
+- **„Wszystkie dema”, „wszystkie ze 100 % osiągnięć”, „wszystko z oceną od 90 %”:** w *🏷 Uporządkuj kolekcje* każda reguła utrzymuje jedną kolekcję Steam – albo po jednej na gatunek, główny tag, ocenę, rodzaj, rok wydania lub twórcę.
+- **Szablony i edytor reguł:** 11 gotowych reguł w *Z szablonu* albo własne z 23 warunków (rodzaj, gatunek, tagi, ocena, osiągnięcia, czas gry, cena, Steam Deck, własne kolekcje …), łączonych przez „wszystkie” lub „co najmniej jeden”. Najmniejszy rozmiar, „tylko 20 najlepszych” i wyjątki są w *Zaawansowane*; liczba pasujących gier widoczna jest na żywo.
+- **Nic bez podglądu i kopii zapasowej:** podgląd wymienia każdą grę, która dochodzi (＋) lub odpada (−), zapisywane są tylko zmienione kolekcje, a kopia jest najpierw porównywana z oryginałem. Dopóki brakuje danych ze sklepu, zapis jest zablokowany. Twoje własne kolekcje nigdy nie są ruszane.
+
+## [3.9.5] – 2026-12-21
+
+### Dodano – Pauza, gdy grasz na innym urządzeniu
+- **Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze,** i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
+- **Dwa źródła:** Twoje zalogowane urządzenia Steam (logowanie Steam; podaje nazwę urządzenia i działa nawet wtedy, gdy na Decku działa dokładnie ta gra, która jest tu idlowana) oraz profil Steam (klucz Web API, profil publiczny). Brak odpowiedzi nigdy nie oznacza „nie gra”.
+- **Konfigurowalne** w *Ustawienia → Granie na innym urządzeniu*: pauza lub tylko dziennik, osobno dla funkcji (czas gry, osiągnięcia, karty), odstęp sprawdzania, czas oczekiwania, zachowanie przy braku odpowiedzi Steam, gry spoza Steam, urządzenia, które się nie liczą. *Sprawdź teraz* pokazuje, co zgłasza Steam. Wszystkie opcje w `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Naprawiono – Okno aktualizacji i aktualizacja jednym kliknięciem
