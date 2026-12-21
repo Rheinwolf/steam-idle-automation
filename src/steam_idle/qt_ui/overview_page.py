@@ -332,11 +332,8 @@ class OverviewPage(QWidget):
             self.card_done.set(f"{number(view.done)} / {number(view.counted)}", f"{view.fraction * 100:.1f} %")
             self.card_eta.set(*snap.eta)
             self.overall.setValue(int(view.fraction * 1000))
-            if achievements and view.achievements_total:
-                text = "  ·  ".join((t("overall_ach_base", percent=f"{view.fraction * 100:.1f}", done=number(view.done),
-                                       total=number(view.counted)),
-                                     t("overall_ach_library", unlocked=number(view.unlocked_total),
-                                       ach_total=number(view.achievements_total))))
+            if achievements and snap.ach_line:
+                text = snap.ach_line
             else:
                 text = t("overall_text", percent=f"{view.fraction * 100:.1f}", done=number(view.done),
                          total=number(view.counted), all=number(len(view.rows)))

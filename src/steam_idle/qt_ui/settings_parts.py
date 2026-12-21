@@ -26,6 +26,7 @@ from . import settings_fields as sf
 from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
 from .part_base import Part
 from .part_cache import CachePlace, CacheTable
+from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_schedule import ScheduleRules
 
 
@@ -694,5 +695,5 @@ PARTS: dict[str, type[Part]] = {
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
-    "security": Security,
+    "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
 }

@@ -20,6 +20,7 @@ from PySide6.QtCore import QObject, Signal
 from .. import card_farming, config as cfg, other_device, price_target, remote_server, steam_state
 from ..config import Settings
 from ..debug_log import get_logger
+from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..eta import load_eta_stats
 from ..free_engine import FreeEngine
@@ -69,10 +70,11 @@ class Snapshot:
     waiting_for_steam: bool = False
     own_play: tuple[str, ...] = ()
     schedule_paused: frozenset[str] = field(default_factory=frozenset)
+    ach_line: str = ""        # counts of the achievements view, one line
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(ExtrasMixin, Engine):
+class QtEngine(CatalogMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -86,7 +88,7 @@ class QtEngine(ExtrasMixin, Engine):
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self._active_since: Optional[float] = None
-        self.catalog = None
+        self._catalog_init()
         self.free = FreeEngine(
             settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
@@ -126,12 +128,14 @@ class QtEngine(ExtrasMixin, Engine):
 
     def _shutdown(self) -> None:
         self.free.close(wait=5.0)
+        self._catalog_shutdown()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
         super()._tick(now)
         self._reap_cards()
         self._extras_tick(now)
+        self._catalog_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
             if self._active_since is not None:
@@ -222,6 +226,7 @@ class QtEngine(ExtrasMixin, Engine):
         super()._loaded(fresh, targets, silent)
         self.free.forget_owned()
         self.free._changed()
+        self._catalog_library()
 
     # -- settings ---------------------------------------------------------------
     def options_changed(self, keys: set[str]) -> None:
@@ -235,6 +240,7 @@ class QtEngine(ExtrasMixin, Engine):
         self._sync_secrets()
         self.free.options_changed(keys)
         self._extras_options(keys)
+        self._catalog_options(keys)
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -282,6 +288,7 @@ class QtEngine(ExtrasMixin, Engine):
         """Another data folder: files and caches move along. Only while nothing is running."""
         old, old_cache = cfg.DATA_DIR, cfg.CACHE_DIR
         new = cfg.resolve_data_dir(mode=mode, custom_dir=custom)
+        self._caches_moving()
         cfg.migrate_data_files(new, [old], overwrite=False)
         cfg.save_storage_choice(mode, custom)
         cfg.set_data_dir(new)
@@ -292,14 +299,17 @@ class QtEngine(ExtrasMixin, Engine):
             done.clear()
             done.update(fresh)
         self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
+        self._caches_moved()
         self.log(self.t("storage_changed", path=str(new)))
 
     def move_cache(self, custom: str) -> None:
         old = cfg.CACHE_DIR
+        self._caches_moving()
         cfg.set_cache_dir(custom)
         moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
         self.settings.cache_dir = custom
         cfg.save_settings(self.settings)
+        self._caches_moved()
         self.log(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
 
     def probe_other(self) -> other_device.Result:
@@ -394,6 +404,11 @@ class QtEngine(ExtrasMixin, Engine):
         if ach is not None:
             ach.reorder_pending(self.settings.achievements_order, random_seed=self._seed, games_by_id=by_id)
 
+    def achievement_rows(self) -> list:
+        """The rows of the achievements view, for sums over the whole library."""
+        return build_achievement_view(self.games or [], self.settings, self.ach_done, None, self._session_unlocked,
+                                      False, self._session_totals, random_seed=self._seed).rows
+
     # -- picture for the window ---------------------------------------------------
     def _run_state(self, mode: str, snap) -> RunState:
         slots = self.settings.max_parallel if mode == PLAYTIME else self.settings.achievements_max_parallel
@@ -423,7 +438,8 @@ class QtEngine(ExtrasMixin, Engine):
             self._eta(mode == ACHIEVEMENTS, snap_a if mode == ACHIEVEMENTS else snap_p),
             self.games is not None, self.loading, self.steam,
             self._steam_down or bool(self._want and not self._ready() and not self._probing), names,
-            frozenset(self._schedule_paused & set(self.runners)), time.perf_counter() - began)
+            frozenset(self._schedule_paused & set(self.runners)),
+            self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "", time.perf_counter() - began)
 
 
 class Live(QObject):
@@ -443,6 +459,8 @@ class Live(QObject):
     cards = Signal(object)            # engine_extras.CardStatus
     wishlist = Signal(object)         # engine_extras.WishResult
     tags = Signal(object)             # Steam's tag names have arrived
+    catalog = Signal(object)          # engine_catalog.CatalogStatus
+    ludusavi = Signal(object)         # ludusavi.FetchResult
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -458,6 +476,7 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
+                 "catalog": self.catalog, "ludusavi": self.ludusavi,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -504,6 +523,25 @@ class Live(QObject):
                 pass
 
         self.post(work)
+
+    def study(self, work: Callable[[], Any], owner: QObject, done: Callable[[Any], None]) -> None:
+        """Run ``work`` on its own thread as soon as the Steam catalog (if it is on) is in memory."""
+        reply, engine = Reply(owner, done), self.engine
+
+        def run() -> None:
+            try:
+                value = work()
+            except Exception as exc:  # noqa: BLE001 - the caller decides what an error means
+                value = exc
+            try:
+                reply.result.emit(value)
+            except RuntimeError:
+                pass
+
+        def go() -> None:
+            threading.Thread(target=run, name="study", daemon=True).start()
+
+        self.post(lambda: engine._with_catalog(go) if engine.settings.catalog_cache else go())
 
     def reload_prices(self) -> None:
         self.post(self.engine.reload_prices)

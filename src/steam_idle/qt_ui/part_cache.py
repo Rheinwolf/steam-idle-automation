@@ -77,15 +77,21 @@ class CachePlace(Part):
                 self.sync()
                 return
             delete = answer
-        try:
+        engine = self.win.live.engine
+
+        def work() -> None:
+            engine.save_caches()
             cache_store.switch_storage(cfg.CACHE_DIR, memory, delete_file=delete)
-        except OSError as exc:
-            tell(self.win, str(exc), error=True)
-            self.sync()
-            return
-        self.win.set_option("cache_storage", value)
-        self.done(self.t("cache_storage_changed_" + value))
-        self.page.sync()
+
+        def done(error: Any) -> None:
+            if isinstance(error, Exception):
+                tell(self.win, str(error), error=True)
+            else:
+                self.win.set_option("cache_storage", value)
+                self.done(self.t("cache_storage_changed_" + value))
+            self.page.sync()
+
+        self.win.live.call(work, self, done)
 
     def _ask_file(self):
         """True = delete steam_cache.db too, False = keep the file, None = change nothing."""
@@ -102,8 +108,6 @@ class CachePlace(Part):
 
 class CacheTable(Part):
     COLUMNS = ("name", "entries", "size", "changed", "rule")
-    # refreshed by functions the Qt window does not have yet; their rules can already be set
-    ELSEWHERE = frozenset({"steam_catalog", "profile_features_cache", "free_cache", "ludusavi_manifest"})
 
     def build(self) -> None:
         t = self.t
@@ -133,7 +137,8 @@ class CacheTable(Part):
         self.about = self.note()
         self.refresh = self.button("cache_refresh_btn", self._refresh, FIF.SYNC)
         self.row(self.refresh, self.button("cache_export_btn", self._export, FIF.SAVE),
-                 self.button("cache_delete_btn", self._delete, FIF.DELETE),
+                 self.button("cache_delete_btn", self._delete, FIF.DELETE))
+        self.row(self.button("cache_refresh_all_btn", self._refresh_all, FIF.SYNC),
                  self.button("cache_delete_all_btn", self._delete_all, FIF.DELETE))
         self.unit = ComboBox(self)
         self.unit.addItems([plain(t("cache_unit_" + u)) for u in cm.UNITS])
@@ -147,7 +152,7 @@ class CacheTable(Part):
         self.summary = self.note()
         self.note(t("cache_rule_hint") + " " + t("cache_rule_profile_hint"))
         self.note(t("cache_sqlite_hint", file=str(cache_store.db_path(cfg.CACHE_DIR))))
-        self._reading = False
+        self._reading = self._again = False
         self._wait = 0
         self.table.selectRow(0)
 
@@ -181,23 +186,29 @@ class CacheTable(Part):
             text = self.rule_text(doc)
             self.table.item(row, 4).setText(text)
             self.table.item(row, 4).setToolTip(text)
+        self._again = self._reading     # something changed while it was counting: count once more
         if self._reading:
             return
         self._reading = True
-        folder = cfg.CACHE_DIR
+        folder, busy = cfg.CACHE_DIR, self.win.live.engine.cache_busy()
         in_background(self, lambda: (cache_store.info(folder), cache_store.file_size(folder),
-                                     cache_store.legacy_json_files(folder, [d + ".json" for d in cm.CACHES])),
+                                     cache_store.legacy_json_files(folder, [d + ".json" for d in cm.CACHES]), busy),
                       self._show)
 
     def _show(self, result: Any) -> None:
         self._reading = False
-        info, size, legacy = ({}, 0, []) if isinstance(result, Exception) else result
+        if self._again:
+            self.reload()
+            return
+        info, size, legacy, busy = ({}, 0, [], {}) if isinstance(result, Exception) else result
         t = self.t
         for row, doc in enumerate(cm.CACHES):
             data = info.get(doc)
             texts = ("–", "–", "–") if not data else (
                 f"{int(data.get('rows', 0)):,}", cm.describe_bytes(int(data.get("bytes", 0))),
                 cm.age_text(float(data.get("updated_at") or 0.0)) or "–")
+            if busy.get(doc):
+                texts = (*texts[:2], t("cache_running"))
             for col, text in enumerate(texts, start=1):
                 self.table.item(row, col).setText(text)
         where = (t("cache_summary_memory") if cache_store.memory_only()
@@ -210,7 +221,6 @@ class CacheTable(Part):
     def _selected(self) -> None:
         doc = self.doc
         self.say(self.about, plain(self.t("cache_name_" + doc)) + ": " + self.t("cache_desc_" + doc))
-        self.refresh.setEnabled(doc not in self.ELSEWHERE)
         rule = cm.rule_for(self.s.cache_refresh, doc)
         for w in (self.unit, self.every):
             w.blockSignals(True)
@@ -229,13 +239,22 @@ class CacheTable(Part):
         self.sync()
 
     def _refresh(self) -> None:
-        doc = self.doc
-        if doc == "prices_cache":
-            self.win.live.reload_prices()
-        else:   # keep the entries, ask Steam again at the next use
-            cache_store.expire(cfg.CACHE_DIR / f"{doc}.json")
-        self.done(self.t("cache_refreshed", name=plain(self.t("cache_name_" + doc))))
-        self.reload()
+        doc, engine = self.doc, self.win.live.engine
+
+        def done(why: Any) -> None:
+            if why:
+                tell(self.win, str(why), error=True)
+            else:
+                self.done(self.t("cache_refreshed", name=plain(self.t("cache_name_" + doc))))
+            self.page.sync()
+
+        self.win.live.call(lambda: engine.refresh_cache(doc), self, done)
+
+    def _refresh_all(self) -> None:
+        if ask(self.win, self.t("cache_refresh_all_confirm")):
+            engine = self.win.live.engine
+            self.win.live.call(engine.refresh_all_caches, self, lambda n: (
+                tell(self.win, self.t("cache_refreshed_all", n=n)), self.page.sync()))
 
     def _export(self) -> None:
         doc = self.doc
@@ -250,7 +269,12 @@ class CacheTable(Part):
                 self.done(self.t("cache_exported", file=target) if ok else self.t("cache_export_empty"),
                           error=not ok)
 
-        in_background(self, lambda: cache_store.export_json(cfg.CACHE_DIR / f"{doc}.json", target), done)
+        engine = self.win.live.engine
+
+        def saved(_nothing: Any) -> None:
+            in_background(self, lambda: cache_store.export_json(cfg.CACHE_DIR / f"{doc}.json", target), done)
+
+        self.win.live.call(engine.save_caches, self, saved)
 
     def _delete(self) -> None:
         doc, name = self.doc, plain(self.t("cache_name_" + self.doc))
@@ -259,17 +283,10 @@ class CacheTable(Part):
 
     def _delete_all(self) -> None:
         if ask(self.win, self.t("cache_delete_all_confirm")):
-            self._empty(list(cm.CACHES), lambda n: self.t("cache_deleted_all", n=n), everything=True)
+            self._empty(list(cm.CACHES), lambda n: self.t("cache_deleted_all", n=n))
 
-    def _empty(self, docs: list[str], text, everything: bool = False) -> None:
-        folder = cfg.CACHE_DIR
-
-        def work() -> int:
-            n = sum(bool(cache_store.delete(folder / f"{doc}.json")) for doc in docs)
-            if everything:
-                n = max(n, cache_store.delete_all(folder))
-            cache_store.vacuum(folder)
-            return n
+    def _empty(self, docs: list[str], text) -> None:
+        engine = self.win.live.engine
 
         def done(result: Any) -> None:
             if isinstance(result, Exception):
@@ -278,4 +295,4 @@ class CacheTable(Part):
                 self.done(text(result))
             self.reload()
 
-        in_background(self, work, done)
+        self.win.live.call(lambda: engine.delete_caches(docs), self, done)

@@ -21,7 +21,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
 from . import cache_store, catalog, config as cfg, free_filter as ff, free_watch, play_detect
-from .debug_log import dlog_info, dlog_warn
+from .debug_log import dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
 from .free_claimer import ClaimMixin, format_clock
@@ -31,7 +31,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            SORT_MOST_ACHIEVEMENTS, STATUS_TABS, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession, cached_kinds_view,
                            claim_free_license, count_status_tabs, internet_available, load_claimed, load_free_cache,
-                           no_free_sub_detail, resolve_free_subid, save_claimed, save_free_cache, scan_sort_for,
+                           no_free_sub_detail, resolve_free_subid, rewalk_free_searches, save_claimed, save_free_cache, scan_sort_for,
                            sort_free_items, sort_view_entries, stream_all_kinds)
 from .library import Game, find_steam_folder, read_owned_package_ids, read_packageinfo
 from .store_userdata import AppDetailsCache, UserData, list_filter_reason
@@ -866,9 +866,37 @@ class FreeEngine(ClaimMixin):
                          "state": state, "detail": detail, "achievements": item.achievements or 0})
         return rows
 
-    def log_wiped(self, name: str) -> None:
-        dlog_info("free", f"cache {name} was deleted outside")
+    # -- the caches behind the list ----------------------------------------------------------------------
+    def cache_wiped(self, name: str) -> None:
+        """This cache was emptied in the settings: forget what is in memory, too."""
         if name == "free_cache":
-            self.cache = None
+            self.cache = FreePackageCache()
+            self._drop_list()
         else:
-            self._details = None
+            self._details = self._userdata = None
+        self._changed()
+
+    def reread_cache(self) -> None:
+        """The cache folder has changed."""
+        self.cache = self._details = self._userdata = None
+        self.reload_from_cache()
+
+    def save_cache(self) -> None:
+        if self.cache is not None:
+            try:
+                save_free_cache(self.cache, cfg.FREE_CACHE_FILE)
+            except OSError as exc:
+                dlog_warn("free", f"cache not saved: {exc}")
+
+    def rewalk(self) -> bool:
+        """Keep the list, walk the Store again from the start and add what is new."""
+        if self.scanning or self.claiming:
+            return False
+        rewalk_free_searches(self._loaded_cache())
+        return self.scan()
+
+    def known_apps(self) -> list[tuple[int, str, Optional[int]]]:
+        """Every app of all scanned searches with its achievement count (``None`` = not known)."""
+        cache = self._loaded_cache()
+        return [(it.appid, it.name, it.achievements if it.achievements is not None else cache.achievements.get(it.appid))
+                for entry in list(cache.searches.values()) for it in list(entry.items) if it.appid]

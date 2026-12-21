@@ -98,6 +98,13 @@ class SettingsPageTest(unittest.TestCase):
                 return
             time.sleep(0.005)
 
+    def engine_jobs(self) -> bool:
+        """The engine's thread does not run here: do what the window asked for."""
+        jobs = self.win.live.engine.events
+        while not jobs.empty():
+            jobs.get()()
+        return False
+
     def test_every_group_shows_every_option(self):
         from steam_idle.qt_ui import settings_parts
         seen, parts = set(), set()
@@ -226,10 +233,29 @@ class SettingsPageTest(unittest.TestCase):
             self.assertEqual(self.s.cache_refresh["prices_cache"], {"unit": "hours", "every": 6})
             with mock.patch.object(pc, "ask", return_value=True):
                 part._delete()
-            self.pump(3, lambda: part.table.item(row, 1).text() == "–")
+            self.pump(3, lambda: self.engine_jobs() or part.table.item(row, 1).text() == "–")
             self.assertEqual(part.table.item(row, 1).text(), "–")
             self.pump(1, lambda: not part._reading)
             cache_store.close_all()
+
+    def test_catalog_block(self):
+        from steam_idle import config as cfg
+        from steam_idle.qt_ui import part_catalog as pcat
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
+            self.page.open("cache")
+            parts, t = self.page.pages["cache"].parts(), self.win.t
+            with mock.patch.object(pcat, "tell") as tell:
+                parts["catalog"]._update(False)          # no web API key: say so
+                self.pump(3, lambda: self.engine_jobs() or tell.called)
+                self.assertEqual(tell.call_args.args[1], t("catalog_need_key"))
+            self.assertEqual(parts["catalog"].line.text(), t("catalog_status_off"))
+            self.assertEqual(parts["profile_check"].rest.text(), t("profile_catalog_off_catalog"))
+            parts["catalog_stats"].fill()
+            self.assertEqual(parts["catalog_stats"].table.item(0, 0).text(), t("catalog_status_off"))
+            dialog = pcat.PotentialDialog(self.win)
+            self.pump(3, lambda: self.engine_jobs() or dialog.table.rowCount() > 0)
+            self.assertGreater(dialog.table.rowCount(), 7)
+            dialog.close()
 
     def test_dialogs_and_qr(self):
         from steam_idle import remote_tls

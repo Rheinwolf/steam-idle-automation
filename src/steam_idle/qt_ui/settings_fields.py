@@ -462,8 +462,23 @@ GROUPS: tuple[Group, ...] = (
     )),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
+        Section("cache_sec_catalog", (
+            switch("catalog_cache"),
+            Part("catalog", ("catalog_title", "catalog_update_btn", "catalog_rebuild_btn")),
+            switch("catalog_prices", hint="catalog_prices_hint"),
+        )),
+        Section("cache_sec_profile", (
+            choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
+                   needs=on("ach_count_steam")),
+            Part("profile_check", ("ach_scan_restart_btn",)),
+        )),
         Section("cache_sec_table", (Part("cache_table", ("cache_rule", "cache_delete_btn", "cache_export_btn")),),
                 "cache_intro"),
+        Section("cache_sec_stats", (Part("catalog_stats", ("ach_pot_title", "catalog_stats_refresh")),), advanced=True),
+        Section(items=(
+            number("profile_page_delay", cfg.PROFILE_PAGE_DELAY_MIN, cfg.PROFILE_PAGE_DELAY_MAX, 0.5,
+                   "profile_delay_label", "profile_delay_hint", digits=1, needs=on("ach_count_steam")),
+        ), advanced=True),
     )),
     Group("security", "security_group", "FINGERPRINT", (
         Section(items=(Part("security", ("transfer_export", "transfer_import")),), hint="security_intro"),
