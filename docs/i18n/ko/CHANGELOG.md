@@ -9,6 +9,14 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### 추가 – 알아보기 쉬운 세이브, 치트 메뉴와 모드
+- **알 수 없는 문자 대신 돈:** 돈, 경험치, 쿠키, 오브를 평범한 값으로 보여 주고, 빠른 버튼(+1,000,000, ×10, 최대)과 “모두 수리”, “모든 기술” 같은 준비된 치트를 제공합니다. 첫 게임: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 치트 및 쉬운 보기:** 세이브 탭의 새 버튼입니다. 게임에 원래 있는 코드, 콘솔 명령, 실행 옵션도 보여 주고(GTA IV, Skyrim, Fallout 4, Half-Life 2 등 모두 20개 게임), 완료된 세이브를 넣을 수도 있습니다(Tomb Raider 2013, Just Cause 2).
+- **자체 GitHub 저장소의 모드:** 클릭 한 번으로 설치, 업데이트, 제거합니다. 첫 번째는 Buckshot Mod Menu입니다. 체크섬이 GitHub가 알려 준 값과 같을 때만 설치 파일을 실행합니다.
+- **오프라인 전용:** 온라인 게임과 안티치트가 있는 게임은 잠긴 상태로 둡니다. 변경 전에 항상 세이브를 백업하고 이후 다시 읽어 확인합니다. 트럭 값은 실제 세이브로 확인했지만 실행 중인 게임에서는 아직 시험하지 않았습니다. 옵션: `config.json`의 `cheats_*`, 직접 만든 게임 설명도 가능합니다.
+
 ## [3.9.9] – 2026-12-21
 
 ### 새 기능 – 두 프로그램 모두 AI 도우미, 진짜 Claude 플러그인 포함

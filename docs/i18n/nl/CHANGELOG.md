@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### Nieuw – Savegames in gewone taal, cheatmenu en mods
+- **Geld in plaats van wartaal:** geld, ervaring, koekjes of orbs staan er als gewone waarden, met snelknoppen (+1.000.000, ×10, Max) en kant-en-klare cheats zoals ‘alles repareren’ of ‘alle vaardigheden’. Eerste games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Cheats & gewone taal:** deze nieuwe knop op het tabblad Savegames toont ook de codes, consoleopdrachten en startopties van de games zelf (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 games in totaal) en zet een voltooide savegame op zijn plaats (Tomb Raider 2013, Just Cause 2).
+- **Mods uit hun eigen GitHub-repository:** met één klik geïnstalleerd, bijgewerkt en verwijderd, als eerste het Buckshot Mod Menu. Een setup start alleen als de controlesom klopt met die van GitHub.
+- **Alleen offline:** onlinegames en games met anti-cheat blijven vergrendeld. Elke savegame wordt vóór een wijziging gekopieerd en daarna opnieuw gelezen. De truckwaarden zijn met echte savegames gecontroleerd, maar nog niet in de draaiende game. Opties: `cheats_*` in `config.json`, ook eigen gamebeschrijvingen.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nieuw – AI-assistenten in beide programma's, met een echte Claude-plugin
