@@ -16,6 +16,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Sicherungen wandern zwischen PCs:** Jeder gefundene Ort wird mit einem übertragbaren Pfad gespeichert (`<winAppData>/Spiel`, `<base>/saves` …), daher landet ein Zurückspielen auf einem anderen PC, mit anderem Benutzernamen oder anderem Laufwerk am richtigen Ort. Vor jedem Zurückspielen wird der aktuelle Stand wie bisher zuerst gesichert; Orte, die es auf dem PC nicht gibt, werden übersprungen und gezählt.
 - **Viele Optionen, empfohlene Standardwerte:** welche Spiele (Bibliothek / installierte / nur Steam Cloud), Spielstand- und Einstellungsorte, Orte ohne Kennzeichen, andere Betriebssysteme, Proton-Präfixe unter Linux, Registry, Steams eigener Cloud-Ordner, Sicherheitsbremsen (Dateien und MB pro Spiel), weitere Spieleordner, eigene Manifest-Adresse, Manifest-Datei offline laden. Grundansicht plus „Erweitert“. Eine Liste zeigt die Orte jedes Spiels.
 
+## [3.8.0] – 2026-12-21
+
+### Neu – Statistik- & Achievement-Editor
+- **Statistiken bearbeiten wie mit SAM / SGI:** Rechtsklick auf ein Spiel → *Statistiken bearbeiten*. Jede Statistik des Spiels (Ganzzahlen, Kommazahlen, Durchschnittswerte) steht mit Wert, Standardwert und Grenzen in der Liste. Neue Werte werden gegen die Regeln des Spiels geprüft (Min./Max., „darf nur steigen“, größter Sprung pro Speichern), sehr große Änderungen werden vor dem Speichern markiert. Jedes Speichern legt eine Sicherung an, die sich wiederherstellen lässt; ein optionaler Knopf *Alles zurücksetzen* (standardmäßig aus) setzt alle Statistiken zurück, auf Wunsch auch die Achievements.
+- **Achievement-Fenster erweitert:** alle markieren / umkehren / keine, ein Knopf zu den Statistiken und neue Optionen: vor Freischalten/Sperren nachfragen, globale Prozente laden, Filter beim Öffnen, geschützte Achievements trotzdem ändern.
+- **Alles im Detail einstellbar:** 20 Einstellungen in der neuen Einstellungs-Karte *Statistik- & Achievement-Editor* (Alltags-Schalter plus *Erweitert*), alle in `config.json` gespeichert. Nichts ist vorgeschrieben – die Standardwerte sind nur als empfohlen markiert.
+
 ## [3.7.9] – 2026-12-21
 
 ### Neu – AES-256-Verschlüsselung auf jedem System + Umzugspaket

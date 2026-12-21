@@ -79,7 +79,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -376,12 +376,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "group_library", "group_extras", "cache_group",
-         "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+    1: [["group_account", "security_group", "group_run", "group_library", "group_extras", "editor_group",
+         "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "security_group", "group_run", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "cache_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "security_group", "group_run"],
-        ["group_library", "group_extras"],
+        ["group_library", "group_extras", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -1536,6 +1536,7 @@ class App:
 
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
+        self._build_editor_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
 
@@ -3236,6 +3237,104 @@ class App:
         entry.focus_set()
 
     # -- AI assistants (MCP, v3.5.3) ------------------------------------------
+    # v3.8.0 stats & achievement editor (B): every option of the editor window, defaults = recommended
+    _EDITOR_BOOLS = ("stats_editor_enabled", "stats_show_protected", "stats_show_avgrate", "stats_respect_limits",
+                     "stats_respect_increment_only", "stats_respect_max_change", "stats_edit_protected",
+                     "stats_backup", "stats_reset_enabled", "stats_reset_achievements_too", "achv_confirm",
+                     "achv_fetch_percent", "achv_allow_protected")
+    _EDITOR_NUMBERS = ("stats_float_decimals", "stats_warn_percent", "stats_warn_absolute", "stats_backup_keep",
+                       "stats_save_wait_seconds")
+
+    def _build_editor_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text="📊 " + t("editor_group"), padding=(10, 6))
+        self._settings_groups["editor_group"] = grp
+        ttk.Label(grp, text=t("editor_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        for key in self._EDITOR_BOOLS:
+            self.vars[key] = tk.BooleanVar(value=bool(getattr(s, key)))
+        for key in self._EDITOR_NUMBERS:
+            self.vars[key] = tk.StringVar(value=f"{getattr(s, key):g}" if isinstance(getattr(s, key), float)
+                                          else str(getattr(s, key)))
+
+        def section(key: str) -> None:
+            ttk.Label(grp, text=t(key), style="Hint.TLabel").pack(anchor="w", pady=(6, 1))
+
+        def check(key: str) -> None:
+            ttk.Checkbutton(grp, text=t(key), variable=self.vars[key]).pack(anchor="w")
+
+        def number(key: str, lo: float, hi: float, step: float, width: int = 8) -> None:
+            row = ttk.Frame(grp)
+            row.pack(anchor="w", pady=1)
+            ttk.Label(row, text=t(key)).pack(side="left")
+            ttk.Spinbox(row, from_=lo, to=hi, increment=step, width=width,
+                        textvariable=self.vars[key]).pack(side="left", padx=(6, 0))
+
+        section("editor_section_stats")
+        check("stats_editor_enabled")
+        check("stats_show_protected")
+        check("stats_show_avgrate")
+        number("stats_float_decimals", 0, 6, 1, 4)
+        section("editor_section_safety")
+        check("stats_respect_limits")
+        check("stats_respect_increment_only")
+        check("stats_respect_max_change")
+        check("stats_edit_protected")
+        section("editor_section_warn")
+        self._stats_confirm_labels = {m: t("stats_confirm_" + m) for m in stats_editor.CONFIRM_MODES}
+        self.vars["stats_confirm"] = tk.StringVar(value=self._stats_confirm_labels.get(
+            s.stats_confirm, self._stats_confirm_labels["always"]))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w", pady=1)
+        ttk.Label(row, text=t("stats_confirm_label")).pack(side="left")
+        ttk.Combobox(row, values=list(self._stats_confirm_labels.values()), width=30, state="readonly",
+                     textvariable=self.vars["stats_confirm"]).pack(side="left", padx=(6, 0))
+        number("stats_warn_percent", 0, 1_000_000, 100, 10)
+        number("stats_warn_absolute", 0, 2_000_000_000, 1000, 12)
+        ttk.Label(grp, text=t("stats_warn_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w")
+        section("editor_section_backup")
+        check("stats_backup")
+        number("stats_backup_keep", 0, 1000, 1, 6)
+        number("stats_save_wait_seconds", 1, 120, 1, 5)
+        check("stats_reset_enabled")
+        check("stats_reset_achievements_too")
+        section("editor_section_ach")
+        check("achv_confirm")
+        check("achv_fetch_percent")
+        check("achv_allow_protected")
+        self._achv_filter_labels = {m: t("achv_show_" + m) for m in stats_editor.ACHV_FILTERS}
+        self.vars["achv_default_filter"] = tk.StringVar(value=self._achv_filter_labels.get(
+            s.achv_default_filter, self._achv_filter_labels["all"]))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w", pady=1)
+        ttk.Label(row, text=t("achv_default_filter")).pack(side="left")
+        ttk.Combobox(row, values=list(self._achv_filter_labels.values()), width=18, state="readonly",
+                     textvariable=self.vars["achv_default_filter"]).pack(side="left", padx=(6, 0))
+
+    def _editor_apply(self) -> None:
+        """Copy the editor options from the form into the settings (invalid numbers keep the old value)."""
+        if "stats_editor_enabled" not in self.vars:
+            return
+        s = self.settings
+        values: dict = {k: getattr(s, k) for k in stats_editor.DEFAULTS}
+        for key in self._EDITOR_BOOLS:
+            values[key] = bool(self.vars[key].get())
+        for key in self._EDITOR_NUMBERS:
+            text = str(self.vars[key].get()).strip().replace(",", ".")
+            try:
+                float(text)
+                values[key] = text
+            except ValueError:
+                pass
+        chosen = self.vars["stats_confirm"].get()
+        values["stats_confirm"] = next((m for m, lbl in self._stats_confirm_labels.items() if lbl == chosen),
+                                       s.stats_confirm)
+        chosen = self.vars["achv_default_filter"].get()
+        values["achv_default_filter"] = next((m for m, lbl in self._achv_filter_labels.items() if lbl == chosen),
+                                             s.achv_default_filter)
+        for key, value in stats_editor.normalize_options(values).items():
+            setattr(s, key, value)
     # ---- v3.7.9: encryption (AES-256-GCM, master key in the system vault) + transfer package ----
 
     def _build_security_group(self, inner: ttk.Frame) -> None:
@@ -4496,6 +4595,7 @@ class App:
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         s.steam_library = self._steam_library_mode()
+        self._editor_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -6409,29 +6509,34 @@ class App:
 
     # -- achievement view (one game) ----------------------------------------
     def _open_achievement_view(self, appid: int, name: str) -> None:
-        """Window with every achievement of one game; unlock or lock single ones."""
+        """Window with every achievement (unlock/lock single ones) and every stat (edit values) of one game."""
         dll = self._dll()
         if dll is None:
             return
         t = self.t
+        opts = stats_editor.options_from(self.settings)
         win = tk.Toplevel(self.root)
         win.title(t("achv_title", name=name))
-        win.geometry("920x600")
+        win.geometry("980x640")
         win.configure(bg=PANEL)
-        head = ttk.Label(win, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        book = ttk.Notebook(win)
+        book.pack(fill="both", expand=True, padx=6, pady=6)
+        ach_tab = ttk.Frame(book)
+        book.add(ach_tab, text=t("achv_tab_ach"))
+        head = ttk.Label(ach_tab, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
         head.pack(fill="x")
-        ttk.Label(win, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
-                  foreground=MUTED, wraplength=880).pack(fill="x")
-        bar = ttk.Frame(win, padding=(12, 0, 12, 6))
+        ttk.Label(ach_tab, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=900).pack(fill="x")
+        bar = ttk.Frame(ach_tab, padding=(12, 0, 12, 6))
         bar.pack(fill="x")
         search_var = tk.StringVar()
-        show_var = tk.StringVar(value="all")
+        show_var = tk.StringVar(value=opts["achv_default_filter"])
         ttk.Label(bar, text=t("achv_search")).pack(side="left")
         search = ttk.Entry(bar, textvariable=search_var, width=28)
         search.pack(side="left", padx=(4, 12))
         for key in ("all", "unlocked", "locked"):
             ttk.Radiobutton(bar, text=t(f"achv_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
-        frame = ttk.Frame(win)
+        frame = ttk.Frame(ach_tab)
         frame.pack(fill="both", expand=True, padx=12)
         cols = ("state", "display", "desc", "when", "percent")
         tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
@@ -6443,7 +6548,16 @@ class App:
         tree.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         tree.pack(side="left", fill="both", expand=True)
-        buttons = ttk.Frame(win, padding=12)
+        sel_bar = ttk.Frame(ach_tab, padding=(12, 6, 12, 0))
+        sel_bar.pack(fill="x")
+        ttk.Button(sel_bar, text=t("achv_select_all"), style="Compact.TButton",
+                   command=lambda: tree.selection_set(tree.get_children())).pack(side="left")
+        ttk.Button(sel_bar, text=t("achv_select_invert"), style="Compact.TButton",
+                   command=lambda: tree.selection_set([i for i in tree.get_children()
+                                                       if i not in set(tree.selection())])).pack(side="left", padx=6)
+        ttk.Button(sel_bar, text=t("achv_select_none"), style="Compact.TButton",
+                   command=lambda: tree.selection_set(())).pack(side="left")
+        buttons = ttk.Frame(ach_tab, padding=12)
         buttons.pack(fill="x")
         state: dict = {"rows": [], "busy": False}
 
@@ -6481,7 +6595,7 @@ class App:
 
             def work() -> None:
                 result = run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
-                percents = fetch_global_percentages(appid) if result.rows else {}
+                percents = fetch_global_percentages(appid) if (result.rows and opts["achv_fetch_percent"]) else {}
                 apply_percentages(result.rows, percents)
 
                 def done() -> None:
@@ -6502,18 +6616,20 @@ class App:
         def change(unlock: bool) -> None:
             if state["busy"]:
                 return
-            names = plan_changes(state["rows"], tree.selection(), unlock)
+            allow = bool(opts["achv_allow_protected"])
+            names = plan_changes(state["rows"], tree.selection(), unlock, allow_protected=allow)
             if not names:
                 messagebox.showinfo(t("title"), t("achv_nothing_selected"), parent=win)
                 return
             key = "achv_confirm_unlock" if unlock else "achv_confirm_lock"
-            if not messagebox.askyesno(t("title"), t(key, n=len(names), name=name), parent=win):
+            if opts["achv_confirm"] and not messagebox.askyesno(t("title"), t(key, n=len(names), name=name),
+                                                                parent=win):
                 return
             set_busy(True, t("achv_saving"))
 
             def work() -> None:
                 result = run_worker(appid, unlock=names if unlock else (), lock=() if unlock else names,
-                                    dll=dll, steam_path=self.settings.steam_path)
+                                    dll=dll, steam_path=self.settings.steam_path, allow_protected=allow)
                 ok = sum(1 for _, r in result.changes if r in RESULTS_OK)
                 msg = (t("achv_error", error=result.error) if result.error
                        else t("achv_changed", ok=ok, n=len(names), name=name))
@@ -6534,6 +6650,327 @@ class App:
         b_reload = ttk.Button(buttons, text=t("achv_reload"), command=load)
         b_reload.pack(side="left")
         ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
+        if opts["stats_editor_enabled"]:
+            stats_tab = ttk.Frame(book)
+            book.add(stats_tab, text=t("achv_tab_stats"))
+            self._build_stats_tab(win, stats_tab, appid, name, dll, opts)
+
+    def _build_stats_tab(self, win: tk.Toplevel, tab: ttk.Frame, appid: int, name: str, dll: str,
+                         opts: dict) -> None:
+        """Stats editor (B): numeric stats of one game, pending changes, save with safety nets, backups, reset."""
+        t = self.t
+        se = stats_editor
+        dec = int(opts["stats_float_decimals"])
+        head = ttk.Label(tab, text=t("stats_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        head.pack(fill="x")
+        ttk.Label(tab, text=t("stats_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=900).pack(fill="x")
+        bar = ttk.Frame(tab, padding=(12, 0, 12, 6))
+        bar.pack(fill="x")
+        search_var = tk.StringVar()
+        show_var = tk.StringVar(value="all")
+        ttk.Label(bar, text=t("achv_search")).pack(side="left")
+        ttk.Entry(bar, textvariable=search_var, width=28).pack(side="left", padx=(4, 12))
+        for key in ("all", "changed", "nondefault"):
+            ttk.Radiobutton(bar, text=t(f"stats_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
+        frame = ttk.Frame(tab)
+        frame.pack(fill="both", expand=True, padx=12)
+        cols = ("flags", "display", "name", "value", "new", "default", "range")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
+        for col, width, anchor in (("flags", 50, "center"), ("display", 220, "w"), ("name", 170, "w"),
+                                   ("value", 100, "e"), ("new", 100, "e"), ("default", 80, "e"),
+                                   ("range", 150, "w")):
+            tree.heading(col, text=t(f"stats_col_{col}"), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor, stretch=col in ("display", "name"))
+        tree.tag_configure("pending", foreground=ACCENT)
+        tree.tag_configure("readonly", foreground=MUTED)
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
+        row1 = ttk.Frame(tab, padding=(12, 6, 12, 0))
+        row1.pack(fill="x")
+        row2 = ttk.Frame(tab, padding=12)
+        row2.pack(fill="x")
+        state: dict = {"rows": [], "pending": {}, "busy": False}
+
+        def by_name() -> dict:
+            return {r.name: r for r in state["rows"]}
+
+        def range_text(row) -> str:
+            if row.min is None and row.max is None:
+                return t("stats_range_any")
+            lo = "−∞" if row.min is None else se.format_value(row.min, row.kind, dec)
+            hi = "∞" if row.max is None else se.format_value(row.max, row.kind, dec)
+            return f"{lo} … {hi}"
+
+        def readonly_reason(row) -> str:
+            if row.kind == se.KIND_AVGRATE:
+                return t("stats_reason_avgrate")
+            if row.protected and not opts["stats_edit_protected"]:
+                return t("stats_reason_protected")
+            return ""
+
+        def render() -> None:
+            rows = se.visible_rows(state["rows"], opts, search_var.get(), show_var.get(), state["pending"])
+            tree.delete(*tree.get_children())
+            for row in rows:
+                flags = ("🔒" if row.protected else "") + ("⤒" if row.increment_only else "") + \
+                        ("⌀" if row.kind == se.KIND_AVGRATE else "")
+                new = state["pending"].get(row.name)
+                tags = ("pending",) if new is not None else (("readonly",) if readonly_reason(row) else ())
+                tree.insert("", "end", iid=row.name, tags=tags, values=(
+                    flags, row.display, row.name, se.format_value(row.value, row.kind, dec),
+                    "" if new is None else se.format_value(new, row.kind, dec),
+                    se.format_value(row.default, row.kind, dec), range_text(row)))
+            head.configure(text=t("stats_summary", name=name, total=len(state["rows"]),
+                                  changed=len(state["pending"])))
+
+        search_var.trace_add("write", lambda *_: render())
+        show_var.trace_add("write", lambda *_: render())
+
+        def set_busy(busy: bool, text: str = "") -> None:
+            state["busy"] = busy
+            for btn in buttons:
+                btn.state(["disabled"] if busy else ["!disabled"])
+            if text:
+                head.configure(text=text)
+
+        def load() -> None:
+            set_busy(True, t("stats_loading", name=name))
+
+            def work() -> None:
+                result = se.run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
+
+                def done() -> None:
+                    if not win.winfo_exists():
+                        return
+                    state["rows"] = result.rows
+                    state["pending"] = {}
+                    set_busy(False)
+                    if result.error and not result.rows:
+                        head.configure(text=t("achv_error", error=result.error))
+                    elif not result.rows:
+                        head.configure(text=t("stats_none", name=name))
+                    else:
+                        render()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def edit(_event=None) -> None:
+            if state["busy"]:
+                return
+            sel = tree.focus() or (tree.selection()[0] if tree.selection() else "")
+            row = by_name().get(sel)
+            if row is None:
+                return
+            reason = readonly_reason(row)
+            if reason:
+                messagebox.showinfo(t("title"), t("stats_readonly", display=row.display, reason=reason), parent=win)
+                return
+            current = state["pending"].get(row.name, row.value)
+            kind_text = t(f"stats_kind_{row.kind}")
+            answer = simpledialog.askstring(
+                t("stats_edit_title"),
+                t("stats_edit_prompt", display=row.display, name=row.name,
+                  value=se.format_value(row.value, row.kind, dec), kind=kind_text, range=range_text(row)),
+                initialvalue="" if current is None else se.format_value(current, row.kind, max(dec, 6)
+                                                                        if row.kind != se.KIND_INT else 0),
+                parent=win)
+            if answer is None:
+                return
+            value = se.parse_value(answer, row.kind)
+            if value is None:
+                messagebox.showerror(t("title"), t("stats_bad_value", text=answer, kind=kind_text), parent=win)
+                return
+            if row.value is not None and value == row.value:
+                state["pending"].pop(row.name, None)
+            else:
+                state["pending"][row.name] = value
+            render()
+
+        tree.bind("<Double-1>", edit)
+        tree.bind("<Return>", edit)
+        tree.stats_edit = edit  # type: ignore[attr-defined]  # for the smoke test (Xvfb has no keyboard focus)
+
+        def selected_rows() -> list:
+            rows = by_name()
+            return [rows[i] for i in tree.selection() if i in rows and not readonly_reason(rows[i])]
+
+        def to_default() -> None:
+            for row in selected_rows():
+                if row.value != row.default:
+                    state["pending"][row.name] = float(int(row.default)) if row.kind == se.KIND_INT else row.default
+            render()
+
+        def add_amount() -> None:
+            rows = selected_rows()
+            if not rows:
+                return
+            answer = simpledialog.askstring(t("stats_edit_title"), t("stats_add_prompt"), parent=win)
+            if answer is None:
+                return
+            amount = se.parse_value(answer, se.KIND_FLOAT)
+            if amount is None:
+                messagebox.showerror(t("title"), t("stats_bad_value", text=answer, kind=t("stats_kind_float")),
+                                     parent=win)
+                return
+            for row in rows:
+                base = state["pending"].get(row.name, row.value) or 0.0
+                new = base + amount
+                state["pending"][row.name] = float(int(round(new))) if row.kind == se.KIND_INT else new
+            render()
+
+        def discard() -> None:
+            state["pending"] = {}
+            render()
+
+        def reason_lines(plan) -> str:
+            lines = []
+            for p in plan[:25]:
+                why = ", ".join(t(f"stats_reason_{r}") for r in p.reasons)
+                old = se.format_value(p.old, p.kind, dec)
+                lines.append(f"• {p.display}: {old} → {se.format_value(p.new, p.kind, dec)}" + (f"  ({why})" if why else ""))
+            if len(plan) > 25:
+                lines.append(f"… +{len(plan) - 25}")
+            return "\n".join(lines)
+
+        def backup(reason: str) -> None:
+            if not opts["stats_backup"]:
+                return
+            try:
+                path = se.save_backup(cfg.DATA_DIR, appid, name, state["rows"], keep=int(opts["stats_backup_keep"]),
+                                      reason=reason)
+            except OSError as exc:
+                self._append(t("achv_error", error=exc))
+                return
+            if path is not None:
+                self._append(t("stats_backup_saved", path=path))
+
+        def save() -> None:
+            if state["busy"]:
+                return
+            if not state["pending"]:
+                messagebox.showinfo(t("title"), t("stats_nothing"), parent=win)
+                return
+            plan = se.plan_stat_changes(state["rows"], state["pending"], opts)
+            good = se.sendable(plan)
+            blocked = [p for p in plan if p.verdict == se.BLOCK]
+            if not good:
+                messagebox.showwarning(t("title"), t("stats_blocked_only", lines=reason_lines(blocked)), parent=win)
+                return
+            if se.needs_confirm(plan, opts):
+                text = t("stats_confirm", n=len(good), name=name, lines=reason_lines(good))
+                if blocked:
+                    text += t("stats_confirm_blocked", m=len(blocked), lines=reason_lines(blocked))
+                if not messagebox.askyesno(t("title"), text, parent=win):
+                    return
+            backup("edit")
+            set_busy(True, t("stats_saving"))
+
+            def work() -> None:
+                result = se.run_worker(appid, plan=good, save_wait=int(opts["stats_save_wait_seconds"]),
+                                       dll=dll, steam_path=self.settings.steam_path)
+                ok = sum(1 for _, r in result.changes if r == "set")
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("stats_changed", ok=ok, n=len(good), name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def restore() -> None:
+            if state["busy"]:
+                return
+            backups = se.list_backups(cfg.DATA_DIR, appid)
+            if not backups:
+                messagebox.showinfo(t("title"), t("stats_no_backups"), parent=win)
+                return
+            dlg = tk.Toplevel(win)
+            dlg.title(t("stats_restore"))
+            dlg.configure(bg=PANEL)
+            dlg.transient(win)
+            ttk.Label(dlg, text=t("stats_backup_pick"), wraplength=520, justify="left", padding=10).pack(fill="x")
+            box = tk.Listbox(dlg, height=min(12, len(backups)), width=70, bg=BG, fg=TEXT,
+                             selectbackground=ACCENT, highlightthickness=0)
+            for b in backups:
+                when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(b.time)) if b.time else b.path.stem
+                box.insert("end", t("stats_backup_row", when=when, count=len(b.values), reason=b.reason))
+            box.selection_set(0)
+            box.pack(fill="both", expand=True, padx=10)
+
+            def take() -> None:
+                pick = box.curselection()
+                dlg.destroy()
+                if not pick:
+                    return
+                pending = se.pending_from_backup(state["rows"], backups[pick[0]])
+                if not pending:
+                    messagebox.showinfo(t("title"), t("stats_backup_none_differ"), parent=win)
+                    return
+                state["pending"] = pending
+                show_var.set("changed")
+                render()
+
+            row = ttk.Frame(dlg, padding=10)
+            row.pack(fill="x")
+            ttk.Button(row, text="OK", style="Accent.TButton", command=take).pack(side="left")
+            ttk.Button(row, text=t("stats_open_backups"),
+                       command=lambda: self._open_path(se.backup_dir(cfg.DATA_DIR, appid))).pack(side="left", padx=8)
+            ttk.Button(row, text=t("free_skipped_close"), command=dlg.destroy).pack(side="right")
+            box.bind("<Double-1>", lambda _e: take())
+
+        def reset_all() -> None:
+            if state["busy"]:
+                return
+            ach = bool(opts["stats_reset_achievements_too"])
+            text = t("stats_reset_confirm", name=name, ach=t("stats_reset_confirm_ach") if ach else "")
+            if not messagebox.askyesno(t("title"), text, icon="warning", parent=win):
+                return
+            backup("reset")
+            set_busy(True, t("stats_saving"))
+
+            def work() -> None:
+                result = se.run_worker(appid, reset=True, reset_achievements=ach,
+                                       save_wait=int(opts["stats_save_wait_seconds"]),
+                                       dll=dll, steam_path=self.settings.steam_path)
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("stats_reset_done" if result.reset == "ok" else "stats_reset_failed", name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        buttons = [
+            ttk.Button(row1, text=t("stats_set_default"), style="Compact.TButton", command=to_default),
+            ttk.Button(row1, text=t("stats_add"), style="Compact.TButton", command=add_amount),
+            ttk.Button(row1, text=t("stats_discard"), style="Compact.TButton", command=discard),
+            ttk.Button(row1, text=t("stats_restore"), style="Compact.TButton", command=restore),
+        ]
+        for i, btn in enumerate(buttons):
+            btn.pack(side="left", padx=(0 if i == 0 else 6, 0))
+        b_save = ttk.Button(row2, text=t("stats_save"), style="Accent.TButton", command=save)
+        b_save.pack(side="left")
+        b_reload = ttk.Button(row2, text=t("achv_reload"), command=load)
+        b_reload.pack(side="left", padx=8)
+        buttons += [b_save, b_reload]
+        if opts["stats_reset_enabled"]:
+            b_reset = ttk.Button(row2, text=t("stats_reset_all"), command=reset_all)
+            b_reset.pack(side="left", padx=(16, 0))
+            buttons.append(b_reset)
+        ttk.Button(row2, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
         load()
 
     def _show_list(self, games: list[Game]) -> None:
@@ -11189,6 +11626,7 @@ class App:
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         s.steam_library = self._steam_library_mode()
+        self._editor_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

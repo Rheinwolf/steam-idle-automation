@@ -9,6 +9,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
+## [3.8.0] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [3.7.9] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

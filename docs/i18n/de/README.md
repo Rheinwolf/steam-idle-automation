@@ -245,6 +245,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.7.7 | Cache-Verwaltung live und korrekt, Free-Packages-Cache mit allen Arten | ✅ |
 | 3.7.8 | Vorab-Windows-Setup für jeden Pull Request (vor dem Release testen) | ✅ |
 | 3.7.9 | AES-256-Verschlüsselung aller Geheimnisse auf jedem System + Umzugspaket (Argon2id) | ✅ |
+| 3.8.0 | Statistik- & Achievement-Editor (Werte ändern wie SAM/SGI, Sicherungen, 20 Optionen) | ✅ |
 | 3.8.2 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
 
 ## Community

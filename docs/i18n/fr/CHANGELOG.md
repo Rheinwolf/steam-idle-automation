@@ -16,6 +16,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Les sauvegardes passent d'un PC à l'autre :** chaque emplacement est enregistré avec un chemin portable (`<winAppData>/Jeu`, `<base>/saves` …) ; la restauration atterrit au bon endroit même avec un autre nom d'utilisateur ou un autre lecteur. L'état actuel est toujours sauvegardé avant ; les emplacements inexistants sont ignorés et comptés.
 - **Beaucoup d'options, valeurs recommandées :** quels jeux, emplacements save/config, autres systèmes, préfixes Proton, registre, dossier cloud de Steam, freins de sécurité, dossiers de jeux supplémentaires, adresse du manifeste, chargement d'un fichier hors ligne. Vue de base plus « Avancé ».
 
+## [3.8.0] – 2026-12-21
+
+### Ajouté – Éditeur de statistiques et de succès
+- **Modifier les statistiques comme avec SAM / SGI :** clic droit sur un jeu → *Modifier les statistiques*. Chaque statistique du jeu (nombres entiers, décimaux, moyennes) est listée avec sa valeur, sa valeur par défaut et ses limites. Les nouvelles valeurs sont vérifiées selon les règles du jeu (min./max., « ne peut qu'augmenter », plus grand saut par sauvegarde) et les très grands changements sont signalés avant l'enregistrement. Chaque enregistrement crée une sauvegarde restaurable ; un bouton facultatif *Tout réinitialiser* (désactivé par défaut) remet toutes les statistiques à zéro, et si on le souhaite les succès aussi.
+- **Fenêtre des succès étendue :** tout cocher / inverser / aucun, un bouton vers les statistiques et de nouvelles options : demander avant de débloquer ou verrouiller, charger les pourcentages globaux, filtre à l'ouverture, modifier quand même les succès protégés.
+- **Tout est réglable en détail :** 20 réglages dans la nouvelle carte *Éditeur de statistiques et de succès* (interrupteurs courants plus *Avancé*), tous enregistrés dans `config.json`. Rien n'est imposé – les valeurs par défaut sont seulement marquées comme recommandées.
+
 ## [3.7.9] – 2026-12-21
 
 ### Ajouté – Chiffrement AES-256 sur chaque système + paquet de transfert

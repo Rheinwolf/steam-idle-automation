@@ -54,3 +54,14 @@ bool SteamAPI_ISteamUserStats_GetAchievement(void *self, const char *n, bool *ou
 bool SteamAPI_ISteamUserStats_SetAchievement(void *self, const char *n) {
     for (int i = 0; i < 3; i++) if (!strcmp(n, names[i])) { achieved[i] = true; return true; } return false; }
 bool SteamAPI_ISteamUserStats_StoreStats(void *self) { stored++; return true; }
+#ifdef MODERN
+static int32_t stat_kills = 7; static float stat_feet = 1.5f; static int resets = 0;
+int fake_stat_kills(void) { return stat_kills; }
+float fake_stat_feet(void) { return stat_feet; }
+int fake_resets(void) { return resets; }
+bool SteamAPI_ISteamUserStats_GetStatInt32(void *self, const char *n, int32_t *o) { if (strcmp(n, "KILLS")) return false; *o = stat_kills; return true; }
+bool SteamAPI_ISteamUserStats_GetStatFloat(void *self, const char *n, float *o) { if (strcmp(n, "FEET")) return false; *o = stat_feet; return true; }
+bool SteamAPI_ISteamUserStats_SetStatInt32(void *self, const char *n, int32_t v) { if (strcmp(n, "KILLS")) return false; stat_kills = v; return true; }
+bool SteamAPI_ISteamUserStats_SetStatFloat(void *self, const char *n, float v) { if (strcmp(n, "FEET")) return false; stat_feet = v; return true; }
+bool SteamAPI_ISteamUserStats_ResetAllStats(void *self, bool ach) { resets++; stat_kills = 0; stat_feet = 0.0f; if (ach) { achieved[0] = achieved[1] = achieved[2] = false; } return true; }
+#endif

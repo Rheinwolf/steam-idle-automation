@@ -9,6 +9,7 @@ import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'secret_box.dart';
+import 'stats_editor.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
 import 'cache_store.dart';
@@ -64,6 +65,7 @@ class AppConfig {
     this.achievementsOrder = 'progress',
     this.achCountLibrary = true,
     this.achCountSteam = true,
+    this.editorOptions = kStatsEditorDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -222,6 +224,10 @@ class AppConfig {
 
   /// v3.5.2: show the app's own achievement count (every game in the library).
   final bool achCountLibrary;
+
+  /// v3.8.0 stats & achievement editor (B): every option under its config.json name
+  /// (stats_* / achv_*), normalized; defaults = recommended values.
+  final Map<String, Object> editorOptions;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -649,6 +655,7 @@ class ConfigStore {
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
             achCountLibrary: raw['ach_count_library'] != false,
             achCountSteam: raw['ach_count_steam'] != false,
+            editorOptions: StatsEditor.normalizeOptions(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),

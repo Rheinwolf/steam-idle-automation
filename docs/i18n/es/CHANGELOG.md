@@ -16,6 +16,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Las copias pasan entre PCs:** cada ubicación se guarda con una ruta portable (`<winAppData>/Juego`, `<base>/saves` …), así que restaurar en otro PC, con otro usuario u otra unidad acierta el lugar. Antes de cada restauración se guarda el estado actual; los lugares que no existen se omiten y se cuentan.
 - **Muchas opciones, valores recomendados:** qué juegos, lugares save/config, otros sistemas, prefijos Proton, registro, carpeta cloud de Steam, frenos de seguridad, carpetas de juegos extra, dirección del manifiesto, cargar un archivo sin conexión. Vista básica más «Avanzado».
 
+## [3.8.0] – 2026-12-21
+
+### Añadido – Editor de estadísticas y logros
+- **Editar estadísticas como con SAM / SGI:** clic derecho en un juego → *Editar estadísticas*. Cada estadística del juego (enteros, decimales, promedios) aparece con su valor, valor predeterminado y límites. Los valores nuevos se comprueban con las reglas del propio juego (mín./máx., «solo puede subir», salto máximo por guardado) y los cambios muy grandes se señalan antes de guardar. Cada guardado crea una copia de seguridad restaurable; un botón opcional *Restablecer todo* (desactivado por defecto) restablece todas las estadísticas y, si se quiere, también los logros.
+- **Ventana de logros ampliada:** marcar todo / invertir / nada, un botón hacia las estadísticas y nuevas opciones: preguntar antes de desbloquear o bloquear, cargar porcentajes globales, filtro al abrir, cambiar igualmente los logros protegidos.
+- **Todo ajustable al detalle:** 20 ajustes en la nueva tarjeta *Editor de estadísticas y logros* (interruptores habituales más *Avanzado*), todos guardados en `config.json`. Nada es obligatorio: los valores predeterminados solo se marcan como recomendados.
+
 ## [3.7.9] – 2026-12-21
 
 ### Añadido – Cifrado AES-256 en cada sistema + paquete de traslado

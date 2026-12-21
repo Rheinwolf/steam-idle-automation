@@ -42,3 +42,9 @@ Con una chiave API vedi *sbloccati / totali* per ogni gioco subito, e i giochi a
 **Il controllo del profilo Steam copre di nuovo tutto il catalogo (prima i numeri, 429 rallenta)** (3.7.1): i giochi con *Obiettivi di Steam* nello store vengono controllati anche se il numero esatto manca ancora, e il controllo include tutto il catalogo appena arrivano i numeri, senza aspettare i dettagli dello store.
 
 **Potenziale di obiettivi** (3.6.3): la scheda Obiettivi mostra anche quanti obiettivi avresti con ogni free package riscattato e ogni obiettivo sbloccato (*Potenziale …*: i tuoi obiettivi, i free package che non possiedi ancora, i loro obiettivi, il totale, quanto resta aperto e i free package con più obiettivi). Le app che possiedi già contano una volta sola.
+
+## Editor di statistiche e obiettivi (3.8.0)
+
+Clic destro su un gioco → *Modifica statistiche (cambia valori) …* apre tutte le statistiche del gioco: nome, valore attuale, valore predefinito e i limiti fissati dal gioco. Tocca una riga, scrivi un nuovo valore (`1 000`, `1,5` e `1.5` funzionano) e premi *Salva*. Prima di inviare qualcosa a Steam il programma controlla le regole del gioco: sotto il minimo, sopra il massimo o più basso di prima per una statistica che può solo aumentare viene bloccato; un salto più grande di quanto il gioco consente o una modifica molto grande mostra un avviso. 🔒 indica le statistiche protette (solo il server del gioco può modificarle), ⌀ le medie (sola lettura).
+
+Prima di ogni salvataggio i vecchi valori finiscono in `stats_backups/<AppID>/` nella cartella dati; *Backup …* li ripristina. *Azzera tutto …* (da attivare prima nelle impostazioni) azzera ogni statistica e, se si vuole, ogni obiettivo: Steam non può annullarlo. Tutte le opzioni sono in *Impostazioni → Editor di statistiche e obiettivi*; vedi il [riferimento impostazioni](it-Settings-Reference).

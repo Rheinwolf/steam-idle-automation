@@ -9,6 +9,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
+## [3.8.0] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [3.7.9] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

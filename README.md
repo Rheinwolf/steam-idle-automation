@@ -252,6 +252,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.7.7 | Cache management live and correct, Free Packages cache with every kind | ✅ |
 | 3.7.8 | Preview Windows Setup for every pull request (try before release) | ✅ |
 | 3.7.9 | AES-256 encryption of all secrets on every system + transfer package (Argon2id) | ✅ |
+| 3.8.0 | Stats & achievement editor (edit values like SAM/SGI, backups, 20 options) | ✅ |
 | 3.8.2 | Save places beyond Steam Cloud from the Ludusavi database | ✅ |
 
 ## For developers

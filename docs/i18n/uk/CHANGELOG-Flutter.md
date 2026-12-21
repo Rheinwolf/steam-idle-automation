@@ -9,6 +9,11 @@
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 - **Тести:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
+## [3.8.0] – 2026-12-21
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [3.7.9] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
