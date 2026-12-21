@@ -237,6 +237,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.3.1 | Todos os caches em um único arquivo SQLite (steam_cache.db), gerenciamento de caches nas configurações | ✅ |
 | 1.3.2 | Versão completa da 1.3.1 para Windows (testes do Flutter também no Windows) | ✅ |
 | 1.3.3 | Sempre o SQLite mais recente nos dois programas, versão no gerenciamento de caches | ✅ |
+| 1.3.4 | Gerenciamento de caches ao vivo e correto, cache de Free Packages com todos os tipos | ✅ |
 
 ## Comunidade
 

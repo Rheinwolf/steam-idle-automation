@@ -237,6 +237,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 1.3.1 | 所有缓存合并为一个 SQLite 文件 (steam_cache.db)，设置中的缓存管理 | ✅ |
 | 1.3.2 | 1.3.1 的完整 Windows 版本(Flutter 测试也在 Windows 上运行) | ✅ |
 | 1.3.3 | 两个程序始终使用最新 SQLite,缓存管理中显示版本 | ✅ |
+| 1.3.4 | 缓存管理实时且准确，Free Packages 缓存包含所有类型 | ✅ |
 
 ## 社区
 

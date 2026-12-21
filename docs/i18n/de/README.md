@@ -242,6 +242,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.3.1 | Alle Caches in einer SQLite-Datei (steam_cache.db), Cache-Verwaltung in den Einstellungen | ✅ |
 | 1.3.2 | Vollständiges Windows-Release von 1.3.1 (Flutter-Tests auch unter Windows) | ✅ |
 | 1.3.3 | Immer die neueste SQLite in beiden Programmen, Version in der Cache-Verwaltung | ✅ |
+| 1.3.4 | Cache-Verwaltung live und korrekt, Free-Packages-Cache mit allen Arten | ✅ |
 
 ## Community
 

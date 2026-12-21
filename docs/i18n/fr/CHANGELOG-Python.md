@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.3.4] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
+
 ## [1.3.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -237,6 +237,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 1.3.1 | 모든 캐시를 하나의 SQLite 파일로 (steam_cache.db), 설정에서 캐시 관리 | ✅ |
 | 1.3.2 | 1.3.1의 완전한 Windows 릴리스(Flutter 테스트를 Windows에서도 실행) | ✅ |
 | 1.3.3 | 두 프로그램 모두 항상 최신 SQLite, 캐시 관리에 버전 표시 | ✅ |
+| 1.3.4 | 캐시 관리 실시간·정확, 모든 종류를 담는 Free Packages 캐시 | ✅ |
 
 ## 커뮤니티
 
