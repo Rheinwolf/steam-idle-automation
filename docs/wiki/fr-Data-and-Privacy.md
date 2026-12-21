@@ -45,13 +45,13 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 ## Secrets
 
 - **Mot de passe Steam :** jamais nécessaire, jamais stocké.
-- **Cookies du magasin :** sous Windows dans le Gestionnaire d'identification ; ailleurs dans `config.json` seulement si *Se souvenir de moi* est activé.
-- **Clé API :** dans `config.json`. Le journal masque automatiquement clés, cookies et codes.
-- Ne partagez pas `config.json` ni de captures des réglages.
+- **Tous les autres secrets** (clé API, appairage du téléphone, clé IA, clé IsThereAnyDeal, connexion Steam mémorisée) : dans `config.json`, chiffrés en AES-256-GCM (`sia1:…`). La clé maîtresse est dans le coffre du système (Windows DPAPI, trousseau macOS, Secret Service Linux) ou, à défaut, dans un fichier de clé lisible par vous seul (`master_key.json`). Le journal masque automatiquement clés, cookies et codes.
+- **Nouveau PC ou compte (3.7.9) :** *Paramètres → Chiffrement & transfert → Créer un paquet de transfert*, choisissez un mot de passe, copiez le dossier de données et le paquet, puis *Importer un paquet de transfert* sur le nouveau PC.
+- Ne partagez ni `config.json` ni des captures d'écran des paramètres.
 
 ## Tout supprimer
 
-Désinstallez le programme, puis supprimez `Documents/Steam Idle Automation`. Sous Windows, retirez l'entrée `SteamIdleAutomation/FreePackagesCookies` du Gestionnaire d'identification.
+Désinstallez le programme, puis supprimez `Documents/Steam Idle Automation` et le dossier de la clé maîtresse : Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (plus l'entrée de trousseau `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## Regarder dans steam_cache.db (3.7.4)
 

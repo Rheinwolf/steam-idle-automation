@@ -1,0 +1,26 @@
+{
+  "note": "v3.7.9: sia1: values sealed by both apps with this fixed TEST key (never used for real secrets)",
+  "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "values": [
+    {
+      "by": "python",
+      "plain": "ABCD2345",
+      "sealed": "sia1:lc87+XRiAcvOuyHCLvUZKxETtR4fSieezMZi9g73y4oypEg4"
+    },
+    {
+      "by": "python",
+      "plain": "sealed-by-python äöü 🔑",
+      "sealed": "sia1:c10UvtZS/va7L7ssj0vIFkNli/m0QFz0FgUuxsBmfaAWYKa0KGT5xHGpNRmU4eOIMuKQelmFk10="
+    },
+    {
+      "by": "python",
+      "plain": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "sealed": "sia1:jNJHvDH9JuRjkrHosaj+4Hmwv5eepcw3vggtRXou+vpPEpTbqFk+9pB4dH2hrpjPf8I2zTYcpt5gx6Rx"
+    },
+    {
+      "by": "dart",
+      "plain": "sealed-by-dart äöü 🔑",
+      "sealed": "sia1:03DCt7i0j8eQHwDXa450Ay9mdDZHOlhdFUi6Rv834ryHIZ4IxbSojDvKPrcUIAJAzwBX32hZ"
+    }
+  ]
+}

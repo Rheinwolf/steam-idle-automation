@@ -7,6 +7,7 @@ import 'credential_store.dart';
 import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
+import 'master_key.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'cache_dir.dart';
@@ -572,26 +573,24 @@ class ConfigStore {
         final raw = await SafeStore.readJson(cfgFile.path, expect: (v) => v is Map);
         if (raw is Map<String, dynamic>) {
           if (asBaseline) SafeStore.remember(cfgFile.path, raw);
-          // Windows: cookies live in the Credential Manager (v3.0.7); move
-          // plain-text cookies of an older config.json there.
-          if (CredentialStore.applyOnLoad(raw)) {
-            final blanked = Map<String, dynamic>.from(raw)
-              ..['free_sessionid'] = ''
-              ..['free_steam_login_secure'] = '';
-            try {
-              await SafeStore.withLock(cfgFile.path, () => SafeStore.atomicWriteJson(cfgFile.path, blanked));
-            } catch (e) {
-              // Cookies stay in the file until the next successful save; logged, not hidden.
-              DebugLogger.instance.warn('config', 'Could not blank cookies in config.json: ${e.runtimeType}');
-            }
-          }
-          // v3.6.5: secrets are sealed with the Windows login (SecretBox); open them for the
-          // settings form, seal plain text of an older version once.
+          // v3.7.9: secrets (and the remembered Steam login) are sealed as sia1: (AES-256-GCM,
+          // master key in the system vault); open them for the settings form, seal plain
+          // text and old dpapi1: values once.
           final needsSeal = SecretBox.hasPlain(raw);
           final unreadable = SecretBox.openMap(raw);
           if (unreadable.isNotEmpty) {
-            DebugLogger.instance.warn(
-                'config', 'Encrypted settings could not be opened (other PC or Windows account?): ${unreadable.join(', ')}');
+            final why = MasterKey.lastError;
+            DebugLogger.instance.warn('config',
+                'Encrypted settings could not be opened (other PC or account? import a transfer package): ${unreadable.join(', ')}${why.isEmpty ? '' : ' – $why'}');
+          }
+          // Up to v3.7.8 Windows kept the Steam login cookies in the Credential Manager:
+          // move them into config.json (sealed), only with "remember" on, then drop the entry.
+          final (credSid, credSec) = CredentialStore.loadCookies();
+          final hasCred = credSid.isNotEmpty || credSec.isNotEmpty;
+          final fileHasCookies = '${raw['free_sessionid'] ?? ''}'.isNotEmpty || '${raw['free_steam_login_secure'] ?? ''}'.isNotEmpty;
+          if (hasCred && raw['free_save_cookies'] == true && !fileHasCookies) {
+            raw['free_sessionid'] = credSid;
+            raw['free_steam_login_secure'] = credSec;
           }
           if (needsSeal && asBaseline) {
             // Awaited (not fire-and-forget): a write still running would hold the file open,
@@ -601,6 +600,13 @@ class ConfigStore {
             } catch (e) {
               DebugLogger.instance.warn('config', 'Could not encrypt settings in config.json: ${e.runtimeType}');
             }
+          }
+          if (hasCred && asBaseline) {
+            var moved = raw['free_save_cookies'] != true || fileHasCookies;
+            if (!moved && SecretBox.available) {
+              moved = await savePatch({'free_sessionid': credSid, 'free_steam_login_secure': credSec}, customDir: dirPath);
+            }
+            if (moved) CredentialStore.saveCookies('', '');
           }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
@@ -786,6 +792,24 @@ class ConfigStore {
     return 'owned';
   }
 
+  /// v3.7.9: the opened secrets of `config.json` (for the transfer package; also keys
+  /// only the Python app uses, like the AI key). Second value: keys that could not be opened.
+  static (Map<String, String>, List<String>) readSecretsSync(String dirPath) {
+    final out = <String, String>{};
+    try {
+      final raw = jsonDecode(File('$dirPath${Platform.pathSeparator}config.json').readAsStringSync());
+      if (raw is! Map<String, dynamic>) return (out, const []);
+      final failed = SecretBox.openMap(raw);
+      for (final k in SecretBox.keys) {
+        final v = '${raw[k] ?? ''}'.trim();
+        if (v.isNotEmpty) out[k] = v;
+      }
+      return (out, failed);
+    } catch (_) {
+      return (out, const []);
+    }
+  }
+
   /// Merge-safe update of `config.json` (lock + re-read + three-way merge + atomic
   /// write, shared with the Python app). Preserves every key this app does not know.
   /// Returns `false` (and reports via [onSaveError]) when the file could not be written;
@@ -798,9 +822,8 @@ class ConfigStore {
     final cfgPath = '$dirPath${Platform.pathSeparator}config.json';
     try {
       final safePatch = Map<String, dynamic>.from(patch);
-      CredentialStore.applyOnSave(safePatch);
-      // v3.6.5: secrets as dpapi1:… (stable text per value, so unchanged ones merge as unchanged);
-      // the transform also seals plain text an older app left on disk.
+      // v3.7.9: secrets as sia1:… (stable text per value, so unchanged ones merge as unchanged);
+      // the transform also seals plain text / dpapi1: an older app left on disk.
       SecretBox.sealMap(safePatch);
       await SafeStore.saveJsonMerged(cfgPath, safePatch, transform: SecretBox.sealMap);
       lastSaveError = null;

@@ -44,14 +44,14 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Secretos
 
-- **Contraseña de Steam:** nunca necesaria, nunca guardada.
-- **Cookies de la tienda:** en Windows en el Administrador de credenciales; en otros sistemas en `config.json` solo si *Recordarme* está activado.
-- **Clave API:** en `config.json`. El registro oculta automáticamente claves, cookies y códigos.
+- **Contraseña de Steam:** nunca hace falta, nunca se guarda.
+- **Todos los demás secretos** (clave API, emparejamiento del móvil, clave de IA, clave de IsThereAnyDeal, inicio de sesión de Steam recordado): en `config.json`, cifrados con AES-256-GCM (`sia1:…`). La clave maestra está en la bóveda del sistema (Windows DPAPI, llavero de macOS, Secret Service de Linux) o, sin ella, en un archivo de clave que solo tú puedes leer (`master_key.json`). El registro oculta claves, cookies y códigos automáticamente.
+- **PC o cuenta nuevos (3.7.9):** *Ajustes → Cifrado y traslado → Crear paquete de traslado*, elige una contraseña, copia la carpeta de datos y el paquete, y luego *Importar paquete de traslado* en el nuevo PC.
 - No compartas `config.json` ni capturas de los ajustes.
 
 ## Borrarlo todo
 
-Desinstala el programa y borra `Documentos/Steam Idle Automation`. En Windows, elimina la entrada `SteamIdleAutomation/FreePackagesCookies` del Administrador de credenciales.
+Desinstala el programa y borra `Documentos/Steam Idle Automation` y la carpeta de la clave maestra: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (y la entrada del llavero `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## Mirar dentro de steam_cache.db (3.7.4)
 

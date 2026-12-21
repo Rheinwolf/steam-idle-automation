@@ -16,6 +16,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Par fonction :** ce qui se passe hors du temps autorisé – mettre en pause et reprendre plus tard (recommandé), arrêter complètement ou continuer et seulement afficher le plan – et si la fonction démarre seule au début de son créneau. Un état en direct montre pour chaque fonction si elle peut tourner maintenant et quand cela change ; chaque changement est écrit dans le journal.
 - Les deux programmes lisent les mêmes clés dans `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`) : un planning fait dans l'un vaut aussi dans l'autre.
 
+## [3.7.9] – 2026-12-21
+
+### Ajouté – Chiffrement AES-256 sur chaque système + paquet de transfert
+- **Tous les secrets en AES-256-GCM sous Windows, macOS et Linux :** la clé Steam Web API, l'appairage du téléphone, la clé IA, la clé IsThereAnyDeal et la connexion Steam mémorisée sont stockés en valeurs `sia1:` (AES-256-GCM avec une clé maîtresse aléatoire). Seule la clé maîtresse va dans le coffre du système : Windows DPAPI, trousseau macOS, Secret Service Linux (trousseau GNOME/KWallet) ; à défaut, un fichier de clé lisible uniquement par votre utilisateur (les paramètres l'indiquent). Au quotidien, personne ne tape de mot de passe. Les anciennes valeurs `dpapi1:` sont converties discrètement.
+- **La connexion Steam passe dans config.json (chiffrée) :** les cookies conservés jusqu'ici dans le Gestionnaire d'identification Windows passent une fois dans `config.json` en valeurs `sia1:`, l'ancienne entrée est supprimée – pareil sur chaque système.
+- **Paquet de transfert :** *Paramètres → Chiffrement & transfert* crée un fichier `.siapack` avec tous les secrets (et le certificat de la télécommande du téléphone), protégé par un mot de passe de votre choix (Argon2id 64 Mio + AES-256-GCM, uniquement des bibliothèques éprouvées). Importez-le sur le nouveau PC ou compte Windows ; un paquet d'un programme s'ouvre dans l'autre.
+
 ## [3.7.8] – 2026-12-21
 
 ### Ajouté – Essayer une nouvelle version avant sa publication

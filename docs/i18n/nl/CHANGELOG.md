@@ -16,6 +16,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Per functie:** wat er buiten de toegestane tijd gebeurt – pauzeren en later verder (aanbevolen), helemaal stoppen of doorlopen en alleen het plan tonen – en of de functie vanzelf start als haar tijd begint. Een live-status toont per functie of ze nu mag draaien en wanneer dat verandert; elke wissel komt in het logboek.
 - Beide programma's lezen dezelfde sleutels in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): een schema uit het ene programma geldt ook in het andere.
 
+## [3.7.9] – 2026-12-21
+
+### Toegevoegd – AES-256-versleuteling op elk systeem + verhuispakket
+- **Alle geheimen als AES-256-GCM op Windows, macOS en Linux:** de Steam Web API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal-sleutel en de onthouden Steam-aanmelding worden opgeslagen als `sia1:`-waarden (AES-256-GCM met één willekeurige hoofdsleutel). Alleen de hoofdsleutel gaat naar de kluis van het systeem: Windows DPAPI, macOS-sleutelhanger, Linux Secret Service (GNOME-sleutelbos/KWallet); zonder kluis een sleutelbestand dat alleen jouw gebruiker kan lezen (de instellingen zeggen dat). In het dagelijks gebruik typt niemand een wachtwoord. Oude `dpapi1:`-waarden worden stil omgezet.
+- **Steam-aanmelding verhuist versleuteld naar config.json:** de cookies die tot nu toe in Windows Referentiebeheer stonden, gaan eenmalig als `sia1:`-waarden naar `config.json` en de oude vermelding wordt verwijderd – op elk systeem hetzelfde.
+- **Verhuispakket:** *Instellingen → Versleuteling & verhuizing* maakt een `.siapack`-bestand met alle geheimen (en het certificaat van de telefoonafstandsbediening), beschermd met een wachtwoord naar keuze (Argon2id 64 MiB + AES-256-GCM, alleen beproefde bibliotheken). Importeer het op de nieuwe pc of het Windows-account; een pakket van het ene programma opent ook in het andere.
+
 ## [3.7.8] – 2026-12-21
 
 ### Toegevoegd – Een nieuwe versie proberen vóór de release

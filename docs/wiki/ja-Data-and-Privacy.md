@@ -44,14 +44,14 @@
 
 ## 秘密情報
 
-- **Steam のパスワード:** 必要なく、保存もしません。
-- **ストアの Cookie:** Windows では資格情報マネージャーに。その他の OS では *ログイン状態を保存* がオンの場合のみ `config.json` に。
-- **API キー:** `config.json` に。ログはキー、Cookie、コードを自動で隠します。
-- `config.json` や設定画面のスクリーンショットを共有しないでください。
+- **Steam パスワード:** 一切不要で、保存もされません。
+- **その他すべての秘密情報**（API キー、スマホのペアリング、AI キー、IsThereAnyDeal キー、記憶した Steam ログイン）: `config.json` に AES-256-GCM で暗号化して保存（`sia1:…`）。マスターキーはシステムの金庫（Windows DPAPI、macOS キーチェーン、Linux Secret Service）に、金庫がない場合は自分だけが読めるキーファイル（`master_key.json`）にあります。ログはキー・Cookie・コードを自動で隠します。
+- **新しい PC やアカウント（3.7.9）:** *設定 → 暗号化と引っ越し → 引っ越しパッケージを作成* でパスワードを選び、データフォルダーとパッケージをコピーし、新しい PC で *引っ越しパッケージをインポート* します。
+- `config.json` や設定のスクリーンショットを共有しないでください。
 
 ## すべて削除する
 
-プログラムをアンインストールし、`ドキュメント/Steam Idle Automation` を削除します。Windows では資格情報マネージャーの項目 `SteamIdleAutomation/FreePackagesCookies` も削除してください。
+プログラムをアンインストールし、`Documents/Steam Idle Automation` とマスターキーのフォルダーを削除します: Windows `%LOCALAPPDATA%\SteamIdleAutomation`、macOS `~/Library/Application Support/SteamIdleAutomation`（とキーチェーン項目 `SteamIdleAutomation`）、Linux `~/.config/SteamIdleAutomation`。
 
 ## steam_cache.db の中を見る (3.7.4)
 

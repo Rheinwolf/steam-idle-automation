@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
 - İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
 
+## [3.7.9] – 2026-12-21
+
+### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi
+- **Windows, macOS ve Linux'ta tüm gizli bilgiler AES-256-GCM:** Steam Web API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı ve hatırlanan Steam girişi `sia1:` değerleri olarak saklanır (tek bir rastgele ana anahtarla AES-256-GCM). Sistemin kasasına yalnızca ana anahtar gider: Windows DPAPI, macOS anahtar zinciri, Linux Secret Service (GNOME anahtarlığı/KWallet); kasa yoksa yalnızca senin kullanıcının okuyabildiği bir anahtar dosyası (ayarlar bunu söyler). Günlük kullanımda kimse parola yazmaz. Eski `dpapi1:` değerleri sessizce dönüştürülür.
+- **Steam girişi şifreli olarak config.json'a taşınır:** Şimdiye kadar Windows Kimlik Bilgisi Yöneticisi'nde duran çerezler bir kez `sia1:` değerleri olarak `config.json`'a taşınır ve eski kayıt silinir – her sistemde aynı.
+- **Taşıma paketi:** *Ayarlar → Şifreleme ve taşıma*, tüm gizli bilgileri (ve telefon kumandasının sertifikasını) içeren, seçtiğin bir parolayla korunan bir `.siapack` dosyası oluşturur (Argon2id 64 MiB + AES-256-GCM, yalnızca kanıtlanmış kütüphaneler). Yeni PC'de veya Windows hesabında içe aktar; bir programın paketi diğerinde de açılır.
+
 ## [3.7.8] – 2026-12-21
 
 ### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme

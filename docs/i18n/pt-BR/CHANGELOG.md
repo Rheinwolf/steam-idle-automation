@@ -16,6 +16,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Por função:** o que acontece fora do tempo permitido – pausar e continuar depois (recomendado), parar de vez ou continuar e só mostrar o plano – e se a função começa sozinha quando seu horário começa. Um status ao vivo mostra para cada função se ela pode rodar agora e quando isso muda; cada troca vai para o log.
 - Os dois programas leem as mesmas chaves em `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): uma agenda feita em um vale também no outro.
 
+## [3.7.9] – 2026-12-21
+
+### Adicionado – Criptografia AES-256 em todo sistema + pacote de mudança
+- **Todos os segredos em AES-256-GCM no Windows, macOS e Linux:** a chave da Steam Web API, o pareamento do celular, a chave de IA, a chave do IsThereAnyDeal e o login da Steam lembrado ficam como valores `sia1:` (AES-256-GCM com uma chave mestra aleatória). Só a chave mestra vai para o cofre do sistema: Windows DPAPI, chaveiro do macOS, Secret Service do Linux (chaveiro do GNOME/KWallet); sem cofre, um arquivo de chave que só o seu usuário consegue ler (as configurações avisam). No dia a dia ninguém digita senha. Valores antigos `dpapi1:` são convertidos em silêncio.
+- **O login da Steam vai para o config.json (criptografado):** os cookies guardados até agora no Gerenciador de Credenciais do Windows passam uma vez para o `config.json` como valores `sia1:` e a entrada antiga é removida – igual em todo sistema.
+- **Pacote de mudança:** *Configurações → Criptografia e mudança* cria um arquivo `.siapack` com todos os segredos (e o certificado do controle remoto do celular), protegido por uma senha escolhida por você (Argon2id 64 MiB + AES-256-GCM, só bibliotecas comprovadas). Importe no novo PC ou conta do Windows; um pacote de um programa abre no outro.
+
 ## [3.7.8] – 2026-12-21
 
 ### Adicionado – Testar uma versão nova antes do lançamento
