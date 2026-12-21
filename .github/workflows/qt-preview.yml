@@ -54,7 +54,9 @@ jobs:
         shell: bash
         env:
           PYTHONPATH: src:tests
-        run: python -m unittest discover -s tests -p "test_qt_*.py" -v
+        run: |
+          # one process per file: windows of earlier tests would stay in memory
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n"; done
 
       - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
         run: python packaging/build.py --portable --smoke-test
@@ -91,4 +93,6 @@ jobs:
       - name: Qt tests
         env:
           PYTHONPATH: src:tests
-        run: xvfb-run -a python -m unittest discover -s tests -p "test_qt_*.py" -v
+        run: |
+          # one process per file, see above
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n"; done
