@@ -8166,7 +8166,7 @@ class App(StoreSearchTabMixin):
         """An expired login is renewed from the Mini-Browser profile, at most every six hours."""
         now = time.monotonic()
         if (res.states.get("devices") != other_device.DENIED or self.pipeline_active or self._login_active
-                or now < self._other_renew_at or not cfg.LOGIN_PROFILE_DIR.is_dir()):
+                or now < self._other_renew_at):
             return
         self._other_renew_at = now + 6 * 3600
         self._restore_login_from_profile(renew=True)
