@@ -36,7 +36,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ## [3.9.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests :** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 
