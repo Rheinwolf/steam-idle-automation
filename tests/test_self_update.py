@@ -231,6 +231,125 @@ class SelfUpdateFileTests(unittest.TestCase):
         self.assertIsNone(info.asset_for("Setup", arm64=False))
 
 
+class AllUsersUpdateTests(unittest.TestCase):
+    """v3.9.3: Program Files is locked, a helper with admin rights swaps the files."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.folder = self.tmp / "prog"
+        self.folder.mkdir()
+        exe = self.folder / self_update.APP_EXE_NAME
+        exe.write_text("old")
+        self.info = self_update.CopyInfo(self_update.KIND_FOLDER, exe, self.folder)
+        self.zip = self.tmp / "u.zip"
+        with zipfile.ZipFile(self.zip, "w") as zf:
+            zf.writestr(self_update.APP_EXE_NAME, "new")
+        self.sha = self_update.file_sha256(self.zip)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _helper(self, *argv):
+        return self_update.helper_main(list(argv), self.info)
+
+    def test_helper_swaps_the_files_and_tidies_up(self):
+        self.assertEqual(self._helper(str(self.zip), self.sha.upper(), "3.9.4"), self_update.HELPER_OK)
+        self.assertEqual(self.info.exe.read_text(), "new")
+        self.assertFalse((self.folder / self_update.STAGE_ZIP_NAME).exists())
+        self.assertTrue(self.zip.is_file())
+
+    def test_helper_refuses_a_changed_file(self):
+        self.assertEqual(self._helper(str(self.zip), "0" * 64, "3.9.4"), self_update.HELPER_CHECKSUM)
+        self.assertEqual(self.info.exe.read_text(), "old")
+        self.assertFalse((self.folder / self_update.STAGE_ZIP_NAME).exists())
+
+    def test_helper_refuses_wrong_calls(self):
+        source = self_update.CopyInfo(self_update.KIND_SOURCE, None, None)
+        for argv in ([], [str(self.zip)], [str(self.zip), "abc", "3.9.4"], [str(self.zip), self.sha, "3.9.4; x"],
+                     [str(self.zip), self.sha, "3.9.4", "C:/Windows"]):
+            self.assertEqual(self._helper(*argv), self_update.HELPER_BAD_CALL, argv)
+        self.assertEqual(self_update.helper_main([str(self.zip), self.sha, "3.9.4"], source),
+                         self_update.HELPER_BAD_CALL)
+        self.assertEqual(self._helper(str(self.tmp / "gone.zip"), self.sha, "3.9.4"), self_update.HELPER_FAILED)
+        self.assertEqual(self.info.exe.read_text(), "old")
+
+    def test_helper_only_opens_files_of_the_temp_and_user_folders(self):
+        home = self.tmp / "users" / "me"
+        with unittest.mock.patch.object(self_update.tempfile, "gettempdir", return_value=str(self.tmp / "t")), \
+                unittest.mock.patch.object(self_update.os.path, "expanduser", return_value=str(home)):
+            self.assertEqual(self._helper(str(self.zip), self.sha, "3.9.4"), self_update.HELPER_FAILED)
+            self.assertEqual(self.info.exe.read_text(), "old")
+            other = self.tmp / "users" / "other" / "u.zip"  # the admin account is not the one at the PC
+            other.parent.mkdir(parents=True)
+            shutil.copyfile(self.zip, other)
+            self.assertEqual(self._helper(str(other), self.sha, "3.9.4"), self_update.HELPER_OK)
+        self.assertEqual(self.info.exe.read_text(), "new")
+
+    def test_window_side_asks_and_reports(self):
+        calls = []
+
+        def run(exe, args):
+            calls.append((exe, args))
+            return self_update.helper_main(args[1:], self.info)
+
+        self.assertEqual(self_update.install_elevated(self.zip, self.info, "3.9.4", run=run), self.info.exe)
+        self.assertEqual(calls, [(self.info.exe, ["--apply-update", str(self.zip), self.sha, "3.9.4"])])
+        self.assertEqual(self.info.exe.read_text(), "new")
+        with self.assertRaisesRegex(self_update.SelfUpdateError, "checksum"):
+            self_update.install_elevated(self.zip, self.info, "3.9.4", "0" * 64, run=run)
+
+        def declined(exe, args):
+            raise self_update.ElevationDeclined("no")
+
+        with self.assertRaises(self_update.ElevationDeclined):
+            self_update.install_elevated(self.zip, self.info, "3.9.4", run=declined)
+
+    def test_only_a_locked_program_folder_needs_the_question(self):
+        self.assertFalse(self_update.needs_elevation(self.info))
+        with unittest.mock.patch.object(self_update, "folder_writable", return_value=False):
+            self.assertTrue(self_update.needs_elevation(self.info))
+            self.assertFalse(self_update.needs_elevation(self_update.CopyInfo(self_update.KIND_SOURCE, None, None)))
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows only")
+    def test_real_call_with_admin_rights_returns_the_exit_code(self):
+        import ctypes
+        if not ctypes.windll.shell32.IsUserAnAdmin():
+            self.skipTest("would ask the person at the PC")
+        self.assertEqual(self_update._run_as_admin(Path(sys.executable), ["-c", "import sys; sys.exit(21)"]), 21)
+
+
+class InstallerOrderTests(unittest.TestCase):
+    """v3.9.3: the Setup used to start first and found the program still running."""
+
+    def _app(self, active):
+        from steam_idle.app import App
+        app = App.__new__(App)
+        app.playtime_scheduler = object() if active else None
+        app.ach_scheduler = None
+        app.pipeline_active = app._free_scan_active = False
+        app.t = lambda key, **kw: key
+        app.on_close = unittest.mock.Mock()
+        return app
+
+    def test_setup_waits_until_the_window_is_closed(self):
+        app = self._app(active=False)
+        with unittest.mock.patch("steam_idle.app.subprocess.Popen") as popen, \
+                unittest.mock.patch("steam_idle.app.sys.platform", "linux"):
+            app._run_installer(Path("setup.exe"))
+            app.on_close.assert_called_once_with()
+            popen.assert_not_called()
+            app._launch_installer()
+            app._launch_installer()
+            popen.assert_called_once()
+
+    def test_no_to_quit_starts_nothing(self):
+        app = self._app(active=True)
+        with unittest.mock.patch("steam_idle.app.messagebox.askyesno", return_value=False):
+            app._run_installer(Path("setup.exe"))
+        app.on_close.assert_not_called()
+        self.assertIsNone(getattr(app, "_installer_path", None))
+
+
 OLD_APP = textwrap.dedent("""
     import sys, time
     sys.path.insert(0, {src!r})
@@ -254,7 +373,6 @@ OLD_APP = textwrap.dedent("""
 """)
 
 
-@unittest.skipUnless(CC and sys.platform != "win32", "needs a C compiler on Linux/macOS")
 class FolderWritableTests(unittest.TestCase):
     """v3.8.7: "Check for updates" froze the window with an all-users installation."""
 

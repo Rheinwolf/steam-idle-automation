@@ -9,6 +9,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Opgelost – Updatevenster en update met één klik
+- **Het updatevenster toont alles wat nieuw is:** eerst de wijzigingen die beide programma's betreffen, daarna de eigen. Voorheen toonde het alleen het eigen deel – en daar stond meestal “Geen eigen wijzigingen”.
+- **Update met één klik bij installatie “voor alle gebruikers”:** in *Program Files* mag het programma zijn eigen bestanden niet wijzigen, dus gaf de ingebouwde updater op en downloadde alleen de Setup. Nu vraagt Windows één keer of wijzigingen zijn toegestaan (*Ja*), de bestanden worden in seconden verwisseld en het programma herstart – zonder Setup, lopende spellen blijven draaien. *Nee* verandert niets. Het updatebestand wordt vóór het verwisselen nog eens gecontroleerd (SHA-256).
+- **Geen “het programma is actief, sluit het” meer:** waar nog een Setup nodig is, sluit het programma nu eerst en start het daarna; de Setup wacht in plaats van te vragen. Een gloednieuwe release waarvan het updatebestand nog wordt geüpload, wordt aangeboden zodra het bestand er is.
+- **Een verbonden AI-app telt niet meer als “het programma is actief”:** Claude Desktop en soortgelijke apps houden een kleine, onzichtbare brug (`SteamIdleAutomation.exe --mcp`) open. De Setup zag die aan voor het programma, en na het sluiten klaagde de AI-app. Nu blijft de brug verbonden tijdens de update met één klik en tijdens de Setup, en werkt hij daarna gewoon door.
+- **Komend van 3.9.2 of ouder:** de oude versie werkt zich nog op de oude manier bij; een installatie “voor alle gebruikers” heeft de Setup dus nog één keer nodig.
+
 ## [3.9.2] – 2026-12-21
 
 ### Toegevoegd – Tabblad Store zoeken

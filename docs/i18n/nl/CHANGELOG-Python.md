@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.9.3] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
 ## [3.9.1] – 2026-12-21
 
 ### Opgelost – Muiswiel scrolde twee vensters tegelijk

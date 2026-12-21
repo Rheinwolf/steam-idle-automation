@@ -258,6 +258,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.9.0 | Eigener Reiter Spielstände: ganze Bibliothek durchsuchen, Spielstände mit einem Klick bearbeiten, sichern oder öffnen; Rechtsklick → Spielstand bearbeiten | ✅ |
 | 3.9.1 | Fix: Mausrad scrollte das Fenster hinter einem Dialog mit | ✅ |
 | 3.9.2 | Reiter Store-Suche: ganzer Steam-Katalog, Filter, Vorlagen, Bibliotheksspiele ausblenden | ✅ |
+| 3.9.3 | Update-Fenster zeigt gemeinsame Änderungen; Ein-Klick-Update auch bei Installation für alle Benutzer | ✅ |
 
 ## Community
 

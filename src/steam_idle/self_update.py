@@ -21,17 +21,24 @@ Three kinds of copies:
   (``Steam Idle Automation (Python)``); from then on that folder is the copy
   and later updates swap it in place. Fun fact: a folder copy starts faster,
   because a one-file ``.exe`` unpacks itself into a temp folder at every start.
+  An all-users installation (Program Files) is locked for normal programs:
+  since v3.9.3 the program starts itself once more with admin rights (one
+  Windows question), and that helper swaps the files (``--apply-update``).
 * **source** – running from the source code (``start.bat``): no swap, the
   release page opens instead.
 """
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import os
+import re
 import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -41,6 +48,7 @@ OLD_SUFFIX = ".sia-old"
 STAGE_DIR_NAME = ".sia-update"
 FOLDER_NAME = "Steam Idle Automation (Python)"   # program folder made from a one-file Portable
 APP_EXE_NAME = "SteamIdleAutomation.exe"         # name inside the program folder (Setup + Update.zip)
+UNINSTALL_KEY = "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"  # packaging/installer.iss
 LEFTOVER_FILE_NAME = "update_leftovers_python.json"
 MAX_ZIP_FILES = 20000
 MAX_UNPACKED_BYTES = 2 * 1024 ** 3
@@ -266,6 +274,191 @@ def install(zip_path: Path, info: CopyInfo, exe_name: str = APP_EXE_NAME) -> Pat
     finally:
         shutil.rmtree(stage_dir(folder), ignore_errors=True)
     return folder / exe_name
+
+
+# -- all-users installation: one Windows question instead of a Setup (v3.9.3) ------
+
+APPLY_FLAG = "--apply-update"
+STAGE_ZIP_NAME = ".sia-update.zip"
+HELPER_TIMEOUT_MS = 15 * 60 * 1000
+# Exit codes of the helper (it has no window and nobody reads its output).
+HELPER_OK = 0
+HELPER_BAD_CALL = 20
+HELPER_CHECKSUM = 21
+HELPER_FAILED = 22
+HELPER_ERRORS = {
+    HELPER_BAD_CALL: "the update helper was called with wrong values",
+    HELPER_CHECKSUM: "the update file is damaged or was changed (checksum)",
+    HELPER_FAILED: "the program files could not be replaced",
+}
+_ERROR_CANCELLED = 1223  # the person said "No" to the Windows question
+
+
+class ElevationDeclined(SelfUpdateError):
+    """Windows asked for permission and the answer was no; nothing has changed."""
+
+
+def needs_elevation(info: CopyInfo) -> bool:
+    """True for a program folder only an administrator may change (all-users Setup)."""
+    return info.kind == KIND_FOLDER and info.folder is not None and not folder_writable(info.folder)
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def helper_arguments(zip_path: Path, sha256: str, version: str) -> list[str]:
+    return [APPLY_FLAG, str(zip_path), sha256, version]
+
+
+def install_elevated(zip_path: Path, info: CopyInfo, version: str, sha256: str = "",
+                     run: Optional[Callable[[Path, list[str]], int]] = None) -> Path:
+    """Like :func:`install`, but the swap runs in a copy of this program with admin rights.
+
+    Blocks until the person has answered Windows and the files are swapped:
+    call it from a background thread.
+    """
+    if info.kind != KIND_FOLDER or info.folder is None or info.exe is None:
+        raise SelfUpdateError("this copy cannot update itself")
+    code = (run or _run_as_admin)(info.exe, helper_arguments(zip_path, sha256 or file_sha256(zip_path), version))
+    if code != HELPER_OK:
+        raise SelfUpdateError(HELPER_ERRORS.get(code, f"the update helper ended with code {code}"))
+    return info.folder / APP_EXE_NAME
+
+
+def _run_as_admin(exe: Path, args: list[str]) -> int:
+    """Starts ``exe`` with admin rights (Windows asks once), waits and returns its exit code."""
+    import ctypes
+    from ctypes import wintypes
+
+    class ShellExecuteInfo(ctypes.Structure):
+        _fields_ = [("cbSize", wintypes.DWORD), ("fMask", wintypes.ULONG), ("hwnd", wintypes.HWND),
+                    ("lpVerb", wintypes.LPCWSTR), ("lpFile", wintypes.LPCWSTR),
+                    ("lpParameters", wintypes.LPCWSTR), ("lpDirectory", wintypes.LPCWSTR),
+                    ("nShow", ctypes.c_int), ("hInstApp", wintypes.HINSTANCE), ("lpIDList", ctypes.c_void_p),
+                    ("lpClass", wintypes.LPCWSTR), ("hkeyClass", wintypes.HKEY), ("dwHotKey", wintypes.DWORD),
+                    ("hIcon", wintypes.HANDLE), ("hProcess", wintypes.HANDLE)]
+
+    shell32 = ctypes.WinDLL("shell32", use_last_error=True)      # type: ignore[attr-defined]
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)    # type: ignore[attr-defined]
+    shell32.ShellExecuteExW.argtypes = [ctypes.POINTER(ShellExecuteInfo)]
+    shell32.ShellExecuteExW.restype = wintypes.BOOL
+    kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    kernel32.WaitForSingleObject.restype = wintypes.DWORD
+    kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    ctypes.windll.ole32.CoInitializeEx(None, 0x2 | 0x4)  # ShellExecuteEx wants COM on its thread
+    info = ShellExecuteInfo()
+    info.cbSize = ctypes.sizeof(info)
+    info.fMask = 0x00000040 | 0x00000100  # SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC
+    info.lpVerb = "runas"
+    info.lpFile = str(exe)
+    info.lpParameters = subprocess.list2cmdline(args)
+    info.lpDirectory = str(exe.parent)
+    info.nShow = 0
+    if not shell32.ShellExecuteExW(ctypes.byref(info)):
+        err = ctypes.get_last_error()  # type: ignore[attr-defined]
+        if err == _ERROR_CANCELLED:
+            raise ElevationDeclined("permission was declined")
+        raise SelfUpdateError(f"Windows error {err}")
+    try:
+        if kernel32.WaitForSingleObject(info.hProcess, HELPER_TIMEOUT_MS) != 0:
+            raise SelfUpdateError("the update helper did not finish in time")
+        code = wintypes.DWORD()
+        if not kernel32.GetExitCodeProcess(info.hProcess, ctypes.byref(code)):
+            raise SelfUpdateError("the update helper gave no answer")
+        return int(code.value)
+    finally:
+        kernel32.CloseHandle(info.hProcess)
+
+
+def _downloaded_zip(path: str) -> str:
+    """The update file as a real path in a temp or user folder, else :class:`SelfUpdateError`.
+
+    The admin rights must not be usable to open just any file (another
+    program's folder, a network share). The user folders count as a whole:
+    whoever answers Windows with another account has another temp folder.
+    """
+    real = os.path.realpath(path)
+    for allowed in (tempfile.gettempdir(), os.path.dirname(os.path.expanduser("~"))):
+        root = os.path.realpath(allowed)
+        if real.startswith(root + os.sep):
+            return real
+    raise SelfUpdateError("the update file is not in a temp or user folder")
+
+
+def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
+    """The part with admin rights: ``<zip> <sha256> <version>`` → exit code.
+
+    It only ever changes the folder its own program file is in (never a path
+    from the command line). The zip lies in a folder every program of the user
+    can write to, so it is copied into the locked program folder first and the
+    checksum is taken from that copy: what was checked is what gets unpacked.
+    """
+    info = info or detect_copy()
+    if len(argv) != 3 or info.kind != KIND_FOLDER or info.folder is None:
+        return HELPER_BAD_CALL
+    source, expected, version = argv[0], argv[1].strip().lower(), argv[2]
+    if not re.fullmatch(r"[0-9a-f]{64}", expected) or not re.fullmatch(r"\d{1,4}\.\d{1,4}\.\d{1,4}", version):
+        return HELPER_BAD_CALL
+    if sys.platform == "win32":  # load everything now: after the swap this .exe is no longer the running one
+        import ctypes  # noqa: F401
+        import winreg  # noqa: F401
+    folder = info.folder
+    sweep_leftovers(folder)  # the normal program may not delete here
+    copy = folder / STAGE_ZIP_NAME
+    try:
+        shutil.copyfile(_downloaded_zip(source), copy)
+        if not hmac.compare_digest(file_sha256(copy), expected):
+            return HELPER_CHECKSUM
+        install(copy, info)
+    except (SelfUpdateError, OSError):
+        return HELPER_FAILED
+    finally:
+        try:
+            copy.unlink()
+        except OSError:
+            pass
+    _delete_leftovers_at_restart(folder)
+    _register_version(folder, version)
+    return HELPER_OK
+
+
+def _delete_leftovers_at_restart(folder: Path) -> None:
+    """Files still in use: Windows deletes them at its next restart."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+    for path in folder.rglob(f"*{OLD_SUFFIX}*"):
+        if path.is_file():
+            ctypes.windll.kernel32.MoveFileExW(str(path), None, 0x4)  # MOVEFILE_DELAY_UNTIL_REBOOT
+
+
+def _register_version(folder: Path, version: str) -> None:
+    """Keeps "Apps & Features" (and the next Setup) informed about the installed version."""
+    if sys.platform != "win32":
+        return
+    import winreg
+    root = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
+    key_name = root + "\\" + UNINSTALL_KEY
+    for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+        try:
+            with winreg.OpenKey(hive, key_name, 0,
+                                winreg.KEY_READ | winreg.KEY_SET_VALUE | winreg.KEY_WOW64_64KEY) as key:
+                where = str(winreg.QueryValueEx(key, "InstallLocation")[0])
+                if os.path.normcase(os.path.normpath(where)) != os.path.normcase(os.path.normpath(str(folder))):
+                    continue
+                old = str(winreg.QueryValueEx(key, "DisplayVersion")[0])
+                name = str(winreg.QueryValueEx(key, "DisplayName")[0])
+                winreg.SetValueEx(key, "DisplayVersion", 0, winreg.REG_SZ, version)
+                if old and name.endswith(" " + old):
+                    winreg.SetValueEx(key, "DisplayName", 0, winreg.REG_SZ, name[:-len(old)] + version)
+        except OSError:
+            continue
 
 
 def restart_command(new_exe: Path, old_pid: int, replaced_onefile: Optional[Path] = None) -> list[str]:

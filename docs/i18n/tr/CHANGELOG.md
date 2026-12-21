@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme
+- **Güncelleme penceresi tüm yenilikleri gösterir:** önce iki programı da ilgilendiren değişiklikler, sonra programın kendi değişiklikleri. Önceden yalnızca kendi bölümünü gösteriyordu – orada da çoğunlukla “Kendine ait değişiklik yok” yazıyordu.
+- **“Tüm kullanıcılar” kurulumlarında da tek tıkla güncelleme:** *Program Files* içinde program kendi dosyalarını değiştiremez; bu yüzden yerleşik güncelleyici vazgeçip yalnızca Setup'ı indiriyordu. Artık Windows bir kez değişikliklere izin verilip verilmediğini sorar (*Evet*), dosyalar saniyeler içinde değiştirilir ve program yeniden başlar – Setup olmadan, çalışan oyunlar sürer. *Hayır* hiçbir şeyi değiştirmez. Güncelleme dosyası değiştirmeden önce bir kez daha denetlenir (SHA-256).
+- **Artık “program çalışıyor, lütfen kapatın” yok:** hâlâ Setup gereken yerde program önce kapanır, sonra onu başlatır; Setup sormak yerine bekler. Güncelleme dosyası henüz yüklenmekte olan yepyeni bir sürüm, dosya hazır olur olmaz sunulur.
+- **Bağlı bir yapay zekâ uygulaması artık “program çalışıyor” sayılmaz:** Claude Desktop ve benzeri uygulamalar küçük, görünmez bir köprüyü (`SteamIdleAutomation.exe --mcp`) açık tutar. Setup bunu program sanıyordu ve kapatılınca yapay zekâ uygulaması şikâyet ediyordu. Artık tek tıkla güncelleme ve Setup sırasında bağlı kalır ve sonrasında çalışmaya devam eder.
+- **3.9.2 veya daha eskisinden gelirken:** eski sürüm hâlâ eski yolla güncellenir; “tüm kullanıcılar” kurulumu Setup'a son bir kez ihtiyaç duyar.
+
 ## [3.9.2] – 2026-12-21
 
 ### Eklendi – Mağaza araması sekmesi

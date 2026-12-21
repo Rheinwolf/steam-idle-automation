@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "這個便攜 .exe 會變成旁邊的一個程式資料夾：{folder}。以後的更新會更快；舊的 .exe 會被刪除。",
     "update_applying": "正在更新到 v{version}…",
     "update_apply_failed": "無法應用更新 – 當前版本保持不變。\n\n{error}",
+    "update_admin_hint": "程式是為所有使用者安裝的，因此 Windows 會詢問一次是否允許進行變更——請選擇「是」。",
+    "update_admin_declined": "你在 Windows 的詢問中選擇了「否」。沒有任何變更，正在執行的遊戲會繼續執行。你可以隨時再試一次。",
     "update_restart_failed": "新版本已就位，但沒有啟動。請手動啟動：\n{path}\n\n{error}",
     "update_done_log": "已更新：v{old} → v{version}。",
     "update_games_kept": "更新期間繼續執行的遊戲：{count} 個。",

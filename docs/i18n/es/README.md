@@ -253,6 +253,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.9.0 | Pestaña Partidas propia: buscar en toda la biblioteca, editar, copiar o abrir partidas con un clic; clic derecho → Editar partida | ✅ |
 | 3.9.1 | Corrección: la rueda del ratón también desplazaba la ventana detrás de un diálogo | ✅ |
 | 3.9.2 | Pestaña Búsqueda en la tienda: todo el catálogo de Steam, filtros, plantillas, ocultar juegos propios | ✅ |
+| 3.9.3 | La ventana de actualización muestra los cambios comunes; actualización con un clic en instalaciones para todos los usuarios | ✅ |
 
 ## Comunidad
 

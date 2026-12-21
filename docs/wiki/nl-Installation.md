@@ -40,9 +40,11 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 ## Updates
 
-Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`). Het toont alleen zijn eigen wijzigingen en downloadt alleen zijn eigen setup.
+Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`). Het toont eerst de gezamenlijke wijzigingen van beide programma's, daarna de eigen, en downloadt alleen zijn eigen bestanden.
 
-**Sinds 3.6.8 – update in seconden, zonder installer:** een gevonden update wordt op de achtergrond gedownload (`…-Update.zip`, instelling `update_auto_download`). Daarna verschijnt **⟳ Update now**; één klik vervangt de programmabestanden en start de app in een paar seconden opnieuw. Lopende Speeltijd- en Prestatie-games blijven lopen en worden door de nieuwe versie overgenomen. Een portable kopie verhuist bij de eerste update naar een map `Steam Idle Automation (Python)` / `(Flutter)` ernaast. Een voor alle gebruikers geïnstalleerde kopie (Program Files), een kopie met de gegevens direct naast het programma en een kopie vanaf de broncode gebruiken nog steeds de Setup of de downloadpagina.
+**Sinds 3.6.8 – update in seconden, zonder installer:** een gevonden update wordt op de achtergrond gedownload (`…-Update.zip`, instelling `update_auto_download`). Daarna verschijnt **⟳ Update now**; één klik vervangt de programmabestanden en start de app in een paar seconden opnieuw. Lopende Speeltijd- en Prestatie-games blijven lopen en worden door de nieuwe versie overgenomen. Een portable kopie verhuist bij de eerste update naar een map `Steam Idle Automation (Python)` / `(Flutter)` ernaast.
+
+**Sinds 3.9.3 – ook bij installatie voor alle gebruikers (Program Files):** Windows vraagt één keer of het programma wijzigingen mag aanbrengen; na *Ja* verloopt de update net zo, zonder Setup en met doorlopende spellen. Een kopie met de gegevens direct naast het programma en een kopie vanuit de broncode gebruiken nog steeds de Setup of de downloadpagina.
 
 ## Verwijderen
 

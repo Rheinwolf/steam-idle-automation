@@ -40,9 +40,11 @@
 
 ## Güncellemeler
 
-Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). Yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup'ını indirir.
+Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). Önce iki programın ortak değişikliklerini, sonra kendininkileri gösterir ve yalnızca kendi dosyalarını indirir.
 
-**3.6.8'den beri – yükleyici olmadan saniyeler içinde güncelleme:** bulunan bir güncelleme arka planda indirilir (`…-Update.zip`, ayar `update_auto_download`). Ardından **⟳ Update now** görünür; tek tık program dosyalarını değiştirir ve uygulamayı birkaç saniyede yeniden başlatır. Çalışan Oyun süresi ve Başarım oyunları devam eder ve yeni sürüm tarafından devralınır. Taşınabilir bir kopya ilk güncellemede yanındaki `Steam Idle Automation (Python)` / `(Flutter)` klasörüne taşınır. Tüm kullanıcılar için kurulmuş bir kopya (Program Files), verileri programın hemen yanında olan bir kopya ve kaynak koddan çalışan bir kopya Setup'ı veya indirme sayfasını kullanmaya devam eder.
+**3.6.8'den beri – yükleyici olmadan saniyeler içinde güncelleme:** bulunan bir güncelleme arka planda indirilir (`…-Update.zip`, ayar `update_auto_download`). Ardından **⟳ Update now** görünür; tek tık program dosyalarını değiştirir ve uygulamayı birkaç saniyede yeniden başlatır. Çalışan Oyun süresi ve Başarım oyunları devam eder ve yeni sürüm tarafından devralınır. Taşınabilir bir kopya ilk güncellemede yanındaki `Steam Idle Automation (Python)` / `(Flutter)` klasörüne taşınır.
+
+**3.9.3'ten beri – tüm kullanıcılar için kurulduğunda da (Program Files):** Windows bir kez programın değişiklik yapıp yapamayacağını sorar; *Evet* dendikten sonra güncelleme aynı şekilde, Setup olmadan ve oyunlar sürerken yapılır. Verileri programın hemen yanında olan bir kopya ve kaynak koddan çalıştırılan bir kopya Setup'ı veya indirme sayfasını kullanmaya devam eder.
 
 ## Kaldırma
 

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_idle_preview/core/elevate.dart';
 import 'package:steam_idle_preview/core/handoff.dart';
 import 'package:steam_idle_preview/core/self_update.dart';
 import 'package:steam_idle_preview/core/cache_store.dart';
@@ -70,6 +71,64 @@ void main() {
     expect(Directory(SelfUpdate.stageDir(folder.path)).existsSync(), isFalse);
     expect(SelfUpdate.sweepLeftovers(folder.path), 2);
     expect(folder.listSync(recursive: true).where((e) => e.path.contains(SelfUpdate.oldSuffix)), isEmpty);
+  });
+
+  group('all-users installation (v3.9.3)', () {
+    late SelfUpdateCopy copy;
+    late String zip, sha;
+
+    setUp(() {
+      final folder = Directory('${tmp.path}${sep}locked')..createSync();
+      final exe = File('${folder.path}$sep${SelfUpdate.appExeName}')..writeAsStringSync('old');
+      copy = SelfUpdateCopy(SelfUpdateCopy.kindFolder, exe.path, folder.path);
+      zip = makeZip({SelfUpdate.appExeName: 'new'});
+      sha = ElevatedUpdate.fileSha256(zip);
+    });
+    String program() => File(copy.exe!).readAsStringSync();
+    int helper(List<String> args) => ElevatedUpdate.helperMain(args, copy: copy);
+
+    test('the helper only opens files of the temp and user folders', () {
+      final other = Directory.systemTemp.createTempSync('sia-other-');
+      addTearDown(() => other.deleteSync(recursive: true));
+      expect(() => ElevatedUpdate.downloadedZip(zip, roots: [other.path]), throwsA(isA<SelfUpdateError>()));
+      expect(ElevatedUpdate.downloadedZip(zip, roots: [other.path, File(zip).parent.path]), isNotEmpty);
+    });
+
+    test('the helper swaps the files of its own folder', () {
+      expect(helper([ElevatedUpdate.applyFlag, zip, sha, '3.9.4']), ElevatedUpdate.ok);
+      expect(program(), 'new');
+      expect(File('${copy.folder}$sep${ElevatedUpdate.stageZipName}').existsSync(), isFalse);
+    });
+
+    test('a changed file and wrong calls are refused', () {
+      expect(helper([ElevatedUpdate.applyFlag, zip, '0' * 64, '3.9.4']), ElevatedUpdate.checksum);
+      expect(helper([ElevatedUpdate.applyFlag]), ElevatedUpdate.badCall);
+      expect(helper([ElevatedUpdate.applyFlag, zip, 'abc', '3.9.4']), ElevatedUpdate.badCall);
+      expect(helper([ElevatedUpdate.applyFlag, zip, sha, '3.9.4 x']), ElevatedUpdate.badCall);
+      expect(helper([ElevatedUpdate.applyFlag, '${zip}x', sha, '3.9.4']), ElevatedUpdate.failed);
+      expect(program(), 'old');
+      expect(File('${copy.folder}$sep${ElevatedUpdate.stageZipName}').existsSync(), isFalse);
+    });
+
+    test('the window asks once and understands the answers', () async {
+      final exe = await ElevatedUpdate.install(zip, copy, '3.9.4', run: (e, a) async {
+        expect(e, copy.exe);
+        return helper(a);
+      });
+      expect(File(exe).readAsStringSync(), 'new');
+      expect(ElevatedUpdate.install(zip, copy, '3.9.4', run: (e, a) async => ElevatedUpdate.declined),
+          throwsA(isA<ElevationDeclined>()));
+      expect(ElevatedUpdate.install(zip, copy, '3.9.4', run: (e, a) async => 99), throwsA(isA<SelfUpdateError>()));
+      expect(ElevatedUpdate.needed(copy), isFalse); // a folder we may write to needs no question
+    });
+
+    test('command line quoting', () {
+      expect(ElevatedUpdate.quoteArg('plain'), 'plain');
+      expect(ElevatedUpdate.quoteArg(r'C:\Program Files\x.zip'), r'"C:\Program Files\x.zip"');
+      expect(ElevatedUpdate.quoteArg('C:\\a b\\'), '"C:\\a b\\\\"');
+      expect(ElevatedUpdate.quoteArg('a"b'), r'"a\"b"');
+      expect(ElevatedUpdate.quoteArg(''), '""');
+    });
   });
 
   test('a failed swap puts every file back', () {

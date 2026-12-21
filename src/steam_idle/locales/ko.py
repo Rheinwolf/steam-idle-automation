@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "이 포터블 .exe는 옆에 있는 프로그램 폴더가 됩니다: {folder}. 이후 업데이트는 더 빨라지며, 기존 .exe는 삭제됩니다.",
     "update_applying": "v{version}(으)로 업데이트 중…",
     "update_apply_failed": "업데이트를 적용할 수 없습니다 – 현재 버전이 그대로 유지됩니다.\n\n{error}",
+    "update_admin_hint": "프로그램이 모든 사용자용으로 설치되어 있습니다. 그래서 Windows가 변경을 허용할지 한 번 묻습니다. “예”를 선택하세요.",
+    "update_admin_declined": "Windows의 질문에 “아니요”를 선택했습니다. 변경된 것은 없으며 실행 중인 게임은 계속 실행됩니다. 언제든지 다시 시도할 수 있습니다.",
     "update_restart_failed": "새 버전은 준비되었지만 시작할 수 없습니다. 직접 시작해 주세요:\n{path}\n\n{error}",
     "update_done_log": "업데이트됨: v{old} → v{version}.",
     "update_games_kept": "게임 {count}개가 업데이트 중에도 계속 실행되었습니다.",

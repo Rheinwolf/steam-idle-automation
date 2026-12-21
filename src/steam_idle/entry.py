@@ -54,6 +54,18 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "--self-check":
         _configure_utf8_stdio()
         sys.exit(_self_check())
+    if len(sys.argv) > 1 and sys.argv[1] == "--apply-update":
+        # v3.9.3: the built-in updater's helper with admin rights (no window).
+        # Exit without Python's usual tidy-up: this .exe has just been replaced.
+        import os
+
+        from steam_idle import self_update
+
+        try:
+            code = self_update.helper_main(sys.argv[2:])
+        except Exception:  # noqa: BLE001 - never a PyInstaller error window
+            code = self_update.HELPER_FAILED
+        os._exit(code)
     if len(sys.argv) > 1 and sys.argv[1] == "--mcp":
         # AI assistants (MCP over stdin/stdout): no window, nothing else printed.
         from steam_idle.mcp_stdio import main as mcp_main

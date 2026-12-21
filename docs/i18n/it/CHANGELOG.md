@@ -9,6 +9,15 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.3] – 2026-12-21
+
+### Corretto – Finestra di aggiornamento e aggiornamento con un clic
+- **La finestra di aggiornamento mostra tutte le novità:** prima le modifiche comuni ai due programmi, poi le proprie. Prima mostrava solo la sezione propria, dove di solito c'era scritto «Nessuna modifica propria».
+- **Aggiornamento con un clic per le installazioni «per tutti gli utenti»:** in *Programmi* il programma non può modificare i propri file, quindi l'aggiornamento integrato rinunciava e scaricava solo il Setup. Ora Windows chiede una volta se le modifiche sono consentite (*Sì*), i file vengono sostituiti in pochi secondi e il programma si riavvia, senza Setup e con i giochi in corso. Con *No* non cambia nulla. Il file di aggiornamento viene controllato di nuovo (SHA-256) prima della sostituzione.
+- **Basta con «il programma è in esecuzione, chiudilo»:** dove serve ancora un Setup, il programma si chiude prima e poi lo avvia; il Setup aspetta invece di chiedere. Una versione appena uscita il cui file di aggiornamento è ancora in caricamento viene proposta appena il file è disponibile.
+- **Un'app di IA collegata non conta più come «il programma è in esecuzione»:** Claude Desktop e app simili tengono aperto un piccolo ponte invisibile (`SteamIdleAutomation.exe --mcp`). Il Setup lo scambiava per il programma e, alla sua chiusura, l'app di IA protestava. Ora resta collegato durante l'aggiornamento con un clic e durante il Setup, e dopo continua a funzionare.
+- **Da 3.9.2 o precedenti:** la vecchia versione si aggiorna ancora alla vecchia maniera, quindi un'installazione «per tutti gli utenti» ha bisogno del Setup un'ultima volta.
+
 ## [3.9.2] – 2026-12-21
 
 ### Aggiunto – Scheda Ricerca nello Store

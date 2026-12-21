@@ -40,9 +40,11 @@ Abra [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e b
 
 ## Atualizações
 
-Cada programa procura uma versão nova ao abrir (dá para desligar: `check_updates`). Mostra só as próprias mudanças e baixa só o próprio Setup.
+Cada programa procura uma versão nova ao abrir (dá para desligar: `check_updates`). Ele mostra primeiro as mudanças comuns aos dois programas, depois as próprias, e baixa somente os próprios arquivos.
 
-**Desde 3.6.8 – atualização em segundos, sem instalador:** uma atualização encontrada é baixada em segundo plano (`…-Update.zip`, configuração `update_auto_download`). Depois aparece **⟳ Update now**; um clique troca os arquivos do programa e reinicia o app em poucos segundos. Os jogos de Tempo de jogo e Conquistas em andamento continuam e são assumidos pela nova versão. Uma cópia portátil passa para uma pasta `Steam Idle Automation (Python)` / `(Flutter)` ao lado na primeira atualização. Uma cópia instalada para todos os usuários (Program Files), uma cópia com os dados ao lado do programa e uma cópia rodando do código-fonte continuam usando o Setup ou a página de download.
+**Desde 3.6.8 – atualização em segundos, sem instalador:** uma atualização encontrada é baixada em segundo plano (`…-Update.zip`, configuração `update_auto_download`). Depois aparece **⟳ Update now**; um clique troca os arquivos do programa e reinicia o app em poucos segundos. Os jogos de Tempo de jogo e Conquistas em andamento continuam e são assumidos pela nova versão. Uma cópia portátil passa para uma pasta `Steam Idle Automation (Python)` / `(Flutter)` ao lado na primeira atualização.
+
+**Desde a 3.9.3 – também quando instalado para todos os usuários (Arquivos de Programas):** o Windows pergunta uma vez se o programa pode fazer alterações; após *Sim*, a atualização funciona do mesmo jeito, sem Setup e com os jogos em execução. Uma cópia com os dados ao lado do programa e uma cópia executada a partir do código-fonte continuam usando o Setup ou a página de download.
 
 ## Desinstalar
 

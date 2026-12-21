@@ -253,6 +253,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.9.0 | Onglet Sauvegardes : chercher dans toute la bibliothèque, modifier, sauvegarder ou ouvrir en un clic ; clic droit → Modifier la sauvegarde | ✅ |
 | 3.9.1 | Correctif : la molette faisait aussi défiler la fenêtre derrière une boîte de dialogue | ✅ |
 | 3.9.2 | Onglet Recherche dans le Store : tout le catalogue Steam, filtres, préréglages, masquer les jeux possédés | ✅ |
+| 3.9.3 | La fenêtre de mise à jour montre les changements communs ; mise à jour en un clic pour les installations tous utilisateurs | ✅ |
 
 ## Communauté
 
