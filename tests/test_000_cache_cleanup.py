@@ -5,9 +5,12 @@ cache folder failed to clean up with WinError 32. This module is discovered firs
 the same thing the app does before it removes or moves a cache folder."""
 
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from steam_idle import cache_store
 
