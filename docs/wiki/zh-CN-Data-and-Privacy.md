@@ -45,13 +45,13 @@
 ## 机密信息
 
 - **Steam 密码：** 从不需要，从不保存。
-- **商店 Cookie：** Windows 上保存在凭据管理器中；其他系统上只有开启 *记住我* 时才保存在 `config.json` 中。
-- **API 密钥：** 在 `config.json` 中。日志会自动隐藏密钥、Cookie 和代码。
-- 不要分享 `config.json` 或设置页面的截图。
+- **其他所有机密**（API 密钥、手机配对、AI 密钥、IsThereAnyDeal 密钥、记住的 Steam 登录）：保存在 `config.json` 中，用 AES-256-GCM 加密（`sia1:…`）。主密钥位于系统保险库（Windows DPAPI、macOS 钥匙串、Linux Secret Service），没有保险库时位于只有你可读的密钥文件（`master_key.json`）。日志会自动隐藏密钥、Cookie 和代码。
+- **新电脑或新账户（3.7.9）：** *设置 → 加密与迁移 → 创建迁移包*，选择密码，复制数据文件夹和迁移包，然后在新电脑上 *导入迁移包*。
+- 不要分享 `config.json` 或设置的截图。
 
 ## 删除一切
 
-卸载程序，然后删除 `文档/Steam Idle Automation`。在 Windows 上，删除凭据管理器中的条目 `SteamIdleAutomation/FreePackagesCookies`。
+卸载程序，然后删除 `Documents/Steam Idle Automation` 和主密钥文件夹：Windows `%LOCALAPPDATA%\SteamIdleAutomation`，macOS `~/Library/Application Support/SteamIdleAutomation`（以及钥匙串条目 `SteamIdleAutomation`），Linux `~/.config/SteamIdleAutomation`。
 
 ## 查看 steam_cache.db 的内容 (3.7.4)
 

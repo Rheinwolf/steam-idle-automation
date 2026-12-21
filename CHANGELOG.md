@@ -16,6 +16,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Achievement window extended:** select all / invert / none, a button to the stats, and new options: ask before unlocking or locking, load global percentages, filter when opening, change protected achievements anyway.
 - **Every detail adjustable:** 20 settings in the new settings card *Stats & achievement editor* (everyday switches plus *Advanced*), all stored in `config.json`. Nothing is forced – the defaults are only marked as recommended.
 
+## [3.7.9] – 2026-12-21
+
+### Added – AES-256 encryption on every system + transfer package
+- **All secrets as AES-256-GCM on Windows, macOS and Linux:** the Steam Web API key, phone pairing, AI key, IsThereAnyDeal key and the remembered Steam login are stored as `sia1:` values (AES-256-GCM under one random master key). Only the master key goes to the system vault: Windows DPAPI, macOS keychain, Linux Secret Service (GNOME keyring/KWallet); without one, a key file readable only by your user (the settings say so). Day to day nobody types a password. Old `dpapi1:` values are converted quietly.
+- **Steam login moves into config.json (encrypted):** the cookies kept in the Windows Credential Manager until now move once into `config.json` as `sia1:` values and the old entry is removed – the same on every system.
+- **Transfer package:** *Settings → Encryption & transfer* creates a `.siapack` file with all secrets (and the phone remote's certificate), protected by a password you choose (Argon2id 64 MiB + AES-256-GCM, only proven libraries). Import it on the new PC or Windows account; a package from one program opens in the other.
+
 ## [3.7.8] – 2026-12-21
 
 ### Added – Try a new version before it is released

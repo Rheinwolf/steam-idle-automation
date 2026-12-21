@@ -1,0 +1,60 @@
+{
+  "note": "v3.7.9: transfer packages written by both apps (fast test parameters)",
+  "password": "correct horse battery staple",
+  "packs": [
+    {
+      "by": "python",
+      "content": {
+        "secrets": {
+          "api_key": "PYKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "remote_pair_secret": "sssssssssssssssssssssssssssssssssssssssssss"
+        },
+        "files": {
+          "remote_tls_cert.pem": "-----BEGIN CERTIFICATE-----\nTEST\n-----END CERTIFICATE-----\n"
+        },
+        "app": "python test",
+        "created": "2026-12-21T05:00:00Z"
+      },
+      "pack": {
+        "format": "sia-transfer",
+        "version": 1,
+        "cipher": "aes-256-gcm",
+        "kdf": {
+          "name": "argon2id",
+          "m": 1024,
+          "t": 1,
+          "p": 1,
+          "salt": "gIy/hk1Ct5g1nfYLRjFSBw=="
+        },
+        "nonce": "wOjvxtLR+m+shRh3",
+        "data": "pNNIpnSzmhJaqLUu6X6Nio8AH1csrNal3r8j9mRGqAmsdCajCyT7qNzUQfwfYk8LAIxE5Pcfl95Gdpor3R3IR7otg6tVAKWtUo+XmkEeHY2elD9qL2xFjDRFr+wBAzNUXgJgikOzt12JppRymvR/RrwTc1Krotyw6bAvTyThjSieiPq8FBaBE4HunZVi8U7mDCRXDRdIMfLfZe5H9371espZmIRL1/ltVwZfFKkfW2R0eTMdS3Qay+A1pZCWTxvzNvsFdfFzqxIZGCDs1Dk73tLdjRSa94A7Z8g/Qed1d5mrTjorRFqbzJmJi9FvIttLR3gxWchkn7KxulEQ4qa+el5LhIowgaB/1fUVD5ViIKZCtGR8070VKq/wHSkGYt1QHZgq7h3aA/Usc7DqdpE="
+      }
+    },
+    {
+      "by": "dart",
+      "content": {
+        "secrets": {
+          "api_key": "DARTKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "free_steam_login_secure": "7656%7C%7Cey.dart"
+        },
+        "files": {},
+        "app": "flutter test",
+        "created": "2026-12-21T05:00:00Z"
+      },
+      "pack": {
+        "format": "sia-transfer",
+        "version": 1,
+        "cipher": "aes-256-gcm",
+        "kdf": {
+          "name": "argon2id",
+          "m": 1024,
+          "t": 1,
+          "p": 1,
+          "salt": "WTMYrTb9KDXZm6rC7N5lGw=="
+        },
+        "nonce": "pLc4FZ+nC2HyqXTM",
+        "data": "Fu1ytNRPyoMmQ3A35qodGiu7jVmpa7UfaLDXVAPtmK083v9D88Okm++YbRnLTWLKhA/cB748RFO3G0j0od+M8Rb5e0cja/ir/cMMGhcMH0YVbvZ8ThFf+yRFoZveP4ZG5RZOqr9d3OKwoVsHz5CWguD0x7KirmZUh6YMQlEnz+r0yH8rVnH7Mabk+br/uXqmFJlE+2NghrmIVgmAmvrPH9+omt7fDQKfowECey1aV8q9IvKbFLtWinM="
+      }
+    }
+  ]
+}

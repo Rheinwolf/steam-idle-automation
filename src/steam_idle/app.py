@@ -376,11 +376,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "group_run", "group_library", "group_extras", "editor_group", "cache_group",
-         "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "group_run", "group_library", "remote_group", "ai_group"],
+    1: [["group_account", "security_group", "group_run", "group_library", "group_extras", "editor_group",
+         "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "security_group", "group_run", "group_library", "remote_group", "ai_group"],
         ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "group_run"],
+    3: [["group_account", "security_group", "group_run"],
         ["group_library", "group_extras", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -1538,6 +1538,7 @@ class App:
         self._build_ai_group(inner)
         self._build_editor_group(inner)
         self._build_cache_group(inner)
+        self._build_security_group(inner)
 
         actions = ttk.Frame(inner)
         actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
@@ -3334,6 +3335,162 @@ class App:
                                              s.achv_default_filter)
         for key, value in stats_editor.normalize_options(values).items():
             setattr(s, key, value)
+    # ---- v3.7.9: encryption (AES-256-GCM, master key in the system vault) + transfer package ----
+
+    def _build_security_group(self, inner: ttk.Frame) -> None:
+        t = self.t
+        grp = ttk.Labelframe(inner, text=t("security_group"), padding=(10, 6))
+        self._settings_groups["security_group"] = grp
+        ttk.Label(grp, text=t("security_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        self.security_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.security_state_var, style="Hint.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w")
+        ttk.Button(row, text="📦 " + t("transfer_export"), command=self._transfer_export).pack(side="left")
+        ttk.Button(row, text="📥 " + t("transfer_import"), command=self._transfer_import).pack(side="left", padx=(8, 0))
+        ttk.Label(grp, text=t("transfer_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(4, 0))
+        self._security_refresh()
+
+    def _security_refresh(self) -> None:
+        from . import key_vault
+        key = key_vault.master_key()
+        vault = key_vault.vault_name()
+        if key is None:
+            text = self.t("security_state_locked", vault=self.t("vault_" + (vault or "file").replace("-", "_")),
+                          error=key_vault.last_error() or "?")
+        else:
+            text = self.t("security_state_ok", vault=self.t("vault_" + vault.replace("-", "_")))
+            if vault == "file":
+                text += " " + self.t("vault_file_warning", path=str(key_vault.key_file()))
+        if getattr(self, "security_state_var", None) is not None:
+            self.security_state_var.set(text)
+
+    def _ask_transfer_password(self, confirm: bool) -> Optional[str]:
+        """Small modal dialog: password (twice when ``confirm``). None = cancelled."""
+        from . import transfer_pack
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("transfer_password_title"))
+        win.transient(self.root)
+        win.resizable(False, False)
+        frame = ttk.Frame(win, padding=12)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("transfer_password_export" if confirm else "transfer_password_import",
+                                n=transfer_pack.MIN_PASSWORD), wraplength=420, justify="left"
+                  ).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        first, second = tk.StringVar(), tk.StringVar()
+        ttk.Label(frame, text=t("transfer_password")).grid(row=1, column=0, sticky="w")
+        entry = ttk.Entry(frame, textvariable=first, show="•", width=36)
+        entry.grid(row=1, column=1, sticky="we", padx=(8, 0))
+        if confirm:
+            ttk.Label(frame, text=t("transfer_password_again")).grid(row=2, column=0, sticky="w", pady=(4, 0))
+            ttk.Entry(frame, textvariable=second, show="•", width=36).grid(row=2, column=1, sticky="we",
+                                                                         padx=(8, 0), pady=(4, 0))
+        problem = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=problem, foreground="#c0392b").grid(row=3, column=0, columnspan=2, sticky="w")
+        result: list[Optional[str]] = [None]
+
+        def ok(*_a) -> None:
+            pw = first.get()
+            if confirm and len(pw) < transfer_pack.MIN_PASSWORD:
+                problem.set(t("transfer_password_short", n=transfer_pack.MIN_PASSWORD))
+                return
+            if confirm and pw != second.get():
+                problem.set(t("transfer_password_mismatch"))
+                return
+            if not pw:
+                return
+            result[0] = pw
+            win.destroy()
+
+        buttons = ttk.Frame(frame)
+        buttons.grid(row=4, column=0, columnspan=2, sticky="e", pady=(10, 0))
+        ttk.Button(buttons, text="OK", style="Accent.TButton", command=ok).pack(side="left")
+        ttk.Button(buttons, text=t("transfer_cancel"),
+                   command=win.destroy).pack(side="left", padx=(8, 0))
+        win.bind("<Return>", ok)
+        win.bind("<Escape>", lambda _e: win.destroy())
+        entry.focus_set()
+        try:
+            win.grab_set()
+        except tk.TclError:
+            pass
+        self.root.wait_window(win)
+        return result[0]
+
+    def _transfer_secrets(self) -> dict:
+        """The secrets as they are now (form fields win over the stored settings)."""
+        from . import secret_box
+        s = self.settings
+        values = {k: str(getattr(s, k, "") or "") for k in secret_box.SECRET_KEYS}
+        for k in ("api_key", "itad_key", "free_sessionid", "free_steam_login_secure"):
+            if k in self.vars:
+                values[k] = str(self.vars[k].get() or "")
+        return values
+
+    def _transfer_export(self) -> None:
+        from . import transfer_pack
+        t = self.t
+        secrets_now = transfer_pack.build_content(self._transfer_secrets(), cfg.DATA_DIR, f"python {__version__}")
+        if not secrets_now["secrets"]:
+            messagebox.showinfo(t("security_group"), t("transfer_nothing"), parent=self.root)
+            return
+        password = self._ask_transfer_password(confirm=True)
+        if not password:
+            return
+        target = filedialog.asksaveasfilename(parent=self.root, title=t("transfer_export"),
+                                              initialfile=transfer_pack.default_name(),
+                                              defaultextension=transfer_pack.SUFFIX,
+                                              filetypes=[(t("transfer_filetype"), "*" + transfer_pack.SUFFIX)])
+        if not target:
+            return
+        try:
+            transfer_pack.write_file(Path(target), secrets_now, password)
+        except (OSError, safe_store.StoreError, transfer_pack.TransferError) as exc:
+            messagebox.showerror(t("security_group"), str(exc), parent=self.root)
+            return
+        self._append(t("transfer_exported", file=Path(target).name, n=len(secrets_now["secrets"])), component="security")
+        messagebox.showinfo(t("security_group"), t("transfer_exported", file=Path(target).name,
+                                                    n=len(secrets_now["secrets"])), parent=self.root)
+
+    def _transfer_import(self) -> None:
+        from . import transfer_pack
+        t = self.t
+        source = filedialog.askopenfilename(parent=self.root, title=t("transfer_import"),
+                                            filetypes=[(t("transfer_filetype"), "*" + transfer_pack.SUFFIX),
+                                                       ("*", "*")])
+        if not source:
+            return
+        password = self._ask_transfer_password(confirm=False)
+        if not password:
+            return
+        try:
+            content = transfer_pack.read_file(Path(source), password)
+        except transfer_pack.TransferError as exc:
+            key = "transfer_wrong_password" if exc.code == "password" else "transfer_bad_file"
+            messagebox.showerror(t("security_group"), t(key), parent=self.root)
+            return
+        secrets_in = transfer_pack.secrets_of(content)
+        s = self.settings
+        for k, v in secrets_in.items():
+            setattr(s, k, v)
+            if k in self.vars:
+                self.vars[k].set(v)
+        if secrets_in.get("free_sessionid") or secrets_in.get("free_steam_login_secure"):
+            s.free_save_cookies = True
+            if "free_save_cookies" in self.vars:
+                self.vars["free_save_cookies"].set(True)
+        files = transfer_pack.restore_files(content, cfg.DATA_DIR)
+        ok = self._save_settings()
+        msg = t("transfer_imported", n=len(secrets_in))
+        if files:
+            msg += " " + t("transfer_imported_remote")
+        self._append(msg, component="security")
+        if ok:
+            messagebox.showinfo(t("security_group"), msg, parent=self.root)
 
     def _build_ai_group(self, inner: ttk.Frame) -> None:
         t, s = self.t, self.settings

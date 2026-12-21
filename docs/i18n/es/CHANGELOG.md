@@ -16,6 +16,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Ventana de logros ampliada:** marcar todo / invertir / nada, un botón hacia las estadísticas y nuevas opciones: preguntar antes de desbloquear o bloquear, cargar porcentajes globales, filtro al abrir, cambiar igualmente los logros protegidos.
 - **Todo ajustable al detalle:** 20 ajustes en la nueva tarjeta *Editor de estadísticas y logros* (interruptores habituales más *Avanzado*), todos guardados en `config.json`. Nada es obligatorio: los valores predeterminados solo se marcan como recomendados.
 
+## [3.7.9] – 2026-12-21
+
+### Añadido – Cifrado AES-256 en cada sistema + paquete de traslado
+- **Todos los secretos en AES-256-GCM en Windows, macOS y Linux:** la clave de Steam Web API, el emparejamiento del móvil, la clave de IA, la clave de IsThereAnyDeal y el inicio de sesión de Steam recordado se guardan como valores `sia1:` (AES-256-GCM con una clave maestra aleatoria). Solo la clave maestra va a la bóveda del sistema: Windows DPAPI, llavero de macOS, Secret Service de Linux (llavero de GNOME/KWallet); sin ella, un archivo de clave que solo tu usuario puede leer (los ajustes lo indican). En el día a día nadie escribe una contraseña. Los valores antiguos `dpapi1:` se convierten sin avisar.
+- **El inicio de sesión de Steam pasa a config.json (cifrado):** las cookies guardadas hasta ahora en el Administrador de credenciales de Windows pasan una vez a `config.json` como valores `sia1:` y la entrada antigua se elimina – igual en cada sistema.
+- **Paquete de traslado:** *Ajustes → Cifrado y traslado* crea un archivo `.siapack` con todos los secretos (y el certificado del mando del móvil), protegido con una contraseña que eliges (Argon2id 64 MiB + AES-256-GCM, solo bibliotecas probadas). Impórtalo en el nuevo PC o cuenta de Windows; un paquete de un programa se abre en el otro.
+
 ## [3.7.8] – 2026-12-21
 
 ### Añadido – Probar una versión nueva antes de publicarla

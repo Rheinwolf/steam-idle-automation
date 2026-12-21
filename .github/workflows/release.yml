@@ -55,7 +55,9 @@ jobs:
       - name: Python unit tests
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q python3 python3-tk python3-cryptography gcc
+          sudo apt-get install -y -q python3 python3-tk python3-pip gcc
+          # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip >= 44.
+          python3 -m pip install --break-system-packages --user "cryptography>=44"
           # Same command as tests.yml (GUI tests skip themselves without a display).
           python3 -m unittest discover -s tests
 

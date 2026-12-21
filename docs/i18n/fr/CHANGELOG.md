@@ -16,6 +16,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Fenêtre des succès étendue :** tout cocher / inverser / aucun, un bouton vers les statistiques et de nouvelles options : demander avant de débloquer ou verrouiller, charger les pourcentages globaux, filtre à l'ouverture, modifier quand même les succès protégés.
 - **Tout est réglable en détail :** 20 réglages dans la nouvelle carte *Éditeur de statistiques et de succès* (interrupteurs courants plus *Avancé*), tous enregistrés dans `config.json`. Rien n'est imposé – les valeurs par défaut sont seulement marquées comme recommandées.
 
+## [3.7.9] – 2026-12-21
+
+### Ajouté – Chiffrement AES-256 sur chaque système + paquet de transfert
+- **Tous les secrets en AES-256-GCM sous Windows, macOS et Linux :** la clé Steam Web API, l'appairage du téléphone, la clé IA, la clé IsThereAnyDeal et la connexion Steam mémorisée sont stockés en valeurs `sia1:` (AES-256-GCM avec une clé maîtresse aléatoire). Seule la clé maîtresse va dans le coffre du système : Windows DPAPI, trousseau macOS, Secret Service Linux (trousseau GNOME/KWallet) ; à défaut, un fichier de clé lisible uniquement par votre utilisateur (les paramètres l'indiquent). Au quotidien, personne ne tape de mot de passe. Les anciennes valeurs `dpapi1:` sont converties discrètement.
+- **La connexion Steam passe dans config.json (chiffrée) :** les cookies conservés jusqu'ici dans le Gestionnaire d'identification Windows passent une fois dans `config.json` en valeurs `sia1:`, l'ancienne entrée est supprimée – pareil sur chaque système.
+- **Paquet de transfert :** *Paramètres → Chiffrement & transfert* crée un fichier `.siapack` avec tous les secrets (et le certificat de la télécommande du téléphone), protégé par un mot de passe de votre choix (Argon2id 64 Mio + AES-256-GCM, uniquement des bibliothèques éprouvées). Importez-le sur le nouveau PC ou compte Windows ; un paquet d'un programme s'ouvre dans l'autre.
+
 ## [3.7.8] – 2026-12-21
 
 ### Ajouté – Essayer une nouvelle version avant sa publication

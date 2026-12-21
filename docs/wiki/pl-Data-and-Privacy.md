@@ -44,14 +44,14 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 ## Sekrety
 
-- **Hasło Steam:** nigdy niepotrzebne, nigdy niezapisywane.
-- **Ciasteczka sklepu:** w Windows w Menedżerze poświadczeń; gdzie indziej w `config.json` tylko przy włączonym *Zapamiętaj mnie*.
-- **Klucz API:** w `config.json`. Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
+- **Hasło do Steam:** nigdy niepotrzebne, nigdy niezapisywane.
+- **Wszystkie inne sekrety** (klucz API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal, zapamiętane logowanie do Steam): w `config.json`, zaszyfrowane AES-256-GCM (`sia1:…`). Klucz główny leży w sejfie systemu (Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie) albo, bez sejfu, w pliku klucza czytelnym tylko dla ciebie (`master_key.json`). Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
+- **Nowy PC lub konto (3.7.9):** *Ustawienia → Szyfrowanie i przeprowadzka → Utwórz paczkę przeprowadzki*, wybierz hasło, skopiuj folder danych i paczkę, a potem na nowym PC *Importuj paczkę przeprowadzki*.
 - Nie udostępniaj `config.json` ani zrzutów ekranu ustawień.
 
 ## Usunięcie wszystkiego
 
-Odinstaluj program, potem usuń `Dokumenty/Steam Idle Automation`. W Windows usuń wpis `SteamIdleAutomation/FreePackagesCookies` z Menedżera poświadczeń.
+Odinstaluj program, potem usuń `Dokumenty/Steam Idle Automation` i folder klucza głównego: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (oraz wpis pęku kluczy `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## Zaglądanie do steam_cache.db (3.7.4)
 
