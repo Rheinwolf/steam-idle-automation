@@ -761,6 +761,8 @@ def main() -> int:
                                     description=description, original_filename=os.path.basename(exe_name))
         print(target)
         return 0
+    # v3.9.9: the bundled Claude extension carries the version it is built with
+    subprocess.run([sys.executable, str(ROOT / "packaging" / "gen_mcp_files.py")], check=True)
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable
 

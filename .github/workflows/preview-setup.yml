@@ -109,6 +109,9 @@ jobs:
       - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
         shell: bash
         run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+      - name: Claude extension with this version (v3.9.9, bundled in the app)
+        shell: bash
+        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
 
       - name: Build Flutter Windows x64 Release + native Dart FFI worker
         # the Flutter tests run in tests.yml at the same time; this job only builds

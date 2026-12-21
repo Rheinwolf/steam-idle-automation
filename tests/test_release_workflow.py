@@ -61,11 +61,23 @@ class ReleaseWorkflowTest(unittest.TestCase):
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         self.assertLess(script.index("-All-Files.zip\" --clobber"), script.index("-X DELETE"))
         for kept in ("*-Windows-Setup.exe", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
-                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip"):
+                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb"):
             self.assertIn(kept, script)
         repack = (WORKFLOW.parent / "repack-release.yml").read_text(encoding="utf-8")
         self.assertIn("GH_REPO: ${{ github.repository }}", repack)
         self.assertNotIn("${{ inputs.version }}\"", repack)  # typed text reaches the shell only via env
+
+    def test_claude_extension_in_every_release(self):
+        """v3.9.9: the newest AI plugin file is attached by itself, with its own link near the top."""
+        self.assertIn('gen_mcp_files.py --mcpb "SteamIdleAutomation-v${{ steps.v.outputs.version }}-Claude-Extension.mcpb"',
+                      self.text)
+        self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 2)  # create + upload again
+        link = self.text.index("](${dl}-Claude-Extension.mcpb)")
+        self.assertLess(self.text.index("## ⬇️ Downloads"), link)
+        self.assertLess(link, self.text.index("What's new in both programs"))
+        flutter_builds = self.text.split("\n  build-windows:\n")[1]
+        self.assertEqual(flutter_builds.count("sqlite_latest.py --fetch ||"),
+                         flutter_builds.count("gen_mcp_files.py ||"))
 
     def test_update_zips_for_the_built_in_updater(self):
         for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip",
