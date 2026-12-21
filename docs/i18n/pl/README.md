@@ -247,6 +247,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.4.1 | Edytor zapisów (JSON/INI/XML/plist/SQLite/rejestr/hex, kopia przed każdą zmianą, 22 opcje) | ✅ |
 | 1.4.2 | Natywna aplikacja na iPhone'a z Liquid Glass (iOS 26), nowe ikony, 26 opcji wyglądu | ✅ |
 | 1.4.3 | Interfejs Flutter w 17 językach, podąża za językiem systemu | ✅ |
+| 1.4.4 | Poprawka: okno Pythona zawieszało się przy „Sprawdź aktualizacje” | ✅ |
 
 ## Społeczność
 

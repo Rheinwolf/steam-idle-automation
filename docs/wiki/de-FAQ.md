@@ -44,6 +44,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 | Free Packages: „rate limited“ | Steams Grenze (≈30 pro 90 Min.). Das Programm wartet von selbst. |
 | Free Packages: HTTP 403 | Paket für dein Konto/deine Region gesperrt; wird übersprungen. Wenn *alle* scheitern: neu anmelden. |
 | Login-Fenster schließt sofort | Edge/Chrome-Update; nochmal versuchen oder anderen Browser. |
+| Fenster friert bei *Update suchen* ein (Python, 1.2.5–1.4.3) | Behoben in 1.4.4. 1.4.4 einmal mit dem Windows-Setup von der Release-Seite installieren (nicht über das Update-Fenster). |
 | Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: Tailscale. |
 | Browser warnt wegen Zertifikat | Normal (selbst erstelltes Zertifikat). Einmal fortfahren. |
 | Defender / SmartScreen / Virenscanner warnt („Trojaner“, „Wacatac“) | Ein Fehlalarm: das Programm ist nicht code-signiert und mit PyInstaller gepackt. Nur von der offiziellen Releases-Seite laden und die dort angezeigte SHA-256 vergleichen. Dann in der Windows-Sicherheit *Zulassen* und unter [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) melden (*Incorrectly detected*). |
