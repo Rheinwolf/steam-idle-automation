@@ -1,0 +1,341 @@
+"""Lists of the Qt window: fast painting, a search box above every column, sorting, right-click menu."""
+from __future__ import annotations
+
+import contextlib
+import io
+from dataclasses import dataclass
+from typing import Any, Callable, Iterable, Optional
+
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
+from PySide6.QtWidgets import QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
+
+with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
+    from qfluentwidgets import (CaptionLabel, LineEdit, SimpleCardWidget, TableItemDelegate, TableView, TitleLabel,
+                                getFont, isDarkTheme, themeColor)
+
+from .. import column_filter
+from ..config import Settings
+from .common import apply_scrolling, clamp, plain
+from .models import CELL_ROLE, NO_SORT, ROW_ROLE
+
+
+class ListDelegate(TableItemDelegate):
+    """Paints the cells of a list: row background, text, and the bar of the progress column if there is one.
+
+    QFluentWidgets' own delegate asks the model about ten times per cell and lays the
+    text out again on every frame. While scrolling that is most of the work, so this one
+    asks once per cell and keeps the finished text layouts.
+    """
+    CACHE = 6000
+
+    def __init__(self, parent, bar_column: int = -1) -> None:
+        super().__init__(parent)
+        self.bar_column = bar_column
+        self._texts: dict[tuple[str, int], QStaticText] = {}
+        self.set_font_scale(100)
+
+    def set_font_scale(self, percent: int) -> None:
+        self.font = getFont(round(13 * percent / 100))
+        self._metrics = QFontMetrics(self.font)
+        self._texts.clear()
+
+    def _layout(self, text: str, width: int) -> QStaticText:
+        key = (text, width)
+        found = self._texts.get(key)
+        if found is None:
+            if len(self._texts) >= self.CACHE:
+                self._texts.clear()
+            found = QStaticText(self._metrics.elidedText(text, Qt.TextElideMode.ElideRight, width))
+            found.setTextFormat(Qt.TextFormat.PlainText)
+            found.prepare(font=self.font)
+            self._texts[key] = found
+        return found
+
+    def _row_alpha(self, row: int, dark: bool) -> int:
+        pressed, hover = self.pressedRow == row, self.hoverRow == row
+        if row in self.selectedRows:
+            return (15 if dark else 9) if pressed else 25 if hover else 17
+        if pressed:
+            return 9 if dark else 6
+        if hover:
+            return 12
+        return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
+
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+        cell = index.data(CELL_ROLE)
+        if cell is None:
+            return
+        text, right, color, progress = cell
+        row, column = index.row(), index.column()
+        dark = isDarkTheme()
+        rect = option.rect
+        painter.save()
+        painter.setClipRect(rect)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        alpha = self._row_alpha(row, dark)
+        if alpha:
+            c = 255 if dark else 0
+            painter.setBrush(QColor(c, c, c, alpha))
+            option.rect = rect.adjusted(0, self.margin, 0, -self.margin)
+            self._drawBackground(painter, option, index)
+        if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
+            self._drawIndicator(painter, option, index)
+        left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
+        if column == self.bar_column:
+            bar_h = 6.0
+            bar = QRectF(rect.left() + 8, rect.center().y() - bar_h / 2, (rect.width() - 18) * 0.5, bar_h)
+            painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
+            painter.drawRoundedRect(bar, 3, 3)
+            if progress > 0:
+                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
+                painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
+            left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
+        if text and width > 0:
+            layout = self._layout(text, width)
+            size = layout.size()
+            rtl = option.direction == Qt.LayoutDirection.RightToLeft and column != self.bar_column
+            x = left + width - size.width() if right != rtl else left
+            painter.setPen(QColor(color) if color else QColor(255, 255, 255) if dark else QColor(0, 0, 0))
+            painter.setFont(self.font)
+            painter.drawStaticText(QPointF(x, rect.center().y() + 1 - size.height() / 2), layout)
+        painter.restore()
+
+
+class StatCard(SimpleCardWidget):
+    def __init__(self, title: str, parent=None) -> None:
+        super().__init__(parent)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 10, 16, 10)
+        lay.setSpacing(2)
+        self.title = CaptionLabel(title.upper(), self)
+        self.value = TitleLabel("–", self)
+        self.sub = CaptionLabel("", self)
+        for w in (self.title, self.value, self.sub):
+            lay.addWidget(w)
+        self.sub.hide()
+
+    def set(self, value: str, sub: str = "") -> None:
+        self.value.setText(value)
+        self.sub.setText(sub)
+        self.sub.setVisible(bool(sub))
+
+
+class ColumnSearch(QWidget):
+    """One small search box above every column, always as wide as its column."""
+
+    changed = Signal()
+
+    def __init__(self, page: QWidget, table: TableView, columns: Iterable[int], tr: Callable[..., str]) -> None:
+        super().__init__(page)
+        self.table = table
+        self.columns = tuple(columns)
+        self._typing = QTimer(self, singleShot=True, interval=150)
+        self._typing.timeout.connect(self.changed)
+        self.setFixedHeight(32)
+        self.boxes: list[LineEdit] = []
+        for _col in self.columns:
+            box = LineEdit(self)
+            box.setFixedHeight(28)
+            box.setPlaceholderText(plain(tr("col_filter_placeholder")))
+            box.setToolTip(tr("col_filter_hint"))
+            box.setClearButtonEnabled(True)
+            box.textChanged.connect(lambda _t: self._typing.start())
+            self.boxes.append(box)
+        header = table.horizontalHeader()
+        header.sectionResized.connect(lambda *_a: self.place())
+        header.geometriesChanged.connect(self.place)
+        table.horizontalScrollBar().valueChanged.connect(lambda _v: self.place())
+
+    def place(self) -> None:
+        header, table = self.table.horizontalHeader(), self.table
+        shift = header.mapTo(table, QPoint(0, 0)).x() + table.x() - self.x()
+        for col, box in zip(self.columns, self.boxes):
+            box.setGeometry(shift + header.sectionViewportPosition(col) + 2, 2, max(20, header.sectionSize(col) - 4), 28)
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        self.place()
+
+    def queries(self) -> dict[int, str]:
+        return {col: box.text() for col, box in zip(self.columns, self.boxes)}
+
+
+@dataclass(frozen=True)
+class Column:
+    title: str
+    text: Callable[[Any], str]
+    width: int = 0                                      # 0 = takes the rest of the width
+    key: Optional[Callable[[Any], Any]] = None          # what to sort by, otherwise the text
+    right: bool = False
+    color: Optional[Callable[[Any], str]] = None
+
+
+class ListModel(QAbstractTableModel):
+    """Any rows with any columns. ``key`` tells two rows apart, so scroll position and selection stay."""
+
+    def __init__(self, columns: Iterable[Column], key: Callable[[Any], Any], parent=None) -> None:
+        super().__init__(parent)
+        self.columns = tuple(columns)
+        self.key = key
+        self._all: list = []
+        self._rows: list = []
+        self.keep: Optional[Callable[[Any], bool]] = None
+        self.queries: dict[int, str] = {}
+        self.sort_column, self.sort_reverse = NO_SORT, False
+
+    def all_rows(self) -> list:
+        return self._all
+
+    def rows(self) -> list:
+        return self._rows
+
+    def set_rows(self, rows: Iterable[Any]) -> None:
+        self._all = list(rows)
+        self.refresh()
+
+    def refresh(self) -> None:
+        shown = self._all if self.keep is None else [r for r in self._all if self.keep(r)]
+        for c, query in self.queries.items():
+            text = self.columns[c].text
+            shown = [r for r in shown if column_filter.cell_matches(query, text(r))]
+        if self.sort_column != NO_SORT:
+            col = self.columns[self.sort_column]
+            shown = sorted(shown, key=col.key or (lambda r: col.text(r).casefold()), reverse=self.sort_reverse)
+        old, key = self._rows, self.key
+        if len(old) != len(shown):
+            self.beginResetModel()
+            self._rows = shown
+            self.endResetModel()
+        elif any(key(a) != key(b) for a, b in zip(old, shown)):
+            self.layoutAboutToBeChanged.emit()
+            before = self.persistentIndexList()
+            place = {key(r): i for i, r in enumerate(shown)} if before else {}
+            self._rows = shown
+            for ix in before:
+                row = place.get(key(old[ix.row()]))
+                self.changePersistentIndex(ix, self.index(row, ix.column()) if row is not None else QModelIndex())
+            self.layoutChanged.emit()
+        elif shown:
+            self._rows = shown
+            self.dataChanged.emit(self.index(0, 0), self.index(len(shown) - 1, len(self.columns) - 1))
+
+    def sort(self, column: int, order=Qt.SortOrder.AscendingOrder) -> None:
+        self.sort_column, self.sort_reverse = column, order == Qt.SortOrder.DescendingOrder
+        self.refresh()
+
+    # -- Qt --------------------------------------------------------------------------------------
+    def rowCount(self, parent=QModelIndex()) -> int:  # noqa: N802 (Qt name)
+        return 0 if parent.isValid() else len(self._rows)
+
+    def columnCount(self, parent=QModelIndex()) -> int:  # noqa: N802
+        return 0 if parent.isValid() else len(self.columns)
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):  # noqa: N802
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole and section >= 0:
+            return self.columns[section].title
+        return None
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if not index.isValid():
+            return None
+        row, col = self._rows[index.row()], self.columns[index.column()]
+        if role == CELL_ROLE:
+            return col.text(row), col.right, col.color(row) if col.color else "", 0.0
+        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
+            return col.text(row)
+        return row if role == ROW_ROLE else None
+
+
+class ListTable(QWidget):
+    """A ready list: search row, table, double click and right-click."""
+    activated = Signal(object)          # the row
+    menu = Signal(object, QPoint)       # the row, where on the screen
+    shown = Signal()                    # another set of rows is visible
+
+    def __init__(self, columns: Iterable[Column], key: Callable[[Any], Any], tr: Callable[..., str], parent=None, *,
+                 search: bool = True, multi: bool = False) -> None:
+        super().__init__(parent)
+        self.model = ListModel(columns, key, self)
+        self._waiting: Optional[list] = None      # rows that arrived while the list was scrolling
+        self.table = TableView(self)
+        self.table.delegate = ListDelegate(self.table)
+        self.table.setItemDelegate(self.table.delegate)
+        self.table.setModel(self.model)
+        self.table.setBorderVisible(True)
+        self.table.setBorderRadius(8)
+        self.table.setWordWrap(False)
+        self.table.verticalHeader().hide()
+        self.table.setEditTriggers(TableView.EditTrigger.NoEditTriggers)
+        self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
+        self.table.setSelectionMode(TableView.SelectionMode.ExtendedSelection if multi
+                                    else TableView.SelectionMode.SingleSelection)
+        header = self.table.horizontalHeader()
+        for i, col in enumerate(self.model.columns):
+            header.setSectionResizeMode(i, QHeaderView.ResizeMode.Interactive if col.width
+                                        else QHeaderView.ResizeMode.Stretch)
+            if col.width:
+                self.table.setColumnWidth(i, col.width)
+        header.setSortIndicatorClearable(True)     # third click: back to the original order
+        header.setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
+        self.table.setSortingEnabled(True)
+        self.table.doubleClicked.connect(lambda ix: self.activated.emit(ix.data(ROW_ROLE)))
+        self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.table.customContextMenuRequested.connect(self._menu)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(4)
+        self.search: Optional[ColumnSearch] = None
+        if search:
+            self.search = ColumnSearch(self, self.table, range(len(self.model.columns)), tr)
+            self.search.changed.connect(self._searched)
+            lay.addWidget(self.search)
+        lay.addWidget(self.table, 1)
+        self._after = QTimer(self, interval=120)
+        self._after.timeout.connect(self._catch_up)
+
+    def apply_look(self, s: Settings) -> None:
+        self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
+        self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
+        self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
+        apply_scrolling(s, self.table.scrollDelagate, self.table,
+                        row_px=self.table.verticalHeader().defaultSectionSize())
+        self.table.viewport().update()
+
+    def scrolling(self) -> bool:
+        return bool(self.table.scrollDelagate.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue)
+
+    def set_rows(self, rows: Iterable[Any]) -> None:
+        if self.scrolling():          # never let new rows disturb the glide
+            self._waiting = list(rows)
+            self._after.start()
+            return
+        self._waiting = None
+        self.model.set_rows(rows)
+        self.shown.emit()
+
+    def _catch_up(self) -> None:
+        if self._waiting is None:
+            self._after.stop()
+        elif not self.scrolling():
+            self.set_rows(self._waiting)
+
+    def set_keep(self, keep: Optional[Callable[[Any], bool]]) -> None:
+        self.model.keep = keep
+        self.model.refresh()
+        self.shown.emit()
+
+    def _searched(self) -> None:
+        self.model.queries = {c: q for c, q in self.search.queries().items() if q.strip()} if self.search else {}
+        self.model.refresh()
+        self.shown.emit()
+
+    def selected(self) -> list:
+        rows = self.model.rows()
+        return [rows[ix.row()] for ix in self.table.selectionModel().selectedRows()]
+
+    def _menu(self, pos: QPoint) -> None:
+        row = self.table.indexAt(pos).data(ROW_ROLE)
+        if row is not None:
+            self.menu.emit(row, self.table.viewport().mapToGlobal(pos))

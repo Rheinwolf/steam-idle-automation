@@ -7,16 +7,14 @@ import time
 import webbrowser
 from typing import Callable, Optional
 
-from PySide6.QtCore import QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer
-from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
+from PySide6.QtCore import QPoint, Qt, QTimer
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, InfoBar,
-                                InfoBarPosition, LineEdit, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
-                                RoundMenu, SearchLineEdit, SegmentedWidget, SimpleCardWidget, SpinBox,
-                                StrongBodyLabel, TableItemDelegate, TableView, TitleLabel, getFont, isDarkTheme,
-                                themeColor)
+                                InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
+                                RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
+                                TitleLabel)
 
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
@@ -24,9 +22,10 @@ from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row
 from . import gpu_guard
 from .common import apply_scrolling, clamp, mnemonic_safe, plain
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
-from .models import (CELL_ROLE, COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
+from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
 from .rows import FIRST_DEMO_APPID
+from .tables import ColumnSearch, ListDelegate, StatCard
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
                 (KIND_EXTRA, "include_extra"))
@@ -51,142 +50,6 @@ def pacing_summary(s: Settings, t: Callable[..., str]) -> str:
         delay += ", " + t("pacing_natural_short")
     return t("pacing_summary_custom", par=par, max=str(s.achievements_max) if s.achievements_max > 0
              else t("pacing_all"), delay=delay)
-
-
-class LibraryDelegate(TableItemDelegate):
-    """Paints the library cells: row background, text, and the bar of the progress column.
-
-    QFluentWidgets' own delegate asks the model about ten times per cell and lays the
-    text out again on every frame. While scrolling that is most of the work, so this one
-    asks once per cell and keeps the finished text layouts.
-    """
-    CACHE = 6000
-
-    def __init__(self, parent) -> None:
-        super().__init__(parent)
-        self._texts: dict[tuple[str, int], QStaticText] = {}
-        self.set_font_scale(100)
-
-    def set_font_scale(self, percent: int) -> None:
-        self.font = getFont(round(13 * percent / 100))
-        self._metrics = QFontMetrics(self.font)
-        self._texts.clear()
-
-    def _layout(self, text: str, width: int) -> QStaticText:
-        key = (text, width)
-        found = self._texts.get(key)
-        if found is None:
-            if len(self._texts) >= self.CACHE:
-                self._texts.clear()
-            found = QStaticText(self._metrics.elidedText(text, Qt.TextElideMode.ElideRight, width))
-            found.setTextFormat(Qt.TextFormat.PlainText)
-            found.prepare(font=self.font)
-            self._texts[key] = found
-        return found
-
-    def _row_alpha(self, row: int, dark: bool) -> int:
-        pressed, hover = self.pressedRow == row, self.hoverRow == row
-        if row in self.selectedRows:
-            return (15 if dark else 9) if pressed else 25 if hover else 17
-        if pressed:
-            return 9 if dark else 6
-        if hover:
-            return 12
-        return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
-
-    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        cell = index.data(CELL_ROLE)
-        if cell is None:
-            return
-        text, right, color, progress = cell
-        row, column = index.row(), index.column()
-        dark = isDarkTheme()
-        rect = option.rect
-        painter.save()
-        painter.setClipRect(rect)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(Qt.PenStyle.NoPen)
-        alpha = self._row_alpha(row, dark)
-        if alpha:
-            c = 255 if dark else 0
-            painter.setBrush(QColor(c, c, c, alpha))
-            option.rect = rect.adjusted(0, self.margin, 0, -self.margin)
-            self._drawBackground(painter, option, index)
-        if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
-            self._drawIndicator(painter, option, index)
-        left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
-        if column == COL_PROGRESS:
-            bar_h = 6.0
-            bar = QRectF(rect.left() + 8, rect.center().y() - bar_h / 2, (rect.width() - 18) * 0.5, bar_h)
-            painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
-            painter.drawRoundedRect(bar, 3, 3)
-            if progress > 0:
-                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
-                painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
-            left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
-        if text and width > 0:
-            layout = self._layout(text, width)
-            size = layout.size()
-            rtl = option.direction == Qt.LayoutDirection.RightToLeft and column != COL_PROGRESS
-            x = left + width - size.width() if right != rtl else left
-            painter.setPen(QColor(color) if color else QColor(255, 255, 255) if dark else QColor(0, 0, 0))
-            painter.setFont(self.font)
-            painter.drawStaticText(QPointF(x, rect.center().y() + 1 - size.height() / 2), layout)
-        painter.restore()
-
-
-class StatCard(SimpleCardWidget):
-    def __init__(self, title: str, parent=None) -> None:
-        super().__init__(parent)
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(16, 10, 16, 10)
-        lay.setSpacing(2)
-        self.title = CaptionLabel(title.upper(), self)
-        self.value = TitleLabel("–", self)
-        self.sub = CaptionLabel("", self)
-        for w in (self.title, self.value, self.sub):
-            lay.addWidget(w)
-        self.sub.hide()
-
-    def set(self, value: str, sub: str = "") -> None:
-        self.value.setText(value)
-        self.sub.setText(sub)
-        self.sub.setVisible(bool(sub))
-
-
-class ColumnSearch(QWidget):
-    """One small search box above every column, always as wide as its column."""
-
-    def __init__(self, page: "OverviewPage", table: TableView) -> None:
-        super().__init__(page)
-        self.table = table
-        self.setFixedHeight(32)
-        self.boxes: list[LineEdit] = []
-        for col in COLUMNS:
-            box = LineEdit(self)
-            box.setFixedHeight(28)
-            box.setPlaceholderText(plain(page.win.t("col_filter_placeholder")))
-            box.setToolTip(page.win.t("col_filter_hint"))
-            box.setClearButtonEnabled(True)
-            box.textChanged.connect(lambda _t: page.search_timer.start())
-            self.boxes.append(box)
-        header = table.horizontalHeader()
-        header.sectionResized.connect(lambda *_a: self.place())
-        header.geometriesChanged.connect(self.place)
-        table.horizontalScrollBar().valueChanged.connect(lambda _v: self.place())
-
-    def place(self) -> None:
-        header, table = self.table.horizontalHeader(), self.table
-        shift = header.mapTo(table, QPoint(0, 0)).x() + table.x() - self.x()
-        for col, box in zip(COLUMNS, self.boxes):
-            box.setGeometry(shift + header.sectionViewportPosition(col) + 2, 2, max(20, header.sectionSize(col) - 4), 28)
-
-    def resizeEvent(self, e) -> None:  # noqa: N802
-        super().resizeEvent(e)
-        self.place()
-
-    def queries(self) -> dict[int, str]:
-        return {col: box.text() for col, box in zip(COLUMNS, self.boxes)}
 
 
 class RunButton(PrimaryPushButton):
@@ -327,7 +190,7 @@ class OverviewPage(QWidget):
         # the table
         self.model = LibraryModel(t, self)
         self.table = TableView(self)
-        self.table.delegate = LibraryDelegate(self.table)
+        self.table.delegate = ListDelegate(self.table, COL_PROGRESS)
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.model)
         self.table.setBorderVisible(True)
@@ -348,7 +211,8 @@ class OverviewPage(QWidget):
         self.table.doubleClicked.connect(lambda ix: self._open_store(ix.data(ROW_ROLE)))
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
-        self.column_search = ColumnSearch(self, self.table)
+        self.column_search = ColumnSearch(self, self.table, COLUMNS, t)
+        self.column_search.changed.connect(self.apply_search)
         root.addWidget(self.column_search)
         root.addWidget(self.table, 1)
 
