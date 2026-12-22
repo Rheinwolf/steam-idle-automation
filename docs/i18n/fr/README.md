@@ -275,6 +275,7 @@ steam-idle serve playtime
 | 4.0.0 | Sauvegardes en clair, menu de triche pour 20 jeux, mods depuis leur propre dépôt GitHub (jeux hors ligne uniquement) | ✅ |
 | 4.0.1 | Nouvelle fenêtre Python (Qt) avec designs, lumière tournante et défilement fluide ; la fenêtre classique reste disponible | ✅ |
 | 4.0.2 | Changer entre ses propres comptes Steam sans mot de passe ; chaque compte avec ses listes et réglages | ✅ |
+| 4.0.6 | Gérer les captures d'écran (sauvegarder, restaurer, exporter, ajouter) et les fichiers du Workshop, restes de jeux désinstallés compris | ✅ |
 
 ## Communauté
 

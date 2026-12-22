@@ -9,6 +9,15 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.6] – 2026-12-22
+
+### Adicionado – Capturas de tela e arquivos da Oficina em uma só janela
+- **Todas as capturas deste PC:** organizadas por jogo, com prévia, busca, filtros e tamanho. Os nomes dos jogos vêm do seu PC, então também funciona offline.
+- **Excluir com rede de segurança:** a Steam precisa estar fechada, o programa pergunta antes e cada imagem vai para um backup ZIP. Um clique traz tudo de volta, inclusive o registro na lista da Steam.
+- **Exportar e adicionar:** salve imagens como ZIP ou pasta com nomes legíveis, ou coloque suas próprias imagens PNG e JPG na lista de capturas da Steam. O programa não envia nem publica nada, isso você faz na Steam.
+- **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
+- **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
+
 ## [4.0.2] – 2026-12-21
 
 ### Adicionado – Trocar entre suas contas Steam sem senha

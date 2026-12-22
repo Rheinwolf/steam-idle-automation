@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.6] – 2026-12-22
+
+### Eklendi – Ekran görüntüleri ve Atölye dosyaları tek pencerede
+- **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
+- **Güvenlik ağıyla silme:** Steam kapalı olmalı, program önce sorar ve her resim bir yedek ZIP'e girer. Tek tık her şeyi geri getirir, Steam'in listesindeki kayıt dahil.
+- **Dışa aktarma ve ekleme:** resimleri okunur adlarla ZIP veya klasör olarak kaydet ya da kendi PNG ve JPG resimlerini Steam'in ekran görüntüsü listesine koy. Program hiçbir şey yüklemez veya yayınlamaz, bunu Steam'de kendin yaparsın.
+- **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
+- **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş

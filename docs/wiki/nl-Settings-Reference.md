@@ -34,6 +34,14 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `account_parts` | `lists, free, targets, library` | Apart voor elk account: `lists` = Voltooide spellen, `free` = Geschiedenis van Free Packages, `targets` = Instellingen voor speeltijd en prestaties, `library` = Uitsluitingen en bibliotheekfilters |
 | `account_start_steam` / `account_silent` / `account_go_online` | aan / aan / aan | Steam daarna weer starten / Steam geminimaliseerd starten / Offlinemodus van Steam voor het account uitschakelen |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | uit / 60 / 120 / 10 | Steam geforceerd beëindigen als het niet sluit (cloudsaves kunnen onvolledig zijn) / Seconden wachten tot Steam gesloten is / Seconden wachten op het aanmelden / Back-ups bewaren (0 = alle) |
+| `shots_show` | `all` | Screenshots: `all` = Alle afbeeldingen, `local` = Alleen niet-geüploade, `uploaded` = Alleen geüploade, `unlisted` = Alleen wat in de lijst van Steam ontbreekt |
+| `shots_sort` | `newest` | Screenshots – Volgorde: `newest` = Nieuwste eerst, `oldest` = Oudste eerst, `largest` = Grootste eerst, `smallest` = Kleinste eerst |
+| `shots_double` / `workshop_double` | `open` / `web` | Dubbelklik: `open` = Openen, `folder` = Map openen, `steam` = Screenshotbeheer van Steam / `web` = Workshop-pagina, `steam` = Openen in Steam, `folder` = Map openen |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / aan / uit | Breedte van het voorbeeld in pixels / Inlezen bij het openen van de pagina / Alle Steam-accounts van deze pc tonen |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / aan / aan | Export: `zip` = Eén ZIP-bestand, `folder` = Een map / Bestanden naar spel en datum noemen / Eén map per spel |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Afbeeldingen toevoegen: `file` = Datum van het bestand gebruiken, `now` = Datum van vandaag gebruiken / JPG-kwaliteit in procent / Langste zijde in pixels (0 = zo groot als Steam toestaat) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Back-upmap / Te bewaren back-ups (0 = alle) |
+| `workshop_show` / `workshop_titles` | `all` / aan | Workshop: `all` = Alle items, `outdated` = Alleen met wachtende update, `problems` = Alleen met een probleem, `orphan` = Alleen niet-geïnstalleerde spellen / Namen en nieuwste versies bij Steam opvragen |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |
