@@ -14,6 +14,16 @@
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 - **テスト:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
+## [4.0.4] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.0.3] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +4 (`tests/test_desktop_setups.py`)
+
 ## [4.0.2] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
@@ -32,7 +42,7 @@
 ## [4.0.0] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +26 (`tests/test_game_cheats.py`)
+- **テスト:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 

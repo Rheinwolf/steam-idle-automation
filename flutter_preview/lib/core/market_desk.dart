@@ -1,0 +1,496 @@
+import 'dart:async';
+
+import 'debug_log.dart';
+import 'l10n.dart';
+import 'market.dart';
+import 'market_texts.dart';
+
+/// Text of the market window (same texts as the Python app); fills named placeholders.
+String marketT(String key, [Map<String, Object?> args = const {}]) {
+  var s = tr(kMarketDe[key] ?? key);
+  args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+  return s;
+}
+
+const double _sellPriceHours = 1; // before a sale older prices are asked for again
+
+/// The options page: key and kind of control; the rest is folded away under "Advanced".
+const List<(String, String)> kMarketBasicOptions = [
+  ('market_sell_enabled', 'check'),
+  ('market_strategy', 'choice'),
+  ('market_min_price', 'money'),
+  ('market_keep_copies', 'int'),
+  ('market_keep_foil', 'check'),
+  ('market_daily_items', 'int'),
+];
+const List<(String, String)> kMarketMoreOptions = [
+  ('market_undercut', 'int'),
+  ('market_adjust_percent', 'int'),
+  ('market_review_above', 'money'),
+  ('market_daily_value', 'money'),
+  ('market_kinds', 'kinds'),
+  ('market_exclude', 'text'),
+  ('market_price_pause', 'seconds'),
+  ('market_sell_pause', 'seconds'),
+  ('market_backoff_minutes', 'int'),
+  ('market_price_hours', 'int'),
+  ('market_currency', 'currency'),
+  ('market_destroy_enabled', 'check'),
+];
+
+/// Something would be sent although it is switched off or was not confirmed.
+class MarketNotAllowed implements Exception {
+  const MarketNotAllowed(this.why);
+  final String why;
+  @override
+  String toString() => why;
+}
+
+class _Stopped implements Exception {
+  const _Stopped();
+}
+
+typedef GemPlan = List<(MarketItem, List<String>, int)>;
+
+/// The Market window without a window (v4.0.4), twin of Python's `market_desk.py`: what is loaded,
+/// what runs, what may be sent. One piece of work at a time; [changed] is called after every step.
+/// Selling, turning into gems, crafting and taking listings back need `confirmed: true`, which the
+/// window only passes after the person has said yes to the exact list.
+class MarketDesk {
+  MarketDesk(this._options, this.client,
+      {required String pricesPath, required String logPath, this.allowed = _yes, Future<void> Function(double)? sleep})
+      : book = MarketPriceBook(pricesPath),
+        log = MarketSalesLog(logPath),
+        _sleep = sleep;
+
+  static bool _yes() => true;
+
+  final Map<String, Object> Function() _options;
+  final MarketClient client;
+  final MarketPriceBook book;
+  final MarketSalesLog log;
+  bool Function() allowed;
+  void Function() changed = () {};
+  final Future<void> Function(double)? _sleep;
+
+  List<MarketItem> items = [];
+  List<MarketBadge> badges = [];
+  List<MarketListing> listings = [];
+  final Map<String, List<MarketSetCard>> sets = {};
+  final Map<(int, int, int), int> gems = {};
+  MarketWallet wallet = const MarketWallet();
+  MarketPlan? _ready; // made by prepare(), waits for the preview
+  String status = '';
+  bool problem = false;
+  String busy = ''; // name of the running work
+  int _done = 0;
+  bool _stop = false;
+  Completer<void>? _sleeper;
+  Future<void> finished = Future.value();
+
+  Map<String, Object> get options => marketOptions(_options());
+  int get currency => wallet.known ? wallet.currency : options['market_currency']! as int;
+  num _number(String key) => options[key]! as num;
+
+  String money(int? cents) => cents == null ? '–' : moneyText(cents, currency, comma: L10n.decimalComma);
+
+  void _say(String text, {bool problem = false}) {
+    status = text;
+    this.problem = problem;
+    changed();
+  }
+
+  Future<void> _pause(num seconds) async {
+    final own = _sleep;
+    if (own != null) {
+      await own(seconds.toDouble());
+    } else if (!_stop) {
+      final c = _sleeper = Completer<void>();
+      final timer = Timer(Duration(milliseconds: (seconds * 1000).round()), () {
+        if (!c.isCompleted) c.complete();
+      });
+      await c.future;
+      timer.cancel();
+    }
+    if (_stop) throw const _Stopped();
+  }
+
+  static String errorText(Object e) {
+    if (e is! MarketError) return '$e';
+    final text = marketT('mk_err_${e.code}');
+    return e.detail.isEmpty ? text : '$text (${e.detail})';
+  }
+
+  /// Starts [work]; its answer becomes the status line.
+  bool _run(String name, Future<String> Function() work) {
+    if (busy.isNotEmpty) return false;
+    busy = name;
+    _done = 0;
+    _stop = false;
+    finished = () async {
+      var text = '';
+      var bad = false;
+      try {
+        text = await work();
+      } on _Stopped {
+        text = marketT('mk_stopped');
+      } catch (e) {
+        DebugLogger.instance.warn('market', '$name: $e');
+        text = errorText(e);
+        bad = true;
+      }
+      busy = '';
+      _say(text, problem: bad);
+    }();
+    changed();
+    return true;
+  }
+
+  void stop() {
+    _stop = true;
+    final s = _sleeper;
+    if (s != null && !s.isCompleted) s.complete();
+  }
+
+  /// [ask] again after a long wait when Steam says "too many requests".
+  Future<T> _patient<T>(Future<T> Function() ask) async {
+    for (var attempt = 1;; attempt++) {
+      try {
+        return await ask();
+      } on MarketError catch (e) {
+        if (e.code != 'limit' || attempt == 3) rethrow;
+      }
+      final minutes = _number('market_backoff_minutes') * attempt;
+      _say(marketT('mk_waiting', {'minutes': minutes}));
+      await _pause(minutes * 60);
+    }
+  }
+
+  // -- reading ---------------------------------------------------------------------------------
+  bool load() => _run('load', () async {
+        _say(marketT('mk_loading'));
+        wallet = await _patient(client.wallet);
+        items = await _patient(() => client.inventory(() => _pause(2)));
+        return summary();
+      });
+
+  String summary() {
+    final value =
+        items.where((i) => i.marketable).fold<int>(0, (s, i) => s + (netOf(i) ?? 0) * i.count);
+    final text = marketT('mk_summary', {
+      'lines': items.length,
+      'pieces': items.fold<int>(0, (s, i) => s + i.count),
+      'value': money(value),
+    });
+    return wallet.known ? text : '$text ${marketT('mk_no_wallet')}';
+  }
+
+  MarketPrice? _known(String hash) => book.get(hash, currency, _number('market_price_hours'));
+  MarketPrice? priceOf(MarketItem item) => _known(item.hashName);
+
+  /// What one piece brings by the chosen rule, after the fees.
+  int? netOf(MarketItem item) {
+    final price = priceOf(item)?.asking(options);
+    return price == null || price == 0 ? null : wallet.sellerGets(price, item.gameFee);
+  }
+
+  int? gemsOf(MarketItem item) => item.gemType.$1 == 0 ? null : gems[item.gemType];
+
+  /// What that many gems bring when a full sack is sold.
+  int? gemMoney(int? gems) {
+    final price = _known(kSackOfGems)?.asking(options);
+    return gems == null || price == null || price == 0 ? null : gems * wallet.sellerGets(price) ~/ kGemsPerSack;
+  }
+
+  /// "sell", "gems" or "" when one of the two is not known.
+  String better(MarketItem item) {
+    final net = item.marketable ? netOf(item) : 0;
+    final asGems = gemMoney(gemsOf(item));
+    return net == null || asGems == null ? '' : (asGems > net ? 'gems' : 'sell');
+  }
+
+  String betterText(MarketItem item) {
+    if (!item.marketable) return marketT('mk_locked');
+    final found = better(item);
+    return found.isEmpty ? '' : marketT('mk_better_$found');
+  }
+
+  Future<void> _askPrices(Iterable<String> names, [num? hours]) async {
+    final money = currency;
+    final fresh = hours ?? _number('market_price_hours');
+    final wanted = names.toSet().where((n) => book.get(n, money, fresh) == null).toList();
+    var done = 0;
+    try {
+      for (final name in wanted) {
+        if (done > 0) await _pause(_number('market_price_pause'));
+        book.put(name, money, await _patient(() => client.price(name, money)));
+        done++;
+        _say(marketT('mk_pricing', {'n': done, 'total': wanted.length}));
+      }
+    } finally {
+      if (done > 0) book.save();
+    }
+  }
+
+  bool loadPrices(Iterable<MarketItem> of) {
+    final names = [for (final i in of) if (i.marketable) i.hashName];
+    return _run('prices', () async {
+      await _askPrices(names);
+      return summary();
+    });
+  }
+
+  bool loadGems(Iterable<MarketItem> of) {
+    final kinds = {for (final i in of) if (i.gemType.$1 != 0) i.gemType: i};
+    return _run('gems', () async {
+      await _askPrices([kSackOfGems]);
+      final wanted = kinds.keys.where((k) => !gems.containsKey(k)).toList();
+      var done = 0;
+      for (final kind in wanted) {
+        if (done > 0) await _pause(1.5);
+        gems[kind] = await _patient(() => client.gemValue(kinds[kind]!));
+        done++;
+        _say(marketT('mk_gemming', {'n': done, 'total': wanted.length}));
+      }
+      return summary();
+    });
+  }
+
+  Future<List<MarketBadge>> _readBadges() => _patient(() => client.badges(() => _pause(1.5)));
+
+  bool loadBadges() => _run('badges', () async {
+        _say(marketT('mk_loading'));
+        badges = await _readBadges();
+        return marketT('mk_badge_summary', {
+          'n': badges.length,
+          'ready': badges.where((b) => b.ready).length,
+          'almost': badges.where((b) => b.missing == 1).length,
+        });
+      });
+
+  String badgeState(MarketBadge b) =>
+      b.ready ? marketT('mk_state_ready') : marketT('mk_state_missing', {'n': b.missing});
+
+  /// Which cards are missing and what they cost now.
+  bool loadSet(MarketBadge badge) => _run('set', () async {
+        _say(marketT('mk_loading'));
+        final cards = sets[badge.key] = await _patient(() => client.cardSet(badge));
+        final missing = [for (final c in cards) if (c.owned == 0) c];
+        List<String> names(MarketSetCard c) => MarketSetCard.hashNames(badge.appid, c.name, foil: badge.foil);
+        await _askPrices([for (final c in missing) names(c).first]);
+        await _askPrices([for (final c in missing) if (cardOffer(badge, c).$2 == null) names(c).last]);
+        return setSummary(badge);
+      });
+
+  /// Market name and cheapest offer of one card of the set.
+  (String, int?) cardOffer(MarketBadge badge, MarketSetCard card) {
+    final names = MarketSetCard.hashNames(badge.appid, card.name, foil: badge.foil);
+    for (final name in names) {
+      final price = _known(name);
+      if (price != null && price.known) return (name, price.lowest ?? price.median);
+    }
+    return (names.first, null);
+  }
+
+  String setSummary(MarketBadge badge) {
+    final costs = [for (final c in sets[badge.key] ?? const <MarketSetCard>[]) if (c.owned == 0) cardOffer(badge, c).$2];
+    return marketT('mk_set_summary', {
+      'name': badge.name,
+      'missing': costs.length,
+      'cost': money(costs.fold<int>(0, (s, c) => s + (c ?? 0))),
+      'unknown': costs.where((c) => c == null).length,
+    });
+  }
+
+  bool loadListings() => _run('listings', () async {
+        _say(marketT('mk_loading'));
+        return _readListings();
+      });
+
+  Future<String> _readListings() async {
+    listings = await _patient(() => client.listings(() => _pause(1.5)));
+    return listingSummary();
+  }
+
+  String listingSummary() => marketT('mk_listing_summary', {
+        'n': listings.length,
+        'waiting': listings.where((x) => x.waiting).length,
+        'value': money(listings.fold<int>(0, (s, x) => s + x.net)),
+      });
+
+  bool loadListingPrices() {
+    final names = [for (final x in listings) if (x.hashName.isNotEmpty) x.hashName];
+    return _run('prices', () async {
+      await _askPrices(names);
+      return listingSummary();
+    });
+  }
+
+  /// The cheapest offer of everybody, to compare the own listing with.
+  int? listingOffer(MarketListing x) => _known(x.hashName)?.lowest;
+
+  // -- sending ---------------------------------------------------------------------------------
+  Future<MarketPlan> plan(Iterable<MarketItem> of) async {
+    final (sold, value) = await log.today(client.steamId);
+    final prices = <String, MarketPrice>{};
+    for (final i in of) {
+      final price = priceOf(i);
+      if (price != null) prices[i.hashName] = price;
+    }
+    return MarketPlan.make(of, prices, wallet, options, soldItems: sold, soldValue: value);
+  }
+
+  /// Fresh prices for the chosen items, then [takePlan] gives the plan to show.
+  bool prepare(Iterable<MarketItem> of) {
+    final chosen = of.toList();
+    return _run('prepare', () async {
+      await _askPrices([for (final i in chosen) if (i.marketable) i.hashName], _sellPriceHours);
+      _ready = await plan(chosen);
+      return summary();
+    });
+  }
+
+  MarketPlan? takePlan() {
+    final plan = _ready;
+    _ready = null;
+    return plan;
+  }
+
+  List<MarketItem> suggested() => MarketPlan.suggested(items, options);
+
+  /// What the question before a sale says, and the exact list below it.
+  (String, String) preview(MarketPlan plan) {
+    final head = plan.lines.isEmpty
+        ? marketT('mk_plan_empty')
+        : marketT('mk_plan_text', {'pieces': plan.pieces, 'gross': money(plan.gross), 'net': money(plan.net)});
+    final rows = [
+      for (final x in plan.lines)
+        '${x.assets.length} × ${x.item.name} (${x.item.game}): ${money(x.price)} → ${money(x.net)}',
+      if (plan.skipped.isNotEmpty) ...[
+        '',
+        marketT('mk_skipped', {'n': plan.skipped.length}),
+        for (final (item, why) in plan.skipped) '– ${item.name} (${item.game}): ${marketT('mk_skip_$why')}',
+      ],
+    ];
+    return (head, rows.join('\n').trim());
+  }
+
+  void _permit(String key, bool confirmed) {
+    if (!confirmed || key.isNotEmpty && options[key] != true) {
+      throw MarketNotAllowed(key.isEmpty ? 'confirmation' : key);
+    }
+    if (!allowed()) throw const MarketNotAllowed('busy');
+  }
+
+  /// Lists exactly what [plan] says, piece by piece.
+  bool sell(MarketPlan plan, {bool confirmed = false}) {
+    _permit('market_sell_enabled', confirmed);
+    if (!wallet.known || plan.currency != wallet.currency) throw const MarketNotAllowed('wallet');
+    final queue = [for (final line in plan.lines) for (final asset in line.assets) (line, asset)];
+    return _run('sell', () async {
+      var listed = 0;
+      var confirm = 0;
+      var refused = '';
+      for (final (number, (line, asset)) in queue.indexed) {
+        final bool asks;
+        try {
+          if (number > 0) await _pause(_number('market_sell_pause'));
+          asks = await _patient(() => client.sell(asset, line.net));
+        } on _Stopped {
+          break;
+        } on MarketError catch (e) {
+          DebugLogger.instance.warn('market', 'sell ${line.item.hashName}: $e');
+          if (e.code != 'refused') {
+            // lost answer, login or limit: never send it twice
+            return marketT('mk_sell_broke',
+                {'n': listed, 'total': queue.length, 'name': line.item.name, 'error': errorText(e)});
+          }
+          refused = errorText(e);
+          if (number - listed >= 2) break; // three refusals: something is wrong in general
+          continue;
+        }
+        listed++;
+        if (asks) confirm++;
+        await log.add(client.steamId, line, plan.currency);
+        DebugLogger.instance.info('market', 'listed ${line.item.hashName} for ${line.price} (net ${line.net})');
+        _gone(line.item, asset);
+        _say(marketT('mk_selling', {'n': listed, 'total': queue.length, 'name': line.item.name}));
+      }
+      return [
+        marketT('mk_sold', {'n': listed, 'total': queue.length}),
+        if (confirm > 0) marketT('mk_confirm_app', {'n': confirm}),
+        if (refused.isNotEmpty) refused,
+      ].join(' ');
+    });
+  }
+
+  /// Takes one piece out of the shown inventory.
+  void _gone(MarketItem item, String asset) {
+    final i = items.indexWhere((o) => o.key == item.key && o.assets.contains(asset));
+    if (i < 0) return;
+    final rest = items[i].assets.where((a) => a != asset).toList();
+    items = [
+      ...items.take(i),
+      if (rest.isNotEmpty) items[i].withPieces(rest, items[i].count - 1),
+      ...items.skip(i + 1),
+    ];
+  }
+
+  bool cancel(Iterable<MarketListing> of, {bool confirmed = false}) {
+    _permit('', confirmed);
+    final queue = of.toList();
+    return _run('cancel', () async {
+      for (final (number, x) in queue.indexed) {
+        if (number > 0) await _pause(1.5);
+        await _patient(() => client.cancel(x.id));
+        _say(marketT('mk_cancelling', {'n': number + 1, 'total': queue.length}));
+      }
+      return _readListings();
+    });
+  }
+
+  /// Item, pieces and gems per piece – with the same protection as a sale.
+  GemPlan gemPlan(Iterable<MarketItem> of) {
+    final o = options;
+    final never = marketAppIds(o['market_exclude']);
+    final GemPlan out = [];
+    for (final item in of) {
+      final value = gemsOf(item) ?? 0;
+      final spare = item.assets.length - (o['market_keep_copies']! as int);
+      if (value > 0 &&
+          spare > 0 &&
+          !item.stacked &&
+          !never.contains(item.gameAppid) &&
+          !(item.isFoil && o['market_keep_foil'] == true)) {
+        out.add((item, item.assets.sublist(0, spare), value));
+      }
+    }
+    return out;
+  }
+
+  bool toGems(GemPlan plan, {bool confirmed = false}) {
+    _permit('market_destroy_enabled', confirmed);
+    final queue = [for (final (item, assets, value) in plan) for (final a in assets) (item, a, value)];
+    return _run('grind', () async {
+      var got = 0;
+      for (final (item, asset, value) in queue) {
+        if (_done > 0) await _pause(2);
+        got += await _patient(() => client.toGems(item, asset, value));
+        _gone(item, asset);
+        _done++;
+        _say(marketT('mk_grinding', {'n': _done, 'total': queue.length}));
+      }
+      return marketT('mk_ground', {'n': _done, 'gems': got});
+    });
+  }
+
+  bool craft(MarketBadge badge, {bool confirmed = false}) {
+    _permit('market_destroy_enabled', confirmed);
+    return _run('craft', () async {
+      await _patient(() => client.craft(badge));
+      sets.remove(badge.key);
+      badges = await _readBadges();
+      return marketT('mk_crafted', {'name': badge.name});
+    });
+  }
+}

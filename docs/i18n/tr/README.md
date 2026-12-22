@@ -19,7 +19,7 @@ Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve gü
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Değişiklik günlüğü | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (`sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg` – her biri iki programı da içerir. Hangi program(lar)ı istediğinizi seçersiniz; Windows ve Linux Setup'ları her biri için yeni kurulum mu güncelleme mi olduğunu gösterir. Her program kendi adını, klasörünü, kısayolunu, kaldırıcısını ve güncelleme denetimini korur. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
+**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-Setup.run` (animasyonlu, x86_64 veya ARM64'ü kendisi seçer, `sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg` – her biri iki programı da içerir. Hangi program(lar)ı istediğinizi seçersiniz; Windows ve Linux Setup'ları her biri için yeni kurulum mu güncelleme mi olduğunu gösterir. Her program kendi adını, klasörünü, kısayolunu, kaldırıcısını ve güncelleme denetimini korur. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
 
 **🎒 Linux ve Mac'te taşınabilir:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (veya `-arm64-`) TEK bir dosyadır – çalıştırılabilir yapın (`chmod +x` ya da *Özellikler → Çalıştırmaya izin ver*) ve çift tıklayın, kurulum yok. Mac'te `…-Python-Tkinter-macos-arm64-Portable.zip` dosyasını açın ve `SteamIdleAutomation.app`'i başlatın (ilk sefer: sağ tık → **Aç**, çünkü Apple tarafından imzalı değil).
 
@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | Anlaşılır oyun kayıtları, 20 oyun için hile menüsü, kendi GitHub deposundan modlar (yalnızca çevrimdışı oyunlar) | ✅ |
 | 4.0.1 | Tasarımlar, dolaşan ışık ve akıcı kaydırma ile yeni Python penceresi (Qt); klasik pencere kullanılabilir kalır | ✅ |
 | 4.0.2 | Kendi Steam hesapların arasında parolasız geçiş; her hesabın kendi listeleri ve ayarları var | ✅ |
+| 4.0.3 | Linux için tek animasyonlu Setup: iki program, x86_64 ve ARM64 tek dosyada | ✅ |
+| 4.0.4 | Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede: fiyatlar, mücevher değerleri, eksik kartlar, yalnızca sen evet dersen satış | ✅ |
 | 4.0.5 | Steam etkinlik yardımcısı: indirimin ücretsiz verdikleri, kalanlar, tarihler ve hatırlatmalar; istenirse keşif listesi | ✅ |
 | 4.0.6 | Ekran görüntülerini (yedekleme, geri getirme, dışa aktarma, ekleme) ve kaldırılmış oyunların kalıntıları dahil Atölye dosyalarını yönetme | ✅ |
 

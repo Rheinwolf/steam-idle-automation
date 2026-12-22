@@ -14,6 +14,16 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
+## [4.0.4] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.0.3] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +4 (`tests/test_desktop_setups.py`)
+
 ## [4.0.2] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
@@ -32,7 +42,7 @@
 ## [4.0.0] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +26 (`tests/test_game_cheats.py`)
+- **테스트:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 

@@ -5,6 +5,13 @@ En plus de l'idle, les deux programmes offrent une petite boîte à outils, surt
 ## 🃏 Cartes à collectionner (3.1.5)
 Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre page de badges toutes les 20 minutes (`cards_check_minutes`). 4 jeux simultanés par défaut (`cards_parallel`). Nécessite la connexion Free Packages.
 
+4.0.4: **Obtenir les cartes dans l'ordre de votre choix :** sept ordres (moins de cartes restantes, moins joué, aléatoire …) et un échauffement facultatif qui lance d'abord beaucoup de jeux côte à côte jusqu'à ce que leurs cartes puissent tomber.
+
+## 🛒 Inventaire et marché (4.0.4)
+- **Inventaire et marché** (à côté des cartes à échanger) : tous vos objets Steam avec l'offre la moins chère, ce que vous recevez après les frais de Steam, leur valeur en gemmes et ce qui rapporte le plus, la vente ou les gemmes. Les badges montrent quelles cartes manquent et leur prix. Vos propres annonces sont comparées à l'offre la moins chère.
+- **Vente uniquement après votre accord :** elle est désactivée tant que vous ne l'autorisez pas. Vous voyez ensuite la liste exacte avec les prix et la confirmez, puis Steam redemande dans sa propre application mobile. Un exemplaire de chaque objet et toutes les cartes brillantes restent, les objets chers ne sont proposés qu'un par un, il y a une limite par jour, et une vente restée sans réponse n'est jamais répétée.
+- **Réglable :** règle de prix, prix minimum, pauses, limites et plus (`market_*`, `cards_order`, `cards_warmup_*` dans `config.json`). Testé avec des données d'exemple, pas encore avec une vraie vente sur Steam.
+
 ## 💖 Liste de souhaits et alerte promo (3.1.9)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 

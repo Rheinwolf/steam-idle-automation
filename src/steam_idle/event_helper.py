@@ -450,7 +450,6 @@ class Store:
     def change(self, **values: Any) -> dict[str, Any]:
         data = {**self.load(), **values}
         try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
             safe_store.atomic_write_json(self.path, data)
         except OSError as exc:
             dlog_warn("events", f"state not saved: {exc.__class__.__name__}")

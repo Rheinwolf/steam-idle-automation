@@ -14,6 +14,16 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Testy:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
+## [4.0.4] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +12 (`flutter_preview/test/market_test.dart`)
+
+## [4.0.3] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

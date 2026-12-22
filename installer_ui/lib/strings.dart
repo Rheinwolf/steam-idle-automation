@@ -1,6 +1,6 @@
 // Texts of the Setup window (German and English, like the Inno Setups).
 //
-// The language follows Windows (or `--lang de|en` from the Setup shell).
+// The language follows the system (or `--lang de|en` from the Setup shell).
 
 class S {
   S(this.de);

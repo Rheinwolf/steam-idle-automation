@@ -26,6 +26,22 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Nunca dinheiro, pontos ou votos:** nada é comprado, nenhum ponto é gasto e o seu voto no Steam Awards continua sendo seu. Os jogos da lista passam a contar como vistos. Se o Steam mudar algo, o programa avisa e para, em vez de adivinhar.
 - **Muitas opções** em *Avançado*: qual lista, quantas por dia, pausa, horário, quais mensagens, quantos dias antes (`event_*` no `config.json`). Os dois programas dividem o progresso, nada é feito duas vezes. Testado com um Steam simulado; os passos com login ainda não rodaram em uma conta real.
 
+## [4.0.4] – 2026-12-22
+
+### Adicionado – Cartas colecionáveis, inventário e mercado da comunidade em uma só janela
+- **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
+- **Só vende depois do seu sim:** fica desligado até você permitir. Depois você vê a lista exata com os preços e confirma, e o Steam pergunta mais uma vez no próprio app do celular. Uma cópia de cada item e todas as cartas brilhantes ficam, itens caros só são oferecidos um por vez, há um limite diário, e uma venda cuja resposta se perdeu nunca é repetida.
+- **Obtenha cartas na sua ordem:** sete ordens (menos cartas restantes, menos jogado, aleatório …) e um aquecimento opcional que primeiro roda muitos jogos lado a lado até que as cartas possam cair.
+- **Ajustável:** regra de preço, preço mínimo, pausas, limites e mais (`market_*`, `cards_order`, `cards_warmup_*` em `config.json`). Testado com dados de exemplo, ainda não com uma venda real no Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Novo – Um Setup animado para Linux
+- **Um arquivo em vez de dois:** `…-Linux-Setup.run` traz os dois programas para x86_64 e ARM64 e escolhe os certos sozinho. Antes havia um download por processador.
+- **A janela animada do Windows:** os mesmos cinco passos com o logotipo 3D, instalação ou atualização por programa (de qual versão para qual), lista de arquivos ao vivo, atalho na área de trabalho por programa e botão de iniciar no final.
+- **Também funciona sem ela:** sem área de trabalho, sem GTK 3 ou se a janela não abrir, o menu simples assume. `--yes`, `--all`, `--python` e `--flutter` funcionam como antes, `--classic` pede o menu simples.
+- **Mais limpo:** desinstalar no Linux agora também remove o atalho da área de trabalho, e um Setup não corta mais a conexão de um assistente de IA.
+
 ## [4.0.2] – 2026-12-21
 
 ### Adicionado – Trocar entre suas contas Steam sem senha

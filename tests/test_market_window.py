@@ -1,0 +1,85 @@
+"""The inventory and market window of the classic interface, with a desk that never asks Steam."""
+import os
+import queue
+import sys
+import tempfile
+import types
+import unittest
+from unittest import mock
+
+from steam_idle import market as mk
+from steam_idle.i18n import Translator
+
+from tests.test_market import make_desk
+
+try:
+    import tkinter as tk
+    from steam_idle import market_window as mw
+except ImportError:
+    tk = None
+
+
+@unittest.skipIf(tk is None or (sys.platform.startswith("linux") and not os.environ.get("DISPLAY")), "needs a display")
+class MarketWindowTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        try:
+            root = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(str(exc))
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        self.desk, self.client, self.s = make_desk(tmp.name)
+        self.app = types.SimpleNamespace(root=root, t=Translator("de"), settings=self.s, events=queue.Queue(),
+                                         _save_settings=lambda _s: None)
+        self.desk.t = self.app.t
+        self.win = mw.MarketWindow(self.app, self.desk)
+        self.wait()
+
+    def wait(self):
+        self.desk.join()
+        while not self.app.events.empty():
+            self.app.events.get()[1]()
+        self.app.root.update()
+
+    def test_lists(self):
+        self.assertEqual(len(self.win.items.get_children()), 5)
+        self.win.tabs.select(1)
+        self.app.root.update()
+        self.wait()
+        self.assertEqual(len(self.win.badges.get_children()), 2)
+        self.win.badges.selection_set("440")
+        self.win.show_set()
+        self.wait()
+        self.assertIn("✗ Blue & Green", self.win.cards_text.get())
+        self.win.tabs.select(2)
+        self.app.root.update()
+        self.wait()
+        self.assertEqual(len(self.win.listings.get_children()), 2)
+        self.win._sort_by("items", 3)
+        self.win._sort_by("items", 3)
+        self.assertEqual(self.win.items.get_children()[0].split("|")[0], "753-Gems")
+
+    def test_sale_only_after_yes(self):
+        self.win.suggest()
+        with mock.patch.object(mw.messagebox, "showwarning") as warned:
+            self.win.sell()
+        self.assertTrue(warned.called)
+        self.s.market_sell_enabled = True
+        for answer, sold in ((False, 0), (True, 2)):
+            with mock.patch.object(self.win, "ask_list", lambda *_a, a=answer: a):
+                self.win.suggest()
+                self.win.sell()
+                self.wait()
+                self.wait()
+            self.assertEqual(sum(x[0] == "sell" for x in self.client.sent), sold)
+
+    def test_options_are_cleaned(self):
+        self.assertEqual(set(self.win.controls), set(mk.DEFAULTS))
+        self.assertEqual(self.win._put("market_undercut", 99999), 1000)
+        self.assertEqual(self.s.market_undercut, 1000)
+
+
+if __name__ == "__main__":
+    unittest.main()

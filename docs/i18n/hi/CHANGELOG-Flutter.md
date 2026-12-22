@@ -14,6 +14,16 @@
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 - **टेस्ट:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
+## [4.0.4] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +12 (`flutter_preview/test/market_test.dart`)
+
+## [4.0.3] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
