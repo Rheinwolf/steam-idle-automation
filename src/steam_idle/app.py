@@ -88,7 +88,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1406,6 +1406,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.5: what the window's X does + notification area + window memory
         close_row = ttk.Frame(extras)
+        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="right", padx=(12, 0))
         ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
         self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
         close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
@@ -12794,8 +12795,9 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 except OSError as exc:
                     dlog_warn("update", f"could not move the autostart entry: {exc}")
         data = handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), "python")
-        self._append(self.t("update_done_log", version=__version__,
-                            old=(data.version_from if data else "?") or "?"))
+        if data is None or data.version_from != __version__:    # the same version: only another window
+            self._append(self.t("update_done_log", version=__version__,
+                                old=(data.version_from if data else "?") or "?"))
         if data is None:
             return
         me = os.getpid()
@@ -13114,6 +13116,20 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
     def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
         """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
+        self._restart_with(self_update.restart_command(
+            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None))
+
+    def _open_qt_window(self) -> None:
+        """v4.0.1: restart with the Qt window; the running games go on."""
+        why = window_choice.problem(window_choice.QT)
+        if why:
+            messagebox.showwarning(self.t("title"), why)
+            return
+        self.settings.ui_window = window_choice.QT
+        self._save_settings(self.settings)
+        self._restart_with(window_choice.restart_command())
+
+    def _restart_with(self, cmd: list[str]) -> None:
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
         for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
@@ -13133,8 +13149,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 jobs=records, modes=modes))
         except OSError as exc:
             dlog_warn("update", f"hand-over file not written: {exc}")
-        self._restart_cmd = self_update.restart_command(
-            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+        self._restart_cmd = cmd
         self._closing_for_update = True
         self.on_close()
 

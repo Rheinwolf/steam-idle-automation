@@ -80,7 +80,7 @@ class SaveTools:
 
     def folder(self) -> Path:
         own = (self.s.savegame_dir or "").strip()
-        return Path(own).expanduser() if own else cfg.DATA_DIR / "savegames"
+        return cfg.absolute_folder(Path(own).expanduser()) if own else cfg.DATA_DIR / "savegames"
 
     def editor_folder(self) -> Path:
         return self.folder() / "editor"

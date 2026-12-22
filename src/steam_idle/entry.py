@@ -28,9 +28,9 @@ def _self_check() -> int:
 
     import steam_idle
     from steam_idle import app as _app  # noqa: F401  (the window's own imports)
-    from steam_idle import cache_store
+    from steam_idle import cache_store, window_choice
 
-    failed = []
+    failed = [f"window '{kind}': {why}" for kind in window_choice.KINDS if (why := window_choice.problem(kind))]
     for mod in pkgutil.iter_modules(steam_idle.__path__):
         if mod.name in ("entry",):
             continue
@@ -82,16 +82,6 @@ def main() -> None:
             pass
         sys.exit(code)
     _configure_utf8_stdio()
-    if len(sys.argv) > 1 and sys.argv[1] == "--qt-preview":
-        # Preview of the new Qt interface (PySide6). Only in builds that bundle PySide6.
-        try:
-            from steam_idle.qt_ui.main import main as qt_main
-        except ImportError as exc:
-            print(f"Qt preview not available in this build: {exc}", flush=True)
-            sys.exit(2)
-        sys.exit(qt_main())
-    if len(sys.argv) > 1 and sys.argv[1] == "--classic":
-        del sys.argv[1]   # the Qt preview opens the classic window this way
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         from steam_idle.worker import main as worker_main
 
@@ -105,10 +95,10 @@ def main() -> None:
             except Exception:
                 pass
             sys.exit(1)
-    from steam_idle.app import main as app_main
+    from steam_idle.window_choice import open_window
 
     try:
-        app_main()
+        sys.exit(open_window())
     except Exception as exc:
         try:
             from steam_idle.debug_log import dlog_error
