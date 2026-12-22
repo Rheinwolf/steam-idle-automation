@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 4.1.4 | Okno aktualizacji z całą listą zmian w twoim języku; nieukończone wydania są pomijane | ✅ |
 | 4.1.5 | Nowe okno: płynne przewijanie, filtry bez czekania, obrazki wczytane z wyprzedzeniem; gry działają dalej przy zmianie okna | ✅ |
 | 4.1.6 | Setup aktualizuje, gdy gry są uruchomione | ✅ |
+| 4.1.7 | Na życzenie obrazki całego sklepu Steam z wyprzedzeniem: rozmiar zmierzony wcześniej, pauza i kontynuacja | ✅ |
 | 4.1.8 | Gry bez licencji liczą się jako sprawdzone, zamiast wiecznie pozostawać otwarte | ✅ |
 
 ## Społeczność

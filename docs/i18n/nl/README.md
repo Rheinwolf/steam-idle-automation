@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 4.1.4 | Updatevenster met het hele wijzigingslogboek in jouw taal; onvoltooide releases worden overgeslagen | ✅ |
 | 4.1.5 | Nieuw venster: vloeiend scrollen, filters zonder wachten, afbeeldingen vooraf geladen; spellen blijven draaien bij een vensterwissel | ✅ |
 | 4.1.6 | De Setup werkt bij terwijl games draaien | ✅ |
+| 4.1.7 | Desgewenst de afbeeldingen van de hele Steam-winkel vooraf: grootte eerst gemeten, pauzeren en verdergaan | ✅ |
 | 4.1.8 | Spellen zonder licentie gelden als gecontroleerd in plaats van eeuwig open te blijven | ✅ |
 
 ## Community

@@ -10,6 +10,11 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +13 (`tests/test_licence.py`)
 
+## [4.1.7] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
+
 ## [4.1.6] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

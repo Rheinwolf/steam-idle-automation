@@ -300,7 +300,7 @@ class MainWindow(FluentWindow):
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
         self.live = Live(settings, self)
-        self.pictures = Pictures(settings, self.live.engine.log, self)
+        self.pictures = Pictures(settings, self.live.engine.log, self, archive=self.live.engine.store_pictures)
         self.steam_login = SteamLogin(self)
         self.background = Background(self)
         self.live.event_note.connect(self._event_note)

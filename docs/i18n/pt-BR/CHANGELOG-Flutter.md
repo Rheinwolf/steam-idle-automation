@@ -10,6 +10,11 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +7 (`flutter_preview/test/licence_test.dart`)
 
+## [4.1.7] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
+
 ## [4.1.6] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

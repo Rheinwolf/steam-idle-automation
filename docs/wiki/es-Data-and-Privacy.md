@@ -15,6 +15,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `steam_catalog.json` (3.6.2) | todas las cachés, en su propia carpeta (por defecto `<carpeta de datos>\cache`, se puede cambiar en los ajustes); nuevo en 3.6.2: `steam_catalog.json` = cada aplicación de Steam con su número de logros |
 | `steam_cache.db` (3.7.4) | todas las cachés en un archivo SQLite en la carpeta de caché (catálogo, comprobación del perfil, búsqueda de Free Packages, detalles de la tienda, precios, etiquetas, tipos de licencia); las cachés JSON de arriba se adoptan una vez y luego se borran. *Ajustes → Gestión de cachés*: actualizar, borrar, exportar como JSON, solo memoria |
 | `cover_cache/` (4.1.1) | Imágenes de los juegos (Steam, SteamGridDB) |
+| `store_pictures.db` (4.1.7) | Imágenes de toda la tienda de Steam, solo si las activaste |
 | `family.json` (4.1.2) | Familia de Steam: miembros, juegos compartidos, últimas partidas |
 | `changelog_cache.json` (4.1.4) | Registro de cambios, cargado desde GitHub |
 | `own_games.json` (4.1.5) | tus propios juegos de los últimos minutos, para que el siguiente programa no los tome por otro dispositivo |

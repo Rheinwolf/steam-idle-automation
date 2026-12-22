@@ -66,7 +66,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pic_sgdb_style` | `any` | SteamGridDB resimlerinin tarzı: `any` = En yüksek puanlı, her tarz, `alternate` = Farklı görsel, `blurred` = Bulanık arka plan, `white_logo` = Beyaz logo, `material` = Düz ve sade, `no_logo` = Logosuz |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | kapalı / kapalı | Şaka resimlerine izin ver / Yetişkin olarak işaretlenen resimlere izin ver |
 | `pic_retry_days` | 14 | Eksik resimleri yeniden arama süresi (gün), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | açık / açık / 64 | Python: Başlangıçtan sonra kayıtlı tüm resimleri belleğe al (önerilir) / Tüm kütüphanenin eksik resimlerini arka planda Steam'den al (önerilir) / Resimler için bellek (MB, 64 önerilir), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | açık / açık / 256 | Python: Başlangıçtan sonra kayıtlı tüm resimleri belleğe al (önerilir) / Tüm kütüphanenin eksik resimlerini arka planda Steam'den al (önerilir) / Resimler için bellek (MB, 256 önerilir), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | açık | Mağaza aramasında ve Free Packages'ta da resimleri göster (4.1.7) |
+| `spic_on` / `spic_paused` | kapalı / kapalı | Tüm Steam mağazasının resimleri / Sizin tarafınızdan duraklatıldı (4.1.7) |
+| `spic_scope` | `store` | Hangi resimler: `store` = Tüm mağaza (önce kütüphane ve istek listesi), `library` = Yalnızca kütüphanem, `wishlist` = Yalnızca istek listem (4.1.7) |
+| `spic_size` | `normal` | Resim boyutu: `small` = Küçük, 231 x 87 (her biri yaklaşık 12 KB), `normal` = Normal, 460 x 215 (her biri yaklaşık 42 KB, önerilir), `large` = Büyük, 920 x 430 (her biri yaklaşık 95 KB) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | açık / açık / açık / açık / açık / açık | Oyunların resimleri / DLC resimleri / Demoların resimleri / Yazılımların resimleri / Diğer her şey (müzikler, videolar, modlar, donanım) / Henüz çıkmamış olanlar da (4.1.7) |
+| `spic_min_reviews` | 0 | Yalnızca en az bu kadar incelemesi olan oyunlar (0 = hepsi) (4.1.7) |
+| `spic_folder` | "" | Bu resimlerin yeri (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Bu resimler için en fazla yer (GB, 0 = sınırsız) / Sürücüde her zaman boş kalsın (GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Aynı anda yüklenen resim (6 önerilir) / Saniyede en fazla resim (20 önerilir, Steam sunucularını yormaz) / Hız sınırı (Mbit/sn, 0 = yok) (4.1.7) |
+| `spic_when` | `always` | Ne zaman yüklensin: `always` = Her zaman, arka planda (önerilir), `idle` = Yalnızca uygulama başka bir şey yapmıyorken, `window` = Yalnızca belirli saatlerde (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | Başlangıç (saat, 0–23) / Bitiş (saat, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | açık / 90 | Ben oynarken duraklat (önerilir) / Değişen resimlere şu kadar gün sonra bak (0 = asla) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | açık / açık / açık / açık / açık | Steam ailesi (ödünç oyunlar) (4.1.2) – Steam ailesini oku / Aile (ödünç) / Hiç oynamadığım ödünç alınabilir oyunları da listele / Kütüphanede "Sahibi" sütununu göster / Kimin neyi ne zaman oynadığını oku |
 | `family_idle` / `family_achievements` | kapalı / kapalı | Ödünç oyunları çalıştır (oyun süresi) / Ödünç oyunlarda başarımları aç |
 | `family_quiet_days` | 14 | Başkaları son … günde oynadıysa oyuna dokunma (0 = kapalı) [0–365] |

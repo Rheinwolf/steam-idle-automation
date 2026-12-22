@@ -16,6 +16,15 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Wracają same:** gdy tylko gra będzie Twoja albo po 7 dniach, kiedy Steam jest pytany ponownie. Liczbę dni można zmienić, a sprawdzanie wyłączyć (`licence_check`, `licence_retry_days` w `config.json`). Ręczne uruchomienie gry zawsze pyta Steam ponownie.
 - **Niczego nie obchodzimy:** program zostawia te gry w spokoju. Karta *Sprawdzone – chronione* nazywa się teraz po prostu *Sprawdzone*.
 
+## [4.1.7] – 2026-12-22
+
+### Nowość – Obrazki całego sklepu Steam z wyprzedzeniem
+- **Cały sklep na twoim dysku:** opcja w ustawieniach wczytuje obrazki wszystkich stron sklepu Steam do jednego pliku. Wyszukiwarka sklepu i Free Packages pokazują je wtedy od razu, także bez internetu. Domyślnie wyłączone.
+- **Znasz rozmiar przed startem:** program wczytuje kilka prawdziwych obrazków i mówi, ile miejsca i czasu potrzebuje reszta. Zmierzone w grudniu 2026 dla całego sklepu: około 12 GB w normalnym rozmiarze, 3 GB w małym, 25 GB w dużym, kilka godzin w tle.
+- **Ty wybierasz:** cały sklep, tylko twoja biblioteka albo tylko lista życzeń; gry, DLC, dema i więcej; rozmiar obrazków, folder, limit w GB, prędkość i godziny (`spic_*`). Gdy sam grasz, robi przerwę.
+- **Zatrzymaj i kontynuuj:** wstrzymaj w każdej chwili, po ponownym uruchomieniu wczytywanie rusza tam, gdzie się skończyło. Oba programy dzielą plik i nigdy nie wczytują tego samego obrazka dwa razy. Przed usunięciem zawsze jest pytanie.
+- **Więcej pamięci na obrazki:** 256 MB zamiast 64, do 8 GB (`qt_pic_memory_mb`). Klasyczne okno Pythona samo nie pokazuje obrazków, ale może je wczytać dla pozostałych.
+
 ## [4.1.6] – 2026-12-22
 
 ### Nowość – Setup aktualizuje, gdy gry są uruchomione

@@ -10,6 +10,11 @@
 
 - **테스트:** +7 (`flutter_preview/test/licence_test.dart`)
 
+## [4.1.7] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
+
 ## [4.1.6] – 2026-12-22
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

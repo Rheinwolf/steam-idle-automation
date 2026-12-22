@@ -10,6 +10,11 @@
 
 - **Tests:** +7 (`flutter_preview/test/licence_test.dart`)
 
+## [4.1.7] – 2026-12-22
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
+
 ## [4.1.6] – 2026-12-22
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

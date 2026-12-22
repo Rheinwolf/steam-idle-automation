@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 4.1.4 | Finestra di aggiornamento con tutto il registro delle modifiche nella tua lingua; le versioni incomplete vengono saltate | ✅ |
 | 4.1.5 | Nuova finestra: scorrimento fluido, filtri senza attesa, immagini caricate in anticipo; i giochi restano attivi al cambio di finestra | ✅ |
 | 4.1.6 | Il Setup aggiorna mentre i giochi sono in esecuzione | ✅ |
+| 4.1.7 | Le immagini di tutto il negozio di Steam in anticipo, se vuoi: dimensione misurata prima, pausa e ripresa | ✅ |
 | 4.1.8 | I giochi senza licenza valgono come verificati invece di restare aperti per sempre | ✅ |
 
 ## Comunità

@@ -10,6 +10,11 @@
 
 - **Tests:** +13 (`tests/test_licence.py`)
 
+## [4.1.7] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
+
 ## [4.1.6] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

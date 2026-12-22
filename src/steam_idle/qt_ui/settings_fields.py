@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, setup_live, slot_share, stats_editor, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect
+from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -232,6 +233,14 @@ def _manual(s: Settings) -> bool:
 
 def _sgdb(s: Settings) -> bool:
     return s.pic_sgdb and bool(s.sgdb_key)
+
+
+def _whole_store(s: Settings) -> bool:
+    return s.spic_scope == "store"
+
+
+def _spic_hours(s: Settings) -> bool:
+    return s.spic_when == "window"
 
 
 def on(key: str) -> Callable[[Settings], bool]:
@@ -477,6 +486,7 @@ GROUPS: tuple[Group, ...] = (
         )),
         Section("pic_title", (
             switch("pic_library", hint="qt_pic_first"),
+            switch("pic_store_lists"),
             switch("pic_sgdb"),
             Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
             Part("pictures", ("sgdb_get_key", "pic_retry_now", "pic_clear")),
@@ -489,7 +499,23 @@ GROUPS: tuple[Group, ...] = (
             number("pic_retry_days", *pictures.RETRY_DAYS),
             switch("qt_pic_preload"),
             switch("qt_pic_prefetch"),
-            number("qt_pic_memory_mb", 16, 1024, 16),
+            number("qt_pic_memory_mb", 16, 8192, 16),
+        ), advanced=True),
+        Section("spic_title", (
+            choice("spic_scope", _pairs("spic_scope_", store_pictures.SCOPES)),
+            choice("spic_size", _pairs("spic_size_", store_pictures.SIZES)),
+            number("spic_cap_gb", *store_pictures.LIMITS["spic_cap_gb"]),
+            Part("store_pictures", ("spic_start", "spic_pause", "spic_stop", "spic_delete", "spic_folder")),
+        ), "spic_hint"),
+        Section("spic_title", (
+            *(switch(k, needs=_whole_store) for k in (*store_pictures.KIND_KEYS, "spic_soon")),
+            number("spic_min_reviews", *store_pictures.LIMITS["spic_min_reviews"], needs=_whole_store),
+            choice("spic_when", _pairs("spic_when_", store_pictures.WHEN)),
+            number("spic_from_hour", 0, 23, when=_spic_hours),
+            number("spic_to_hour", 0, 23, when=_spic_hours),
+            switch("spic_pause_playing"),
+            *(number(k, *store_pictures.LIMITS[k]) for k in ("spic_min_free_gb", "spic_parallel", "spic_per_second",
+                                                             "spic_mbit", "spic_refresh_days")),
         ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),

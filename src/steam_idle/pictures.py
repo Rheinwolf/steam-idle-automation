@@ -45,6 +45,7 @@ STYLES = ("any", "alternate", "blurred", "white_logo", "material", "no_logo")
 # setting -> default; the same keys and values in the Flutter app
 DEFAULTS: dict[str, Any] = {
     "pic_library": True,             # pictures in the library list of the new window
+    "pic_store_lists": True,         # ... and in the Store search and Free Packages (v4.1.7)
     "pic_steam_lookup": True,        # step 3
     "pic_sgdb": True,                # step 4, does nothing without sgdb_key
     "pic_sgdb_style": "any",
@@ -191,6 +192,7 @@ class Store:
         self.folder = Path(cache_dir) / FOLDER
         self._lock = threading.Lock()
         self._notes: Optional[dict[str, dict]] = None
+        self.elsewhere: Callable[[int], bool] = lambda _appid: False     # e.g. in the archive of the whole store
 
     def path(self, appid: int) -> Path:
         return self.folder / f"{int(appid)}.jpg"
@@ -199,7 +201,7 @@ class Store:
         try:
             return self.path(appid).stat().st_size > MIN_BYTES
         except OSError:
-            return False
+            return self.elsewhere(appid)
 
     def _read(self) -> dict[str, dict]:
         raw = safe_store.read_json(self.folder / NOTES_FILE, {}, expect=dict, recover=False)

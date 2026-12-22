@@ -68,6 +68,13 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
 - **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
 
+## 🖼️ Bilder des ganzen Steam-Stores im Voraus (4.1.7)
+- **Der ganze Store auf deiner Platte:** Eine Option in den Einstellungen lädt die Bilder aller Steam-Store-Seiten in eine einzige Datei. Store-Suche und Free Packages zeigen ihre Bilder dann sofort, auch ohne Internet. Ab Werk aus.
+- **Du kennst die Größe vor dem Start:** Das Programm lädt ein paar echte Bilder und sagt, wie viel Platz und Zeit der Rest braucht. Gemessen im Dezember 2026 für den ganzen Store: etwa 12 GB in normaler Größe, 3 GB klein, 25 GB groß, mehrere Stunden im Hintergrund.
+- **Du wählst aus:** ganzer Store, nur deine Bibliothek oder nur deine Wunschliste; Spiele, DLCs, Demos und mehr; Bildgröße, Ordner, Grenze in GB, Tempo und Uhrzeit (`spic_*`). Während du selbst spielst, macht es Pause.
+- **Anhalten und weitermachen:** jederzeit anhalten, nach einem Neustart geht es dort weiter, wo es aufgehört hat. Beide Programme teilen sich die Datei und laden kein Bild doppelt. Vor dem Löschen wird immer gefragt.
+- **Mehr Arbeitsspeicher für Bilder:** 256 MB statt 64, bis zu 8 GB (`qt_pic_memory_mb`). Das klassische Python-Fenster zeigt selbst keine Bilder, kann sie aber für die anderen laden.
+
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

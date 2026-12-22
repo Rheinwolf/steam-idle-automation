@@ -66,7 +66,19 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 图片的风格: `any` = 评分最高，任意风格, `alternate` = 其他美术图, `blurred` = 模糊背景, `white_logo` = 白色标志, `material` = 扁平简洁, `no_logo` = 无标志 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 关 / 关 | 允许搞笑图片 / 允许标记为成人的图片 |
 | `pic_retry_days` | 14 | 多少天后重新查找缺失图片, 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 开 / 开 / 64 | Python: 启动后将所有已保存的图片读入内存（推荐） / 在后台从 Steam 获取整个库缺少的图片（推荐） / 图片占用内存（MB，推荐 64）, 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 开 / 开 / 256 | Python: 启动后将所有已保存的图片读入内存（推荐） / 在后台从 Steam 获取整个库缺少的图片（推荐） / 图片占用内存（MB，推荐 256）, 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | 开 | 在商店搜索和 Free Packages 中也显示图片 (4.1.7) |
+| `spic_on` / `spic_paused` | 关 / 关 | 整个 Steam 商店的图片 / 已由你暂停 (4.1.7) |
+| `spic_scope` | `store` | 哪些图片: `store` = 整个商店（先加载游戏库和愿望单）, `library` = 仅我的游戏库, `wishlist` = 仅我的愿望单 (4.1.7) |
+| `spic_size` | `normal` | 图片大小: `small` = 小，231 x 87（每张约 12 KB）, `normal` = 普通，460 x 215（每张约 42 KB，推荐）, `large` = 大，920 x 430（每张约 95 KB） (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | 开 / 开 / 开 / 开 / 开 / 开 | 游戏的图片 / DLC 的图片 / 试玩版的图片 / 软件的图片 / 其他一切（原声音轨、视频、模组、硬件） / 包括尚未发行的 (4.1.7) |
+| `spic_min_reviews` | 0 | 仅限评测数至少为此值的游戏（0 = 全部） (4.1.7) |
+| `spic_folder` | "" | 这些图片的保存位置 (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | 这些图片最多占用（GB，0 = 不限） / 磁盘始终保留的可用空间（GB） (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 同时加载的图片数（推荐 6） / 每秒最多图片数（推荐 20，减轻 Steam 服务器负担） / 限速（Mbit/s，0 = 无） (4.1.7) |
+| `spic_when` | `always` | 何时加载: `always` = 始终在后台（推荐）, `idle` = 仅当应用没有其他任务时, `window` = 仅在特定时段 (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 从（小时，0–23） / 到（小时，0–23） (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | 开 / 90 | 我玩游戏时暂停（推荐） / 多少天后检查更改的图片（0 = 从不） (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 开 / 开 / 开 / 开 / 开 | Steam 家庭（借用的游戏） (4.1.2) – 读取 Steam 家庭 / 家庭（借用） / 也列出我从未玩过的可借用游戏 / 在库中显示“拥有者”列 / 读取谁在何时玩过什么 |
 | `family_idle` / `family_achievements` | 关 / 关 | 挂机借用的游戏（游戏时间） / 在借用的游戏中解锁成就 |
 | `family_quiet_days` | 14 | 若他人在最近 … 天内玩过，则不碰该游戏（0 = 关闭） [0–365] |

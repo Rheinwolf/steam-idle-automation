@@ -16,6 +16,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Ze komen vanzelf terug:** zodra je het spel bezit, of na 7 dagen, als Steam opnieuw wordt gevraagd. De dagen zijn instelbaar en de controle is uit te zetten (`licence_check`, `licence_retry_days` in `config.json`). Een spel met de hand starten vraagt Steam altijd opnieuw.
 - **Er wordt niets omzeild:** het programma laat deze spellen met rust. Het tabblad *Gecontroleerd – beschermd* heet nu gewoon *Gecontroleerd*.
 
+## [4.1.7] – 2026-12-22
+
+### Nieuw – Afbeeldingen van de hele Steam-winkel vooraf
+- **De hele winkel op je schijf:** een optie in de instellingen laadt de afbeeldingen van alle pagina's in de Steam-winkel in één bestand. Zoeken in de winkel en Free Packages tonen hun afbeeldingen dan meteen, ook zonder internet. Standaard uit.
+- **Je kent de grootte voordat je begint:** het programma laadt een paar echte afbeeldingen en zegt hoeveel ruimte en tijd de rest nodig heeft. Gemeten in december 2026 voor de hele winkel: ongeveer 12 GB in normale grootte, 3 GB klein, 25 GB groot, enkele uren op de achtergrond.
+- **Jij kiest:** de hele winkel, alleen je bibliotheek of alleen je verlanglijst; games, DLC's, demo's en meer; grootte, map, limiet in GB, snelheid en tijdstip (`spic_*`). Het pauzeert terwijl je zelf speelt.
+- **Stoppen en verdergaan:** pauzeer wanneer je wilt, na een herstart gaat het verder waar het gebleven was. Beide programma's delen het bestand en laden nooit twee keer dezelfde afbeelding. Voor het verwijderen wordt altijd gevraagd.
+- **Meer geheugen voor afbeeldingen:** 256 MB in plaats van 64, tot 8 GB (`qt_pic_memory_mb`). Het klassieke Python-venster toont zelf geen afbeeldingen, maar kan ze voor de andere laden.
+
 ## [4.1.6] – 2026-12-22
 
 ### Nieuw – De Setup werkt bij terwijl games draaien

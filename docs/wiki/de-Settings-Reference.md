@@ -66,7 +66,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pic_sgdb_style` | `any` | Stil der SteamGridDB-Bilder: `any` = Am besten bewertet, egal welcher Stil, `alternate` = Andere Grafik, `blurred` = Unscharfer Hintergrund, `white_logo` = Weißes Logo, `material` = Flach und schlicht, `no_logo` = Ohne Logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | aus / aus | Scherzbilder erlauben / Als „ab 18“ markierte Bilder erlauben |
 | `pic_retry_days` | 14 | Fehlende Bilder erneut suchen nach (Tagen), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | an / an / 64 | Python: Nach dem Start alle gespeicherten Bilder in den Arbeitsspeicher holen (empfohlen) / Fehlende Bilder der ganzen Bibliothek nebenbei von Steam holen (empfohlen) / Arbeitsspeicher für Bilder (MB, 64 empfohlen), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | an / an / 256 | Python: Nach dem Start alle gespeicherten Bilder in den Arbeitsspeicher holen (empfohlen) / Fehlende Bilder der ganzen Bibliothek nebenbei von Steam holen (empfohlen) / Arbeitsspeicher für Bilder (MB, 256 empfohlen), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | an | Bilder auch in der Store-Suche und bei Free Packages zeigen (4.1.7) |
+| `spic_on` / `spic_paused` | aus / aus | Bilder des ganzen Steam-Stores / Von dir angehalten (4.1.7) |
+| `spic_scope` | `store` | Welche Bilder: `store` = Ganzer Store (Bibliothek und Wunschliste zuerst), `library` = Nur meine Bibliothek, `wishlist` = Nur meine Wunschliste (4.1.7) |
+| `spic_size` | `normal` | Bildgröße: `small` = Klein, 231 x 87 (je etwa 12 KB), `normal` = Normal, 460 x 215 (je etwa 42 KB, empfohlen), `large` = Groß, 920 x 430 (je etwa 95 KB) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | an / an / an / an / an / an | Bilder von Spielen / Bilder von DLCs / Bilder von Demos / Bilder von Software / Alles andere (Soundtracks, Videos, Mods, Hardware) / Auch noch nicht Erschienenes (4.1.7) |
+| `spic_min_reviews` | 0 | Nur Spiele mit mindestens so vielen Bewertungen (0 = alle) (4.1.7) |
+| `spic_folder` | "" | Wo diese Bilder liegen (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Höchstens so viel Platz für diese Bilder (GB, 0 = keine Grenze) / So viel bleibt auf dem Laufwerk immer frei (GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Bilder gleichzeitig (6 empfohlen) / Höchstens Bilder pro Sekunde (20 empfohlen, schont Steams Server) / Tempolimit (Mbit/s, 0 = keins) (4.1.7) |
+| `spic_when` | `always` | Wann geladen wird: `always` = Immer, im Hintergrund (empfohlen), `idle` = Nur wenn die App sonst nichts tut, `window` = Nur zu bestimmten Uhrzeiten (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | Von (Stunde, 0–23) / Bis (Stunde, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | an / 90 | Pause, während ich selbst spiele (empfohlen) / Nach geänderten Bildern sehen nach (Tagen, 0 = nie) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | an / an / an / an / an | Steam-Familie (geliehene Spiele) (4.1.2) – Steam-Familie auslesen / Familie (geliehen) / Auch leihbare Spiele auflisten, die ich nie gespielt habe / Spalte „Besitzer“ in der Bibliothek zeigen / Auslesen, wer welches Spiel wann gespielt hat |
 | `family_idle` / `family_achievements` | aus / aus | Geliehene Spiele idlen (Spielzeit) / Achievements in geliehenen Spielen freischalten |
 | `family_quiet_days` | 14 | Spiel in Ruhe lassen, wenn andere es in den letzten … Tagen gespielt haben (0 = aus) [0–365] |

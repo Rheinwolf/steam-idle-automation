@@ -16,6 +16,15 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Sie kommen von selbst zurück:** sobald du das Spiel besitzt oder nach 7 Tagen, dann wird Steam erneut gefragt. Die Tage sind einstellbar, die Prüfung ist abschaltbar (`licence_check`, `licence_retry_days` in `config.json`). Wer ein Spiel von Hand startet, fragt Steam immer neu.
 - **Es wird nichts umgangen:** Das Programm lässt diese Spiele in Ruhe. Der Reiter *Geprüft – geschützt* heißt jetzt einfach *Geprüft*.
 
+## [4.1.7] – 2026-12-22
+
+### Neu – Bilder des ganzen Steam-Stores im Voraus
+- **Der ganze Store auf deiner Platte:** Eine Option in den Einstellungen lädt die Bilder aller Steam-Store-Seiten in eine einzige Datei. Store-Suche und Free Packages zeigen ihre Bilder dann sofort, auch ohne Internet. Ab Werk aus.
+- **Du kennst die Größe vor dem Start:** Das Programm lädt ein paar echte Bilder und sagt, wie viel Platz und Zeit der Rest braucht. Gemessen im Dezember 2026 für den ganzen Store: etwa 12 GB in normaler Größe, 3 GB klein, 25 GB groß, mehrere Stunden im Hintergrund.
+- **Du wählst aus:** ganzer Store, nur deine Bibliothek oder nur deine Wunschliste; Spiele, DLCs, Demos und mehr; Bildgröße, Ordner, Grenze in GB, Tempo und Uhrzeit (`spic_*`). Während du selbst spielst, macht es Pause.
+- **Anhalten und weitermachen:** jederzeit anhalten, nach einem Neustart geht es dort weiter, wo es aufgehört hat. Beide Programme teilen sich die Datei und laden kein Bild doppelt. Vor dem Löschen wird immer gefragt.
+- **Mehr Arbeitsspeicher für Bilder:** 256 MB statt 64, bis zu 8 GB (`qt_pic_memory_mb`). Das klassische Python-Fenster zeigt selbst keine Bilder, kann sie aber für die anderen laden.
+
 ## [4.1.6] – 2026-12-22
 
 ### Neu – Das Setup aktualisiert, während Spiele laufen

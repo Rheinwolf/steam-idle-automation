@@ -10,6 +10,11 @@
 
 - **टेस्ट:** +7 (`flutter_preview/test/licence_test.dart`)
 
+## [4.1.7] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
+
 ## [4.1.6] – 2026-12-22
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

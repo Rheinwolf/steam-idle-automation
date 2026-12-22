@@ -66,7 +66,19 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 이미지 스타일: `any` = 평점이 가장 높은 이미지, 모든 스타일, `alternate` = 다른 아트워크, `blurred` = 흐린 배경, `white_logo` = 흰색 로고, `material` = 플랫하고 단순함, `no_logo` = 로고 없음 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 꺼짐 / 꺼짐 | 장난 이미지 허용 / 성인용으로 표시된 이미지 허용 |
 | `pic_retry_days` | 14 | 빠진 이미지를 다시 찾는 간격(일), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 켜짐 / 켜짐 / 64 | Python: 시작 후 저장된 이미지를 모두 메모리에 불러오기(권장) / 전체 라이브러리의 없는 이미지를 백그라운드에서 Steam에서 가져오기(권장) / 이미지용 메모리(MB, 64 권장), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 켜짐 / 켜짐 / 256 | Python: 시작 후 저장된 이미지를 모두 메모리에 불러오기(권장) / 전체 라이브러리의 없는 이미지를 백그라운드에서 Steam에서 가져오기(권장) / 이미지용 메모리(MB, 256 권장), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | 켜짐 | 상점 검색과 Free Packages에도 이미지 표시 (4.1.7) |
+| `spic_on` / `spic_paused` | 꺼짐 / 꺼짐 | Steam 상점 전체 이미지 / 사용자가 일시 중지함 (4.1.7) |
+| `spic_scope` | `store` | 대상 이미지: `store` = 상점 전체(라이브러리와 찜 목록 먼저), `library` = 내 라이브러리만, `wishlist` = 내 찜 목록만 (4.1.7) |
+| `spic_size` | `normal` | 이미지 크기: `small` = 작게, 231 x 87(장당 약 12 KB), `normal` = 보통, 460 x 215(장당 약 42 KB, 권장), `large` = 크게, 920 x 430(장당 약 95 KB) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | 켜짐 / 켜짐 / 켜짐 / 켜짐 / 켜짐 / 켜짐 | 게임 이미지 / DLC 이미지 / 데모 이미지 / 소프트웨어 이미지 / 그 밖의 모든 것(사운드트랙, 동영상, 모드, 하드웨어) / 아직 출시되지 않은 것도 포함 (4.1.7) |
+| `spic_min_reviews` | 0 | 평가가 이 수 이상인 게임만(0 = 전체) (4.1.7) |
+| `spic_folder` | "" | 이 이미지의 저장 위치 (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | 이 이미지에 쓸 최대 공간(GB, 0 = 제한 없음) / 드라이브에 항상 남겨 둘 공간(GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 동시에 받는 이미지 수(6 권장) / 초당 최대 이미지 수(20 권장, Steam 서버 부담을 줄임) / 속도 제한(Mbit/s, 0 = 없음) (4.1.7) |
+| `spic_when` | `always` | 받는 시점: `always` = 항상 백그라운드에서(권장), `idle` = 앱이 다른 일을 하지 않을 때만, `window` = 정해진 시간대에만 (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 시작(시, 0–23) / 끝(시, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | 켜짐 / 90 | 내가 게임하는 동안 일시 중지(권장) / 변경된 이미지 확인 간격(일, 0 = 안 함) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 켜짐 / 켜짐 / 켜짐 / 켜짐 / 켜짐 | Steam 가족 (빌린 게임) (4.1.2) – Steam 가족 읽기 / 가족 (빌린 게임) / 한 번도 플레이하지 않은 빌릴 수 있는 게임도 표시 / 라이브러리에 "소유자" 열 표시 / 누가 언제 무엇을 플레이했는지 읽기 |
 | `family_idle` / `family_achievements` | 꺼짐 / 꺼짐 | 빌린 게임 방치 실행 (플레이 시간) / 빌린 게임의 도전 과제 해제 |
 | `family_quiet_days` | 14 | 다른 사람이 최근 … 일 안에 플레이했으면 건드리지 않기 (0 = 끔) [0–365] |

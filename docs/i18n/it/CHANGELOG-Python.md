@@ -10,6 +10,11 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Test:** +13 (`tests/test_licence.py`)
 
+## [4.1.7] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
+
 ## [4.1.6] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
