@@ -8232,6 +8232,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         s = self.settings
         if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
+        if self.pipeline_active:
+            return      # v4.2.4: Free Packages went on after an update and gets the login itself
         expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
         profile_dir = cfg.LOGIN_PROFILE_DIR
@@ -12462,6 +12464,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 self._open_free_settings()
                 return
         if not imported and (not use_store or (not flt.selected_category1() and not flt.all_types_selected())):
+            if note:
+                self._append(self.t("free_need_source"))
+                return
             messagebox.showwarning(self.t("title"), self.t("free_need_source"))
             return
         # Free Packages only claims (3.4.8): no DLL needed, Achievements/Playtime run on their own tabs.

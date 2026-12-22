@@ -142,6 +142,18 @@ class FreePageTest(unittest.TestCase):
             self.page._started("source")
             tell.assert_called_once()
 
+    def test_login_is_not_restored_twice(self):
+        """v4.2.4: Free Packages went on after an update and gets the login itself."""
+        self.s.free_sessionid = self.s.free_steam_login_secure = ""
+        with mock.patch("steam_idle.qt_ui.steam_login.in_background") as go, \
+                mock.patch.object(self.engine, "saved_login", lambda: True):
+            self.engine._set(claiming=True)
+            self.win.steam_login.restore()
+            go.assert_not_called()
+            self.engine._set(claiming=False)
+            self.win.steam_login.restore()
+            go.assert_called_once()
+
     def test_tool_windows(self):
         td, win = self.td, self.win
         with mock.patch.object(td.lc, "fetch_free_licenses", lambda _s: [td.lc.FreeLicense(i, f"L{i}") for i in range(4)]), \

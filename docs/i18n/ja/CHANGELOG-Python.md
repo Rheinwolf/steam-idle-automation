@@ -4,6 +4,18 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [4.2.8] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+
+## [4.2.4] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
+
 ## [4.2.3] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

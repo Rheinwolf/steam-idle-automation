@@ -9,6 +9,20 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.8] – 2026-12-22
+
+### Novità – Nuovi pacchetti gratuiti in diretta da Steam
+- **Minuti invece della prossima ricerca:** Steam tiene un elenco pubblico di tutto ciò che cambia nel suo negozio. Ora il programma lo legge ogni cinque minuti e un nuovo pacchetto gratuito passa in testa alla coda in Free Packages, prima delle migliaia già in attesa. Finora compariva solo rifacendo la ricerca su tutto l'elenco.
+- **Senza accesso:** l'elenco viene letto in modo anonimo, senza il tuo account, il tuo nome o la tua password. Solo per ottenere i pacchetti serve l'accesso a Steam, come prima.
+- **Gratis, ma non ancora uscito:** questi pacchetti vengono ricordati e aggiunti appena escono. Ciò che è successo a programma chiuso viene recuperato al prossimo avvio.
+- **Decidi tu:** otto opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
+
+## [4.2.4] – 2026-12-22
+
+### Corretto – Free Packages dopo un aggiornamento
+- **Continua anche senza accesso salvato:** se l'opzione per ricordare l'accesso a Steam era disattivata, Free Packages poteva restare spento dopo un aggiornamento, perché due parti del programma leggevano l'accesso dal mini-browser nello stesso momento e si ostacolavano. Ora una aspetta l'altra.
+- **Un avvio lento non crea problemi:** l'app Flutter aspetta che ci siano la libreria e l'accesso invece di tralasciare Free Packages in silenzio.
+
 ## [4.2.3] – 2026-12-22
 
 ### Corretto – Aggiornamenti automatici e Free Packages

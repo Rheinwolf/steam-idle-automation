@@ -26,6 +26,13 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
 - **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
 
+### Les nouveaux paquets gratuits en direct de Steam (4.2.8)
+
+- **Quelques minutes au lieu de la prochaine recherche :** Steam tient une liste publique de tout ce qui change dans son magasin. Le programme la lit désormais toutes les cinq minutes, et un nouveau paquet gratuit passe en tête de la file dans Free Packages, avant les milliers qui attendent déjà. Jusqu'ici, il n'apparaissait qu'après une nouvelle recherche complète.
+- **Sans connexion :** la liste est lue anonymement, sans votre compte, votre nom ni votre mot de passe. Seule la récupération demande votre connexion Steam, comme avant.
+- **Gratuit, mais pas encore sorti :** ces paquets sont retenus et ajoutés dès leur sortie. Ce qui s'est passé pendant que le programme était fermé est rattrapé au démarrage suivant.
+- **À vous de choisir :** huit options dans le nouveau cadre *En direct de Steam* de Free Packages : à quelle fréquence, ce qui passe en tête, ce qui est signalé, si les trouvailles sont récupérées aussitôt même quand Free Packages est arrêté (désactivé par défaut), et combien de temps tout est retenu.
+
 ## Vérifications avant récupération (3.0.5)
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.

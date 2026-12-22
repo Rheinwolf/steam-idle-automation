@@ -9,6 +9,20 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.8] – 2026-12-22
+
+### New – New free packages live from Steam
+- **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
+- **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.
+- **Free, but not out yet:** such packages are remembered and added once they are released. What was missed while the program was closed is made up for at the next start.
+- **You decide:** eight options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
+
+## [4.2.4] – 2026-12-22
+
+### Fixed – Free Packages after an update
+- **Carries on without a saved login too:** if “Remember Steam login” was off, Free Packages could stay switched off after an update, because two parts of the program read the login from the Mini-Browser at the same moment and got in each other's way. Now one waits for the other.
+- **A slow start does no harm:** the Flutter app waits until the library and the login are there instead of silently leaving Free Packages out.
+
 ## [4.2.3] – 2026-12-22
 
 ### Fixed – Automatic updates and Free Packages
