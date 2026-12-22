@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [1.8.2] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [1.8.1] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

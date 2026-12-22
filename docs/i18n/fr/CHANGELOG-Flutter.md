@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.8.2] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [1.8.1] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

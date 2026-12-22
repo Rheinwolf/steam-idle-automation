@@ -301,14 +301,14 @@ class ViewTests(unittest.TestCase):
         games = [Game(1, "running", 4 * 60), Game(2, "waiting"), Game(3, "done", 12 * 60), Game(4, "open", 6 * 60),
                  Game(5, "excluded"), Game(6, "tool", kind=KIND_APP)]
         snap = Snapshot([JobView(1, "running", "running", 3600, 3600, 7200)], [Game(2, "waiting")], [], 0, 2, 0,
-                        completed={4: 1800})
-        view = build_view(games, s, set(), snap, {4: 1800}, active=True)
+                        completed={4: 7.0})
+        view = build_view(games, s, set(), snap, {4: 6.5}, active=True)
         states = {r.appid: r.state for r in view.rows}
         self.assertEqual(states, {1: ROW_RUNNING, 2: ROW_WAITING, 3: ROW_DONE, 4: ROW_OPEN,
                                   5: ROW_EXCLUDED, 6: ROW_FILTERED})
         played = {r.appid: round(r.played_hours, 2) for r in view.rows}
         self.assertEqual(played[1], 5.0)  # 4 h from Steam + 1 h idled now
-        self.assertEqual(played[4], 7.0)  # 6 h + 2 × 30 min from earlier runs
+        self.assertEqual(played[4], 7.0)  # the highest number an earlier run reached, not the sum
         # one list by hours (least time left first): open 7 h, running 5 h, waiting 0 h
         self.assertEqual([r.appid for r in view.rows][:3], [4, 1, 2])
         # counted: 1 (0.5), 2 (0), 3 (1), 4 (0.7) -> 2.2 / 4

@@ -297,6 +297,7 @@ steam-idle serve playtime
 | 1.7.9 | La nouvelle fenêtre est rangée et compacte : entrées de menu propres, paramètres centrés, zoom des listes et de la fenêtre | ✅ |
 | 1.8.0 | Les mises à jour automatiques n'attendent plus Free Packages, qui reprend ensuite là où il en était | ✅ |
 | 1.8.1 | Free Packages continue aussi après une mise à jour quand la connexion Steam n'est pas enregistrée | ✅ |
+| 1.8.2 | Le temps de jeu n'est compté qu'une fois : heures justes après une mise à jour, un arrêt ou une pause | ✅ |
 
 ## Communauté
 

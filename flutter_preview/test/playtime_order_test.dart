@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/eta.dart';
+import 'package:steam_idle_preview/core/handoff.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
 import 'package:steam_idle_preview/models.dart';
 
@@ -84,6 +87,17 @@ void main() {
     expect(EtaEngine.runSecondsForGame(game, cfg), closeTo((8 + 0.1) * 3600, 1));
     // Steam already reported more than our own count -> keep Steam's value.
     expect(RunControl.creditedPlaytimeMinutes(20 * 60, 600, 3600), 20 * 60);
+  });
+
+  test('a game started at 0 h is counted once after an update took it over', () {
+    // The hand-over file keeps the 0 minutes from the start of the run. Steam's library
+    // already contains 7.5 h of it: that must not become the start and be added again.
+    final rec = HandoffJob(
+      mode: 'idle', appid: 1, name: 'x', pid: 1, created: '', stopFile: 's', seconds: 26 * 3600, startedWall: 1,
+    ).withInfo(name: 'x', playtimeMinutes: 0);
+    final back = HandoffJob.fromJson(jsonDecode(jsonEncode(rec.toJson())) as Map<String, dynamic>);
+    expect(back!.playtimeMinutes, 0);
+    expect(RunControl.creditedPlaytimeMinutes(450, back.playtimeMinutes, 8 * 3600), 8 * 60);
   });
 
   test('a game already at the target is never started again', () {
