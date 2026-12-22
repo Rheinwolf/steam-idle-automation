@@ -40,6 +40,13 @@ Cria coleções extras na Steam por regras que você marca: gênero, faixas de t
 ## 🧹 Sobras da Steam
 Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinstalados (ligado por padrão, `cleanup_steam_leftovers`). Botões *Limpar sobras da Steam* e *Reiniciar Steam*.
 
+## 👥 Contas Steam (4.0.2)
+- **Um clique em vez de entrar de novo:** *Configurações → Contas Steam* mostra as contas que a Steam já lembra neste PC. O programa para o que está rodando, fecha a Steam, define a outra conta e abre a Steam de novo. Senhas nunca são lidas, pedidas nem salvas.
+- **Cada conta guarda o que é dela:** jogos concluídos, histórico dos Free Packages, configurações de tempo de jogo e conquistas, exclusões, chave Web API e login da loja pertencem a uma conta e voltam com ela. Você escolhe o que fica separado. Se um programa troca de conta, o outro acompanha.
+- **Nada se perde:** as duas configurações da Steam são salvas antes de cada troca e restauradas se algo falhar, uma troca interrompida por uma falha é concluída no próximo início, e depois o programa verifica quem realmente entrou.
+- **Depois da troca**, nada começa por padrão; se quiser, o que rodava antes ou o que rodou por último nessa conta. Em *Avançado*: tempos de espera, número de backups, modo offline, abrir a Steam minimizada, mostrar nomes de login (`account_*` no `config.json`).
+- Adicionar uma conta: no Steam, escolha “Trocar de conta” (não “Sair”), entre uma vez e marque “Lembrar de mim”.
+
 ## 🔎 Busca na loja (3.9.2)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
 

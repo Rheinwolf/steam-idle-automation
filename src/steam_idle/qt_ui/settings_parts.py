@@ -24,6 +24,7 @@ from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
 from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
+from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
 from .part_cache import CachePlace, CacheTable
@@ -605,4 +606,5 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
+    "accounts": Accounts, "account_backups": AccountBackups,
 }

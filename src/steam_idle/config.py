@@ -203,9 +203,26 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
                     found_any = True
                 except OSError:
                     pass
+        _copy_accounts(src / "accounts", target_dir / "accounts", overwrite)
         if found_any:
             break
     return copied
+
+
+def _copy_accounts(source: Path, target: Path, overwrite: bool) -> None:
+    """v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)."""
+    top, goal = os.path.abspath(source), os.path.abspath(target)
+    names = [os.path.relpath(f, top) for f in (*Path(top).glob("*.json"), *Path(top).glob("*/*.json"))]
+    try:
+        for name in names:
+            src_file, dst_file = os.path.abspath(os.path.join(top, name)), os.path.abspath(os.path.join(goal, name))
+            if not src_file.startswith(top + os.sep) or not dst_file.startswith(goal + os.sep):
+                continue
+            if overwrite or not os.path.isfile(dst_file):
+                os.makedirs(os.path.dirname(dst_file), exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+    except OSError:
+        pass
 
 
 DATA_DIR = resolve_data_dir()
@@ -606,6 +623,19 @@ class Settings:
     other_device_error_minutes: int = 15   # go on after N minutes without an answer, 0 = keep waiting
     other_device_nonsteam: bool = False    # count non-Steam games too (device list only)
     other_device_skip_devices: list[str] = field(default_factory=list)  # device names that do not count
+    # v4.0.2 switching between your own Steam accounts (see account_switch.py)
+    account_confirm: bool = True           # ask before switching
+    account_after: str = "none"            # none | same (what was running) | last (what ran last on that account)
+    account_parts: list[str] = field(default_factory=lambda: ["lists", "free", "targets", "library"])  # separate per account
+    account_start_steam: bool = True       # start Steam again afterwards
+    account_silent: bool = True            # … minimized
+    account_go_online: bool = True         # turn off Steam's offline mode for the chosen account
+    account_show_login: bool = False       # show the login names in the list
+    account_allow_unsaved: bool = False    # also accounts whose login Steam does not remember
+    account_force_close: bool = False      # end Steam by force when it does not close in time
+    account_shutdown_seconds: int = 60     # 10-600
+    account_login_seconds: int = 120       # wait for the sign-in, 10-900
+    account_backup_keep: int = 10          # backups of the Steam settings, 0 = all
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened

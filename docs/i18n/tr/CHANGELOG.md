@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.2] – 2026-12-21
+
+### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
+- **Giriş yapmak yerine tek tık:** *Ayarlar → Steam hesapları*, Steam'in bu bilgisayarda zaten hatırladığı hesapları gösterir. Program çalışanları durdurur, Steam'i kapatır, diğer hesabı ayarlar ve Steam'i yeniden başlatır. Parolalar asla okunmaz, sorulmaz veya kaydedilmez.
+- **Her hesap kendi verilerini korur:** biten oyunlar, Free Packages geçmişi, oyun süresi ve başarım ayarları, hariç tutulanlar, Web API anahtarı ve mağaza girişi tek bir hesaba aittir ve onunla geri gelir. Neyin ayrı tutulacağını sen seçersin. Bir program hesap değiştirirse diğeri de onu izler.
+- **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
+- **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar

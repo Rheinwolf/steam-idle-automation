@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | 開 / 關 / 關 | 切換前詢問 / 顯示登入名稱 / 也允許未記住登入的帳戶（Steam 會詢問密碼） |
+| `account_after` | `none` (`same`, `last`) | Steam 帳戶 – 切換之後: `none` = 不啟動任何功能, `same` = 繼續之前執行的功能, `last` = 啟動該帳戶上次執行的功能 |
+| `account_parts` | `lists, free, targets, library` | 每個帳戶分開儲存: `lists` = 已完成的遊戲, `free` = Free Packages 歷史, `targets` = 遊戲時數和成就設定, `library` = 排除項目和收藏庫篩選 |
+| `account_start_steam` / `account_silent` / `account_go_online` | 開 / 開 / 開 | 之後重新啟動 Steam / 最小化啟動 Steam / 為該帳戶關閉 Steam 離線模式 |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 關 / 60 / 120 / 10 | Steam 無法關閉時強制結束（雲端存檔可能不完整） / 等待 Steam 關閉的秒數 / 等待登入的秒數 / 保留的備份數（0 = 全部） |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |

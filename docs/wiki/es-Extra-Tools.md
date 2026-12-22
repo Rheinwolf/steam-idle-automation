@@ -40,6 +40,13 @@ Crea colecciones de Steam adicionales según reglas que marques: género, grupos
 ## 🧹 Restos de Steam
 Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos desinstalados (activado por defecto, `cleanup_steam_leftovers`). Botones *Limpiar restos de Steam* y *Reiniciar Steam*.
 
+## 👥 Cuentas de Steam (4.0.2)
+- **Un clic en lugar de iniciar sesión:** *Ajustes → Cuentas de Steam* muestra las cuentas que Steam ya recuerda en este PC. El programa detiene lo que está en marcha, cierra Steam, pone la otra cuenta y vuelve a abrir Steam. Las contraseñas nunca se leen, se piden ni se guardan.
+- **Cada cuenta conserva lo suyo:** juegos terminados, historial de Free Packages, ajustes de tiempo de juego y logros, exclusiones, clave Web API e inicio de sesión de la tienda pertenecen a una cuenta y vuelven con ella. Tú eliges qué se separa. Si un programa cambia de cuenta, el otro lo sigue.
+- **No se pierde nada:** los dos ajustes de Steam se guardan antes de cada cambio y se restauran si algo falla, un cambio interrumpido por un cierre inesperado se termina en el siguiente inicio, y después el programa comprueba quién ha iniciado sesión de verdad.
+- **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
+- Añadir una cuenta: en Steam elige «Cambiar de cuenta» (no «Cerrar sesión»), inicia sesión una vez y marca «Recordarme».
+
 ## 🔎 Búsqueda en la tienda (3.9.2)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).
 

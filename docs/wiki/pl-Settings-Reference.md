@@ -29,6 +29,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `test_appid` | 480 | gra dla przycisku testu |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
+| `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |
+| `account_parts` | `lists, free, targets, library` | Osobno dla każdego konta: `lists` = Ukończone gry, `free` = Historia Free Packages, `targets` = Ustawienia czasu gry i osiągnięć, `library` = Wykluczenia i filtry biblioteki |
+| `account_start_steam` / `account_silent` / `account_go_online` | wł. / wł. / wł. | Potem ponownie uruchom Steam / Uruchamiaj Steam zminimalizowany / Wyłącz tryb offline Steam dla konta |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | wył. / 60 / 120 / 10 | Wymuś zakończenie Steam, jeśli się nie zamknie (zapisy w chmurze mogą być niepełne) / Ile sekund czekać na zamknięcie Steam / Ile sekund czekać na zalogowanie / Ile kopii zachować (0 = wszystkie) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |

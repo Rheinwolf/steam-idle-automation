@@ -40,6 +40,13 @@ Crée des collections Steam supplémentaires selon les règles cochées : genre,
 ## 🧹 Restes de Steam
 Supprime les dossiers `shadercache` vides et les clés de registre orphelines de jeux désinstallés (activé par défaut, `cleanup_steam_leftovers`). Boutons *Nettoyer les restes Steam* et *Redémarrer Steam*.
 
+## 👥 Comptes Steam (4.0.2)
+- **Un clic au lieu d'une connexion :** *Paramètres → Comptes Steam* affiche les comptes que Steam a déjà mémorisés sur ce PC. Le programme arrête ce qui tourne, ferme Steam, règle l'autre compte et relance Steam. Les mots de passe ne sont jamais lus, demandés ni enregistrés.
+- **Chaque compte garde ses données :** jeux terminés, historique des Free Packages, réglages de temps de jeu et de succès, exclusions, clé Web API et connexion au magasin appartiennent à un compte et reviennent avec lui. Vous choisissez ce qui reste séparé. Si un programme change de compte, l'autre suit.
+- **Rien ne se perd :** les deux réglages de Steam sont sauvegardés avant chaque changement et remis en place en cas d'erreur, un changement interrompu par un plantage est terminé au démarrage suivant, puis le programme vérifie qui est vraiment connecté.
+- **Après le changement**, rien ne démarre par défaut ; au choix, ce qui tournait avant ou ce qui tournait en dernier sur ce compte. Sous *Avancé* : temps d'attente, nombre de sauvegardes, mode hors ligne, Steam réduit au démarrage, noms de connexion (`account_*` dans `config.json`).
+- Ajouter un compte : dans Steam, choisissez « Changer de compte » (pas « Se déconnecter »), connectez-vous une fois et cochez « Se souvenir de moi ».
+
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

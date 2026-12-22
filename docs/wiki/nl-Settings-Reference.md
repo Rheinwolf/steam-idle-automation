@@ -29,6 +29,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `test_appid` | 480 | game voor de testknop |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | aan / uit / uit | Vragen voor het wisselen / Inlognamen tonen / Ook accounts zonder onthouden login toestaan (Steam vraagt dan om het wachtwoord) |
+| `account_after` | `none` (`same`, `last`) | Steam-accounts – Na het wisselen: `none` = Niets starten, `same` = Doorgaan met wat eerder draaide, `last` = Starten wat het laatst op dat account draaide |
+| `account_parts` | `lists, free, targets, library` | Apart voor elk account: `lists` = Voltooide spellen, `free` = Geschiedenis van Free Packages, `targets` = Instellingen voor speeltijd en prestaties, `library` = Uitsluitingen en bibliotheekfilters |
+| `account_start_steam` / `account_silent` / `account_go_online` | aan / aan / aan | Steam daarna weer starten / Steam geminimaliseerd starten / Offlinemodus van Steam voor het account uitschakelen |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | uit / 60 / 120 / 10 | Steam geforceerd beëindigen als het niet sluit (cloudsaves kunnen onvolledig zijn) / Seconden wachten tot Steam gesloten is / Seconden wachten op het aanmelden / Back-ups bewaren (0 = alle) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |

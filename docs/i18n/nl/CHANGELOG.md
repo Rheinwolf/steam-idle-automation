@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.2] – 2026-12-21
+
+### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts
+- **Eén klik in plaats van inloggen:** *Instellingen → Steam-accounts* toont de accounts die Steam op deze pc al onthoudt. Het programma stopt wat er loopt, sluit Steam, stelt het andere account in en start Steam opnieuw. Wachtwoorden worden nooit gelezen, gevraagd of opgeslagen.
+- **Elk account houdt zijn eigen spullen:** voltooide games, geschiedenis van Free Packages, instellingen voor speeltijd en achievements, uitsluitingen, Web API-sleutel en winkellogin horen bij één account en komen ermee terug. Jij kiest wat gescheiden blijft. Wisselt het ene programma, dan volgt het andere.
+- **Er gaat niets verloren:** de twee Steam-instellingen worden vóór elke wissel geback-upt en bij een fout teruggezet, een door een crash onderbroken wissel wordt bij de volgende start afgemaakt, en daarna controleert het programma wie er echt is ingelogd.
+- **Na de wissel** start er standaard niets; als je wilt wat er eerder liep of wat het laatst op dat account liep. Onder *Geavanceerd*: wachttijden, aantal back-ups, offlinemodus, Steam geminimaliseerd starten, inlognamen tonen (`account_*` in `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Nieuw – Savegames in gewone taal, cheatmenu en mods

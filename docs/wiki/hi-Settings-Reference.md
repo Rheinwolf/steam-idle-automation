@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): सहज स्क्रॉल, पूरी पंक्तियों पर रुकना, प्रति व्हील-चरण पंक्तियाँ, पंक्ति की ऊँचाई, टेक्स्ट का आकार |
 | `test_appid` | 480 | टेस्ट बटन का गेम |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | चालू / बंद / बंद | बदलने से पहले पूछें / लॉगिन नाम दिखाएँ / बिना याद रखे लॉगिन वाले खाते भी चलने दें (Steam तब पासवर्ड पूछेगा) |
+| `account_after` | `none` (`same`, `last`) | Steam खाते – बदलने के बाद: `none` = कुछ शुरू न करें, `same` = जो चल रहा था उसे जारी रखें, `last` = उस खाते पर जो आख़िर में चला था उसे शुरू करें |
+| `account_parts` | `lists, free, targets, library` | हर खाते के लिए अलग: `lists` = पूरे हुए गेम, `free` = Free Packages का इतिहास, `targets` = खेल-समय और उपलब्धि सेटिंग्स, `library` = अपवाद और लाइब्रेरी फ़िल्टर |
+| `account_start_steam` / `account_silent` / `account_go_online` | चालू / चालू / चालू | बाद में Steam फिर शुरू करें / Steam को छोटा करके शुरू करें / खाते के लिए Steam का ऑफ़लाइन मोड बंद करें |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | बंद / 60 / 120 / 10 | Steam बंद न हो तो ज़बरदस्ती समाप्त करें (क्लाउड सेव अधूरे रह सकते हैं) / Steam के बंद होने तक प्रतीक्षा के सेकंड / साइन-इन की प्रतीक्षा के सेकंड / कितने बैकअप रखें (0 = सभी) |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |

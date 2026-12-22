@@ -274,6 +274,7 @@ steam-idle serve playtime
 | 3.9.9 | Assistenti IA anche nel programma Flutter; vero plugin per Claude in ogni versione; finestra di connessione con spie | ✅ |
 | 4.0.0 | Salvataggi in chiaro, menu trucchi per 20 giochi, mod dal proprio repository GitHub (solo giochi offline) | ✅ |
 | 4.0.1 | Nuova finestra Python (Qt) con design, luce in movimento e scorrimento fluido; la finestra classica resta disponibile | ✅ |
+| 4.0.2 | Passare da un proprio account Steam all'altro senza password; ogni account con le sue liste e impostazioni | ✅ |
 
 ## Comunità
 

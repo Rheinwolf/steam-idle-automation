@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'ai_panel.dart';
 import 'core/achievement_view.dart';
 import 'core/stats_editor.dart';
-import 'core/safe_store.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
@@ -26,8 +25,12 @@ import 'core/free_filter.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'accounts_card.dart';
+import 'core/account_switch.dart';
 import 'core/game_cheats.dart';
 import 'core/other_device.dart';
+import 'core/safe_store.dart';
+import 'core/steam_paths.dart';
 import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
@@ -80,7 +83,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.0.1';
+const String kAppVersion = '4.0.2';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -433,6 +436,15 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v4.0.2: switching between Steam accounts
+  AccOptions _accOpts = AccOptions.defaults;
+  bool _accBusy = false;
+  String _accStatus = '';
+  String _accActive = ''; // whose lists this window shows
+  int _accGen = 0; // a new number rebuilds the cards that belong to one account
+  bool _accRecovered = false;
+  DateTime? _accNextCheck;
+  bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
   final OdProber _odProber = OdProber();
@@ -658,6 +670,7 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) {
       unawaited(_checkOwnPlay());
       unawaited(_checkOtherDevice());
+      unawaited(_accFollow());
     });
     // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
     _schedTimer = Timer(const Duration(seconds: 20), () {
@@ -3276,6 +3289,169 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  // -- Switching between Steam accounts (v4.0.2) ---------------------------------
+  /// Nothing may start while the account changes.
+  bool _accBlocked() {
+    if (_accBusy) _showToast(accT('acc_busy'));
+    return _accBusy;
+  }
+
+  Future<(List<SteamAccount>, String)> _accLoad() async {
+    final steam = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    final accounts = readAccounts(steam?.path);
+    return (accounts, await _accOwner(accounts));
+  }
+
+  /// Whose lists are loaded: the noted account, else the SteamID in the settings, else Steam's.
+  Future<String> _accOwner(List<SteamAccount> accounts) async {
+    final noted = await ProfileStore(_dataDir).active();
+    if (noted.isNotEmpty) return noted;
+    if (validSteamId(_userConfig.steamId)) return _userConfig.steamId;
+    return accounts.where((a) => a.mostRecent).map((a) => a.steamId).followedBy(const ['']).first;
+  }
+
+  void _accSay(String text) {
+    if (!mounted || _disposed) return;
+    setState(() => _accStatus = text);
+    _addLog(text, tag: 'accounts');
+  }
+
+  List<String> get _accRunning => [
+        for (final m in const ['playtime', 'achievements', 'cards', 'free'])
+          if (_schedRunning(m)) m,
+      ];
+
+  Future<void> _accStopAll() async {
+    if (_playtimeRunning) await _togglePlaytimeBatch();
+    if (_achRunning) await _toggleAchBatch();
+    _cardFarmer?.stop();
+    if (_freeRunning) await _toggleFreeAutoClaim();
+    _scanningFreeStore = false;
+  }
+
+  Future<void> _accSwitch(SteamAccount a, {required bool listsOnly}) async {
+    if (_accBlocked()) return;
+    if (_accOpts.on('account_confirm')) {
+      final ok = await _confirm(
+        title: accT('acc_title'),
+        message: accT(listsOnly ? 'acc_confirm_lists' : 'acc_confirm', {'name': a.name}),
+      );
+      if (!ok || !mounted || _accBusy) return;
+    }
+    var modes = _accRunning;
+    setState(() => _accBusy = true);
+    _workerMgr.blocked = true;
+    AccOutcome out;
+    try {
+      _accSay(accT(modes.isEmpty ? 'acc_busy' : 'acc_stopping'));
+      await _accStopAll();
+      const owners = ['idle', 'achievements', 'cards', 'test'];
+      for (final owner in owners) {
+        await _workerMgr.stopOwner(owner);
+      }
+      bool waiting() =>
+          owners.any((o) => _workerMgr.activeCountForOwner(o) > 0) ||
+          _accRunning.isNotEmpty || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
+      final until = DateTime.now().add(const Duration(seconds: 90));
+      while (waiting() && DateTime.now().isBefore(until)) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        if (!mounted || _disposed) return;
+      }
+      if (waiting()) {
+        _accSay(accT('acc_stop_timeout'));
+        return;
+      }
+      final (accounts, old) = await _accLoad();
+      final steam = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+      if (listsOnly) {
+        try {
+          await ProfileStore(_dataDir).swap(old, a.steamId, parts: _accOpts.parts, modes: modes);
+          out = AccOutcome('lists', account: a);
+        } catch (e) {
+          out = AccOutcome('profile_failed', account: a, detail: '$e');
+        }
+      } else if (steam == null || accounts.isEmpty) {
+        out = AccOutcome('steam_not_found', account: a);
+      } else {
+        out = await AccountSwitcher(steam.path, _dataDir, _accOpts).switchTo(a.steamId,
+            old: old, modes: modes, onStep: (s) => _accSay(accT('acc_step_$s', {'name': a.name})));
+      }
+      if (!mounted || _disposed) return;
+      await _accReload(); // also after a failure: the files were put back
+    } finally {
+      _workerMgr.blocked = false;
+      if (mounted && !_disposed) {
+        setState(() {
+          _accBusy = false;
+          _accGen++;
+        });
+      }
+    }
+    if (!mounted || _disposed) return;
+    final text = accT('acc_res_${out.code}', {'name': a.name, 'detail': out.detail});
+    _accSay(text);
+    _showToast(text);
+    if (!listsOnly && !out.switched) return;
+    if (_userConfig.apiKey.isEmpty) _addLog(accT('acc_new_key'), tag: 'accounts');
+    // Never start anything on an account nobody confirmed.
+    if (_accOpts.after == 'none' || !const {'lists', 'ok'}.contains(out.code)) return;
+    if (_accOpts.after == 'last') modes = await ProfileStore(_dataDir).lastModes(a.steamId);
+    for (final m in const ['playtime', 'achievements', 'cards', 'free']) {
+      if (modes.contains(m) && _usingRealSteam) await _schedStart(m);
+    }
+  }
+
+  /// Files -> memory and form. What this window knew about the previous account is dropped.
+  Future<void> _accReload() async {
+    for (final name in const ['config.json', 'done.json', 'achievements_done.json', 'claimed_free.json', 'free_watch.json']) {
+      SafeStore.forget(SteamPaths.join([_dataDir, name]));
+    }
+    _accActive = await ProfileStore(_dataDir).active();
+    setState(() {
+      _games = [];
+      _freePackages = [];
+      _doneIds.clear();
+      _achDoneIds.clear();
+      _achFailedIds.clear();
+      _ptStartMinutes.clear();
+      _libraryOwnedIds = {};
+      _loginRestoreTried = false;
+      _lastAutoRefresh = null;
+    });
+    await _loadRealSteamLibrary(silentIfEmpty: true);
+    if (!mounted || _disposed) return;
+    // An empty library leaves the form alone – it must never keep the other account's login.
+    final c = _userConfig;
+    _apiKeyCtrl.text = c.apiKey;
+    _steamIdCtrl.text = c.steamId;
+    _freeSessionIdCtrl.text = c.freeSessionId;
+    _freeLoginSecureCtrl.text = c.freeSteamLoginSecure;
+    _excludedCtrl.text = (c.excluded.toList()..sort()).join(', ');
+    _extraAppIdsCtrl.text = c.extraAppIds.join(', ');
+  }
+
+  /// The Python app shares these files: follow it when it switched.
+  Future<void> _accFollow() async {
+    final now = DateTime.now();
+    if (_accBusy || _disposed || !mounted || !_usingRealSteam || _loadingSteam) return;
+    if (_accNextCheck != null && now.isBefore(_accNextCheck!)) return;
+    _accNextCheck = now.add(const Duration(seconds: 10));
+    final store = ProfileStore(_dataDir);
+    if (store.busy) return; // the other app is in the middle of it
+    final active = await store.active();
+    if (active.isEmpty || active == _accActive || _accBusy || !mounted) return;
+    if (_accRunning.isNotEmpty) {
+      await _accStopAll(); // what runs belongs to the other account; load once it ended
+      return;
+    }
+    await _accReload();
+    if (!mounted || _disposed) return;
+    final (accounts, _) = await _accLoad();
+    final name = accounts.where((a) => a.steamId == active).map((a) => a.name).followedBy([active]).first;
+    setState(() => _accGen++);
+    _accSay(accT('acc_external', {'name': name}));
+  }
+
   // -- Playing on another device (v3.9.5) --------------------------------------
   /// Text of this feature (same texts as the Python app); fills named placeholders.
   String odT(String key, [Map<String, Object?> args = const {}]) {
@@ -3615,7 +3791,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Every 15 seconds: which function may run now? Pauses, stops, starts and caps them.
   Future<void> _checkSchedule() async {
-    if (_disposed || !mounted) return;
+    if (_disposed || !mounted || _accBusy) return;
     final now = DateTime.now();
     if (!_schedEnabled || _schedRules.isEmpty) {
       _schedWatcher.reset();
@@ -4113,6 +4289,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<bool> _startCardFarming() async {
     if (_cardFarmer != null) return true;
+    if (_accBlocked()) return false;
     final steamId = _cardSteamId;
     if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
       _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
@@ -7167,6 +7344,12 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _loadRealSteamLibrary({bool silentIfEmpty = false}) async {
     setState(() => _loadingSteam = true);
     try {
+      if (!_accRecovered) {
+        _accRecovered = true;
+        final store = ProfileStore(ConfigStore.activeDataDir());
+        await store.recover(); // v4.0.2: finish an account switch that a crash interrupted
+        _accActive = await store.active();
+      }
       final userState = await ConfigStore.loadReadOnly(asBaseline: true);
       DebugLogger.instance.showDebugInWindow = userState.config.debugShowInWindow;
       DebugLogger.instance.setSecrets([
@@ -7325,6 +7508,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
           _odShowNumbers();
@@ -7758,6 +7942,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_afterRunCleanup());
       return;
     }
+    if (_accBlocked()) return;
     if (_canRunNativeSteamworks) {
       unawaited(Autostart.markRunning(_dataDir, 'playtime'));
       setState(() {
@@ -7972,7 +8157,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _runSteamMiniBrowserLogin() async {
-    if (_loginActive) return;
+    if (_loginActive || _accBlocked()) return;
     setState(() => _loginActive = true);
     final profileDir =
         '$_dataDir${Platform.pathSeparator}steam_login_profile';
@@ -8027,6 +8212,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_afterRunCleanup());
       return;
     }
+    if (_accBlocked()) return;
     if (_canRunNativeSteamworks && !_freeRunning && !confirmed) {
       final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
       final pace = _userConfig.paceOptions;
@@ -8109,6 +8295,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⏹ Free Packages Pipeline gestoppt.'));
       return;
     }
+    if (_accBlocked()) return;
     setState(() {
       _freeRunning = true;
       _freeClaimPauseReason = '';
@@ -8119,7 +8306,8 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     _showToast(tr('🚀 Free Packages gestartet – holt nur Pakete (Achievements und Spielzeit startest du in ihren Tabs).'));
-    unawaited(_runRealFreeLoop());
+    _freeLoopActive = true;
+    unawaited(_runRealFreeLoop().whenComplete(() => _freeLoopActive = false));
   }
 
   /// Waits [duration] while showing [reason] plus a live countdown in the
@@ -15643,6 +15831,7 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 11 (v3.9.7): unlock pace like a real playthrough
           _settingsCard(p, '🎯 ${paceT('pace_group')}', [
             UnlockPacingCard(
+              key: ValueKey('pace_card_$_accGen'),
               palette: p,
               options: _paceOpts,
               onChanged: (o) => setState(() => _paceOpts = o),
@@ -15653,6 +15842,26 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 12 (v3.9.9): AI assistants (MCP)
           _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
             AiPanel(ai: _ai, p: p, confirm: _confirm),
+          ]),
+          // Card 13 (v4.0.2): switching between Steam accounts
+          _settingsCard(p, '👥 ${accT('acc_title')}', [
+            AccountsCard(
+              palette: p,
+              options: _accOpts,
+              onOptions: (patch) {
+                setState(() => _accOpts = _accOpts.patched(patch));
+                _saveUiPref(_accOpts.toConfig());
+              },
+              load: _accLoad,
+              onSwitch: (a, {required listsOnly}) => unawaited(_accSwitch(a, listsOnly: listsOnly)),
+              onOpenBackups: () {
+                final dir = Directory(ProfileStore(_dataDir).backups)..createSync(recursive: true);
+                _openFolder(dir.path);
+              },
+              busy: _accBusy,
+              status: _accStatus,
+              generation: _accGen,
+            ),
           ]),
           ]),
         ],
@@ -16590,7 +16799,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _maybeRunFreeWatch() {
-    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam) return;
+    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam || _accBusy) return;
     if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatchWhenQuiet());
   }
 
@@ -16603,7 +16812,7 @@ class _PreviewShellState extends State<PreviewShell>
         _ffWatchAfter = DateTime.now().add(const Duration(minutes: 1));
         return;
       }
-      if (!mounted || _freeWatchBusy || _freeRunning) return;
+      if (!mounted || _freeWatchBusy || _freeRunning || _accBusy) return;
     }
     await _runFreeWatch();
   }

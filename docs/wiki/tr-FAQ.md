@@ -11,6 +11,9 @@ Hayır. Yalnızca *bir* kurulu oyun işe yarar, çünkü onun `steam_api64.dll` 
 **Bu arada normal oynayabilir miyim?**
 Evet. 3.1.6'dan beri siz oynarken idle duraklar. Steam idle edilen oyunu arkadaşlarınıza "oynuyor" gösterebilir. 3.9.5'ten beri başka bir cihazda, örneğin Steam Deck'te oynarken de duraklar.
 
+**Birden fazla Steam hesabı kullanabilir miyim?**
+Evet, 4.0.2'den beri: *Ayarlar → Steam hesapları*, Steam'in zaten hatırladığı hesaplar arasında parolasız geçiş yapar. Aynı anda yalnızca bir hesap açıktır, bu yüzden yalnızca biri idle yapar.
+
 **Neden 30 oyun, daha fazla değil?**
 Steam hesap başına aynı anda 32'ye izin verir. 30 size yer bırakır.
 

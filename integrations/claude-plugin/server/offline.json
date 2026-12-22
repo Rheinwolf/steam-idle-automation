@@ -1,9 +1,9 @@
 {
- "bridgeVersion": "3.9.9",
+ "bridgeVersion": "4.0.2",
  "serverInfo": {
   "name": "steam-idle-automation",
   "title": "Steam Idle Automation",
-  "version": "3.9.9"
+  "version": "4.0.2"
  },
  "protocolVersions": [
   "2025-11-25",

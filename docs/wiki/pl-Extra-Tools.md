@@ -40,6 +40,13 @@ Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czas
 ## 🧹 Resztki Steam
 Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych gier (domyślnie włączone, `cleanup_steam_leftovers`). Przyciski *Wyczyść resztki Steam* i *Uruchom ponownie Steam*.
 
+## 👥 Konta Steam (4.0.2)
+- **Jedno kliknięcie zamiast logowania:** *Ustawienia → Konta Steam* pokazuje konta, które Steam na tym komputerze już pamięta. Program zatrzymuje to, co działa, zamyka Steam, ustawia drugie konto i uruchamia Steam ponownie. Hasła nigdy nie są odczytywane, wymagane ani zapisywane.
+- **Każde konto zachowuje swoje dane:** ukończone gry, historia Free Packages, ustawienia czasu gry i osiągnięć, wykluczenia, klucz Web API i logowanie do sklepu należą do jednego konta i wracają razem z nim. Ty wybierasz, co ma być osobno. Gdy jeden program zmieni konto, drugi podąży za nim.
+- **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
+- **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
+- Dodawanie konta: w Steam wybierz „Zmień konto” (nie „Wyloguj”), zaloguj się raz i zaznacz „Zapamiętaj mnie”.
+
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

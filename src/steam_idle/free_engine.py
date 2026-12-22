@@ -99,6 +99,7 @@ class FreeEngine(ClaimMixin):
         self._hand_over, self._new_login = claimed, new_login
         self._eta_stats, self._catalog = eta_stats, catalog_source
         self.closed = threading.Event()
+        self.held = False                         # the Steam account is changing: nothing may start
 
         self._lock = threading.RLock()            # list, states, counters
         self._claimed_lock = threading.RLock()    # claimed_free.json
@@ -216,6 +217,36 @@ class FreeEngine(ClaimMixin):
                 ready_at = time.monotonic() + max(0.25 if self.visible else 2.0, 6 * cost)
             else:
                 self.closed.wait(min(0.2, max(0.05, left)))
+
+    # -- another Steam account -----------------------------------------------------------------------
+    @property
+    def working(self) -> bool:
+        """Something still asks Steam or writes files with the present login."""
+        return bool(self.claiming or self.scanning or self._status.watching or self._single_keys)
+
+    def hold(self, on: bool) -> None:
+        """Stop everything and start nothing until ``hold(False)``."""
+        self.held = on
+        if on:
+            self.stop_claiming()
+            self._scan_stop.set()
+
+    def _blocked(self) -> bool:
+        if self.held:
+            self.notice(self.t("acc_busy"), True)
+        return self.held
+
+    def account_changed(self) -> None:
+        """The files belong to another account now: forget what was only known about the last one."""
+        with self._lock:
+            self.states, self.imported = {}, []
+        self._userdata = None
+        self.forget_owned()
+        self.watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
+        self._watch_after = 0.0
+        self._set(claimed=0, imported=0, skipped=self._skipped_count())
+        self._drop_list()
+        self.reload_from_cache()
 
     def tick(self, now: float) -> None:
         """Once a second from the engine: watcher, play check, running time for the estimate."""
@@ -463,6 +494,8 @@ class FreeEngine(ClaimMixin):
 
     def scan(self, fresh: bool = False) -> bool:
         """Search the whole Store; carries on where the last search stopped, or from the start (``fresh``)."""
+        if self._blocked():
+            return False
         if not self.has_source():
             self.notice(self.t("free_need_source"), True)
             return False
@@ -744,7 +777,7 @@ class FreeEngine(ClaimMixin):
 
     def watch_now(self, manual: bool = True) -> None:
         """Ask Steam for current giveaways and add the new ones."""
-        if self._status.watching:
+        if self._status.watching or self._blocked():
             return
         if self.claiming:
             if manual:
@@ -768,7 +801,7 @@ class FreeEngine(ClaimMixin):
                            names=names))
                 results.update((i.key, "found") for i in new)
             for item in new if claim else []:
-                if self.closed.is_set():
+                if self.closed.is_set() or self.held:
                     break
                 if self.claiming:
                     self.log(t("free_watch_pipeline_took_over"))

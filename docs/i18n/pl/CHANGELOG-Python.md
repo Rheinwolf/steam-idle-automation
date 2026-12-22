@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.2] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +31 (`tests/test_account_switch.py`)
+
 ## [4.0.1] – 2026-12-22
 
 ### Zmieniono – Nowe okno (Qt)
@@ -229,6 +234,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Pakiety dla każdego wydania:** workflow *Record a deployment* sprawdza teraz także, czy wersja ma swój pakiet na ghcr.io. Jeśli go brakuje, buduje go raz z tagu tej wersji i publikuje. Brakowało tylko pakietu 0.1.1; wszystkie inne wydania już go miały.
 - **Wdrożenia dla każdego wydania:** wszystkie 111 wydań, od 0.1.1 do 3.5.7, jest teraz zapisanych jako wdrożenia na GitHubie z linkiem do strony wydania.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Zmieniono – Pliki .exe dla Windows nie wyglądają już dla Microsoft Defender jak złośliwe oprogramowanie
@@ -285,6 +291,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Dwa liczniki, każdy można włączyć lub wyłączyć:** *Cała biblioteka* sumuje każde osiągnięcie każdej posiadanej gry (jak dotąd). *Jak profil Steam* pomija gry, których strona w sklepie mówi „Steam is learning about this game” – Steam nie wlicza ich do liczby osiągnięć i ukończonych gier w profilu, dlatego profil pokazywał mniej. Oba przełączniki są w Ustawieniach obok *Naturalnego odblokowywania*; *Dlaczego dwie liczby?* wyjaśnia to szczegółowo.
 - **Jak aplikacja to ustala:** ponad 100 osiągnięć lub karty kolekcjonerskie Steam liczą się zawsze; w przeciwnym razie strona sklepu jest czytana raz (jedna strona co 2 sekundy, żeby Steam nigdy nie blokował) i zapamiętywana w `profile_features_cache.json` (wspólnym dla obu programów).
 - **Testy:** 9 nowych testów (`test_profile_features.py`), łącznie 579.
+
 ## [3.5.1] – 2026-12-20
 
 ### Dodano – Cel łączony: gry płatne według ceny, reszta według czasu gry
@@ -299,6 +306,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Jeden czas zakończenia dla wszystkiego:** Nowy pasek *Łączny pozostały czas (wszystkie tryby)* u góry przeglądu mówi, ile potrwa, aż Free Packages odbierze wszystko, wszystkie osiągnięcia zostaną odblokowane, a każda gra osiągnie docelowe godziny. Tryby działają równolegle, więc to nie suma trzech ETA, lecz moment, w którym kończy najwolniejszy tryb – *wąskie gardło*, podane obok daty.
 - **Celowo liczone równolegle:** odebrane gry przychodzą w zmierzonym tempie Free Packages, gra z osiągnięciami jest najpierw odblokowywana, a potem idlowana, Osiągnięcia i Czas gry zachowują własne limity i dzielą 32 miejsca Steama. Twój rytm dnia zamienia czas działania w prawdziwą datę. Gdy nic nie działa, pokazuje podgląd zaznaczonych kroków Free Packages. Najedź myszą, aby zobaczyć obliczenie krok po kroku.
 - **Testy:** 13 nowych testów (`test_total_eta.py`, przypadki wspólne z programem Flutter), łącznie 564.
+
 ## [3.4.9] – 2026-12-20
 
 ### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
@@ -447,6 +455,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Nowa strona Statystyki:** tytuły, grane vs. nigdy nieuruchomione, łączny czas gry, średnia i mediana na graną grę, wykres rozkładu czasu gry i najczęściej grane gry. Osiągnięcia: odblokowane z wszystkich, gry ukończone w 100%, rozpoczęte gry i średni postęp.
 - **Wartość konta jak w SteamDB:** wartość biblioteki w cenie normalnej, aktualnej i najniższej w historii (klucz IsThereAnyDeal), wartość nigdy nieuruchomionych gier, łączna cena za godzinę, ile gier już zaokrągla się do 0,00 €/h oraz dwie listy: najdroższe godziny i gry prawie przy 0,00 €/h. *Wczytaj ceny* pobiera ceny ze sklepu bez klucza API; własne ceny zawsze wygrywają.
 - **Testy:** 6 nowych testów (`test_stats_dashboard.py`), łącznie 396.
+
 ## [3.2.8] – 2026-12-19
 
 ### Bezpieczeństwo – Bezpieczniejsze aktualizacje i pilot w telefonie
@@ -619,6 +628,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Przenośny ZIP dla macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` zawiera tę samą podpisaną ad hoc `SteamIdleAutomation.app` co `.dmg` oraz krótką notatkę *First Launch*. Rozpakuj, trzymaj gdzie chcesz, uruchom (za pierwszym razem: prawy klik → *Otwórz*).
 - **Folder danych obok AppImage:** AppImage działa z tymczasowego folderu, który zmienia się przy każdym starcie. Program używa teraz jako własnego folderu tego, w którym leży plik `.AppImage`, więc *Folder danych → Obok programu* i położona obok `libsteam_api.so` działają.
 - **Sprawdzane w każdym pull requeście:** nowy test buduje i sprawdza AppImage (x86_64 + ARM64) oraz ZIP dla macOS. 4 nowe testy (`test_portable_builds.py`).
+
 ## [3.0.3] – 2026-12-19
 
 ### Naprawiono – Free Packages: prawdziwy limit Steam i jasne komunikaty błędów

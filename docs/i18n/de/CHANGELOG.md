@@ -9,6 +9,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.2] – 2026-12-21
+
+### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln
+- **Ein Klick statt Anmelden:** *Einstellungen → Steam-Konten* zeigt die Konten, die sich Steam auf diesem PC schon gemerkt hat. Das Programm stoppt, was läuft, schließt Steam, stellt das andere Konto ein und startet Steam neu. Passwörter werden nie gelesen, abgefragt oder gespeichert.
+- **Jedes Konto behält seine Sachen:** erledigte Spiele, Verlauf der Free Packages, Spielzeit- und Achievement-Einstellungen, Ausschlüsse, Web-API-Key und Store-Login gehören zu einem Konto und sind beim Zurückwechseln wieder da. Du wählst, was getrennt bleibt. Wechselt das eine Programm, zieht das andere mit.
+- **Nichts geht verloren:** Die beiden Steam-Einstellungen werden vor jedem Wechsel gesichert und bei einem Fehler zurückgelegt, ein durch einen Absturz unterbrochener Wechsel wird beim nächsten Start beendet, und danach prüft das Programm, wer wirklich angemeldet ist.
+- **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Neu – Spielstände im Klartext, Cheat-Menü und Mods

@@ -11,6 +11,9 @@ Non. Un *seul* jeu installé est utile, car son `steam_api64.dll` est emprunté 
 **Puis-je jouer normalement en même temps ?**
 Oui. Depuis 3.1.6, l'idle se met en pause pendant que vous jouez. Vos amis peuvent voir le jeu idlé comme « en jeu ». Depuis 3.9.5, aussi quand vous jouez sur un autre appareil, par exemple un Steam Deck.
 
+**Puis-je utiliser plusieurs comptes Steam ?**
+Oui, depuis la 4.0.2 : *Paramètres → Comptes Steam* passe sans mot de passe d'un compte mémorisé par Steam à un autre. Un seul compte est connecté à la fois, donc un seul idle à la fois.
+
 **Pourquoi 30 jeux et pas plus ?**
 Steam en autorise 32 simultanés par compte. 30 vous laisse de la marge.
 

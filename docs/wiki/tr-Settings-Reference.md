@@ -29,6 +29,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `test_appid` | 480 | test düğmesi için oyun |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | açık / kapalı / kapalı | Geçmeden önce sor / Giriş adlarını göster / Girişi hatırlanmayan hesaplara da izin ver (Steam parolayı sorar) |
+| `account_after` | `none` (`same`, `last`) | Steam hesapları – Geçişten sonra: `none` = Hiçbir şey başlatma, `same` = Önceden çalışanlara devam et, `last` = O hesapta son çalışanı başlat |
+| `account_parts` | `lists, free, targets, library` | Her hesap için ayrı: `lists` = Tamamlanan oyunlar, `free` = Free Packages geçmişi, `targets` = Oynama süresi ve başarım ayarları, `library` = Hariç tutulanlar ve kütüphane filtreleri |
+| `account_start_steam` / `account_silent` / `account_go_online` | açık / açık / açık | Sonra Steam'i yeniden başlat / Steam'i simge durumunda başlat / Hesap için Steam'in çevrimdışı modunu kapat |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | kapalı / 60 / 120 / 10 | Kapanmazsa Steam'i zorla sonlandır (bulut kayıtları eksik kalabilir) / Steam'in kapanması için beklenecek saniye / Giriş için beklenecek saniye / Saklanacak yedek sayısı (0 = hepsi) |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |

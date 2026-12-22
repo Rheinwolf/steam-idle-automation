@@ -75,7 +75,7 @@ class SteamLogin(QObject):
 
     def restore(self) -> None:
         """No cookies after a start or an update: read them quietly from the Mini-Browser's own login."""
-        if self.busy or self.configured or not self.win.live.engine.free.saved_login():
+        if self.busy or self.configured or not self.win.live.engine.free.saved_login() or self.win.live.engine.account_busy:
             return
         self._stop.clear()
         self._set_busy(True)

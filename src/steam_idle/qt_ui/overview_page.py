@@ -422,6 +422,20 @@ class OverviewPage(QWidget):
             self.win.live.load(True, silent=True)
         self.refresh()
 
+    def reread(self) -> None:
+        """Other settings are loaded (another Steam account): show them instead of writing the old ones back."""
+        s = self.win.settings
+        self.search_timer.stop()
+        widgets = [(self.search, lambda: self.search.setText(s.name_filter or ""))]
+        widgets += [(box, lambda b=box, k=key: b.setChecked(bool(getattr(s, k))))
+                    for (kind, key) in KIND_OPTIONS for box in (self.kind_boxes[kind],)]
+        for widget, show in widgets:
+            widget.blockSignals(True)
+            show()
+            widget.blockSignals(False)
+        self._sync_mode_boxes()
+        self.apply_search()
+
     def _sync_mode_boxes(self) -> None:
         """Order list and number of games at once belong to the shown mode."""
         s, t = self.win.settings, self.win.t

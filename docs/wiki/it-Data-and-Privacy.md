@@ -22,6 +22,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
 | `steam_idle.log` (+ parti) | file di log |
+| `accounts/` (4.0.2) | liste e impostazioni degli account non in uso, una cartella per account, segreti cifrati; `steam_backup/` contiene i backup delle impostazioni di Steam. Il pacchetto di trasferimento contiene solo i dati di accesso dell'account in uso |
 | `control_….json` (3.9.8) | come la riga di comando trova il programma in esecuzione (porta e chiave monouso, leggibile solo da te, eliminato alla chiusura) |
 | `savegames/`, `collections_backup/` | backup |
 | `location.json` (per utente) | quale cartella dati è attiva |

@@ -11,6 +11,7 @@ import 'free_filter.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'account_switch.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -126,6 +127,7 @@ class AppConfig {
     this.scheduleLog = true,
     this.scheduleApplyParallel = true,
     this.otherDevice = const OdOptions(),
+    this.accounts,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -368,6 +370,9 @@ class AppConfig {
 
   /// v3.9.5: pause while playing on another device (see other_device.dart; same keys as Python).
   final OdOptions otherDevice;
+
+  /// v4.0.2: switching between Steam accounts (see account_switch.dart; same keys as Python).
+  final AccOptions? accounts;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -621,6 +626,22 @@ class ConfigStore {
         copied.add(name);
       } catch (_) {}
     }
+    // v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)
+    try {
+      final accounts = Directory('$sourceDir${sep}accounts');
+      if (accounts.existsSync()) {
+        final files = [
+          for (final e in accounts.listSync())
+            if (e is File) e else if (e is Directory) ...e.listSync().whereType<File>(),
+        ];
+        for (final f in files.where((f) => f.path.endsWith('.json'))) {
+          final dst = File('$targetDir$sep${f.path.substring(source.path.length + 1)}');
+          if (!overwrite && dst.existsSync()) continue;
+          dst.parent.createSync(recursive: true);
+          f.copySync(dst.path);
+        }
+      }
+    } catch (_) {}
     return copied;
   }
 
@@ -795,6 +816,7 @@ class ConfigStore {
             scheduleLog: raw['schedule_log'] != false,
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             otherDevice: OdOptions.fromConfig(raw),
+            accounts: AccOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),

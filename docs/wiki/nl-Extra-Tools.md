@@ -40,6 +40,13 @@ Maakt extra Steam-collecties volgens regels die je aanvinkt: genre, speeltijdgro
 ## 🧹 Steam-restanten
 Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijderde games (standaard aan, `cleanup_steam_leftovers`). Knoppen *Steam-restanten nu opruimen* en *Steam herstarten*.
 
+## 👥 Steam-accounts (4.0.2)
+- **Eén klik in plaats van inloggen:** *Instellingen → Steam-accounts* toont de accounts die Steam op deze pc al onthoudt. Het programma stopt wat er loopt, sluit Steam, stelt het andere account in en start Steam opnieuw. Wachtwoorden worden nooit gelezen, gevraagd of opgeslagen.
+- **Elk account houdt zijn eigen spullen:** voltooide games, geschiedenis van Free Packages, instellingen voor speeltijd en achievements, uitsluitingen, Web API-sleutel en winkellogin horen bij één account en komen ermee terug. Jij kiest wat gescheiden blijft. Wisselt het ene programma, dan volgt het andere.
+- **Er gaat niets verloren:** de twee Steam-instellingen worden vóór elke wissel geback-upt en bij een fout teruggezet, een door een crash onderbroken wissel wordt bij de volgende start afgemaakt, en daarna controleert het programma wie er echt is ingelogd.
+- **Na de wissel** start er standaard niets; als je wilt wat er eerder liep of wat het laatst op dat account liep. Onder *Geavanceerd*: wachttijden, aantal back-ups, offlinemodus, Steam geminimaliseerd starten, inlognamen tonen (`account_*` in `config.json`).
+- Account toevoegen: kies in Steam “Van account wisselen” (niet “Afmelden”), meld je één keer aan en vink “Mij onthouden” aan.
+
 ## 🔎 Store zoeken (3.9.2)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

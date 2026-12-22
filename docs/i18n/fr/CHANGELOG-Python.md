@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.2] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +31 (`tests/test_account_switch.py`)
+
 ## [4.0.1] – 2026-12-22
 
 ### Modifié – Nouvelle fenêtre (Qt)
@@ -229,6 +234,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Packages pour chaque version :** le workflow *Record a deployment* vérifie maintenant aussi que la version a son package sur ghcr.io. S'il manque, il le construit une fois à partir du tag de cette version et le publie. Seule la 0.1.1 en manquait ; toutes les autres versions en avaient déjà un.
 - **Déploiements pour chaque version :** les 111 versions, de 0.1.1 à 3.5.7, sont maintenant enregistrées comme déploiements GitHub avec un lien vers leur page de version.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Modifié – Les fichiers .exe Windows ne ressemblent plus à un logiciel malveillant pour Microsoft Defender
@@ -285,6 +291,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Deux comptages, chacun activable ou désactivable :** *Toute la bibliothèque* additionne chaque succès de chaque jeu que vous possédez (comme avant). *Comme le profil Steam* exclut les jeux dont la page du magasin indique « Steam is learning about this game » – Steam ne les compte pas dans les chiffres de succès et de jeux terminés du profil, c'est pourquoi le profil en affichait moins. Les deux interrupteurs se trouvent dans les Paramètres à côté de *Déblocage naturel* ; *Pourquoi deux chiffres ?* l'explique en détail.
 - **Comment l'application le détermine :** plus de 100 succès ou des cartes à échanger Steam comptent toujours ; sinon la page du magasin est lue une fois (une page toutes les 2 secondes, pour que Steam ne bloque jamais) et mémorisée dans `profile_features_cache.json` (partagé par les deux programmes).
 - **Tests :** 9 nouveaux tests (`test_profile_features.py`), 579 au total.
+
 ## [3.5.1] – 2026-12-20
 
 ### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu
@@ -299,6 +306,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Une seule heure de fin pour tout :** Un nouveau bandeau *Temps restant total (tous les modes)* en haut de la vue d'ensemble indique combien de temps il faut pour que Free Packages ait tout récupéré, que tous les succès soient débloqués et que chaque jeu ait atteint ses heures cibles. Les modes tournent en parallèle : ce n'est donc pas la somme des trois ETA, mais le moment où le mode le plus lent a fini – le *goulot d'étranglement*, indiqué juste à côté de la date.
 - **Calculé en parallèle :** les jeux récupérés arrivent à la vitesse mesurée de Free Packages, un jeu avec succès est d'abord débloqué puis idlé, Succès et Temps de jeu gardent leurs propres limites et se partagent les 32 places de Steam. Ton rythme quotidien transforme le temps de fonctionnement en vraie date. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées. Survole-le pour voir le calcul étape par étape.
 - **Tests :** 13 nouveaux tests (`test_total_eta.py`, cas partagés avec le programme Flutter), 564 au total.
+
 ## [3.4.9] – 2026-12-20
 
 ### Modifié – la page Paramètres exploite la largeur des grands écrans
@@ -447,6 +455,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.
 - **Valeur du compte comme SteamDB :** valeur de votre bibliothèque au prix normal, au prix actuel et au prix le plus bas de tous les temps (clé IsThereAnyDeal), valeur des jeux jamais joués, votre prix par heure global, le nombre de jeux déjà arrondis à 0,00 €/h et deux listes : heures les plus chères et jeux presque à 0,00 €/h. *Charger les prix* récupère les prix du magasin sans clé API ; les prix personnels l'emportent toujours.
 - **Tests :** 6 nouveaux tests (`test_stats_dashboard.py`), 396 au total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Sécurité – Mises à jour et télécommande plus sûres
@@ -619,6 +628,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **ZIP portable macOS :** `…-Python-Tkinter-macos-arm64-Portable.zip` contient la même `SteamIdleAutomation.app` signée ad hoc que le `.dmg`, plus une courte note *First Launch*. Décompressez, placez-la où vous voulez, lancez-la (la première fois : clic droit → *Ouvrir*).
 - **Dossier de données à côté de l'AppImage :** une AppImage s'exécute depuis un dossier temporaire qui change à chaque lancement. Le programme utilise désormais le dossier contenant le fichier `.AppImage` comme son propre dossier : *Dossier de données → À côté du programme* et une `libsteam_api.so` placée à côté fonctionnent.
 - **Vérifié à chaque pull request :** un nouveau contrôle construit et teste l'AppImage (x86_64 + ARM64) et le ZIP macOS. 4 nouveaux tests (`test_portable_builds.py`).
+
 ## [3.0.3] – 2026-12-19
 
 ### Corrigé – Free Packages : la vraie limite de Steam et des messages d'erreur clairs

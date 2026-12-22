@@ -138,6 +138,15 @@ class UnlockPacingMixin:
         values["ach_pace_friend"] = self.vars["ach_pace_friend"].get()
         return up.normalize_options(values)
 
+    def _pace_reload(self) -> None:
+        """Settings -> form (another account was loaded)."""
+        if "ach_pace_mode" not in self.vars:
+            return
+        opts = up.options_from(self.settings)
+        for key, value in opts.items():
+            labels = self._pace_labels.get(key)
+            self.vars[key].set(labels[value] if labels else f"{value:g}" if key in _NUMBERS else value)
+
     def _pace_apply(self) -> None:
         for key, value in self._pace_form_options().items():
             setattr(self.settings, key, value)
