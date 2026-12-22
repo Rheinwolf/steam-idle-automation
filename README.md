@@ -296,6 +296,8 @@ steam-idle serve playtime
 | 4.0.9 | Use free achievement places for playtime | ✅ |
 | 4.1.0 | Flutter program: usable right after an update, running games stay visible, window opens on the right monitor | ✅ |
 | 4.1.1 | Missing game pictures filled in from Steam and SteamGridDB, pictures in the Python library list | ✅ |
+| 4.1.2 | Steam family: borrowed games with their owner and careful rules for idling them | ✅ |
+| 4.1.4 | Update window with the whole change log in your language; unfinished releases are skipped | ✅ |
 
 ## For developers
 

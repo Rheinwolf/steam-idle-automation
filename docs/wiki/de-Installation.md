@@ -47,6 +47,8 @@ Jedes Programm sucht beim Start nach einem neueren Release (abschaltbar: `check_
 
 **Seit 3.9.3 – auch bei Installation für alle Benutzer (Programme):** Windows fragt einmal, ob das Programm Änderungen vornehmen darf; nach *Ja* läuft das Update genauso, ohne Setup und mit weiterlaufenden Spielen. Eine Kopie mit den Daten direkt neben dem Programm und eine Kopie aus dem Quellcode nutzen weiter das Setup bzw. die Download-Seite.
 
+**4.1.4 – Update-Fenster mit dem ganzen Änderungsprotokoll:** Kein leeres Update mehr: Ein neues Release steht 10 bis 30 Minuten früher auf GitHub als seine Windows-Dateien. In dieser Zeit konnte das Programm nur die Download-Seite anbieten. Jetzt nimmt es die neueste fertige Version, sagt, dass eine noch neuere gebaut wird, und schaut von selbst wieder nach. Großes Fenster mit allen Versionen: Zuerst stehen alle Versionen seit deiner, darunter die älteren, mit Suche. Es geht auch ohne Update auf (Einstellungen, „Änderungsprotokoll“). In deiner Sprache: Der Text kommt aus den übersetzten Änderungsprotokollen auf GitHub, auf Englisch, wo eine Übersetzung fehlt. Er liegt danach im Cache-Ordner und bleibt offline lesbar.
+
 ## Deinstallieren
 
 Windows: *Einstellungen → Apps → Steam Idle Automation (…) → Deinstallieren*. Einstellungen und Fortschritt in `Dokumente/Steam Idle Automation` bleiben; lösche den Ordner von Hand, wenn alles weg soll.

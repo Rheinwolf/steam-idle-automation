@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from .. import config as cfg
 from .. import price_target, stats_dashboard
 from ..i18n import decimal_comma
-from ..library import KIND_FREE
+from ..library import KIND_FAMILY, KIND_FREE
 from .common import apply_scrolling, clamp, mnemonic_safe, plain
 from .extras_view import UnlockHistory, open_quickest
 
@@ -271,7 +271,7 @@ class StatsPage(ScrollArea):
             self.status.setText(self.win.t("stats_empty"))
             return
         s = self.win.settings
-        appids = [g.appid for g in games if g.kind != KIND_FREE]
+        appids = [g.appid for g in games if g.kind not in (KIND_FREE, KIND_FAMILY)]
         key, country = s.itad_key, s.price_country
         source = price_target.SOURCE_LOWEST if key.strip() else price_target.SOURCE_REGULAR
         self.price_btn.setEnabled(False)

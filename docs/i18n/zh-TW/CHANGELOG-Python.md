@@ -4,6 +4,16 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.1.4] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
+## [4.1.2] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
+
 ## [4.1.1] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

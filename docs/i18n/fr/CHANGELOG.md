@@ -9,6 +9,23 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Nouveau – Fenêtre de mise à jour avec tout le journal des modifications
+- **Plus de mise à jour vide :** une nouvelle version est sur GitHub 10 à 30 minutes avant ses fichiers Windows. Pendant ce temps, le programme ne pouvait proposer que la page de téléchargement. Il prend maintenant la dernière version terminée, indique qu’une plus récente est en préparation et revérifie tout seul.
+- **Grande fenêtre avec toutes les versions :** d’abord toutes les versions depuis la vôtre, puis les plus anciennes, avec une recherche. Elle s’ouvre aussi sans mise à jour (Paramètres, « Journal des modifications »).
+- **Dans votre langue :** le texte vient des journaux traduits sur GitHub, en anglais là où une traduction manque. Il est gardé dans le dossier de cache et reste lisible hors ligne.
+- **Réglable :** prendre la version terminée, attendre la plus récente ou la prendre dès que son fichier est là, la fréquence de vérification, la langue du journal, et l’affichage de l’autre programme et des nouveaux tests (`update_*` dans `config.json`).
+- **Les versions apparaissent une fois terminées :** une nouvelle version est marquée comme préversion sur GitHub jusqu’à ce que tous les fichiers Windows soient joints. Les anciennes versions du programme ne la voient donc plus trop tôt non plus.
+
+## [4.1.2] – 2026-12-22
+
+### Nouveau – Jeux de la famille Steam
+- **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.
+- **L’idle des jeux empruntés est désactivé par défaut :** un jeu emprunté en cours occupe un exemplaire de la famille. Une fois activé, le programme laisse tranquilles les jeux auxquels d’autres ont joué ces 14 derniers jours, sauf si un exemplaire est libre. Jours, exemplaires, jeux simultanés et membres exclus sont réglables, et les succès ont leur propre option (`family_*` dans `config.json`).
+- **Comportement modifié :** les jeux empruntés installés tournaient jusqu’ici sans que cela se voie. Ils attendent maintenant ton accord. Lancer un seul jeu à la main reste toujours possible.
+- **Lecture seule :** le programme n’invite personne, ne retire personne et n’approuve rien. Il a besoin de la connexion Steam, et Steam ne dit pas qui joue en ce moment. Testé pour l’instant seulement avec des réponses simulées, pas avec une vraie famille.
+
 ## [4.1.1] – 2026-12-22
 
 ### Nouveau – Les images de jeux manquantes sont complétées

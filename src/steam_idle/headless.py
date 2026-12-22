@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
+               control, family, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
                schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, get_logger
@@ -111,6 +111,9 @@ class Engine:
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
+        self._family_reader = family.Reader(
+            community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
+        self._family_force = False
         self._other_next_check = 0.0
         self._other_busy = False
         self._other_blind = ""
@@ -136,6 +139,7 @@ class Engine:
         self._apply_overrides()
         self._sync_secrets()
         self.log("Settings read again.")
+        self._family_rules(False)
         self._retarget()
         self._next_schedule = 0.0
         self._sync_servers()
@@ -286,6 +290,7 @@ class Engine:
         self.reload_settings()
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games = None
+        family.set_current(family.UNKNOWN, None)
         self._session_seconds, self._session_unlocked, self._session_totals = {}, {}, {}
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
@@ -383,9 +388,13 @@ class Engine:
         s = dataclasses.replace(self.settings)
         with_ach = ACHIEVEMENTS in self.runners or ACHIEVEMENTS in self._want if achievements is None else achievements
 
+        borrowed = family.library_hook(s, cfg.CACHE_DIR, self._family_reader, self._family_force)
+        self._family_force = False
+
         def work() -> None:
             try:
-                games = fetch_library(s.api_key, s.steam_id, s.steam_path, s.extra_appids, log=self._show)
+                games = fetch_library(s.api_key, s.steam_id, s.steam_path, s.extra_appids, log=self._show,
+                                      family=borrowed)
                 if with_ach:
                     ids = [g.appid for g in games if g.has_stats]
                     found = fetch_achievement_progress(s.api_key, s.steam_id, ids, steam_path=s.steam_path,
@@ -411,12 +420,12 @@ class Engine:
         if not price_target.uses_prices(s.target_mode):
             return None
         own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
-        ids = [g.appid for g in games if g.kind != "free"]
+        ids = [g.appid for g in games if g.kind not in ("free", "family")]
         store = price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
                                             itad_key=s.itad_key, log=self._show, max_age=price_target.CACHE_MAX_AGE)
         targets: dict = dict(price_target.compute_targets(ids, store, own, s.price_source, s.price_goal,
                                                           s.price_max_hours))
-        targets.update({g.appid: None for g in games if g.kind == "free"})
+        targets.update({g.appid: None for g in games if g.kind in ("free", "family")})
         return targets
 
     def _load_failed(self, text: str) -> None:
@@ -438,6 +447,7 @@ class Engine:
         if not silent:
             counts = {k: sum(1 for g in self.games if g.kind == k) for k in ("game", "free", "app", "extra")}
             self.log(self.t("loaded_detail", count=len(self.games), **counts))
+        self._family_rules(not silent)
         self._feed(self.games)
         self._emit("library", self.games)
         callbacks, self._after_load = self._after_load, []
@@ -492,6 +502,24 @@ class Engine:
             names = sorted(g.name for g in games if g.appid in held)
             self.log(self.t("refund_held", count=len(held), days=s.refund_guard_days, hours=f"{s.refund_guard_hours:g}",
                             names=", ".join(names[:5]) + (" …" if len(names) > 5 else "")))
+
+    def _family_rules(self, announce: bool) -> None:
+        """v4.1.2: decide which borrowed games stay out of the runs; running ones leave them, too."""
+        games = self.games or []
+        family.update_held(games, self.settings)
+        for runner in self.runners.values():
+            count = runner.drop_held()
+            if count:
+                self.log(self.t("fam_log_left", count=count))
+        if announce:
+            text = family.status_line(self.t, games)
+            if text:
+                self.log(text)
+
+    def reload_family(self) -> None:
+        """Ask Steam for the family again, however fresh the saved answer is."""
+        self._family_force = True
+        self._load_library(lambda _games: self._retarget(), silent=False)
 
     def _wanted_games(self, games: list[Game]) -> list[Game]:
         return [g for g in games if g.appid in self.options.only] if self.options.only else games

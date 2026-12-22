@@ -9,6 +9,23 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Novo – Janela de atualização com todo o registro de alterações
+- **Chega de atualização vazia:** uma nova versão fica no GitHub de 10 a 30 minutos antes dos arquivos para Windows. Nesse tempo o programa só podia oferecer a página de download. Agora ele usa a última versão pronta, avisa que uma mais nova está sendo gerada e verifica de novo sozinho.
+- **Janela grande com todas as versões:** primeiro todas as versões desde a sua, abaixo as mais antigas, com busca. Ela também abre sem atualização (Configurações, "Registro de alterações").
+- **No seu idioma:** o texto vem dos registros traduzidos no GitHub, em inglês onde falta tradução. Ele fica na pasta de cache e pode ser lido offline.
+- **Ajustável:** usar a versão pronta, esperar a mais nova ou usá-la assim que o arquivo existir, com que frequência verificar, o idioma do registro e se o outro programa e os novos testes aparecem (`update_*` em `config.json`).
+- **As versões aparecem quando estão prontas:** uma nova versão fica marcada no GitHub como pré-lançamento até todos os arquivos para Windows estarem anexados. Assim, versões antigas do programa também não a veem cedo demais.
+
+## [4.1.2] – 2026-12-22
+
+### Novo – Jogos da família Steam
+- **Ver de quem é um jogo:** os jogos que a sua família Steam empresta agora aparecem na biblioteca com o dono. Uma tabela mostra quanto cada um possui, compartilha e pega emprestado, e quais jogos seus a família não pode jogar e por quê.
+- **O idle de jogos emprestados vem desligado:** um jogo emprestado em execução ocupa uma cópia da família. Depois de ligado, o programa deixa em paz os jogos que outros jogaram nos últimos 14 dias, a menos que haja uma cópia livre. Dias, cópias, jogos ao mesmo tempo e membros excluídos são ajustáveis, e as conquistas têm chave própria (`family_*` em `config.json`).
+- **Comportamento alterado:** até agora, jogos emprestados instalados rodavam junto sem ninguém notar. Agora esperam a sua permissão. Iniciar um único jogo à mão sempre funciona.
+- **Somente leitura:** o programa não convida nem remove ninguém e não aprova nada. Ele precisa do login do Steam, e o Steam não diz quem está jogando agora. Até agora testado só com respostas simuladas, não com uma família real.
+
 ## [4.1.1] – 2026-12-22
 
 ### Novo – Imagens de jogos que faltam são preenchidas

@@ -9,6 +9,23 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Neu – Update-Fenster mit dem ganzen Änderungsprotokoll
+- **Kein leeres Update mehr:** Ein neues Release steht 10 bis 30 Minuten früher auf GitHub als seine Windows-Dateien. In dieser Zeit konnte das Programm nur die Download-Seite anbieten. Jetzt nimmt es die neueste fertige Version, sagt, dass eine noch neuere gebaut wird, und schaut von selbst wieder nach.
+- **Großes Fenster mit allen Versionen:** Zuerst stehen alle Versionen seit deiner, darunter die älteren, mit Suche. Es geht auch ohne Update auf (Einstellungen, „Änderungsprotokoll“).
+- **In deiner Sprache:** Der Text kommt aus den übersetzten Änderungsprotokollen auf GitHub, auf Englisch, wo eine Übersetzung fehlt. Er liegt danach im Cache-Ordner und bleibt offline lesbar.
+- **Einstellbar:** fertige Version nehmen, auf die neueste warten oder sie nehmen, sobald ihre Datei da ist, wie oft nachgesehen wird, die Sprache des Protokolls und ob das andere Programm und neue Tests gezeigt werden (`update_*` in `config.json`).
+- **Releases erscheinen erst, wenn sie fertig sind:** Ein neues Release ist auf GitHub als Vorabversion markiert, bis alle Windows-Dateien dranhängen. Auch ältere Versionen des Programms sehen es deshalb nicht mehr zu früh.
+
+## [4.1.2] – 2026-12-22
+
+### Neu – Spiele aus der Steam-Familie
+- **Sehen, wem ein Spiel gehört:** Spiele, die deine Steam-Familie dir leiht, stehen jetzt mit ihrem Besitzer in der Bibliothek. Eine Tabelle zeigt, wer wie viel besitzt, teilt und leiht und welche deiner Spiele die Familie warum nicht spielen kann.
+- **Geliehene Spiele idlen ist ab Werk aus:** Ein laufendes geliehenes Spiel belegt ein Exemplar der Familie. Eingeschaltet lässt das Programm Spiele in Ruhe, die andere in den letzten 14 Tagen gespielt haben, außer es ist ein Exemplar frei. Tage, Exemplare, Spiele gleichzeitig und ausgenommene Mitglieder sind einstellbar, Achievements haben einen eigenen Schalter (`family_*` in `config.json`).
+- **Geändertes Verhalten:** Installierte geliehene Spiele liefen bisher unbemerkt mit. Jetzt warten sie, bis du es erlaubst. Ein einzelnes Spiel von Hand starten geht immer.
+- **Nur lesen:** Das Programm lädt niemanden ein, entfernt niemanden und genehmigt nichts. Es braucht den Steam-Login, und Steam verrät nicht, wer gerade spielt. Bisher nur mit nachgestellten Antworten getestet, nicht mit einer echten Familie.
+
 ## [4.1.1] – 2026-12-22
 
 ### Neu – Fehlende Spielbilder werden ergänzt

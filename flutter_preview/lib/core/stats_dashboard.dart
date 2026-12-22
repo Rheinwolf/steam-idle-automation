@@ -102,7 +102,7 @@ class StatsDashboard {
         if (unlocked > 0) s.achStarted++;
         if (unlocked >= g.achTotal) s.achPerfect++;
       }
-      if (g.isFree) continue;
+      if (g.isFree || g.isFamily) continue;
       final sp = store[g.appid];
       if (sp != null && sp.currency.isNotEmpty) s.currency = sp.currency;
       if (sp != null && !sp.free) {

@@ -18,6 +18,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `steam_library` | `steamclient` | `steamclient` = Steams eigene `steamclient64.dll` (empfohlen); `game` = Debug: `steam_api64.dll` eines Spiels, sonst Steams eigene. Das alte `auto` wird zu `steamclient` |
 | `check_updates` | an | beim Start nach neuem Release suchen |
 | `update_auto_download` | an | gefundenes Update im Hintergrund laden; ⟳ Jetzt aktualisieren tauscht es dann in Sekunden ein (3.6.8) |
+| `update_unfinished` | `previous` | Wenn die neueste Version noch gebaut wird: `previous` = Neueste fertige Version nehmen (empfohlen), `wait` = Auf die neueste Version warten, `early` = Nehmen, sobald die Datei für diesen PC da ist (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Nach Updates suchen alle (Stunden) / Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Sprache des Änderungsprotokolls ("" = Wie das Programm) / Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen / Änderungsprotokoll: auch die Zeilen über neue Tests zeigen (4.1.4) |
 | `autostart` | aus | mit dem PC starten (ein Anmelde-Eintrag pro Version) |
 | `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |
 | `autostart_minimized` | an | beim Start mit dem PC minimiert starten |
@@ -61,6 +64,14 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pic_sgdb_style` | `any` | Stil der SteamGridDB-Bilder: `any` = Am besten bewertet, egal welcher Stil, `alternate` = Andere Grafik, `blurred` = Unscharfer Hintergrund, `white_logo` = Weißes Logo, `material` = Flach und schlicht, `no_logo` = Ohne Logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | aus / aus | Scherzbilder erlauben / Als „ab 18“ markierte Bilder erlauben |
 | `pic_retry_days` | 14 | Fehlende Bilder erneut suchen nach (Tagen), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | an / an / an / an / an | Steam-Familie (geliehene Spiele) (4.1.2) – Steam-Familie auslesen / Familie (geliehen) / Auch leihbare Spiele auflisten, die ich nie gespielt habe / Spalte „Besitzer“ in der Bibliothek zeigen / Auslesen, wer welches Spiel wann gespielt hat |
+| `family_idle` / `family_achievements` | aus / aus | Geliehene Spiele idlen (Spielzeit) / Achievements in geliehenen Spielen freischalten |
+| `family_quiet_days` | 14 | Spiel in Ruhe lassen, wenn andere es in den letzten … Tagen gespielt haben (0 = aus) [0–365] |
+| `family_min_copies` | 1 | Nur Spiele, die die Familie mindestens … Mal besitzt [1–6] |
+| `family_max_parallel` | 0 | Geliehene Spiele gleichzeitig (0 = keine eigene Grenze) [0–32] |
+| `family_guard_own_days` | 0 | Auch eigene geteilte Spiele in Ruhe lassen, wenn andere sie in den letzten … Tagen gespielt haben (0 = aus) [0–365] |
+| `family_skip_members` | leer | Nie Spiele dieser Personen idlen (Namen oder SteamID64, durch Kommas getrennt) |
+| `family_refresh_hours` | 24 | Steam nach … Stunden neu fragen [1–720] |
 
 ## Spielzeit
 | Schlüssel | Standard | Bedeutung |

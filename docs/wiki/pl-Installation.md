@@ -47,6 +47,8 @@ Każdy program przy starcie szuka nowszego wydania (można wyłączyć: `check_u
 
 **Od 3.9.3 – także przy instalacji dla wszystkich użytkowników (Program Files):** Windows pyta raz, czy program może wprowadzić zmiany; po *Tak* aktualizacja przebiega tak samo, bez Setup i z działającymi grami. Kopia z danymi tuż obok programu i kopia uruchamiana z kodu źródłowego nadal używają Setup lub strony pobierania.
 
+**4.1.4 – Okno aktualizacji z całą listą zmian:** Koniec z pustą aktualizacją: nowe wydanie jest na GitHubie 10 do 30 minut wcześniej niż jego pliki dla Windows. W tym czasie program mógł zaproponować tylko stronę pobierania. Teraz bierze najnowszą gotową wersję, informuje, że budowana jest jeszcze nowsza, i sam sprawdza ponownie. Duże okno ze wszystkimi wersjami: najpierw wszystkie wersje od twojej, niżej starsze, z wyszukiwaniem. Otwiera się też bez aktualizacji (Ustawienia, „Lista zmian”). W twoim języku: tekst pochodzi z przetłumaczonych list zmian na GitHubie, po angielsku tam, gdzie brakuje tłumaczenia. Zostaje w folderze pamięci podręcznej i można go czytać offline.
+
 ## Odinstalowanie
 
 Windows: *Ustawienia → Aplikacje → Steam Idle Automation (…) → Odinstaluj*. Ustawienia i postęp w `Dokumenty/Steam Idle Automation` zostają; usuń ten folder ręcznie, jeśli chcesz usunąć wszystko.

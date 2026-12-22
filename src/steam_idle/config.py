@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -494,6 +494,20 @@ class Settings:
     slot_share_return_seconds: float = 30.0
     slot_share_slow_minutes: float = 30.0
     slot_share_slow_max: int = 0
+    # v4.1.2 Steam Families (family.DEFAULTS explains every key)
+    family_enabled: bool = True
+    include_family: bool = True
+    family_show_all: bool = True
+    family_owner_column: bool = True
+    family_playtime: bool = True
+    family_idle: bool = False
+    family_achievements: bool = False
+    family_quiet_days: int = 14
+    family_min_copies: int = 1
+    family_max_parallel: int = 0
+    family_guard_own_days: int = 0
+    family_skip_members: list[str] = field(default_factory=list)
+    family_refresh_hours: int = 24
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -1170,7 +1184,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in pictures.options_from(settings).items():
         setattr(settings, key, value)
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    for key, value in slot_share.options_from(settings).items():
+    from . import family
+    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

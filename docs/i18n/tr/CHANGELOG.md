@@ -9,6 +9,23 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Yeni – Tüm değişiklik günlüğünü gösteren güncelleme penceresi
+- **Artık boş güncelleme yok:** yeni bir sürüm, Windows dosyalarından 10 ila 30 dakika önce GitHub'da görünür. Bu sürede program yalnızca indirme sayfasını sunabiliyordu. Artık en yeni tamamlanmış sürümü alıyor, daha yenisinin hazırlandığını söylüyor ve kendiliğinden yeniden bakıyor.
+- **Tüm sürümlerle büyük pencere:** önce sizinkinden sonraki tüm sürümler, altında eskileri, aramayla birlikte. Güncelleme olmadan da açılır (Ayarlar, "Değişiklik günlüğü").
+- **Kendi dilinizde:** metin GitHub'daki çevrilmiş günlüklerden gelir, çevirisi olmayan yerler İngilizcedir. Önbellek klasöründe saklanır ve çevrimdışı okunabilir.
+- **Ayarlanabilir:** tamamlanmış sürümü almak, en yenisini beklemek veya dosyası gelir gelmez almak, ne sıklıkla bakılacağı, günlüğün dili ve diğer programla yeni testlerin gösterilip gösterilmeyeceği (`config.json` içinde `update_*`).
+- **Sürümler hazır olunca görünür:** yeni bir sürüm, tüm Windows dosyaları eklenene kadar GitHub'da ön sürüm olarak işaretlenir. Böylece programın eski sürümleri de onu artık çok erken görmez.
+
+## [4.1.2] – 2026-12-22
+
+### Yeni – Steam ailesinden oyunlar
+- **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
+- **Ödünç oyunlarda idle varsayılan olarak kapalı:** çalışan bir ödünç oyun ailenin bir kopyasını meşgul eder. Açıldığında program, boşta bir kopya yoksa başkalarının son 14 günde oynadığı oyunlara dokunmaz. Gün, kopya, aynı anda çalışan oyun sayısı ve hariç tutulan üyeler ayarlanabilir; başarımların kendi anahtarı vardır (`config.json` içinde `family_*`).
+- **Değişen davranış:** yüklü ödünç oyunlar şimdiye kadar fark edilmeden çalışıyordu. Artık sen izin verene kadar bekliyorlar. Tek bir oyunu elle başlatmak her zaman mümkün.
+- **Yalnızca okur:** program kimseyi davet etmez, kimseyi çıkarmaz ve hiçbir şeyi onaylamaz. Steam girişi gerekir ve Steam şu anda kimin oynadığını söylemez. Şimdilik yalnızca taklit yanıtlarla denendi, gerçek bir aileyle değil.
+
 ## [4.1.1] – 2026-12-22
 
 ### Yeni – Eksik oyun resimleri tamamlanıyor

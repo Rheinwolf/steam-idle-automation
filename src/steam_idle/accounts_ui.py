@@ -15,7 +15,7 @@ from tkinter import messagebox, ttk
 from typing import Optional
 
 from . import account_switch as acc
-from . import autostart, price_target
+from . import autostart, family, price_target
 from . import config as cfg
 from . import safe_store
 from .debug_log import dlog_warn
@@ -351,7 +351,8 @@ class AccountsMixin:
                  "achievements_order": self._ach_order_labels.get(s.achievements_order, ""),
                  "playtime_order": self._pt_order_labels.get(s.playtime_order, ""),
                  "include_games": s.include_games, "include_free": s.include_free,
-                 "include_apps": s.include_apps, "include_extra": s.include_extra}
+                 "include_apps": s.include_apps, "include_family": s.include_family,
+                 "include_extra": s.include_extra}
         texts.update({key: f"{getattr(s, key):g}" for key in numbers})
         name_filter = s.name_filter
         for key, value in texts.items():
@@ -360,6 +361,8 @@ class AccountsMixin:
         self._restore_target_form(self._target_signature())
         self._pace_reload()
         self._share_reload()
+        self._family_reload()
+        family.set_current(family.UNKNOWN, None)
         if "name_filter" in v:      # last: its trace reads the other filters
             v["name_filter"].set(name_filter)
         price_target.clear()

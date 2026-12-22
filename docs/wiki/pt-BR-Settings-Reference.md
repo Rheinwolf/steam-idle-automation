@@ -18,6 +18,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `steam_library` | `steamclient` | `steamclient` = o `steamclient64.dll` da Steam (recomendado); `game` = depuração: o `steam_api64.dll` de um jogo, senão o da Steam. O antigo `auto` vira `steamclient` |
 | `check_updates` | sim | procurar versão nova ao abrir |
 | `update_auto_download` | sim | baixar a atualização em segundo plano; ⟳ Update now a aplica em segundos (3.6.8) |
+| `update_unfinished` | `previous` | Quando a versão mais recente ainda está sendo gerada: `previous` = Usar a versão pronta mais recente (recomendado), `wait` = Esperar pela versão mais recente, `early` = Usar assim que o arquivo para este PC estiver pronto (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Procurar atualizações a cada (horas) / Enquanto uma versão é gerada, verificar a cada (minutos) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Idioma do registro de alterações ("" = Igual ao programa) / Registro: mostrar também o outro programa e o app do celular / Registro: mostrar também as linhas sobre novos testes (4.1.4) |
 | `autostart` | não | iniciar com o PC (uma entrada de login por edição) |
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
@@ -61,6 +64,14 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `pic_sgdb_style` | `any` | Estilo das imagens do SteamGridDB: `any` = Mais bem avaliadas, qualquer estilo, `alternate` = Outra arte, `blurred` = Fundo desfocado, `white_logo` = Logo branco, `material` = Plano e simples, `no_logo` = Sem logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | desligado / desligado | Permitir imagens de piada / Permitir imagens marcadas como adultas |
 | `pic_retry_days` | 14 | Procurar de novo imagens ausentes após (dias), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sim / sim / sim / sim / sim | Família Steam (jogos emprestados) (4.1.2) – Ler a família Steam / Família (emprestados) / Listar também jogos emprestáveis que nunca joguei / Mostrar a coluna "Dono" na biblioteca / Ler quem jogou o quê e quando |
+| `family_idle` / `family_achievements` | não / não | Rodar jogos emprestados (tempo de jogo) / Desbloquear conquistas em jogos emprestados |
+| `family_quiet_days` | 14 | Deixar um jogo em paz se outros o jogaram nos últimos … dias (0 = desligado) [0–365] |
+| `family_min_copies` | 1 | Somente jogos que a família possui pelo menos … vezes [1–6] |
+| `family_max_parallel` | 0 | Jogos emprestados ao mesmo tempo (0 = sem limite próprio) [0–32] |
+| `family_guard_own_days` | 0 | Deixar também meus jogos compartilhados em paz se outros os jogaram nos últimos … dias (0 = desligado) [0–365] |
+| `family_skip_members` | vazio | Nunca rodar jogos destas pessoas (Nomes ou SteamID64, separados por vírgulas) |
+| `family_refresh_hours` | 24 | Perguntar de novo ao Steam após … horas [1–720] |
 
 ## Tempo de jogo
 | Chave | Padrão | Significado |

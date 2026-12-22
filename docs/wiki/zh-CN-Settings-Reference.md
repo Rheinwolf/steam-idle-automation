@@ -18,6 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | 启动时检查新版本 |
 | `update_auto_download` | 开 | 在后台下载更新；⟳ Update now 几秒内完成替换 (3.6.8) |
+| `update_unfinished` | `previous` | 最新版本仍在生成时: `previous` = 使用最新的完整版本（推荐）, `wait` = 等待最新版本, `early` = 本机所需文件一就绪就使用 (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 检查更新的间隔（小时） / 版本生成期间的复查间隔（分钟） (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示另一个程序和手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
 | `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |
@@ -61,6 +64,14 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 图片的风格: `any` = 评分最高，任意风格, `alternate` = 其他美术图, `blurred` = 模糊背景, `white_logo` = 白色标志, `material` = 扁平简洁, `no_logo` = 无标志 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 关 / 关 | 允许搞笑图片 / 允许标记为成人的图片 |
 | `pic_retry_days` | 14 | 多少天后重新查找缺失图片, 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 开 / 开 / 开 / 开 / 开 | Steam 家庭（借用的游戏） (4.1.2) – 读取 Steam 家庭 / 家庭（借用） / 也列出我从未玩过的可借用游戏 / 在库中显示“拥有者”列 / 读取谁在何时玩过什么 |
+| `family_idle` / `family_achievements` | 关 / 关 | 挂机借用的游戏（游戏时间） / 在借用的游戏中解锁成就 |
+| `family_quiet_days` | 14 | 若他人在最近 … 天内玩过，则不碰该游戏（0 = 关闭） [0–365] |
+| `family_min_copies` | 1 | 仅限家庭至少拥有 … 份的游戏 [1–6] |
+| `family_max_parallel` | 0 | 同时运行的借用游戏（0 = 无单独限制） [0–32] |
+| `family_guard_own_days` | 0 | 若他人在最近 … 天内玩过，也不碰我自己共享的游戏（0 = 关闭） [0–365] |
+| `family_skip_members` | 空 | 绝不挂机这些人的游戏 (名称或 SteamID64，用逗号分隔) |
+| `family_refresh_hours` | 24 | 每隔 … 小时重新询问 Steam [1–720] |
 
 ## 游戏时间
 | 键 | 默认值 | 含义 |

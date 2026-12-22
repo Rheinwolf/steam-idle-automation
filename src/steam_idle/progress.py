@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
+from . import family
 from .config import Settings
 from .library import Game
 from .scheduler import Snapshot, achievement_sort_key, game_target, lacks_price, passes_filter, playtime_sort_key
@@ -107,7 +108,7 @@ class Row:
     state: str
     played_hours: float
     fraction: float
-    detail: str = ""  # e.g. worker state or achievements
+    detail: str = ""  # worker state, or why a family game is held back (family.HOLDS)
     unlocked: int = 0
     total_achievements: Optional[int] = None
     protected: int = 0  # server-only achievements a client cannot unlock
@@ -176,7 +177,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             fraction = 1.0
         else:
             fraction = job.fraction if job else 0.0
-        if not passes_filter(game, settings) or (job is None and lacks_price(game, settings)):
+        why = family.held(game.appid) if job is None and game.appid not in pending else ""
+        if why or not passes_filter(game, settings) or (job is None and lacks_price(game, settings)):
             state = ROW_FILTERED
         elif game.appid in excluded:
             state = ROW_EXCLUDED
@@ -188,7 +190,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             state = ROW_DONE
         else:
             state = ROW_OPEN
-        rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else "",
+        rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else why,
                         target=target))
     def order_key(r: Row) -> tuple:
         # One list for running, waiting and open games, sorted live by the chosen order
@@ -263,7 +265,8 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
         else:
             fraction = 0.0
 
-        if not passes_filter(game, settings):
+        why = family.held(game.appid, True) if job is None and game.appid not in pending_pos else ""
+        if why or not passes_filter(game, settings):
             state = ROW_FILTERED
         elif game.appid in excluded:
             state = ROW_EXCLUDED
@@ -281,7 +284,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_OPEN
 
         rows.append(Row(game.appid, game.name, game.kind, state, game.playtime_hours, fraction,
-                        job.state if job else "", unlocked=unlocked, total_achievements=total,
+                        job.state if job else why, unlocked=unlocked, total_achievements=total,
                         protected=protected))
 
     def _row_sort_key(r: Row) -> tuple:

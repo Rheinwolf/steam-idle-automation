@@ -284,6 +284,8 @@ steam-idle serve playtime
 | 4.0.9 | Usa i posti achievement liberi per il tempo di gioco | ✅ |
 | 4.1.0 | Programma Flutter: utilizzabile subito dopo un aggiornamento, giochi in esecuzione sempre visibili, finestra sul monitor giusto | ✅ |
 | 4.1.1 | Immagini mancanti dei giochi da Steam e SteamGridDB, immagini nell'elenco della libreria Python | ✅ |
+| 4.1.2 | Famiglia di Steam: giochi in prestito con il proprietario e regole prudenti per l’idle | ✅ |
+| 4.1.4 | Finestra di aggiornamento con tutto il registro delle modifiche nella tua lingua; le versioni incomplete vengono saltate | ✅ |
 
 ## Comunità
 

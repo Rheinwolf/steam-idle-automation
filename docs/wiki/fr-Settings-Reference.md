@@ -18,6 +18,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `steam_library` | `steamclient` | `steamclient` = le `steamclient64.dll` de Steam (recommandé) ; `game` = débogage : le `steam_api64.dll` d'un jeu, sinon celui de Steam. L'ancien `auto` devient `steamclient` |
 | `check_updates` | activé | chercher une nouvelle version au démarrage |
 | `update_auto_download` | activé | télécharger la mise à jour en arrière-plan ; ⟳ Update now l'applique en quelques secondes (3.6.8) |
+| `update_unfinished` | `previous` | Quand la dernière version est encore en préparation: `previous` = Prendre la dernière version terminée (recommandé), `wait` = Attendre la dernière version, `early` = La prendre dès que le fichier pour ce PC est là (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Chercher des mises à jour toutes les (heures) / Pendant la préparation d'une version, revérifier toutes les (minutes) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Langue du journal des modifications ("" = Comme le programme) / Journal : afficher aussi l'autre programme et l'application mobile / Journal : afficher aussi les lignes sur les nouveaux tests (4.1.4) |
 | `autostart` | désactivé | démarrer avec le PC (une entrée de connexion par édition) |
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
@@ -61,6 +64,14 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `pic_sgdb_style` | `any` | Style des images SteamGridDB: `any` = Les mieux notées, tous styles, `alternate` = Autre illustration, `blurred` = Arrière-plan flou, `white_logo` = Logo blanc, `material` = Plat et sobre, `no_logo` = Sans logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | désactivé / désactivé | Autoriser les images humoristiques / Autoriser les images marquées pour adultes |
 | `pic_retry_days` | 14 | Rechercher à nouveau les images manquantes après (jours), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | activé / activé / activé / activé / activé | Famille Steam (jeux empruntés) (4.1.2) – Lire la famille Steam / Famille (empruntés) / Lister aussi les jeux empruntables jamais joués / Afficher la colonne « Propriétaire » dans la bibliothèque / Lire qui a joué à quel jeu et quand |
+| `family_idle` / `family_achievements` | désactivé / désactivé | Faire tourner les jeux empruntés (temps de jeu) / Débloquer les succès des jeux empruntés |
+| `family_quiet_days` | 14 | Laisser un jeu tranquille si d'autres y ont joué ces … derniers jours (0 = désactivé) [0–365] |
+| `family_min_copies` | 1 | Seulement les jeux possédés au moins … fois par la famille [1–6] |
+| `family_max_parallel` | 0 | Jeux empruntés en même temps (0 = pas de limite propre) [0–32] |
+| `family_guard_own_days` | 0 | Laisser aussi mes propres jeux partagés tranquilles si d'autres y ont joué ces … derniers jours (0 = désactivé) [0–365] |
+| `family_skip_members` | vide | Ne jamais faire tourner les jeux de ces personnes (Noms ou SteamID64, séparés par des virgules) |
+| `family_refresh_hours` | 24 | Redemander à Steam après … heures [1–720] |
 
 ## Temps de jeu
 | Clé | Défaut | Signification |

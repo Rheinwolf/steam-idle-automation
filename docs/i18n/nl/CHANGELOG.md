@@ -9,6 +9,23 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Nieuw – Updatevenster met het hele wijzigingslogboek
+- **Geen lege update meer:** een nieuwe release staat 10 tot 30 minuten eerder op GitHub dan de Windows-bestanden. In die tijd kon het programma alleen de downloadpagina aanbieden. Nu neemt het de nieuwste voltooide versie, meldt dat er een nog nieuwere wordt gebouwd en kijkt vanzelf opnieuw.
+- **Groot venster met alle versies:** eerst alle versies sinds die van jou, daaronder de oudere, met een zoekveld. Het opent ook zonder update (Instellingen, ‘Wijzigingen’).
+- **In jouw taal:** de tekst komt uit de vertaalde logboeken op GitHub, in het Engels waar een vertaling ontbreekt. Hij blijft in de cachemap en is offline leesbaar.
+- **Instelbaar:** de voltooide versie nemen, op de nieuwste wachten of die nemen zodra het bestand er is, hoe vaak er gekeken wordt, de taal van het logboek en of het andere programma en nieuwe tests getoond worden (`update_*` in `config.json`).
+- **Releases verschijnen pas als ze klaar zijn:** een nieuwe release staat op GitHub als pre-release tot alle Windows-bestanden erbij zitten. Ook oudere versies van het programma zien hem daardoor niet meer te vroeg.
+
+## [4.1.2] – 2026-12-22
+
+### Nieuw – Spellen van de Steam-familie
+- **Zien van wie een spel is:** spellen die je Steam-familie je uitleent, staan nu met hun eigenaar in de bibliotheek. Een tabel toont wie hoeveel bezit, deelt en leent, en welke van jouw spellen de familie niet kan spelen en waarom.
+- **Geleende spellen idlen staat standaard uit:** een draaiend geleend spel houdt een exemplaar van de familie bezet. Eenmaal ingeschakeld laat het programma spellen met rust die anderen in de laatste 14 dagen speelden, tenzij er een exemplaar vrij is. Dagen, exemplaren, spellen tegelijk en uitgezonderde leden zijn instelbaar, en achievements hebben een eigen schakelaar (`family_*` in `config.json`).
+- **Gewijzigd gedrag:** geïnstalleerde geleende spellen draaiden tot nu toe ongemerkt mee. Nu wachten ze tot jij het toestaat. Eén spel met de hand starten kan altijd.
+- **Alleen lezen:** het programma nodigt niemand uit, verwijdert niemand en keurt niets goed. Het heeft de Steam-login nodig, en Steam vertelt niet wie er nu speelt. Tot nu toe alleen getest met nagemaakte antwoorden, niet met een echte familie.
+
 ## [4.1.1] – 2026-12-22
 
 ### Nieuw – Ontbrekende spelafbeeldingen worden aangevuld

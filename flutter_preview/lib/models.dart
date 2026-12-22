@@ -13,6 +13,7 @@ class PreviewGame {
     required this.achTotal,
     this.state = GameRunState.queued,
     this.isFree = false,
+    this.isFamily = false,
     this.justAddedRealtime = false,
     this.achCheckedProtected = false,
     this.achProtected = 0,
@@ -26,6 +27,14 @@ class PreviewGame {
   int achTotal;
   GameRunState state;
   final bool isFree;
+
+  /// v4.1.2: borrowed from the Steam family (family.dart), and why its rules keep it out of a run ("" = they don't).
+  bool isFamily;
+  String ptHold = '';
+  String achHold = '';
+
+  /// Waiting for a playtime place, or in one.
+  bool get isOpen => state == GameRunState.running || (state == GameRunState.queued && ptHold.isEmpty);
   bool justAddedRealtime;
   bool achCheckedProtected;
 

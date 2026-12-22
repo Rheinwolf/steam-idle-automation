@@ -9,6 +9,23 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Nowość – Okno aktualizacji z całą listą zmian
+- **Koniec z pustą aktualizacją:** nowe wydanie jest na GitHubie 10 do 30 minut wcześniej niż jego pliki dla Windows. W tym czasie program mógł zaproponować tylko stronę pobierania. Teraz bierze najnowszą gotową wersję, informuje, że budowana jest jeszcze nowsza, i sam sprawdza ponownie.
+- **Duże okno ze wszystkimi wersjami:** najpierw wszystkie wersje od twojej, niżej starsze, z wyszukiwaniem. Otwiera się też bez aktualizacji (Ustawienia, „Lista zmian”).
+- **W twoim języku:** tekst pochodzi z przetłumaczonych list zmian na GitHubie, po angielsku tam, gdzie brakuje tłumaczenia. Zostaje w folderze pamięci podręcznej i można go czytać offline.
+- **Do ustawienia:** brać gotową wersję, czekać na najnowszą albo brać ją, gdy tylko jest jej plik, jak często sprawdzać, język listy zmian oraz czy pokazywać drugi program i nowe testy (`update_*` w `config.json`).
+- **Wydania pojawiają się, gdy są gotowe:** nowe wydanie jest na GitHubie oznaczone jako wstępne, dopóki nie ma wszystkich plików dla Windows. Dzięki temu także starsze wersje programu nie widzą go za wcześnie.
+
+## [4.1.2] – 2026-12-22
+
+### Nowość – Gry z rodziny Steam
+- **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
+- **Idle pożyczonych gier jest domyślnie wyłączony:** działająca pożyczona gra zajmuje egzemplarz rodziny. Po włączeniu program nie rusza gier, w które inni grali w ostatnich 14 dniach, chyba że jakiś egzemplarz jest wolny. Dni, egzemplarze, liczbę gier naraz i pomijanych członków można ustawić, a osiągnięcia mają własny przełącznik (`family_*` w `config.json`).
+- **Zmienione działanie:** zainstalowane pożyczone gry działały dotąd niezauważenie. Teraz czekają na twoją zgodę. Pojedynczą grę zawsze można uruchomić ręcznie.
+- **Tylko odczyt:** program nikogo nie zaprasza, nikogo nie usuwa i niczego nie zatwierdza. Potrzebuje logowania do Steam, a Steam nie podaje, kto właśnie gra. Na razie sprawdzone tylko z udawanymi odpowiedziami, nie z prawdziwą rodziną.
+
 ## [4.1.1] – 2026-12-22
 
 ### Nowość – Uzupełnianie brakujących obrazków gier

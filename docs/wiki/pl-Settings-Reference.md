@@ -18,6 +18,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | szukaj nowego wydania przy starcie |
 | `update_auto_download` | wł. | pobieraj aktualizację w tle; ⟳ Update now podmienia ją w kilka sekund (3.6.8) |
+| `update_unfinished` | `previous` | Gdy najnowsza wersja jest jeszcze budowana: `previous` = Weź najnowszą gotową wersję (zalecane), `wait` = Czekaj na najnowszą wersję, `early` = Weź, gdy tylko będzie plik dla tego komputera (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Szukaj aktualizacji co (godziny) / Gdy wersja jest budowana, sprawdzaj co (minuty) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Język listy zmian ("" = Jak program) / Lista zmian: pokazuj też drugi program i aplikację na telefon / Lista zmian: pokazuj też wiersze o nowych testach (4.1.4) |
 | `autostart` | wył. | uruchamiaj z komputerem (jeden wpis logowania na wersję) |
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
 | `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |
@@ -61,6 +64,14 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
 | `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | wł. / wł. / wł. / wł. / wł. | Rodzina Steam (pożyczone gry) (4.1.2) – Odczytuj rodzinę Steam / Rodzina (pożyczone) / Pokaż też gry do pożyczenia, w które nigdy nie grałem / Pokaż kolumnę „Właściciel” w bibliotece / Odczytuj, kto w co i kiedy grał |
+| `family_idle` / `family_achievements` | wył. / wył. | Uruchamiaj pożyczone gry (czas gry) / Odblokowuj osiągnięcia w pożyczonych grach |
+| `family_quiet_days` | 14 | Zostaw grę w spokoju, jeśli inni grali w nią w ostatnich … dniach (0 = wył.) [0–365] |
+| `family_min_copies` | 1 | Tylko gry, które rodzina posiada co najmniej … razy [1–6] |
+| `family_max_parallel` | 0 | Pożyczone gry jednocześnie (0 = bez osobnego limitu) [0–32] |
+| `family_guard_own_days` | 0 | Zostaw w spokoju także moje udostępnione gry, jeśli inni grali w nie w ostatnich … dniach (0 = wył.) [0–365] |
+| `family_skip_members` | puste | Nigdy nie uruchamiaj gier tych osób (Nazwy lub SteamID64, oddzielone przecinkami) |
+| `family_refresh_hours` | 24 | Pytaj Steam ponownie po … godzinach [1–720] |
 
 ## Czas gry
 | Klucz | Domyślnie | Znaczenie |
