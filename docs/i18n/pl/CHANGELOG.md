@@ -9,6 +9,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.4] – 2026-12-22
+
+### Naprawiono – Free Packages po aktualizacji
+- **Działa dalej także bez zapisanego logowania:** jeśli zapamiętywanie logowania do Steam było wyłączone, Free Packages mogło po aktualizacji pozostać wyłączone, bo dwie części programu w tej samej chwili odczytywały logowanie z miniprzeglądarki i sobie przeszkadzały. Teraz jedna czeka na drugą.
+- **Powolny start nie szkodzi:** aplikacja Flutter czeka na bibliotekę i logowanie, zamiast po cichu pomijać Free Packages.
+
 ## [4.2.3] – 2026-12-22
 
 ### Naprawiono – Automatyczne aktualizacje i Free Packages

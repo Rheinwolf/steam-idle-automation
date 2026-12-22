@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.4] – 2026-12-22
+
+### Düzeltildi – Güncellemeden sonra Free Packages
+- **Kayıtlı oturum olmadan da devam eder:** Steam oturumunu hatırlama kapalıysa Free Packages güncellemeden sonra kapalı kalabiliyordu, çünkü programın iki bölümü oturumu mini tarayıcıdan aynı anda okuyup birbirini engelliyordu. Artık biri diğerini bekliyor.
+- **Yavaş başlangıç sorun değil:** Flutter uygulaması Free Packages'ı sessizce atlamak yerine kütüphaneyi ve oturumu bekler.
+
 ## [4.2.3] – 2026-12-22
 
 ### Düzeltildi – Otomatik güncellemeler ve Free Packages

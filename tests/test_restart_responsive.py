@@ -117,6 +117,37 @@ class RestartWindowTests(unittest.TestCase):
         self.assertEqual(app.pill.cget("text"), app.t("pill_idle"))
         self.assertTrue(app.btn["start"].instate(["!disabled"]))
 
+    def test_the_login_is_not_restored_twice(self) -> None:
+        """v4.2.4: Free Packages goes on after an update and gets the login that is not saved by itself."""
+        from steam_idle import app as app_module
+        app = self.app
+        app.settings.free_sessionid = app.settings.free_steam_login_secure = ""
+        with mock.patch.object(app_module, "refresh_steam_cookies_headless",
+                               return_value=app_module.LoginCaptureResult(ok=False, reason="no")) as refresh:
+            app.pipeline_active = True
+            app._restore_login_from_profile()
+            self.assertFalse(app._login_active)
+            app.pipeline_active = False
+            app._restore_login_from_profile()
+            self.assertTrue(app._login_active)
+            end = time.monotonic() + 10
+            while app._login_active and time.monotonic() < end:
+                self.root.update()
+                time.sleep(0.01)
+        self.assertEqual(refresh.call_count, 1)
+
+    def test_nobody_is_asked_after_an_update(self) -> None:
+        from steam_idle import app as app_module
+        app = self.app
+        app.settings.free_sessionid, app.settings.free_steam_login_secure = "sid", "secure"
+        app.vars["free_sessionid"].set("sid")
+        app.vars["free_steam_login_secure"].set("secure")
+        app.vars["free_use_store_search"].set(False)
+        with mock.patch.object(app_module.messagebox, "showwarning") as box:
+            app._carry_on_free(handoff.free_note(None))
+        box.assert_not_called()
+        self.assertFalse(app.pipeline_active)
+
     def test_free_packages_let_an_update_through_and_go_on(self) -> None:
         """v4.2.3: it ran for days and every automatic update waited for its end."""
         from steam_idle import app as app_module
