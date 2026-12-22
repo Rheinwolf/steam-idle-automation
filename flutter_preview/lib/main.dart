@@ -112,7 +112,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.7';
+const String kAppVersion = '4.2.5';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1886,7 +1886,9 @@ class _PreviewShellState extends State<PreviewShell>
         ok = _workerMgr.adopt(rec, onAchProgress: _onAchProgress, onAchDone: _onAchDone);
       } else {
         if (rec.seconds <= 0) continue;
-        _ptStartMinutes[rec.appid] = rec.playtimeMinutes > 0 ? rec.playtimeMinutes : (g?.playtimeMinutes ?? 0);
+        // The playtime from the start of the run, also when it was 0: the library read
+        // just now already contains the run so far and would count it twice.
+        _ptStartMinutes[rec.appid] = rec.playtimeMinutes;
         _ptStartedAt[rec.appid] = DateTime.fromMillisecondsSinceEpoch((rec.startedWall * 1000).round());
         _ptRunSeconds[rec.appid] = rec.seconds;
         ok = _workerMgr.adopt(rec);

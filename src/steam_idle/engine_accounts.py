@@ -196,7 +196,7 @@ class AccountsMixin:
         price_target.clear()
         family.set_current(family.UNKNOWN, None)
         self.games = None
-        self._session_seconds, self._session_unlocked, self._session_totals = {}, {}, {}
+        self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self._new_games = {}
         self._feed_at = self._reload_at = 0.0
         self._protected_retry = set()

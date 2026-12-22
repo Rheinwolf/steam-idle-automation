@@ -76,7 +76,7 @@ from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, ach
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
-                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
+                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, note_hours, run_seconds,
                         select_achievement_games, select_games)
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
@@ -519,7 +519,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
         self._pipeline_owns_ach = False
-        self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
+        self.session_hours: dict[int, float] = {}  # hours reached by runs that ended since the library was loaded
         self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
         self.session_ach_totals: dict[int, int] = {}
         self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
@@ -2396,7 +2396,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             return
 
         view = build_view(self.games, self.settings, self.done, snap if active else None,
-                          self.session_seconds, active, random_seed=self._pt_random_seed)
+                          self.session_hours, active, random_seed=self._pt_random_seed)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -4052,7 +4052,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         pt_active = self.playtime_scheduler is not None
         ach_active = self.ach_scheduler is not None
         pt_view = build_view(self.games or [], self.settings, self.done,
-                             self.playtime_snapshot if pt_active else None, self.session_seconds, pt_active,
+                             self.playtime_snapshot if pt_active else None, self.session_hours, pt_active,
                              random_seed=self._pt_random_seed)
         ach_view = build_achievement_view(self.games or [], self.settings, self.ach_done,
                                           self.ach_snapshot if ach_active else None, self.session_unlocked,
@@ -4521,8 +4521,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             finished_all = not sched._stop.is_set()
             snap = sched.snapshot()
             self.playtime_snapshot = snap
-            for appid, seconds in snap.completed.items():
-                self.session_seconds[appid] = self.session_seconds.get(appid, 0.0) + seconds
+            note_hours(self.session_hours, snap.completed)
             self.playtime_scheduler = None
             self._update_controls()
             message = self.t("finished_playtime") if finished_all else self.t("stopped_playtime")
@@ -5052,14 +5051,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         so progress never double-counts and never flickers backwards if Steam Web API lags.
         """
         old_by_id = {g.appid: g for g in (self.games or [])}
-        comp_sec: dict[int, float] = dict(self.session_seconds)
+        reached: dict[int, float] = dict(self.session_hours)
         comp_unl: dict[int, int] = dict(self.session_unlocked)
         known_tot: dict[int, int] = dict(self.session_ach_totals)
 
         if self.playtime_scheduler is not None:
-            p_sec, _ = self.playtime_scheduler.flush_completed_deltas()
-            for aid, secs in p_sec.items():
-                comp_sec[aid] = comp_sec.get(aid, 0.0) + secs
+            note_hours(reached, self.playtime_scheduler.flush_completed_deltas()[0])
         if self.ach_scheduler is not None:
             _, a_unl = self.ach_scheduler.flush_completed_deltas()
             for aid, cnt in a_unl.items():
@@ -5076,8 +5073,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             old = old_by_id.get(g.appid)
             play_min = g.playtime_minutes
             if old is not None:
-                prev_min = old.playtime_minutes + int(round(comp_sec.get(g.appid, 0.0) / 60.0))
-                play_min = max(play_min, prev_min)
+                play_min = max(play_min, old.playtime_minutes, int(round(reached.get(g.appid, 0.0) * 60)))
             ach_tot = g.achievements_total
             ach_unl = g.achievements_unlocked
             if ach_tot is None:
@@ -5111,7 +5107,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             old = old_by_id.get(aid)
             play_min = rt.playtime_minutes
             if old is not None:
-                play_min = max(play_min, old.playtime_minutes + int(round(comp_sec.get(aid, 0.0) / 60.0)))
+                play_min = max(play_min, old.playtime_minutes, int(round(reached.get(aid, 0.0) * 60)))
             ach_tot = known_tot.get(aid, rt.achievements_total)
             if ach_tot is None and old is not None:
                 ach_tot = old.achievements_total
@@ -5133,7 +5129,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         if added_rt:
             merged.sort(key=lambda g: g.name.lower())
 
-        self.session_seconds = {}
+        self.session_hours = {}
         self.session_unlocked = {}
         self.session_ach_totals = {}
         return merged

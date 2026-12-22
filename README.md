@@ -309,7 +309,7 @@ steam-idle serve playtime
 | 4.2.2 | The new window is sorted and compact: own menu entries, centred settings, zoom for the lists and the window | ✅ |
 | 4.2.3 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
 | 4.2.4 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
-| 4.2.7 | A welcome screen with pictures of your own library and an animated introduction in four pages | ✅ |
+| 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 
 ## For developers
 

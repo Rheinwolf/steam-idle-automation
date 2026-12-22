@@ -4,14 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.2.7] – 2026-12-22
+## [4.2.5] – 2026-12-22
 
-### Aggiunto – Schermata di benvenuto con un'introduzione animata
-- **Un bel primo minuto:** all'apertura compare prima il logo, poi scorrono le copertine della tua libreria. A sinistra scegli lingua, finestra, design e account Steam, e tutto si vede subito con i nuovi colori.
-- **Introduzione in quattro pagine:** quattro piccole scene animate mostrano che cosa fa il programma: lasciar girare i giochi, sbloccare achievement, raccogliere giochi gratuiti, rilassarsi. Un clic la salta.
-- **Una volta sola e mai d'intralcio:** si apre la prima volta che avvii tu il programma, non con l'avvio automatico né dopo un aggiornamento. *Impostazioni → Schermata di benvenuto* la mostra di nuovo e ha 14 opzioni.
-- **Leggera per il computer:** le immagini arrivano solo dalla cartella di Steam sul tuo PC, non viene scaricato nulla. Tutto è disegnato senza scheda grafica, quindi gli overlay dei giochi continuano a dormire.
-- **Tests:** +24 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### Corretto – Il tempo di gioco viene contato una sola volta
+- **Dopo uno stop o una pausa:** una sessione non viene più sommata a ore che Steam ha già aggiornato. Prima questi giochi erano considerati finiti e venivano saltati all'avvio successivo, fino al riavvio del programma.
+- **Test:** +7 (`tests/test_live_hours.py`)
 
 ## [4.2.4] – 2026-12-22
 

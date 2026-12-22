@@ -166,6 +166,28 @@ def run_seconds(game: Game, settings: Settings) -> float:
     return 0.0
 
 
+def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
+    """Playtime a worker taken over from another window had when its run started.
+
+    Up to v4.2.4 a window that had itself taken the worker over wrote a playtime that
+    already contained part of the run. The planned run time shows the real start:
+    it was "target - start + buffer".
+    """
+    minutes = max(0, int(rec.playtime_minutes))
+    target = game_target(rec.appid, settings)
+    if target > 0 and settings.hours_per_game <= 0 and rec.seconds > 60:
+        planned = round((target + TARGET_BUFFER_HOURS) * 60 - rec.seconds / 60)
+        if 0 <= planned < minutes - 5:
+            return planned
+    return minutes
+
+
+def note_hours(into: dict[int, float], reached: Mapping[int, float]) -> None:
+    """Remember the hours ended runs reached; the highest number per game counts."""
+    for appid, hours in reached.items():
+        into[appid] = max(into.get(appid, 0.0), hours)
+
+
 def reaches_target(game: Game, settings: Settings) -> bool:
     """False when ``hours_per_game`` cuts the run short or both limits are off (endless)."""
     target = game_target(game.appid, settings)
@@ -503,7 +525,9 @@ class Snapshot:
     finished: int
     total: int
     remaining_seconds: float
-    completed: dict[int, float] = field(default_factory=dict)  # appid -> seconds run, for ended games
+    # appid -> hours the game had when its run ended (start + run time). Never "add this on top":
+    # the library may be newer than the start of the run and contain part of it (v4.2.5).
+    completed: dict[int, float] = field(default_factory=dict)
     completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> newly unlocked in ended jobs
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
     endless: bool = False
@@ -863,13 +887,18 @@ class Scheduler:
                                 achievements_total=rec.achievements_total)
                     self.total += 1
                     self._seen_appids.add(rec.appid)
+                fresh = game
+                if self.mode == MODE_IDLE:
+                    # The library read just now already contains the run so far. The run time is
+                    # counted from its start, so the playtime has to be the one from back then.
+                    game = replace(game, playtime_minutes=start_minutes(rec, self.settings))
                 if not handoff.same_process(rec.pid, rec.created):
                     lines, _ = handoff.read_out_lines(rec.stop_file)
                     if handoff.final_status_in(lines) == "finished":
                         self.history.append((game.name, "finished", "update"))
                         self.finished += 1
                     else:
-                        self.pending.insert(0, game)
+                        self.pending.insert(0, fresh)
                     handoff.remove_worker_files(rec.stop_file)
                     continue
                 handoff.claim_worker(rec.stop_file, me)
@@ -1279,7 +1308,7 @@ class Scheduler:
         return count
 
     def flush_completed_deltas(self) -> tuple[dict[int, float], dict[int, int]]:
-        """Atomically read and clear completed playtime/unlock deltas after a fresh library merge."""
+        """Atomically read and clear what ended runs reached (hours) and unlocked, for a fresh library merge."""
         with self._lock:
             comp = dict(self.completed)
             comp_u = dict(self.completed_unlocked)
@@ -1354,7 +1383,7 @@ class Scheduler:
                 if self.slot_pool is not None:
                     self.slot_pool.release(job.game.appid)
                 if self.mode != MODE_ACHIEVEMENTS and job.state != "starting":
-                    self.completed[job.game.appid] = self.completed.get(job.game.appid, 0.0) + job.elapsed()
+                    note_hours(self.completed, {job.game.appid: job.game.playtime_hours + job.elapsed() / 3600})
                 detail = ""
                 if job.unlocked_now > 0:
                     self.completed_unlocked[job.game.appid] = self.completed_unlocked.get(job.game.appid, 0) + job.unlocked_now
