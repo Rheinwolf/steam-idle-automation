@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, play_detect
 from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -489,7 +489,6 @@ GROUPS: tuple[Group, ...] = (
     Group("library", "group_library", "LIBRARY", (
         Section(items=(
             Field("extra_appids", IDS, hint="hint_extra_appids", clean=cfg.parse_excluded),
-            Part("storage", ("storage_mode", "storage_browse", "storage_open")),
             Part("done_lists", ("reset",)),
         )),
         Section("pic_title", (
@@ -731,6 +730,14 @@ GROUPS: tuple[Group, ...] = (
             switch("stats_reset_achievements_too", needs=on("stats_reset_enabled")),
         ), advanced=True),
     )),
+    Group("folders", "fold_title", "FOLDER", (
+        Section(items=(Part("folders", ("fold_data", "fold_cache", "fold_pictures", "fold_saves", "fold_shots", "fold_logs",
+                                        "storage_mode", "storage_appdata", "storage_local", "cache_dir")),)),
+        Section(items=(
+            choice("move_compare", _pairs("move_compare_", folder_move.COMPARE)),
+            choice("move_originals", _pairs("move_originals_", folder_move.ORIGINALS)),
+        ), advanced=True),
+    ), "fold_hint"),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
         Section("cache_sec_catalog", (
@@ -761,7 +768,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
-    ("set_area_library", ("library", "cache", "editor")),
+    ("set_area_library", ("library", "folders", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "ai", "cli")),
 )
