@@ -287,6 +287,7 @@ steam-idle serve playtime
 | 1.6.9 | Famille Steam : jeux empruntés avec leur propriétaire et règles prudentes pour l’idle | ✅ |
 | 1.7.0 | Toutes les nouvelles fonctions testées ensemble : places partagées, petites fenêtres et textes allemands restants corrigés | ✅ |
 | 1.7.1 | Fenêtre de mise à jour avec tout le journal des modifications dans votre langue ; les versions inachevées sont ignorées | ✅ |
+| 1.7.2 | Nouvelle fenêtre : défilement fluide, filtres sans attente, images chargées d'avance ; les jeux continuent au changement de fenêtre | ✅ |
 
 ## Communauté
 

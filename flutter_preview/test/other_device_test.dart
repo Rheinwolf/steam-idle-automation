@@ -125,6 +125,24 @@ void main() {
       expect(await ask({}), 1);
     });
 
+    test('the next program knows what the previous one ran (update, restart)', () async {
+      final dir = Directory.systemTemp.createTempSync('sia_own');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = '${dir.path}${Platform.pathSeparator}$kOdOwnFile';
+      var now = DateTime(2026);
+      OdProber program() =>
+          OdProber(get: _FakeSteam(gameid: 620).get, local: () async => {}, host: 'x', clock: () => now, ownFile: () => file);
+      Future<int> ask(OdProber p) async => (await p.probe(const OdOptions(), apiKey: _key, steamId: _sid)).hits.length;
+      final before = program()..remember([620]);
+      await before.syncOwn();
+      now = now.add(const Duration(seconds: 15));
+      expect(await ask(program()), 0);
+      now = now.add(kOdOwnGrace);
+      expect(await ask(program()), 1);
+      File(file).writeAsStringSync('{broken');
+      expect(await ask(program()), 1);
+    });
+
     test('private profile, missing key and errors are no answer', () async {
       final hidden = await _probe(_FakeSteam(visible: 1), login: '');
       expect(hidden.states['profile'], OdState.hidden);

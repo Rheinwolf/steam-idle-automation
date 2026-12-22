@@ -17,6 +17,7 @@
 | `cover_cache/` (1.6.8) | 游戏图片 (Steam, SteamGridDB) |
 | `family.json` (1.6.9) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `changelog_cache.json` (1.7.1) | 更新日志, 从 GitHub 加载 |
+| `own_games.json` (1.7.2) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |
 | `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |

@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
 
 from .. import market as mk, market_desk as md
-from .common import DecimalBox, IntBox, ask, guard_wheel, mnemonic_safe, plain, tell
+from .common import DecimalBox, IntBox, add_tabs, ask, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine, Fold
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, cookies, show
@@ -56,10 +56,9 @@ class MarketDialog(ToolDialog):
         self.work_buttons: list[PushButton] = []
         self.tabs = SegmentedWidget(self)
         self.stack = QStackedWidget(self)
-        for name, page in zip(TABS, (self._items_page(), self._badges_page(), self._listings_page(),
-                                     self._options_page())):
+        for page in (self._items_page(), self._badges_page(), self._listings_page(), self._options_page()):
             self.stack.addWidget(page)
-            self.tabs.addItem(name, plain(t("mk_tab_" + name)), lambda n=name: self.set_tab(n))
+        add_tabs(self.tabs, ((name, plain(t("mk_tab_" + name))) for name in TABS), self.set_tab)
         self.viewLayout.addWidget(self.tabs)
         self.viewLayout.addWidget(self.stack, 1)
         self.viewLayout.addWidget(self.status)

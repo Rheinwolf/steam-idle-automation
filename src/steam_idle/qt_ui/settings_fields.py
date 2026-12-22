@@ -474,7 +474,7 @@ GROUPS: tuple[Group, ...] = (
             Part("done_lists", ("reset",)),
         )),
         Section("pic_title", (
-            switch("pic_library", hint="pic_library_hint"),
+            switch("pic_library", hint="qt_pic_first"),
             switch("pic_sgdb"),
             Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
             Part("pictures", ("sgdb_get_key", "pic_retry_now", "pic_clear")),
@@ -485,6 +485,9 @@ GROUPS: tuple[Group, ...] = (
             switch("pic_sgdb_humor", needs=_sgdb),
             switch("pic_sgdb_nsfw", needs=_sgdb),
             number("pic_retry_days", *pictures.RETRY_DAYS),
+            switch("qt_pic_preload"),
+            switch("qt_pic_prefetch"),
+            number("qt_pic_memory_mb", 16, 1024, 16),
         ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),

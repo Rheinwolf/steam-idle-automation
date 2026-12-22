@@ -17,6 +17,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `cover_cache/` (1.6.8) | Images des jeux (Steam, SteamGridDB) |
 | `family.json` (1.6.9) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache.json` (1.7.1) | Journal des modifications, chargé depuis GitHub |
+| `own_games.json` (1.7.2) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json`, `window_flutter.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
 | `first_seen.json` | première apparition d'un jeu (protection remboursement) |

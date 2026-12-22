@@ -367,11 +367,11 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_glow_only_active", False)   # a test window is not always in front
         # stands still while the list scrolls, goes on afterwards
         engine = page.table.scrollDelagate.verticalSmoothScroll.fixedStepScrollEngine
-        engine.stepsLeftQueue.append([0, 1])
+        engine.moving = True
         before = glow.phase
         glow.tick()
         self.assertEqual(glow.phase, before)
-        engine.stepsLeftQueue.clear()
+        engine.moving = False
         self.assertTrue(self._wait(lambda: glow.phase != before, 2000))
         win.set_option("qt_glow", "off")
         self.assertFalse(glow.running)
@@ -381,7 +381,7 @@ class QtWindowTest(unittest.TestCase):
 
     def test_scroll_glide_is_short_and_ends(self):
         """Tobias: the list 'dragged behind' the wheel. One notch must finish within the
-        configured glide and move exactly one notch, also at 144 Hz (17.28 ticks -> 17)."""
+        configured glide and move exactly one notch, also at 144 Hz."""
         from PySide6.QtCore import QElapsedTimer, QPoint, QPointF, Qt
         from PySide6.QtGui import QWheelEvent
         from qfluentwidgets.common.smooth_scroll import SmoothMode
@@ -395,8 +395,8 @@ class QtWindowTest(unittest.TestCase):
         win.set_option("qt_scroll_fps", 144)
         vs = page.table.scrollDelagate.verticalSmoothScroll
         engine = vs.fixedStepScrollEngine
-        self.assertIsInstance(engine, scrolling.PreciseScrollEngine)
-        self.assertEqual((engine.fps, engine.duration, engine.acceleration), (144, 120, 0))
+        self.assertIsInstance(engine, scrolling.GlideEngine)
+        self.assertEqual((engine.fps, engine.duration, engine.acceleration), (144, 120, False))
         self.assertEqual(vs.smoothMode, SmoothMode.COSINE)
         bar = page.table.verticalScrollBar()
         bar.setValue(0)
@@ -408,8 +408,8 @@ class QtWindowTest(unittest.TestCase):
         timer = QElapsedTimer()
         timer.start()
         vs.wheelEvent(ev)
-        self.assertEqual(engine.stepsTotal, 17)
-        self.assertTrue(self._wait(lambda: not engine.stepsLeftQueue, 2000), "glide never finished")
+        self.assertGreater(bar.value(), 0)          # the first step comes at once
+        self.assertTrue(self._wait(lambda: not engine.moving, 2000), "glide never finished")
         self.assertLess(timer.elapsed(), 600)
         # default: stop on whole rows (Tk feel), 3 rows per notch
         row = page.table.verticalHeader().defaultSectionSize()
@@ -417,7 +417,7 @@ class QtWindowTest(unittest.TestCase):
         # two quick notches in a row still end exactly on a row
         vs.wheelEvent(ev)
         vs.wheelEvent(ev)
-        self.assertTrue(self._wait(lambda: not engine.stepsLeftQueue, 2000))
+        self.assertTrue(self._wait(lambda: not engine.moving, 2000))
         self.assertEqual(bar.value(), 9 * row)
         # pixel mode: free position again
         win.set_option("qt_scroll_snap", "pixel")

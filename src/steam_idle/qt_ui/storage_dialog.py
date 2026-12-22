@@ -17,7 +17,7 @@ from .. import storage
 from ..eta import format_eta_duration
 from ..library import find_steam_folder
 from ..scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Selection, is_endless_mode, run_seconds, select_games)
-from .common import ask, in_background, open_path, plain, tell
+from .common import add_tabs, ask, in_background, open_path, plain, tell
 from .tables import Column, ListTable
 from .tool_dialogs import ToolDialog, show
 
@@ -32,8 +32,8 @@ class StorageDialog(ToolDialog):
         self.folders.setWordWrap(True)
         self.viewLayout.addWidget(self.folders)
         self.tabs, self.pages = SegmentedWidget(self), QStackedWidget(self)
-        for i, key in enumerate(("storage_tab_apps", "storage_tab_leftovers")):
-            self.tabs.addItem(key, plain(t(key)), lambda i=i: self.open_tab(i))
+        keys = ("storage_tab_apps", "storage_tab_leftovers")
+        add_tabs(self.tabs, ((key, plain(t(key))) for key in keys), lambda key: self.open_tab(keys.index(key)))
         self.viewLayout.addWidget(self.tabs, 0, Qt.AlignmentFlag.AlignLeading)
 
         def table(columns: tuple[Column, ...], key: Any, multi: bool = False) -> ListTable:

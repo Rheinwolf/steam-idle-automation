@@ -287,6 +287,7 @@ steam-idle serve playtime
 | 1.6.9 | Familia de Steam: juegos prestados con su propietario y reglas prudentes para el idle | ✅ |
 | 1.7.0 | Todas las funciones nuevas probadas juntas: plazas compartidas, ventanas pequeñas y restos de textos en alemán corregidos | ✅ |
 | 1.7.1 | Ventana de actualización con todo el registro de cambios en tu idioma; las versiones sin terminar se saltan | ✅ |
+| 1.7.2 | Ventana nueva: desplazamiento fluido, filtros sin espera, imágenes cargadas de antemano; los juegos siguen al cambiar de ventana | ✅ |
 
 ## Comunidad
 

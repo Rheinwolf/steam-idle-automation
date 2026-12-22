@@ -65,6 +65,8 @@ ERR_KEY = "key"
 
 DETAILS_BATCH = 100
 PARALLEL = 4
+SPARE_BATCH = 8                      # pictures nobody looks at yet are fetched in small groups ...
+SPARE_PAUSE = 1.0                    # ... with this pause in between, from Steam only
 SGDB_PAUSE = 0.5                     # seconds between two games at SteamGridDB
 OFFLINE_PAUSE = 300.0                # after a network error this game waits that long
 MIN_BYTES, MAX_BYTES = 256, 5 * 1024 * 1024
@@ -286,6 +288,7 @@ class Finder:
         self._wake = threading.Condition()
         self._wanted: list[int] = []
         self._late: deque[int] = deque()             # games for SteamGridDB
+        self._spare: deque[int] = deque()            # games that are not on the screen
         self._wait_until: dict[int, float] = {}
         self._sgdb_from = 0.0
         self._thread: Optional[threading.Thread] = None
@@ -320,6 +323,30 @@ class Finder:
         asked = note.get("t")
         return not isinstance(asked, (int, float)) or not 0 <= now - asked < self._opts["pic_retry_days"] * 86400
 
+    def _spare_worth(self, appid: int) -> bool:
+        """Steam alone is asked for these; "Steam has none" counts although SteamGridDB was not asked."""
+        note, now = self.store.note(appid), self._clock()
+        asked = note.get("t")
+        if note.get("src") == SRC_NONE and str(note.get("at") or "").startswith("s") and isinstance(asked, (int, float)) \
+                and 0 <= now - asked < self._opts["pic_retry_days"] * 86400:
+            return False
+        return self.worth_asking(appid)
+
+    def fill_up(self, appids: Iterable[int]) -> None:
+        """Fetch these when nothing on the screen is missing: slowly and from Steam only."""
+        with self._wake:
+            if self._closed:
+                return
+            self._spare = deque(dict.fromkeys(appids))
+            if self._spare:
+                self._begin()
+            self._wake.notify()
+
+    def _begin(self) -> None:
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._run, name="game-pictures", daemon=True)
+            self._thread.start()
+
     def want(self, appids: Iterable[int]) -> None:
         """These rows are on the screen now. Earlier wishes that were not started are dropped."""
         with self._wake:
@@ -328,9 +355,8 @@ class Finder:
             self._wanted = list(dict.fromkeys(appids))
             visible = set(self._wanted)
             self._late = deque(a for a in self._late if a in visible)
-            if self._wanted and self._thread is None:
-                self._thread = threading.Thread(target=self._run, name="game-pictures", daemon=True)
-                self._thread.start()
+            if self._wanted:
+                self._begin()
             self._wake.notify()
 
     def retry(self) -> None:
@@ -342,7 +368,7 @@ class Finder:
     def close(self) -> None:
         with self._wake:
             self._closed = True
-            self._wanted, self._late = [], deque()
+            self._wanted, self._late, self._spare = [], deque(), deque()
             self._wake.notify()
         thread = self._thread
         if thread is not None and thread is not threading.current_thread():
@@ -352,20 +378,25 @@ class Finder:
         with ThreadPoolExecutor(PARALLEL, thread_name_prefix="game-picture") as pool:
             while True:
                 with self._wake:
-                    while not self._closed and not self._wanted and not self._late:
+                    while not self._closed and not self._wanted and not self._late and not self._spare:
                         self._wake.wait()
                     if self._closed:
                         return
                     batch, self._wanted = self._wanted[:DETAILS_BATCH], self._wanted[DETAILS_BATCH:]
-                    late = self._late.popleft() if not batch else 0
+                    late = self._late.popleft() if not batch and self._late else 0
+                    spare = [self._spare.popleft() for _ in range(min(SPARE_BATCH, len(self._spare)))] \
+                        if not batch and not late else []
                 try:
                     if batch:
                         self._from_steam(batch, pool)
-                    else:
+                    elif late:
                         self._from_sgdb(late)
+                    else:
+                        self._fill(spare, pool)
                 except (OSError, safe_store.StoreError) as exc:     # folder not writable: no pictures, no harm
                     self._say(f"cannot be saved: {exc.__class__.__name__}")
-                    self._later([late, *batch])
+                    self._later([late, *batch, *spare])
+                    self._spare.clear()
 
     def _say(self, text: str) -> None:
         if self._log:
@@ -409,6 +440,26 @@ class Finder:
                 self._late.extend(a for a in missing if a not in self._late)
         else:
             self._nobody(missing)
+
+    def _fill(self, batch: list[int], pool: ThreadPoolExecutor) -> None:
+        ask = [a for a in batch if not self.store.has(a) and self._spare_worth(a)]
+        if not ask:
+            return
+        missing = self._fetch({a: STEAM_FIXED.format(appid=a) for a in ask}, pool)
+        if missing and self._opts["pic_steam_lookup"]:
+            try:
+                places = steam_addresses(missing, self._opener)
+            except Failed:
+                places = None
+                self._later(missing)
+            if places is not None:
+                missing = [a for a in missing if a not in places] + self._fetch(places, pool)
+                now = int(self._clock())
+                self.store.write_notes({a: {"src": SRC_NONE, "t": now, "at": "s"} for a in missing})
+        with self._wake:
+            if all(a in self._wait_until for a in ask):
+                self._spare.clear()                  # no network: another time
+            self._wake.wait_for(lambda: self._closed or bool(self._wanted), timeout=SPARE_PAUSE)
 
     def _fetch(self, places: Mapping[int, str], pool: ThreadPoolExecutor) -> list[int]:
         """Load these addresses; returns the games that have nothing there."""
