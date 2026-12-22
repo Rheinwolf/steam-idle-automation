@@ -29,7 +29,7 @@ from . import (__version__, account_switch, ai_server, autostart, beat_times, ca
                control, family, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
                schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
-from .debug_log import LVL_INFO, LVL_WARN, get_logger
+from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator
@@ -374,7 +374,11 @@ class Engine:
         path = self.settings.steam_path
 
         def work() -> None:
-            state = self.probe(path)
+            try:
+                state = self.probe(path)
+            except Exception as exc:  # noqa: BLE001 - no answer: the games stay failed, the next error asks again
+                dlog_warn("steam", f"check after an error failed: {exc.__class__.__name__}")
+                state = steam_state.OK
             self.post(lambda: self._requeue_failed(state))
 
         threading.Thread(target=work, name="steam-check", daemon=True).start()

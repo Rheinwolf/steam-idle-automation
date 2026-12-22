@@ -186,9 +186,11 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._switch_row(adv, "qt_scroll_snap", "qt_scroll_snap",
                                             on_value="row", off_value="pixel"))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_rows", "qt_scroll_rows", 1, 10, 3))
+        adv.addGroupWidget(self._combo_row(adv, "qt_scroll_style", "qt_scroll_style", scrolling.STYLES))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_ms", "qt_scroll_ms", 0, 600, scrolling.DEFAULT_MS, step=20))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_fps", "qt_scroll_fps", 0, 360, 0, step=1))
         adv.addGroupWidget(self._switch_row(adv, "qt_scroll_accel", "qt_scroll_accel"))
+        adv.addGroupWidget(self._switch_row(adv, "qt_row_cache", "qt_row_cache"))
         adv.addGroupWidget(self._switch_row(adv, "qt_alt_rows", "qt_alt_rows"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
         adv.addGroupWidget(self._spin_row(adv, "qt_font_scale", "qt_font_scale", 80, 150, 100))
@@ -483,8 +485,7 @@ class MainWindow(FluentWindow):
         return out
 
     def _scrolling(self) -> bool:
-        return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
-                   for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
+        return any(scrolling.is_moving(d) for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
                              self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
                              self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
                              self.saves.panel.scrollDelagate, *self.media.delegates(),
@@ -508,7 +509,7 @@ class MainWindow(FluentWindow):
         for tile in self.look.tiles:
             tile.update()
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
-                    "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
+                    "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache"):
             self.overview.apply_look()
             self.free.apply_look()
             self.store.apply_look()
@@ -519,7 +520,7 @@ class MainWindow(FluentWindow):
             self.settings_page.apply_look()
         if attr in ("close_action", "minimize_to_tray"):
             self.background.sync()
-        if attr.startswith("pic_") or attr == "sgdb_key":
+        if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()
         self._changed.add(attr)
         self._save_timer.start()

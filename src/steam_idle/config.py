@@ -921,6 +921,11 @@ class Settings:
     qt_scroll_fps: int = 0                  # scroll animation frame rate (0 = monitor refresh rate)
     qt_scroll_accel: bool = False           # speed up when the wheel spins fast
     qt_scroll_snap: str = "row"             # row = always stop on a whole row (like Tk) · pixel = anywhere
+    qt_scroll_style: str = "direct"         # direct = starts at once and fades out · soft = also starts gently
+    qt_row_cache: bool = True               # keep finished rows as pictures: less work per frame while scrolling
+    qt_pic_preload: bool = True             # read all cached game pictures into memory, not only the visible ones
+    qt_pic_prefetch: bool = True            # quietly fetch the missing ones of the whole library from Steam
+    qt_pic_memory_mb: int = 64              # memory for finished pictures (16–1024)
     qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
     qt_row_height: int = 30                 # table row height in pixels (20–60)
     qt_alt_rows: bool = True                # alternate row colours in tables
@@ -1262,6 +1267,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
             setattr(settings, key, max(low, min(int(getattr(settings, key)), high)))
         except (TypeError, ValueError):
             setattr(settings, key, default)
+    try:
+        settings.qt_pic_memory_mb = max(16, min(int(settings.qt_pic_memory_mb), 1024))
+    except (TypeError, ValueError):
+        settings.qt_pic_memory_mb = 64
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

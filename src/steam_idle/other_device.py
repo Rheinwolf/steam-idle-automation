@@ -252,7 +252,7 @@ class OwnMemory:
             return
         self.current()
         with self._lock:
-            data = {str(a): round(t, 1) for a, t in sorted(self._seen.items())}
+            data = {str(a): int(t) for a, t in sorted(self._seen.items())}
         try:
             safe_store.atomic_write_json(self._path(), data, keep_backup=False)
         except (OSError, safe_store.StoreError) as exc:

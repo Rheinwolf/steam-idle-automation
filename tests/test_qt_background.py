@@ -1,4 +1,5 @@
 """Icon next to the clock, closing, window memory, autostart and updates of the Qt window."""
+import atexit
 import os
 import shutil
 import sys
@@ -11,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import (autostart, config as cfg, engine_lifecycle, handoff, update_tools, updater,  # noqa: E402
+from steam_idle import (autostart, config as cfg, engine_lifecycle, handoff, other_device, update_tools, updater,  # noqa: E402
                         window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
@@ -49,6 +50,9 @@ class Base:
     def __init__(self, **options):
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
+        folder = tempfile.mkdtemp(prefix="steam_idle_")
+        atexit.register(shutil.rmtree, folder, True)
+        self._other_prober = SimpleNamespace(memory=other_device.OwnMemory(path=lambda: Path(folder) / "own_games.json"))
 
     def log(self, text, _level=""): self.lines.append(text)
     def request_stop(self): self.stopped = True
@@ -73,12 +77,15 @@ class LifecycleTest(unittest.TestCase):
         self.assertEqual((len(jobs), sorted(modes)), (3, ["achievements", "playtime"]))
         self.assertTrue(old.stopped)
         self.assertEqual(old.runners, {})           # so closing does not stop them
+        # Steam goes on showing them for a while: the next program must know that they are not another device
+        self.assertEqual(other_device.OwnMemory(path=old._other_prober.memory._path).current(), {j.appid for j in jobs})
 
         new = Engine()
         with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
                 mock.patch.object(handoff, "claim_worker", return_value=True) as claim:
             new.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, modes))
         self.assertEqual(claim.call_count, 3)
+        self.assertEqual(new._other_prober.memory.current(), {j.appid for j in jobs})
         self.assertEqual(sorted(new._want), ["achievements", "playtime"])
         run = Runner("idle")
         new._run("playtime", run)
