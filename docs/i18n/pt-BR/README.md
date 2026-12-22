@@ -275,6 +275,7 @@ steam-idle serve playtime
 | 4.0.0 | Jogos salvos em texto claro, menu de trapaças para 20 jogos, mods do próprio repositório no GitHub (somente jogos offline) | ✅ |
 | 4.0.1 | Nova janela Python (Qt) com designs, luz em movimento e rolagem suave; a janela clássica continua disponível | ✅ |
 | 4.0.2 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
+| 4.0.5 | Ajudante para eventos do Steam: o que a promoção dá de graça, o que falta, datas e lembretes; lista de descoberta se você quiser | ✅ |
 
 ## Comunidade
 

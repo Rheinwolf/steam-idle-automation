@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.5] – 2026-12-22
+
+### Añadido – Ayudante para los eventos de Steam
+- **Qué hay y qué falta:** *Ajustes → Eventos de Steam* muestra las rebajas actuales de Steam, cuántos de sus objetos gratuitos ya tienes, lo que se hizo hoy y las fechas de las próximas rebajas, festivales y del Next Fest.
+- **Primero, solo un aviso:** por defecto el programa solo te avisa, en este PC y en el móvil, y cada mensaje llega una vez. Si lo permites, recorre cada día tu lista de descubrimientos, pero solo mientras las rebajas den algo por ello y con una pausa después de cada juego. También recoge la pegatina gratis del día si la hay.
+- **Nunca dinero, puntos ni votos:** no se compra nada, no se gastan puntos y tu voto en los Steam Awards sigue siendo tuyo. Los juegos de la lista cuentan después como vistos. Si Steam cambia algo, el programa lo dice y se detiene en lugar de adivinar.
+- **Muchas opciones** en *Avanzado*: qué lista, cuántas al día, pausa, hora, qué avisos, cuántos días antes (`event_*` en `config.json`). Los dos programas comparten el progreso, nada se hace dos veces. Comprobado con un Steam simulado; los pasos con inicio de sesión aún no se han ejecutado en una cuenta real.
+
 ## [4.0.2] – 2026-12-21
 
 ### Añadido – Cambiar entre tus cuentas de Steam sin contraseña

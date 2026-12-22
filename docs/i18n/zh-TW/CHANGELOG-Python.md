@@ -4,6 +4,11 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.0.5] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
+
 ## [4.0.2] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

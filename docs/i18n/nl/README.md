@@ -275,6 +275,7 @@ steam-idle serve playtime
 | 4.0.0 | Savegames in gewone taal, cheatmenu voor 20 games, mods uit hun eigen GitHub-repository (alleen offline games) | ✅ |
 | 4.0.1 | Nieuw Python-venster (Qt) met designs, rondlopend licht en vloeiend scrollen; het klassieke venster blijft beschikbaar | ✅ |
 | 4.0.2 | Zonder wachtwoord wisselen tussen je eigen Steam-accounts; elk account met eigen lijsten en instellingen | ✅ |
+| 4.0.5 | Hulp voor Steam-evenementen: wat de uitverkoop gratis geeft, wat nog openstaat, data en herinneringen; ontdekkingslijst op verzoek | ✅ |
 
 ## Community
 

@@ -34,6 +34,11 @@
 | `account_parts` | `lists, free, targets, library` | منفصل لكل حساب: `lists` = الألعاب المكتملة, `free` = سجل Free Packages, `targets` = إعدادات وقت اللعب والإنجازات, `library` = الاستثناءات ومرشحات المكتبة |
 | `account_start_steam` / `account_silent` / `account_go_online` | مفعّل / مفعّل / مفعّل | تشغيل Steam مجددًا بعد ذلك / تشغيل Steam مصغّرًا / إيقاف وضع عدم الاتصال في Steam للحساب |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | معطّل / 60 / 120 / 10 | إنهاء Steam بالقوة إذا لم يُغلق (قد تكون الحفظات السحابية ناقصة) / ثواني الانتظار حتى يُغلق Steam / ثواني انتظار تسجيل الدخول / عدد النسخ المحفوظة (0 = الكل) |
+| `event_mode` | `remind` (`off`, `auto`) | فعاليات Steam – ما يُسمح للتطبيق بفعله: `off` = لا شيء, `remind` = التذكير فقط (لا يغيّر شيئًا في Steam), `auto` = تصفح القائمة وأخذ العناصر المجانية تلقائيًا |
+| `event_queue_type` | `new` (`soon`, `releases`) | فعاليات Steam – أي قائمة: `new` = جديد لك, `soon` = قريبًا, `releases` = كل الإصدارات الجديدة |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | مفعّل / معطّل / مفعّل / مفعّل / مفعّل | فعاليات Steam – تصفح قائمة الاكتشاف عندما تمنح التخفيضات شيئًا مقابل ذلك / حتى بدون تخفيضات (لا يمنح شيئًا) / أخذ الملصق المجاني لليوم إن وُجد في التخفيضات / رسالة على هذا الكمبيوتر / رسالة على الهاتف |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | فعاليات Steam – الساعات بين كل تحقق وآخر [1–48] / ليس قبل هذه الساعة من اليوم (0–23) [0–23] / أقصى عدد قوائم في اليوم [1–10] / التوقف لكل لعبة بالثواني [1–60] / الإعلان قبل هذا العدد من الأيام (0 = عند البداية فقط) [0–14] / التنبيه قبل النهاية بهذا العدد من الأيام (0 = أبدًا) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | فعاليات Steam – أخبرني عن: `sale` = بداية تخفيضات كبيرة, `open` = عناصر لم تؤخذ اليوم بعد, `ending` = نهاية تخفيضات مع عناصر متبقية, `awards` = جوائز Steam, `nextfest` = مهرجان Next Fest مع عروض تجريبية مجانية, `fest` = المهرجانات الموضوعية |
 
 ## المكتبة
 | المفتاح | الافتراضي | المعنى |
