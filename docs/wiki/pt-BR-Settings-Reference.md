@@ -33,6 +33,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
+| `row_numbers` | sim | Python: Numerar as linhas das listas de jogos (só orientação ao rolar, não ordena nada) (4.1.9) |
 | `test_appid` | 480 | jogo do botão de teste |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | sim / não / não | Perguntar antes de trocar / Mostrar nomes de login / Permitir também contas sem login lembrado (o Steam pedirá a senha) |
 | `account_after` | `none` (`same`, `last`) | Contas Steam – Depois da troca: `none` = Não iniciar nada, `same` = Continuar o que estava rodando, `last` = Iniciar o que rodou por último nessa conta |

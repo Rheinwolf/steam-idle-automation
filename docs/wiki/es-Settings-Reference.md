@@ -33,6 +33,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sí | Python: Sensación del deslizamiento: `direct` = Empieza al instante, termina suave (recomendado), `soft` = Empieza y termina suave / Mantener listas las filas dibujadas (desplazamiento más fluido, recomendado) (4.1.5) |
+| `row_numbers` | sí | Python: Numerar las filas de las listas de juegos (solo orientación al desplazarse, no ordena nada) (4.1.9) |
 | `test_appid` | 480 | juego del botón de prueba |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | sí / no / no | Preguntar antes de cambiar / Mostrar los nombres de inicio de sesión / Permitir también cuentas sin sesión recordada (Steam pedirá la contraseña) |
 | `account_after` | `none` (`same`, `last`) | Cuentas de Steam – Después del cambio: `none` = No iniciar nada, `same` = Continuar lo que estaba en marcha, `last` = Iniciar lo último que se ejecutó en esa cuenta |

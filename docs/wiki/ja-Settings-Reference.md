@@ -33,6 +33,7 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
+| `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | オン / オフ / オフ | 切り替える前に確認する / ログイン名を表示する / ログインが記憶されていないアカウントも許可する（Steam がパスワードを尋ねます） |
 | `account_after` | `none` (`same`, `last`) | Steam アカウント – 切り替えた後: `none` = 何も開始しない, `same` = 実行していたものを続ける, `last` = そのアカウントで最後に実行していたものを開始 |

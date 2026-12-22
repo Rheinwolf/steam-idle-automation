@@ -33,6 +33,7 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
+| `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (4.1.9) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 開 / 關 / 關 | 切換前詢問 / 顯示登入名稱 / 也允許未記住登入的帳戶（Steam 會詢問密碼） |
 | `account_after` | `none` (`same`, `last`) | Steam 帳戶 – 切換之後: `none` = 不啟動任何功能, `same` = 繼續之前執行的功能, `last` = 啟動該帳戶上次執行的功能 |

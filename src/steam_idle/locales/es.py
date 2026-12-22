@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Acumular tiempo de juego",
     "free_step_loop": "Bucle continuo (siguiente lote tras la espera)",
     "free_pipeline_hint": "Las cookies de sesión, la espera y la prueba de la espera se configuran en Ajustes → Paquetes gratis.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Juego / paquete",
     "free_col_ach": "Logros",

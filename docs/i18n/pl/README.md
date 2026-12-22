@@ -291,6 +291,7 @@ steam-idle serve playtime
 | 4.1.6 | Setup aktualizuje, gdy gry są uruchomione | ✅ |
 | 4.1.7 | Na życzenie obrazki całego sklepu Steam z wyprzedzeniem: rozmiar zmierzony wcześniej, pauza i kontynuacja | ✅ |
 | 4.1.8 | Gry bez licencji liczą się jako sprawdzone, zamiast wiecznie pozostawać otwarte | ✅ |
+| 4.1.9 | Numery wierszy po lewej na każdej liście gier, tylko dla orientacji podczas przewijania | ✅ |
 
 ## Społeczność
 
