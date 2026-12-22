@@ -2726,4 +2726,6 @@ const Map<String, String> zhTwTexts = {
   'hört mit': '正在追蹤',
   '{finds} Funde, {waiting} noch nicht erschienen': '發現 {finds} 個，{waiting} 個尚未發行',
   'zuletzt {when}': '上次檢查 {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '同時更新 Steam 目錄（快取）中有變更的遊戲',
+  '{n} Katalogeinträge aufgefrischt': '已更新 {n} 筆目錄記錄',
 };

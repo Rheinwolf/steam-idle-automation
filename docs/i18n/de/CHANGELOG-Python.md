@@ -4,11 +4,11 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.2.7] – 2026-12-22
+## [4.2.7] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
-- **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

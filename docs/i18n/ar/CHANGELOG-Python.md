@@ -4,11 +4,11 @@
 
 يتشارك البرنامجان رقم إصدار واحدًا ويصدران معًا في الإصدار نفسه. الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 
-## [4.2.7] – 2026-12-22
+## [4.2.7] – 2026-12-23
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
 
-- **الاختبارات:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **الاختبارات:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

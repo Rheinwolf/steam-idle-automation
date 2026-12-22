@@ -2726,4 +2726,6 @@ const Map<String, String> ptBrTexts = {
   'hört mit': 'ouvindo',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} achados, {waiting} ainda não lançados',
   'zuletzt {when}': 'última verificação {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Atualizar também os jogos alterados no catálogo da Steam (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas do catálogo atualizadas',
 };

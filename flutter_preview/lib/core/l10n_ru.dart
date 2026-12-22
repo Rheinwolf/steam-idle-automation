@@ -2726,4 +2726,6 @@ const Map<String, String> ruTexts = {
   'hört mit': 'слушает',
   '{finds} Funde, {waiting} noch nicht erschienen': 'находок: {finds}, ещё не вышло: {waiting}',
   'zuletzt {when}': 'последняя проверка {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Обновлять изменённые игры и в каталоге Steam (кэш)',
+  '{n} Katalogeinträge aufgefrischt': 'обновлено записей каталога: {n}',
 };

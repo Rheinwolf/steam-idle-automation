@@ -2726,4 +2726,6 @@ const Map<String, String> ukTexts = {
   'hört mit': 'слухає',
   '{finds} Funde, {waiting} noch nicht erschienen': 'знахідок: {finds}, ще не вийшло: {waiting}',
   'zuletzt {when}': 'остання перевірка {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Оновлювати змінені ігри й у каталозі Steam (кеш)',
+  '{n} Katalogeinträge aufgefrischt': 'оновлено записів каталогу: {n}',
 };

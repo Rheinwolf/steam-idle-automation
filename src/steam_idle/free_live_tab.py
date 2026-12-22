@@ -6,6 +6,7 @@ window comes back through the event queue.
 from __future__ import annotations
 
 import collections
+import threading
 import time
 import tkinter as tk
 from tkinter import ttk
@@ -16,12 +17,13 @@ from .freepackages import (CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, FreeItem, 
                            load_claimed)
 from .free_watch import select_new_giveaways
 
-CHECKS = ("free_live", "free_live_claim", "free_live_unreleased")
+CHECKS = ("free_live", "free_live_claim", "free_live_unreleased", "free_live_catalog")
 NUMBERS = {"free_live_minutes": ("fl_minutes", fl.MINUTES_MAX),
            "free_live_recheck_hours": ("fl_recheck", fl.RECHECK_HOURS_MAX),
            "free_live_keep_days": ("fl_keep", fl.KEEP_DAYS_MAX)}
 CHOICES = {"free_live_first": "fl_first", "free_live_tell": "fl_tell"}
 TRIES = 3
+LATER_MAX = 2_000                 # changed apps kept while the catalog is being updated
 
 
 class FreeLiveMixin:
@@ -34,13 +36,16 @@ class FreeLiveMixin:
     def _fl_init(self) -> None:
         self._fl_vars: dict[str, Any] = {}
         self._fl_open = False
+        self._fl_catalog_later: dict[int, dict] = {}
         self._fl_tries: collections.Counter = collections.Counter()
         self._fl = fl.LiveFinder(
             lambda: cfg.DATA_DIR / "free_live.json", lambda: fl.LiveOptions.from_settings(self.settings),
             on_change=lambda: self.events.put(("call", self._fl_changed)),
             on_look=lambda look: self.events.put(("call", lambda: self._fl_look(look))),
             count=lambda ids: fetch_free_achievement_counts(ids, self.settings.api_key, self.settings.steam_id,
-                                                            stop_event=self._fl.stop))
+                                                            stop_event=self._fl.stop),
+            catalog_on=lambda: self.settings.catalog_cache and self._catalog is not None,
+            take_apps=lambda items: self.events.put(("call", lambda: self._fl_catalog(items))))
 
     # -- building ------------------------------------------------------------------------------
     def _fl_build(self, grp: ttk.Labelframe, row: int) -> None:
@@ -96,6 +101,7 @@ class FreeLiveMixin:
         check("free_live_unreleased", "fl_unreleased")
         spin("free_live_recheck_hours")
         spin("free_live_keep_days")
+        check("free_live_catalog", "fl_catalog")
         self._fl_status()
 
     def _fl_labels(self, name: str) -> dict[str, str]:
@@ -160,6 +166,8 @@ class FreeLiveMixin:
         if live.last_check > 0:
             parts.append(t("free_watch_last", when=time.strftime("%d.%m. %H:%M", time.localtime(live.last_check))))
             parts.append(t("fl_numbers", finds=len(live.finds()), waiting=f"{live.waiting:,}"))
+            if live.apps_kept:
+                parts.append(t("fl_kept", n=f"{live.apps_kept:,}"))
         self._fl_vars["status"].set("  ·  ".join(parts))
 
     def _fl_changed(self) -> None:
@@ -168,6 +176,25 @@ class FreeLiveMixin:
         self._fl_status()
         if not self._fl.busy and self.view_mode == "free":
             self._render_free_table(force=True)
+
+    def _fl_catalog(self, items: dict[int, dict]) -> None:
+        """Changed apps, fresh from the Store -> the Steam catalog in the cache."""
+        cat = self._catalog
+        if getattr(self, "_closing", False) or cat is None or not self.settings.catalog_cache:
+            return
+        if self._catalog_running:           # the update reads the same entries: try again when it is done
+            self._fl_catalog_later.update(items)
+            while len(self._fl_catalog_later) > LATER_MAX:
+                self._fl_catalog_later.pop(next(iter(self._fl_catalog_later)))
+            return
+        taken, _free = cat.take_live(items, time.time())
+        threading.Thread(target=cat.save_apps, args=(taken,), name="catalog-live", daemon=True).start()
+
+    def _fl_catalog_done(self) -> None:
+        """The catalog update is over: what came meanwhile."""
+        later, self._fl_catalog_later = getattr(self, "_fl_catalog_later", {}), {}
+        if later:
+            self._fl_catalog(later)
 
     def _fl_open_finds(self) -> list[FreeItem]:
         owned_apps, owned_subs, _hist = self._owned_sets_fast()

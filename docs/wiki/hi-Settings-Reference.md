@@ -181,6 +181,7 @@
 | `free_live_first` / `free_live_tell` | all / all | क्या सबसे आगे आए / किसकी सूचना मिले: `all`, `timed` (केवल अंतिम तारीख वाले), `off` |
 | `free_live_claim` | बंद | Free Packages न चल रहा हो तब भी खोजें तुरंत जोड़ना |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | चालू / 6 / 30 | जो पैकेज जारी नहीं हुए उन्हें याद रखना; हर … घंटे में दोबारा देखना; … दिन बाद खोज को भूल जाना |
+| `free_live_catalog` | चालू | बदले हुए गेम Steam कैटलॉग में लिखना (`catalog_cache` ज़रूरी) |
 | `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
 ## टूल

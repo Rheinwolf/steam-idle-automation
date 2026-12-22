@@ -2726,4 +2726,6 @@ const Map<String, String> jaTexts = {
   'hört mit': '監視中',
   '{finds} Funde, {waiting} noch nicht erschienen': '発見 {finds} 件、未発売 {waiting} 件',
   'zuletzt {when}': '最終確認 {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '変更されたゲームを Steam カタログ（キャッシュ）でも更新する',
+  '{n} Katalogeinträge aufgefrischt': 'カタログ {n} 件を更新',
 };

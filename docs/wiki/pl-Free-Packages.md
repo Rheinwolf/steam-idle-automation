@@ -31,7 +31,8 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Minuty zamiast następnego wyszukiwania:** Steam prowadzi publiczną listę wszystkiego, co zmienia się w sklepie. Program czyta ją teraz co pięć minut, a nowy darmowy pakiet trafia na początek kolejki w Free Packages, przed tysiące już czekających. Dotąd pojawiał się dopiero po ponownym przeszukaniu całej listy.
 - **Bez logowania:** lista jest czytana anonimowo, bez Twojego konta, nazwy i hasła. Tylko odbieranie wymaga logowania do Steam, tak jak dotąd.
 - **Darmowe, ale jeszcze przed premierą:** takie pakiety są zapamiętywane i dodawane, gdy tylko się ukażą. To, co wydarzyło się przy zamkniętym programie, jest nadrabiane przy następnym uruchomieniu.
-- **Ty decydujesz:** osiem opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
+- **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
+- **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
 
 ## Sprawdzenia przed odebraniem (3.0.5)
 

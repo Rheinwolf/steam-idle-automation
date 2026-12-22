@@ -455,7 +455,8 @@
     "free_live_tell": "all",
     "free_live_unreleased": true,
     "free_live_recheck_hours": 6,
-    "free_live_keep_days": 30
+    "free_live_keep_days": 30,
+    "free_live_catalog": true
    }
   },
   {
@@ -474,7 +475,8 @@
     "free_live_tell": "timed",
     "free_live_unreleased": true,
     "free_live_recheck_hours": 168,
-    "free_live_keep_days": 1
+    "free_live_keep_days": 1,
+    "free_live_catalog": true
    }
   },
   {
@@ -482,7 +484,8 @@
     "free_live": false,
     "free_live_minutes": 99999,
     "free_live_first": "off",
-    "free_live_claim": true
+    "free_live_claim": true,
+    "free_live_catalog": false
    },
    "out": {
     "free_live": false,
@@ -492,7 +495,8 @@
     "free_live_tell": "all",
     "free_live_unreleased": true,
     "free_live_recheck_hours": 6,
-    "free_live_keep_days": 30
+    "free_live_keep_days": 30,
+    "free_live_catalog": false
    }
   }
  ],

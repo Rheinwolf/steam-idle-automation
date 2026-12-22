@@ -2726,4 +2726,6 @@ const Map<String, String> hiTexts = {
   'hört mit': 'सुन रहा है',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} मिले, {waiting} अभी जारी नहीं',
   'zuletzt {when}': 'आखिरी जाँच {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'बदले हुए गेम Steam कैटलॉग (कैश) में भी ताज़ा करें',
+  '{n} Katalogeinträge aufgefrischt': 'कैटलॉग की {n} प्रविष्टियाँ ताज़ा',
 };

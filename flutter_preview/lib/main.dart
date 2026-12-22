@@ -492,6 +492,8 @@ class _PreviewShellState extends State<PreviewShell>
     onLook: _liveLook,
     count: (ids) => FreePackagesService.fetchAchievementCounts(
         appIds: ids, apiKey: _userConfig.apiKey, steamId: _userConfig.steamId, isCancelled: () => _disposed),
+    catalogOn: () => _catalogCache && _catalog != null,
+    takeApps: _liveApps,
   );
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
@@ -18270,6 +18272,15 @@ class _PreviewShellState extends State<PreviewShell>
 
   void _liveChanged() {
     if (mounted && !_disposed) setState(() {});
+  }
+
+  /// Apps Steam has just changed, fresh from the Store -> the Steam catalog in the cache.
+  void _liveApps(Map<int, Map> items) {
+    final cat = _catalog;
+    if (cat == null || !_catalogCache || !mounted || _disposed) return;
+    final free = cat.takeLive(items, DateTime.now().millisecondsSinceEpoch / 1000.0);
+    cat.save(); // only the changed entries
+    if (free) _mergeCatalogFreeCandidates();
   }
 
   void _liveOptions(Map<String, Object> next) {

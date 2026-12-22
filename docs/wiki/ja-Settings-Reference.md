@@ -181,6 +181,7 @@
 | `free_live_first` / `free_live_tell` | all / all | 先頭に入れるもの / 通知するもの：`all`、`timed`（終了日のあるものだけ）、`off` |
 | `free_live_claim` | オフ | Free Packages が動いていなくても見つけたらすぐ追加する |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | オン / 6 / 30 | 未発売のパッケージを覚えておく；… 時間ごとに再確認；… 日後に忘れる |
+| `free_live_catalog` | オン | 変更されたゲームを Steam カタログに書き込む（`catalog_cache` が必要） |
 | `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 
 ## ツール

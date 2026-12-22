@@ -2726,4 +2726,6 @@ const Map<String, String> zhCnTexts = {
   'hört mit': '正在跟踪',
   '{finds} Funde, {waiting} noch nicht erschienen': '发现 {finds} 个，{waiting} 个尚未发行',
   'zuletzt {when}': '上次检查 {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '同时刷新 Steam 目录（缓存）中已变更的游戏',
+  '{n} Katalogeinträge aufgefrischt': '已刷新 {n} 条目录记录',
 };

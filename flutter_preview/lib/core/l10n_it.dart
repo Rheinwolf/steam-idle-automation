@@ -2726,4 +2726,6 @@ const Map<String, String> itTexts = {
   'hört mit': 'in ascolto',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} scoperte, {waiting} non ancora uscite',
   'zuletzt {when}': 'ultimo controllo {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Aggiorna anche i giochi modificati nel catalogo di Steam (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} voci del catalogo aggiornate',
 };

@@ -2726,4 +2726,6 @@ const Map<String, String> nlTexts = {
   'hört mit': 'luistert mee',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} vondsten, {waiting} nog niet uit',
   'zuletzt {when}': 'laatste controle {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Gewijzigde games ook in de Steam-catalogus (cache) verversen',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalogusitems ververst',
 };

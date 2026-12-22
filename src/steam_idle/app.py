@@ -6683,6 +6683,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                                         ach=self._num(prog.with_achievements),
                                         new=self._num(prog.new_or_changed)), component="catalog")
                 self._merge_catalog_into_free_cache()
+                self._fl_catalog_done()
                 if self.settings.catalog_cache:
                     self._restart_profile_scan_soft()
                 self._refresh_profile_status()

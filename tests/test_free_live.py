@@ -206,6 +206,65 @@ class FinderTest(FinderCase):
         self.assertEqual([f.achievements for f in look.fresh], [24])
 
 
+class CatalogTest(FinderCase):
+    """Changed apps go into the Steam catalog, after the finds."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.taken: list[dict] = []
+        self.asked: list[list[int]] = []
+        self.on, self.fail = True, False
+        patch = mock.patch.object(fl, "APPS_PAUSE", 0)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def live(self) -> fl.LiveFinder:
+        def fetch(ids):
+            self.asked.append(ids)
+            if self.fail:
+                raise RuntimeError("HTTP 429")
+            return {i: {"success": 1, "name": f"App {i}"} for i in ids if i != 7}
+
+        live = self.finder(catalog_on=lambda: self.on, take_apps=self.taken.append)
+        live._fetch = fetch
+        return live
+
+    def test_in_portions_and_unknown_ones_too(self) -> None:
+        live = self.live()
+        live._apps_due = set(range(1, 451))
+        live._apps_known = {5: {"success": 1, "name": "Known"}}
+        live.keep_apps()
+        self.assertEqual([len(ids) for ids in self.asked], [200, 200, 49])       # 5 is not asked twice
+        self.assertEqual(self.taken[0], {5: {"success": 1, "name": "Known"}})
+        self.assertEqual(self.taken[1][7], {"success": 0})
+        self.assertEqual((live._apps_due, live.apps_kept), (set(), 450))
+
+    def test_a_refusal_is_made_up_for_later(self) -> None:
+        live, self.fail = self.live(), True
+        live._apps_due = {1, 2}
+        live.keep_apps()
+        self.assertEqual((live._apps_due, self.taken, live.error), ({1, 2}, [], ""))
+        self.fail = False
+        live.keep_apps()
+        self.assertEqual((live._apps_due, len(self.taken)), (set(), 1))
+
+    def test_only_when_wanted(self) -> None:
+        for option, catalog_on in ((False, True), (True, False)):
+            self.settings.free_live_catalog, self.on = option, catalog_on
+            live = self.live()
+            live._apps_due = {1}
+            live.keep_apps()
+            self.assertEqual((self.asked, self.taken, live._apps_due), ([], [], set()))
+
+    def test_a_look_names_the_apps(self) -> None:
+        case = next(c for c in CASES["looks"] if c["state"].get("number") and c["steam"]["apps"]
+                    and c["state"]["number"] >= c["steam"]["apps_from"])
+        self.path.write_text(json.dumps(case["state"]), encoding="utf-8")
+        live = self.finder(PretendSteam(case["steam"]), case["store"])
+        live.look()
+        self.assertEqual(live._apps_due, set(case["steam"]["apps"]))
+
+
 class TextsTest(unittest.TestCase):
     def test_places_for_values_are_the_same_everywhere(self) -> None:
         for key in i18n_free_live.KEYS:

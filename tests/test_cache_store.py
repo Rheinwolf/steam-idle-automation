@@ -53,6 +53,19 @@ class CacheStoreTests(unittest.TestCase):
         self.assertEqual(cache_store.load(self.path), payload)
         self.assertTrue((self.dir / "steam_cache.db").is_file())
 
+    def test_save_entries_writes_only_those(self) -> None:
+        apps = {str(i): {"n": i} for i in range(cache_store.SPLIT_MIN + 5)}
+        self.assertFalse(cache_store.save_entries(self.path, "apps", {1: {"n": 0}}))      # nothing there yet
+        cache_store.save(self.path, {"version": 2, "apps": apps})
+        self.assertTrue(cache_store.save_entries(self.path, "apps", {2: {"n": "new"}, 501: {"n": 501}}))
+        apps.update({"2": {"n": "new"}, "501": {"n": 501}})
+        self.assertEqual(cache_store.save(self.path, {"version": 2, "apps": apps}), 0)    # a full save knows them
+        cache_store.close_all()
+        self.assertEqual(cache_store.load(self.path), {"version": 2, "apps": apps})
+        small = self.dir / "small.json"
+        cache_store.save(small, {"apps": {"1": 1}})
+        self.assertFalse(cache_store.save_entries(small, "apps", {1: 2}))
+
     def test_schema_small_and_big_maps(self) -> None:
         apps = {str(i): {"n": f"App {i}"} for i in range(cache_store.SPLIT_MIN + 1)}
         cache_store.save(self.path, {"version": 2, "apps": apps, "small": {"a": 1}})
