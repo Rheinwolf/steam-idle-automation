@@ -10,6 +10,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Fixed – Playtime is counted once
+- **After a stop or a pause:** a run is no longer added to hours that Steam has already updated. Before, such games were taken for finished and left out at the next start, until the program was restarted.
+- **Tests:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -10,6 +10,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +15 (`test/folder_move_test.dart`)
 
+## [4.2.5] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [4.2.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

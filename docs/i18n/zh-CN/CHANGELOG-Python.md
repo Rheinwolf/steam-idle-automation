@@ -10,6 +10,12 @@
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
+## [4.2.5] – 2026-12-22
+
+### 修复 – 游戏时间只计算一次
+- **停止或暂停之后：** 运行时间不再叠加到 Steam 已经更新的小时数上。以前，这类游戏会被当作已完成，在下次启动时被跳过，直到重新启动程序。
+- **Tests:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

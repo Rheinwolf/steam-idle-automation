@@ -10,6 +10,12 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Behoben – Spielzeit wird nur einmal gezählt
+- **Nach Stopp oder Pause:** Ein Lauf wird nicht mehr auf Stunden aufgeschlagen, die Steam schon aktualisiert hat. Vorher galten solche Spiele als fertig und fehlten beim nächsten Start, bis das Programm neu gestartet wurde.
+- **Tests:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

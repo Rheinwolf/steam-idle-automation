@@ -370,7 +370,7 @@ class AccountsMixin:
         self.done = cfg.load_done()
         self.ach_done = cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games = None
-        self.session_seconds, self.session_unlocked, self.session_ach_totals = {}, {}, {}
+        self.session_hours, self.session_unlocked, self.session_ach_totals = {}, {}, {}
         self._realtime_claimed_games = {}
         self._store_userdata = None
         self._manual_skip_overlay = {}

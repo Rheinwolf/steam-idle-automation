@@ -10,6 +10,12 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Testler:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Düzeltildi – Oynama süresi bir kez sayılıyor
+- **Durdurma veya duraklatmadan sonra:** bir oturum artık Steam'in zaten güncellediği saatlere eklenmiyor. Önceden bu oyunlar bitmiş sayılıyor ve program yeniden başlatılana kadar sonraki başlatmada atlanıyordu.
+- **Testler:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

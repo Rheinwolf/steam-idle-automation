@@ -16,6 +16,11 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Kopiëren, vergelijken en pas dan wissen:** kies de nieuwe plekken en bevestig. Het programma kopieert elk bestand, vergelijkt de kopie met het origineel en wist het origineel pas daarna. Gaat er iets mis, dan blijft alles waar het was. Voor instellingen en caches start het programma één keer opnieuw; lopende games gaan door.
 - **Klaar voor een nieuwe installatie:** staan er in de gekozen map al instellingen of caches van het programma, dan vraagt het of het die moet gebruiken of opzij moet leggen. Zo zijn caches op een andere schijf na een nieuwe installatie van Windows weer te gebruiken.
 
+## [4.2.5] – 2026-12-22
+
+### Opgelost – Speeltijd wordt één keer geteld
+- **Na een update:** spellen die tijdens een update doorlopen, tonen weer de juiste uren. Eerder kon de al gespeelde tijd dubbel tellen, zodat een spel 29,5 uur toonde terwijl het er pas 22 had. Spellen stopten altijd op het juiste moment; alleen de weergave klopte niet. In de Flutter-app gold dit alleen voor spellen die op 0 uur begonnen.
+
 ## [4.2.4] – 2026-12-22
 
 ### Opgelost – Free Packages na een update

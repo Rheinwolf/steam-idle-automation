@@ -16,6 +16,11 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Copy, compare, only then delete:** choose the new places and confirm. The program copies every file, compares the copy with the original and deletes the original only after that. If anything goes wrong, everything stays where it was. For settings and caches the program restarts once; running games keep going.
 - **Ready for a new installation:** if the chosen folder already holds settings or caches of the program, it asks whether to use them or to set them aside. Caches on another drive can so be used again after Windows was installed anew.
 
+## [4.2.5] – 2026-12-22
+
+### Fixed – Playtime is counted once
+- **After an update:** games that keep running during an update show the right hours again. Before, the time already played could be counted twice, so a game showed 29.5 hours although it only had 22. Games always ended at the right time; only the display was wrong. In the Flutter app this only happened to games started at 0 hours.
+
 ## [4.2.4] – 2026-12-22
 
 ### Fixed – Free Packages after an update

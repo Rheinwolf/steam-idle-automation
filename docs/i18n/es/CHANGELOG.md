@@ -16,6 +16,11 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
 - **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
 
+## [4.2.5] – 2026-12-22
+
+### Corregido – El tiempo de juego se cuenta una sola vez
+- **Tras una actualización:** los juegos que siguen en marcha durante una actualización vuelven a mostrar las horas correctas. Antes, el tiempo ya jugado podía contarse dos veces, y un juego mostraba 29,5 horas aunque solo tenía 22. Los juegos siempre terminaron a su hora; solo fallaba lo que se mostraba. En la aplicación Flutter solo afectaba a juegos iniciados con 0 horas.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corregido – Free Packages tras una actualización

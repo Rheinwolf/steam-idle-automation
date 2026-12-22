@@ -10,6 +10,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Corregido – El tiempo de juego se cuenta una sola vez
+- **Tras detener o pausar:** una sesión ya no se suma a horas que Steam ya ha actualizado. Antes, esos juegos se daban por terminados y se omitían en el siguiente inicio, hasta reiniciar el programa.
+- **Pruebas:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

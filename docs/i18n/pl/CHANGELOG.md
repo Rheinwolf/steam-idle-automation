@@ -16,6 +16,11 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Kopiuj, porównaj, dopiero potem usuń:** wybierz nowe miejsca i potwierdź. Program kopiuje każdy plik, porównuje kopię z oryginałem i dopiero potem usuwa oryginał. Jeśli coś pójdzie nie tak, wszystko zostaje na swoim miejscu. Dla ustawień i pamięci podręcznych program raz uruchamia się ponownie; działające gry działają dalej.
 - **Gotowe na nową instalację:** jeśli w wybranym folderze są już ustawienia lub pamięci podręczne programu, pyta, czy ich użyć, czy odłożyć je na bok. Dzięki temu dane na innym dysku można nadal wykorzystać po ponownej instalacji Windows.
 
+## [4.2.5] – 2026-12-22
+
+### Naprawiono – Czas gry jest liczony tylko raz
+- **Po aktualizacji:** gry działające podczas aktualizacji znów pokazują właściwe godziny. Wcześniej czas już rozegrany mógł być liczony podwójnie i gra pokazywała 29,5 godziny, choć miała dopiero 22. Gry zawsze kończyły się o właściwej porze, błędne było tylko wyświetlanie. W aplikacji Flutter dotyczyło to tylko gier uruchomionych przy 0 godzin.
+
 ## [4.2.4] – 2026-12-22
 
 ### Naprawiono – Free Packages po aktualizacji
