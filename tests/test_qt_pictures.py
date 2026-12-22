@@ -108,6 +108,7 @@ class LibraryPicturesTest(unittest.TestCase):
         self.pump(8, lambda: pics.get(100) is not None)
         tip = lambda: self.page.model.index(0, COL_NAME).data(Qt.ItemDataRole.ToolTipRole)   # noqa: E731
         self.assertNotIn("SteamGridDB", tip())
+        self.pump(8, lambda: 101 in pics.finder._wait_until)     # its round is over: no more notes about 100
         pics.store.write_notes({100: {"src": gp.SRC_SGDB, "by": "Ada"}})
         self.assertIn("Ada (SteamGridDB)", tip())
 

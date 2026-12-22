@@ -4,6 +4,16 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.1.5] – 2026-12-22
+
+### Düzeltildi – Yeni pencere akıcı ve listelerini gösteriyor
+- **Filtreler oyunlarını yine gösteriyor:** *Hâlâ açık*, *Bitti* ve diğer başarım filtreleri tıklanınca boş kalıyordu. *Free Packages*, depolama yöneticisi ve pazarda da aynı hata vardı. Geçiş artık saniyenin birkaç yüzde biri sürüyor.
+- **Kaydırma yeniden yapıldı:** tekerleği hemen izleyen ve program meşgulken daha uzun sürmeyen tek bir hareket. Dokunmatik yüzeyler ve serbest dönen tekerlekler de kayar. Satırlar bir kez çizilir, sonra yalnızca taşınır.
+- **Resimler önceden hazır:** tüm kütüphanenin kayıtlı resimleri başlangıçtan sonra belleğe alınır. Eksikler arka planda Steam'den alınır.
+- **Oynama süresi ve başarımlar hemen değişir,** başarısız bir oyundan sonra Steam'in yavaş yanıtı da pencereyi artık bekletmez.
+- **Ayarlanabilir:** kayma hissi, çizilen satırlar, önceden okuma, önceden indirme ve resim belleği (`config.json` içinde `qt_scroll_style`, `qt_row_cache`, `qt_pic_*`).
+- **Testler:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
 ## [4.1.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

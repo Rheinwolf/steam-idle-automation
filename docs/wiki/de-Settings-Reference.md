@@ -31,6 +31,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / an | Python: Gefühl beim Gleiten: `direct` = Startet sofort, endet sanft (empfohlen), `soft` = Startet und endet sanft / Gezeichnete Zeilen bereithalten (flüssigeres Scrollen, empfohlen) (4.1.5) |
 | `test_appid` | 480 | Spiel für den Test-Knopf |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | an / aus / aus | Vor dem Wechsel fragen / Anmeldenamen anzeigen / Auch Konten ohne gemerkten Login erlauben (Steam fragt dann nach dem Passwort) |
 | `account_after` | `none` (`same`, `last`) | Steam-Konten – Nach dem Wechsel: `none` = Nichts starten, `same` = Weitermachen, was vorher lief, `last` = Starten, was auf diesem Konto zuletzt lief |
@@ -64,6 +65,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pic_sgdb_style` | `any` | Stil der SteamGridDB-Bilder: `any` = Am besten bewertet, egal welcher Stil, `alternate` = Andere Grafik, `blurred` = Unscharfer Hintergrund, `white_logo` = Weißes Logo, `material` = Flach und schlicht, `no_logo` = Ohne Logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | aus / aus | Scherzbilder erlauben / Als „ab 18“ markierte Bilder erlauben |
 | `pic_retry_days` | 14 | Fehlende Bilder erneut suchen nach (Tagen), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | an / an / 64 | Python: Nach dem Start alle gespeicherten Bilder in den Arbeitsspeicher holen (empfohlen) / Fehlende Bilder der ganzen Bibliothek nebenbei von Steam holen (empfohlen) / Arbeitsspeicher für Bilder (MB, 64 empfohlen), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | an / an / an / an / an | Steam-Familie (geliehene Spiele) (4.1.2) – Steam-Familie auslesen / Familie (geliehen) / Auch leihbare Spiele auflisten, die ich nie gespielt habe / Spalte „Besitzer“ in der Bibliothek zeigen / Auslesen, wer welches Spiel wann gespielt hat |
 | `family_idle` / `family_achievements` | aus / aus | Geliehene Spiele idlen (Spielzeit) / Achievements in geliehenen Spielen freischalten |
 | `family_quiet_days` | 14 | Spiel in Ruhe lassen, wenn andere es in den letzten … Tagen gespielt haben (0 = aus) [0–365] |

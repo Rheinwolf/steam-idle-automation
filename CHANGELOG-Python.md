@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.5] – 2026-12-22
+
+### Fixed – The new window is smooth and shows its lists
+- **Filters show their games again:** *Open*, *Done* and the other filters in Achievements stayed empty when clicked. *Free Packages*, the storage manager and the market had the same fault. A change now takes a few hundredths of a second.
+- **Scrolling rebuilt:** one glide that follows the wheel at once and never takes longer when the program is busy. Touchpads and free-spinning wheels glide too. Rows are drawn once and then only moved.
+- **Pictures are there before you are:** saved pictures of the whole library are read into memory after the start. Missing ones are fetched quietly from Steam.
+- **Playtime and Achievements switch at once,** and a slow answer from Steam after a failed game no longer holds up the window.
+- **Adjustable:** feel of the glide, drawn rows, reading ahead, fetching ahead and memory for pictures (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` in `config.json`).
+- **Tests:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
 ## [4.1.4] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

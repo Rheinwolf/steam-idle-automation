@@ -31,6 +31,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / sí | Python: Sensación del deslizamiento: `direct` = Empieza al instante, termina suave (recomendado), `soft` = Empieza y termina suave / Mantener listas las filas dibujadas (desplazamiento más fluido, recomendado) (4.1.5) |
 | `test_appid` | 480 | juego del botón de prueba |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | sí / no / no | Preguntar antes de cambiar / Mostrar los nombres de inicio de sesión / Permitir también cuentas sin sesión recordada (Steam pedirá la contraseña) |
 | `account_after` | `none` (`same`, `last`) | Cuentas de Steam – Después del cambio: `none` = No iniciar nada, `same` = Continuar lo que estaba en marcha, `last` = Iniciar lo último que se ejecutó en esa cuenta |
@@ -64,6 +65,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `pic_sgdb_style` | `any` | Estilo de las imágenes de SteamGridDB: `any` = Mejor valoradas, cualquier estilo, `alternate` = Otra ilustración, `blurred` = Fondo desenfocado, `white_logo` = Logo blanco, `material` = Plano y sencillo, `no_logo` = Sin logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | desactivado / desactivado | Permitir imágenes de broma / Permitir imágenes marcadas para adultos |
 | `pic_retry_days` | 14 | Volver a buscar imágenes que faltan tras (días), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | sí / sí / 64 | Python: Cargar todas las imágenes guardadas en la memoria tras el inicio (recomendado) / Traer de Steam en segundo plano las imágenes que faltan de toda la biblioteca (recomendado) / Memoria para imágenes (MB, 64 recomendado), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sí / sí / sí / sí / sí | Familia de Steam (juegos prestados) (4.1.2) – Leer la familia de Steam / Familia (prestados) / Mostrar también juegos prestables que nunca he jugado / Mostrar la columna «Propietario» en la biblioteca / Leer quién jugó a qué y cuándo |
 | `family_idle` / `family_achievements` | no / no | Hacer correr juegos prestados (tiempo de juego) / Desbloquear logros en juegos prestados |
 | `family_quiet_days` | 14 | Dejar en paz un juego si otros lo jugaron en los últimos … días (0 = desactivado) [0–365] |

@@ -287,6 +287,7 @@ steam-idle serve playtime
 | 4.1.2 | Steam ailesi: sahipleriyle ödünç oyunlar ve idle için dikkatli kurallar | ✅ |
 | 4.1.3 | Tüm yeni işlevler birlikte test edildi: ortak yerler, küçük pencereler ve kalan Almanca metinler düzeltildi | ✅ |
 | 4.1.4 | Tüm değişiklik günlüğünü kendi dilinizde gösteren güncelleme penceresi; tamamlanmamış sürümler atlanır | ✅ |
+| 4.1.5 | Yeni pencere: akıcı kaydırma, beklemesiz filtreler, önceden yüklenen resimler; pencere değişince oyunlar çalışmaya devam eder | ✅ |
 
 ## Topluluk
 

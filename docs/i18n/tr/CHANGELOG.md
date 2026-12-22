@@ -9,6 +9,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.5] – 2026-12-22
+
+### Düzeltildi – Pencere değiştirince oyunlar çalışmaya devam eder
+- **Değişimden sonra yanlış alarm yok:** yeniden başlatma, güncelleme veya yeni ve klasik pencere arasında geçişten hemen sonra Steam önceki programın oyunlarını hâlâ gösterir. Sonraki program bunları başka bir cihazdaki oyunlar sanıp her şeyi durduruyordu. Artık iki program da kendi oyunlarını not eder (`own_games.json`) ve tanır.
+
 ## [4.1.4] – 2026-12-22
 
 ### Yeni – Tüm değişiklik günlüğünü gösteren güncelleme penceresi

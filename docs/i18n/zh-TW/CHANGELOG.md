@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.5] – 2026-12-22
+
+### 修正 – 切換視窗時遊戲繼續執行
+- **切換後不再誤報：** 重新啟動、更新或在新視窗與經典視窗之間切換後，Steam 仍會短暫顯示上一個程式執行的遊戲。下一個程式誤以為它們在其他裝置上執行，於是停止了一切。現在兩個程式都會記錄自己的遊戲（`own_games.json`）並能認出它們。
+
 ## [4.1.4] – 2026-12-22
 
 ### 新增 – 可查看完整更新日誌的更新視窗

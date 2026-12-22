@@ -31,6 +31,7 @@
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 켜짐 / 꺼짐 / 꺼짐 | 전환하기 전에 묻기 / 로그인 이름 표시 / 로그인이 기억되지 않은 계정도 허용(Steam이 비밀번호를 묻습니다) |
 | `account_after` | `none` (`same`, `last`) | Steam 계정 – 전환한 뒤: `none` = 아무것도 시작하지 않기, `same` = 실행하던 기능 계속하기, `last` = 그 계정에서 마지막으로 실행한 기능 시작 |
@@ -64,6 +65,7 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 이미지 스타일: `any` = 평점이 가장 높은 이미지, 모든 스타일, `alternate` = 다른 아트워크, `blurred` = 흐린 배경, `white_logo` = 흰색 로고, `material` = 플랫하고 단순함, `no_logo` = 로고 없음 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 꺼짐 / 꺼짐 | 장난 이미지 허용 / 성인용으로 표시된 이미지 허용 |
 | `pic_retry_days` | 14 | 빠진 이미지를 다시 찾는 간격(일), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 켜짐 / 켜짐 / 64 | Python: 시작 후 저장된 이미지를 모두 메모리에 불러오기(권장) / 전체 라이브러리의 없는 이미지를 백그라운드에서 Steam에서 가져오기(권장) / 이미지용 메모리(MB, 64 권장), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 켜짐 / 켜짐 / 켜짐 / 켜짐 / 켜짐 | Steam 가족 (빌린 게임) (4.1.2) – Steam 가족 읽기 / 가족 (빌린 게임) / 한 번도 플레이하지 않은 빌릴 수 있는 게임도 표시 / 라이브러리에 "소유자" 열 표시 / 누가 언제 무엇을 플레이했는지 읽기 |
 | `family_idle` / `family_achievements` | 꺼짐 / 꺼짐 | 빌린 게임 방치 실행 (플레이 시간) / 빌린 게임의 도전 과제 해제 |
 | `family_quiet_days` | 14 | 다른 사람이 최근 … 일 안에 플레이했으면 건드리지 않기 (0 = 끔) [0–365] |
