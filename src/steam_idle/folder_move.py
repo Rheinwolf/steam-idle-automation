@@ -163,10 +163,12 @@ def _has(folder: Path, name: str) -> bool:
 
 def nearest(place: str, settings: Any) -> Path:
     """The folder of ``place`` to show, or the first one above it that exists."""
-    folder = cfg.check_cache_dir(str(current(place, settings))) or Path(cfg.DATA_DIR)
-    while folder != folder.parent and not os.path.isdir(folder):
-        folder = folder.parent
-    return folder
+    folder = cfg.check_cache_dir(str(current(place, settings)))
+    while folder is not None:                       # every step up is checked again
+        if os.path.isdir(folder):
+            return folder
+        folder = cfg.check_cache_dir(str(folder.parent)) if folder != folder.parent else None
+    return Path(cfg.DATA_DIR)
 
 
 def _own(place: str, settings: Any) -> str:
