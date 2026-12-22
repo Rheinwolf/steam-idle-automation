@@ -572,9 +572,11 @@ def refresh_steam_cookies_headless(
     """
     if not profile_dir.is_dir():
         return LoginCaptureResult(ok=False, reason="no_profile")
-    while not _refresh_lock.acquire(timeout=0.2):
-        if stop_event is not None and stop_event.is_set():
+    while True:
+        if stop_event is not None and stop_event.is_set():      # asked first: the lock may be free by now
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
+        if _refresh_lock.acquire(timeout=0.2):
+            break
     try:
         return capture_steam_login(
             profile_dir,
