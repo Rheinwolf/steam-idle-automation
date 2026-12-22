@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 1.5.5 | Wiersz poleceń i tryb serwera bez okna, do tego obraz Dockera ze Steam | ✅ |
 | 1.5.6 | Asystenci AI także w programie Flutter; prawdziwa wtyczka Claude w każdym wydaniu; okno połączenia z lampkami | ✅ |
 | 1.5.7 | Zapisy gry zwykłym językiem, menu kodów dla 20 gier, mody z ich własnego repozytorium GitHub (tylko gry offline) | ✅ |
+| 1.5.8 | Nowe okno Pythona (Qt) z motywami, krążącym światłem i płynnym przewijaniem; klasyczne okno pozostaje dostępne | ✅ |
 
 ## Społeczność
 
@@ -285,3 +286,5 @@ Ten projekt jest przeznaczony wyłącznie do użytku z **Twoim własnym** kontem
 ## Licencja
 
 [MIT](../../../LICENSE) – prawnie wiążący jest wyłącznie angielski tekst licencji.
+
+Gotowy program w Pythonie zawiera też PySide6 (LGPLv3) i PySide6-Fluent-Widgets (GPLv3), dlatego jest rozpowszechniany na warunkach GPLv3. Kod źródłowy w tym repozytorium pozostaje na licencji MIT.

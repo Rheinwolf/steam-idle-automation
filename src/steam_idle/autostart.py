@@ -63,7 +63,7 @@ def command(frozen: Optional[bool] = None, executable: Optional[str] = None,
     if win_exe.name.lower() == "python.exe" and (win_exe.parent / "pythonw.exe").exists():
         exe = str(win_exe.parent / "pythonw.exe")
     src = str(src_dir or Path(__file__).resolve().parent.parent)
-    code = f"import sys; sys.path.insert(0, {src!r}); from steam_idle.app import main; main()"
+    code = f"import sys; sys.path.insert(0, {src!r}); from steam_idle.entry import main; main()"
     return [exe, "-c", code, FLAG]
 
 

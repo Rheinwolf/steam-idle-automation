@@ -11,24 +11,11 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Any, Optional
 
 from . import game_cheats as gc
-from . import game_mods, ludusavi, play_detect, save_editor
+from . import game_mods, play_detect, save_editor
+from .save_tools import install_folder
 
 BASIC = ("cheats_confirm", "cheats_clamp")
 ADVANCED = ("cheats_prefer", "cheats_verify", "cheats_check_running", "cheats_group_digits", "cheats_mod_updates")
-
-
-def install_folder(steam: Optional[Path], appid: int) -> Optional[Path]:
-    """The Steam folder of an installed game."""
-    if steam is None:
-        return None
-    from .library import library_folders
-    for root in library_folders(steam):
-        name = ludusavi.installdirs_of([root]).get(appid)
-        if name:
-            path = Path(root) / "steamapps" / "common" / name
-            if path.is_dir():
-                return path
-    return None
 
 
 class CheatWindow:

@@ -168,6 +168,9 @@ class SchedulerPauseTests(unittest.TestCase):
             self.assertTrue(sched.is_alive())
             sched.resume()
             self.assertTrue(self._wait_for(lambda: len(sched.snapshot().running) == 2))
+            time.sleep(4.0)     # they must stay: a left-over stop file once ended them again at once
+            self.assertEqual(sorted(j.game.appid for j in sched.jobs if j.running()), [41, 42])
+            self.assertEqual(sched.snapshot().history, [])
         finally:
             sched.stop(wait=10)
 

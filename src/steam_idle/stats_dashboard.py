@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import statistics
 from dataclasses import dataclass, field
-from typing import Iterable, Mapping, Optional
+from typing import Callable, Iterable, Mapping, Optional
 
 from . import price_target
 from .library import KIND_FREE, Game
@@ -184,3 +184,44 @@ def money(value: float, currency: str = "EUR", german: bool = True) -> str:
 def hours_text(hours: float, german: bool = True) -> str:
     text = f"{hours:,.0f}" if hours >= 100 else f"{hours:,.1f}"
     return _number(text, german) + " h"
+
+
+CARD_ROWS = (("st_games", "st_played", "st_hours", "st_avg"),
+             ("st_value", "st_unplayed_value", "st_per_hour", "st_at_goal"),
+             ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
+
+
+def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tuple[str, str]]:
+    """Value and small print of every card, shared by the classic and the Qt window."""
+    def cash(v: float) -> str:
+        return money(v, st.currency, german)
+
+    def hrs(v: float) -> str:
+        return hours_text(v, german)
+
+    def pct(a: float, b: float) -> str:
+        return f"{(a / b * 100):.0f} %" if b else "–"
+
+    def whole(n: int) -> str:
+        return f"{n:,}".replace(",", "." if german else ",")
+
+    kinds = ", ".join(f"{t('st_kind_' + k)} {n}" for k, n in sorted(st.by_kind.items()) if n)
+    return {
+        "st_games": (str(st.total), kinds),
+        "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
+        "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
+        "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
+        "st_value": ((cash(st.value_chosen) if st.priced else "–"),
+                     t("st_value_sub", regular=cash(st.value_regular), current=cash(st.value_current),
+                       lowest=(cash(st.value_lowest) if st.lowest_known else "–"))),
+        "st_unplayed_value": ((cash(st.value_unplayed) if st.priced else "–"), t("st_unplayed_value_sub")),
+        "st_per_hour": ((cash(st.per_hour) + " / h") if st.per_hour is not None else "–",
+                        t("st_per_hour_sub", priced=st.priced)),
+        "st_at_goal": (str(st.at_goal), t("st_at_goal_sub")),
+        "st_ach": (f"{whole(st.ach_unlocked)} / {whole(st.ach_total)}" if st.ach_total else "–",
+                   pct(st.ach_unlocked, st.ach_total) if st.ach_total else t("st_ach_missing")),
+        "st_perfect": (str(st.ach_perfect), t("st_perfect_sub", games=st.ach_games)),
+        "st_started": (str(st.ach_started), t("st_started_sub")),
+        "st_ach_avg": ((f"{st.ach_avg_percent:.1f} %".replace(".", "," if german else ".")) if st.ach_games else "–",
+                       t("st_ach_avg_sub")),
+    }

@@ -390,5 +390,48 @@ class SettingsCompatibilityTest(unittest.TestCase):
         self.assertEqual(self.path.read_text("utf-8"), before)
 
 
+class InsideTest(unittest.TestCase):
+    """``safe_store.inside``: nothing leads out of the folder, not even a link."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        self.home, self.away = Path(tmp.name).resolve() / "home", Path(tmp.name).resolve() / "away"
+        self.home.mkdir()
+        self.away.mkdir()
+
+    def link(self, name: str) -> None:
+        try:
+            (self.home / name).symlink_to(self.away, target_is_directory=True)
+        except OSError:
+            self.skipTest("this account may not create links")
+
+    def test_names_below_the_folder_are_fine(self) -> None:
+        self.assertEqual(Path(safe_store.inside(self.home, "a/b")), self.home / "a" / "b")
+
+    def test_ways_out_are_refused(self) -> None:
+        for name in ("..", "../away", str(self.away), "../home-2", "."):
+            with self.subTest(name), self.assertRaises(OSError):
+                safe_store.inside(self.home, name)
+
+    def test_a_link_out_is_refused(self) -> None:
+        self.link("profile")
+        with self.assertRaises(OSError):
+            safe_store.inside(self.home, "profile")
+
+    def test_a_linked_sign_in_folder_does_not_count_as_saved_login(self) -> None:
+        from unittest import mock
+        from steam_idle import config as cfg
+        from steam_idle.free_engine import FreeEngine
+        with mock.patch.object(cfg, "DATA_DIR", self.home), \
+                mock.patch.object(cfg, "LOGIN_PROFILE_DIR", self.home / "profile"):
+            self.assertFalse(FreeEngine.saved_login())
+            (self.home / "profile").mkdir()
+            self.assertTrue(FreeEngine.saved_login())
+            (self.home / "profile").rmdir()
+            self.link("profile")
+            self.assertFalse(FreeEngine.saved_login())
+
+
 if __name__ == "__main__":
     unittest.main()

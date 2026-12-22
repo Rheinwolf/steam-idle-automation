@@ -34,6 +34,7 @@ Two ways to refresh it:
 
 from __future__ import annotations
 
+import gc
 import json
 import time
 import urllib.error
@@ -228,6 +229,19 @@ def _app_from_json(val: dict) -> CatalogApp:
         dv=int(val.get("dv") or 0) if isinstance(val.get("dv"), int) else 0)
 
 
+def load_gently(path: Path) -> "SteamCatalog":
+    """Read the catalog on a background thread while the window stays usable."""
+    collecting = gc.isenabled()
+    gc.disable()   # a million new objects: every full pass would stop all threads
+    try:
+        cat = SteamCatalog(path, gentle=True)
+        gc.freeze()   # they stay for the whole run: later passes need not look at them again
+        return cat
+    finally:
+        if collecting:
+            gc.enable()
+
+
 class SteamCatalog:
     """``steam_catalog.json``: ``{"apps": {"<appid>": {"ach": …, "modified": …, "name": …}}, …}``."""
 
@@ -261,7 +275,7 @@ class SteamCatalog:
 
     def known_counts(self) -> dict[int, int]:
         """Every app whose achievement count is known (also 0) – for the Free Packages cache."""
-        return {a: e.achievements for a, e in self.apps.items() if e.achievements is not None}
+        return {a: e.achievements for a, e in list(self.apps.items()) if e.achievements is not None}
 
     def needs_counts(self) -> list[int]:
         """Apps whose achievement count is still unknown – except those the store says have none."""
@@ -820,7 +834,7 @@ def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogSta
     """Numbers for the catalog statistics window."""
     mine = owned or set()
     st = CatalogStats(apps=len(catalog.apps), by_kind={}, synced_at=catalog.synced_at)
-    for appid, e in catalog.apps.items():
+    for appid, e in list(catalog.apps.items()):
         name = e.kind_name
         st.by_kind[name] = st.by_kind.get(name, 0) + 1
         if e.details_at:

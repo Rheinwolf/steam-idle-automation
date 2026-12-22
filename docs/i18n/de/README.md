@@ -278,6 +278,7 @@ steam-idle serve playtime
 | 1.5.5 | Kommandozeile und Server-Modus ohne Fenster, dazu ein Docker-Image mit Steam | ✅ |
 | 1.5.6 | KI-Assistenten auch im Flutter-Programm; echtes Claude-Plugin in jedem Release; Verbinden-Fenster mit Lampen | ✅ |
 | 1.5.7 | Spielstände im Klartext, Cheat-Menü für 20 Spiele, Mods aus dem eigenen GitHub-Repository (nur Offline-Spiele) | ✅ |
+| 1.5.8 | Neues Python-Fenster (Qt) mit Designs, Farbumlauf und flüssigem Scrollen; das klassische Fenster bleibt erreichbar | ✅ |
 
 ## Community
 
@@ -290,3 +291,5 @@ Dieses Projekt ist nur für die Nutzung mit **deinem eigenen** Steam-Konto gedac
 ## Lizenz
 
 [MIT](../../../LICENSE) – der Lizenztext ist nur auf Englisch rechtsverbindlich.
+
+Das fertige Python-Programm enthält außerdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird deshalb zu den Bedingungen der GPLv3 weitergegeben. Der Quellcode in diesem Repository bleibt MIT.

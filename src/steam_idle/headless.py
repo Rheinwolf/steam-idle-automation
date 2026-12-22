@@ -484,6 +484,10 @@ class Engine:
             self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
 
     # -- runs ----------------------------------------------------------------------------------
+    def _handed_over(self, _mode: str) -> int:
+        """Games that run already because another program left them behind (only behind a window)."""
+        return 0
+
     def _start_wanted(self) -> None:
         def go(games: list[Game]) -> None:
             modes, self._want = self._want, []
@@ -505,7 +509,7 @@ class Engine:
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
             sel = select_games(pool, self.done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("nothing"))
                 return
             if not sel.todo:
@@ -521,7 +525,7 @@ class Engine:
             done = self.done
         else:
             sel = select_achievement_games(pool, self.ach_done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("ach_nothing"))
                 return
             if sel.todo:
@@ -625,6 +629,13 @@ class Engine:
             return set()
         return set(s.other_device_modes)
 
+    def _other_games(self) -> str:
+        """What runs where: "Portal 2 on Steam Deck"."""
+        t, known = self.t, {g.appid: g.name for g in self.games or []}
+        return ", ".join(t("od_on", game=h.name or known.get(h.appid) or
+                           (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
+                           device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+
     def _check_other_device(self, now: float) -> None:
         if not self.settings.other_device_enabled or play_detect.env_disabled() or not self.runners:
             self._other_next_check = 0.0
@@ -668,10 +679,7 @@ class Engine:
         action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
         pausing = s.other_device_action == "pause"
         if action == "pause":
-            known = {g.appid: g.name for g in self.games or []}
-            games = ", ".join(t("od_on", game=h.name or known.get(h.appid) or
-                                (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
-                                device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+            games = self._other_games()
             self.log(t("od_paused" if pausing else "od_noticed", games=games))
         elif action and pausing:
             self.log(t("od_resumed") if action == "resume" else t("od_gave_up", minutes=s.other_device_error_minutes))
@@ -835,15 +843,15 @@ class Engine:
             "library": {"total": len(self.games or []), "loading": self.loading,
                         "source": t("remote_source_api") if s.api_key else t("remote_source_local")},
             "playtime": {
-                "active": len(run_p), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
+                "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
-                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None, "slots": s.max_parallel,
+                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": s.max_parallel,
                 "standby": bool(snap_p and snap_p.waiting_for_games)},
             "achievements": {
-                "active": len(run_a),
+                "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),
                 "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total, "eta": eta_a[0],
-                "eta_sub": eta_a[1], "running": snap_a is not None, "slots": s.achievements_max_parallel,
+                "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},

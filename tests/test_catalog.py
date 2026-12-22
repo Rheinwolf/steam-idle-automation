@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import io
 import json
 import os
@@ -84,6 +85,9 @@ class CatalogTests(unittest.TestCase):
             again = catalog.SteamCatalog(path)
             self.assertEqual(again.achievement_totals(), {620: 51, 877360: 5000})
             self.assertEqual(list(cache_store.load(path)["apps"]), ["10", "20", "620", "877360"])
+            calm = catalog.load_gently(path)                  # same content on a background thread
+            self.assertEqual((calm.apps, calm.complete), (again.apps, True))
+            self.assertTrue(gc.isenabled())
             self.assertFalse(again.is_due(now=10000.0 + 3600))
             self.assertTrue(again.is_due(now=10000.0 + catalog.REFRESH_AFTER_SECONDS + 1))
             # update: one changed game, one new game -> only those are counted again

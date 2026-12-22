@@ -28,7 +28,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(args[0], "/usr/bin/python3")
         self.assertEqual(args[1], "-c")
         self.assertIn(repr(str(Path("/repo/src"))), args[2])
-        self.assertIn("steam_idle.app import main", args[2])
+        self.assertIn("steam_idle.entry import main", args[2])
         self.assertEqual(args[-1], "--autostart")
 
     def test_windows_quoting(self):
