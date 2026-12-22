@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Oynama süresi idle et",
     "free_step_loop": "Sürekli döngü (moladan sonra sonraki parti)",
     "free_pipeline_hint": "Oturum çerezleri, mola ve mola kontrolü Ayarlar → Ücretsiz paketler'den ayarlanır.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Oyun / paket",
     "free_col_ach": "Başarımlar",

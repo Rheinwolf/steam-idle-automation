@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. 플레이타임 아이들링",
     "free_step_loop": "연속 반복 (쿨다운 후 다음 묶음)",
     "free_pipeline_hint": "세션 쿠키, 쿨다운 및 쿨다운 테스트는 설정 → 무료 패키지에서 설정합니다.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "게임 / 패키지",
     "free_col_ach": "도전 과제",

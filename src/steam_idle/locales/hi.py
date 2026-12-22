@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. प्लेटाइम आइडल करें",
     "free_step_loop": "लगातार लूप (कूलडाउन के बाद अगला बैच)",
     "free_pipeline_hint": "सत्र कुकी, कूलडाउन और कूलडाउन जाँच सेटिंग्स → मुफ़्त पैकेज में कॉन्फ़िगर होते हैं।",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "गेम / पैकेज",
     "free_col_ach": "उपलब्धियाँ",

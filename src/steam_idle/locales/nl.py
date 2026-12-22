@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Speeltijd idlen",
     "free_step_loop": "Doorlopende lus (volgende partij na de wachttijd)",
     "free_pipeline_hint": "Sessiecookies, wachttijd en wachttijdtest stel je in bij Instellingen → Gratis pakketten.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Game / pakket",
     "free_col_ach": "Achievements",

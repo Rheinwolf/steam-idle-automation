@@ -28,12 +28,12 @@ from .common import add_tabs, apply_scrolling, clamp, flow_row, mnemonic_safe, p
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
-from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
-                     ROW_ROLE, LibraryModel)
+from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
+                     COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
 from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
 from .storage_dialog import open_preview
-from .tables import ColumnSearch, ListDelegate, StatCard, WideColumn
+from .tables import ColumnSearch, ListDelegate, StatCard, WideColumn, counter_header
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
                 (KIND_FAMILY, "include_family"), (KIND_EXTRA, "include_extra"))
@@ -207,6 +207,7 @@ class OverviewPage(QWidget):
         self.model = LibraryModel(t, self)
         self.table = FastTable(self)
         self.table.delegate = ListDelegate(self.table, COL_PROGRESS)
+        self.table.delegate.picture_column = COL_NAME
         self.table.delegate.pictures = self.model.pictures = win.pictures
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.model)
@@ -218,13 +219,14 @@ class OverviewPage(QWidget):
         self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
         hh = self.table.horizontalHeader()
         WideColumn(self.table, COL_NAME)
-        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_OWNER, 130), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
+        for col, width in ((COL_PLACE, 64), (COL_APPID, 100), (COL_KIND, 150), (COL_OWNER, 130), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
                            (COL_STATE, 170)):
             hh.setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
             self.table.setColumnWidth(col, width)
         hh.setSortIndicatorClearable(True)   # third click: back to the order of the run
         hh.setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
         self.table.setSortingEnabled(True)
+        counter_header(hh, self.model, (COL_PLACE,))
         self.table.doubleClicked.connect(lambda ix: self._open_store(ix.data(ROW_ROLE)))
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
@@ -235,7 +237,7 @@ class OverviewPage(QWidget):
         self.visible_rows = VisibleRows(self.table, win.pictures, lambda i: rows()[i].appid if i < len(rows()) else None,
                                         self._scrolling)
         self.table.delegate.no_picture = self.visible_rows.painted_without
-        self.column_search = ColumnSearch(self, self.table, COLUMNS, t)
+        self.column_search = ColumnSearch(self, self.table, (c for c in COLUMNS if c != COL_PLACE), t)
         self.column_search.changed.connect(self.apply_search)
         root.addWidget(self.column_search)
         root.addWidget(self.table, 1)
@@ -275,6 +277,8 @@ class OverviewPage(QWidget):
             self._linked = True
             engine.stopped.connect(self._rested)
         self.table.row_cache = bool(s.qt_row_cache)
+        self.table.setColumnHidden(COL_PLACE, not s.row_numbers)
+        self.column_search.place()
         self.table.forget_rows()
         self.table.viewport().update()
 
@@ -339,7 +343,7 @@ class OverviewPage(QWidget):
         for col, wanted in ((COL_BEAT, s.beat_column and beat_times.any_shown()), (COL_OWNER, family.shows_owner(s))):
             if self.table.isColumnHidden(col) == bool(wanted):
                 if not wanted:
-                    self.column_search.boxes[col].clear()
+                    self.column_search.box(col).clear()
                 self.table.setColumnHidden(col, not wanted)
                 self.column_search.place()
         self.kind_boxes[KIND_FAMILY].setVisible(family.borrowed_count(family.current()) > 0)

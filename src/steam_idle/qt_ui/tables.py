@@ -21,7 +21,7 @@ from . import scrolling
 from .common import apply_scrolling, clamp, plain
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
-from .models import CELL_ROLE, NO_SORT, ROW_ROLE
+from .models import CELL_ROLE, NO_SORT, PLACE_COLOR, ROW_ROLE
 
 
 class ListDelegate(TableItemDelegate):
@@ -165,6 +165,17 @@ class StatCard(SimpleCardWidget):
         self.sub.setVisible(bool(sub))
 
 
+def counter_header(header: QHeaderView, model: Any, counters: Iterable[int]) -> None:
+    """A click on a counter column ("#") sorts nothing: the arrow goes back to where it was."""
+    counters = frozenset(counters)
+
+    def back(column: int, _order) -> None:
+        if column in counters:
+            header.setSortIndicator(model.sort_column, Qt.SortOrder.DescendingOrder if model.sort_reverse
+                                    else Qt.SortOrder.AscendingOrder)
+    header.sortIndicatorChanged.connect(back)
+
+
 class WideColumn(QObject):
     """Lets one column take the rest of the width, but never less than ``least``: then the table scrolls sideways."""
 
@@ -222,6 +233,9 @@ class ColumnSearch(QWidget):
         header.sectionResized.connect(lambda *_a: self.place())
         header.geometriesChanged.connect(self.place)
         table.horizontalScrollBar().valueChanged.connect(lambda _v: self.place())
+
+    def box(self, column: int) -> LineEdit:
+        return self.boxes[self.columns.index(column)]
 
     def place(self) -> None:
         header, table = self.table.horizontalHeader(), self.table
@@ -299,6 +313,8 @@ class ListModel(QAbstractTableModel):
             self.dataChanged.emit(self.index(0, 0), self.index(len(shown) - 1, len(self.columns) - 1))
 
     def sort(self, column: int, order=Qt.SortOrder.AscendingOrder) -> None:
+        if column != NO_SORT and self.columns[column].number:      # only a counter
+            return
         self.sort_column, self.sort_reverse = column, order == Qt.SortOrder.DescendingOrder
         self.refresh()
 
@@ -320,7 +336,7 @@ class ListModel(QAbstractTableModel):
         row, col = self._rows[index.row()], self.columns[index.column()]
         if col.number and role in (CELL_ROLE, Qt.ItemDataRole.DisplayRole):
             text = f"{index.row() + 1:,}"
-            return (text, True, "#8a8a8a", 0.0) if role == CELL_ROLE else text
+            return (text, True, PLACE_COLOR, 0.0) if role == CELL_ROLE else text
         if role == CELL_ROLE:
             return col.text(row), col.right, col.color(row) if col.color else "", 0.0
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
@@ -366,6 +382,7 @@ class ListTable(QWidget):
         header.setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
         if on_header is None:
             self.table.setSortingEnabled(True)
+            counter_header(header, self.model, (i for i, c in enumerate(self.model.columns) if c.number))
         else:
             header.setSectionsClickable(True)
             header.setSortIndicatorShown(True)
@@ -406,6 +423,9 @@ class ListTable(QWidget):
             self._linked = True
             engine.stopped.connect(self._catch_up)
         self.table.row_cache = bool(s.qt_row_cache)
+        for i, col in enumerate(self.model.columns):
+            if col.number:
+                self.table.setColumnHidden(i, not s.row_numbers)
         self.table.forget_rows()
         self.table.viewport().update()
 
@@ -438,7 +458,7 @@ class ListTable(QWidget):
             hide = not wanted(i)
             self.table.setColumnHidden(i, hide)
             if hide and self.search is not None and i in self.search.columns:
-                self.search.boxes[self.search.columns.index(i)].clear()
+                self.search.box(i).clear()
         if self.search is not None:
             QTimer.singleShot(0, self.search.place)
 

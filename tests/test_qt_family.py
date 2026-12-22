@@ -53,7 +53,7 @@ class QtFamilyTest(unittest.TestCase):
         self.assertEqual([page.model.text(rows[a], COL_OWNER) for a in (10, 20, 30)], ["", "Anna", "Anna"])
         self.assertEqual(page.model.text(rows[20], COL_KIND), self.t("kind_family"))
         self.assertEqual(page.model.text(rows[30], COL_STATE), self.t("fam_hold_in_use"))
-        page.column_search.boxes[COL_OWNER].setText("anna")
+        page.column_search.box(COL_OWNER).setText("anna")
         page.apply_search()
         self.assertEqual({r.appid for r in page.model.rows()}, {20, 30})
         self.s.family_owner_column = False

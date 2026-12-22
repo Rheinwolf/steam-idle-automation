@@ -984,6 +984,7 @@ class Settings:
     qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
     qt_row_height: int = 30                 # table row height in pixels (20–60)
     qt_alt_rows: bool = True                # alternate row colours in tables
+    row_numbers: bool = True                # v4.1.9: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts

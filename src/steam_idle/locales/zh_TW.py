@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. 掛遊戲時長",
     "free_step_loop": "連續迴圈（冷卻後下一批）",
     "free_pipeline_hint": "會話 Cookie、冷卻和冷卻檢查在 設定 → 免費包 中設定。",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "遊戲 / 包",
     "free_col_ach": "成就",

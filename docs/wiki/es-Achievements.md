@@ -39,6 +39,7 @@ Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* 
 
 - **Reintentar protegidos:** las pestañas de Logros tienen un botón nuevo *🔁 Reintentar protegidos (n)*, como *Reintentar omitidos* en Free Packages. Devuelve cada título de *Comprobados* a *Abiertos*, y la siguiente pasada de Logros lo revisa otra vez con la lista actual de Steam. Los logros que Steam marca como protegidos (solo servidor) siguen sin poder desbloquearse con ninguna herramienta – reintentar ayuda si un juego se actualizó o algo falló antes. (3.3.7) Desde 3.3.9 el botón *🔁 Reintentar ▾* solo aparece en la pestaña *Comprobados*, separado y sin número; su menú ofrece todos los títulos protegidos, y un solo título se reintenta con clic derecho.
 - **Sin licencia:** Tras un fin de semana gratuito, un reembolso o un préstamo, el juego sigue en la lista, pero Steam ya no lo inicia. Esos juegos cuentan como comprobados en vez de fallar en cada sesión y vuelven solos en cuanto sean tuyos. (4.1.8)
+- **Números de fila:** el número de la izquierda muestra el lugar en la lista tal como se ve ahora. Solo sirve de orientación al desplazarse y no ordena nada; el orden viene del menú. Se puede desactivar en los ajustes. (4.1.9)
 
 ## Logros protegidos
 
