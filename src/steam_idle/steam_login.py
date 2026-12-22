@@ -555,6 +555,9 @@ def capture_steam_login(
         dlog_debug("login", f"Mini-Browser cleanup done pid={getattr(proc, 'pid', None)} rc={proc.poll()}")
 
 
+_refresh_lock = threading.Lock()
+
+
 def refresh_steam_cookies_headless(
     profile_dir: Path,
     *,
@@ -562,13 +565,23 @@ def refresh_steam_cookies_headless(
     stop_event: Optional[threading.Event] = None,
     timeout_seconds: float = 20.0,
 ) -> LoginCaptureResult:
-    """Silently renew ``sessionid`` + ``steamLoginSecure`` using the saved Mini-Browser profile."""
+    """Silently renew ``sessionid`` + ``steamLoginSecure`` using the saved Mini-Browser profile.
+
+    One at a time: opening the profile ends every other browser that still has it open. After an
+    update Free Packages and the start of the window ask at almost the same moment (v4.2.4).
+    """
     if not profile_dir.is_dir():
         return LoginCaptureResult(ok=False, reason="no_profile")
-    return capture_steam_login(
-        profile_dir,
-        headless=True,
-        timeout_seconds=timeout_seconds,
-        ignore_expired_token=ignore_expired_token,
-        stop_event=stop_event,
-    )
+    while not _refresh_lock.acquire(timeout=0.2):
+        if stop_event is not None and stop_event.is_set():
+            return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
+    try:
+        return capture_steam_login(
+            profile_dir,
+            headless=True,
+            timeout_seconds=timeout_seconds,
+            ignore_expired_token=ignore_expired_token,
+            stop_event=stop_event,
+        )
+    finally:
+        _refresh_lock.release()
