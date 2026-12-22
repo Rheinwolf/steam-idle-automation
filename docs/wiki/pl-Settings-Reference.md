@@ -21,6 +21,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `update_unfinished` | `previous` | Gdy najnowsza wersja jest jeszcze budowana: `previous` = Weź najnowszą gotową wersję (zalecane), `wait` = Czekaj na najnowszą wersję, `early` = Weź, gdy tylko będzie plik dla tego komputera (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Szukaj aktualizacji co (godziny) / Gdy wersja jest budowana, sprawdzaj co (minuty) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Język listy zmian ("" = Jak program) / Lista zmian: pokazuj też drugi program i aplikację na telefon / Lista zmian: pokazuj też wiersze o nowych testach (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Setup uruchomiony samodzielnie może zaktualizować działający program: gry działają dalej, program sam uruchomi się ponownie. Wyłączone: Setup pyta i najpierw zamyka program, jak dotąd. Gry wtedy się zatrzymują. / Najdłuższe czekanie na Setup (minuty), 1–60 (4.1.6) |
 | `autostart` | wył. | uruchamiaj z komputerem (jeden wpis logowania na wersję) |
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
 | `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |
@@ -31,6 +32,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (4.1.5) |
 | `test_appid` | 480 | gra dla przycisku testu |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
 | `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |
@@ -64,6 +66,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
 | `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | wł. / wł. / 64 | Python: Po uruchomieniu wczytaj wszystkie zapisane obrazki do pamięci (zalecane) / Pobieraj w tle ze Steam brakujące obrazki całej biblioteki (zalecane) / Pamięć na obrazki (MB, zalecane 64), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | wł. / wł. / wł. / wł. / wł. | Rodzina Steam (pożyczone gry) (4.1.2) – Odczytuj rodzinę Steam / Rodzina (pożyczone) / Pokaż też gry do pożyczenia, w które nigdy nie grałem / Pokaż kolumnę „Właściciel” w bibliotece / Odczytuj, kto w co i kiedy grał |
 | `family_idle` / `family_achievements` | wył. / wył. | Uruchamiaj pożyczone gry (czas gry) / Odblokowuj osiągnięcia w pożyczonych grach |
 | `family_quiet_days` | 14 | Zostaw grę w spokoju, jeśli inni grali w nią w ostatnich … dniach (0 = wył.) [0–365] |

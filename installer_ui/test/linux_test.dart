@@ -6,18 +6,21 @@ import 'package:sia_setup/backend_linux.dart';
 
 void main() {
   test('status lines of setup.sh', () {
-    final a = parseStatusLine('python|4.0.2|/home/a/.local/share/steam-idle-automation|1|0|52428800|930')!;
+    final a = parseStatusLine('python|4.0.2|/home/a/.local/share/steam-idle-automation|1|0|52428800|930|1')!;
+    final b0 = parseStatusLine('flutter|4.0.2|/x|1|0|1|2|0')!;
     expect(a.kind, AppKind.python);
     expect(a.installedVersion, '4.0.2');
     expect(a.running, isTrue);
+    expect(a.live, isTrue);
+    expect(b0.live, isFalse);
     expect(a.desktopShortcut, isFalse);
     expect(a.expectedFiles, 930);
-    final b = parseStatusLine('flutter||/home/a/x|0|0|1|2')!;
+    final b = parseStatusLine('flutter||/home/a/x|0|0|1|2|0')!;
     expect(b.installed, isFalse);
     expect(b.location, isNull);
     expect(b.target, '/home/a/x');
     expect(parseStatusLine('Steam Idle Automation'), isNull);
-    expect(parseStatusLine('other|1|/x|0|0|1|2'), isNull);
+    expect(parseStatusLine('other|1|/x|0|0|1|2|0'), isNull);
   });
 
   test('copied files and the system name', () {

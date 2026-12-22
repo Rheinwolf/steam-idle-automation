@@ -21,6 +21,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `update_unfinished` | `previous` | Quand la dernière version est encore en préparation: `previous` = Prendre la dernière version terminée (recommandé), `wait` = Attendre la dernière version, `early` = La prendre dès que le fichier pour ce PC est là (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Chercher des mises à jour toutes les (heures) / Pendant la préparation d'une version, revérifier toutes les (minutes) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Langue du journal des modifications ("" = Comme le programme) / Journal : afficher aussi l'autre programme et l'application mobile / Journal : afficher aussi les lignes sur les nouveaux tests (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup lancé par vous peut mettre à jour le programme pendant qu'il tourne : les jeux continuent, le programme redémarre tout seul. Désactivé : le Setup demande et ferme d'abord le programme, comme avant. Les jeux s'arrêtent alors. / Attendre le Setup au maximum (minutes), 1–60 (4.1.6) |
 | `autostart` | désactivé | démarrer avec le PC (une entrée de connexion par édition) |
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
@@ -31,6 +32,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / activé | Python: Sensation du glissement: `direct` = Démarre aussitôt, finit en douceur (recommandé), `soft` = Démarre et finit en douceur / Garder les lignes dessinées prêtes (défilement plus fluide, recommandé) (4.1.5) |
 | `test_appid` | 480 | jeu du bouton de test |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | activé / désactivé / désactivé | Demander avant de changer / Afficher les noms de connexion / Autoriser aussi les comptes sans connexion mémorisée (Steam demande alors le mot de passe) |
 | `account_after` | `none` (`same`, `last`) | Comptes Steam – Après le changement: `none` = Ne rien démarrer, `same` = Continuer ce qui tournait avant, `last` = Démarrer ce qui tournait en dernier sur ce compte |
@@ -64,6 +66,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `pic_sgdb_style` | `any` | Style des images SteamGridDB: `any` = Les mieux notées, tous styles, `alternate` = Autre illustration, `blurred` = Arrière-plan flou, `white_logo` = Logo blanc, `material` = Plat et sobre, `no_logo` = Sans logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | désactivé / désactivé | Autoriser les images humoristiques / Autoriser les images marquées pour adultes |
 | `pic_retry_days` | 14 | Rechercher à nouveau les images manquantes après (jours), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | activé / activé / 64 | Python: Charger toutes les images enregistrées en mémoire après le démarrage (recommandé) / Récupérer discrètement chez Steam les images manquantes de toute la bibliothèque (recommandé) / Mémoire pour les images (Mo, 64 recommandé), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | activé / activé / activé / activé / activé | Famille Steam (jeux empruntés) (4.1.2) – Lire la famille Steam / Famille (empruntés) / Lister aussi les jeux empruntables jamais joués / Afficher la colonne « Propriétaire » dans la bibliothèque / Lire qui a joué à quel jeu et quand |
 | `family_idle` / `family_achievements` | désactivé / désactivé | Faire tourner les jeux empruntés (temps de jeu) / Débloquer les succès des jeux empruntés |
 | `family_quiet_days` | 14 | Laisser un jeu tranquille si d'autres y ont joué ces … derniers jours (0 = désactivé) [0–365] |

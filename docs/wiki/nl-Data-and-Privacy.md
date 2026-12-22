@@ -17,6 +17,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `cover_cache/` (4.1.1) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache.json` (4.1.4) | Wijzigingen, geladen van GitHub |
+| `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |

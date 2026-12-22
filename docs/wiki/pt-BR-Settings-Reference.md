@@ -21,6 +21,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `update_unfinished` | `previous` | Quando a versão mais recente ainda está sendo gerada: `previous` = Usar a versão pronta mais recente (recomendado), `wait` = Esperar pela versão mais recente, `early` = Usar assim que o arquivo para este PC estiver pronto (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Procurar atualizações a cada (horas) / Enquanto uma versão é gerada, verificar a cada (minutos) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Idioma do registro de alterações ("" = Igual ao programa) / Registro: mostrar também o outro programa e o app do celular / Registro: mostrar também as linhas sobre novos testes (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Um Setup iniciado por você pode atualizar o programa em uso: os jogos continuam e o programa reinicia sozinho. Desligado: o Setup pergunta e fecha o programa primeiro, como antes. Nesse caso os jogos param. / Esperar pelo Setup no máximo (minutos), 1–60 (4.1.6) |
 | `autostart` | não | iniciar com o PC (uma entrada de login por edição) |
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
@@ -31,6 +32,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ui_window` | `qt` | Python (4.0.1): qual janela abre, `qt` (nova, recomendada) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
 | `test_appid` | 480 | jogo do botão de teste |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | sim / não / não | Perguntar antes de trocar / Mostrar nomes de login / Permitir também contas sem login lembrado (o Steam pedirá a senha) |
 | `account_after` | `none` (`same`, `last`) | Contas Steam – Depois da troca: `none` = Não iniciar nada, `same` = Continuar o que estava rodando, `last` = Iniciar o que rodou por último nessa conta |
@@ -64,6 +66,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `pic_sgdb_style` | `any` | Estilo das imagens do SteamGridDB: `any` = Mais bem avaliadas, qualquer estilo, `alternate` = Outra arte, `blurred` = Fundo desfocado, `white_logo` = Logo branco, `material` = Plano e simples, `no_logo` = Sem logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | desligado / desligado | Permitir imagens de piada / Permitir imagens marcadas como adultas |
 | `pic_retry_days` | 14 | Procurar de novo imagens ausentes após (dias), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | sim / sim / 64 | Python: Carregar todas as imagens salvas na memória após o início (recomendado) / Buscar da Steam em segundo plano as imagens que faltam de toda a biblioteca (recomendado) / Memória para imagens (MB, 64 recomendado), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sim / sim / sim / sim / sim | Família Steam (jogos emprestados) (4.1.2) – Ler a família Steam / Família (emprestados) / Listar também jogos emprestáveis que nunca joguei / Mostrar a coluna "Dono" na biblioteca / Ler quem jogou o quê e quando |
 | `family_idle` / `family_achievements` | não / não | Rodar jogos emprestados (tempo de jogo) / Desbloquear conquistas em jogos emprestados |
 | `family_quiet_days` | 14 | Deixar um jogo em paz se outros o jogaram nos últimos … dias (0 = desligado) [0–365] |

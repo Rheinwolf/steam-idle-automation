@@ -93,7 +93,7 @@ from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, self_update, update_tools
+from . import handoff, self_update, setup_live, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -1423,6 +1423,17 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Checkbutton(update_checks, text=t("update_auto_download"), variable=self.vars["update_auto_download"]
                         ).pack(anchor="w", pady=(2, 0))
         self._build_update_options(update_checks)
+        self.vars["setup_live_update"] = tk.BooleanVar(value=s.setup_live_update)
+        ttk.Checkbutton(update_checks, text=t("setup_live_update"), variable=self.vars["setup_live_update"]
+                        ).pack(anchor="w", pady=(6, 0))
+        ttk.Label(update_checks, text=t("setup_live_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", padx=(22, 0))
+        setup_wait = ttk.Frame(update_checks)
+        ttk.Label(setup_wait, text=t("setup_live_wait_minutes")).pack(side="left", padx=(22, 6))
+        self.vars["setup_live_wait_minutes"] = tk.StringVar(value=str(setup_live.clamp_wait(s.setup_live_wait_minutes)))
+        ttk.Spinbox(setup_wait, from_=setup_live.WAIT_RANGE[0], to=setup_live.WAIT_RANGE[1], width=6,
+                    textvariable=self.vars["setup_live_wait_minutes"]).pack(side="left")
+        setup_wait.pack(anchor="w", pady=(2, 0))
         update_checks.grid(row=9, column=0, columnspan=3, sticky="w", pady=(6, 2))
         update_row = ttk.Frame(extras)
         self.btn_check_updates = ttk.Button(update_row, text=t("check_updates_now_btn"),
@@ -4896,6 +4907,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         s.check_updates = bool(self.vars["check_updates"].get())
         s.update_auto_download = bool(self.vars["update_auto_download"].get())
         self._sync_update_options()
+        s.setup_live_update = bool(self.vars["setup_live_update"].get())
+        s.setup_live_wait_minutes = setup_live.clamp_wait(self.vars["setup_live_wait_minutes"].get())
         self._sync_autostart_vars_to_settings()
         self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()
@@ -13111,6 +13124,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._update_recheck_id = None
         self._restart_cmd: Optional[list[str]] = None
         self._handoff: Optional[handoff.Handoff] = None
+        self._setup_live = setup_live.SetupLive()   # v4.1.6: a Setup may ask to swap the files under the running games
+        self.root.after(setup_live.POLL_MS, self._look_for_setup)
         copy = self_update.detect_copy()
         if copy.kind == self_update.KIND_FOLDER and copy.folder is not None:
             removed = self_update.sweep_leftovers(copy.folder)
@@ -13495,7 +13510,34 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._save_settings(self.settings)
         self._restart_with(window_choice.restart_command())
 
-    def _restart_with(self, cmd: list[str]) -> None:
+    def _look_for_setup(self) -> None:
+        """Somebody started the Setup by hand: hand the games over, wait outside and come back (v4.1.6)."""
+        if self._closing or getattr(self, "_closing_for_update", False):
+            return
+        if self._setup_live.tick(self.settings.setup_live_update) is not None:
+            if not self._update_applying:
+                self._append(self.t("setup_live_log"))
+                self._restart_with(None)
+                return
+            self._setup_live.refuse()
+        self.root.after(setup_live.POLL_MS, self._look_for_setup)
+
+    def _wait_for_setup(self) -> None:
+        """The very last step of this window; its program files are replaced meanwhile."""
+        self.root.withdraw()
+        self.root.update_idletasks()
+        cache_store.close_all()
+        self._setup_live.stand_by(update_tools.baton_file(), self.settings.setup_live_wait_minutes)
+        try:
+            self._setup_live.start_again()
+        except OSError as exc:
+            dlog_error("update", f"could not start the new version: {exc}")
+            messagebox.showerror(self.t("update_title"), self.t("update_restart_failed",
+                                                                path=sys.executable, error=str(exc)))
+        os._exit(0)     # Python's own tidying up would load modules from the replaced .exe
+
+    def _restart_with(self, cmd: Optional[list[str]]) -> None:
+        """Hand the running games over and end; ``cmd`` carries on. ``None``: a Setup is waiting for us."""
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
         for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
@@ -13509,6 +13551,16 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 setattr(self, attr, None)
             except Exception as exc:  # noqa: BLE001 - then this run just stops like on any close
                 dlog_warn("update", f"{mode_name}: hand-over failed: {exc}")
+        for mode_name, mode in (("playtime", MODE_IDLE), ("achievements", MODE_ACHIEVEMENTS)):
+            waiting = self._take_handoff(mode)  # of the version before, while the library is still being read
+            for job in waiting:
+                try:
+                    handoff.write_worker_handoff(job.stop_file, time.time() + handoff.WORKER_GRACE_SECONDS)
+                    records.append(job)
+                except OSError as exc:
+                    dlog_warn("update", f"[{job.appid}] could not hand the worker over: {exc}")
+            if waiting:
+                modes.append(mode_name)
         self._other_prober.memory.add(r.appid for r in records)
         self._other_prober.memory.save()     # Steam still shows them when the next program looks
         try:
@@ -13522,6 +13574,10 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.on_close()
 
     def _launch_new_version(self) -> None:
+        live = getattr(self, "_setup_live", None)
+        if live is not None and live.request is not None:
+            self._wait_for_setup()
+            return
         cmd = getattr(self, "_restart_cmd", None)
         if not cmd:
             return

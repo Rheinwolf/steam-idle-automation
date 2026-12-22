@@ -21,6 +21,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Look for updates every (hours) / While a version is being built, look again every (minutes) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the other program and the phone app / Change log: also show the lines about new tests (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | A Setup you start yourself may update the program while it runs: games keep going, the program restarts by itself. Off: the Setup asks and closes the program first, as before. The games stop then. / Wait this long for the Setup at most (minutes), 1–60 (4.1.6) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
@@ -31,6 +32,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `test_appid` | 480 | game for the test button |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | on / off / off | Ask before switching / Show login names / Also allow accounts without a remembered login (Steam then asks for the password) |
 | `account_after` | `none` (`same`, `last`) | Steam accounts – After the switch: `none` = Start nothing, `same` = Continue what was running before, `last` = Start what ran last on that account |
@@ -64,6 +66,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pic_sgdb_style` | `any` | Style of SteamGridDB pictures: `any` = Best rated, any style, `alternate` = Other artwork, `blurred` = Blurred background, `white_logo` = White logo, `material` = Flat and simple, `no_logo` = Without logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | off / off | Allow joke pictures / Allow pictures marked as adult |
 | `pic_retry_days` | 14 | Search again for missing pictures after (days), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | on / on / 64 | Python: Read all saved pictures into memory after the start (recommended) / Quietly fetch missing pictures of the whole library from Steam (recommended) / Memory for pictures (MB, 64 recommended), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | on / on / on / on / on | Steam family (borrowed games) (4.1.2) – Read the Steam family / Family (borrowed) / Also list borrowable games I never played / Show the "Owner" column in the library / Read who played which game and when |
 | `family_idle` / `family_achievements` | off / off | Idle borrowed games (playtime) / Unlock achievements in borrowed games |
 | `family_quiet_days` | 14 | Leave a game alone if others played it in the last … days (0 = off) [0–365] |

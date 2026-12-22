@@ -46,7 +46,7 @@ class LibraryPicturesTest(unittest.TestCase):
         image.save(buffer, "PNG")
         self.red = bytes(buffer.data().data()).ljust(400, b"\0")
         self.asked = []
-        self.s = Settings(language="en")
+        self.s = Settings(language="en", qt_row_height=20)    # enough rows on the small screen of a test machine too
         self.win = qw.MainWindow(self.s, Translator("en"))
         self.win.pictures._opener = self.net
         self.page = self.win.overview
@@ -91,6 +91,11 @@ class LibraryPicturesTest(unittest.TestCase):
         self.assertLess(self.color_of_first().green(), 30)
         fixed = [u for u in self.asked if u.endswith("header.jpg")]
         self.assertLess(len(fixed), 60)
+        # every row on the screen, not only the last ones that were looked for on the disk
+        rows = self.page.table.rowAt(self.page.table.viewport().height() - 1) + 1
+        self.assertGreater(rows, 12)                # more than are read from the disk in one go
+        for appid in range(100, 100 + rows):
+            self.assertTrue(any(f"/{appid}/" in u for u in fixed), appid)
         self.assertEqual(len(fixed), len(set(fixed)))
 
     def test_switched_off_nothing_is_loaded_or_painted(self):
@@ -108,6 +113,7 @@ class LibraryPicturesTest(unittest.TestCase):
         self.pump(8, lambda: pics.get(100) is not None)
         tip = lambda: self.page.model.index(0, COL_NAME).data(Qt.ItemDataRole.ToolTipRole)   # noqa: E731
         self.assertNotIn("SteamGridDB", tip())
+        self.pump(8, lambda: 101 in pics.finder._wait_until)     # its round is over: no more notes about 100
         pics.store.write_notes({100: {"src": gp.SRC_SGDB, "by": "Ada"}})
         self.assertIn("Ada (SteamGridDB)", tip())
 

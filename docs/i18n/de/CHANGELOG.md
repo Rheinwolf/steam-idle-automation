@@ -9,6 +9,19 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Neu – Das Setup aktualisiert, während Spiele laufen
+- **Spiele laufen weiter:** Du kannst ein neues Windows- oder Linux-Setup starten, während Spiele idlen. Das Programm gibt seine Spiele ab und schließt nur sein Fenster, das Setup tauscht die Dateien, und das Programm kommt von selbst in der neuen Version zurück und übernimmt die Spiele wieder.
+- **Sicherer Rückweg:** Antwortet das Programm nicht oder sind zwei Fenster offen, fragt das Setup und beendet das Programm zuerst, wie bisher. Wird das Setup abgebrochen oder stürzt es ab, kommt das Programm trotzdem zurück.
+- **Einstellbar:** ein Schalter im Setup-Fenster und einer in den Einstellungen, dazu wie lange das Programm auf das Setup wartet (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Ab dem nächsten Update:** Das laufende Programm muss dafür 4.1.6 oder neuer sein. Der Schritt auf 4.1.6 per Setup beendet es ein letztes Mal.
+
+## [4.1.5] – 2026-12-22
+
+### Behoben – Spiele laufen beim Fensterwechsel weiter
+- **Kein Fehlalarm mehr nach einem Wechsel:** Direkt nach einem Neustart, einem Update oder dem Wechsel zwischen neuem und klassischem Fenster zeigt Steam noch die Spiele des vorigen Programms. Das nächste Programm hielt sie für Spiele auf einem anderen Gerät und stoppte alles. Beide Programme merken sich ihre eigenen Spiele jetzt (`own_games.json`) und erkennen sie wieder.
+
 ## [4.1.4] – 2026-12-22
 
 ### Neu – Update-Fenster mit dem ganzen Änderungsprotokoll

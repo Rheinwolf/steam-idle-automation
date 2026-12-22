@@ -21,6 +21,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Naar updates zoeken elke (uren) / Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Taal van de wijzigingen ("" = Zelfde als het programma) / Wijzigingen: ook het andere programma en de telefoon-app tonen / Wijzigingen: ook de regels over nieuwe tests tonen (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Een zelf gestarte Setup mag het programma bijwerken terwijl het draait: games lopen door, het programma start vanzelf opnieuw. Uit: de Setup vraagt het en sluit het programma eerst, zoals voorheen. De games stoppen dan. / Maximaal zo lang op de Setup wachten (minuten), 1–60 (4.1.6) |
 | `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
@@ -31,6 +32,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / aan | Python: Gevoel bij het glijden: `direct` = Start meteen, eindigt zacht (aanbevolen), `soft` = Start en eindigt zacht / Getekende regels klaarhouden (vloeiender scrollen, aanbevolen) (4.1.5) |
 | `test_appid` | 480 | game voor de testknop |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | aan / uit / uit | Vragen voor het wisselen / Inlognamen tonen / Ook accounts zonder onthouden login toestaan (Steam vraagt dan om het wachtwoord) |
 | `account_after` | `none` (`same`, `last`) | Steam-accounts – Na het wisselen: `none` = Niets starten, `same` = Doorgaan met wat eerder draaide, `last` = Starten wat het laatst op dat account draaide |
@@ -64,6 +66,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pic_sgdb_style` | `any` | Stijl van SteamGridDB-afbeeldingen: `any` = Best beoordeeld, elke stijl, `alternate` = Ander artwork, `blurred` = Vage achtergrond, `white_logo` = Wit logo, `material` = Vlak en eenvoudig, `no_logo` = Zonder logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | uit / uit | Grappige afbeeldingen toestaan / Als 18+ gemarkeerde afbeeldingen toestaan |
 | `pic_retry_days` | 14 | Ontbrekende afbeeldingen opnieuw zoeken na (dagen), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | aan / aan / 64 | Python: Alle opgeslagen afbeeldingen na de start in het geheugen laden (aanbevolen) / Ontbrekende afbeeldingen van de hele bibliotheek rustig bij Steam ophalen (aanbevolen) / Geheugen voor afbeeldingen (MB, 64 aanbevolen), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | aan / aan / aan / aan / aan | Steam-familie (geleende spellen) (4.1.2) – Steam-familie uitlezen / Familie (geleend) / Ook leenbare spellen tonen die ik nooit heb gespeeld / Kolom "Eigenaar" in de bibliotheek tonen / Uitlezen wie welk spel wanneer speelde |
 | `family_idle` / `family_achievements` | uit / uit | Geleende spellen laten draaien (speeltijd) / Achievements in geleende spellen ontgrendelen |
 | `family_quiet_days` | 14 | Spel met rust laten als anderen het de laatste … dagen speelden (0 = uit) [0–365] |

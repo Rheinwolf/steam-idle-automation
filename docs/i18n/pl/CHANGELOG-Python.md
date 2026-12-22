@@ -4,6 +4,21 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.1.6] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Naprawiono – Nowe okno działa płynnie i pokazuje swoje listy
+- **Filtry znów pokazują swoje gry:** *Jeszcze otwarte*, *Gotowe* i inne filtry osiągnięć po kliknięciu były puste. *Free Packages*, menedżer miejsca i rynek miały ten sam błąd. Zmiana trwa teraz kilka setnych sekundy.
+- **Przewijanie zbudowane od nowa:** jeden ruch, który od razu podąża za kółkiem i nie trwa dłużej, gdy program jest zajęty. Płynnie przewijają też gładziki i swobodne kółka. Wiersze są rysowane raz, a potem tylko przesuwane.
+- **Obrazki już czekają:** zapisane obrazki całej biblioteki trafiają po uruchomieniu do pamięci. Brakujące są pobierane w tle ze Steam.
+- **Czas gry i osiągnięcia przełączają się od razu,** a wolna odpowiedź Steam po nieudanej grze nie wstrzymuje już okna.
+- **Do ustawienia:** odczucie płynięcia, narysowane wiersze, czytanie z wyprzedzeniem, pobieranie z wyprzedzeniem i pamięć na obrazki (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` w `config.json`).
+- **Testy:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
 ## [4.1.4] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

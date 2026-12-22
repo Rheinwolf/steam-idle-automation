@@ -4,6 +4,21 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.1.6] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Corrigido – A janela nova é fluida e mostra suas listas
+- **Os filtros mostram seus jogos de novo:** *Em aberto*, *Concluídos* e os outros filtros de conquistas ficavam vazios ao clicar. *Free Packages*, o gerenciador de armazenamento e o mercado tinham o mesmo defeito. Uma troca leva agora poucos centésimos de segundo.
+- **Rolagem refeita:** um único deslizamento que segue a roda na hora e não demora mais quando o programa está ocupado. Touchpads e rodas livres também deslizam. As linhas são desenhadas uma vez e depois só movidas.
+- **As imagens já estão lá:** as imagens salvas de toda a biblioteca vão para a memória após o início. As que faltam são buscadas da Steam em segundo plano.
+- **Tempo de jogo e conquistas trocam na hora,** e uma resposta lenta da Steam após um jogo com falha não segura mais a janela.
+- **Ajustável:** sensação do deslizamento, linhas desenhadas, leitura antecipada, download antecipado e memória para imagens (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` em `config.json`).
+- **Testes:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
 ## [4.1.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

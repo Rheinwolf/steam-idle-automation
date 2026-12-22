@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
                                 PushButton)
 
-from .. import __version__, self_update, update_tools as tools, updater
+from .. import __version__, self_update, setup_live, update_tools as tools, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
@@ -103,11 +103,16 @@ class Updates(QObject):
         self.bar: Optional[InfoBar] = None
         self._again = QTimer(self, singleShot=True)
         self._again.timeout.connect(lambda: self.check() if self.win.settings.check_updates and not self.busy else None)
+        self.setup = setup_live.SetupLive()     # a Setup may ask to swap the files under the running games
+        self.swapping = False
+        self._setup_timer = QTimer(self)
+        self._setup_timer.timeout.connect(self._look_for_setup)
         self.progress.connect(self._show_progress)
         self.changed.connect(self._show_entry)
 
     def begin(self) -> None:
         self.sweep()
+        self._setup_timer.start(setup_live.POLL_MS)
         self._again.start(FIRST_LOOK_MS)
 
     def sweep(self) -> None:
@@ -222,12 +227,14 @@ class Updates(QObject):
         self.win.leave(ask_first=False)
 
     def _swap(self, info: updater.ReleaseInfo, path: Path) -> None:
+        self.swapping = True
         self._state(True, self.t("update_applying", version=info.version))
         in_background(self, lambda: tools.install(path, info), lambda exe: self._swapped(info, exe))
 
     def _swapped(self, info: updater.ReleaseInfo, exe: Any) -> None:
         t = self.t
         if isinstance(exe, Exception):
+            self.swapping = False
             self._state(False)
             if isinstance(exe, self_update.ElevationDeclined):
                 dlog_info("update", "the Windows question was declined, nothing changed")
@@ -241,14 +248,32 @@ class Updates(QObject):
 
     def restart(self, cmd: list[str]) -> None:
         """End this program and start ``cmd``, which carries on with the running games."""
-        self.win.live.call(self.win.live.engine.hand_over, self, lambda baton: self._handed_over(baton, cmd))
+        self.win.live.call(self.win.live.engine.hand_over, self,
+                           lambda baton: self._handed_over(baton, lambda: self_update.launch(cmd)))
 
-    def _handed_over(self, baton: Any, cmd: list[str]) -> None:
+    def _look_for_setup(self) -> None:
+        """Somebody started the Setup by hand: hand the games over, wait outside and come back."""
+        if self.after_exit is not None or self.setup.tick(self.win.settings.setup_live_update) is None:
+            return
+        if self.swapping:
+            self.setup.refuse()
+            return
+        self.swapping = True
+        self._setup_timer.stop()
+        self._log(self.t("setup_live_log"))
+        self.win.live.call(self.win.live.engine.hand_over, self,
+                           lambda baton: self._handed_over(baton, self._wait_for_setup))
+
+    def _wait_for_setup(self) -> None:
+        self.setup.stand_by(tools.baton_file(), self.win.settings.setup_live_wait_minutes)
+        self.setup.start_again()
+
+    def _handed_over(self, baton: Any, last_step: Callable[[], None]) -> None:
         if isinstance(baton, Exception):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
         tools.save_baton(*baton)
-        self.after_exit = lambda: self_update.launch(cmd)
+        self.after_exit = last_step
         self.win.leave(ask_first=False)
 
     def finish(self) -> None:

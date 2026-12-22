@@ -1,5 +1,6 @@
 """Icon next to the clock, closing, window memory, autostart and updates of the Qt window."""
 import atexit
+import json
 import os
 import shutil
 import sys
@@ -437,6 +438,38 @@ class WindowTest(unittest.TestCase):
         self.assertEqual(launched[0][:2], ["new.exe", "--after-update"])
         self.assertEqual(self.asked, [])
         baton = handoff.load_app_handoff(handoff.app_handoff_file(self.dir, "python"), "python")
+        self.assertEqual((len(baton.jobs), baton.modes), (2, ["playtime"]))
+
+    def test_a_setup_gets_the_files_while_the_games_run_on(self):
+        """v4.1.6: the window goes, the hand-over stays, and the program starts again when the Setup is done."""
+        from steam_idle import self_update, setup_live
+
+        u, folder = self.win.updates, self.dir / "app"
+        folder.mkdir()
+        signs, pid = setup_live.FileSigns(folder), os.getpid()
+        u.setup = setup_live.SetupLive(self_update.CopyInfo(self_update.KIND_FOLDER, folder / "program", folder), signs)
+        u._look_for_setup()
+        self.assertTrue((signs.dir / f"Live-{pid}").exists())
+        signs.request_file.write_text(json.dumps({"pid": pid, "token": "abcd1234", "v": 1}), encoding="utf-8")
+        u.swapping = True                           # an update of its own is under way: the Setup asks as before
+        u._look_for_setup()
+        self.assertFalse((signs.dir / f"Heard-{pid}-abcd1234").exists())
+        self.assertTrue(self.win.isVisible())
+        u.swapping = False
+        signs.request_file.write_text(json.dumps({"pid": pid, "token": "efgh5678", "v": 1}), encoding="utf-8")
+        self.win.live.engine.runners = {"playtime": Runner("idle")}
+        u._look_for_setup()
+        self.spin()
+        self.win.live.engine.runners = {}
+        self.assertFalse(self.win.isVisible())
+        self.assertEqual(self.asked, [])
+        signs.request_file.unlink()                 # the Setup is done
+        started = []
+        with mock.patch.object(u.setup, "start_again", lambda: started.append(1)):
+            u.finish()
+        self.assertEqual(started, [1])
+        self.assertFalse(signs.dir.exists())
+        baton = handoff.load_app_handoff(update_tools.baton_file(), "python")
         self.assertEqual((len(baton.jobs), baton.modes), (2, ["playtime"]))
 
     def test_failed_update_changes_nothing(self):
