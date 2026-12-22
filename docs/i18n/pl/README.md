@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 4.0.4 | Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie: ceny, wartość w klejnotach, brakujące karty, sprzedaż tylko po twoim „tak” | ✅ |
 | 4.0.5 | Pomocnik wydarzeń Steam: co wyprzedaż daje za darmo, co zostało, terminy i przypomnienia; kolejka odkryć na życzenie | ✅ |
 | 4.0.6 | Zarządzanie zrzutami (kopia, przywracanie, eksport, dodawanie) i plikami Warsztatu, także resztkami po odinstalowanych grach | ✅ |
+| 4.0.7 | Cel „tak długo, jak trwa ukończenie gry” (IGDB lub własne czasy) z kolumną w bibliotece | ✅ |
 
 ## Społeczność
 

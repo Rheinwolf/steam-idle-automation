@@ -18,6 +18,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
 | `own_prices.json` | deine eigenen Preise (Ziel Preis pro Stunde) |
+| `own_times.json` (4.0.7) | deine eigenen Durchspielzeiten |
 | `free_watch.json`, `wishlist_alerts.json` | Gedächtnis von Wächter und Schnäppchen-Alarm |
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |

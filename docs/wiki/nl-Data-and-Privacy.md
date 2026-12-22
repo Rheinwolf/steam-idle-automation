@@ -18,6 +18,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
+| `own_times.json` (4.0.7) | je eigen uitspeeltijden |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |

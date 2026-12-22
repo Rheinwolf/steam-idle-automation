@@ -170,6 +170,7 @@ class VirtualTable(Generic[T]):
 
         col_ids = tuple(c[0] for c in columns)
         self._col_ids = col_ids
+        self._hidden: frozenset[str] = frozenset()
         self.tree = ttk.Treeview(
             self.frame,
             columns=col_ids,
@@ -249,6 +250,19 @@ class VirtualTable(Generic[T]):
         start = self._offset + 1
         end = min(total, self._offset + self._visible_rows)
         return start, end, total
+
+    def set_hidden(self, columns: Sequence[str]) -> None:
+        """Show every column except these; a hidden column does not filter."""
+        hidden = frozenset(columns)
+        if hidden == self._hidden:
+            return
+        self._hidden = hidden
+        self.tree.configure(displaycolumns=[c for c in self._col_ids if c not in hidden])
+        for col in hidden:
+            if self._filters.get(col):
+                self._filter_vars[col].set("")
+        if self.filter_bar is not None:
+            self.frame.after_idle(self._layout_filter_bar)
 
     def tag_configure(self, tag: str, **kw: Any) -> None:
         self.tree.tag_configure(tag, **kw)
@@ -538,6 +552,9 @@ class VirtualTable(Generic[T]):
         x = 0
         try:
             for col in self._col_ids:
+                if col in self._hidden:
+                    self._filter_entries[col].place_forget()
+                    continue
                 width = int(self.tree.column(col, "width"))
                 self._filter_entries[col].place(x=x + 1, y=2, width=max(10, width - 2), height=24)
                 x += width

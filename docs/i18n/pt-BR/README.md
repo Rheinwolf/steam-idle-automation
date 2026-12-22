@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 4.0.4 | Cartas colecionáveis, inventário e mercado da comunidade em uma só janela: preços, valor em gemas, cartas que faltam, venda só depois do seu sim | ✅ |
 | 4.0.5 | Ajudante para eventos do Steam: o que a promoção dá de graça, o que falta, datas e lembretes; lista de descoberta se você quiser | ✅ |
 | 4.0.6 | Gerenciar capturas (backup, restauração, exportação, adição) e arquivos da Oficina, incluindo restos de jogos desinstalados | ✅ |
+| 4.0.7 | Objetivo “tempo necessário para zerar o jogo” (IGDB ou tempos próprios) com coluna na biblioteca | ✅ |
 
 ## Comunidade
 

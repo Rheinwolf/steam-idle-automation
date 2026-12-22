@@ -43,6 +43,8 @@ import 'core/media_library.dart';
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
+import 'beat_times_card.dart';
+import 'core/beat_times.dart';
 import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
@@ -90,7 +92,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.0.6';
+const String kAppVersion = '4.0.7';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -304,6 +306,13 @@ class _PreviewShellState extends State<PreviewShell>
   // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
   Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
   Map<String, Object> _paceOpts = Map.of(kPaceDefaults);
+  // v4.0.7: playthrough time as target and column (config.json keys, see kBeatDefaults)
+  Map<String, Object> _beatOpts = Map.of(kBeatDefaults);
+  final _igdbIdCtrl = TextEditingController();
+  final _igdbSecretCtrl = TextEditingController();
+  String _beatStatus = '';
+  int _beatGen = 0;
+  int _beatFormGen = 0; // new key = the box shows the options again after a declined change
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
@@ -1810,7 +1819,91 @@ class _PreviewShellState extends State<PreviewShell>
       'price_max_hours': (double.tryParse(_priceMaxCtrl.text.trim().replaceAll(',', '.')) ?? 0.0).clamp(0.0, 1000000.0),
       'price_country': RegExp(r'^[A-Z]{2}$').hasMatch(country) ? country : 'DE',
       'itad_key': _itadKeyCtrl.text.trim(),
+      ...BeatTimes.normalize(_beatOpts),
+      'igdb_client_id': _igdbIdCtrl.text.trim(),
+      'igdb_client_secret': _igdbSecretCtrl.text.trim(),
     };
+  }
+
+  /// Playthrough times (cache: `beat_cache_days`) of all games; `null` = a newer request is on its way.
+  Future<BeatResult?> _loadBeatTimes({bool force = false}) async {
+    final gen = ++_beatGen;
+    final cfg = _userConfig;
+    final ids = [for (final g in _games) g.appid];
+    setState(() => _beatStatus = beatT('beat_loading', {'count': ids.length}));
+    final result = await BeatTimes.refresh(ids, _priceDataDir, cfg.beatOptions,
+        clientId: cfg.igdbClientId,
+        secret: cfg.igdbClientSecret,
+        force: force,
+        log: (m) => DebugLogger.instance.info('beat', m));
+    if (!mounted || gen != _beatGen) return null;
+    setState(() => _beatStatus = BeatTimes.status(result));
+    return result;
+  }
+
+  Future<void> _saveOwnTimes(Map<int, double> own) async {
+    await BeatTimes.saveOwn(_priceDataDir, own);
+    await _refreshPriceTargets();
+  }
+
+  Future<void> _askOwnTime(PreviewGame g) async {
+    final own = await BeatTimes.loadOwn(_priceDataDir);
+    if (!mounted) return;
+    final answer = await _askText(
+        title: beatT('beat_own_title'),
+        help: beatT('beat_own_prompt', {'name': g.name}),
+        value: own[g.appid]?.toString() ?? '',
+        fieldKey: 'own_time_field');
+    if (answer == null) return;
+    final hours = BeatTimes.parseHours(answer);
+    if (hours == null && answer.trim().isNotEmpty) {
+      _showToast('⚠ ${beatT('beat_own_bad')}');
+      return;
+    }
+    own.remove(g.appid);
+    if (hours != null) own[g.appid] = hours;
+    await _saveOwnTimes(own);
+    _addLog('⏱ ${beatT('beat_own_saved', {'name': g.name, 'hours': BeatTimes.text(hours)})}');
+  }
+
+  Future<void> _importOwnTimes() async {
+    final text = await _askText(
+        title: beatT('beat_import_csv'), hint: '2835570;12,5\nThe Village;3h 30m', lines: 12, fieldKey: 'time_csv_field');
+    if (text == null || text.trim().isEmpty) return;
+    final (found, bad) = BeatTimes.parseCsv(text, {for (final g in _games) g.name: g.appid});
+    await _saveOwnTimes(await BeatTimes.loadOwn(_priceDataDir)..addAll(found));
+    final msg = beatT('beat_imported', {'count': found.length, 'bad': bad.length});
+    _addLog('⏱ $msg');
+    _showToast(msg);
+  }
+
+  /// One text field in a dialog; `null` = cancelled.
+  Future<String?> _askText(
+      {required String title, required String fieldKey, String? help, String? hint, String value = '', int lines = 1}) async {
+    final ctrl = TextEditingController(text: value);
+    final answer = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 520,
+          child: TextField(
+            key: ValueKey(fieldKey),
+            controller: ctrl,
+            autofocus: true,
+            maxLines: lines,
+            decoration: InputDecoration(hintText: hint, helperText: help, helperMaxLines: 4),
+            onSubmitted: lines == 1 ? (v) => Navigator.pop(ctx, v) : null,
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr('Speichern'))),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    return answer;
   }
 
   /// Price-per-hour target: loads prices (cache: 1 day) and gives every game
@@ -1818,7 +1911,22 @@ class _PreviewShellState extends State<PreviewShell>
   /// (combo mode: they use the fixed target playtime instead).
   Future<void> _refreshPriceTargets({bool force = false}) async {
     final cfg = _userConfig;
-    if (!_usingRealSteam || !PriceTarget.isPriceMode(cfg)) {
+    if (_usingRealSteam && PriceTarget.isBeatMode(cfg)) {
+      final result = await _loadBeatTimes(force: force);
+      if (result == null) return;
+      PriceTarget.setTargets(result.targets);
+      if (_priceStatus.isNotEmpty) setState(() => _priceStatus = '');
+      _applyGameTargets(cfg);
+      _addLog('⏱ $_beatStatus');
+      return;
+    }
+    if (_usingRealSteam && cfg.beatOptions['beat_column'] == true) {
+      unawaited(_loadBeatTimes(force: force && !PriceTarget.usesPrices(cfg.targetMode))); // only for the column
+    } else {
+      _beatGen++;
+      BeatTimes.setShown(const {});
+    }
+    if (!_usingRealSteam || !PriceTarget.usesPrices(cfg.targetMode)) {
       PriceTarget.clear();
       if (mounted && _priceStatus.isNotEmpty) setState(() => _priceStatus = '');
       _applyGameTargets(cfg);
@@ -1862,7 +1970,7 @@ class _PreviewShellState extends State<PreviewShell>
             RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
           g.state = GameRunState.done;
         } else if (g.state == GameRunState.done &&
-            (PriceTarget.isPriceMode(cfg) || cfg.skipAboveHours > 0) &&
+            (PriceTarget.perGame(cfg) || cfg.skipAboveHours > 0) &&
             !PriceTarget.lacksPrice(g.appid, cfg) &&
             !RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
           g.state = GameRunState.queued;
@@ -1930,6 +2038,8 @@ class _PreviewShellState extends State<PreviewShell>
       _priceGoalCtrl.text = c.priceGoal.toStringAsFixed(2);
       _priceMaxCtrl.text = c.priceMaxHours.toStringAsFixed(0);
       _priceCountryCtrl.text = c.priceCountry;
+      _beatOpts = Map.of(c.beatOptions);
+      _beatFormGen++;
     });
   }
 
@@ -2034,6 +2144,7 @@ class _PreviewShellState extends State<PreviewShell>
       PriceTarget.modeHours: tr('Feste Ziel-Spielzeit (oben)'),
       PriceTarget.modePrice: tr('Bis Preis pro Stunde erreicht'),
       PriceTarget.modeCombo: tr('Kombiniert: Kaufspiele nach Preis, Rest nach Spielzeit'),
+      PriceTarget.modeBeat: beatT('target_mode_beat'),
     };
     final sourceLabels = {
       PriceTarget.sourceRegular: tr('Steam-Normalpreis (ohne Rabatt)'),
@@ -2680,6 +2791,8 @@ class _PreviewShellState extends State<PreviewShell>
     _priceMaxCtrl.dispose();
     _priceCountryCtrl.dispose();
     _itadKeyCtrl.dispose();
+    _igdbIdCtrl.dispose();
+    _igdbSecretCtrl.dispose();
     _refundHoursCtrl.dispose();
     _freeScrollCtrl.dispose();
     for (final c in _colFilterCtrls.values) {
@@ -2866,6 +2979,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...fileSecrets,
       'api_key': _apiKeyCtrl.text.trim(),
       'itad_key': _itadKeyCtrl.text.trim(),
+      'igdb_client_secret': _igdbSecretCtrl.text.trim(),
       'remote_token': _remoteToken,
       'remote_pair_secret': _remotePairSecret,
       if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
@@ -2921,6 +3035,7 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() {
       if (secrets['api_key'] != null) _apiKeyCtrl.text = secrets['api_key']!;
       if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
+      if (secrets['igdb_client_secret'] != null) _igdbSecretCtrl.text = secrets['igdb_client_secret']!;
       if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
       if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
       if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
@@ -3165,6 +3280,8 @@ class _PreviewShellState extends State<PreviewShell>
             enabled: g.state != GameRunState.excluded),
         if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
         _ctxItem('own_price', Icons.euro_rounded, tr('€ Eigenen Preis eintragen…'), enabled: _usingRealSteam),
+        _ctxItem('own_time', Icons.timer_outlined, beatT('beat_ctx_own'), enabled: _usingRealSteam),
+        _ctxItem('beat_lookup', Icons.travel_explore_rounded, beatT('beat_ctx_lookup')),
       ],
       const PopupMenuDivider(),
       _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
@@ -3189,6 +3306,10 @@ class _PreviewShellState extends State<PreviewShell>
         await _toggleSingleGameIdle(g);
       case 'own_price':
         await _askOwnPrice(g);
+      case 'own_time':
+        await _askOwnTime(g);
+      case 'beat_lookup':
+        _openWebUrl(BeatTimes.lookupUrl(g.name));
       case 'requeue':
         setState(() {
           g.state = GameRunState.queued;
@@ -7536,6 +7657,7 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.remoteToken,
         userState.config.remotePairSecret,
         userState.config.itadKey,
+        userState.config.igdbClientSecret,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -7717,6 +7839,10 @@ class _PreviewShellState extends State<PreviewShell>
           _priceMaxCtrl.text = userState.config.priceMaxHours.toStringAsFixed(0);
           _priceCountryCtrl.text = userState.config.priceCountry;
           _itadKeyCtrl.text = userState.config.itadKey;
+          _igdbIdCtrl.text = userState.config.igdbClientId;
+          _igdbSecretCtrl.text = userState.config.igdbClientSecret;
+          _beatOpts = Map.of(userState.config.beatOptions);
+          _beatFormGen++;
           _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
@@ -8335,6 +8461,7 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.remoteToken,
       _userConfig.remotePairSecret,
       _userConfig.itadKey,
+      _userConfig.igdbClientSecret,
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
@@ -8375,6 +8502,7 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.remoteToken,
         _userConfig.remotePairSecret,
         _userConfig.itadKey,
+        _userConfig.igdbClientSecret,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -10205,13 +10333,16 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildCompactGameTable(AppPalette p, List<PreviewGame> games) {
+    final showBeat = _userConfig.beatOptions['beat_column'] == true && BeatTimes.anyShown;
     final cf = _cfQueries('pt');
+    if (!showBeat) cf.remove('beat'); // no hidden filter
     if (filtersActive(cf)) {
       games = games
           .where((g) => rowMatches(cf, {
                 'name': g.name,
                 'appid': '${g.appid}',
                 'time': _ptTimeText(g),
+                'beat': BeatTimes.text(BeatTimes.shown(g.appid)),
                 'ach': g.achLabel,
                 'status': _ptStatusText(g),
               }))
@@ -10241,6 +10372,11 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(flex: 4, child: Text(tr('Spiel'), style: _thStyle(p))),
                 SizedBox(width: 78, child: Text('AppID', style: _thStyle(p))),
                 Expanded(flex: 3, child: Text(tr('Spielzeit / Ziel'), style: _thStyle(p))),
+                if (showBeat)
+                  SizedBox(
+                    width: 108,
+                    child: Text(beatT('col_beat'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _thStyle(p)),
+                  ),
                 SizedBox(width: 108, child: Text(tr('Achievements'), style: _thStyle(p))),
                 SizedBox(width: 108, child: Text(tr('Status'), style: _thStyle(p))),
                 SizedBox(width: 84, child: Align(alignment: Alignment.centerRight, child: Text(tr('Aktion'), style: _thStyle(p)))),
@@ -10253,6 +10389,7 @@ class _PreviewShellState extends State<PreviewShell>
             Expanded(flex: 4, child: _cfField(p, 'pt', 'name')),
             SizedBox(width: 78, child: _cfField(p, 'pt', 'appid')),
             Expanded(flex: 3, child: _cfField(p, 'pt', 'time')),
+            if (showBeat) SizedBox(width: 108, child: _cfField(p, 'pt', 'beat')),
             SizedBox(width: 108, child: _cfField(p, 'pt', 'ach')),
             SizedBox(width: 108, child: _cfField(p, 'pt', 'status')),
             _cfClearButton(p, 'pt', 84),
@@ -10378,6 +10515,17 @@ class _PreviewShellState extends State<PreviewShell>
                               ],
                             ),
                           ),
+                          if (showBeat)
+                            SizedBox(
+                              width: 108,
+                              child: Tooltip(
+                                message: BeatTimes.tip(g.appid),
+                                child: Text(
+                                  BeatTimes.text(BeatTimes.shown(g.appid)),
+                                  style: TextStyle(color: p.muted, fontSize: 11.5),
+                                ),
+                              ),
+                            ),
                           SizedBox(
                             width: 108,
                             child: Text(
@@ -12203,6 +12351,7 @@ class _PreviewShellState extends State<PreviewShell>
         'free_cache': 'Free-Packages-Suche',
         'appdetails_cache': 'Store-Details (Apps)',
         'prices_cache': 'Preise',
+        'beat_times': 'Durchspielzeiten',
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
@@ -12959,6 +13108,8 @@ class _PreviewShellState extends State<PreviewShell>
             'füllt sich nur BEI BEDARF beim Einlösen von Free Packages, und nur für Apps, die der Steam-Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Mit eingeschaltetem Katalog bleibt er deshalb klein – ein paar Dutzend Einträge sind normal, kein Fehler. Eine Aktualisierungsregel markiert die Einträge nur als alt; geladen wird erst, wenn ein Einlösen sie braucht.',
         'prices_cache':
             'aktuelle und niedrigste Preise. Füllt sich bei Bedarf für das Preis-Ziel, und für den ganzen Katalog, wenn „Preise für den ganzen Katalog“ (②) an ist.',
+        'beat_times':
+            'wie lange man für ein Spiel braucht (IGDB). Füllt sich bei Bedarf für das Durchspiel-Ziel und die Spalte in der Bibliothek. Eigene Zeiten liegen getrennt davon.',
         'store_tags_cache':
             'das Haupt-Tag deiner Spiele im Store, damit sie in Steam-Sammlungen einsortiert werden können. Füllt sich bei Bedarf beim Aufräumen der Sammlungen.',
         'license_kinds_cache':
@@ -15702,7 +15853,9 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 8),
             Text(
-              _ptTargetMode == PriceTarget.modePrice
+              _ptTargetMode == PriceTarget.modeBeat
+                  ? beatT('playtime_mode_beat')
+                  : _ptTargetMode == PriceTarget.modePrice
                   ? tr('Jedes Spiel läuft bis zu seinem eigenen Ziel aus dem Preis pro Stunde (siehe unten).')
                   : _ptTargetMode == PriceTarget.modeCombo
                       ? ((double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0) > 0
@@ -15717,6 +15870,20 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 8),
             _priceTargetBox(p),
+            const SizedBox(height: 8),
+            BeatTimesBox(
+              key: ValueKey('beat_box_${_accGen}_$_beatFormGen'),
+              palette: p,
+              options: _beatOpts,
+              onChanged: (o) => setState(() => _beatOpts = o),
+              clientId: _igdbIdCtrl,
+              clientSecret: _igdbSecretCtrl,
+              status: _beatStatus,
+              onSave: _savePriceSettings,
+              onReload: _usingRealSteam ? () => _savePriceSettings(force: true) : null,
+              onImport: _usingRealSteam ? _importOwnTimes : null,
+              onGetKey: () => _openWebUrl(BeatTimes.keyPage),
+            ),
             const SizedBox(height: 2),
             Text(
               RunControl.pacingPreview(

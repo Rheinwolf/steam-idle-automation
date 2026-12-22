@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 4.0.4 | Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede: fiyatlar, mücevher değerleri, eksik kartlar, yalnızca sen evet dersen satış | ✅ |
 | 4.0.5 | Steam etkinlik yardımcısı: indirimin ücretsiz verdikleri, kalanlar, tarihler ve hatırlatmalar; istenirse keşif listesi | ✅ |
 | 4.0.6 | Ekran görüntülerini (yedekleme, geri getirme, dışa aktarma, ekleme) ve kaldırılmış oyunların kalıntıları dahil Atölye dosyalarını yönetme | ✅ |
+| 4.0.7 | “Oyunu bitirmek için gereken süre kadar” hedefi (IGDB veya kendi sürelerin), kütüphanede sütunla | ✅ |
 
 ## Topluluk
 

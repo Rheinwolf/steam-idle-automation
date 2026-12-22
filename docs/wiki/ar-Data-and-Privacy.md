@@ -18,6 +18,7 @@
 | `window_python.json`، `window_flutter.json` | أين كانت النافذة آخر مرة (الشاشة، الموضع، الحجم، مكبّرة/ملء الشاشة) |
 | `first_seen.json` | متى ظهرت اللعبة أول مرة (حماية الاسترداد) |
 | `own_prices.json` | أسعارك الخاصة (هدف سعر الساعة) |
+| `own_times.json` (4.0.7) | أوقات الإنهاء الخاصة بك |
 | `free_watch.json` و`wishlist_alerts.json` | ذاكرة المراقب وتنبيه التخفيضات |
 | `keys_redeemed.json` | المفاتيح المفعّلة، **مُقنّعة** |
 | `remote_tls_cert.pem` و`remote_tls_key.pem` و`remote_tls.json` | شهادة التحكم من الهاتف |

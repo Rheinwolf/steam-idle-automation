@@ -64,8 +64,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `hours_per_game` | 12 | limit na sesję, 0 = brak |
 | `max_parallel` | 30 | jednocześnie (1–32) |
 | `playtime_order` | `least_left` | kolejność |
-| `target_mode` | `hours` | `hours` lub `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | czas ukończenia jako cel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |

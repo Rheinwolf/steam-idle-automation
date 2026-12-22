@@ -39,7 +39,9 @@ class PriceTarget {
   /// Combined: games with a price idle until the price per hour goal, everything
   /// without a price (free games, apps, tools) until the fixed target playtime.
   static const modeCombo = 'combo';
-  static const modes = [modeHours, modePrice, modeCombo];
+  /// v4.0.7: as long as people need to finish the game (see `beat_times.dart`).
+  static const modeBeat = 'beat';
+  static const modes = [modeHours, modePrice, modeCombo, modeBeat];
   static const sourceRegular = 'regular';
   static const sourceCurrent = 'current';
   static const sourceLowest = 'lowest';
@@ -112,8 +114,11 @@ class PriceTarget {
   static double? targetFor(int appid) => _targets[appid];
 
   /// True for the modes that need store prices (price and combo).
-  static bool isPriceMode(AppConfig cfg) => usesPrices(cfg.targetMode);
-  static bool usesPrices(Object? mode) => normalizeMode(mode) != modeHours;
+  static bool usesPrices(Object? mode) => const [modePrice, modeCombo].contains(normalizeMode(mode));
+
+  /// True when every game has its own target (all modes but the fixed target playtime).
+  static bool perGame(AppConfig cfg) => normalizeMode(cfg.targetMode) != modeHours;
+  static bool isBeatMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modeBeat;
   static bool isPurePriceMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modePrice;
   static bool isComboMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modeCombo;
 
@@ -123,7 +128,9 @@ class PriceTarget {
   static double targetHoursFor(int appid, AppConfig cfg) {
     final fixed = cfg.skipAboveHours > 0 ? cfg.skipAboveHours : 0.0;
     if (isPurePriceMode(cfg)) return _targets[appid] ?? 0.0;
-    if (isComboMode(cfg)) {
+    // times of the playthrough mode: `beat_missing` decides about games without one
+    if (isBeatMode(cfg) && cfg.beatOptions['beat_missing'] != 'fixed') return _targets[appid] ?? 0.0;
+    if (isComboMode(cfg) || isBeatMode(cfg)) {
       if (!_active) return 0.0;
       final t = _targets[appid] ?? 0.0;
       return t > 0 ? t : fixed;
@@ -131,11 +138,11 @@ class PriceTarget {
     return fixed;
   }
 
-  static bool lacksPrice(int appid, AppConfig cfg) => isPriceMode(cfg) && targetHoursFor(appid, cfg) <= 0;
+  static bool lacksPrice(int appid, AppConfig cfg) => perGame(cfg) && targetHoursFor(appid, cfg) <= 0;
 
   /// Target minutes shown/used for a game row (falls back like `AppConfig.targetMinutes`).
   static double targetMinutesFor(int appid, AppConfig cfg) {
-    if (isPriceMode(cfg)) return targetHoursFor(appid, cfg) * 60.0;
+    if (perGame(cfg)) return targetHoursFor(appid, cfg) * 60.0;
     return cfg.targetMinutes;
   }
 
@@ -155,7 +162,8 @@ class PriceTarget {
   }
 
   /// `appid;price` or `name;price` lines (`;`, tab or `,`). Returns found prices and unusable lines.
-  static (Map<int, double>, List<String>) parseCsv(String text, [Map<String, int> names = const {}]) {
+  static (Map<int, double>, List<String>) parseCsv(String text,
+      [Map<String, int> names = const {}, double? Function(String) parse = parsePrice]) {
     final byName = {for (final e in names.entries) e.key.toLowerCase(): e.value};
     final lines = const LineSplitter().convert(text);
     String delim = ';';
@@ -172,7 +180,7 @@ class PriceTarget {
         continue;
       }
       final key = cells.first;
-      final price = parsePrice(cells.last);
+      final price = parse(cells.last);
       int? appid = int.tryParse(key) ?? byName[key.toLowerCase()];
       if (appid == null && cells.length > 2) appid = int.tryParse(cells[1]);
       if (appid == null || price == null) {

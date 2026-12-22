@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import (achievement_view as av, cache_store, catalog as cat, collection_rules as cr, collections_tidy as ct,
+from steam_idle import (achievement_view as av, beat_times, cache_store, catalog as cat, collection_rules as cr, collections_tidy as ct,
                         config as cfg, price_target, stats_editor as se, storage)
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
@@ -214,6 +214,28 @@ class QtToolsTest(unittest.TestCase):
             self.ad.ask_own_price(self.win, 10, "Alpha")
             self.assertEqual(price_target.load_own(file), {})
             self.assertEqual(refresh.call_count, 2)
+
+    def test_own_playthrough_time_and_column(self):
+        from steam_idle.qt_ui import overview_page as op
+        from steam_idle.qt_ui.models import COL_BEAT
+        page, row, file = self.win.overview, SimpleNamespace(appid=10, name="Alpha"), cfg.DATA_DIR / beat_times.OWN_FILE_NAME
+        self.addCleanup(beat_times.set_shown, {})
+        self.assertTrue(page.table.isColumnHidden(COL_BEAT))
+        with mock.patch.object(self.win.live, "refresh_targets") as refresh, \
+                mock.patch.object(op, "ask_text", lambda *_a: self.typed), \
+                mock.patch.object(op, "tell", lambda _w, text, **_k: self.said.append(text)):
+            for typed, want in (("12h 30m", {10: 12.5}), (None, {10: 12.5}), ("soon", {10: 12.5}), (" ", {})):
+                self.typed = typed
+                page.ask_own_time(row)
+                self.assertEqual(beat_times.load_own(file), want, typed)
+            self.assertEqual(refresh.call_count, 2)
+        self.assertIn(self.t("beat_own_bad"), self.said)
+        beat_times.set_shown({10: 12.5})
+        page._show_beat_column()
+        self.assertFalse(page.table.isColumnHidden(COL_BEAT))
+        self.s.beat_column = False
+        page._show_beat_column()
+        self.assertTrue(page.table.isColumnHidden(COL_BEAT))
 
     # -- disk space and next games ---------------------------------------------------------------
     def test_storage(self):

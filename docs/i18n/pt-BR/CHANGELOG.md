@@ -9,6 +9,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.7] – 2026-12-22
+
+### Adicionado – Idle pelo tempo necessário para zerar o jogo
+- **Novo objetivo:** Cada jogo roda até atingir o tempo necessário para zerá-lo: história, história com extras ou 100 %. Uma porcentagem, horas extras e um limite mínimo e máximo fazem o ajuste.
+- **De onde vêm os tempos:** Do IGDB, o banco de dados de jogos da Twitch, com a sua própria chave gratuita, ou de você: clique direito em um jogo ou importação de CSV. Os seus tempos sempre vencem. O HowLongToBeat não deixa programas lerem os tempos dele, por isso o menu do clique direito só abre a busca no navegador.
+- **Nova coluna:** A biblioteca mostra esse tempo ao lado das horas jogadas assim que ele é conhecido. Dá para ordenar, pesquisar e desativar.
+- **Bom saber:** A parte do IGDB foi testada com respostas simuladas, ainda não com uma chave real. Jogos sem tempo ficam de fora ou usam o tempo de jogo alvo fixo, como você preferir. Opções: `beat_*` em `config.json`.
+
 ## [4.0.6] – 2026-12-22
 
 ### Adicionado – Capturas de tela e arquivos da Oficina em uma só janela

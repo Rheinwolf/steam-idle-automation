@@ -18,6 +18,7 @@
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
+| `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |

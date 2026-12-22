@@ -3366,6 +3366,12 @@ from .i18n_media import TEXTS as _MEDIA_TEXTS  # noqa: E402
 for _lang, _texts in _MEDIA_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.0.7: playthrough times as the target
+from .i18n_beat_times import TEXTS as _BEAT_TEXTS  # noqa: E402
+
+for _lang, _texts in _BEAT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",

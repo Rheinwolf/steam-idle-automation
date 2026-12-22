@@ -88,8 +88,9 @@ from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
+from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update
-from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -435,7 +436,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
+class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -867,6 +868,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 ("name", t("col_name"), 310, "w", True),
                 ("kind", t("col_kind"), 110, "w", False),
                 ("played", t("col_played"), 110, "e", False),
+                ("beat", t("col_beat"), 130, "e", False),
                 ("progress", t("col_progress"), 195, "w", False),
                 ("state", t("col_state"), 175, "w", False),
             ),
@@ -884,6 +886,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self.lib_vtable.tag_configure("done", foreground=ACCENT)
         self.lib_vtable.frame.pack(fill="both", expand=True)
         self.table = self.lib_vtable.tree
+        self._beat_columns()
         if self.view_mode == "playtime":
             self.pt_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
         ttk.Label(lib, text=t("col_filter_hint"), style="Muted.TLabel",
@@ -1256,6 +1259,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self.vars["pause_ignore"] = tk.StringVar(value=", ".join(str(x) for x in s.pause_ignore))
         field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self._build_price_box(run, 10)
+        self._build_beat_box(run, 11)
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -2258,7 +2262,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             else:
                 text = t("library_loading") if self.loading else t("library_missing")
             self.overall_text.set(text)
-            self._show_rows([("_empty", (text, "", "", "", ""),
+            self._show_rows([("_empty", (text, "", "", "", "", "", ""),
                               ("muted",))])
             return
 
@@ -2296,7 +2300,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                     bar = progress_bar(row.fraction)
                 tag = {ROW_RUNNING: "running", ROW_CHECKED: "checked", ROW_DONE: "done",
                        ROW_NO_ACHIEVEMENTS: "muted", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
-                rows.append((str(row.appid), (row.name, t("kind_" + row.kind), metric, bar, state),
+                rows.append((str(row.appid), (row.name, t("kind_" + row.kind), metric,
+                                              beat_times.text(beat_times.shown(row.appid)), bar, state),
                              (tag,) if tag else ()))
             self._show_rows(rows)
             return
@@ -2316,7 +2321,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             played = f"{row.played_hours:.1f}" + (f" / {target:.1f}".rstrip("0").rstrip(".") if target > 0 else "")
             bar = t("endless_label") if (row.state == ROW_RUNNING and snap and snap.endless) else progress_bar(row.fraction)
             tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
-            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played, bar, state),
+            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played,
+                                          beat_times.text(beat_times.shown(row.appid)), bar, state),
                          (tag,) if tag else ()))
         self._show_rows(rows)
 
@@ -2654,6 +2660,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 label=t("price_ctx_own"),
                 command=lambda aid=appid, nm=name: self._ask_own_price(aid, nm),
             )
+            menu.add_command(label=t("beat_ctx_own"), command=lambda aid=appid, nm=name: self._ask_own_time(aid, nm))
+            menu.add_command(label=t("beat_ctx_lookup"), command=lambda nm=name: self._beat_lookup(nm))
             menu.add_separator()
         menu.add_command(
             label=t("lib_ctx_ach_view"),
@@ -3501,7 +3509,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         from . import secret_box
         s = self.settings
         values = {k: str(getattr(s, k, "") or "") for k in secret_box.SECRET_KEYS}
-        for k in ("api_key", "itad_key", "free_sessionid", "free_steam_login_secure"):
+        for k in ("api_key", "itad_key", "igdb_client_secret", "free_sessionid", "free_steam_login_secure"):
             if k in self.vars:
                 values[k] = str(self.vars[k].get() or "")
         return values
@@ -4182,7 +4190,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
     def _sync_log_secrets(self) -> None:
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
-                                s.remote_token, s.remote_pair_secret, s.itad_key))
+                                s.remote_token, s.remote_pair_secret, s.itad_key,
+                                s.igdb_client_secret))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -4463,6 +4472,10 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 self.vars["playtime_mode_preview"].set(self.t("playtime_mode_combo_no_free"))
                 self.playtime_mode_lbl.configure(style="Danger.TLabel")
             return
+        if "target_mode" in self.vars and self._price_mode_value() == price_target.TARGET_BEAT:
+            self.vars["playtime_mode_preview"].set(self.t("playtime_mode_beat"))
+            self.playtime_mode_lbl.configure(style="Hint.TLabel")
+            return
         if max_h == 0 and target_h == 0:
             self.vars["playtime_mode_preview"].set(self.t("playtime_mode_endless"))
             self.playtime_mode_lbl.configure(style="Danger.TLabel")
@@ -4680,7 +4693,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self._append(self.t("storage_changed", path=str(new_dir)))
 
     _TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
-                    "price_max_hours", "price_country")
+                    "price_max_hours", "price_country",
+                    *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
 
     def _target_signature(self) -> dict:
         return {k: getattr(self.settings, k) for k in self._TARGET_KEYS}
@@ -4697,6 +4711,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         if mode == price_target.TARGET_COMBO:
             rest = f"{target:g} h" if target > 0 else t("retarget_rest_none")
             return t("retarget_sum_combo", goal=goal, rest=rest)
+        if mode == price_target.TARGET_BEAT:
+            return beat_times.summary(t, sig)
         if target <= 0 and per_pass <= 0:
             return t("retarget_sum_endless")
         if target <= 0:
@@ -4717,6 +4733,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             self.vars["price_goal"].set(f"{sig['price_goal']:.2f}")
             self.vars["price_max_hours"].set(f"{sig['price_max_hours']:g}")
             self.vars["price_country"].set(sig["price_country"])
+            self._beat_restore({k: sig[k] for k in beat_times.DEFAULTS if k in sig})
 
     def _live_target_run(self) -> bool:
         sched = self.playtime_scheduler
@@ -4780,6 +4797,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             country = self.vars["price_country"].get().strip().upper()
             s.price_country = country if len(country) == 2 and country.isalpha() else "DE"
             s.itad_key = self.vars["itad_key"].get().strip()
+        self._beat_apply()
         s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
@@ -5246,6 +5264,16 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
     def _refresh_price_targets(self, games: Optional[list[Game]], force: bool = False) -> None:
         """Load prices in the background and compute each game's target (price mode only)."""
         s = self.settings
+        if games and beat_times.is_beat(s.target_mode):
+            if "price_status" in self.vars:
+                self.vars["price_status"].set("")
+            self._beat_load(games, force=force, then=lambda r, msg: self._targets_ready(r.targets, msg))
+            return
+        if games and s.beat_column:
+            self._beat_load(games, force=force and not price_target.uses_prices(s.target_mode))
+        else:
+            beat_times.set_shown({})
+            self._beat_columns()
         if not price_target.uses_prices(s.target_mode) or not games:
             price_target.clear()
             if "price_status" in self.vars:
@@ -5271,31 +5299,35 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             no_low = (source == price_target.SOURCE_LOWEST and not key.strip())
 
             def apply():
-                price_target.set_targets(targets, active=True)
                 msg = self.t("price_loaded", priced=priced, total=len(targets), own=len(own))
                 if no_low:
                     msg += " " + self.t("price_no_itad_key")
                 if "price_status" in self.vars:
                     self.vars["price_status"].set(msg)
-                self._append(msg)
-                pending_start = getattr(self, "_start_after_prices", None)
-                if pending_start is not None:
-                    self._start_after_prices = None
-                    if self.playtime_scheduler is None:
-                        self._start_run(*pending_start)
-                if getattr(self, "_retarget_pending", False):
-                    self._apply_retarget()
-                elif self.playtime_scheduler is not None:
-                    try:
-                        self.playtime_scheduler.refresh_playtime_queue()
-                    except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
-                        pass
-                self._render()
-                self._render_stats_if_open()
+                self._targets_ready(targets, msg)
 
             self.events.put(("call", apply))
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _targets_ready(self, targets: dict, msg: str) -> None:
+        """Prices or playthrough times are there: every game has its target now."""
+        price_target.set_targets(targets, active=True)
+        self._append(msg)
+        pending_start = getattr(self, "_start_after_prices", None)
+        if pending_start is not None:
+            self._start_after_prices = None
+            if self.playtime_scheduler is None:
+                self._start_run(*pending_start)
+        if getattr(self, "_retarget_pending", False):
+            self._apply_retarget()
+        elif self.playtime_scheduler is not None:
+            try:
+                self.playtime_scheduler.refresh_playtime_queue()
+            except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
+                pass
+        self._render()
+        self._render_stats_if_open()
 
     # -- statistics tab -------------------------------------------------------------
 
@@ -7620,11 +7652,12 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
     def _start_run(self, games: list[Game], dll: str) -> None:
         if self._account_blocked():
             return
-        if price_target.uses_prices(self.settings.target_mode) and not price_target.is_active() \
+        if price_target.per_game(self.settings.target_mode) and not price_target.is_active() \
                 and not getattr(self, "_start_waits_for_prices", False):
             # price or combined target: wait for the prices instead of starting with none
             self._start_waits_for_prices = True
-            self._append(self.t("start_waits_for_prices"))
+            self._append(self.t("start_waits_for_beat" if beat_times.is_beat(self.settings.target_mode)
+                                else "start_waits_for_prices"))
             self._start_after_prices = (games, dll)
             self._refresh_price_targets(games)
             return

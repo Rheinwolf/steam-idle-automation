@@ -64,8 +64,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `hours_per_game` | 12 | çalışma başına üst sınır, 0 = yok |
 | `max_parallel` | 30 | aynı anda oyun (1–32) |
 | `playtime_order` | `least_left` | sıra |
-| `target_mode` | `hours` | `hours` veya `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | hedef olarak bitirme süresi (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB erişimi, kütüphane sütunu, IGDB'ye yeniden sorulana kadar geçen gün (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |

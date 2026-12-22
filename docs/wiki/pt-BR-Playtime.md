@@ -29,6 +29,8 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 
 **Combinado (3.5.1):** `target_mode` = `combo` roda os jogos com preço até a meta de preço por hora e tudo sem preço (jogos gratuitos, apps, ferramentas) até o tempo de jogo alvo fixo. Com tempo alvo 0, só rodam os jogos com preço.
 
+**Idle pelo tempo necessário para zerar o jogo (4.0.7, `target_mode` = `beat`):** Cada jogo roda até atingir o tempo necessário para zerá-lo: história, história com extras ou 100 %. Uma porcentagem, horas extras e um limite mínimo e máximo fazem o ajuste. Do IGDB, o banco de dados de jogos da Twitch, com a sua própria chave gratuita, ou de você: clique direito em um jogo ou importação de CSV. Os seus tempos sempre vencem. O HowLongToBeat não deixa programas lerem os tempos dele, por isso o menu do clique direito só abre a busca no navegador.
+
 **Troca ao vivo (3.5.1):** os quatro tipos de alvo (tempo fixo, infinito com os dois valores em 0, preço por hora, combinado) podem ser trocados com o Playtime rodando; o programa pergunta antes e só reinicia os jogos em execução cujo tempo restante muda.
 
 ## Enquanto roda

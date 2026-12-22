@@ -29,6 +29,8 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 
 **Łączony (3.5.1):** `target_mode` = `combo` uruchamia gry z ceną do celu ceny za godzinę, a wszystko bez ceny (gry darmowe, aplikacje, narzędzia) do stałego docelowego czasu gry. Przy docelowym czasie 0 działają tylko gry z ceną.
 
+**Idle tak długo, jak trwa ukończenie gry (4.0.7, `target_mode` = `beat`):** Każda gra działa, aż osiągnie czas potrzebny do jej ukończenia: fabuła, fabuła z dodatkami albo 100 %. Można to dopasować procentem, dodatkowymi godzinami oraz dolną i górną granicą. Z IGDB, bazy gier Twitcha, z twoim własnym darmowym kluczem, albo od ciebie: prawy przycisk myszy na grze lub import CSV. Własne czasy zawsze wygrywają. HowLongToBeat nie pozwala programom odczytywać swoich czasów, dlatego menu prawego przycisku tylko otwiera jego wyszukiwarkę w przeglądarce.
+
 **Zmiana na żywo (3.5.1):** wszystkie cztery rodzaje celu (stały czas, bez końca przy obu wartościach 0, cena za godzinę, łączony) można przełączać w trakcie Playtime; program najpierw pyta, a potem restartuje tylko uruchomione gry, którym zmienia się pozostały czas.
 
 ## W trakcie działania

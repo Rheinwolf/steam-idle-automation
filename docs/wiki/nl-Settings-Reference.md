@@ -64,8 +64,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `hours_per_game` | 12 | bovengrens per run, 0 = geen |
 | `max_parallel` | 30 | tegelijk (1–32) |
 | `playtime_order` | `least_left` | volgorde |
-| `target_mode` | `hours` | `hours` of `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leeg | doel prijs per uur |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | uitspeeltijd als doel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | toegang tot IGDB, kolom in de bibliotheek, dagen tot IGDB opnieuw wordt gevraagd (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |

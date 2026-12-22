@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.7] – 2026-12-22
+
+### Dodano – Idle tak długo, jak trwa ukończenie gry
+- **Nowy cel:** Każda gra działa, aż osiągnie czas potrzebny do jej ukończenia: fabuła, fabuła z dodatkami albo 100 %. Można to dopasować procentem, dodatkowymi godzinami oraz dolną i górną granicą.
+- **Skąd pochodzą czasy:** Z IGDB, bazy gier Twitcha, z twoim własnym darmowym kluczem, albo od ciebie: prawy przycisk myszy na grze lub import CSV. Własne czasy zawsze wygrywają. HowLongToBeat nie pozwala programom odczytywać swoich czasów, dlatego menu prawego przycisku tylko otwiera jego wyszukiwarkę w przeglądarce.
+- **Nowa kolumna:** Biblioteka pokazuje ten czas obok rozegranych godzin, gdy tylko jest znany. Można po nim sortować, wyszukiwać i go wyłączyć.
+- **Warto wiedzieć:** Część IGDB sprawdzono na podrobionych odpowiedziach, jeszcze nie z prawdziwym kluczem. Gry bez czasu są pomijane albo używają stałego docelowego czasu gry, jak wolisz. Opcje: `beat_*` w `config.json`.
+
 ## [4.0.6] – 2026-12-22
 
 ### Dodano – Zrzuty ekranu i pliki Warsztatu w jednym oknie

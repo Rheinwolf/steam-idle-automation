@@ -64,8 +64,10 @@
 | `hours_per_game` | 12 | الحد الأعلى لكل تشغيل، 0 = بلا حد |
 | `max_parallel` | 30 | ألعاب في آن واحد (1–32) |
 | `playtime_order` | `least_left` | الترتيب |
-| `target_mode` | `hours` | ‏`hours` أو `price` |
+| `target_mode` | `hours` | ‏`hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | وقت الإنهاء كهدف (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | الوصول إلى IGDB، عمود المكتبة، الأيام حتى سؤال IGDB مجددًا (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |

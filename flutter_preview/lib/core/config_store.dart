@@ -10,6 +10,7 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'beat_times.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
@@ -92,6 +93,7 @@ class AppConfig {
     this.achCountSteam = true,
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
+    this.beatOptions = kBeatDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -162,6 +164,8 @@ class AppConfig {
     this.priceMaxHours = 0.0,
     this.priceCountry = 'DE',
     this.itadKey = '',
+    this.igdbClientId = '',
+    this.igdbClientSecret = '',
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
     this.freeSortBy = 'achievements_desc',
@@ -300,6 +304,9 @@ class AppConfig {
   /// v3.9.7: unlock pace (`ach_pace_*` keys, see unlock_pacing.dart).
   final Map<String, Object> paceOptions;
 
+  /// v4.0.7: playthrough time as target and column (`beat_*`).
+  final Map<String, Object> beatOptions;
+
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
 
@@ -434,6 +441,8 @@ class AppConfig {
   final double priceMaxHours;
   final String priceCountry;
   final String itadKey;
+  final String igdbClientId;
+  final String igdbClientSecret;
   final int refundGuardDays;
   final double refundGuardHours;
   final String freeSortBy;
@@ -797,6 +806,7 @@ class ConfigStore {
             achCountSteam: raw['ach_count_steam'] != false,
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
+            beatOptions: BeatTimes.normalize(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
@@ -887,6 +897,8 @@ class ConfigStore {
                 ? '${raw['price_country']}'.trim().toUpperCase()
                 : 'DE',
             itadKey: '${raw['itad_key'] ?? ''}'.trim(),
+            igdbClientId: '${raw['igdb_client_id'] ?? ''}'.trim(),
+            igdbClientSecret: '${raw['igdb_client_secret'] ?? ''}'.trim(),
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),
