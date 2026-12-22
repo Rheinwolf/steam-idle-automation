@@ -31,6 +31,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |
 | `test_appid` | 480 | test düğmesi için oyun |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | açık / kapalı / kapalı | Geçmeden önce sor / Giriş adlarını göster / Girişi hatırlanmayan hesaplara da izin ver (Steam parolayı sorar) |
 | `account_after` | `none` (`same`, `last`) | Steam hesapları – Geçişten sonra: `none` = Hiçbir şey başlatma, `same` = Önceden çalışanlara devam et, `last` = O hesapta son çalışanı başlat |
@@ -64,6 +65,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pic_sgdb_style` | `any` | SteamGridDB resimlerinin tarzı: `any` = En yüksek puanlı, her tarz, `alternate` = Farklı görsel, `blurred` = Bulanık arka plan, `white_logo` = Beyaz logo, `material` = Düz ve sade, `no_logo` = Logosuz |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | kapalı / kapalı | Şaka resimlerine izin ver / Yetişkin olarak işaretlenen resimlere izin ver |
 | `pic_retry_days` | 14 | Eksik resimleri yeniden arama süresi (gün), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | açık / açık / 64 | Python: Başlangıçtan sonra kayıtlı tüm resimleri belleğe al (önerilir) / Tüm kütüphanenin eksik resimlerini arka planda Steam'den al (önerilir) / Resimler için bellek (MB, 64 önerilir), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | açık / açık / açık / açık / açık | Steam ailesi (ödünç oyunlar) (4.1.2) – Steam ailesini oku / Aile (ödünç) / Hiç oynamadığım ödünç alınabilir oyunları da listele / Kütüphanede "Sahibi" sütununu göster / Kimin neyi ne zaman oynadığını oku |
 | `family_idle` / `family_achievements` | kapalı / kapalı | Ödünç oyunları çalıştır (oyun süresi) / Ödünç oyunlarda başarımları aç |
 | `family_quiet_days` | 14 | Başkaları son … günde oynadıysa oyuna dokunma (0 = kapalı) [0–365] |

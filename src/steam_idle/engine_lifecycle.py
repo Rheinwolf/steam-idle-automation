@@ -82,6 +82,8 @@ class LifecycleMixin:
                 continue
             modes.append(mode)
             del self.runners[mode]
+        self._other_prober.memory.add(j.appid for j in jobs)
+        self._other_prober.memory.save()     # Steam still shows them when the next program looks
         self.request_stop()
         return jobs, modes
 
@@ -91,11 +93,16 @@ class LifecycleMixin:
         kept = [j for j in baton.jobs if handoff.same_process(j.pid, j.created)
                 and handoff.claim_worker(j.stop_file, me)]
         self._baton = baton
+        self._other_prober.memory.add(j.appid for j in baton.jobs)
         self._kept = {m: sum(1 for j in kept if j.mode == RUNNER_MODES[m]) for m in MODES}
         dlog_info("update", f"after update: {len(kept)}/{len(baton.jobs)} worker(s) claimed, modes={baton.modes}")
         if kept:
             self.log(self.t("update_games_kept", count=len(kept)))
         self.resume(baton.modes)
+
+    def _own_appids(self) -> set[int]:
+        """Games that still wait for their run belong to this program as well."""
+        return super()._own_appids() | ({j.appid for j in self._baton.jobs} if self._baton is not None else set())
 
     def _handed_over(self, mode: str) -> int:
         """Games of the previous version that already run although their run has not begun here."""

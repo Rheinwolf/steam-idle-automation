@@ -31,6 +31,7 @@
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 開 / 關 / 關 | 切換前詢問 / 顯示登入名稱 / 也允許未記住登入的帳戶（Steam 會詢問密碼） |
 | `account_after` | `none` (`same`, `last`) | Steam 帳戶 – 切換之後: `none` = 不啟動任何功能, `same` = 繼續之前執行的功能, `last` = 啟動該帳戶上次執行的功能 |
@@ -64,6 +65,7 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 圖片的風格: `any` = 評分最高，任意風格, `alternate` = 其他美術圖, `blurred` = 模糊背景, `white_logo` = 白色標誌, `material` = 扁平簡潔, `no_logo` = 無標誌 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 關 / 關 | 允許搞笑圖片 / 允許標記為成人的圖片 |
 | `pic_retry_days` | 14 | 多少天後重新查找缺少的圖片, 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 開 / 開 / 64 | Python: 啟動後將所有已儲存的圖片讀入記憶體（建議） / 在背景從 Steam 取得整個收藏庫缺少的圖片（建議） / 圖片佔用記憶體（MB，建議 64）, 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 開 / 開 / 開 / 開 / 開 | Steam 家庭（借用的遊戲） (4.1.2) – 讀取 Steam 家庭 / 家庭（借用） / 也列出我從未玩過的可借用遊戲 / 在收藏庫中顯示「擁有者」欄 / 讀取誰在何時玩過什麼 |
 | `family_idle` / `family_achievements` | 關 / 關 | 掛機借用的遊戲（遊戲時間） / 在借用的遊戲中解鎖成就 |
 | `family_quiet_days` | 14 | 若他人在最近 … 天內玩過，就不碰該遊戲（0 = 關閉） [0–365] |

@@ -9,6 +9,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.5] – 2026-12-22
+
+### Behoben – Spiele laufen beim Fensterwechsel weiter
+- **Kein Fehlalarm mehr nach einem Wechsel:** Direkt nach einem Neustart, einem Update oder dem Wechsel zwischen neuem und klassischem Fenster zeigt Steam noch die Spiele des vorigen Programms. Das nächste Programm hielt sie für Spiele auf einem anderen Gerät und stoppte alles. Beide Programme merken sich ihre eigenen Spiele jetzt (`own_games.json`) und erkennen sie wieder.
+
 ## [4.1.4] – 2026-12-22
 
 ### Neu – Update-Fenster mit dem ganzen Änderungsprotokoll

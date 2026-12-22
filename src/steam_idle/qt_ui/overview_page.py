@@ -5,6 +5,7 @@ import contextlib
 import io
 import time
 import webbrowser
+from dataclasses import replace
 from typing import Callable, Optional
 from urllib.parse import quote
 
@@ -21,10 +22,11 @@ from .. import beat_times, config as cfg, family, game_cheats, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
-from . import gpu_guard
+from . import gpu_guard, scrolling
 from .achievements_dialog import ask_own_price, ask_text
-from .common import apply_scrolling, clamp, flow_row, mnemonic_safe, plain, tell
+from .common import add_tabs, apply_scrolling, clamp, flow_row, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
+from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
@@ -86,9 +88,11 @@ class OverviewPage(QWidget):
         self.mode = PLAYTIME
         self.last: Optional[Snapshot] = None
         self._waiting: Optional[Snapshot] = None   # arrived while the list was scrolling
+        self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
         self._ach_loaded = False
         self._not_before = 0.0
         self._mode_of_boxes = ""
+        self._linked = False
 
         root = QVBoxLayout(self)
         root.setContentsMargins(28, 20, 28, 16)
@@ -182,8 +186,7 @@ class OverviewPage(QWidget):
         # order, and the status tabs of the achievements view
         bar = QHBoxLayout()
         self.tabs = SegmentedWidget(self)
-        for tab in ACH_TABS:
-            self.tabs.addItem(tab, t("ach_tab_" + tab, n=0), lambda k=tab: self.set_tab(k))
+        add_tabs(self.tabs, ((tab, t("ach_tab_" + tab, n=0)) for tab in ACH_TABS), self.set_tab)
         self.tabs.setCurrentItem(ACH_TAB_ALL)
         bar.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
@@ -202,7 +205,7 @@ class OverviewPage(QWidget):
 
         # the table
         self.model = LibraryModel(t, self)
-        self.table = TableView(self)
+        self.table = FastTable(self)
         self.table.delegate = ListDelegate(self.table, COL_PROGRESS)
         self.table.delegate.pictures = self.model.pictures = win.pictures
         self.table.setItemDelegate(self.table.delegate)
@@ -267,6 +270,12 @@ class OverviewPage(QWidget):
         self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
         apply_scrolling(s, self.table.scrollDelagate, self.table,
                         row_px=self.table.verticalHeader().defaultSectionSize())
+        engine = scrolling.engine_of(self.table.scrollDelagate)
+        if engine is not None and not self._linked:
+            self._linked = True
+            engine.stopped.connect(self._rested)
+        self.table.row_cache = bool(s.qt_row_cache)
+        self.table.forget_rows()
         self.table.viewport().update()
 
     # -- live data ----------------------------------------------------------------
@@ -279,11 +288,19 @@ class OverviewPage(QWidget):
         self.win.live.ask(self.mode)
 
     def _scrolling(self) -> bool:
-        return bool(self.table.scrollDelagate.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue)
+        return scrolling.is_moving(self.table.scrollDelagate)
 
-    def _second(self) -> None:
+    def _rested(self) -> None:
+        """The list stands still: show what arrived meanwhile."""
+        if self._waiting is not None:
+            QTimer.singleShot(0, self._show_waiting)
+
+    def _show_waiting(self) -> None:
         if self._waiting is not None and not self._scrolling():
             self.on_snapshot(self._waiting)
+
+    def _second(self) -> None:
+        self._show_waiting()
         last = self.last
         if last is None or not self.isVisible() or self.window().isMinimized() or self._scrolling():
             return
@@ -293,19 +310,26 @@ class OverviewPage(QWidget):
             self.refresh()
 
     def on_snapshot(self, snap: Snapshot) -> None:
-        if snap.mode != self.mode:   # the view was switched while the engine was still counting
-            self.refresh()
+        self._views[snap.mode] = snap
+        if snap.mode != self.mode:   # the view was switched meanwhile (its own numbers are on the way), or a look ahead
             return
         if self._scrolling():        # never let new numbers disturb the glide
             self._waiting = snap
             return
         self._waiting = None
+        self._show(snap)
+        other = ACHIEVEMENTS if self.mode == PLAYTIME else PLAYTIME
+        if snap.view.rows and other not in self._views:
+            self.win.live.ask(other)         # so that the first switch finds its list as well
+
+    def _show(self, snap: Snapshot) -> None:
         self.last = snap
         self._not_before = time.monotonic() + 10 * snap.cost
         state = self._state(self.mode)
         achievements = self.mode == ACHIEVEMENTS
         self.model.set_rows(snap.view.rows, achievements=achievements, loading=snap.loading,
                             endless=self.win.t("endless_label") if state.endless else "")
+        self.win.pictures.library(r.appid for r in snap.view.rows)
         self._show_extra_columns()
         self._update_numbers()
 
@@ -443,6 +467,10 @@ class OverviewPage(QWidget):
         if mode == ACHIEVEMENTS and not self._ach_loaded:
             self._ach_loaded = True
             self.win.live.load(True, silent=True)
+        self._stand_still()
+        known = self._views.get(mode)
+        if known is not None:       # at once, the engine sends today's numbers right after
+            self._show(replace(known, loading=self.last.loading if self.last else known.loading))
         self.refresh()
 
     def reread(self) -> None:
@@ -491,8 +519,16 @@ class OverviewPage(QWidget):
             self._sync_mode_boxes()
             self.refresh()
 
+    def _stand_still(self) -> None:
+        """Another list is about to be shown: a glide of the old one ends here."""
+        engine = scrolling.engine_of(self.table.scrollDelagate)
+        if engine is not None:
+            engine.stop()
+
     def set_tab(self, tab: str) -> None:
+        self._stand_still()
         self.model.set_filter(tab=tab)
+        self.table.verticalScrollBar().setValue(0)
         self._update_numbers()
 
     def _kind_changed(self, key: str, on: bool) -> None:

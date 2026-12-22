@@ -31,6 +31,7 @@
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `test_appid` | 480 | テストボタン用のゲーム |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | オン / オフ / オフ | 切り替える前に確認する / ログイン名を表示する / ログインが記憶されていないアカウントも許可する（Steam がパスワードを尋ねます） |
 | `account_after` | `none` (`same`, `last`) | Steam アカウント – 切り替えた後: `none` = 何も開始しない, `same` = 実行していたものを続ける, `last` = そのアカウントで最後に実行していたものを開始 |
@@ -64,6 +65,7 @@
 | `pic_sgdb_style` | `any` | SteamGridDB画像のスタイル: `any` = 評価の高い順、スタイル不問, `alternate` = 別のアートワーク, `blurred` = ぼかした背景, `white_logo` = 白いロゴ, `material` = フラットでシンプル, `no_logo` = ロゴなし |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | オフ / オフ | ジョーク画像を許可 / 成人向けと表示された画像を許可 |
 | `pic_retry_days` | 14 | 見つからない画像を再検索するまでの日数, 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | オン / オン / 64 | Python: 起動後に保存済みの画像をすべてメモリに読み込む（推奨） / ライブラリ全体の足りない画像をバックグラウンドでSteamから取得する（推奨） / 画像用メモリ（MB、推奨64）, 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | オン / オン / オン / オン / オン | Steam ファミリー（借りているゲーム） (4.1.2) – Steam ファミリーを読み取る / ファミリー（借用） / 一度も遊んでいない借用可能なゲームも一覧に表示 / ライブラリに「所有者」列を表示 / 誰がいつ何を遊んだかを読み取る |
 | `family_idle` / `family_achievements` | オフ / オフ | 借りたゲームを放置する（プレイ時間） / 借りたゲームの実績を解除する |
 | `family_quiet_days` | 14 | 他の人が過去 … 日以内に遊んだゲームには触れない（0＝オフ） [0–365] |

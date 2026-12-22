@@ -4,6 +4,16 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.1.5] – 2026-12-22
+
+### Corregido – La ventana nueva es fluida y muestra sus listas
+- **Los filtros vuelven a mostrar sus juegos:** *Pendientes*, *Terminados* y los demás filtros de logros quedaban vacíos al hacer clic. *Free Packages*, el gestor de almacenamiento y el mercado tenían el mismo fallo. Un cambio tarda ahora unas centésimas de segundo.
+- **Desplazamiento rehecho:** un solo deslizamiento que sigue la rueda al instante y no dura más cuando el programa está ocupado. Los paneles táctiles y las ruedas libres también se deslizan. Las filas se dibujan una vez y luego solo se mueven.
+- **Las imágenes ya están ahí:** las imágenes guardadas de toda la biblioteca se cargan en la memoria tras el inicio. Las que faltan se traen de Steam en segundo plano.
+- **Tiempo de juego y logros cambian al instante,** y una respuesta lenta de Steam tras un juego fallido ya no frena la ventana.
+- **Ajustable:** sensación del deslizamiento, filas dibujadas, lectura anticipada, descarga anticipada y memoria para imágenes (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` en `config.json`).
+- **Pruebas:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
 ## [4.1.4] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

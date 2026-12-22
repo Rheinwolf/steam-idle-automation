@@ -9,6 +9,11 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.5] – 2026-12-22
+
+### Fixed – Games keep running when you change the window
+- **No more false alarm after a change:** right after a restart, an update or a change between the new and the classic window, Steam still shows the games the previous program was running. The next program took them for games on another device and stopped everything. Both programs now note their own games (`own_games.json`) and recognise them.
+
 ## [4.1.4] – 2026-12-22
 
 ### Added – Update window with the whole change log

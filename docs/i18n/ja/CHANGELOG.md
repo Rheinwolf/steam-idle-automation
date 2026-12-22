@@ -9,6 +9,11 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.5] – 2026-12-22
+
+### 修正 – ウィンドウを切り替えてもゲームが動き続ける
+- **切り替え後の誤検知をなくしました:** 再起動、更新、新旧ウィンドウの切り替えの直後は、Steamに前のプログラムのゲームがまだ表示されています。次のプログラムはそれを別の端末のゲームと思い込み、すべて止めていました。両方のプログラムが自分のゲームを記録し（`own_games.json`）、見分けるようになりました。
+
 ## [4.1.4] – 2026-12-22
 
 ### 追加 – 変更履歴をすべて読める更新ウィンドウ

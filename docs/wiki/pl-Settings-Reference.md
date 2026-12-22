@@ -31,6 +31,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (4.1.5) |
 | `test_appid` | 480 | gra dla przycisku testu |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
 | `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |
@@ -64,6 +65,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
 | `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | wł. / wł. / 64 | Python: Po uruchomieniu wczytaj wszystkie zapisane obrazki do pamięci (zalecane) / Pobieraj w tle ze Steam brakujące obrazki całej biblioteki (zalecane) / Pamięć na obrazki (MB, zalecane 64), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | wł. / wł. / wł. / wł. / wł. | Rodzina Steam (pożyczone gry) (4.1.2) – Odczytuj rodzinę Steam / Rodzina (pożyczone) / Pokaż też gry do pożyczenia, w które nigdy nie grałem / Pokaż kolumnę „Właściciel” w bibliotece / Odczytuj, kto w co i kiedy grał |
 | `family_idle` / `family_achievements` | wył. / wył. | Uruchamiaj pożyczone gry (czas gry) / Odblokowuj osiągnięcia w pożyczonych grach |
 | `family_quiet_days` | 14 | Zostaw grę w spokoju, jeśli inni grali w nią w ostatnich … dniach (0 = wył.) [0–365] |
