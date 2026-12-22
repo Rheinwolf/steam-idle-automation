@@ -181,5 +181,24 @@ class SchedulerTest(BeatCase):
         self.assertFalse(pt.per_game("hours"))
 
 
+class SharedRulesTest(BeatCase):
+    """The same file is checked by flutter_preview/test/beat_times_test.dart."""
+
+    def test_same_rules_in_both_apps(self):
+        data = json.loads((Path(__file__).parent / "fixtures" / "shared" / "beat_times.json").read_text("utf-8"))
+        self.assertEqual(bt.DEFAULTS, data["defaults"])
+        for raw, clean in data["normalized"]:
+            self.assertEqual(bt.options_from(raw), clean)
+        for text, want in data["hours"]:
+            self.assertEqual(bt.parse_hours(text), want, text)
+        times = {int(a): bt.BeatTime(*v) for a, v in data["times"].items()}
+        own = {int(a): v for a, v in data["own"].items()}
+        for opts, want in data["targets"]:
+            got = bt.compute_targets(range(1, 7), times, own, bt.options_from(opts))
+            self.assertEqual({str(a): h for a, h in got.items()}, want, opts)
+        csv = data["csv"]
+        self.assertEqual(bt.parse_csv(csv["text"], csv["names"]), ({int(a): h for a, h in csv["found"].items()}, csv["bad"]))
+
+
 if __name__ == "__main__":
     unittest.main()

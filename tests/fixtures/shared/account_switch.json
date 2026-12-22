@@ -98,7 +98,15 @@
    "ach_pace_friend",
    "ach_pace_friend_speed",
    "ach_pace_missing",
-   "ach_pace_fallback"
+   "ach_pace_fallback",
+   "beat_kind",
+   "beat_next_best",
+   "beat_factor",
+   "beat_extra_hours",
+   "beat_min_hours",
+   "beat_max_hours",
+   "beat_min_reports",
+   "beat_missing"
   ],
   "library": [
    "excluded",
