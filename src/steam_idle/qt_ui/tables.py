@@ -8,17 +8,18 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import (QAbstractTableModel, QEvent, QItemSelection, QItemSelectionModel, QModelIndex, QObject, QPoint, QPointF,
                             QRect, QRectF, Qt, QTimer, Signal)
-from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
-from PySide6.QtWidgets import QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QStaticText
+from PySide6.QtWidgets import QHBoxLayout, QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (CaptionLabel, LineEdit, SimpleCardWidget, TableItemDelegate, TableView, TitleLabel,
-                                getFont, isDarkTheme, themeColor)
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, LineEdit, SimpleCardWidget, TableItemDelegate, TableView,
+                                TitleLabel, TransparentPushButton, TransparentToolButton, getFont, isDarkTheme,
+                                themeColor)
 
 from .. import column_filter
 from ..config import Settings
 from . import scrolling
-from .common import apply_scrolling, clamp, plain
+from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
 from .models import CELL_ROLE, NO_SORT, PLACE_COLOR, ROW_ROLE
@@ -158,11 +159,19 @@ class StatCard(SimpleCardWidget):
         for w in (self.title, self.value, self.sub):
             lay.addWidget(w)
         self.sub.hide()
+        self.low = False
+
+    def set_low(self, low: bool) -> None:
+        """Without the second line and with a smaller number, for a low window."""
+        self.low = low
+        self.layout().setContentsMargins(16, *((4, 16, 4) if low else (10, 16, 10)))
+        self.value.setFont(getFont(18 if low else 28, QFont.Weight.DemiBold))
+        self.sub.setVisible(not low and bool(self.sub.text()))
 
     def set(self, value: str, sub: str = "") -> None:
         self.value.setText(value)
         self.sub.setText(sub)
-        self.sub.setVisible(bool(sub))
+        self.sub.setVisible(bool(sub) and not self.low)
 
 
 def counter_header(header: QHeaderView, model: Any, counters: Iterable[int]) -> None:
@@ -177,35 +186,120 @@ def counter_header(header: QHeaderView, model: Any, counters: Iterable[int]) -> 
 
 
 class WideColumn(QObject):
-    """Lets one column take the rest of the width, but never less than ``least``: then the table scrolls sideways."""
+    """Lets one column take the rest of the width, but never less than ``least``: then the table scrolls sideways.
+
+    The other columns grow with the zoom of the lists, and a little on a very wide window. Otherwise the
+    names had 1,600 pixels for themselves there and the numbers stood at the far end of the screen.
+    """
+    ROOMY = 1150        # with this width (at 100 %) the columns have the size their page asked for
+    LEAST, MOST = 0.85, 1.4
 
     def __init__(self, table: TableView, column: int, least: int = 180) -> None:
         super().__init__(table)
         self.table, self.column, self.least = table, column, least
-        self._busy = False
+        self._busy = self._ready = False     # ready = the page has given every column its size
+        self.leads = getattr(table, "wide_column", None) is None     # a second one leaves the sizes to the first
+        if self.leads:
+            table.wide_column = self
+        self.zoom, self._scale = 1.0, 1.0
+        self._sizes: dict[int, float] = {}      # width of each column at 100 %
         table.viewport().installEventFilter(self)
         header = table.horizontalHeader()
         header.setSectionResizeMode(column, QHeaderView.ResizeMode.Stretch)
-        header.sectionResized.connect(lambda col, *_a: col != column and self.place())
+        header.sectionResized.connect(self._resized)
 
     def eventFilter(self, obj, event) -> bool:  # noqa: N802
         if event.type() == QEvent.Type.Resize:
             self.place()
         return False
 
+    def _resized(self, column: int, _old: int, new: int) -> None:
+        if column == self.column or self._busy:
+            return
+        if new and self._ready:         # by hand; 0 = hidden
+            self._sizes[column] = new / self._scale
+        self.place()
+
+    def set_zoom(self, percent: int) -> None:
+        self.zoom, self._ready = percent / 100, True
+        self.place()
+
+    def _scale_columns(self, header: QHeaderView) -> None:
+        room = self.table.viewport().width() / (self.ROOMY * self.zoom)
+        scale = self.zoom * max(self.LEAST, min(self.MOST, room))
+        if abs(scale - self._scale) < 0.01:
+            return
+        for c in range(header.count()):
+            if header.sectionResizeMode(c) != QHeaderView.ResizeMode.Interactive:
+                continue
+            size = self._sizes.setdefault(c, header.sectionSize(c) / self._scale)
+            if size:
+                header.resizeSection(c, round(size * scale))
+        self._scale = scale
+
     def place(self) -> None:
         if self._busy:
             return
         self._busy = True
         header = self.table.horizontalHeader()
+        if self.leads and self._ready:
+            self._scale_columns(header)
+        least = round(self.least * self.zoom)
         rest = self.table.viewport().width() - sum(header.sectionSize(c) for c in range(header.count())
                                                    if c != self.column)
-        mode = QHeaderView.ResizeMode.Stretch if rest >= self.least else QHeaderView.ResizeMode.Fixed
+        mode = QHeaderView.ResizeMode.Stretch if rest >= least else QHeaderView.ResizeMode.Fixed
         if header.sectionResizeMode(self.column) != mode:
             header.setSectionResizeMode(self.column, mode)
-        if mode == QHeaderView.ResizeMode.Fixed and header.sectionSize(self.column) != self.least:
-            header.resizeSection(self.column, self.least)
+        if mode == QHeaderView.ResizeMode.Fixed and header.sectionSize(self.column) != least:
+            header.resizeSection(self.column, least)
         self._busy = False
+
+
+class ZoomBar(QWidget):
+    """"− 115 % +": the size of all lists. A click on the number goes back to the recommendation."""
+
+    def __init__(self, win: Any, parent: QWidget) -> None:
+        super().__init__(parent)
+        t = win.t
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(0)
+        self.less, self.more = TransparentToolButton(FIF.REMOVE, self), TransparentToolButton(FIF.ADD, self)
+        self.value = TransparentPushButton("", self)
+        self.value.setMinimumWidth(64)
+        for btn, key, fn in ((self.less, "qt_zoom_out", lambda: win.zoom_lists(-1)),
+                             (self.value, "qt_zoom_reset", lambda: win.zoom_lists(0)),
+                             (self.more, "qt_zoom_in", lambda: win.zoom_lists(1))):
+            text = t(key, value=LIST_ZOOM[2])
+            btn.setToolTip(text)
+            btn.setAccessibleName(text)
+            btn.clicked.connect(lambda _c=False, go=fn: go())
+            lay.addWidget(btn)
+        win.list_zoomed.connect(self.show_zoom)
+        self.show_zoom(list_zoom(win.settings))
+
+    def show_zoom(self, percent: int) -> None:
+        self.value.setText(f"{percent} %")
+        self.less.setEnabled(percent > LIST_ZOOM[0])
+        self.more.setEnabled(percent < LIST_ZOOM[1])
+
+
+def zoom_from(widget: QWidget, notches: float) -> None:
+    """Ctrl + wheel over a list, also in a dialog: the main window knows how to zoom."""
+    while widget is not None and not hasattr(widget, "wheel_zoom"):
+        widget = widget.parentWidget()
+    if widget is not None:
+        widget.wheel_zoom(notches)
+
+
+def apply_list_look(s: Settings, table: TableView) -> None:
+    """Rows, text and columns of a list in the size the settings ask for."""
+    row = size_rows(s, table)
+    table.setAlternatingRowColors(bool(s.qt_alt_rows))
+    table.delegate.set_font_scale(list_text_percent(s))
+    if getattr(table, "wide_column", None) is not None:
+        table.wide_column.set_zoom(list_text_percent(s))
+    apply_scrolling(s, table.scrollDelagate, table, row_px=row)
 
 
 class ColumnSearch(QWidget):
@@ -230,8 +324,14 @@ class ColumnSearch(QWidget):
             box.textChanged.connect(lambda _t: self._typing.start())
             self.boxes.append(box)
         header = table.horizontalHeader()
-        header.sectionResized.connect(lambda *_a: self.place())
-        header.geometriesChanged.connect(self.place)
+        # New rows make the header set up all its columns again, for a moment with the hidden ones. Whatever
+        # is placed then stands too far right, so the boxes are placed once more when that is over.
+        self._settled = QTimer(self, singleShot=True, interval=0)
+        self._settled.timeout.connect(self.place)
+        header.sectionResized.connect(lambda *_a: (self.place(), self._settled.start()))
+        header.geometriesChanged.connect(lambda: (self.place(), self._settled.start()))
+        for signal in (table.model().modelReset, table.model().layoutChanged):
+            signal.connect(lambda *_a: self._settled.start())
         table.horizontalScrollBar().valueChanged.connect(lambda _v: self.place())
 
     def box(self, column: int) -> LineEdit:
@@ -413,15 +513,12 @@ class ListTable(QWidget):
         delegate.no_picture = self.visible_rows.painted_without
 
     def apply_look(self, s: Settings) -> None:
-        self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
-        self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
-        self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
-        apply_scrolling(s, self.table.scrollDelagate, self.table,
-                        row_px=self.table.verticalHeader().defaultSectionSize())
+        apply_list_look(s, self.table)
         engine = scrolling.engine_of(self.table.scrollDelagate)
         if engine is not None and not self._linked:
             self._linked = True
             engine.stopped.connect(self._catch_up)
+            engine.zoom = lambda notches: zoom_from(self, notches)
         self.table.row_cache = bool(s.qt_row_cache)
         for i, col in enumerate(self.model.columns):
             if col.number:

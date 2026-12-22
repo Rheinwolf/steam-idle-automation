@@ -7,15 +7,15 @@ import sys
 from typing import Optional
 
 from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen, QPixmap
+from PySide6.QtGui import QColor, QFont, QKeySequence, QLinearGradient, QPainter, QPen, QPixmap, QShortcut
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
-                                MessageBox, NavigationItemPosition, ScrollArea, SettingCard, SettingCardGroup,
-                                StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
-                                setThemeColor, themeColor)
+                                MessageBox, NavigationDisplayMode, NavigationItemPosition, ScrollArea, SettingCard,
+                                SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
+                                qrouter, setTheme, setThemeColor, themeColor)
 
 from .. import __version__, autostart, control, update_tools, window_choice
 from ..config import Settings, save_settings
@@ -23,11 +23,12 @@ from ..library import Game
 from . import achievements_dialog, designs, scrolling
 from .background import Background
 from .cheat_dialog import CheatDialog
-from .common import IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, plain, tell
+from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom,
+                     plain, tell)
 from .free_page import FreePage
 from .glow import GlowOverlay
 from .list_pictures import Pictures
-from .live import Live
+from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
 from .media_page import MediaPage
 from .overview_page import OverviewPage
@@ -36,6 +37,7 @@ from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
 from .store_page import StorePage
+from .tables import ListTable
 from .updates import Updates
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
@@ -107,12 +109,36 @@ class LookSettingsPage(ScrollArea):
         self.setStyleSheet("QScrollArea{border:none;background:transparent}")
         body.setStyleSheet("#lookBody{background:transparent}")
         lay = QVBoxLayout(body)
-        lay.setContentsMargins(28, 20, 28, 20)
+        lay.setContentsMargins(4, 0, 22, 20)
         lay.setSpacing(16)
         lay.addWidget(TitleLabel(t("qt_settings_title"), body))
         hint = CaptionLabel(t("qt_settings_hint"), body)
         hint.setWordWrap(True)
         lay.addWidget(hint)
+
+        zoom = SettingCardGroup(t("qt_zoom"), body)
+        card = SettingCard(FIF.ZOOM_IN, t("qt_list_zoom"), t("qt_list_zoom_hint"), zoom)
+        self.list_zoom = IntBox(card)
+        self.list_zoom.setRange(*LIST_ZOOM[:2])
+        self.list_zoom.setSingleStep(5)
+        self.list_zoom.setValue(list_zoom(s))
+        self.list_zoom.setMinimumWidth(160)
+        self.list_zoom.valueChanged.connect(lambda v: win.set_option("qt_list_zoom", int(v)))
+        win.list_zoomed.connect(self._list_zoomed)
+        card.hBoxLayout.addWidget(self.list_zoom, 0, Qt.AlignmentFlag.AlignRight)
+        card.hBoxLayout.addSpacing(16)
+        zoom.addSettingCard(card)
+        card = SettingCard(FIF.FULL_SCREEN, t("qt_ui_zoom"), t("qt_ui_zoom_hint"), zoom)
+        self.ui_zoom = ComboBox(card)
+        self.ui_zoom.addItems([f"{z} %" for z in UI_ZOOM])
+        now = clamp(s.qt_ui_zoom, UI_ZOOM[0], UI_ZOOM[-1], 100)
+        self.ui_zoom.setCurrentIndex(min(range(len(UI_ZOOM)), key=lambda i: abs(UI_ZOOM[i] - now)))
+        self.ui_zoom.currentIndexChanged.connect(lambda i: win.zoom_window(UI_ZOOM[i]))
+        guard_wheel(self.ui_zoom)
+        card.hBoxLayout.addWidget(self.ui_zoom, 0, Qt.AlignmentFlag.AlignRight)
+        card.hBoxLayout.addSpacing(16)
+        zoom.addSettingCard(card)
+        lay.addWidget(zoom)
 
         # designs
         lay.addWidget(StrongBodyLabel(t("qt_design"), body))
@@ -198,6 +224,12 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._spin_row(adv, "qt_demo_rows", "qt_demo_rows", 0, 200_000, 0, step=10_000))
         lay.addWidget(adv)
         lay.addStretch(1)
+
+    def _list_zoomed(self, percent: int) -> None:
+        if self.list_zoom.value() != percent:
+            self.list_zoom.blockSignals(True)
+            self.list_zoom.setValue(percent)
+            self.list_zoom.blockSignals(False)
 
     # helpers ---------------------------------------------------------------
     def _switch(self, parent, icon, title_key, hint_key, attr) -> SettingCard:
@@ -289,14 +321,18 @@ class LookSettingsPage(ScrollArea):
 
 class MainWindow(FluentWindow):
     left = Signal()     # closed for good; hidden next to the clock does not count
+    list_zoomed = Signal(int)
+    NAV_WIDE = 1100     # from this width on the menu shows its names
 
     def __init__(self, settings: Settings, tr) -> None:
         super().__init__()
         self.settings = settings
         self.t = tr
         self.setWindowTitle(f"{tr('title')} v{__version__}")
-        self.resize(1180, 780)
-        self.setMinimumSize(900, 600)
+        room = QApplication.primaryScreen().availableSize()      # small with a large zoom of the window
+        self.resize(min(1360, room.width()), min(860, room.height()))
+        self.setMinimumSize(min(900, room.width()), min(600, room.height()))
+        self._wheel = 0.0            # part of a notch of Ctrl + wheel
         self._save_timer = QTimer(self, singleShot=True, interval=500)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
@@ -324,16 +360,7 @@ class MainWindow(FluentWindow):
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
-        self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
-        self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")))
-        self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")))
-        self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")))
-        self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")))
-        self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
-        self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
-        self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
-        self.navigationInterface.addItem("classic", FIF.LINK, tr("qt_btn_open_classic"), self.open_classic,
-                                         selectable=False, position=NavigationItemPosition.BOTTOM)
+        self._build_menu()
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
@@ -341,7 +368,115 @@ class MainWindow(FluentWindow):
         self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
         self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
+        for keys, step in ((("Ctrl++", "Ctrl+="), 1), (("Ctrl+-",), -1), (("Ctrl+0",), 0)):
+            for key in keys:
+                QShortcut(QKeySequence(key), self).activated.connect(lambda n=step: self.zoom_lists(n))
         QTimer.singleShot(50, self._begin)
+
+    # -- menu ---------------------------------------------------------------------
+    def _build_menu(self) -> None:
+        """Every job has its own entry; playtime and achievements are two entries of the same page."""
+        tr, nav, middle = self.t, self.navigationInterface, NavigationItemPosition.SCROLL
+        self.overview.setProperty("isStackedTransparent", False)
+        self.stackedWidget.addWidget(self.overview)
+        self.stackedWidget.currentChanged.connect(self._onCurrentInterfaceChanged)
+        qrouter.setDefaultRouteKey(self.stackedWidget, self.overview.objectName())
+
+        nav.addItemHeader(plain(tr("nav_idle")), middle)
+        self.mode_items = {}
+        for mode, icon in ((PLAYTIME, FIF.STOP_WATCH), (ACHIEVEMENTS, FIF.CERTIFICATE)):
+            name = self.overview.names[mode]
+            self.mode_items[mode] = nav.addItem(mode, icon, name, lambda *_a, m=mode: self.show_mode(m),
+                                                position=middle, tooltip=name)
+        self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")), middle)
+        nav.addItemHeader(plain(tr("nav_games")), middle)
+        self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")), middle)
+        self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")), middle)
+        self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")), middle)
+        nav.addItemHeader(plain(tr("nav_insight")), middle)
+        self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
+        self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")), middle)
+        self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
+        nav.addItem("classic", FIF.LINK, tr("qt_btn_open_classic"), self.open_classic, selectable=False,
+                    position=NavigationItemPosition.BOTTOM)
+        nav.setCurrentItem(self.overview.mode)
+        nav.setExpandWidth(248)
+        nav.setMinimumExpandWidth(self.NAV_WIDE)
+        nav.panel.menuButton.clicked.connect(self._menu_toggled)
+        nav.displayModeChanged.connect(lambda _m: QTimer.singleShot(0, self._fit_menu))
+        self.overview.mode_changed.connect(lambda _m: self._mark_page())
+        self.live.snapshot.connect(self._show_running)
+
+    def _menu_toggled(self) -> None:
+        if self.width() >= self.NAV_WIDE:       # on a small window the menu only opens for a moment
+            self.set_option("qt_nav_open", bool(self.navigationInterface.panel.expandAni.property("expand")))
+
+    def _fit_menu(self) -> None:
+        """Open the menu again as soon as there is room, if the user wants it open."""
+        nav = getattr(self, "navigationInterface", None)
+        if nav is not None and self.settings.qt_nav_open and self.width() >= self.NAV_WIDE \
+                and nav.panel.displayMode == NavigationDisplayMode.COMPACT:
+            nav.expand(useAni=False)
+
+    def showEvent(self, e) -> None:  # noqa: N802
+        super().showEvent(e)
+        self._fit_menu()
+
+    def page_key(self) -> str:
+        """The entry of the menu that is shown now; a restart opens the same one."""
+        page = self.stackedWidget.currentWidget()
+        return self.overview.mode if page is self.overview else page.objectName() if page is not None else ""
+
+    def open_page(self, key: str) -> None:
+        if key in self.mode_items:
+            self.show_mode(key)
+            return
+        pages = (self.stackedWidget.widget(i) for i in range(self.stackedWidget.count()))
+        page = next((p for p in pages if p.objectName() == key), None)
+        if page is not None:
+            self.switchTo(page)
+
+    def show_mode(self, mode: str) -> None:
+        self.overview.set_mode(mode)
+        self.switchTo(self.overview)
+
+    def _mark_page(self) -> None:
+        self.navigationInterface.setCurrentItem(self.page_key())
+
+    def _onCurrentInterfaceChanged(self, index: int) -> None:  # noqa: N802 (name of QFluentWidgets)
+        self._mark_page()
+        qrouter.push(self.stackedWidget, self.stackedWidget.widget(index).objectName())
+        self._updateStackedBackground()
+
+    def _show_running(self, snap) -> None:
+        for mode, state in ((PLAYTIME, snap.playtime), (ACHIEVEMENTS, snap.achievements)):
+            text = self.overview.names[mode] + (f" · {state.active}" if state.on and state.active else "")
+            if self.mode_items[mode].text() != text:
+                self.mode_items[mode].setText(text)
+
+    # -- zoom ---------------------------------------------------------------------
+    def zoom_lists(self, step: int) -> None:
+        """One step larger or smaller, 0 = as recommended."""
+        now = list_zoom(self.settings)
+        new = LIST_ZOOM[2] if not step else (now // 10 + 1) * 10 if step > 0 else (now - 1) // 10 * 10
+        new = max(LIST_ZOOM[0], min(LIST_ZOOM[1], new))
+        if new != now:
+            self.set_option("qt_list_zoom", new)
+
+    def wheel_zoom(self, notches: float) -> None:
+        self._wheel += notches
+        while abs(self._wheel) >= 1:
+            step = 1 if self._wheel > 0 else -1
+            self._wheel -= step
+            self.zoom_lists(step)
+
+    def zoom_window(self, percent: int) -> None:
+        """Qt reads the size of everything only once, at the start."""
+        if percent == self.settings.qt_ui_zoom:
+            return
+        self.set_option("qt_ui_zoom", percent)
+        if ask(self, self.t("qt_ui_zoom_ask", value=percent), self.t("qt_zoom")):
+            self.updates.restart(window_choice.restart_command())
 
     def _event_note(self, title: str, text: str) -> None:
         """News about Steam events: in the window while it is open, else next to the clock."""
@@ -380,10 +515,7 @@ class MainWindow(FluentWindow):
             live.post(lambda: live.engine.log(self.t("update_done_log", version=__version__, old=old)))
         if baton is not None:
             live.post(lambda: live.engine.take_over(baton))
-            page = next((p for p in (self.stackedWidget.widget(i) for i in range(self.stackedWidget.count()))
-                         if p.objectName() == baton.extra.get("page")), None)
-            if page is not None:
-                self.switchTo(page)
+            self.open_page(str(baton.extra.get("page") or ""))
             if baton.extra.get("auto") and self.settings.update_tell_after and baton.version_from != __version__:
                 QTimer.singleShot(2500, lambda: self.updates.tell_installed(baton.version_from or "?"))
         by_system = autostart.started_by_autostart(argv)
@@ -468,6 +600,7 @@ class MainWindow(FluentWindow):
 
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
+        self._fit_menu()
         glow = getattr(self, "glow", None)
         if glow is not None and glow.running:
             glow.setGeometry(self.rect())
@@ -527,6 +660,12 @@ class MainWindow(FluentWindow):
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()
+        elif attr == "qt_list_zoom":
+            self.overview.apply_look()
+            self.stats.apply_look()
+            for made in self.findChildren(ListTable):       # those in open windows as well
+                made.apply_look(self.settings)
+            self.list_zoomed.emit(list_zoom(self.settings))
         if attr in ("close_action", "minimize_to_tray"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":

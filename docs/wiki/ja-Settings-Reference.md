@@ -39,6 +39,7 @@
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |

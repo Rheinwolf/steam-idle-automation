@@ -39,6 +39,7 @@
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |

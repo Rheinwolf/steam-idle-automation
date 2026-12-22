@@ -294,6 +294,7 @@ steam-idle serve playtime
 | 4.1.9 | Numery wierszy po lewej na każdej liście gier, tylko dla orientacji podczas przewijania | ✅ |
 | 4.2.0 | Automatyczne aktualizacje: wyłączone, tylko pobieranie albo samodzielna instalacja, o wybranych porach i bez pytania Windows | ✅ |
 | 4.2.1 | Obrazy sklepu znów się ładują po przeprowadzce serwera obrazów Steam, a błędy podają prawdziwy powód | ✅ |
+| 4.2.2 | Nowe okno jest uporządkowane i zwarte: osobne pozycje menu, ustawienia na środku, powiększenie list i okna | ✅ |
 
 ## Społeczność
 

@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from qt_box import on_a_box
 from steam_idle import schedule
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
@@ -47,6 +48,12 @@ class FieldListTest(unittest.TestCase):
                     if isinstance(item, sf.Field):
                         self.assertTrue(t(item.text) and (not item.hint or t(item.hint)), item.key)
                         self.assertTrue(sf.value_text(t, item, item.default), item.key)
+
+    def test_the_menu_has_every_group_once(self):
+        listed = [key for _heading, keys in sf.AREAS for key in keys]
+        self.assertEqual(sorted(listed), sorted([g.key for g in sf.GROUPS] + ["look"]))
+        for heading, _keys in sf.AREAS:
+            self.assertTrue(all(Translator(lang)(heading) for lang in LANGS), heading)
 
     def test_schedule_in_words(self):
         import datetime as dt
@@ -105,6 +112,35 @@ class SettingsPageTest(unittest.TestCase):
         while not jobs.empty():
             jobs.get()()
         return False
+
+    def test_settings_stand_together_in_the_middle(self):
+        """v4.2.2: on a wide screen a name stood far left and its switch far right."""
+        from PySide6.QtCore import QPoint, QPointF, Qt
+        from PySide6.QtGui import QWheelEvent
+        page = self.page
+        on_a_box(self.win, page, 2350, 650)
+        self.pump(0.1)
+        self.assertEqual(page.block.width(), page.WIDTH)
+        left, right = page.block.x(), page.width() - page.block.geometry().right()
+        self.assertGreater(min(left, right), 300)
+        self.assertLess(abs(left - right), 20)
+        page.open("run")
+        self.pump(0.1)
+        shown = page.stack.currentWidget()
+        self.assertEqual(shown.verticalScrollBar().value(), 0)
+        page.wheelEvent(QWheelEvent(QPointF(50, 400), QPointF(50, 400), QPoint(), QPoint(0, -120),
+                                    Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier,
+                                    Qt.ScrollPhase.NoScrollPhase, False))
+        self.pump(2, lambda: shown.verticalScrollBar().value() > 0)
+        self.assertGreater(shown.verticalScrollBar().value(), 0)
+
+    def test_headings_of_the_menu_are_not_pages(self):
+        menu, page = self.page.menu, self.page
+        headings = [i for i in range(menu.count()) if i not in page._places]
+        self.assertEqual(len(headings), len(sf.AREAS))
+        self.assertEqual(page._places[menu.currentRow()], "account")
+        for i in headings:
+            self.assertFalse(menu.item(i).flags() & menu.item(i).flags().ItemIsSelectable)
 
     def test_every_group_shows_every_option(self):
         from steam_idle.qt_ui import settings_parts

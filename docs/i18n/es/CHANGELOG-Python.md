@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.2.2] – 2026-12-22
+
+### Cambiado – Una ventana nueva ordenada y con zoom
+- **Cada tarea tiene su propia entrada en el menú:** el tiempo de juego, los logros y *Paquetes gratis* están ahora uno junto a otro, ordenados bajo *Idle*, *Juegos* y *Resultados*. El menú muestra sus nombres y cuántos juegos están en marcha.
+- **Cambiar de vista cambia de verdad:** tras pulsar en los logros ya no se queda la lista antigua del tiempo de juego mientras el programa está ocupado. Los campos de búsqueda vuelven a estar sobre sus columnas.
+- **Zoom:** agranda o reduce las listas con los botones junto a la búsqueda, Ctrl + rueda o Ctrl + y Ctrl − (70–250 %). También se puede agrandar toda la ventana (80–200 %, tras reiniciar).
+- **Ajustes como en Windows:** compactos, centrados y ordenados en cinco áreas en lugar de estirados por toda la pantalla. Las actualizaciones tienen su propia página.
+- **Pruebas:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.1] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

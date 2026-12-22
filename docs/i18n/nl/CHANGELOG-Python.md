@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.2.2] – 2026-12-22
+
+### Gewijzigd – Een opgeruimd nieuw venster met zoom
+- **Elke taak heeft een eigen menu-item:** speeltijd, achievements en *Gratis pakketten* staan nu gelijkwaardig naast elkaar, gesorteerd onder *Idlen*, *Games* en *Overzicht*. Het menu toont de namen en hoeveel games er draaien.
+- **Wisselen wisselt echt:** na een klik op achievements blijft de oude speeltijdlijst niet meer staan terwijl het programma bezig is. De zoekvakken staan weer boven hun kolommen.
+- **Zoom:** maak de lijsten groter of kleiner met de knoppen naast het zoekveld, Ctrl + muiswiel of Ctrl + en Ctrl − (70–250 %). Ook het hele venster kan groter (80–200 %, na een herstart).
+- **Instellingen zoals in Windows:** compact, in het midden en gesorteerd in vijf gebieden in plaats van uitgerekt over het hele scherm. Updates hebben een eigen pagina.
+- **Tests:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.1] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

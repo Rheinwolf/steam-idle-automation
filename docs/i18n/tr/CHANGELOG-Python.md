@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.2.2] – 2026-12-22
+
+### Değiştirildi – Yakınlaştırmalı, düzenli yeni pencere
+- **Her işin kendi menü girişi var:** oynama süresi, başarımlar ve *Ücretsiz paketler* artık yan yana, *Idle*, *Oyunlar* ve *Sonuçlar* altında sıralı. Menü adlarını ve kaç oyunun çalıştığını gösterir.
+- **Geçiş gerçekten geçiş:** başarımlara tıkladıktan sonra program meşgulken eski oynama süresi listesi artık ekranda kalmıyor. Arama kutuları yine sütunlarının üstünde.
+- **Yakınlaştırma:** listeleri aramanın yanındaki düğmelerle, Ctrl + fare tekerleğiyle veya Ctrl + ve Ctrl − ile büyütüp küçültün (%70–250). Pencerenin tamamı da büyütülebilir (%80–200, yeniden başlatınca).
+- **Windows gibi ayarlar:** tüm ekrana yayılmak yerine derli toplu, ortada ve beş bölüme ayrılmış. Güncellemelerin kendi sayfası var.
+- **Testler:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.1] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

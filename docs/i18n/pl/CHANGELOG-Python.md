@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.2.2] – 2026-12-22
+
+### Zmieniono – Uporządkowane nowe okno z powiększeniem
+- **Każde zadanie ma własną pozycję w menu:** czas gry, osiągnięcia i *Darmowe pakiety* stoją teraz obok siebie, w grupach *Idlowanie*, *Gry* i *Wyniki*. Menu pokazuje nazwy i liczbę działających gier.
+- **Przełączenie naprawdę przełącza:** po kliknięciu osiągnięć stara lista czasu gry nie zostaje już na ekranie, gdy program jest zajęty. Pola wyszukiwania znów stoją nad swoimi kolumnami.
+- **Powiększenie:** listy można powiększyć lub zmniejszyć przyciskami obok wyszukiwania, Ctrl + kółko myszy albo Ctrl + i Ctrl − (70–250 %). Można też powiększyć całe okno (80–200 %, po ponownym uruchomieniu).
+- **Ustawienia jak w Windows:** zwarte, na środku i podzielone na pięć działów zamiast rozciągnięte na cały ekran. Aktualizacje mają własną stronę.
+- **Testy:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.1] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
