@@ -7,7 +7,7 @@
 ## [4.0.9] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +7 (`flutter_preview/test/slot_share_test.dart`)
+- **Testler:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
 
 ## [4.0.8] – 2026-12-22
 

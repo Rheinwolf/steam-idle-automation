@@ -7,7 +7,7 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ## [4.0.9] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +7 (`flutter_preview/test/slot_share_test.dart`)
+- **Pruebas:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
 
 ## [4.0.8] – 2026-12-22
 

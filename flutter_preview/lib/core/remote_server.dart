@@ -224,6 +224,9 @@ class RemoteServer {
   String _pairSecret = '';
 
   bool get running => _server != null;
+
+  /// Whether the phone's broadcast is answered (the UDP port could be taken by another program).
+  bool get discoverable => _discover != null;
   int get port => _server?.port ?? 0;
   bool get encrypted => _tls != null;
   RemoteCertInfo? get tls => _tls;
@@ -294,8 +297,9 @@ class RemoteServer {
         if (answer != null) sock.send(answer, dg.address, dg.port);
       }, onError: (_) {});
       _discover = sock;
-    } catch (_) {
+    } catch (e) {
       _discover = null;
+      DebugLogger.instance.debug('remote', 'UDP port $port cannot be used, the phone cannot find this PC by itself: ${e.runtimeType}');
     }
   }
 

@@ -7,7 +7,7 @@
 ## [4.0.9] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +7 (`flutter_preview/test/slot_share_test.dart`)
+- **テスト:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
 
 ## [4.0.8] – 2026-12-22
 
