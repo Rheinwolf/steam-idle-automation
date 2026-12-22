@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # Tries a finished Linux Setup in an empty home folder (v4.0.3): text menu, animated window,
 # --yes, and starts the installed Flutter program. Used by tests.yml and release.yml.
+#   check_linux_setup.sh --packages    what a clean Ubuntu needs for the check: like a normal
+#                                      desktop, WITHOUT the packages for building programs
 set -euo pipefail
+if [ "${1:-}" = "--packages" ]; then
+  # Flutter loads EGL and GLES only when the window opens, no other package brings them along.
+  echo "xvfb xauth libgtk-3-0t64 libayatana-appindicator3-1 libegl1 libgles2 libgl1-mesa-dri"
+  exit 0
+fi
 run="${1:?usage: check_linux_setup.sh <Setup.run> <version>}"
 v="${2:?version missing}"
 work="$(mktemp -d)"

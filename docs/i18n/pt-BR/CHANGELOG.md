@@ -39,6 +39,9 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
 - **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
 
+### Corrigido
+- **Setup do Linux:** a janela animada agora abre em qualquer computador, não só naquele que a criou.
+
 ## [4.0.5] – 2026-12-22
 
 ### Adicionado – Ajudante para eventos do Steam

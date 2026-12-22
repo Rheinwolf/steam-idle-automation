@@ -332,11 +332,12 @@ def _write_index(path: Path, index: Pairs, safety: Path) -> None:
         raise MediaError("med_err_index", detail=str(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        safety.mkdir(parents=True, exist_ok=True)
-        old = safety / f"screenshots-{path.parent.parent.name}-{_stamp(time.time())}.vdf"
-        shutil.copy2(path, _unique(old))
-        for stale in sorted(safety.glob(f"screenshots-{path.parent.parent.name}-*.vdf"))[:-20]:
-            stale.unlink(missing_ok=True)
+        start = f"screenshots-{path.parent.parent.name}-"
+        old = _unique(safety / f"{start}{_stamp(time.time())}.vdf")
+        os.makedirs(old.parent, exist_ok=True)
+        shutil.copy2(path, old)
+        for stale in sorted(n for n in os.listdir(old.parent) if n.startswith(start) and n.endswith(".vdf"))[:-20]:
+            os.remove(safe_store.inside(old.parent, stale))
     safe_store.atomic_write_text(path, text, keep_backup=False)
 
 
@@ -381,11 +382,12 @@ def _stamp(now: float) -> str:
 
 
 def _unique(path: Path) -> Path:
-    i, cand = 2, path
-    while cand.exists():
-        cand = path.with_name(f"{path.stem}-{i}{path.suffix}")
+    """A free name next to ``path``; a link that leads out of the folder is refused."""
+    i, cand = 2, safe_store.inside(path.parent, path.name)
+    while os.path.exists(cand):
+        cand = safe_store.inside(path.parent, f"{path.stem}-{i}{path.suffix}")
         i += 1
-    return cand
+    return Path(cand)
 
 
 def _need_steam_closed(running: Callable[[], bool]) -> None:
@@ -434,8 +436,8 @@ def delete(shots: Iterable[Shot], steam: Path, folder: Path, *, running: Callabl
             index = _load_index(path)
             entries += [{"account": acc, "game": g, "entry": e} for g, e in _drop(index, names)]
             indexes[path] = index
-    folder.mkdir(parents=True, exist_ok=True)
     out.backup = _unique(folder / f"screenshots-{_stamp(now)}.zip")
+    os.makedirs(out.backup.parent, exist_ok=True)
     files: dict[str, Path] = {}
     for s in shots:
         base = f"{s.account}/{s.game}/screenshots"

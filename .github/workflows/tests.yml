@@ -479,10 +479,12 @@ jobs:
             os: ubuntu-latest
             arch: x86_64
             bundle: x64
+            ubuntu: "26.04"
           - label: linux-arm64
             os: ubuntu-24.04-arm
             arch: arm64
             bundle: arm64
+            ubuntu: "24.04"
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -558,7 +560,13 @@ jobs:
             dist/SteamIdleAutomation-v0.0.1-Flutter-Dart-linux-$a.tar.gz \
             installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
-          bash packaging/check_linux_setup.sh dist/SteamIdleAutomation-v0.0.1-Linux-Setup.run 0.0.1
+          # In a clean Ubuntu, like the release job and a user's computer: without the build folder
+          # and without the build packages. Both hid errors here that stopped the release (v4.0.3-v4.0.7).
+          docker run --rm -v "$PWD/packaging:/packaging:ro" -v "$PWD/dist:/dist:ro" ubuntu:${{ matrix.ubuntu }} bash -euc '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -q
+            apt-get install -y -q $(bash /packaging/check_linux_setup.sh --packages) > /dev/null
+            bash /packaging/check_linux_setup.sh /dist/SteamIdleAutomation-v0.0.1-Linux-Setup.run 0.0.1'
 
   windows-arm64-python:
     # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper
