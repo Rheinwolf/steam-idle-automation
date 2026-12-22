@@ -1,4 +1,4 @@
-"""Start the Qt preview window: ``python -m steam_idle.qt_ui`` or ``SteamIdleAutomation.exe --qt-preview``."""
+"""Start the Qt window: ``python -m steam_idle.qt_ui`` or ``SteamIdleAutomation.exe`` (see window_choice.py)."""
 from __future__ import annotations
 
 import os
@@ -16,25 +16,25 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import config as cfg, update_tools
+    from .. import cache_manager, cache_store, config as cfg, purchase_result, update_tools
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
     from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
 
     update_tools.wait_for_old_version(sys.argv[1:])
-    cfg.ensure_data_dir()
+    imported = cfg.ensure_data_dir()
     settings = load_settings()
-    try:
-        cfg.set_cache_dir(settings.cache_dir)
-    except Exception:  # noqa: BLE001 – the preview only reads
-        pass
+    cfg.set_cache_dir(settings.cache_dir)
+    moved = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
+    cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)
     tr = Translator(settings.language)
+    purchase_result.set_message_language(tr.language)
     _start_log(settings)
 
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
-    app.setApplicationName("Steam Idle Automation (Qt preview)")
+    app.setApplicationName("Steam Idle Automation")
     if tr.language == "ar":
         app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)   # Qt can do RTL, Tk could not
     icon = _find_icon()
@@ -44,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     setThemeColor(QColor(settings.qt_accent or "#66c0f4"))
     apply_font_scale(app, settings.qt_font_scale)
     win = MainWindow(settings, tr)
+    for key, folder, files in (("storage_migrated", cfg.DATA_DIR, imported), ("cache_dir_moved", cfg.CACHE_DIR, moved)):
+        if files:
+            win.live.engine.log(tr(key, path=str(folder), files=", ".join(files)))
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])
@@ -77,6 +80,7 @@ def _start_log(settings) -> None:
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,
+                     storage_mode=cfg.load_storage_choice()[0],
                      header_lines=[f"Settings: {format_settings_summary(settings)}"] if level == LOG_ALL else [])
     logger.set_rotation(settings.log_rotate_mb, settings.log_keep_files)
 

@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "更新しました：v{old} → v{version}。",
     "update_games_kept": "更新中も実行を続けたゲーム：{count} 本。",
     "update_adopted": "前のバージョンから引き継ぎ：実行中のゲーム {count} 本（{games}）。",
+    "pill_takeover": "↻  {count} 本実行中 – 引き継ぎ中",
+    "takeover_row": "{count} 本のゲームは実行を続けています。前のバージョンから引き継いでいます…",
     "cleanup_steam_leftovers": "アンインストールしたゲームの Steam の残骸を自動で掃除（空のシェーダーキャッシュとレジストリ）",
     "cleanup_now_btn": "🧹 今すぐ Steam の残骸を掃除",
     "restart_steam_btn": "🔄 Steam を再起動",

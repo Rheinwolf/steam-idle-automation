@@ -1,4 +1,4 @@
-# Qt preview of the Python interface (src/steam_idle/qt_ui). Not needed for the classic Tk app.
+# The Qt window (src/steam_idle/qt_ui). Without these packages the classic Tk window opens.
 # PySide6: LGPLv3 · PySide6-Fluent-Widgets: GPLv3 · PySideSix-Frameless-Window: LGPLv3
 PySide6==6.12.1
 PySide6-Fluent-Widgets==1.11.3

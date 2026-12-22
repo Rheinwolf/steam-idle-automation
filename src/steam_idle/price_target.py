@@ -185,9 +185,13 @@ def _write_json(path: Path, data: Any) -> None:
     safe_store.atomic_write_json(path, data, indent=1)
 
 
-def load_cache(path: Path) -> dict[int, StorePrice]:
+def load_cache(path: Path, appids: Optional[Iterable[int]] = None) -> dict[int, StorePrice]:
+    """Every remembered price, or only those of ``appids`` (much faster with a price for all of Steam)."""
     try:
-        raw = cache_store.load(path, {})
+        if appids is None:
+            raw = cache_store.load(path, {})
+        else:
+            raw = {"apps": cache_store.load_entries(path, "apps", appids)}
     except (OSError, ValueError):
         return {}
     apps = raw.get("apps", {}) if isinstance(raw, dict) else {}

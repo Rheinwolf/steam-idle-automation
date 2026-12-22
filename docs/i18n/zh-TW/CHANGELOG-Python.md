@@ -9,6 +9,16 @@
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### 變更 – 新視窗 (Qt)
+- **流暢且現代：** 程式現在以新視窗開啟。清單捲動流暢並停在整列上，在 Windows、macOS 和 Linux 上外觀一致。所有頁面和所有選項都已移轉。
+- **設計與環繞光：** 可選現成設計或自訂顏色，還有彩色光環繞視窗、卡片或表格。一切皆可調整，也可關閉。
+- **無圖形覆蓋層：** 視窗繪製不使用 Direct3D 和 OpenGL，因此 MSI Afterburner 和 RivaTuner 不會出現在其中。
+- **經典視窗暫時保留：** 左下角的「經典視窗」會以該視窗重新啟動程式，其設定中的「新視窗 (Qt)」可切換回來。執行中的遊戲會繼續執行。
+- **須知：** 由於附帶 Qt，下載檔案較大。在新視窗無法開啟的系統上（例如 14 之前的 macOS），會自動開啟經典視窗。
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
@@ -16,8 +26,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### 修正 – 更新後重新啟動
+- **視窗立即可用：** 商店目錄和價格清單在背景讀取。以前啟動後程式可能會顯示約十秒「沒有回應」。
+- **執行中的遊戲不再顯示為已停止：** 在新版本接管之前，程式會顯示正在接管。在此期間*開始*保持鎖定，避免同一遊戲執行兩次。
+- **正確的螢幕：** 最大化的視窗會在原來的螢幕上開啟，而不是主螢幕。
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -46,12 +59,12 @@
 ## [3.9.4] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

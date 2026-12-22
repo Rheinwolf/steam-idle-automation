@@ -9,6 +9,16 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Changed – New window (Qt)
+- **Smooth and modern:** the program opens with a new window. Lists scroll smoothly and stop on whole rows, and it looks the same on Windows, macOS and Linux. Every page and every option has moved over.
+- **Designs and running light:** ready-made designs or your own colours, and a coloured light that runs around the window, the cards or the table. All of it is adjustable and can be switched off.
+- **No graphics overlay:** the window draws without Direct3D and OpenGL, so MSI Afterburner and RivaTuner stay out of it.
+- **The classic window stays for now:** *Classic window* at the bottom left restarts the program with it, *New window (Qt)* in its settings leads back. Running games keep running.
+- **Good to know:** the download is larger because Qt comes with it. Where the new window cannot open (for example on macOS before 14), the classic one opens by itself.
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
@@ -16,8 +26,11 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Fixed – Restart after an update
+- **The window can be used at once:** the store catalog and the price list are read in the background. Before, the program could show “not responding” for about ten seconds after the start.
+- **Running games are no longer shown as stopped:** until the new version has taken them over, it says “being taken over”. *Start* stays locked that long, so no game runs twice.
+- **Right monitor:** a maximized window opens on the monitor it was on, not on the main one.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -46,12 +59,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

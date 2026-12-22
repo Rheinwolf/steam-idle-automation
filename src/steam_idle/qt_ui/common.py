@@ -14,7 +14,7 @@ from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, DoubleSpinBox, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
+    from qfluentwidgets import (DoubleSpinBox, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
                                 SubtitleLabel)
 
 from ..config import Settings
@@ -158,8 +158,7 @@ class TextDialog(MessageBoxBase):
 class NameDialog(MessageBoxBase):
     """Asks for one short text."""
 
-    def __init__(self, title: str, hint: str, parent, ok: str, cancel: str, value: str = "",
-                 empty: bool = False) -> None:
+    def __init__(self, title: str, hint: str, parent, ok: str, cancel: str, value: str = "") -> None:
         super().__init__(parent)
         self.box = LineEdit(self)
         self.box.setText(value)
@@ -168,11 +167,9 @@ class NameDialog(MessageBoxBase):
         self.box.setPlaceholderText(hint)
         self.box.setAccessibleName(hint)
         self.box.returnPressed.connect(lambda: self.yesButton.click())
-        self.box.textChanged.connect(lambda text: self.yesButton.setEnabled(empty or bool(text.strip())))
-        self.yesButton.setEnabled(empty or bool(value.strip()))
+        self.box.textChanged.connect(lambda text: self.yesButton.setEnabled(bool(text.strip())))
+        self.yesButton.setEnabled(bool(value.strip()))
         self.viewLayout.addWidget(SubtitleLabel(title, self))
-        if empty:   # the hint is a real question here
-            self.viewLayout.addWidget(BodyLabel(hint, self))
         self.viewLayout.addWidget(self.box)
         self.yesButton.setText(ok)
         self.cancelButton.setText(cancel)

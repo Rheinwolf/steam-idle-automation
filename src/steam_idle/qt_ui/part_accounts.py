@@ -162,7 +162,7 @@ class AccountBackups(Part):
         self.row(self.button("acc_open_backups", self.open, FIF.FOLDER))
 
     def open(self) -> None:
-        folder = acc.ProfileStore(cfg.DATA_DIR).root / acc.BACKUP_DIR
+        folder = acc.inside(acc.ProfileStore(cfg.DATA_DIR).root, acc.BACKUP_DIR)
         try:
             folder.mkdir(parents=True, exist_ok=True)
             open_path(folder)
