@@ -263,12 +263,17 @@ class SetupLive:
 def renew(baton: Path) -> None:
     """The hand-over and the waiting games get new time (they expire after 10 and 5 minutes)."""
     try:
-        data = json.loads(baton.read_text(encoding="utf-8"))
+        folder = os.path.realpath(baton.parent)
+        path = os.path.realpath(os.path.join(folder, baton.name))
+        if not path.startswith(folder + os.sep):    # a link that leads out of the data folder
+            raise ValueError("not in the data folder")
+        with open(path, encoding="utf-8") as src:
+            data = json.load(src)
         now = time.time()
         data["created"] = int(now * 10) / 10     # rounded down: a time in the future does not count
-        tmp = baton.with_name(baton.name + ".tmp")
-        tmp.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(tmp, baton)
+        with open(path + ".tmp", "w", encoding="utf-8") as out:
+            out.write(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+        os.replace(path + ".tmp", path)
         jobs = [handoff.HandoffJob.from_dict(j) for j in data.get("jobs") or []]
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         dlog_warn("update", f"hand-over file not renewed: {exc}")
