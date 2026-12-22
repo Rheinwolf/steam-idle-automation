@@ -37,7 +37,8 @@ EDITION_TAG = "Python-Tkinter"  # part of every file name of this edition
 NOTES_MARKER = "python"         # word that identifies this edition's notes heading
 SHARED_MARKER = "in both programs"  # heading of the changes both programs share (since v3.6.4)
 
-_VERSION_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
+# Bounded numbers: a file or answer with an endless run of digits must neither take long nor break int().
+_VERSION_RE = re.compile(r"(?<!\d)(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?")
 
 # Downloads only come from GitHub over HTTPS (release files redirect to these hosts).
 TRUSTED_HOSTS = ("github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")

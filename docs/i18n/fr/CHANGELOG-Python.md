@@ -9,6 +9,16 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Modifié – Nouvelle fenêtre (Qt)
+- **Fluide et moderne :** le programme s'ouvre avec une nouvelle fenêtre. Les listes défilent en douceur et s'arrêtent sur des lignes entières, et l'aspect est le même sous Windows, macOS et Linux. Toutes les pages et toutes les options ont été reprises.
+- **Designs et lumière tournante :** designs prêts à l'emploi ou couleurs personnelles, et une lumière colorée qui fait le tour de la fenêtre, des cartes ou du tableau. Tout est réglable et désactivable.
+- **Pas d'overlay graphique :** la fenêtre est dessinée sans Direct3D ni OpenGL, MSI Afterburner et RivaTuner n'y apparaissent donc pas.
+- **La fenêtre classique reste pour l'instant :** *Fenêtre classique* en bas à gauche redémarre le programme avec elle, *Nouvelle fenêtre (Qt)* dans ses paramètres permet de revenir. Les jeux lancés continuent.
+- **Bon à savoir :** le téléchargement est plus gros car Qt est fourni. Là où la nouvelle fenêtre ne peut pas s'ouvrir (par exemple macOS avant 14), la classique s'ouvre d'elle-même.
+- **Tests :** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
@@ -16,8 +26,11 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corrigé – Redémarrage après une mise à jour
+- **La fenêtre est utilisable tout de suite :** le catalogue du magasin et la liste des prix sont lus en arrière-plan. Avant, le programme pouvait afficher « ne répond pas » pendant une dizaine de secondes après le démarrage.
+- **Les jeux en cours n'apparaissent plus comme arrêtés :** tant que la nouvelle version ne les a pas repris, le programme l'indique. *Démarrer* reste bloqué pendant ce temps, pour qu'aucun jeu ne tourne deux fois.
+- **Bon écran :** une fenêtre agrandie s'ouvre sur l'écran où elle était, pas sur l'écran principal.
+- **Tests :** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -46,12 +59,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests :** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests :** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

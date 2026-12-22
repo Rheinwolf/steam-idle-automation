@@ -39,10 +39,10 @@ class ReleaseNotesTest(unittest.TestCase):
     def test_sections_without_own_changes_say_so_without_a_reference(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertNotIn("Single files", text)
-        self.assertNotIn("Tests:", text)
         self.assertNotIn("older", text)
         self.assertNotIn("shared change log", text)
-        self.assertIn(f"## 🐍 Python/Tkinter\n\n{release_notes.NOTHING_NEW}\n", text)
+        self.assertIn("## 🐍 Python/Tkinter\n\n- **Tests:** +3\n", text)  # new tests are a change of their own
+        self.assertIn("- **Tests:** +1\n", text)
         self.assertIn(f"## 📱 Phone app (Android + iPhone)\n\n{release_notes.NOTHING_NEW}\n", text)
         self.assertIn("## 🎯 Flutter/Dart\n\n#### Fixed – Y", text)
         self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
@@ -52,7 +52,7 @@ class ReleaseNotesTest(unittest.TestCase):
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertNotIn("✨", text)
         self.assertNotIn("shared change log", text)
-        self.assertEqual(text.count(release_notes.NOTHING_NEW), 2)
+        self.assertEqual(text.count(release_notes.NOTHING_NEW), 1)
 
     def test_download_table(self):
         table = release_notes.downloads("1.2.3", "o/r")

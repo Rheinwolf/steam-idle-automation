@@ -765,7 +765,8 @@ class Settings:
     pipeline_achievements: bool = False
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
-    # Qt interface preview (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    # The Qt window (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    ui_window: str = "qt"                   # window that opens: qt (recommended) · classic (Tk), see window_choice.py
     qt_theme: str = "auto"                  # auto (like the system) · light · dark
     qt_design: str = "fluent"               # colour scheme, see qt_ui/designs.py (fluent, deepblue, neon, …, custom)
     qt_bg1: str = "#1d2233"                 # window colour top left (design "custom")

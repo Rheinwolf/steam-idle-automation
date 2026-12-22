@@ -361,7 +361,7 @@ GROUPS: tuple[Group, ...] = (
         )),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
-            Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn")),
+            Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
         ), "steam_installed_hint", advanced=True),
         Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
     )),
@@ -428,9 +428,13 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(
             switch("ai_enabled", "ai_enable"),
             switch("ai_control", hint="ai_control_hint", needs=on("ai_enabled")),
-            Part("ai", ("ai_connect_claude", "ai_other_apps", "ai_key", "ai_new_key", "ai_address")),
+            Part("ai", ("ai_wiz_title", "ai_other_apps", "ai_key", "ai_new_key", "ai_address")),
         ), hint="ai_intro"),
-        Section(items=(number("ai_port", 1024, 65_535, 1, "remote_port"),), hint="ai_safety", advanced=True),
+        Section(items=(
+            number("ai_port", 1024, 65_535, 1, "remote_port"),
+            Part("ai_rules", ("ai_tools_title", "ai_max_page", "ai_lock_tries", "ai_lock_seconds", "ai_plugin_link",
+                              "ai_test", "ai_direct")),
+        ), hint="ai_safety", advanced=True),
     )),
     Group("cli", "cli_group", "COMMAND_PROMPT", (
         Section(items=(
