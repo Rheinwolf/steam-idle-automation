@@ -25,6 +25,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
+| `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `test_appid` | 480 | gra dla przycisku testu |
 
 ## Biblioteka

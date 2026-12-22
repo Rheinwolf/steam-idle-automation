@@ -4,6 +4,17 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.1] – 2026-12-22
+
+### Modifié – Nouvelle fenêtre (Qt)
+- **Fluide et moderne :** le programme s'ouvre avec une nouvelle fenêtre. Les listes défilent en douceur et s'arrêtent sur des lignes entières, et l'aspect est le même sous Windows, macOS et Linux. Toutes les pages et toutes les options ont été reprises.
+- **Designs et lumière tournante :** designs prêts à l'emploi ou couleurs personnelles, et une lumière colorée qui fait le tour de la fenêtre, des cartes ou du tableau. Tout est réglable et désactivable.
+- **Pas d'overlay graphique :** la fenêtre est dessinée sans Direct3D ni OpenGL, MSI Afterburner et RivaTuner n'y apparaissent donc pas.
+- **La fenêtre classique reste pour l'instant :** *Fenêtre classique* en bas à gauche redémarre le programme avec elle, *Nouvelle fenêtre (Qt)* dans ses paramètres permet de revenir. Les jeux lancés continuent.
+- **Bon à savoir :** le téléchargement est plus gros car Qt est fourni. Là où la nouvelle fenêtre ne peut pas s'ouvrir (par exemple macOS avant 14), la classique s'ouvre d'elle-même.
+- **Corrigé – après une pause :** quand le programme s’était mis en pause parce que vous jouiez, qu’un autre appareil était utilisé ou qu’un planning le demandait, les jeux en pause s’arrêtaient juste après leur redémarrage et sortaient de la session. Maintenant, ils continuent.
+- **Tests :** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

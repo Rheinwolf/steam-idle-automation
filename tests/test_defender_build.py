@@ -58,7 +58,8 @@ class VersionInfoTests(unittest.TestCase):
 
     def test_windows_builds_pass_a_version_file(self):
         src = (ROOT / "packaging" / "build.py").read_text(encoding="utf-8")
-        self.assertEqual(src.count("*_version_file_args("), 3)  # portable + onedir (Setup) + x64 helper
+        # portable + onedir (Setup) + x64 helper + Qt preview
+        self.assertEqual(src.count("*_version_file_args("), 3)
 
 
 class VersionFilePathTests(unittest.TestCase):

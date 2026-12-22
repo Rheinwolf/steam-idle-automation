@@ -25,6 +25,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `remember_window` | activado | volver a abrir en el mismo monitor, lugar y tamaño, maximizada/pantalla completa como la última vez |
+| `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `test_appid` | 480 | juego del botón de prueba |
 
 ## Biblioteca

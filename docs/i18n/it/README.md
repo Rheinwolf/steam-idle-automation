@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 3.9.8 | Riga di comando e modalità server senza finestra, più un'immagine Docker con Steam | ✅ |
 | 3.9.9 | Assistenti IA anche nel programma Flutter; vero plugin per Claude in ogni versione; finestra di connessione con spie | ✅ |
 | 4.0.0 | Salvataggi in chiaro, menu trucchi per 20 giochi, mod dal proprio repository GitHub (solo giochi offline) | ✅ |
+| 4.0.1 | Nuova finestra Python (Qt) con design, luce in movimento e scorrimento fluido; la finestra classica resta disponibile | ✅ |
 
 ## Comunità
 
@@ -285,3 +286,5 @@ Questo progetto è pensato solo per il **tuo** account Steam. Accumulare tempo d
 ## Licenza
 
 [MIT](../../../LICENSE) – solo il testo inglese della licenza è giuridicamente vincolante.
+
+Il programma Python pronto contiene anche PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e viene quindi distribuito secondo i termini della GPLv3. Il codice sorgente in questo repository resta MIT.

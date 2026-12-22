@@ -87,7 +87,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1402,6 +1402,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.5: what the window's X does + notification area + window memory
         close_row = ttk.Frame(extras)
+        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="right", padx=(12, 0))
         ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
         self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
         close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
@@ -5289,9 +5290,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
         self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
-        layout = (("st_games", "st_played", "st_hours", "st_avg"),
-                  ("st_value", "st_unplayed_value", "st_per_hour", "st_at_goal"),
-                  ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
+        layout = stats_dashboard.CARD_ROWS
         for r, row in enumerate(layout):
             for c, key in enumerate(row):
                 cards.columnconfigure(c, weight=1, uniform="stats")
@@ -5386,30 +5385,9 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         source = price_target.normalize_source(self.settings.price_source)
         st = stats_dashboard.compute(games, store, own, source)
         self._stats_last = st
-        cur = st.currency
-        money = lambda v: stats_dashboard.money(v, cur, de)  # noqa: E731
+        money = lambda v: stats_dashboard.money(v, st.currency, de)  # noqa: E731
         hrs = lambda v: stats_dashboard.hours_text(v, de)  # noqa: E731
-        pct = lambda a, b: f"{(a / b * 100):.0f} %" if b else "–"  # noqa: E731
-        kinds = ", ".join(f"{t('st_kind_' + k)} {n}" for k, n in sorted(st.by_kind.items()) if n)
-        cards = {
-            "st_games": (str(st.total), kinds),
-            "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
-            "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
-            "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
-            "st_value": ((money(st.value_chosen) if st.priced else "–"),
-                         t("st_value_sub", regular=money(st.value_regular), current=money(st.value_current),
-                           lowest=(money(st.value_lowest) if st.lowest_known else "–"))),
-            "st_unplayed_value": ((money(st.value_unplayed) if st.priced else "–"), t("st_unplayed_value_sub")),
-            "st_per_hour": ((money(st.per_hour) + " / h") if st.per_hour is not None else "–",
-                            t("st_per_hour_sub", priced=st.priced)),
-            "st_at_goal": (str(st.at_goal), t("st_at_goal_sub")),
-            "st_ach": ((f"{st.ach_unlocked:,}".replace(",", "." if de else ",") + f" / {st.ach_total:,}".replace(",", "." if de else ","))
-                       if st.ach_total else "–", pct(st.ach_unlocked, st.ach_total) if st.ach_total else t("st_ach_missing")),
-            "st_perfect": (str(st.ach_perfect), t("st_perfect_sub", games=st.ach_games)),
-            "st_started": (str(st.ach_started), t("st_started_sub")),
-            "st_ach_avg": ((f"{st.ach_avg_percent:.1f} %".replace(".", "," if de else ".")) if st.ach_games else "–",
-                           t("st_ach_avg_sub")),
-        }
+        cards = stats_dashboard.card_texts(st, t, de)
         for key, (value, sub) in cards.items():
             self.stats_cards[key][0].set(value)
             self.stats_cards[key][1].set(sub)
@@ -12927,8 +12905,9 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 except OSError as exc:
                     dlog_warn("update", f"could not move the autostart entry: {exc}")
         data = handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), "python")
-        self._append(self.t("update_done_log", version=__version__,
-                            old=(data.version_from if data else "?") or "?"))
+        if data is None or data.version_from != __version__:    # the same version: only another window
+            self._append(self.t("update_done_log", version=__version__,
+                                old=(data.version_from if data else "?") or "?"))
         if data is None:
             return
         me = os.getpid()
@@ -13265,6 +13244,20 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
     def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
         """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
+        self._restart_with(self_update.restart_command(
+            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None))
+
+    def _open_qt_window(self) -> None:
+        """v4.0.1: restart with the Qt window; the running games go on."""
+        why = window_choice.problem(window_choice.QT)
+        if why:
+            messagebox.showwarning(self.t("title"), why)
+            return
+        self.settings.ui_window = window_choice.QT
+        self._save_settings(self.settings)
+        self._restart_with(window_choice.restart_command())
+
+    def _restart_with(self, cmd: list[str]) -> None:
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
         for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
@@ -13284,8 +13277,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 jobs=records, modes=modes))
         except OSError as exc:
             dlog_warn("update", f"hand-over file not written: {exc}")
-        self._restart_cmd = self_update.restart_command(
-            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+        self._restart_cmd = cmd
         self._closing_for_update = True
         self.on_close()
 

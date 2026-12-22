@@ -25,6 +25,9 @@
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
+| `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
 
 ## 库

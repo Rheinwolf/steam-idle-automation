@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Optional
 
 from . import catalog as _catalog
+from .store_search import TagNames
 from .debug_log import dlog_debug
 
 BATCH = 200                      # apps per GetItems request
@@ -313,6 +314,20 @@ def playtest_state(page_html: str) -> str:
     if found:
         return PLAYTEST_REQUEST
     return PLAYTEST_DONE if "ajaxrequestplaytestaccess/" in (page_html or "") else PLAYTEST_NONE
+
+
+# well-known tags offered by the "Pick" menus (shown only when Steam's tag list has them)
+POPULAR_TAGS = (19, 21, 122, 9, 599, 597, 492, 1664, 1625, 1774, 1662, 1667, 1695, 3859, 1685, 4182,
+                4085, 3964, 4166, 1742, 21978, 6650, 12095, 24904, 9130)
+
+
+def pick_tag(tags: TagNames, word: str) -> Optional[int]:
+    """One tag for what was typed: the exact name (or #id), else the shortest name containing it."""
+    hits = tags.find_tags(word)
+    if not hits:
+        return None
+    w = word.strip().lower()
+    return min(hits, key=lambda i: (not tags.tag_name(i).lower().startswith(w), len(tags.tag_name(i)), i))
 
 
 # -- pause while you play ------------------------------------------------------------------------

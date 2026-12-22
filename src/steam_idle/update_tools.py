@@ -1,0 +1,138 @@
+"""Updates without window code: which file fits this copy, tidying up afterwards, handing games over."""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Iterable, Optional
+
+from . import __version__, autostart, config as cfg, handoff, safe_store, self_update, updater
+from .debug_log import dlog_info, dlog_warn
+
+EDITION = "python"
+CHECK_EVERY = 6 * 3600          # seconds between two looks while the program runs
+CHECK_PENDING = 15 * 60         # a brand-new release whose update file is still being uploaded
+WAIT_FOR_OLD = 15.0
+
+
+def swap_file(info: updater.ReleaseInfo) -> Optional[tuple[str, str]]:
+    """Name and address of the ``…-Update.zip`` this copy can swap in by itself, else ``None``."""
+    if sys.platform != "win32":
+        return None
+    copy = self_update.detect_copy()
+    if not copy.can_swap or copy.exe is None:
+        return None
+    if copy.kind == self_update.KIND_ONEFILE and (self_update.data_next_to(cfg.DATA_DIR, copy.exe.parent)
+                                                  or not self_update.folder_writable(copy.exe.parent)):
+        return None     # a new program folder would not find its data, or could not be made
+    return info.asset_for("Update")
+
+
+def setup_file(info: updater.ReleaseInfo) -> Optional[tuple[str, str]]:
+    """The Setup, for an installed copy that cannot swap its files."""
+    return info.asset_for("Setup") if sys.platform == "win32" and updater.is_installed_copy() else None
+
+
+def still_uploading(info: updater.ReleaseInfo) -> bool:
+    return sys.platform == "win32" and self_update.detect_copy().can_swap and info.asset_for("Update") is None
+
+
+# -- before the change ------------------------------------------------------------------
+def install(zip_path: Path, info: updater.ReleaseInfo) -> Path:
+    """Put the new files in place. On failure nothing has changed. May ask Windows for admin rights."""
+    copy = self_update.detect_copy()
+    if not self_update.needs_elevation(copy):
+        return self_update.install(zip_path, copy)
+    dlog_info("update", f"{copy.folder} needs admin rights, asking Windows")
+    return self_update.install_elevated(zip_path, copy, info.version, info.digests.get(zip_path.name, ""))
+
+
+def restart_command(new_exe: Path) -> list[str]:
+    copy = self_update.detect_copy()
+    return self_update.restart_command(new_exe, os.getpid(),
+                                       copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+
+
+def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str]) -> None:
+    try:
+        handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, EDITION), handoff.Handoff(
+            edition=EDITION, old_pid=os.getpid(), created=time.time(), version_from=__version__,
+            jobs=list(jobs), modes=list(modes)))
+    except OSError as exc:
+        dlog_warn("update", f"hand-over file not written: {exc}")
+
+
+def start_setup(path: Path) -> None:
+    dlog_info("update", f"starting installer {path}")
+    if sys.platform == "win32":
+        # /SIAUPDATE: the Setup waits for this window to go instead of asking.
+        os.startfile(str(path), arguments="/SIAUPDATE")  # type: ignore[attr-defined,call-arg]
+    else:
+        subprocess.Popen([str(path)])
+
+
+# -- after the change --------------------------------------------------------------------
+def wait_for_old_version(argv: list[str], timeout: float = WAIT_FOR_OLD) -> None:
+    """Let the old window close completely first (ports, icon next to the clock)."""
+    old_pid, _replaced = self_update.parse_after_update(argv)
+    deadline = time.monotonic() + timeout
+    while old_pid and time.monotonic() < deadline and handoff.pid_alive(old_pid):
+        time.sleep(0.2)
+
+
+def after_update(argv: list[str], settings: cfg.Settings) -> tuple[bool, Optional[handoff.Handoff]]:
+    """First steps of every start: tidy up; was this an update, and what did the old version leave running?"""
+    copy = self_update.detect_copy()
+    if copy.kind == self_update.KIND_FOLDER and copy.folder is not None:
+        removed = self_update.sweep_leftovers(copy.folder)
+        if removed:
+            dlog_info("update", f"removed {removed} file(s) of the previous version")
+    old_pid, replaced = self_update.parse_after_update(argv)
+    if old_pid is None:
+        return False, None
+    replaced = self_update.old_onefile_beside(replaced, sys.executable) if replaced is not None else None
+    if replaced is not None:
+        _remember_old_portable(replaced)
+        if settings.autostart and autostart.is_enabled():
+            try:
+                autostart.set_enabled(True)     # the sign-in entry now points at the program folder
+            except OSError as exc:
+                dlog_warn("update", f"could not move the autostart entry: {exc}")
+    return True, handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, EDITION), EDITION)
+
+
+def _leftover_file() -> Path:
+    return cfg.DATA_DIR / self_update.LEFTOVER_FILE_NAME
+
+
+def _remember_old_portable(path: Path) -> None:
+    paths = set(safe_store.read_json(_leftover_file(), default=[], expect=list) or [])
+    paths.add(str(path))
+    try:
+        safe_store.atomic_write_json(_leftover_file(), sorted(paths), keep_backup=False)
+    except Exception as exc:  # noqa: BLE001 - only the tidying up is lost
+        dlog_warn("update", f"could not remember {path}: {exc}")
+
+
+def sweep_old_portables() -> bool:
+    """Delete the old Portable .exe. True: a game of the old version still uses one, try again later."""
+    file, left = _leftover_file(), []
+    for raw in safe_store.read_json(file, default=None, expect=list) or []:
+        path = self_update.old_onefile_beside(str(raw), sys.executable)
+        if path is None or not path.exists():
+            continue
+        try:
+            path.unlink()
+            dlog_info("update", f"deleted the old Portable {path}")
+        except OSError:
+            left.append(str(path))
+    try:
+        if left:
+            safe_store.atomic_write_json(file, sorted(left), keep_backup=False)
+        else:
+            os.unlink(safe_store.inside(cfg.DATA_DIR, file.name))
+    except Exception:  # noqa: BLE001
+        pass
+    return bool(left)

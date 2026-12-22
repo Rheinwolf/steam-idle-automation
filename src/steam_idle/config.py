@@ -717,6 +717,49 @@ class Settings:
     pipeline_achievements: bool = False
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
+    # The Qt window (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    ui_window: str = "qt"                   # window that opens: qt (recommended) · classic (Tk), see window_choice.py
+    qt_theme: str = "auto"                  # auto (like the system) · light · dark
+    qt_design: str = "fluent"               # colour scheme, see qt_ui/designs.py (fluent, deepblue, neon, …, custom)
+    qt_bg1: str = "#1d2233"                 # window colour top left (design "custom")
+    qt_bg2: str = "#12151f"                 # window colour bottom right (design "custom")
+    qt_accent: str = "#66c0f4"              # accent colour (buttons, progress bars, selection)
+    qt_mica: bool = True                    # Mica glass background on Windows 11 (drawn by Windows itself)
+    qt_glow: str = "window"                 # light running around: off · window · cards · table · all
+    qt_glow_style: str = "loop"             # loop · comet · pulse · static
+    qt_glow_colors: str = "design"          # design · accent · rainbow · custom
+    qt_glow_c1: str = "#66c0f4"             # own glow colours (qt_glow_colors = custom)
+    qt_glow_c2: str = "#8a7bff"
+    qt_glow_c3: str = "#ff7ad9"
+    qt_glow_seconds: int = 6                # seconds per lap (1–60)
+    qt_glow_width: int = 2                  # line width in pixels (1–8)
+    qt_glow_soft: int = 8                   # soft light around the line in pixels (0–24)
+    qt_glow_strength: int = 90              # brightness in percent (10–100)
+    qt_glow_tail: int = 35                  # length of the comet's tail in percent of the frame (5–100)
+    qt_glow_fps: int = 30                   # frames per second (10–120, 30 recommended)
+    qt_glow_reverse: bool = False           # run counter-clockwise
+    qt_glow_pause_scroll: bool = True       # stand still while a list scrolls
+    qt_glow_only_active: bool = True        # stand still while another window is in front
+    qt_smooth_scroll: bool = True           # animated scrolling in tables and pages
+    qt_scroll_ms: int = 120                 # glide per wheel notch in ms (0–600, 120 recommended)
+    qt_scroll_fps: int = 0                  # scroll animation frame rate (0 = monitor refresh rate)
+    qt_scroll_accel: bool = False           # speed up when the wheel spins fast
+    qt_scroll_snap: str = "row"             # row = always stop on a whole row (like Tk) · pixel = anywhere
+    qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
+    qt_row_height: int = 30                 # table row height in pixels (20–60)
+    qt_alt_rows: bool = True                # alternate row colours in tables
+    qt_font_scale: int = 100                # text size in percent (80–150)
+    qt_free_panel: bool = True              # Free Packages: the filter panel is open
+    qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
+    qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
+    qt_saves_panel: bool = True             # Savegames: the options panel is open
+    qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
+    qt_editor_panel: bool = False           # Savegame editor: the options panel is open
+    qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
+    qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
+    qt_cheats_open: list[str] = field(default_factory=lambda: ["basic"])   # its unfolded parts
+    qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property
     def has_web_api(self) -> bool:

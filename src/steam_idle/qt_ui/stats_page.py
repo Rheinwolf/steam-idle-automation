@@ -1,0 +1,290 @@
+"""Statistics page: number cards, playtime distribution, top lists and value for money."""
+from __future__ import annotations
+
+import contextlib
+import io
+import threading
+from typing import Optional
+
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QPainter
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
+
+with contextlib.redirect_stdout(io.StringIO()):
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, PushButton, ScrollArea, SegmentedWidget,
+                                SimpleCardWidget, StrongBodyLabel, SubtitleLabel, TableView, TitleLabel, getFont,
+                                isDarkTheme, themeColor)
+
+from .. import config as cfg
+from .. import price_target, stats_dashboard
+from ..i18n import decimal_comma
+from ..library import KIND_FREE
+from .common import apply_scrolling, clamp, plain
+
+
+class NumberCard(SimpleCardWidget):
+    def __init__(self, title: str, parent=None) -> None:
+        super().__init__(parent)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 10, 16, 10)
+        lay.setSpacing(2)
+        self.value = SubtitleLabel("–", self)
+        self.sub = CaptionLabel("", self)
+        self.sub.setWordWrap(True)
+        lay.addWidget(CaptionLabel(title.upper(), self))
+        lay.addWidget(self.value)
+        lay.addWidget(self.sub)
+        lay.addStretch(1)
+
+    def set(self, value: str, sub: str) -> None:
+        self.value.setText(value)
+        self.sub.setText(sub)
+
+
+class BucketChart(QWidget):
+    """How many titles were played how long. Plain painter bars, no chart library (those use the GPU)."""
+
+    def __init__(self, tr, parent=None) -> None:
+        super().__init__(parent)
+        self.t = tr
+        self.buckets: list[tuple[str, int]] = []
+        self.setMinimumHeight(240)
+
+    def set_buckets(self, buckets) -> None:
+        self.buckets = list(buckets)
+        self.update()
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        if not self.buckets:
+            return
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setFont(getFont(12))
+        peak = max(n for _key, n in self.buckets) or 1
+        slot = self.width() / len(self.buckets)
+        label_h, top = 36, 20
+        base = self.height() - label_h
+        ink = QColor("#ffffff" if isDarkTheme() else "#000000")
+        muted = QColor(ink)
+        muted.setAlpha(150)
+        grey = QColor(ink)
+        grey.setAlpha(70)
+        for i, (key, count) in enumerate(self.buckets):
+            h = (base - top) * count / peak
+            bar = QRectF(i * slot + slot * 0.16, base - h, slot * 0.68, h)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(grey if key == "never" else themeColor())
+            if h > 0:
+                p.drawRoundedRect(bar, min(4.0, h / 2), min(4.0, h / 2))
+            p.setPen(ink)
+            p.drawText(QRectF(i * slot, bar.top() - 20, slot, 18), int(Qt.AlignmentFlag.AlignCenter), str(count))
+            p.setPen(muted)
+            p.drawText(QRectF(i * slot, base + 4, slot, label_h - 4),
+                       int(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop | Qt.TextFlag.TextWordWrap),
+                       self.t("st_bucket_" + key))
+
+
+class ListModel(QAbstractTableModel):
+    """Read-only text table; every column but the first is right-aligned."""
+
+    def __init__(self, headers: list[str], parent=None) -> None:
+        super().__init__(parent)
+        self.headers, self.items = headers, []
+
+    def set_items(self, items: list[tuple[str, ...]]) -> None:
+        self.beginResetModel()
+        self.items = items
+        self.endResetModel()
+
+    def rowCount(self, parent=QModelIndex()) -> int:  # noqa: N802
+        return 0 if parent.isValid() else len(self.items)
+
+    def columnCount(self, parent=QModelIndex()) -> int:  # noqa: N802
+        return 0 if parent.isValid() else len(self.headers)
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):  # noqa: N802
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            return self.headers[section]
+        return None
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if not index.isValid():
+            return None
+        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
+            return self.items[index.row()][index.column()]
+        if role == Qt.ItemDataRole.TextAlignmentRole:
+            side = Qt.AlignmentFlag.AlignRight if index.column() else Qt.AlignmentFlag.AlignLeft
+            return int(side | Qt.AlignmentFlag.AlignVCenter)
+        return None
+
+
+class StatsPage(ScrollArea):
+    prices_loaded = Signal(str)   # error text or ""
+
+    def __init__(self, win) -> None:
+        super().__init__(win)
+        self.setObjectName("stats")
+        self.win = win
+        t = win.t
+        self.last: Optional[stats_dashboard.Stats] = None
+        self.setWidgetResizable(True)
+        body = QWidget(self)
+        body.setObjectName("statsBody")
+        self.setWidget(body)
+        self.setStyleSheet("QScrollArea{border:none;background:transparent}")
+        body.setStyleSheet("#statsBody{background:transparent}")
+        root = QVBoxLayout(body)
+        root.setContentsMargins(28, 20, 28, 20)
+        root.setSpacing(12)
+
+        top = QHBoxLayout()
+        top.addWidget(TitleLabel(plain(t("tab_stats")), body))
+        top.addStretch(1)
+        refresh = PushButton(FIF.SYNC, plain(t("stats_refresh")), body)
+        refresh.clicked.connect(lambda: self.render_stats())
+        self.price_btn = PushButton(FIF.TAG, plain(t("stats_load_prices")), body)
+        self.price_btn.clicked.connect(self.load_prices)
+        top.addWidget(refresh)
+        top.addWidget(self.price_btn)
+        root.addLayout(top)
+        self.status = CaptionLabel(t("stats_empty"), body)
+        self.status.setWordWrap(True)
+        root.addWidget(self.status)
+
+        grid = QGridLayout()
+        grid.setSpacing(10)
+        self.cards: dict[str, NumberCard] = {}
+        for r, keys in enumerate(stats_dashboard.CARD_ROWS):
+            for c, key in enumerate(keys):
+                card = self.cards[key] = NumberCard(t(key), body)
+                grid.addWidget(card, r, c)
+                grid.setColumnStretch(c, 1)
+        root.addLayout(grid)
+
+        root.addWidget(StrongBodyLabel(t("st_buckets"), body))
+        self.chart = BucketChart(t, body)
+        root.addWidget(self.chart)
+
+        lists = QHBoxLayout()
+        lists.setSpacing(12)
+        left = QVBoxLayout()
+        left.addWidget(StrongBodyLabel(t("st_top_played"), body), 0, Qt.AlignmentFlag.AlignLeft)
+        self.top_table, self.top_model = self._table(("name", "hours"), body)
+        left.addWidget(self.top_table)
+        right = QVBoxLayout()
+        self.pick = SegmentedWidget(body)
+        self.pick.addItem("worst", t("st_worst"), lambda: self._show_values("worst"))
+        self.pick.addItem("closest", t("st_closest"), lambda: self._show_values("closest"))
+        self.pick.setCurrentItem("worst")
+        self.which = "worst"
+        right.addWidget(self.pick, 0, Qt.AlignmentFlag.AlignLeft)
+        self.value_table, self.value_model = self._table(("name", "price", "hours", "per_hour"), body)
+        right.addWidget(self.value_table)
+        lists.addLayout(left, 1)
+        lists.addLayout(right, 1)
+        root.addLayout(lists)
+        root.addStretch(1)
+        self.prices_loaded.connect(self._prices_done)
+        self.apply_look()
+
+    def _table(self, cols, parent):
+        model = ListModel([self.win.t("st_col_" + c) for c in cols], self)
+        table = TableView(parent)
+        table.setModel(model)
+        table.setBorderVisible(True)
+        table.setBorderRadius(8)
+        table.setWordWrap(False)
+        table.verticalHeader().hide()
+        table.setMinimumHeight(360)
+        table.setEditTriggers(TableView.EditTrigger.NoEditTriggers)
+        head = table.horizontalHeader()
+        head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        for c in range(1, len(cols)):
+            table.setColumnWidth(c, 95)
+        return table, model
+
+    def apply_look(self) -> None:
+        s = self.win.settings
+        apply_scrolling(s, self.scrollDelagate, self)
+        for table in (self.top_table, self.value_table):
+            table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
+            table.setAlternatingRowColors(bool(s.qt_alt_rows))
+            apply_scrolling(s, table.scrollDelagate, table, row_px=table.verticalHeader().defaultSectionSize())
+
+    def showEvent(self, e) -> None:  # noqa: N802
+        super().showEvent(e)
+        self.render_stats()
+
+    # -- numbers ----------------------------------------------------------------
+    def render_stats(self) -> None:
+        games = list(self.win.games())
+        if not games:
+            self.status.setText(self.win.t("stats_empty"))
+            return
+        t = self.win.t
+        german = decimal_comma(t.language)
+        source = price_target.normalize_source(self.win.settings.price_source)
+        try:
+            store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME,
+                                            [g.appid for g in games])
+            own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
+        except Exception:  # noqa: BLE001 – a broken cache file must not break the page
+            store, own = {}, {}
+        st = self.last = stats_dashboard.compute(games, store, own, source)
+        for key, (value, sub) in stats_dashboard.card_texts(st, t, german).items():
+            self.cards[key].set(value, sub)
+        if store:
+            status = t("stats_status", total=st.total, priced=st.priced, source=t("price_source_" + source))
+            if source == price_target.SOURCE_LOWEST and not st.lowest_known:
+                status += " " + t("price_no_itad_key")
+        else:
+            status = t("stats_no_prices")
+        self.status.setText(status)
+        self.chart.set_buckets(st.buckets)
+        self.top_model.set_items([(name, stats_dashboard.hours_text(hours, german))
+                                  for _appid, name, hours in st.top_played])
+        self._show_values(self.which)
+
+    def _show_values(self, which: str) -> None:
+        self.which = which
+        st = self.last
+        if st is None:
+            return
+        german = decimal_comma(self.win.t.language)
+
+        def cash(v: float) -> str:
+            return stats_dashboard.money(v, st.currency, german)
+        rows = st.worst_value if which == "worst" else st.closest
+        self.value_model.set_items([(v.name, cash(v.price), stats_dashboard.hours_text(v.hours, german),
+                                     cash(v.per_hour or 0.0)) for v in rows])
+
+    # -- prices -----------------------------------------------------------------
+    def load_prices(self) -> None:
+        games = self.win.games()
+        if not games:
+            self.status.setText(self.win.t("stats_empty"))
+            return
+        s = self.win.settings
+        appids = [g.appid for g in games if g.kind != KIND_FREE]
+        key, country = s.itad_key, s.price_country
+        source = price_target.SOURCE_LOWEST if key.strip() else price_target.SOURCE_REGULAR
+        self.price_btn.setEnabled(False)
+        self.status.setText(self.win.t("price_loading", count=len(appids)))
+
+        def work() -> None:
+            error = ""
+            try:
+                price_target.refresh_prices(appids, cfg.CACHE_DIR, source=source, country=country, itad_key=key,
+                                            log=lambda m: self.win.log.logger.info("stats", m))
+            except Exception as exc:  # noqa: BLE001 – network errors end up in the log
+                error = str(exc)
+                self.win.log.logger.warn("stats", f"prices not loaded: {exc}")
+            self.prices_loaded.emit(error)
+
+        threading.Thread(target=work, name="qt-prices", daemon=True).start()
+
+    def _prices_done(self, error: str) -> None:
+        self.price_btn.setEnabled(True)
+        self.render_stats()
+        if error:
+            self.status.setText(error)

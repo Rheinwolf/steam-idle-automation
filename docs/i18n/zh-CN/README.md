@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 3.9.8 | 命令行与无窗口服务器模式，另有内置 Steam 的 Docker 镜像 | ✅ |
 | 3.9.9 | Flutter 程序也有 AI 助手；每个版本附带真正的 Claude 插件；带指示灯的连接窗口 | ✅ |
 | 4.0.0 | 明文存档、20 款游戏的作弊菜单、来自独立 GitHub 仓库的模组(仅限离线游戏) | ✅ |
+| 4.0.1 | 新的 Python 窗口 (Qt)，带有设计、环绕光和流畅滚动；经典窗口仍可使用 | ✅ |
 
 ## 社区
 
@@ -285,3 +286,5 @@ steam-idle serve playtime
 ## 许可证
 
 [MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。
+
+打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。

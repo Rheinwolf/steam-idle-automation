@@ -4,6 +4,17 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.0.1] – 2026-12-22
+
+### Changed – New window (Qt)
+- **Smooth and modern:** the program opens with a new window. Lists scroll smoothly and stop on whole rows, and it looks the same on Windows, macOS and Linux. Every page and every option has moved over.
+- **Designs and running light:** ready-made designs or your own colours, and a coloured light that runs around the window, the cards or the table. All of it is adjustable and can be switched off.
+- **No graphics overlay:** the window draws without Direct3D and OpenGL, so MSI Afterburner and RivaTuner stay out of it.
+- **The classic window stays for now:** *Classic window* at the bottom left restarts the program with it, *New window (Qt)* in its settings leads back. Running games keep running.
+- **Good to know:** the download is larger because Qt comes with it. Where the new window cannot open (for example on macOS before 14), the classic one opens by itself.
+- **Fixed – after a pause:** when the program had paused because you were playing, another device was in use or a schedule said so, the paused games ended again right after the restart and dropped out of the run. Now they carry on.
+- **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
+
 ## [4.0.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
