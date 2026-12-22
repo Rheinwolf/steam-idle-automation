@@ -426,7 +426,7 @@ class Finder:
         return missing
 
     def _nobody(self, appids: list[int]) -> None:
-        now, at = round(self._clock()), self._asked_places()
+        now, at = int(self._clock()), self._asked_places()
         self.store.write_notes({a: {"src": SRC_NONE, "t": now, "at": at} for a in appids})
 
     def _from_sgdb(self, appid: int) -> None:

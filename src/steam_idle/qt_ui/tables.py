@@ -6,7 +6,7 @@ import io
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import (QAbstractTableModel, QItemSelection, QItemSelectionModel, QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer,
+from PySide6.QtCore import (QAbstractTableModel, QItemSelection, QItemSelectionModel, QModelIndex, QPoint, QPointF, QRect, QRectF, Qt, QTimer,
                             Signal)
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
 from PySide6.QtWidgets import QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
@@ -72,7 +72,7 @@ class ListDelegate(TableItemDelegate):
         text, right, color, progress = cell
         row, column = index.row(), index.column()
         dark = isDarkTheme()
-        rect = option.rect
+        rect = QRect(option.rect)               # the background below makes option.rect smaller
         painter.save()
         painter.setClipRect(rect)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
