@@ -47,6 +47,8 @@ Każdy program przy starcie szuka nowszego wydania (można wyłączyć: `check_u
 
 **Od 3.9.3 – także przy instalacji dla wszystkich użytkowników (Program Files):** Windows pyta raz, czy program może wprowadzić zmiany; po *Tak* aktualizacja przebiega tak samo, bez Setup i z działającymi grami. Kopia z danymi tuż obok programu i kopia uruchamiana z kodu źródłowego nadal używają Setup lub strony pobierania.
 
+**4.1.6 – Setup aktualizuje, gdy gry są uruchomione:** **Gry działają dalej:** możesz uruchomić nowy Setup dla Windows lub Linuksa, gdy gry są włączone. Program przekazuje swoje gry i zamyka tylko okno, Setup wymienia pliki, a program sam wraca w nowej wersji i znów przejmuje gry. **Bezpieczny powrót:** jeśli program nie odpowiada lub otwarte są dwa okna, Setup pyta i najpierw zamyka program, jak dotąd. Jeśli Setup zostanie anulowany lub ulegnie awarii, program i tak wróci. **Od następnej aktualizacji:** działający program musi mieć wersję 4.1.6 lub nowszą. Przejście na 4.1.6 przez Setup zamknie go ostatni raz.
+
 **4.1.4 – Okno aktualizacji z całą listą zmian:** Koniec z pustą aktualizacją: nowe wydanie jest na GitHubie 10 do 30 minut wcześniej niż jego pliki dla Windows. W tym czasie program mógł zaproponować tylko stronę pobierania. Teraz bierze najnowszą gotową wersję, informuje, że budowana jest jeszcze nowsza, i sam sprawdza ponownie. Duże okno ze wszystkimi wersjami: najpierw wszystkie wersje od twojej, niżej starsze, z wyszukiwaniem. Otwiera się też bez aktualizacji (Ustawienia, „Lista zmian”). W twoim języku: tekst pochodzi z przetłumaczonych list zmian na GitHubie, po angielsku tam, gdzie brakuje tłumaczenia. Zostaje w folderze pamięci podręcznej i można go czytać offline.
 
 ## Odinstalowanie

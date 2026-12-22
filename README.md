@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.1.1 | Missing game pictures filled in from Steam and SteamGridDB, pictures in the Python library list | ✅ |
 | 4.1.2 | Steam family: borrowed games with their owner and careful rules for idling them | ✅ |
 | 4.1.4 | Update window with the whole change log in your language; unfinished releases are skipped | ✅ |
+| 4.1.6 | The Setup updates while games are running | ✅ |
 
 ## For developers
 

@@ -286,6 +286,7 @@ steam-idle serve playtime
 | 4.1.1 | Brakujące obrazki gier ze Steam i SteamGridDB, obrazki na liście biblioteki w Pythonie | ✅ |
 | 4.1.2 | Rodzina Steam: pożyczone gry z właścicielem i ostrożne zasady idle | ✅ |
 | 4.1.4 | Okno aktualizacji z całą listą zmian w twoim języku; nieukończone wydania są pomijane | ✅ |
+| 4.1.6 | Setup aktualizuje, gdy gry są uruchomione | ✅ |
 
 ## Społeczność
 

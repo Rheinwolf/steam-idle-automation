@@ -21,6 +21,7 @@
 | `update_unfinished` | `previous` | 最新バージョンがまだ作成中のとき: `previous` = 完成済みの最新バージョンを使う（推奨）, `wait` = 最新バージョンを待つ, `early` = このPC用のファイルができ次第使う (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | 更新を確認する間隔（時間） / 作成中のバージョンを再確認する間隔（分） (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 変更履歴の言語 ("" = プログラムと同じ) / 変更履歴：もう一方のプログラムとスマホアプリも表示 / 変更履歴：新しいテストに関する行も表示 (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 自分で起動したセットアップが、実行中のままプログラムを更新できるようにする：ゲームは動き続け、プログラムは自動で再起動します. オフ：これまでどおり、セットアップが確認してから先にプログラムを終了します。その場合ゲームは停止します。 / セットアップを待つ最長時間（分）, 1–60 (4.1.6) |
 | `autostart` | オフ | PC と一緒に起動（エディションごとにサインイン項目を 1 つ） |
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |

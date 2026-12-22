@@ -9,6 +9,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Novo – O Setup atualiza enquanto os jogos estão rodando
+- **Os jogos continuam:** você pode iniciar um novo Setup do Windows ou Linux enquanto há jogos rodando. O programa entrega seus jogos e fecha só a janela, o Setup troca os arquivos, e o programa volta sozinho na nova versão e assume os jogos de novo.
+- **Volta segura:** se o programa não responder ou houver duas janelas abertas, o Setup pergunta e fecha o programa primeiro, como antes. Se o Setup for cancelado ou travar, o programa volta mesmo assim.
+- **Ajustável:** um botão na janela do Setup e outro nas configurações, além de quanto tempo o programa espera pelo Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **A partir da próxima atualização:** o programa em execução precisa ser a 4.1.6 ou mais nova. A ida para a 4.1.6 pelo Setup o fecha uma última vez.
+
 ## [4.1.4] – 2026-12-22
 
 ### Novo – Janela de atualização com todo o registro de alterações

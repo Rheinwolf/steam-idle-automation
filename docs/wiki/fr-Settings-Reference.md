@@ -21,6 +21,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `update_unfinished` | `previous` | Quand la dernière version est encore en préparation: `previous` = Prendre la dernière version terminée (recommandé), `wait` = Attendre la dernière version, `early` = La prendre dès que le fichier pour ce PC est là (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | Chercher des mises à jour toutes les (heures) / Pendant la préparation d'une version, revérifier toutes les (minutes) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Langue du journal des modifications ("" = Comme le programme) / Journal : afficher aussi l'autre programme et l'application mobile / Journal : afficher aussi les lignes sur les nouveaux tests (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup lancé par vous peut mettre à jour le programme pendant qu'il tourne : les jeux continuent, le programme redémarre tout seul. Désactivé : le Setup demande et ferme d'abord le programme, comme avant. Les jeux s'arrêtent alors. / Attendre le Setup au maximum (minutes), 1–60 (4.1.6) |
 | `autostart` | désactivé | démarrer avec le PC (une entrée de connexion par édition) |
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
