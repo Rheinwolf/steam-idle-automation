@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### 新增 – 明文存檔、作弊選單和模組
+- **看得懂的金錢,而不是亂碼:** 金錢、經驗、餅乾或寶珠都顯示為普通數值,配有快捷按鈕(+1,000,000、×10、最大)和現成的作弊,例如「全部修理」或「全部技能」。首批遊戲:Euro Truck Simulator 2、American Truck Simulator、Cookie Clicker、Geometry Dash、Buckshot Roulette、Farming Simulator 17。
+- **🎮 作弊與明文:** 存檔分頁中的這個新按鈕還會列出遊戲自帶的代碼、主控台指令和啟動選項(GTA IV、Skyrim、Fallout 4、Half-Life 2 等,共 20 款遊戲),並可放入已破關的存檔(Tomb Raider 2013、Just Cause 2)。
+- **來自獨立 GitHub 儲存庫的模組:** 一鍵安裝、更新和移除,首個是 Buckshot Mod Menu。只有總和檢查碼與 GitHub 提供的一致時才會啟動安裝程式。
+- **僅限離線:** 連線遊戲和帶反作弊的遊戲保持鎖定。每次更改前都會備份存檔,之後再重新讀取核對。卡車數值已用真實存檔檢查,但尚未在執行中的遊戲裡測試。選項:`config.json` 中的 `cheats_*`,也支援自己的遊戲描述。
+
 ## [3.9.9] – 2026-12-21
 
 ### 新增 – 兩個程式都有 AI 助理，並附真正的 Claude 外掛

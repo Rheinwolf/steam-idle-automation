@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.0] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.9] – 2026-12-21
 
 ### Corrigé – Redémarrage après une mise à jour

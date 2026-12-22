@@ -9,6 +9,14 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.0] – 2026-12-21
+
+### 追加 – わかりやすいセーブデータ編集、チートメニュー、MOD
+- **意味不明な文字列ではなく「お金」:** お金、経験値、クッキー、オーブなどを普通の値で表示し、クイックボタン(+1,000,000、×10、最大)と「すべて修理」「全スキル」などの用意済みチートで変更できます。最初の対応ゲーム: Euro Truck Simulator 2、American Truck Simulator、Cookie Clicker、Geometry Dash、Buckshot Roulette、Farming Simulator 17。
+- **🎮 チートとわかりやすい表示:** セーブデータタブの新しいボタンです。ゲーム自体が持つコード、コンソールコマンド、起動オプションも表示し(GTA IV、Skyrim、Fallout 4、Half-Life 2 など全 20 本)、クリア済みセーブを入れることもできます(Tomb Raider 2013、Just Cause 2)。
+- **専用 GitHub リポジトリの MOD:** ワンクリックでインストール、更新、削除できます。最初は Buckshot Mod Menu です。セットアップは、チェックサムが GitHub の示す値と一致したときだけ起動します。
+- **オフライン専用:** オンラインゲームとアンチチート付きのゲームはロックされたままです。変更前に必ずバックアップを作り、変更後にもう一度読み込んで確認します。トラックの値は本物のセーブで確認しましたが、実行中のゲームではまだ試していません。オプションは `config.json` の `cheats_*` で、自分のゲーム定義も追加できます。
+
 ## [3.9.9] – 2026-12-21
 
 ### 新機能 – 両方のプログラムでAIアシスタント、本物のClaudeプラグイン付き

@@ -1,0 +1,236 @@
+{
+ "saves": [
+  {
+   "name": "truck encrypted",
+   "appid": 227300,
+   "file": "game.sii",
+   "data": "U2NzQxERERERERERERERERERERERERERERERERERERERERERAAECAwQFBgcICQoLDA0OD8EBAACDbrh338SBPrF3MR5sLWv2qLySVxHCpD+kTAoJ/yvlztfh0vG9yDmVrNJJqU1dukxKaEujRT6UdWMQeNKizuT/hQeWrpEq54+91WLO4XmXHpXcbjvoT8IwMP1/lWliT3xSFCzLCPi5MK8CjrV/Nc0UZqPUXYJ8WRTCVJSJx/Hx3xcA35ITFcMG0JNP+ACnh7xSmrG94dkpmWpE7EZiuEQlAQK0odi3aFaBofGZvftsZv9hYbza5GOkznK3GfeUxhpsG+D15oJ8rrBxp+mGnwxe6gua24jDgLkZBzXO2QVvt4ORzhWzoM9u/Ng4P1TwyhUGlw6IoO2xxbL6zZBc863rbDXqigQgVl9iEhGUp5VCEw==",
+   "values": {
+    "money": 1500,
+    "xp": 1000,
+    "adr": 1,
+    "long_dist": 0,
+    "heavy": 1,
+    "fragile": 2,
+    "urgent": 3,
+    "mechanical": 4
+   },
+   "after": {
+    "money": 21001500,
+    "xp": 111000,
+    "adr": 6,
+    "long_dist": 6,
+    "heavy": 6,
+    "fragile": 6,
+    "urgent": 6,
+    "mechanical": 6
+   },
+   "sha256": "8c8bf2228d5b7100381379f193db942c42b8389d5fc71553a10467e5298591b8",
+   "text": "• Fähigkeit: Gefahrgut (ADR): 1 → 6\n• Fähigkeit: Langstrecke: 0 → 6\n• Fähigkeit: Hochwertige Fracht: 1 → 6\n• Fähigkeit: Zerbrechliche Fracht: 2 → 6\n• Fähigkeit: Eilzustellung: 3 → 6\n• Fähigkeit: Sparsames Fahren: 4 → 6\n• Lkw, Anhänger und Fracht komplett reparieren (3)\n• Volltanken (1)\n• Geld: 1.500 → 21.001.500\n• Erfahrungspunkte: 1.000 → 111.000"
+  },
+  {
+   "name": "truck binary",
+   "appid": 270880,
+   "file": "game.sii",
+   "data": "QlNJSQMAAAAAAAAAAQEAAAAEAAAAYmFuazEAAAANAAAAbW9uZXlfYWNjb3VudAEAAAAEAAAAbm90ZQAAAAABAAAAAQcHBwcHBwcH3AUAAAAAAAACAAAAaGkAAAAAAQIAAAAHAAAAZWNvbm9teScAAAARAAAAZXhwZXJpZW5jZV9wb2ludHMnAAAAAwAAAGFkcicAAAAJAAAAbG9uZ19kaXN0JwAAAAUAAABoZWF2eScAAAAHAAAAZnJhZ2lsZScAAAAGAAAAdXJnZW50JwAAAAoAAABtZWNoYW5pY2FsAAAAAAIAAAABCAgICAgICAjoAwAAAQAAAAAAAAABAAAAAgAAAAMAAAAEAAAAAAAAAAEDAAAABwAAAHZlaGljbGUFAAAACwAAAGVuZ2luZV93ZWFyBgAAAAsAAAB3aGVlbHNfd2VhcgUAAAANAAAAZnVlbF9yZWxhdGl2ZQAAAAADAAAAAQkJCQkJCQkJAAAAPwIAAADNzMw9zcxMPgAAgD4AAAAAAQQAAAAHAAAAdHJhaWxlcgUAAAAMAAAAY2FyZ29fZGFtYWdlAAAAAAQAAAABCgoKCgoKCgqamZk+AAAAAAA=",
+   "values": {
+    "money": 1500,
+    "xp": 1000,
+    "adr": 1,
+    "long_dist": 0,
+    "heavy": 1,
+    "fragile": 2,
+    "urgent": 3,
+    "mechanical": 4
+   },
+   "after": {
+    "money": 21001500,
+    "xp": 111000,
+    "adr": 6,
+    "long_dist": 6,
+    "heavy": 6,
+    "fragile": 6,
+    "urgent": 6,
+    "mechanical": 6
+   },
+   "sha256": "8c8bf2228d5b7100381379f193db942c42b8389d5fc71553a10467e5298591b8",
+   "text": "• Fähigkeit: Gefahrgut (ADR): 1 → 6\n• Fähigkeit: Langstrecke: 0 → 6\n• Fähigkeit: Hochwertige Fracht: 1 → 6\n• Fähigkeit: Zerbrechliche Fracht: 2 → 6\n• Fähigkeit: Eilzustellung: 3 → 6\n• Fähigkeit: Sparsames Fahren: 4 → 6\n• Lkw, Anhänger und Fracht komplett reparieren (3)\n• Volltanken (1)\n• Geld: 1.500 → 21.001.500\n• Erfahrungspunkte: 1.000 → 111.000"
+  },
+  {
+   "name": "truck text",
+   "appid": 227300,
+   "file": "game.sii",
+   "data": "U2lpTnVuaXQNCnsNCmJhbmsgOiBfbmFtZWxlc3MuMSB7DQogbW9uZXlfYWNjb3VudDogMTUwMA0KfQ0KZWNvbm9teSA6IF9uYW1lbGVzcy4yIHsNCiBleHBlcmllbmNlX3BvaW50czogMTAwMA0KIGFkcjogMQ0KIGxvbmdfZGlzdDogMA0KIGhlYXZ5OiAxDQogZnJhZ2lsZTogMg0KIHVyZ2VudDogMw0KIG1lY2hhbmljYWw6IDQNCn0NCnZlaGljbGUgOiBfbmFtZWxlc3MuMyB7DQogZW5naW5lX3dlYXI6ICYzZjAwMDAwMA0KIHdoZWVsc193ZWFyOiAyDQogd2hlZWxzX3dlYXJbMF06IDAuMQ0KIHdoZWVsc193ZWFyWzFdOiAwDQogZnVlbF9yZWxhdGl2ZTogJjNlODAwMDAwDQp9DQp9DQo=",
+   "values": {
+    "money": 1500,
+    "xp": 1000,
+    "adr": 1,
+    "long_dist": 0,
+    "heavy": 1,
+    "fragile": 2,
+    "urgent": 3,
+    "mechanical": 4
+   },
+   "after": {
+    "money": 21001500,
+    "xp": 111000,
+    "adr": 6,
+    "long_dist": 6,
+    "heavy": 6,
+    "fragile": 6,
+    "urgent": 6,
+    "mechanical": 6
+   },
+   "sha256": "9a9ea02891a1505b8779580ca4403e16749c6409bed158b69993bda729d4349b",
+   "text": "• Fähigkeit: Gefahrgut (ADR): 1 → 6\n• Fähigkeit: Langstrecke: 0 → 6\n• Fähigkeit: Hochwertige Fracht: 1 → 6\n• Fähigkeit: Zerbrechliche Fracht: 2 → 6\n• Fähigkeit: Eilzustellung: 3 → 6\n• Fähigkeit: Sparsames Fahren: 4 → 6\n• Lkw, Anhänger und Fracht komplett reparieren (2)\n• Volltanken (1)\n• Geld: 1.500 → 21.001.500\n• Erfahrungspunkte: 1.000 → 111.000"
+  },
+  {
+   "name": "cookie",
+   "appid": 1454400,
+   "file": "save.txt",
+   "data": "TWk0d05UTjhmREU3TWpzemZEQXhNREY4TWpVd096a3dNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPekE3TURzMU96QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPek03Tnpzd096QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dmSGg4ZVElM0QlM0QlMjFFTkQlMjE=",
+   "values": {
+    "cookies": 250.0,
+    "chips": 5.0,
+    "lumps": 3.0
+   },
+   "after": {
+    "cookies": 10002500000000.0,
+    "chips": 1001005.0,
+    "lumps": 213.0
+   },
+   "sha256": "bb26b7a242930c6b723e66631532550d4e79499b7ff519e40b79a7df85bc3dc5",
+   "text": "• Kekse auf der Bank: 250 → 10.002.500.000.000\n• Himmlische Chips: 5 → 1.001.005\n• Zuckerklumpen: 3 → 213"
+  },
+  {
+   "name": "cookie huge",
+   "appid": 1454400,
+   "file": "save.txt",
+   "data": "TWk0d05UTjhmREU3TWpzemZEQXhNREY4Tmk0NFpTc3hNRGc3T1RBd096QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPelU3TURzd096QTdNRHN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN0xURTdOenN3T3pBN01Ec3dPekE3TURzd096QTdNRHN3T3pBN01Ec3dPekE3TURzd2ZIaDhlUSUzRCUzRCUyMUVORCUyMQ==",
+   "values": {
+    "cookies": 6.8e+108,
+    "chips": 5.0
+   },
+   "after": {
+    "cookies": 6.8e+112,
+    "chips": 1001005.0
+   },
+   "sha256": "eed81bf53f1919fcd6c821572a2f6e2feffa1e1630a7511108c78453381af932",
+   "text": "• Kekse auf der Bank: 6.8e108 → 6.8e112\n• Himmlische Chips: 5 → 1.001.005"
+  },
+  {
+   "name": "orbs",
+   "appid": 322170,
+   "file": "CCGameManager.dat",
+   "data": "Qz94QkpATGhAXHhIVDxEc3kzYUVeWGNHR1h5RHFGJnFdX0deRjpIcn88RntyRmB4R2BOXX9pRUFyXnx+eGlbQX9lRlthYjJHcUhnRX9vQ1tJbHpIWUpxSXFMQjxec30yUmFPbUlIe2xSbGBcO14mST1hRUw7bEVfUnxjU2RsJnNaWTJ4fnM7Sl1FZ1pxe2RKSkpKNg==",
+   "values": {
+    "orbs": 49
+   },
+   "after": {
+    "orbs": 21049
+   },
+   "sha256": "eb2e099e35964a05422f0af4f4cd415281a606628c7c2351d1797b6b3642a2b3",
+   "text": "• Mana-Orbs: 49 → 21.049"
+  },
+  {
+   "name": "no orbs",
+   "appid": 322170,
+   "file": "CCGameManager.dat",
+   "data": "Qz94QkpATGhAXHhIVDxEc3kzYUVeWGNHR1h5RHFGJnFdX0deRjpIcn88RntyRmB4R2BOXX9pRUFyXnx+eGlbQX9lRlthYjJHcUhnRX9vQ1tJbHpIWUpxSXFMQjxec30yUmF4aVRZWGRAZkZgTVhRWkFSUXxBbWRaM1RfSW9/YElKQ0NDU0J+QkpKSko=",
+   "values": {
+    "orbs": 0
+   },
+   "after": {
+    "orbs": 21000
+   },
+   "sha256": "b4f0e3a6512ea20449ea97d6672cbaa43086d067b428957b9d473bf79b4fa089",
+   "text": "• Mana-Orbs: 0 → 21.000"
+  },
+  {
+   "name": "buckshot",
+   "appid": 2835570,
+   "file": "buckshotroulette_playerstats.shell",
+   "data": "XAAAABsAAAADAAAABAAAAAsAAABzaG90c19maXJlZAACAAAANgAAAAQAAAAKAAAAdG90YWxfY2FzaAAAAwABAAAAAAAAF/FABAAAAAQAAABuYW1lBAAAAAMAAABCb2IA",
+   "values": {
+    "cash": 70000.0,
+    "shots": 54
+   },
+   "after": {
+    "cash": 1070000.0,
+    "shots": 154
+   },
+   "sha256": "aebe23a8a44c075290e3e1077de867f719ca5cd69bcf9a4b02f72672bf155b13",
+   "text": "• Gesamtgewinn: 70.000 → 1.070.000\n• Abgegebene Schüsse: 54 → 154"
+  },
+  {
+   "name": "farming",
+   "appid": 447020,
+   "file": "careerSavegame.xml",
+   "data": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxjYXJlZXJTYXZlZ2FtZT4KICA8bW9uZXk+NTAwPC9tb25leT4KICA8bmFtZT5BPC9uYW1lPgo8L2NhcmVlclNhdmVnYW1lPgo=",
+   "values": {
+    "money": 500
+   },
+   "after": {
+    "money": 11100500
+   },
+   "sha256": "f137d2a2f5f93d06f0ab65489339a61fd1b4dd2b60532842bbb4231021522b98",
+   "text": "• Geld: 500 → 11.100.500"
+  }
+ ],
+ "numbers": [
+  [
+   "de",
+   true,
+   1234567,
+   "1.234.567"
+  ],
+  [
+   "en",
+   true,
+   1234567.5,
+   "1,234,567.50"
+  ],
+  [
+   "fr",
+   true,
+   1234567,
+   "1 234 567"
+  ],
+  [
+   "de",
+   false,
+   1234567,
+   "1234567"
+  ],
+  [
+   "de",
+   true,
+   0.25,
+   "0,25"
+  ],
+  [
+   "de",
+   true,
+   6.8e+108,
+   "6.8e108"
+  ],
+  [
+   "en",
+   true,
+   1234560000000000.0,
+   "1.235e15"
+  ],
+  [
+   "ja",
+   true,
+   -1000,
+   "-1,000"
+  ],
+  [
+   "de",
+   true,
+   1000.0,
+   "1.000"
+  ]
+ ]
+}
