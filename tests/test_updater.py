@@ -124,9 +124,13 @@ class UpdaterTests(unittest.TestCase):
         self.assertIsNone(info.asset_for("Portable", arm64=False))
 
     def test_check_for_update(self):
-        opener = lambda req, timeout: _Resp(json.dumps(RELEASE).encode())  # noqa: E731
-        self.assertIsNotNone(updater.check_for_update("2.8.0", opener=opener))
-        self.assertIsNone(updater.check_for_update("2.9.1", opener=opener))
+        older = {**RELEASE, "tag_name": "v2.9.0", "prerelease": True}
+        answer = [older, RELEASE, {**RELEASE, "tag_name": "v3.0.0", "draft": True}]
+        opener = lambda req, timeout: _Resp(json.dumps(answer).encode())  # noqa: E731
+        found = updater.look(lambda _r: True, current="2.8.0", opener=opener)
+        self.assertEqual([(r.version, r.unfinished) for r in found.releases], [("2.9.1", False), ("2.9.0", True)])
+        self.assertEqual(found.offer.version, "2.9.1")
+        self.assertIsNone(updater.look(lambda _r: True, current="2.9.1", opener=opener).offer)
 
     def test_installed_copy_detection(self):
         with tempfile.TemporaryDirectory() as tmp:

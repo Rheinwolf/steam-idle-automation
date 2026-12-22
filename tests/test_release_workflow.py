@@ -122,7 +122,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         self.assertGreaterEqual(len(builds), 6)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
-        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"} | PORTABLES)
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "publish", "pack-all-files"} | PORTABLES)
 
     def test_all_files_zip_waits_for_every_build(self):
         """v3.6.7: the single files are packed into ONE All-Files ZIP only when

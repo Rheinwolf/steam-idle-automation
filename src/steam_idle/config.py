@@ -559,6 +559,13 @@ class Settings:
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
     update_auto_download: bool = True     # v3.6.8: load a new version in the background, switch with one click (no Setup)
+    # v4.1.4 (updater.OPTIONS): a version whose files are still being built, and the change log window
+    update_unfinished: str = "previous"   # previous = newest finished one | wait | early = as soon as our file is there
+    update_check_hours: int = 6           # look again this often while the program runs
+    update_pending_minutes: int = 15      # ... and this often while a new version is being built
+    update_log_language: str = ""         # "" = language of the program
+    update_log_others: bool = False       # also changes of the other program and the phone app
+    update_log_tests: bool = False        # also the lines about new tests
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
@@ -1155,7 +1162,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import ach_extras, unlock_pacing
     for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
-    from . import pictures, slot_share
+    from . import pictures, slot_share, updater
+    for key, value in updater.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in pictures.options_from(settings).items():
         setattr(settings, key, value)
     settings.sgdb_key = str(settings.sgdb_key or "").strip()

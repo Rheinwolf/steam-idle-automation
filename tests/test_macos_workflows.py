@@ -74,7 +74,14 @@ class MacWorkflowTest(unittest.TestCase):
         text = (FLOWS / "release.yml").read_text(encoding="utf-8")
         self.assertNotIn("cancel-in-progress: true", text)
         self.assertIn('gh release edit "$newest" --latest', text)
-        self.assertIn("newest_release.sh)\" = \"v", text)  # Docker "latest" too
+        self.assertIn("newest_release.sh \"v", text)  # Docker "latest" too
+        # v4.1.4: a pre-release until every Windows file is attached
+        self.assertIn('gh release create "$tag" --prerelease', text)
+        publish = text[text.index("\n  publish:"):text.index("\n  build-linux:")]
+        for job in ("build-windows", "build-flutter-windows", "build-windows-arm64", "build-flutter-windows-arm64",
+                    "build-windows-setup"):
+            self.assertRegex(publish, rf"needs: \[[^\]]*\b{job}[,\]]")
+        self.assertIn('gh release edit "$TAG" --prerelease=false', publish)
 
     @unittest.skipIf(sys.platform == "win32", "bash script")
     def test_second_attempt_skips_the_finished_portable_zip(self) -> None:
