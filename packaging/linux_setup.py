@@ -115,7 +115,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$(cat "$HERE/VERSION")"
 ARCH="$(cat "$HERE/ARCH")"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
-YES=0; WANT_PY=0; WANT_FL=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; ENGINE=""; DESKTOP=keep
+YES=0; WANT_PY=0; WANT_FL=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=keep
 while [ $# -gt 0 ]; do
   case "$1" in
     --yes|-y) YES=1 ;;
@@ -125,6 +125,7 @@ while [ $# -gt 0 ]; do
     --desktop) DESKTOP=yes ;;
     --no-desktop) DESKTOP=no ;;
     --classic) CLASSIC=1 ;;
+    --close) CLOSE=1 ;;
     --autopilot) AUTOPILOT=1 ;;
     --status) STATUS=1 ;;
     --engine) ENGINE="${2:-}"; [ $# -gt 1 ] && shift ;;
@@ -132,7 +133,8 @@ while [ $# -gt 0 ]; do
       echo "Steam Idle Automation $VERSION Setup (this computer: Linux $ARCH)"
       echo "  (no option)                    opens the Setup window, or asks here without a desktop"
       echo "  --python / --flutter / --all   which program(s) to install"
-      echo "  --yes                          no questions (closes running copies)"
+      echo "  --yes                          no questions"
+      echo "  --close                        close running programs (default: their games keep running)"
       echo "  --desktop / --no-desktop       create / remove the desktop shortcut (default: as it is now)"
       echo "  --classic                      simple menu instead of the Setup window"
       exit 0 ;;
@@ -190,6 +192,63 @@ close_running() {
   if [ -n "$pids" ]; then kill -9 $pids 2>/dev/null; sleep 1; fi
 }
 
+# ---- v4.1.6: update while the program runs ----
+# The window shows the file Live-<pid> next to its folder. We leave a request, it lets go of its
+# games, closes and waits; when the request is gone it starts again. The other side is
+# src/steam_idle/setup_live.py and flutter_preview/lib/core/setup_live.dart (same names!).
+LIVE_REQUEST=""
+live_dir() { echo "$(app_dir "$1").sia-live"; }
+
+live_window() {  # the one window that can be updated while it runs, else nothing
+  local pid args found=""
+  [ "$CLOSE" = 0 ] || return 0
+  for pid in $(pids_of "$1"); do
+    args=" $(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)"
+    case "$args" in
+      *" --worker "*) continue ;;             # a running game
+      *" --cli "*|*" --apply-update "*) return 0 ;;
+    esac
+    [ -z "$found" ] || return 0                # two windows: too crowded
+    found="$pid"
+  done
+  if [ -n "$found" ] && [ -e "$(live_dir "$1")/Live-$found" ]; then echo "$found"; fi
+}
+
+live_end() {  # the files are in place (or never will be): the program comes back
+  if [ -n "$LIVE_REQUEST" ]; then rm -f "${LIVE_REQUEST:?}"; fi
+  LIVE_REQUEST=""
+}
+
+live_begin() {  # true: the window waits, its games run on, nothing has to be closed
+  local pid dir token i
+  pid="$(live_window "$1")"
+  [ -n "$pid" ] || return 1
+  dir="$(live_dir "$1")"
+  token="$(date +%Y%m%d%H%M%S)$$"
+  LIVE_REQUEST="$dir/request.json"
+  if printf '{"pid":%s,"token":"%s","v":1,"version":"%s"}\n' "$$" "$token" "$VERSION" > "$LIVE_REQUEST.tmp" 2>/dev/null &&
+     mv -f "$LIVE_REQUEST.tmp" "$LIVE_REQUEST" 2>/dev/null; then
+    for ((i = 0; i < 75; i++)); do              # up to 15 s: heard?
+      [ -e "$dir/Heard-$pid-$token" ] && break
+      sleep 0.2
+    done
+    for ((i = 0; i < 450; i++)); do             # up to 90 s: ready? (shown before "heard" goes away)
+      if [ -e "$dir/Ready-$pid-$token" ]; then
+        echo "The games of $(label "$1") keep running, its window comes back by itself."
+        return 0
+      fi
+      [ -e "$dir/Heard-$pid-$token" ] && kill -0 "$pid" 2>/dev/null || break
+      sleep 0.2
+    done
+  fi
+  rm -f "$dir/request.json.tmp"
+  live_end
+  echo "$(label "$1") did not answer, it is closed as before."
+  return 1
+}
+trap live_end EXIT
+trap 'exit 130' HUP INT TERM
+
 desktop_file() {
   local d; d="$(xdg-user-dir DESKTOP 2>/dev/null)"
   # xdg-user-dir answers with the home folder itself when there is no desktop folder
@@ -213,14 +272,16 @@ if [ "$STATUS" = 1 ]; then
   for k in python flutter; do
     r=0; running "$k" && r=1
     s=0; [ -e "$(desktop_file "$k")" ] && s=1
+    l=0; [ -n "$(live_window "$k")" ] && l=1
     bytes=$(( $(du -sk "$HERE/$k" | cut -f1) * 1024 ))
-    echo "$k|$(installed_version "$k")|$(app_dir "$k")|$r|$s|$bytes|$(find "$HERE/$k" ! -type d | wc -l)"
+    echo "$k|$(installed_version "$k")|$(app_dir "$k")|$r|$s|$bytes|$(find "$HERE/$k" ! -type d | wc -l)|$l"
   done
   exit 0
 fi
 if [ -n "$ENGINE" ]; then
   case "$ENGINE" in python|flutter) ;; *) echo "Unknown program: $ENGINE"; exit 2 ;; esac
-  if running "$ENGINE"; then echo "@phase close"; close_running "$ENGINE"; fi
+  if live_begin "$ENGINE"; then echo "@phase handover"
+  elif running "$ENGINE"; then echo "@phase close"; close_running "$ENGINE"; fi
   echo "@phase copy"
   SIA_COPY_VERBOSE=1 bash "$HERE/$ENGINE/install.sh" || exit 1
   echo "@phase register"
@@ -319,7 +380,8 @@ ask_close() {
 FAILED=0
 install_one() {
   local kind="$1"
-  if running "$kind"; then
+  if live_begin "$kind"; then :
+  elif running "$kind"; then
     if ask_close "$kind"; then
       close_running "$kind"
     else
@@ -328,9 +390,10 @@ install_one() {
   fi
   echo "→ $(label "$kind"): $(describe "$kind")"
   if ! bash "$HERE/$kind/install.sh" || ! echo "$VERSION" > "$(app_dir "$kind")/.sia-version"; then
-    DONE="$DONE\n  ✗ $(label "$kind"): failed"; FAILED=1; return 0
+    DONE="$DONE\n  ✗ $(label "$kind"): failed"; FAILED=1; live_end; return 0
   fi
   set_desktop "$kind" "$DESKTOP"
+  live_end
   DONE="$DONE\n  ✓ $(label "$kind") $VERSION"
 }
 

@@ -8,6 +8,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'backend.dart';
@@ -98,6 +99,34 @@ String? peArch(String exePath) {
   }
 }
 
+/// v4.1.6: does this window offer to be updated while its games run on? It then
+/// holds the named mutex of `setup_live.py` / `setup_live.dart`.
+bool showsLiveSign(int pid) {
+  if (!Platform.isWindows) return false;
+  try {
+    final k32 = DynamicLibrary.open('kernel32.dll');
+    final heap = k32.lookupFunction<Pointer<Void> Function(), Pointer<Void> Function()>('GetProcessHeap')();
+    final alloc = k32
+        .lookupFunction<Pointer<Uint16> Function(Pointer<Void>, Uint32, IntPtr), Pointer<Uint16> Function(Pointer<Void>, int, int)>(
+          'HeapAlloc',
+        );
+    final open = k32
+        .lookupFunction<Pointer<Void> Function(Uint32, Int32, Pointer<Uint16>), Pointer<Void> Function(int, int, Pointer<Uint16>)>(
+          'OpenMutexW',
+        );
+    final close = k32.lookupFunction<Int32 Function(Pointer<Void>), int Function(Pointer<Void>)>('CloseHandle');
+    final units = '${r'Global\SiaLive-'}$pid'.codeUnits;
+    final name = alloc(heap, 0x08, (units.length + 1) * 2); // zeroed; a few bytes, once per window
+    name.asTypedList(units.length).setAll(0, units);
+    final handle = open(0x00100000 /* SYNCHRONIZE */, 0, name);
+    if (handle == nullptr) return false;
+    close(handle);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 class WindowsBackend extends SetupBackend {
   WindowsBackend(this.info, {this.pyFiles = 0, this.flFiles = 0});
 
@@ -132,13 +161,20 @@ class WindowsBackend extends SetupBackend {
     return null;
   }
 
-  Future<Set<String>> _runningExes() async {
+  /// `tasklist /FO CSV /NH` → program name in lower case → its process ids.
+  static Map<String, List<int>> parseTasklist(String output) {
+    final out = <String, List<int>>{};
+    for (final line in const LineSplitter().convert(output)) {
+      final m = RegExp(r'^"([^"]+)","(\d+)"').firstMatch(line);
+      if (m != null) out.putIfAbsent(m.group(1)!.toLowerCase(), () => []).add(int.parse(m.group(2)!));
+    }
+    return out;
+  }
+
+  Future<Map<String, List<int>>> _runningExes() async {
     try {
       final r = await Process.run('tasklist', ['/FO', 'CSV', '/NH']);
-      return {
-        for (final line in const LineSplitter().convert(r.stdout.toString()))
-          if (line.startsWith('"')) line.substring(1, line.indexOf('"', 1)).toLowerCase(),
-      };
+      return parseTasklist(r.stdout.toString());
     } catch (_) {
       return {};
     }
@@ -183,6 +219,7 @@ class WindowsBackend extends SetupBackend {
       final setup = File('${info.payload}\\${setupFileOf(kind)}');
       final found = await _findInstall(kind);
       final exeName = kind == AppKind.python ? 'SteamIdleAutomation.exe' : 'steam_idle_preview.exe';
+      final pids = running[exeName.toLowerCase()] ?? const <int>[];
       out.add(
         AppState(
           kind: kind,
@@ -190,7 +227,8 @@ class WindowsBackend extends SetupBackend {
           location: found?.$1,
           adminInstall: found?.$3 ?? false,
           installedArch: found == null ? null : peArch('${found.$1}\\$exeName'),
-          running: running.contains(exeName.toLowerCase()) && !(kind == AppKind.python && await _onlyBridgesRun(exeName)),
+          live: pids.where(showsLiveSign).length == 1,
+          running: pids.isNotEmpty && !(kind == AppKind.python && await _onlyBridgesRun(exeName)),
           desktopShortcut: _shortcutOnDesktop(kind),
           setupBytes: setup.existsSync() ? setup.lengthSync() : 0,
           expectedFiles: kind == AppKind.python ? pyFiles : flFiles,
@@ -217,6 +255,7 @@ class WindowsBackend extends SetupBackend {
     '/NORESTARTAPPLICATIONS',
     app.adminInstall ? '/ALLUSERS' : '/CURRENTUSER',
     desktopIcon ? '/MERGETASKS=desktopicon' : '/MERGETASKS=!desktopicon',
+    if (!keepGames) '/SIACLOSE',
     '/LOG=${_logPath(app.kind)}',
   ];
 
@@ -336,7 +375,7 @@ class WindowsBackend extends SetupBackend {
       var carry = '';
       var utf16 = false;
       var entry = '';
-      if (app.running) {
+      if (app.running && !(app.live && keepGames)) {
         phase = Phase.close;
         ctl.add(InstallEvent(phase, logPath: log.path));
       }
@@ -359,6 +398,11 @@ class WindowsBackend extends SetupBackend {
               carry = lines.removeLast();
               String? last;
               for (final raw in lines) {
+                // v4.1.6: written by packaging/close_running.isi
+                if (raw.contains('SIA-LIVE: ready')) {
+                  phase = Phase.handover;
+                  ctl.add(InstallEvent(phase, logPath: log.path));
+                }
                 final kind = logEntryKind(raw);
                 if (kind != null) {
                   entry = kind;

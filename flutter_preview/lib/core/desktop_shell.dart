@@ -271,7 +271,7 @@ class DesktopShell with WindowListener, TrayListener {
     await windowManager.destroy();
   }
 
-  /// The window and the icon next to the clock go away, the program itself stays (v4.1.5: it waits
+  /// The window and the icon next to the clock go away, the program itself stays (v4.1.6: it waits
   /// for a Setup). [quit] would end the whole program with its window.
   Future<void> vanish() async {
     _timer?.cancel();

@@ -84,6 +84,13 @@ jobs:
             -Zip "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Exe "SteamIdleAutomation.exe" `
             -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}" -AiBridge
 
+      - name: The Setup updates the running program, games keep going (v4.1.6)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" -Exe "SteamIdleAutomation.exe" `
+            -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}"
+
   flutter-x64:
     runs-on: windows-latest
     steps:
@@ -155,6 +162,13 @@ jobs:
           $ver = (Get-Content VERSION -Raw).Trim()
           ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Setup.exe" `
             -Zip "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip" -Exe "steam_idle_preview.exe" `
+            -AppId "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"
+
+      - name: The Setup updates the running program, games keep going (v4.1.6)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Setup.exe" -Exe "steam_idle_preview.exe" `
             -AppId "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"
 
   windows-setup:

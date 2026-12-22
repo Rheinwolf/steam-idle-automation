@@ -7,7 +7,7 @@ import 'package:steam_idle_preview/core/handoff.dart';
 import 'package:steam_idle_preview/core/self_update.dart';
 import 'package:steam_idle_preview/core/setup_live.dart';
 
-/// v4.1.5: a Setup updates the running program (the Windows side runs for real in preview-setup.yml).
+/// v4.1.6: a Setup updates the running program (the Windows side runs for real in preview-setup.yml).
 void main() {
   late Directory tmp;
   late String app;

@@ -18,7 +18,7 @@
 ; (Windows allows that for files in use), so the new ones can take their place.
 ; The AI app starts the new version by itself the next time.
 ;
-; v4.1.5: a running window that shows the sign "Global\SiaLive-<pid>" does not have
+; v4.1.6: a running window that shows the sign "Global\SiaLive-<pid>" does not have
 ; to be closed at all. Setup writes a request file into the program folder, the
 ; program lets go of its games, closes its window and waits; the games keep running.
 ; Setup swaps the files (those in use are set aside), deletes the request, and the
@@ -377,7 +377,7 @@ begin
   Result := SiaHasParam('/SIAUPDATE');
 end;
 
-{ ---- v4.1.5: update while the program runs ------------------------------- }
+{ ---- v4.1.6: update while the program runs ------------------------------- }
 
 { Exactly one window runs from Dir and it knows this conversation: its process
   id. A second window, the server mode or an older version: '' (close it). }

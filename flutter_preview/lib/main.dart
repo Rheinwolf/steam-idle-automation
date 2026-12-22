@@ -570,7 +570,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _checkUpdates = true;
   // v3.6.8: built-in updater (download in the background, swap, restart in seconds)
   bool _updateAutoDownload = true;
-  // v4.1.5: a Setup started by hand may swap the files while the games run on
+  // v4.1.6: a Setup started by hand may swap the files while the games run on
   bool _setupLiveUpdate = true;
   int _setupLiveWait = SetupLive.waitMinutes;
   final SetupLive _setupLive = SetupLive();
@@ -1569,7 +1569,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Somebody started the Setup by hand: hand the games over, wait without a window and come back
-  /// in the version that is installed then (v4.1.5).
+  /// in the version that is installed then (v4.1.6).
   Future<void> _lookForSetup() async {
     if (_closingForUpdate || _setupLive.tick(_setupLiveUpdate) == null) return;
     if (_swappingFiles) {

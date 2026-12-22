@@ -6,7 +6,7 @@ import 'debug_log.dart';
 import 'handoff.dart';
 import 'self_update.dart';
 
-/// Let the Setup update a running program without stopping the games (v4.1.5).
+/// Let the Setup update a running program without stopping the games (v4.1.6).
 ///
 /// Same conversation as in the Python edition (`src/steam_idle/setup_live.py`, which explains it);
 /// the other side is `packaging/close_running.isi` (Windows) and `packaging/linux_setup.py`.
@@ -242,7 +242,7 @@ class SetupLive {
         HandoffData(
             edition: data.edition,
             oldPid: data.oldPid,
-            created: now,
+            created: (now * 10).floorToDouble() / 10, // a time in the future does not count
             versionFrom: data.versionFrom,
             jobs: data.jobs,
             modes: data.modes),

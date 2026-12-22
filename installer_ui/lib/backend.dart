@@ -7,7 +7,7 @@ import 'dart:math' as math;
 
 enum AppKind { python, flutter }
 
-enum Phase { waiting, prepare, close, copy, register, done, failed }
+enum Phase { waiting, prepare, close, handover, copy, register, done, failed }
 
 /// Facts the Setup shell (Inno) hands over on the command line.
 class SetupInfo {
@@ -45,6 +45,7 @@ class AppState {
     this.adminInstall = false,
     this.installedArch,
     this.running = false,
+    this.live = false,
     this.desktopShortcut = false,
     this.setupBytes = 0,
     this.expectedFiles = 0,
@@ -58,6 +59,9 @@ class AppState {
   final bool adminInstall;
   final String? installedArch;
   final bool running;
+
+  /// v4.1.6: running, and it can be updated without stopping its games.
+  final bool live;
   final bool desktopShortcut;
   final int setupBytes;
   final int expectedFiles;
@@ -102,6 +106,9 @@ abstract class SetupBackend {
 
   /// Looks at the PC: installed versions, folders, running programs.
   Future<List<AppState>> detect();
+
+  /// v4.1.6: update a running program without stopping its games, where it can do that.
+  bool keepGames = true;
 
   /// Installs or updates one program (runs its own Setup silently).
   Stream<InstallEvent> install(AppState app, {required bool desktopIcon});
@@ -166,6 +173,7 @@ class DemoBackend extends SetupBackend {
         location: r'C:\Users\Name\AppData\Local\Programs\Steam Idle Automation (Python-Tkinter)',
         installedArch: 'x64',
         running: true,
+        live: true,
         desktopShortcut: true,
         setupBytes: 23 * 1024 * 1024,
         expectedFiles: 60,
@@ -187,7 +195,7 @@ class DemoBackend extends SetupBackend {
     yield const InstallEvent(Phase.prepare);
     await Future<void>.delayed(d(700));
     if (app.running) {
-      yield const InstallEvent(Phase.close);
+      yield InstallEvent(app.live && keepGames ? Phase.handover : Phase.close);
       await Future<void>.delayed(d(900));
     }
     final names = app.kind == AppKind.python ? _pyFiles : _flFiles;

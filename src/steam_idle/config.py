@@ -566,8 +566,8 @@ class Settings:
     update_log_language: str = ""         # "" = language of the program
     update_log_others: bool = False       # also changes of the other program and the phone app
     update_log_tests: bool = False        # also the lines about new tests
-    setup_live_update: bool = True        # v4.1.5: a Setup may swap the files of the running program, games keep going
-    setup_live_wait_minutes: int = 10     # v4.1.5: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
+    setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
+    setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized

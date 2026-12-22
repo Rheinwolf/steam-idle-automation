@@ -235,7 +235,7 @@ class AppConfig {
   /// (`update_auto_download`, shared with the Python app).
   final bool updateAutoDownload;
 
-  /// v4.1.5: a Setup may replace the files while the games run on (`setup_live_update`), and how
+  /// v4.1.6: a Setup may replace the files while the games run on (`setup_live_update`), and how
   /// long the program waits for it at most (`setup_live_wait_minutes`); both shared with Python.
   final bool setupLiveUpdate;
   final int setupLiveWaitMinutes;

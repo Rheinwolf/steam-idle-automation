@@ -1,4 +1,4 @@
-"""Let the Setup update a running program without stopping the games (v4.1.5).
+"""Let the Setup update a running program without stopping the games (v4.1.6).
 
 The built-in updater swaps the files and restarts; the Setup used to close the program first, games
 included. Now the two talk to each other. Analogy: a pit stop where the engine keeps running. The
@@ -265,7 +265,7 @@ def renew(baton: Path) -> None:
     try:
         data = json.loads(baton.read_text(encoding="utf-8"))
         now = time.time()
-        data["created"] = round(now, 1)
+        data["created"] = int(now * 10) / 10     # rounded down: a time in the future does not count
         tmp = baton.with_name(baton.name + ".tmp")
         tmp.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         os.replace(tmp, baton)

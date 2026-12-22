@@ -3354,7 +3354,7 @@ from .i18n_updates import TEXTS as _UPDATES_TEXTS  # noqa: E402
 for _lang, _texts in _UPDATES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.5: a Setup that updates the running program, also in their own file (all 17 languages)
+# v4.1.6: a Setup that updates the running program, also in their own file (all 17 languages)
 from .i18n_setup_live import TEXTS as _SETUP_LIVE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_LIVE_TEXTS.items():

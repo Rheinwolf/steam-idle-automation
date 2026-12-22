@@ -13032,7 +13032,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._update_recheck_id = None
         self._restart_cmd: Optional[list[str]] = None
         self._handoff: Optional[handoff.Handoff] = None
-        self._setup_live = setup_live.SetupLive()   # v4.1.5: a Setup may ask to swap the files under the running games
+        self._setup_live = setup_live.SetupLive()   # v4.1.6: a Setup may ask to swap the files under the running games
         self.root.after(setup_live.POLL_MS, self._look_for_setup)
         copy = self_update.detect_copy()
         if copy.kind == self_update.KIND_FOLDER and copy.folder is not None:
@@ -13417,7 +13417,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._restart_with(window_choice.restart_command())
 
     def _look_for_setup(self) -> None:
-        """Somebody started the Setup by hand: hand the games over, wait outside and come back (v4.1.5)."""
+        """Somebody started the Setup by hand: hand the games over, wait outside and come back (v4.1.6)."""
         if self._closing or getattr(self, "_closing_for_update", False):
             return
         if self._setup_live.tick(self.settings.setup_live_update) is not None:

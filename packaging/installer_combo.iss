@@ -286,7 +286,7 @@ begin
     Result := SiaSplit('{#FlutterExe},steam_worker.exe');
 end;
 
-{ v4.1.5: updated while it ran, it came back by itself: no "start" checkbox. }
+{ v4.1.6: updated while it ran, it came back by itself: no "start" checkbox. }
 function RunsAlready(App: String): Boolean;
 var
   Dirs: TArrayOfString;
@@ -491,7 +491,7 @@ begin
   SetArrayLength(Dirs, 2);
   Dirs[0] := SiaInstallDir('{#PyAppId}_is1');
   Dirs[1] := SiaInstallDir('{#FlutterAppId}_is1');
-  { v4.1.5: a program that can be updated while it runs is left to its own Setup }
+  { v4.1.6: a program that can be updated while it runs is left to its own Setup }
   if SiaLiveWindow(Dirs[0], CloseExesOf('python')) <> '' then Dirs[0] := '';
   if SiaLiveWindow(Dirs[1], CloseExesOf('flutter')) <> '' then Dirs[1] := '';
   Result := SiaAskAndClose('Steam Idle Automation', Dirs,
