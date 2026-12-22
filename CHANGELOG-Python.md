@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.1] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
+
 ## [4.0.9] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

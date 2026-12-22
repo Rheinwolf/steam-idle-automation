@@ -14,6 +14,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri; `free_cache.json` ve `appdetails_cache.json` okunabilir biçimde, satır başına bir kayıt olarak kaydedilir (3.3.8) |
 | `steam_catalog.json` (3.6.2) | tüm önbellekler, kendi klasöründe (varsayılan `<veri klasörü>\cache`, ayarlardan değiştirilebilir); 3.6.2'de yeni: `steam_catalog.json` = Steam'deki her uygulama ve başarım sayısı |
 | `steam_cache.db` (3.7.4) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
+| `cover_cache/` (4.1.1) | Oyun resimleri (Steam, SteamGridDB) |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
@@ -42,14 +43,14 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Ne nereye gider
 
-- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal ve GitHub (güncelleme kontrolü) ile konuşur.
+- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB ve GitHub (güncelleme kontrolü) ile konuşur.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 
 ## Gizli bilgiler
 
 - **Steam parolası:** asla gerekmez, asla saklanmaz.
-- **Diğer tüm gizli bilgiler** (API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı, hatırlanan Steam girişi): `config.json` içinde, AES-256-GCM ile şifreli (`sia1:…`). Ana anahtar sistemin kasasında (Windows DPAPI, macOS anahtar zinciri, Linux Secret Service) ya da kasa yoksa yalnızca senin okuyabildiğin bir anahtar dosyasında (`master_key.json`) durur. Günlük, anahtarları, çerezleri ve kodları otomatik gizler.
+- **Diğer tüm gizli bilgiler** (API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal/SteamGridDB anahtarı, hatırlanan Steam girişi): `config.json` içinde, AES-256-GCM ile şifreli (`sia1:…`). Ana anahtar sistemin kasasında (Windows DPAPI, macOS anahtar zinciri, Linux Secret Service) ya da kasa yoksa yalnızca senin okuyabildiğin bir anahtar dosyasında (`master_key.json`) durur. Günlük, anahtarları, çerezleri ve kodları otomatik gizler.
 - **Yeni PC veya hesap (3.7.9):** *Ayarlar → Şifreleme ve taşıma → Taşıma paketi oluştur*, bir parola seç, veri klasörünü ve paketi kopyala, ardından yeni PC'de *Taşıma paketini içe aktar*.
 - `config.json` dosyasını veya ayarların ekran görüntülerini paylaşma.
 

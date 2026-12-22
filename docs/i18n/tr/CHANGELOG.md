@@ -9,6 +9,16 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.1] – 2026-12-22
+
+### Yeni – Eksik oyun resimleri tamamlanıyor
+- **Resim olmayan yerlerde resim:** Steam yeni oyunların resimlerini yeni türde bir adreste tutuyor, bu yüzden Flutter'da boş kalıyorlardı. Artık iki program da adresi anahtarsız olarak Steam'den öğreniyor.
+- **Kütüphane listesinde resimler:** yeni Python penceresi her oyun adının önünde resmini gösterir. Yalnızca görünen satırlar, her resim bir kez yüklenir. İki program aynı klasörü kullanır. Klasik pencere resimsiz kalır.
+- **Kalanlar için SteamGridDB (isteğe bağlı):** kendi ücretsiz anahtarınla, Steam'de resmi olmayan oyunlar bu oyuncu koleksiyonundan bir resim alır. Anahtar yoksa hiç sorulmaz. Tarz, şaka ve yetişkin resimleri ile bekleme süresi ayarlanabilir (`config.json` içinde `pic_*` ve `sgdb_key`). Şimdilik yalnızca taklit yanıtlarla denendi, gerçek bir anahtarla değil.
+
+### Değişti – QR kodları
+- **Kopya yerine resmî paket:** telefon için QR kodu artık kaynak kodumuzdaki bir kopyadan değil, `qrcodegen` 1.8.0 paketinden (Project Nayuki, MIT) geliyor. Kod eskisiyle aynı görünür.
+
 ## [4.0.9] – 2026-12-22
 
 ### Eklendi – Boş başarım yerlerini oyun süresi için kullan

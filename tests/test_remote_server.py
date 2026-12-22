@@ -169,10 +169,17 @@ class HelperTests(unittest.TestCase):
                          "run: python packaging/embed_remote_web.py")
 
     def test_qr_code_encodes(self):
-        from steam_idle import qrcodegen
-        qr = qrcodegen.QrCode.encode_text(rs.remote_url("192.168.178.20", 8765, "ABCD2345"),
-                                          qrcodegen.QrCode.Ecc.MEDIUM)
-        self.assertGreaterEqual(qr.get_size(), 21)
+        from steam_idle import qr
+        rows = qr.matrix(rs.remote_url("192.168.178.20", 8765, "ABCD2345"))
+        self.assertGreaterEqual(len(rows), 21)
+        self.assertEqual({len(row) for row in rows}, {len(rows)})
+        self.assertEqual(rows[0][:8], [True] * 7 + [False])      # the corner mark every reader looks for
+
+    def test_without_the_package_there_is_no_code_but_no_crash(self):
+        from unittest import mock
+        from steam_idle import qr
+        with mock.patch.dict(sys.modules, {"qrcodegen": None}):
+            self.assertIsNone(qr.matrix("https://example.invalid"))
 
 
 class EventFeedTests(unittest.TestCase):

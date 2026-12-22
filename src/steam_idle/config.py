@@ -354,7 +354,23 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
                         moved.append(name)
                 except OSError:
                     pass
+        _move_pictures(src / "cover_cache", target / "cover_cache")
     return moved
+
+
+def _move_pictures(src: Path, target: Path) -> None:
+    """v4.1.1: the game pictures go along; only the app's own files, and never over an existing one."""
+    try:
+        if not src.is_dir() or src.is_symlink():
+            return
+        target.mkdir(parents=True, exist_ok=True)
+        for file in list(src.iterdir()):
+            ours = file.suffix == ".jpg" and file.stem.isdigit() or file.name == "pictures.json"
+            if ours and file.is_file() and not file.is_symlink() and not (target / file.name).exists():
+                shutil.move(str(file), str(target / file.name))
+        src.rmdir()                       # only works when nothing else is in there
+    except OSError:
+        pass
 
 
 def set_data_dir(path: Path) -> Path:
@@ -659,6 +675,15 @@ class Settings:
     beat_cache_days: int = 30              # ask IGDB again after this many days
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
+    # v4.1.1 game pictures (pictures.DEFAULTS)
+    pic_library: bool = True               # show them in the library list
+    pic_steam_lookup: bool = True          # look up the picture of newer games in Steam's store details
+    pic_sgdb: bool = True                  # games without one: SteamGridDB, only with sgdb_key
+    pic_sgdb_style: str = "any"            # any | alternate | blurred | white_logo | material | no_logo
+    pic_sgdb_humor: bool = False
+    pic_sgdb_nsfw: bool = False
+    pic_retry_days: int = 14               # ask again for games nobody has a picture for
+    sgdb_key: str = ""                     # own free SteamGridDB key
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     # v4.0.4: which game first (card_farming.ORDERS) and the warm-up: games below N hours run together first
@@ -1130,7 +1155,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import ach_extras, unlock_pacing
     for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
-    from . import slot_share
+    from . import pictures, slot_share
+    for key, value in pictures.options_from(settings).items():
+        setattr(settings, key, value)
+    settings.sgdb_key = str(settings.sgdb_key or "").strip()
     for key, value in slot_share.options_from(settings).items():
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)

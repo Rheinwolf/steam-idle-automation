@@ -56,6 +56,11 @@
 | `excluded` | アンチチートのゲーム | 決して起動しない |
 | `auto_refresh_minutes` | 3 | 実行中にライブラリを再読み込み、0 = オフ |
 | `watch_for_new_games` | オン | 終了せず待機モード |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | オン / オン / オン | ゲーム画像 – ライブラリ一覧に画像を表示 / 新しいゲームの画像をSteamで調べる / 足りない画像をSteamGridDBで補う (4.1.1) |
+| `sgdb_key` | 空 | SteamGridDBのキー. 無料：Steamでログインし、APIページからキーをコピーします。暗号化して保存されます。 |
+| `pic_sgdb_style` | `any` | SteamGridDB画像のスタイル: `any` = 評価の高い順、スタイル不問, `alternate` = 別のアートワーク, `blurred` = ぼかした背景, `white_logo` = 白いロゴ, `material` = フラットでシンプル, `no_logo` = ロゴなし |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | オフ / オフ | ジョーク画像を許可 / 成人向けと表示された画像を許可 |
+| `pic_retry_days` | 14 | 見つからない画像を再検索するまでの日数, 1–365 |
 
 ## プレイ時間
 | キー | 初期値 | 意味 |

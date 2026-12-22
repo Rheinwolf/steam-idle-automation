@@ -56,6 +56,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `excluded` | juegos con antitrampas | nunca se inician |
 | `auto_refresh_minutes` | 3 | recargar biblioteca durante la ejecución, 0 = no |
 | `watch_for_new_games` | sí | espera en vez de finalizar |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | sí / sí / sí | Imágenes de los juegos – Mostrar imágenes en la lista de la biblioteca / Buscar en Steam la imagen de juegos recientes / Completar lo que falta con SteamGridDB (4.1.1) |
+| `sgdb_key` | vacío | Clave de SteamGridDB. Gratis: inicia sesión allí con Steam y copia la clave de la página de API. Se guarda cifrada. |
+| `pic_sgdb_style` | `any` | Estilo de las imágenes de SteamGridDB: `any` = Mejor valoradas, cualquier estilo, `alternate` = Otra ilustración, `blurred` = Fondo desenfocado, `white_logo` = Logo blanco, `material` = Plano y sencillo, `no_logo` = Sin logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | desactivado / desactivado | Permitir imágenes de broma / Permitir imágenes marcadas para adultos |
+| `pic_retry_days` | 14 | Volver a buscar imágenes que faltan tras (días), 1–365 |
 
 ## Tiempo de juego
 | Clave | Defecto | Significado |

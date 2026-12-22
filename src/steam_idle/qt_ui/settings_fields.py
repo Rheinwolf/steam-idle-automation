@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, pictures, price_target, slot_share, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -228,6 +228,10 @@ def _friend(s: Settings) -> bool:
 
 def _manual(s: Settings) -> bool:
     return not _pace_on(s)
+
+
+def _sgdb(s: Settings) -> bool:
+    return s.pic_sgdb and bool(s.sgdb_key)
 
 
 def on(key: str) -> Callable[[Settings], bool]:
@@ -464,6 +468,19 @@ GROUPS: tuple[Group, ...] = (
             Part("storage", ("storage_mode", "storage_browse", "storage_open")),
             Part("done_lists", ("reset",)),
         )),
+        Section("pic_title", (
+            switch("pic_library", hint="pic_library_hint"),
+            switch("pic_sgdb"),
+            Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
+            Part("pictures", ("sgdb_get_key", "pic_retry_now", "pic_clear")),
+        ), "pic_hint"),
+        Section("pic_title", (
+            switch("pic_steam_lookup"),
+            choice("pic_sgdb_style", _pairs("pic_style_", pictures.STYLES), needs=_sgdb),
+            switch("pic_sgdb_humor", needs=_sgdb),
+            switch("pic_sgdb_nsfw", needs=_sgdb),
+            number("pic_retry_days", *pictures.RETRY_DAYS),
+        ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),

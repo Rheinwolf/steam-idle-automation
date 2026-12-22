@@ -14,6 +14,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (3.3.8) |
 | `steam_catalog.json` (3.6.2) | all caches, in their own folder (default `<data folder>\cache`, changeable in the settings); new in 3.6.2: `steam_catalog.json` = every app on Steam with its achievement count |
 | `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
+| `cover_cache/` (4.1.1) | Game pictures (Steam, SteamGridDB) |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |
@@ -42,14 +43,14 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 ## What goes where
 
-- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal and GitHub (update check).
+- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB and GitHub (update check).
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
 
 ## Secrets
 
 - **Steam password:** never needed, never stored.
-- **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
+- **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal/SteamGridDB key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
 - **New PC or account (3.7.9):** *Settings → Encryption & transfer → Create transfer package*, choose a password, copy the data folder and the package, then *Import transfer package* on the new PC.
 - Don't share `config.json` or screenshots of the settings.
 

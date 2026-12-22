@@ -22,6 +22,7 @@ import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'ach_extras.dart';
+import 'picture_finder.dart';
 import 'slot_share.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
@@ -98,6 +99,8 @@ class AppConfig {
     this.beatOptions = kBeatDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.pictureOptions = kPictureDefaults,
+    this.sgdbKey = '',
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -315,6 +318,10 @@ class AppConfig {
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.1.1: where missing game pictures come from (`pic_*` keys, see picture_finder.dart).
+  final Map<String, Object> pictureOptions;
+  final String sgdbKey;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -818,6 +825,8 @@ class ConfigStore {
             beatOptions: BeatTimes.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            pictureOptions: PictureFinder.normalize(raw),
+            sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),

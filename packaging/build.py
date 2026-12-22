@@ -45,6 +45,7 @@ REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
 WIKI = ROOT / "docs" / "wiki"
 GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
+QR_LICENSE = ROOT / "third_party" / "qrcodegen" / "LICENSE.md"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
@@ -136,6 +137,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
+    # QR code of the phone remote; its licence text has to travel with it
+    cmd += ["--hidden-import", "qrcodegen", "--add-data", f"{QR_LICENSE}{os.pathsep}licenses/qrcodegen"]
     # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)

@@ -56,6 +56,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `excluded` | gry z anty-cheatem | nigdy nie uruchamiane |
 | `auto_refresh_minutes` | 3 | przeładowanie biblioteki w trakcie, 0 = wył. |
 | `watch_for_new_games` | wł. | czuwanie zamiast kończenia |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | wł. / wł. / wł. | Obrazki gier – Pokazuj obrazki na liście biblioteki / Wyszukuj w Steam obrazki nowszych gier / Uzupełniaj braki z SteamGridDB (4.1.1) |
+| `sgdb_key` | puste | Klucz SteamGridDB. Za darmo: zaloguj się tam przez Steam i skopiuj klucz ze strony API. Jest zapisywany w postaci zaszyfrowanej. |
+| `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
+| `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
 
 ## Czas gry
 | Klucz | Domyślnie | Znaczenie |

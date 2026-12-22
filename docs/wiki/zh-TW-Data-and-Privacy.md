@@ -14,6 +14,7 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取;`free_cache.json` 和 `appdetails_cache.json` 以易讀格式儲存,每行一筆(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有快取，放在獨立資料夾（預設 `<資料資料夾>\cache`，可在設定中變更）；3.6.2 新增：`steam_catalog.json` = Steam 上每個應用程式及其成就數量 |
 | `steam_cache.db` (3.7.4) | 快取資料夾中的一個 SQLite 檔案包含所有快取（目錄、個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）；上面的 JSON 快取會被接手一次，然後刪除。*設定 → 快取管理*：重新整理、刪除、匯出為 JSON、僅記憶體 |
+| `cover_cache/` (4.1.1) | 遊戲圖片 (Steam, SteamGridDB) |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
@@ -42,14 +43,14 @@
 
 ## 資料流向
 
-- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal 和 GitHub（檢查更新）。
+- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB 和 GitHub（檢查更新）。
 - 沒有遙測，沒有我們這邊的賬戶，沒有云端。
 - 手機遙控：手機 ↔ 電腦直連，加密。
 
 ## 機密資訊
 
 - **Steam 密碼：** 從不需要，從不儲存。
-- **其他所有機密**（API 金鑰、手機配對、AI 金鑰、IsThereAnyDeal 金鑰、記住的 Steam 登入）：存放在 `config.json`，以 AES-256-GCM 加密（`sia1:…`）。主金鑰位於系統保險庫（Windows DPAPI、macOS 鑰匙圈、Linux Secret Service），沒有保險庫時位於只有你可讀的金鑰檔（`master_key.json`）。記錄會自動隱藏金鑰、Cookie 與代碼。
+- **其他所有機密**（API 金鑰、手機配對、AI 金鑰、IsThereAnyDeal/SteamGridDB 金鑰、記住的 Steam 登入）：存放在 `config.json`，以 AES-256-GCM 加密（`sia1:…`）。主金鑰位於系統保險庫（Windows DPAPI、macOS 鑰匙圈、Linux Secret Service），沒有保險庫時位於只有你可讀的金鑰檔（`master_key.json`）。記錄會自動隱藏金鑰、Cookie 與代碼。
 - **新電腦或新帳戶（3.7.9）：** *設定 → 加密與搬家 → 建立搬家套件*，選擇密碼，複製資料夾與套件，然後在新電腦上 *匯入搬家套件*。
 - 不要分享 `config.json` 或設定的截圖。
 

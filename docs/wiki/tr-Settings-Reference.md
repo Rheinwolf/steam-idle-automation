@@ -56,6 +56,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `excluded` | hile korumalı oyunlar | asla başlatılmaz |
 | `auto_refresh_minutes` | 3 | çalışırken kütüphaneyi yeniden yükle, 0 = kapalı |
 | `watch_for_new_games` | açık | bitirmek yerine bekleme modu |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | açık / açık / açık | Oyun resimleri – Kütüphane listesinde resimleri göster / Yeni oyunların resmini Steam'de ara / Eksikleri SteamGridDB'den tamamla (4.1.1) |
+| `sgdb_key` | boş | SteamGridDB anahtarı. Ücretsiz: orada Steam ile giriş yapın ve anahtarı API sayfasından kopyalayın. Şifreli olarak saklanır. |
+| `pic_sgdb_style` | `any` | SteamGridDB resimlerinin tarzı: `any` = En yüksek puanlı, her tarz, `alternate` = Farklı görsel, `blurred` = Bulanık arka plan, `white_logo` = Beyaz logo, `material` = Düz ve sade, `no_logo` = Logosuz |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | kapalı / kapalı | Şaka resimlerine izin ver / Yetişkin olarak işaretlenen resimlere izin ver |
+| `pic_retry_days` | 14 | Eksik resimleri yeniden arama süresi (gün), 1–365 |
 
 ## Oyun süresi
 | Anahtar | Varsayılan | Anlamı |

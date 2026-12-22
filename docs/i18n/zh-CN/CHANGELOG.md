@@ -9,6 +9,16 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.1] – 2026-12-22
+
+### 新增 – 补全缺失的游戏图片
+- **原来没有图片的地方现在有了：** Steam 把较新游戏的图片放在新式地址下，因此在 Flutter 中一直为空。现在两个程序都会向 Steam 查询地址，无需密钥。
+- **库列表中的图片：** 新的 Python 窗口会在每个游戏名称前显示图片。只加载可见的行，每张图片只加载一次。两个程序共用该文件夹。经典窗口仍不显示图片。
+- **其余的来自 SteamGridDB（可选）：** 使用你自己的免费密钥后，Steam 没有图片的游戏会从这个玩家图库获得图片。没有密钥就绝不会询问。风格、搞笑和成人图片以及等待时间都可调整（`config.json` 中的 `pic_*` 和 `sgdb_key`）。目前只用模拟应答测试过，尚未用真实密钥测试。
+
+### 变更 – 二维码
+- **用官方包代替副本：** 手机二维码现在由 `qrcodegen` 1.8.0 包（Project Nayuki，MIT）生成，不再使用源代码中的副本。二维码外观与以前相同。
+
 ## [4.0.9] – 2026-12-22
 
 ### 新增 – 将空闲的成就位置用于游戏时间

@@ -8,6 +8,7 @@ import contextlib
 import io
 import webbrowser
 from pathlib import Path
+from typing import Optional
 
 from PySide6.QtCore import QRect, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
@@ -18,8 +19,9 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
                                 TitleLabel)
 
-from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, price_target, qrcodegen,
+from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
                 remote_server, remote_tls, safe_store, secret_box, transfer_pack, unlock_pacing as up, __version__)
+from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
@@ -133,6 +135,39 @@ class BeatTimes(Part):
             return
         self.done(self.t("beat_imported", count=len(found), bad=len(bad)))
         self.win.live.refresh_targets()
+
+
+class GamePictures(Part):
+    """Where the pictures of the library list come from, and what lies in the cache folder."""
+
+    def build(self) -> None:
+        self.row(self.button("sgdb_get_key", lambda: webbrowser.open(pictures.KEY_PAGE), FIF.LINK),
+                 self.button("pic_retry_now", self._again, FIF.SYNC), self.button("pic_clear", self._clear, FIF.DELETE))
+        self.state = self.note()
+        self.problem = self.note()
+        self._counting = False
+
+    def tick(self) -> None:
+        bad = self.win.pictures.finder.error == pictures.ERR_KEY
+        self.say(self.problem, self.t("pic_err_key") if bad else "")
+        if not self._counting:
+            self._counting = True
+            in_background(self, self.win.pictures.store.stats, self._counted)
+
+    def _counted(self, res) -> None:
+        self._counting = False
+        if isinstance(res, pictures.Stats):
+            self.say(self.state, self.t("pic_state", files=f"{res.files:,}", size=describe_bytes(res.size),
+                                        sgdb=f"{res.sgdb:,}", missing=f"{res.missing:,}"))
+
+    def _again(self) -> None:
+        self.win.pictures.search_again()
+        self.tick()
+
+    def _clear(self) -> None:
+        if ask(self.win, self.t("pic_clear") + "?", self.t("pic_title")):
+            self.win.pictures.clear()
+            self.tick()
 
 
 class PaceFriend(Part):
@@ -329,18 +364,20 @@ class OtherDevice(Part):
 
 
 # -- phone remote ------------------------------------------------------------------------------
-def qr_pixmap(text: str, size: int, ratio: float = 1.0) -> QPixmap:
-    qr = qrcodegen.QrCode.encode_text(text, qrcodegen.QrCode.Ecc.MEDIUM)
-    n = qr.get_size() + 4                                   # two white modules around it
+def qr_pixmap(text: str, size: int, ratio: float = 1.0) -> Optional[QPixmap]:
+    rows = qr.matrix(text)
+    if rows is None:
+        return None
+    n = len(rows) + 4                                       # two white modules around it
     cell = max(1, int(size * ratio) // n)                   # whole pixels: sharp edges for the camera
     side = max(int(size * ratio), cell * n)
     pix = QPixmap(side, side)
     pix.fill(QColor("white"))
     p = QPainter(pix)
-    start = (side - cell * qr.get_size()) // 2
-    for y in range(qr.get_size()):
-        for x in range(qr.get_size()):
-            if qr.get_module(x, y):
+    start = (side - cell * len(rows)) // 2
+    for y, row in enumerate(rows):
+        for x, dark in enumerate(row):
+            if dark:
                 p.fillRect(QRect(start + x * cell, start + y * cell, cell, cell), QColor("black"))
     p.end()
     pix.setDevicePixelRatio(ratio)
@@ -481,7 +518,12 @@ class Remote(Part):
         link = self.link()
         self.qr.setVisible(bool(link))
         if link:
-            self.qr.setPixmap(qr_pixmap(link, self.SIZE, self.devicePixelRatioF()))
+            pix = qr_pixmap(link, self.SIZE, self.devicePixelRatioF())
+            if pix is None:
+                self.qr.setWordWrap(True)
+                self.qr.setText(self.t("qr_missing", package=qr.PACKAGE))
+            else:
+                self.qr.setPixmap(pix)
 
     def _new_code(self) -> None:
         if ask(self.win, self.t("remote_new_code_confirm")):
@@ -631,7 +673,7 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes,
+    "beat_times": BeatTimes, "pictures": GamePictures,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,

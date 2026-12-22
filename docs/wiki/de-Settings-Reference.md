@@ -56,6 +56,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `excluded` | Anti-Cheat-Spiele | werden nie gestartet |
 | `auto_refresh_minutes` | 3 | Bibliothek während des Laufs neu laden, 0 = aus |
 | `watch_for_new_games` | an | Bereitschaft statt Ende |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | an / an / an | Spielbilder – Bilder in der Bibliotheksliste zeigen / Bilder neuerer Spiele bei Steam nachschlagen / Lücken aus SteamGridDB füllen (4.1.1) |
+| `sgdb_key` | leer | SteamGridDB-Schlüssel. Kostenlos: dort mit Steam anmelden und den Schlüssel von der API-Seite kopieren. Er wird verschlüsselt gespeichert. |
+| `pic_sgdb_style` | `any` | Stil der SteamGridDB-Bilder: `any` = Am besten bewertet, egal welcher Stil, `alternate` = Andere Grafik, `blurred` = Unscharfer Hintergrund, `white_logo` = Weißes Logo, `material` = Flach und schlicht, `no_logo` = Ohne Logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | aus / aus | Scherzbilder erlauben / Als „ab 18“ markierte Bilder erlauben |
+| `pic_retry_days` | 14 | Fehlende Bilder erneut suchen nach (Tagen), 1–365 |
 
 ## Spielzeit
 | Schlüssel | Standard | Bedeutung |

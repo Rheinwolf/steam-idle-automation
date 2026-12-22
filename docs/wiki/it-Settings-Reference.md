@@ -56,6 +56,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `excluded` | giochi anti-cheat | mai avviati |
 | `auto_refresh_minutes` | 3 | ricarica la libreria durante l'esecuzione, 0 = no |
 | `watch_for_new_games` | sì | attesa invece di terminare |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | sì / sì / sì | Immagini dei giochi – Mostra le immagini nell'elenco della libreria / Cerca su Steam l'immagine dei giochi recenti / Colma le lacune con SteamGridDB (4.1.1) |
+| `sgdb_key` | vuoto | Chiave SteamGridDB. Gratis: accedi lì con Steam e copia la chiave dalla pagina API. Viene salvata cifrata. |
+| `pic_sgdb_style` | `any` | Stile delle immagini SteamGridDB: `any` = Più votate, qualsiasi stile, `alternate` = Altra grafica, `blurred` = Sfondo sfocato, `white_logo` = Logo bianco, `material` = Piatto e semplice, `no_logo` = Senza logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | disattivato / disattivato | Consenti immagini scherzose / Consenti immagini contrassegnate per adulti |
+| `pic_retry_days` | 14 | Cerca di nuovo le immagini mancanti dopo (giorni), 1–365 |
 
 ## Ore di gioco
 | Chiave | Predefinito | Significato |

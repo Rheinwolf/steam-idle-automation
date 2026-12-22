@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'debug_log.dart';
 import 'cache_dir.dart';
+import 'picture_finder.dart';
 
 class CoverCacheStats {
   const CoverCacheStats({
@@ -47,6 +48,13 @@ class CoverCache {
   static const int _maxConcurrent = 6;
   static const int _maxRamEntries = 180;
 
+  /// v4.1.1: games without a picture at Steam's fixed address.
+  late PictureFinder finder = PictureFinder(fetch: _fetch);
+
+  /// Tests answer here instead of the network.
+  @visibleForTesting
+  PictureFetch? fetchOverride;
+
   String _mode = modeOwned;
   Directory? _cacheDir;
   int _inFlight = 0;
@@ -65,12 +73,19 @@ class CoverCache {
   String get mode => _mode;
   int get failedCount => _failed.length;
 
-  void configure({required String dataDir, required String mode}) {
+  Map<String, Object> _pictureOptions = kPictureDefaults;
+  String _pictureKey = '';
+
+  /// Without [options] and [key] the picture sources stay as they are.
+  void configure({required String dataDir, required String mode, Map<String, Object>? options, String? key}) {
     final normalized = (mode == modeOff || mode == modeOwned || mode == modeAll) ? mode : modeOwned;
     final newDirPath = dataDir.isNotEmpty
         ? '${CacheDir.of(dataDir)}${Platform.pathSeparator}cover_cache'
         : '${Directory.systemTemp.path}${Platform.pathSeparator}steam_idle_v2_covers';
     final changedDir = _cacheDir?.path != newDirPath;
+    if (options != null) _pictureOptions = options;
+    if (key != null) _pictureKey = key;
+    if (finder.configure(options: _pictureOptions, key: _pictureKey, folder: newDirPath)) _failed.clear();
     _mode = normalized;
     _cacheDir = Directory(newDirPath);
     if (changedDir) {
@@ -150,6 +165,7 @@ class CoverCache {
   Future<int> refreshStuckImages({bool forceAllVisible = false}) async {
     final retried = _failed.length;
     _failed.clear();
+    finder.forgetMissing();
     if (forceAllVisible) {
       _ramBytes.clear();
       _diskResolved.clear();
@@ -175,8 +191,10 @@ class CoverCache {
       await for (final entity in dir.list(followLinks: false)) {
         if (entity is! File) continue;
         try {
-          removedBytes += await entity.length();
+          final size = await entity.length();
           await entity.delete();
+          if (!entity.path.endsWith('.jpg')) continue; // the notes of the finder
+          removedBytes += size;
           removedFiles++;
         } catch (_) {}
       }
@@ -184,6 +202,7 @@ class CoverCache {
     _diskResolved.clear();
     _ramBytes.clear();
     _failed.clear();
+    finder.forgetAll();
     try {
       PaintingBinding.instance.imageCache.clear();
       PaintingBinding.instance.imageCache.clearLiveImages();
@@ -205,7 +224,7 @@ class CoverCache {
     if (dir != null && await dir.exists()) {
       try {
         await for (final entity in dir.list(followLinks: false)) {
-          if (entity is File) {
+          if (entity is File && entity.path.endsWith('.jpg')) {
             count++;
             bytes += await entity.length();
           }
@@ -240,51 +259,64 @@ class CoverCache {
     }
   }
 
+  Future<PictureAnswer> _fetch(Uri uri, Map<String, String> headers) async {
+    final other = fetchOverride;
+    if (other != null) return other(uri, headers);
+    final req = await _client.getUrl(uri);
+    req.headers.set(HttpHeaders.userAgentHeader, 'SteamIdleAutomation (game pictures)');
+    headers.forEach(req.headers.set);
+    if (headers.isNotEmpty) req.followRedirects = false; // the key only goes to the address it is for
+    final resp = await req.close().timeout(const Duration(seconds: 8));
+    final body = BytesBuilder(copy: false);
+    await for (final chunk in resp.timeout(const Duration(seconds: 8))) {
+      body.add(chunk);
+      if (body.length > PictureFinder.maxBytes) throw const FormatException('too large');
+    }
+    return (status: resp.statusCode, body: body.takeBytes());
+  }
+
   Future<void> _download(_CoverJob job) async {
+    Uint8List? bytes;
+    var gone = false;
     try {
-      final uri = Uri.https(
-        'cdn.cloudflare.steamstatic.com',
-        '/steam/apps/${job.appid}/header.jpg',
-      );
-      final req = await _client.getUrl(uri);
-      final resp = await req.close().timeout(const Duration(seconds: 8));
-      if (resp.statusCode == 200) {
-        final raw = await resp.fold<List<int>>(<int>[], (acc, chunk) {
-          acc.addAll(chunk);
-          return acc;
-        });
-        if (raw.length > 256) {
-          final bytes = Uint8List.fromList(raw);
-          if (job.persist && job.diskFile != null) {
-            await job.diskFile!.writeAsBytes(bytes, flush: false);
-            _diskResolved[job.appid] = job.diskFile!;
-            job.completer.complete((file: job.diskFile!, bytes: null));
-          } else {
-            _putRam(job.appid, bytes);
-            job.completer.complete((file: null, bytes: bytes));
-          }
-          DebugLogger.instance.debug(
-            'cover',
-            'loaded appid=${job.appid} bytes=${bytes.length} persisted=${job.persist}',
-          );
-          return;
-        }
+      final answer = await _fetch(
+          Uri.https('cdn.cloudflare.steamstatic.com', '/steam/apps/${job.appid}/header.jpg'), const {});
+      if (answer.status == 200 && answer.body.length > 256) {
+        bytes = answer.body;
       } else {
-        await resp.drain<void>();
+        gone = answer.status == 404 || answer.status == 200;
+        DebugLogger.instance.debug('cover', 'fixed address appid=${job.appid} http=${answer.status}');
       }
-      _failed.add(job.appid);
-      DebugLogger.instance.debug('cover', 'failed appid=${job.appid} http=${resp.statusCode}');
-      job.completer.complete((file: null, bytes: null));
     } catch (e) {
-      _failed.add(job.appid);
       DebugLogger.instance.debug('cover', 'error appid=${job.appid} err=$e');
-      if (!job.completer.isCompleted) {
-        job.completer.complete((file: null, bytes: null));
-      }
     } finally {
-      _inFlight--;
+      _inFlight--; // looking further may take a while: the next game can go on
       _pump();
     }
+    try {
+      if (gone) bytes = await finder.find(job.appid);
+      await _deliver(job, bytes);
+    } catch (e) {
+      DebugLogger.instance.debug('cover', 'not saved appid=${job.appid} err=$e');
+      if (!job.completer.isCompleted) job.completer.complete((file: null, bytes: bytes));
+    }
+  }
+
+  Future<void> _deliver(_CoverJob job, Uint8List? bytes) async {
+    if (bytes == null) {
+      _failed.add(job.appid);
+      job.completer.complete((file: null, bytes: null));
+      return;
+    }
+    if (job.persist && job.diskFile != null) {
+      await job.diskFile!.writeAsBytes(bytes, flush: false);
+      _diskResolved[job.appid] = job.diskFile!;
+      job.completer.complete((file: job.diskFile!, bytes: null));
+    } else {
+      _putRam(job.appid, bytes);
+      job.completer.complete((file: null, bytes: bytes));
+    }
+    DebugLogger.instance.debug('cover', 'loaded appid=${job.appid} bytes=${bytes.length} persisted=${job.persist}');
   }
 }
 

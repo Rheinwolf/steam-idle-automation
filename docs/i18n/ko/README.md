@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 4.0.8 | 라이브러리에서 가장 빠른 100 %, 도전 과제별 공략 검색, 해제 기록 차트 | ✅ |
 | 4.0.9 | 비어 있는 도전 과제 자리를 플레이 시간에 사용 | ✅ |
 | 4.1.0 | Flutter 프로그램: 업데이트 직후 바로 사용 가능, 실행 중인 게임 계속 표시, 올바른 모니터에서 창 열림 | ✅ |
+| 4.1.1 | 빠진 게임 이미지를 Steam과 SteamGridDB에서 채우기, Python 라이브러리 목록에 이미지 | ✅ |
 
 ## 커뮤니티
 
@@ -296,4 +297,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다.
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

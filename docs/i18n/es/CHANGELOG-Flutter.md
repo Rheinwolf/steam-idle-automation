@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.1.1] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +9 (`flutter_preview/test/picture_finder_test.dart`)
+
 ## [4.1.0] – 2026-12-22
 
 ### Corregido – Reinicio tras una actualización

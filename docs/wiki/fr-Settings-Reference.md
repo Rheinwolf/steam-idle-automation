@@ -56,6 +56,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `excluded` | jeux anti-triche | jamais lancés |
 | `auto_refresh_minutes` | 3 | recharger la bibliothèque pendant l'exécution, 0 = non |
 | `watch_for_new_games` | activé | veille au lieu de s'arrêter |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | activé / activé / activé | Images des jeux – Afficher les images dans la liste de la bibliothèque / Chercher chez Steam l'image des jeux récents / Combler les manques avec SteamGridDB (4.1.1) |
+| `sgdb_key` | vide | Clé SteamGridDB. Gratuit : connectez-vous là-bas avec Steam et copiez la clé de la page API. Elle est enregistrée chiffrée. |
+| `pic_sgdb_style` | `any` | Style des images SteamGridDB: `any` = Les mieux notées, tous styles, `alternate` = Autre illustration, `blurred` = Arrière-plan flou, `white_logo` = Logo blanc, `material` = Plat et sobre, `no_logo` = Sans logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | désactivé / désactivé | Autoriser les images humoristiques / Autoriser les images marquées pour adultes |
+| `pic_retry_days` | 14 | Rechercher à nouveau les images manquantes après (jours), 1–365 |
 
 ## Temps de jeu
 | Clé | Défaut | Signification |

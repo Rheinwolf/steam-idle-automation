@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 4.0.8 | 100 % les plus rapides de la bibliothèque, recherche de guide pour chaque succès, graphique de tes déblocages | ✅ |
 | 4.0.9 | Utiliser les places de succès libres pour le temps de jeu | ✅ |
 | 4.1.0 | Programme Flutter : utilisable dès la fin d'une mise à jour, jeux en cours toujours visibles, fenêtre sur le bon écran | ✅ |
+| 4.1.1 | Images de jeux manquantes complétées depuis Steam et SteamGridDB, images dans la liste de la bibliothèque Python | ✅ |
 
 ## Communauté
 
@@ -296,4 +297,4 @@ Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourne
 
 [MIT](../../../LICENSE) – seul le texte anglais de la licence a valeur juridique.
 
-Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT.
+Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

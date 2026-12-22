@@ -9,6 +9,16 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.1] – 2026-12-22
+
+### Added – Missing game pictures are filled in
+- **Pictures where there were none:** Steam keeps the pictures of newer games at a new kind of address, so they stayed empty in Flutter. Both programs now look the address up at Steam, without a key.
+- **Pictures in the library list:** the new Python window now shows every game's picture in front of its name. Only visible rows are loaded, each picture once. Both programs share the folder. The classic window stays without pictures.
+- **SteamGridDB for what is still missing (optional):** with your own free key, games Steam has no picture for get one from this player collection. Without a key it is never asked. Style, joke and adult pictures and the waiting time are adjustable (`pic_*` and `sgdb_key` in `config.json`). So far tested with imitated answers only, not with a real key.
+
+### Changed – QR codes
+- **Official package instead of a copy:** the QR code for the phone now comes from the package `qrcodegen` 1.8.0 (Project Nayuki, MIT) instead of a copy in our source code. The code looks the same as before.
+
 ## [4.0.9] – 2026-12-22
 
 ### Added – Use free achievement places for playtime
