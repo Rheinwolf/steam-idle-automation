@@ -112,6 +112,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
+| `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |

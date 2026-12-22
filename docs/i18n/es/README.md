@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 4.1.5 | Ventana nueva: desplazamiento fluido, filtros sin espera, imágenes cargadas de antemano; los juegos siguen al cambiar de ventana | ✅ |
 | 4.1.6 | El Setup actualiza mientras los juegos están en marcha | ✅ |
 | 4.1.7 | Las imágenes de toda la tienda de Steam por adelantado, si quieres: tamaño medido antes, pausar y seguir | ✅ |
+| 4.1.8 | Los juegos sin licencia cuentan como comprobados en vez de seguir abiertos para siempre | ✅ |
 
 ## Comunidad
 

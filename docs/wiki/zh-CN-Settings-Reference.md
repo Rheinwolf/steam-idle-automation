@@ -112,6 +112,7 @@
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以通关时间为目标 (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 访问、库中的列、多少天后重新询问 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 开 / 14 / 2.0 | 退款保护 |
+| `licence_check` / `licence_retry_days` | 开 / 7 | 跳过没有许可证的游戏 / 多少天后再次询问 Steam [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |

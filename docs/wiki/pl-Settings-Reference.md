@@ -112,6 +112,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | czas ukończenia jako cel (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
+| `licence_check` / `licence_retry_days` | wł. / 7 | Pomijaj gry bez licencji / Zapytaj Steam ponownie po (dniach) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |

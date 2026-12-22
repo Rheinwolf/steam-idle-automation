@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 4.1.5 | Neues Fenster: flüssiges Scrollen, Filter ohne Wartezeit, Bilder vorab geladen; Spiele laufen beim Fensterwechsel weiter | ✅ |
 | 4.1.6 | Das Setup aktualisiert, während Spiele laufen | ✅ |
 | 4.1.7 | Auf Wunsch die Bilder des ganzen Steam-Stores im Voraus: Größe vorher gemessen, anhalten und weitermachen | ✅ |
+| 4.1.8 | Spiele ohne Lizenz gelten als geprüft, statt ewig offen zu bleiben | ✅ |
 
 ## Community
 

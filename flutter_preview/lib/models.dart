@@ -31,6 +31,7 @@ class PreviewGame {
   final bool isFree;
 
   /// v4.1.2: borrowed from the Steam family (family.dart), and why its rules keep it out of a run ("" = they don't).
+  /// v4.1.8: also `no_licence`, for any game (licence.dart).
   bool isFamily;
   String ptHold = '';
   String achHold = '';

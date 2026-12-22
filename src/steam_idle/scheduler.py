@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, price_target, refund_guard, slot_share, unlock_pacing
+from . import family, handoff, licence, price_target, refund_guard, slot_share, unlock_pacing
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -61,6 +61,7 @@ SKIP_FILTERED = "filtered"
 SKIP_REFUND = "refund"
 SKIP_NO_PRICE = "no_price"
 SKIP_FAMILY = "family"
+SKIP_LICENCE = "licence"
 
 
 def price_mode(settings: Settings) -> bool:
@@ -136,7 +137,7 @@ class Selection:
     todo: list[Game] = field(default_factory=list)
     skipped: dict[str, list[Game]] = field(default_factory=lambda: {
         SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: [],
-        SKIP_REFUND: [], SKIP_NO_PRICE: [], SKIP_FAMILY: []})
+        SKIP_REFUND: [], SKIP_NO_PRICE: [], SKIP_FAMILY: [], SKIP_LICENCE: []})
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
@@ -265,6 +266,8 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
+        elif licence.held(game.appid):
+            selection.skipped[SKIP_LICENCE].append(game)
         elif family.held(game.appid):
             selection.skipped[SKIP_FAMILY].append(game)
         elif lacks_price(game, settings):
@@ -408,6 +411,8 @@ def select_achievement_games(
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
+        elif licence.held(game.appid):
+            selection.skipped[SKIP_LICENCE].append(game)
         elif family.held(game.appid, True):
             selection.skipped[SKIP_FAMILY].append(game)
         elif game.appid in done or game.achievements_reachable_done:
@@ -611,7 +616,7 @@ class Job:
                     # the clock starts when Steam has accepted the game
                     self.started = time.monotonic()
                 self.state = parts[0]
-            if parts and parts[0] in ("finished", "stopped", "error"):
+            if parts and parts[0] in ("finished", "stopped", "error", licence.NO_LICENCE):
                 self.final_status = parts[0]
         on_line(self, line)
 
@@ -1183,6 +1188,7 @@ class Scheduler:
         """Let go of games the family rules hold back by now (v4.1.2), waiting or running.
 
         They leave the run and may come back once the rules allow them. Games started by hand stay.
+        Games without a licence go as well (v4.1.8); the result counts the borrowed ones only.
         """
         if self.fixed_seconds is not None:
             return 0
@@ -1198,12 +1204,13 @@ class Scheduler:
             self.total = max(self.finished, self.total - (before - len(self.pending)) - len(jobs))
             self._seen_appids -= out
             self._requeue -= out
+            borrowed = sum(1 for a in out if not licence.held(a))
         for job in jobs:
             job.request_stop()
-        dlog_info("sched", f"Family rules: {len(out)} game(s) left the {self.mode} run ({len(jobs)} running)")
+        dlog_info("sched", f"Family and licence rules: {len(out)} game(s) left the {self.mode} run ({len(jobs)} running)")
         self._wake.set()
         self._notify()
-        return len(out)
+        return borrowed
 
     def refresh_playtime_queue(
         self,
@@ -1327,7 +1334,7 @@ class Scheduler:
         if body.startswith("DEBUG "):
             dlog_debug("worker", f"[{job.game.appid}] {job.game.name}: {body[6:]}")
             return
-        if "STATUS error" in body or body.startswith("Achievements skipped:"):
+        if "STATUS error" in body or f"STATUS {licence.NO_LICENCE}" in body or body.startswith("Achievements skipped:"):
             sev = LVL_WARN
         elif body.startswith("Achievements: ") or body.startswith("STATUS finished") or body.startswith("STATUS stopped"):
             sev = LVL_INFO
@@ -1409,6 +1416,12 @@ class Scheduler:
                             dlog_warn("store", f"done list not saved: {exc}")
                             self.log(f"⚠ Could not save the done list ({exc.__class__.__name__}); "
                                      "it is kept in memory and saved again with the next finished game.")
+                elif job.final_status == licence.NO_LICENCE and self.fixed_seconds is None \
+                        and licence.note_refused(job.game):
+                    # v4.1.8: Steam answers but refuses this game. No error of the run, and no reason to
+                    # try it again at once; it may come back later (licence.py says when).
+                    self.finished += 1
+                    self._seen_appids.discard(job.game.appid)
                 elif job.final_status != "stopped":
                     err_msg = f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})"
                     dlog_warn("worker", f"[{job.game.appid}] {err_msg}")
@@ -1462,6 +1475,13 @@ class Scheduler:
                 if len(self.jobs) + reserved >= self._places_now(share):
                     break
                 game = self.pending[idx]
+                if (self.fixed_seconds is None and game.appid not in self._by_hand and licence.held(game.appid)):
+                    # the other run has just learned that Steam refuses it
+                    self.pending.pop(idx)
+                    self._seen_appids.discard(game.appid)
+                    self.finished += 1
+                    started = True
+                    continue
                 if share is not None:
                     if self.mode == MODE_IDLE and game.appid in self.slot_pool.wanted:
                         idx += 1  # Achievements comes first with this game

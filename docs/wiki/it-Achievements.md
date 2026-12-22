@@ -37,7 +37,8 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 
 Schede **Tutti / Aperti / Finiti / Controllati / Saltati**. *Controllati* sono giochi in cui non si è potuto sbloccare nulla (es. obiettivi protetti dal server).
 
-- **Riprova protetti:** le schede Obiettivi hanno un nuovo pulsante *🔁 Riprova protetti (n)*, come *Riprova saltati* in Free Packages. Rimanda ogni titolo da *Controllato – protetto* ad *Aperti*, e il prossimo giro Obiettivi lo ricontrolla con l'elenco attuale di Steam. Gli obiettivi che Steam segna come protetti (solo server) restano impossibili da sbloccare con qualsiasi strumento – riprovare aiuta se un gioco è stato aggiornato o qualcosa è andato storto prima. (3.3.7) Dalla 3.3.9 il pulsante *🔁 Riprova ▾* compare solo nella scheda *Controllato – protetto*, distanziato e senza numero; il suo menu offre tutti i titoli protetti, un singolo titolo si riprova con clic destro.
+- **Riprova protetti:** le schede Obiettivi hanno un nuovo pulsante *🔁 Riprova protetti (n)*, come *Riprova saltati* in Free Packages. Rimanda ogni titolo da *Verificati* ad *Aperti*, e il prossimo giro Obiettivi lo ricontrolla con l'elenco attuale di Steam. Gli obiettivi che Steam segna come protetti (solo server) restano impossibili da sbloccare con qualsiasi strumento – riprovare aiuta se un gioco è stato aggiornato o qualcosa è andato storto prima. (3.3.7) Dalla 3.3.9 il pulsante *🔁 Riprova ▾* compare solo nella scheda *Verificati*, distanziato e senza numero; il suo menu offre tutti i titoli protetti, un singolo titolo si riprova con clic destro.
+- **Nessuna licenza:** Dopo un fine settimana gratuito, un rimborso o un prestito il gioco resta nell'elenco, ma Steam non lo avvia più. Questi giochi valgono come verificati invece di fallire a ogni sessione e tornano da soli appena li possiedi. (4.1.8)
 
 ## Obiettivi protetti
 

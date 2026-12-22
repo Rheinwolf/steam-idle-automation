@@ -17,6 +17,7 @@ import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
 import 'account_switch.dart';
 import 'event_helper.dart';
+import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
 import 'other_device.dart';
 import 'schedule.dart';
@@ -106,6 +107,7 @@ class AppConfig {
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.familyOptions = kFamilyDefaults,
+    this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
     this.storePictureOptions = kStorePictureDefaults,
     this.storePicturePlace = '',
@@ -336,6 +338,9 @@ class AppConfig {
 
   /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
   final Map<String, Object> familyOptions;
+
+  /// v4.1.8: games without a licence (licence.dart).
+  final Map<String, Object> licenceOptions;
 
   /// v4.1.1: where missing game pictures come from (`pic_*` keys, see picture_finder.dart).
   final Map<String, Object> pictureOptions;
@@ -853,6 +858,7 @@ class ConfigStore {
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             familyOptions: normalizeFamily(raw),
+            licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),
             storePictureOptions: normalizeStorePictures(raw),
             storePicturePlace: '${raw['spic_place'] ?? ''}'.trim(),

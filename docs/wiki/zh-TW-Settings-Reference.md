@@ -112,6 +112,7 @@
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以破關時間為目標 (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
+| `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |

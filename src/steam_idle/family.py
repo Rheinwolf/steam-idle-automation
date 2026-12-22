@@ -28,7 +28,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import safe_store
+from . import licence, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .library import KIND_APP, KIND_FAMILY, KIND_GAME, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_login
@@ -450,6 +450,7 @@ def hold_reason(game: Game, share: Optional[Share], opts: Mapping[str, Any], *, 
 def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = None) -> dict[bool, dict[int, str]]:
     """Work out once which games stay out of the runs; :func:`held` is then a plain lookup."""
     opts, share, rows = options_from(settings), _share, list(games)
+    licence.update(rows, settings)
     for mode in (False, True):
         _held[mode] = {g.appid: why for g in rows
                        if (why := hold_reason(g, share, opts, achievements=mode, now=now))}
@@ -457,7 +458,8 @@ def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = Non
 
 
 def held(appid: int, achievements: bool = False) -> str:
-    return _held[achievements].get(appid, "")
+    """Why the game stays out of the runs; no licence (v4.1.8) comes before every family rule."""
+    return licence.held(appid) or _held[achievements].get(appid, "")
 
 
 def is_borrowed(appid: int) -> bool:
@@ -470,16 +472,16 @@ def owner_text(appid: int) -> str:
 
 
 def tip(t: Callable[..., str], appid: int) -> str:
-    """Owner and who played it last, for a borrowed game or an own one that others play."""
+    """Owner and who played it last, for a borrowed game or an own one that others play; or the missing licence."""
     share = _share
     if share is None or appid not in share.apps:
-        return ""
+        return licence.tip(t, appid)
     last, lines = share.last_other(appid), []
     if share.is_borrowed(appid):
         lines.append(t("fam_tip_owners", names=owner_text(appid)))
     if last:
         lines.append(t("fam_tip_last", name=last[0], date=time.strftime("%Y-%m-%d", time.localtime(last[1]))))
-    return "\n".join(lines)
+    return "\n".join(filter(None, (*lines, licence.tip(t, appid))))
 
 
 def shows_owner(settings: Any) -> bool:

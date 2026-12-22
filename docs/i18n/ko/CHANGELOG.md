@@ -9,6 +9,13 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### 수정 – 라이선스가 없는 게임이 계속 "열림"에 남던 문제
+- **계속 열림 대신 확인됨:** 무료 주말, 환불 또는 대여가 끝나도 게임은 목록에 남지만 Steam은 더 이상 실행하지 않습니다. 이런 게임은 매번 실패하고 *열림*으로 돌아갔습니다. 무료 주말이 끝난 Palworld가 그 예입니다. 이제 *라이선스 없음* 표시와 함께 *확인됨*으로 처리됩니다.
+- **자동으로 돌아옵니다:** 게임을 소유하는 즉시, 또는 7일 뒤 Steam에 다시 물을 때 돌아옵니다. 일수는 조정할 수 있고 확인을 끌 수도 있습니다(`config.json`의 `licence_check`, `licence_retry_days`). 직접 시작하면 항상 Steam에 다시 묻습니다.
+- **아무것도 우회하지 않습니다:** 프로그램은 이 게임들을 건드리지 않습니다. *확인됨 – 보호됨* 탭의 이름은 이제 *확인됨*입니다.
+
 ## [4.1.7] – 2026-12-22
 
 ### 추가 – Steam 상점 전체의 이미지를 미리 불러오기

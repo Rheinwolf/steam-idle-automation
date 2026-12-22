@@ -37,7 +37,8 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 
 **Tümü / Açık / Biten / Kontrol edilen / Atlanan** sekmeleri. *Kontrol edilen*, hiçbir şeyin açılamadığı oyunlardır (ör. sunucu korumalı başarımlar).
 
-- **Korumalıları yeniden dene:** Başarımlar sekmelerinde yeni bir *🔁 Korumalıları yeniden dene (n)* düğmesi var, Free Packages'taki *Atlananları yeniden dene* gibi. *Kontrol edildi – korumalı* altındaki her oyunu *Açık*'a geri gönderir ve bir sonraki Başarımlar turu onu Steam'in güncel listesine göre yeniden kontrol eder. Steam'in korumalı (yalnızca sunucu) olarak işaretlediği başarımları hiçbir araç açamaz – yeniden denemek, oyun güncellendiyse veya daha önce bir şey ters gittiyse işe yarar. (3.3.7) 3.3.9'dan beri *🔁 Yeniden dene ▾* düğmesi yalnızca *Kontrol edildi – korumalı* sekmesinde, aralıklı ve sayısız görünür; menüsü tüm korumalı oyunları sunar, tek bir oyun sağ tıkla yeniden denenir.
+- **Korumalıları yeniden dene:** Başarımlar sekmelerinde yeni bir *🔁 Korumalıları yeniden dene (n)* düğmesi var, Free Packages'taki *Atlananları yeniden dene* gibi. *Kontrol edildi* altındaki her oyunu *Açık*'a geri gönderir ve bir sonraki Başarımlar turu onu Steam'in güncel listesine göre yeniden kontrol eder. Steam'in korumalı (yalnızca sunucu) olarak işaretlediği başarımları hiçbir araç açamaz – yeniden denemek, oyun güncellendiyse veya daha önce bir şey ters gittiyse işe yarar. (3.3.7) 3.3.9'dan beri *🔁 Yeniden dene ▾* düğmesi yalnızca *Kontrol edildi* sekmesinde, aralıklı ve sayısız görünür; menüsü tüm korumalı oyunları sunar, tek bir oyun sağ tıkla yeniden denenir.
+- **Lisans yok:** Ücretsiz hafta sonu, iade veya ödünç sonrasında oyun listede kalır ama Steam onu artık başlatmaz. Böyle oyunlar her turda hata vermek yerine kontrol edilmiş sayılır ve senin olduklarında kendiliğinden geri gelir. (4.1.8)
 
 ## Korumalı başarımlar
 

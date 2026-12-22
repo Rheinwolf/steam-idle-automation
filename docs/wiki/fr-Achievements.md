@@ -37,7 +37,8 @@ Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'
 
 Onglets **Tous / Ouverts / Terminés / Vérifiés / Ignorés**. *Vérifiés* = jeux où rien n'a pu être débloqué (ex. succès protégés par le serveur).
 
-- **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifié – protégé* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant. (3.3.7) Depuis 3.3.9, le bouton *🔁 Réessayer ▾* n'apparaît que dans l'onglet *Vérifié – protégé*, à l'écart et sans nombre ; son menu propose tous les titres protégés, un seul titre se réessaie par clic droit.
+- **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifiés* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant. (3.3.7) Depuis 3.3.9, le bouton *🔁 Réessayer ▾* n'apparaît que dans l'onglet *Vérifiés*, à l'écart et sans nombre ; son menu propose tous les titres protégés, un seul titre se réessaie par clic droit.
+- **Pas de licence :** Après un week-end gratuit, un remboursement ou un prêt, le jeu reste dans la liste, mais Steam ne le lance plus. Ces jeux comptent comme vérifiés au lieu d'échouer à chaque session, et reviennent tout seuls dès que vous les possédez. (4.1.8)
 
 ## Succès protégés
 

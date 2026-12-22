@@ -6,6 +6,7 @@ import 'eta.dart';
 import 'family.dart';
 import 'l10n.dart';
 import 'price_target.dart';
+import 'licence.dart';
 import 'refund_guard.dart';
 
 /// What the playtime queue should do once it finds no more free work.
@@ -120,10 +121,11 @@ class RunControl {
   static const achievementTabs = ['all', 'open', 'done', 'checked', 'skipped'];
 
   /// The Achievements tab a game belongs to: skipped (no achievements,
-  /// excluded or held back by the family rules), done (100 %), checked (protected) or open.
+  /// excluded or held back by the family rules), done (100 %), checked (protected or no licence) or open.
   static String achievementTabOf(PreviewGame g) {
     if (g.state == GameRunState.excluded || g.achTotal == 0) return 'skipped';
     if (g.achTotal > 0 && g.achUnlocked >= g.achTotal) return 'done';
+    if (g.achHold == Licence.noLicence) return 'checked'; // v4.1.8: Steam does not start it
     if (g.achHold.isNotEmpty) return 'skipped';
     if (g.achCheckedProtected) return 'checked';
     return 'open';

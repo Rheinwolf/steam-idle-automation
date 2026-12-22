@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### Corrigido – Jogos sem licença ficavam “abertos” para sempre
+- **Verificado em vez de aberto sem fim:** depois de um fim de semana gratuito, um reembolso ou um empréstimo, o jogo continua na lista, embora o Steam não o inicie mais. Esses jogos falhavam em toda execução e voltavam para *Abertos*, por exemplo o Palworld depois do fim de semana gratuito. Agora contam como *Verificados*, com o aviso *Sem licença*.
+- **Eles voltam sozinhos:** assim que o jogo for seu, ou depois de 7 dias, quando o Steam é consultado de novo. Os dias são ajustáveis e a verificação pode ser desligada (`licence_check`, `licence_retry_days` em `config.json`). Iniciar um jogo à mão sempre consulta o Steam de novo.
+- **Nada é contornado:** o programa deixa esses jogos em paz. A aba *Verificados – protegidos* agora se chama apenas *Verificados*.
+
 ## [4.1.7] – 2026-12-22
 
 ### Novo – Imagens de toda a loja Steam com antecedência

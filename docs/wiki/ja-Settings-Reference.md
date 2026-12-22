@@ -112,6 +112,7 @@
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | クリア時間を目標にする (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB へのアクセス、ライブラリの列、IGDB に再度問い合わせるまでの日数 (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
+| `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |

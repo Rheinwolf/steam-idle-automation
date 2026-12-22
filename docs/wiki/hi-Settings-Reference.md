@@ -112,6 +112,7 @@
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | पूरा करने का समय लक्ष्य के रूप में (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB की पहुँच, लाइब्रेरी का कॉलम, IGDB से दोबारा पूछने तक के दिन (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
+| `licence_check` / `licence_retry_days` | चालू / 7 | बिना लाइसेंस वाले गेम छोड़ें / Steam से फिर पूछें (दिन बाद) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |

@@ -1287,14 +1287,14 @@ TEXTS = {
         "ach_tab_all": "All ({n})",
         "ach_tab_open": "Open ({n})",
         "ach_tab_done": "Done ({n})",
-        "ach_tab_checked": "Checked – protected ({n})",
+        "ach_tab_checked": "Checked ({n})",
         "ach_tab_skipped": "Skipped ({n})",
         "ach_retry_protected_btn": "🔁 Retry ▾",
-        "ach_retry_menu_all": "All protected titles ({n})",
+        "ach_retry_menu_all": "All checked titles ({n})",
         "ach_retry_menu_hint": "Single title: right-click it in the list",
-        "ach_retry_protected_none": "No title is in \"Checked – protected\" right now.",
-        "ach_retry_protected_confirm": "Send {n} titles from \"Checked – protected\" back to \"Open\"?\n\nThe next Achievements run checks them again against Steam's current list. Achievements Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry only helps if the game was updated or something failed before.",
-        "ach_retry_protected_done": "🔁 {n} protected titles are back in \"Open\" and will be checked again.",
+        "ach_retry_protected_none": "No title is in \"Checked\" right now.",
+        "ach_retry_protected_confirm": "Send {n} titles from \"Checked\" back to \"Open\"?\n\nThe next Achievements run checks them again against Steam's current list. Achievements Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry only helps if the game was updated or something failed before.",
+        "ach_retry_protected_done": "🔁 {n} titles are back in \"Open\" and will be checked again.",
         "free_sort_achievements": "🏆 Most Achievements first",
         "free_sort_relevance": "Relevance",
         "free_sort_newest": "Newest first",
@@ -2925,14 +2925,14 @@ TEXTS = {
         "ach_tab_all": "Alle ({n})",
         "ach_tab_open": "Offen ({n})",
         "ach_tab_done": "Fertig ({n})",
-        "ach_tab_checked": "Geprüft – geschützt ({n})",
+        "ach_tab_checked": "Geprüft ({n})",
         "ach_tab_skipped": "Übersprungen ({n})",
         "ach_retry_protected_btn": "🔁 Erneut versuchen ▾",
-        "ach_retry_menu_all": "Alle geschützten Titel ({n})",
+        "ach_retry_menu_all": "Alle geprüften Titel ({n})",
         "ach_retry_menu_hint": "Einzelner Titel: in der Liste rechtsklicken",
-        "ach_retry_protected_none": "Gerade steht kein Titel unter \"Geprüft – geschützt\".",
-        "ach_retry_protected_confirm": "{n} Titel aus \"Geprüft – geschützt\" zurück nach \"Offen\" schicken?\n\nDer nächste Achievements-Lauf prüft sie noch einmal gegen Steams aktuelle Liste. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft nur, wenn das Spiel aktualisiert wurde oder vorher etwas schiefging.",
-        "ach_retry_protected_done": "🔁 {n} geschützte Titel stehen wieder unter \"Offen\" und werden erneut geprüft.",
+        "ach_retry_protected_none": "Gerade steht kein Titel unter \"Geprüft\".",
+        "ach_retry_protected_confirm": "{n} Titel aus \"Geprüft\" zurück nach \"Offen\" schicken?\n\nDer nächste Achievements-Lauf prüft sie noch einmal gegen Steams aktuelle Liste. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft nur, wenn das Spiel aktualisiert wurde oder vorher etwas schiefging.",
+        "ach_retry_protected_done": "🔁 {n} Titel stehen wieder unter \"Offen\" und werden erneut geprüft.",
         "free_sort_achievements": "🏆 Meiste Achievements zuerst",
         "free_sort_relevance": "Relevanz",
         "free_sort_newest": "Neueste zuerst",
@@ -3346,6 +3346,12 @@ for _lang, _texts in _SLOT_SHARE_TEXTS.items():
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
 for _lang, _texts in _FAMILY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.1.8: games without a licence, also in their own file (all 17 languages)
+from .i18n_licence import TEXTS as _LICENCE_TEXTS  # noqa: E402
+
+for _lang, _texts in _LICENCE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.1.1: game pictures and the QR package, also in their own file (all 17 languages)

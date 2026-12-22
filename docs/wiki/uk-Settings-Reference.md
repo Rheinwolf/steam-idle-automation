@@ -112,6 +112,7 @@
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | час проходження як ціль (4.0.7) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | доступ до IGDB, стовпець бібліотеки, днів до нового запиту до IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
+| `licence_check` / `licence_retry_days` | увімк. / 7 | Пропускати ігри без ліцензії / Знову запитати Steam через (днів) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | увімк. / `pause` (`notify`) / `playtime, achievements, cards` | Гра на іншому пристрої |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд між перевірками / Хвилин очікування після завершення гри / Продовжити через стільки хвилин без відповіді (0 = чекати далі) |

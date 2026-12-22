@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### Opgelost – Spellen zonder licentie bleven eeuwig ‘open’
+- **Gecontroleerd in plaats van eeuwig open:** na een gratis weekend, een terugbetaling of een lening blijft een spel in de lijst, hoewel Steam het niet meer start. Zulke spellen mislukten in elke ronde en kwamen weer bij *Open*, bijvoorbeeld Palworld na het gratis weekend. Ze gelden nu als *Gecontroleerd*, met de melding *Geen licentie*.
+- **Ze komen vanzelf terug:** zodra je het spel bezit, of na 7 dagen, als Steam opnieuw wordt gevraagd. De dagen zijn instelbaar en de controle is uit te zetten (`licence_check`, `licence_retry_days` in `config.json`). Een spel met de hand starten vraagt Steam altijd opnieuw.
+- **Er wordt niets omzeild:** het programma laat deze spellen met rust. Het tabblad *Gecontroleerd – beschermd* heet nu gewoon *Gecontroleerd*.
+
 ## [4.1.7] – 2026-12-22
 
 ### Nieuw – Afbeeldingen van de hele Steam-winkel vooraf

@@ -285,7 +285,8 @@ class SteamClientSession extends SteamSession {
 
   static const clientVersion = 'SteamClient017';
   static const userStatsVersion = 'STEAMUSERSTATS_INTERFACE_VERSION012';
-  static const slotCreatePipe = 0, slotReleasePipe = 1, slotConnect = 2, slotReleaseUser = 4, slotUserStats = 13;
+  static const slotCreatePipe = 0, slotReleasePipe = 1, slotConnect = 2, slotReleaseUser = 4, slotUser = 5, slotUserStats = 13;
+  static const userVersions = ['SteamUser023', 'SteamUser021', 'SteamUser020'];
   static const slotRequest = 0, slotGetAch = 6, slotSetAch = 7, slotClearAch = 8, slotGetTime = 9;
   static const slotStore = 10, slotGetAttr = 12, slotGetNum = 14, slotGetName = 15, slotResetAll = 21;
 
@@ -352,6 +353,27 @@ class SteamClientSession extends SteamSession {
     _msg = NativeMem.alloc(32);
     _call = NativeMem.alloc(8).cast<Int32>();
     return 'steamclient';
+  }
+
+  /// Somebody is signed in *and* Steam is connected (`ISteamUser::BLoggedOn`). Without an AppID connecting also
+  /// works while nobody is signed in, so the plain connection proves nothing.
+  bool loggedOn() {
+    if (_client == nullptr || _user == 0) return false;
+    final getUser =
+        _slot(_client, slotUser).cast<NativeFunction<_GetUserStatsNative>>().asFunction<_GetUserStatsDart>();
+    for (final version in userVersions) {
+      final ver = NativeMem.cString(version);
+      final Pointer<Void> self;
+      try {
+        self = getUser(_client, _user, _pipe, ver);
+      } finally {
+        NativeMem.free(ver);
+      }
+      if (self != nullptr) {
+        return _slot(self, 1).cast<NativeFunction<_BoolSelfNative>>().asFunction<BoolSelfDart>()(self) != 0;
+      }
+    }
+    return false;
   }
 
   void _releasePipe() {

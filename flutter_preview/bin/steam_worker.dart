@@ -513,6 +513,32 @@ Future<void> main(List<String> args) async {
   });
 }
 
+/// Is it this game Steam turns away, and not every program (v4.1.8)?
+///
+/// `ConnectToGlobalUser` fails for both. A second process without an AppID gets through when Steam is online and
+/// somebody is signed in. Offline mode stays an ordinary error: Steam knows too little then.
+Future<bool> _refused(Object error, String dllPath) async {
+  if (!'$error'.contains('ConnectToGlobalUser')) return false;
+  final script = Platform.script.toFilePath();
+  final env = Map.of(Platform.environment)
+    ..removeWhere((k, _) => const {'steamappid', 'steamgameid', 'steamoverlaygameid'}.contains(k.toLowerCase()));
+  Process? child;
+  try {
+    child = await Process.start(
+      Platform.resolvedExecutable,
+      [if (script.endsWith('.dart') || script.endsWith('.dill')) script, '--appid', '480', '--probe', '--dll', dllPath],
+      environment: env,
+      includeParentEnvironment: false,
+    );
+    unawaited(child.stdout.drain<void>());
+    unawaited(child.stderr.drain<void>());
+    return await child.exitCode.timeout(const Duration(seconds: 30)) == 0;
+  } catch (_) {
+    child?.kill();
+    return false;
+  }
+}
+
 Future<void> _main(List<String> args) async {
   int? appid;
   String? dllPath;
@@ -534,6 +560,7 @@ Future<void> _main(List<String> args) async {
   var resetStats = false;
   var resetAchievements = false;
   var saveWait = 5.0;
+  var probe = false;
 
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
@@ -582,6 +609,8 @@ Future<void> _main(List<String> args) async {
       resetAchievements = true;
     } else if (a == '--save-wait' && i + 1 < args.length) {
       saveWait = double.tryParse(args[++i]) ?? 5.0;
+    } else if (a == '--probe') {
+      probe = true;
     }
   }
 
@@ -602,8 +631,25 @@ Future<void> _main(List<String> args) async {
   try {
     method = session.init();
   } catch (e) {
-    _say('ERROR $e');
-    exit(4);
+    if (probe || !await _refused(e, dllPath)) {
+      _say('ERROR $e');
+      exit(4);
+    }
+    // Steam may have been busy signing in a moment ago, so the game gets one more chance.
+    await Future<void>.delayed(const Duration(seconds: 2));
+    try {
+      session = SteamSession.open(dllPath);
+      method = session.init();
+    } catch (_) {
+      _say('STATUS no_licence appid=$appid Steam is signed in, but this account has no licence for this game');
+      exit(6);
+    }
+  }
+  if (probe) {
+    final online = session is SteamClientSession && session.loggedOn();
+    session.shutdown();
+    _say(online ? 'STATUS probe ok' : 'ERROR Steam is not signed in');
+    exit(online ? 0 : 4);
   }
   final VoidDart runCallbacks = session.runCallbacks;
 

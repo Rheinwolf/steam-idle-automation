@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### Fixed – Games without a licence stayed "open" forever
+- **Checked instead of open forever:** after a free weekend, a refund or a loan a game stays in the list although Steam no longer starts it. Such games failed in every run and went back to *Open*, for example Palworld after its free weekend. They now count as *Checked* and are marked *No licence*.
+- **They come back by themselves:** as soon as you own the game, or after 7 days, when Steam is asked again. The days are adjustable and the check can be switched off (`licence_check`, `licence_retry_days` in `config.json`). Starting a game by hand always asks Steam again.
+- **Nothing is bypassed:** the program leaves these games alone. The tab *Checked – protected* is now simply called *Checked*.
+
 ## [4.1.7] – 2026-12-22
 
 ### Added – Pictures of the whole Steam store in advance

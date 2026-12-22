@@ -565,7 +565,7 @@ class OverviewPage(QWidget):
             if row.state in ("done", "checked"):
                 add(FIF.SYNC, "lib_ctx_requeue_ach", lambda: live.requeue([row.appid], row.name))
             if row.state == "checked":
-                add(FIF.UPDATE, "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
+                add(FIF.UPDATE, "lic_retry" if row.detail else "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
         else:
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
             if row.appid < FIRST_DEMO_APPID:

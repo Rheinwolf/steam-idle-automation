@@ -6,6 +6,7 @@ import '../models.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
 import 'family.dart';
+import 'licence.dart';
 import 'price_target.dart';
 import 'run_control.dart';
 import 'steam_paths.dart';
@@ -82,7 +83,10 @@ class SteamLibraryService {
         }
       }
 
-      final pkg = await SteamVdfReader.readPackageInfo(steamDir);
+      final weekends = <int, double>{}, owned = <int>{}; // v4.1.8: games Steam does not start
+      final pkg = await SteamVdfReader.readPackageInfo(steamDir, weekends: weekends, licensed: owned);
+      await Licence.setLibrary(
+          cfg.dataDirPath.isNotEmpty ? cfg.dataDirPath : ConfigStore.activeDataDir(), sid, owned, weekends);
       final missingIds = pkg.appIds
           .where((aid) => !_systemAppIds.contains(aid) && !byId.containsKey(aid))
           .toSet();
@@ -158,6 +162,7 @@ class SteamLibraryService {
     }).toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
+    Licence.configure(cfg.licenceOptions);
     Family.updateHeld(list, cfg.familyOptions); // before anything can start
 
     DebugLogger.instance.debug(

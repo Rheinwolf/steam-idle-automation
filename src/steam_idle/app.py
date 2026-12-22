@@ -94,7 +94,7 @@ from .store_pictures_ui import StorePicturesMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -815,7 +815,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             btn.pack(side="left", padx=(0, 5))
             self._ach_tab_buttons[ach_tab] = btn
         # Like "Retry skipped ▾" in Free Packages, set apart from the tabs and without a count:
-        # a menu that sends "Checked – protected" titles back to Open. Shown only on that tab.
+        # a menu that sends "Checked" titles back to Open. Shown only on that tab.
         self.btn_ach_retry_protected = ttk.Button(self.ach_order_bar, text=t("ach_retry_protected_btn"),
                                                   style="Compact.TButton", command=self._open_ach_retry_menu)
         # v3.6.3: achievements possible with every free package redeemed
@@ -1455,8 +1455,22 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                     textvariable=self.vars["refund_guard_hours"]).pack(side="left", padx=(8, 2))
         ttk.Label(refund_row, text=t("refund_guard_hours")).pack(side="left")
         refund_row.grid(row=11, column=0, columnspan=3, sticky="w", pady=(8, 2))
-        ttk.Label(extras, text=t("refund_guard_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=12, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        guard_more = ttk.Frame(extras)
+        ttk.Label(guard_more, text=t("refund_guard_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").pack(anchor="w")
+        # v4.1.8: games Steam does not start because there is no licence
+        licence_row = ttk.Frame(guard_more)
+        self.vars["licence_check"] = tk.BooleanVar(value=s.licence_check)
+        ttk.Checkbutton(licence_row, text=t("licence_check"), variable=self.vars["licence_check"]).pack(side="left")
+        self.vars["licence_retry_days"] = tk.StringVar(value=str(s.licence_retry_days))
+        low, high = licence.LIMITS["licence_retry_days"]
+        ttk.Label(licence_row, text=t("licence_retry_days")).pack(side="left", padx=(12, 2))
+        ttk.Spinbox(licence_row, from_=low, to=high, width=5, textvariable=self.vars["licence_retry_days"]
+                    ).pack(side="left")
+        licence_row.pack(anchor="w", pady=(8, 2))
+        ttk.Label(guard_more, text=t("licence_check_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").pack(anchor="w")
+        guard_more.grid(row=12, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # L: start with Windows/macOS/Linux and carry on idling after a restart
         auto_row = ttk.Frame(extras)
         self.vars["autostart"] = tk.BooleanVar(value=autostart.is_enabled())
@@ -2403,6 +2417,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.status.set(self.t("open_steam_page", name=name))
 
     def _requeue_achievement_game(self, appid: int, name: str) -> None:
+        licence.retry([appid])
         self.ach_done.discard(appid)
         self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         dlog_info("ui", f"Re-queued achievement game appid={appid} ({name})")
@@ -2426,6 +2441,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _start_single_playtime(self, appid: int, name: str) -> None:
         if self._account_blocked():
             return
+        licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.playtime_scheduler is not None:
             snap = self.playtime_scheduler.snapshot()
@@ -2463,6 +2479,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _start_single_achievements(self, appid: int, name: str) -> None:
         if self._account_blocked():
             return
+        licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.ach_scheduler is not None:
             snap = self.ach_scheduler.snapshot()
@@ -2702,6 +2719,10 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             activebackground="#2e5c8a", activeforeground="#ffffff",
             relief="flat", bd=1,
         )
+        missing = licence.tip(t, appid)
+        if missing:
+            menu.add_command(label=missing, state="disabled")
+            menu.add_separator()
         if self.view_mode == "achievements":
             menu.add_command(
                 label=t("lib_ctx_start_ach"),
@@ -2714,7 +2735,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 )
             if self._ach_status_tab == ACH_TAB_CHECKED:
                 menu.add_command(
-                    label=t("lib_ctx_retry_protected"),
+                    label=t("lic_retry" if missing else "lib_ctx_retry_protected"),
                     command=lambda aid=appid: self.on_ach_retry_protected(only=(aid,)),
                 )
             menu.add_separator()
@@ -5253,6 +5274,16 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             pass
         if self.games:
             self._update_refund_guard(self.games)
+        before = licence.options_from(s)
+        for key, value in licence.options_from({
+                "licence_check": bool(self.vars["licence_check"].get()),
+                "licence_retry_days": str(self.vars["licence_retry_days"].get()).strip()
+                or before["licence_retry_days"]}).items():
+            setattr(s, key, value)
+        if self.games and licence.options_from(s) != before:
+            self._family_rules(self.games, True)
+            self._feed_active_schedulers(self.games)
+            self._render()
 
     def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
         """Remember when each game first appeared and hold back games that may still be refunded."""
@@ -7098,7 +7129,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             retry_btn.configure(state="normal" if self._ach_checked_count else "disabled")
 
     def _protected_appids_now(self) -> list[int]:
-        """AppIDs currently in the "Checked – protected" tab."""
+        """AppIDs currently in the "Checked" tab (protected, or without a licence)."""
         if not self.games:
             return []
         snap = self.ach_snapshot if self.ach_scheduler is not None else None
@@ -7123,7 +7154,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             menu.grab_release()
 
     def on_ach_retry_protected(self, only: Optional[Iterable[int]] = None) -> None:
-        """Send "Checked – protected" titles back to Open so the next Achievements run re-checks them.
+        """Send "Checked" titles back to Open so the next Achievements run re-checks them.
 
         ``only`` limits it to the given AppIDs (right-click on one title); otherwise all of them.
         """
@@ -7140,6 +7171,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 self.t("title"), self.t("ach_retry_protected_confirm", n=f"{len(appids):,}")):
             return
         self._ach_protected_retry = frozenset(self._ach_protected_retry | set(appids))
+        licence.retry(appids)
         for aid in appids:
             self.ach_done.discard(aid)
         self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)

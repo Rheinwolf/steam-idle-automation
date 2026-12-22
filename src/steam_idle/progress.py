@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import family
+from . import family, licence
 from .config import Settings
 from .library import Game
 from .scheduler import Snapshot, achievement_sort_key, game_target, lacks_price, passes_filter, playtime_sort_key
@@ -73,7 +73,7 @@ def count_achievement_tabs(rows: Iterable["Row"]) -> dict[str, int]:
 
 
 def checked_appids(rows: Iterable["Row"]) -> list[int]:
-    """AppIDs of the "Checked – protected" tab: every reachable achievement is done, the rest is protected."""
+    """AppIDs of the "Checked" tab: the rest is protected, or Steam refuses the game (no licence)."""
     return [r.appid for r in rows if r.state == ROW_CHECKED]
 
 
@@ -108,7 +108,7 @@ class Row:
     state: str
     played_hours: float
     fraction: float
-    detail: str = ""  # worker state, or why a family game is held back (family.HOLDS)
+    detail: str = ""  # worker state, or why a game is held back (family.HOLDS, licence.NO_LICENCE)
     unlocked: int = 0
     total_achievements: Optional[int] = None
     protected: int = 0  # server-only achievements a client cannot unlock
@@ -178,6 +178,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         else:
             fraction = job.fraction if job else 0.0
         why = family.held(game.appid) if job is None and game.appid not in pending else ""
+        if why == licence.NO_LICENCE and fraction >= 1.0:
+            why = ""  # already done: the missing licence changes nothing
         if why or not passes_filter(game, settings) or (job is None and lacks_price(game, settings)):
             state = ROW_FILTERED
         elif game.appid in excluded:
@@ -266,7 +268,10 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             fraction = 0.0
 
         why = family.held(game.appid, True) if job is None and game.appid not in pending_pos else ""
-        if why or not passes_filter(game, settings):
+        no_licence = why == licence.NO_LICENCE
+        if no_licence and (is_complete or not has_ach):
+            why = ""
+        if (why and not no_licence) or not passes_filter(game, settings):
             state = ROW_FILTERED
         elif game.appid in excluded:
             state = ROW_EXCLUDED
@@ -278,6 +283,8 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_NO_ACHIEVEMENTS
         elif is_complete:
             state = ROW_DONE
+        elif no_licence:
+            state = ROW_CHECKED  # v4.1.8: Steam refuses it, so there is nothing left to do here
         elif is_checked_partial:
             state = ROW_CHECKED
         else:
