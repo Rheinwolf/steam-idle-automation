@@ -31,7 +31,8 @@ GO, STOP = "go", "stop"                 # what the welcome screen says to the pr
 EDITION = 1                             # raise it when "only once" should show the screen once more
 
 SHOWS = ("first", "always", "never")
-STYLES = ("wall", "single", "colors")
+TIMES = ("story", "clock", "day", "night")
+CATS = ("ginger", "grey", "black", "none")
 PICKS = ("played", "random")
 DEFAULTS: dict[str, Any] = {
     "welcome_show": "first",
@@ -39,21 +40,20 @@ DEFAULTS: dict[str, Any] = {
     "welcome_animation": True,
     "welcome_intro": True,              # the opening before the choices
     "welcome_tour": True,               # the four animated pages
-    "welcome_words": True,
-    "welcome_style": "wall",
+    "welcome_camera": True,             # it looks at another corner of the room on every page
+    "welcome_time": "story",            # story = from afternoon to night while you go through the pages
+    "welcome_cat": "ginger",
     "welcome_pick": "played",
-    "welcome_pictures": 40,
+    "welcome_pictures": 15,
     "welcome_speed": 100,
-    "welcome_dim": 25,
-    "welcome_word_seconds": 2.4,
     "welcome_fps": 60,
     "welcome_auto_seconds": 0,          # 0 = wait for the button
     "welcome_skip_games": [],
 }
-LIMITS = {"welcome_pictures": (6, 120), "welcome_speed": (25, 300), "welcome_dim": (0, 80),
-          "welcome_word_seconds": (0.8, 10.0), "welcome_fps": (15, 120), "welcome_auto_seconds": (0, 300),
+LIMITS = {"welcome_pictures": (0, 60), "welcome_speed": (25, 300),
+          "welcome_fps": (15, 120), "welcome_auto_seconds": (0, 300),
           "welcome_seen": (0, 1_000_000)}
-CHOICES = {"welcome_show": SHOWS, "welcome_style": STYLES, "welcome_pick": PICKS}
+CHOICES = {"welcome_show": SHOWS, "welcome_time": TIMES, "welcome_cat": CATS, "welcome_pick": PICKS}
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -175,7 +175,6 @@ def replay() -> None:
 # What the Steam client itself keeps for its library, in the order we like them.
 TALL = ("library_600x900_2x.jpg", "library_600x900.jpg", "library_capsule.jpg")
 WIDE = ("library_header.jpg", "header.jpg")
-HERO = ("library_hero.jpg", "library_hero_2x.jpg")
 MIN_BYTES = 2048
 
 
@@ -234,8 +233,8 @@ def own_pictures(cache_dir: Path) -> dict[int, Path]:
 
 
 def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Random] = None) -> tuple[str, list[Path]]:
-    """``("tall" | "wide" | "hero", files)`` from the user's own library, nothing is loaded from the net."""
-    if opts["welcome_style"] == "colors":
+    """``("tall" | "wide", files)`` from the user's own library, nothing is loaded from the net."""
+    if not opts["welcome_pictures"]:
         return "tall", []
     steam = find_steam_folder(settings.steam_path)
     accounts = account_switch.read_accounts(steam)
@@ -244,8 +243,6 @@ def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Rand
     cached = own_pictures(cfg.CACHE_DIR)
     wide = {**{a: f for a, f in cached.items() if not played or a in played}, **steam_pictures(steam, WIDE)}
     sets = [("tall", steam_pictures(steam, TALL)), ("wide", wide), ("wide", cached)]
-    if opts["welcome_style"] == "single":
-        sets.insert(0, ("hero", steam_pictures(steam, HERO)))
     skip = set(opts["welcome_skip_games"])
     sets = [(kind, {a: f for a, f in files.items() if a not in skip}) for kind, files in sets]
     kind, files = next(((k, f) for k, f in sets if len(f) >= 6), max(sets, key=lambda s: len(s[1])))

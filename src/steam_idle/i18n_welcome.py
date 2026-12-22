@@ -1,4 +1,4 @@
-"""Texts of the welcome screen (v4.2.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the welcome screen (v4.3.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 ``KEYS`` names the lines of every language block, in the same order.
 """
@@ -9,15 +9,16 @@ wel_language wel_window wel_window_qt wel_window_classic wel_design
 wel_account wel_account_pick wel_account_none wel_account_set
 wel_key wel_key_text wel_key_get wel_id_bad wel_key_bad
 wel_next wel_back wel_start wel_start_now wel_tour wel_skip_tour wel_close wel_opening
-wel_word_run wel_word_unlock wel_word_grab wel_word_relax
+wel_room_run wel_room_unlock wel_room_grab wel_room_relax
 wel_text_run wel_text_unlock wel_text_grab wel_text_relax
 wel_unlocked wel_free wel_check_start wel_check_play wel_check_update wel_check_phone
 wel_group wel_group_hint wel_replay
 welcome_show welcome_show_first welcome_show_always welcome_show_never
-welcome_animation welcome_intro welcome_tour welcome_words
-welcome_style welcome_style_wall welcome_style_single welcome_style_colors
+welcome_animation welcome_intro welcome_tour
+welcome_time welcome_time_story welcome_time_clock welcome_time_day welcome_time_night
+welcome_cat welcome_cat_ginger welcome_cat_grey welcome_cat_black welcome_cat_none welcome_camera
 welcome_pick welcome_pick_played welcome_pick_random
-welcome_pictures welcome_speed welcome_dim welcome_word_seconds welcome_fps welcome_auto_seconds
+welcome_pictures welcome_speed welcome_fps welcome_auto_seconds
 welcome_skip_games""".split()
 
 _BLOCKS = {
@@ -48,10 +49,10 @@ Watch the introduction
 Skip the introduction
 Close
 Opening the window …
-Let it run
-Unlock
-Grab it
-Lean back
+The night shift begins
+Trophies for the shelf
+You've got mail
+Closing time
 Up to 32 games collect playtime and trading cards at the same time. No game is really started, your graphics card stays bored.
 Achievements one by one, at a pace you choose. If you like, as slowly as if you had played it all yourself.
 Free games and packages go straight into your library, with a filter for what you never wanted anyway.
@@ -72,18 +73,22 @@ Never
 Animations
 Opening with the logo
 Introduction with four pages
-Large words over the pictures
-Background
-Moving wall of your games
-One large picture at a time
-Colours only
+Time of day in the room
+Moves from afternoon to night
+Like the real clock
+Always day
+Always night
+The cat
+Ginger
+Grey
+Black
+No cat (it will remember this)
+Camera moves through the room
 Which games
 Most played first
 Random mix
 Number of pictures
 Speed of the animations (%)
-Darken the pictures (%)
-Seconds per word
 Pictures per second, at most
 Continue by itself after … seconds (0 = wait for the button)
 Never show these games (AppIDs)
@@ -115,10 +120,10 @@ Einführung ansehen
 Einführung überspringen
 Schließen
 Das Fenster wird geöffnet …
-Laufen lassen
-Freischalten
-Abstauben
-Zurücklehnen
+Die Nachtschicht beginnt
+Pokale fürs Regal
+Post ist da
+Feierabend
 Bis zu 32 Spiele sammeln gleichzeitig Spielzeit und Sammelkarten. Kein Spiel wird wirklich gestartet, deine Grafikkarte langweilt sich weiter.
 Achievements nacheinander, in dem Tempo, das du vorgibst. Auf Wunsch so gemächlich, als hättest du alles selbst durchgespielt.
 Gratisspiele und Gratis-Pakete landen direkt in deiner Bibliothek, mit Filter für alles, was du ohnehin nie wolltest.
@@ -139,18 +144,22 @@ Nie
 Animationen
 Vorspann mit dem Logo
 Einführung mit vier Seiten
-Große Wörter über den Bildern
-Hintergrund
-Bewegte Wand aus deinen Spielen
-Immer ein großes Bild
-Nur Farben
+Tageszeit im Zimmer
+Wandert vom Nachmittag zur Nacht
+Wie die echte Uhr
+Immer Tag
+Immer Nacht
+Die Katze
+Rot getigert
+Grau
+Schwarz
+Keine Katze (sie merkt sich das)
+Kamerafahrten durchs Zimmer
 Welche Spiele
 Meistgespielte zuerst
 Bunt gemischt
 Anzahl der Bilder
 Tempo der Animationen (%)
-Bilder abdunkeln (%)
-Sekunden je Wort
 Bilder pro Sekunde, höchstens
 Von selbst weiter nach … Sekunden (0 = nie)
 Diese Spiele nie zeigen (AppIDs)
@@ -182,10 +191,10 @@ Voir l'introduction
 Passer l'introduction
 Fermer
 Ouverture de la fenêtre …
-Laisser tourner
-Débloquer
-Récolter
-Se détendre
+L'équipe de nuit commence
+Des trophées pour l'étagère
+Vous avez du courrier
+Fin de journée
 Jusqu'à 32 jeux accumulent en même temps du temps de jeu et des cartes. Aucun jeu n'est vraiment lancé, votre carte graphique continue de s'ennuyer.
 Les succès un par un, au rythme que vous choisissez. Si vous voulez, aussi lentement que si vous aviez tout joué vous-même.
 Les jeux et packs gratuits arrivent directement dans votre bibliothèque, avec un filtre pour ce que vous n'avez jamais voulu.
@@ -206,18 +215,22 @@ Jamais
 Animations
 Ouverture avec le logo
 Introduction en quatre pages
-Grands mots sur les images
-Arrière-plan
-Mur animé de vos jeux
-Une grande image à la fois
-Couleurs seulement
+Heure dans la chambre
+Passe de l'après-midi à la nuit
+Comme la vraie horloge
+Toujours le jour
+Toujours la nuit
+Le chat
+Roux
+Gris
+Noir
+Pas de chat (il s'en souviendra)
+La caméra se déplace dans la chambre
 Quels jeux
 Les plus joués d'abord
 Mélange aléatoire
 Nombre d'images
 Vitesse des animations (%)
-Assombrir les images (%)
-Secondes par mot
 Images par seconde, au maximum
 Continuer tout seul après … secondes (0 = attendre le bouton)
 Ne jamais montrer ces jeux (AppID)
@@ -249,10 +262,10 @@ Ver la introducción
 Saltar la introducción
 Cerrar
 Abriendo la ventana …
-Deja correr
-Desbloquea
-Consigue
-Relájate
+Empieza el turno de noche
+Trofeos para la estantería
+Tienes correo
+Fin de la jornada
 Hasta 32 juegos acumulan a la vez tiempo de juego y cromos. Ningún juego se inicia de verdad, tu tarjeta gráfica sigue aburriéndose.
 Los logros uno a uno, al ritmo que tú marques. Si quieres, tan despacio como si lo hubieras jugado todo.
 Los juegos y paquetes gratis van directos a tu biblioteca, con un filtro para lo que nunca quisiste.
@@ -273,18 +286,22 @@ Nunca
 Animaciones
 Apertura con el logotipo
 Introducción de cuatro páginas
-Palabras grandes sobre las imágenes
-Fondo
-Muro en movimiento con tus juegos
-Una imagen grande cada vez
-Solo colores
+Hora del día en la habitación
+Pasa de la tarde a la noche
+Como el reloj real
+Siempre de día
+Siempre de noche
+El gato
+Naranja
+Gris
+Negro
+Sin gato (se acordará)
+La cámara recorre la habitación
 Qué juegos
 Primero los más jugados
 Mezcla al azar
 Número de imágenes
 Velocidad de las animaciones (%)
-Oscurecer las imágenes (%)
-Segundos por palabra
 Imágenes por segundo, como máximo
 Continuar solo tras … segundos (0 = esperar al botón)
 No mostrar nunca estos juegos (AppID)
@@ -316,10 +333,10 @@ Guarda l'introduzione
 Salta l'introduzione
 Chiudi
 Apertura della finestra …
-Lascia girare
-Sblocca
-Raccogli
-Rilassati
+Comincia il turno di notte
+Trofei per lo scaffale
+C'è posta per te
+Fine giornata
 Fino a 32 giochi accumulano insieme tempo di gioco e carte. Nessun gioco viene davvero avviato, la tua scheda grafica continua ad annoiarsi.
 Gli achievement uno alla volta, al ritmo che scegli tu. Se vuoi, con la calma di chi ha giocato tutto da solo.
 Giochi e pacchetti gratuiti finiscono subito nella tua libreria, con un filtro per ciò che non hai mai voluto.
@@ -340,18 +357,22 @@ Mai
 Animazioni
 Apertura con il logo
 Introduzione in quattro pagine
-Parole grandi sopra le immagini
-Sfondo
-Parete in movimento dei tuoi giochi
-Una grande immagine alla volta
-Solo colori
+Ora del giorno nella stanza
+Passa dal pomeriggio alla notte
+Come l'orologio reale
+Sempre giorno
+Sempre notte
+Il gatto
+Rosso
+Grigio
+Nero
+Nessun gatto (se ne ricorderà)
+La telecamera si muove nella stanza
 Quali giochi
 Prima i più giocati
 Misto casuale
 Numero di immagini
 Velocità delle animazioni (%)
-Scurisci le immagini (%)
-Secondi per parola
 Immagini al secondo, al massimo
 Continua da solo dopo … secondi (0 = attendi il pulsante)
 Non mostrare mai questi giochi (AppID)
@@ -383,10 +404,10 @@ Ver a introdução
 Pular a introdução
 Fechar
 Abrindo a janela …
-Deixe rodar
-Desbloqueie
-Resgate
-Relaxe
+Começa o turno da noite
+Troféus para a prateleira
+Chegou correio
+Fim do expediente
 Até 32 jogos acumulam tempo de jogo e cartas ao mesmo tempo. Nenhum jogo é aberto de verdade, sua placa de vídeo continua entediada.
 Conquistas uma a uma, no ritmo que você escolher. Se quiser, tão devagar como se você tivesse jogado tudo.
 Jogos e pacotes grátis vão direto para a sua biblioteca, com filtro para o que você nunca quis mesmo.
@@ -407,18 +428,22 @@ Nunca
 Animações
 Abertura com o logotipo
 Introdução com quatro páginas
-Palavras grandes sobre as imagens
-Fundo
-Parede em movimento com seus jogos
-Uma imagem grande por vez
-Só cores
+Hora do dia no quarto
+Vai da tarde até a noite
+Como o relógio real
+Sempre dia
+Sempre noite
+O gato
+Laranja
+Cinza
+Preto
+Sem gato (ele vai se lembrar)
+A câmera passeia pelo quarto
 Quais jogos
 Mais jogados primeiro
 Mistura aleatória
 Número de imagens
 Velocidade das animações (%)
-Escurecer as imagens (%)
-Segundos por palavra
 Imagens por segundo, no máximo
 Continuar sozinho após … segundos (0 = esperar o botão)
 Nunca mostrar estes jogos (AppIDs)
@@ -450,10 +475,10 @@ Introductie bekijken
 Introductie overslaan
 Sluiten
 Het venster wordt geopend …
-Laat draaien
-Ontgrendel
-Pak mee
-Leun achterover
+De nachtdienst begint
+Bekers voor op de plank
+Je hebt post
+Klaar voor vandaag
 Tot 32 games verzamelen tegelijk speeltijd en ruilkaarten. Geen enkele game wordt echt gestart, je videokaart blijft zich vervelen.
 Prestaties een voor een, in het tempo dat jij kiest. Als je wilt zo rustig alsof je alles zelf hebt uitgespeeld.
 Gratis games en pakketten gaan meteen je bibliotheek in, met een filter voor wat je toch nooit wilde.
@@ -474,18 +499,22 @@ Nooit
 Animaties
 Opening met het logo
 Introductie met vier pagina's
-Grote woorden over de afbeeldingen
-Achtergrond
-Bewegende muur van je games
-Steeds één grote afbeelding
-Alleen kleuren
+Tijd van de dag in de kamer
+Gaat van middag naar nacht
+Zoals de echte klok
+Altijd dag
+Altijd nacht
+De kat
+Rood
+Grijs
+Zwart
+Geen kat (ze onthoudt dit)
+Camera beweegt door de kamer
 Welke games
 Meest gespeeld eerst
 Willekeurig gemengd
 Aantal afbeeldingen
 Snelheid van de animaties (%)
-Afbeeldingen donkerder maken (%)
-Seconden per woord
 Beelden per seconde, maximaal
 Vanzelf verder na … seconden (0 = wachten op de knop)
 Deze games nooit tonen (AppID's)
@@ -517,10 +546,10 @@ Obejrzyj wprowadzenie
 Pomiń wprowadzenie
 Zamknij
 Otwieranie okna …
-Niech działa
-Odblokuj
-Zgarnij
-Odpocznij
+Zaczyna się nocna zmiana
+Puchary na półkę
+Przyszła poczta
+Fajrant
 Do 32 gier naraz zbiera czas gry i karty kolekcjonerskie. Żadna gra nie jest naprawdę uruchamiana, Twoja karta graficzna nadal się nudzi.
 Osiągnięcia jedno po drugim, w tempie, które wybierzesz. Jeśli chcesz, tak powoli, jakbyś sam wszystko przeszedł.
 Darmowe gry i pakiety trafiają prosto do biblioteki, z filtrem na to, czego i tak nigdy nie chciałeś.
@@ -541,18 +570,22 @@ Nigdy
 Animacje
 Czołówka z logo
 Wprowadzenie na czterech stronach
-Duże słowa na obrazkach
-Tło
-Ruchoma ściana Twoich gier
-Zawsze jeden duży obrazek
-Tylko kolory
+Pora dnia w pokoju
+Przechodzi od popołudnia do nocy
+Jak prawdziwy zegar
+Zawsze dzień
+Zawsze noc
+Kot
+Rudy
+Szary
+Czarny
+Bez kota (zapamięta to)
+Kamera porusza się po pokoju
 Które gry
 Najpierw najczęściej grane
 Losowa mieszanka
 Liczba obrazków
 Szybkość animacji (%)
-Przyciemnienie obrazków (%)
-Sekundy na słowo
 Klatki na sekundę, najwyżej
 Dalej samoczynnie po … sekundach (0 = czekaj na przycisk)
 Nigdy nie pokazuj tych gier (AppID)
@@ -584,10 +617,10 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Пропустить введение
 Закрыть
 Окно открывается …
-Пусть работает
-Открывай
-Забирай
-Отдыхай
+Начинается ночная смена
+Кубки на полку
+Вам посылка
+Конец рабочего дня
 До 32 игр одновременно набирают игровое время и карточки. Ни одна игра на самом деле не запускается, видеокарта продолжает скучать.
 Достижения одно за другим, в выбранном вами темпе. При желании так неспешно, будто вы прошли всё сами.
 Бесплатные игры и наборы попадают прямо в библиотеку, с фильтром для того, что вам и так никогда не было нужно.
@@ -608,18 +641,22 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Анимация
 Заставка с логотипом
 Введение из четырёх страниц
-Большие слова поверх картинок
-Фон
-Движущаяся стена из ваших игр
-По одной большой картинке
-Только цвета
+Время суток в комнате
+Меняется от дня к ночи
+Как на настоящих часах
+Всегда день
+Всегда ночь
+Кошка
+Рыжая
+Серая
+Чёрная
+Без кошки (она это запомнит)
+Камера движется по комнате
 Какие игры
 Сначала самые популярные у вас
 Случайный порядок
 Количество картинок
 Скорость анимации (%)
-Затемнение картинок (%)
-Секунд на слово
 Кадров в секунду, не больше
 Продолжить самостоятельно через … секунд (0 = ждать кнопку)
 Никогда не показывать эти игры (AppID)
@@ -651,10 +688,10 @@ SteamID64 має 17 цифр і починається з 7656.
 Пропустити вступ
 Закрити
 Вікно відкривається …
-Хай працює
-Відкривай
-Забирай
-Відпочивай
+Починається нічна зміна
+Кубки на полицю
+Вам посилка
+Кінець робочого дня
 До 32 ігор одночасно набирають ігровий час і картки. Жодна гра насправді не запускається, ваша відеокарта й далі нудьгує.
 Досягнення одне за одним, у темпі, який ви обрали. За бажання так неквапно, ніби ви пройшли все самі.
 Безкоштовні ігри та пакети потрапляють просто в бібліотеку, з фільтром для того, що вам і так ніколи не було потрібне.
@@ -675,18 +712,22 @@ SteamID64 має 17 цифр і починається з 7656.
 Анімація
 Заставка з логотипом
 Вступ із чотирьох сторінок
-Великі слова поверх зображень
-Тло
-Рухома стіна з ваших ігор
-По одному великому зображенню
-Лише кольори
+Час доби в кімнаті
+Змінюється від дня до ночі
+Як на справжньому годиннику
+Завжди день
+Завжди ніч
+Кішка
+Руда
+Сіра
+Чорна
+Без кішки (вона це запам'ятає)
+Камера рухається кімнатою
 Які ігри
 Спершу ті, у які грали найбільше
 Випадковий порядок
 Кількість зображень
 Швидкість анімації (%)
-Затемнення зображень (%)
-Секунд на слово
 Кадрів за секунду, не більше
 Продовжити самостійно через … секунд (0 = чекати на кнопку)
 Ніколи не показувати ці ігри (AppID)
@@ -718,10 +759,10 @@ Tanıtımı izle
 Tanıtımı geç
 Kapat
 Pencere açılıyor …
-Çalışsın
-Kilidi aç
-Topla
-Arkana yaslan
+Gece vardiyası başlıyor
+Rafa yeni kupalar
+Postan var
+Paydos
 Aynı anda 32 oyuna kadar oynama süresi ve takas kartı toplanır. Hiçbir oyun gerçekten başlatılmaz, ekran kartın sıkılmaya devam eder.
 Başarımlar tek tek, senin seçtiğin hızda. İstersen her şeyi kendin oynamışsın gibi yavaş yavaş.
 Ücretsiz oyunlar ve paketler doğrudan kütüphanene gelir, zaten hiç istemediklerin için filtreyle birlikte.
@@ -742,18 +783,22 @@ Asla
 Animasyonlar
 Logolu açılış
 Dört sayfalık tanıtım
-Resimlerin üzerinde büyük kelimeler
-Arka plan
-Oyunlarından oluşan hareketli duvar
-Her seferinde tek büyük resim
-Yalnızca renkler
+Odadaki günün saati
+Öğleden sonradan geceye geçer
+Gerçek saat gibi
+Hep gündüz
+Hep gece
+Kedi
+Sarman
+Gri
+Siyah
+Kedi yok (bunu unutmayacak)
+Kamera odada gezinir
 Hangi oyunlar
 Önce en çok oynananlar
 Rastgele karışık
 Resim sayısı
 Animasyon hızı (%)
-Resimleri karart (%)
-Kelime başına saniye
 Saniyedeki kare sayısı, en fazla
 … saniye sonra kendiliğinden devam et (0 = düğmeyi bekle)
 Bu oyunları asla gösterme (AppID)
@@ -785,10 +830,10 @@ SteamID64は17桁で、7656から始まります。
 紹介をスキップ
 閉じる
 ウィンドウを開いています …
-回しておく
-解除する
-もらう
-くつろぐ
+夜勤の始まり
+棚にトロフィーを
+お届け物です
+今日はここまで
 最大32本のゲームが同時にプレイ時間とトレーディングカードを集めます。実際に起動するゲームはなく、グラフィックボードは暇なままです。
 実績をひとつずつ、好きなペースで。お望みなら、すべて自分で遊んだかのようにゆっくりと。
 無料のゲームとパッケージがそのままライブラリへ。もともと要らないものはフィルターで除外できます。
@@ -809,18 +854,22 @@ PCと同時に起動
 アニメーション
 ロゴのオープニング
 4ページの紹介
-画像の上の大きな言葉
-背景
-自分のゲームが動く壁
-大きな画像を1枚ずつ
-色のみ
+部屋の時間帯
+午後から夜へ移り変わる
+実際の時計に合わせる
+いつも昼
+いつも夜
+猫
+茶トラ
+グレー
+黒
+猫なし（根に持ちます）
+カメラが部屋の中を動く
 表示するゲーム
 よく遊んだ順
 ランダム
 画像の数
 アニメーションの速さ（%）
-画像を暗くする（%）
-1語あたりの秒数
 1秒あたりのコマ数（上限）
 …秒後に自動で進む（0＝ボタンを待つ）
 表示しないゲーム（AppID）
@@ -852,10 +901,10 @@ SteamID64 有 17 位数字，以 7656 开头。
 跳过介绍
 关闭
 正在打开窗口 …
-挂着就好
-解锁成就
-免费领取
-安心躺平
+夜班开始
+奖杯上架
+有你的包裹
+下班啦
 最多 32 个游戏同时累积游戏时间和集换式卡牌。没有游戏会真正启动，你的显卡继续无聊。
 成就一个接一个，节奏由你决定。如果愿意，可以慢得像你亲自通关一样。
 免费游戏和礼包直接进入你的游戏库，还有筛选器挡住你本来就不想要的东西。
@@ -876,18 +925,22 @@ SteamID64 有 17 位数字，以 7656 开头。
 动画
 带标志的开场
 四页介绍
-图片上的大字
-背景
-由你的游戏组成的动态墙
-每次一张大图
-仅颜色
+房间里的时间
+从下午渐变到夜晚
+与真实时钟一致
+始终白天
+始终夜晚
+猫
+橘色
+灰色
+黑色
+没有猫（它会记仇）
+镜头在房间里移动
 哪些游戏
 玩得最多的优先
 随机混合
 图片数量
 动画速度（%）
-图片变暗（%）
-每个词的秒数
 每秒帧数上限
 … 秒后自动继续（0 = 等待按钮）
 从不显示这些游戏（AppID）
@@ -919,10 +972,10 @@ SteamID64 有 17 位數字，以 7656 開頭。
 略過介紹
 關閉
 正在開啟視窗 …
-掛著就好
-解鎖成就
-免費領取
-安心躺平
+夜班開始
+獎盃上架
+有你的包裹
+下班囉
 最多 32 款遊戲同時累積遊戲時間和交換卡片。沒有遊戲會真正啟動，你的顯示卡繼續無聊。
 成就一個接一個，節奏由你決定。如果願意，可以慢得像你親自破關一樣。
 免費遊戲和套件直接進入你的遊戲庫，還有篩選器擋住你本來就不想要的東西。
@@ -943,18 +996,22 @@ SteamID64 有 17 位數字，以 7656 開頭。
 動畫
 帶標誌的開場
 四頁介紹
-圖片上的大字
-背景
-由你的遊戲組成的動態牆
-每次一張大圖
-僅顏色
+房間裡的時間
+從下午漸變到夜晚
+與真實時鐘一致
+永遠白天
+永遠夜晚
+貓
+橘色
+灰色
+黑色
+沒有貓（牠會記仇）
+鏡頭在房間裡移動
 哪些遊戲
 玩得最多的優先
 隨機混合
 圖片數量
 動畫速度（%）
-圖片變暗（%）
-每個詞的秒數
 每秒影格數上限
 … 秒後自動繼續（0 = 等待按鈕）
 永不顯示這些遊戲（AppID）
@@ -986,10 +1043,10 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 소개 건너뛰기
 닫기
 창을 여는 중 …
-돌려 두기
-잠금 해제
-챙기기
-편히 쉬기
+야간 근무 시작
+선반에 놓을 트로피
+택배 왔어요
+퇴근 시간
 최대 32개 게임이 동시에 플레이 시간과 트레이딩 카드를 모읍니다. 실제로 실행되는 게임은 없고, 그래픽 카드는 계속 심심합니다.
 도전 과제를 하나씩, 원하는 속도로. 원한다면 직접 다 플레이한 것처럼 느긋하게.
 무료 게임과 패키지가 바로 라이브러리에 들어옵니다. 어차피 원하지 않던 것은 필터로 걸러집니다.
@@ -1010,18 +1067,22 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 애니메이션
 로고 오프닝
 네 페이지 소개
-그림 위의 큰 단어
-배경
-내 게임으로 만든 움직이는 벽
-큰 그림 한 장씩
-색상만
+방 안의 시간대
+오후에서 밤으로 바뀜
+실제 시계처럼
+항상 낮
+항상 밤
+고양이
+치즈색
+회색
+검은색
+고양이 없음 (기억해 둘 거예요)
+카메라가 방 안을 움직임
 표시할 게임
 많이 플레이한 순
 무작위
 그림 수
 애니메이션 속도 (%)
-그림 어둡게 (%)
-단어당 초
 초당 프레임 수, 최대
 … 초 후 자동으로 계속 (0 = 버튼을 기다림)
 표시하지 않을 게임 (AppID)
@@ -1053,10 +1114,10 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 تخطَّ المقدمة
 إغلاق
 يجري فتح النافذة …
-دعها تعمل
-افتح الإنجازات
-اغتنم المجاني
-استرخِ
+تبدأ المناوبة الليلية
+كؤوس للرف
+وصل البريد
+انتهى الدوام
 حتى 32 لعبة تجمع وقت اللعب وبطاقات التبادل في آن واحد. لا تُشغَّل أي لعبة فعليًا، وتبقى بطاقة الرسوميات في مللها.
 الإنجازات واحدًا تلو الآخر بالوتيرة التي تختارها. وإن أردت، ببطء كأنك لعبت كل شيء بنفسك.
 الألعاب والحزم المجانية تصل مباشرة إلى مكتبتك، مع مرشّح لما لم ترده أصلًا.
@@ -1077,18 +1138,22 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 الحركات
 افتتاحية مع الشعار
 مقدمة من أربع صفحات
-كلمات كبيرة فوق الصور
-الخلفية
-جدار متحرك من ألعابك
-صورة كبيرة واحدة في كل مرة
-ألوان فقط
+وقت اليوم في الغرفة
+ينتقل من العصر إلى الليل
+مثل الساعة الحقيقية
+نهار دائمًا
+ليل دائمًا
+القطة
+برتقالية
+رمادية
+سوداء
+بلا قطة (ستتذكر ذلك)
+الكاميرا تتحرك في الغرفة
 أي الألعاب
 الأكثر لعبًا أولًا
 مزيج عشوائي
 عدد الصور
 سرعة الحركات (%)
-تعتيم الصور (%)
-ثوانٍ لكل كلمة
 الإطارات في الثانية كحد أقصى
 المتابعة تلقائيًا بعد … ثانية (0 = انتظار الزر)
 عدم إظهار هذه الألعاب أبدًا (AppID)
@@ -1120,10 +1185,10 @@ SteamID64 में 17 अंक होते हैं और यह 7656 स�
 परिचय छोड़ें
 बंद करें
 विंडो खुल रही है …
-चलने दें
-अनलॉक करें
-मुफ़्त पाएँ
-आराम करें
+रात की पाली शुरू
+शेल्फ़ के लिए ट्रॉफ़ियाँ
+आपकी डाक आई है
+काम ख़त्म
 एक साथ 32 तक गेम खेल समय और ट्रेडिंग कार्ड जमा करते हैं। कोई गेम सच में शुरू नहीं होता, आपका ग्राफ़िक्स कार्ड ऊबता रहता है।
 उपलब्धियाँ एक-एक करके, आपकी चुनी गति से। चाहें तो इतनी धीरे, मानो आपने सब कुछ खुद खेला हो।
 मुफ़्त गेम और पैकेज सीधे आपकी लाइब्रेरी में आते हैं, और जो आपको कभी चाहिए ही नहीं था उसके लिए फ़िल्टर है।
@@ -1144,18 +1209,22 @@ SteamID64 में 17 अंक होते हैं और यह 7656 स�
 एनिमेशन
 लोगो के साथ शुरुआत
 चार पन्नों का परिचय
-चित्रों पर बड़े शब्द
-पृष्ठभूमि
-आपके गेम की चलती दीवार
-एक बार में एक बड़ा चित्र
-केवल रंग
+कमरे में दिन का समय
+दोपहर से रात तक बदलता है
+असली घड़ी की तरह
+हमेशा दिन
+हमेशा रात
+बिल्ली
+नारंगी
+स्लेटी
+काली
+बिल्ली नहीं (वह याद रखेगी)
+कैमरा कमरे में घूमता है
 कौन से गेम
 सबसे ज़्यादा खेले गए पहले
 मिला-जुला
 चित्रों की संख्या
 एनिमेशन की गति (%)
-चित्रों को गहरा करें (%)
-प्रति शब्द सेकंड
 प्रति सेकंड फ़्रेम, अधिकतम
 … सेकंड बाद अपने आप आगे (0 = बटन का इंतज़ार)
 ये गेम कभी न दिखाएँ (AppID)

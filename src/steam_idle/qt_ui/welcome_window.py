@@ -1,4 +1,4 @@
-"""The welcome screen (v4.2.7): choices on the left, the user's own library in motion on the right.
+"""The welcome screen (v4.3.0): a painted room to look into, and a bar with the choices below it.
 
 A program of its own, started by :mod:`steam_idle.welcome`. It says ``go`` or ``stop`` on its
 standard output and closes when its standard input ends, i.e. when the main window is there.
@@ -14,18 +14,19 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QPoint, QPointF, QPropertyAnimation, QRect, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QLinearGradient, QPainter, QPainterPath, QPalette, QPen, QPixmap
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
-                               QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
 
 from .. import account_switch, config as cfg, welcome, window_choice
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, Translator, decimal_comma
 from ..library import find_steam_folder
 from . import designs
-from .welcome_scenes import Look, tick
+from .welcome_room import TITLES, Look, tick
 from .welcome_stage import Stage
 
 SIZE, LEAST = QSize(1180, 720), QSize(800, 540)
-MARGIN = 20
+MARGIN = 18
+BAR, NARROW = 196, 1080           # height of the bar; below this width its columns stand on top of each other
 KEY_PAGE = "https://steamcommunity.com/dev/apikey"
 CLASSIC_COLORS = designs.Design("classic", "", "dark", ("#1b2838", "#171a21"), "#66c0f4", ("#66c0f4", "#1a9fff", "#a4d007"))
 WAIT_FOR_WINDOW = 45_000        # ms; then the screen goes even without an answer
@@ -149,62 +150,62 @@ def round_picture(file: Path, size: int, ratio: float) -> QPixmap:
 
 
 class Panel(QFrame):
-    """The card with the choices. Everything in it is a normal control, reachable with the keyboard."""
+    """The bar with the choices. Everything in it is a normal control, reachable with the keyboard."""
 
     def __init__(self, win: "WelcomeWindow") -> None:
         super().__init__(win)
         self.win = win
         self.setObjectName("panel")
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(30, 24, 30, 22)
-        lay.setSpacing(12)
-        head = QHBoxLayout()
-        self.logo = QLabel()
-        self.logo.setPixmap(win.icon_pixmap(28))
-        self.brand = QLabel("Steam Idle Automation")
-        self.brand.setObjectName("brand")
-        head.addWidget(self.logo)
-        head.addWidget(self.brand, 1)
-        lay.addLayout(head)
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(26, 15, 22, 15)
+        lay.setSpacing(24)
+        self.columns: list[QBoxLayout] = []
         self.stack = QStackedWidget()
         lay.addWidget(self.stack, 1)
         self.stack.addWidget(self._choices())
         self.stack.addWidget(self._account())
         self.tour_labels = [self._tour_page() for _ in range(4)]
-        self.waiting = QLabel()
-        self.waiting.setObjectName("title")
-        self.waiting.setWordWrap(True)
-        self.waiting.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.stack.addWidget(self.waiting)
+        self.side = QWidget()
+        self.side.setObjectName("page")
+        self.side.setFixedWidth(196)
+        way = QVBoxLayout(self.side)
+        way.setContentsMargins(0, 0, 0, 0)
+        way.setSpacing(8)
         self.dots = Dots(6)
-        lay.addWidget(self.dots)
-        self.main = QPushButton()
+        way.addWidget(self.dots, 0, Qt.AlignmentFlag.AlignHCenter)
+        way.addStretch(1)
+        self.main, self.other, self.back = QPushButton(), QPushButton(), QPushButton()
         self.main.setObjectName("main")
         self.main.setDefault(True)
-        self.main.clicked.connect(win.forward)
-        lay.addWidget(self.main)
-        row = QHBoxLayout()
-        row.setSpacing(8)
-        self.back = QPushButton()
-        self.back.clicked.connect(win.backward)
-        self.other = QPushButton()
-        self.other.clicked.connect(win.other_way)
-        for b in (self.back, self.other):
-            b.setObjectName("quiet")
-            row.addWidget(b, 1)
-        lay.addLayout(row)
-        for b in (self.main, self.back, self.other):
+        for b, action in ((self.main, win.forward), (self.other, win.other_way), (self.back, win.backward)):
+            if b is not self.main:
+                b.setObjectName("quiet")
+            b.clicked.connect(action)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
+            way.addWidget(b)
+        way.addStretch(1)
+        lay.addWidget(self.side)
 
     # -- pages -----------------------------------------------------------------------------
-    def _page(self) -> tuple[QWidget, QVBoxLayout]:
-        """A page that scrolls on small screens instead of cutting something off."""
+    def _page(self, *widths: int) -> tuple[QWidget, list[QVBoxLayout]]:
+        """A page of columns; it scrolls on small screens instead of cutting something off."""
         page = QWidget()
         page.setObjectName("page")
-        lay = QVBoxLayout(page)
-        lay.setContentsMargins(0, 0, 4, 0)
-        lay.setSpacing(9)
-        return page, lay
+        row = QBoxLayout(QBoxLayout.Direction.LeftToRight, page)
+        row.setContentsMargins(0, 0, 4, 0)
+        row.setSpacing(24)
+        self.columns.append(row)
+        out = []
+        for width in widths:
+            lay = QVBoxLayout()
+            lay.setSpacing(6)
+            row.addLayout(lay, width)
+            out.append(lay)
+        return page, out
+
+    def arrange(self, narrow: bool) -> None:
+        for row in self.columns:
+            row.setDirection(QBoxLayout.Direction.TopToBottom if narrow else QBoxLayout.Direction.LeftToRight)
 
     def _scrolled(self, page: QWidget) -> QScrollArea:
         area = QScrollArea()
@@ -224,8 +225,9 @@ class Panel(QFrame):
 
     def _choices(self) -> QWidget:
         win = self.win
-        page, lay = self._page()
-        self.title, self.intro = self._label("title", lay), self._label("text", lay)
+        page, (words, lay, colors) = self._page(24, 27, 31)
+        self.title, self.intro = self._label("title", words), self._label("text", words)
+        words.addStretch(1)
         self.language_label = self._label("caption", lay)
         self.language = Choice()
         # As wide as the panel, not as its longest entry: Windows fonts need more room.
@@ -242,7 +244,7 @@ class Panel(QFrame):
         self.windows = QButtonGroup(self)
         self.window_tiles = {}
         for kind, design in ((window_choice.QT, designs.BY_KEY["fluent"]), (window_choice.CLASSIC, CLASSIC_COLORS)):
-            tile = Tile(design, "", QSize(166, 78), lambda: win.design)
+            tile = Tile(design, "", QSize(166, 72), lambda: win.design)
             tile.setMinimumWidth(90)
             tile.setChecked(win.settings.ui_window == kind)
             tile.clicked.connect(lambda _c=False, k=kind: win.choose_window(k))
@@ -253,52 +255,63 @@ class Panel(QFrame):
         self.design_box = QWidget()
         box = QVBoxLayout(self.design_box)
         box.setContentsMargins(0, 0, 0, 0)
-        box.setSpacing(9)
+        box.setSpacing(6)
         self.design_label = self._label("caption", box)
         grid = QGridLayout()
         grid.setSpacing(8)
         self.design_group = QButtonGroup(self)
         shown = [d for d in designs.DESIGNS if d.key != "custom"]
         for i, d in enumerate(shown):
-            tile = Tile(d, d.name, QSize(62, 40), lambda: win.design)
+            tile = Tile(d, d.name, QSize(62, 38), lambda: win.design)
             tile.setMinimumWidth(40)
             tile.setChecked(win.settings.qt_design == d.key)
             tile.clicked.connect(lambda _c=False, k=d.key: win.choose_design(k))
             self.design_group.addButton(tile)
             grid.addWidget(tile, i // 5, i % 5)
         box.addLayout(grid)
-        lay.addWidget(self.design_box)
         lay.addStretch(1)
+        colors.addWidget(self.design_box)
+        colors.addStretch(1)
         return self._scrolled(page)
 
     def _account(self) -> QWidget:
         win = self.win
-        page, lay = self._page()
-        self.account_title, self.account_text = self._label("title", lay), self._label("text", lay)
+        page, (words, middle, lay) = self._page(24, 26, 30)
+        self.account_title, self.account_text = self._label("title", words), self._label("text", words)
+        words.addStretch(1)
+        people = QGridLayout()
+        people.setSpacing(7)
         self.accounts = QButtonGroup(self)
         self.account_buttons: list[QPushButton] = []
         fixed = win.settings.steam_id
-        for acc in ([a for a in win.accounts if a.steam_id == fixed] if fixed else win.accounts[:6]):
+        shown = [a for a in win.accounts if a.steam_id == fixed] if fixed else win.accounts[:6]
+        for i, acc in enumerate(shown):
             b = QPushButton("  " + acc.name.replace("&", "&&"))
             b.setObjectName("account")
             b.setCheckable(True)
-            b.setIconSize(QSize(34, 34))
+            b.setIconSize(QSize(30, 30))
+            b.setToolTip(acc.name)
+            b.setMinimumWidth(60)
             file = welcome.avatar(win.steam, acc.steam_id)
             if file:
-                b.setIcon(QIcon(round_picture(file, 34, win.devicePixelRatioF())))
+                b.setIcon(QIcon(round_picture(file, 30, win.devicePixelRatioF())))
             b.setChecked(acc.steam_id == (fixed or win.accounts[0].steam_id))
             b.setProperty("steam_id", acc.steam_id)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             self.accounts.addButton(b)
             self.account_buttons.append(b)
-            lay.addWidget(b)
+            # up to three stand below each other, more side by side
+            people.addWidget(b, i // 2 if len(shown) > 3 else i, i % 2 if len(shown) > 3 else 0)
+        middle.addLayout(people)
         self.by_hand = QLineEdit(fixed)
         self.by_hand.setPlaceholderText("7656119…")
         self.by_hand.setMaxLength(17)
         self.by_hand.setReadOnly(bool(fixed))
         self.by_hand.setVisible(not self.account_buttons)
         self.by_hand.textEdited.connect(lambda _x: self.check())
-        lay.addWidget(self.by_hand)
+        middle.addWidget(self.by_hand)
+        self.problem = self._label("problem", middle)
+        middle.addStretch(1)
         self.key_label, self.key_text = self._label("caption", lay), self._label("text", lay)
         row = QHBoxLayout()
         self.key = QLineEdit(win.settings.api_key)
@@ -310,15 +323,14 @@ class Panel(QFrame):
         row.addWidget(self.key, 1)
         row.addWidget(self.key_get)
         lay.addLayout(row)
-        self.problem = self._label("problem", lay)
         lay.addStretch(1)
         return self._scrolled(page)
 
     def _tour_page(self) -> tuple[QLabel, QLabel, QLabel]:
-        page, lay = self._page()
-        lay.addStretch(2)
+        page, (lay,) = self._page(1)
+        lay.addStretch(1)
         step, title, text = (self._label(n, lay) for n in ("caption", "big", "lead"))
-        lay.addStretch(3)
+        lay.addStretch(1)
         self.stack.addWidget(self._scrolled(page))
         return step, title, text
 
@@ -360,9 +372,8 @@ class Panel(QFrame):
         for i, (step, title, text) in enumerate(self.tour_labels):
             name = ("run", "unlock", "grab", "relax")[i]
             step.setText(f"{i + 1} / 4")
-            title.setText(t("wel_word_" + name))
+            title.setText(t(TITLES[i]))
             text.setText(t("wel_text_" + name))
-        self.waiting.setText(t("wel_opening"))
         if self.problem.text():
             self.check()
 
@@ -394,7 +405,7 @@ class Panel(QFrame):
         g.setColorAt(1, QColor(c2))
         p.setPen(QPen(QColor(255, 255, 255, 40) if dark else QColor(0, 0, 0, 30), 1))
         p.setBrush(g)
-        p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, .5, -.5, -.5), 20, 20)
+        p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, .5, -.5, -.5), 18, 18)
 
 
 class CloseButton(QPushButton):
@@ -438,7 +449,7 @@ class WelcomeWindow(QWidget):
         self._icon = QPixmap(_icon_file())
         self.setWindowTitle("Steam Idle Automation")
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.stage = Stage(self, self.opts, self._look(), self._icon)
+        self.stage = Stage(self, self.opts, self._look())
         self.panel = Panel(self)
         self.close_button = CloseButton(self)
         self.close_button.clicked.connect(self.close)
@@ -465,26 +476,16 @@ class WelcomeWindow(QWidget):
                                   designs.valid_color(self.settings.qt_accent, d.accent), d.glow)
         return d
 
-    def icon_pixmap(self, size: int) -> QPixmap:
-        if self._icon.isNull():
-            return QPixmap()
-        r = self.devicePixelRatioF()
-        pix = self._icon.scaled(round(size * r), round(size * r), Qt.AspectRatioMode.KeepAspectRatio,
-                                Qt.TransformationMode.SmoothTransformation)
-        pix.setDevicePixelRatio(r)
-        return pix
-
     def _look(self) -> Look:
-        d = self.design
-        return Look(QColor(d.accent), [QColor(c) for c in d.glow], QFont(QApplication.font()),
-                    text=self.t, comma=decimal_comma(self.t.language))
+        d, dark = self.design, is_dark(self.design)
+        screen = d.bg if d.bg[0] else (("#20242d", "#0d0f14") if dark else ("#dfe8f3", "#b9c9de"))
+        return Look(QColor(d.accent), [QColor(c) for c in d.glow], QFont(QApplication.font()), text=self.t,
+                    comma=decimal_comma(self.t.language), classic=self.settings.ui_window == window_choice.CLASSIC,
+                    screen=screen, dark=dark, icon=self._icon)
 
     def _apply_design(self) -> None:
         d, dark = self.design, is_dark(self.design)
-        look = self._look()
-        look.covers = self.stage.look.covers
-        bg = d.bg if d.bg[0] else (("#20242d", "#0d0f14") if dark else ("#dfe8f3", "#b9c9de"))
-        self.stage.set_look(look, bg, dark)
+        self.stage.set_look(self._look())
         ink, soft = ("#f2f5f9", "#aab4c2") if dark else ("#18202b", "#55606f")
         field = "rgba(255,255,255,0.08)" if dark else "rgba(255,255,255,0.9)"
         edge = "rgba(255,255,255,0.16)" if dark else "rgba(0,0,0,0.18)"
@@ -495,25 +496,24 @@ class WelcomeWindow(QWidget):
         self.panel.setStyleSheet(f"""
             QWidget {{ color: {ink}; font-size: 14px; }}
             #page, QScrollArea, QStackedWidget {{ background: transparent; }}
-            #brand {{ font-size: 14px; font-weight: 600; }}
-            #title {{ font-size: 25px; font-weight: 800; }}
-            #big {{ font-size: 32px; font-weight: 800; }}
+            #title {{ font-size: 23px; font-weight: 800; }}
+            #big {{ font-size: 28px; font-weight: 800; }}
             #lead {{ color: {soft}; font-size: 16px; }}
-            #text {{ color: {soft}; font-size: 14px; }}
-            #caption {{ color: {accent.name() if dark else accent.darker(125).name()}; font-size: 12px; font-weight: 700; padding-top: 5px; }}
+            #text {{ color: {soft}; font-size: 13px; }}
+            #caption {{ color: {accent.name() if dark else accent.darker(125).name()}; font-size: 12px; font-weight: 700; }}
             #problem {{ color: {'#ff8f8a' if dark else '#b3261e'}; font-size: 13px; }}
-            QComboBox, QLineEdit {{ background: {field}; border: 1px solid {edge}; border-radius: 9px; padding: 8px 11px; }}
+            QComboBox, QLineEdit {{ background: {field}; border: 1px solid {edge}; border-radius: 9px; padding: 6px 11px; }}
             QComboBox:focus, QLineEdit:focus {{ border: 1px solid {accent.name()}; }}
             QComboBox::drop-down {{ border: none; width: 26px; }}
             QComboBox QAbstractItemView {{ background: {listing}; border: 1px solid {edge}; padding: 4px;
                                            selection-background-color: {accent.name()}; selection-color: {on_accent}; }}
             #main {{ background: {accent.name()}; color: {on_accent}; border: 2px solid transparent; border-radius: 13px;
-                     padding: 12px; font-size: 16px; font-weight: 700; }}
+                     padding: 11px; font-size: 16px; font-weight: 700; }}
             #main:hover {{ background: {accent.lighter(112).name()}; }}
             #main:focus {{ border: 2px solid {ink}; }}
             #quiet {{ background: {field}; border: 1px solid {edge}; border-radius: 10px; padding: 8px 12px; font-size: 13px; }}
             #quiet:hover, #account:hover, #quiet:focus {{ border: 1px solid {accent.name()}; }}
-            #account {{ background: {field}; border: 1px solid {edge}; border-radius: 11px; padding: 8px 12px;
+            #account {{ background: {field}; border: 1px solid {edge}; border-radius: 11px; padding: 5px 10px;
                         text-align: left; font-weight: 600; }}
             #account:checked {{ border: 2px solid {accent.name()}; }}
             QScrollBar:vertical {{ background: transparent; width: 6px; }}
@@ -533,8 +533,10 @@ class WelcomeWindow(QWidget):
 
     # -- places --------------------------------------------------------------------------------------
     def resizeEvent(self, _e) -> None:  # noqa: N802
-        wide = min(410, max(330, round(self.width() * .36)))
-        self._panel_rect = QRect(MARGIN, MARGIN, wide, self.height() - 2 * MARGIN)
+        narrow = self.width() < NARROW
+        high = min(BAR + 50 * narrow, round(self.height() * .48))
+        self._panel_rect = QRect(MARGIN, self.height() - high - MARGIN, self.width() - 2 * MARGIN, high)
+        self.panel.arrange(narrow)
         self.stage.panel = self._panel_rect
         self.stage.setGeometry(self.rect())
         self.panel.resize(self._panel_rect.size())
@@ -544,7 +546,7 @@ class WelcomeWindow(QWidget):
     def _move_panel(self, part: float) -> None:
         if part > 0:
             r = self._panel_rect
-            self.panel.move(round(r.x() - (1 - part) * (r.right() + 30)), r.y())
+            self.panel.move(r.x(), round(r.y() + (1 - part) * (r.height() + 2 * MARGIN)))
             self.panel.show()
 
     def showEvent(self, e) -> None:  # noqa: N802
@@ -622,11 +624,11 @@ class WelcomeWindow(QWidget):
             cfg.save_settings(s)
         except Exception as exc:  # noqa: BLE001 - the program must open all the same
             print(f"could not save: {exc}", file=sys.stderr)
-        self.panel.stack.setCurrentIndex(self.panel.stack.count() - 1)
-        for w in (self.panel.dots, self.panel.main, self.panel.back, self.panel.other, self.close_button):
-            w.hide()
+        self.panel.hide()               # the monitor says what happens now
+        self.close_button.hide()
+        self.stage.panel = QRect()
         self.stage.leaving = True
-        self.stage.set_page(-1)
+        self.stage.set_page(self.stage.page)
         QTimer.singleShot(WAIT_FOR_WINDOW, self.leave)
         self.answered.emit(welcome.GO)
 
@@ -681,6 +683,8 @@ class WelcomeWindow(QWidget):
         self._stop_counting()
         if not self.stage.over:
             self.stage.skip()
+        elif self.stage.poke(e.position()):
+            pass
         elif e.button() == Qt.MouseButton.LeftButton and self.windowHandle():
             self.windowHandle().startSystemMove()
 

@@ -1,4 +1,4 @@
-"""Welcome screen (v4.2.7) as a real Qt window: choices, account, introduction, handover, drawing."""
+"""Welcome screen (v4.3.0) as a real Qt window: choices, account, introduction, handover, drawing."""
 import importlib.util
 import os
 import subprocess
@@ -145,11 +145,10 @@ class WelcomeWindowTest(unittest.TestCase):
 
     def test_every_page_is_drawn_in_every_way(self):
         for options in ({}, {"language": "ar", "qt_design": "sand"}, {"welcome_animation": False},
-                        {"welcome_style": "colors", "welcome_words": False}, {"ui_window": "classic"}):
+                        {"welcome_pictures": 0, "welcome_cat": "none", "welcome_time": "clock"},
+                        {"ui_window": "classic", "welcome_camera": False, "welcome_cat": "black"}):
             win = self.window(**options)
             win.load_pictures()
-            if options.get("welcome_style") != "colors":
-                self.until(lambda: win.stage._strips)
             for page in range(6):
                 win.go_to(page)
                 self.assertFalse(win.grab().isNull())
@@ -173,6 +172,29 @@ class WelcomeWindowTest(unittest.TestCase):
                          for w in area.widget().findChildren(QWidget) if w.isVisible()}
                 self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(),
                                      (lang, page, needs))
+                if win.width() >= self.ww.NARROW:
+                    self.assertLessEqual(area.widget().sizeHint().height(), area.viewport().height() + 40, (lang, page))
+
+    def test_the_room_follows_the_choices(self):
+        from PySide6.QtCore import QPointF
+        win = self.window(qt_design="ice")
+        stage = win.stage
+        win.choose_window("classic")
+        self.assertTrue(stage.look.classic, "the monitor shows the chosen window")
+        cat = stage._matrix(stage._camera()).map(QPointF(158, 300))
+        self.assertTrue(stage.poke(cat), "the cat wakes up")
+        self.assertFalse(stage.poke(QPointF(5, 5)))
+        win.go_to(3)
+        self.assertNotEqual(stage._goal, stage._came_from)
+        self.until(lambda: stage._camera() == stage._goal)
+        self.assertEqual(stage._night_goal(), .66)
+        stage.opts["welcome_time"] = "day"
+        self.assertEqual(stage._night_goal(), 0)
+
+    def test_night_comes_in_the_evening(self):
+        from steam_idle.qt_ui.welcome_stage import night_now
+        self.assertEqual([night_now(h) for h in (0, 5, 12, 16.9, 23)], [1, 1, 0, 0, 1])
+        self.assertTrue(0 < night_now(19) < 1)
 
     def test_calm_mode_needs_no_timer(self):
         win = self.window(welcome_animation=False)

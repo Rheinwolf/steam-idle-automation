@@ -1,4 +1,4 @@
-"""Settings group "Welcome screen" (v4.2.7) of the classic window: the options of :mod:`welcome`.
+"""Settings group "Welcome screen" (v4.3.0) of the classic window: the options of :mod:`welcome`.
 
 A mixin like the shared places, so ``app.py`` only calls :meth:`_build_welcome_group` and
 :meth:`_welcome_apply`.
@@ -11,10 +11,10 @@ from tkinter import ttk
 from . import welcome
 from .config import parse_excluded
 
-BASIC = ("welcome_show", "welcome_animation", "welcome_style", "welcome_pick")
-ADVANCED = ("welcome_intro", "welcome_tour", "welcome_words", "welcome_pictures", "welcome_speed",
-            "welcome_word_seconds", "welcome_fps", "welcome_dim", "welcome_auto_seconds", "welcome_skip_games")
-STEPS = {"welcome_speed": 25, "welcome_word_seconds": .2, "welcome_fps": 5, "welcome_dim": 5}
+BASIC = ("welcome_show", "welcome_animation", "welcome_time", "welcome_cat", "welcome_pick")
+ADVANCED = ("welcome_intro", "welcome_tour", "welcome_camera", "welcome_pictures", "welcome_speed", "welcome_fps",
+            "welcome_auto_seconds", "welcome_skip_games")
+STEPS = {"welcome_speed": 25, "welcome_fps": 5}
 
 
 class WelcomeMixin:

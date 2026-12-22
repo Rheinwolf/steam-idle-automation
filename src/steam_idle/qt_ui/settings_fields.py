@@ -244,7 +244,7 @@ def _welcome_moves(s: Settings) -> bool:
 
 
 def _welcome_pictures(s: Settings) -> bool:
-    return s.welcome_style != "colors"
+    return s.welcome_pictures > 0
 
 
 def _sgdb(s: Settings) -> bool:
@@ -541,19 +541,18 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(
             choice("welcome_show", _pairs("welcome_show_", welcome.SHOWS)),
             switch("welcome_animation"),
-            choice("welcome_style", _pairs("welcome_style_", welcome.STYLES)),
+            choice("welcome_time", _pairs("welcome_time_", welcome.TIMES)),
+            choice("welcome_cat", _pairs("welcome_cat_", welcome.CATS)),
             choice("welcome_pick", _pairs("welcome_pick_", welcome.PICKS), needs=_welcome_pictures),
             Part("welcome", ("wel_replay",)),
         ), hint="wel_group_hint"),
         Section(items=(
             switch("welcome_intro", needs=_welcome_moves),
             switch("welcome_tour"),
-            switch("welcome_words"),
-            number("welcome_pictures", *welcome.LIMITS["welcome_pictures"], needs=_welcome_pictures),
+            switch("welcome_camera", needs=_welcome_moves),
+            number("welcome_pictures", *welcome.LIMITS["welcome_pictures"]),
             number("welcome_speed", *welcome.LIMITS["welcome_speed"], 25, needs=_welcome_moves),
-            number("welcome_word_seconds", *welcome.LIMITS["welcome_word_seconds"], .2, digits=1, needs=_welcome_moves),
             number("welcome_fps", *welcome.LIMITS["welcome_fps"], 5, needs=_welcome_moves),
-            number("welcome_dim", *welcome.LIMITS["welcome_dim"], 5),
             number("welcome_auto_seconds", *welcome.LIMITS["welcome_auto_seconds"]),
             Field("welcome_skip_games", IDS, clean=cfg.parse_excluded, needs=_welcome_pictures),
         ), advanced=True),

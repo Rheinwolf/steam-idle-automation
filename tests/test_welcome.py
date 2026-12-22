@@ -1,4 +1,4 @@
-"""Welcome screen (v4.2.7), the part without Qt: when it opens, its options, its pictures, the handover."""
+"""Welcome screen (v4.3.0), the part without Qt: when it opens, its options, its pictures, the handover."""
 import os
 import random
 import sys
@@ -21,13 +21,13 @@ class OptionsTest(unittest.TestCase):
     def test_nonsense_becomes_something_that_works(self):
         got = welcome.options_from({"welcome_show": "sometimes", "welcome_speed": 9999, "welcome_fps": "abc",
                                     "welcome_tour": "yes", "welcome_skip_games": ["10", "x", 20],
-                                    "welcome_word_seconds": float("inf")})
+                                    "welcome_auto_seconds": float("inf"), "welcome_cat": "dog"})
         self.assertEqual(got["welcome_show"], "first")
         self.assertEqual(got["welcome_speed"], 300)
         self.assertEqual(got["welcome_fps"], 60)
         self.assertIs(got["welcome_tour"], True)
         self.assertEqual(got["welcome_skip_games"], [10, 20])
-        self.assertLessEqual(got["welcome_word_seconds"], 10)
+        self.assertEqual((got["welcome_auto_seconds"], got["welcome_cat"]), (0, "ginger"))
 
     def test_every_language_has_every_text(self):
         self.assertEqual(len(TEXTS), 17)
@@ -149,14 +149,10 @@ class PicturesTest(unittest.TestCase):
         self.assertEqual(self.choose(welcome_pictures=3), ("tall", {5, 6, 7}))
         self.assertEqual(self.choose(welcome_pictures=3, welcome_skip_games=[6]), ("tall", {5, 7, 8}))
         self.assertEqual(len(self.choose(welcome_pick="random", welcome_pictures=9)[1]), 9)
-        self.assertEqual(self.choose(welcome_style="colors"), ("tall", set()))
+        self.assertEqual(self.choose(welcome_pictures=0), ("tall", set()))
 
-    def test_large_pictures_and_no_pictures(self):
+    def test_no_pictures(self):
         self.assertEqual(self.choose(), ("tall", set()))
-        for appid in range(1, 9):
-            self.put(f"{appid}/library_600x900.jpg")
-            self.put(f"{appid}/library_hero.jpg")
-        self.assertEqual(self.choose(welcome_style="single")[0], "hero")
 
     def test_own_cache_helps_out(self):
         folder = self.own / welcome.pictures.FOLDER
