@@ -155,7 +155,7 @@ class Engine:
     def _sync_secrets(self) -> None:
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
-                                  s.free_sessionid, s.free_steam_login_secure])
+                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:

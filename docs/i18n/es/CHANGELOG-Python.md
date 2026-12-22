@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.6.8] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
+
 ## [1.6.6] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

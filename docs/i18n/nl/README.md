@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 1.6.5 | Snelste 100 % in je bibliotheek, gids zoeken voor elke achievement, grafiek van je ontgrendelingen | ✅ |
 | 1.6.6 | Vrije achievement-plekken voor speeltijd gebruiken | ✅ |
 | 1.6.7 | Flutter-programma: direct na een update bruikbaar, lopende games blijven zichtbaar, venster opent op de juiste monitor | ✅ |
+| 1.6.8 | Ontbrekende spelafbeeldingen van Steam en SteamGridDB, afbeeldingen in de Python-bibliotheeklijst | ✅ |
 
 ## Community
 
@@ -296,4 +297,4 @@ Dit project is alleen bedoeld voor gebruik met **je eigen** Steam-account. Speel
 
 [MIT](../../../LICENSE) – alleen de Engelse licentietekst is juridisch bindend.
 
-Het kant-en-klare Python-programma bevat ook PySide6 (LGPLv3) en PySide6-Fluent-Widgets (GPLv3) en wordt daarom onder de voorwaarden van de GPLv3 verspreid. De broncode in deze repository blijft MIT.
+Het kant-en-klare Python-programma bevat ook PySide6 (LGPLv3) en PySide6-Fluent-Widgets (GPLv3) en wordt daarom onder de voorwaarden van de GPLv3 verspreid. De broncode in deze repository blijft MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

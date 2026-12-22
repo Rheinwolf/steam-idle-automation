@@ -26,6 +26,7 @@ from .cheat_dialog import CheatDialog
 from .common import IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, plain, tell
 from .free_page import FreePage
 from .glow import GlowOverlay
+from .list_pictures import Pictures
 from .live import Live
 from .log_page import LogPage
 from .media_page import MediaPage
@@ -297,6 +298,7 @@ class MainWindow(FluentWindow):
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
         self.live = Live(settings, self)
+        self.pictures = Pictures(settings, self.live.engine.log, self)
         self.steam_login = SteamLogin(self)
         self.background = Background(self)
         self.live.event_note.connect(self._event_note)
@@ -517,6 +519,8 @@ class MainWindow(FluentWindow):
             self.settings_page.apply_look()
         if attr in ("close_action", "minimize_to_tray"):
             self.background.sync()
+        if attr.startswith("pic_") or attr == "sgdb_key":
+            self.pictures.configure()
         self._changed.add(attr)
         self._save_timer.start()
 
@@ -563,6 +567,7 @@ class MainWindow(FluentWindow):
         self.background.remove_icon()
         self.flush()
         self.steam_login.stop()
+        self.pictures.stop()
         self.live.stop()   # main() waits until every game is closed properly
         super().closeEvent(e)
         self.left.emit()

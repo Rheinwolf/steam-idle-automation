@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 1.6.5 | Kütüphanedeki en hızlı %100, her başarım için rehber arama, açtığın başarımların grafiği | ✅ |
 | 1.6.6 | Boş başarım yerlerini oyun süresi için kullan | ✅ |
 | 1.6.7 | Flutter programı: güncellemeden hemen sonra kullanılabilir, çalışan oyunlar görünür kalır, pencere doğru monitörde açılır | ✅ |
+| 1.6.8 | Eksik oyun resimleri Steam ve SteamGridDB'den, Python kütüphane listesinde resimler | ✅ |
 
 ## Topluluk
 
@@ -296,4 +297,4 @@ Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama s
 
 [MIT](../../../LICENSE) – yalnızca lisansın İngilizce metni hukuken bağlayıcıdır.
 
-Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır.
+Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

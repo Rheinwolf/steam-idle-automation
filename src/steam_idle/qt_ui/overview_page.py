@@ -28,6 +28,7 @@ from .extras_view import open_quickest
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
+from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
 from .storage_dialog import open_preview
 from .tables import ColumnSearch, ListDelegate, StatCard
@@ -206,6 +207,7 @@ class OverviewPage(QWidget):
         self.model = LibraryModel(t, self)
         self.table = TableView(self)
         self.table.delegate = ListDelegate(self.table, COL_PROGRESS)
+        self.table.delegate.pictures = self.model.pictures = win.pictures
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.model)
         self.table.setBorderVisible(True)
@@ -227,6 +229,10 @@ class OverviewPage(QWidget):
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
         self.table.setColumnHidden(COL_BEAT, True)   # until a time is known
+        rows = self.model.rows
+        self.visible_rows = VisibleRows(self.table, win.pictures, lambda i: rows()[i].appid if i < len(rows()) else None,
+                                        self._scrolling)
+        self.table.delegate.no_picture = self.visible_rows.painted_without
         self.column_search = ColumnSearch(self, self.table, COLUMNS, t)
         self.column_search.changed.connect(self.apply_search)
         root.addWidget(self.column_search)

@@ -24,6 +24,7 @@ app = QApplication([])
 s = cfg.load_settings()
 s.steam_path, s.extra_appids, s.max_parallel = sys.argv[1], [220, 400, 620], 2
 s.hours_per_game, s.skip_above_hours, s.cleanup_steam_leftovers, s.language = 50, 50, False, "en"
+s.pic_library = False   # no questions to the real Steam
 cfg.save_settings(s)
 from steam_idle.qt_ui import window as qw
 win = qw.MainWindow(s, Translator("en"))

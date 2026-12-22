@@ -42,6 +42,7 @@ class LibraryModel(QAbstractTableModel):
         self.needle = ""
         self.kinds = {KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA}
         self.tab = ACH_TAB_ALL
+        self.pictures = None                   # list_pictures.Pictures: names who made a picture
         self.queries: dict[int, str] = {}      # column -> text of its own search box
 
     # -- content ----------------------------------------------------------------
@@ -154,7 +155,8 @@ class LibraryModel(QAbstractTableModel):
         if role == ROW_ROLE:
             return r
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_NAME:
-            return f"{r.name}\nAppID {r.appid}"
+            author = self.pictures.author(r.appid) if self.pictures is not None else ""
+            return f"{r.name}\nAppID {r.appid}" + (f"\n{self._t('pic_by', name=author)}" if author else "")
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_BEAT:
             return beat_times.tip(self._t, r.appid) or None
         return None

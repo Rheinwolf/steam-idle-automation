@@ -91,7 +91,7 @@ from .slot_share_ui import SlotShareMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -3124,14 +3124,18 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         tls = server.tls if server is not None and server.encrypted else None
         url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token,
                                        tls.fingerprint if tls else "", self.settings.remote_pair_secret)
-        qr = qrcodegen.QrCode.encode_text(url, qrcodegen.QrCode.Ecc.MEDIUM)
-        n = qr.get_size()
         size = int(canvas.cget("width"))
+        rows = qr.matrix(url)
+        if rows is None:
+            canvas.create_text(size / 2, size / 2, text=self.t("qr_missing", package=qr.PACKAGE), width=size - 20,
+                               fill="black")
+            return
+        n = len(rows)
         border = 10
         cell = (size - 2 * border) / n
         for y in range(n):
             for x in range(n):
-                if qr.get_module(x, y):
+                if rows[y][x]:
                     x0, y0 = border + x * cell, border + y * cell
                     canvas.create_rectangle(x0, y0, x0 + cell + 0.5, y0 + cell + 0.5, fill="black", width=0)
 
@@ -4195,7 +4199,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret))
+                                s.igdb_client_secret, s.sgdb_key))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()

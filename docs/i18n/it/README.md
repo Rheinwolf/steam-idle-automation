@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 1.6.5 | 100 % più rapidi della libreria, ricerca di una guida per ogni achievement, grafico dei tuoi sblocchi | ✅ |
 | 1.6.6 | Usa i posti achievement liberi per il tempo di gioco | ✅ |
 | 1.6.7 | Programma Flutter: utilizzabile subito dopo un aggiornamento, giochi in esecuzione sempre visibili, finestra sul monitor giusto | ✅ |
+| 1.6.8 | Immagini mancanti dei giochi da Steam e SteamGridDB, immagini nell'elenco della libreria Python | ✅ |
 
 ## Comunità
 
@@ -296,4 +297,4 @@ Questo progetto è pensato solo per il **tuo** account Steam. Accumulare tempo d
 
 [MIT](../../../LICENSE) – solo il testo inglese della licenza è giuridicamente vincolante.
 
-Il programma Python pronto contiene anche PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e viene quindi distribuito secondo i termini della GPLv3. Il codice sorgente in questo repository resta MIT.
+Il programma Python pronto contiene anche PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e viene quindi distribuito secondo i termini della GPLv3. Il codice sorgente in questo repository resta MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

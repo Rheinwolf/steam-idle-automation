@@ -242,7 +242,7 @@ def cmd_quit(args) -> int:
 
 # -- phone remote ---------------------------------------------------------------------------------------
 def cmd_remote(args) -> int:
-    from . import qrcodegen, remote_server, remote_tls
+    from . import qr, remote_server, remote_tls
     if args.switch in ("on", "off"):
         code = _config_set("remote_enabled", args.switch == "on", quiet=True)
         if code != EXIT_OK:
@@ -275,11 +275,14 @@ def cmd_remote(args) -> int:
     out(f"Pairing code  {remote_server.pretty_token(s.remote_token)}")
     if len(ips) > 1:
         out(f"Also          {', '.join(ips[1:])}")
-    if not args.no_qr:
+    rows = None if args.no_qr else qr.matrix(url, strong=False)
+    if rows is None and not args.no_qr:
+        out(f"No QR code: the Python package '{qr.PACKAGE}' is missing (pip install {qr.PACKAGE}). "
+            "Type the address and the code into the phone app.")
+    if rows is not None:
         out("Scan with the phone app (keep it to yourself, it is the key to your remote):")
-        qr = qrcodegen.QrCode.encode_text(url, qrcodegen.QrCode.Ecc.LOW)
-        n = qr.get_size()
-        dark = [[qr.get_module(x, y) for x in range(-2, n + 2)] for y in range(-2, n + 3)]
+        n = len(rows)
+        dark = [[0 <= x < n and 0 <= y < n and rows[y][x] for x in range(-2, n + 2)] for y in range(-2, n + 3)]
         for y in range(0, len(dark) - 1, 2):  # two rows per line; light modules are drawn (dark terminals)
             out("".join(" ▄▀█"[2 * (not up) + (not down)] for up, down in zip(dark[y], dark[y + 1])))
     return EXIT_OK
