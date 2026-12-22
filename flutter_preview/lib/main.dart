@@ -91,8 +91,10 @@ import 'core/catalog.dart';
 import 'cheat_dialog.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/picture_finder.dart';
 import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
+import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
 import 'unlock_pacing_card.dart';
 
@@ -323,6 +325,8 @@ class _PreviewShellState extends State<PreviewShell>
   String _extrasSid = '';
   // v4.0.9: shared places (slot_share.dart)
   Map<String, Object> _shareOpts = Map.of(kShareDefaults);
+  Map<String, Object> _pictureOpts = Map.of(kPictureDefaults); // v4.1.1: picture_finder.dart
+  final _sgdbKeyCtrl = TextEditingController();
   final ShareLoan _shareLoan = ShareLoan();
   Set<int> _shareWanted = {}; // achievement games that start next
   final Set<int> _shareStopping = {}; // playtime games that are just making room
@@ -2809,6 +2813,7 @@ class _PreviewShellState extends State<PreviewShell>
     _priceMaxCtrl.dispose();
     _priceCountryCtrl.dispose();
     _itadKeyCtrl.dispose();
+    _sgdbKeyCtrl.dispose();
     _igdbIdCtrl.dispose();
     _igdbSecretCtrl.dispose();
     _refundHoursCtrl.dispose();
@@ -2998,6 +3003,7 @@ class _PreviewShellState extends State<PreviewShell>
       'api_key': _apiKeyCtrl.text.trim(),
       'itad_key': _itadKeyCtrl.text.trim(),
       'igdb_client_secret': _igdbSecretCtrl.text.trim(),
+      'sgdb_key': _sgdbKeyCtrl.text.trim(),
       'remote_token': _remoteToken,
       'remote_pair_secret': _remotePairSecret,
       if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
@@ -3054,6 +3060,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (secrets['api_key'] != null) _apiKeyCtrl.text = secrets['api_key']!;
       if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
       if (secrets['igdb_client_secret'] != null) _igdbSecretCtrl.text = secrets['igdb_client_secret']!;
+      if (secrets['sgdb_key'] != null) _sgdbKeyCtrl.text = secrets['sgdb_key']!;
       if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
       if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
       if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
@@ -7693,6 +7700,7 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.remotePairSecret,
         userState.config.itadKey,
         userState.config.igdbClientSecret,
+        userState.config.sgdbKey,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -7705,6 +7713,8 @@ class _PreviewShellState extends State<PreviewShell>
       CoverCache.instance.configure(
         dataDir: userState.config.dataDirPath,
         mode: userState.config.coverCacheMode,
+        options: userState.config.pictureOptions,
+        key: userState.config.sgdbKey,
       );
       _eta = await EtaEngine.load(userState.config.dataDirPath);
       final sz = await DebugLogger.instance.fileSizeLabel();
@@ -7911,6 +7921,8 @@ class _PreviewShellState extends State<PreviewShell>
           _paceOpts = Map.of(userState.config.paceOptions);
           _extraOpts = Map.of(userState.config.extrasOptions);
           _shareOpts = Map.of(userState.config.shareOptions);
+          _pictureOpts = Map.of(userState.config.pictureOptions);
+          _sgdbKeyCtrl.text = userState.config.sgdbKey;
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -8504,6 +8516,7 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.remotePairSecret,
       _userConfig.itadKey,
       _userConfig.igdbClientSecret,
+      _userConfig.sgdbKey,
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
@@ -8545,6 +8558,7 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.remotePairSecret,
         _userConfig.itadKey,
         _userConfig.igdbClientSecret,
+        _userConfig.sgdbKey,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -8602,6 +8616,14 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() => _shareOpts = next);
     _saveUiPref(next);
     if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  /// v4.1.1: the picture sources count at once; pictures that were missing are looked for again.
+  void _picturesChanged(Map<String, Object> next) {
+    setState(() => _pictureOpts = next);
+    final key = _sgdbKeyCtrl.text.trim();
+    CoverCache.instance.configure(dataDir: _cacheDataDir, mode: _coverCacheMode, options: next, key: key);
+    _saveUiPref({...next, 'sgdb_key': key});
   }
 
   /// Places Playtime may use right now (0 while Achievements needs all of them).
@@ -13385,6 +13407,8 @@ class _PreviewShellState extends State<PreviewShell>
       ...UnlockPacing.normalize(_paceOpts),
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
+      ...PictureFinder.normalize(_pictureOpts),
+      'sgdb_key': _sgdbKeyCtrl.text.trim(),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -15722,6 +15746,17 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                   ),
               ],
+            ),
+            const SizedBox(height: 10),
+            PictureSourcesCard(
+              key: ValueKey('pictures_card_$_accGen'),
+              palette: p,
+              options: _pictureOpts,
+              sgdbKey: _sgdbKeyCtrl,
+              keyRefused: CoverCache.instance.finder.keyRefused,
+              fromSteamGridDb: CoverCache.instance.finder.fromSteamGridDb,
+              onChanged: _picturesChanged,
+              openUrl: _openWebUrl,
             ),
             const SizedBox(height: 10),
             Text(
