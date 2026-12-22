@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 1.7.1 | Tüm değişiklik günlüğünü kendi dilinizde gösteren güncelleme penceresi; tamamlanmamış sürümler atlanır | ✅ |
 | 1.7.2 | Yeni pencere: akıcı kaydırma, beklemesiz filtreler, önceden yüklenen resimler; pencere değişince oyunlar çalışmaya devam eder | ✅ |
 | 1.7.3 | Kurulum, oyunlar çalışırken günceller | ✅ |
+| 1.7.4 | İsterseniz tüm Steam mağazasının resimleri önceden: boyut önce ölçülür, duraklatılır ve sürdürülür | ✅ |
 
 ## Topluluk
 

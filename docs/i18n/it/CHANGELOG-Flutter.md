@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [1.7.4] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
+
 ## [1.7.3] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

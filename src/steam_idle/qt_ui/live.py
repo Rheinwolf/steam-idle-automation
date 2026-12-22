@@ -26,6 +26,7 @@ from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
+from ..engine_pictures import PicturesMixin
 from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load, load_eta_stats,
                    playtime_load)
 from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
@@ -83,7 +84,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
+class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -108,6 +109,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog)
         self._extras_init()
+        self._pictures_init()
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
@@ -167,6 +169,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self._accounts_shutdown()
         self.free.close(wait=5.0)
         self._catalog_shutdown()
+        self._pictures_shutdown()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
@@ -182,6 +185,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self._extras_tick(now)
         self.steam_events.tick(now)
         self._catalog_tick(now)
+        self._pictures_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
             if self._active_since is not None:
@@ -279,6 +283,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self.free.forget_owned()
         self.free._changed()
         self._catalog_library()
+        self.store_pictures.refresh()
 
     # -- settings ---------------------------------------------------------------
     def options_changed(self, keys: set[str]) -> None:
@@ -293,6 +298,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self.free.options_changed(keys)
         self._extras_options(keys)
         self._catalog_options(keys)
+        self._pictures_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
         if any(k.startswith("schedule_") for k in keys):
@@ -625,6 +631,7 @@ class Live(QObject):
     tags = Signal(object)             # Steam's tag names have arrived
     catalog = Signal(object)          # engine_catalog.CatalogStatus
     ludusavi = Signal(object)         # ludusavi.FetchResult
+    store_pictures = Signal(object)   # store_pictures.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     event_note = Signal(str, str)     # title, text for the tray bubble
@@ -643,7 +650,7 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
-                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

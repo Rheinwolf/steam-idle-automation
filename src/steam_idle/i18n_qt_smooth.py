@@ -86,14 +86,14 @@ _ROWS = {
         "جلب الصور الناقصة للمكتبة كلها من Steam في الخلفية (موصى به)",
         "पूरी लाइब्रेरी की छूटी हुई तस्वीरें बैकग्राउंड में Steam से लाएँ (अनुशंसित)"),
     "qt_pic_memory_mb": (
-        "Memory for pictures (MB, 64 recommended)", "Arbeitsspeicher für Bilder (MB, 64 empfohlen)",
-        "Mémoire pour les images (Mo, 64 recommandé)", "Memoria para imágenes (MB, 64 recomendado)",
-        "Memoria per le immagini (MB, 64 consigliato)", "Memória para imagens (MB, 64 recomendado)",
-        "Geheugen voor afbeeldingen (MB, 64 aanbevolen)", "Pamięć na obrazki (MB, zalecane 64)",
-        "Память для картинок (МБ, рекомендуется 64)", "Пам'ять для зображень (МБ, рекомендовано 64)",
-        "Resimler için bellek (MB, 64 önerilir)", "画像用メモリ（MB、推奨64）", "图片占用内存（MB，推荐 64）",
-        "圖片佔用記憶體（MB，建議 64）", "이미지용 메모리(MB, 64 권장)", "ذاكرة الصور (ميغابايت، 64 موصى به)",
-        "तस्वीरों के लिए मेमोरी (MB, 64 अनुशंसित)"),
+        "Memory for pictures (MB, 256 recommended)", "Arbeitsspeicher für Bilder (MB, 256 empfohlen)",
+        "Mémoire pour les images (Mo, 256 recommandé)", "Memoria para imágenes (MB, 256 recomendado)",
+        "Memoria per le immagini (MB, 256 consigliato)", "Memória para imagens (MB, 256 recomendado)",
+        "Geheugen voor afbeeldingen (MB, 256 aanbevolen)", "Pamięć na obrazki (MB, zalecane 256)",
+        "Память для картинок (МБ, рекомендуется 256)", "Пам'ять для зображень (МБ, рекомендовано 256)",
+        "Resimler için bellek (MB, 256 önerilir)", "画像用メモリ（MB、推奨256）", "图片占用内存（MB，推荐 256）",
+        "圖片佔用記憶體（MB，建議 256）", "이미지용 메모리(MB, 256 권장)", "ذاكرة الصور (ميغابايت، 256 موصى به)",
+        "तस्वीरों के लिए मेमोरी (MB, 256 अनुशंसित)"),
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

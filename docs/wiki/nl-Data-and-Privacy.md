@@ -15,6 +15,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `steam_catalog.json` (1.1.9) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 1.1.9: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
 | `steam_cache.db` (1.3.1) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
 | `cover_cache/` (1.6.8) | Spelafbeeldingen (Steam, SteamGridDB) |
+| `store_pictures.db` (1.7.4) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (1.6.9) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache.json` (1.7.1) | Wijzigingen, geladen van GitHub |
 | `own_games.json` (1.7.2) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |

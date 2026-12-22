@@ -15,6 +15,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `steam_catalog.json` (1.1.9) | wszystkie pamięci podręczne, we własnym folderze (domyślnie `<folder danych>\cache`, do zmiany w ustawieniach); nowość w 1.1.9: `steam_catalog.json` = każda aplikacja Steam z liczbą osiągnięć |
 | `steam_cache.db` (1.3.1) | każda pamięć podręczna w jednym pliku SQLite w folderze cache (katalog, sprawdzanie profilu, wyszukiwanie Free Packages, szczegóły sklepu, ceny, tagi, rodzaje licencji); powyższe pliki JSON są przejmowane raz i potem usuwane. *Ustawienia → Zarządzanie cache*: odśwież, usuń, eksportuj do JSON, tylko RAM |
 | `cover_cache/` (1.6.8) | Obrazki gier (Steam, SteamGridDB) |
+| `store_pictures.db` (1.7.4) | Obrazki całego sklepu Steam, tylko jeśli je włączysz |
 | `family.json` (1.6.9) | Rodzina Steam: członkowie, wspólne gry, ostatnio grane |
 | `changelog_cache.json` (1.7.1) | Lista zmian, pobrane z GitHuba |
 | `own_games.json` (1.7.2) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |

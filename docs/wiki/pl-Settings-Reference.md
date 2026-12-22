@@ -66,7 +66,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
 | `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | wł. / wł. / 64 | Python: Po uruchomieniu wczytaj wszystkie zapisane obrazki do pamięci (zalecane) / Pobieraj w tle ze Steam brakujące obrazki całej biblioteki (zalecane) / Pamięć na obrazki (MB, zalecane 64), 16–1024 (1.7.2) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | wł. / wł. / 256 | Python: Po uruchomieniu wczytaj wszystkie zapisane obrazki do pamięci (zalecane) / Pobieraj w tle ze Steam brakujące obrazki całej biblioteki (zalecane) / Pamięć na obrazki (MB, zalecane 256), 8–8192 (1.7.2, 1.7.4) |
+| `pic_store_lists` | wł. | Pokazuj obrazki także w wyszukiwarce sklepu i w Free Packages (1.7.4) |
+| `spic_on` / `spic_paused` | wył. / wył. | Obrazki z całego sklepu Steam / Wstrzymane przez ciebie (1.7.4) |
+| `spic_scope` | `store` | Które obrazki: `store` = Cały sklep (najpierw biblioteka i lista życzeń), `library` = Tylko moja biblioteka, `wishlist` = Tylko moja lista życzeń (1.7.4) |
+| `spic_size` | `normal` | Rozmiar obrazków: `small` = Mały, 231 x 87 (około 12 KB każdy), `normal` = Normalny, 460 x 215 (około 42 KB każdy, zalecane), `large` = Duży, 920 x 430 (około 95 KB każdy) (1.7.4) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | wł. / wł. / wł. / wł. / wł. / wł. | Obrazki gier / Obrazki DLC / Obrazki wersji demo / Obrazki oprogramowania / Cała reszta (ścieżki dźwiękowe, wideo, mody, sprzęt) / Także to, co jeszcze się nie ukazało (1.7.4) |
+| `spic_min_reviews` | 0 | Tylko gry z co najmniej tyloma recenzjami (0 = wszystkie) (1.7.4) |
+| `spic_folder` | "" | Gdzie leżą te obrazki (1.7.4) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Najwięcej miejsca na te obrazki (GB, 0 = bez limitu) / Zawsze zostaw wolne na dysku (GB) (1.7.4) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Obrazki jednocześnie (zalecane 6) / Najwięcej obrazków na sekundę (zalecane 20, oszczędza serwery Steam) / Limit prędkości (Mbit/s, 0 = brak) (1.7.4) |
+| `spic_when` | `always` | Kiedy pobierać: `always` = Zawsze, w tle (zalecane), `idle` = Tylko gdy aplikacja nic innego nie robi, `window` = Tylko w określonych godzinach (1.7.4) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | Od (godzina, 0–23) / Do (godzina, 0–23) (1.7.4) |
+| `spic_pause_playing` / `spic_refresh_days` | wł. / 90 | Wstrzymaj, gdy gram (zalecane) / Szukaj zmienionych obrazków po (dniach, 0 = nigdy) (1.7.4) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | wł. / wł. / wł. / wł. / wł. | Rodzina Steam (pożyczone gry) (1.6.9) – Odczytuj rodzinę Steam / Rodzina (pożyczone) / Pokaż też gry do pożyczenia, w które nigdy nie grałem / Pokaż kolumnę „Właściciel” w bibliotece / Odczytuj, kto w co i kiedy grał |
 | `family_idle` / `family_achievements` | wył. / wył. | Uruchamiaj pożyczone gry (czas gry) / Odblokowuj osiągnięcia w pożyczonych grach |
 | `family_quiet_days` | 14 | Zostaw grę w spokoju, jeśli inni grali w nią w ostatnich … dniach (0 = wył.) [0–365] |

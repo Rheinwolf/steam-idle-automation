@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 1.7.1 | Okno aktualizacji z całą listą zmian w twoim języku; nieukończone wydania są pomijane | ✅ |
 | 1.7.2 | Nowe okno: płynne przewijanie, filtry bez czekania, obrazki wczytane z wyprzedzeniem; gry działają dalej przy zmianie okna | ✅ |
 | 1.7.3 | Setup aktualizuje, gdy gry są uruchomione | ✅ |
+| 1.7.4 | Na życzenie obrazki całego sklepu Steam z wyprzedzeniem: rozmiar zmierzony wcześniej, pauza i kontynuacja | ✅ |
 
 ## Społeczność
 

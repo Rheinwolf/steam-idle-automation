@@ -3354,6 +3354,12 @@ from .i18n_pictures import TEXTS as _PICTURES_TEXTS  # noqa: E402
 for _lang, _texts in _PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v1.7.4: pictures of the whole Steam store, also in their own file (all 17 languages)
+from .i18n_store_pictures import TEXTS as _STORE_PICTURES_TEXTS  # noqa: E402
+
+for _lang, _texts in _STORE_PICTURES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v1.7.1: update window with the change log, also in their own file (all 17 languages)
 from .i18n_updates import TEXTS as _UPDATES_TEXTS  # noqa: E402
 

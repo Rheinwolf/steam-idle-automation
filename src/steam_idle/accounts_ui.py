@@ -362,6 +362,7 @@ class AccountsMixin:
         self._pace_reload()
         self._share_reload()
         self._family_reload()
+        self._spic_reload()
         family.set_current(family.UNKNOWN, None)
         if "name_filter" in v:      # last: its trace reads the other filters
             v["name_filter"].set(name_filter)

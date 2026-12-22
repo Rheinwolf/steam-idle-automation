@@ -169,6 +169,7 @@ class FreePage(QWidget):
             Column(t("free_col_status"), self._state_text, 100, color=lambda e: ROW_TEXTS.get(e[1], ("", ""))[1]),
             Column(t("free_col_detail"), lambda e: e[2])), lambda e: e[0].key, t, self)
         self.table = self.list.table
+        self.list.show_pictures(win.pictures, 1, lambda e: e[0].filter_appid or 0)
         self.list.activated.connect(self.open_store)
         self.list.menu.connect(lambda entry, pos: self._context_menu(entry, pos))
         root.addWidget(self.list, 1)
