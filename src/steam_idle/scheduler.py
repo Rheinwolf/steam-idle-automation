@@ -71,8 +71,14 @@ def combo_mode(settings: Settings) -> bool:
     return price_target.normalize_mode(getattr(settings, "target_mode", "hours")) == price_target.TARGET_COMBO
 
 
-def uses_prices(settings: Settings) -> bool:
-    return price_mode(settings) or combo_mode(settings)
+def beat_mode(settings: Settings) -> bool:
+    """True when each game runs as long as people need to finish it (``beat_times``)."""
+    return price_target.normalize_mode(getattr(settings, "target_mode", "hours")) == price_target.TARGET_BEAT
+
+
+def own_targets(settings: Settings) -> bool:
+    """True when every game has its own target (price, combined or playthrough time)."""
+    return price_target.per_game(getattr(settings, "target_mode", "hours"))
 
 
 def game_target(appid: int, settings: Settings) -> float:
@@ -82,6 +88,8 @@ def game_target(appid: int, settings: Settings) -> float:
     a price (free, not sold, not loaded yet) has no target there and is not idled.
     In combo mode a game with a price uses that target and every other title
     (free games, apps, tools, games without a price) the fixed target playtime.
+    In playthrough mode the target is the time people need to finish the game; what
+    happens to games without such a time is the setting ``beat_missing``.
     """
     fixed = max(0.0, float(settings.skip_above_hours or 0.0))
     if price_mode(settings):
@@ -90,6 +98,10 @@ def game_target(appid: int, settings: Settings) -> float:
         if not price_target.is_active():
             return 0.0  # prices not loaded yet: wait instead of guessing
         return price_target.target_for(appid) or fixed
+    if beat_mode(settings):
+        if not price_target.is_active():
+            return 0.0  # times not loaded yet
+        return price_target.target_for(appid) or (fixed if settings.beat_missing == "fixed" else 0.0)
     return fixed
 
 
@@ -101,7 +113,7 @@ def lacks_price(game: Game, settings: Settings) -> bool:
     """
     if price_mode(settings):
         return not price_target.target_for(game.appid)
-    if combo_mode(settings):
+    if combo_mode(settings) or beat_mode(settings):
         return game_target(game.appid, settings) <= 0
     return False
 
@@ -161,7 +173,7 @@ def reaches_target(game: Game, settings: Settings) -> bool:
 
 
 def is_endless_mode(settings: Settings) -> bool:
-    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not uses_prices(settings)
+    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not own_targets(settings)
 
 
 class SteamSlotPool:
@@ -233,7 +245,7 @@ def playtime_decides(settings: Settings) -> bool:
     Steam still reports less than the target. It would show as "open" in the table but
     be skipped silently at the start. With a target, only ``at_target`` counts.
     """
-    return settings.skip_above_hours > 0 or uses_prices(settings)
+    return settings.skip_above_hours > 0 or own_targets(settings)
 
 
 def at_target(game: Game, settings: Settings) -> bool:

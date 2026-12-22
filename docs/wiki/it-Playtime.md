@@ -29,6 +29,8 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 
 **Combinata (1.0.8):** `target_mode` = `combo` fa girare i giochi con un prezzo fino all'obiettivo di prezzo all'ora e tutto ciò che non ha prezzo (giochi gratuiti, app, strumenti) fino al tempo di gioco obiettivo fisso. Con tempo obiettivo 0 girano solo i giochi con un prezzo.
 
+**Idle per il tempo che serve a finire il gioco (1.6.4, `target_mode` = `beat`):** Ogni gioco resta attivo finché raggiunge il tempo che serve per finirlo: storia, storia con extra o 100 %. Si regola con una percentuale, ore aggiuntive e un limite minimo e massimo. Da IGDB, il database di giochi di Twitch, con la tua chiave gratuita, oppure da te: clic destro su un gioco o importazione CSV. I tuoi tempi vincono sempre. HowLongToBeat non permette ai programmi di leggere i suoi tempi, quindi il menu del clic destro apre solo la sua ricerca nel browser.
+
 **Cambio dal vivo (1.0.8):** i quattro tipi di obiettivo (tempo fisso, infinito con entrambi i valori a 0, prezzo all'ora, combinato) si possono cambiare mentre Playtime è attivo; il programma chiede prima e riavvia solo i giochi in corso il cui tempo rimanente cambia.
 
 ## Durante l'esecuzione

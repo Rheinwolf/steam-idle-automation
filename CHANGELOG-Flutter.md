@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.6.4] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +8 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [1.6.3] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

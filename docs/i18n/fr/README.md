@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 1.6.1 | Cartes à échanger, inventaire et marché de la communauté dans une seule fenêtre : prix, valeur en gemmes, cartes manquantes, vente uniquement après votre accord | ✅ |
 | 1.6.2 | Assistant pour les événements Steam : ce que les soldes offrent, ce qui reste, dates et rappels ; liste de découvertes sur demande | ✅ |
 | 1.6.3 | Gérer les captures d'écran (sauvegarder, restaurer, exporter, ajouter) et les fichiers du Workshop, restes de jeux désinstallés compris | ✅ |
+| 1.6.4 | Objectif « aussi longtemps qu'il faut pour finir le jeu » (IGDB ou temps personnels) avec colonne dans la bibliothèque | ✅ |
 
 ## Communauté
 

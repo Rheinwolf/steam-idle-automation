@@ -14,14 +14,14 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 
-from .. import column_filter
+from .. import beat_times, column_filter
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ORDER, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
 
-COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_PROGRESS, COL_STATE = range(6)
-COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_PROGRESS, COL_STATE)
-COLUMN_KEYS = ("name", "appid", "kind", "played", "progress", "state")
+COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(7)
+COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE)
+COLUMN_KEYS = ("name", "appid", "kind", "played", "beat", "progress", "state")
 CELL_ROLE = Qt.ItemDataRole.UserRole + 4       # (text, right aligned, colour or "", progress) in one call
 ROW_ROLE = Qt.ItemDataRole.UserRole + 5        # the Row itself
 NO_SORT = -1                                   # the order in which the games are worked through
@@ -80,7 +80,7 @@ class LibraryModel(QAbstractTableModel):
 
     def _sort_key(self) -> Callable[[Row], object]:
         return {COL_NAME: lambda r: r.name.casefold(), COL_APPID: lambda r: r.appid, COL_KIND: lambda r: r.kind,
-                COL_PLAYED: lambda r: r.played_hours, COL_PROGRESS: lambda r: r.fraction,
+                COL_PLAYED: lambda r: r.played_hours, COL_BEAT: lambda r: beat_times.shown(r.appid), COL_PROGRESS: lambda r: r.fraction,
                 COL_STATE: lambda r: (ORDER[r.state], r.state)}[self.sort_column]
 
     def refresh(self) -> None:
@@ -135,6 +135,8 @@ class LibraryModel(QAbstractTableModel):
             return self._kind_text.get(r.kind, r.kind)
         if c == COL_PLAYED:
             return f"{r.played_hours:,.1f}"
+        if c == COL_BEAT:
+            return beat_times.text(beat_times.shown(r.appid))
         if c == COL_PROGRESS:
             return progress_text(r, achievements=self.achievements, loading=self.loading, endless=self.endless)
         return state_text(r, self._t)
@@ -145,7 +147,7 @@ class LibraryModel(QAbstractTableModel):
         r = self._rows[index.row()]
         c = index.column()
         if role == CELL_ROLE:   # the delegate paints from this: one call per cell instead of about ten
-            return (self.text(r, c), c in (COL_APPID, COL_PLAYED),
+            return (self.text(r, c), c in (COL_APPID, COL_PLAYED, COL_BEAT),
                     STATE_COLORS.get(r.state, "") if c == COL_STATE else "", r.fraction)
         if role == Qt.ItemDataRole.DisplayRole:
             return self.text(r, c)
@@ -153,4 +155,6 @@ class LibraryModel(QAbstractTableModel):
             return r
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_NAME:
             return f"{r.name}\nAppID {r.appid}"
+        if role == Qt.ItemDataRole.ToolTipRole and c == COL_BEAT:
+            return beat_times.tip(self._t, r.appid) or None
         return None

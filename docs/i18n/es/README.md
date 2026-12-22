@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 1.6.1 | Cromos, inventario y mercado de la comunidad en una sola ventana: precios, valor en gemas, cromos que faltan, venta solo tras tu sí | ✅ |
 | 1.6.2 | Ayudante para los eventos de Steam: qué regalan las rebajas, qué falta, fechas y avisos; lista de descubrimientos si lo pides | ✅ |
 | 1.6.3 | Gestionar capturas (copia, restaurar, exportar, añadir) y archivos de Workshop, incluidos los restos de juegos desinstalados | ✅ |
+| 1.6.4 | Objetivo «lo que se tarda en terminar el juego» (IGDB o tiempos propios) con columna en la biblioteca | ✅ |
 
 ## Comunidad
 

@@ -7,6 +7,7 @@
 /// left (or count as done when they already reached the new target).
 library;
 
+import 'beat_times.dart';
 import 'config_store.dart';
 import 'l10n.dart';
 import 'price_target.dart';
@@ -14,9 +15,9 @@ import 'price_target.dart';
 class LiveTarget {
   LiveTarget._();
 
-  static const keys = [
+  static final keys = [
     'target_mode', 'skip_above_hours', 'hours_per_game', 'price_goal', 'price_source', 'price_max_hours',
-    'price_country',
+    'price_country', ...kBeatDefaults.keys.where((k) => !kBeatNoTarget.contains(k)),
   ];
 
   static Map<String, Object?> ofConfig(AppConfig c) => {
@@ -27,6 +28,8 @@ class LiveTarget {
         'price_source': c.priceSource,
         'price_max_hours': c.priceMaxHours,
         'price_country': c.priceCountry,
+        for (final e in c.beatOptions.entries)
+          if (!kBeatNoTarget.contains(e.key)) e.key: e.value,
       };
 
   /// The target settings a save would write: [patch] values, the rest from [current].
@@ -68,6 +71,10 @@ class LiveTarget {
   /// One line that says what a target setting means.
   static String summary(Map<String, Object?> s) {
     final mode = s['target_mode'];
+    if (mode == PriceTarget.modeBeat) {
+      final kind = beatT('beat_kind_${s['beat_kind']}').split(' (').first;
+      return beatT('retarget_sum_beat', {'kind': kind, 'factor': _num(s['beat_factor'])});
+    }
     final goal = ((s['price_goal'] as num?)?.toDouble() ?? 0).toStringAsFixed(2);
     final target = (s['skip_above_hours'] as num?)?.toDouble() ?? 0;
     final perPass = (s['hours_per_game'] as num?)?.toDouble() ?? 0;

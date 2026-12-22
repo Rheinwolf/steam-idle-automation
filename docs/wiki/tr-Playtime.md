@@ -29,6 +29,8 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 
 **Birleşik (1.0.8):** `target_mode` = `combo`, fiyatı olan oyunları saat başına fiyat hedefine, fiyatı olmayan her şeyi (ücretsiz oyunlar, uygulamalar, araçlar) sabit hedef oynama süresine kadar çalıştırır. Hedef süre 0 ise yalnızca fiyatı olan oyunlar çalışır.
 
+**Oyunu bitirmek için gereken süre kadar idle (1.6.4, `target_mode` = `beat`):** Her oyun, bitirmek için gereken süreye ulaşana kadar çalışır: hikâye, ekstralarla hikâye veya %100. Yüzde, ek saat, alt ve üst sınır ile ayarlanır. Twitch'in oyun veritabanı IGDB'den, kendi ücretsiz anahtarınla, ya da senden: oyuna sağ tıkla veya CSV içe aktar. Kendi sürelerin her zaman önceliklidir. HowLongToBeat, programların sürelerini okumasına izin vermiyor; bu yüzden sağ tık menüsü yalnızca aramasını tarayıcıda açar.
+
 **Canlı değişiklik (1.0.8):** dört hedef türü (sabit süre, iki değer de 0 iken sonsuz, saat başına fiyat, birleşik) Playtime çalışırken değiştirilebilir; program önce sorar ve yalnızca kalan süresi değişen çalışan oyunları yeniden başlatır.
 
 ## Çalışırken

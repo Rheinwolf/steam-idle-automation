@@ -101,7 +101,7 @@ void main() {
   test('combo mode: priced games by price, the rest by the fixed target', () {
     const cfg = AppConfig(targetMode: 'combo', hoursPerGame: 0, skipAboveHours: 2);
     expect(PriceTarget.normalizeMode('combo'), PriceTarget.modeCombo);
-    expect(PriceTarget.isPriceMode(cfg), isTrue);
+    expect(PriceTarget.usesPrices(cfg.targetMode), isTrue);
     // prices not loaded yet: nothing has a target
     expect(PriceTarget.lacksPrice(3, cfg), isTrue);
     PriceTarget.setTargets({1: 98.0, 3: null});

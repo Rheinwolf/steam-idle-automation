@@ -499,7 +499,7 @@ class EtaEngine {
   // -- estimators ------------------------------------------------------------------
 
   static bool isEndlessPlaytime(AppConfig cfg) =>
-      cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0 && !PriceTarget.isPriceMode(cfg);
+      cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0 && !PriceTarget.perGame(cfg);
 
   static double runSecondsForGame(PreviewGame g, AppConfig cfg) => runSecondsFor(g.playtimeMinutes, cfg, appid: g.appid);
 
@@ -507,7 +507,7 @@ class EtaEngine {
   static double runSecondsFor(double playtimeMinutes, AppConfig cfg, {int? appid}) {
     final limitH = cfg.hoursPerGame;
     final targetH = appid == null ? (cfg.skipAboveHours > 0 ? cfg.skipAboveHours : 0.0) : PriceTarget.targetHoursFor(appid, cfg);
-    if (appid != null && PriceTarget.isPriceMode(cfg) && targetH <= 0) return 0.0; // no price: not idled
+    if (appid != null && PriceTarget.perGame(cfg) && targetH <= 0) return 0.0; // no price: not idled
     if (targetH > 0) {
       final neededH = (targetH - (playtimeMinutes / 60.0)) + 0.1;
       if (neededH <= 0) return 0.0;
