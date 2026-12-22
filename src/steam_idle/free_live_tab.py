@@ -12,7 +12,8 @@ from tkinter import ttk
 from typing import Any
 
 from . import config as cfg, free_live as fl
-from .freepackages import CLAIM_OK, CLAIM_OWNED, FreeItem, fetch_free_achievement_counts, load_claimed
+from .freepackages import (CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, FreeItem, fetch_free_achievement_counts,
+                           load_claimed)
 from .free_watch import select_new_giveaways
 
 CHECKS = ("free_live", "free_live_claim", "free_live_unreleased")
@@ -201,5 +202,5 @@ class FreeLiveMixin:
 
     def _fl_claimed(self, results: dict[str, str]) -> None:
         for key, status in results.items():
-            if status not in (CLAIM_OK, CLAIM_OWNED):
+            if status not in (CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED):
                 self._fl_tries[key] += 1

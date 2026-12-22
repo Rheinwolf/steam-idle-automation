@@ -22,6 +22,7 @@ import 'core/debug_log.dart';
 import 'core/desktop_shell.dart';
 import 'core/eta.dart';
 import 'core/free_filter.dart';
+import 'core/free_live.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
@@ -83,6 +84,7 @@ import 'changelog_view.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
 import 'free_filter_box.dart';
+import 'free_live_box.dart';
 import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
@@ -478,6 +480,17 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  // v4.2.8: new free packages from Steam's list of changes
+  Map<String, Object> _flOpts = liveNormalize(const {});
+  final Map<String, int> _flTries = {};
+  late final LiveFinder _live = LiveFinder(
+    dataDir: () => _userConfig.dataDirPath,
+    options: () => _flOpts,
+    onChange: _liveChanged,
+    onLook: _liveLook,
+    count: (ids) => FreePackagesService.fetchAchievementCounts(
+        appIds: ids, apiKey: _userConfig.apiKey, steamId: _userConfig.steamId, isCancelled: () => _disposed),
+  );
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
   LudOptions _ludOpts = LudOptions(); // v3.8.2: Ludusavi savegame places
@@ -782,6 +795,10 @@ class _PreviewShellState extends State<PreviewShell>
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
+      if (_usingRealSteam && !_accBusy) {
+        _live.tick();
+        unawaited(_liveMerge());
+      }
       _maybeRunWishlistCheck();
       if (_usingRealSteam) unawaited(_events.tick());
     });
@@ -3266,6 +3283,7 @@ class _PreviewShellState extends State<PreviewShell>
     _setupLive.close();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
+    _live.close();
     _events.dispose();
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
@@ -4095,6 +4113,7 @@ class _PreviewShellState extends State<PreviewShell>
       SafeStore.forget(SteamPaths.join([_dataDir, name]));
     }
     _accActive = await ProfileStore(_dataDir).active();
+    _flTries.clear();
     Family.reset(); // the other account may be in another family
     _byHand.clear();
     setState(() {
@@ -8356,6 +8375,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _ffOpts = ffNormalize(userState.config.freeFilter);
+          _flOpts = userState.config.freeLive;
           _ff.setOptions(RefineOptions(_ffOpts));
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
@@ -8402,6 +8422,7 @@ class _PreviewShellState extends State<PreviewShell>
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
           }));
+          unawaited(_live.reread().then((_) => _liveMerge()));
           _refundGuard = userState.config.refundGuard;
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
@@ -10434,13 +10455,14 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   List<PreviewFreePackage> _filteredFreePackages({String? overrideStatusFilter}) {
-    return FreePackagesService.filterAndSort(
+    final rows = FreePackagesService.filterAndSort(
       _freePackages,
       options: _currentFreeScanOptions(),
       statusFilter: overrideStatusFilter ?? _freeStatusFilter,
       searchQuery: _search,
       randomSeed: _freeRandomSeed,
     );
+    return findsFirst(rows, _live.front());
   }
 
   void _clearRowSelection() {
@@ -11909,7 +11931,7 @@ class _PreviewShellState extends State<PreviewShell>
                 'name': pkg.name,
                 'id': '${pkg.appid} ${pkg.subid}',
                 'ach': pkg.achievements > 0 ? '${pkg.achievements}' : '—',
-                'detail': trDyn(pkg.detail),
+                'detail': _freeDetail(pkg),
                 'status': _freeStatusText(pkg),
               }))
           .toList();
@@ -12429,6 +12451,15 @@ class _PreviewShellState extends State<PreviewShell>
                           onOpened: () => unawaited(_ssRefreshTags()),
                         ),
                         const SizedBox(height: 4),
+                        FreeLiveBox(
+                          palette: p,
+                          options: _flOpts,
+                          onChanged: _liveOptions,
+                          onLook: () => unawaited(_live.lookNow()),
+                          busy: _live.busy || !_usingRealSteam,
+                          status: liveStatus(_live),
+                        ),
+                        const SizedBox(height: 4),
                         _freeWatchRow(p),
                       ],
                     ),
@@ -12590,7 +12621,7 @@ class _PreviewShellState extends State<PreviewShell>
                                   Expanded(
                                     flex: 3,
                                     child: Text(
-                                      trDyn(pkg.detail),
+                                      _freeDetail(pkg),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(color: p.muted, fontSize: 11.5),
@@ -14155,6 +14186,7 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_wishlist': _freeOnlyWishlist,
       'free_only_promos': _freeOnlyPromos,
       ..._ffOpts,
+      ..._flOpts,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
       'wishlist_check_hours': _wishHours,
@@ -18264,8 +18296,102 @@ class _PreviewShellState extends State<PreviewShell>
     await _runFreeWatch();
   }
 
+  // -- Steam's list of changes (v4.2.8) --------------------------------------
+
+  /// The last column, with the mark of a live find in front.
+  String _freeDetail(PreviewFreePackage pkg) =>
+      pkg.live ? '📡 ${flT('fl_source')} · ${trDyn(pkg.detail)}' : trDyn(pkg.detail);
+
+  void _liveChanged() {
+    if (mounted && !_disposed) setState(() {});
+  }
+
+  void _liveOptions(Map<String, Object> next) {
+    final patch = {
+      for (final e in next.entries)
+        if (e.value != _flOpts[e.key]) e.key: e.value
+    };
+    if (patch.isEmpty) return;
+    setState(() => _flOpts = next);
+    _saveUiPref(patch);
+    if (patch.containsKey('free_live')) {
+      _addLog(next['free_live'] == true ? flT('fl_on', {'n': next['free_live_minutes']}) : flT('fl_off'), tag: 'free');
+    }
+    _live.optionsChanged();
+  }
+
+  /// Finds are part of the list; a scan or a reload starts it anew, so they are put back here.
+  Future<void> _liveMerge() async {
+    if (!_usingRealSteam || _disposed || !mounted) return;
+    final finds = _live.finds();
+    final keys = {for (final f in finds) f.key};
+    final listed = {for (final x in _freePackages) x.key};
+    final missing = [
+      for (final f in finds)
+        if (!listed.contains(f.key)) f.package()
+    ];
+    bool over(PreviewFreePackage x) => x.live && x.state == FreePkgState.waiting && !keys.contains(x.key);
+    if (missing.isEmpty && !_freePackages.any(over)) return;
+    final dir = _userConfig.dataDirPath;
+    final claimed = await FreeWatch.loadClaimed(dir);
+    if (!mounted || _disposed || _accBusy || dir != _userConfig.dataDirPath) return;
+    final fresh = FreeWatch.selectNew(missing,
+        claimedAppIds: claimed.apps,
+        claimedSubIds: claimed.subs,
+        skippedKeys: claimed.skipped,
+        ownedAppIds: _ownedAppsForFree);
+    final now = {for (final x in _freePackages) x.key}; // the list may have changed meanwhile
+    fresh.removeWhere((x) => now.contains(x.key));
+    if (fresh.isEmpty && !_freePackages.any(over)) return;
+    setState(() => _freePackages = [...fresh, ..._freePackages.where((x) => !over(x))]);
+    _applyFreeListFilters();
+    if (_ff.options.active) unawaited(_ffLoadMissing());
+  }
+
+  /// The listener is back: report what is new, and add it when that is wanted without "Start".
+  Future<void> _liveLook(LiveLook look) async {
+    await _liveMerge();
+    if (!mounted || _disposed || !_usingRealSteam || _accBusy) return;
+    final front = {for (final (i, f) in _live.finds().indexed) f.key: i};
+    final open = [
+      for (final x in _filteredFreePackages(overrideStatusFilter: 'waiting'))
+        if (front.containsKey(x.key) && x.state == FreePkgState.waiting) x
+    ]..sort((a, b) => front[a.key]!.compareTo(front[b.key]!));
+    final fresh = {for (final f in look.fresh) f.key: f};
+    final names = [
+      for (final x in open)
+        if (fresh.containsKey(x.key)) x.name
+    ];
+    if (names.isNotEmpty) {
+      final text = flT('fl_found', {
+        'n': names.length,
+        'names': names.take(10).join(', ') + (names.length > 10 ? ' …' : ''),
+      });
+      _addLog(text, tag: 'free');
+      final timed = open.any((x) => (fresh[x.key]?.ends ?? 0) > 0);
+      final tell = _flOpts['free_live_tell'];
+      if (tell == 'all' || tell == 'timed' && timed) _showToast(text);
+    }
+    if (_flOpts['free_live_claim'] != true || _freeRunning || !_userConfig.hasFreeSession) return;
+    final todo = [
+      for (final x in open)
+        if ((_flTries[x.key] ?? 0) < 3) x
+    ];
+    if (todo.isEmpty) return;
+    final acts = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
+    final limit = _userConfig.freeWindowLimit;
+    if (limit > 0 && ClaimWindow.count(acts, _userConfig.freeWindowMinutes.toDouble()) >= limit) return;
+    if (_ffOpts['free_pause_when_playing'] == true &&
+        (await PlayDetector(ignored: _playIgnored).foreign(_ownWorkerApps)).isNotEmpty) {
+      return;
+    }
+    if (!mounted || _freeWatchBusy || _freeRunning || _accBusy) return;
+    await _runFreeWatch(found: todo);
+  }
+
   /// Asks Steam for current giveaways and claims the new ones (same rules as the Python app).
-  Future<void> _runFreeWatch({bool manual = false}) async {
+  /// [found]: add these finds of the live listener instead.
+  Future<void> _runFreeWatch({bool manual = false, List<PreviewFreePackage>? found}) async {
     if (_freeWatchBusy) return;
     if (_freeRunning && manual) {
       _showToast(tr('Free Packages läuft gerade – der Lauf übernimmt das.'));
@@ -18273,19 +18399,21 @@ class _PreviewShellState extends State<PreviewShell>
     }
     setState(() => _freeWatchBusy = true);
     final dataDir = _userConfig.dataDirPath;
-    final claim = _freeWatchClaim && _usingRealSteam && _userConfig.hasFreeSession;
+    final claim = (_freeWatchClaim || found != null) && _usingRealSteam && _userConfig.hasFreeSession;
     final results = <String, String>{};
     var items = <PreviewFreePackage>[];
     try {
-      items = await FreeWatch.findGiveaways();
+      items = found ?? await FreeWatch.findGiveaways();
       final claimed = await FreeWatch.loadClaimed(dataDir);
       final fresh = FreeWatch.selectNew(items,
           claimedAppIds: claimed.apps,
           claimedSubIds: claimed.subs,
           skippedKeys: claimed.skipped,
           ownedAppIds: _ownedAppsForFree);
-      _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
-          ['${items.length}', '${fresh.length}']), tag: 'free');
+      if (found == null) {
+        _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
+            ['${items.length}', '${fresh.length}']), tag: 'free');
+      }
       if (fresh.isNotEmpty && !claim) {
         final names = fresh.take(10).map((e) => e.name).join(', ');
         _addLog(
@@ -18331,8 +18459,14 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(tr('Wächter: Steam nicht erreichbar ({0}) – nächster Versuch bei der nächsten Prüfung.', ['$e']),
           tag: 'free', severity: 'warn');
     } finally {
-      _freeWatchState.remember(items, results);
-      await _freeWatchState.save(dataDir);
+      if (found == null) {
+        _freeWatchState.remember(items, results);
+        await _freeWatchState.save(dataDir);
+      } else {
+        for (final e in results.entries) {
+          if (e.value != 'ok' && e.value != 'rate_limited') _flTries[e.key] = (_flTries[e.key] ?? 0) + 1;
+        }
+      }
       if (mounted) setState(() => _freeWatchBusy = false);
     }
   }
