@@ -245,11 +245,11 @@ class QtWindowTest(unittest.TestCase):
         self.assertGreater(page.model.rowCount(), 0)
         page.set_tab("all")
         # one search box per column, sorting by a click, back to the order of the run
-        page.column_search.boxes[COL_PROGRESS].setText("5..10")
+        page.column_search.box(COL_PROGRESS).setText("5..10")
         page.apply_search()
         self.assertTrue(page.model.rows())
         self.assertTrue(all(5 <= r.unlocked <= 10 for r in page.model.rows()))
-        page.column_search.boxes[COL_PROGRESS].setText("")
+        page.column_search.box(COL_PROGRESS).setText("")
         page.apply_search()
         page.table.sortByColumn(COL_NAME, Qt.SortOrder.DescendingOrder)
         names = [r.name.casefold() for r in page.model.rows()]
@@ -458,7 +458,7 @@ class QtWindowTest(unittest.TestCase):
 
     def test_names_stay_readable_in_a_narrow_window(self):
         """v4.1.3: with all columns on, the name was squeezed to three letters; hidden buttons left gaps."""
-        from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER, COL_PROGRESS
+        from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER, COL_PROGRESS, COL_STATE
         win = self._window(0)
         win.resize(900, 620)
         win.show()
@@ -472,6 +472,7 @@ class QtWindowTest(unittest.TestCase):
         for col in (COL_BEAT, COL_OWNER):
             page.table.setColumnHidden(col, True)
         page.table.setColumnWidth(COL_PROGRESS, 60)
+        page.table.setColumnWidth(COL_STATE, 90)
         self.app.processEvents()
         self.assertGreater(header.sectionSize(COL_NAME), 180)       # takes the rest again
         self.assertEqual(header.length(), page.table.viewport().width())

@@ -291,6 +291,7 @@ steam-idle serve playtime
 | 4.1.6 | O Setup atualiza enquanto os jogos estão rodando | ✅ |
 | 4.1.7 | Imagens de toda a loja Steam com antecedência, se você quiser: tamanho medido antes, pausar e continuar | ✅ |
 | 4.1.8 | Jogos sem licença contam como verificados em vez de ficarem abertos para sempre | ✅ |
+| 4.1.9 | Números de linha à esquerda em cada lista de jogos, só como orientação ao rolar | ✅ |
 
 ## Comunidade
 

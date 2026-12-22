@@ -303,6 +303,7 @@ steam-idle serve playtime
 | 4.1.6 | The Setup updates while games are running | ✅ |
 | 4.1.7 | Pictures of the whole Steam store in advance, if you like: size measured first, pause and continue | ✅ |
 | 4.1.8 | Games without a licence count as checked instead of staying open forever | ✅ |
+| 4.1.9 | Row numbers on the far left of every game list, only as a guide while scrolling | ✅ |
 
 ## For developers
 

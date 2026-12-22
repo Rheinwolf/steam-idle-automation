@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.1.9] – 2026-12-22
+
+### Novo – Números de linha em todas as listas de jogos
+- **Números bem à esquerda:** as listas *Tempo de jogo* e *Conquistas* agora contam suas linhas, como o Free Packages já fazia: números simples que mostram em que ponto da lista você está ao rolar. A contagem recomeça em 1 após cada nova ordem, aba ou busca.
+- **Só orientação:** os números não ordenam nada; a ordem continua vindo do menu. Um clique em “#” não muda nada, e o campo de busca inútil acima dele no Free Packages sumiu.
+- **Pode ser desligado:** nova opção nas configurações das duas janelas, salva como `row_numbers` no `config.json`.
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
+
 ## [4.1.8] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

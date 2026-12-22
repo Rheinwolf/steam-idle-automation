@@ -291,6 +291,7 @@ steam-idle serve playtime
 | 4.1.6 | De Setup werkt bij terwijl games draaien | ✅ |
 | 4.1.7 | Desgewenst de afbeeldingen van de hele Steam-winkel vooraf: grootte eerst gemeten, pauzeren en verdergaan | ✅ |
 | 4.1.8 | Spellen zonder licentie gelden als gecontroleerd in plaats van eeuwig open te blijven | ✅ |
+| 4.1.9 | Regelnummers links in elke spellenlijst, alleen als houvast bij het scrollen | ✅ |
 
 ## Community
 

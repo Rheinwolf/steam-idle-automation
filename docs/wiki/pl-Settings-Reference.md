@@ -33,6 +33,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (4.1.5) |
+| `row_numbers` | wł. | Python: Numeruj wiersze list gier (tylko orientacja przy przewijaniu, niczego nie sortuje) (4.1.9) |
 | `test_appid` | 480 | gra dla przycisku testu |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
 | `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |

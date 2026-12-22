@@ -39,6 +39,7 @@ Schede **Tutti / Aperti / Finiti / Controllati / Saltati**. *Controllati* sono g
 
 - **Riprova protetti:** le schede Obiettivi hanno un nuovo pulsante *🔁 Riprova protetti (n)*, come *Riprova saltati* in Free Packages. Rimanda ogni titolo da *Verificati* ad *Aperti*, e il prossimo giro Obiettivi lo ricontrolla con l'elenco attuale di Steam. Gli obiettivi che Steam segna come protetti (solo server) restano impossibili da sbloccare con qualsiasi strumento – riprovare aiuta se un gioco è stato aggiornato o qualcosa è andato storto prima. (3.3.7) Dalla 3.3.9 il pulsante *🔁 Riprova ▾* compare solo nella scheda *Verificati*, distanziato e senza numero; il suo menu offre tutti i titoli protetti, un singolo titolo si riprova con clic destro.
 - **Nessuna licenza:** Dopo un fine settimana gratuito, un rimborso o un prestito il gioco resta nell'elenco, ma Steam non lo avvia più. Questi giochi valgono come verificati invece di fallire a ogni sessione e tornano da soli appena li possiedi. (4.1.8)
+- **Numeri di riga:** il numero all'estrema sinistra mostra il posto nell'elenco così come è visualizzato ora. È solo un riferimento durante lo scorrimento e non ordina nulla; l'ordine viene dal menu. Disattivabile nelle impostazioni. (4.1.9)
 
 ## Obiettivi protetti
 

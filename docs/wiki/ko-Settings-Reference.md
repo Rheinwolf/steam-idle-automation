@@ -33,6 +33,7 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
+| `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 켜짐 / 꺼짐 / 꺼짐 | 전환하기 전에 묻기 / 로그인 이름 표시 / 로그인이 기억되지 않은 계정도 허용(Steam이 비밀번호를 묻습니다) |
 | `account_after` | `none` (`same`, `last`) | Steam 계정 – 전환한 뒤: `none` = 아무것도 시작하지 않기, `same` = 실행하던 기능 계속하기, `last` = 그 계정에서 마지막으로 실행한 기능 시작 |

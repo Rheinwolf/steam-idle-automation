@@ -115,6 +115,10 @@ def offset_from_moveto(
     return clamp_offset(int(round(progress * max_off)), total, vis)
 
 
+#: rows with this tag are a hint instead of an entry and get no number
+NOTE_TAG = "muted_note"
+
+
 class VirtualTable(Generic[T]):
     """Drop-in virtualized table built on ``ttk.Treeview`` + ``ttk.Scrollbar``.
 
@@ -137,7 +141,12 @@ class VirtualTable(Generic[T]):
         column_filters: bool = False,
         filter_placeholder: str = "🔍",
         on_filter_change: Optional[Callable[[], None]] = None,
+        counter: str = "",
     ) -> None:
+        """``counter``: a first column of this name shows the place in the list as it is shown right now.
+
+        The table fills it by itself; the formatter does not know it and it cannot be filtered.
+        """
         self.frame = ttk.Frame(parent)
         self._row_height = max(12, int(row_height))
         self._wheel_step = max(1, int(wheel_step))
@@ -169,6 +178,11 @@ class VirtualTable(Generic[T]):
         self.filter_bar: Optional[ttk.Frame] = None
 
         col_ids = tuple(c[0] for c in columns)
+        if counter:
+            columns = ((counter, "#", 60, "e", False), *columns)
+            col_ids = (counter, *col_ids)
+        self._counter = bool(counter)
+        self._data_ids = col_ids[1:] if counter else col_ids    # what the formatter fills
         self._col_ids = col_ids
         self._hidden: frozenset[str] = frozenset()
         self.tree = ttk.Treeview(
@@ -183,7 +197,7 @@ class VirtualTable(Generic[T]):
             self.tree.column(col_id, width=width, anchor=anchor, stretch=stretch)
 
         if column_filters:
-            self._build_filter_bar(col_ids)
+            self._build_filter_bar(self._data_ids)
 
         # Pack the vertical scrollbar FIRST so wide columns or small window sizes
         # can NEVER push or clip the scrollbar off the right edge!
@@ -457,7 +471,7 @@ class VirtualTable(Generic[T]):
             return
         items: list[T] = []
         orig: list[int] = []
-        cols = self._col_ids
+        cols = self._data_ids
         for idx, item in enumerate(self._all_items):
             vals = fmt(idx, item)[0]
             values = {cols[c]: vals[c] for c in range(min(len(cols), len(vals)))}
@@ -552,11 +566,14 @@ class VirtualTable(Generic[T]):
         x = 0
         try:
             for col in self._col_ids:
+                entry = self._filter_entries.get(col)
                 if col in self._hidden:
-                    self._filter_entries[col].place_forget()
+                    if entry is not None:
+                        entry.place_forget()
                     continue
                 width = int(self.tree.column(col, "width"))
-                self._filter_entries[col].place(x=x + 1, y=2, width=max(10, width - 2), height=24)
+                if entry is not None:
+                    entry.place(x=x + 1, y=2, width=max(10, width - 2), height=24)
                 x += width
         except tk.TclError:
             pass
@@ -761,6 +778,9 @@ class VirtualTable(Generic[T]):
                 iid = self._slot_iids[slot_idx]
                 orig_idx = self._orig[data_idx] if self._orig is not None else data_idx
                 vals, tags = fmt(orig_idx, self._items[data_idx])
+                if self._counter:
+                    # a lone hint ("not loaded yet") stands on no place
+                    vals = ("" if NOTE_TAG in tags else f"{data_idx + 1:,}", *vals)
                 cached = self._slot_cache.get(iid)
                 if cached != (vals, tags):
                     self.tree.item(iid, values=vals, tags=tags)

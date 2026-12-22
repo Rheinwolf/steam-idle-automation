@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Rodar tempo de jogo",
     "free_step_loop": "Ciclo contínuo (próximo lote depois da espera)",
     "free_pipeline_hint": "Cookies de sessão, espera e teste de espera são configurados em Configurações → Pacotes grátis.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Jogo / pacote",
     "free_col_ach": "Conquistas",

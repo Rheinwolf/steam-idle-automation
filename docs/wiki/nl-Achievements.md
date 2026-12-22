@@ -39,6 +39,7 @@ Tabbladen **Alle / Open / Klaar / Gecontroleerd / Overgeslagen**. *Gecontroleerd
 
 - **Beschermde opnieuw proberen:** de Prestaties-tabbladen hebben een nieuwe knop *🔁 Beschermde opnieuw proberen (n)*, net als *Overgeslagen opnieuw proberen* bij Free Packages. Hij stuurt elke titel uit *Gecontroleerd* terug naar *Open*, en de volgende Prestaties-ronde controleert hem opnieuw tegen de huidige lijst van Steam. Prestaties die Steam als beschermd markeert (alleen de server) kan nog steeds geen enkele tool vrijspelen – opnieuw proberen helpt als een spel is bijgewerkt of er eerder iets misging. (3.3.7) Sinds 3.3.9 verschijnt de knop *🔁 Opnieuw proberen ▾* alleen op het tabblad *Gecontroleerd*, met ruimte en zonder getal; het menu biedt alle beschermde titels, één titel gaat via rechtsklik.
 - **Geen licentie:** Na een gratis weekend, een terugbetaling of een lening blijft het spel in de lijst, maar Steam start het niet meer. Zulke spellen gelden als gecontroleerd in plaats van in elke ronde te mislukken, en komen vanzelf terug zodra je ze bezit. (4.1.8)
+- **Regelnummers:** het nummer helemaal links toont de plaats in de lijst zoals die nu te zien is. Het is alleen houvast bij het scrollen en sorteert niets; de volgorde komt uit het menu. Uit te zetten in de instellingen. (4.1.9)
 
 ## Beschermde prestaties
 

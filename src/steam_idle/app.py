@@ -80,7 +80,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
                         select_achievement_games, select_games)
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
-from .virtual_table import VirtualTable
+from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .collections_window import CollectionsWindowMixin
@@ -885,6 +885,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             on_activate=self._on_lib_row_activate,
             on_context_menu=self._on_lib_row_context_menu,
             column_filters=True,
+            counter="place",
             filter_placeholder=self.t("col_filter_placeholder"),
         )
         self.lib_vtable.tag_configure("muted", foreground=MUTED)
@@ -1144,7 +1145,6 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.free_vtable: VirtualTable = VirtualTable(
             panel,
             columns=(
-                ("rank", t("free_col_rank"), 56, "e", False),
                 ("name", t("free_col_name"), 238, "w", True),
                 ("id", t("free_col_id"), 134, "w", False),
                 ("ach", t("free_col_ach"), 92, "e", False),
@@ -1159,6 +1159,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             on_activate=self._on_free_row_activate,
             on_context_menu=self._on_free_row_context_menu,
             column_filters=True,
+            counter="place",
             filter_placeholder=self.t("col_filter_placeholder"),
         )
         self.free_vtable.tag_configure("running", foreground=AMBER)
@@ -1167,6 +1168,12 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.free_vtable.tag_configure("muted", foreground=MUTED)
         self.free_vtable.frame.grid(row=5, column=0, sticky="nsew")
         self.free_table = self.free_vtable.tree
+        self._show_row_numbers()
+
+    def _show_row_numbers(self) -> None:
+        """v4.1.9: the counter left of the titles in all three lists, or none."""
+        self._beat_columns()
+        self.free_vtable.set_hidden(() if self.settings.row_numbers else ("place",))
 
     def _fold_free_filter(self, fold: bool, by_hand: bool = False) -> None:
         """Fold the filter of the Free Packages view up to its summary line, or open it again."""
@@ -1502,7 +1509,11 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
         ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        self.vars["row_numbers"] = tk.BooleanVar(value=s.row_numbers)
+        ttk.Checkbutton(close_row, text=t("row_numbers"), variable=self.vars["row_numbers"],
+                        command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
         ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="left", padx=(12, 0))
+        button_rows.wrap(close_row)
         close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
                   style="Muted.TLabel", wraplength=820, justify="left"
@@ -2344,7 +2355,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 text = t("library_loading") if self.loading else t("library_missing")
             self.overall_text.set(text)
             self._show_rows([("_empty", (text, "", "", "", "", "", ""),
-                              ("muted",))])
+                              ("muted", NOTE_TAG))])
             return
 
         if is_ach_view:
@@ -8361,7 +8372,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _clear_free_table(self) -> None:
         self.free_vtable.clear()
 
-    def _format_free_entry(self, index: int, entry: tuple[FreeItem, str, str]) -> tuple[tuple, tuple[str, ...]]:
+    def _format_free_entry(self, _index: int, entry: tuple[FreeItem, str, str]) -> tuple[tuple, tuple[str, ...]]:
         item, status_code, detail = entry
         if item.appid and item.subid:
             id_str = f"App {item.appid} · Sub {item.subid}"
@@ -8374,7 +8385,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
         src_str = "SteamDB" if item.source == "import" else "Steam Store"
         st_label, tags = self._free_row_style(status_code)
-        return (f"{index + 1:,}", item.display_name, id_str, ach_str, src_str, st_label, detail), tags
+        return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
 
     def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
                          at_top: bool = False, scroll_into_view: bool = False,
@@ -8443,6 +8454,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 s.close_action = key
         s.minimize_to_tray = bool(self.vars["minimize_to_tray"].get())
         s.remember_window = bool(self.vars["remember_window"].get())
+        s.row_numbers = bool(self.vars["row_numbers"].get())
+        self._show_row_numbers()
         try:
             self._tray_sync()
         except Exception as exc:  # noqa: BLE001
