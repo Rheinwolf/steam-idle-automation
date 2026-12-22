@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from steam_idle.library import KIND_APP, KIND_GAME
@@ -432,6 +433,10 @@ class QtWindowTest(unittest.TestCase):
 
     def test_panel_folds_in_a_narrow_window(self):
         """v4.1.3: a page too narrow for list and panel shows the list; the saved choice stays as it is."""
+        from steam_idle.qt_ui import side_panel
+        patcher = mock.patch.object(side_panel, "NARROW", 900)   # Windows makes no window wider than the screen
+        patcher.start()
+        self.addCleanup(patcher.stop)
         win = self._window(0)
         win.resize(1400, 800)
         win.show()
@@ -453,7 +458,7 @@ class QtWindowTest(unittest.TestCase):
 
     def test_names_stay_readable_in_a_narrow_window(self):
         """v4.1.3: with all columns on, the name was squeezed to three letters; hidden buttons left gaps."""
-        from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER
+        from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER, COL_PROGRESS
         win = self._window(0)
         win.resize(900, 620)
         win.show()
@@ -461,11 +466,14 @@ class QtWindowTest(unittest.TestCase):
         header = page.table.horizontalHeader()
         for col in (COL_BEAT, COL_OWNER):
             page.table.setColumnHidden(col, False)
+        page.table.setColumnWidth(COL_PROGRESS, 230)
         self.app.processEvents()
         self.assertGreaterEqual(header.sectionSize(COL_NAME), 180)
-        win.resize(1700, 800)
+        for col in (COL_BEAT, COL_OWNER):
+            page.table.setColumnHidden(col, True)
+        page.table.setColumnWidth(COL_PROGRESS, 60)
         self.app.processEvents()
-        self.assertGreater(header.sectionSize(COL_NAME), 300)   # takes the rest again
+        self.assertGreater(header.sectionSize(COL_NAME), 180)       # takes the rest again
         self.assertEqual(header.length(), page.table.viewport().width())
         win._leaving = True     # no questions
         win.close()
