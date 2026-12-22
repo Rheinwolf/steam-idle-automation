@@ -9,12 +9,14 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
+from PySide6.QtWidgets import QApplication, QDialog
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
                                 PushButton)
 
-from .. import __version__, self_update, setup_live, update_tools as tools, updater
+from .. import __version__, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
+    update_watch, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
@@ -22,6 +24,7 @@ from .tool_dialogs import ToolDialog
 
 FIRST_LOOK_MS = 4000
 SWEEP_MS = 10 * 60 * 1000
+AUTO_MS = 1000              # how often it looks for a good moment
 ROUTE = "update"
 
 
@@ -38,7 +41,7 @@ class UpdateDialog(ToolDialog):
             if building is not None:
                 lines.append(t("upd_building_offer", newer=building.version, version=info.version))
         elif building is not None:
-            auto = win.settings.check_updates
+            auto = update_auto.looks(win.settings)
             lines.append(t("upd_building", version=building.version) + " "
                          + (t("upd_building_auto", minutes=win.settings.update_pending_minutes) if auto
                             else t("upd_building_manual")))
@@ -101,8 +104,13 @@ class Updates(QObject):
         self.text = ""                          # what is happening right now
         self.after_exit: Optional[Callable[[], None]] = None    # the very last step of this program
         self.bar: Optional[InfoBar] = None
-        self._again = QTimer(self, singleShot=True)
-        self._again.timeout.connect(lambda: self.check() if self.win.settings.check_updates and not self.busy else None)
+        self.watch = update_watch.Watch(cfg.DATA_DIR)   # when to look again
+        self.auto = update_auto.Auto(cfg.DATA_DIR)
+        self.alone: Optional[bool] = None       # can this copy install by itself? None = not asked yet
+        self.quiet = False                      # the change that is running was started by nobody
+        self.count_bar: Optional[InfoBar] = None
+        self._auto_timer = QTimer(self)
+        self._auto_timer.timeout.connect(self._auto_tick)
         self.setup = setup_live.SetupLive()     # a Setup may ask to swap the files under the running games
         self.swapping = False
         self._setup_timer = QTimer(self)
@@ -113,7 +121,12 @@ class Updates(QObject):
     def begin(self) -> None:
         self.sweep()
         self._setup_timer.start(setup_live.POLL_MS)
-        self._again.start(FIRST_LOOK_MS)
+        QTimer.singleShot(FIRST_LOOK_MS, lambda: self._auto_timer.start(AUTO_MS))
+
+    def _look_again(self) -> None:
+        if update_auto.looks(self.win.settings) and not self.busy and not self.checking \
+                and self.watch.due(tools.options(self.win.settings)):
+            self.check()
 
     def sweep(self) -> None:
         if tools.sweep_old_portables():
@@ -124,16 +137,21 @@ class Updates(QObject):
         if self.checking:
             return
         self.checking = True
-        in_background(self, lambda: tools.look(self.win.settings), lambda seen: self._checked(seen, manual))
+        sign = not manual and self.watch.sign_is_enough(tools.options(self.win.settings))
+        in_background(self, lambda: tools.look(self.win.settings, self.seen, sign),
+                      lambda seen: self._checked(seen, manual))
 
     def _checked(self, seen: Any, manual: bool) -> None:
         self.checking = False
         failed = isinstance(seen, Exception)
-        self._again.start(tools.next_look_seconds(self.win.settings, None if failed else seen) * 1000)
+        self.watch.looked(tools.options(self.win.settings), failed=failed,
+                          building=not failed and seen.building is not None, full=seen is not self.seen)
         if failed:
             dlog_info("update", f"update check failed: {seen}")
             if manual:
                 tell(self.win, self.t("update_failed", error=str(seen)), error=True, title=self.t("update_title"))
+            return
+        if seen is self.seen and not manual:        # the door sign says: nothing new
             return
         self.seen, info = seen, seen.offer
         if seen.building is not None:
@@ -160,7 +178,7 @@ class Updates(QObject):
         self.changed.emit()
         if manual:
             self.open()
-        elif self.win.settings.update_auto_download and tools.swap_file(info):
+        elif self.win.settings.update_mode != update_auto.OFF and tools.swap_file(info):
             self.load(info)
         elif not known:
             self._announce(self.t("update_available_log", version=info.version, edition=updater.EDITION))
@@ -195,12 +213,103 @@ class Updates(QObject):
             if then is not None:
                 then()
                 return
-            text = self.t("update_ready_log", version=info.version)
-            self._log(text)
-            self._announce(text)
+            self._loaded(info)
 
         in_background(self, lambda: updater.download(url, name, self.progress.emit,
                                                      sha256=info.digests.get(name, "")), done)
+
+    def _loaded(self, info: updater.ReleaseInfo) -> None:
+        """The file is here: tell, or wait for a good moment."""
+        if self.win.settings.update_mode != update_auto.AUTO:
+            text = self.t("update_ready_log", version=info.version)
+            self._log(text)
+            self._announce(text)
+            return
+        self.ask_alone(lambda: self._log(self.t("upd_auto_wait", version=info.version)) if self.alone
+                       else self._announce(self.t("upd_auto_locked", version=info.version)))
+
+    # -- by itself (v4.2.0) ---------------------------------------------------------------------
+    def ask_alone(self, then: Optional[Callable[[], None]] = None) -> None:
+        """Would Windows ask before a change? Also called when the permission was given or taken back."""
+        def answer(alone: Any) -> None:
+            self.alone = alone is True
+            if then is not None:
+                then()
+
+        in_background(self, tools.installs_alone, answer)
+
+    def _dialog_open(self) -> bool:
+        return QApplication.activeModalWidget() is not None or QApplication.activePopupWidget() is not None \
+            or any(d.isVisible() for d in self.win.findChildren(QDialog))
+
+    def _auto_tick(self) -> None:
+        front = QApplication.applicationState() == Qt.ApplicationState.ApplicationActive
+        self.auto.see(front)
+        self._look_again()
+        s, info = self.win.settings, self.found
+        if s.update_mode != update_auto.AUTO or info is None or self.ready is None or self.busy or self.swapping \
+                or self.after_exit is not None:
+            self._show_count(None)
+            return
+        if self.alone is None:
+            self.alone = False      # asked once; the answer comes in a moment
+            self.ask_alone()
+        if not self.alone:
+            self._show_count(None)
+            return
+        opts = tools.options(s)
+        facts = self.auto.facts(info.version, info.published, front=front, away_minutes=update_auto.away_minutes(),
+                                games=self.win.live.playing(), dialog=self._dialog_open(), work=self.win.live.tied_up())
+        step = self.auto.tick(opts, facts)
+        self._show_count(info if step == "count" else None)
+        if step == update_auto.GO:
+            self._install_quietly()
+
+    def _install_quietly(self) -> None:
+        info, path = self.found, self.ready
+        if info is None or path is None or not path.is_file():     # somebody tidied the temp folder up
+            self.ready = None
+            if info is not None:
+                self.load(info)
+            return
+        self.auto.remember(info.version)
+        self._log(self.t("update_applying", version=info.version))
+        self._swap(info, path, quietly=True)
+
+    def _show_count(self, info: Optional[updater.ReleaseInfo]) -> None:
+        """The notice before it starts, with a way out."""
+        if info is None:
+            if self.count_bar is not None:
+                self.count_bar.close()
+            return
+        text = self.t("upd_auto_count", version=info.version, seconds=self.auto.left)
+        if self.count_bar is not None:
+            self.count_bar.contentLabel.setText(text)
+            return
+        bar = InfoBar.info(plain(self.t("update_title")), text, orient=Qt.Orientation.Vertical, duration=-1,
+                           isClosable=False, position=InfoBarPosition.BOTTOM_RIGHT, parent=self.win)
+        now, later = (PushButton(plain(self.t(key)), bar) for key in ("upd_auto_now", "upd_auto_later"))
+        now.clicked.connect(self._install_quietly)
+        later.clicked.connect(self.later)
+        bar.addWidget(now)
+        bar.addWidget(later)
+        bar.closedSignal.connect(lambda: setattr(self, "count_bar", None))
+        self.count_bar = bar
+        self.win.background.notify(plain(self.t("update_title")), text)
+
+    def later(self) -> None:
+        self.auto.later(tools.options(self.win.settings))
+        self._show_count(None)
+
+    def tell_installed(self, old: str) -> None:
+        """First thing after an automatic update: what happened while nobody was looking."""
+        text = self.t("upd_auto_done", version=__version__, old=old)
+        bar = InfoBar.success(plain(self.t("update_title")), text, orient=Qt.Orientation.Vertical, duration=20_000,
+                              position=InfoBarPosition.BOTTOM_RIGHT, parent=self.win)
+        btn = PushButton(FIF.HISTORY, plain(self.t("upd_log_btn")), bar)
+        btn.clicked.connect(lambda: (bar.close(), self.show_log()))
+        bar.addWidget(btn)
+        self.win.background.notify(plain(self.t("update_title")), text)
 
     def _show_progress(self, done: int, total: int) -> None:
         if self.busy and total and self.found is not None:
@@ -226,10 +335,11 @@ class Updates(QObject):
         self.after_exit = lambda: tools.start_setup(path)
         self.win.leave(ask_first=False)
 
-    def _swap(self, info: updater.ReleaseInfo, path: Path) -> None:
-        self.swapping = True
+    def _swap(self, info: updater.ReleaseInfo, path: Path, quietly: bool = False) -> None:
+        self.swapping, self.quiet = True, quietly
+        self._show_count(None)
         self._state(True, self.t("update_applying", version=info.version))
-        in_background(self, lambda: tools.install(path, info), lambda exe: self._swapped(info, exe))
+        in_background(self, lambda: tools.install(path, info, quietly), lambda exe: self._swapped(info, exe))
 
     def _swapped(self, info: updater.ReleaseInfo, exe: Any) -> None:
         t = self.t
@@ -241,7 +351,15 @@ class Updates(QObject):
                 tell(self.win, t("update_admin_declined"), title=t("update_title"))
                 return
             dlog_error("update", f"update could not be applied: {exe}")
+            if self.quiet:
+                text = t("upd_auto_failed", version=info.version, error=str(exe))
+                self._log(text)
+                self._announce(text)
+                return
             tell(self.win, t("update_apply_failed", error=str(exe)), error=True, title=t("update_title"))
+            return
+        if self.quiet and (self._dialog_open() or self.win.live.tied_up()):
+            QTimer.singleShot(AUTO_MS, lambda: self._swapped(info, exe))    # somebody came back: let them finish
             return
         dlog_info("update", f"v{info.version} is in place, handing over and restarting")
         self.restart(tools.restart_command(exe))
@@ -272,7 +390,9 @@ class Updates(QObject):
         if isinstance(baton, Exception):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
-        tools.save_baton(*baton)
+        page = self.win.stackedWidget.currentWidget()
+        tools.save_baton(*baton, tools.window_extra(self.win.background.state(), page.objectName() if page else "",
+                                                    self.quiet))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 

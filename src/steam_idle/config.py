@@ -574,15 +574,33 @@ class Settings:
     cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
-    check_updates: bool = True            # look for a newer release of this edition on start
-    update_auto_download: bool = True     # v3.6.8: load a new version in the background, switch with one click (no Setup)
+    check_updates: bool = True            # update_mode "off": still look on start and tell
+    update_auto_download: bool = True     # until v4.1.9; follows update_mode for an older version of the other program
     # v4.1.4 (updater.OPTIONS): a version whose files are still being built, and the change log window
     update_unfinished: str = "previous"   # previous = newest finished one | wait | early = as soon as our file is there
-    update_check_hours: int = 6           # look again this often while the program runs
     update_pending_minutes: int = 15      # ... and this often while a new version is being built
     update_log_language: str = ""         # "" = language of the program
     update_log_others: bool = False       # also changes of the other program and the phone app
     update_log_tests: bool = False        # also the lines about new tests
+    # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
+    update_check_start: bool = True       # update_watch: look right after the start
+    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_every: int = 6
+    update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
+    update_check_day: str = "any"         # clock: any | mon ... sun
+    update_check_hour: int = 3
+    update_check_minute: int = 0
+    update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
+    update_install_when: str = "unused"   # unused | away | no_games | start | now
+    update_quiet_minutes: int = 5         # unused/away: for this long
+    update_hours_on: bool = False         # only between these hours of the day
+    update_hours_from: int = 2
+    update_hours_to: int = 7
+    update_countdown_seconds: int = 30    # notice before it starts, 0 = without
+    update_later_hours: int = 4           # what "Later" means
+    update_min_age_hours: int = 0         # let others try a new version first
+    update_min_gap_hours: int = 0         # at least this long between two automatic updates
+    update_tell_after: bool = True        # say afterwards what was installed
     setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
     setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
@@ -1081,6 +1099,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
                                                                    if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    from .update_auto import mode_from
+    settings.update_mode = mode_from(data)      # before v4.2.0: two switches
+    if "update_check_every" not in data and "update_check_hours" in data:   # v4.1.4 to v4.1.9: hours only
+        settings.update_check_every, settings.update_check_unit = data["update_check_hours"], "hours"
     settings.pipeline_claim = True
     settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))

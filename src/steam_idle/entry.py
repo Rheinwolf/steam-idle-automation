@@ -66,6 +66,18 @@ def main() -> None:
         except Exception:  # noqa: BLE001 - never a PyInstaller error window
             code = self_update.HELPER_FAILED
         os._exit(code)
+    if len(sys.argv) > 1 and sys.argv[1] in ("--update-permission", "--update-task"):
+        # v4.2.0: the all-users installation may update itself (task of the Windows Task Scheduler, no window)
+        import os
+
+        from steam_idle import update_permission
+
+        try:
+            code = update_permission.task_main() if sys.argv[1] == "--update-task" \
+                else update_permission.set_main(sys.argv[2:])
+        except Exception:  # noqa: BLE001
+            code = 22
+        os._exit(code)
     if len(sys.argv) > 1 and sys.argv[1] == "--mcp":
         # AI assistants (MCP over stdin/stdout): no window, nothing else printed.
         from steam_idle.mcp_stdio import main as mcp_main

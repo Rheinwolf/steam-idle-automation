@@ -377,6 +377,29 @@ class Background(QObject):
         if not ((s.close_action == "tray" or s.minimize_to_tray) and self.hide_window()):
             self.win.showMinimized()
 
+    def state(self) -> str:
+        """How the window stands on the screen right now, for the next version of the program."""
+        if self.hidden:
+            return "tray"
+        if self.win.isMinimized():
+            return "minimized"
+        return "front" if QGuiApplication.applicationState() == Qt.ApplicationState.ApplicationActive else "behind"
+
+    def come_back(self, state: str) -> None:
+        """After a change of version: stand where the old window stood, and never jump into the picture."""
+        if state == "tray" and self.hide_window():
+            return
+        if state in ("tray", "minimized"):
+            self.win.showMinimized()
+            return
+        behind = state == "behind"
+        self.win.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, behind)
+        self.win.show()
+        if behind:
+            self.win.lower()
+            self.win.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, False)
+        QTimer.singleShot(100, self.check_monitor)
+
     def quit(self) -> None:
         if self.hidden and self.win.live.busy():
             self.show_window()          # the question needs a window behind it

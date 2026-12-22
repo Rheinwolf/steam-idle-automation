@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect
-from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, updater
+from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -121,6 +121,14 @@ def playtime_mode(t: Tr, s: Settings) -> str:
     if target <= 0:
         return t("playtime_mode_pass_only", hours=f"{limit:g}")
     return t("playtime_mode_both", target=f"{target:g}", hours=f"{limit:g}")
+
+
+def _auto(s: Settings) -> bool:
+    return s.update_mode == update_auto.AUTO
+
+
+def _clock(s: Settings) -> bool:
+    return s.update_check_plan == update_watch.CLOCK
 
 
 def _endless(s: Settings) -> bool:
@@ -537,14 +545,38 @@ GROUPS: tuple[Group, ...] = (
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
         Section("check_updates", (
-            switch("check_updates"),
-            switch("update_auto_download"),
+            choice("update_mode", _pairs("update_mode_", update_auto.MODES), hint="update_mode_hint"),
+            switch("check_updates", when=lambda s: s.update_mode == update_auto.OFF),
+            Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
+            switch("update_check_start", needs=update_auto.looks),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=update_auto.looks),
+            number("update_check_every", *updater.LIMITS["update_check_every"], needs=update_auto.looks,
+                   when=lambda s: s.update_check_plan != update_watch.CLOCK),
+            choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
+                   needs=update_auto.looks, when=lambda s: s.update_check_plan != update_watch.CLOCK),
+            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), needs=update_auto.looks,
+                   when=_clock),
+            number("update_check_hour", *updater.LIMITS["update_check_hour"], needs=update_auto.looks, when=_clock),
+            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, needs=update_auto.looks,
+                   when=_clock),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
+        Section("update_mode_auto", (
+            choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_auto),
+            number("update_quiet_minutes", *updater.LIMITS["update_quiet_minutes"],
+                   needs=lambda s: _auto(s) and s.update_install_when in (update_auto.UNUSED, update_auto.AWAY)),
+            switch("update_hours_on", needs=_auto),
+            number("update_hours_from", *updater.LIMITS["update_hours_from"], needs=lambda s: _auto(s) and s.update_hours_on),
+            number("update_hours_to", *updater.LIMITS["update_hours_to"], needs=lambda s: _auto(s) and s.update_hours_on),
+            number("update_countdown_seconds", *updater.LIMITS["update_countdown_seconds"], step=5, needs=_auto),
+            number("update_later_hours", *updater.LIMITS["update_later_hours"], needs=_auto),
+            number("update_min_age_hours", *updater.LIMITS["update_min_age_hours"], needs=_auto),
+            number("update_min_gap_hours", *updater.LIMITS["update_min_gap_hours"], needs=_auto),
+            switch("update_tell_after", needs=_auto),
+        ), advanced=True),
         Section("check_updates", (
-            number("update_check_hours", *updater.LIMITS["update_check_hours"]),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),

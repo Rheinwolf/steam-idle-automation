@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
                                 setThemeColor, themeColor)
 
-from .. import __version__, autostart, control, window_choice
+from .. import __version__, autostart, control, update_tools, window_choice
 from ..config import Settings, save_settings
 from ..library import Game
 from . import achievements_dialog, designs, scrolling
@@ -371,7 +371,6 @@ class MainWindow(FluentWindow):
 
     def start(self, argv: list[str]) -> None:
         """Show the window as the start asks for it, and carry on with what the last program left behind."""
-        from .. import update_tools
         live = self.live
         updated, baton = update_tools.after_update(argv, self.settings)
         self.background.restore_window()
@@ -380,14 +379,19 @@ class MainWindow(FluentWindow):
             live.post(lambda: live.engine.log(self.t("update_done_log", version=__version__, old=old)))
         if baton is not None:
             live.post(lambda: live.engine.take_over(baton))
+            page = next((p for p in (self.stackedWidget.widget(i) for i in range(self.stackedWidget.count()))
+                         if p.objectName() == baton.extra.get("page")), None)
+            if page is not None:
+                self.switchTo(page)
+            if baton.extra.get("auto") and self.settings.update_tell_after and baton.version_from != __version__:
+                QTimer.singleShot(2500, lambda: self.updates.tell_installed(baton.version_from or "?"))
         by_system = autostart.started_by_autostart(argv)
         if by_system:
             live.post(live.engine.resume_after_sign_in)
         if by_system and self.settings.autostart_minimized:
             self.background.start_quietly()
         else:
-            self.show()
-            QTimer.singleShot(100, self.background.check_monitor)
+            self.background.come_back(str(baton.extra.get("window") or "front") if baton is not None else "front")
 
     def _login_renewed(self, sessionid: str, secure: str) -> None:
         self.set_option("free_sessionid", sessionid)
@@ -493,6 +497,9 @@ class MainWindow(FluentWindow):
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
+        if attr == "update_mode":
+            update_tools.set_mode(self.settings, value)
+            self._changed.add("update_auto_download")
         if attr in ("qt_theme", "qt_design"):
             setTheme(THEMES.get(designs.mode(self.settings), Theme.AUTO))
             self.apply_mica()

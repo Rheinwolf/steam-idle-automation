@@ -677,6 +677,16 @@ class Live(QObject):
     def busy(self) -> bool:
         return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
 
+    def playing(self) -> int:
+        """Games that run right now."""
+        return sum(len(r.snapshot().running) for r in list(self.engine.runners.values()) if r.is_alive())
+
+    def tied_up(self) -> bool:
+        """Something runs that a new version could not carry on with: claiming, an account change, a test, cards."""
+        return self.engine.account_busy or self.engine.free.claiming or any(
+            r.is_alive() and (mode not in ("playtime", "achievements") or r.fixed_seconds is not None)
+            for mode, r in list(self.engine.runners.items()))
+
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
         runner = self.engine.runners.get(PLAYTIME)
