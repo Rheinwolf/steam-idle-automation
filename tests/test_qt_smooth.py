@@ -212,7 +212,7 @@ class WindowTest(QtCase):
 
     def test_every_achievement_filter_shows_its_games_at_once(self):
         page = self.page
-        self.click(page.modes.items["achievements"])
+        self.click(self.win.mode_items["achievements"].itemWidget)
         self.assertEqual(page.mode, "achievements")
         self.pump(0.1)
         page.model.set_rows(self.rows, achievements=True)
@@ -315,9 +315,130 @@ class WindowTest(QtCase):
         shown = []
         with mock.patch.object(page, "_show", side_effect=lambda snap: shown.append(snap.mode)):
             page._views = {"playtime": self.snapshot("playtime"), "achievements": self.snapshot("achievements")}
-            self.click(page.modes.items["achievements"])
-            self.click(page.modes.items["playtime"])
+            self.click(self.win.mode_items["achievements"].itemWidget)
+            self.click(self.win.mode_items["playtime"].itemWidget)
         self.assertEqual(shown, ["achievements", "playtime"])
+
+    def test_the_old_list_goes_when_the_new_one_is_late(self):
+        """v4.2.2: the playtime list stayed while the engine was busy, as if the click had done nothing."""
+        from steam_idle.progress import LibraryView
+        from steam_idle.qt_ui.live import EtaText, RunState, Snapshot
+        page, asked = self.page, []
+        page.win.live.ask = asked.append
+
+        def snap(mode, on=False):
+            view = LibraryView(self.rows, 0.5, len(self.rows), 10)
+            values = dict(mode=mode, view=view, playtime=RunState(on=on, active=7 * on), achievements=RunState(),
+                          eta=EtaText("–"), loaded=True, loading=False)
+            return Snapshot(**values)
+        page.win.live.snapshot.emit(snap("playtime", on=True))
+        self.assertEqual(self.win.mode_items["playtime"].text().rsplit(" ", 1)[-1], "7")
+        page.table.verticalScrollBar().setValue(40 * page.table.verticalHeader().defaultSectionSize())
+        self.click(self.win.mode_items["achievements"].itemWidget)
+        self.assertEqual((page.mode, page.model.rowCount(), page.title.text()), ("achievements", 0, "Achievements"))
+        self.assertTrue(page.run_buttons["achievements"].isVisible() and not page.run_buttons["playtime"].isVisible())
+        asked.clear()
+        page._second()                          # the first answer got lost: it asks again
+        self.assertEqual(asked, ["achievements"])
+        page.win.live.snapshot.emit(snap("achievements", on=True))
+        self.assertEqual(page.model.rowCount(), len(self.rows))
+        self.click(self.win.mode_items["playtime"].itemWidget)
+        self.assertEqual(page.table.rowAt(1), 40)       # where the list was left
+        self.assertTrue(page.run_buttons["playtime"].on)
+
+    def test_every_job_has_its_own_entry(self):
+        win, items = self.win, self.win.navigationInterface.panel.items
+        for key in ("playtime", "achievements", "freePage", win.stats.objectName(), win.log.objectName()):
+            win.open_page(key if key != "freePage" else win.free.objectName())
+            self.pump(0.02)
+            wanted = key if key != "freePage" else win.free.objectName()
+            self.assertEqual(win.page_key(), wanted)
+            self.assertIs(win.navigationInterface.panel.currentItem(), items[wanted].widget)
+        self.assertNotIn("overview", items)
+
+    def test_menu_shows_its_names_while_there_is_room(self):
+        panel = self.win.navigationInterface.panel
+        self.win.resize(1300, 800)
+        self.pump(2, lambda: panel.width() > 200)
+        self.assertGreater(panel.width(), 200)
+        self.win.resize(950, 700)
+        self.pump(3, lambda: panel.width() < 60)
+        self.assertLess(panel.width(), 60)
+        self.assertTrue(self.win.settings.qt_nav_open)
+        self.win.resize(1300, 800)
+        self.pump(3, lambda: panel.width() > 200)
+        self.assertGreater(panel.width(), 200)
+        self.click(panel.menuButton)            # closed by hand: it stays closed
+        self.assertFalse(self.win.settings.qt_nav_open)
+        self.pump(3, lambda: panel.width() < 60)
+        self.win.resize(1400, 800)
+        self.pump(0.2)
+        self.assertLess(panel.width(), 60)
+
+    def test_zoom_of_the_lists(self):
+        from PySide6.QtCore import QPoint, QPointF, Qt
+        from PySide6.QtGui import QWheelEvent
+        page, table = self.page, self.page.table
+        page.model.set_rows(self.rows)
+        self.pump(0.05)
+        head = table.verticalHeader()
+        self.assertEqual(head.defaultSectionSize(), 34)             # 30 x 115 %
+        table.verticalScrollBar().setValue(50 * 34)
+        wide = table.columnWidth(1), self.win.free.table.columnWidth(2)
+        for turn in (60, 60, 120):                                  # two halves of a notch and a whole one
+            table.scrollDelagate.eventFilter(table.viewport(), QWheelEvent(
+                QPointF(50, 50), QPointF(50, 50), QPoint(), QPoint(0, turn), Qt.MouseButton.NoButton,
+                Qt.KeyboardModifier.ControlModifier, Qt.ScrollPhase.NoScrollPhase, False))
+        self.assertEqual(self.win.settings.qt_list_zoom, 130)
+        self.assertEqual((head.defaultSectionSize(), table.rowAt(1)), (39, 50))
+        self.assertGreater(table.columnWidth(1), wide[0])
+        self.assertGreater(self.win.free.table.columnWidth(2), wide[1])
+        self.assertEqual((page.zoom_bar.value.text(), self.win.look.list_zoom.value()), ("130 %", 130))
+        self.click(page.zoom_bar.less)
+        self.assertEqual(self.win.settings.qt_list_zoom, 120)
+        self.click(page.zoom_bar.value)
+        self.assertEqual(self.win.settings.qt_list_zoom, 115)
+        self.assertEqual((table.columnWidth(1), self.win.free.table.columnWidth(2)), wide)
+        for _i in range(30):
+            self.win.zoom_lists(1)
+        self.assertEqual(self.win.settings.qt_list_zoom, 250)
+        self.assertFalse(page.zoom_bar.more.isEnabled())
+
+    def test_search_boxes_stand_above_their_columns(self):
+        page = self.page
+        self.win.set_option("beat_column", True)
+        for mode in ("achievements", "playtime"):
+            self.win.show_mode(mode)
+            page.model.set_rows(self.rows[: 200 if mode == "playtime" else 300], achievements=mode != "playtime")
+            page._show_extra_columns()
+            self.pump(0.1)
+            header = page.table.horizontalHeader()
+            for col, box in zip(page.column_search.columns, page.column_search.boxes):
+                if not header.isSectionHidden(col):
+                    left = header.mapTo(page, header.rect().topLeft()).x() + header.sectionViewportPosition(col)
+                    self.assertLessEqual(abs(page.column_search.x() + box.x() - left), 4, (mode, col))
+
+    def test_zoom_of_the_window(self):
+        from steam_idle.qt_ui import window as qw
+        from steam_idle.qt_ui.main import ZOOM_MARK, set_window_zoom
+        env = {}
+        set_window_zoom(150, env)
+        self.assertEqual(env, {"QT_SCALE_FACTOR": "1.5", ZOOM_MARK: "1"})
+        set_window_zoom(100, env)               # inherited from the window before the restart
+        self.assertEqual(env, {})
+        env = {"QT_SCALE_FACTOR": "2"}          # set by the user in the system
+        set_window_zoom(100, env)
+        self.assertEqual(env, {"QT_SCALE_FACTOR": "2"})
+        set_window_zoom("rubbish", env)
+        self.assertEqual(env, {"QT_SCALE_FACTOR": "2"})
+        self.win.updates.restart = mock.Mock()
+        with mock.patch.object(qw, "ask", return_value=False):
+            self.win.zoom_window(125)
+        self.win.updates.restart.assert_not_called()
+        self.assertEqual(self.win.settings.qt_ui_zoom, 125)
+        with mock.patch.object(qw, "ask", return_value=True):
+            self.win.zoom_window(150)
+        self.win.updates.restart.assert_called_once()
 
     @staticmethod
     def snapshot(mode):

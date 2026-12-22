@@ -294,6 +294,7 @@ steam-idle serve playtime
 | 4.1.9 | Números de linha à esquerda em cada lista de jogos, só como orientação ao rolar | ✅ |
 | 4.2.0 | Atualizações automáticas: desativadas, só baixar ou instalar sozinho, nos seus horários e sem pergunta do Windows | ✅ |
 | 4.2.1 | As imagens da loja voltam a carregar depois da mudança do servidor de imagens da Steam, e os erros dizem o motivo real | ✅ |
+| 4.2.2 | A janela nova está organizada e compacta: entradas de menu próprias, configurações centralizadas, zoom das listas e da janela | ✅ |
 
 ## Comunidade
 

@@ -39,6 +39,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (4.1.5) |
 | `row_numbers` | wł. | Python: Numeruj wiersze list gier (tylko orientacja przy przewijaniu, niczego nie sortuje) (4.1.9) |
 | `test_appid` | 480 | gra dla przycisku testu |

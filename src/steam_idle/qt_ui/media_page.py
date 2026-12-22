@@ -25,7 +25,7 @@ from ..media_tools import MediaTools, Workshop
 from ..storage import human_size
 from .common import apply_scrolling, ask, in_background, mnemonic_safe, open_path, plain, tell
 from .side_panel import RoomForList, SidePanel, name_of
-from .tables import Column, ListTable
+from .tables import Column, ListTable, ZoomBar
 from .tool_dialogs import AMBER, GREY, RED, ToolDialog
 
 SHOTS, WORKSHOP = "shots", "workshop"
@@ -394,6 +394,7 @@ class MediaPage(QWidget):
         self.search.setPlaceholderText(t("med_search"))
         self.search.textChanged.connect(lambda _x: self.render_rows())
         row.addWidget(self.search, 1)
+        row.addWidget(ZoomBar(win, self))
         root.addLayout(row)
 
         self.games = ListTable((

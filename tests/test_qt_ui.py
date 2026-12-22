@@ -238,7 +238,7 @@ class QtWindowTest(unittest.TestCase):
         self.assertIn(KIND_GAME, kinds)
         page.kind_boxes[KIND_APP].setChecked(True)
         page.set_mode("achievements")
-        self.assertTrue(self._wait(lambda: page.model.achievements), "achievements view did not arrive")
+        self.assertTrue(self._wait(lambda: page.model.achievements and page.model.rowCount()), "achievements view did not arrive")
         self.assertEqual(page.model.rowCount(), 20000)
         page.set_tab("done")
         self.assertTrue(all(r.state == "done" for r in page.model.rows()))
@@ -264,6 +264,7 @@ class QtWindowTest(unittest.TestCase):
 
     def test_options_apply(self):
         win = self._window(0)
+        win.set_option("qt_list_zoom", 100)
         win.set_option("qt_row_height", 44)
         self.assertEqual(win.overview.table.verticalHeader().defaultSectionSize(), 44)
         win.set_option("qt_alt_rows", False)

@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.2.2] – 2026-12-22
+
+### Geändert – Ein aufgeräumtes neues Fenster mit Zoom
+- **Jede Aufgabe hat ihren eigenen Menüeintrag:** *Spielzeit*, *Achievements* und *Free Packages* stehen jetzt gleichberechtigt nebeneinander, sortiert unter *Idlen*, *Spiele* und *Auswertung*. Das Menü zeigt seine Namen und wie viele Spiele laufen.
+- **Umschalten schaltet wirklich um:** Nach einem Klick auf *Achievements* bleibt nicht mehr die alte Spielzeit-Liste stehen, während das Programm beschäftigt ist. Die Suchfelder stehen wieder genau über ihren Spalten.
+- **Zoom:** Listen größer oder kleiner machen mit den Knöpfen neben der Suche, Strg + Mausrad oder Strg + und Strg − (70–250 %). Auch das ganze Fenster lässt sich vergrößern (80–200 %, nach einem Neustart).
+- **Einstellungen wie bei Windows:** kompakt, in der Mitte und in fünf Bereiche sortiert, statt über den ganzen Bildschirm gezogen. Updates haben eine eigene Seite.
+- **Tests:** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.1] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

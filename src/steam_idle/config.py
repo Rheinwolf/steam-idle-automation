@@ -986,6 +986,9 @@ class Settings:
     qt_alt_rows: bool = True                # alternate row colours in tables
     row_numbers: bool = True                # v4.1.9: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
+    qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
+    qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
+    qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open

@@ -22,11 +22,11 @@ from ..library import own_appids
 from .common import NameDialog, TextDialog, guard_wheel, in_background, mnemonic_safe, plain, tell
 from .side_panel import RoomForList, name_of
 from .store_filters import KIND_CHOICES, StorePanel
-from .tables import Column, ListTable
+from .tables import Column, ListTable, ZoomBar
 from .tool_dialogs import AMBER, GREEN, GREY
 
 ROW_KINDS = KIND_CHOICES + ("no_store", "unknown")     # singular names in the list ("Game", not "Games")
-WIDTHS = {"appid": 86, "name": 240, "kind": 88, "ach": 70, "price": 98, "orig": 98, "discount": 76, "ppa": 86,
+WIDTHS = {"appid": 86, "name": 0, "kind": 88, "ach": 70, "price": 98, "orig": 98, "discount": 76, "ppa": 86,
           "reviews": 96, "votes": 88, "released": 104, "platforms": 116, "deck": 66, "cards": 74, "tags": 200,
           "dev": 150, "pub": 150, "owned": 70}
 RIGHT = {"appid", "ach", "price", "orig", "discount", "ppa", "reviews", "votes"}
@@ -151,6 +151,7 @@ class StorePage(QWidget):
         row.setSpacing(8)
         self.info = self._caption("")
         row.addWidget(self.info, 1)
+        row.addWidget(ZoomBar(win, self))
         self.catalog_btn = PrimaryPushButton(FIF.DOWNLOAD, plain(t("ss_catalog_on")), self)
         self.catalog_btn.clicked.connect(self.enable_catalog)
         row.addWidget(self.catalog_btn)
@@ -165,7 +166,6 @@ class StorePage(QWidget):
                               lambda h: h.appid, t, self, on_header=self._header_clicked)
         self.table = self.list.table
         self.list.show_pictures(win.pictures, self.keys.index("name"), lambda h: h.appid)
-        self.table.installEventFilter(self)
         self.list.activated.connect(self.activate)
         self.list.menu.connect(lambda hit, pos: self.row_menu(hit).exec(pos))
         root.addWidget(self.list, 1)
@@ -212,18 +212,6 @@ class StorePage(QWidget):
     def _columns(self) -> None:
         wanted = self.win.settings.store_search_columns
         self.list.show_columns(lambda i: self.keys[i] == "name" or self.keys[i] in wanted)
-        self._fit_name()
-
-    def _fit_name(self) -> None:
-        """The name takes the space the other columns leave, but never shrinks to a few letters."""
-        header, at = self.table.horizontalHeader(), self.keys.index("name")
-        others = sum(header.sectionSize(i) for i in range(len(self.keys)) if i != at and not header.isSectionHidden(i))
-        self.table.setColumnWidth(at, max(WIDTHS["name"], self.table.viewport().width() - others))
-
-    def eventFilter(self, obj, event) -> bool:  # noqa: N802
-        if obj is self.table and event.type() == QEvent.Type.Resize:
-            QTimer.singleShot(0, self._fit_name)
-        return super().eventFilter(obj, event)
 
     # -- the catalog ---------------------------------------------------------------------------------------
     def showEvent(self, e) -> None:  # noqa: N802

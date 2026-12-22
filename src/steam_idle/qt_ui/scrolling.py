@@ -19,7 +19,7 @@ import io
 import math
 import time
 from collections import deque
-from typing import Optional
+from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import QAbstractItemView
@@ -41,6 +41,7 @@ class GlideEngine(QObject):
 
     def __init__(self, widget, orient=Qt.Orientation.Vertical, clock=time.perf_counter) -> None:
         super().__init__(widget)
+        self.zoom: Optional[Callable[[float], None]] = None    # Ctrl + wheel, in notches
         self.widget, self.orient, self._clock = widget, orient, clock
         self.enabled, self.duration, self.wanted_fps, self.fps = True, DEFAULT_MS, DEFAULT_FPS, 60
         self.acceleration, self.style = False, STYLES[0]
@@ -93,6 +94,9 @@ class GlideEngine(QObject):
         """A wheel event of the list."""
         turn = e.angleDelta().y() or e.angleDelta().x()
         if not turn:
+            return
+        if self.zoom is not None and e.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            self.zoom(turn / NOTCH)
             return
         bar = self._bar()
         whole = turn % NOTCH == 0

@@ -24,7 +24,7 @@ from ..storage import human_size
 from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
 from .save_editor_dialog import SaveEditorDialog
 from .side_panel import RoomForList, SidePanel, name_of
-from .tables import Column, ListTable
+from .tables import Column, ListTable, ZoomBar
 from .tool_dialogs import GREY, ToolDialog
 
 GAMES, BACKUPS = "games", "backups"
@@ -210,6 +210,7 @@ class SavesPage(QWidget):
         self.search.setPlaceholderText(name_of(t, "svt_search") + " …")
         self.search.textChanged.connect(lambda _x: self.render_rows())
         row.addWidget(self.search, 1)
+        row.addWidget(ZoomBar(win, self))
         root.addLayout(row)
 
         self.games = ListTable((

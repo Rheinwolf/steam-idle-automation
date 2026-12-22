@@ -299,6 +299,7 @@ steam-idle serve playtime
 | 4.1.9 | Zeilennummern ganz links in jeder Spieleliste, nur als Orientierung beim Scrollen | ✅ |
 | 4.2.0 | Automatische Updates: aus, nur laden oder von selbst installieren, mit eigenen Suchzeiten und ohne Windows-Abfrage | ✅ |
 | 4.2.1 | Store-Bilder laden wieder, nachdem Steam seinen Bild-Server umgezogen hat, und Fehler nennen den wahren Grund | ✅ |
+| 4.2.2 | Das neue Fenster ist sortiert und kompakt: eigene Menüeinträge, zentrierte Einstellungen, Zoom für Listen und Fenster | ✅ |
 
 ## Community
 
