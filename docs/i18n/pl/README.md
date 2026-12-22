@@ -276,6 +276,7 @@ steam-idle serve playtime
 | 4.0.1 | Nowe okno Pythona (Qt) z motywami, krążącym światłem i płynnym przewijaniem; klasyczne okno pozostaje dostępne | ✅ |
 | 4.0.2 | Przełączanie między własnymi kontami Steam bez hasła; każde konto z własnymi listami i ustawieniami | ✅ |
 | 4.0.3 | Jeden animowany Setup dla Linuksa: oba programy, x86_64 i ARM64 w jednym pliku | ✅ |
+| 4.0.4 | Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie: ceny, wartość w klejnotach, brakujące karty, sprzedaż tylko po twoim „tak” | ✅ |
 
 ## Społeczność
 

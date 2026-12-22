@@ -108,6 +108,26 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 트레이딩 카드 |
+| `cards_order` | fewest_drops | 순서: `fewest_drops` 남은 드롭이 적은 순, `most_drops` 남은 드롭이 많은 순, `least_played` 적게 플레이한 순, `most_played` 많이 플레이한 순, `name` 이름순, `appid` AppID순, `random` 무작위 (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔) / 예열 중 동시에 실행할 게임 수 (4.0.4) |
+| `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (4.0.4) |
+| `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (4.0.4) |
+| `market_undercut` | 1 | 낮출 금액 (1/100 단위) (4.0.4) |
+| `market_adjust_percent` | 0 | 가격 올리기 또는 내리기 (%) (4.0.4) |
+| `market_min_price` | 0.05 | 구매자가 내는 최저 가격 (4.0.4) |
+| `market_review_above` | 2 | 이 가격을 넘으면 하나씩만 (0 = 끔) (4.0.4) |
+| `market_keep_copies` | 1 | 아이템마다 보관할 개수 (4.0.4) |
+| `market_keep_foil` | on | 은박 카드는 절대 판매 안 함 (4.0.4) |
+| `market_kinds` | card | ‘추천 선택’ 대상: `card` 카드, `foil` 은박 카드, `booster` 부스터 팩, `background` 배경, `emoticon` 이모티콘, `gems` 보석, `other` 기타 (4.0.4) |
+| `market_exclude` | "" | 절대 판매하지 않을 게임 (AppID) (4.0.4) |
+| `market_daily_items` | 50 | 하루 최대 개수 (0 = 제한 없음) (4.0.4) |
+| `market_daily_value` | 0 | 하루 최대 금액 (0 = 제한 없음) (4.0.4) |
+| `market_price_pause` | 4 | 가격 조회 간격 (초) (4.0.4) |
+| `market_sell_pause` | 5 | 판매 간격 (초) (4.0.4) |
+| `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
+| `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
+| `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
+| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

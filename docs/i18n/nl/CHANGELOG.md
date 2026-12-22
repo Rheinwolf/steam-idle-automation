@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.4] – 2026-12-22
+
+### Toegevoegd – Ruilkaarten, inventaris en communitymarkt in één venster
+- **Inventaris & markt** (naast de ruilkaarten): al je Steam-voorwerpen met het goedkoopste aanbod, wat je krijgt na de kosten van Steam, hun waarde in edelstenen en of verkopen of edelstenen meer oplevert. Bij badges zie je welke kaarten ontbreken en wat ze kosten. Je eigen aanbiedingen worden vergeleken met de goedkoopste.
+- **Verkopen alleen na jouw ja:** het staat uit tot je het toestaat. Daarna zie je de exacte lijst met prijzen en bevestig je die, en Steam vraagt het nog eens in de eigen telefoon-app. Eén exemplaar van elk voorwerp en alle glimmende kaarten blijven, dure voorwerpen worden alleen één voor één aangeboden, er is een daglimiet, en een verkoop waarvan het antwoord verloren ging wordt nooit herhaald.
+- **Kaarten verzamelen in jouw volgorde:** zeven volgordes (minste kaarten over, minst gespeeld, willekeurig …) en een optionele opwarming die eerst veel spellen naast elkaar laat lopen tot hun kaarten kunnen vallen.
+- **Instelbaar:** prijsregel, laagste prijs, pauzes, limieten en meer (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Getest met voorbeeldgegevens, nog niet met een echte verkoop op Steam.
+
 ## [4.0.3] – 2026-12-22
 
 ### Nieuw – Eén geanimeerde Setup voor Linux

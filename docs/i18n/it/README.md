@@ -276,6 +276,7 @@ steam-idle serve playtime
 | 4.0.1 | Nuova finestra Python (Qt) con design, luce in movimento e scorrimento fluido; la finestra classica resta disponibile | ✅ |
 | 4.0.2 | Passare da un proprio account Steam all'altro senza password; ogni account con le sue liste e impostazioni | ✅ |
 | 4.0.3 | Un Setup animato per Linux: entrambi i programmi, x86_64 e ARM64 in un solo file | ✅ |
+| 4.0.4 | Carte collezionabili, inventario e mercato della comunità in un'unica finestra: prezzi, valore in gemme, carte mancanti, vendita solo dopo il tuo sì | ✅ |
 
 ## Comunità
 

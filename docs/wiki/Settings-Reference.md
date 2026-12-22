@@ -108,6 +108,26 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | Key | Default | Meaning |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
+| `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
+| `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
+| `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
+| `market_undercut` | 1 | Undercut by (cents) (4.0.4) |
+| `market_adjust_percent` | 0 | Raise or lower the price (%) (4.0.4) |
+| `market_min_price` | 0.05 | Lowest price the buyer pays (4.0.4) |
+| `market_review_above` | 2 | Above this price only one at a time (0 = off) (4.0.4) |
+| `market_keep_copies` | 1 | Copies of each item that stay (4.0.4) |
+| `market_keep_foil` | on | Never sell foil cards (4.0.4) |
+| `market_kinds` | card | “Suggest” picks: `card` Card, `foil` Foil card, `booster` Booster pack, `background` Background, `emoticon` Emoticon, `gems` Gems, `other` Other (4.0.4) |
+| `market_exclude` | "" | Never sell items of these games (AppIDs) (4.0.4) |
+| `market_daily_items` | 50 | Pieces per day at most (0 = no limit) (4.0.4) |
+| `market_daily_value` | 0 | Amount per day at most (0 = no limit) (4.0.4) |
+| `market_price_pause` | 4 | Pause between prices (seconds) (4.0.4) |
+| `market_sell_pause` | 5 | Pause between sales (seconds) (4.0.4) |
+| `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
+| `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
+| `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
+| `market_destroy_enabled` | off | Allow gems and badges (cannot be undone) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

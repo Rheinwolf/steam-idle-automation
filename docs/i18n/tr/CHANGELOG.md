@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.4] – 2026-12-22
+
+### Eklendi – Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede
+- **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
+- **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
+- **Kartları istediğin sırayla topla:** yedi sıralama (en az kart kalan, en az oynanan, rastgele …) ve isteğe bağlı ısınma: önce birçok oyun, kartları düşebilene kadar yan yana çalışır.
+- **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
+
 ## [4.0.3] – 2026-12-22
 
 ### Yeni – Linux için tek animasyonlu Setup

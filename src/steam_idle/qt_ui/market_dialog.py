@@ -1,0 +1,351 @@
+"""Inventory, badges and market (v4.0.4) in the Qt window. What may be sent is decided in :mod:`market_desk`."""
+from __future__ import annotations
+
+import contextlib
+import io
+import webbrowser
+from typing import Any, Callable, Iterable, Optional
+
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
+
+with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
+    from qfluentwidgets import (BodyLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
+                                PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
+
+from .. import market as mk, market_desk as md
+from .common import DecimalBox, IntBox, ask, guard_wheel, mnemonic_safe, plain, tell
+from .side_panel import CheckLine, Fold
+from .tables import Column, ListTable
+from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, cookies, show
+
+TABS = ("items", "badges", "listings", "options")
+
+
+class PlanDialog(MessageBoxBase):
+    """The exact list before anything is offered. Without a line in it there is nothing to say yes to."""
+
+    def __init__(self, win, title: str, head: str, rows: str, yes: str) -> None:
+        super().__init__(win)
+        self.viewLayout.addWidget(SubtitleLabel(title, self))
+        label = BodyLabel(head, self)
+        label.setWordWrap(True)
+        self.viewLayout.addWidget(label)
+        self.box = PlainTextEdit(self)
+        self.box.setReadOnly(True)
+        self.box.setPlainText(rows)
+        self.box.setMinimumSize(620, 320)
+        self.viewLayout.addWidget(self.box)
+        self.yesButton.setText(yes)
+        self.yesButton.setVisible(bool(yes))
+        self.cancelButton.setText(plain(win.t("free_skipped_close")))
+
+
+class MarketDialog(ToolDialog):
+    moved = Signal()        # from the worker thread
+
+    def __init__(self, win, desk: Optional[md.MarketDesk] = None) -> None:
+        super().__init__(win, "mk_title", "mk_hint", 1180, 760)
+        t = self.t
+        found = desk or md.open_desk(lambda: win.settings, t, changed=self._changed,
+                                     allowed=lambda: not win.live.engine.account_busy)
+        assert found is not None        # open_market asked for the login
+        self.desk: md.MarketDesk = found
+        self.desk.changed = self._changed
+        self.moved.connect(self.refresh)
+        self.work_buttons: list[PushButton] = []
+        self.tabs = SegmentedWidget(self)
+        self.stack = QStackedWidget(self)
+        for name, page in zip(TABS, (self._items_page(), self._badges_page(), self._listings_page(),
+                                     self._options_page())):
+            self.stack.addWidget(page)
+            self.tabs.addItem(name, plain(t("mk_tab_" + name)), lambda n=name: self.set_tab(n))
+        self.viewLayout.addWidget(self.tabs)
+        self.viewLayout.addWidget(self.stack, 1)
+        self.viewLayout.addWidget(self.status)
+        self.stop_btn = self.button("mk_stop", self.desk.stop)
+        self.set_tab("items")
+        self.refresh()
+        if not self.desk.items:
+            self.desk.load()
+
+    def _changed(self) -> None:
+        with contextlib.suppress(RuntimeError):      # the dialog is gone
+            self.moved.emit()
+
+    def on_close(self) -> None:
+        self.desk.stop()
+
+    def set_tab(self, name: str) -> None:
+        self.tabs.setCurrentItem(name)
+        self.stack.setCurrentIndex(TABS.index(name))
+        if name == "badges" and not self.desk.badges:
+            self.desk.load_badges()
+        elif name == "listings" and not self.desk.listings:
+            self.desk.load_listings()
+
+    # -- pages -------------------------------------------------------------------------------------
+    def _page(self, columns: Iterable[Column], key: Callable[[Any], Any], buttons: Iterable[tuple], multi: bool = True,
+              ) -> tuple[QWidget, ListTable]:
+        page = QWidget(self)
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(8)
+        table = ListTable(columns, key, self.t, page, multi=multi)
+        table.apply_look(self.s)
+        lay.addWidget(table, 1)
+        row = QHBoxLayout()
+        row.setSpacing(6)
+        for text, fn, *primary in buttons:
+            btn = (PrimaryPushButton if primary else PushButton)(mnemonic_safe(plain(self.t(text))), page)
+            btn.clicked.connect(lambda _c=False, f=fn: f())
+            row.addWidget(btn)
+            if text != "mk_open_market":
+                self.work_buttons.append(btn)
+        row.addStretch(1)
+        lay.addLayout(row)
+        return page, table
+
+    def _items_page(self) -> QWidget:
+        t, desk = self.t, self.desk
+
+        def cents(value: Callable[[mk.Item], Optional[int]]) -> dict[str, Any]:
+            return {"key": lambda i: -1 if (v := value(i)) is None else v, "right": True}
+
+        def offer(item: mk.Item) -> Optional[int]:
+            price = desk.price_of(item)
+            return price.lowest if price is not None else None
+
+        page, self.items = self._page((
+            Column(t("mk_col_name"), lambda i: i.name),
+            Column(t("mk_col_game"), lambda i: i.game, 180),
+            Column(t("mk_col_kind"), lambda i: t("mk_kind_" + i.kind), 110),
+            Column(t("mk_col_count"), lambda i: str(i.count), 70, key=lambda i: i.count, right=True),
+            Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 160, **cents(offer)),
+            Column(t("mk_col_net"), lambda i: desk.money(desk.net_of(i)), 110, **cents(desk.net_of)),
+            Column(t("mk_col_gems"), lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)), 90,
+                   **cents(desk.gems_of)),
+            Column(t("mk_col_better"), desk.better_text, 135, color=lambda i: "" if i.marketable else GREY),
+            Column(t("mk_col_note"), lambda i: i.note, 150)), lambda i: i.key, (
+            ("mk_load", desk.load), ("mk_prices", lambda: desk.load_prices(self.chosen() or desk.items)),
+            ("mk_gems", lambda: desk.load_gems(self.chosen() or desk.items)), ("mk_suggest", self.suggest),
+            ("mk_sell", self.sell, True), ("mk_grind", self.grind),
+            ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen()))))
+        return page
+
+    def _badges_page(self) -> QWidget:
+        t, desk = self.t, self.desk
+        page, self.badges = self._page((
+            Column(t("mk_col_game"), lambda b: b.name),
+            Column(t("mk_col_kind"), lambda b: t("mk_kind_foil" if b.foil else "mk_kind_card"), 130),
+            Column(t("mk_col_level"), lambda b: str(b.level), 80, key=lambda b: b.level, right=True),
+            Column(t("mk_col_set"), lambda b: f"{b.have} / {b.total}", 100, key=lambda b: b.have, right=True),
+            Column(t("mk_col_state"), desk.badge_state, 200, key=lambda b: (not b.ready, b.missing),
+                   color=lambda b: GREEN if b.ready else AMBER if b.missing == 1 else "")), lambda b: b.key, (
+            ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft)), multi=False)
+        self.cards = ListTable((
+            Column(t("mk_kind_card"), lambda c: c.name),
+            Column(t("mk_col_count"), lambda c: str(c.owned), 90, key=lambda c: c.owned, right=True),
+            Column(t("mk_col_price"), lambda c: "" if c.owned else desk.money(desk.card_price(self.set_badge, c)), 150,
+                   right=True)), lambda c: c.name, self.t, page, search=False)
+        self.cards.apply_look(self.s)
+        self.cards.setMaximumHeight(190)
+        self.cards.activated.connect(lambda c: self._browse([desk.card_offer(self.set_badge, c)[0]]))
+        self.cards.hide()
+        self.set_badge: Optional[mk.Badge] = None
+        page.layout().insertWidget(1, self.cards)
+        return page
+
+    def _listings_page(self) -> QWidget:
+        t, desk = self.t, self.desk
+
+        def dearer(x: mk.Listing) -> str:
+            offer = desk.listing_offer(x)
+            return "" if offer is None else RED if x.price > offer else GREEN
+
+        page, self.listings = self._page((
+            Column(t("mk_col_name"), lambda x: x.name),
+            Column(t("mk_col_game"), lambda x: x.game, 240),
+            Column(t("mk_col_ask"), lambda x: desk.money(x.price), 120, key=lambda x: x.price, right=True,
+                   color=dearer),
+            Column(t("mk_col_price"), lambda x: desk.money(desk.listing_offer(x)), 150,
+                   key=lambda x: desk.listing_offer(x) or -1, right=True),
+            Column(t("mk_col_net"), lambda x: desk.money(x.net), 110, key=lambda x: x.net, right=True),
+            Column(t("mk_col_state"), lambda x: t("mk_state_waiting" if x.waiting else "mk_state_listed"), 210,
+                   color=lambda x: AMBER if x.waiting else "")), lambda x: x.listing_id, (
+            ("mk_load", desk.load_listings), ("mk_prices", desk.load_listing_prices), ("mk_cancel", self.cancel),
+            ("mk_open_market", lambda: self._browse(x.hash_name for x in self.listings.selected()))))
+        return page
+
+    def _options_page(self) -> QWidget:
+        area = ScrollArea(self)
+        area.setWidgetResizable(True)
+        area.setStyleSheet("QScrollArea{border:none;background:transparent}")
+        body = QWidget(area)
+        body.setObjectName("marketOptions")
+        body.setStyleSheet("#marketOptions{background:transparent}")
+        area.setWidget(body)
+        lay = QVBoxLayout(body)
+        lay.setSpacing(6)
+        self.controls: dict[str, Any] = {}
+        for key, kind in md.BASIC_OPTIONS:
+            self._option(lay, key, kind)
+        more = Fold(plain(self.t("pace_advanced")), body)
+        more.toggled.connect(more.set_open)
+        for key, kind in md.MORE_OPTIONS:
+            self._option(more.lay, key, kind)
+        lay.addWidget(more)
+        lay.addStretch(1)
+        return area
+
+    def _option(self, lay: QVBoxLayout, key: str, kind: str) -> None:
+        t, value, label = self.t, getattr(self.s, key), md.option_label(self.t, key)
+
+        def put(new: Any) -> None:
+            self.win.set_option(key, new)
+            self.refresh()
+
+        if kind == "check":
+            line = CheckLine(label, self)
+            line.show_value(bool(value))
+            line.changed.connect(lambda on: put(bool(on)))
+            self.controls[key] = line
+            lay.addWidget(line)
+            return
+        box: QWidget
+        if kind in ("choice", "currency"):
+            values = list(mk.STRATEGIES) if kind == "choice" else sorted(mk.CURRENCIES, key=lambda c: mk.CURRENCIES[c])
+            box = ComboBox(self)
+            box.addItems([plain(t("mk_strategy_" + v)) if kind == "choice" else mk.CURRENCIES[v] for v in values])
+            box.setCurrentIndex(values.index(value))
+            box.currentIndexChanged.connect(lambda i: put(values[i]))
+            guard_wheel(box)
+        elif kind == "kinds":
+            box = QWidget(self)
+            inner = QHBoxLayout(box)
+            inner.setContentsMargins(0, 0, 0, 0)
+            ticks = {}
+            for name in mk.KINDS:
+                tick = ticks[name] = CheckBox(plain(t("mk_kind_" + name)), box)
+                tick.setChecked(name in value.split(","))
+                tick.toggled.connect(lambda _on: put(",".join(k for k, b in ticks.items() if b.isChecked())))
+                inner.addWidget(tick)
+            self.kind_boxes = ticks
+        elif kind == "text":
+            box = LineEdit(self)
+            box.setText(value)
+            box.setMinimumWidth(320)
+            box.editingFinished.connect(lambda: put(mk.options_from({key: box.text()})[key]))
+        else:
+            low, high = mk._RANGES[key]
+            box = IntBox(self) if kind == "int" else DecimalBox(self)
+            box.setRange(low, high)
+            box.setValue(value)
+            box.setFixedWidth(150)
+            box.valueChanged.connect(lambda v: put(int(v) if kind == "int" else round(float(v), 2)))
+        self.controls[key] = box
+        row = QVBoxLayout() if kind == "kinds" else QHBoxLayout()
+        text = BodyLabel(label, self)
+        text.setWordWrap(kind == "kinds")
+        row.addWidget(text)
+        row.addWidget(box)
+        if kind != "kinds":
+            row.addStretch(1)
+        lay.addLayout(row)
+
+    # -- showing -----------------------------------------------------------------------------------
+    def refresh(self) -> None:
+        if self.closed:
+            return
+        desk = self.desk
+        self.items.set_rows(desk.items)
+        self.badges.set_rows(desk.badges)
+        self.listings.set_rows(desk.listings)
+        if self.set_badge is not None:
+            cards = desk.sets.get(self.set_badge.key, [])
+            self.cards.set_rows(sorted(cards, key=lambda c: c.owned > 0))
+            self.cards.setVisible(bool(cards))
+        self.status.setText(desk.status)
+        self.status.setTextColor(*((RED, RED) if desk.problem else ("#606060", "#a5a5a5")))
+        for btn in self.work_buttons:
+            btn.setEnabled(not desk.busy)
+        self.stop_btn.setEnabled(bool(desk.busy))
+        if not desk.busy and (plan := desk.take_plan()) is not None:
+            self.confirm_sale(plan)
+
+    def chosen(self) -> list[mk.Item]:
+        return self.items.selected()
+
+    def _browse(self, names: Iterable[str]) -> None:
+        for name in list(dict.fromkeys(n for n in names if n))[:5]:
+            webbrowser.open(mk.market_url(name))
+
+    def suggest(self) -> None:
+        keys = {i.key for i in self.desk.suggested()}
+        self.items.select(lambda i: i.key in keys)
+
+    def _picked(self, rows: list) -> bool:
+        if not rows:
+            tell(self.win, self.t("mk_select_first"), error=True)
+        return bool(rows)
+
+    def _switched_on(self, key: str, text: str) -> bool:
+        if not getattr(self.s, key):
+            tell(self.win, self.t(text), error=True)
+            self.set_tab("options")
+            return False
+        return True
+
+    # -- sending -----------------------------------------------------------------------------------
+    def _send(self, fn: Callable[[], bool]) -> None:
+        try:
+            fn()
+        except md.NotAllowed as exc:
+            text = {"wallet": "mk_no_wallet", "busy": "acc_busy", "market_destroy_enabled": "mk_destroy_off"}
+            tell(self.win, self.t(text.get(str(exc), "mk_sell_off")), error=True)
+
+    def sell(self) -> None:
+        items = self.chosen()
+        if self._switched_on("market_sell_enabled", "mk_sell_off") and self._picked(items):
+            self.desk.prepare(items)        # refresh() shows the finished plan
+
+    def confirm_sale(self, plan: mk.Plan) -> None:
+        head, rows = self.desk.preview(plan)
+        yes = plain(self.t("mk_plan_yes")) if plan.lines else ""
+        if PlanDialog(self.win, plain(self.t("mk_plan_title")), head, rows, yes).exec() and plan.lines:
+            self._send(lambda: self.desk.sell(plan, confirmed=True))
+
+    def grind(self) -> None:
+        items = self.chosen()
+        if not self._switched_on("market_destroy_enabled", "mk_destroy_off") or not self._picked(items):
+            return
+        plan = self.desk.gem_plan(items)
+        if not plan:
+            tell(self.win, self.t("mk_plan_empty"), error=True)
+            return
+        n = sum(len(assets) for _item, assets, _gems in plan)
+        rows = "\n".join(f"{len(assets)} × {item.name} ({item.game}): {gems}" for item, assets, gems in plan)
+        text = self.t("mk_ask_grind", n=n, gems=sum(len(a) * g for _i, a, g in plan))
+        if PlanDialog(self.win, plain(self.t("mk_grind")).rstrip(" …"), text, rows, self.t("mk_grind")).exec():
+            self._send(lambda: self.desk.to_gems(plan, confirmed=True))
+
+    def show_set(self) -> None:
+        rows = self.badges.selected()
+        if self._picked(rows):
+            self.set_badge = rows[0]
+            self.desk.load_set(rows[0])
+
+    def craft(self) -> None:
+        rows = [b for b in self.badges.selected() if b.ready]
+        if self._switched_on("market_destroy_enabled", "mk_destroy_off") and self._picked(rows) \
+                and ask(self.win, self.t("mk_ask_craft", name=rows[0].name), plain(self.t("mk_title"))):
+            self._send(lambda: self.desk.craft(rows[0], confirmed=True))
+
+    def cancel(self) -> None:
+        rows = self.listings.selected()
+        if self._picked(rows) and ask(self.win, self.t("mk_ask_cancel", n=len(rows)), plain(self.t("mk_title"))):
+            self._send(lambda: self.desk.cancel(rows, confirmed=True))
+
+
+def open_market(win) -> None:
+    show(MarketDialog(win) if cookies(win) else None)

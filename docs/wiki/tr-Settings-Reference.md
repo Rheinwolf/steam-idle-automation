@@ -108,6 +108,26 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
+| `cards_order` | fewest_drops | Sıra: `fewest_drops` önce en az kart kalanlar, `most_drops` önce en çok kart kalanlar, `least_played` önce en az oynananlar, `most_played` önce en çok oynananlar, `name` ada göre, `appid` AppID'ye göre, `random` rastgele (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı) / Isınmada aynı anda çalışan oyun (4.0.4) |
+| `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (4.0.4) |
+| `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (4.0.4) |
+| `market_undercut` | 1 | Şu kadar altına in (kuruş) (4.0.4) |
+| `market_adjust_percent` | 0 | Fiyatı artır veya düşür (%) (4.0.4) |
+| `market_min_price` | 0.05 | Alıcının ödeyeceği en düşük fiyat (4.0.4) |
+| `market_review_above` | 2 | Bu fiyatın üstünde yalnızca tek tek (0 = kapalı) (4.0.4) |
+| `market_keep_copies` | 1 | Her eşyadan kalacak kopya (4.0.4) |
+| `market_keep_foil` | on | Parlak kartları asla satma (4.0.4) |
+| `market_kinds` | card | “Öner” şunları seçer: `card` Kart, `foil` Parlak kart, `booster` Destek paketi, `background` Arka plan, `emoticon` İfade, `gems` Mücevher, `other` Diğer (4.0.4) |
+| `market_exclude` | "" | Bu oyunların eşyalarını asla satma (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Günde en fazla adet (0 = sınırsız) (4.0.4) |
+| `market_daily_value` | 0 | Günde en fazla tutar (0 = sınırsız) (4.0.4) |
+| `market_price_pause` | 4 | Fiyatlar arası bekleme (saniye) (4.0.4) |
+| `market_sell_pause` | 5 | Satışlar arası bekleme (saniye) (4.0.4) |
+| `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
+| `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
+| `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

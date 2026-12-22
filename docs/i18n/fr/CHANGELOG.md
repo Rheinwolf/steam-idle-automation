@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.4] – 2026-12-22
+
+### Ajouté – Cartes à échanger, inventaire et marché de la communauté dans une seule fenêtre
+- **Inventaire et marché** (à côté des cartes à échanger) : tous vos objets Steam avec l'offre la moins chère, ce que vous recevez après les frais de Steam, leur valeur en gemmes et ce qui rapporte le plus, la vente ou les gemmes. Les badges montrent quelles cartes manquent et leur prix. Vos propres annonces sont comparées à l'offre la moins chère.
+- **Vente uniquement après votre accord :** elle est désactivée tant que vous ne l'autorisez pas. Vous voyez ensuite la liste exacte avec les prix et la confirmez, puis Steam redemande dans sa propre application mobile. Un exemplaire de chaque objet et toutes les cartes brillantes restent, les objets chers ne sont proposés qu'un par un, il y a une limite par jour, et une vente restée sans réponse n'est jamais répétée.
+- **Obtenir les cartes dans l'ordre de votre choix :** sept ordres (moins de cartes restantes, moins joué, aléatoire …) et un échauffement facultatif qui lance d'abord beaucoup de jeux côte à côte jusqu'à ce que leurs cartes puissent tomber.
+- **Réglable :** règle de prix, prix minimum, pauses, limites et plus (`market_*`, `cards_order`, `cards_warmup_*` dans `config.json`). Testé avec des données d'exemple, pas encore avec une vraie vente sur Steam.
+
 ## [4.0.3] – 2026-12-22
 
 ### Nouveau – Un Setup animé pour Linux

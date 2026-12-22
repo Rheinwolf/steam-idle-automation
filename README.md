@@ -288,6 +288,7 @@ steam-idle serve playtime
 | 4.0.1 | New Python window (Qt) with designs, running light and smooth scrolling; the classic window stays available | ✅ |
 | 4.0.2 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
 | 4.0.3 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
+| 4.0.4 | Trading cards, inventory and Community Market in one window: prices, gem values, missing cards, selling only after your yes | ✅ |
 
 ## For developers
 

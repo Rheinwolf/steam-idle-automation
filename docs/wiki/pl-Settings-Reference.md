@@ -108,6 +108,26 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | karty kolekcjonerskie |
+| `cards_order` | fewest_drops | Kolejność: `fewest_drops` najpierw najmniej kart do zdobycia, `most_drops` najpierw najwięcej kart do zdobycia, `least_played` najpierw najkrócej grane, `most_played` najpierw najdłużej grane, `name` według nazwy, `appid` według AppID, `random` losowo (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Rozgrzewka: najpierw uruchom razem gry poniżej tylu godzin (0 = wyłączone) / Gry jednocześnie podczas rozgrzewki (4.0.4) |
+| `market_sell_enabled` | off | Zezwól na sprzedaż (zawsze z podglądem i pytaniem) (4.0.4) |
+| `market_strategy` | lowest | Reguła ceny: `lowest` jak najtańsza oferta, `undercut` tuż poniżej najtańszej oferty, `median` mediana ostatnich sprzedaży, `higher` wyższa z oferty i mediany (4.0.4) |
+| `market_undercut` | 1 | Przebij w dół o (setne) (4.0.4) |
+| `market_adjust_percent` | 0 | Podnieś lub obniż cenę (%) (4.0.4) |
+| `market_min_price` | 0.05 | Najniższa cena, którą płaci kupujący (4.0.4) |
+| `market_review_above` | 2 | Powyżej tej ceny tylko pojedynczo (0 = wyłączone) (4.0.4) |
+| `market_keep_copies` | 1 | Egzemplarze każdego przedmiotu, które zostają (4.0.4) |
+| `market_keep_foil` | on | Nigdy nie sprzedawaj kart foliowanych (4.0.4) |
+| `market_kinds` | card | „Zaproponuj” wybiera: `card` Karta, `foil` Karta foliowana, `booster` Pakiet kart, `background` Tło, `emoticon` Emotikona, `gems` Klejnoty, `other` Inne (4.0.4) |
+| `market_exclude` | "" | Nigdy nie sprzedawaj przedmiotów z tych gier (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Najwyżej sztuk dziennie (0 = bez limitu) (4.0.4) |
+| `market_daily_value` | 0 | Najwyższa kwota dziennie (0 = bez limitu) (4.0.4) |
+| `market_price_pause` | 4 | Przerwa między cenami (sekundy) (4.0.4) |
+| `market_sell_pause` | 5 | Przerwa między sprzedażami (sekundy) (4.0.4) |
+| `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (4.0.4) |
+| `market_price_hours` | 12 | Używaj ceny przez (godziny) (4.0.4) |
+| `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (4.0.4) |
+| `market_destroy_enabled` | off | Zezwól na klejnoty i odznaki (nieodwracalne) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

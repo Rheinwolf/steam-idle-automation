@@ -27,17 +27,17 @@ class CardFarming {
   static const int minCheckMinutes = 5;
   static const int maxCheckMinutes = 120;
 
-  static final RegExp _rowSplit = RegExp(r'<div class="badge_row[ "]');
-  static final RegExp _appidRe = RegExp(r'''/gamecards/(\d+)/?(\?[^"']*)?["']''');
+  static final RegExp rowSplit = RegExp(r'<div class="badge_row[ "]');
+  static final RegExp appidRe = RegExp(r'''/gamecards/(\d+)/?(\?[^"']*)?["']''');
   static final RegExp _dropsRe = RegExp(r'(\d[\d,.]*)\s+card drops?\s+remaining', caseSensitive: false);
   static final RegExp _noDropsRe = RegExp(r'No card drops remaining', caseSensitive: false);
-  static final RegExp _titleRe = RegExp(r'<div class="badge_title">\s*([\s\S]*?)(?:&nbsp;|<span|</div>)');
+  static final RegExp titleRe = RegExp(r'<div class="badge_title">\s*([\s\S]*?)(?:&nbsp;|<span|</div>)');
   static final RegExp _hoursRe = RegExp(r'([\d,.]+)\s+hrs? on record', caseSensitive: false);
   static final RegExp _pageRe = RegExp(r'class="pagelink"[^>]*>\s*(\d+)\s*<');
   static final RegExp _loginRe = RegExp(r'g_steamID\s*=\s*false|/login/home|id="loginForm"', caseSensitive: false);
   static final RegExp _tagRe = RegExp(r'<[^>]+>');
 
-  static String _unescape(String s) => s
+  static String unescape(String s) => s
       .replaceAll('&amp;', '&')
       .replaceAll('&quot;', '"')
       .replaceAll('&#39;', "'")
@@ -59,9 +59,9 @@ class CardFarming {
   static List<CardGame> parsePage(String page) {
     final out = <CardGame>[];
     final seen = <int>{};
-    final chunks = page.split(_rowSplit);
+    final chunks = page.split(rowSplit);
     for (final chunk in chunks.skip(1)) {
-      final am = _appidRe.firstMatch(chunk);
+      final am = appidRe.firstMatch(chunk);
       if (am == null || (am.group(2) ?? '').contains('border=1')) continue;
       final appid = int.parse(am.group(1)!);
       if (seen.contains(appid)) continue;
@@ -74,8 +74,8 @@ class CardFarming {
       } else {
         continue;
       }
-      final tm = _titleRe.firstMatch(chunk);
-      final name = tm == null ? '' : _unescape(tm.group(1)!.replaceAll(_tagRe, '')).trim();
+      final tm = titleRe.firstMatch(chunk);
+      final name = tm == null ? '' : unescape(tm.group(1)!.replaceAll(_tagRe, '')).trim();
       final hm = _hoursRe.firstMatch(chunk);
       out.add(CardGame(
           appid: appid, name: name.isEmpty ? 'App $appid' : name, drops: drops, hours: hm == null ? 0 : _number(hm.group(1)!)));
@@ -95,17 +95,47 @@ class CardFarming {
 
   static bool looksLoggedOut(String page, String finalUrl) => finalUrl.contains('/login') || _loginRe.hasMatch(page);
 
-  /// Games with drops left, fewest drops first.
-  static List<CardGame> withDrops(Iterable<CardGame> games, {Iterable<int> excluded = const []}) {
+  /// v4.0.4: which game is farmed first.
+  static const List<String> orders = [
+    'fewest_drops', 'most_drops', 'least_played', 'most_played', 'name', 'appid', 'random', //
+  ];
+  static const double warmupMaxHours = 10;
+
+  static String normalizeOrder(Object? value) => orders.contains(value) ? value! as String : orders.first;
+
+  /// The same shuffle in both programs, and the same one in every round of a run.
+  static int _mix(int appid, int seed) => ((appid ^ seed) * 2654435761) % 4294967296;
+
+  /// Games with drops left in the chosen order (fewest drops first finishes badges early).
+  static List<CardGame> withDrops(Iterable<CardGame> games,
+      {Iterable<int> excluded = const [], String order = 'fewest_drops', int seed = 0}) {
     final skip = excluded.toSet();
+    num rank(CardGame g) => switch (order) {
+          'fewest_drops' => g.drops,
+          'most_drops' => -g.drops,
+          'least_played' => g.hours,
+          'most_played' => -g.hours,
+          'appid' => g.appid,
+          'random' => _mix(g.appid, seed),
+          _ => 0,
+        };
     final left = games.where((g) => g.drops > 0 && !skip.contains(g.appid)).toList()
       ..sort((a, b) {
-        final d = a.drops.compareTo(b.drops);
+        final d = rank(a).compareTo(rank(b));
         if (d != 0) return d;
         final n = a.name.toLowerCase().compareTo(b.name.toLowerCase());
         return n != 0 ? n : a.appid.compareTo(b.appid);
       });
     return left;
+  }
+
+  /// The games that should run now. Many games only drop cards after some hours: while any game is
+  /// below [warmupHours], those run first and side by side, then farming goes on as usual.
+  static List<CardGame> pickRound(List<CardGame> todo, int parallel, {double warmupHours = 0, int warmupParallel = 1}) {
+    final cold = todo.where((g) => g.hours < warmupHours).toList();
+    return cold.isNotEmpty
+        ? cold.take(warmupParallel < 1 ? 1 : warmupParallel).toList()
+        : todo.take(parallel < 1 ? 1 : parallel).toList();
   }
 
   static int normalizeCheckMinutes(Object? value) {
@@ -163,6 +193,10 @@ class CardFarmer {
     int maxParallel = 1,
     int checkMinutes = CardFarming.defaultCheckMinutes,
     Iterable<int> excluded = const [],
+    this.order = 'fewest_drops',
+    this.warmupHours = 0,
+    this.warmupParallel = 1,
+    this.seed = 0,
     this.wait,
   })  : maxParallel = maxParallel < 1 ? 1 : maxParallel,
         checkEvery = Duration(minutes: CardFarming.normalizeCheckMinutes(checkMinutes)),
@@ -176,6 +210,10 @@ class CardFarmer {
   final int maxParallel;
   final Duration checkEvery;
   final Set<int> excluded;
+  String order;
+  final double warmupHours;
+  final int warmupParallel;
+  final int seed;
   final Future<void> Function(Duration)? wait;
 
   final Map<int, CardGame> running = {};
@@ -248,11 +286,21 @@ class CardFarmer {
         running.remove(id);
       }
     }
-    todo = CardFarming.withDrops(cards, excluded: excluded);
+    todo = CardFarming.withDrops(cards, excluded: excluded, order: order, seed: seed);
     onEvent(CardEvent.round, List<CardGame>.of(todo));
     if (todo.isEmpty) return false;
-    for (final g in todo) {
-      if (running.length >= maxParallel) break;
+    final wanted =
+        CardFarming.pickRound(todo, maxParallel, warmupHours: warmupHours, warmupParallel: warmupParallel);
+    if (warmupHours > 0) {
+      // the warm-up is over for a game, or it has just begun
+      for (final id in running.keys.toList()) {
+        if (wanted.any((g) => g.appid == id)) continue;
+        running.remove(id);
+        await stopGame(id);
+      }
+    }
+    for (final g in [...wanted, ...todo.where((g) => !wanted.contains(g))]) {
+      if (running.length >= wanted.length) break;
       if (running.containsKey(g.appid)) continue;
       if (await startGame(g)) {
         running[g.appid] = g;

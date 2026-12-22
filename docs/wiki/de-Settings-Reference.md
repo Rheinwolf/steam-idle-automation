@@ -108,6 +108,26 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | Sammelkarten |
+| `cards_order` | fewest_drops | Reihenfolge: `fewest_drops` wenigste Drops zuerst, `most_drops` meiste Drops zuerst, `least_played` am wenigsten gespielt zuerst, `most_played` am meisten gespielt zuerst, `name` nach Name, `appid` nach AppID, `random` zufällig (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Aufwärmen: Spiele unter so vielen Stunden zuerst gemeinsam laufen lassen (0 = aus) / Spiele gleichzeitig beim Aufwärmen (4.0.4) |
+| `market_sell_enabled` | off | Verkaufen erlauben (immer mit Vorschau und Rückfrage) (4.0.4) |
+| `market_strategy` | lowest | Preisregel: `lowest` wie das günstigste Angebot, `undercut` knapp unter dem günstigsten Angebot, `median` Median der letzten Verkäufe, `higher` der höhere Wert aus Angebot und Median (4.0.4) |
+| `market_undercut` | 1 | Unterbieten um (Cent) (4.0.4) |
+| `market_adjust_percent` | 0 | Preis anheben oder senken (%) (4.0.4) |
+| `market_min_price` | 0.05 | Niedrigster Preis, den der Käufer zahlt (4.0.4) |
+| `market_review_above` | 2 | Über diesem Preis nur einzeln (0 = aus) (4.0.4) |
+| `market_keep_copies` | 1 | Exemplare jedes Gegenstands, die bleiben (4.0.4) |
+| `market_keep_foil` | on | Glanzkarten nie verkaufen (4.0.4) |
+| `market_kinds` | card | „Vorschlagen“ wählt: `card` Karte, `foil` Glanzkarte, `booster` Booster-Pack, `background` Hintergrund, `emoticon` Emoticon, `gems` Edelsteine, `other` Sonstiges (4.0.4) |
+| `market_exclude` | "" | Gegenstände dieser Spiele nie verkaufen (AppIDs) (4.0.4) |
+| `market_daily_items` | 50 | Höchstens Stück pro Tag (0 = ohne Grenze) (4.0.4) |
+| `market_daily_value` | 0 | Höchstens Betrag pro Tag (0 = ohne Grenze) (4.0.4) |
+| `market_price_pause` | 4 | Pause zwischen Preisen (Sekunden) (4.0.4) |
+| `market_sell_pause` | 5 | Pause zwischen Verkäufen (Sekunden) (4.0.4) |
+| `market_backoff_minutes` | 5 | Wartezeit nach „zu viele Anfragen“ (Minuten) (4.0.4) |
+| `market_price_hours` | 12 | Einen Preis verwenden für (Stunden) (4.0.4) |
+| `market_currency` | 3 | Währung, solange das Guthabenkonto unbekannt ist (4.0.4) |
+| `market_destroy_enabled` | off | Edelsteine und Abzeichen erlauben (nicht umkehrbar) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
