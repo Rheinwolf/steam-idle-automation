@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.2.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
