@@ -487,7 +487,7 @@ GROUPS: tuple[Group, ...] = (
             number("pic_retry_days", *pictures.RETRY_DAYS),
             switch("qt_pic_preload"),
             switch("qt_pic_prefetch"),
-            number("qt_pic_memory_mb", 16, 1024, 16),
+            number("qt_pic_memory_mb", 16, 8192, 16),
         ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),

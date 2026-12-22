@@ -191,7 +191,7 @@ class Pictures(QObject):
     def room(self) -> int:
         """How many pictures of the present size fit into the memory set aside for them."""
         one = max(1, round(self._size.width() * self._size.height() * self._ratio * self._ratio * 4))
-        return max(200, max(16, min(1024, int(self.settings.qt_pic_memory_mb))) * 1024 * 1024 // one)
+        return max(200, max(16, min(8192, int(self.settings.qt_pic_memory_mb))) * 1024 * 1024 // one)
 
     def get(self, appid: int) -> Optional[QPixmap]:
         pix = self._made.get(appid)
