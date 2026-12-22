@@ -27,6 +27,10 @@ TRIES = 3
 class FreeLiveMixin:
     """Builds and drives the listener. Expects the attributes of :class:`app.App`."""
 
+    def _fl_close(self) -> None:
+        if hasattr(self, "_fl"):        # closed before the window was complete
+            self._fl.close()
+
     def _fl_init(self) -> None:
         self._fl_vars: dict[str, Any] = {}
         self._fl_open = False

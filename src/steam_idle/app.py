@@ -13721,7 +13721,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         else:
             self._closing = True
         self._spic_close()
-        self._fl.close()
+        self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
             try:
                 self.root.after_cancel(self._realtime_feed_after_id)  # type: ignore[arg-type]
