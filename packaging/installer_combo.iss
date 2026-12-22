@@ -168,8 +168,8 @@ Source: "{#UiDir}\*"; DestDir: "{tmp}\ui"; Flags: dontcopy recursesubdirs
 #endif
 
 [Run]
-Filename: "{code:InstalledExe|python}"; Description: "{cm:LaunchPython}"; Components: python; Check: ExeExists('python'); Flags: nowait postinstall skipifsilent
-Filename: "{code:InstalledExe|flutter}"; Description: "{cm:LaunchFlutter}"; Components: flutter; Check: ExeExists('flutter'); Flags: nowait postinstall skipifsilent unchecked
+Filename: "{code:InstalledExe|python}"; Description: "{cm:LaunchPython}"; Components: python; Check: ExeExists('python') and not RunsAlready('python'); Flags: nowait postinstall skipifsilent
+Filename: "{code:InstalledExe|flutter}"; Description: "{cm:LaunchFlutter}"; Components: flutter; Check: ExeExists('flutter') and not RunsAlready('flutter'); Flags: nowait postinstall skipifsilent unchecked
 
 #include "close_running.isi"
 
@@ -276,6 +276,25 @@ var
 begin
   Exe := InstalledExe(App);
   Result := (Exe <> '') and FileExists(Exe);
+end;
+
+function CloseExesOf(App: String): TArrayOfString;
+begin
+  if App = 'python' then
+    Result := SiaSplit('{#PyExe},steam_worker_x64.exe')
+  else
+    Result := SiaSplit('{#FlutterExe},steam_worker.exe');
+end;
+
+{ v4.1.6: updated while it ran, it came back by itself: no "start" checkbox. }
+function RunsAlready(App: String): Boolean;
+var
+  Dirs: TArrayOfString;
+  Ok: Boolean;
+begin
+  SetArrayLength(Dirs, 1);
+  Dirs[0] := SiaInstallDir(AppIdOf(App) + '_is1');
+  Result := (Dirs[0] <> '') and (Trim(SiaFindPids(Dirs, CloseExesOf(App), Ok)) <> '');
 end;
 
 { ---------------------------------------------------------------------- }
@@ -386,6 +405,7 @@ begin
     Result := Result + ' /MERGETASKS="desktopicon"'
   else
     Result := Result + ' /MERGETASKS="!desktopicon"';
+  if SiaHasParam('/SIACLOSE') then Result := Result + ' /SIACLOSE';
   Result := Result + ' /LOG="' + ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-' + App + '.log"';
 end;
 
@@ -471,6 +491,9 @@ begin
   SetArrayLength(Dirs, 2);
   Dirs[0] := SiaInstallDir('{#PyAppId}_is1');
   Dirs[1] := SiaInstallDir('{#FlutterAppId}_is1');
+  { v4.1.6: a program that can be updated while it runs is left to its own Setup }
+  if SiaLiveWindow(Dirs[0], CloseExesOf('python')) <> '' then Dirs[0] := '';
+  if SiaLiveWindow(Dirs[1], CloseExesOf('flutter')) <> '' then Dirs[1] := '';
   Result := SiaAskAndClose('Steam Idle Automation', Dirs,
                            SiaSplit('{#PyExe},{#FlutterExe},steam_worker.exe,steam_worker_x64.exe'), not WizardSilent);
 end;

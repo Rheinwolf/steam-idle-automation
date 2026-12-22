@@ -1,0 +1,103 @@
+"""The change log in a window (v4.1.4): versions on the left, their text on the right."""
+from __future__ import annotations
+
+import contextlib
+import io
+from typing import Any, Iterable
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QPalette
+from PySide6.QtWidgets import QHBoxLayout, QListWidgetItem, QVBoxLayout, QWidget
+
+with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
+    from qfluentwidgets import CaptionLabel, ListWidget, SearchLineEdit, TextBrowser, themeColor
+
+from .. import __version__, changelog, config as cfg, updater
+from .common import in_background
+
+LIST_WIDTH = 250
+
+
+class ChangelogView(QWidget):
+    """``upto`` = the version that is offered; everything above the installed one counts as new."""
+
+    def __init__(self, win, upto: str, releases: Iterable[updater.ReleaseInfo] = (), parent=None) -> None:
+        super().__init__(parent)
+        self.win, self.t, self.upto, self.releases = win, win.t, upto, list(releases)
+        self.entries: list[changelog.Entry] = []
+        self.search = SearchLineEdit(self)
+        self.search.setPlaceholderText(self.t("upd_log_search"))
+        self.search.textChanged.connect(lambda _text: self.fill())
+        self.list = ListWidget(self)
+        self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.list.currentItemChanged.connect(lambda item, _old: self.show_item(item))
+        self.text = TextBrowser(self)
+        self.text.setOpenExternalLinks(True)
+        colors = self.text.palette()
+        colors.setColor(QPalette.ColorRole.Link, themeColor())      # plain blue is unreadable on dark
+        self.text.setPalette(colors)
+        self.note = CaptionLabel("", self)
+        self.note.setWordWrap(True)
+        self.note.hide()
+        side = QVBoxLayout()
+        side.addWidget(self.search)
+        side.addWidget(self.list, 1)
+        for part in (self.search, self.list):
+            part.setFixedWidth(LIST_WIDTH)
+        right = QVBoxLayout()
+        right.addWidget(self.text, 1)
+        right.addWidget(self.note)
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(10)
+        lay.addLayout(side)
+        lay.addLayout(right, 1)
+        self.text.setPlainText(self.t("upd_log_loading"))
+        settings, language = win.settings, win.t.language
+        in_background(self, lambda: changelog.read(settings, upto, language, cfg.CACHE_DIR, self.releases), self.loaded)
+
+    def loaded(self, log: Any) -> None:
+        if isinstance(log, Exception):
+            log = changelog.Log(changelog.with_releases([], self.releases, self.upto), True, True)
+        self.entries = log.entries
+        note = "upd_log_offline" if log.offline else "upd_log_english" if log.english else ""
+        self.note.setText(self.t(note) if note else "")
+        self.note.setVisible(bool(note))
+        self.fill()
+
+    def fill(self) -> None:
+        """The versions that fit the search; "all new versions" on top when there are several."""
+        if not self.entries:
+            self.text.setPlainText(self.t("update_no_notes"))
+            return
+        words = self.search.text()
+        found = [e for e in self.entries if changelog.matches(e, words)]
+        new = [e for e in found if updater.is_newer(e.version)]
+        self.list.blockSignals(True)
+        self.list.clear()
+        if len(new) > 1:
+            self._add(self.t("upd_log_new", count=len(new)), new)
+        for entry in found:
+            mark = (self.t("upd_log_is_new") if updater.is_newer(entry.version)
+                    else self.t("upd_log_installed") if entry.version == __version__ else "")
+            self._add(f"v{entry.version}" + (f"  ·  {mark}" if mark else ""), [entry])
+        self.list.blockSignals(False)
+        if found:
+            self.list.setCurrentRow(0)
+            self.show_item(self.list.item(0))
+        else:
+            self.text.setPlainText(self.t("upd_log_empty"))
+
+    def _add(self, text: str, entries: list[changelog.Entry]) -> None:
+        item = QListWidgetItem(text)
+        item.setData(Qt.ItemDataRole.UserRole, [e.version for e in entries])
+        item.setToolTip(entries[0].date if len(entries) == 1 else text)
+        self.list.addItem(item)
+
+    def show_item(self, item) -> None:
+        if item is None:
+            return
+        wanted = set(item.data(Qt.ItemDataRole.UserRole))
+        self.text.setMarkdown(changelog.markdown((e for e in self.entries if e.version in wanted),
+                                                 self.t("upd_log_nothing")))
+        self.text.verticalScrollBar().setValue(0)

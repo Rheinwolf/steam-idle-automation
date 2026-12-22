@@ -12,8 +12,6 @@ from . import __version__, autostart, config as cfg, handoff, safe_store, self_u
 from .debug_log import dlog_info, dlog_warn
 
 EDITION = "python"
-CHECK_EVERY = 6 * 3600          # seconds between two looks while the program runs
-CHECK_PENDING = 15 * 60         # a brand-new release whose update file is still being uploaded
 WAIT_FOR_OLD = 15.0
 
 
@@ -35,8 +33,26 @@ def setup_file(info: updater.ReleaseInfo) -> Optional[tuple[str, str]]:
     return info.asset_for("Setup") if sys.platform == "win32" and updater.is_installed_copy() else None
 
 
-def still_uploading(info: updater.ReleaseInfo) -> bool:
-    return sys.platform == "win32" and self_update.detect_copy().can_swap and info.asset_for("Update") is None
+def has_file(info: updater.ReleaseInfo) -> bool:
+    """Is there something for this copy yet? (v4.1.4: a release is visible before its files are)"""
+    if sys.platform == "win32":
+        if self_update.detect_copy().can_swap:
+            return info.asset_for("Update") is not None
+        return any("-windows-" in name.lower() for name in info.assets)
+    system = "macos" if sys.platform == "darwin" else "linux"
+    return any(f"-{system}-" in name.lower() for name in info.assets)
+
+
+def look(settings: object) -> updater.Look:
+    return updater.look(has_file, updater.options_from(settings)["update_unfinished"])
+
+
+def next_look_seconds(settings: object, found: Optional[updater.Look]) -> int:
+    """Look again soon while a version is being built, else every few hours."""
+    opts = updater.options_from(settings)
+    if found is not None and found.building is not None:
+        return opts["update_pending_minutes"] * 60
+    return opts["update_check_hours"] * 3600
 
 
 # -- before the change ------------------------------------------------------------------
@@ -55,9 +71,13 @@ def restart_command(new_exe: Path) -> list[str]:
                                        copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
 
 
+def baton_file() -> Path:
+    return handoff.app_handoff_file(cfg.DATA_DIR, EDITION)
+
+
 def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str]) -> None:
     try:
-        handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, EDITION), handoff.Handoff(
+        handoff.save_app_handoff(baton_file(), handoff.Handoff(
             edition=EDITION, old_pid=os.getpid(), created=time.time(), version_from=__version__,
             jobs=list(jobs), modes=list(modes)))
     except OSError as exc:

@@ -4,6 +4,26 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.1.6] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Corrigé – La nouvelle fenêtre est fluide et affiche ses listes
+- **Les filtres montrent à nouveau leurs jeux :** *Encore ouverts*, *Terminés* et les autres filtres des succès restaient vides au clic. *Free Packages*, le gestionnaire de stockage et le marché avaient le même défaut. Un changement prend maintenant quelques centièmes de seconde.
+- **Défilement refait :** un seul glissement qui suit la molette aussitôt et ne dure pas plus longtemps quand le programme est occupé. Les pavés tactiles et les molettes libres glissent aussi. Les lignes sont dessinées une fois, puis seulement déplacées.
+- **Les images sont déjà là :** les images enregistrées de toute la bibliothèque sont chargées en mémoire après le démarrage. Celles qui manquent sont récupérées discrètement chez Steam.
+- **Temps de jeu et succès changent aussitôt,** et une réponse lente de Steam après un jeu en échec ne bloque plus la fenêtre.
+- **Réglable :** sensation du glissement, lignes dessinées, lecture anticipée, téléchargement anticipé et mémoire pour les images (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` dans `config.json`).
+- **Tests :** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
+## [4.1.4] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Corrigé – Petites fenêtres

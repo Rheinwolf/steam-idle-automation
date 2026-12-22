@@ -9,6 +9,28 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Nuevo – El Setup actualiza mientras los juegos están en marcha
+- **Los juegos siguen:** puedes iniciar un nuevo Setup de Windows o Linux mientras hay juegos en marcha. El programa entrega sus juegos y solo cierra su ventana, el Setup sustituye los archivos y el programa vuelve solo en la nueva versión y retoma los juegos.
+- **Vuelta segura:** si el programa no responde o hay dos ventanas abiertas, el Setup pregunta y cierra primero el programa, como antes. Si el Setup se cancela o falla, el programa vuelve igualmente.
+- **Ajustable:** un interruptor en la ventana del Setup y otro en los ajustes, además de cuánto espera el programa al Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Desde la próxima actualización:** el programa en marcha debe ser la 4.1.6 o posterior. El paso a la 4.1.6 con el Setup lo cierra por última vez.
+
+## [4.1.5] – 2026-12-22
+
+### Corregido – Los juegos siguen en marcha al cambiar de ventana
+- **Sin falsa alarma tras un cambio:** justo después de un reinicio, una actualización o un cambio entre la ventana nueva y la clásica, Steam aún muestra los juegos del programa anterior. El siguiente programa los tomaba por juegos en otro dispositivo y lo detenía todo. Ahora ambos programas anotan sus propios juegos (`own_games.json`) y los reconocen.
+
+## [4.1.4] – 2026-12-22
+
+### Nuevo – Ventana de actualización con todo el registro de cambios
+- **Se acabó la actualización vacía:** una versión nueva está en GitHub de 10 a 30 minutos antes que sus archivos de Windows. Durante ese tiempo el programa solo podía ofrecer la página de descarga. Ahora toma la última versión terminada, avisa de que se está creando otra más nueva y vuelve a mirar por sí solo.
+- **Ventana grande con todas las versiones:** primero todas las versiones desde la tuya y debajo las anteriores, con búsqueda. También se abre sin actualización (Ajustes, «Registro de cambios»).
+- **En tu idioma:** el texto viene de los registros traducidos en GitHub, en inglés donde falta una traducción. Se guarda en la carpeta de caché y se puede leer sin conexión.
+- **Ajustable:** tomar la versión terminada, esperar a la más nueva o tomarla en cuanto esté su archivo, cada cuánto mirar, el idioma del registro y si se muestran el otro programa y las pruebas nuevas (`update_*` en `config.json`).
+- **Las versiones aparecen cuando están terminadas:** una versión nueva queda marcada en GitHub como preliminar hasta que están todos los archivos de Windows. Así, las versiones antiguas del programa tampoco la ven demasiado pronto.
+
 ## [4.1.3] – 2026-12-22
 
 ### Corregido – Funciones que se estorbaban

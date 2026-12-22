@@ -291,6 +291,9 @@ steam-idle serve playtime
 | 4.1.1 | Fehlende Spielbilder von Steam und SteamGridDB, Bilder in der Python-Bibliotheksliste | ✅ |
 | 4.1.2 | Steam-Familie: geliehene Spiele mit Besitzer und vorsichtige Regeln fürs Idlen | ✅ |
 | 4.1.3 | Alle neuen Funktionen gemeinsam getestet: geteilte Plätze, kleine Fenster und deutsche Reste behoben | ✅ |
+| 4.1.4 | Update-Fenster mit dem ganzen Änderungsprotokoll in deiner Sprache; unfertige Releases werden übersprungen | ✅ |
+| 4.1.5 | Neues Fenster: flüssiges Scrollen, Filter ohne Wartezeit, Bilder vorab geladen; Spiele laufen beim Fensterwechsel weiter | ✅ |
+| 4.1.6 | Das Setup aktualisiert, während Spiele laufen | ✅ |
 
 ## Community
 

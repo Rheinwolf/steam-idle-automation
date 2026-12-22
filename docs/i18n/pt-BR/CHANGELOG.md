@@ -9,6 +9,28 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Novo – O Setup atualiza enquanto os jogos estão rodando
+- **Os jogos continuam:** você pode iniciar um novo Setup do Windows ou Linux enquanto há jogos rodando. O programa entrega seus jogos e fecha só a janela, o Setup troca os arquivos, e o programa volta sozinho na nova versão e assume os jogos de novo.
+- **Volta segura:** se o programa não responder ou houver duas janelas abertas, o Setup pergunta e fecha o programa primeiro, como antes. Se o Setup for cancelado ou travar, o programa volta mesmo assim.
+- **Ajustável:** um botão na janela do Setup e outro nas configurações, além de quanto tempo o programa espera pelo Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **A partir da próxima atualização:** o programa em execução precisa ser a 4.1.6 ou mais nova. A ida para a 4.1.6 pelo Setup o fecha uma última vez.
+
+## [4.1.5] – 2026-12-22
+
+### Corrigido – Os jogos continuam ao trocar de janela
+- **Sem alarme falso após uma troca:** logo após um reinício, uma atualização ou a troca entre a janela nova e a clássica, a Steam ainda mostra os jogos do programa anterior. O programa seguinte achava que eram jogos em outro dispositivo e parava tudo. Agora os dois programas anotam os próprios jogos (`own_games.json`) e os reconhecem.
+
+## [4.1.4] – 2026-12-22
+
+### Novo – Janela de atualização com todo o registro de alterações
+- **Chega de atualização vazia:** uma nova versão fica no GitHub de 10 a 30 minutos antes dos arquivos para Windows. Nesse tempo o programa só podia oferecer a página de download. Agora ele usa a última versão pronta, avisa que uma mais nova está sendo gerada e verifica de novo sozinho.
+- **Janela grande com todas as versões:** primeiro todas as versões desde a sua, abaixo as mais antigas, com busca. Ela também abre sem atualização (Configurações, "Registro de alterações").
+- **No seu idioma:** o texto vem dos registros traduzidos no GitHub, em inglês onde falta tradução. Ele fica na pasta de cache e pode ser lido offline.
+- **Ajustável:** usar a versão pronta, esperar a mais nova ou usá-la assim que o arquivo existir, com que frequência verificar, o idioma do registro e se o outro programa e os novos testes aparecem (`update_*` em `config.json`).
+- **As versões aparecem quando estão prontas:** uma nova versão fica marcada no GitHub como pré-lançamento até todos os arquivos para Windows estarem anexados. Assim, versões antigas do programa também não a veem cedo demais.
+
 ## [4.1.3] – 2026-12-22
 
 ### Corrigido – Funções que se atrapalhavam

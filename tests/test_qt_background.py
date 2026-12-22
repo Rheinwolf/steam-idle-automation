@@ -1,4 +1,6 @@
 """Icon next to the clock, closing, window memory, autostart and updates of the Qt window."""
+import atexit
+import json
 import os
 import shutil
 import sys
@@ -11,8 +13,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import (autostart, config as cfg, engine_lifecycle, handoff, update_tools, updater,  # noqa: E402
-                        window_memory)
+from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device,  # noqa: E402
+                        update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
 
@@ -21,6 +23,7 @@ try:
     import qfluentwidgets  # noqa: F401
     HAVE_QT = True
     from PySide6.QtCore import QRect
+    from PySide6.QtWidgets import QLabel
 except ImportError:
     HAVE_QT = False
 
@@ -49,6 +52,9 @@ class Base:
     def __init__(self, **options):
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
+        folder = tempfile.mkdtemp(prefix="steam_idle_")
+        atexit.register(shutil.rmtree, folder, True)
+        self._other_prober = SimpleNamespace(memory=other_device.OwnMemory(path=lambda: Path(folder) / "own_games.json"))
 
     def log(self, text, _level=""): self.lines.append(text)
     def request_stop(self): self.stopped = True
@@ -73,12 +79,15 @@ class LifecycleTest(unittest.TestCase):
         self.assertEqual((len(jobs), sorted(modes)), (3, ["achievements", "playtime"]))
         self.assertTrue(old.stopped)
         self.assertEqual(old.runners, {})           # so closing does not stop them
+        # Steam goes on showing them for a while: the next program must know that they are not another device
+        self.assertEqual(other_device.OwnMemory(path=old._other_prober.memory._path).current(), {j.appid for j in jobs})
 
         new = Engine()
         with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
                 mock.patch.object(handoff, "claim_worker", return_value=True) as claim:
             new.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, modes))
         self.assertEqual(claim.call_count, 3)
+        self.assertEqual(new._other_prober.memory.current(), {j.appid for j in jobs})
         self.assertEqual(sorted(new._want), ["achievements", "playtime"])
         run = Runner("idle")
         new._run("playtime", run)
@@ -410,7 +419,7 @@ class WindowTest(unittest.TestCase):
         u, info, file = self.win.updates, self.info(), self.dir / "x-Update.zip"
         file.write_bytes(b"zip")
         launched = []
-        with mock.patch.object(updater, "check_for_update", lambda: info), \
+        with mock.patch.object(update_tools, "look", lambda _s: updater.Look(info)), \
                 mock.patch.object(update_tools, "swap_file", lambda _i: ("x-Update.zip", "https://x")), \
                 mock.patch.object(updater, "download", lambda *_a, **_k: file), \
                 mock.patch.object(update_tools, "install", lambda *_a: Path("new.exe")), \
@@ -431,6 +440,38 @@ class WindowTest(unittest.TestCase):
         baton = handoff.load_app_handoff(handoff.app_handoff_file(self.dir, "python"), "python")
         self.assertEqual((len(baton.jobs), baton.modes), (2, ["playtime"]))
 
+    def test_a_setup_gets_the_files_while_the_games_run_on(self):
+        """v4.1.6: the window goes, the hand-over stays, and the program starts again when the Setup is done."""
+        from steam_idle import self_update, setup_live
+
+        u, folder = self.win.updates, self.dir / "app"
+        folder.mkdir()
+        signs, pid = setup_live.FileSigns(folder), os.getpid()
+        u.setup = setup_live.SetupLive(self_update.CopyInfo(self_update.KIND_FOLDER, folder / "program", folder), signs)
+        u._look_for_setup()
+        self.assertTrue((signs.dir / f"Live-{pid}").exists())
+        signs.request_file.write_text(json.dumps({"pid": pid, "token": "abcd1234", "v": 1}), encoding="utf-8")
+        u.swapping = True                           # an update of its own is under way: the Setup asks as before
+        u._look_for_setup()
+        self.assertFalse((signs.dir / f"Heard-{pid}-abcd1234").exists())
+        self.assertTrue(self.win.isVisible())
+        u.swapping = False
+        signs.request_file.write_text(json.dumps({"pid": pid, "token": "efgh5678", "v": 1}), encoding="utf-8")
+        self.win.live.engine.runners = {"playtime": Runner("idle")}
+        u._look_for_setup()
+        self.spin()
+        self.win.live.engine.runners = {}
+        self.assertFalse(self.win.isVisible())
+        self.assertEqual(self.asked, [])
+        signs.request_file.unlink()                 # the Setup is done
+        started = []
+        with mock.patch.object(u.setup, "start_again", lambda: started.append(1)):
+            u.finish()
+        self.assertEqual(started, [1])
+        self.assertFalse(signs.dir.exists())
+        baton = handoff.load_app_handoff(update_tools.baton_file(), "python")
+        self.assertEqual((len(baton.jobs), baton.modes), (2, ["playtime"]))
+
     def test_failed_update_changes_nothing(self):
         u, info = self.win.updates, self.info()
         file = self.dir / "x-Update.zip"
@@ -445,20 +486,54 @@ class WindowTest(unittest.TestCase):
 
     def test_check_by_hand_always_answers(self):
         u = self.win.updates
-        with mock.patch.object(updater, "check_for_update", lambda: None):
+        with mock.patch.object(update_tools, "look", lambda _s: updater.Look()):
             u.check()
             self.assertEqual(self.said, [])
             u.check(manual=True)
         self.assertIn("newest", self.said[-1])
-        with mock.patch.object(updater, "check_for_update", side_effect=OSError("offline")):
+        with mock.patch.object(update_tools, "look", side_effect=OSError("offline")):
             u.check(manual=True)
         self.assertIn("offline", self.said[-1])
 
     def test_dialog_without_a_fitting_file_offers_the_page(self):
-        dialog = self.up.UpdateDialog(self.win, self.info())
-        self.addCleanup(dialog.done, 0)
+        with mock.patch.object(changelog, "read", side_effect=OSError("offline")):
+            dialog = self.up.UpdateDialog(self.win, self.info(), releases=[self.info()])
+            self.addCleanup(dialog.done, 0)
+            self.spin()
         self.assertIsNone(dialog.now_btn)
-        self.assertIn("New", dialog.notes.toPlainText())
+        self.assertIn("New", dialog.log.text.toPlainText())     # the release text, as nothing else could be loaded
+
+    def test_version_without_files_is_explained(self):
+        u, shown = self.win.updates, []
+        seen = updater.Look(None, self.info(), [self.info()])
+        with mock.patch.object(update_tools, "look", lambda _s: seen), \
+                mock.patch.object(changelog, "read", lambda *_a: changelog.Log()), \
+                mock.patch.object(self.up.UpdateDialog, "exec", lambda dialog: shown.append(dialog)):
+            u.check()
+            self.assertEqual(shown, [])         # by itself it only looks again soon
+            self.assertEqual(u._again.interval(), 15 * 60 * 1000)
+            u.check(manual=True)
+            self.spin()
+        self.addCleanup(shown[0].done, 0)
+        self.assertIsNone(shown[0].now_btn)
+        self.assertIsNone(u.found)
+        self.assertTrue(any("still being built" in label.text() for label in shown[0].findChildren(QLabel)))
+
+    def test_change_log_shows_all_new_versions_and_finds_older_ones(self):
+        log = changelog.Log([changelog.Entry(v, "2026-12-22", (("shared", f"- Text {v}"),))
+                             for v in ("9.9.9", "9.9.8", __version__, "1.0.0")])
+        with mock.patch.object(changelog, "read", lambda *_a: log):
+            dialog = self.up.UpdateDialog(self.win, self.info())
+            self.addCleanup(dialog.done, 0)
+            self.spin()
+        view = dialog.log
+        self.assertEqual(view.list.count(), 5)
+        self.assertIn("Text 9.9.8", view.text.toPlainText())
+        self.assertNotIn("Text 1.0.0", view.text.toPlainText())
+        view.search.setText("1.0.0")
+        self.assertIn("Text 1.0.0", view.text.toPlainText())
+        view.search.setText("nowhere")
+        self.assertEqual(view.text.toPlainText(), self.win.t("upd_log_empty"))
 
 
 if __name__ == "__main__":

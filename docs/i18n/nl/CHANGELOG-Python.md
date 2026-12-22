@@ -4,6 +4,26 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.1.6] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Opgelost – Het nieuwe venster is vloeiend en toont zijn lijsten
+- **Filters tonen hun spellen weer:** *Nog open*, *Klaar* en de andere filters bij prestaties bleven leeg na een klik. *Free Packages*, het opslagbeheer en de markt hadden dezelfde fout. Een wissel duurt nu enkele honderdsten van een seconde.
+- **Scrollen opnieuw gebouwd:** één glijbeweging die het wiel meteen volgt en niet langer duurt als het programma bezig is. Touchpads en vrij draaiende wielen glijden ook. Regels worden één keer getekend en daarna alleen verschoven.
+- **Afbeeldingen zijn er al:** opgeslagen afbeeldingen van de hele bibliotheek komen na de start in het geheugen. Ontbrekende worden rustig bij Steam opgehaald.
+- **Speeltijd en prestaties wisselen meteen,** en een traag antwoord van Steam na een mislukt spel houdt het venster niet meer op.
+- **Instelbaar:** gevoel bij het glijden, getekende regels, vooruitlezen, vooraf ophalen en geheugen voor afbeeldingen (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` in `config.json`).
+- **Tests:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
+## [4.1.4] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Opgelost – Kleine vensters

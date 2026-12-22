@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, setup_live, slot_share, stats_editor, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -265,6 +265,7 @@ _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
            *_pairs("cli_start_", ("both", "resume", "none")))
+_LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 _LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 
 GROUPS: tuple[Group, ...] = (
@@ -475,7 +476,7 @@ GROUPS: tuple[Group, ...] = (
             Part("done_lists", ("reset",)),
         )),
         Section("pic_title", (
-            switch("pic_library", hint="pic_library_hint"),
+            switch("pic_library", hint="qt_pic_first"),
             switch("pic_sgdb"),
             Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
             Part("pictures", ("sgdb_get_key", "pic_retry_now", "pic_clear")),
@@ -486,6 +487,9 @@ GROUPS: tuple[Group, ...] = (
             switch("pic_sgdb_humor", needs=_sgdb),
             switch("pic_sgdb_nsfw", needs=_sgdb),
             number("pic_retry_days", *pictures.RETRY_DAYS),
+            switch("qt_pic_preload"),
+            switch("qt_pic_prefetch"),
+            number("qt_pic_memory_mb", 16, 1024, 16),
         ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),
@@ -509,8 +513,18 @@ GROUPS: tuple[Group, ...] = (
         Section("check_updates", (
             switch("check_updates"),
             switch("update_auto_download"),
-            Part("update_check", ("check_updates_now_btn",)),
+            choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
+            switch("setup_live_update", hint="setup_live_hint"),
+            Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
+        Section("check_updates", (
+            number("update_check_hours", *updater.LIMITS["update_check_hours"]),
+            number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
+            number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
+            choice("update_log_language", _LOG_LANGUAGES),
+            switch("update_log_others"),
+            switch("update_log_tests"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
@@ -718,7 +732,7 @@ def search_words(t: Tr, group: Group, item: Any) -> str:
     keys: list[str] = []
     if isinstance(item, Field):
         keys = [item.text, *([item.hint] if item.hint else [])]
-        keys += [k for _v, k in item.choices if item.key != "language"]
+        keys += [k for _v, k in item.choices if item.key not in ("language", "update_log_language")]
         extra = item.key
     elif isinstance(item, Part):
         keys, extra = list(item.words), item.name

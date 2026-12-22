@@ -18,6 +18,10 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | 启动时检查新版本 |
 | `update_auto_download` | 开 | 在后台下载更新；⟳ Update now 几秒内完成替换 (3.6.8) |
+| `update_unfinished` | `previous` | 最新版本仍在生成时: `previous` = 使用最新的完整版本（推荐）, `wait` = 等待最新版本, `early` = 本机所需文件一就绪就使用 (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 检查更新的间隔（小时） / 版本生成期间的复查间隔（分钟） (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示另一个程序和手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允许你自己启动的安装程序在程序运行时更新：游戏继续运行，程序自动重启. 关闭：安装程序会像以前一样先询问并关闭程序，游戏也会随之停止。 / 最长等待安装程序的时间（分钟）, 1–60 (4.1.6) |
 | `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |
@@ -28,6 +32,7 @@
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / 开 | Python: 滑动手感: `direct` = 立即开始，柔和停下（推荐）, `soft` = 柔和开始，柔和停下 / 保留已绘制的行（滚动更流畅，推荐） (4.1.5) |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 开 / 关 / 关 | 切换前询问 / 显示登录名 / 也允许未记住登录的账户（Steam 会询问密码） |
 | `account_after` | `none` (`same`, `last`) | Steam 账户 – 切换之后: `none` = 不启动任何功能, `same` = 继续之前运行的功能, `last` = 启动该账户上次运行的功能 |
@@ -61,6 +66,7 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 图片的风格: `any` = 评分最高，任意风格, `alternate` = 其他美术图, `blurred` = 模糊背景, `white_logo` = 白色标志, `material` = 扁平简洁, `no_logo` = 无标志 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 关 / 关 | 允许搞笑图片 / 允许标记为成人的图片 |
 | `pic_retry_days` | 14 | 多少天后重新查找缺失图片, 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 开 / 开 / 64 | Python: 启动后将所有已保存的图片读入内存（推荐） / 在后台从 Steam 获取整个库缺少的图片（推荐） / 图片占用内存（MB，推荐 64）, 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 开 / 开 / 开 / 开 / 开 | Steam 家庭（借用的游戏） (4.1.2) – 读取 Steam 家庭 / 家庭（借用） / 也列出我从未玩过的可借用游戏 / 在库中显示“拥有者”列 / 读取谁在何时玩过什么 |
 | `family_idle` / `family_achievements` | 关 / 关 | 挂机借用的游戏（游戏时间） / 在借用的游戏中解锁成就 |
 | `family_quiet_days` | 14 | 若他人在最近 … 天内玩过，则不碰该游戏（0 = 关闭） [0–365] |

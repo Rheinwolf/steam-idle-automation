@@ -61,6 +61,20 @@ void main() {
     });
   });
 
+  test('v4.1.6: running programs and the switch for the old way', () {
+    final list = WindowsBackend.parseTasklist(
+      '"System","4","Services","0","144 K"\r\n'
+      '"SteamIdleAutomation.exe","812","Console","1","90,000 K"\r\n'
+      '"SteamIdleAutomation.exe","815","Console","1","9,000 K"\r\n',
+    );
+    expect(list['steamidleautomation.exe'], [812, 815]);
+    final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
+    final app = AppState(kind: AppKind.python, installedVersion: '1', running: true, live: true);
+    expect(b.subParams(app, desktopIcon: false), isNot(contains('/SIACLOSE')));
+    b.keepGames = false;
+    expect(b.subParams(app, desktopIcon: false), contains('/SIACLOSE'));
+  });
+
   group('v3.6.9', () {
     test('Inno logs in UTF-8 or UTF-16 are both read', () {
       final line = 'x   Dest filename: C:\\P\\a.dll\r\n';
@@ -127,11 +141,21 @@ void main() {
     await tester.tap(find.text('Weiter'));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Das ist der Plan'), findsOneWidget);
+    // v4.1.6: the running program is updated without stopping its games, unless switched off
+    expect(find.text('Läuft – Spiele laufen weiter'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('keep-games')));
+    await tester.pump(const Duration(seconds: 1));
+    expect(backend.keepGames, isFalse);
+    expect(find.text('Läuft – wird kurz beendet'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('keep-games')));
+    await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Jetzt aktualisieren'));
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
     expect(find.text('Alles erledigt!'), findsOneWidget);
+    expect(find.text('Läuft wieder'), findsOneWidget);
+    expect(find.text('Starten'), findsOneWidget);
     // let the endless animations stop with the widget tree
     await tester.pumpWidget(const SizedBox());
   });

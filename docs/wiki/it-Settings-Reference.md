@@ -18,6 +18,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `steam_library` | `steamclient` | `steamclient` = lo `steamclient64.dll` di Steam (consigliato); `game` = debug: lo `steam_api64.dll` di un gioco, altrimenti quello di Steam. Il vecchio `auto` diventa `steamclient` |
 | `check_updates` | sì | cerca una nuova release all'avvio |
 | `update_auto_download` | sì | scaricare l'aggiornamento in background; ⟳ Update now lo applica in pochi secondi (3.6.8) |
+| `update_unfinished` | `previous` | Quando l'ultima versione è ancora in preparazione: `previous` = Prendi l'ultima versione completa (consigliato), `wait` = Aspetta l'ultima versione, `early` = Prendila appena c'è il file per questo PC (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Cerca aggiornamenti ogni (ore) / Mentre una versione è in preparazione, ricontrolla ogni (minuti) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Lingua del registro delle modifiche ("" = Come il programma) / Registro: mostra anche l'altro programma e l'app per telefono / Registro: mostra anche le righe sui nuovi test (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup avviato da te può aggiornare il programma mentre è in uso: i giochi continuano e il programma si riavvia da solo. Disattivato: il Setup chiede e chiude prima il programma, come finora. In quel caso i giochi si fermano. / Attendere il Setup al massimo (minuti), 1–60 (4.1.6) |
 | `autostart` | no | avvia con il PC (una voce di accesso per edizione) |
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
@@ -28,6 +32,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `test_appid` | 480 | gioco del pulsante di prova |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | sì / no / no | Chiedere prima di cambiare / Mostrare i nomi di accesso / Consentire anche account senza accesso memorizzato (Steam chiederà la password) |
 | `account_after` | `none` (`same`, `last`) | Account Steam – Dopo il cambio: `none` = Non avviare nulla, `same` = Continuare ciò che era in esecuzione, `last` = Avviare ciò che girava per ultimo su quell'account |
@@ -61,6 +66,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `pic_sgdb_style` | `any` | Stile delle immagini SteamGridDB: `any` = Più votate, qualsiasi stile, `alternate` = Altra grafica, `blurred` = Sfondo sfocato, `white_logo` = Logo bianco, `material` = Piatto e semplice, `no_logo` = Senza logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | disattivato / disattivato | Consenti immagini scherzose / Consenti immagini contrassegnate per adulti |
 | `pic_retry_days` | 14 | Cerca di nuovo le immagini mancanti dopo (giorni), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | sì / sì / 64 | Python: Carica in memoria tutte le immagini salvate dopo l'avvio (consigliato) / Scarica in background da Steam le immagini mancanti di tutta la libreria (consigliato) / Memoria per le immagini (MB, 64 consigliato), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sì / sì / sì / sì / sì | Famiglia di Steam (giochi in prestito) (4.1.2) – Leggi la famiglia di Steam / Famiglia (in prestito) / Elenca anche i giochi prestabili a cui non ho mai giocato / Mostra la colonna "Proprietario" nella libreria / Leggi chi ha giocato a cosa e quando |
 | `family_idle` / `family_achievements` | no / no | Tieni attivi i giochi in prestito (tempo di gioco) / Sblocca gli achievement nei giochi in prestito |
 | `family_quiet_days` | 14 | Lascia stare un gioco se altri ci hanno giocato negli ultimi … giorni (0 = off) [0–365] |

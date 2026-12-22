@@ -50,6 +50,7 @@ var
   IsUpdate: Boolean;
   HadDesktopIcon: Boolean;
   TasksPrepared: Boolean;
+  LiveExpected: Boolean;  { v4.1.6: nothing was asked, the program can be updated while it runs }
 
 function ReadInstalledVersion(): Boolean;
 var
@@ -84,30 +85,59 @@ begin
   Result[0] := SiaInstallDir('{#UninstallKey}');
 end;
 
-{ 1) Before the wizard: is the program running? Offer to close it. }
+{ 1) Before the wizard: is the program running? Offer to close it, unless it
+     can be updated while it runs (then step 2 talks to it). }
 <event('InitializeSetup')>
 function UpdateInitializeSetup: Boolean;
 begin
-  Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
+  LiveExpected := SiaLiveWindow(SiaInstallDir('{#UninstallKey}'), SiaSplit('{#CloseExes}')) <> '';
+  if LiveExpected then begin
+    Log('SIA-LIVE: possible');
+    Result := True;
+  end else
+    Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
 end;
 
 { 2) Right before copying files: it may have been started again meanwhile
      (the user already agreed, so no second question). }
 <event('PrepareToInstall')>
 function UpdatePrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Dir: String;
 begin
   Result := '';
-  if SiaInstallDir('{#UninstallKey}') = '' then exit;
-  if not SiaCloseNow(SiaCloseDirs(), SiaSplit('{#CloseExes}')) then
-    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}'])
-  else
-    SiaSetAside(SiaInstallDir('{#UninstallKey}'));  { v3.9.3: an AI app may keep its bridge running }
+  Dir := SiaInstallDir('{#UninstallKey}');
+  if Dir = '' then exit;
+  { v4.1.6: the window hands its games over and waits. If that does not work
+    out, the question skipped in step 1 is asked now. }
+  if (not SiaLiveBegin(Dir, SiaSplit('{#CloseExes}'))) and LiveExpected and (not WizardSilent) then
+    if not SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), True) then begin
+      Result := CustomMessage('SiaRunningCancelled');
+      exit;
+    end;
+  if not SiaCloseNow(SiaCloseDirs(), SiaSplit('{#CloseExes}')) then begin
+    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}']);
+    SiaLiveEnd();
+  end else
+    SiaSetAside(Dir);  { v3.9.3: an AI app may keep its bridge running; v4.1.6: games and window }
+end;
+
+{ 3) All files are in place: first the files without a new version get their
+     names back, then the waiting window may start again. }
+<event('CurStepChanged')>
+procedure UpdateCurStepChanged(CurStep: TSetupStep);
+begin
+  if (CurStep = ssPostInstall) and SiaWasLive() then begin
+    SiaPutBack();
+    SiaLiveEnd();
+  end;
 end;
 
 <event('DeinitializeSetup')>
 procedure UpdateDeinitializeSetup;
 begin
   SiaPutBack();
+  SiaLiveEnd();  { cancelled or failed: the program comes back all the same }
 end;
 
 function DesktopIconExists(): Boolean;
@@ -115,7 +145,7 @@ begin
   Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk'));
 end;
 
-{ 3) Update: the checkbox follows the desktop as it is now. }
+{ 4) Update: the checkbox follows the desktop as it is now. }
 <event('CurPageChanged')>
 procedure UpdateCurPageChanged(CurPageID: Integer);
 var

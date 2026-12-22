@@ -1,0 +1,222 @@
+"""The change log inside the program (v4.1.4): every version, in the language of the program.
+
+The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``). They are
+read from the tag of the version in question, kept in the cache folder and put together here: per
+version first what both programs share, then what only this program got. Without a translation the
+English file is shown, without a connection the last loaded one plus the release texts.
+
+No window code; ``flutter_preview/lib/core/changelog.dart`` does the same and both are checked
+against ``tests/fixtures/shared/changelog.json``.
+"""
+from __future__ import annotations
+
+import re
+import threading
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Iterable, Optional
+
+from . import __version__, safe_store, updater
+from .debug_log import dlog_info, dlog_warn
+
+RAW_URL = f"https://raw.githubusercontent.com/{updater.REPO}/v{{version}}/{{path}}"
+SHARED = "shared"
+OWN = "python"
+FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CHANGELOG-Flutter.md",
+         "mobile": "CHANGELOG-Mobile.md"}
+NAMES = {"python": "🐍 Python", "flutter": "🎯 Flutter", "mobile": "📱 Android + iPhone"}
+LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
+CACHE_FILE = "changelog_cache.json"
+MAX_BYTES = 4 * 1024 * 1024
+
+_HEAD_RE = re.compile(r"^## \[(\d{1,9}\.\d{1,9}\.\d{1,9})\](.*)$")
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_TESTS_RE = re.compile(r"^- \*\*[^*]{1,30}\*\*\s*[:：]?\s*\+\d")          # "- **Tests:** +22 (`tests/…`)"
+_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_INLINE_RE = re.compile(r"\*\*(.+?)\*\*|`([^`]+)`|\*([^*\s][^*]*)\*")
+_lock = threading.Lock()
+
+
+@dataclass(frozen=True)
+class Entry:
+    """One version. ``parts`` = (program, Markdown text); empty: nothing changed in what is shown."""
+    version: str
+    date: str = ""
+    parts: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass
+class Loaded:
+    files: dict[str, str] = field(default_factory=dict)     # shared/python/flutter/mobile -> text
+    english: bool = False       # at least one file is not there in the wanted language
+    offline: bool = False       # GitHub could not be reached
+
+
+def file_path(kind: str, language: str) -> str:
+    return f"docs/i18n/{language}/{FILES[kind]}" if language in LANGUAGES else FILES[kind]
+
+
+# -- read ------------------------------------------------------------------------------------
+def parse(text: str) -> dict[str, tuple[str, str]]:
+    """``version -> (date, text)`` of one change log."""
+    out: dict[str, tuple[str, str]] = {}
+    version, date, lines = "", "", []
+    for line in [*(text or "").splitlines(), "## [0.0.0]"]:
+        head = _HEAD_RE.match(line)
+        if head is None:
+            lines.append(line)
+            continue
+        if version and version not in out:
+            out[version] = (date, "\n".join(lines).strip())
+        found = _DATE_RE.search(head.group(2))
+        version, date, lines = head.group(1), found.group(0) if found else "", []
+    return out
+
+
+def tidy(text: str, tests: bool = False) -> str:
+    """Without the sentence that only points to the shared log and, unless wanted, without the test lines."""
+    lines = [line for line in text.splitlines()
+             if not ("](CHANGELOG.md)" in line and not line.startswith(("-", "#", " ")))
+             and (tests or not _TESTS_RE.match(line))]
+    kept = "\n".join(lines).strip()
+    return _LINK_RE.sub(lambda m: m.group(0) if m.group(2).startswith("https://") else m.group(1), kept)
+
+
+def build(files: dict[str, str], upto: str, own: str = OWN, others: bool = False, tests: bool = False) -> list[Entry]:
+    """All versions up to ``upto``, newest first. A version that only changed another program stays in, without text."""
+    logs = {kind: parse(files.get(kind, "")) for kind in FILES}
+    shown = [SHARED, own, *(k for k in FILES if others and k not in (SHARED, own))]
+    versions = {v for log in logs.values() for v in log if not updater.is_newer(v, upto)}
+    out = []
+    for version in sorted(versions, key=updater.parse_version, reverse=True):
+        date = next((log[version][0] for log in logs.values() if version in log and log[version][0]), "")
+        parts = ((kind, tidy(logs[kind][version][1], tests)) for kind in shown if version in logs[kind])
+        out.append(Entry(version, date, tuple((kind, text) for kind, text in parts if text)))
+    return out
+
+
+def with_releases(entries: list[Entry], releases: Iterable[updater.ReleaseInfo], upto: str) -> list[Entry]:
+    """Add versions the files do not have (offline copy) from the English release texts."""
+    known = {e.version for e in entries}
+    extra = [Entry(r.version, r.published[:10], ((SHARED, tidy(r.notes)),)) for r in releases
+             if r.version not in known and r.notes and not updater.is_newer(r.version, upto)]
+    return sorted([*entries, *extra], key=lambda e: updater.parse_version(e.version), reverse=True)
+
+
+# -- load ------------------------------------------------------------------------------------
+def _fetch(url: str, opener: Callable[..., object]) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})
+    with opener(req, timeout=12.0) as resp:  # type: ignore[attr-defined]
+        data = resp.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError("change log too large")
+    return data.decode("utf-8")
+
+
+def _read_cache(path: Path) -> tuple[str, dict[str, str]]:
+    data = safe_store.read_json(path, default={}, expect=dict) or {}
+    files = data.get("files")
+    files = {str(k): v for k, v in files.items() if isinstance(v, str)} if isinstance(files, dict) else {}
+    return str(data.get("version") or ""), files
+
+
+def load(version: str, language: str, cache: Path,
+         opener: Callable[..., object] = urllib.request.urlopen) -> Loaded:
+    """The four change logs as of ``version``: from the cache, else from GitHub."""
+    version = ".".join(str(n) for n in updater.parse_version(version))
+    out = Loaded()
+    with _lock:
+        old_version, old = _read_cache(cache)
+        current = old_version != "" and not updater.is_newer(version, old_version)  # newer files hold the older versions
+        files = dict(old) if current else {}
+        for kind in FILES:
+            wanted, english = file_path(kind, language), file_path(kind, "en")
+            for path in dict.fromkeys((wanted, english)):
+                if path not in files and not out.offline:
+                    try:
+                        files[path] = _fetch(RAW_URL.format(version=version, path=path), opener)
+                    except urllib.error.HTTPError as exc:
+                        dlog_info("update", f"change log {path} of v{version}: HTTP {exc.code}")
+                    except (OSError, ValueError) as exc:
+                        dlog_warn("update", f"change log not loaded: {exc}")
+                        out.offline = True
+                text = files.get(path) or (old.get(path) if out.offline else None)
+                if text:
+                    out.files[kind] = text
+                    out.english = out.english or path != wanted
+                    break
+        if not out.offline and files and (not current or files != old):
+            try:
+                safe_store.atomic_write_json(cache, {"version": old_version if current else version, "files": files},
+                                             keep_backup=False)
+            except Exception as exc:  # noqa: BLE001 - only loaded again next time
+                dlog_warn("update", f"change log not kept: {exc}")
+    return out
+
+
+@dataclass
+class Log:
+    entries: list[Entry] = field(default_factory=list)
+    english: bool = False
+    offline: bool = False
+
+
+def read(settings: object, version: str, app_language: str, cache_dir: Path,
+         releases: Iterable[updater.ReleaseInfo] = (), **kwargs) -> Log:
+    """Everything the window shows, with the person's options."""
+    opts = updater.options_from(settings)
+    got = load(version, opts["update_log_language"] or app_language, cache_dir / CACHE_FILE, **kwargs)
+    entries = build(got.files, version, OWN, opts["update_log_others"], opts["update_log_tests"])
+    full = with_releases(entries, releases, version)
+    wants_english = (opts["update_log_language"] or app_language) not in LANGUAGES
+    return Log(full, got.english or (len(full) > len(entries) and not wants_english), got.offline)
+
+
+# -- show ------------------------------------------------------------------------------------
+def matches(entry: Entry, words: str) -> bool:
+    """Every word of the search is somewhere in this version."""
+    text = " ".join((entry.version, entry.date, *(t for _k, t in entry.parts))).lower()
+    return all(word in text for word in words.lower().split())
+
+
+def markdown(entries: Iterable[Entry], nothing: str) -> str:
+    """The versions one below the other; ``nothing`` = text for a version without changes here."""
+    out = []
+    for e in entries:
+        out.append(f"## v{e.version}" + (f" · {e.date}" if e.date else ""))
+        for kind, text in e.parts:
+            if kind != SHARED:
+                out.append(f"### {NAMES[kind]}")
+            out.append(re.sub(r"^#{1,6} ", "#### ", text, flags=re.M))
+        if not e.parts:
+            out.append(nothing)
+    return "\n\n".join(out)
+
+
+def lines(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Markdown as ``(kind, [(text, style)])`` for windows without a Markdown view.
+
+    kind: ``h2`` version, ``h3`` program, ``h4`` heading, ``li`` list item, ``p`` text; style: ``""``, ``b``, ``code``, ``i``.
+    """
+    out = []
+    for raw in text.splitlines():
+        line = _LINK_RE.sub(r"\1", raw).rstrip()
+        if not line.strip():
+            continue
+        head = re.match(r"^(#{1,6}) +(.*)$", line)
+        item = re.match(r"^\s*[-*] +(.*)$", line)
+        kind = f"h{max(2, min(4, len(head.group(1))))}" if head else "li" if item else "p"
+        body = head.group(2) if head else item.group(1) if item else line.strip()
+        spans, pos = [], 0
+        for m in _INLINE_RE.finditer(body):
+            if m.start() > pos:
+                spans.append((body[pos:m.start()], ""))
+            style = "b" if m.group(1) is not None else "code" if m.group(2) is not None else "i"
+            spans.append((m.group(1) or m.group(2) or m.group(3), style))
+            pos = m.end()
+        if pos < len(body):
+            spans.append((body[pos:], ""))
+        out.append((kind, spans))
+    return out

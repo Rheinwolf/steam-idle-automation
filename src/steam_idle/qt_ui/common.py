@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import contextlib
+import functools
 import io
 import threading
 import unicodedata
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 from PySide6.QtCore import QEvent, QObject, Qt, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
@@ -82,8 +83,18 @@ def apply_scrolling(s: Settings, delegate, widget, row_px: int = 0) -> None:
     snap = row_px if (row_px and s.qt_scroll_snap != "pixel") else 0
     scrolling.apply(delegate, widget, enabled=bool(s.qt_smooth_scroll),
                     duration_ms=clamp(s.qt_scroll_ms, 0, 600, scrolling.DEFAULT_MS),
-                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel),
+                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel), style=s.qt_scroll_style,
                     snap_px=snap, rows_per_notch=clamp(s.qt_scroll_rows, 1, 10, 3))
+
+
+def add_tabs(bar, tabs: Iterable[tuple[str, str]], pick: Callable[[str], Any]) -> None:
+    """Fill a SegmentedWidget; ``pick`` gets the key of the clicked tab.
+
+    QFluentWidgets hands ``True`` to the function of a clicked tab. A ``lambda key=key: …`` takes that as
+    its key, so the list then showed the games of a tab named "True": none (fixed in v4.1.5).
+    """
+    for key, text in tabs:
+        bar.addItem(key, text, functools.partial(lambda wanted, *_clicked: pick(wanted), key))
 
 
 def open_path(target: Path) -> None:

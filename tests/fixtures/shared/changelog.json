@@ -1,0 +1,375 @@
+{
+ "files": {
+  "shared": "# Log\n\nIntro, see [x](CHANGELOG-Python.md)\n\n## [4.1.2] – 2026-12-23\n\n### Neu – Zwei\n- **Beide:** neu, siehe [Seite](https://example.org/a) und [Datei](CHANGELOG.md)\n\n## [4.1.0] – 2026-12-22\n\n### Neu – Null\n- Alt\n",
+  "python": "# P\n\n## [4.1.2] – 2026-12-23\n\nKeine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).\n- **Tests:** +5 (`tests/test_x.py`)\n\n## [4.1.0] – 2026-12-22\n\n### Behoben – Nur Python\n- Eigenes `config.json`\n\n## [0.9.0]\n\nOhne Datum\n",
+  "flutter": "# F\n\n## [4.1.3] – 2026-12-24\n\n- Zu neu\n\n## [4.1.1] – 2026-12-22\n\n### Behoben – Nur Flutter\n- Fenster\n",
+  "mobile": "# M\n\n## [4.1.1] – 2026-12-22\n\n- Handy\n"
+ },
+ "build": [
+  {
+   "upto": "4.1.2",
+   "own": "python",
+   "others": false,
+   "tests": false,
+   "entries": [
+    {
+     "version": "4.1.2",
+     "date": "2026-12-23",
+     "parts": [
+      [
+       "shared",
+       "### Neu – Zwei\n- **Beide:** neu, siehe [Seite](https://example.org/a) und Datei"
+      ]
+     ]
+    },
+    {
+     "version": "4.1.1",
+     "date": "2026-12-22",
+     "parts": []
+    },
+    {
+     "version": "4.1.0",
+     "date": "2026-12-22",
+     "parts": [
+      [
+       "shared",
+       "### Neu – Null\n- Alt"
+      ],
+      [
+       "python",
+       "### Behoben – Nur Python\n- Eigenes `config.json`"
+      ]
+     ]
+    },
+    {
+     "version": "0.9.0",
+     "date": "",
+     "parts": [
+      [
+       "python",
+       "Ohne Datum"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "upto": "4.1.2",
+   "own": "python",
+   "others": true,
+   "tests": true,
+   "entries": [
+    {
+     "version": "4.1.2",
+     "date": "2026-12-23",
+     "parts": [
+      [
+       "shared",
+       "### Neu – Zwei\n- **Beide:** neu, siehe [Seite](https://example.org/a) und Datei"
+      ],
+      [
+       "python",
+       "- **Tests:** +5 (`tests/test_x.py`)"
+      ]
+     ]
+    },
+    {
+     "version": "4.1.1",
+     "date": "2026-12-22",
+     "parts": [
+      [
+       "flutter",
+       "### Behoben – Nur Flutter\n- Fenster"
+      ],
+      [
+       "mobile",
+       "- Handy"
+      ]
+     ]
+    },
+    {
+     "version": "4.1.0",
+     "date": "2026-12-22",
+     "parts": [
+      [
+       "shared",
+       "### Neu – Null\n- Alt"
+      ],
+      [
+       "python",
+       "### Behoben – Nur Python\n- Eigenes `config.json`"
+      ]
+     ]
+    },
+    {
+     "version": "0.9.0",
+     "date": "",
+     "parts": [
+      [
+       "python",
+       "Ohne Datum"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "upto": "4.1.1",
+   "own": "flutter",
+   "others": false,
+   "tests": false,
+   "entries": [
+    {
+     "version": "4.1.1",
+     "date": "2026-12-22",
+     "parts": [
+      [
+       "flutter",
+       "### Behoben – Nur Flutter\n- Fenster"
+      ]
+     ]
+    },
+    {
+     "version": "4.1.0",
+     "date": "2026-12-22",
+     "parts": [
+      [
+       "shared",
+       "### Neu – Null\n- Alt"
+      ]
+     ]
+    },
+    {
+     "version": "0.9.0",
+     "date": "",
+     "parts": []
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "text": "## v4.1.2 · 2026-12-23\n\n#### Neu – Zwei\n- **Beide:** neu, *kursiv* und [Seite](https://example.org/a)\n  - tiefer `config.json`\nText",
+  "out": [
+   [
+    "h2",
+    [
+     [
+      "v4.1.2 · 2026-12-23",
+      ""
+     ]
+    ]
+   ],
+   [
+    "h4",
+    [
+     [
+      "Neu – Zwei",
+      ""
+     ]
+    ]
+   ],
+   [
+    "li",
+    [
+     [
+      "Beide:",
+      "b"
+     ],
+     [
+      " neu, ",
+      ""
+     ],
+     [
+      "kursiv",
+      "i"
+     ],
+     [
+      " und Seite",
+      ""
+     ]
+    ]
+   ],
+   [
+    "li",
+    [
+     [
+      "tiefer ",
+      ""
+     ],
+     [
+      "config.json",
+      "code"
+     ]
+    ]
+   ],
+   [
+    "p",
+    [
+     [
+      "Text",
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "choose": [
+  {
+   "name": "finished",
+   "current": "4.1.0",
+   "mode": "previous",
+   "releases": [
+    [
+     "4.1.1",
+     false,
+     true,
+     "2026-12-22T04:00:00Z"
+    ]
+   ],
+   "offer": "4.1.1",
+   "building": null
+  },
+  {
+   "name": "files missing, take the one before",
+   "current": "4.0.9",
+   "mode": "previous",
+   "releases": [
+    [
+     "4.1.1",
+     false,
+     false,
+     "2026-12-22T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     "2026-12-22T04:26:32Z"
+    ]
+   ],
+   "offer": "4.1.0",
+   "building": "4.1.1"
+  },
+  {
+   "name": "nothing finished yet",
+   "current": "4.1.0",
+   "mode": "previous",
+   "releases": [
+    [
+     "4.1.1",
+     true,
+     false,
+     "2026-12-22T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": null,
+   "building": "4.1.1"
+  },
+  {
+   "name": "our file is there, the release not finished",
+   "current": "4.0.9",
+   "mode": "previous",
+   "releases": [
+    [
+     "4.1.1",
+     true,
+     true,
+     "2026-12-22T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": "4.1.0",
+   "building": "4.1.1"
+  },
+  {
+   "name": "early",
+   "current": "4.0.9",
+   "mode": "early",
+   "releases": [
+    [
+     "4.1.1",
+     true,
+     true,
+     "2026-12-22T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": "4.1.1",
+   "building": null
+  },
+  {
+   "name": "wait",
+   "current": "4.0.9",
+   "mode": "wait",
+   "releases": [
+    [
+     "4.1.1",
+     true,
+     false,
+     "2026-12-22T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": null,
+   "building": "4.1.1"
+  },
+  {
+   "name": "broken for hours is not being built",
+   "current": "4.0.9",
+   "mode": "wait",
+   "releases": [
+    [
+     "4.1.1",
+     true,
+     false,
+     "2026-12-21T04:42:05Z"
+    ],
+    [
+     "4.1.0",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": "4.1.0",
+   "building": null
+  },
+  {
+   "name": "up to date",
+   "current": "4.1.1",
+   "mode": "previous",
+   "releases": [
+    [
+     "4.1.1",
+     false,
+     true,
+     ""
+    ]
+   ],
+   "offer": null,
+   "building": null
+  }
+ ],
+ "now": "2026-12-22T05:00:00Z"
+}

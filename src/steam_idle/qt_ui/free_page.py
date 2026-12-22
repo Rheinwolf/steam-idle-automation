@@ -22,7 +22,7 @@ from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CL
                             normalize_view_sort, status_tab_of)
 from ..store_userdata import base_appid_from_reason
 from . import market_dialog, tool_dialogs as tools
-from .common import flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
+from .common import add_tabs, flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
 from .side_panel import RoomForList, name_of
 from .tables import Column, ListTable, StatCard
@@ -139,8 +139,7 @@ class FreePage(QWidget):
 
         row = flow_row()
         self.tabs = SegmentedWidget(self)
-        for tab in STATUS_TABS:
-            self.tabs.addItem(tab, t(f"free_tab_{tab}", n=0), lambda k=tab: self.set_tab(k))
+        add_tabs(self.tabs, ((tab, t(f"free_tab_{tab}", n=0)) for tab in STATUS_TABS), self.set_tab)
         self.tabs.setCurrentItem(self.tab)
         row.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, name_of(t, "free_skipped_retry_all").rstrip(" ▾"), self)

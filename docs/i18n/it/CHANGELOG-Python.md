@@ -4,6 +4,26 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.1.6] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Corretto – La nuova finestra è fluida e mostra le sue liste
+- **I filtri mostrano di nuovo i loro giochi:** *Ancora aperti*, *Completati* e gli altri filtri degli obiettivi restavano vuoti al clic. *Free Packages*, la gestione dello spazio e il mercato avevano lo stesso difetto. Un cambio richiede ora pochi centesimi di secondo.
+- **Scorrimento rifatto:** un unico movimento che segue subito la rotella e non dura di più quando il programma è occupato. Scorrono così anche i touchpad e le rotelle libere. Le righe vengono disegnate una volta e poi solo spostate.
+- **Le immagini ci sono già:** le immagini salvate di tutta la libreria vengono caricate in memoria dopo l'avvio. Quelle mancanti arrivano da Steam in background.
+- **Tempo di gioco e obiettivi cambiano subito,** e una risposta lenta di Steam dopo un gioco fallito non blocca più la finestra.
+- **Regolabile:** sensazione dello scorrimento, righe disegnate, lettura anticipata, download anticipato e memoria per le immagini (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` in `config.json`).
+- **Test:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
+## [4.1.4] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Corretto – Finestre piccole

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import queue
 import random
+import sys
 import threading
 import time
 from dataclasses import dataclass, field, replace
@@ -437,7 +438,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
                     or detect_local_steam_id(find_steam_folder(s.steam_path)))
         return self._other_prober.probe(other_device.options_from(s), api_key=s.api_key, steam_id=steam_id,
                                         sessionid=s.free_sessionid, login_secure=s.free_steam_login_secure,
-                                        ours=set(self.slot_pool.active_appids()), ignored=set(s.pause_ignore))
+                                        ours=self._own_appids(), ignored=set(s.pause_ignore))
 
     def set_demo(self, count: int) -> None:
         count = max(0, min(int(count or 0), 200_000))
@@ -634,7 +635,7 @@ class Live(QObject):
         super().__init__(parent)
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
-        self._asked = False
+        self._asked: set[str] = set()       # views whose numbers are on the way
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
@@ -656,6 +657,8 @@ class Live(QObject):
 
     def start(self) -> None:
         if self._thread is None:
+            # Python lets a busy thread run on for 5 ms before the window gets its turn, several times per frame.
+            sys.setswitchinterval(0.0001)
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
@@ -723,12 +726,12 @@ class Live(QObject):
 
     def ask(self, mode: str) -> None:
         """Send a fresh :class:`Snapshot`; a second question waits for the first answer."""
-        if self._asked:
+        if mode in self._asked:
             return
-        self._asked = True
+        self._asked.add(mode)
 
         def work() -> None:
-            self._asked = False
+            self._asked.discard(mode)
             snap = self.engine.snapshot(mode)
             try:
                 self.snapshot.emit(snap)

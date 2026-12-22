@@ -9,6 +9,28 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Nieuw – De Setup werkt bij terwijl games draaien
+- **Games lopen door:** je kunt een nieuwe Windows- of Linux-Setup starten terwijl games draaien. Het programma geeft zijn games over en sluit alleen zijn venster, de Setup vervangt de bestanden, en het programma komt vanzelf terug in de nieuwe versie en neemt de games weer over.
+- **Veilige terugweg:** antwoordt het programma niet of zijn er twee vensters open, dan vraagt de Setup het en sluit hij het programma eerst, zoals voorheen. Wordt de Setup geannuleerd of loopt hij vast, dan komt het programma toch terug.
+- **Instelbaar:** een schakelaar in het Setup-venster en een in de instellingen, plus hoe lang het programma op de Setup wacht (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Vanaf de volgende update:** het draaiende programma moet daarvoor 4.1.6 of nieuwer zijn. De stap naar 4.1.6 met de Setup sluit het nog één keer.
+
+## [4.1.5] – 2026-12-22
+
+### Opgelost – Spellen blijven draaien als je van venster wisselt
+- **Geen vals alarm meer na een wissel:** direct na een herstart, een update of een wissel tussen het nieuwe en het klassieke venster toont Steam nog de spellen van het vorige programma. Het volgende programma hield ze voor spellen op een ander apparaat en stopte alles. Beide programma's noteren nu hun eigen spellen (`own_games.json`) en herkennen ze.
+
+## [4.1.4] – 2026-12-22
+
+### Nieuw – Updatevenster met het hele wijzigingslogboek
+- **Geen lege update meer:** een nieuwe release staat 10 tot 30 minuten eerder op GitHub dan de Windows-bestanden. In die tijd kon het programma alleen de downloadpagina aanbieden. Nu neemt het de nieuwste voltooide versie, meldt dat er een nog nieuwere wordt gebouwd en kijkt vanzelf opnieuw.
+- **Groot venster met alle versies:** eerst alle versies sinds die van jou, daaronder de oudere, met een zoekveld. Het opent ook zonder update (Instellingen, ‘Wijzigingen’).
+- **In jouw taal:** de tekst komt uit de vertaalde logboeken op GitHub, in het Engels waar een vertaling ontbreekt. Hij blijft in de cachemap en is offline leesbaar.
+- **Instelbaar:** de voltooide versie nemen, op de nieuwste wachten of die nemen zodra het bestand er is, hoe vaak er gekeken wordt, de taal van het logboek en of het andere programma en nieuwe tests getoond worden (`update_*` in `config.json`).
+- **Releases verschijnen pas als ze klaar zijn:** een nieuwe release staat op GitHub als pre-release tot alle Windows-bestanden erbij zitten. Ook oudere versies van het programma zien hem daardoor niet meer te vroeg.
+
 ## [4.1.3] – 2026-12-22
 
 ### Opgelost – Functies die elkaar in de weg zaten

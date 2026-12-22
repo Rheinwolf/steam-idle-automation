@@ -9,6 +9,28 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Added – The Setup updates while games are running
+- **Games keep running:** you can start a new Windows or Linux Setup while games are idling. The program hands its games over and closes only its window, the Setup replaces the files, and the program comes back by itself in the new version and takes the games over again.
+- **Safe way back:** if the program does not answer or two windows are open, the Setup asks and closes the program first, as before. If the Setup is cancelled or crashes, the program comes back all the same.
+- **Adjustable:** a switch in the Setup window and one in Settings, plus how long the program waits for the Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **From the next update on:** the running program must be 4.1.6 or newer for this. The step to 4.1.6 with the Setup closes it one last time.
+
+## [4.1.5] – 2026-12-22
+
+### Fixed – Games keep running when you change the window
+- **No more false alarm after a change:** right after a restart, an update or a change between the new and the classic window, Steam still shows the games the previous program was running. The next program took them for games on another device and stopped everything. Both programs now note their own games (`own_games.json`) and recognise them.
+
+## [4.1.4] – 2026-12-22
+
+### Added – Update window with the whole change log
+- **No more empty update:** a new release is on GitHub 10 to 30 minutes before its Windows files are. During that time the program could only offer the download page. It now takes the newest finished version instead, says that an even newer one is being built, and looks again by itself.
+- **Big window with every version:** all versions since yours are listed first, older ones below them, with a search. It also opens without an update (Settings, "Change log").
+- **In your language:** the text comes from the translated change logs on GitHub, with English where a translation is missing. It is kept in the cache folder and stays readable offline.
+- **Adjustable:** take the finished version, wait for the newest one or take it as soon as its file is there, how often to look, the language of the change log, and whether the other program and new tests are shown (`update_*` in `config.json`).
+- **Releases appear when they are finished:** a new release is marked as a pre-release on GitHub until all Windows files are attached. Older versions of the program therefore no longer see it too early either.
+
 ## [4.1.3] – 2026-12-22
 
 ### Fixed – Functions that got in each other's way

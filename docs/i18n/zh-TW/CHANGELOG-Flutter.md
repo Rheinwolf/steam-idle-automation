@@ -4,6 +4,21 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.1.6] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +6 (`test/setup_live_test.dart`)
+
+## [4.1.5] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +1 (`flutter_preview/test/other_device_test.dart`)
+
+## [4.1.4] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
+
 ## [4.1.3] – 2026-12-22
 
 ### 修正 – 殘留的德語文字和小視窗

@@ -18,6 +18,10 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | 시작 시 새 릴리스 확인 |
 | `update_auto_download` | 켜짐 | 업데이트를 백그라운드에서 다운로드, ⟳ Update now로 몇 초 만에 교체 (3.6.8) |
+| `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 업데이트 확인 간격(시간) / 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 다른 프로그램과 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 직접 실행한 설치 프로그램이 실행 중인 프로그램을 업데이트하도록 허용: 게임은 계속 실행되고 프로그램은 스스로 다시 시작됩니다. 끔: 설치 프로그램이 이전처럼 먼저 묻고 프로그램을 닫습니다. 이때 게임도 멈춥니다. / 설치 프로그램을 기다리는 최대 시간(분), 1–60 (4.1.6) |
 | `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
@@ -28,6 +32,7 @@
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 켜짐 / 꺼짐 / 꺼짐 | 전환하기 전에 묻기 / 로그인 이름 표시 / 로그인이 기억되지 않은 계정도 허용(Steam이 비밀번호를 묻습니다) |
 | `account_after` | `none` (`same`, `last`) | Steam 계정 – 전환한 뒤: `none` = 아무것도 시작하지 않기, `same` = 실행하던 기능 계속하기, `last` = 그 계정에서 마지막으로 실행한 기능 시작 |
@@ -61,6 +66,7 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 이미지 스타일: `any` = 평점이 가장 높은 이미지, 모든 스타일, `alternate` = 다른 아트워크, `blurred` = 흐린 배경, `white_logo` = 흰색 로고, `material` = 플랫하고 단순함, `no_logo` = 로고 없음 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 꺼짐 / 꺼짐 | 장난 이미지 허용 / 성인용으로 표시된 이미지 허용 |
 | `pic_retry_days` | 14 | 빠진 이미지를 다시 찾는 간격(일), 1–365 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 켜짐 / 켜짐 / 64 | Python: 시작 후 저장된 이미지를 모두 메모리에 불러오기(권장) / 전체 라이브러리의 없는 이미지를 백그라운드에서 Steam에서 가져오기(권장) / 이미지용 메모리(MB, 64 권장), 16–1024 (4.1.5) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 켜짐 / 켜짐 / 켜짐 / 켜짐 / 켜짐 | Steam 가족 (빌린 게임) (4.1.2) – Steam 가족 읽기 / 가족 (빌린 게임) / 한 번도 플레이하지 않은 빌릴 수 있는 게임도 표시 / 라이브러리에 "소유자" 열 표시 / 누가 언제 무엇을 플레이했는지 읽기 |
 | `family_idle` / `family_achievements` | 꺼짐 / 꺼짐 | 빌린 게임 방치 실행 (플레이 시간) / 빌린 게임의 도전 과제 해제 |
 | `family_quiet_days` | 14 | 다른 사람이 최근 … 일 안에 플레이했으면 건드리지 않기 (0 = 끔) [0–365] |

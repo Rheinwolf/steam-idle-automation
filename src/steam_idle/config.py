@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -576,6 +576,15 @@ class Settings:
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
     update_auto_download: bool = True     # v3.6.8: load a new version in the background, switch with one click (no Setup)
+    # v4.1.4 (updater.OPTIONS): a version whose files are still being built, and the change log window
+    update_unfinished: str = "previous"   # previous = newest finished one | wait | early = as soon as our file is there
+    update_check_hours: int = 6           # look again this often while the program runs
+    update_pending_minutes: int = 15      # ... and this often while a new version is being built
+    update_log_language: str = ""         # "" = language of the program
+    update_log_others: bool = False       # also changes of the other program and the phone app
+    update_log_tests: bool = False        # also the lines about new tests
+    setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
+    setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
@@ -924,6 +933,11 @@ class Settings:
     qt_scroll_fps: int = 0                  # scroll animation frame rate (0 = monitor refresh rate)
     qt_scroll_accel: bool = False           # speed up when the wheel spins fast
     qt_scroll_snap: str = "row"             # row = always stop on a whole row (like Tk) · pixel = anywhere
+    qt_scroll_style: str = "direct"         # direct = starts at once and fades out · soft = also starts gently
+    qt_row_cache: bool = True               # keep finished rows as pictures: less work per frame while scrolling
+    qt_pic_preload: bool = True             # read all cached game pictures into memory, not only the visible ones
+    qt_pic_prefetch: bool = True            # quietly fetch the missing ones of the whole library from Steam
+    qt_pic_memory_mb: int = 64              # memory for finished pictures (16–1024)
     qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
     qt_row_height: int = 30                 # table row height in pixels (20–60)
     qt_alt_rows: bool = True                # alternate row colours in tables
@@ -1172,7 +1186,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import ach_extras, unlock_pacing
     for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
-    from . import pictures, slot_share
+    from . import pictures, slot_share, updater
+    for key, value in updater.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in pictures.options_from(settings).items():
         setattr(settings, key, value)
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
@@ -1266,6 +1282,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
             setattr(settings, key, max(low, min(int(getattr(settings, key)), high)))
         except (TypeError, ValueError):
             setattr(settings, key, default)
+    try:
+        settings.qt_pic_memory_mb = max(16, min(int(settings.qt_pic_memory_mb), 1024))
+    except (TypeError, ValueError):
+        settings.qt_pic_memory_mb = 64
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

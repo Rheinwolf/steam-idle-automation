@@ -9,6 +9,28 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Neu – Das Setup aktualisiert, während Spiele laufen
+- **Spiele laufen weiter:** Du kannst ein neues Windows- oder Linux-Setup starten, während Spiele idlen. Das Programm gibt seine Spiele ab und schließt nur sein Fenster, das Setup tauscht die Dateien, und das Programm kommt von selbst in der neuen Version zurück und übernimmt die Spiele wieder.
+- **Sicherer Rückweg:** Antwortet das Programm nicht oder sind zwei Fenster offen, fragt das Setup und beendet das Programm zuerst, wie bisher. Wird das Setup abgebrochen oder stürzt es ab, kommt das Programm trotzdem zurück.
+- **Einstellbar:** ein Schalter im Setup-Fenster und einer in den Einstellungen, dazu wie lange das Programm auf das Setup wartet (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Ab dem nächsten Update:** Das laufende Programm muss dafür 4.1.6 oder neuer sein. Der Schritt auf 4.1.6 per Setup beendet es ein letztes Mal.
+
+## [4.1.5] – 2026-12-22
+
+### Behoben – Spiele laufen beim Fensterwechsel weiter
+- **Kein Fehlalarm mehr nach einem Wechsel:** Direkt nach einem Neustart, einem Update oder dem Wechsel zwischen neuem und klassischem Fenster zeigt Steam noch die Spiele des vorigen Programms. Das nächste Programm hielt sie für Spiele auf einem anderen Gerät und stoppte alles. Beide Programme merken sich ihre eigenen Spiele jetzt (`own_games.json`) und erkennen sie wieder.
+
+## [4.1.4] – 2026-12-22
+
+### Neu – Update-Fenster mit dem ganzen Änderungsprotokoll
+- **Kein leeres Update mehr:** Ein neues Release steht 10 bis 30 Minuten früher auf GitHub als seine Windows-Dateien. In dieser Zeit konnte das Programm nur die Download-Seite anbieten. Jetzt nimmt es die neueste fertige Version, sagt, dass eine noch neuere gebaut wird, und schaut von selbst wieder nach.
+- **Großes Fenster mit allen Versionen:** Zuerst stehen alle Versionen seit deiner, darunter die älteren, mit Suche. Es geht auch ohne Update auf (Einstellungen, „Änderungsprotokoll“).
+- **In deiner Sprache:** Der Text kommt aus den übersetzten Änderungsprotokollen auf GitHub, auf Englisch, wo eine Übersetzung fehlt. Er liegt danach im Cache-Ordner und bleibt offline lesbar.
+- **Einstellbar:** fertige Version nehmen, auf die neueste warten oder sie nehmen, sobald ihre Datei da ist, wie oft nachgesehen wird, die Sprache des Protokolls und ob das andere Programm und neue Tests gezeigt werden (`update_*` in `config.json`).
+- **Releases erscheinen erst, wenn sie fertig sind:** Ein neues Release ist auf GitHub als Vorabversion markiert, bis alle Windows-Dateien dranhängen. Auch ältere Versionen des Programms sehen es deshalb nicht mehr zu früh.
+
 ## [4.1.3] – 2026-12-22
 
 ### Behoben – Funktionen, die sich in die Quere kamen

@@ -4,6 +4,26 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.1.6] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
+
+## [4.1.5] – 2026-12-22
+
+### Behoben – Das neue Fenster läuft flüssig und zeigt seine Listen
+- **Filter zeigen ihre Spiele wieder:** *Offen*, *Fertig* und die anderen Filter bei Achievements blieben beim Anklicken leer. Bei *Free Packages*, der Speicherverwaltung und dem Markt steckte derselbe Fehler. Ein Wechsel dauert jetzt wenige Hundertstelsekunden.
+- **Scrollen neu gebaut:** eine einzige Gleitbewegung, die dem Rad sofort folgt und auch dann nicht länger dauert, wenn das Programm beschäftigt ist. Touchpads und frei drehende Räder gleiten ebenfalls. Zeilen werden einmal gezeichnet und dann nur noch verschoben.
+- **Bilder sind schon da:** Gespeicherte Bilder der ganzen Bibliothek kommen nach dem Start in den Arbeitsspeicher. Fehlende werden nebenbei von Steam geholt.
+- **Spielzeit und Achievements wechseln sofort,** und eine langsame Antwort von Steam nach einem fehlgeschlagenen Spiel hält das Fenster nicht mehr auf.
+- **Einstellbar:** Gefühl beim Gleiten, gezeichnete Zeilen, Vorauslesen, Vorabladen und Speicher für Bilder (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` in `config.json`).
+- **Tests:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
+
+## [4.1.4] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Behoben – Kleine Fenster

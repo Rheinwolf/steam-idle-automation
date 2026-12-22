@@ -31,6 +31,8 @@ class SetupApp extends StatelessWidget {
 
 /// Progress of one program on the Installing page.
 class AppRun {
+  /// v4.1.6: the program let go of its games and came back in the new version.
+  bool handedOver = false;
   Phase phase = Phase.waiting;
   double? progress;
   int files = 0;
@@ -41,7 +43,7 @@ class AppRun {
   double get overall => switch (phase) {
     Phase.waiting => 0,
     Phase.prepare => 0.03,
-    Phase.close => 0.06,
+    Phase.close || Phase.handover => 0.06,
     Phase.copy => 0.08 + 0.84 * (progress ?? 0.5),
     Phase.register => 0.95,
     Phase.done || Phase.failed => 1,
@@ -137,6 +139,7 @@ class SetupHomeState extends State<SetupHome> {
         if (!mounted) return;
         setState(() {
           run.phase = e.phase;
+          run.handedOver |= e.phase == Phase.handover;
           run.progress = e.progress ?? run.progress;
           run.files = math.max(run.files, e.files);
           run.logPath = e.logPath ?? run.logPath;
@@ -814,7 +817,12 @@ class _AppCard extends StatelessWidget {
                     color: sel ? stColor : Sia.muted,
                     icon: sel ? stIcon : Icons.remove_circle_outline,
                   ),
-                  if (sel && app.running) Pill(text: s.running, color: Sia.amber, icon: Icons.bolt_rounded),
+                  if (sel && app.running)
+                    Pill(
+                      text: runningText(app, state.widget.backend.keepGames, s).$1,
+                      color: runningText(app, state.widget.backend.keepGames, s).$2,
+                      icon: Icons.bolt_rounded,
+                    ),
                 ],
               ),
             ),
@@ -841,6 +849,10 @@ class _AppCard extends StatelessWidget {
   }
 }
 
+/// What happens to a running program, as text + colour.
+(String, Color) runningText(AppState a, bool keepGames, S s) =>
+    a.live && keepGames ? (s.runningLive, Sia.green) : (s.running, Sia.amber);
+
 /// What happens to a program's desktop shortcut, as text + colour.
 (String, Color) desktopHint(AppState a, bool on, S s) {
   if (a.desktopShortcut) return on ? (s.desktopKept, Sia.green) : (s.desktopRemoved, Sia.amber);
@@ -861,6 +873,7 @@ class _Toggle extends StatelessWidget {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque, // the gaps between the texts count too
         onTap: () => onChanged(!value),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -938,7 +951,7 @@ class SummaryPage extends StatelessWidget {
                             child: Entrance(
                               delay: 150 + 130 * i,
                               dy: 30,
-                              child: _SummaryCard(app: chosen[i], s: s, info: info, desktop: state.desktopIcons[chosen[i].kind] ?? false),
+                              child: _SummaryCard(app: chosen[i], s: s, info: info, keepGames: state.widget.backend.keepGames, desktop: state.desktopIcons[chosen[i].kind] ?? false),
                             ),
                           ),
                         ],
@@ -946,6 +959,17 @@ class SummaryPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (chosen.any((a) => a.live)) ...[
+                  _Toggle(
+                    key: const ValueKey('keep-games'),
+                    value: state.widget.backend.keepGames,
+                    label: s.keepGames,
+                    hint: state.widget.backend.keepGames ? s.keepGamesOn : s.keepGamesOff,
+                    hintColor: state.widget.backend.keepGames ? Sia.green : Sia.amber,
+                    onChanged: (v) => state.update(() => state.widget.backend.keepGames = v),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Entrance(
                   delay: 420,
                   child: Row(
@@ -976,10 +1000,17 @@ class SummaryPage extends StatelessWidget {
 }
 
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.app, required this.s, required this.info, required this.desktop});
+  const _SummaryCard({
+    required this.app,
+    required this.s,
+    required this.info,
+    required this.desktop,
+    required this.keepGames,
+  });
 
   final AppState app;
   final bool desktop;
+  final bool keepGames;
   final S s;
   final SetupInfo info;
 
@@ -1034,7 +1065,8 @@ class _SummaryCard extends StatelessWidget {
           row(Icons.person_rounded, s.forWhom, app.adminInstall ? s.forAll : s.forMe),
           row(Icons.inventory_2_rounded, s.size, app.setupBytes > 0 ? _mb(app.setupBytes) : '–'),
           row(Icons.desktop_windows_rounded, s.desktopShort, desktopHint(app, desktop, s).$1, color: desktopHint(app, desktop, s).$2),
-          if (app.running) row(Icons.bolt_rounded, s.action, s.running, color: Sia.amber),
+          if (app.running)
+            row(Icons.bolt_rounded, s.action, runningText(app, keepGames, s).$1, color: runningText(app, keepGames, s).$2),
         ],
       ),
     );
@@ -1050,6 +1082,7 @@ class InstallingPage extends StatelessWidget {
     Phase.waiting => s.phaseWaiting,
     Phase.prepare => s.phasePrepare,
     Phase.close => s.phaseClose,
+    Phase.handover => s.phaseHandover,
     Phase.copy => s.phaseCopy,
     Phase.register => s.phaseRegister,
     Phase.done => s.phaseDone,
@@ -1316,7 +1349,8 @@ class _LaunchCard extends StatelessWidget {
     final py = app.kind == AppKind.python;
     final run = state.runs[app.kind];
     final ok = run?.phase == Phase.done;
-    final started = state.launched.contains(app.kind);
+    final back = run?.handedOver ?? false; // it came back by itself
+    final started = back || state.launched.contains(app.kind);
     return Glass(
       padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
       child: Row(
@@ -1340,7 +1374,7 @@ class _LaunchCard extends StatelessWidget {
           const SizedBox(width: 18),
           if (ok)
             GlowButton(
-              label: started ? s.started : s.start,
+              label: back ? s.backAgain : (started ? s.started : s.start),
               icon: started ? Icons.check_rounded : Icons.play_arrow_rounded,
               primary: !started,
               onPressed: started
