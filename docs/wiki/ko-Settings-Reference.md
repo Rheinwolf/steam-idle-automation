@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | 계정마다 따로 보관: `lists` = 완료한 게임, `free` = Free Packages 기록, `targets` = 플레이 시간 및 도전 과제 설정, `library` = 제외 목록과 라이브러리 필터 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 켜짐 / 켜짐 / 켜짐 | 이후 Steam 다시 시작 / Steam을 최소화하여 시작 / 계정의 Steam 오프라인 모드 끄기 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 꺼짐 / 60 / 120 / 10 | Steam이 닫히지 않으면 강제 종료(클라우드 저장이 불완전할 수 있음) / Steam이 닫힐 때까지 기다리는 시간(초) / 로그인을 기다리는 시간(초) / 보관할 백업 수(0 = 모두) |
+| `shots_show` | `all` | 스크린샷: `all` = 모든 이미지, `local` = 업로드하지 않은 것만, `uploaded` = 업로드한 것만, `unlisted` = Steam 목록에 없는 것만 |
+| `shots_sort` | `newest` | 스크린샷 – 정렬: `newest` = 최신순, `oldest` = 오래된순, `largest` = 큰 순, `smallest` = 작은 순 |
+| `shots_double` / `workshop_double` | `open` / `web` | 두 번 클릭: `open` = 열기, `folder` = 폴더 열기, `steam` = Steam 스크린샷 관리자 / `web` = 창작마당 페이지, `steam` = Steam에서 열기, `folder` = 폴더 열기 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 켜짐 / 꺼짐 | 미리보기 너비(픽셀) / 페이지를 열 때 읽기 / 이 PC의 모든 Steam 계정 표시 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 켜짐 / 켜짐 | 내보내기: `zip` = ZIP 파일 하나, `folder` = 폴더 / 게임과 날짜로 파일 이름 지정 / 게임마다 폴더 하나 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 이미지 추가: `file` = 파일 날짜 사용, `now` = 오늘 날짜 사용 / JPG 품질(퍼센트) / 가장 긴 변(픽셀, 0 = Steam이 허용하는 최대) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 백업 폴더 / 보관할 백업 수(0 = 모두) |
+| `workshop_show` / `workshop_titles` | `all` / 켜짐 | 창작마당: `all` = 모든 항목, `outdated` = 업데이트 대기 중인 것만, `problems` = 문제가 있는 것만, `orphan` = 설치되지 않은 게임만 / 이름과 최신 버전을 Steam에 문의 |
 | `event_mode` | `remind` (`off`, `auto`) | Steam 이벤트 – 앱이 할 수 있는 일: `off` = 아무것도 안 함, `remind` = 알림만 (Steam에서 아무것도 바꾸지 않음), `auto` = 스스로 대기열을 둘러보고 무료 아이템 받기 |
 | `event_queue_type` | `new` (`soon`, `releases`) | Steam 이벤트 – 어떤 대기열: `new` = 나를 위한 신제품, `soon` = 출시 예정, `releases` = 모든 신제품 |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |

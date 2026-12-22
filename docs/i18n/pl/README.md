@@ -278,6 +278,7 @@ steam-idle serve playtime
 | 1.6.0 | Jeden animowany Setup dla Linuksa: oba programy, x86_64 i ARM64 w jednym pliku | ✅ |
 | 1.6.1 | Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie: ceny, wartość w klejnotach, brakujące karty, sprzedaż tylko po twoim „tak” | ✅ |
 | 1.6.2 | Pomocnik wydarzeń Steam: co wyprzedaż daje za darmo, co zostało, terminy i przypomnienia; kolejka odkryć na życzenie | ✅ |
+| 1.6.3 | Zarządzanie zrzutami (kopia, przywracanie, eksport, dodawanie) i plikami Warsztatu, także resztkami po odinstalowanych grach | ✅ |
 
 ## Społeczność
 

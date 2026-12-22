@@ -278,6 +278,7 @@ steam-idle serve playtime
 | 1.6.0 | Eén geanimeerde Setup voor Linux: beide programma's, x86_64 en ARM64 in één bestand | ✅ |
 | 1.6.1 | Ruilkaarten, inventaris en communitymarkt in één venster: prijzen, waarde in edelstenen, ontbrekende kaarten, verkopen alleen na jouw ja | ✅ |
 | 1.6.2 | Hulp voor Steam-evenementen: wat de uitverkoop gratis geeft, wat nog openstaat, data en herinneringen; ontdekkingslijst op verzoek | ✅ |
+| 1.6.3 | Screenshots beheren (back-up, terugzetten, exporteren, toevoegen) en Workshop-bestanden, ook resten van verwijderde spellen | ✅ |
 
 ## Community
 

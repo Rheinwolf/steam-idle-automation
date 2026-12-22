@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.6.3] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
+
 ## [1.6.2] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

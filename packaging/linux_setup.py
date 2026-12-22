@@ -232,7 +232,9 @@ fi
 # ---- the animated Setup window ----
 UI="$HERE/ui/sia_setup"
 ui_problems() {  # a missing library (GTK 3) or a too old system shows up as "not found"
-  ldd "$UI" "$HERE"/ui/lib/*.so 2>&1 | grep "not found"
+  # The plugin libraries only know the folder of the computer that built them. In the window the
+  # program has loaded Flutter before them, for ldd the folder has to be named.
+  LD_LIBRARY_PATH="$HERE/ui/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd "$UI" "$HERE"/ui/lib/*.so 2>&1 | grep "not found"
 }
 
 run_ui() {  # 0 = finished, 10 = cancelled, anything else: the window did not work

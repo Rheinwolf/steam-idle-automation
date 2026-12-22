@@ -23,6 +23,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |
 | `accounts/` (1.5.9) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
+| `screenshots/` (1.6.3) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |
 | `control_….json` (1.5.5) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (per user) | which data folder is active |
