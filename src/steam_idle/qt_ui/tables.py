@@ -6,8 +6,8 @@ import io
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import (QAbstractTableModel, QItemSelection, QItemSelectionModel, QModelIndex, QPoint, QPointF, QRect, QRectF, Qt, QTimer,
-                            Signal)
+from PySide6.QtCore import (QAbstractTableModel, QEvent, QItemSelection, QItemSelectionModel, QModelIndex, QObject, QPoint, QPointF,
+                            QRect, QRectF, Qt, QTimer, Signal)
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
 from PySide6.QtWidgets import QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
 
@@ -140,6 +140,38 @@ class StatCard(SimpleCardWidget):
         self.value.setText(value)
         self.sub.setText(sub)
         self.sub.setVisible(bool(sub))
+
+
+class WideColumn(QObject):
+    """Lets one column take the rest of the width, but never less than ``least``: then the table scrolls sideways."""
+
+    def __init__(self, table: TableView, column: int, least: int = 180) -> None:
+        super().__init__(table)
+        self.table, self.column, self.least = table, column, least
+        self._busy = False
+        table.viewport().installEventFilter(self)
+        header = table.horizontalHeader()
+        header.setSectionResizeMode(column, QHeaderView.ResizeMode.Stretch)
+        header.sectionResized.connect(lambda col, *_a: col != column and self.place())
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802
+        if event.type() == QEvent.Type.Resize:
+            self.place()
+        return False
+
+    def place(self) -> None:
+        if self._busy:
+            return
+        self._busy = True
+        header = self.table.horizontalHeader()
+        rest = self.table.viewport().width() - sum(header.sectionSize(c) for c in range(header.count())
+                                                   if c != self.column)
+        mode = QHeaderView.ResizeMode.Stretch if rest >= self.least else QHeaderView.ResizeMode.Fixed
+        if header.sectionResizeMode(self.column) != mode:
+            header.setSectionResizeMode(self.column, mode)
+        if mode == QHeaderView.ResizeMode.Fixed and header.sectionSize(self.column) != self.least:
+            header.resizeSection(self.column, self.least)
+        self._busy = False
 
 
 class ColumnSearch(QWidget):
@@ -299,10 +331,13 @@ class ListTable(QWidget):
                                     else TableView.SelectionMode.SingleSelection)
         header = self.table.horizontalHeader()
         for i, col in enumerate(self.model.columns):
-            header.setSectionResizeMode(i, QHeaderView.ResizeMode.Interactive if col.width
-                                        else QHeaderView.ResizeMode.Stretch)
             if col.width:
+                header.setSectionResizeMode(i, QHeaderView.ResizeMode.Interactive)
                 self.table.setColumnWidth(i, col.width)
+            elif len(self.model.columns) > 1:
+                WideColumn(self.table, i)
+            else:
+                header.setSectionResizeMode(i, QHeaderView.ResizeMode.Stretch)
         header.setSortIndicatorClearable(on_header is None)     # third click: back to the original order
         header.setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
         if on_header is None:

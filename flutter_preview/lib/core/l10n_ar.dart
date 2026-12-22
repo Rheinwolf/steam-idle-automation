@@ -2528,4 +2528,13 @@ const Map<String, String> arTexts = {
   'Wie das Programm': 'مثل البرنامج',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'سجل التغييرات: عرض البرنامج الآخر وتطبيق الهاتف أيضًا',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'سجل التغييرات: عرض الأسطر الخاصة بالاختبارات الجديدة أيضًا',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} ظاهرة',
+  'Gaming • Glow & Glas': 'ألعاب • توهج وزجاج',
+  'Verspielt • XP & Badges': 'مرح • نقاط خبرة وشارات',
+  'Clean • Ruhig & Modern': 'نظيف • هادئ وعصري',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'مكتبة Steam المحلية ({0} لعبة)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + محلي ({0} لعبة)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'جهاز التحكم نشط على المنفذ {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'تعذر تشغيل جهاز التحكم: {0}',
 };

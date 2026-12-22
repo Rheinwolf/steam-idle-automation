@@ -18,6 +18,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Ajustable:** tomar la versión terminada, esperar a la más nueva o tomarla en cuanto esté su archivo, cada cuánto mirar, el idioma del registro y si se muestran el otro programa y las pruebas nuevas (`update_*` en `config.json`).
 - **Las versiones aparecen cuando están terminadas:** una versión nueva queda marcada en GitHub como preliminar hasta que están todos los archivos de Windows. Así, las versiones antiguas del programa tampoco la ven demasiado pronto.
 
+## [4.1.3] – 2026-12-22
+
+### Corregido – Funciones que se estorbaban
+- **Los cromos vuelven a tener su plaza:** con las *plazas compartidas*, el tiempo de juego se quedaba con todas y la ejecución de cromos esperaba para siempre. Ahora un juego del tiempo de juego le deja sitio.
+- **Desactivar las *plazas compartidas* actúa al momento:** los juegos sobrantes se detienen. Antes seguían hasta 32 aunque el límite normal fuera menor.
+- **Objetivo cambiado mientras carga la biblioteca:** el programa vuelve a preguntar para el nuevo objetivo. Antes los juegos podían ejecutarse con el objetivo antiguo o sin ninguno.
+
 ## [4.1.2] – 2026-12-22
 
 ### Nuevo – Juegos de la familia de Steam

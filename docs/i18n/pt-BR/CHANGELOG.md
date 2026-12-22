@@ -18,6 +18,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Ajustável:** usar a versão pronta, esperar a mais nova ou usá-la assim que o arquivo existir, com que frequência verificar, o idioma do registro e se o outro programa e os novos testes aparecem (`update_*` em `config.json`).
 - **As versões aparecem quando estão prontas:** uma nova versão fica marcada no GitHub como pré-lançamento até todos os arquivos para Windows estarem anexados. Assim, versões antigas do programa também não a veem cedo demais.
 
+## [4.1.3] – 2026-12-22
+
+### Corrigido – Funções que se atrapalhavam
+- **As cartas voltam a ter sua vaga:** com as *vagas compartilhadas*, o tempo de jogo ficava com todas e a execução das cartas esperava para sempre. Agora um jogo do tempo de jogo abre espaço.
+- **Desligar as *vagas compartilhadas* vale na hora:** os jogos excedentes param. Antes, até 32 continuavam mesmo com um limite normal menor.
+- **Meta alterada enquanto a biblioteca carrega:** o programa consulta de novo para a nova meta. Antes, os jogos podiam rodar com a meta antiga ou sem nenhuma.
+
 ## [4.1.2] – 2026-12-22
 
 ### Novo – Jogos da família Steam

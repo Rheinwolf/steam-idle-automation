@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 4.1.0 | Flutter-Programm: nach einem Update sofort bedienbar, laufende Spiele bleiben sichtbar, Fenster öffnet auf dem richtigen Monitor | ✅ |
 | 4.1.1 | Fehlende Spielbilder von Steam und SteamGridDB, Bilder in der Python-Bibliotheksliste | ✅ |
 | 4.1.2 | Steam-Familie: geliehene Spiele mit Besitzer und vorsichtige Regeln fürs Idlen | ✅ |
+| 4.1.3 | Alle neuen Funktionen gemeinsam getestet: geteilte Plätze, kleine Fenster und deutsche Reste behoben | ✅ |
 | 4.1.4 | Update-Fenster mit dem ganzen Änderungsprotokoll in deiner Sprache; unfertige Releases werden übersprungen | ✅ |
 
 ## Community

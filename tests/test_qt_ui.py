@@ -430,6 +430,46 @@ class QtWindowTest(unittest.TestCase):
         win._leaving = True     # no questions
         win.close()
 
+    def test_panel_folds_in_a_narrow_window(self):
+        """v4.1.3: a page too narrow for list and panel shows the list; the saved choice stays as it is."""
+        win = self._window(0)
+        win.resize(1400, 800)
+        win.show()
+        page = win.free
+        win.switchTo(page)
+        page.filter_btn.setChecked(True)
+        self._wait(lambda: page.panel.isVisible())
+        win.resize(920, 640)
+        self._wait(lambda: not page.panel.isVisible())
+        self.assertFalse(page.filter_btn.isChecked())
+        self.assertTrue(win.settings.qt_free_panel)
+        page.filter_btn.click()             # wanted all the same
+        self.assertTrue(page.panel.isVisible())
+        page.filter_btn.click()
+        win.resize(1400, 800)
+        self.app.processEvents()
+        win._leaving = True     # no questions
+        win.close()
+
+    def test_names_stay_readable_in_a_narrow_window(self):
+        """v4.1.3: with all columns on, the name was squeezed to three letters; hidden buttons left gaps."""
+        from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER
+        win = self._window(0)
+        win.resize(900, 620)
+        win.show()
+        page = win.overview
+        header = page.table.horizontalHeader()
+        for col in (COL_BEAT, COL_OWNER):
+            page.table.setColumnHidden(col, False)
+        self.app.processEvents()
+        self.assertGreaterEqual(header.sectionSize(COL_NAME), 180)
+        win.resize(1700, 800)
+        self.app.processEvents()
+        self.assertGreater(header.sectionSize(COL_NAME), 300)   # takes the rest again
+        self.assertEqual(header.length(), page.table.viewport().width())
+        win._leaving = True     # no questions
+        win.close()
+
     def test_no_gpu_rendering_library_loaded(self):
         """MSI Afterburner/RivaTuner only appear for Direct3D/OpenGL/Vulkan rendering."""
         win = self._window(2000)

@@ -2528,4 +2528,13 @@ const Map<String, String> jaTexts = {
   'Wie das Programm': 'プログラムと同じ',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': '変更履歴：もう一方のプログラムとスマホアプリも表示',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': '変更履歴：新しいテストに関する行も表示',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} 件表示',
+  'Gaming • Glow & Glas': 'ゲーミング • グロー＆ガラス',
+  'Verspielt • XP & Badges': '遊び心 • XP＆バッジ',
+  'Clean • Ruhig & Modern': 'クリーン • 落ち着いたモダン',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'ローカルの Steam ライブラリ（{0} 本）',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + ローカル（{0} 本）',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'リモコンがポート {0} で動作中（{1}）',
+  'Fernbedienung konnte nicht starten: {0}': 'リモコンを開始できませんでした：{0}',
 };

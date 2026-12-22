@@ -9,6 +9,14 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### Corrigé – Textes allemands restants et petites fenêtres
+- **Tout dans votre langue :** certains filtres, tuiles de chiffres, descriptions de thèmes et lignes du journal étaient encore en allemand dans les 16 autres langues.
+- **Recherche du magasin dans une petite fenêtre :** la liste garde sa place au lieu de dépasser du bord.
+- **Ouvrir des liens et des dossiers :** si le système n'a pas de programme pour cela, une ligne du journal le signale au lieu d'une erreur.
+- **Tests :** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

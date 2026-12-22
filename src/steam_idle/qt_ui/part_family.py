@@ -13,6 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import family
 from .common import plain
 from .part_base import Part
+from .tables import WideColumn
 
 
 class SteamFamily(Part):
@@ -29,7 +30,7 @@ class SteamFamily(Part):
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         head = self.table.horizontalHeader()
         head.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
-        head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        WideColumn(self.table, 0, 150)
         self.table.setMinimumHeight(170)
         self.table.setAccessibleName(plain(t("fam_title")))
         self.lay.addWidget(self.table)

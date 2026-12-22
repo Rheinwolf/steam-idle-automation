@@ -9,6 +9,14 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### Corrigido – Restos de textos em alemão e janelas pequenas
+- **Tudo no seu idioma:** alguns filtros, blocos de números, descrições de temas e linhas do registro ainda estavam em alemão nos outros 16 idiomas.
+- **Busca na loja em uma janela pequena:** a lista mantém seu espaço em vez de passar da borda.
+- **Abrir links e pastas:** se o sistema não tiver um programa para isso, uma linha no registro avisa em vez de um erro.
+- **Testes:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

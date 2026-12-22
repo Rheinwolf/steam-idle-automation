@@ -46,6 +46,10 @@ ACHIEVEMENTS = "achievements"
 START_MODES = {"playtime": (PLAYTIME,), "achievements": (ACHIEVEMENTS,), "both": (PLAYTIME, ACHIEVEMENTS),
                "resume": (), "none": ()}
 TICK_SECONDS = 1.0
+# The library and the targets depend on these settings.
+LOAD_KEYS = {"api_key", "steam_id", "steam_path", "extra_appids", "target_mode", "price_source", "price_goal",
+             "price_max_hours", "price_country", "itad_key", "igdb_client_id", "igdb_client_secret",
+             "family_enabled", "family_show_all", "family_playtime", "family_refresh_hours", *beat_times.DEFAULTS}
 FAILED_CHECKS = 2  # so many negative answers in a row count as "Steam is gone"
 
 
@@ -408,7 +412,14 @@ class Engine:
                 text = f"The library could not be loaded: {exc.__class__.__name__}"
                 self.post(lambda: self._load_failed(text))
             else:
-                self.post(lambda: self._loaded(games, targets, silent))
+                self.post(lambda: answer(games, targets))
+
+        def answer(games: list[Game], targets: Optional[dict]) -> None:
+            if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS):
+                self._loaded(games, targets, silent)
+                return
+            self.loading = False   # v4.1.3: changed meanwhile, so these targets are no longer the wanted ones
+            self._load_library(None, silent=True, achievements=with_ach or None)
 
         threading.Thread(target=work, daemon=True).start()
 

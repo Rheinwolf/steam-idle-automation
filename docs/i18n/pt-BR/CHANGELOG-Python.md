@@ -9,6 +9,14 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### Corrigido – Janelas pequenas
+- **Nova janela:** em uma janela estreita, as fileiras de botões continuam em uma segunda linha, o painel de filtros se recolhe e os nomes dos jogos continuam legíveis em vez de encolher para três letras.
+- **Janela clássica:** a linha de status embaixo e os botões da importação do SteamDB ficavam fora da imagem e voltaram a aparecer. As fileiras de botões continuam em uma segunda linha, e os filtros dos *Free Packages* se recolhem em uma linha em uma janela baixa (um clique no título os abre).
+- **Linha de comando e servidor:** configurações de família e de meta alteradas também são percebidas enquanto a biblioteca carrega.
+- **Testes:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

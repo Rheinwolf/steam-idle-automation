@@ -162,6 +162,13 @@ void main() {
     }
   });
 
+  test('the most specific template wins over a general one', () {
+    L10n.setLanguage('en');
+    expect(trDyn('Lokale Steam-Bibliothek (300 Spiele)'), 'Local Steam library (300 games)');
+    expect(trDyn('Steam Web API + Lokal (7 Spiele)'), 'Steam Web API + local (7 games)');
+    L10n.setLanguage('de');
+  });
+
   test('stored German package details are shown translated', () {
     L10n.setLanguage('en');
     expect(trDyn('Manuell übersprungen'), 'Skipped manually');

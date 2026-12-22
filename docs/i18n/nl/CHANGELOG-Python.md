@@ -9,6 +9,14 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### Opgelost – Kleine vensters
+- **Nieuw venster:** in een smal venster gaan rijen knoppen verder op een tweede regel, klapt het filterpaneel in en blijven spelnamen leesbaar in plaats van te krimpen tot drie letters.
+- **Klassiek venster:** de statusregel onderaan en de knoppen van de SteamDB-import waren uit beeld geduwd en zijn weer zichtbaar. Rijen knoppen gaan verder op een tweede regel, en de filters van *Free Packages* klappen in een laag venster in tot één regel (een klik op de titel opent ze).
+- **Opdrachtregel en server:** gewijzigde familie- en doelinstellingen worden ook opgemerkt terwijl de bibliotheek laadt.
+- **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -23,7 +23,7 @@ from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
 from . import gpu_guard
 from .achievements_dialog import ask_own_price, ask_text
-from .common import apply_scrolling, clamp, mnemonic_safe, plain, tell
+from .common import apply_scrolling, clamp, flow_row, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
@@ -31,7 +31,7 @@ from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLA
 from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
 from .storage_dialog import open_preview
-from .tables import ColumnSearch, ListDelegate, StatCard
+from .tables import ColumnSearch, ListDelegate, StatCard, WideColumn
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
                 (KIND_FAMILY, "include_family"), (KIND_EXTRA, "include_extra"))
@@ -106,8 +106,8 @@ class OverviewPage(QWidget):
         root.addLayout(top)
 
         # start / stop
-        run = QHBoxLayout()
-        run.setSpacing(8)
+        line = QHBoxLayout()
+        run = flow_row()
         self.run_buttons = {mode: RunButton(self, mode) for mode in (PLAYTIME, ACHIEVEMENTS)}
         for mode, btn in self.run_buttons.items():
             btn.clicked.connect(lambda _c=False, m=mode: self.toggle_run(m))
@@ -121,7 +121,6 @@ class OverviewPage(QWidget):
         self.fast_btn = PushButton(FIF.CERTIFICATE, plain(t("xt_fast_btn")), self)
         self.fast_btn.clicked.connect(lambda: open_quickest(win))
         run.addWidget(self.fast_btn)
-        run.addSpacing(10)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
         self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
@@ -129,10 +128,10 @@ class OverviewPage(QWidget):
         self.slots.valueChanged.connect(lambda v: self.win.set_option(self._slots_key(), int(v)))
         run.addWidget(self.slots_label)
         run.addWidget(self.slots)
-        run.addStretch(1)
+        line.addLayout(run, 1)
         self.state_label = StrongBodyLabel("", self)
-        run.addWidget(self.state_label)
-        root.addLayout(run)
+        line.addWidget(self.state_label)
+        root.addLayout(line)
 
         # numbers
         cards = QHBoxLayout()
@@ -158,9 +157,8 @@ class OverviewPage(QWidget):
         root.addLayout(below)
 
         # what belongs to the run
-        flt = QHBoxLayout()
+        flt = flow_row(12)
         flt.addWidget(StrongBodyLabel(t("library"), self))
-        flt.addSpacing(10)
         self.kind_boxes: dict[str, CheckBox] = {}
         for kind, key in KIND_OPTIONS:
             box = CheckBox(mnemonic_safe(t(key)), self)
@@ -168,7 +166,6 @@ class OverviewPage(QWidget):
             box.stateChanged.connect(lambda _v, k=key, b=box: self._kind_changed(k, b.isChecked()))
             flt.addWidget(box)
             self.kind_boxes[kind] = box
-        flt.addStretch(1)
         self.reload_btn = PushButton(FIF.SYNC, plain(t("reload")), self)
         self.reload_btn.clicked.connect(lambda: self.load())
         flt.addWidget(self.reload_btn)
@@ -217,7 +214,7 @@ class OverviewPage(QWidget):
         self.table.setEditTriggers(TableView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
         hh = self.table.horizontalHeader()
-        hh.setSectionResizeMode(COL_NAME, QHeaderView.ResizeMode.Stretch)
+        WideColumn(self.table, COL_NAME)
         for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_OWNER, 130), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
                            (COL_STATE, 170)):
             hh.setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)

@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from typing import Iterable, Optional
 
 STEAM_LIMIT = 32
+ASK_SECONDS = 30.0
 PICK_MOST_LEFT, PICK_LEAST_LEFT, PICK_NEWEST, PICK_LONGEST_RUN = "most_left", "least_left", "newest", "longest_run"
 PICKS = (PICK_MOST_LEFT, PICK_LEAST_LEFT, PICK_NEWEST, PICK_LONGEST_RUN)
 RESUME_FIRST, RESUME_QUEUE = "first", "queue"
@@ -81,6 +82,11 @@ def playtime_slots(settings: object) -> int:
     """The most games Playtime may run at once with these settings."""
     opts = options_from(settings)
     return opts["slot_share_total"] if opts["slot_share"] else int(getattr(settings, "max_parallel"))
+
+
+def ask_seconds(settings: object) -> float:
+    """How long trading cards wait until Playtime has made room (0 = places are not shared)."""
+    return ASK_SECONDS if options_from(settings)["slot_share"] else 0.0
 
 
 def pool_size(settings: object) -> int:

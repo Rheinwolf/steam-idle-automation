@@ -9,6 +9,14 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### Fixed – Leftover German texts and small windows
+- **Everything in your language:** some filters, number tiles, theme descriptions and log lines were still German in the other 16 languages.
+- **Store search in a small window:** the list keeps its room instead of running over the edge.
+- **Opening links and folders:** if the system has no program for it, a line in the log says so instead of an error.
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

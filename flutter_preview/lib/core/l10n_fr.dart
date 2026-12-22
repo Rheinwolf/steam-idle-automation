@@ -2528,4 +2528,13 @@ const Map<String, String> frTexts = {
   'Wie das Programm': 'Comme le programme',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Journal : afficher aussi l\'autre programme et l\'application mobile',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Journal : afficher aussi les lignes sur les nouveaux tests',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visibles',
+  'Gaming • Glow & Glas': 'Gaming • lueur et verre',
+  'Verspielt • XP & Badges': 'Ludique • XP et badges',
+  'Clean • Ruhig & Modern': 'Épuré • calme et moderne',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Bibliothèque Steam locale ({0} jeux)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + local ({0} jeux)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Télécommande active sur le port {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'La télécommande n’a pas pu démarrer : {0}',
 };

@@ -18,6 +18,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Adjustable:** take the finished version, wait for the newest one or take it as soon as its file is there, how often to look, the language of the change log, and whether the other program and new tests are shown (`update_*` in `config.json`).
 - **Releases appear when they are finished:** a new release is marked as a pre-release on GitHub until all Windows files are attached. Older versions of the program therefore no longer see it too early either.
 
+## [4.1.3] – 2026-12-22
+
+### Fixed – Functions that got in each other's way
+- **Trading cards get their place again:** with *Shared places* on, Playtime kept every place and the card run waited forever. Now a playtime game makes room for it.
+- **Switching *Shared places* off works at once:** the extra playtime games stop. Before, up to 32 kept running although the normal limit was lower.
+- **Target changed while the library loads:** the program now asks again for the new target. Before, the games could run with the old target or without one.
+
 ## [4.1.2] – 2026-12-22
 
 ### Added – Games from the Steam family

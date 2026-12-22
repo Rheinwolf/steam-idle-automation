@@ -9,6 +9,14 @@
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### 修正 – 小視窗
+- **新視窗：** 視窗較窄時，按鈕列會延續到第二行，篩選面板會收起，遊戲名稱保持可讀，不再縮成三個字母。
+- **經典視窗：** 底部狀態列和 SteamDB 匯入的按鈕曾被擠出畫面，現在重新可見。按鈕列會延續到第二行，視窗較矮時 *Free Packages* 的篩選會收成一行（點擊標題即可展開）。
+- **命令列和伺服器：** 載入收藏庫時更改的家庭和目標設定也會生效。
+- **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

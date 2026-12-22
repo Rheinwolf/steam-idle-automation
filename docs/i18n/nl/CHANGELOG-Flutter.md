@@ -9,6 +9,14 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### Opgelost – Duitse restteksten en kleine vensters
+- **Alles in je eigen taal:** sommige filters, cijfertegels, themabeschrijvingen en logregels waren in de andere 16 talen nog Duits.
+- **Winkel doorzoeken in een klein venster:** de lijst houdt haar ruimte in plaats van over de rand te lopen.
+- **Links en mappen openen:** heeft het systeem daar geen programma voor, dan staat dat in het logboek in plaats van een fout.
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

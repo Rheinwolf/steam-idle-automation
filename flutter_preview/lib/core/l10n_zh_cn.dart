@@ -2528,4 +2528,13 @@ const Map<String, String> zhCnTexts = {
   'Wie das Programm': '与程序相同',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': '更新日志：同时显示另一个程序和手机应用',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': '更新日志：同时显示新测试的条目',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '显示 {0} 个',
+  'Gaming • Glow & Glas': '游戏风 • 光晕与玻璃',
+  'Verspielt • XP & Badges': '趣味 • 经验值与徽章',
+  'Clean • Ruhig & Modern': '简洁 • 安静现代',
+  'Lokale Steam-Bibliothek ({0} Spiele)': '本地 Steam 库（{0} 款游戏）',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + 本地（{0} 款游戏）',
+  'Fernbedienung aktiv auf Port {0} ({1})': '遥控已在端口 {0} 上启用（{1}）',
+  'Fernbedienung konnte nicht starten: {0}': '无法启动遥控：{0}',
 };
