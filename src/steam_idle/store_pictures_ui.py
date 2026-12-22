@@ -21,6 +21,8 @@ ADVANCED = (*sp.KIND_KEYS, "spic_soon", "spic_min_reviews", "spic_when", "spic_f
             "spic_pause_playing", "spic_min_free_gb", "spic_parallel", "spic_per_second", "spic_mbit",
             "spic_refresh_days")
 
+SAYS_IT = ("spic_parallel", "spic_per_second")         # the label names the recommended value itself
+
 
 class StorePicturesMixin:
     store_pictures = None                            # class default for light-weight test doubles
@@ -72,8 +74,8 @@ class StorePicturesMixin:
             else:
                 low, high = sp.LIMITS[key]
                 ttk.Spinbox(line, from_=low, to=high, width=7, textvariable=self.vars[key]).pack(side="left")
-                ttk.Label(line, text=t("pace_rec", label=t(key), value=sp.DEFAULTS[key]), wraplength=740,
-                          justify="left").pack(side="left", padx=(6, 0))
+                text = t(key) if key in SAYS_IT else t("pace_rec", label=t(key), value=sp.DEFAULTS[key])
+                ttk.Label(line, text=text, wraplength=740, justify="left").pack(side="left", padx=(6, 0))
 
         ttk.Label(grp, text=t("spic_hint"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w", pady=(0, 4))

@@ -34,8 +34,11 @@ def state_text(t: Any, st: Status) -> str:
     text = t("spic_st_" + st.state, time=time.strftime("%H:%M", time.localtime(st.until)), detail=st.detail)
     if st.state != RUNNING:
         return text
-    text += " · " + t("spic_progress", done=num(t, st.done), total=num(t, st.total), percent=int(100 * st.done / max(1, st.total)))
-    return text + (" · " + t("spic_rate", rate=round(st.rate), time=format_eta_duration(t, st.seconds)) if st.rate >= 0.5 else "")
+    percent = int(100 * st.done / max(1, st.total))
+    text += " · " + t("spic_progress", done=num(t, st.done), total=num(t, st.total), percent=percent)
+    if st.rate >= 0.5:
+        text += " · " + t("spic_rate", rate=round(st.rate), time=format_eta_duration(t, st.seconds))
+    return text
 
 
 def disk_text(t: Any, st: Status) -> str:
