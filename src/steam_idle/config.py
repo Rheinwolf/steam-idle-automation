@@ -285,11 +285,16 @@ def check_cache_dir(custom: str) -> Optional[Path]:
         expanded = os.path.expanduser(raw)
         if not os.path.isabs(expanded):
             return None
-        real = os.path.normcase(os.path.realpath(expanded))
+        named = os.path.realpath(expanded)
     except (OSError, RuntimeError, ValueError):
         return None
-    roots = tuple(os.path.normcase(r) for r in cache_dir_roots())
-    if real.startswith(roots):
+    if sys.platform == "win32":
+        named = named[:1].upper() + named[1:]                 # "f:\\Games" is "F:\\Games"
+    roots = cache_dir_roots()
+    if named.startswith(roots):                               # v4.2.6: the folder keeps its capital letters
+        return Path(named)
+    real = os.path.normcase(named)
+    if real.startswith(tuple(os.path.normcase(r) for r in roots)):
         return Path(real)
     return None
 
