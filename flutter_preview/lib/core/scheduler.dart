@@ -80,6 +80,9 @@ class NativeWorkerManager {
 
   final SteamSlotPool pool;
 
+  /// v4.0.2: no game may start while the Steam account changes.
+  bool blocked = false;
+
   /// `status` is `running`, `finished` (ran its full time), `stopped` (stop
   /// file / Stop button, exit 0) or `error` (any other exit).
   final void Function(int appid, String owner, String status, String detail) onStatus;
@@ -119,7 +122,7 @@ class NativeWorkerManager {
     void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone,
   }) async {
     final workerExe = findWorkerExe();
-    if (workerExe == null) return false;
+    if (blocked || workerExe == null) return false;
     if (!pool.tryAcquire(appid, owner)) return false;
 
     _stopDir ??= await Directory.systemTemp.createTemp('steam_idle_v2_');

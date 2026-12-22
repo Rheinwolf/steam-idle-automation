@@ -25,7 +25,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
+| `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `test_appid` | 480 | test düğmesi için oyun |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | açık / kapalı / kapalı | Geçmeden önce sor / Giriş adlarını göster / Girişi hatırlanmayan hesaplara da izin ver (Steam parolayı sorar) |
+| `account_after` | `none` (`same`, `last`) | Steam hesapları – Geçişten sonra: `none` = Hiçbir şey başlatma, `same` = Önceden çalışanlara devam et, `last` = O hesapta son çalışanı başlat |
+| `account_parts` | `lists, free, targets, library` | Her hesap için ayrı: `lists` = Tamamlanan oyunlar, `free` = Free Packages geçmişi, `targets` = Oynama süresi ve başarım ayarları, `library` = Hariç tutulanlar ve kütüphane filtreleri |
+| `account_start_steam` / `account_silent` / `account_go_online` | açık / açık / açık | Sonra Steam'i yeniden başlat / Steam'i simge durumunda başlat / Hesap için Steam'in çevrimdışı modunu kapat |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | kapalı / 60 / 120 / 10 | Kapanmazsa Steam'i zorla sonlandır (bulut kayıtları eksik kalabilir) / Steam'in kapanması için beklenecek saniye / Giriş için beklenecek saniye / Saklanacak yedek sayısı (0 = hepsi) |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |
@@ -105,6 +113,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | kayıt düzenleyici (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Kayıtlar (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Anlaşılır oyun kayıtları, hile menüsü ve modlar (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
 | `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |

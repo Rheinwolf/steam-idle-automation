@@ -20,6 +20,12 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 
 **Yeni ana sekme *💾 Kayıtlar* (3.9.0):** kitaplığındaki her oyun tek listede, yanında bu bilgisayarda bulunan kayıtlar (Steam Cloud klasörleri ve Ludusavi konumları): kaynak, dosyalar, boyut, son değişiklik ve şimdiye kadarki yedekler. Ada veya AppID'ye göre ara, tüm oyunları, yalnızca kayıtlı ya da yalnızca kayıtsız olanları göster ve ada, son değişikliğe, boyuta veya AppID'ye göre sırala – o an ne idle'da olursa olsun. *✏ Kaydı düzenle…*, *💾 Şimdi yedekle*, *📂 Klasörü aç* ve *Konumları göster* seçili oyun için çalışır; *📄 Herhangi bir dosya aç…* aramanın bulamadığı bir kaydı açar. Önceden düzenleyici dört tık derinde, *Ayarlar → Ekstralar → Kayıtlar* altındaydı. *✏ Kaydı düzenle…* o oyunun düzenleyicisini hemen açar, *🗂 Kayıtlar …* yedek penceresini oyun seçili olarak açar. sekme açılınca otomatik ara, kitaplıkta olmayan oyunların kayıtlarını da listele, yedekleri göster ve çift tıkın ne yapacağı (düzenle, konumlar, klasör, yedek; Flutter programında uzun basma). `config.json` içinde saklanır (`savetab_*`).
 
+**Anlaşılır oyun kayıtları, hile menüsü ve modlar (4.0.0):**
+- **Anlamsız karakterler yerine para:** para, deneyim, kurabiye veya küreler sade değerler olarak görünür; hızlı düğmeler (+1.000.000, ×10, Maks.) ve “her şeyi onar” ya da “tüm beceriler” gibi hazır hileler vardır. İlk oyunlar: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Hileler ve düz metin:** kayıtlar sekmesindeki bu yeni düğme, oyunların kendi kodlarını, konsol komutlarını ve başlatma seçeneklerini de gösterir (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, toplam 20 oyun) ve tamamlanmış bir kaydı yerine koyar (Tomb Raider 2013, Just Cause 2).
+- **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
+- **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
+
 ## 💽 Disk alanı ve kurulumlar (3.2.0)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 
@@ -33,6 +39,13 @@ Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre he
 
 ## 🧹 Steam artıkları
 Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt defteri anahtarlarını siler (varsayılan açık, `cleanup_steam_leftovers`). *Steam artıklarını temizle* ve *Steam'i yeniden başlat* düğmeleri.
+
+## 👥 Steam hesapları (4.0.2)
+- **Giriş yapmak yerine tek tık:** *Ayarlar → Steam hesapları*, Steam'in bu bilgisayarda zaten hatırladığı hesapları gösterir. Program çalışanları durdurur, Steam'i kapatır, diğer hesabı ayarlar ve Steam'i yeniden başlatır. Parolalar asla okunmaz, sorulmaz veya kaydedilmez.
+- **Her hesap kendi verilerini korur:** biten oyunlar, Free Packages geçmişi, oyun süresi ve başarım ayarları, hariç tutulanlar, Web API anahtarı ve mağaza girişi tek bir hesaba aittir ve onunla geri gelir. Neyin ayrı tutulacağını sen seçersin. Bir program hesap değiştirirse diğeri de onu izler.
+- **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
+- **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
+- Hesap ekleme: Steam'de “Hesap değiştir”i seçin (“Oturumu kapat” değil), bir kez giriş yapın ve “Beni hatırla”yı işaretleyin.
 
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).

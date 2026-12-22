@@ -3300,6 +3300,12 @@ from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# Qt interface preview texts (all 17 languages)
+from .i18n_qt import TEXTS as _QT_TEXTS  # noqa: E402
+
+for _lang, _texts in _QT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.2: Store search texts, also in their own file (all 17 languages)
 from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 
@@ -3340,6 +3346,12 @@ for _lang, _texts in _SERVER_MODE_TEXTS.items():
 from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
 
 for _lang, _texts in _AI_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.0.2: switching between Steam accounts, also in their own file (all 17 languages)
+from .i18n_accounts import TEXTS as _ACCOUNT_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACCOUNT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.

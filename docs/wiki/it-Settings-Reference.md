@@ -25,7 +25,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
+| `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `test_appid` | 480 | gioco del pulsante di prova |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | sì / no / no | Chiedere prima di cambiare / Mostrare i nomi di accesso / Consentire anche account senza accesso memorizzato (Steam chiederà la password) |
+| `account_after` | `none` (`same`, `last`) | Account Steam – Dopo il cambio: `none` = Non avviare nulla, `same` = Continuare ciò che era in esecuzione, `last` = Avviare ciò che girava per ultimo su quell'account |
+| `account_parts` | `lists, free, targets, library` | Separato per ogni account: `lists` = Giochi completati, `free` = Cronologia dei Free Packages, `targets` = Impostazioni di tempo di gioco e achievement, `library` = Esclusioni e filtri della libreria |
+| `account_start_steam` / `account_silent` / `account_go_online` | sì / sì / sì | Riavviare Steam dopo / Avviare Steam ridotto a icona / Disattivare la modalità offline di Steam per l'account |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | no / 60 / 120 / 10 | Terminare Steam forzatamente se non si chiude (i salvataggi cloud possono essere incompleti) / Secondi di attesa per la chiusura di Steam / Secondi di attesa per l'accesso / Copie da conservare (0 = tutte) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |
@@ -105,6 +113,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor dei salvataggi (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Salvataggi (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Salvataggi in chiaro, menu trucchi e mod (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |

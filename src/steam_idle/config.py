@@ -203,9 +203,26 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
                     found_any = True
                 except OSError:
                     pass
+        _copy_accounts(src / "accounts", target_dir / "accounts", overwrite)
         if found_any:
             break
     return copied
+
+
+def _copy_accounts(source: Path, target: Path, overwrite: bool) -> None:
+    """v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)."""
+    top, goal = os.path.abspath(source), os.path.abspath(target)
+    names = [os.path.relpath(f, top) for f in (*Path(top).glob("*.json"), *Path(top).glob("*/*.json"))]
+    try:
+        for name in names:
+            src_file, dst_file = os.path.abspath(os.path.join(top, name)), os.path.abspath(os.path.join(goal, name))
+            if not src_file.startswith(top + os.sep) or not dst_file.startswith(goal + os.sep):
+                continue
+            if overwrite or not os.path.isfile(dst_file):
+                os.makedirs(os.path.dirname(dst_file), exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+    except OSError:
+        pass
 
 
 DATA_DIR = resolve_data_dir()
@@ -606,6 +623,19 @@ class Settings:
     other_device_error_minutes: int = 15   # go on after N minutes without an answer, 0 = keep waiting
     other_device_nonsteam: bool = False    # count non-Steam games too (device list only)
     other_device_skip_devices: list[str] = field(default_factory=list)  # device names that do not count
+    # v4.0.2 switching between your own Steam accounts (see account_switch.py)
+    account_confirm: bool = True           # ask before switching
+    account_after: str = "none"            # none | same (what was running) | last (what ran last on that account)
+    account_parts: list[str] = field(default_factory=lambda: ["lists", "free", "targets", "library"])  # separate per account
+    account_start_steam: bool = True       # start Steam again afterwards
+    account_silent: bool = True            # … minimized
+    account_go_online: bool = True         # turn off Steam's offline mode for the chosen account
+    account_show_login: bool = False       # show the login names in the list
+    account_allow_unsaved: bool = False    # also accounts whose login Steam does not remember
+    account_force_close: bool = False      # end Steam by force when it does not close in time
+    account_shutdown_seconds: int = 60     # 10-600
+    account_login_seconds: int = 120       # wait for the sign-in, 10-900
+    account_backup_keep: int = 10          # backups of the Steam settings, 0 = all
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -613,6 +643,16 @@ class Settings:
     savetab_backups: bool = True           # show backup count + date of the last backup
     savetab_sort: str = "name"             # name | modified | size | appid
     savetab_double: str = "edit"           # double-click: edit | places | folder | backup
+    # v4.0.0 plain-text savegames + cheat menu (see game_cheats.DEFAULTS)
+    cheats_prefer: bool = True             # "Edit save" opens the plain view first when the game supports it
+    cheats_only_library: bool = False      # list only games of the own library
+    cheats_confirm: bool = True            # list the changes and ask before writing
+    cheats_verify: bool = True             # read the file again after writing and compare
+    cheats_clamp: bool = True              # keep values inside the range the game can handle
+    cheats_check_running: bool = True      # refuse to write while the game is running
+    cheats_group_digits: bool = True       # 1.000.000 instead of 1000000
+    cheats_mod_updates: bool = True        # ask GitHub for the newest mod version when a game is opened
+    cheats_own_file: str = ""              # own game descriptions (JSON, same layout as game_cheats.json)
     # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
     save_editor_backup: bool = True        # copy every file before it is changed
     save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
@@ -707,6 +747,49 @@ class Settings:
     pipeline_achievements: bool = False
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
+    # The Qt window (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
+    ui_window: str = "qt"                   # window that opens: qt (recommended) · classic (Tk), see window_choice.py
+    qt_theme: str = "auto"                  # auto (like the system) · light · dark
+    qt_design: str = "fluent"               # colour scheme, see qt_ui/designs.py (fluent, deepblue, neon, …, custom)
+    qt_bg1: str = "#1d2233"                 # window colour top left (design "custom")
+    qt_bg2: str = "#12151f"                 # window colour bottom right (design "custom")
+    qt_accent: str = "#66c0f4"              # accent colour (buttons, progress bars, selection)
+    qt_mica: bool = True                    # Mica glass background on Windows 11 (drawn by Windows itself)
+    qt_glow: str = "window"                 # light running around: off · window · cards · table · all
+    qt_glow_style: str = "loop"             # loop · comet · pulse · static
+    qt_glow_colors: str = "design"          # design · accent · rainbow · custom
+    qt_glow_c1: str = "#66c0f4"             # own glow colours (qt_glow_colors = custom)
+    qt_glow_c2: str = "#8a7bff"
+    qt_glow_c3: str = "#ff7ad9"
+    qt_glow_seconds: int = 6                # seconds per lap (1–60)
+    qt_glow_width: int = 2                  # line width in pixels (1–8)
+    qt_glow_soft: int = 8                   # soft light around the line in pixels (0–24)
+    qt_glow_strength: int = 90              # brightness in percent (10–100)
+    qt_glow_tail: int = 35                  # length of the comet's tail in percent of the frame (5–100)
+    qt_glow_fps: int = 30                   # frames per second (10–120, 30 recommended)
+    qt_glow_reverse: bool = False           # run counter-clockwise
+    qt_glow_pause_scroll: bool = True       # stand still while a list scrolls
+    qt_glow_only_active: bool = True        # stand still while another window is in front
+    qt_smooth_scroll: bool = True           # animated scrolling in tables and pages
+    qt_scroll_ms: int = 120                 # glide per wheel notch in ms (0–600, 120 recommended)
+    qt_scroll_fps: int = 0                  # scroll animation frame rate (0 = monitor refresh rate)
+    qt_scroll_accel: bool = False           # speed up when the wheel spins fast
+    qt_scroll_snap: str = "row"             # row = always stop on a whole row (like Tk) · pixel = anywhere
+    qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
+    qt_row_height: int = 30                 # table row height in pixels (20–60)
+    qt_alt_rows: bool = True                # alternate row colours in tables
+    qt_font_scale: int = 100                # text size in percent (80–150)
+    qt_free_panel: bool = True              # Free Packages: the filter panel is open
+    qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
+    qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
+    qt_saves_panel: bool = True             # Savegames: the options panel is open
+    qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
+    qt_editor_panel: bool = False           # Savegame editor: the options panel is open
+    qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
+    qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
+    qt_cheats_open: list[str] = field(default_factory=lambda: ["basic"])   # its unfolded parts
+    qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property
     def has_web_api(self) -> bool:
@@ -841,6 +924,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import save_browser as _sb
         for key, value in _sb.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import game_cheats as _gc
+        for key, value in _gc.options_from(settings).items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

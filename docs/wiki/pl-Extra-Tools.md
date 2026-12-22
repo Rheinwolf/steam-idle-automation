@@ -20,6 +20,12 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 
 **Nowa karta główna *💾 Zapisy gier* (3.9.0):** każda gra z biblioteki na jednej liście, obok zapisy znalezione na tym PC (foldery Steam Cloud i lokalizacje Ludusavi): źródło, pliki, rozmiar, ostatnia zmiana i dotychczasowe kopie. Szukaj po nazwie lub AppID, pokazuj wszystkie gry, tylko z zapisami albo tylko bez, i sortuj po nazwie, ostatniej zmianie, rozmiarze lub AppID – niezależnie od tego, co jest idlowane. *✏ Edytuj zapis…*, *💾 Zrób kopię teraz*, *📂 Otwórz folder* i *Pokaż lokalizacje* działają na wybranej grze; *📄 Otwórz dowolny plik…* otwiera zapis, którego wyszukiwanie nie znalazło. Wcześniej edytor był cztery kliknięcia w głąb: *Ustawienia → Dodatki → Zapisy gier*. *✏ Edytuj zapis…* od razu otwiera edytor tej gry, *🗂 Zapisy gier …* otwiera okno kopii z już zaznaczoną grą. szukaj automatycznie po otwarciu karty, pokazuj też zapisy gier spoza biblioteki, pokazuj kopie i co robi podwójne kliknięcie (edycja, lokalizacje, folder, kopia; w programie Flutter długie naciśnięcie). Zapisywane w `config.json` (`savetab_*`).
 
+**Zapisy gry zwykłym językiem, menu kodów i mody (4.0.0):**
+- **Pieniądze zamiast krzaczków:** pieniądze, doświadczenie, ciastka czy orby są zwykłymi wartościami z szybkimi przyciskami (+1 000 000, ×10, Maks.) i gotowymi kodami, np. „napraw wszystko” albo „wszystkie umiejętności”. Pierwsze gry: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Kody i czytelne zapisy:** ten nowy przycisk na karcie zapisów pokazuje też kody, polecenia konsoli i opcje uruchamiania samych gier (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, razem 20 gier) i wstawia ukończony zapis (Tomb Raider 2013, Just Cause 2).
+- **Mody z ich własnego repozytorium GitHub:** instalowane, aktualizowane i usuwane jednym kliknięciem, jako pierwszy Buckshot Mod Menu. Instalator rusza tylko wtedy, gdy jego suma kontrolna zgadza się z podaną przez GitHub.
+- **Tylko offline:** gry sieciowe i gry z anti-cheatem pozostają zablokowane. Każdy zapis jest kopiowany przed zmianą i ponownie czytany po niej. Wartości z gier o ciężarówkach sprawdzono na prawdziwych zapisach, ale jeszcze nie w uruchomionej grze. Opcje: `cheats_*` w `config.json`, także własne opisy gier.
+
 ## 💽 Miejsce na dysku i instalacje (3.2.0)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 
@@ -33,6 +39,13 @@ Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czas
 
 ## 🧹 Resztki Steam
 Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych gier (domyślnie włączone, `cleanup_steam_leftovers`). Przyciski *Wyczyść resztki Steam* i *Uruchom ponownie Steam*.
+
+## 👥 Konta Steam (4.0.2)
+- **Jedno kliknięcie zamiast logowania:** *Ustawienia → Konta Steam* pokazuje konta, które Steam na tym komputerze już pamięta. Program zatrzymuje to, co działa, zamyka Steam, ustawia drugie konto i uruchamia Steam ponownie. Hasła nigdy nie są odczytywane, wymagane ani zapisywane.
+- **Każde konto zachowuje swoje dane:** ukończone gry, historia Free Packages, ustawienia czasu gry i osiągnięć, wykluczenia, klucz Web API i logowanie do sklepu należą do jednego konta i wracają razem z nim. Ty wybierasz, co ma być osobno. Gdy jeden program zmieni konto, drugi podąży za nim.
+- **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
+- **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
+- Dodawanie konta: w Steam wybierz „Zmień konto” (nie „Wyloguj”), zaloguj się raz i zaznacz „Zapamiętaj mnie”.
 
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).

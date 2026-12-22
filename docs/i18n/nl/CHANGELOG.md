@@ -17,6 +17,22 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Werkt ook zonder:** zonder bureaublad, zonder GTK 3 of als het venster niet opent, neemt het eenvoudige menu het over. `--yes`, `--all`, `--python` en `--flutter` werken als voorheen, `--classic` vraagt om het eenvoudige menu.
 - **Netter:** verwijderen onder Linux haalt nu ook de snelkoppeling van het bureaublad weg, en een Setup verbreekt de verbinding van een AI-assistent niet meer.
 
+## [4.0.2] – 2026-12-21
+
+### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts
+- **Eén klik in plaats van inloggen:** *Instellingen → Steam-accounts* toont de accounts die Steam op deze pc al onthoudt. Het programma stopt wat er loopt, sluit Steam, stelt het andere account in en start Steam opnieuw. Wachtwoorden worden nooit gelezen, gevraagd of opgeslagen.
+- **Elk account houdt zijn eigen spullen:** voltooide games, geschiedenis van Free Packages, instellingen voor speeltijd en achievements, uitsluitingen, Web API-sleutel en winkellogin horen bij één account en komen ermee terug. Jij kiest wat gescheiden blijft. Wisselt het ene programma, dan volgt het andere.
+- **Er gaat niets verloren:** de twee Steam-instellingen worden vóór elke wissel geback-upt en bij een fout teruggezet, een door een crash onderbroken wissel wordt bij de volgende start afgemaakt, en daarna controleert het programma wie er echt is ingelogd.
+- **Na de wissel** start er standaard niets; als je wilt wat er eerder liep of wat het laatst op dat account liep. Onder *Geavanceerd*: wachttijden, aantal back-ups, offlinemodus, Steam geminimaliseerd starten, inlognamen tonen (`account_*` in `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Nieuw – Savegames in gewone taal, cheatmenu en mods
+- **Geld in plaats van wartaal:** geld, ervaring, koekjes of orbs staan er als gewone waarden, met snelknoppen (+1.000.000, ×10, Max) en kant-en-klare cheats zoals ‘alles repareren’ of ‘alle vaardigheden’. Eerste games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Cheats & gewone taal:** deze nieuwe knop op het tabblad Savegames toont ook de codes, consoleopdrachten en startopties van de games zelf (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 games in totaal) en zet een voltooide savegame op zijn plaats (Tomb Raider 2013, Just Cause 2).
+- **Mods uit hun eigen GitHub-repository:** met één klik geïnstalleerd, bijgewerkt en verwijderd, als eerste het Buckshot Mod Menu. Een setup start alleen als de controlesom klopt met die van GitHub.
+- **Alleen offline:** onlinegames en games met anti-cheat blijven vergrendeld. Elke savegame wordt vóór een wijziging gekopieerd en daarna opnieuw gelezen. De truckwaarden zijn met echte savegames gecontroleerd, maar nog niet in de draaiende game. Opties: `cheats_*` in `config.json`, ook eigen gamebeschrijvingen.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nieuw – AI-assistenten in beide programma's, met een echte Claude-plugin

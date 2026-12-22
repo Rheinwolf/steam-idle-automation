@@ -25,7 +25,15 @@
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
+| `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | 开 / 关 / 关 | 切换前询问 / 显示登录名 / 也允许未记住登录的账户（Steam 会询问密码） |
+| `account_after` | `none` (`same`, `last`) | Steam 账户 – 切换之后: `none` = 不启动任何功能, `same` = 继续之前运行的功能, `last` = 启动该账户上次运行的功能 |
+| `account_parts` | `lists, free, targets, library` | 每个账户分开保存: `lists` = 已完成的游戏, `free` = Free Packages 历史, `targets` = 游戏时长和成就设置, `library` = 排除项和库筛选 |
+| `account_start_steam` / `account_silent` / `account_go_online` | 开 / 开 / 开 | 之后重新启动 Steam / 最小化启动 Steam / 为该账户关闭 Steam 离线模式 |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 关 / 60 / 120 / 10 | Steam 无法关闭时强制结束（云存档可能不完整） / 等待 Steam 关闭的秒数 / 等待登录的秒数 / 保留的备份数（0 = 全部） |
 
 ## 库
 | 键 | 默认值 | 含义 |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存档编辑器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存档 (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存档、作弊菜单和模组 (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夹 |
 | `collections_auto_rules` | [] | 收藏夹的自定义自动规则（3.9.6） |
 | `collections_min_size` | 2 | 内置规则的最小收藏夹（3.9.6） |

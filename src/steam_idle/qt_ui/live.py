@@ -1,0 +1,714 @@
+"""The engine behind the Qt window: :class:`steam_idle.headless.Engine` on its own thread.
+
+The window never touches a running game itself. It posts a job to the engine and gets
+Qt signals back, so a slow Steam answer can never freeze the interface.
+
+Analogy: the window is the dashboard, the engine sits under the bonnet; between them
+there are only cables (``post`` in one direction, signals in the other).
+"""
+from __future__ import annotations
+
+import queue
+import random
+import threading
+import time
+from dataclasses import dataclass, field, replace
+from typing import Any, Callable, Iterable, Optional
+
+from PySide6.QtCore import QObject, Signal
+
+from .. import (card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
+               steam_state)
+from ..config import STEAM_PARALLEL_LIMIT, Settings
+from ..debug_log import get_logger
+from ..engine_accounts import AccountsMixin
+from ..engine_catalog import CatalogMixin
+from ..engine_extras import ExtrasMixin
+from ..engine_lifecycle import LifecycleMixin
+from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load, load_eta_stats,
+                   playtime_load)
+from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
+from ..free_engine import FreeEngine
+from ..freepackages import FreeItem
+from ..headless import ACHIEVEMENTS, PLAYTIME, TICK_SECONDS, Engine, Options
+from ..i18n import Translator
+from ..library import Game, detect_local_steam_id, find_steam_folder
+from ..progress import LibraryView, build_achievement_view, build_view, without_protected
+from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
+from .common import Reply
+from .rows import demo_games
+
+__all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
+
+SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
+# … except these: they count at once without a restart
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
+# These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
+TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
+               "price_max_hours"}
+RELOAD_KEYS = {"api_key", "steam_id", "steam_path", "extra_appids", "target_mode", "price_source", "price_goal",
+               "price_max_hours", "price_country", "itad_key"}
+
+
+@dataclass(frozen=True)
+class RunState:
+    on: bool = False          # a run exists
+    starting: bool = False    # asked for, still waiting for Steam or the library
+    active: int = 0
+    queued: int = 0
+    slots: int = 0
+    standby: bool = False     # everything done, waits for new games
+    endless: bool = False
+    paused: bool = False
+    takeover: int = 0         # games of the previous version, running until the library is there
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    """One consistent picture for the overview, made on the engine thread."""
+    mode: str
+    view: LibraryView
+    playtime: RunState
+    achievements: RunState
+    eta: EtaText
+    loaded: bool
+    loading: bool
+    steam: str = steam_state.UNKNOWN
+    waiting_for_steam: bool = False
+    own_play: tuple[str, ...] = ()
+    schedule_paused: frozenset[str] = field(default_factory=frozenset)
+    ach_line: str = ""        # counts of the achievements view, one line
+    other_play: str = ""      # the game on another device that pauses the run
+    total: EtaText = EtaText()   # all modes side by side
+    cost: float = 0.0         # seconds it took: huge libraries are counted less often
+
+
+class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
+    def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
+        super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
+                                 status_minutes=0), echo=lambda _line: None)
+        self.settings = settings   # one object for window and engine: a changed option counts at once
+        self.t = Translator(settings.language)
+        self.demo: list[Game] = []
+        self.listeners.append(emit)
+        self._protected_retry: set[int] = set()
+        self._cert_seen = False
+        self._schedule_first = False   # like the classic window: a schedule may start a run right away
+        self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
+        self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
+        self._active_since: Optional[float] = None
+        self._accounts_init()
+        self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
+        self._lifecycle_init()
+        self._catalog_init()
+        self.free = FreeEngine(
+            settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
+            games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
+            claimed=lambda item: self.post(lambda: self._free_claimed(item)),
+            new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
+            catalog_source=lambda: self.catalog)
+        self._extras_init()
+
+    # The window has already opened the log file, so this is Engine.run() without that part.
+    def run(self) -> int:
+        self._report_repairs()
+        self._sync_secrets()
+        self._sync_servers()
+        self.free.start()
+        next_tick = 0.0
+        try:
+            while not self.stop_event.is_set():
+                try:
+                    self._safely(self.events.get(timeout=0.1))
+                    continue
+                except queue.Empty:
+                    pass
+                now = time.monotonic()
+                if now >= next_tick:
+                    next_tick = now + TICK_SECONDS
+                    self._safely(lambda: self._tick(now))
+        finally:
+            self._shutdown()
+        return self.exit_code
+
+    def _report_repairs(self) -> None:
+        """Say so when a damaged file was replaced by its last good copy."""
+        for path in (cfg.CONFIG_FILE, cfg.DONE_FILE, cfg.ACHIEVEMENTS_DONE_FILE):
+            status = safe_store.last_status(path)
+            if status in (safe_store.STATUS_RECOVERED, safe_store.STATUS_CORRUPT):
+                text = self.t("store_recovered" if status == safe_store.STATUS_RECOVERED else "store_corrupt",
+                              file=path.name)
+                self.log(text)
+                self._emit("answer", text)
+        try:
+            safe_store.cleanup_stray_temp_files(cfg.DATA_DIR)
+        except OSError:
+            pass     # leftovers of crashed saves are harmless
+
+    def _safely(self, fn: Callable[[], None]) -> None:
+        """One broken action must not take the running games down with it."""
+        try:
+            fn()
+        except Exception as exc:  # noqa: BLE001
+            get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
+            self._show(f"{exc.__class__.__name__}: {exc}")
+
+    def _shutdown(self) -> None:
+        self._control_stop()
+        self._accounts_shutdown()
+        self.free.close(wait=5.0)
+        self._catalog_shutdown()
+        super()._shutdown()
+
+    def _tick(self, now: float) -> None:
+        if self.account_busy:       # everything ends, nothing begins
+            self._reap()
+            self._reap_cards()
+            self._accounts_tick()
+            return
+        super()._tick(now)
+        self._lifecycle_tick(now)
+        self._reap_cards()
+        self._extras_tick(now)
+        self._catalog_tick(now)
+        self.free.tick(now)
+        if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
+            if self._active_since is not None:
+                self.eta_stats.record_activity(max(0.0, min(10.0, now - self._active_since)))
+            self._active_since = now
+        else:
+            self._active_since = None
+        if self._feed_at and now >= self._feed_at:
+            self._feed_at = 0.0
+            if self.games is not None:
+                self._feed(self.games)
+        if self._reload_at and now >= self._reload_at and not self.loading:
+            self._reload_at = 0.0
+            if self.games is not None:
+                self._load_library(None, silent=True)
+
+    # -- free packages ------------------------------------------------------------
+    def _free_claimed(self, item: FreeItem) -> None:
+        """A package was just added: its game goes straight into the lists and the running runs."""
+        now = time.monotonic()
+        if not item.appid:       # only a SubID is known: Steam's library tells which game it is
+            self._reload_at = self._reload_at or now + 12.0
+            return
+        total = item.achievements
+        game = Game(appid=item.appid, name=item.display_name, playtime_minutes=0, has_stats=total is None or total > 0,
+                    kind="free", achievements_unlocked=0, achievements_total=total)
+        self._new_games[game.appid] = game
+        if total is None:
+            self._reload_at = self._reload_at or now + 20.0
+        if self.games is None:
+            return
+        if all(g.appid != game.appid for g in self.games):
+            self.games = sorted([*self.games, game], key=lambda g: g.name.lower())
+            self.log(self.t("free_realtime_pushed", name=game.name, appid=game.appid))
+            self._emit("library", self.games)
+        # Steam needs a moment until its client knows the new licence.
+        self._feed_at = self._feed_at or now + 2.5
+
+    def _merge(self, fresh: list[Game]) -> list[Game]:
+        merged = super()._merge(fresh)
+        known = {g.appid for g in merged}
+        for appid in known & set(self._new_games):
+            del self._new_games[appid]
+        return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
+
+    def remote_status(self) -> dict:
+        return {**super().remote_status(), "free": self.free.remote_status()}
+
+    def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
+        if list_name == "free":
+            return remote_server.page(self.free.remote_rows(flt, query), offset, limit)
+        return super().remote_list(list_name, flt, query, offset, limit)
+
+    def remote_action(self, action: str, body: dict) -> dict:
+        if self.account_busy:
+            return {"ok": False, "error": self.t("acc_busy")}
+        if action == "free_start" and not self.stop_event.is_set():
+            why = self.free.start_claiming()
+            if why in ("", "busy"):
+                return {"ok": True, "message": self.t("remote_msg_free_started")}
+            return {"ok": False, "error": self.t("free_need_cookies" if why == "login" else "free_need_source")}
+        if action == "free_stop":
+            self.free.stop_claiming()
+            return {"ok": True, "message": self.t("remote_msg_free_stopped")}
+        return super().remote_action(action, body)
+
+    def _check_schedule(self, now: float) -> None:
+        super()._check_schedule(now)
+        self._extras_schedule()
+
+    def _check_steam(self, now: float) -> None:
+        """Asking Steam starts a small helper process: only do it when a run needs the answer."""
+        if self._want or self.runners:
+            super()._check_steam(now)
+
+    # -- library ----------------------------------------------------------------
+    def _load_library(self, then=None, *, silent=False, achievements=None) -> None:
+        if self.account_busy:
+            return
+        was = self.loading
+        super()._load_library(then, silent=silent, achievements=achievements)
+        if not was:
+            self._emit("loading", True)
+
+    def _load_failed(self, text: str) -> None:
+        super()._load_failed(text)
+        self._emit("failed", text)
+
+    def _loaded(self, fresh, targets, silent) -> None:
+        if self._protected_retry:
+            fresh = without_protected(fresh, self._protected_retry) or []
+        super()._loaded(fresh, targets, silent)
+        self.free.forget_owned()
+        self.free._changed()
+        self._catalog_library()
+
+    # -- settings ---------------------------------------------------------------
+    def options_changed(self, keys: set[str]) -> None:
+        """The window has changed (and saved) these settings."""
+        if "language" in keys:
+            self.t = Translator(self.settings.language)
+        if "qt_demo_rows" in keys:
+            self.set_demo(self.settings.qt_demo_rows)
+        if all(k.startswith("qt_") for k in keys):
+            return
+        self._sync_secrets()
+        self.free.options_changed(keys)
+        self._extras_options(keys)
+        self._catalog_options(keys)
+        if any(k.startswith("schedule_") for k in keys):
+            self._next_schedule = 0.0
+        if any(k.startswith("refund_") for k in keys) and self.games:
+            self._refund_guard(self.games, True)
+        if keys & RELOAD_KEYS and self.games is not None:
+            self._load_library(lambda _games: self._retarget(), silent=True)
+        elif keys & TARGET_KEYS:
+            self._retarget()
+        if keys & {"playtime_order", "achievements_order"}:
+            self.order_changed()
+        if any(k.startswith("other_device_") for k in keys):
+            self._other_next_check = 0.0
+            self._apply_pauses()
+        if "cli_enabled" in keys:
+            self._control_sync()
+        if any(k.startswith(SERVER_KEYS) and k not in QUIET_KEYS for k in keys):
+            self._sync_servers()
+        elif "ai_plugin_link" in keys:
+            self._sync_plugin_link()
+        if self._ai is not None and keys & {"ai_lock_tries", "ai_lock_seconds"}:
+            self._ai.max_failures = int(self.settings.ai_lock_tries)
+            self._ai.lockout_seconds = float(self.settings.ai_lock_seconds)
+
+    def _sync_servers(self) -> None:
+        super()._sync_servers()
+        self._sync_plugin_link()
+
+    def _sync_plugin_link(self) -> None:
+        """The file in which Claude's extension or plugin finds port and key."""
+        s = self.settings
+        try:
+            if s.ai_enabled and s.ai_plugin_link and s.ai_key:
+                mcp_setup.write_connection(s.ai_port, s.ai_key)
+            else:
+                mcp_setup.remove_connection()
+        except (OSError, ValueError) as exc:
+            self._show(self.t("ai_wiz_failed", error=exc))
+
+    def _certificate(self, starting: bool):
+        """"Renew at every start" means the start of the program, not every restart of the remote."""
+        starting, self._cert_seen = starting and not self._cert_seen, True
+        return super()._certificate(starting)
+
+    def reload_prices(self) -> None:
+        """Ask for all prices again, however fresh the saved ones are."""
+        s, ids = replace(self.settings), [g.appid for g in self.games or [] if g.kind != "free"]
+
+        def work() -> None:
+            try:
+                price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
+                                            itad_key=s.itad_key, log=self._show, max_age=0)
+            except Exception as exc:  # noqa: BLE001 - prices are a bonus
+                self.log(f"{exc.__class__.__name__}: {exc}")
+            self.post(lambda: self._load_library(lambda _games: self._retarget(), silent=True))
+
+        self.log(self.t("price_loading", count=len(ids)))
+        threading.Thread(target=work, name="prices", daemon=True).start()
+
+    def forget_done(self) -> None:
+        """Empty both "done" lists."""
+        for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
+            done.clear()
+            cfg.save_done(done, file)
+        self.log(self.t("reset_done"))
+
+    def move_data(self, mode: str, custom: str) -> None:
+        """Another data folder: files and caches move along. Only while nothing is running."""
+        old, old_cache = cfg.DATA_DIR, cfg.CACHE_DIR
+        new = cfg.resolve_data_dir(mode=mode, custom_dir=custom)
+        self._caches_moving()
+        cfg.migrate_data_files(new, [old], overwrite=False)
+        cfg.save_storage_choice(mode, custom)
+        cfg.set_data_dir(new)
+        cfg.move_cache_files(cfg.CACHE_DIR, [old_cache, old])
+        get_logger().set_path(cfg.LOG_FILE)
+        for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
+            fresh = cfg.load_done(file)
+            done.clear()
+            done.update(fresh)
+        self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
+        self._caches_moved()
+        self.log(self.t("storage_changed", path=str(new)))
+
+    def move_cache(self, custom: str) -> None:
+        old = cfg.CACHE_DIR
+        self._caches_moving()
+        cfg.set_cache_dir(custom)
+        moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
+        self.settings.cache_dir = custom
+        cfg.save_settings(self.settings)
+        self._caches_moved()
+        self.log(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
+
+    def probe_other(self) -> other_device.Result:
+        """The "test now" button; runs on a thread of the window."""
+        s = replace(self.settings)
+        steam_id = (s.steam_id.strip() or str(card_farming.steamid_from_login_secure(s.free_steam_login_secure) or "")
+                    or detect_local_steam_id(find_steam_folder(s.steam_path)))
+        return self._other_prober.probe(other_device.options_from(s), api_key=s.api_key, steam_id=steam_id,
+                                        sessionid=s.free_sessionid, login_secure=s.free_steam_login_secure,
+                                        ours=set(self.slot_pool.active_appids()), ignored=set(s.pause_ignore))
+
+    def set_demo(self, count: int) -> None:
+        count = max(0, min(int(count or 0), 200_000))
+        if count != len(self.demo):
+            self.demo = demo_games(count)
+
+    # -- single games -----------------------------------------------------------
+    def start_single(self, mode: str, appid: int) -> str:
+        """"Idle this game now" / "unlock this game now". Returns the text for the user."""
+        t = self.t
+        if self.account_busy:
+            return t("acc_busy")
+        game = next((g for g in self.games or [] if g.appid == appid), None)
+        if game is None:
+            return t("library_missing")
+        ach = mode == ACHIEVEMENTS
+        done, file = (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE) if ach else (self.done, cfg.DONE_FILE)
+        runner = self.runners.get(mode)
+        if runner is not None and any(j.appid == appid for j in runner.snapshot().running):
+            return t("single_already_running", name=game.name)
+        library = None if runner is not None else self._library_file()
+        if runner is None and library is None:
+            return t("dll_missing")
+        if appid in done:
+            done.discard(appid)
+            cfg.save_done(done, file)
+        if runner is not None:
+            runner.enqueue_games([game], force_requeue=True, front=True)
+            msg = t("single_ach_queued_front" if ach else "single_playtime_queued_front", name=game.name)
+        else:
+            extra: dict = ({"mode": MODE_ACHIEVEMENTS, "done_file": file} if ach else {"allow_achievements": False})
+            self._run(mode, Scheduler([game], self.settings, done, log=self._show, on_change=lambda *_a: None,
+                                      dll=library, on_cleanup=self._cleanup(), slot_pool=self.slot_pool,
+                                      on_job_done=self._job_done, **extra))
+            msg = t("single_ach_started" if ach else "single_playtime_started", name=game.name)
+        self.log(msg)
+        return msg
+
+    def requeue_achievements(self, appids: Iterable[int], *, protected: bool = False) -> int:
+        """Check these games again; ``protected`` also forgets that the rest cannot be unlocked."""
+        wanted = set(appids)
+        games = [g for g in self.games or [] if g.appid in wanted]
+        if not games:
+            return 0
+        self.ach_done.difference_update(wanted)
+        cfg.save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        if protected:
+            self._protected_retry |= wanted
+            self.games = without_protected(self.games, wanted)
+            games = [replace(g, achievements_protected=0) for g in games]
+        runner = self.runners.get(ACHIEVEMENTS)
+        if runner is not None:
+            runner.enqueue_games(games, sort_order=self.settings.achievements_order, random_seed=self._seed,
+                                 force_requeue=True)
+        return len(games)
+
+    def start_test(self) -> str:
+        """The two-minute test with the AppID from the settings."""
+        if self.account_busy:
+            return self.t("acc_busy")
+        appid = self.settings.test_appid
+        library = self._library_file()
+        if PLAYTIME in self.runners:
+            return self.t("busy_playtime")
+        if library is None:
+            return self.t("dll_missing")
+        name = next((g.name for g in self.games or [] if g.appid == appid),
+                    "Spacewar" if appid == 480 else f"App {appid}")
+        self._run(PLAYTIME, Scheduler([Game(appid, name)], self.settings, self.done, log=self._show,
+                                      on_change=lambda *_a: None, dll=library, on_cleanup=self._cleanup(),
+                                      slot_pool=self.slot_pool, allow_achievements=False, seconds=120,
+                                      remember=False, on_job_done=self._job_done))
+        self.log(self.t("test_started", appid=appid))
+        return self.t("test_started", appid=appid)
+
+    def order_changed(self, reshuffle: bool = False) -> None:
+        """New order for the waiting games of the running runs."""
+        if reshuffle:
+            self._seed = random.randrange(1, 2**31)
+            for runner in self.runners.values():
+                runner.playtime_seed = self._seed
+        pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
+        by_id = {g.appid: g for g in self.games or []}
+        if pt is not None:
+            pt.refresh_playtime_queue(by_id)
+        if ach is not None:
+            ach.reorder_pending(self.settings.achievements_order, random_seed=self._seed, games_by_id=by_id)
+
+    def achievement_rows(self) -> list:
+        """The rows of the achievements view, for sums over the whole library."""
+        return build_achievement_view(self.games or [], self.settings, self.ach_done, None, self._session_unlocked,
+                                      False, self._session_totals, random_seed=self._seed).rows
+
+    # -- picture for the window ---------------------------------------------------
+    def _run_state(self, mode: str, snap) -> RunState:
+        slots = self.settings.max_parallel if mode == PLAYTIME else self.settings.achievements_max_parallel
+        runner = self.runners.get(mode)
+        if snap is None or runner is None:
+            kept = self._handed_over(mode)
+            return RunState(starting=mode in self._want or kept > 0, active=kept, slots=slots, takeover=kept)
+        return RunState(True, False, len(snap.running), len(snap.pending), slots, snap.waiting_for_games,
+                        snap.endless, runner.is_paused)
+
+    def _inflow(self) -> Any:
+        free = self.free
+        return inflow_of(free._last_eta, free._open_ach_share, free._open_avg_ach) if free.claiming else None
+
+    def _eta_text(self, mode: str, snap) -> EtaText:
+        s = self.settings
+        if self.games is None:
+            return EtaText()
+        if snap is not None and snap.waiting_for_games:
+            return standby_text(self.t, self.loading, self._next_refresh - time.monotonic()
+                                if s.auto_refresh_minutes > 0 else None)
+        ach = mode == ACHIEVEMENTS
+        fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
+            else (estimate_playtime_eta, self.done, s.max_parallel)
+        others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
+        est = fn(self._wanted_games(self.games), done, s, snap, snap is not None, self.eta_stats,
+                 effective_parallel=min(limit, max(1, STEAM_PARALLEL_LIMIT - others)), inflow=self._inflow())
+        return mode_text(self.t, est, ach)
+
+    def _total(self, snap_p, snap_a) -> EtaText:
+        """Free Packages, achievements and playtime together: the simulation runs at most every 10 seconds."""
+        running = (snap_p is not None, snap_a is not None, self.free.claiming)
+        now = time.monotonic()
+        if running == self._total_for and now < self._total_until:
+            return self._total_text
+        s, games = self.settings, self.games
+        others = sum(n for owner, n in self.slot_pool.counts()[1].items() if owner not in (MODE_IDLE, MODE_ACHIEVEMENTS))
+        est = self.free._last_eta if self.free.claiming or not any(running) else None
+        ach = achievements_load(self._wanted_games(games or []), self.ach_done, s, snap_a, True, self.eta_stats,
+                                inflow=self._inflow()) if snap_a is not None else None
+        pt = playtime_load(self._wanted_games(games or []), self.done, s, snap_p, True, self.eta_stats) \
+            if snap_p is not None else None
+        self._total_text = total_text(self.t, self.eta_stats, free_load(est), ach, pt,
+                                      max(1, STEAM_PARALLEL_LIMIT - others), any(running),
+                                      est.confidence if est is not None else None)
+        self._total_for, self._total_until = running, now + 10.0
+        return self._total_text
+
+    def snapshot(self, mode: str) -> Snapshot:
+        began = time.perf_counter()
+        pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
+        snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
+        games = (self.games or []) + self.demo
+        if mode == ACHIEVEMENTS:
+            view = build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
+                                          ach is not None, self._session_totals, random_seed=self._seed)
+        else:
+            view = build_view(games, self.settings, self.done, snap_p, self._session_seconds, pt is not None,
+                              random_seed=self._seed)
+        names: tuple[str, ...] = ()
+        if self._detector.paused:
+            playing = set(self._detector.playing)
+            names = tuple(g.name for g in self.games or [] if g.appid in playing) or tuple(map(str, sorted(playing)))
+        return Snapshot(
+            mode, view, self._run_state(PLAYTIME, snap_p), self._run_state(ACHIEVEMENTS, snap_a),
+            self._eta_text(mode, snap_a if mode == ACHIEVEMENTS else snap_p),
+            self.games is not None, self.loading, self.steam,
+            self._steam_down or bool(self._want and not self._ready() and not self._probing), names,
+            frozenset(self._schedule_paused & set(self.runners)),
+            self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "",
+            self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
+            time.perf_counter() - began)
+
+
+class Live(QObject):
+    """Owns the engine thread and turns its events into Qt signals (delivered in the window's thread)."""
+    line = Signal(str)                # one finished log line of the engine
+    loading = Signal(bool)
+    library = Signal(object)          # list[Game]
+    failed = Signal(str)
+    run_changed = Signal(str, str)    # mode, "started" | "ended"
+    steam = Signal(str)
+    snapshot = Signal(object)         # Snapshot
+    answer = Signal(str)              # text for a small notice
+    free_view = Signal(object)        # free_engine.FreeView
+    free_status = Signal(object)      # free_engine.FreeStatus
+    free_notice = Signal(str, bool)   # text, is it an error?
+    free_login = Signal(str, str)     # renewed cookies: session id, login token
+    cards = Signal(object)            # engine_extras.CardStatus
+    wishlist = Signal(object)         # engine_extras.WishResult
+    tags = Signal(object)             # Steam's tag names have arrived
+    catalog = Signal(object)          # engine_catalog.CatalogStatus
+    ludusavi = Signal(object)         # ludusavi.FetchResult
+    account = Signal(object)          # engine_accounts.AccountNews
+
+    def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
+        super().__init__(parent)
+        self.engine = QtEngine(settings, self._event)
+        self._thread: Optional[threading.Thread] = None
+        self._asked = False
+
+    def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
+        try:
+            if kind in ("run", "free_notice", "free_login"):
+                {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login
+                 }[kind].emit(*data)
+            else:
+                {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
+                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
+                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account,
+                 "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
+        except RuntimeError:   # the window is already gone
+            pass
+
+    # -- life cycle ---------------------------------------------------------------
+    @property
+    def running(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
+    def start(self) -> None:
+        if self._thread is None:
+            self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
+            self._thread.start()
+
+    def stop(self, wait: float = 0.0) -> None:
+        self.engine.request_stop()
+        if self._thread is not None and wait > 0:
+            self._thread.join(timeout=wait)
+
+    def busy(self) -> bool:
+        return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
+
+    def playtime_running(self) -> bool:
+        """A real playtime run (not the two-minute test) that a new target would change."""
+        runner = self.engine.runners.get(PLAYTIME)
+        return runner is not None and runner.is_alive() and not runner.fixed_seconds
+
+    # -- orders from the window -----------------------------------------------------
+    def post(self, fn: Callable[[], Any]) -> None:
+        self.engine.post(fn)
+
+    def call(self, fn: Callable[[], Any], owner: QObject, done: Callable[[Any], None]) -> None:
+        """Run ``fn`` on the engine thread and hand its answer (or its error) back to the window."""
+        reply = Reply(owner, done)
+
+        def work() -> None:
+            try:
+                value = fn()
+            except Exception as exc:  # noqa: BLE001 - the caller decides what an error means
+                value = exc
+            try:
+                reply.result.emit(value)
+            except RuntimeError:
+                pass
+
+        self.post(work)
+
+    def study(self, work: Callable[[], Any], owner: QObject, done: Callable[[Any], None]) -> None:
+        """Run ``work`` on its own thread as soon as the Steam catalog (if it is on) is in memory."""
+        reply, engine = Reply(owner, done), self.engine
+
+        def run() -> None:
+            try:
+                value = work()
+            except Exception as exc:  # noqa: BLE001 - the caller decides what an error means
+                value = exc
+            try:
+                reply.result.emit(value)
+            except RuntimeError:
+                pass
+
+        def go() -> None:
+            threading.Thread(target=run, name="study", daemon=True).start()
+
+        self.post(lambda: engine._with_catalog(go) if engine.settings.catalog_cache else go())
+
+    def reload_prices(self) -> None:
+        self.post(self.engine.reload_prices)
+
+    def refresh_targets(self) -> None:
+        """Own prices or caches changed: work out again what every game still needs."""
+        self.post(lambda: self.engine._load_library(lambda _games: self.engine._retarget(), silent=True))
+
+    def ask(self, mode: str) -> None:
+        """Send a fresh :class:`Snapshot`; a second question waits for the first answer."""
+        if self._asked:
+            return
+        self._asked = True
+
+        def work() -> None:
+            self._asked = False
+            snap = self.engine.snapshot(mode)
+            try:
+                self.snapshot.emit(snap)
+            except RuntimeError:
+                pass
+
+        self.post(work)
+
+    def load(self, achievements: bool, *, silent: bool = False) -> None:
+        self.post(lambda: self.engine._load_library(None, achievements=achievements or None, silent=silent))
+
+    def start_mode(self, mode: str) -> None:
+        name = "playtime_start" if mode == PLAYTIME else "achievements_start"
+        self.post(lambda: self.engine.remote_action(name, {"confirm": True}))
+
+    def stop_mode(self, mode: str) -> None:
+        self.post(lambda: self.engine._stop_mode(mode))
+
+    def start_single(self, mode: str, appid: int) -> None:
+        self.post(lambda: self.answer.emit(self.engine.start_single(mode, appid)))
+
+    def start_test(self) -> None:
+        self.post(lambda: self.answer.emit(self.engine.start_test()))
+
+    def reshuffle(self, mode: str) -> None:
+        def work() -> None:
+            self.engine.order_changed(reshuffle=True)
+            self.answer.emit(self.engine.t("pt_order_reshuffled" if mode == PLAYTIME else "ach_order_reshuffled"))
+
+        self.post(work)
+
+    def requeue(self, appids: Iterable[int], name: str = "", *, protected: bool = False) -> None:
+        ids = list(appids)
+
+        def work() -> None:
+            n = self.engine.requeue_achievements(ids, protected=protected)
+            t = self.engine.t
+            self.answer.emit(t("ach_retry_protected_none") if not n
+                             else t("ach_retry_protected_done", n=f"{n:,}") if protected
+                             else t("lib_ctx_requeued_ach", name=name))
+
+        self.post(work)
+
+    def options_changed(self, keys: Iterable[str]) -> None:
+        changed = set(keys)
+        if changed:
+            self.post(lambda: self.engine.options_changed(changed))

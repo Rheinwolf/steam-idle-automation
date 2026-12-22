@@ -9,6 +9,26 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +4 (`tests/test_desktop_setups.py`)
 
+## [4.0.2] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +31 (`tests/test_account_switch.py`)
+
+## [4.0.1] – 2026-12-22
+
+### Değişti – Yeni pencere (Qt)
+- **Akıcı ve modern:** program yeni bir pencereyle açılır. Listeler akıcı kayar ve tam satırlarda durur; görünüm Windows, macOS ve Linux'ta aynıdır. Tüm sayfalar ve tüm seçenekler taşındı.
+- **Tasarımlar ve dolaşan ışık:** hazır tasarımlar veya kendi renklerin, ayrıca pencerenin, kartların veya tablonun çevresinde dolaşan renkli bir ışık. Hepsi ayarlanabilir ve kapatılabilir.
+- **Grafik katmanı yok:** pencere Direct3D ve OpenGL olmadan çizilir, bu yüzden MSI Afterburner ve RivaTuner görünmez.
+- **Klasik pencere şimdilik kalıyor:** sol alttaki *Klasik pencere* programı onunla yeniden başlatır, oradaki ayarlardaki *Yeni pencere (Qt)* geri getirir. Çalışan oyunlar devam eder.
+- **Bilmekte fayda var:** Qt birlikte geldiği için indirme daha büyük. Yeni pencerenin açılamadığı yerde (örneğin 14'ten eski macOS) klasik pencere kendiliğinden açılır.
+- **Testler:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
+## [4.0.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.9] – 2026-12-21
 
 ### Düzeltildi – Güncellemeden sonra yeniden başlatma
@@ -218,6 +238,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Her sürüm için paket:** *Record a deployment* iş akışı artık sürümün ghcr.io üzerinde paketi olup olmadığını da kontrol ediyor. Eksikse, o sürümün etiketinden bir kez oluşturup yayımlıyor. Yalnızca 0.1.1 eksikti; diğer tüm sürümlerin zaten bir paketi vardı.
 - **Her sürüm için dağıtım:** 0.1.1'den 3.5.7'ye kadar 111 sürümün tamamı artık sürüm sayfasına bağlantı veren GitHub dağıtımları olarak kayıtlı.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Değiştirildi – Windows .exe dosyaları Microsoft Defender'a artık kötü amaçlı yazılım gibi görünmüyor
@@ -274,6 +295,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **İki sayım, her biri açılıp kapatılabilir:** *Tüm kütüphane*, sahip olduğun her oyunun her başarımını toplar (eskisi gibi). *Steam profili gibi*, mağaza sayfasında "Steam is learning about this game" yazan oyunları dışarıda bırakır – Steam bunları profildeki başarım ve tamamlanan oyun sayılarına katmaz, profilin daha az göstermesinin nedeni budur. İki anahtar da Ayarlar'da *Doğal açma*'nın yanında; *Neden iki sayı?* ayrıntılı açıklar.
 - **Uygulama bunu nasıl anlar:** 100'den fazla başarım ya da Steam Koleksiyon Kartları her zaman sayılır; aksi hâlde mağaza sayfası bir kez okunur (Steam engellemesin diye her 2 saniyede bir sayfa) ve `profile_features_cache.json` içinde hatırlanır (iki program da kullanır).
 - **Testler:** 9 yeni test (`test_profile_features.py`), toplam 579.
+
 ## [3.5.1] – 2026-12-20
 
 ### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre
@@ -288,6 +310,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Her şey için tek bir bitiş zamanı:** Genel Bakış'ın üstünde yeni bir *Toplam kalan süre (tüm modlar)* şeridi, Free Packages her şeyi alana, tüm başarımlar açılana ve her oyun hedef saatine ulaşana kadar ne kadar süre kaldığını gösterir. Modlar yan yana çalışır; bu yüzden üç ETA'nın toplamı değil, en yavaş modun bittiği andır – tarihin hemen yanında yazan *darboğaz*.
 - **Bilerek paralel hesaplanır:** alınan oyunlar ölçülen Free Packages hızında gelir, başarımı olan bir oyun önce açılır, sonra idle edilir, Başarımlar ve Oynama süresi kendi sınırlarını korur ve Steam'in 32 yerini paylaşır. Günlük ritmin çalışma süresini gerçek bir tarihe çevirir. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir. Adım adım hesap için fareyle üzerine gel.
 - **Testler:** 13 yeni test (`test_total_eta.py`, Flutter programıyla ortak durumlar), toplam 564.
+
 ## [3.4.9] – 2026-12-20
 
 ### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
@@ -436,6 +459,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
 - **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
 - **Testler:** 6 yeni test (`test_stats_dashboard.py`), toplam 396.
+
 ## [3.2.8] – 2026-12-19
 
 ### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
@@ -608,6 +632,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **macOS taşınabilir ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip`, `.dmg` ile aynı ad hoc imzalı `SteamIdleAutomation.app`'i ve kısa bir *First Launch* notunu içerir. Açın, istediğiniz yere koyun, başlatın (ilk sefer: sağ tık → *Aç*).
 - **AppImage'ın yanında veri klasörü:** AppImage her başlangıçta değişen geçici bir klasörden çalışır. Program artık `.AppImage` dosyasının bulunduğu klasörü kendi klasörü sayar; böylece *Veri klasörü → Programın yanında* ve yanına konan bir `libsteam_api.so` çalışır.
 - **Her pull request'te kontrol:** yeni bir kontrol AppImage'ı (x86_64 + ARM64) ve macOS ZIP'ini derleyip test eder. 4 yeni test (`test_portable_builds.py`).
+
 ## [3.0.3] – 2026-12-19
 
 ### Düzeltildi – Free Packages: Steam'in gerçek sınırı ve anlaşılır hata mesajları

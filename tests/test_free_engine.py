@@ -1,0 +1,311 @@
+"""Free Packages without a window (v4.0.1): list, scan, claiming, skips."""
+from __future__ import annotations
+
+import tempfile
+import threading
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from steam_idle import config as cfg, free_claimer as fc, free_engine as fe
+from steam_idle.eta import EtaStats
+from steam_idle.freepackages import (CLAIM_AUTH_ERROR, CLAIM_ERROR, CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED,
+                                     CLAIM_SKIPPED, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, BatchClaimStats, FreeItem)
+from steam_idle.i18n import Translator
+
+
+def wait_for(check, seconds: float = 8.0) -> bool:
+    until = time.monotonic() + seconds
+    while time.monotonic() < until:
+        if check():
+            return True
+        time.sleep(0.01)
+    return False
+
+
+def game(appid: int, ach: int = 0) -> FreeItem:
+    return FreeItem(appid=appid, subid=appid + 1000, name=f"Game {appid}", achievements=ach)
+
+
+class FreeEngineCase(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        paths = {"CLAIMED_FREE_FILE": root / "claimed.json", "FREE_CACHE_FILE": root / "free_cache.json",
+                 "FREE_WATCH_FILE": root / "watch.json", "ETA_STATS_FILE": root / "eta.json",
+                 "CACHE_DIR": root / "cache", "LOGIN_PROFILE_DIR": root / "profile"}
+        (root / "cache").mkdir()
+        for name, value in paths.items():
+            self.patch(cfg, name, value)
+        self.patch(fe, "read_packageinfo", lambda _steam: {})
+        self.patch(fe, "read_owned_package_ids", lambda _steam: set())
+        self.patch(fc, "fetch_userdata", lambda _open: None)
+        self.settings = cfg.Settings(free_sessionid="sid", free_steam_login_secure="secure", free_precheck=False,
+                                     free_owned_from_steam=False, free_request_delay=0.0, free_watch_hours=0,
+                                     free_pause_when_playing=False, language="en")
+        self.events: list[tuple] = []
+        self.logged: list[str] = []
+        self.handed: list[FreeItem] = []
+        self.stats = EtaStats()
+        self.engine = fe.FreeEngine(
+            self.settings, tr=lambda: Translator("en"), log=self.logged.append,
+            emit=lambda kind, data: self.events.append((kind, data)), claimed=self.handed.append,
+            new_login=lambda *pair: self.events.append(("login", pair)), eta_stats=lambda: self.stats)
+        self.addCleanup(lambda: self.engine.close(5))
+
+    def patch(self, where, name, value) -> None:
+        patcher = mock.patch.object(where, name, value)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def fill(self, *items: FreeItem, complete: bool = True) -> None:
+        self.engine.items, self.engine.total, self.engine.complete = list(items), len(items), complete
+
+    def codes(self) -> dict[int, str]:
+        return {item.appid: code for item, code, _d in self.engine._build_view().entries}
+
+    def run_claimer(self) -> None:
+        self.assertEqual(self.engine.start_claiming(), "")
+        self.assertTrue(wait_for(lambda: not self.engine.claiming), "claimer does not end")
+
+
+class ListTests(FreeEngineCase):
+    def test_view_reaches_the_page(self) -> None:
+        self.engine.start()
+        self.assertTrue(wait_for(lambda: any(k == "view" for k, _d in self.events)))
+        self.fill(game(1, 5), game(2))
+        self.engine._changed()
+        self.assertTrue(wait_for(lambda: any(k == "view" and d.loaded == 2 for k, d in self.events)))
+        self.assertEqual(self.engine.view.open, 2)
+
+    def test_owned_by_library(self) -> None:
+        self.engine._games = lambda: [mock.Mock(appid=2)]
+        self.fill(game(1), game(2))
+        self.assertEqual(self.codes(), {1: fe.WAITING, 2: CLAIM_OWNED})
+
+    def test_skip_and_back(self) -> None:
+        item = game(1)
+        self.fill(item)
+        self.engine.skip(item)
+        self.assertEqual(self.codes(), {1: CLAIM_SKIPPED})
+        self.assertEqual(self.engine.skipped_kinds(), {SKIP_CAT_MANUAL: 1})
+        self.engine.unskip(item.key)
+        self.assertEqual(self.codes(), {1: fe.WAITING})
+        self.assertEqual(self.engine.status.skipped, 0)
+
+    def test_retry_only_the_chosen_kinds(self) -> None:
+        self.fill(game(1), game(2))
+        self.engine.skip(game(1))
+        self.engine.edit_history(lambda h: h.record_skipped(game(2), "x", category=SKIP_CAT_BASE_GAME))
+        self.assertEqual(self.engine.retry_skipped([SKIP_CAT_BASE_GAME]), 1)
+        self.assertEqual(self.codes(), {1: CLAIM_SKIPPED, 2: fe.WAITING})
+
+    def test_scan_streams_and_finishes(self) -> None:
+        def stream(_flt, _cache, *, on_page, **_kw):
+            on_page(1, 2, [], [game(1)], False)
+            return mock.Mock(items=[game(1), game(2)], complete=True, total=2)
+
+        self.patch(fe, "stream_all_kinds", stream)
+        self.assertTrue(self.engine.scan())
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual(sorted(self.codes()), [1, 2])
+        self.assertTrue(self.engine.complete)
+
+    def test_scan_error_is_told_and_ends(self) -> None:
+        self.patch(fe, "stream_all_kinds", mock.Mock(side_effect=ValueError("boom")))
+        self.engine.scan()
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual(self.engine.status.line, "boom")
+
+    def test_changed_filter_drops_answers_of_the_old_scan(self) -> None:
+        go, inside = threading.Event(), threading.Event()
+
+        def stream(_flt, _cache, **_kw):
+            inside.set()
+            go.wait(5)
+            return mock.Mock(items=[game(1)], complete=True, total=1)
+
+        self.patch(fe, "stream_all_kinds", stream)
+        self.engine.scan()
+        inside.wait(5)
+        self.engine.options_changed({"free_include_demos"})
+        go.set()
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual(self.engine.items, [])
+
+
+class ClaimTests(FreeEngineCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.patch(fc, "verify_session", lambda _session: (True, "tobi"))
+        self.settings.free_window_limit = 0
+        self.asked: list[int] = []
+
+    def answers(self, table: dict[int, tuple[str, str]]) -> None:
+        """Replace the one call that would add something to an account."""
+        def batch(*args, **kw):
+            def claim(subid, _session):
+                self.asked.append(subid)
+                return table.get(subid, (CLAIM_OK, "added"))
+            return self.real_batch(*args, claim_fn=claim, **kw)
+
+        self.real_batch = fc.claim_free_batch
+        self.patch(fc, "claim_free_batch", batch)
+
+    def test_adds_in_list_order_and_hands_over(self) -> None:
+        self.settings.free_sort_by = "achievements"
+        self.answers({})
+        self.fill(game(1, 1), game(2, 50), game(3, 10))
+        self.run_claimer()
+        self.assertEqual(self.asked, [1002, 1003, 1001])
+        self.assertEqual([i.appid for i in self.handed], [2, 3, 1])
+        self.assertEqual(self.engine.status.claimed, 3)
+        self.assertEqual(self.engine.history().appids, {1, 2, 3})
+        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_done"))
+
+    def test_skipping_while_it_runs_counts_and_is_kept(self) -> None:
+        self.settings.free_sort_by = "achievements"
+        self.fill(game(1, 9), game(2, 5), game(3, 1))
+
+        def claim_first(subid, _session):
+            self.asked.append(subid)
+            if subid == 1001:
+                self.engine.skip(game(2))
+            return CLAIM_OK, "added"
+
+        real = fc.claim_free_batch
+        self.patch(fc, "claim_free_batch", lambda *a, **kw: real(*a, claim_fn=claim_first, **kw))
+        self.run_claimer()
+        self.assertEqual(self.asked, [1001, 1003])
+        hist = self.engine.history()
+        self.assertEqual([e.appid for e in hist.skipped.values()], [2])
+        self.assertTrue({1, 3} <= hist.appids)
+
+    def test_no_login_and_no_source(self) -> None:
+        self.settings.free_sessionid = ""
+        self.assertEqual(self.engine.start_claiming(), "login")
+        self.settings.free_sessionid = "sid"
+        for key in fe.SCAN_KEYS:
+            if key.startswith("free_include_"):
+                setattr(self.settings, key, False)
+        self.assertEqual(self.engine.start_claiming(), "source")
+
+    def test_dead_login_ends_the_run(self) -> None:
+        self.patch(fc, "verify_session", lambda _session: (False, "expired"))
+        self.patch(fc, "internet_available", lambda: True)
+        self.fill(game(1))
+        self.run_claimer()
+        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_auth_expired"))
+
+    def test_login_is_renewed_from_the_saved_sign_in(self) -> None:
+        cfg.LOGIN_PROFILE_DIR.mkdir()
+        self.patch(fc, "internet_available", lambda: True)
+        self.patch(fc, "verify_session", lambda session: (session.sessionid == "new", "tobi"))
+        self.patch(fc, "refresh_steam_cookies_headless", lambda *_a, **_kw: mock.Mock(
+            ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi"))
+        self.answers({})
+        self.fill(game(1))
+        self.run_claimer()
+        self.assertIn(("login", ("new", "fresh")), self.events)
+        self.assertEqual(self.asked, [1001])
+
+    def test_a_crash_never_leaves_it_running(self) -> None:
+        self.patch(fc, "claim_free_batch", mock.Mock(side_effect=RuntimeError("bang")))
+        self.fill(game(1))
+        self.run_claimer()
+        self.assertIn("bang", self.engine.status.line)
+
+    def test_stop_during_the_wait(self) -> None:
+        self.patch(fc, "claim_free_batch", lambda *_a, **_kw: BatchClaimStats(
+            rate_limited=True, rate_limit_reason="limit", rejected_items=[game(1)]))
+        self.fill(game(1))
+        self.assertEqual(self.engine.start_claiming(), "")
+        self.assertTrue(wait_for(lambda: "limit" in self.engine.status.line))
+        self.engine.stop_claiming()
+        self.assertTrue(self.engine.status.stopping)
+        self.assertTrue(wait_for(lambda: not self.engine.claiming))
+        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_stopped"))
+
+
+class CooldownTests(FreeEngineCase):
+    def cooldown(self, answers: list[tuple]) -> tuple[fc.ClaimRun, fc.Cooldown]:
+        self.fill(game(1), game(2))
+        run = fc.ClaimRun(self.engine, self.engine.current_filter(), self.engine.session(), [], True)
+        wait = fc.Cooldown(run, time.monotonic() + 3600, "limit", [game(2)], probing=True)
+        self.tried: list[list] = []
+
+        def probe(todo, *_a, **_kw):
+            self.tried.append([it.appid for it in todo])
+            return answers.pop(0)
+
+        self.patch(fc, "probe_cooldown_ready", probe)
+        return run, wait
+
+    def test_refused_one_is_tried_first_then_another(self) -> None:
+        _run, wait = self.cooldown([("still_cooldown", None, "x"), ("ready_retry", None, "")])
+        self.assertIsNone(wait.trial("1"))
+        self.assertTrue(wait.trial("1"))
+        self.assertEqual(self.tried, [[2, 1], [1, 2]])
+
+    def test_early_claim_counts(self) -> None:
+        run, wait = self.cooldown([("ready_claimed", game(2), "")])
+        self.assertTrue(wait.trial("1"))
+        self.assertEqual((run.claimed, run.early), (1, 1))
+
+    def test_nothing_left(self) -> None:
+        _run, wait = self.cooldown([("exhausted", None, "")])
+        self.assertIs(wait.trial("1"), False)
+
+    def test_dead_login_in_a_trial(self) -> None:
+        _run, wait = self.cooldown([("auth_error", None, "")])
+        with self.assertRaises(fc._LoginLost):
+            wait.trial("1")
+
+
+class SingleTests(FreeEngineCase):
+    def single(self, item: FreeItem) -> None:
+        self.assertTrue(self.engine.claim_single(item))
+        self.assertTrue(wait_for(lambda: not self.engine._single_keys))
+
+    def test_results(self) -> None:
+        for status, shown in ((CLAIM_OK, CLAIM_OK), (CLAIM_OWNED, CLAIM_OWNED), (CLAIM_RATE_LIMITED,) * 2,
+                              (CLAIM_AUTH_ERROR,) * 2):
+            with self.subTest(status):
+                item = game(100 + len(status))
+                self.patch(fc, "claim_free_license", lambda _sub, _s, st=status: (st, "detail"))
+                self.single(item)
+                self.assertEqual(self.engine.states[item.key][0], shown)
+        self.assertEqual(len(self.handed), 1)
+
+    def test_free_base_game_first(self) -> None:
+        base, dlc = FreeItem(appid=7, name="Base", source="base"), game(1)
+        self.patch(self.engine, "_base_verdict", lambda *_a: (SKIP_CAT_BASE_GAME, "needs base", True, base))
+        self.patch(fc, "resolve_free_subid", lambda _appid, _s: (77, CLAIM_OK))
+        asked: list[int] = []
+
+        def claim(subid, _s):
+            asked.append(subid)
+            return (CLAIM_ERROR, "HTTP 500") if asked == [1001] else (CLAIM_OK, "")
+
+        self.patch(fc, "claim_free_license", claim)
+        self.single(dlc)
+        self.assertEqual(asked, [1001, 77, 1001])
+        self.assertEqual(self.engine.states[dlc.key][0], CLAIM_OK)
+        self.assertTrue({1, 7} <= self.engine.history().appids)
+
+    def test_missing_paid_base_game_is_skipped(self) -> None:
+        self.settings.free_precheck = True
+        self.patch(self.engine, "_base_verdict", lambda *_a: (SKIP_CAT_BASE_GAME, "needs base", True))
+        self.patch(fc, "claim_free_license", mock.Mock(side_effect=AssertionError("must not ask")))
+        self.single(game(1))
+        self.assertEqual(self.engine.skipped_kinds(), {SKIP_CAT_BASE_GAME: 1})
+
+    def test_needs_login(self) -> None:
+        self.settings.free_steam_login_secure = ""
+        self.assertFalse(self.engine.claim_single(game(1)))
+
+
+if __name__ == "__main__":
+    unittest.main()

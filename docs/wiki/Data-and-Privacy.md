@@ -22,6 +22,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |
+| `accounts/` (4.0.2) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
 | `control_….json` (3.9.8) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (per user) | which data folder is active |

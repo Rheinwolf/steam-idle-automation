@@ -25,7 +25,15 @@
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
+| `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): सहज स्क्रॉल, पूरी पंक्तियों पर रुकना, प्रति व्हील-चरण पंक्तियाँ, पंक्ति की ऊँचाई, टेक्स्ट का आकार |
 | `test_appid` | 480 | टेस्ट बटन का गेम |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | चालू / बंद / बंद | बदलने से पहले पूछें / लॉगिन नाम दिखाएँ / बिना याद रखे लॉगिन वाले खाते भी चलने दें (Steam तब पासवर्ड पूछेगा) |
+| `account_after` | `none` (`same`, `last`) | Steam खाते – बदलने के बाद: `none` = कुछ शुरू न करें, `same` = जो चल रहा था उसे जारी रखें, `last` = उस खाते पर जो आख़िर में चला था उसे शुरू करें |
+| `account_parts` | `lists, free, targets, library` | हर खाते के लिए अलग: `lists` = पूरे हुए गेम, `free` = Free Packages का इतिहास, `targets` = खेल-समय और उपलब्धि सेटिंग्स, `library` = अपवाद और लाइब्रेरी फ़िल्टर |
+| `account_start_steam` / `account_silent` / `account_go_online` | चालू / चालू / चालू | बाद में Steam फिर शुरू करें / Steam को छोटा करके शुरू करें / खाते के लिए Steam का ऑफ़लाइन मोड बंद करें |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | बंद / 60 / 120 / 10 | Steam बंद न हो तो ज़बरदस्ती समाप्त करें (क्लाउड सेव अधूरे रह सकते हैं) / Steam के बंद होने तक प्रतीक्षा के सेकंड / साइन-इन की प्रतीक्षा के सेकंड / कितने बैकअप रखें (0 = सभी) |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | सरल शब्दों में सेव फ़ाइलें, चीट मेनू और मॉड (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |

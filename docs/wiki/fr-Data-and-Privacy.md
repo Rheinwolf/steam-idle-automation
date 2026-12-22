@@ -22,6 +22,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `keys_redeemed.json` | clés activées, **masquées** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
 | `steam_idle.log` (+ parties) | fichier journal |
+| `accounts/` (4.0.2) | listes et réglages des comptes non utilisés, un dossier par compte, secrets chiffrés ; `steam_backup/` contient les sauvegardes des réglages de Steam. Le paquet de transfert ne contient que les données de connexion du compte utilisé |
 | `control_….json` (3.9.8) | comment la ligne de commande trouve le programme en cours (port et clé à usage unique, lisible par vous seul, supprimé à la fermeture) |
 | `savegames/`, `collections_backup/` | sauvegardes |
 | `location.json` (par utilisateur) | dossier de données actif |

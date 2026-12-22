@@ -22,6 +22,7 @@
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |
+| `accounts/` (4.0.2) | 目前未使用的帳戶的清單和設定，每個帳戶一個資料夾，機密資訊已加密；`steam_backup/` 中是 Steam 設定的備份。轉移套件只包含目前使用帳戶的登入資料 |
 | `control_….json` (3.9.8) | 命令列如何找到正在執行的程式（連接埠和一次性金鑰，只有你能讀取，程式結束時刪除） |
 | `savegames/`、`collections_backup/` | 備份 |
 | `location.json`（每個使用者） | 當前使用哪個資料資料夾 |

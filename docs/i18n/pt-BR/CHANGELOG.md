@@ -17,6 +17,22 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Também funciona sem ela:** sem área de trabalho, sem GTK 3 ou se a janela não abrir, o menu simples assume. `--yes`, `--all`, `--python` e `--flutter` funcionam como antes, `--classic` pede o menu simples.
 - **Mais limpo:** desinstalar no Linux agora também remove o atalho da área de trabalho, e um Setup não corta mais a conexão de um assistente de IA.
 
+## [4.0.2] – 2026-12-21
+
+### Adicionado – Trocar entre suas contas Steam sem senha
+- **Um clique em vez de entrar de novo:** *Configurações → Contas Steam* mostra as contas que a Steam já lembra neste PC. O programa para o que está rodando, fecha a Steam, define a outra conta e abre a Steam de novo. Senhas nunca são lidas, pedidas nem salvas.
+- **Cada conta guarda o que é dela:** jogos concluídos, histórico dos Free Packages, configurações de tempo de jogo e conquistas, exclusões, chave Web API e login da loja pertencem a uma conta e voltam com ela. Você escolhe o que fica separado. Se um programa troca de conta, o outro acompanha.
+- **Nada se perde:** as duas configurações da Steam são salvas antes de cada troca e restauradas se algo falhar, uma troca interrompida por uma falha é concluída no próximo início, e depois o programa verifica quem realmente entrou.
+- **Depois da troca**, nada começa por padrão; se quiser, o que rodava antes ou o que rodou por último nessa conta. Em *Avançado*: tempos de espera, número de backups, modo offline, abrir a Steam minimizada, mostrar nomes de login (`account_*` no `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Novo – Jogos salvos em texto claro, menu de trapaças e mods
+- **Dinheiro em vez de códigos estranhos:** dinheiro, experiência, cookies ou orbes aparecem como valores simples, com botões rápidos (+1.000.000, ×10, Máx.) e trapaças prontas como “consertar tudo” ou “todas as habilidades”. Primeiros jogos: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trapaças e texto claro:** este novo botão na aba de jogos salvos também mostra os códigos, comandos de console e opções de inicialização dos próprios jogos (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 jogos ao todo) e coloca um jogo salvo concluído no lugar (Tomb Raider 2013, Just Cause 2).
+- **Mods do próprio repositório no GitHub:** instalados, atualizados e removidos com um clique, primeiro o Buckshot Mod Menu. Um instalador só é iniciado se a soma de verificação for igual à do GitHub.
+- **Somente offline:** jogos online ou com anti-cheat continuam bloqueados. Cada jogo salvo é copiado antes de uma mudança e lido de novo depois. Os valores dos caminhões foram conferidos com jogos salvos reais, mas ainda não com o jogo em execução. Opções: `cheats_*` em `config.json`, inclusive descrições de jogos próprias.
+
 ## [3.9.9] – 2026-12-21
 
 ### Novo – Assistentes de IA nos dois programas, com um plugin de verdade para o Claude

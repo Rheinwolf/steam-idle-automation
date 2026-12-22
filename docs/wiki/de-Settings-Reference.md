@@ -25,7 +25,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `remember_window` | an | auf demselben Monitor, an derselben Stelle und in derselben Größe öffnen, maximiert/Vollbild wie zuletzt |
+| `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `test_appid` | 480 | Spiel für den Test-Knopf |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | an / aus / aus | Vor dem Wechsel fragen / Anmeldenamen anzeigen / Auch Konten ohne gemerkten Login erlauben (Steam fragt dann nach dem Passwort) |
+| `account_after` | `none` (`same`, `last`) | Steam-Konten – Nach dem Wechsel: `none` = Nichts starten, `same` = Weitermachen, was vorher lief, `last` = Starten, was auf diesem Konto zuletzt lief |
+| `account_parts` | `lists, free, targets, library` | Für jedes Konto getrennt: `lists` = Erledigte Spiele, `free` = Verlauf der Free Packages, `targets` = Spielzeit- und Achievement-Einstellungen, `library` = Ausschlüsse und Bibliotheksfilter |
+| `account_start_steam` / `account_silent` / `account_go_online` | an / an / an | Steam danach wieder starten / Steam minimiert starten / Offline-Modus von Steam für das Konto ausschalten |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | aus / 60 / 120 / 10 | Steam hart beenden, wenn es sich nicht schließt (Cloud-Spielstände können unvollständig sein) / Sekunden, bis Steam geschlossen sein muss / Sekunden, die auf die Anmeldung gewartet wird / Sicherungen behalten (0 = alle) |
 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |
@@ -105,6 +113,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | Savegame-Editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Spielstände (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Spielstände im Klartext, Cheat-Menü und Mods (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | Sammlungen aufräumen |
 | `collections_auto_rules` | [] | eigene Auto-Regeln für Sammlungen (3.9.6) |
 | `collections_min_size` | 2 | kleinste Sammlung der eingebauten Regeln (3.9.6) |

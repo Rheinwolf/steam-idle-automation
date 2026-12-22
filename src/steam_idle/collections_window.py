@@ -15,20 +15,8 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable, Optional
 
 from . import catalog, collection_rules as cr, collections_tidy, config as cfg, savegames
+from .collection_text import CHOICES, RuleText
 from .i18n import steam_language
-
-# condition field -> text; the rest is "cr_f_<field>"
-FIELD_TEXT = {"kind": "ss_col_kind", "tag": "ss_col_tags", "platform": "ss_col_platforms", "deck": "ss_sort_deck",
-              "reviews": "ss_sort_reviews", "votes": "ss_sort_votes", "price": "ss_sort_price", "f2p": "ss_f2p_short",
-              "cards": "ss_col_cards", "name": "ss_sort_name", "dev": "ss_sort_dev", "pub": "ss_sort_pub",
-              "installed": "coll_installed", "free_license": "coll_kind_free"}
-SPLIT_TEXT = {"": "cr_split_none", "genre": "cr_f_genre", "reviews": "cr_tpl_levels", "kind": "ss_col_kind",
-              "year": "cr_f_year", "dev": "ss_sort_dev", "deck": "ss_sort_deck"}
-OP_TEXT = {"is": "cr_op_is", "not": "cr_op_not", "has": "cr_op_has", "hasnot": "cr_op_hasnot",
-           "yes": "cr_op_yes", "no": "cr_op_no"}
-OP_SIGN = {">=": "≥", "<=": "≤", "=": "="}
-LIST_FIELDS = ("kind", "platform", "deck", "genre")      # values picked from a menu instead of typed
-
 
 class CollectionsWindowMixin:
     """Builds and drives the collections window. Expects the attributes of :class:`app.App`."""
@@ -48,57 +36,9 @@ class CollectionsWindowMixin:
             folder = None
         return steam, account, folder
 
-    # -- texts -----------------------------------------------------------------------------------
-    def _cr_field_text(self, name: str) -> str:
-        return "VR" if name == "vr" else self.t(FIELD_TEXT.get(name, f"cr_f_{name}"))
-
-    def _cr_split_text(self, split: str) -> str:
-        return self.t(SPLIT_TEXT.get(split, f"cr_split_{split}"))
-
-    def _cr_value_name(self, name: str, value: Any) -> str:
-        if name == "kind":
-            return self.t(f"ss_row_kind_{value}")
-        if name == "platform":
-            return self.t(f"ss_plat_{value}")
-        if name == "deck":
-            return self.t(f"cr_deck_{value}")
-        if name == "cat":
-            return self._ss_tag_names().cat_name(value)
-        return self._cr_tag_name(value)
-
-    def _cr_tag_name(self, tagid: int) -> str:
-        return self._ss_tag_names().tags.get(tagid) or cr.GENRES.get(tagid) or f"#{tagid}"
-
-    def _cr_label(self, key: str) -> str:
-        """Names of the part collections (see ``cr.split_keys``)."""
-        if key.startswith("pt_"):
-            return self.t(f"coll_{key}")
-        if key == "kind_no_store":
-            return self.t("ss_row_kind_no_store")
-        if key.startswith("kind_") and key != "kind_other":
-            return self.t(f"ss_{key}")
-        return self.t(f"cr_{key}")
-
-    def _cr_cond_text(self, cond: dict) -> str:
-        name, op, value = cond["f"], cond["op"], cond["v"]
-        field = self._cr_field_text(name)
-        typ = cr.FIELDS[name]
-        if typ == cr.NUMBER:
-            return f"{field} {OP_SIGN[op]} {value:g}" if isinstance(value, float) else f"{field} {OP_SIGN[op]} {value}"
-        if typ == cr.FLAG:
-            return f"{field}: {self.t(OP_TEXT[op])}"
-        if typ == cr.CHOICE:
-            value = ", ".join(self._cr_value_name(name, v) for v in value)
-        return f"{field} {self.t(OP_TEXT[op])} {value or '…'}"
-
-    def _cr_rule_text(self, rule: dict) -> str:
-        joint = "  +  " if rule["match"] == "all" else "  /  "
-        parts = [joint.join(self._cr_cond_text(c) for c in rule["conds"]) or self.t("cr_no_conds")]
-        if rule["split"]:
-            parts.append(f"{self.t('cr_split')} {self._cr_split_text(rule['split'])}")
-        if rule["limit"]:
-            parts.append(f"{self.t('cr_limit')} {rule['limit']}")
-        return " · ".join(parts)
+    @property
+    def _cr_text(self) -> RuleText:
+        return RuleText(self.t, self._ss_tag_names)
 
     # -- the window ------------------------------------------------------------------------------
     def _open_collections(self) -> None:
@@ -187,7 +127,7 @@ class CollectionsWindowMixin:
             auto_tree.delete(*auto_tree.get_children())
             for i, rule in enumerate(auto_rules()):
                 auto_tree.insert("", "end", iid=str(i), values=("✓" if rule["on"] else "–", rule["name"],
-                                                                self._cr_rule_text(rule)))
+                                                                self._cr_text.rule(rule)))
             if select is not None and auto_rules():
                 iid = str(max(0, min(select, len(auto_rules()) - 1)))
                 auto_tree.selection_set(iid)
@@ -331,8 +271,8 @@ class CollectionsWindowMixin:
             for c in state["existing"]:
                 if not c.own:
                     mine.setdefault(c.name, set()).update(c.added)
-            return cr.Facts(store=state["store"], installed=installed, mine=mine, label=self._cr_label,
-                            tag_name=self._cr_tag_name)
+            return cr.Facts(store=state["store"], installed=installed, mine=mine, label=self._cr_text.label,
+                            tag_name=self._cr_text.tag)
 
         def show() -> None:
             if state["closed"]:
@@ -582,7 +522,7 @@ class CollectionsWindowMixin:
                             command=lambda: later()).pack(side="left", padx=(10, 0))
 
         fields = list(cr.FIELDS)
-        field_texts = [self._cr_field_text(f) for f in fields]
+        field_texts = [self._cr_text.field(f) for f in fields]
         conds_box = ttk.Frame(frame)
         conds_box.pack(fill="x")
         none_label = ttk.Label(conds_box, text=t("cr_no_conds"), style="Muted.TLabel")
@@ -615,15 +555,14 @@ class CollectionsWindowMixin:
                 typ = cr.FIELDS[name]
                 row.update(field=name, picked={}, text=None)
                 ops = cr.OPS[typ]
-                op_box.configure(values=[OP_SIGN[o] if o in OP_SIGN else t(OP_TEXT[o]) for o in ops])
+                op_box.configure(values=[self._cr_text.op(o) for o in ops])
                 op_box.current(ops.index(op) if op in ops else 0)
                 for child in holder.winfo_children():
                     child.destroy()
                 if typ == cr.FLAG:
                     return
-                if name in LIST_FIELDS:
-                    options: list[Any] = list({"kind": cr.KIND_VALUES, "platform": cr.PLATFORM_VALUES,
-                                               "deck": cr.DECK_VALUES, "genre": tuple(cr.GENRES)}[name])
+                if name in CHOICES:
+                    options: list[Any] = list(CHOICES[name])
                     chosen = set(value or ())
                     options += [v for v in sorted(chosen, key=str) if v not in options]
                     button = ttk.Menubutton(holder, style="Compact.TButton")
@@ -631,10 +570,10 @@ class CollectionsWindowMixin:
                     picked = {v: tk.BooleanVar(value=v in chosen) for v in options}
 
                     def label() -> None:
-                        on = [self._cr_value_name(name, v) for v, var in picked.items() if var.get()]
+                        on = [self._cr_text.value(name, v) for v, var in picked.items() if var.get()]
                         button.configure(text=(", ".join(on[:4]) + (" …" if len(on) > 4 else "")) or "…")
                     for v, var in picked.items():
-                        menu.add_checkbutton(label=self._cr_value_name(name, v), variable=var,
+                        menu.add_checkbutton(label=self._cr_text.value(name, v), variable=var,
                                              command=lambda: (label(), later()))
                     button["menu"] = menu
                     button.pack(side="left")
@@ -642,7 +581,7 @@ class CollectionsWindowMixin:
                     row["picked"] = picked
                     return
                 if name in cr.ID_FIELDS:
-                    parts = [self._cr_value_name(name, v) for v in value or ()]
+                    parts = [self._cr_text.value(name, v) for v in value or ()]
                     value = ", ".join(f"#{v}" if "," in p else p for v, p in zip(value or (), parts))
                 text = tk.StringVar(value="" if value is None else f"{value:g}" if isinstance(value, float) else str(value))
                 text.trace_add("write", lambda *_: later())
@@ -668,7 +607,7 @@ class CollectionsWindowMixin:
         split_row = ttk.Frame(frame)
         split_row.pack(fill="x", pady=(10, 0))
         ttk.Label(split_row, text=t("cr_split")).pack(side="left")
-        split_box = ttk.Combobox(split_row, values=[self._cr_split_text(x) for x in cr.SPLITS], state="readonly",
+        split_box = ttk.Combobox(split_row, values=[self._cr_text.split(x) for x in cr.SPLITS], state="readonly",
                                  width=30)
         split_box.current(cr.SPLITS.index(base["split"]))
         split_box.pack(side="left", padx=(6, 0))

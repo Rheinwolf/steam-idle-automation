@@ -11,6 +11,7 @@ import 'free_filter.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'account_switch.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -126,12 +127,14 @@ class AppConfig {
     this.scheduleLog = true,
     this.scheduleApplyParallel = true,
     this.otherDevice = const OdOptions(),
+    this.accounts,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
     this.savegameLudusavi = const {},
     this.saveEditor = const {},
     this.saveTab = const {},
+    this.cheats = const {},
     this.storeSearch = const {},
     this.freeFilter = const {},
     this.collectionsRules = const ['tag', 'playtime'],
@@ -368,6 +371,9 @@ class AppConfig {
   /// v3.9.5: pause while playing on another device (see other_device.dart; same keys as Python).
   final OdOptions otherDevice;
 
+  /// v4.0.2: switching between Steam accounts (see account_switch.dart; same keys as Python).
+  final AccOptions? accounts;
+
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
   final String steamLibrary;
@@ -384,6 +390,7 @@ class AppConfig {
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
   final Map<String, dynamic> saveTab; // v3.9.0: savegame tab options (savetab_*)
+  final Map<String, dynamic> cheats; // v4.0.0: plain-text values and cheats (cheats_*)
 
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
@@ -619,6 +626,22 @@ class ConfigStore {
         copied.add(name);
       } catch (_) {}
     }
+    // v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)
+    try {
+      final accounts = Directory('$sourceDir${sep}accounts');
+      if (accounts.existsSync()) {
+        final files = [
+          for (final e in accounts.listSync())
+            if (e is File) e else if (e is Directory) ...e.listSync().whereType<File>(),
+        ];
+        for (final f in files.where((f) => f.path.endsWith('.json'))) {
+          final dst = File('$targetDir$sep${f.path.substring(source.path.length + 1)}');
+          if (!overwrite && dst.existsSync()) continue;
+          dst.parent.createSync(recursive: true);
+          f.copySync(dst.path);
+        }
+      }
+    } catch (_) {}
     return copied;
   }
 
@@ -793,6 +816,7 @@ class ConfigStore {
             scheduleLog: raw['schedule_log'] != false,
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             otherDevice: OdOptions.fromConfig(raw),
+            accounts: AccOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
@@ -807,6 +831,10 @@ class ConfigStore {
             saveTab: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('savetab_')) key: value
+            },
+            cheats: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('cheats_')) key: value
             },
             storeSearch: {
               for (final MapEntry(:key, :value) in raw.entries)

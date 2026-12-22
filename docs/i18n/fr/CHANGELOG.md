@@ -17,6 +17,22 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Fonctionne aussi sans elle :** sans bureau, sans GTK 3 ou si la fenêtre ne s'ouvre pas, le menu simple prend le relais. `--yes`, `--all`, `--python` et `--flutter` fonctionnent comme avant, `--classic` demande le menu simple.
 - **Plus propre :** la désinstallation sous Linux supprime aussi le raccourci du bureau, et un Setup ne coupe plus la connexion d'un assistant IA.
 
+## [4.0.2] – 2026-12-21
+
+### Ajouté – Changer de compte Steam sans mot de passe
+- **Un clic au lieu d'une connexion :** *Paramètres → Comptes Steam* affiche les comptes que Steam a déjà mémorisés sur ce PC. Le programme arrête ce qui tourne, ferme Steam, règle l'autre compte et relance Steam. Les mots de passe ne sont jamais lus, demandés ni enregistrés.
+- **Chaque compte garde ses données :** jeux terminés, historique des Free Packages, réglages de temps de jeu et de succès, exclusions, clé Web API et connexion au magasin appartiennent à un compte et reviennent avec lui. Vous choisissez ce qui reste séparé. Si un programme change de compte, l'autre suit.
+- **Rien ne se perd :** les deux réglages de Steam sont sauvegardés avant chaque changement et remis en place en cas d'erreur, un changement interrompu par un plantage est terminé au démarrage suivant, puis le programme vérifie qui est vraiment connecté.
+- **Après le changement**, rien ne démarre par défaut ; au choix, ce qui tournait avant ou ce qui tournait en dernier sur ce compte. Sous *Avancé* : temps d'attente, nombre de sauvegardes, mode hors ligne, Steam réduit au démarrage, noms de connexion (`account_*` dans `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Ajouté – Sauvegardes en clair, menu de triche et mods
+- **De l'argent, pas du charabia :** argent, expérience, cookies ou orbes s'affichent comme des valeurs simples, avec des boutons rapides (+1 000 000, ×10, Max) et des triches prêtes comme « tout réparer » ou « toutes les compétences ». Premiers jeux : Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Triches & texte clair :** ce nouveau bouton de l'onglet Sauvegardes montre aussi les codes, commandes de console et options de lancement propres aux jeux (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 jeux en tout) et met en place une sauvegarde terminée (Tomb Raider 2013, Just Cause 2).
+- **Mods depuis leur propre dépôt GitHub :** installés, mis à jour et supprimés en un clic, d'abord le Buckshot Mod Menu. Un programme d'installation n'est lancé que si sa somme de contrôle correspond à celle de GitHub.
+- **Hors ligne uniquement :** les jeux en ligne ou avec anti-triche restent verrouillés. Chaque sauvegarde est copiée avant une modification et relue ensuite. Les valeurs des camions ont été vérifiées avec de vraies sauvegardes, mais pas encore dans le jeu lancé. Options : `cheats_*` dans `config.json`, y compris vos propres descriptions de jeux.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nouveau – Assistants IA dans les deux programmes, avec un vrai plugin Claude

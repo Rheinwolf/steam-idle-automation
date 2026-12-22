@@ -25,7 +25,15 @@
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
+| `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | 켜짐 / 꺼짐 / 꺼짐 | 전환하기 전에 묻기 / 로그인 이름 표시 / 로그인이 기억되지 않은 계정도 허용(Steam이 비밀번호를 묻습니다) |
+| `account_after` | `none` (`same`, `last`) | Steam 계정 – 전환한 뒤: `none` = 아무것도 시작하지 않기, `same` = 실행하던 기능 계속하기, `last` = 그 계정에서 마지막으로 실행한 기능 시작 |
+| `account_parts` | `lists, free, targets, library` | 계정마다 따로 보관: `lists` = 완료한 게임, `free` = Free Packages 기록, `targets` = 플레이 시간 및 도전 과제 설정, `library` = 제외 목록과 라이브러리 필터 |
+| `account_start_steam` / `account_silent` / `account_go_online` | 켜짐 / 켜짐 / 켜짐 | 이후 Steam 다시 시작 / Steam을 최소화하여 시작 / 계정의 Steam 오프라인 모드 끄기 |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 꺼짐 / 60 / 120 / 10 | Steam이 닫히지 않으면 강제 종료(클라우드 저장이 불완전할 수 있음) / Steam이 닫힐 때까지 기다리는 시간(초) / 로그인을 기다리는 시간(초) / 보관할 백업 수(0 = 모두) |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 알아보기 쉬운 세이브, 치트 메뉴와 모드 (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
 | `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
 | `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |

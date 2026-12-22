@@ -25,7 +25,15 @@
 | `close_action` | اسأل | ما يفعله زر X في النافذة: `ask` (اسأل)، `tray` (يواصل العمل بجانب الساعة) أو `quit` (إنهاء) |
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
 | `remember_window` | تشغيل | الفتح على الشاشة نفسها وفي المكان والحجم نفسيهما، مكبّرة/ملء الشاشة كما في المرة السابقة |
+| `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): التمرير السلس، التوقف عند صفوف كاملة، عدد الصفوف لكل نقرة عجلة، ارتفاع الصف، حجم النص |
 | `test_appid` | 480 | لعبة زر الاختبار |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | مفعّل / معطّل / معطّل | السؤال قبل التبديل / إظهار أسماء تسجيل الدخول / السماح أيضًا بالحسابات دون دخول محفوظ (سيطلب Steam كلمة المرور) |
+| `account_after` | `none` (`same`, `last`) | حسابات Steam – بعد التبديل: `none` = عدم بدء أي شيء, `same` = متابعة ما كان يعمل, `last` = بدء آخر ما عمل على ذلك الحساب |
+| `account_parts` | `lists, free, targets, library` | منفصل لكل حساب: `lists` = الألعاب المكتملة, `free` = سجل Free Packages, `targets` = إعدادات وقت اللعب والإنجازات, `library` = الاستثناءات ومرشحات المكتبة |
+| `account_start_steam` / `account_silent` / `account_go_online` | مفعّل / مفعّل / مفعّل | تشغيل Steam مجددًا بعد ذلك / تشغيل Steam مصغّرًا / إيقاف وضع عدم الاتصال في Steam للحساب |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | معطّل / 60 / 120 / 10 | إنهاء Steam بالقوة إذا لم يُغلق (قد تكون الحفظات السحابية ناقصة) / ثواني الانتظار حتى يُغلق Steam / ثواني انتظار تسجيل الدخول / عدد النسخ المحفوظة (0 = الكل) |
 
 ## المكتبة
 | المفتاح | الافتراضي | المعنى |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | ملفات حفظ بنص واضح وقائمة غش وتعديلات (4.0.0) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |

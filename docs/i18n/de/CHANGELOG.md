@@ -17,6 +17,22 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Geht auch ohne:** Ohne Desktop, ohne GTK 3 oder wenn das Fenster nicht aufgeht, übernimmt das einfache Menü. `--yes`, `--all`, `--python` und `--flutter` funktionieren wie bisher, `--classic` holt das einfache Menü.
 - **Aufgeräumter:** Die Deinstallation unter Linux entfernt jetzt auch die Desktop-Verknüpfung, und ein Setup trennt nicht mehr die Verbindung eines KI-Assistenten.
 
+## [4.0.2] – 2026-12-21
+
+### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln
+- **Ein Klick statt Anmelden:** *Einstellungen → Steam-Konten* zeigt die Konten, die sich Steam auf diesem PC schon gemerkt hat. Das Programm stoppt, was läuft, schließt Steam, stellt das andere Konto ein und startet Steam neu. Passwörter werden nie gelesen, abgefragt oder gespeichert.
+- **Jedes Konto behält seine Sachen:** erledigte Spiele, Verlauf der Free Packages, Spielzeit- und Achievement-Einstellungen, Ausschlüsse, Web-API-Key und Store-Login gehören zu einem Konto und sind beim Zurückwechseln wieder da. Du wählst, was getrennt bleibt. Wechselt das eine Programm, zieht das andere mit.
+- **Nichts geht verloren:** Die beiden Steam-Einstellungen werden vor jedem Wechsel gesichert und bei einem Fehler zurückgelegt, ein durch einen Absturz unterbrochener Wechsel wird beim nächsten Start beendet, und danach prüft das Programm, wer wirklich angemeldet ist.
+- **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Neu – Spielstände im Klartext, Cheat-Menü und Mods
+- **Geld statt Kauderwelsch:** Geld, Erfahrung, Kekse oder Orbs stehen als einfache Werte da, mit Schnellknöpfen (+1.000.000, ×10, Max) und fertigen Cheats wie „alles reparieren“ oder „alle Fähigkeiten“. Erste Spiele: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Cheats & Klartext:** Der neue Knopf im Reiter Spielstände zeigt auch die Codes, Konsolenbefehle und Startoptionen, die die Spiele selbst mitbringen (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, insgesamt 20 Spiele), und setzt einen fertigen Spielstand ein (Tomb Raider 2013, Just Cause 2).
+- **Mods aus dem eigenen GitHub-Repository:** mit einem Klick installiert, aktualisiert und entfernt, zuerst das Buckshot Mod Menu. Ein Setup startet nur, wenn seine Prüfsumme zu der von GitHub passt.
+- **Nur offline:** Online-Spiele und Spiele mit Anti-Cheat bleiben gesperrt. Jeder Spielstand wird vor einer Änderung gesichert und danach noch einmal gelesen. Die Truck-Werte sind mit echten Spielständen geprüft, aber noch nicht im laufenden Spiel. Optionen: `cheats_*` in `config.json`, auch eigene Spielbeschreibungen.
+
 ## [3.9.9] – 2026-12-21
 
 ### Neu – KI-Assistenten in beiden Programmen, mit echtem Claude-Plugin

@@ -25,7 +25,15 @@
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `test_appid` | 480 | テストボタン用のゲーム |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | オン / オフ / オフ | 切り替える前に確認する / ログイン名を表示する / ログインが記憶されていないアカウントも許可する（Steam がパスワードを尋ねます） |
+| `account_after` | `none` (`same`, `last`) | Steam アカウント – 切り替えた後: `none` = 何も開始しない, `same` = 実行していたものを続ける, `last` = そのアカウントで最後に実行していたものを開始 |
+| `account_parts` | `lists, free, targets, library` | アカウントごとに分けるもの: `lists` = 完了したゲーム, `free` = Free Packages の履歴, `targets` = プレイ時間と実績の設定, `library` = 除外とライブラリのフィルター |
+| `account_start_steam` / `account_silent` / `account_go_online` | オン / オン / オン | その後 Steam を再起動する / Steam を最小化して起動する / アカウントの Steam オフラインモードを解除する |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | オフ / 60 / 120 / 10 | Steam が終了しない場合は強制終了する（クラウドセーブが不完全になる可能性があります） / Steam の終了を待つ秒数 / サインインを待つ秒数 / 残すバックアップの数（0 = すべて） |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | セーブデータエディター (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 セーブデータ (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | わかりやすいセーブデータ編集、チートメニュー、MOD (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
 | `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
 | `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |

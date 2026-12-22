@@ -17,6 +17,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Funziona anche senza:** senza desktop, senza GTK 3 o se la finestra non si apre, subentra il menu semplice. `--yes`, `--all`, `--python` e `--flutter` funzionano come prima, `--classic` richiede il menu semplice.
 - **Più pulito:** la disinstallazione su Linux rimuove anche il collegamento sul desktop, e un Setup non interrompe più la connessione di un assistente IA.
 
+## [4.0.2] – 2026-12-21
+
+### Aggiunto – Passare da un tuo account Steam all'altro senza password
+- **Un clic invece dell'accesso:** *Impostazioni → Account Steam* mostra gli account che Steam ricorda già su questo PC. Il programma ferma ciò che è in corso, chiude Steam, imposta l'altro account e riavvia Steam. Le password non vengono mai lette, chieste o salvate.
+- **Ogni account conserva le sue cose:** giochi finiti, cronologia dei Free Packages, impostazioni di tempo di gioco e achievement, esclusioni, chiave Web API e accesso al negozio appartengono a un account e tornano con lui. Scegli tu cosa tenere separato. Se un programma cambia account, l'altro lo segue.
+- **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
+- **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Novità – Salvataggi in chiaro, menu trucchi e mod
+- **Denaro invece di geroglifici:** denaro, esperienza, biscotti o sfere appaiono come valori semplici, con pulsanti rapidi (+1.000.000, ×10, Max) e trucchi pronti come «ripara tutto» o «tutte le abilità». Primi giochi: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trucchi e testo chiaro:** questo nuovo pulsante nella scheda dei salvataggi mostra anche i codici, i comandi della console e le opzioni di avvio dei giochi stessi (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 giochi in tutto) e inserisce un salvataggio completato (Tomb Raider 2013, Just Cause 2).
+- **Mod dal proprio repository GitHub:** installate, aggiornate e rimosse con un clic, per prima il Buckshot Mod Menu. Un programma di installazione parte solo se il suo checksum corrisponde a quello di GitHub.
+- **Solo offline:** i giochi online o con anti-cheat restano bloccati. Ogni salvataggio viene copiato prima di una modifica e riletto dopo. I valori dei camion sono stati verificati con salvataggi reali, ma non ancora nel gioco in esecuzione. Opzioni: `cheats_*` in `config.json`, comprese descrizioni di giochi proprie.
+
 ## [3.9.9] – 2026-12-21
 
 ### Novità – Assistenti IA in entrambi i programmi, con un vero plugin per Claude

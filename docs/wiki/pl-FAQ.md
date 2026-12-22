@@ -11,6 +11,9 @@ Nie. Przydaje się tylko *jedna* zainstalowana gra, bo pożyczany jest jej `stea
 **Czy mogę w tym czasie normalnie grać?**
 Tak. Od 3.1.6 idle wstrzymuje się, gdy sam grasz. Znajomi mogą widzieć idlowaną grę jako „w grze”. Od 3.9.5 także wtedy, gdy grasz na innym urządzeniu, np. na Steam Decku.
 
+**Czy mogę używać kilku kont Steam?**
+Tak, od 4.0.2: *Ustawienia → Konta Steam* przełącza bez hasła między kontami, które Steam już pamięta. Zalogowane jest zawsze tylko jedno konto, więc idle działa też tylko na jednym.
+
 **Dlaczego 30 gier, a nie więcej?**
 Steam pozwala na 32 jednocześnie na konto. 30 zostawia ci zapas.
 

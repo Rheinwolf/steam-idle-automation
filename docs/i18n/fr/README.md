@@ -272,6 +272,9 @@ steam-idle serve playtime
 | 3.9.7 | Rythme de déblocage comme une vraie partie : ordre et pauses d'après les taux mondiaux ou le profil public d'un ami | ✅ |
 | 3.9.8 | Ligne de commande et mode serveur sans fenêtre, plus une image Docker avec Steam | ✅ |
 | 3.9.9 | Assistants IA aussi dans le programme Flutter ; vrai plugin Claude dans chaque version ; fenêtre de connexion avec voyants | ✅ |
+| 4.0.0 | Sauvegardes en clair, menu de triche pour 20 jeux, mods depuis leur propre dépôt GitHub (jeux hors ligne uniquement) | ✅ |
+| 4.0.1 | Nouvelle fenêtre Python (Qt) avec designs, lumière tournante et défilement fluide ; la fenêtre classique reste disponible | ✅ |
+| 4.0.2 | Changer entre ses propres comptes Steam sans mot de passe ; chaque compte avec ses listes et réglages | ✅ |
 | 4.0.3 | Un Setup animé pour Linux : les deux programmes, x86_64 et ARM64 dans un seul fichier | ✅ |
 
 ## Communauté
@@ -285,3 +288,5 @@ Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourne
 ## Licence
 
 [MIT](../../../LICENSE) – seul le texte anglais de la licence a valeur juridique.
+
+Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT.

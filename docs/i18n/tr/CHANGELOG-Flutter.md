@@ -9,6 +9,16 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +3 (`installer_ui/test/linux_test.dart`)
 
+## [4.0.2] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +9 (`flutter_preview/test/account_switch_test.dart`)
+
+## [4.0.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +12 (`flutter_preview/test/game_cheats_test.dart`)
+
 ## [3.9.9] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
@@ -220,6 +230,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **İki sayım, her biri açılıp kapatılabilir:** *Tüm kütüphane*, sahip olduğun her oyunun her başarımını toplar (eskisi gibi). *Steam profili gibi*, mağaza sayfasında "Steam is learning about this game" yazan oyunları dışarıda bırakır – Steam bunları profildeki başarım ve tamamlanan oyun sayılarına katmaz, profilin daha az göstermesinin nedeni budur. İki anahtar da Ayarlar'da *Doğal açma*'nın yanında; *Neden iki sayı?* ayrıntılı açıklar.
 - **Uygulama bunu nasıl anlar:** 100'den fazla başarım ya da Steam Koleksiyon Kartları her zaman sayılır; aksi hâlde mağaza sayfası bir kez okunur (Steam engellemesin diye her 2 saniyede bir sayfa) ve `profile_features_cache.json` içinde hatırlanır (iki program da kullanır).
 - **Testler:** 4 yeni test (`profile_features_test.dart`), toplam 226.
+
 ## [3.5.1] – 2026-12-20
 
 ### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre
@@ -234,6 +245,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Her şey için tek bir bitiş zamanı:** Oynama süresi, Başarımlar ve Free Packages görünümlerinde yeni bir *Toplam (tüm modlar)* kutucuğu, Free Packages her şeyi alana, tüm başarımlar açılana ve her oyun hedef saatine ulaşana kadar ne kadar süre kaldığını gösterir. Modlar yan yana çalışır; bu yüzden üç ETA'nın toplamı değil, en yavaş modun bittiği andır – tarihin hemen yanında yazan *darboğaz*.
 - **Bilerek paralel hesaplanır:** alınan oyunlar ölçülen Free Packages hızında gelir, başarımı olan bir oyun önce açılır, sonra idle edilir, Başarımlar ve Oynama süresi kendi sınırlarını korur ve Steam'in 32 yerini paylaşır. Günlük ritmin çalışma süresini gerçek bir tarihe çevirir. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir. Adım adım hesap için fareyle üzerine gel.
 - **Testler:** 12 yeni test (`total_eta_test.dart`, Python programıyla aynı durumlar), toplam 218.
+
 ## [3.4.9] – 2026-12-20
 
 ### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
@@ -365,6 +377,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
 - **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
 - **Testler:** 5 yeni test (`stats_dashboard_test.dart`), toplam 164.
+
 ## [3.2.8] – 2026-12-19
 
 ### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
@@ -411,6 +424,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Oyun kayıtları:** Ayarlar'daki yeni düğme, bu bilgisayarda Steam Cloud kaydı olan her oyunu listeler (dosyalar, boyut, son değişiklik). Seçilen ya da tüm oyunları istediğin bir klasöre ZIP dosyası olarak yedekle, oyun başına en yeni N tanesini sakla ve istediğin yedeği geri yükle. Başka bir bilgisayara taşımak için klasörü kopyala, orada seç ve geri yükle. İki uygulama da aynı ZIP biçimini kullanır.
 - **Güvenli geri yükleme:** her geri yüklemeden önce mevcut dosyalar yedeklenir (bu güvenlik kopyaları asla silinmez), yedekte olmayan dosyalara dokunulmaz, ZIP içindeki güvensiz yollar reddedilir ve Steam hâlâ açıksa uygulama uyarır.
 - **Testler:** 5 yeni test (`savegames_test.dart`), toplam 134.
+
 ## [3.2.1] – 2026-12-19
 
 ### Güvenlik – Şifreli telefon kumandası

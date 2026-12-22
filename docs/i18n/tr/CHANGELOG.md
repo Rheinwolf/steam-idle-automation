@@ -17,6 +17,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Onsuz da çalışır:** masaüstü yoksa, GTK 3 yoksa veya pencere açılmazsa basit menü devreye girer. `--yes`, `--all`, `--python` ve `--flutter` eskisi gibi çalışır, `--classic` basit menüyü açar.
 - **Daha düzenli:** Linux'ta kaldırma artık masaüstü kısayolunu da siler ve Setup bir yapay zekâ asistanının bağlantısını artık kesmez.
 
+## [4.0.2] – 2026-12-21
+
+### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
+- **Giriş yapmak yerine tek tık:** *Ayarlar → Steam hesapları*, Steam'in bu bilgisayarda zaten hatırladığı hesapları gösterir. Program çalışanları durdurur, Steam'i kapatır, diğer hesabı ayarlar ve Steam'i yeniden başlatır. Parolalar asla okunmaz, sorulmaz veya kaydedilmez.
+- **Her hesap kendi verilerini korur:** biten oyunlar, Free Packages geçmişi, oyun süresi ve başarım ayarları, hariç tutulanlar, Web API anahtarı ve mağaza girişi tek bir hesaba aittir ve onunla geri gelir. Neyin ayrı tutulacağını sen seçersin. Bir program hesap değiştirirse diğeri de onu izler.
+- **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
+- **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
+
+## [4.0.0] – 2026-12-21
+
+### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar
+- **Anlamsız karakterler yerine para:** para, deneyim, kurabiye veya küreler sade değerler olarak görünür; hızlı düğmeler (+1.000.000, ×10, Maks.) ve “her şeyi onar” ya da “tüm beceriler” gibi hazır hileler vardır. İlk oyunlar: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Hileler ve düz metin:** kayıtlar sekmesindeki bu yeni düğme, oyunların kendi kodlarını, konsol komutlarını ve başlatma seçeneklerini de gösterir (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, toplam 20 oyun) ve tamamlanmış bir kaydı yerine koyar (Tomb Raider 2013, Just Cause 2).
+- **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
+- **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
+
 ## [3.9.9] – 2026-12-21
 
 ### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi

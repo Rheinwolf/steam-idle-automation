@@ -25,7 +25,15 @@
 | `close_action` | спрашивать | что делает X окна: `ask` (спрашивать), `tray` (работать дальше у часов) или `quit` (выйти) |
 | `minimize_to_tray` | выкл. | кнопка «Свернуть» тоже прячет окно у часов |
 | `remember_window` | вкл. | открывать на том же мониторе, в том же месте и размере, развёрнутым/на весь экран, как в прошлый раз |
+| `ui_window` | `qt` | Python (4.0.1): какое окно открывается, `qt` (новое, рекомендуется) или `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): оформление, свои цвета и бегущий свет (место, вид, цвета, скорость, ширина …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): плавная прокрутка, остановка на целых строках, строк за щелчок колеса, высота строки, размер текста |
 | `test_appid` | 480 | игра для кнопки теста |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | вкл / выкл / выкл | Спрашивать перед переходом / Показывать имена для входа / Разрешить и аккаунты без запомненного входа (Steam спросит пароль) |
+| `account_after` | `none` (`same`, `last`) | Аккаунты Steam – После перехода: `none` = Ничего не запускать, `same` = Продолжить то, что работало, `last` = Запустить то, что последним работало на этом аккаунте |
+| `account_parts` | `lists, free, targets, library` | Отдельно для каждого аккаунта: `lists` = Завершённые игры, `free` = История Free Packages, `targets` = Настройки времени игры и достижений, `library` = Исключения и фильтры библиотеки |
+| `account_start_steam` / `account_silent` / `account_go_online` | вкл / вкл / вкл | Затем снова запустить Steam / Запускать Steam свёрнутым / Отключать автономный режим Steam для аккаунта |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | выкл / 60 / 120 / 10 | Принудительно завершить Steam, если он не закрывается (облачные сохранения могут быть неполными) / Сколько секунд ждать закрытия Steam / Сколько секунд ждать входа / Сколько копий хранить (0 = все) |
 
 ## Библиотека
 | Ключ | По умолчанию | Значение |
@@ -105,6 +113,7 @@
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Сохранения понятным языком, меню читов и моды (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок в коллекциях |
 | `collections_auto_rules` | [] | свои автоправила для коллекций (3.9.6) |
 | `collections_min_size` | 2 | наименьшая коллекция встроенных правил (3.9.6) |

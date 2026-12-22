@@ -284,6 +284,9 @@ steam-idle serve playtime
 | 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
 | 3.9.8 | Command line and server mode without a window, plus a Docker image with Steam | ✅ |
 | 3.9.9 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
+| 4.0.0 | Savegames in plain words, cheat menu for 20 games, mods from their own GitHub repository (offline games only) | ✅ |
+| 4.0.1 | New Python window (Qt) with designs, running light and smooth scrolling; the classic window stays available | ✅ |
+| 4.0.2 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
 | 4.0.3 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
 
 ## For developers
@@ -311,3 +314,5 @@ This project is meant for use with **your own** Steam account only. Idling playt
 ## License
 
 [MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.
+
+The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT.

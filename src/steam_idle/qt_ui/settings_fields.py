@@ -1,0 +1,550 @@
+"""What the settings page shows, as plain data (no Qt in here, so it can be tested anywhere).
+
+Every entry names one key of :class:`steam_idle.config.Settings`; the page draws the fitting
+control for it. A new option therefore needs one line here, not a new piece of window.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Callable, Optional
+
+from .. import config as cfg
+from .. import account_switch, other_device, play_detect, price_target, stats_editor
+from .. import unlock_pacing as up
+from ..config import STEAM_PARALLEL_LIMIT, Settings
+from ..eta import format_eta_duration
+from ..freepackages import STEAM_FREE_HOURLY_LIMIT
+from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES
+
+SWITCH, NUMBER, CHOICE, TEXT, SECRET, IDS, WORDS, MULTI = (
+    "switch", "number", "choice", "text", "secret", "ids", "words", "multi")
+Tr = Callable[..., str]
+When = Optional[Callable[[Settings], bool]]
+
+
+@dataclass(frozen=True)
+class Field:
+    key: str
+    kind: str = SWITCH
+    label: str = ""                         # text key, "" = same as the setting
+    hint: str = ""
+    low: float = 0
+    high: float = 0
+    step: float = 1
+    digits: int = 0                         # > 0: decimal number
+    choices: tuple = ()                     # (value, text key) pairs
+    when: When = None                       # hidden while this says no
+    needs: When = None                      # greyed out while this says no
+    check: Optional[Callable[[str], bool]] = None    # is this text allowed?
+    clean: Optional[Callable[[str], Any]] = None     # text -> value
+
+    @property
+    def text(self) -> str:
+        return self.label or self.key
+
+    @property
+    def default(self) -> Any:
+        return getattr(cfg.Settings(), self.key)
+
+
+@dataclass(frozen=True)
+class Note:
+    """A line that explains what the current values mean together."""
+    text: Callable[[Tr, Settings], str]
+    warn: When = None
+
+
+@dataclass(frozen=True)
+class Part:
+    """A block with its own code (QR code, rule list, table …), see settings_parts.py."""
+    name: str
+    words: tuple = ()                       # text keys the search looks through
+
+
+@dataclass(frozen=True)
+class Section:
+    title: str = ""                         # text key
+    items: tuple = ()
+    hint: str = ""
+    advanced: bool = False                  # folded under "Advanced"
+
+
+@dataclass(frozen=True)
+class Group:
+    key: str
+    title: str
+    icon: str                               # name of a FluentIcon
+    sections: tuple = field(default_factory=tuple)
+    hint: str = ""
+
+    def items(self):
+        for section in self.sections:
+            for item in section.items:
+                yield section, item
+
+
+def _pairs(prefix: str, values) -> tuple:
+    return tuple((v, prefix + v) for v in values)
+
+
+def switch(key: str, label: str = "", hint: str = "", **kw) -> Field:
+    return Field(key, SWITCH, label, hint, **kw)
+
+
+def number(key: str, low: float, high: float, step: float = 1, label: str = "", hint: str = "", **kw) -> Field:
+    return Field(key, NUMBER, label, hint, low, high, step, **kw)
+
+
+def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> Field:
+    return Field(key, CHOICE, label, hint, choices=choices, **kw)
+
+
+# -- explaining lines --------------------------------------------------------------------
+def api_mode(t: Tr, s: Settings) -> str:
+    return t("api_mode_label") + " " + t("api_mode_hybrid" if len(s.api_key.strip()) == 32 else "api_mode_local")
+
+
+def playtime_mode(t: Tr, s: Settings) -> str:
+    limit, target = float(s.hours_per_game or 0), float(s.skip_above_hours or 0)
+    mode = price_target.normalize_mode(s.target_mode)
+    if mode == price_target.TARGET_PRICE:
+        return t("playtime_mode_price")
+    if mode == price_target.TARGET_COMBO:
+        return t("playtime_mode_combo", target=f"{target:g}") if target > 0 else t("playtime_mode_combo_no_free")
+    if limit <= 0 and target <= 0:
+        return t("playtime_mode_endless")
+    if limit <= 0:
+        return t("playtime_mode_target_only", target=f"{target:g}")
+    if target <= 0:
+        return t("playtime_mode_pass_only", hours=f"{limit:g}")
+    return t("playtime_mode_both", target=f"{target:g}", hours=f"{limit:g}")
+
+
+def _endless(s: Settings) -> bool:
+    mode = price_target.normalize_mode(s.target_mode)
+    return s.skip_above_hours <= 0 and (mode == price_target.TARGET_COMBO
+                                        or mode == price_target.TARGET_HOURS and s.hours_per_game <= 0)
+
+
+def slot_pool(t: Tr, s: Settings) -> str:
+    total = s.max_parallel + s.achievements_max_parallel
+    if total > STEAM_PARALLEL_LIMIT:
+        return t("slot_pool_over", total=total)
+    if total == STEAM_PARALLEL_LIMIT:
+        return t("slot_pool_full")
+    return t("slot_pool_ok", idle=s.max_parallel, ach=s.achievements_max_parallel, total=total,
+             free=STEAM_PARALLEL_LIMIT - total)
+
+
+def pacing(t: Tr, s: Settings) -> str:
+    if up.is_active(up.options_from(s)):
+        return ""      # the playthrough pace below decides
+    par = t("par_one") if s.achievements_max_parallel == 1 else t("par_many", n=s.achievements_max_parallel)
+    count, delay = s.achievements_max, s.achievements_delay_seconds
+    key = f"pacing_preview_{'cap' if count else 'all'}_{'delay' if delay else 'instant'}"
+    text = t(key, par=par, max=count, sec=f"{delay:g}")
+    if 0 < delay < s.achievements_delay_max_seconds:
+        text += " " + t("pacing_preview_random", lo=f"{delay:g}", hi=f"{s.achievements_delay_max_seconds:g}")
+    if s.achievements_natural:
+        text += " " + t("pacing_preview_natural")
+    return text
+
+
+def pace(t: Tr, s: Settings) -> str:
+    opts = up.options_from(s)
+    if not up.is_active(opts):
+        return t("pace_preview_manual")
+    if opts["ach_pace_mode"] == up.MODE_FRIEND:
+        return t("pace_err_invalid" if up.parse_friend(opts["ach_pace_friend"]) is None else "pace_preview_friend")
+    seconds = up.estimate_seconds(40, 40, opts, s.achievements_max)
+    return t("pace_preview_active", time=format_eta_duration(t, seconds))
+
+
+def target_signature(s: Settings) -> dict:
+    return {k: getattr(s, k) for k in TARGET_KEYS}
+
+
+def target_summary(t: Tr, sig: dict) -> str:
+    """One line that says what a playtime target means, for the question while games are running."""
+    mode = price_target.normalize_mode(sig["target_mode"])
+    goal, target = f"{float(sig['price_goal']):.2f}", float(sig["skip_above_hours"] or 0)
+    once = float(sig["hours_per_game"] or 0)
+    if mode == price_target.TARGET_PRICE:
+        return t("retarget_sum_price", goal=goal)
+    if mode == price_target.TARGET_COMBO:
+        return t("retarget_sum_combo", goal=goal, rest=f"{target:g} h" if target > 0 else t("retarget_rest_none"))
+    if target <= 0 and once <= 0:
+        return t("retarget_sum_endless")
+    if target <= 0:
+        return t("retarget_sum_pass", hours=f"{once:g}")
+    return t("retarget_sum_hours", target=f"{target:g}",
+             limit=f"{once:g} h" if once > 0 else t("retarget_no_limit"))
+
+
+# These change what a running playtime run works towards, so the page asks first.
+TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
+               "price_max_hours", "price_country")
+
+
+# -- conditions --------------------------------------------------------------------------
+def _prices(s: Settings) -> bool:
+    return price_target.uses_prices(s.target_mode)
+
+
+def _pace_on(s: Settings) -> bool:
+    return up.is_active(up.options_from(s))
+
+
+def _friend(s: Settings) -> bool:
+    return s.ach_pace_mode == up.MODE_FRIEND
+
+
+def _manual(s: Settings) -> bool:
+    return not _pace_on(s)
+
+
+def on(key: str) -> Callable[[Settings], bool]:
+    return lambda s: bool(getattr(s, key))
+
+
+def _country(text: str) -> bool:
+    return len(text.strip()) == 2 and text.strip().isalpha()
+
+
+def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) -> Field:
+    return number(key, low, high, step, label, digits=1 if isinstance(up.DEFAULTS[key], float) else 0, **kw)
+
+
+_ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
+_PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
+_STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
+           *_pairs("cli_start_", ("both", "resume", "none")))
+_LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
+
+GROUPS: tuple[Group, ...] = (
+    Group("account", "group_account", "PEOPLE", (
+        Section(items=(
+            Field("steam_id", TEXT, hint="hint_steam_id",
+                  check=lambda x: not x or (x.isdigit() and len(x) == 17), clean=str.strip),
+            Field("api_key", SECRET, hint="hint_api_key", check=lambda x: len(x) in (0, 32), clean=str.strip),
+            Note(api_mode),
+            Part("compare_modes", ("compare_modes_btn",)),
+        )),
+        Section("free_group_session", (
+            Part("steam_login", ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn")),
+            switch("free_save_cookies", hint="free_cookie_note"),
+        )),
+        Section(items=(
+            Field("free_sessionid", SECRET, clean=str.strip),
+            Field("free_steam_login_secure", SECRET, clean=str.strip),
+            Part("cookie_help", ("free_cookie_help_btn",)),
+        ), advanced=True),
+    )),
+    Group("accounts", "acc_title", "SYNC", (
+        Section(items=(
+            Part("accounts", ("acc_switch", "acc_lists_only", "acc_refresh", "acc_col_name")),
+            choice("account_after", _pairs("acc_after_", account_switch.AFTER_MODES), "acc_after", "acc_after_hint"),
+        ), hint="acc_hint"),
+        Section(items=(
+            Field("account_parts", MULTI, "acc_parts", choices=_pairs("acc_part_", account_switch.PARTS)),
+            switch("account_confirm", "acc_opt_confirm"),
+            switch("account_start_steam", "acc_opt_start_steam"),
+            switch("account_silent", "acc_opt_silent", needs=on("account_start_steam")),
+            switch("account_go_online", "acc_opt_go_online"),
+            switch("account_show_login", "acc_opt_show_login"),
+            switch("account_allow_unsaved", "acc_opt_allow_unsaved"),
+            switch("account_force_close", "acc_opt_force_close"),
+            *(number(key, low, high, 1 if key == "account_backup_keep" else 5, key.replace("account_", "acc_"))
+              for key, (_default, low, high) in account_switch.LIMITS.items()),
+            Part("account_backups", ("acc_open_backups",)),
+        ), advanced=True),
+    )),
+    Group("run", "group_run", "PLAY", (
+        Section(items=(
+            number("max_parallel", 1, STEAM_PARALLEL_LIMIT),
+            Note(slot_pool, lambda s: s.max_parallel + s.achievements_max_parallel >= STEAM_PARALLEL_LIMIT),
+            number("skip_above_hours", 0, 100_000, digits=1, hint="hint_target"),
+            number("hours_per_game", 0, 1000, digits=1, hint="hint_hours_per_game"),
+            Note(playtime_mode, _endless),
+            choice("playtime_order", _PT_ORDER, "achievements_order"),
+            switch("watch_for_new_games"),
+            switch("pause_when_playing"),
+        )),
+        Section("group_price", (
+            choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
+            choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",
+                   when=_prices),
+            number("price_goal", 0, 10, 0.01, hint="hint_price_goal", digits=2, when=_prices),
+            number("price_max_hours", 0, 100_000, 10, hint="hint_price_max_hours", digits=1, when=_prices),
+            Field("price_country", TEXT, hint="hint_price_country", check=_country,
+                  clean=lambda x: x.strip().upper(), when=_prices),
+            Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip,
+                  when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
+            Part("prices", ("price_import_csv", "price_reload")),
+        )),
+        Section(items=(
+            Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
+            Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
+            number("auto_refresh_minutes", 0, 1440, hint="hint_auto_refresh"),
+            switch("refund_guard", hint="refund_guard_hint"),
+            number("refund_guard_days", 1, 60, needs=on("refund_guard")),
+            number("refund_guard_hours", 0.5, 24, 0.5, digits=1, needs=on("refund_guard")),
+        ), advanced=True),
+    )),
+    Group("achievements", "schedule_mode_achievements", "CERTIFICATE", (
+        Section("achievements_pacing", (
+            number("achievements_max_parallel", 1, STEAM_PARALLEL_LIMIT),
+            Note(slot_pool, lambda s: s.max_parallel + s.achievements_max_parallel >= STEAM_PARALLEL_LIMIT),
+            number("achievements_max", 0, 10_000),
+            number("achievements_delay_seconds", 0, 86_400, 5, digits=1, when=_manual),
+            number("achievements_delay_max_seconds", 0, 86_400, 5, digits=1, when=_manual),
+            switch("achievements_natural", when=_manual),
+            Note(pacing),
+            choice("achievements_order", _ACH_ORDER, hint="hint_ach_order"),
+        )),
+        Section("pace_group", (
+            choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
+            Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
+            Part("pace_friend", ("pace_check",)),
+            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5, when=_friend),
+            choice("ach_pace_missing", _pairs("pace_missing_", up.MISSING), "pace_missing", when=_friend),
+            choice("ach_pace_fallback", _pairs("pace_fallback_", up.FALLBACKS), "pace_fallback", when=_friend),
+            choice("ach_pace_basis", _pairs("pace_basis_", up.BASES), "pace_basis", when=_pace_on),
+            _pace("ach_pace_hours", "pace_hours", 0.5, 2000, 0.5,
+                  when=lambda s: _pace_on(s) and s.ach_pace_basis == "game"),
+            _pace("ach_pace_minutes", "pace_minutes", 1, 10_000,
+                  when=lambda s: _pace_on(s) and s.ach_pace_basis != "game"),
+            Note(pace),
+        ), "pace_intro"),
+        Section("ach_count_label", (
+            switch("ach_count_library"),
+            switch("ach_count_steam"),
+            Part("ach_count", ("ach_count_explain_btn",)),
+        ), "ach_count_hint"),
+        Section("pace_group", (
+            _pace("ach_pace_first_delay_minutes", "pace_first_delay", 0, 1440, needs=_pace_on),
+            _pace("ach_pace_even_share", "pace_even_share", 0, 100, 5, needs=_pace_on),
+            _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
+            _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
+            _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+        ), advanced=True),
+    )),
+    Group("library", "group_library", "LIBRARY", (
+        Section(items=(
+            Field("extra_appids", IDS, hint="hint_extra_appids", clean=cfg.parse_excluded),
+            Part("storage", ("storage_mode", "storage_browse", "storage_open")),
+            Part("done_lists", ("reset",)),
+        )),
+        Section(items=(
+            Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),
+            choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),
+        ), advanced=True),
+    )),
+    Group("program", "group_extras", "APPLICATION", (
+        Section(items=(
+            choice("language", _LANGUAGES, hint="hint_language"),
+            choice("close_action", _pairs("close_action_", cfg.CLOSE_ACTIONS), "close_action_label",
+                   hint="close_action_hint"),
+            switch("minimize_to_tray"),
+            switch("remember_window"),
+        )),
+        Section("autostart", (
+            Part("autostart", ("autostart",)),
+            switch("autostart_resume"),
+            switch("autostart_minimized"),
+            number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
+        ), "autostart_hint"),
+        Section("check_updates", (
+            switch("check_updates"),
+            switch("update_auto_download"),
+            Part("update_check", ("check_updates_now_btn",)),
+        )),
+        Section("cleanup_steam_leftovers", (
+            switch("cleanup_steam_leftovers"),
+            Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
+        ), "steam_installed_hint", advanced=True),
+        Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
+    )),
+    Group("schedule", "schedule_group", "CALENDAR", (
+        Section(items=(
+            switch("schedule_enabled", "schedule_enable"),
+            Part("schedule", ("schedule_rules", "schedule_add", "schedule_presets", "schedule_per_mode")),
+        ), hint="schedule_intro"),
+        Section(items=(switch("schedule_log"), switch("schedule_apply_parallel")), hint="schedule_rules_hint",
+                advanced=True),
+    )),
+    Group("other_device", "od_title", "GAME", (
+        Section(items=(
+            switch("other_device_enabled", "od_enable"),
+            choice("other_device_action", _pairs("od_action_", other_device.ACTIONS), "od_action",
+                   needs=on("other_device_enabled")),
+            Part("other_device", ("od_test",)),
+        ), hint="od_hint"),
+        Section(items=(
+            switch("other_device_devices", "od_devices"),
+            switch("other_device_profile", "od_profile"),
+            switch("other_device_nonsteam", "od_nonsteam"),
+            Field("other_device_modes", MULTI, "od_modes", choices=_pairs("schedule_mode_", other_device.MODES)),
+            number("other_device_check_seconds", other_device.CHECK_MIN, other_device.CHECK_MAX, 10,
+                   "od_check_seconds"),
+            number("other_device_resume_minutes", 0, 240, 1, "od_resume_minutes"),
+            number("other_device_error_minutes", 0, 1440, 1, "od_error_minutes"),
+            Field("other_device_skip_devices", WORDS, "od_skip_devices", "od_skip_hint",
+                  clean=lambda x: [w.strip() for w in x.split(",") if w.strip()]),
+        ), advanced=True),
+    )),
+    Group("free", "free_group_pipeline", "SHOPPING_CART", (
+        Section(items=(
+            switch("pipeline_loop", "free_step_loop"),
+            number("free_batch_size", 0, STEAM_FREE_HOURLY_LIMIT, 5),
+            number("free_window_limit", 0, cfg.FREE_WINDOW_LIMIT_MAX, hint="free_window_hint"),
+            number("free_window_minutes", 1, 1440, 5, needs=on("free_window_limit")),
+        )),
+        Section(items=(
+            number("free_cooldown_minutes", 1, 1440, 5),
+            number("free_request_delay", 0.5, 60, 0.5, digits=1),
+            switch("free_cooldown_probe_enabled", hint="free_cooldown_probe_hint"),
+            number("free_cooldown_probe_seconds", 15, 3600, 15, needs=on("free_cooldown_probe_enabled")),
+            number("free_max_item_rejections", 0, 20),
+        ), advanced=True),
+    )),
+    Group("remote", "remote_group", "PHONE", (
+        Section(items=(
+            switch("remote_enabled", "remote_enable"),
+            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "remote_addresses")),
+        ), hint="remote_intro"),
+        Section(items=(
+            number("remote_port", 1024, 65_535),
+            switch("remote_tls", hint="remote_tls_hint"),
+            choice("remote_cert_renew", _pairs("remote_renew_", ("never", "start", "interval")), "remote_renew",
+                   needs=on("remote_tls")),
+            number("remote_cert_every", 1, 999, 1, "remote_renew_interval",
+                   when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
+            choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
+                   when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
+        ), advanced=True),
+    )),
+    Group("ai", "ai_group", "ROBOT", (
+        Section(items=(
+            switch("ai_enabled", "ai_enable"),
+            switch("ai_control", hint="ai_control_hint", needs=on("ai_enabled")),
+            Part("ai", ("ai_wiz_title", "ai_other_apps", "ai_key", "ai_new_key", "ai_address")),
+        ), hint="ai_intro"),
+        Section(items=(
+            number("ai_port", 1024, 65_535, 1, "remote_port"),
+            Part("ai_rules", ("ai_tools_title", "ai_max_page", "ai_lock_tries", "ai_lock_seconds", "ai_plugin_link",
+                              "ai_test", "ai_direct")),
+        ), hint="ai_safety", advanced=True),
+    )),
+    Group("cli", "cli_group", "COMMAND_PROMPT", (
+        Section(items=(
+            switch("cli_enabled", "cli_enable"),
+            Part("cli", ("cli_try", "cli_serve")),
+            choice("server_start", _STARTS, "cli_start"),
+        ), hint="cli_intro"),
+        Section(items=(
+            number("server_wait_minutes", 0, 1440, 5, "cli_wait", digits=1),
+            number("server_check_seconds", 0, 3600, 10, "cli_check", digits=1),
+            number("server_status_minutes", 0, 1440, 10, "cli_status", digits=1),
+            switch("cli_achievements"),
+            switch("server_exit_when_done", "cli_exit"),
+            switch("server_remote", "cli_remote"),
+            switch("server_ai", "cli_ai"),
+        ), advanced=True),
+    )),
+    Group("editor", "editor_group", "EDIT", (
+        Section("editor_section_stats", (
+            switch("stats_editor_enabled"),
+            switch("stats_show_protected"),
+            switch("stats_show_avgrate"),
+            number("stats_float_decimals", 0, 6),
+        ), "editor_intro"),
+        Section("editor_section_ach", (
+            switch("achv_confirm"),
+            switch("achv_fetch_percent"),
+            switch("achv_allow_protected"),
+            choice("achv_default_filter", _pairs("achv_show_", stats_editor.ACHV_FILTERS)),
+        )),
+        Section("editor_section_safety", (
+            switch("stats_respect_limits"),
+            switch("stats_respect_increment_only"),
+            switch("stats_respect_max_change"),
+            switch("stats_edit_protected"),
+        ), advanced=True),
+        Section("editor_section_warn", (
+            choice("stats_confirm", _pairs("stats_confirm_", stats_editor.CONFIRM_MODES), "stats_confirm_label"),
+            number("stats_warn_percent", 0, 1_000_000, 100, digits=1),
+            number("stats_warn_absolute", 0, 2_000_000_000, 1000, digits=1),
+        ), "stats_warn_hint", advanced=True),
+        Section("editor_section_backup", (
+            switch("stats_backup"),
+            number("stats_backup_keep", 0, 1000, needs=on("stats_backup")),
+            number("stats_save_wait_seconds", 1, 120),
+            switch("stats_reset_enabled"),
+            switch("stats_reset_achievements_too", needs=on("stats_reset_enabled")),
+        ), advanced=True),
+    )),
+    Group("cache", "cache_group", "SAVE", (
+        Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
+        Section("cache_sec_catalog", (
+            switch("catalog_cache"),
+            Part("catalog", ("catalog_title", "catalog_update_btn", "catalog_rebuild_btn")),
+            switch("catalog_prices", hint="catalog_prices_hint"),
+        )),
+        Section("cache_sec_profile", (
+            choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
+                   needs=on("ach_count_steam")),
+            Part("profile_check", ("ach_scan_restart_btn",)),
+        )),
+        Section("cache_sec_table", (Part("cache_table", ("cache_rule", "cache_delete_btn", "cache_export_btn")),),
+                "cache_intro"),
+        Section("cache_sec_stats", (Part("catalog_stats", ("ach_pot_title", "catalog_stats_refresh")),), advanced=True),
+        Section(items=(
+            number("profile_page_delay", cfg.PROFILE_PAGE_DELAY_MIN, cfg.PROFILE_PAGE_DELAY_MAX, 0.5,
+                   "profile_delay_label", "profile_delay_hint", digits=1, needs=on("ach_count_steam")),
+        ), advanced=True),
+    )),
+    Group("security", "security_group", "FINGERPRINT", (
+        Section(items=(Part("security", ("transfer_export", "transfer_import")),), hint="security_intro"),
+    )),
+)
+
+
+def short_title(text: str) -> str:
+    """"Steam account (optional – works without a key)" -> "Steam account" for the narrow list."""
+    for cut in (" (", "（", " – ", " — ", ": ", "："):
+        text = text.split(cut, 1)[0]
+    return text.strip()
+
+
+def value_text(t: Tr, f: Field, value: Any) -> str:
+    """The value as a person reads it, for "back to the recommendation"."""
+    if f.kind == SWITCH:
+        return t("qt_on" if value else "qt_off")
+    if f.kind == CHOICE:
+        return next((choice_text(t, key) for v, key in f.choices if v == value), str(value))
+    if f.kind == NUMBER:
+        return f"{value:g}" if f.digits else str(value)
+    if isinstance(value, (list, tuple)):
+        return ", ".join(map(str, value)) or "–"
+    return str(value) or "–"
+
+
+def choice_text(t: Tr, key: str) -> str:
+    if key == AUTO_LANGUAGE_LABEL:
+        return key
+    return key[1:] if key.startswith("=") else t(key)
+
+
+def search_words(t: Tr, group: Group, item: Any) -> str:
+    """Everything the settings search looks through, in lower case."""
+    keys: list[str] = []
+    if isinstance(item, Field):
+        keys = [item.text, *([item.hint] if item.hint else [])]
+        keys += [k for _v, k in item.choices if item.key != "language"]
+        extra = item.key
+    elif isinstance(item, Part):
+        keys, extra = list(item.words), item.name
+    else:
+        return ""
+    return " ".join([extra, *(choice_text(t, k) for k in keys)]).lower()

@@ -17,6 +17,22 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **También funciona sin ella:** sin escritorio, sin GTK 3 o si la ventana no se abre, aparece el menú sencillo. `--yes`, `--all`, `--python` y `--flutter` funcionan como antes, `--classic` pide el menú sencillo.
 - **Más limpio:** al desinstalar en Linux también se quita el acceso directo del escritorio, y un Setup ya no corta la conexión de un asistente de IA.
 
+## [4.0.2] – 2026-12-21
+
+### Añadido – Cambiar entre tus cuentas de Steam sin contraseña
+- **Un clic en lugar de iniciar sesión:** *Ajustes → Cuentas de Steam* muestra las cuentas que Steam ya recuerda en este PC. El programa detiene lo que está en marcha, cierra Steam, pone la otra cuenta y vuelve a abrir Steam. Las contraseñas nunca se leen, se piden ni se guardan.
+- **Cada cuenta conserva lo suyo:** juegos terminados, historial de Free Packages, ajustes de tiempo de juego y logros, exclusiones, clave Web API e inicio de sesión de la tienda pertenecen a una cuenta y vuelven con ella. Tú eliges qué se separa. Si un programa cambia de cuenta, el otro lo sigue.
+- **No se pierde nada:** los dos ajustes de Steam se guardan antes de cada cambio y se restauran si algo falla, un cambio interrumpido por un cierre inesperado se termina en el siguiente inicio, y después el programa comprueba quién ha iniciado sesión de verdad.
+- **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
+
+## [4.0.0] – 2026-12-21
+
+### Nuevo – Partidas guardadas en texto claro, menú de trucos y mods
+- **Dinero en vez de jeroglíficos:** dinero, experiencia, galletas u orbes aparecen como valores sencillos, con botones rápidos (+1.000.000, ×10, Máx.) y trucos listos como «reparar todo» o «todas las habilidades». Primeros juegos: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trucos y texto claro:** este botón nuevo de la pestaña de partidas guardadas muestra también los códigos, comandos de consola y opciones de lanzamiento de los propios juegos (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 juegos en total) y coloca una partida terminada (Tomb Raider 2013, Just Cause 2).
+- **Mods desde su propio repositorio de GitHub:** se instalan, actualizan y quitan con un clic, primero el Buckshot Mod Menu. Un instalador solo se inicia si su suma de verificación coincide con la de GitHub.
+- **Solo sin conexión:** los juegos en línea o con antitrampas quedan bloqueados. Cada partida se copia antes de un cambio y se vuelve a leer después. Los valores de los camiones se comprobaron con partidas reales, pero todavía no dentro del juego en marcha. Opciones: `cheats_*` en `config.json`, incluidas descripciones de juegos propias.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nuevo – Asistentes de IA en ambos programas, con un plugin real de Claude

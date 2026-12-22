@@ -24,8 +24,9 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, ai_server, autostart, cache_manager, cache_store, card_farming, config as cfg, control,
-               other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, schedule, steam_state)
+from . import (__version__, account_switch, ai_server, autostart, cache_manager, cache_store, card_farming, config as cfg,
+               control, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
+               schedule, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
@@ -91,6 +92,8 @@ class Engine:
         self._seed = random.randrange(1, 2**31)
         self._session_seconds: dict[int, float] = {}
         self._session_unlocked: dict[int, int] = {}
+        self._next_account = 0.0
+        self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
         self._session_totals: dict[int, int] = {}
         self._after_load: list[Callable[[list[Game]], None]] = []
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
@@ -232,6 +235,7 @@ class Engine:
     # -- every second ------------------------------------------------------------------
     def _tick(self, now: float) -> None:
         self._check_steam(now)
+        self._check_account(now)
         self._reap()
         self._check_errors(now)
         self._check_schedule(now)
@@ -258,6 +262,32 @@ class Engine:
         elif self.options.exit_when_done and not self._want and not self.loading and self._all_done():
             self.log("Everything is done.")
             self.request_stop()
+
+    def _check_account(self, now: float) -> None:
+        """v4.0.2: a window switched the Steam account. Stop, then load that account's lists.
+        Nothing starts by itself: the person at the window decides what happens on that account."""
+        if now < self._next_account:
+            return
+        self._next_account = now + 10
+        store = account_switch.ProfileStore(cfg.DATA_DIR)
+        if store.busy():
+            return
+        active = store.active()
+        if active == self._account or self.loading:
+            return
+        if self.runners:
+            for mode in list(self.runners):
+                self._stop_mode(mode)
+            return
+        self._account, self._want = active, []
+        for path in (cfg.CONFIG_FILE, cfg.DONE_FILE, cfg.ACHIEVEMENTS_DONE_FILE):
+            safe_store.forget(path)
+        self.reload_settings()
+        self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        self.games = None
+        self._session_seconds, self._session_unlocked, self._session_totals = {}, {}, {}
+        self.log(self.t("acc_external", name=active))
+        self._load_library(None, silent=True)
 
     def _all_done(self) -> bool:
         return all(r.snapshot().waiting_for_games for r in self.runners.values())
@@ -484,6 +514,10 @@ class Engine:
             self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
 
     # -- runs ----------------------------------------------------------------------------------
+    def _handed_over(self, _mode: str) -> int:
+        """Games that run already because another program left them behind (only behind a window)."""
+        return 0
+
     def _start_wanted(self) -> None:
         def go(games: list[Game]) -> None:
             modes, self._want = self._want, []
@@ -505,7 +539,7 @@ class Engine:
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
             sel = select_games(pool, self.done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("nothing"))
                 return
             if not sel.todo:
@@ -521,7 +555,7 @@ class Engine:
             done = self.done
         else:
             sel = select_achievement_games(pool, self.ach_done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("ach_nothing"))
                 return
             if sel.todo:
@@ -625,6 +659,13 @@ class Engine:
             return set()
         return set(s.other_device_modes)
 
+    def _other_games(self) -> str:
+        """What runs where: "Portal 2 on Steam Deck"."""
+        t, known = self.t, {g.appid: g.name for g in self.games or []}
+        return ", ".join(t("od_on", game=h.name or known.get(h.appid) or
+                           (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
+                           device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+
     def _check_other_device(self, now: float) -> None:
         if not self.settings.other_device_enabled or play_detect.env_disabled() or not self.runners:
             self._other_next_check = 0.0
@@ -668,10 +709,7 @@ class Engine:
         action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
         pausing = s.other_device_action == "pause"
         if action == "pause":
-            known = {g.appid: g.name for g in self.games or []}
-            games = ", ".join(t("od_on", game=h.name or known.get(h.appid) or
-                                (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
-                                device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+            games = self._other_games()
             self.log(t("od_paused" if pausing else "od_noticed", games=games))
         elif action and pausing:
             self.log(t("od_resumed") if action == "resume" else t("od_gave_up", minutes=s.other_device_error_minutes))
@@ -835,15 +873,15 @@ class Engine:
             "library": {"total": len(self.games or []), "loading": self.loading,
                         "source": t("remote_source_api") if s.api_key else t("remote_source_local")},
             "playtime": {
-                "active": len(run_p), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
+                "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
-                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None, "slots": s.max_parallel,
+                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": s.max_parallel,
                 "standby": bool(snap_p and snap_p.waiting_for_games)},
             "achievements": {
-                "active": len(run_a),
+                "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),
                 "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total, "eta": eta_a[0],
-                "eta_sub": eta_a[1], "running": snap_a is not None, "slots": s.achievements_max_parallel,
+                "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},

@@ -20,6 +20,12 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 
 **New main tab *💾 Savegames* (3.9.0):** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling. *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*. *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected. search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
 
+**Savegames in plain words, cheat menu and mods (4.0.0):**
+- **Money instead of gibberish:** money, experience, cookies or orbs are shown as plain values with quick buttons (+1,000,000, ×10, Max) and ready-made cheats such as “repair everything” or “all skills”. First games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Cheats & plain text:** this new button in the Savegames tab also lists the codes, console commands and launch options the games have themselves (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 games in all) and puts a finished save in place (Tomb Raider 2013, Just Cause 2).
+- **Mods from their own GitHub repository:** installed, updated and removed with one click, first the Buckshot Mod Menu. A setup is only started when its checksum matches the one GitHub reports.
+- **Offline only:** online games and games with anti-cheat stay locked. Every save is backed up before a change and read again afterwards. The truck values were checked with real saves, but not yet inside the running game. Options: `cheats_*` in `config.json`, own game descriptions included.
+
 ## 💽 Disk space & installs (3.2.0)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 
@@ -33,6 +39,13 @@ Builds extra Steam collections by rules you tick: genre, playtime groups, instal
 
 ## 🧹 Steam leftovers
 Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
+
+## 👥 Steam accounts (4.0.2)
+- **One click instead of signing in:** *Settings → Steam accounts* lists the accounts Steam on this PC already remembers. The program stops what is running, closes Steam, sets the other account and starts Steam again. Passwords are never read, asked for or stored.
+- **Every account keeps its own things:** finished games, Free Packages history, playtime and achievement settings, exclusions, Web API key and store login belong to one account and come back when you return. You choose what is kept apart. If one program switches, the other one follows.
+- **Nothing gets lost:** the two Steam settings are backed up before every switch and put back if something fails, a switch interrupted by a crash is finished on the next start, and afterwards the program checks who really signed in.
+- **After the switch** nothing starts by default; if you like, what was running before or what ran last on that account. Under *Advanced*: waiting times, number of backups, offline mode, start Steam minimized, show login names (`account_*` in `config.json`).
+- Add an account: in Steam choose “Change account” (not “Sign out”), sign in once and tick “Remember me”.
 
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).

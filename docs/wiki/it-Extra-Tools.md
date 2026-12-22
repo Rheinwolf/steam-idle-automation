@@ -20,6 +20,12 @@ Elenca ogni gioco con salvataggi Steam Cloud su questo PC. Fai il backup dei gio
 
 **Nuova scheda principale *💾 Salvataggi* (3.9.0):** ogni gioco della libreria in un elenco, accanto ai salvataggi trovati su questo PC (cartelle Steam Cloud e percorsi Ludusavi): origine, file, dimensione, ultima modifica e backup già fatti. Cerca per nome o AppID, mostra tutti i giochi, solo quelli con o senza salvataggi, e ordina per nome, ultima modifica, dimensione o AppID, qualunque cosa sia in idle. *✏ Modifica salvataggio…*, *💾 Backup ora*, *📂 Apri cartella* e *Mostra percorsi* valgono per il gioco scelto; *📄 Apri un file qualsiasi…* apre un salvataggio che la ricerca non ha trovato. Prima l'editor era a quattro clic sotto *Impostazioni → Extra → Salvataggi*. *✏ Modifica salvataggio…* apre subito l'editor per quel gioco, *🗂 Salvataggi …* apre la finestra dei backup con il gioco già selezionato. cerca automaticamente all'apertura della scheda, elenca anche i salvataggi di giochi fuori libreria, mostra i backup e cosa fa il doppio clic (modifica, percorsi, cartella, backup; nel programma Flutter pressione lunga). Salvate in `config.json` (`savetab_*`).
 
+**Salvataggi in chiaro, menu trucchi e mod (4.0.0):**
+- **Denaro invece di geroglifici:** denaro, esperienza, biscotti o sfere appaiono come valori semplici, con pulsanti rapidi (+1.000.000, ×10, Max) e trucchi pronti come «ripara tutto» o «tutte le abilità». Primi giochi: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trucchi e testo chiaro:** questo nuovo pulsante nella scheda dei salvataggi mostra anche i codici, i comandi della console e le opzioni di avvio dei giochi stessi (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 giochi in tutto) e inserisce un salvataggio completato (Tomb Raider 2013, Just Cause 2).
+- **Mod dal proprio repository GitHub:** installate, aggiornate e rimosse con un clic, per prima il Buckshot Mod Menu. Un programma di installazione parte solo se il suo checksum corrisponde a quello di GitHub.
+- **Solo offline:** i giochi online o con anti-cheat restano bloccati. Ogni salvataggio viene copiato prima di una modifica e riletto dopo. I valori dei camion sono stati verificati con salvataggi reali, ma non ancora nel gioco in esecuzione. Opzioni: `cheats_*` in `config.json`, comprese descrizioni di giochi proprie.
+
 ## 💽 Spazio su disco e installazioni (3.2.0)
 Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dimensione e ultima partita, *Apri cartella*, *Disinstalla in Steam*. Gli **avanzi** (cache degli shader, file workshop, download abbandonati di giochi non più presenti) finiscono solo nel **cestino** – mai cancellati definitivamente, mai una cartella di gioco.
 
@@ -33,6 +39,13 @@ Crea collezioni Steam aggiuntive secondo le regole che spunti: genere, fasce di 
 
 ## 🧹 Residui di Steam
 Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disinstallati (attivo per impostazione predefinita, `cleanup_steam_leftovers`). Pulsanti *Pulisci residui di Steam* e *Riavvia Steam*.
+
+## 👥 Account Steam (4.0.2)
+- **Un clic invece dell'accesso:** *Impostazioni → Account Steam* mostra gli account che Steam ricorda già su questo PC. Il programma ferma ciò che è in corso, chiude Steam, imposta l'altro account e riavvia Steam. Le password non vengono mai lette, chieste o salvate.
+- **Ogni account conserva le sue cose:** giochi finiti, cronologia dei Free Packages, impostazioni di tempo di gioco e achievement, esclusioni, chiave Web API e accesso al negozio appartengono a un account e tornano con lui. Scegli tu cosa tenere separato. Se un programma cambia account, l'altro lo segue.
+- **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
+- **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
+- Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.
 
 ## 🔎 Ricerca nello Store (3.9.2)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).

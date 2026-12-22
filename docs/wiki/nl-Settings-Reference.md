@@ -25,7 +25,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
+| `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `test_appid` | 480 | game voor de testknop |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | aan / uit / uit | Vragen voor het wisselen / Inlognamen tonen / Ook accounts zonder onthouden login toestaan (Steam vraagt dan om het wachtwoord) |
+| `account_after` | `none` (`same`, `last`) | Steam-accounts – Na het wisselen: `none` = Niets starten, `same` = Doorgaan met wat eerder draaide, `last` = Starten wat het laatst op dat account draaide |
+| `account_parts` | `lists, free, targets, library` | Apart voor elk account: `lists` = Voltooide spellen, `free` = Geschiedenis van Free Packages, `targets` = Instellingen voor speeltijd en prestaties, `library` = Uitsluitingen en bibliotheekfilters |
+| `account_start_steam` / `account_silent` / `account_go_online` | aan / aan / aan | Steam daarna weer starten / Steam geminimaliseerd starten / Offlinemodus van Steam voor het account uitschakelen |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | uit / 60 / 120 / 10 | Steam geforceerd beëindigen als het niet sluit (cloudsaves kunnen onvolledig zijn) / Seconden wachten tot Steam gesloten is / Seconden wachten op het aanmelden / Back-ups bewaren (0 = alle) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |
@@ -105,6 +113,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in gewone taal, cheatmenu en mods (4.0.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `collections_auto_rules` | [] | eigen automatische regels voor collecties (3.9.6) |
 | `collections_min_size` | 2 | kleinste collectie van de ingebouwde regels (3.9.6) |

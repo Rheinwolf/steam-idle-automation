@@ -28,9 +28,9 @@ def _self_check() -> int:
 
     import steam_idle
     from steam_idle import app as _app  # noqa: F401  (the window's own imports)
-    from steam_idle import cache_store
+    from steam_idle import cache_store, window_choice
 
-    failed = []
+    failed = [f"window '{kind}': {why}" for kind in window_choice.KINDS if (why := window_choice.problem(kind))]
     for mod in pkgutil.iter_modules(steam_idle.__path__):
         if mod.name in ("entry",):
             continue
@@ -95,10 +95,10 @@ def main() -> None:
             except Exception:
                 pass
             sys.exit(1)
-    from steam_idle.app import main as app_main
+    from steam_idle.window_choice import open_window
 
     try:
-        app_main()
+        sys.exit(open_window())
     except Exception as exc:
         try:
             from steam_idle.debug_log import dlog_error

@@ -1,0 +1,226 @@
+{
+ "select": [
+  {
+   "name": "crlf",
+   "text": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n",
+   "steam_id": "76561198000000002",
+   "go_online": true,
+   "result": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n"
+  },
+  {
+   "name": "keep offline mode",
+   "text": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n",
+   "steam_id": "76561198000000002",
+   "go_online": false,
+   "result": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n"
+  },
+  {
+   "name": "lf",
+   "text": "\"users\"\n{\n\t\"76561198000000001\"\n\t{\n\t\t\"AccountName\"\t\t\"login_a\"\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"0\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"1\"\n\t\t\"Timestamp\"\t\t\"1700000300\"\n\t}\n\t\"76561198000000002\"\n\t{\n\t\t\"AccountName\"\t\t\"login_b\"\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000100\"\n\t}\n\t\"76561198000000003\"\n\t{\n\t\t\"AccountName\"\t\t\"login_c\"\n\t\t\"PersonaName\"\t\t\"Forgotten\"\n\t\t\"RememberPassword\"\t\t\"0\"\n\t\t\"mostrecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000200\"\n\t}\n}\n",
+   "steam_id": "76561198000000003",
+   "go_online": true,
+   "result": "\"users\"\n{\n\t\"76561198000000001\"\n\t{\n\t\t\"AccountName\"\t\t\"login_a\"\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"0\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000300\"\n\t}\n\t\"76561198000000002\"\n\t{\n\t\t\"AccountName\"\t\t\"login_b\"\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000100\"\n\t}\n\t\"76561198000000003\"\n\t{\n\t\t\"AccountName\"\t\t\"login_c\"\n\t\t\"PersonaName\"\t\t\"Forgotten\"\n\t\t\"RememberPassword\"\t\t\"0\"\n\t\t\"mostrecent\"\t\t\"1\"\n\t\t\"Timestamp\"\t\t\"1700000200\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t}\n}\n"
+  },
+  {
+   "name": "one line",
+   "text": "\"users\" { \"76561198000000001\" { \"AccountName\" \"a\" \"MostRecent\" \"1\" } \"76561198000000002\" { \"AccountName\" \"b\" } }",
+   "steam_id": "76561198000000002",
+   "go_online": true,
+   "result": "\"users\" { \"76561198000000001\" { \"AccountName\" \"a\" \"MostRecent\" \"0\" } \"76561198000000002\" { \"AccountName\" \"b\" \t\"MostRecent\"\t\t\"1\"\n\t\"AllowAutoLogin\"\t\t\"1\"\n} }"
+  },
+  {
+   "name": "comment",
+   "text": "// Steam\n\"users\"\n{\n\t\"76561198000000001\"\n\t{\n\t\t\"AccountName\"\t\t\"login_a\"\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"0\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"1\"\n\t\t\"Timestamp\"\t\t\"1700000300\"\n\t}\n\t\"76561198000000002\"\n\t{\n\t\t\"AccountName\"\t\t\"login_b\"\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000100\"\n\t}\n\t\"76561198000000003\"\n\t{\n\t\t\"AccountName\"\t\t\"login_c\"\n\t\t\"PersonaName\"\t\t\"Forgotten\"\n\t\t\"RememberPassword\"\t\t\"0\"\n\t\t\"mostrecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000200\"\n\t}\n}\n",
+   "steam_id": "76561198000000002",
+   "go_online": true,
+   "result": "// Steam\n\"users\"\n{\n\t\"76561198000000001\"\n\t{\n\t\t\"AccountName\"\t\t\"login_a\"\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"0\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t\t\"MostRecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000300\"\n\t}\n\t\"76561198000000002\"\n\t{\n\t\t\"AccountName\"\t\t\"login_b\"\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\n\t\t\"RememberPassword\"\t\t\"1\"\n\t\t\"WantsOfflineMode\"\t\t\"0\"\n\t\t\"MostRecent\"\t\t\"1\"\n\t\t\"Timestamp\"\t\t\"1700000100\"\n\t\t\"AllowAutoLogin\"\t\t\"1\"\n\t}\n\t\"76561198000000003\"\n\t{\n\t\t\"AccountName\"\t\t\"login_c\"\n\t\t\"PersonaName\"\t\t\"Forgotten\"\n\t\t\"RememberPassword\"\t\t\"0\"\n\t\t\"mostrecent\"\t\t\"0\"\n\t\t\"Timestamp\"\t\t\"1700000200\"\n\t}\n}\n"
+  },
+  {
+   "name": "already chosen",
+   "text": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n",
+   "steam_id": "76561198000000001",
+   "go_online": true,
+   "result": "\"users\"\r\n{\r\n\t\"76561198000000001\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_a\"\r\n\t\t\"PersonaName\"\t\t\"Tom } \\\"T\\\" {\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"0\"\r\n\t\t\"AllowAutoLogin\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"1\"\r\n\t\t\"Timestamp\"\t\t\"1700000300\"\r\n\t}\r\n\t\"76561198000000002\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_b\"\r\n\t\t\"PersonaName\"\t\t\"Zweitkonto ü\"\r\n\t\t\"RememberPassword\"\t\t\"1\"\r\n\t\t\"WantsOfflineMode\"\t\t\"1\"\r\n\t\t\"MostRecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000100\"\r\n\t}\r\n\t\"76561198000000003\"\r\n\t{\r\n\t\t\"AccountName\"\t\t\"login_c\"\r\n\t\t\"PersonaName\"\t\t\"Forgotten\"\r\n\t\t\"RememberPassword\"\t\t\"0\"\r\n\t\t\"mostrecent\"\t\t\"0\"\r\n\t\t\"Timestamp\"\t\t\"1700000200\"\r\n\t}\r\n}\r\n"
+  }
+ ],
+ "accounts": [
+  [
+   "76561198000000001",
+   "login_a",
+   "Tom } \"T\" {",
+   true,
+   true,
+   1700000300
+  ],
+  [
+   "76561198000000003",
+   "login_c",
+   "Forgotten",
+   false,
+   false,
+   1700000200
+  ],
+  [
+   "76561198000000002",
+   "login_b",
+   "Zweitkonto ü",
+   true,
+   false,
+   1700000100
+  ]
+ ],
+ "part_keys": {
+  "targets": [
+   "hours_per_game",
+   "max_parallel",
+   "skip_above_hours",
+   "playtime_order",
+   "target_mode",
+   "price_source",
+   "price_goal",
+   "price_max_hours",
+   "unlock_achievements",
+   "achievements_max_parallel",
+   "achievements_max",
+   "achievements_delay_seconds",
+   "achievements_delay_max_seconds",
+   "achievements_natural",
+   "achievements_order",
+   "ach_pace_mode",
+   "ach_pace_basis",
+   "ach_pace_hours",
+   "ach_pace_minutes",
+   "ach_pace_even_share",
+   "ach_pace_jitter",
+   "ach_pace_min_gap_seconds",
+   "ach_pace_max_gap_minutes",
+   "ach_pace_first_delay_minutes",
+   "ach_pace_friend",
+   "ach_pace_friend_speed",
+   "ach_pace_missing",
+   "ach_pace_fallback"
+  ],
+  "library": [
+   "excluded",
+   "extra_appids",
+   "name_filter",
+   "include_games",
+   "include_free",
+   "include_apps",
+   "include_extra",
+   "collections_auto_rules"
+  ]
+ },
+ "part_files": {
+  "lists": [
+   "done.json",
+   "achievements_done.json"
+  ],
+  "free": [
+   "claimed_free.json",
+   "free_watch.json"
+  ]
+ },
+ "login_keys": [
+  "api_key",
+  "free_sessionid",
+  "free_steam_login_secure"
+ ],
+ "limits": {
+  "account_shutdown_seconds": [
+   60,
+   10,
+   600
+  ],
+  "account_login_seconds": [
+   120,
+   10,
+   900
+  ],
+  "account_backup_keep": [
+   10,
+   0,
+   200
+  ]
+ },
+ "defaults": {
+  "account_confirm": true,
+  "account_start_steam": true,
+  "account_silent": true,
+  "account_go_online": true,
+  "account_force_close": false,
+  "account_allow_unsaved": false,
+  "account_show_login": false,
+  "account_shutdown_seconds": 60,
+  "account_login_seconds": 120,
+  "account_backup_keep": 10,
+  "account_after": "none",
+  "account_parts": [
+   "lists",
+   "free",
+   "targets",
+   "library"
+  ]
+ },
+ "options": [
+  {
+   "raw": {
+    "account_after": "same",
+    "account_parts": [
+     "library",
+     "lists",
+     "x"
+    ],
+    "account_silent": false,
+    "account_force_close": true,
+    "account_backup_keep": 0
+   },
+   "clean": {
+    "account_confirm": true,
+    "account_start_steam": true,
+    "account_silent": false,
+    "account_go_online": true,
+    "account_force_close": true,
+    "account_allow_unsaved": false,
+    "account_show_login": false,
+    "account_shutdown_seconds": 60,
+    "account_login_seconds": 120,
+    "account_backup_keep": 0,
+    "account_after": "same",
+    "account_parts": [
+     "lists",
+     "library"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "account_shutdown_seconds": "5",
+    "account_login_seconds": 1000000000.0,
+    "account_backup_keep": "abc",
+    "account_after": 3,
+    "account_parts": "free",
+    "account_confirm": 0
+   },
+   "clean": {
+    "account_confirm": true,
+    "account_start_steam": true,
+    "account_silent": true,
+    "account_go_online": true,
+    "account_force_close": false,
+    "account_allow_unsaved": false,
+    "account_show_login": false,
+    "account_shutdown_seconds": 10,
+    "account_login_seconds": 900,
+    "account_backup_keep": 10,
+    "account_after": "none",
+    "account_parts": [
+     "lists",
+     "free",
+     "targets",
+     "library"
+    ]
+   }
+  }
+ ]
+}

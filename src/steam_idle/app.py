@@ -81,13 +81,14 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from .accounts_ui import AccountsMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -384,11 +385,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group"],
         ["group_library", "group_extras", "pace_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -433,7 +434,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
+class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -453,6 +454,10 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         dialog_place.install(root)
         migrated = cfg.ensure_data_dir()
         self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
+        try:    # v4.0.2: finish an account switch that a crash interrupted
+            account_switch.ProfileStore(cfg.DATA_DIR).recover()
+        except (OSError, ValueError) as exc:
+            dlog_error("accounts", f"interrupted account switch could not be finished: {exc}")
         self.settings = load_settings()
         # v3.6.2: caches in a folder of their own; old ones in the data folder move there once
         cfg.set_cache_dir(self.settings.cache_dir)
@@ -1402,6 +1407,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.5: what the window's X does + notification area + window memory
         close_row = ttk.Frame(extras)
+        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="right", padx=(12, 0))
         ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
         self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
         close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
@@ -1540,6 +1546,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self._build_cache_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
+        self._build_accounts_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -2340,6 +2347,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self._append(msg)
 
     def _start_single_playtime(self, appid: int, name: str) -> None:
+        if self._account_blocked():
+            return
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.playtime_scheduler is not None:
             snap = self.playtime_scheduler.snapshot()
@@ -2375,6 +2384,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self._run_playtime(self._new_scheduler([game], dll, watch_mode=False))
 
     def _start_single_achievements(self, appid: int, name: str) -> None:
+        if self._account_blocked():
+            return
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.ach_scheduler is not None:
             snap = self.ach_scheduler.snapshot()
@@ -2416,6 +2427,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         ))
 
     def _claim_single_free_item(self, item: FreeItem) -> None:
+        if self._account_blocked():
+            return
         sid = self.vars["free_sessionid"].get().strip() if "free_sessionid" in self.vars else ""
         sec = self.vars["free_steam_login_secure"].get().strip() if "free_steam_login_secure" in self.vars else ""
         if not sid or not sec:
@@ -2646,6 +2659,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         # v3.9.0: savegame editor straight from the game list
         menu.add_command(label=t("sed_open_btn"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid, edit=True))
+        if game_cheats.Definitions.load().game(int(appid)) is not None:
+            menu.add_command(label=game_cheats.menu_label(t.language), command=lambda aid=int(appid): self._open_cheats(aid))
         menu.add_command(label=t("save_open"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid))
 
@@ -2943,9 +2958,11 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
-        self._ff_check_play(now)
         self._check_other_device(now)
-        self._check_schedule(now)
+        if not self._account_busy:
+            self._ff_check_play(now)
+            self._check_schedule(now)
+        self._check_accounts(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4773,6 +4790,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._accounts_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -5287,9 +5305,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
         self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
-        layout = (("st_games", "st_played", "st_hours", "st_avg"),
-                  ("st_value", "st_unplayed_value", "st_per_hour", "st_at_goal"),
-                  ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
+        layout = stats_dashboard.CARD_ROWS
         for r, row in enumerate(layout):
             for c, key in enumerate(row):
                 cards.columnconfigure(c, weight=1, uniform="stats")
@@ -5384,30 +5400,9 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         source = price_target.normalize_source(self.settings.price_source)
         st = stats_dashboard.compute(games, store, own, source)
         self._stats_last = st
-        cur = st.currency
-        money = lambda v: stats_dashboard.money(v, cur, de)  # noqa: E731
+        money = lambda v: stats_dashboard.money(v, st.currency, de)  # noqa: E731
         hrs = lambda v: stats_dashboard.hours_text(v, de)  # noqa: E731
-        pct = lambda a, b: f"{(a / b * 100):.0f} %" if b else "–"  # noqa: E731
-        kinds = ", ".join(f"{t('st_kind_' + k)} {n}" for k, n in sorted(st.by_kind.items()) if n)
-        cards = {
-            "st_games": (str(st.total), kinds),
-            "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
-            "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
-            "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
-            "st_value": ((money(st.value_chosen) if st.priced else "–"),
-                         t("st_value_sub", regular=money(st.value_regular), current=money(st.value_current),
-                           lowest=(money(st.value_lowest) if st.lowest_known else "–"))),
-            "st_unplayed_value": ((money(st.value_unplayed) if st.priced else "–"), t("st_unplayed_value_sub")),
-            "st_per_hour": ((money(st.per_hour) + " / h") if st.per_hour is not None else "–",
-                            t("st_per_hour_sub", priced=st.priced)),
-            "st_at_goal": (str(st.at_goal), t("st_at_goal_sub")),
-            "st_ach": ((f"{st.ach_unlocked:,}".replace(",", "." if de else ",") + f" / {st.ach_total:,}".replace(",", "." if de else ","))
-                       if st.ach_total else "–", pct(st.ach_unlocked, st.ach_total) if st.ach_total else t("st_ach_missing")),
-            "st_perfect": (str(st.ach_perfect), t("st_perfect_sub", games=st.ach_games)),
-            "st_started": (str(st.ach_started), t("st_started_sub")),
-            "st_ach_avg": ((f"{st.ach_avg_percent:.1f} %".replace(".", "," if de else ".")) if st.ach_games else "–",
-                           t("st_ach_avg_sub")),
-        }
+        cards = stats_dashboard.card_texts(st, t, de)
         for key, (value, sub) in cards.items():
             self.stats_cards[key][0].set(value)
             self.stats_cards[key][1].set(sub)
@@ -7588,6 +7583,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self._load_library(lambda games: self._start_achievements(games, dll), force=True, include_achievements=True)
 
     def _start_achievements(self, games: list[Game], dll: str) -> None:
+        if self._account_blocked():
+            return
         sel = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
         watch = bool(self.settings.watch_for_new_games)
         if not sel.todo and not watch and not self._handed_over(MODE_ACHIEVEMENTS):
@@ -7611,6 +7608,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                                 on_job_done=self._on_job_done, watch_mode=watch))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
+        if self._account_blocked():
+            return
         if price_target.uses_prices(self.settings.target_mode) and not price_target.is_active() \
                 and not getattr(self, "_start_waits_for_prices", False):
             # price or combined target: wait for the prices instead of starting with none
@@ -7648,6 +7647,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         self._run_playtime(self._new_scheduler(sel.todo, dll, watch_mode=watch))
 
     def on_test(self) -> None:
+        if self._account_blocked():
+            return
         if self.playtime_scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy_playtime"))
             return
@@ -9112,6 +9113,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
 
     def _start_card_farming(self) -> bool:
         """Start the farming loop; False when something is missing."""
+        if self._account_blocked():
+            return False
         t = self.t
         if getattr(self, "card_farmer", None) is not None:
             return True
@@ -9542,6 +9545,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         btns.pack(fill="x", pady=(8, 0))
         ttk.Button(btns, text=t("sed_open_btn"), style="Accent.TButton",
                    command=lambda: self._savetab_action("edit")).pack(side="left")
+        ttk.Button(btns, text=game_cheats.menu_label(t.language), command=self._savetab_cheats).pack(side="left",
+                                                                                                    padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_backup"),
                    command=lambda: self._savetab_action("backup")).pack(side="left", padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_folder"),
@@ -9726,6 +9731,14 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 self._open_path(Path(folder))
         elif action == "backup":
             self._savetab_backup(save)
+
+    def _savetab_cheats(self) -> None:
+        row = self._savetab_selected()
+        self._open_cheats(row.appid if row is not None else 0)
+
+    def _open_cheats(self, appid: int = 0, save=None, parent: Optional[tk.Misc] = None) -> "cheat_window.CheatWindow":
+        """v4.0.0: values in plain words, ready-made cheats, the game's own codes and mods."""
+        return cheat_window.CheatWindow(self, parent or self.root, appid, save)
 
     def _savetab_backup(self, save) -> None:
         t = self.t
@@ -10249,11 +10262,21 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         return self._savegame_dir() / "editor"
 
     def _open_save_editor(self, parent: tk.Misc, save: Optional["savegames.SaveSet"] = None,
-                          file: Optional[Path] = None) -> None:
-        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex)."""
+                          file: Optional[Path] = None, *, plain: bool = True) -> None:
+        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex).
+
+        Games described in game_cheats.json open in the plain view first (``plain``), online games read-only."""
         t = self.t
         st = self.settings
         appid = int(getattr(save, "appid", 0) or 0)
+        defs = game_cheats.Definitions.load()
+        if plain and save is not None and st.cheats_prefer and (defs.game(appid) or {}).get("fields"):
+            self._open_cheats(appid, save, parent)
+            return
+        locked = defs.lock_reason(appid)
+        if appid and not locked:
+            from .library import find_steam_folder
+            locked = defs.lock_reason(appid, cheat_window.install_folder(find_steam_folder(st.steam_path), appid))
         title = save.name if save is not None else (file.name if file else "")
         win = tk.Toplevel(parent)
         win.title(t("sed_title", name=title))
@@ -10261,7 +10284,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         win.transient(parent)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text=t("sed_hint"), style="Muted.TLabel", wraplength=1220,
+        ttk.Label(frame, text=("🔒 " + defs.text("locked_" + locked, t.language)) if locked else t("sed_hint"),
+                  style="Muted.TLabel", wraplength=1220,
                   justify="left").pack(anchor="w", pady=(0, 6))
 
         # ---- options: basic row + "Advanced" fold-out (all saved in config.json)
@@ -10451,6 +10475,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
             except (OSError, save_editor.EditorError) as exc:
                 messagebox.showwarning(t("sed_title", name=title), t("sed_open_failed", detail=str(exc)), parent=win)
                 return
+            if locked:
+                doc.readonly = True
             state["doc"] = doc
             state["hits"] = None
             if doc.fmt == "hex":
@@ -11248,7 +11274,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
 
     def _maybe_run_free_watch(self) -> None:
         hours = self.settings.free_watch_hours
-        if hours <= 0 or self._free_watch_busy or self.pipeline_active:
+        if hours <= 0 or self._free_watch_busy or self.pipeline_active or self._account_busy:
             return
         if self._free_watch_state.is_due(hours):
             # v3.9.4: you are playing – look again in a minute instead of claiming now
@@ -12144,6 +12170,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         return n
 
     def on_start_pipeline(self) -> None:
+        if self._account_blocked():
+            return
         if self.pipeline_active:
             messagebox.showinfo(self.t("title"), self.t("busy_free"))
             return
@@ -12758,6 +12786,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         threading.Thread(target=work, daemon=True).start()
 
     def on_restart_steam(self) -> None:
+        if self._account_blocked():
+            return
         if self.playtime_scheduler is not None or self.ach_scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
             return
@@ -12902,8 +12932,9 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 except OSError as exc:
                     dlog_warn("update", f"could not move the autostart entry: {exc}")
         data = handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), "python")
-        self._append(self.t("update_done_log", version=__version__,
-                            old=(data.version_from if data else "?") or "?"))
+        if data is None or data.version_from != __version__:    # the same version: only another window
+            self._append(self.t("update_done_log", version=__version__,
+                                old=(data.version_from if data else "?") or "?"))
         if data is None:
             return
         me = os.getpid()
@@ -13240,6 +13271,20 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
     def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
         """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
+        self._restart_with(self_update.restart_command(
+            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None))
+
+    def _open_qt_window(self) -> None:
+        """v4.0.1: restart with the Qt window; the running games go on."""
+        why = window_choice.problem(window_choice.QT)
+        if why:
+            messagebox.showwarning(self.t("title"), why)
+            return
+        self.settings.ui_window = window_choice.QT
+        self._save_settings(self.settings)
+        self._restart_with(window_choice.restart_command())
+
+    def _restart_with(self, cmd: list[str]) -> None:
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
         for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
@@ -13259,8 +13304,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                 jobs=records, modes=modes))
         except OSError as exc:
             dlog_warn("update", f"hand-over file not written: {exc}")
-        self._restart_cmd = self_update.restart_command(
-            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+        self._restart_cmd = cmd
         self._closing_for_update = True
         self.on_close()
 
@@ -13692,6 +13736,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._accounts_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
