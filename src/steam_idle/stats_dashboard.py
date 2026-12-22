@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Iterable, Mapping, Optional
 
 from . import price_target
-from .library import KIND_FREE, Game
+from .library import KIND_FAMILY, KIND_FREE, Game
 
 TOP_N = 10
 
@@ -123,7 +123,7 @@ def compute(games: Iterable[Game], store: Mapping[int, price_target.StorePrice],
             if unlocked >= total:
                 s.ach_perfect += 1
         # account value
-        if g.kind == KIND_FREE:
+        if g.kind in (KIND_FREE, KIND_FAMILY):
             continue
         sp = store.get(g.appid)
         if sp is not None and sp.currency:

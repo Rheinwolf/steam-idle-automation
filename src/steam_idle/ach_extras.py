@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import cache_store
+from . import cache_store, family
 from .achievement_view import GLOBAL_PERCENT_URL, parse_global_percentages
 from .library import STEAMID64_BASE, Game, _as_int, _read_bvdf, _read_bvdf_skipping
 from .unlock_pacing import API, parse_friend_times
@@ -462,6 +462,8 @@ def quickest(games: Iterable[Game], cache: ExtrasCache, sid: str, opts: Mapping,
     found = []
     for g in games:
         if g.appid in skip or (g.kind == "free" and not opts["ach_fast_free_games"]):
+            continue
+        if family.held(g.appid, True):   # borrowed and not part of Achievements runs
             continue
         if opts["ach_fast_only_started"] and g.achievements_unlocked <= 0:
             continue

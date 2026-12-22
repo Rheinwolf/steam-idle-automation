@@ -15,6 +15,7 @@
 | `steam_catalog.json` (1.1.9) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。1.1.9 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
 | `steam_cache.db` (1.3.1) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
 | `cover_cache/` (1.6.8) | ゲーム画像 (Steam, SteamGridDB) |
+| `family.json` (1.6.9) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |

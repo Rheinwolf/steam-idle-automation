@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'core/family.dart' show famT;
 import 'core/catalog.dart';
 import 'core/collection_rules.dart';
 import 'core/collection_rules_texts.dart';
@@ -317,6 +318,7 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
         labels: (k) => switch (k) {
               'installed' => tr('Installiert'),
               'kind_free' => tr('Gratis-Lizenzen'),
+              'kind_family' => famT('coll_kind_family'),
               'kind_app' => tr('Apps & Tools'),
               'done' => tr('100 % Achievements'),
               _ => h.label(k),

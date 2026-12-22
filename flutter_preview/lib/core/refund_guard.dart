@@ -72,7 +72,7 @@ class RefundGuard {
       {int days = 14, double hours = 2.0, required double now}) {
     final out = <int, double>{};
     for (final g in games) {
-      if (g.isFree) continue;
+      if (g.isFree || g.isFamily) continue; // nothing bought, nothing to give back
       final u = heldUntil(firstSeen[g.appid] ?? 0.0, g.playtimeMinutes, days: days, hours: hours, now: now);
       if (u != null) out[g.appid] = u;
     }

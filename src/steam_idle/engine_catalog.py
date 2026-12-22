@@ -22,6 +22,7 @@ from . import (ach_extras, cache_manager as cm, cache_store, catalog, config as 
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
 from .i18n import TEXTS, decimal_comma
+from .library import KIND_FAMILY, own_appids
 
 PROFILE_FILE = "profile_features_cache.json"
 CATALOG_KEYS = {"catalog_cache", "api_key", "steam_id"}
@@ -603,7 +604,7 @@ class CatalogMixin:
             return t("profile_catalog_off_scope")
         if cat is None or not cat.apps:
             return t("profile_catalog_wait")
-        owned = {g.appid for g in self.games or ()}
+        owned = own_appids(self.games or ())
         summ = pf.summarize({a: c for a, c in cat.profile_candidates().items() if a not in owned},
                             self.profile_statuses)
         if not summ.open:
@@ -648,9 +649,10 @@ class CatalogMixin:
     # -- statistics ---------------------------------------------------------------------------------
     def achievement_potential(self, rows: Iterable[Any]) -> AchievementPotential:
         """Achievements with every free package redeemed (library + Free Packages + catalog)."""
-        owned: dict[int, tuple[int, Optional[int]]] = {g.appid: (0, None) for g in self.games or ()}
+        owned: dict[int, tuple[int, Optional[int]]] = {a: (0, None) for a in own_appids(self.games or ())}
         for r in rows:
-            owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+            if getattr(r, "kind", "") != KIND_FAMILY:
+                owned[r.appid] = (r.unlocked or 0, r.total_achievements)
         found: list[tuple[int, str, Optional[int]]] = self.free.known_apps()
         cat = self.catalog
         if cat is not None and cat.apps:
@@ -680,7 +682,7 @@ class CatalogMixin:
         t, n, cat = self.t, self._num, self.catalog
         if cat is None:
             return []
-        st = catalog.stats(cat, {g.appid for g in self.games or ()})
+        st = catalog.stats(cat, own_appids(self.games or ()))
 
         def share(part: int, whole: int) -> str:
             return f"{n(part)} ({self._percent(part, whole)} %)" if whole else n(part)

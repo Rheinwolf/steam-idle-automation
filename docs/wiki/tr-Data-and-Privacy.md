@@ -15,6 +15,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `steam_catalog.json` (1.1.9) | tüm önbellekler, kendi klasöründe (varsayılan `<veri klasörü>\cache`, ayarlardan değiştirilebilir); 1.1.9'de yeni: `steam_catalog.json` = Steam'deki her uygulama ve başarım sayısı |
 | `steam_cache.db` (1.3.1) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
 | `cover_cache/` (1.6.8) | Oyun resimleri (Steam, SteamGridDB) |
+| `family.json` (1.6.9) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |

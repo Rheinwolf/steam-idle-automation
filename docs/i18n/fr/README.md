@@ -284,6 +284,7 @@ steam-idle serve playtime
 | 1.6.6 | Utiliser les places de succès libres pour le temps de jeu | ✅ |
 | 1.6.7 | Programme Flutter : utilisable dès la fin d'une mise à jour, jeux en cours toujours visibles, fenêtre sur le bon écran | ✅ |
 | 1.6.8 | Images de jeux manquantes complétées depuis Steam et SteamGridDB, images dans la liste de la bibliothèque Python | ✅ |
+| 1.6.9 | Famille Steam : jeux empruntés avec leur propriétaire et règles prudentes pour l’idle | ✅ |
 
 ## Communauté
 

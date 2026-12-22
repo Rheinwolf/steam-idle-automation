@@ -34,7 +34,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            claim_free_license, count_status_tabs, internet_available, load_claimed, load_free_cache,
                            no_free_sub_detail, resolve_free_subid, rewalk_free_searches, save_claimed, save_free_cache, scan_sort_for,
                            sort_free_items, sort_view_entries, stream_all_kinds)
-from .library import Game, find_steam_folder, read_owned_package_ids, read_packageinfo
+from .library import Game, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo
 from .store_userdata import AppDetailsCache, UserData, list_filter_reason
 
 WAITING = "waiting"
@@ -310,7 +310,7 @@ class FreeEngine(ClaimMixin):
             self._owned_cache = None
 
     def _read_owned(self) -> tuple[set[int], set[int]]:
-        apps = {g.appid for g in self._games() or ()}
+        apps = own_appids(self._games() or ())
         subs: set[int] = set()
         steam = find_steam_folder(self.settings.steam_path)
         if steam is not None:

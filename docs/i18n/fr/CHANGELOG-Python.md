@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.6.9] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
+
 ## [1.6.8] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

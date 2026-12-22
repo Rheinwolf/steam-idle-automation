@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, pictures, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, slot_share, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -255,6 +255,10 @@ def _share(key: str, label: str, step: float = 1) -> Field:
     low, high = slot_share.LIMITS[key]
     return number(key, low, high, step, label, needs=on("slot_share"),
                   digits=1 if isinstance(slot_share.DEFAULTS[key], float) else 0)
+
+
+def _family(key: str, label: str, hint: str = "") -> Field:
+    return number(key, *family.LIMITS[key], label=label, hint=hint, needs=on("family_enabled"))
 
 
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
@@ -519,6 +523,31 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(switch("schedule_log"), switch("schedule_apply_parallel")), hint="schedule_rules_hint",
                 advanced=True),
     )),
+    Group("family", "fam_title", "PEOPLE", (
+        Section(items=(
+            switch("family_enabled", "fam_enabled"),
+            Part("family", ("fam_refresh", "fam_not_shared")),
+        )),
+        Section("fam_section_show", (
+            switch("include_family", "include_family", needs=on("family_enabled")),
+            switch("family_show_all", "fam_show_all", needs=on("family_enabled")),
+            switch("family_owner_column", "fam_owner_column", needs=on("family_enabled")),
+        )),
+        Section("fam_section_run", (
+            switch("family_idle", "fam_idle", "fam_idle_hint", needs=on("family_enabled")),
+            switch("family_achievements", "fam_achievements", "fam_achievements_hint", needs=on("family_enabled")),
+            _family("family_quiet_days", "fam_quiet", "fam_quiet_hint"),
+            _family("family_max_parallel", "fam_max_parallel"),
+        )),
+        Section(advanced=True, items=(
+            _family("family_min_copies", "fam_min_copies"),
+            Field("family_skip_members", WORDS, "fam_skip_members", "fam_skip_members_hint", needs=on("family_enabled"),
+                  clean=other_device.parse_names),
+            _family("family_guard_own_days", "fam_guard_own"),
+            switch("family_playtime", "fam_playtime", needs=on("family_enabled")),
+            _family("family_refresh_hours", "fam_refresh_hours"),
+        )),
+    ), hint="fam_hint"),
     Group("other_device", "od_title", "GAME", (
         Section(items=(
             switch("other_device_enabled", "od_enable"),

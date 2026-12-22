@@ -231,10 +231,10 @@ class QtToolsTest(unittest.TestCase):
             self.assertEqual(refresh.call_count, 2)
         self.assertIn(self.t("beat_own_bad"), self.said)
         beat_times.set_shown({10: 12.5})
-        page._show_beat_column()
+        page._show_extra_columns()
         self.assertFalse(page.table.isColumnHidden(COL_BEAT))
         self.s.beat_column = False
-        page._show_beat_column()
+        page._show_extra_columns()
         self.assertTrue(page.table.isColumnHidden(COL_BEAT))
 
     # -- disk space and next games ---------------------------------------------------------------

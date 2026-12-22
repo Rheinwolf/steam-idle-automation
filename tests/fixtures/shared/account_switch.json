@@ -128,7 +128,20 @@
    "include_free",
    "include_apps",
    "include_extra",
-   "collections_auto_rules"
+   "collections_auto_rules",
+   "family_enabled",
+   "include_family",
+   "family_show_all",
+   "family_owner_column",
+   "family_playtime",
+   "family_idle",
+   "family_achievements",
+   "family_quiet_days",
+   "family_min_copies",
+   "family_max_parallel",
+   "family_guard_own_days",
+   "family_skip_members",
+   "family_refresh_hours"
   ]
  },
  "part_files": {
