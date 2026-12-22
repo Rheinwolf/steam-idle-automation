@@ -13482,7 +13482,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.on_close()
 
     def _launch_new_version(self) -> None:
-        if self._setup_live.request is not None:
+        live = getattr(self, "_setup_live", None)
+        if live is not None and live.request is not None:
             self._wait_for_setup()
             return
         cmd = getattr(self, "_restart_cmd", None)
