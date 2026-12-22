@@ -228,6 +228,9 @@ class Panel(QFrame):
         self.title, self.intro = self._label("title", lay), self._label("text", lay)
         self.language_label = self._label("caption", lay)
         self.language = Choice()
+        # As wide as the panel, not as its longest entry: Windows fonts need more room.
+        self.language.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.language.setMinimumContentsLength(8)
         for code, name in (("", AUTO_LANGUAGE_LABEL), *LANGUAGE_NAMES.items()):
             self.language.addItem(name, code)
         self.language.setCurrentIndex(max(0, self.language.findData(win.settings.language)))

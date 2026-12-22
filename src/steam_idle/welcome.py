@@ -21,7 +21,7 @@ import threading
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
-from . import account_switch, autostart, config as cfg, pictures
+from . import account_switch, autostart, config as cfg, pictures, safe_store
 from .debug_log import dlog_info, dlog_warn
 from .library import find_steam_folder, read_local_playtimes
 
@@ -88,10 +88,17 @@ def wanted(argv: Iterable[str], opts: Mapping[str, Any]) -> bool:
     return show == "always" or show == "first" and opts["welcome_seen"] < EDITION
 
 
+def _has(folder: Path, name: str) -> bool:
+    try:
+        return os.path.isfile(safe_store.inside(folder, name))
+    except OSError:
+        return False
+
+
 def _old_data_waits() -> bool:
     """Settings of an older place are taken over by the main window first."""
-    return not cfg.CONFIG_FILE.is_file() and any(
-        (folder / "config.json").is_file() for folder in (cfg.app_dir(), cfg.appdata_dir()))
+    return not _has(cfg.CONFIG_FILE.parent, cfg.CONFIG_FILE.name) and any(
+        _has(folder, "config.json") for folder in (cfg.app_dir(), cfg.appdata_dir()))
 
 
 def command(replay: bool = False) -> list[str]:
@@ -212,11 +219,18 @@ def steam_pictures(steam: Optional[Path], names: tuple[str, ...]) -> dict[int, P
 
 def own_pictures(cache_dir: Path) -> dict[int, Path]:
     """Wide pictures this program has loaded before (``cover_cache``)."""
+    out: dict[int, Path] = {}
     try:
-        return {int(f.stem): f for f in (Path(cache_dir) / pictures.FOLDER).glob("*.jpg")
-                if f.stem.isdigit() and _good(f)}
-    except OSError:
-        return {}
+        folder = safe_store.inside(cache_dir, pictures.FOLDER)
+        for name in os.listdir(folder):
+            appid, ending = os.path.splitext(name)
+            if ending == ".jpg" and appid.isdigit():
+                file = safe_store.inside(folder, name)
+                if os.path.getsize(file) >= MIN_BYTES:
+                    out[int(appid)] = Path(file)
+    except OSError as exc:
+        dlog_info("welcome", f"own pictures: {exc}")
+    return out
 
 
 def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Random] = None) -> tuple[str, list[Path]]:

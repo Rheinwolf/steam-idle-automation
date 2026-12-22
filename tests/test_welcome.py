@@ -66,9 +66,10 @@ class HandoverTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.config = Path(tmp.name) / "config.json"
         for patch in (mock.patch.object(welcome, "wanted", lambda *_a: True),
                       mock.patch.object(welcome, "_old_data_waits", lambda: False),
-                      mock.patch.object(cfg, "CONFIG_FILE", Path(tmp.name) / "config.json"),
+                      mock.patch.object(cfg, "CONFIG_FILE", self.config),
                       mock.patch.object(window_choice, "problem", lambda _kind: "")):
             patch.start()
             self.addCleanup(patch.stop)
@@ -101,7 +102,7 @@ class HandoverTest(unittest.TestCase):
     def test_folders_that_still_move_come_first(self):
         with mock.patch("steam_idle.folder_move.pending", lambda: True):
             self.assertTrue(self.run_with("print('stop')"))
-        self.assertFalse(cfg.CONFIG_FILE.exists())
+        self.assertFalse(self.config.exists())
 
     def test_open_window_ends_when_the_screen_was_closed(self):
         with mock.patch.object(welcome, "show_first", lambda _argv: False), \
@@ -115,9 +116,10 @@ class PicturesTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.steam = Path(tmp.name) / "steam"
         self.cache = self.steam / "appcache" / "librarycache"
+        self.own = Path(tmp.name) / "cache"
         for patch in (mock.patch.object(welcome, "find_steam_folder", lambda _p: self.steam),
                       mock.patch.object(welcome, "read_local_playtimes", lambda *_a: self.played),
-                      mock.patch.object(cfg, "CACHE_DIR", Path(tmp.name) / "cache")):
+                      mock.patch.object(cfg, "CACHE_DIR", self.own)):
             patch.start()
             self.addCleanup(patch.stop)
         self.played = {}
@@ -157,7 +159,7 @@ class PicturesTest(unittest.TestCase):
         self.assertEqual(self.choose(welcome_style="single")[0], "hero")
 
     def test_own_cache_helps_out(self):
-        folder = cfg.CACHE_DIR / welcome.pictures.FOLDER
+        folder = self.own / welcome.pictures.FOLDER
         folder.mkdir(parents=True)
         for appid in range(1, 9):
             (folder / f"{appid}.jpg").write_bytes(BIG)
