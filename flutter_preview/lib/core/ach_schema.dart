@@ -80,6 +80,9 @@ class AchSchema {
     return out;
   }
 
+  /// One binary-KV file as a map, keys in lower case. Throws on broken data.
+  static Map<String, dynamic> parseKv(Uint8List bytes) => _parse(bytes, ByteData.sublistView(bytes), 0).$1;
+
   static int _asInt(Object? v) {
     if (v is int) return v;
     if (v is String) return int.tryParse(v) ?? 0;

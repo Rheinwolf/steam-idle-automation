@@ -280,6 +280,7 @@ steam-idle serve playtime
 | 1.6.2 | Hulp voor Steam-evenementen: wat de uitverkoop gratis geeft, wat nog openstaat, data en herinneringen; ontdekkingslijst op verzoek | ✅ |
 | 1.6.3 | Screenshots beheren (back-up, terugzetten, exporteren, toevoegen) en Workshop-bestanden, ook resten van verwijderde spellen | ✅ |
 | 1.6.4 | Idle-doel “zo lang als nodig is om het spel uit te spelen” (IGDB of eigen tijden) met kolom in de bibliotheek | ✅ |
+| 1.6.5 | Snelste 100 % in je bibliotheek, gids zoeken voor elke achievement, grafiek van je ontgrendelingen | ✅ |
 
 ## Community
 

@@ -280,6 +280,7 @@ steam-idle serve playtime
 | 1.6.2 | Ayudante para los eventos de Steam: qué regalan las rebajas, qué falta, fechas y avisos; lista de descubrimientos si lo pides | ✅ |
 | 1.6.3 | Gestionar capturas (copia, restaurar, exportar, añadir) y archivos de Workshop, incluidos los restos de juegos desinstalados | ✅ |
 | 1.6.4 | Objetivo «lo que se tarda en terminar el juego» (IGDB o tiempos propios) con columna en la biblioteca | ✅ |
+| 1.6.5 | 100 % más rápidos de la biblioteca, búsqueda de guía para cada logro, gráfico de tus desbloqueos | ✅ |
 
 ## Comunidad
 

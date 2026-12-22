@@ -1,0 +1,749 @@
+{
+ "_note": "Rules of the achievement extras; tests/test_ach_extras.py and flutter_preview/test/ach_extras_test.dart both check against it.",
+ "defaults": {
+  "ach_fast_sort": "effort",
+  "ach_fast_max_open": 0,
+  "ach_fast_min_rate": 0.0,
+  "ach_fast_min_progress": 0,
+  "ach_fast_only_started": false,
+  "ach_fast_hide_excluded": false,
+  "ach_fast_hide_limited": false,
+  "ach_fast_free_games": true,
+  "ach_fast_relative": true,
+  "ach_fast_overlap": 75,
+  "ach_fast_rarity": 0.7,
+  "ach_rates_days": 30,
+  "ach_scan_parallel": 4,
+  "ach_scan_delay_ms": 200,
+  "ach_guide_site": "steam",
+  "ach_guide_custom": "",
+  "ach_guide_words": "",
+  "ach_guide_quotes": false,
+  "ach_guide_order": "trend",
+  "ach_chart_span": 90,
+  "ach_chart_group": "day",
+  "ach_chart_source": "auto",
+  "ach_chart_log": false,
+  "ach_chart_total": false
+ },
+ "options": [
+  {
+   "in": {
+    "ach_fast_sort": "nope",
+    "ach_fast_max_open": -3,
+    "ach_fast_rarity": 99,
+    "ach_fast_relative": "yes"
+   },
+   "out": {
+    "ach_fast_sort": "effort",
+    "ach_fast_max_open": 0,
+    "ach_fast_relative": true,
+    "ach_fast_rarity": 3.0
+   }
+  },
+  {
+   "in": {
+    "ach_fast_max_open": "12",
+    "ach_fast_min_rate": 2,
+    "ach_chart_span": 0,
+    "ach_chart_group": "month"
+   },
+   "out": {
+    "ach_fast_max_open": 12,
+    "ach_fast_min_rate": 2.0,
+    "ach_chart_span": 0,
+    "ach_chart_group": "month"
+   }
+  },
+  {
+   "in": {
+    "ach_scan_parallel": 100,
+    "ach_scan_delay_ms": null,
+    "ach_guide_words": "  tips ",
+    "ach_chart_span": 31,
+    "ach_rates_days": 0
+   },
+   "out": {
+    "ach_rates_days": 1,
+    "ach_scan_parallel": 12,
+    "ach_scan_delay_ms": 200,
+    "ach_guide_words": "tips",
+    "ach_chart_span": 90
+   }
+  }
+ ],
+ "rate": [
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "a"
+   ],
+   "unlocked": 1,
+   "total": 4,
+   "options": {},
+   "hours": null,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.25,
+    "effort": 22.964267,
+    "level": "very_hard",
+    "exact": true,
+    "hours": null
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "a"
+   ],
+   "unlocked": 1,
+   "total": 4,
+   "options": {
+    "ach_fast_relative": false
+   },
+   "hours": null,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.0,
+    "effort": 26.846619,
+    "level": "very_hard",
+    "exact": true,
+    "hours": null
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": null,
+   "unlocked": 2,
+   "total": 4,
+   "options": {},
+   "hours": null,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.25,
+    "effort": 22.558141,
+    "level": "very_hard",
+    "exact": false,
+    "hours": null
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "x"
+   ],
+   "unlocked": 1,
+   "total": 4,
+   "options": {},
+   "hours": null,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.25,
+    "effort": 22.964267,
+    "level": "very_hard",
+    "exact": false,
+    "hours": null
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "a",
+    "b",
+    "c"
+   ],
+   "unlocked": 3,
+   "total": 4,
+   "options": {
+    "ach_fast_overlap": 0
+   },
+   "hours": 20.0,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.25,
+    "effort": 21.486367,
+    "level": "very_hard",
+    "exact": true,
+    "hours": 15.132328
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "a",
+    "b",
+    "d"
+   ],
+   "unlocked": 3,
+   "total": 4,
+   "options": {
+    "ach_fast_rarity": 1.5
+   },
+   "hours": 20.0,
+   "result": {
+    "rarest": 10.0,
+    "rarest_played": 12.5,
+    "effort": 22.627417,
+    "level": "medium",
+    "exact": true,
+    "hours": 0.609905
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [],
+   "unlocked": 0,
+   "total": 4,
+   "options": {
+    "ach_fast_overlap": 100
+   },
+   "hours": 8.0,
+   "result": {
+    "rarest": 1.0,
+    "rarest_played": 1.25,
+    "effort": 21.486367,
+    "level": "very_hard",
+    "exact": true,
+    "hours": 8.0
+   }
+  },
+  {
+   "rates": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "own": [],
+   "unlocked": 0,
+   "total": 2,
+   "options": {},
+   "hours": null,
+   "result": {
+    "rarest": 0.0,
+    "rarest_played": 0.0,
+    "effort": 157.365676,
+    "level": "very_hard",
+    "exact": true,
+    "hours": null
+   }
+  },
+  {
+   "rates": {
+    "a": 80.0,
+    "b": 40.0,
+    "c": 10.0,
+    "d": 1.0
+   },
+   "own": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "unlocked": 4,
+   "total": 4,
+   "options": {},
+   "hours": null,
+   "result": null
+  },
+  {
+   "rates": {},
+   "own": [],
+   "unlocked": 0,
+   "total": 3,
+   "options": {},
+   "hours": null,
+   "result": null
+  }
+ ],
+ "guide": [
+  {
+   "appid": 400,
+   "game": "Half-Life 2",
+   "achievement": "Défiant & co",
+   "options": {},
+   "url": "https://steamcommunity.com/app/400/guides/?browsefilter=trend&searchText=D%C3%A9fiant%20%26%20co"
+  },
+  {
+   "appid": 400,
+   "game": "G",
+   "achievement": "",
+   "options": {},
+   "url": "https://steamcommunity.com/app/400/guides/?browsefilter=trend&requiredtags%5B%5D=Achievements"
+  },
+  {
+   "appid": 400,
+   "game": "G",
+   "achievement": "A+B",
+   "options": {
+    "ach_guide_quotes": true,
+    "ach_guide_words": "100 %",
+    "ach_guide_order": "toprated"
+   },
+   "url": "https://steamcommunity.com/app/400/guides/?browsefilter=toprated&searchText=%22A%2BB%22%20100%20%25"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "Lab Rat",
+   "options": {
+    "ach_guide_site": "google",
+    "ach_guide_quotes": true
+   },
+   "url": "https://www.google.com/search?q=Portal%20%22Lab%20Rat%22"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "Lab Rat",
+   "options": {
+    "ach_guide_site": "youtube",
+    "ach_guide_words": "guide"
+   },
+   "url": "https://www.youtube.com/results?search_query=Portal%20Lab%20Rat%20guide"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "Lab Rat",
+   "options": {
+    "ach_guide_site": "duckduckgo"
+   },
+   "url": "https://duckduckgo.com/?q=Portal%20Lab%20Rat"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "(1/2)!",
+   "options": {
+    "ach_guide_site": "bing"
+   },
+   "url": "https://www.bing.com/search?q=Portal%20%281%2F2%29%21"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "Lab Rat",
+   "options": {
+    "ach_guide_site": "custom",
+    "ach_guide_custom": "https://example.org/?id={appid}&g={game}&a={achievement}&q={query}"
+   },
+   "url": "https://example.org/?id=400&g=Portal&a=Lab%20Rat&q=Portal%20Lab%20Rat"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "{game}",
+   "options": {
+    "ach_guide_site": "custom",
+    "ach_guide_custom": "https://example.org/{achievement}"
+   },
+   "url": "https://example.org/%7Bgame%7D"
+  },
+  {
+   "appid": 400,
+   "game": "Portal",
+   "achievement": "Lab Rat",
+   "options": {
+    "ach_guide_site": "custom",
+    "ach_guide_custom": "javascript:alert({query})"
+   },
+   "url": "https://steamcommunity.com/app/400/guides/?browsefilter=trend&searchText=Lab%20Rat"
+  }
+ ],
+ "history": [
+  {
+   "days": {
+    "2025-12-31": 3,
+    "2026-01-01": 1,
+    "2026-01-02": 2,
+    "2026-02-27": 5,
+    "2026-02-28": 5,
+    "2026-03-01": 1,
+    "2026-04-01": 9
+   },
+   "undated": 2,
+   "options": {
+    "ach_chart_span": 30
+   },
+   "today": "2026-03-02",
+   "bars": [
+    [
+     "2026-02-01",
+     0
+    ],
+    [
+     "2026-02-02",
+     0
+    ],
+    [
+     "2026-02-03",
+     0
+    ],
+    [
+     "2026-02-04",
+     0
+    ],
+    [
+     "2026-02-05",
+     0
+    ],
+    [
+     "2026-02-06",
+     0
+    ],
+    [
+     "2026-02-07",
+     0
+    ],
+    [
+     "2026-02-08",
+     0
+    ],
+    [
+     "2026-02-09",
+     0
+    ],
+    [
+     "2026-02-10",
+     0
+    ],
+    [
+     "2026-02-11",
+     0
+    ],
+    [
+     "2026-02-12",
+     0
+    ],
+    [
+     "2026-02-13",
+     0
+    ],
+    [
+     "2026-02-14",
+     0
+    ],
+    [
+     "2026-02-15",
+     0
+    ],
+    [
+     "2026-02-16",
+     0
+    ],
+    [
+     "2026-02-17",
+     0
+    ],
+    [
+     "2026-02-18",
+     0
+    ],
+    [
+     "2026-02-19",
+     0
+    ],
+    [
+     "2026-02-20",
+     0
+    ],
+    [
+     "2026-02-21",
+     0
+    ],
+    [
+     "2026-02-22",
+     0
+    ],
+    [
+     "2026-02-23",
+     0
+    ],
+    [
+     "2026-02-24",
+     0
+    ],
+    [
+     "2026-02-25",
+     0
+    ],
+    [
+     "2026-02-26",
+     0
+    ],
+    [
+     "2026-02-27",
+     5
+    ],
+    [
+     "2026-02-28",
+     5
+    ],
+    [
+     "2026-03-01",
+     1
+    ],
+    [
+     "2026-03-02",
+     0
+    ]
+   ],
+   "total": 11,
+   "everything": 17,
+   "best": [
+    "2026-02-28",
+    5
+   ],
+   "active_days": 3,
+   "streak": 3,
+   "longest": 3
+  },
+  {
+   "days": {
+    "2025-12-31": 3,
+    "2026-01-01": 1,
+    "2026-01-02": 2,
+    "2026-02-27": 5,
+    "2026-02-28": 5,
+    "2026-03-01": 1,
+    "2026-04-01": 9
+   },
+   "undated": 2,
+   "options": {
+    "ach_chart_span": 90,
+    "ach_chart_group": "week"
+   },
+   "today": "2026-03-02",
+   "bars": [
+    [
+     "2025-12-01",
+     0
+    ],
+    [
+     "2025-12-08",
+     0
+    ],
+    [
+     "2025-12-15",
+     0
+    ],
+    [
+     "2025-12-22",
+     0
+    ],
+    [
+     "2025-12-29",
+     6
+    ],
+    [
+     "2026-01-05",
+     0
+    ],
+    [
+     "2026-01-12",
+     0
+    ],
+    [
+     "2026-01-19",
+     0
+    ],
+    [
+     "2026-01-26",
+     0
+    ],
+    [
+     "2026-02-02",
+     0
+    ],
+    [
+     "2026-02-09",
+     0
+    ],
+    [
+     "2026-02-16",
+     0
+    ],
+    [
+     "2026-02-23",
+     11
+    ],
+    [
+     "2026-03-02",
+     0
+    ]
+   ],
+   "total": 17,
+   "everything": 17,
+   "best": [
+    "2026-02-28",
+    5
+   ],
+   "active_days": 6,
+   "streak": 3,
+   "longest": 3
+  },
+  {
+   "days": {
+    "2025-12-31": 3,
+    "2026-01-01": 1,
+    "2026-01-02": 2,
+    "2026-02-27": 5,
+    "2026-02-28": 5,
+    "2026-03-01": 1,
+    "2026-04-01": 9
+   },
+   "undated": 2,
+   "options": {
+    "ach_chart_span": 0,
+    "ach_chart_group": "month",
+    "ach_chart_total": true
+   },
+   "today": "2026-03-10",
+   "bars": [
+    [
+     "2025-12-01",
+     3
+    ],
+    [
+     "2026-01-01",
+     6
+    ],
+    [
+     "2026-02-01",
+     16
+    ],
+    [
+     "2026-03-01",
+     17
+    ]
+   ],
+   "total": 17,
+   "everything": 17,
+   "best": [
+    "2026-02-28",
+    5
+   ],
+   "active_days": 6,
+   "streak": 0,
+   "longest": 3
+  },
+  {
+   "days": {
+    "2025-12-31": 3,
+    "2026-01-01": 1,
+    "2026-01-02": 2,
+    "2026-02-27": 5,
+    "2026-02-28": 5,
+    "2026-03-01": 1,
+    "2026-04-01": 9
+   },
+   "undated": 2,
+   "options": {
+    "ach_chart_span": 0,
+    "ach_chart_group": "year"
+   },
+   "today": "2026-03-01",
+   "bars": [
+    [
+     "2025-01-01",
+     3
+    ],
+    [
+     "2026-01-01",
+     14
+    ]
+   ],
+   "total": 17,
+   "everything": 17,
+   "best": [
+    "2026-02-28",
+    5
+   ],
+   "active_days": 6,
+   "streak": 3,
+   "longest": 3
+  },
+  {
+   "days": {},
+   "undated": 2,
+   "options": {
+    "ach_chart_span": 30
+   },
+   "today": "2026-03-02",
+   "bars": [],
+   "total": 0,
+   "everything": 0,
+   "best": null,
+   "active_days": 0,
+   "streak": 0,
+   "longest": 0
+  }
+ ],
+ "bar": [
+  [
+   0,
+   5,
+   false,
+   0.0
+  ],
+  [
+   1,
+   4,
+   false,
+   0.25
+  ],
+  [
+   1,
+   100,
+   true,
+   0.15019
+  ],
+  [
+   100,
+   100,
+   true,
+   1.0
+  ],
+  [
+   3,
+   0,
+   false,
+   0.0
+  ]
+ ]
+}

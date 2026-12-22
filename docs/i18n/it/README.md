@@ -280,6 +280,7 @@ steam-idle serve playtime
 | 1.6.2 | Assistente per gli eventi di Steam: cosa regalano i saldi, cosa manca, date e promemoria; elenco delle scoperte su richiesta | ✅ |
 | 1.6.3 | Gestire screenshot (backup, ripristino, esportazione, aggiunta) e file del Workshop, compresi i resti dei giochi disinstallati | ✅ |
 | 1.6.4 | Obiettivo «quanto serve per finire il gioco» (IGDB o tempi propri) con colonna nella libreria | ✅ |
+| 1.6.5 | 100 % più rapidi della libreria, ricerca di una guida per ogni achievement, grafico dei tuoi sblocchi | ✅ |
 
 ## Comunità
 

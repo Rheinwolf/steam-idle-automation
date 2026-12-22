@@ -292,6 +292,7 @@ steam-idle serve playtime
 | 1.6.2 | Steam event helper: what the sale gives for free, what is still open, dates and reminders; discovery queue on request | ✅ |
 | 1.6.3 | Manage screenshots (backup, restore, export, add) and Workshop files, including leftovers of uninstalled games | ✅ |
 | 1.6.4 | Idle target “as long as people need to finish the game” (IGDB or your own times) with a library column | ✅ |
+| 1.6.5 | Quickest 100 % in your library, guide search for every achievement, chart of your unlocks over time | ✅ |
 
 ## For developers
 

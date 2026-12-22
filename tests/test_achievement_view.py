@@ -198,6 +198,13 @@ class AchievementViewTests(unittest.TestCase):
                                     yield child
                                 yield from buttons_of(child)
 
+                        guide = [b for b in buttons_of(win) if str(b.cget("text")) == app.t("xt_guide_btn")][0]
+                        tree.selection_set(["B"])
+                        with mock.patch.object(app_mod.webbrowser, "open") as opened:
+                            guide.invoke()
+                        self.assertIn("/app/480/guides/", opened.call_args[0][0])
+                        self.assertIn("Beta", opened.call_args[0][0])
+                        tree.selection_set(["A", "P"])
                         lock_btn = [b for b in buttons_of(win) if str(b.cget("text")).startswith("✗")][0]
                         lock_btn.invoke()
                         pump(lambda: len(calls) >= 3)

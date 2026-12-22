@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (cache_manager as cm, cache_store, catalog, config as cfg, ludusavi, price_target,
+from . import (ach_extras, cache_manager as cm, cache_store, catalog, config as cfg, ludusavi, price_target,
                profile_features as pf, store_search as ss)
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
@@ -70,6 +70,7 @@ class CatalogMixin:
         self._rules = dict(self.settings.cache_refresh)
         self._cache_next = 0.0
         self._potential: Optional[tuple[float, AchievementPotential]] = None
+        self.extras = ach_extras.Runner(lambda: cfg.CACHE_DIR / ach_extras.CACHE_FILE)
 
     # -- small helpers ------------------------------------------------------------------------------
     def _num(self, value: float) -> str:
@@ -425,7 +426,7 @@ class CatalogMixin:
     def cache_busy(self) -> dict[str, bool]:
         return {"steam_catalog": self._cat_running, "profile_features_cache": self._prof_running,
                 "free_cache": bool(self.free.scanning or self.free.claiming), "prices_cache": self._prices_running,
-                "ludusavi_manifest": self._ludusavi_busy}
+                "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running}
 
     def refresh_cache(self, doc: str, manual: bool = True) -> str:
         """Refresh one cache the way that fits it; nothing is deleted. Returns "" or why not."""
@@ -495,13 +496,15 @@ class CatalogMixin:
             self._prices_stop = True
         elif doc == "ludusavi_manifest":
             self._ludusavi = None
+        elif doc == "ach_extras_cache":
+            self.extras.forget()
         elif doc == "steam_tags":
             self.tags = ss.TagNames(None)
             self.tags.path = cfg.CACHE_DIR / ss.TAGS_FILE
 
     def save_caches(self) -> None:
         """Write what is only in memory yet, so an export or a move has the newest state."""
-        for obj in (self.catalog, self.profile_cache):
+        for obj in (self.catalog, self.profile_cache, self.extras):
             if obj is not None:
                 try:
                     obj.save()

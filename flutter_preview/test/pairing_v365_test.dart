@@ -232,8 +232,11 @@ void main() {
         final d = e == RawSocketEvent.read ? sock.receive() : null;
         if (d != null && !got.isCompleted) got.complete(d);
       });
-      sock.send(req, InternetAddress.loopbackIPv4, server.port);
-      final dg = await got.future.timeout(const Duration(seconds: 3));
+      // UDP may lose a packet, also on one computer: ask again until the answer comes.
+      void ask() => sock.send(req, InternetAddress.loopbackIPv4, server.port);
+      ask();
+      final again = Timer.periodic(const Duration(milliseconds: 500), (_) => ask());
+      final dg = await got.future.timeout(const Duration(seconds: 10)).whenComplete(again.cancel);
       sock.close();
       final answer = jsonDecode(utf8.decode(dg.data));
       expect(answer, {'sia': 1, 'port': server.port, 'id': RemoteTls.pcId(secret), 'tls': false});

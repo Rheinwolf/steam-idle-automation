@@ -19,7 +19,8 @@ from .. import config as cfg
 from .. import price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FREE
-from .common import apply_scrolling, clamp, plain
+from .common import apply_scrolling, clamp, mnemonic_safe, plain
+from .extras_view import UnlockHistory, open_quickest
 
 
 class NumberCard(SimpleCardWidget):
@@ -144,6 +145,9 @@ class StatsPage(ScrollArea):
         refresh.clicked.connect(lambda: self.render_stats())
         self.price_btn = PushButton(FIF.TAG, plain(t("stats_load_prices")), body)
         self.price_btn.clicked.connect(self.load_prices)
+        self.fast_btn = PushButton(FIF.CERTIFICATE, mnemonic_safe(plain(t("xt_fast_btn"))), body)
+        self.fast_btn.clicked.connect(lambda: open_quickest(self.win))
+        top.addWidget(self.fast_btn)
         top.addWidget(refresh)
         top.addWidget(self.price_btn)
         root.addLayout(top)
@@ -164,6 +168,8 @@ class StatsPage(ScrollArea):
         root.addWidget(StrongBodyLabel(t("st_buckets"), body))
         self.chart = BucketChart(t, body)
         root.addWidget(self.chart)
+        self.unlocks = UnlockHistory(win, body)
+        root.addWidget(self.unlocks)
 
         lists = QHBoxLayout()
         lists.setSpacing(12)
