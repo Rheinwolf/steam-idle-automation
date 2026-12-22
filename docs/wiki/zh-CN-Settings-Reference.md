@@ -16,10 +16,17 @@
 | `store_language` | `auto` | Flutter (3.8.6)：Steam 商店数据（类型、名称）使用应用语言（`auto`，推荐）或始终 `english`；印地语始终为英语 |
 | `steam_path` | 自动 | Steam 文件夹 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
-| `check_updates` | 开 | 启动时检查新版本 |
-| `update_auto_download` | 开 | 在后台下载更新；⟳ Update now 几秒内完成替换 (3.6.8) |
+| `check_updates` | 开 | `update_mode` = `off`: 仍然检查新版本，但只通知我 |
+| `update_mode` | `load` | 自动更新: `off` = 关闭, `load` = 仅下载，准备好后通知我（推荐）, `auto` = 自动安装，正在运行的游戏继续运行 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 程序启动时检查更新 / 运行期间检查更新: `every` = 按固定间隔反复检查（推荐）, `clock` = 在固定时间 (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | 检查间隔 (1–999) / 单位: `minutes` = 分钟, `hours` = 小时, `days` = 天, `weeks` = 周, `months` = 个月（30天） (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 日期: `any` = 每天, `mon` = 星期一, `tue` = 星期二, `wed` = 星期三, `thu` = 星期四, `fri` = 星期五, `sat` = 星期六, `sun` = 星期日 / 时（0–23） / 分（0–59） (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合适的时机: `unused` = 我有一段时间没使用本程序时（推荐）, `away` = 电脑前没有人时（无鼠标和键盘操作）, `no_games` = 此处没有游戏运行时, `start` = 仅在程序启动后不久, `now` = 下载完成后立即 / 闲置多久后安装（分钟） (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 仅在一天中的特定时段安装 / 从（时，0–23） / 到（时，0–23） (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / “稍后”表示：多久后再试（小时） / 安装后告诉我装了什么 (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 仅安装已发布至少这么久的版本（小时） / 两次自动更新之间至少间隔（小时） (4.2.0) |
 | `update_unfinished` | `previous` | 最新版本仍在生成时: `previous` = 使用最新的完整版本（推荐）, `wait` = 等待最新版本, `early` = 本机所需文件一就绪就使用 (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 检查更新的间隔（小时） / 版本生成期间的复查间隔（分钟） (4.1.4) |
+| `update_pending_minutes` | 15 | 版本生成期间的复查间隔（分钟） (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示另一个程序和手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允许你自己启动的安装程序在程序运行时更新：游戏继续运行，程序自动重启. 关闭：安装程序会像以前一样先询问并关闭程序，游戏也会随之停止。 / 最长等待安装程序的时间（分钟）, 1–60 (4.1.6) |
 | `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |

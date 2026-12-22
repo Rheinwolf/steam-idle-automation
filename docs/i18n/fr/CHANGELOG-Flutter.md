@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.2.0] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +18 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.1.8] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

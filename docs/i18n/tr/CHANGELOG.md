@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.0] – 2026-12-22
+
+### Yeni – Telefondaki gibi otomatik güncellemeler
+- **Üç düzey:** kapalı, yalnızca indirip haber ver (önceki gibi) veya kendiliğinden kur. Çalışan oyunlar devam eder; pencere birkaç saniye kaybolur ve aynı yere geri gelir, gizliyse gizli kalır.
+- **Uygun bir an:** kendiliğinden kurulum, programı bir süre kullanmamanı bekler. Şunları da seçebilirsin: bilgisayar başında kimse yokken, hiçbir oyun çalışmıyorken, yalnızca açılıştan hemen sonra veya hemen; ayrıca yalnızca belirli saatlerde. Önce *Sonra* düğmeli bir bildirim gelir ve başarısız olan bir sürüm asla kendiliğinden yeniden denenmez.
+- **Ne zaman ve ne sıklıkla arar:** her dakikadan birkaç ayda bire kadar ya da sabit bir gün ve saatte. Kısa aralıklarda yalnızca en yeni sürümün numarası okunur, böylece GitHub sınırına ulaşılmaz.
+- **Artık Windows sorusu yok:** program tüm kullanıcılar için kuruluysa güncellemelere ayarlardan bir kez izin verebilirsin. Windows Görev Zamanlayıcı'daki bir görev o zaman tek bir şey yapar: bu programın en yeni tamamlanmış sürümünü GitHub'dan indirir, denetler ve yerine koyar. İzni istediğin an geri alabilirsin; programın kendisi yine yönetici hakları olmadan çalışır.
+- **Son bir tıklama:** 4.2.0 adımı için hâlâ sana ihtiyaç var. Tüm seçenekler `config.json` içinde (`update_mode`, `update_check_*`, `update_install_when` ve diğerleri).
+
 ## [4.1.8] – 2026-12-22
 
 ### Düzeltildi – Lisansı olmayan oyunlar sonsuza dek “açık” kalıyordu

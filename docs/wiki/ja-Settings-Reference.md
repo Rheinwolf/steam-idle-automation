@@ -16,10 +16,17 @@
 | `store_language` | `auto` | Flutter (3.8.6)：Steam ストアのデータ（ジャンル、名前）をアプリの言語（`auto`、推奨）または常に `english` で取得。ヒンディー語は常に英語 |
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
-| `check_updates` | オン | 起動時に新しいリリースを確認 |
-| `update_auto_download` | オン | 更新をバックグラウンドでダウンロード。⟳ Update now で数秒で入れ替え (3.6.8) |
+| `check_updates` | オン | `update_mode` = `off`: それでも新しいバージョンを探し、知らせるだけにする |
+| `update_mode` | `load` | 自動アップデート: `off` = オフ, `load` = ダウンロードだけして、準備ができたら知らせる（推奨）, `auto` = 自動でインストールし、実行中のゲームはそのまま続ける (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 起動時に更新を確認する / 実行中に更新を確認する: `every` = 一定の間隔で繰り返す（推奨）, `clock` = 決まった時刻に (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | 確認の間隔 (1–999) / 単位: `minutes` = 分, `hours` = 時間, `days` = 日, `weeks` = 週, `months` = か月（30日） (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 曜日: `any` = 毎日, `mon` = 月曜日, `tue` = 火曜日, `wed` = 水曜日, `thu` = 木曜日, `fri` = 金曜日, `sat` = 土曜日, `sun` = 日曜日 / 時（0〜23） / 分（0〜59） (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | インストールのタイミング: `unused` = このプログラムをしばらく使っていないとき（推奨）, `away` = PC の前に誰もいないとき（マウスもキーボードも操作なし）, `no_games` = ここでゲームが動いていないとき, `start` = プログラムの起動直後だけ, `now` = ダウンロードが終わったらすぐ / 使われていない状態を待つ時間（分） (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 決まった時間帯だけインストールする / 開始（時、0〜23） / 終了（時、0〜23） (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 事前に知らせる時間（秒、0 = 知らせない） / 「後で」を押したら再開するまで（時間） / インストール後に内容を知らせる (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 公開からこの時間が過ぎたバージョンだけインストール（時間） / 自動アップデートの間隔を最低これだけ空ける（時間） (4.2.0) |
 | `update_unfinished` | `previous` | 最新バージョンがまだ作成中のとき: `previous` = 完成済みの最新バージョンを使う（推奨）, `wait` = 最新バージョンを待つ, `early` = このPC用のファイルができ次第使う (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 更新を確認する間隔（時間） / 作成中のバージョンを再確認する間隔（分） (4.1.4) |
+| `update_pending_minutes` | 15 | 作成中のバージョンを再確認する間隔（分） (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 変更履歴の言語 ("" = プログラムと同じ) / 変更履歴：もう一方のプログラムとスマホアプリも表示 / 変更履歴：新しいテストに関する行も表示 (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 自分で起動したセットアップが、実行中のままプログラムを更新できるようにする：ゲームは動き続け、プログラムは自動で再起動します. オフ：これまでどおり、セットアップが確認してから先にプログラムを終了します。その場合ゲームは停止します。 / セットアップを待つ最長時間（分）, 1–60 (4.1.6) |
 | `autostart` | オフ | PC と一緒に起動（エディションごとにサインイン項目を 1 つ） |
