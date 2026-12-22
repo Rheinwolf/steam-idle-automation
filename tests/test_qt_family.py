@@ -1,4 +1,5 @@
 """The Steam family in both PC windows: owner column, settings page, loading and the classic form."""
+import gc
 import importlib.util
 import tempfile
 import time
@@ -97,6 +98,7 @@ class QtFamilyTest(unittest.TestCase):
 
 class EngineTest(base.Clean):
     def test_loading_reads_the_family_and_applies_the_rules(self):
+        gc.collect()        # Tk windows of earlier tests must not be freed inside the loading thread
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         old = cfg.DATA_DIR
@@ -141,6 +143,9 @@ class ClassicTest(base.Clean):
             root = tk.Tk()
         except Exception as exc:  # noqa: BLE001 - no Tk or no screen
             self.skipTest(str(exc))
+        # Free Tk here: Tcl ends the whole process (Tcl_AsyncDelete) when the garbage collector
+        # does it later inside a thread of another test.
+        self.addCleanup(gc.collect)
         self.addCleanup(root.destroy)
         from steam_idle.family_ui import FamilyMixin
         from steam_idle.progress import ROW_FILTERED
