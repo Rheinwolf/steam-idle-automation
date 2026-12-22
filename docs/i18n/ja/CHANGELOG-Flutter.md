@@ -9,6 +9,11 @@
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 - **テスト:** +6 (`test/setup_live_test.dart`)
 
+## [4.1.5] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +1 (`flutter_preview/test/other_device_test.dart`)
+
 ## [4.1.4] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

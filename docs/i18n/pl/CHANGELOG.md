@@ -17,6 +17,11 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Do ustawienia:** przełącznik w oknie Setupu i w ustawieniach oraz czas, przez jaki program czeka na Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
 - **Od następnej aktualizacji:** działający program musi mieć wersję 4.1.6 lub nowszą. Przejście na 4.1.6 przez Setup zamknie go ostatni raz.
 
+## [4.1.5] – 2026-12-22
+
+### Naprawiono – Gry działają dalej przy zmianie okna
+- **Koniec fałszywego alarmu po zmianie:** tuż po ponownym uruchomieniu, aktualizacji lub zmianie między nowym a klasycznym oknem Steam pokazuje jeszcze gry poprzedniego programu. Następny program brał je za gry na innym urządzeniu i zatrzymywał wszystko. Oba programy zapisują teraz własne gry (`own_games.json`) i je rozpoznają.
+
 ## [4.1.4] – 2026-12-22
 
 ### Nowość – Okno aktualizacji z całą listą zmian

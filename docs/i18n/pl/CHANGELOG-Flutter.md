@@ -9,6 +9,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Testy:** +6 (`test/setup_live_test.dart`)
 
+## [4.1.5] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +1 (`flutter_preview/test/other_device_test.dart`)
+
 ## [4.1.4] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

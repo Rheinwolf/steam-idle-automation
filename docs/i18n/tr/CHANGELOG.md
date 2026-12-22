@@ -17,6 +17,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Ayarlanabilir:** kurulum penceresinde ve ayarlarda birer anahtar, ayrıca programın kurulumu ne kadar bekleyeceği (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
 - **Bir sonraki güncellemeden itibaren:** bunun için çalışan program 4.1.6 veya daha yeni olmalıdır. Kurulumla 4.1.6 sürümüne geçiş onu son bir kez kapatır.
 
+## [4.1.5] – 2026-12-22
+
+### Düzeltildi – Pencere değiştirince oyunlar çalışmaya devam eder
+- **Değişimden sonra yanlış alarm yok:** yeniden başlatma, güncelleme veya yeni ve klasik pencere arasında geçişten hemen sonra Steam önceki programın oyunlarını hâlâ gösterir. Sonraki program bunları başka bir cihazdaki oyunlar sanıp her şeyi durduruyordu. Artık iki program da kendi oyunlarını not eder (`own_games.json`) ve tanır.
+
 ## [4.1.4] – 2026-12-22
 
 ### Yeni – Tüm değişiklik günlüğünü gösteren güncelleme penceresi

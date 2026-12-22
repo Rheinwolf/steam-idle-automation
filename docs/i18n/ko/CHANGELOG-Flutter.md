@@ -9,6 +9,11 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +6 (`test/setup_live_test.dart`)
 
+## [4.1.5] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +1 (`flutter_preview/test/other_device_test.dart`)
+
 ## [4.1.4] – 2026-12-22
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

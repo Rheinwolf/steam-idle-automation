@@ -49,7 +49,10 @@ class Reader:
         self._deliver, self._missing = deliver, missing
         self._wake = threading.Condition()
         self._first: deque[int] = deque()            # on the screen
+        self._fresh: deque[int] = deque()            # just downloaded
         self._later: deque[int] = deque()            # the rest of the library
+        self._lost: list[int] = []                   # on the screen, but not on the disk
+        self._round = 0                              # rises with every new set of visible rows
         self._look = False                           # also search for those that are not on the disk
         self._job: tuple = (None, 0, QSize())        # folder, generation, size
         self._thread: Optional[threading.Thread] = None
@@ -64,12 +67,13 @@ class Reader:
 
     def show(self, appids: Iterable[int], job: tuple, look: bool) -> None:
         with self._wake:
-            self._first, self._look = deque(appids), look
+            self._first, self._look, self._lost = deque(appids), look, []
+            self._round += 1
             self._change(job)
 
     def one_more(self, appid: int) -> None:
         with self._wake:
-            self._first.append(appid)
+            self._fresh.append(appid)
             self._wake.notify()
 
     def rest(self, appids: Iterable[int], job: tuple) -> None:
@@ -78,9 +82,18 @@ class Reader:
             self._change(job)
 
     @staticmethod
-    def _drop_damaged(file: Path) -> None:
+    def _state(file: Path) -> Optional[tuple]:
         try:
-            file.unlink(missing_ok=True)             # loaded again next time
+            info = file.stat()
+        except OSError:
+            return None                              # not there
+        return info.st_mtime_ns, info.st_size
+
+    def _drop_damaged(self, file: Path, before: Optional[tuple]) -> None:
+        """Loaded again next time. A download that arrived while we were looking is not ours to delete."""
+        try:
+            if before is not None and self._state(file) == before:
+                file.unlink(missing_ok=True)
         except OSError:
             pass
 
@@ -91,31 +104,46 @@ class Reader:
         if self._thread is not None:
             self._thread.join(timeout=1.0)
 
+    def _all_lost(self, gone: list[int], turn: int) -> list[int]:
+        """Everything missing on the screen, once its last picture was read."""
+        with self._wake:
+            if turn != self._round or not self._look:
+                return []
+            self._lost += gone
+            if self._first:
+                return []
+            lost, self._lost = self._lost, []
+            return lost
+
     def _run(self) -> None:
         while True:
             with self._wake:
-                while not self._closed and not self._first and not self._later:
+                while not self._closed and not self._first and not self._fresh and not self._later:
                     self._wake.wait()
                 if self._closed:
                     return
-                urgent = bool(self._first)
-                source = self._first if urgent else self._later
+                source = self._first or self._fresh or self._later
+                urgent, ahead, turn = source is self._first, source is self._later, self._round
                 batch = [source.popleft() for _ in range(min(self.BATCH, len(source)))]
-                (folder, generation, size), look = self._job, self._look
+                folder, generation, size = self._job
             made, gone = [], []
             for appid in batch:
                 file = folder / f"{appid}.jpg"
+                before = self._state(file)
                 image = read_picture(file, size)
                 if image.isNull():
-                    self._drop_damaged(file)
+                    self._drop_damaged(file, before)
                     gone.append(appid)
                 else:
                     made.append((appid, image))
             if made:
                 self._deliver(generation, made)
-            if gone and (look or not urgent):
+            if urgent:
+                # Told once for the whole screen: a new list of wishes replaces the one before.
+                gone = self._all_lost(gone, turn)
+            if gone and (urgent or ahead):
                 self._missing(gone, urgent)
-            if not urgent:
+            if ahead:
                 time.sleep(0.002)                    # reading ahead never gets in the way of the window
 
 

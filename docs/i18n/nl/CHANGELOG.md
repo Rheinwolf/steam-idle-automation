@@ -17,6 +17,11 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Instelbaar:** een schakelaar in het Setup-venster en een in de instellingen, plus hoe lang het programma op de Setup wacht (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
 - **Vanaf de volgende update:** het draaiende programma moet daarvoor 4.1.6 of nieuwer zijn. De stap naar 4.1.6 met de Setup sluit het nog één keer.
 
+## [4.1.5] – 2026-12-22
+
+### Opgelost – Spellen blijven draaien als je van venster wisselt
+- **Geen vals alarm meer na een wissel:** direct na een herstart, een update of een wissel tussen het nieuwe en het klassieke venster toont Steam nog de spellen van het vorige programma. Het volgende programma hield ze voor spellen op een ander apparaat en stopte alles. Beide programma's noteren nu hun eigen spellen (`own_games.json`) en herkennen ze.
+
 ## [4.1.4] – 2026-12-22
 
 ### Nieuw – Updatevenster met het hele wijzigingslogboek
