@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 1.7.2 | Nowe okno: płynne przewijanie, filtry bez czekania, obrazki wczytane z wyprzedzeniem; gry działają dalej przy zmianie okna | ✅ |
 | 1.7.3 | Setup aktualizuje, gdy gry są uruchomione | ✅ |
 | 1.7.4 | Na życzenie obrazki całego sklepu Steam z wyprzedzeniem: rozmiar zmierzony wcześniej, pauza i kontynuacja | ✅ |
+| 1.7.5 | Gry bez licencji liczą się jako sprawdzone, zamiast wiecznie pozostawać otwarte | ✅ |
 
 ## Społeczność
 

@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 1.7.2 | Nuova finestra: scorrimento fluido, filtri senza attesa, immagini caricate in anticipo; i giochi restano attivi al cambio di finestra | ✅ |
 | 1.7.3 | Il Setup aggiorna mentre i giochi sono in esecuzione | ✅ |
 | 1.7.4 | Le immagini di tutto il negozio di Steam in anticipo, se vuoi: dimensione misurata prima, pausa e ripresa | ✅ |
+| 1.7.5 | I giochi senza licenza valgono come verificati invece di restare aperti per sempre | ✅ |
 
 ## Comunità
 

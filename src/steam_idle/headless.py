@@ -26,8 +26,8 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
-               schedule, slot_share, steam_state)
+               control, family, licence, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls,
+               safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
@@ -550,9 +550,9 @@ class Engine:
             if count:
                 self.log(self.t("fam_log_left", count=count))
         if announce:
-            text = family.status_line(self.t, games)
-            if text:
-                self.log(text)
+            for text in (family.status_line(self.t, games), licence.status_line(self.t, games)):
+                if text:
+                    self.log(text)
 
     def reload_family(self) -> None:
         """Ask Steam for the family again, however fresh the saved answer is."""

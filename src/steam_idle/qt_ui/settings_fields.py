@@ -402,6 +402,8 @@ GROUPS: tuple[Group, ...] = (
             switch("refund_guard", hint="refund_guard_hint"),
             number("refund_guard_days", 1, 60, needs=on("refund_guard")),
             number("refund_guard_hours", 0.5, 24, 0.5, digits=1, needs=on("refund_guard")),
+            switch("licence_check", hint="licence_check_hint"),
+            number("licence_retry_days", 1, 365, needs=on("licence_check")),
         ), advanced=True),
     )),
     Group("achievements", "schedule_mode_achievements", "CERTIFICATE", (

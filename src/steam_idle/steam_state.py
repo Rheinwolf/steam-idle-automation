@@ -10,6 +10,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Optional
 
 from .steamclient import find_steamclient
 
@@ -58,6 +59,12 @@ def _run(library: Path, timeout: float, appid: str = "") -> str:
     except (OSError, subprocess.TimeoutExpired):
         return UNKNOWN
     return classify(res.returncode, res.stdout.decode("utf-8", "replace"))
+
+
+def answers(steam_path: str = "", timeout: float = 30.0, library: Optional[Path] = None) -> bool:
+    """Steam runs, is online and somebody is signed in (asked without an AppID)."""
+    library = library or find_steamclient(steam_path)
+    return library is not None and _run(library, timeout) == OK
 
 
 def probe(steam_path: str = "", timeout: float = 30.0) -> str:

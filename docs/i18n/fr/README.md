@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 1.7.2 | Nouvelle fenêtre : défilement fluide, filtres sans attente, images chargées d'avance ; les jeux continuent au changement de fenêtre | ✅ |
 | 1.7.3 | Le Setup met à jour pendant que les jeux tournent | ✅ |
 | 1.7.4 | Les images de toute la boutique Steam à l'avance, si vous le souhaitez : taille mesurée d'abord, pause et reprise | ✅ |
+| 1.7.5 | Les jeux sans licence comptent comme vérifiés au lieu de rester ouverts pour toujours | ✅ |
 
 ## Communauté
 

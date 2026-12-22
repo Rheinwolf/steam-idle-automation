@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 1.7.2 | Janela nova: rolagem fluida, filtros sem espera, imagens carregadas antes; os jogos continuam ao trocar de janela | ✅ |
 | 1.7.3 | O Setup atualiza enquanto os jogos estão rodando | ✅ |
 | 1.7.4 | Imagens de toda a loja Steam com antecedência, se você quiser: tamanho medido antes, pausar e continuar | ✅ |
+| 1.7.5 | Jogos sem licença contam como verificados em vez de ficarem abertos para sempre | ✅ |
 
 ## Comunidade
 

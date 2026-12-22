@@ -9,9 +9,9 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Callable
 
-from . import config as cfg, family as fam
+from . import config as cfg, family as fam, licence
 from .other_device import parse_names
-from .progress import ROW_FILTERED
+from .progress import ROW_CHECKED, ROW_FILTERED
 
 NUMBERS = {"family_quiet_days": "fam_quiet", "family_max_parallel": "fam_max_parallel",
            "family_min_copies": "fam_min_copies", "family_guard_own_days": "fam_guard_own",
@@ -159,9 +159,9 @@ class FamilyMixin:
             count = runner.drop_held() if runner is not None else 0
             if count:
                 self._append(self.t("fam_log_left", count=count))
-        text = fam.status_line(self.t, games) if announce else ""
-        if text:
-            self._append(text)
+        for text in (fam.status_line(self.t, games), licence.status_line(self.t, games)) if announce else ():
+            if text:
+                self._append(text)
         self._family_show()
 
     def _kind_label(self, row) -> str:
@@ -171,6 +171,8 @@ class FamilyMixin:
         return f"{text} · {owner}" if owner else text
 
     def _row_state(self, row) -> str:
-        """Why a borrowed game stays out, instead of just "filtered"."""
+        """Why a borrowed game or one without a licence stays out, instead of just "filtered"."""
+        if row.state == ROW_CHECKED and row.detail:
+            return self.t("lic_checked")
         held = row.state == ROW_FILTERED and row.detail
         return self.t("fam_hold_" + row.detail if held else self.ROW_KEYS[row.state])

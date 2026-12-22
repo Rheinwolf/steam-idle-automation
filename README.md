@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 1.7.2 | New window: smooth scrolling, filters without waiting, pictures read ahead; games keep running when you change the window | ✅ |
 | 1.7.3 | The Setup updates while games are running | ✅ |
 | 1.7.4 | Pictures of the whole Steam store in advance, if you like: size measured first, pause and continue | ✅ |
+| 1.7.5 | Games without a licence count as checked instead of staying open forever | ✅ |
 
 ## For developers
 

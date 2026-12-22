@@ -1,0 +1,32 @@
+{
+  "now": 1797700000,
+  "packages": [
+    {"id": 1, "note": "an ordinary purchase", "billingtype": 1, "appids": [100, 500], "extended": {}},
+    {"id": 2, "note": "free weekend, over", "billingtype": 12, "appids": [200, 500],
+     "extended": {"freeweekend": 1, "starttime": 1796925600, "expirytime": 1797271200, "dontgrantifappidowned": 200}},
+    {"id": 3, "note": "free weekend, still running", "billingtype": 12, "appids": [300],
+     "extended": {"freeweekend": 1, "starttime": 1797600000, "expirytime": 1797800000}},
+    {"id": 4, "note": "free to keep: the end is only the end of the offer", "billingtype": 12, "appids": [400],
+     "extended": {"freepromotion": 1, "expirytime": 1797000000}},
+    {"id": 5, "note": "two weekends, the later one counts", "billingtype": 12, "appids": [300],
+     "extended": {"freeweekend": "1", "expirytime": "1797100000"}}
+  ],
+  "weekends": {"200": 1797271200, "300": 1797800000},
+  "licensed": [100, 400, 500],
+  "games": [100, 200, 300, 400, 500, 600, 700, 800],
+  "borrowed": [800],
+  "file": {"version": 1, "accounts": {
+    "76561190000000001": {
+      "100": {"at": 1797699000, "licensed": true},
+      "400": {"at": 1797600000, "licensed": true},
+      "500": {"at": 1797600000, "licensed": false},
+      "600": {"at": 1797600000, "licensed": false},
+      "700": {"at": 1797000000, "licensed": false},
+      "800": {"at": 1797600000, "licensed": false}},
+    "76561190000000002": {"100": {"at": 1797600000, "licensed": false}}}},
+  "account": "76561190000000001",
+  "held": {"100": "refused", "200": "weekend", "600": "refused"},
+  "held_later": {"at": 1797800001, "held": {"200": "weekend", "300": "weekend", "600": "refused"}},
+  "held_two_days": {"licence_retry_days": 1, "held": {"100": "refused", "200": "weekend"}},
+  "gone_after_load": [500]
+}

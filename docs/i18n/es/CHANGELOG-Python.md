@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.7.5] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +13 (`tests/test_licence.py`)
+
 ## [1.7.4] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
