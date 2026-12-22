@@ -67,7 +67,7 @@ jobs:
       - name: Set up Python + Tkinter (macOS ARM64)
         run: |
           brew install python@3.12 python-tk@3.12
-          "$(brew --prefix python@3.12)/libexec/bin/python3" -m pip install --break-system-packages "cryptography>=44"
+          "$(brew --prefix python@3.12)/libexec/bin/python3" -m pip install --break-system-packages "cryptography>=44" qrcodegen==1.8.0
 
       - name: Compile and test
         run: |
@@ -127,7 +127,7 @@ jobs:
           PY="$(brew --prefix python@3.12)/libexec/bin/python3"
           "$PY" -m venv .venv
           .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
 
       - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip
         run: .venv/bin/python packaging/build.py --smoke-test

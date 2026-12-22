@@ -33,6 +33,8 @@ class ListDelegate(TableItemDelegate):
     def __init__(self, parent, bar_column: int = -1) -> None:
         super().__init__(parent)
         self.bar_column = bar_column
+        self.pictures = None                    # list_pictures.Pictures, for lists with game pictures
+        self.no_picture: Callable[[], None] = lambda: None
         self._texts: dict[tuple[str, int], QStaticText] = {}
         self.set_font_scale(100)
 
@@ -84,6 +86,9 @@ class ListDelegate(TableItemDelegate):
         if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
             self._drawIndicator(painter, option, index)
         left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
+        if column == 0 and self.pictures is not None and self.pictures.on:
+            shift = self._paint_picture(painter, rect, left, index, dark)
+            left, width = left + shift, width - shift
         if column == self.bar_column:
             bar_h = 6.0
             bar = QRectF(rect.left() + 8, rect.center().y() - bar_h / 2, (rect.width() - 18) * 0.5, bar_h)
@@ -102,6 +107,20 @@ class ListDelegate(TableItemDelegate):
             painter.setFont(self.font)
             painter.drawStaticText(QPointF(x, rect.center().y() + 1 - size.height() / 2), layout)
         painter.restore()
+
+
+    def _paint_picture(self, painter: QPainter, rect, left: int, index: QModelIndex, dark: bool) -> int:
+        """The game's picture in front of its name, or a quiet empty frame. Returns the room it takes."""
+        height = rect.height() - 4
+        width = self.pictures.set_size(height, self.parent().devicePixelRatioF())
+        pix = self.pictures.get(index.data(ROW_ROLE).appid)
+        if pix is None:
+            painter.setBrush(QColor(255, 255, 255, 14) if dark else QColor(0, 0, 0, 12))
+            painter.drawRect(left, rect.top() + 2, width, height)
+            self.no_picture()
+        else:
+            painter.drawPixmap(left, rect.top() + 2, pix)
+        return width + 9
 
 
 class StatCard(SimpleCardWidget):

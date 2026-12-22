@@ -63,7 +63,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q python3 python3-tk python3-pip gcc
           # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip >= 44.
-          python3 -m pip install --break-system-packages --user "cryptography>=44"
+          python3 -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
           # Same command as tests.yml (GUI tests skip themselves without a display).
           python3 -m unittest discover -s tests
 
@@ -238,7 +238,7 @@ jobs:
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography -r requirements-qt.txt
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -369,7 +369,7 @@ jobs:
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -432,7 +432,7 @@ jobs:
         # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography -r requirements-qt.txt
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -564,7 +564,7 @@ jobs:
         # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -727,7 +727,7 @@ jobs:
           sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 dpkg-dev
           python3 -m venv .venv
           .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
 
       - name: Get appimagetool
         run: |

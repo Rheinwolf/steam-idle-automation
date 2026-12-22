@@ -58,9 +58,9 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             # apt ships 41 (no Argon2id); the transfer package needs >= 44.
-            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44"
+            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
           else
-            python -m pip install "cryptography>=44"
+            python -m pip install "cryptography>=44" qrcodegen==1.8.0
           fi
 
       - name: Compile & verify Tkinter
@@ -252,7 +252,7 @@ jobs:
       - name: Secrets as sia1 (AES-256-GCM, master key under DPAPI) + transfer package, Python <-> Dart (v3.7.9)
         shell: bash
         run: |
-          python -m pip install "cryptography>=44"
+          python -m pip install "cryptography>=44" qrcodegen==1.8.0
           # The Python app seals, the Dart app opens and seals, the Python app opens.
           W="$RUNNER_TEMP/secrettest"
           mkdir -p "$W/tool" "$W/lib/core"
@@ -457,7 +457,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
           python3 -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
           curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \
             "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$(uname -m).AppImage"
           chmod +x "$RUNNER_TEMP/appimagetool"
@@ -586,7 +586,7 @@ jobs:
         shell: pwsh
         run: |
           $py = "${{ steps.py64.outputs.python-path }}"
-          & $py -m pip install --upgrade pip pyinstaller cryptography
+          & $py -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0
           & $py packaging/build.py --x64-worker-only --smoke-test
           if ($LASTEXITCODE) { throw "x64 helper failed" }
           New-Item -ItemType Directory -Force x64worker | Out-Null
@@ -602,7 +602,7 @@ jobs:
         run: |
           python -c "import platform, sys; print(sys.version, platform.machine()); sys.exit(platform.machine().upper() != 'ARM64')"
           if ($LASTEXITCODE) { throw "Python is not native ARM64" }
-          python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
+          python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
           python packaging/build.py --portable --with-x64-worker --smoke-test
           if ($LASTEXITCODE) { throw "ARM64 build failed" }
           $exe = (Get-ChildItem dist\*-windows-arm64-Portable.exe).FullName
