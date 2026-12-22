@@ -1,4 +1,5 @@
 // v4.2.0: automatic updates. The rules are checked with the cases of tests/test_update_auto.py.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,7 @@ import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/self_update.dart';
 import 'package:steam_idle_preview/core/update_auto.dart';
 import 'package:steam_idle_preview/core/update_permission.dart';
+import 'package:steam_idle_preview/core/update_push.dart';
 import 'package:steam_idle_preview/core/update_texts.dart';
 import 'package:steam_idle_preview/core/update_watch.dart';
 import 'package:steam_idle_preview/core/updater.dart';
@@ -43,6 +45,12 @@ UpdateFacts _facts(Map<String, dynamic> f) {
     later: f['later'] == true,
     tried: f['tried'] == true,
   );
+}
+
+class _QuietLine extends PushLine {
+  _QuietLine(DateTime Function() clock) : super(clock: clock);
+  @override
+  void want(bool on) {} // no real connection
 }
 
 void main() {
@@ -85,7 +93,7 @@ void main() {
     });
     test('next look', () {
       for (final c in _cases('next')) {
-        final got = updateNextLook(_opts(c['opts'] as Map<String, dynamic>), DateTime.parse(c['last'] as String));
+        final got = updateNextLook(_opts(c['opts'] as Map<String, dynamic>), DateTime.parse(c['last'] as String), told: c['told'] == true);
         expect(got, DateTime.parse(c['want'] as String), reason: '$c');
       }
     });
@@ -106,14 +114,103 @@ void main() {
   test('options: the old hours are kept, nonsense falls back, every choice has a text', () {
     expect(AppUpdater.normalize({'update_check_hours': 12})['update_check_every'], 12);
     expect(AppUpdater.normalize({'update_check_hours': 12, 'update_check_every': 2})['update_check_every'], 2);
-    final o = AppUpdater.normalize({'update_check_unit': 'years', 'update_check_hour': 99, 'update_check_day': 3, 'update_mode': 'maybe'});
-    expect(o, {...kUpdateDefaults, 'update_check_hour': 23});
+    final o = AppUpdater.normalize({'update_check_unit': 'years', 'update_push_rest_hours': 999, 'update_check_plan': 'clock', 'update_mode': 'maybe'});
+    expect(o, {...kUpdateDefaults, 'update_push_rest_hours': 168});
     for (final key in kUpdateDefaults.keys) {
       expect(kUpdateDe, contains(key));
       for (final c in kUpdateChoices[key] ?? const <String>[]) {
         expect(kUpdateDe, contains('${key}_$c'));
       }
     }
+  });
+
+  group('push (v4.2.9)', () {
+    late PushLine line;
+    late UpdateWatch w;
+    final o = _opts({'update_check_plan': 'push', 'update_push_spread_seconds': 0});
+    setUp(() {
+      line = _QuietLine(() => now);
+      w = UpdateWatch(dir.path, clock: () => now, line: line);
+    });
+    void say(String event, [String version = '']) {
+      line.hear(jsonEncode({'event': event, 'time': 1797978171, 'message': version}));
+      w.listen(o, looking: true, current: '4.2.9');
+    }
+
+    bool dueAfter(Duration d) {
+      now = now.add(d);
+      return w.due(o);
+    }
+
+    test('lines', () {
+      for (final c in _cases('push')) {
+        final (event, at, version) = readPush(c['line'] as String);
+        expect([event, at, version], c['want'], reason: '$c');
+      }
+    });
+
+    test('an open line saves looks, a ring brings one', () async {
+      say('open');
+      await w.looked(o);
+      expect(dueAfter(const Duration(hours: 23)), isFalse);
+      say('message', '4.2.9'); // already have it
+      expect(w.due(o), isFalse);
+      say('message', '4.3.0');
+      expect((w.due(o), w.signIsEnough(o)), (true, true));
+      await w.looked(o);
+      expect(dueAfter(const Duration(hours: 23)), isFalse);
+      expect(dueAfter(const Duration(hours: 1)), isTrue);
+    });
+
+    test('without the line it looks every hour, and an unconfirmed ring is not forgotten', () async {
+      await w.looked(o);
+      expect(dueAfter(const Duration(minutes: 59)), isFalse);
+      expect(dueAfter(const Duration(minutes: 1)), isTrue);
+      say('open');
+      expect(w.due(o), isTrue); // nobody knows what was missed before
+      await w.looked(o);
+      say('message', '4.3.0');
+      await w.looked(o, full: false);
+      expect(dueAfter(const Duration(hours: 1)), isTrue);
+      await w.looked(o);
+      expect(dueAfter(const Duration(hours: 1)), isFalse);
+    });
+
+    test('false alarms are rare', () async {
+      say('open');
+      await w.looked(o);
+      var looks = 0;
+      for (var i = 0; i < 3600; i++) {
+        now = now.add(const Duration(seconds: 1));
+        say('message', '99.0.0');
+        if (!w.due(o)) continue;
+        looks++;
+        expect(w.signIsEnough(o), isTrue);
+        await w.looked(o, full: false);
+      }
+      expect(looks, 12);
+    });
+
+    test('the connection comes back and asks for what it missed', () async {
+      final asked = <String>[], done = Completer<void>();
+      final real = PushLine(
+          sleep: (_) => Future<void>.delayed(const Duration(milliseconds: 1)),
+          connect: (url) async {
+            asked.add('$url');
+            if (asked.length == 2) throw const SocketException('no internet');
+            if (asked.length == 3) done.complete();
+            // One line in two pieces, as it may come from the network.
+            return asked.length == 1
+                ? Stream.fromIterable(
+                    ['{"event":"open","time":50}\n{"event":"mes', 'sage","time":60,"message":"4.9.9"}\n'].map(utf8.encode))
+                : const Stream.empty();
+          });
+      real.want(true);
+      await done.future.timeout(const Duration(seconds: 10));
+      expect(real.take(), '4.9.9');
+      real.want(false);
+      expect(asked.take(3), [kPushUrl, '$kPushUrl?since=60', '$kPushUrl?since=60']);
+    });
   });
 
   group('when to look', () {
@@ -326,16 +423,16 @@ void main() {
     }
 
     expect(k('update_check_every'), findsOneWidget);
-    expect(k('update_check_hour'), findsNothing);
+    expect(k('update_check_hour'), findsNothing); // gone since v4.2.9
     expect(k('check_updates_switch'), findsNothing);
-    await pick('update_check_plan', 'update_check_plan_clock');
+    await pick('update_check_plan', 'update_check_plan_push');
     expect(k('update_check_every'), findsNothing);
-    expect(k('update_check_hour'), findsOneWidget);
+    expect(find.text(updateT('update_check_plan_hint')), findsOneWidget);
     await pick('update_mode', 'update_mode_off');
     await tester.tap(k('check_updates_switch'));
     await tester.pumpAndSettle();
     expect((look, options['update_mode']), (false, 'off'));
-    expect(k('update_check_hour'), findsNothing);
+    expect(find.text(updateT('update_check_plan_hint')), findsNothing);
     await pick('update_mode', 'update_mode_auto');
     await tester.ensureVisible(k('updates_advanced'));
     await tester.tap(k('updates_advanced'));

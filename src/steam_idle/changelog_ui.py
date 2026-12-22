@@ -11,8 +11,9 @@ from .i18n import LANGUAGE_NAMES
 
 # Shown at once; everything else is behind "Advanced".
 BASIC = ("update_mode", "update_check_start", "update_check_plan", "update_check_every", "update_check_unit",
-         "update_check_day", "update_check_hour", "update_check_minute", "update_unfinished")
-HINTS = {"update_mode": "update_mode_hint", "update_check_unit": "update_check_unit_hint"}
+         "update_unfinished")
+HINTS = {"update_mode": "update_mode_hint", "update_check_plan": "update_check_plan_hint",
+         "update_check_unit": "update_check_unit_hint"}
 
 
 class ChangelogFrame(ttk.Frame):
@@ -129,7 +130,16 @@ class UpdateOptionsMixin:
         self._update_widgets: dict[str, ttk.Widget] = {}
         more = ttk.Frame(parent)
 
+        self._update_rows: dict[str, tuple[ttk.Frame, ttk.Frame]] = {}
+
         def draw(key: str, box: ttk.Frame) -> None:
+            if key.startswith(("update_check_", "update_push_")):
+                # v4.2.9: what does not count is not there; greyed out it still looked as if it did.
+                place = ttk.Frame(box)
+                place.pack(anchor="w", fill="x")
+                box = ttk.Frame(place)
+                box.pack(anchor="w", fill="x")
+                self._update_rows[key] = place, box
             if isinstance(updater.OPTIONS[key], bool):
                 self.vars[key] = tk.BooleanVar(value=opts[key])
                 widget: ttk.Widget = ttk.Checkbutton(box, text=t(key), variable=self.vars[key],
@@ -185,6 +195,13 @@ class UpdateOptionsMixin:
         for key, widget in self._update_widgets.items():
             fits = off if key == "check_updates" else update_auto.fits(key, opts, looking)
             widget.state(["!disabled"] if fits else ["disabled"])
+            if key in self._update_rows:
+                place, box = self._update_rows[key]
+                if fits:
+                    box.pack(anchor="w", fill="x")
+                else:
+                    box.pack_forget()
+                    place.configure(height=1)       # an empty frame keeps its old height otherwise
 
     def _read_update_options(self) -> dict:
         raw = {key: self.vars[key].get() for key in updater.OPTIONS}

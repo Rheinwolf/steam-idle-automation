@@ -584,12 +584,11 @@ class Settings:
     update_log_tests: bool = False        # also the lines about new tests
     # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
     update_check_start: bool = True       # update_watch: look right after the start
-    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_check_day: str = "any"         # clock: any | mon ... sun
-    update_check_hour: int = 3
-    update_check_minute: int = 0
+    update_push_rest_hours: int = 24      # v4.2.9, push: look this often anyway
+    update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now
     update_quiet_minutes: int = 5         # unused/away: for this long
