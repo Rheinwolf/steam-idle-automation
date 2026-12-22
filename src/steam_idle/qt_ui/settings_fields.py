@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, other_device, play_detect, price_target, stats_editor
+from .. import account_switch, other_device, play_detect, price_target, slot_share, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -127,6 +127,8 @@ def _endless(s: Settings) -> bool:
 
 
 def slot_pool(t: Tr, s: Settings) -> str:
+    if s.slot_share:
+        return t("share_note", total=s.slot_share_total, ach=min(s.achievements_max_parallel, s.slot_share_total))
     total = s.max_parallel + s.achievements_max_parallel
     if total > STEAM_PARALLEL_LIMIT:
         return t("slot_pool_over", total=total)
@@ -134,6 +136,18 @@ def slot_pool(t: Tr, s: Settings) -> str:
         return t("slot_pool_full")
     return t("slot_pool_ok", idle=s.max_parallel, ach=s.achievements_max_parallel, total=total,
              free=STEAM_PARALLEL_LIMIT - total)
+
+
+def _pool_full(s: Settings) -> bool:
+    return not s.slot_share and s.max_parallel + s.achievements_max_parallel >= STEAM_PARALLEL_LIMIT
+
+
+def share_note(t: Tr, s: Settings) -> str:
+    return slot_share.note(t, s)[0]
+
+
+def share_warn(s: Settings) -> bool:
+    return slot_share.note(lambda key, **_kw: key, s)[1]
 
 
 def pacing(t: Tr, s: Settings) -> str:
@@ -215,6 +229,12 @@ def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) 
     return number(key, low, high, step, label, digits=1 if isinstance(up.DEFAULTS[key], float) else 0, **kw)
 
 
+def _share(key: str, label: str, step: float = 1) -> Field:
+    low, high = slot_share.LIMITS[key]
+    return number(key, low, high, step, label, needs=on("slot_share"),
+                  digits=1 if isinstance(slot_share.DEFAULTS[key], float) else 0)
+
+
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
@@ -261,8 +281,8 @@ GROUPS: tuple[Group, ...] = (
     )),
     Group("run", "group_run", "PLAY", (
         Section(items=(
-            number("max_parallel", 1, STEAM_PARALLEL_LIMIT),
-            Note(slot_pool, lambda s: s.max_parallel + s.achievements_max_parallel >= STEAM_PARALLEL_LIMIT),
+            number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
+            Note(slot_pool, _pool_full),
             number("skip_above_hours", 0, 100_000, digits=1, hint="hint_target"),
             number("hours_per_game", 0, 1000, digits=1, hint="hint_hours_per_game"),
             Note(playtime_mode, _endless),
@@ -270,6 +290,12 @@ GROUPS: tuple[Group, ...] = (
             switch("watch_for_new_games"),
             switch("pause_when_playing"),
         )),
+        Section("share_title", (
+            switch("slot_share", "share_on"),
+            _share("slot_share_total", "share_total"),
+            choice("slot_share_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick", needs=on("slot_share")),
+            Note(share_note, share_warn),
+        ), "share_on_hint"),
         Section("group_price", (
             choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
             choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",
@@ -283,6 +309,18 @@ GROUPS: tuple[Group, ...] = (
             Part("prices", ("price_import_csv", "price_reload")),
         )),
         Section(items=(
+            switch("slot_share_same_game", "share_same_game", needs=on("slot_share")),
+            choice("slot_share_resume", _pairs("share_resume_", slot_share.RESUMES), "share_resume",
+                   needs=on("slot_share")),
+            _share("slot_share_batch", "share_batch"),
+            _share("slot_share_wait_minutes", "share_wait", 5),
+            _share("slot_share_keep_minutes", "share_keep"),
+            _share("slot_share_min_run_minutes", "share_min_run"),
+            _share("slot_share_return_seconds", "share_return", 5),
+            _share("slot_share_slow_max", "share_slow_max"),
+            _share("slot_share_slow_minutes", "share_slow_minutes", 5),
+        ), title="share_title", advanced=True),
+        Section(items=(
             Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
             Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
             number("auto_refresh_minutes", 0, 1440, hint="hint_auto_refresh"),
@@ -294,7 +332,7 @@ GROUPS: tuple[Group, ...] = (
     Group("achievements", "schedule_mode_achievements", "CERTIFICATE", (
         Section("achievements_pacing", (
             number("achievements_max_parallel", 1, STEAM_PARALLEL_LIMIT),
-            Note(slot_pool, lambda s: s.max_parallel + s.achievements_max_parallel >= STEAM_PARALLEL_LIMIT),
+            Note(slot_pool, _pool_full),
             number("achievements_max", 0, 10_000),
             number("achievements_delay_seconds", 0, 86_400, 5, digits=1, when=_manual),
             number("achievements_delay_max_seconds", 0, 86_400, 5, digits=1, when=_manual),

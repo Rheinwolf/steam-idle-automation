@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import cleanup, safe_store, unlock_pacing
+from . import cleanup, safe_store, slot_share, unlock_pacing
 from .debug_log import dlog_info, dlog_warn
 
 STEAMID64_BASE = 76561197960265728
@@ -65,7 +65,7 @@ EMPTY = {"done.json": [], "achievements_done.json": [], "claimed_free.json": {},
 # Always switched: they identify the account. Sharing them would claim or look up things for the wrong one.
 LOGIN_KEYS = ("api_key", "free_sessionid", "free_steam_login_secure")
 PART_KEYS = {
-    PART_TARGETS: ("hours_per_game", "max_parallel", "skip_above_hours", "playtime_order", "target_mode",
+    PART_TARGETS: (*slot_share.DEFAULTS, "hours_per_game", "max_parallel", "skip_above_hours", "playtime_order", "target_mode",
                    "price_source", "price_goal", "price_max_hours", "unlock_achievements",
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",

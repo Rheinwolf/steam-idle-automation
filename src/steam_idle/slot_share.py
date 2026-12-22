@@ -166,3 +166,28 @@ class Loan:
 
 def is_slow(seconds: float, opts: dict) -> bool:
     return seconds >= opts["slot_share_slow_minutes"] * 60
+
+
+def slots_key(settings: object) -> str:
+    """The setting behind "playtime games at once" (the phone, the AI and the box above the list change it)."""
+    return "slot_share_total" if getattr(settings, "slot_share", False) else "max_parallel"
+
+
+def note(t, settings: object) -> tuple[str, bool]:
+    """What the options mean together, and whether that deserves a warning colour."""
+    from . import unlock_pacing
+    from .eta import format_eta_duration
+    opts = options_from(settings)
+    if not opts["slot_share"]:
+        return "", False
+    lines = [t("share_note", total=opts["slot_share_total"],
+               ach=min(settings.achievements_max_parallel, opts["slot_share_total"]))]
+    full = opts["slot_share_total"] >= STEAM_LIMIT and not settings.pause_when_playing
+    if full:
+        lines.append(t("share_note_full"))
+    pace = unlock_pacing.options_from(settings)
+    if unlock_pacing.is_active(pace):
+        seconds = unlock_pacing.estimate_seconds(40, 40, pace, settings.achievements_max)
+        if is_slow(seconds, opts):
+            lines.append(t("share_note_slow", time=format_eta_duration(t, seconds)))
+    return "\n".join(lines), full

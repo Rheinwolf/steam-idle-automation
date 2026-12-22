@@ -23,7 +23,7 @@ from .config import Settings
 from .library import Game
 from .scheduler import (Snapshot, estimate_remaining, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
-from . import safe_store, unlock_pacing
+from . import safe_store, slot_share, unlock_pacing
 
 # Keep hourly buckets for three weeks: enough to learn the daily rhythm, short
 # enough that old habits fade out.
@@ -425,7 +425,7 @@ def estimate_playtime_eta(
         return EtaEstimate(endless=True, confidence=CONF_EXACT)
 
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
-    slots = max(1, effective_parallel if effective_parallel is not None else settings.max_parallel)
+    slots = max(1, effective_parallel if effective_parallel is not None else slot_share.playtime_slots(settings))
     rhythm = _activity_rhythm(stats, now)
     new_game_sec = run_seconds(Game(0, "", 0), settings) * ratio
 
@@ -955,7 +955,7 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
                   stats: Optional[EtaStats] = None, slots: Optional[int] = None) -> ModeLoad:
     """Playtime's remaining work in the shape :func:`estimate_total_eta` needs."""
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
-    n_slots = max(1, slots if slots is not None else settings.max_parallel)
+    n_slots = max(1, slots if slots is not None else slot_share.playtime_slots(settings))
     endless = ((active and snapshot is not None and snapshot.endless)
                or (not (active and snapshot is not None) and is_endless_mode(settings)))
     per_new = run_seconds(Game(0, "", 0), settings) * ratio

@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import card_farming, config as cfg, other_device, price_target, remote_server, steam_state
+from .. import card_farming, config as cfg, other_device, price_target, remote_server, slot_share, steam_state
 from ..config import Settings
 from ..debug_log import get_logger
 from ..engine_accounts import AccountsMixin
@@ -433,7 +433,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
 
     # -- picture for the window ---------------------------------------------------
     def _run_state(self, mode: str, snap) -> RunState:
-        slots = self.settings.max_parallel if mode == PLAYTIME else self.settings.achievements_max_parallel
+        slots = slot_share.playtime_slots(self.settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
             return RunState(starting=mode in self._want, slots=slots)

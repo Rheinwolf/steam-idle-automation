@@ -85,9 +85,10 @@ from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
+from .slot_share_ui import SlotShareMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -384,12 +385,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "share_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
-        ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "share_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group"],
-        ["group_library", "group_extras", "pace_group", "editor_group"],
+        ["group_library", "group_extras", "pace_group", "share_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -433,7 +434,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
+class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -1539,6 +1540,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._build_cli_group(inner)
         self._build_editor_group(inner)
         self._build_pace_group(inner)
+        self._build_share_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
@@ -2000,7 +2002,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             use_free, use_ach, use_pt = s.pipeline_claim, s.pipeline_achievements, s.pipeline_playtime
         _, per_owner = self.slot_pool.counts()
         others = sum(v for k, v in per_owner.items() if k not in (MODE_IDLE, MODE_ACHIEVEMENTS))
-        pool = max(1, STEAM_PARALLEL_LIMIT - others)
+        pool = max(1, slot_share.pool_size(s) - others)
         free = None
         free_conf = None
         if use_free:
@@ -2025,7 +2027,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             ach_conf = CONF_PRECISE if done_obs >= 8 else (CONF_LEARNING if done_obs >= 2 else CONF_ROUGH)
         if use_pt and (self.games is not None or pt_active):
             snap = self.playtime_snapshot if pt_active else None
-            slots = self.playtime_scheduler.parallel_limit if pt_active else s.max_parallel
+            slots = self.playtime_scheduler.parallel_limit if pt_active and not s.slot_share \
+                else slot_share.playtime_slots(s)
             pt = playtime_load(self.games, self.done, s, snap, pt_active and snap is not None,
                                self.eta_stats, slots=slots)
         return free, ach, pt, pool, running, free_conf, ach_conf
@@ -2187,7 +2190,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         running = snap.running if snap and active else []
         waiting_standby = bool(active and snap and snap.waiting_for_games)
         limit = (sched.parallel_limit if active
-                 else (self.settings.achievements_max_parallel if is_ach_view else self.settings.max_parallel))
+                 else (self.settings.achievements_max_parallel if is_ach_view else slot_share.playtime_slots(self.settings)))
         if waiting_standby:
             self.card_vars["card_running"].set(t("standby_card_value"))
             self.card_vars["card_queue"].set("0")
@@ -3983,7 +3986,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         else:
             playtime = {"active": 0, "open": 0, "done": 0, "total": 0, "progress": 0.0, "eta": "–", "eta_sub": ""}
             achievements = {"active": 0, "open_games": 0, "unlocked": 0, "total": 0, "eta": "–", "eta_sub": ""}
-        playtime.update({"running": pt_active, "slots": s.max_parallel,
+        playtime.update({"running": pt_active, "slots": slot_share.playtime_slots(s),
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": ach_active, "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
@@ -4131,9 +4134,10 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 value = max(1, min(int(body.get("value")), STEAM_PARALLEL_LIMIT))
             except (TypeError, ValueError):
                 return {"ok": False, "error": "value"}
-            s.max_parallel = value
-            if "max_parallel" in self.vars:
-                self.vars["max_parallel"].set(str(value))
+            key = slot_share.slots_key(s)
+            setattr(s, key, value)
+            if key in self.vars:
+                self.vars[key].set(str(value))
             self._save_settings(s)
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action == "game_toggle":
@@ -4463,6 +4467,10 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         except ValueError:
             self.vars["slot_pool_preview"].set("")
             return
+        if "slot_share" in self.vars and self.vars["slot_share"].get():
+            self.vars["slot_pool_preview"].set("⇄ " + self.t("share_on"))  # the group "Shared places" says more
+            self.slot_pool_lbl.configure(style="Hint.TLabel")
+            return
         total = idle_n + ach_n
         if total > STEAM_PARALLEL_LIMIT:
             self.vars["slot_pool_preview"].set(self.t("slot_pool_over", total=total))
@@ -4772,6 +4780,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._share_apply()
         self._accounts_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -7489,15 +7498,15 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             self._append(self.t("standby_started_playtime"))
             self.status.set(self.t("standby_started_playtime"))
         elif is_endless_mode(s):
-            self._append(self.t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
+            self._append(self.t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
         elif s.skip_above_hours > 0 and s.hours_per_game <= 0:
-            self._append(self.t("started_target_unlimited", todo=len(sel.todo), parallel=s.max_parallel,
+            self._append(self.t("started_target_unlimited", todo=len(sel.todo), parallel=slot_share.playtime_slots(s),
                                 target=f"{s.skip_above_hours:g}"))
         elif s.skip_above_hours > 0:
-            self._append(self.t("started_target", todo=len(sel.todo), parallel=s.max_parallel,
+            self._append(self.t("started_target", todo=len(sel.todo), parallel=slot_share.playtime_slots(s),
                                 target=f"{s.skip_above_hours:g}"))
         else:
-            self._append(self.t("started", todo=len(sel.todo), parallel=s.max_parallel,
+            self._append(self.t("started", todo=len(sel.todo), parallel=slot_share.playtime_slots(s),
                                 hours=f"{s.hours_per_game:g}"))
         self._run_playtime(self._new_scheduler(sel.todo, dll, watch_mode=watch))
 
@@ -13540,6 +13549,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._share_apply()
         self._accounts_apply()
         self._cli_apply()
         try:
