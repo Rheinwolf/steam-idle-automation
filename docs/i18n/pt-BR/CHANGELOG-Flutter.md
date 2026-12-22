@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.1.0] – 2026-12-22
+
+### Corrigido – Reinício após uma atualização
+- **A janela pode ser usada na hora:** o catálogo da loja e a lista de preços são lidos em segundo plano. Antes, o programa podia mostrar “não está respondendo” por cerca de dez segundos após o início.
+- **Jogos em execução não aparecem mais como parados:** até a nova versão assumi-los, o programa avisa isso. *Iniciar* fica bloqueado enquanto isso, para nenhum jogo rodar duas vezes.
+- **Monitor certo:** uma janela maximizada abre no monitor em que estava, não no principal. Isso também funciona quando os monitores usam escalas diferentes.
+- **Testes:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

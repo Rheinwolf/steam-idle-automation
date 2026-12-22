@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 4.0.7 | “Oyunu bitirmek için gereken süre kadar” hedefi (IGDB veya kendi sürelerin), kütüphanede sütunla | ✅ |
 | 4.0.8 | Kütüphanedeki en hızlı %100, her başarım için rehber arama, açtığın başarımların grafiği | ✅ |
 | 4.0.9 | Boş başarım yerlerini oyun süresi için kullan | ✅ |
+| 4.1.0 | Flutter programı: güncellemeden hemen sonra kullanılabilir, çalışan oyunlar görünür kalır, pencere doğru monitörde açılır | ✅ |
 
 ## Topluluk
 

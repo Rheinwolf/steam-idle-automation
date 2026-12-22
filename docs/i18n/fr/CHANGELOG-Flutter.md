@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.1.0] – 2026-12-22
+
+### Corrigé – Redémarrage après une mise à jour
+- **La fenêtre est utilisable tout de suite :** le catalogue du magasin et la liste des prix sont lus en arrière-plan. Avant, le programme pouvait afficher « ne répond pas » pendant une dizaine de secondes après le démarrage.
+- **Les jeux en cours n'apparaissent plus comme arrêtés :** tant que la nouvelle version ne les a pas repris, le programme l'indique. *Démarrer* reste bloqué pendant ce temps, pour qu'aucun jeu ne tourne deux fois.
+- **Bon écran :** une fenêtre agrandie s'ouvre sur l'écran où elle était, pas sur l'écran principal. Cela fonctionne aussi quand les écrans ont des mises à l'échelle différentes.
+- **Tests :** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.1.0] – 2026-12-22
+
+### Opgelost – Herstart na een update
+- **Het venster is meteen bruikbaar:** de winkelcatalogus en de prijslijst worden op de achtergrond gelezen. Voorheen kon het programma na de start zo'n tien seconden “reageert niet” tonen.
+- **Lopende games lijken niet meer gestopt:** tot de nieuwe versie ze heeft overgenomen, staat dat erbij. *Start* blijft zo lang geblokkeerd, zodat geen game dubbel draait.
+- **Juiste monitor:** een gemaximaliseerd venster opent op de monitor waar het stond, niet op de hoofdmonitor. Dat werkt ook als de monitoren verschillend geschaald zijn.
+- **Tests:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
