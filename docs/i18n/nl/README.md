@@ -296,6 +296,7 @@ steam-idle serve playtime
 | 4.2.1 | Winkelafbeeldingen laden weer nadat Steam zijn afbeeldingsserver verhuisde, en fouten noemen de echte reden | ✅ |
 | 4.2.2 | Het nieuwe venster is gesorteerd en compact: eigen menu-items, gecentreerde instellingen, zoom voor lijsten en venster | ✅ |
 | 4.2.3 | Automatische updates wachten niet meer op Free Packages, dat daarna verdergaat waar het was | ✅ |
+| 4.2.4 | Free Packages gaat na een update ook verder als de Steam-aanmelding niet is opgeslagen | ✅ |
 
 ## Community
 
