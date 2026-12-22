@@ -92,6 +92,7 @@ import 'core/ach_extras_texts.dart';
 import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 import 'cheat_dialog.dart';
+import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 import 'core/picture_finder.dart';
@@ -101,6 +102,7 @@ import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
+import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
@@ -114,8 +116,7 @@ void main(List<String> args) {
   WidgetsFlutterBinding.ensureInitialized();
   DebugLogger.instance.installGlobalErrorHooks();
   // Keep decoded image memory bounded when rapidly scrolling 500+ games / 60,000+ Free Packages
-  PaintingBinding.instance.imageCache.maximumSize = 250;
-  PaintingBinding.instance.imageCache.maximumSizeBytes = 64 << 20;
+  CoverCache.instance.setMemory(kStorePictureDefaults['qt_pic_memory_mb']! as int); // v4.1.7: `qt_pic_memory_mb`
   runApp(const SteamIdlePreviewApp());
 }
 
@@ -340,6 +341,33 @@ class _PreviewShellState extends State<PreviewShell>
   Map<String, Object> _familyOpts = Map.of(kFamilyDefaults); // v4.1.2: family.dart
   final Set<int> _byHand = {}; // single games the user started: the family rules leave them alone
   Map<String, Object> _pictureOpts = Map.of(kPictureDefaults); // v4.1.1: picture_finder.dart
+  Map<String, Object> _spicOpts = Map.of(kStorePictureDefaults); // v4.1.7: store_pictures.dart
+  String _spicPlace = '';
+  Timer? _spicTimer;
+  final PlayDetector _spicDetector = PlayDetector();
+  final ValueNotifier<int> _spicChanged = ValueNotifier(0);
+  late final StorePictures _storePictures = StorePictures(PictureSources(
+    options: () => _spicOpts,
+    catalogOn: () => _catalogCache,
+    catalog: () => _catalog,
+    library: () => [if (_usingRealSteam) for (final g in _games) g.appid],
+    wishes: () async {
+      final sid = await _wishSteamId();
+      if (sid.isEmpty) return const [];
+      return [for (final w in await Wishlist.fetchWishlist(sid, _userConfig.apiKey) ?? const <WishItem>[]) w.appid];
+    },
+    needCatalog: () => unawaited(_ensureCatalog()),
+    busy: () => _playtimeRunning || _achRunning || _freeRunning || _cardFarmer != null,
+    playing: () async {
+      _spicDetector.ignored = _playIgnored;
+      return (await _spicDetector.foreign(_ownWorkerApps)).isNotEmpty;
+    },
+    place: () => _spicPlace,
+    savePlace: (folder) => _saveUiPref({'spic_place': _spicPlace = folder}),
+    changed: () {
+      if (!_disposed) _spicChanged.value++;
+    },
+  ));
   final _sgdbKeyCtrl = TextEditingController();
   final ShareLoan _shareLoan = ShareLoan();
   Set<int> _shareWanted = {}; // achievement games that start next
@@ -764,6 +792,10 @@ class _PreviewShellState extends State<PreviewShell>
     });
 
     if (widget.autoLoadRealLibrary) {
+      CoverCache.instance.archive = _storePictures.read;
+      _spicTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (_usingRealSteam) unawaited(_storePictures.tick());
+      });
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_selfUpdateInit());
       _setupTimer = Timer.periodic(SetupLive.poll, (_) => unawaited(_lookForSetup()));
@@ -2789,6 +2821,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Future<void> beforeQuit() async {
+    await _storePictures.close();
     if (_closingForUpdate) return; // the workers were handed over to the new version
     await _workerMgr.stopAll();
   }
@@ -2925,10 +2958,16 @@ class _PreviewShellState extends State<PreviewShell>
   /// during a run (same as the Python app).
   @override
   Future<AppExitResponse> didRequestAppExit() async {
-    if (_closingForUpdate) return AppExitResponse.exit;
+    if (_closingForUpdate) {
+      await _storePictures.close();
+      return AppExitResponse.exit;
+    }
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
-    if (!busy || !mounted) return AppExitResponse.exit;
+    if (!busy || !mounted) {
+      await _storePictures.close();
+      return AppExitResponse.exit;
+    }
     final ok = await _confirm(
       title: tr('Wirklich beenden?'),
       message: tr('Es laufen noch Spiele bzw. Durchläufe. Alles stoppen und die App schließen?'),
@@ -2936,6 +2975,7 @@ class _PreviewShellState extends State<PreviewShell>
       danger: true,
     );
     if (!ok) return AppExitResponse.cancel;
+    await _storePictures.close();
     await _workerMgr.stopAll();
     return AppExitResponse.exit;
   }
@@ -3031,6 +3071,10 @@ class _PreviewShellState extends State<PreviewShell>
     _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
     _ai.dispose();
+    _spicTimer?.cancel();
+    if (CoverCache.instance.archive == _storePictures.read) CoverCache.instance.archive = null;
+    unawaited(_storePictures.close());
+    _spicChanged.dispose();
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());
     _ambientCtrl.dispose();
@@ -8012,6 +8056,7 @@ class _PreviewShellState extends State<PreviewShell>
                 doneIds: _doneIds, achDoneIds: _achDoneIds, cfg: userState.config);
           } else {
             _games = res.games;
+            _storePictures.refresh();
           }
           if (freeRes.packages.isNotEmpty) {
             _freePackages = freeRes.packages;
@@ -8180,6 +8225,9 @@ class _PreviewShellState extends State<PreviewShell>
           _shareOpts = Map.of(userState.config.shareOptions);
           _familyOpts = Map.of(userState.config.familyOptions);
           _pictureOpts = Map.of(userState.config.pictureOptions);
+          _spicOpts = Map.of(userState.config.storePictureOptions);
+          _spicPlace = userState.config.storePicturePlace;
+          CoverCache.instance.setMemory(_spicOpts['qt_pic_memory_mb']! as int);
           _updateOpts = Map.of(userState.config.updateOptions);
           _sgdbKeyCtrl.text = userState.config.sgdbKey;
           _catalogCache = userState.config.catalogCache;
@@ -8891,6 +8939,18 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// v4.1.1: the picture sources count at once; pictures that were missing are looked for again.
+  void _storePicturesChanged(Map<String, Object> next) {
+    setState(() => _spicOpts = next);
+    CoverCache.instance.setMemory(next['qt_pic_memory_mb']! as int);
+    _saveUiPref(next);
+  }
+
+  /// The whole store is known only from the catalog.
+  Future<bool> _catalogForPictures() async {
+    await _catalogUpdateClicked(rebuild: false);
+    return _hasCatalogKey;
+  }
+
   void _picturesChanged(Map<String, Object> next) {
     setState(() => _pictureOpts = next);
     final key = _sgdbKeyCtrl.text.trim();
@@ -12236,15 +12296,16 @@ class _PreviewShellState extends State<PreviewShell>
                               child: Row(
                                 children: [
                                   SizedBox(width: 44, child: Text('${i + 1}', style: TextStyle(color: p.muted, fontSize: 11.5))),
-                                  SteamCoverImage(
-                                    appid: pkg.filterAppid,
-                                    width: 52,
-                                    height: 24,
-                                    isOwned: false,
-                                    placeholderColor: p.surface,
-                                    iconColor: p.accent,
-                                    icon: Icons.card_giftcard_rounded,
-                                  ),
+                                  if (_spicOpts['pic_store_lists'] == true)
+                                    SteamCoverImage(
+                                      appid: pkg.filterAppid,
+                                      width: 52,
+                                      height: 24,
+                                      isOwned: false,
+                                      placeholderColor: p.surface,
+                                      iconColor: p.accent,
+                                      icon: Icons.card_giftcard_rounded,
+                                    ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     flex: 4,
@@ -12693,6 +12754,7 @@ class _PreviewShellState extends State<PreviewShell>
     unawaited(FreePackagesService.saveAchievementCountsToCache(_cacheDataDir, cat.knownCounts(), onlyMissing: true));
     _appDetailsCache = null; // picks up the catalog as its first source
     _mergeCatalogFreeCandidates();
+    _storePictures.refresh();
     if (_catalogCache) _restartProfileScanSoft();
   }
 
@@ -13832,6 +13894,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...SlotShare.normalize(_shareOpts),
       ...normalizeFamily(_familyOpts),
       ...PictureFinder.normalize(_pictureOpts),
+      ...normalizeStorePictures(_spicOpts),
       ...AppUpdater.normalize(_updateOpts),
       'sgdb_key': _sgdbKeyCtrl.text.trim(),
       'catalog_cache': _catalogCache,
@@ -15303,6 +15366,13 @@ class _PreviewShellState extends State<PreviewShell>
       return w == null ? Expanded(child: box) : SizedBox(width: w, child: box);
     }
 
+    Text text(String c, SsHit h, Color color) => Text(
+          _ssCell(c, h),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(color: color, fontSize: 12.5),
+        );
+
     return LayoutBuilder(builder: (context, box) {
       final width = box.maxWidth > total ? box.maxWidth : total;
       return Scrollbar(
@@ -15359,12 +15429,20 @@ class _PreviewShellState extends State<PreviewShell>
                               for (final c in cols)
                                 cell(
                                   c,
-                                  Text(
-                                    _ssCell(c, h),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: color, fontSize: 12.5),
-                                  ),
+                                  c == 'name' && _spicOpts['pic_store_lists'] == true
+                                      ? Row(children: [
+                                          SteamCoverImage(
+                                            appid: h.appid,
+                                            width: 52,
+                                            height: 24,
+                                            isOwned: h.owned,
+                                            placeholderColor: p.surface,
+                                            iconColor: p.muted,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(child: text(c, h, color)),
+                                        ])
+                                      : text(c, h, color),
                                 ),
                             ],
                           ),
@@ -16203,6 +16281,18 @@ class _PreviewShellState extends State<PreviewShell>
               fromSteamGridDb: CoverCache.instance.finder.fromSteamGridDb,
               onChanged: _picturesChanged,
               openUrl: _openWebUrl,
+            ),
+            const SizedBox(height: 12),
+            StorePicturesCard(
+              key: ValueKey('store_pictures_card_$_accGen'),
+              palette: p,
+              options: _spicOpts,
+              pictures: _storePictures,
+              changed: _spicChanged,
+              confirm: (title, text, {bool danger = false}) => _confirm(title: title, message: text, danger: danger),
+              say: _showToast,
+              catalogOn: _catalogForPictures,
+              onChanged: _storePicturesChanged,
             ),
             const SizedBox(height: 10),
             Text(

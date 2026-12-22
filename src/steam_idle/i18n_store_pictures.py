@@ -1,7 +1,7 @@
 """Texts of "Pictures of the whole Steam store" (v4.1.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``. The Flutter app uses the same wording
-(``flutter_preview/lib/core/store_picture_texts.dart``, made by ``tools/store_picture_texts.py``).
+(``flutter_preview/lib/core/store_picture_texts.dart``, generated from it, German text = key of the l10n tables).
 """
 from __future__ import annotations
 

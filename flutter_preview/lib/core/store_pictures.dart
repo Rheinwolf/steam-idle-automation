@@ -42,6 +42,7 @@ const Map<String, Object> kStorePictureDefaults = {
   'spic_to_hour': 7,
   'spic_pause_playing': true,
   'spic_refresh_days': 90,
+  'pic_store_lists': true, // pictures in the Store search and Free Packages, too
   'qt_pic_memory_mb': 256, // memory for pictures, shared with the Python window
 };
 const Map<String, (int, int)> kStorePictureLimits = {
