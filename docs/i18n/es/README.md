@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 4.0.7 | Objetivo «lo que se tarda en terminar el juego» (IGDB o tiempos propios) con columna en la biblioteca | ✅ |
 | 4.0.8 | 100 % más rápidos de la biblioteca, búsqueda de guía para cada logro, gráfico de tus desbloqueos | ✅ |
 | 4.0.9 | Usar las plazas de logros libres para tiempo de juego | ✅ |
+| 4.1.0 | Programa Flutter: utilizable justo después de una actualización, juegos en marcha siempre visibles, ventana en el monitor correcto | ✅ |
 
 ## Comunidad
 

@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 4.0.7 | Idle-doel “zo lang als nodig is om het spel uit te spelen” (IGDB of eigen tijden) met kolom in de bibliotheek | ✅ |
 | 4.0.8 | Snelste 100 % in je bibliotheek, gids zoeken voor elke achievement, grafiek van je ontgrendelingen | ✅ |
 | 4.0.9 | Vrije achievement-plekken voor speeltijd gebruiken | ✅ |
+| 4.1.0 | Flutter-programma: direct na een update bruikbaar, lopende games blijven zichtbaar, venster opent op de juiste monitor | ✅ |
 
 ## Community
 

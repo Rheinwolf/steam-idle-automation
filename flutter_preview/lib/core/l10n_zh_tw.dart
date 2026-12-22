@@ -2420,4 +2420,7 @@ const Map<String, String> zhTwTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32 個位置全部占用：你自己啟動的遊戲不會記錄遊戲時間。請減小數量，或開啟自己玩時暫停。',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': '你的解鎖節奏較慢：借出的位置每個遊戲會占用約 {time}（範例：40 個成就）。',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} 暫停，為成就讓出位置，之後繼續。',
+  'wird übernommen': '正在接管',
+  '↻ {0} laufen – wird übernommen': '↻ {0} 個執行中 – 正在接管',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} 個遊戲仍在執行，正在從上一版本接管…',
 };

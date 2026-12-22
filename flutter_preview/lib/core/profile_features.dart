@@ -63,8 +63,13 @@ class ProfileFeaturesCache {
   String? path;
   final Map<int, _PfEntry> _items = {};
   bool _dirty = false;
+  final Set<int> _changed = {}; // v4.1.0: only these are written once the rest is stored
+  bool _stored = false;
   /// v3.7.4: the user's refresh rule (seconds); null = each answer's own age limit.
   double? maxAge;
+
+  /// [load] without stopping the window (v4.1.0): it can hold every game on Steam.
+  static Future<ProfileFeaturesCache> loadInBackground(String? path) => CacheStore.inBackground(() => load(path));
 
   static ProfileFeaturesCache load(String? path) {
     final c = ProfileFeaturesCache(path);
@@ -86,6 +91,7 @@ class ProfileFeaturesCache {
           final at = v['checked_at'] is num ? (v['checked_at'] as num).toInt() : 0;
           c._items[id] = _PfEntry(status, at);
         });
+        c._stored = !c._dirty; // dropped answers: write the whole document once
       }
     } catch (_) {}
     return c;
@@ -106,11 +112,13 @@ class ProfileFeaturesCache {
       _items[k] = _PfEntry(_items[k]!.status, 0);
     }
     _dirty = _items.isNotEmpty;
+    _changed.addAll(_items.keys);
     return _items.length;
   }
 
   void put(int appid, String status, {int? now}) {
     _items[appid] = _PfEntry(status, now ?? _nowSec());
+    _changed.add(appid);
     _dirty = true;
   }
 
@@ -120,19 +128,20 @@ class ProfileFeaturesCache {
   void detach() {
     path = null;
     _dirty = false;
+    _changed.clear();
   }
 
   void save() {
     final p = path;
     if (!_dirty || p == null) return;
     try {
-      final keys = _items.keys.toList()..sort();
-      CacheStore.save(p, {
-        'version': kPfCacheVersion,
-        'apps': {
-          for (final k in keys) '$k': {'status': _items[k]!.status, 'checked_at': _items[k]!.checkedAt}
-        }
-      });
+      Map<String, Object?> rows(Iterable<int> ids) =>
+          {for (final k in ids) '$k': {'status': _items[k]!.status, 'checked_at': _items[k]!.checkedAt}};
+      if (!_stored || !CacheStore.saveEntries(p, 'apps', rows(_changed), top: {'version': kPfCacheVersion})) {
+        CacheStore.save(p, {'version': kPfCacheVersion, 'apps': rows(_items.keys.toList()..sort())});
+        _stored = true;
+      }
+      _changed.clear();
       _dirty = false;
     } catch (_) {
       // cache only

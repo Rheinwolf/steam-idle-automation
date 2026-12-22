@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.1.0] – 2026-12-22
+
+### Behoben – Neustart nach einem Update
+- **Das Fenster ist sofort bedienbar:** Store-Katalog und Preisliste werden im Hintergrund gelesen. Vorher konnte das Programm nach dem Start rund zehn Sekunden „reagiert nicht“ zeigen.
+- **Laufende Spiele erscheinen nicht mehr als gestoppt:** bis die neue Version sie übernommen hat, steht dort „wird übernommen“. *Start* bleibt so lange gesperrt, damit kein Spiel doppelt läuft.
+- **Richtiger Monitor:** ein maximiertes Fenster öffnet sich auf dem Monitor, auf dem es war, nicht auf dem Hauptmonitor. Das klappt auch, wenn die Monitore unterschiedlich skaliert sind.
+- **Tests:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

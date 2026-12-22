@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 4.0.7 | Objectif « aussi longtemps qu'il faut pour finir le jeu » (IGDB ou temps personnels) avec colonne dans la bibliothèque | ✅ |
 | 4.0.8 | 100 % les plus rapides de la bibliothèque, recherche de guide pour chaque succès, graphique de tes déblocages | ✅ |
 | 4.0.9 | Utiliser les places de succès libres pour le temps de jeu | ✅ |
+| 4.1.0 | Programme Flutter : utilisable dès la fin d'une mise à jour, jeux en cours toujours visibles, fenêtre sur le bon écran | ✅ |
 
 ## Communauté
 

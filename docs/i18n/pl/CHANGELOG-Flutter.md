@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.1.0] – 2026-12-22
+
+### Naprawiono – Ponowny start po aktualizacji
+- **Okna można używać od razu:** katalog sklepu i lista cen są wczytywane w tle. Wcześniej program po starcie mógł przez około dziesięć sekund pokazywać „nie odpowiada”.
+- **Działające gry nie wyglądają już na zatrzymane:** dopóki nowa wersja ich nie przejmie, program o tym informuje. *Start* jest wtedy zablokowany, więc żadna gra nie działa podwójnie.
+- **Właściwy monitor:** zmaksymalizowane okno otwiera się na monitorze, na którym było, a nie na głównym. Działa to także wtedy, gdy monitory mają różne skalowanie.
+- **Testy:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

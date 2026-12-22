@@ -97,7 +97,7 @@ import 'slot_share_card.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.0.9';
+const String kAppVersion = '4.1.0';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -178,6 +178,10 @@ class PreviewShell extends StatefulWidget {
 
   @override
   State<PreviewShell> createState() => _PreviewShellState();
+
+  /// Tests only: starts as if an update had just handed over these games.
+  @visibleForTesting
+  static Map<String, int> debugTakeover = const {};
 }
 
 class _PreviewShellState extends State<PreviewShell>
@@ -604,6 +608,9 @@ class _PreviewShellState extends State<PreviewShell>
   );
 
   bool _playtimeRunning = false;
+  /// v4.1.0: games of the version before the update that still run and are taken over as soon
+  /// as the library is there (mode -> how many). Until then nothing may be started twice.
+  Map<String, int> _takeover = Map.of(PreviewShell.debugTakeover);
   bool _playtimeStandby = false;
   bool _achRunning = false;
   bool _achStandby = false;
@@ -1008,10 +1015,10 @@ class _PreviewShellState extends State<PreviewShell>
     return {
       'library': {'total': _games.length, 'source': _librarySourceLabel, 'loading': _loadingSteam},
       'playtime': {
-        'running': _playtimeRunning,
+        'running': _playtimeRunning || (_takeover['playtime'] ?? 0) > 0,
         'standby': _playtimeStandby,
         'slots': _ptSlotsMax,
-        'active': running,
+        'active': _takeover['playtime'] ?? running,
         'open': open,
         'done': done,
         'total': _games.length,
@@ -1020,10 +1027,10 @@ class _PreviewShellState extends State<PreviewShell>
         'eta_sub': ptEta.subLabel,
       },
       'achievements': {
-        'running': _achRunning,
+        'running': _achRunning || (_takeover['achievements'] ?? 0) > 0,
         'standby': _achStandby,
         'slots': _achSlots,
-        'active': achIds.length,
+        'active': _takeover['achievements'] ?? achIds.length,
         'open_games': _games.where((g) => RunControl.achievementTabOf(g) == 'open').length,
         'unlocked': achGames.fold<int>(0, (s, g) => s + g.achUnlocked),
         'total': achGames.fold<int>(0, (s, g) => s + g.achTotal),
@@ -1542,11 +1549,24 @@ class _PreviewShellState extends State<PreviewShell>
     final (oldPid, replaced) = SelfUpdate.parseAfterUpdate(Autostart.launchArgs);
     if (replaced != null && replaced.isNotEmpty && SelfUpdate.isOldOnefile(replaced)) _rememberOldOnefile(replaced);
     if (oldPid == null || oldPid <= 0) return;
+    // First of all, before anything slow: show that the games are still running.
+    final data = Handoff.loadApp(Handoff.appFile(_dataDir));
+    if (data != null && mounted) setState(() => _takeover = data.takeoverCounts());
+    try {
+      await _takeOverRunning(data);
+    } finally {
+      if (_takeover.isNotEmpty) {
+        _takeover = {};
+        if (mounted) setState(() {});
+      }
+    }
+  }
+
+  Future<void> _takeOverRunning(HandoffData? data) async {
     // The portable copy moved into a folder: point the Windows autostart at it.
     try {
       if (await Autostart.isEnabled()) await Autostart.setEnabled(true);
     } catch (_) {}
-    final data = Handoff.loadApp(Handoff.appFile(_dataDir));
     _addLog(tr('✅ Aktualisiert auf v{0} – ohne Installer, in Sekunden.', [kAppVersion]));
     if (data == null) return;
     // Wait for the Steam library (game names, playtimes) before taking over.
@@ -1578,6 +1598,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (ok) adopted++;
     }
+    _takeover = {}; // the start buttons work again
     if (mounted) setState(() {});
     if (adopted > 0) {
       _addLog(tr('🎮 {0} laufende Spiele aus v{1} übernommen – sie liefen beim Update einfach weiter.', [adopted, data.versionFrom]));
@@ -7706,6 +7727,7 @@ class _PreviewShellState extends State<PreviewShell>
         dataDir: userState.config.dataDirPath,
         mode: userState.config.coverCacheMode,
       );
+      await CacheStore.warmUp(CacheDir.of(userState.config.dataDirPath)); // v4.1.0: before the first cache read
       _eta = await EtaEngine.load(userState.config.dataDirPath);
       final sz = await DebugLogger.instance.fileSizeLabel();
       final covSt = await CoverCache.instance.stats();
@@ -8241,6 +8263,7 @@ class _PreviewShellState extends State<PreviewShell>
       _usingRealSteam && _steamDllPath != null && NativeWorkerManager.findWorkerExe() != null;
 
   Future<void> _toggleSingleGameIdle(PreviewGame g) async {
+    if (_takeoverBlocks('playtime')) return;
     final isRunning = g.state == GameRunState.running;
     if (_canRunNativeSteamworks) {
       if (isRunning) {
@@ -8273,7 +8296,16 @@ class _PreviewShellState extends State<PreviewShell>
     });
   }
 
+  /// True (with a hint) while games of the previous version are being taken over.
+  bool _takeoverBlocks(String mode) {
+    final n = _takeover[mode] ?? 0;
+    if (n == 0) return false;
+    _showToast(tr('{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …', [n]));
+    return true;
+  }
+
   Future<void> _togglePlaytimeBatch() async {
+    if (_takeoverBlocks('playtime')) return;
     if (_playtimeRunning) {
       // Strictly stop ONLY Playtime workers – NEVER disturb running Achievements!
       await _workerMgr.stopOwner('idle');
@@ -8553,6 +8585,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _toggleAchBatch({bool confirmed = false}) async {
+    if (_takeoverBlocks('achievements')) return;
     if (_achRunning) {
       setState(() {
         _achRunning = false;
@@ -8969,9 +9002,9 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _ffLoadMissing() async {
     if (_ffLoading || !_usingRealSteam || !mounted) return;
     _ffLoading = true;
-    if (_catalogCache) _ensureCatalog(); // what it knows need not be asked again
     var ok = true;
     try {
+      if (_catalogCache) await _ensureCatalog(); // what it knows need not be asked again
       while (ok && mounted && _ff.options.active) {
         final signature = _ff.options.signature;
         final ids = _freePackages.map((x) => x.filterAppid).toList();
@@ -10009,7 +10042,7 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ],
           const SizedBox(height: 18),
-          _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning),
+          _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning || (_takeover['playtime'] ?? 0) > 0),
           _navItem(
             p,
             NavTab.achievements,
@@ -10392,8 +10425,10 @@ class _PreviewShellState extends State<PreviewShell>
                     _miniKpi(
                       p,
                       tr('Laufend'),
-                      '$running',
-                      _playtimeStandby ? tr('⏸ Standby') : (_playtimeRunning ? tr('Live') : tr('Bereit')),
+                      '${_takeover['playtime'] ?? running}',
+                      (_takeover['playtime'] ?? 0) > 0
+                          ? tr('wird übernommen')
+                          : (_playtimeStandby ? tr('⏸ Standby') : (_playtimeRunning ? tr('Live') : tr('Bereit'))),
                       _playtimeStandby ? p.warning : p.success,
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
@@ -10434,6 +10469,9 @@ class _PreviewShellState extends State<PreviewShell>
                         label: Text(tr('Liste anzeigen'), style: TextStyle(fontSize: 12)),
                       ),
                     ),
+                    if ((_takeover['playtime'] ?? 0) > 0)
+                      _takeoverButton(p, 'playtime')
+                    else
                     _actionButton(
                       p: p,
                       label: _playtimeRunning ? tr('Stoppen') : tr('Starten'),
@@ -10987,6 +11025,9 @@ class _PreviewShellState extends State<PreviewShell>
                       icon: Icon(Icons.shuffle_rounded, size: 18, color: p.accent),
                     ),
                   ),
+                if ((_takeover['achievements'] ?? 0) > 0)
+                  _takeoverButton(p, 'achievements')
+                else
                 _actionButton(
                   p: p,
                   label: _achRunning ? tr('Stoppen') : tr('Starten'),
@@ -12012,7 +12053,8 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<void> _startProfileScan() async {
     if (!_achCountSteam || _profileScanRunning || _games.isEmpty) return;
-    final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
+    final cache = await _ensureProfileCache();
+    if (!mounted || !_achCountSteam || _profileScanRunning || _games.isEmpty) return;
     _applyCacheRules();
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return;
@@ -12121,7 +12163,55 @@ class _PreviewShellState extends State<PreviewShell>
   bool get _hasCatalogKey =>
       _apiKeyCtrl.text.trim().length == 32 && int.tryParse(_steamIdCtrl.text.trim()) != null;
 
-  SteamCatalog _ensureCatalog() => _catalog ??= SteamCatalog.load(_catalogPath());
+  Future<SteamCatalog>? _catalogLoading;
+  Future<ProfileFeaturesCache>? _profileCacheLoading;
+
+  /// The catalog, read in the background the first time (v4.1.0). Everyone who asks
+  /// meanwhile waits for the same read.
+  Future<SteamCatalog> _ensureCatalog() async {
+    final have = _catalog;
+    if (have != null) return have;
+    try {
+      return await (_catalogLoading ??= _loadCatalog());
+    } finally {
+      _catalogLoading = null;
+    }
+  }
+
+  Future<SteamCatalog> _loadCatalog() async {
+    while (true) {
+      final gen = _catalogGen;
+      final path = _catalogPath();
+      final watch = Stopwatch()..start();
+      final cat = await SteamCatalog.loadInBackground(path);
+      if (gen != _catalogGen || path != _catalogPath()) continue; // deleted or moved meanwhile
+      DebugLogger.instance.info('catalog', '${cat.apps.length} apps read in ${watch.elapsedMilliseconds} ms');
+      _catalog = cat;
+      if (mounted) setState(() {});
+      return cat;
+    }
+  }
+
+  /// The answers of the Steam-profile check, read in the background the first time.
+  Future<ProfileFeaturesCache> _ensureProfileCache() async {
+    final have = _profileCache;
+    if (have != null) return have;
+    try {
+      return await (_profileCacheLoading ??= _loadProfileCache());
+    } finally {
+      _profileCacheLoading = null;
+    }
+  }
+
+  Future<ProfileFeaturesCache> _loadProfileCache() async {
+    while (true) {
+      final gen = _profileScanGen;
+      final path = _profileCachePath();
+      final cache = await ProfileFeaturesCache.loadInBackground(path);
+      if (gen != _profileScanGen || path != _profileCachePath()) continue;
+      return _profileCache = cache;
+    }
+  }
 
   /// App-details cache; with the whole-Steam catalog on, the catalog answers first (v3.6.3).
   AppDetailsCache _newAppDetailsCache() {
@@ -12179,8 +12269,9 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _maybeStartCatalog() async {
     if (!_catalogCache || _catalogRunning || !_usingRealSteam) return;
     final firstLoad = _catalog == null;
-    final cat = _ensureCatalog();
-    if (firstLoad && mounted) _mergeCatalogFreeCandidates();
+    final cat = await _ensureCatalog();
+    if (!mounted || !_catalogCache || _catalogRunning) return;
+    if (firstLoad) _mergeCatalogFreeCandidates();
     final after = catalogRefreshAfter(cacheRuleFor(_cacheRules, 'steam_catalog'));
     if (cat.isDue(refreshAfter: after) && _hasCatalogKey) unawaited(_startCatalogUpdate());
   }
@@ -12223,17 +12314,17 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() => _catalogCache = true);
       _saveUiPref({'catalog_cache': true});
     }
-    _ensureCatalog();
     unawaited(_startCatalogUpdate());
     if (rebuild && !_profileScanRunning) unawaited(_startProfileScan());
   }
 
   Future<void> _startCatalogUpdate() async {
     if (_catalogRunning) return;
-    final cat = _ensureCatalog();
-    final gen = _catalogGen;
     _catalogRunning = true;
     _catalogStop = false;
+    final cat = await _ensureCatalog();
+    if (!mounted) return;
+    final gen = _catalogGen;
     var last = DateTime.fromMillisecondsSinceEpoch(0);
     var phase = kCatPhaseIdle;
     _addLog(tr('Steam-Katalog: lade neue und geänderte Apps …'), tag: 'catalog');
@@ -12282,7 +12373,11 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// v3.6.3: rows of the catalog statistics (also used by tests).
   List<(String, String)> catalogStatsRows() {
-    final cat = _ensureCatalog();
+    var cat = _catalog;
+    if (cat == null) {
+      unawaited(_ensureCatalog()); // redraws when it is there
+      cat = SteamCatalog(null);
+    }
     final st = catalogStats(cat, owned: {for (final g in _games) g.appid});
     final dec = L10n.decimalSeparator;
     String pct(int part, int whole) =>
@@ -12314,13 +12409,12 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// v3.6.3: achievements with every free package redeemed (library + Free Packages + catalog).
-  AchievementPotential achievementPotentialNow({bool loadCatalog = false}) {
+  AchievementPotential achievementPotentialNow() {
     final owned = <int, (int, int)>{for (final g in _games) g.appid: (g.achUnlocked, g.achTotal)};
     final free = <(int, String, int)>[for (final f in _freePackages) (f.appid, f.name, f.achievements)];
-    var cat = _catalog;
-    if (cat == null && loadCatalog && _catalogCache) cat = _ensureCatalog();
+    final cat = _catalog;
     if (cat != null && cat.apps.isNotEmpty) {
-      for (final (appid, _, name) in catalogFreeCandidates(cat, kCatFreeKinds.values.toSet())) {
+      for (final (appid, _, name) in catalogFreeOfEveryKind(cat)) {
         final e = cat.apps[appid]!;
         free.add((appid, name, e.achievements ?? (e.storeAch == false ? 0 : -1)));
       }
@@ -12359,11 +12453,18 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<void> _showAchPotential() async {
     final p = AppPalette.of(widget.preset);
+    var asked = false;
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setD) {
-          final pot = achievementPotentialNow(loadCatalog: true);
+          if (!asked && _catalogCache && _catalog == null) {
+            asked = true; // shows the numbers without the catalog until it is read
+            unawaited(_ensureCatalog().then((_) {
+              if (ctx.mounted) setD(() {});
+            }));
+          }
+          final pot = achievementPotentialNow();
           TextStyle num() => TextStyle(color: p.text, fontSize: 13, fontFeatures: const [FontFeature.tabularFigures()]);
           Widget line(String a, String b) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
@@ -12541,14 +12642,29 @@ class _PreviewShellState extends State<PreviewShell>
         'ach_extras_cache': _extras.running,
       };
 
-  void _refreshCacheOverview() {
-    final dir = CacheDir.of(_cacheDataDir);
+  bool _cacheOverviewBusy = false;
+  bool _cacheOverviewAgain = false;
+
+  /// v4.1.0: counted in the background, one look at a time (it reads the whole database).
+  Future<void> _refreshCacheOverview() async {
+    if (_cacheOverviewBusy) {
+      _cacheOverviewAgain = true;
+      return;
+    }
+    _cacheOverviewBusy = true;
     try {
-      _cacheInfo = CacheStore.info(dir);
-      _cacheDbSize = CacheStore.fileSize(dir);
-      _cacheLegacy = CacheStore.legacyJsonFiles(dir, [for (final d in kCaches) '$d.json']).length;
+      do {
+        _cacheOverviewAgain = false;
+        final (info, size, legacy) =
+            await CacheStore.overview(CacheDir.of(_cacheDataDir), [for (final d in kCaches) '$d.json']);
+        _cacheInfo = info;
+        _cacheDbSize = size;
+        _cacheLegacy = legacy;
+      } while (_cacheOverviewAgain && mounted);
     } catch (e) {
       DebugLogger.instance.warn('cache', 'overview failed: $e');
+    } finally {
+      _cacheOverviewBusy = false;
     }
     if (mounted) setState(() {});
   }
@@ -12645,11 +12761,10 @@ class _PreviewShellState extends State<PreviewShell>
           return true;
         }
         if (!_catalogCache || !_hasCatalogKey) return false;
-        _ensureCatalog();
         unawaited(_startCatalogUpdate());
         return true;
       case kCacheActionProfile:
-        final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
+        final cache = await _ensureProfileCache();
         if (manual) {
           cache.expireAll();
           cache.save();
@@ -12848,11 +12963,13 @@ class _PreviewShellState extends State<PreviewShell>
     final last = _cacheRefreshedAt('catalog_prices');
     if (last > 0 && now - last < PriceTarget.cacheMaxAge) return;
     final itad = _userConfig.itadKey.trim();
+    _catalogPricesRunning = true; // the read below takes a moment
     Map<int, StorePrice> have = {};
     try {
-      final stored = CacheStore.load(CacheDir.file(_cacheDataDir, PriceTarget.cacheFile));
-      if (stored != null) have = PriceTarget.decodeCache(jsonEncode(stored));
+      have = await PriceTarget.loadWholeCache(_cacheDataDir);
     } catch (_) {}
+    _catalogPricesRunning = false;
+    if (_disposed || !_catalogPrices) return;
     final fresh = {
       for (final e in have.entries)
         if (now - e.value.fetched < PriceTarget.cacheMaxAge && (e.value.lowestCents != null || itad.isEmpty)) e.key
@@ -12944,7 +13061,6 @@ class _PreviewShellState extends State<PreviewShell>
             setState(() => _catalogCache = v);
             _saveUiPref({'catalog_cache': v});
             if (v) {
-              _ensureCatalog();
               unawaited(_maybeStartCatalog());
               _restartProfileScanSoft();
             } else {
@@ -13283,6 +13399,10 @@ class _PreviewShellState extends State<PreviewShell>
       if (mounted) setState(() => _cacheDirCtrl.text = CacheDir.custom);
       return;
     }
+    // a read still running holds the old file open: let it finish before the file moves
+    await _catalogLoading;
+    await _profileCacheLoading;
+    if (!mounted) return;
     _catalogGen++;
     _catalog?.detach();
     _catalog = null;
@@ -13305,9 +13425,9 @@ class _PreviewShellState extends State<PreviewShell>
     });
     _addLog(tr('Cache-Ordner ist jetzt {0} ({1} Cache-Datei(en) verschoben).', [CacheDir.of(_cacheDataDir), moved.length]),
         tag: 'catalog');
-    _profileCache = ProfileFeaturesCache.load(_profileCachePath());
-    setState(() => _profileStatuses = _profileCache!.statuses());
-    if (_catalogCache) _ensureCatalog();
+    final answers = await _ensureProfileCache();
+    if (!mounted) return;
+    setState(() => _profileStatuses = answers.statuses());
     if (!_profileScanRunning) unawaited(_startProfileScan());
     unawaited(_maybeStartCatalog());
   }
@@ -13818,8 +13938,7 @@ class _PreviewShellState extends State<PreviewShell>
     final dir = _priceDataDir;
     Map<int, StorePrice> store = {};
     try {
-      final stored = CacheStore.load(CacheDir.file(dir, PriceTarget.cacheFile)); // v3.7.4: steam_cache.db
-      if (stored != null) store = PriceTarget.decodeCache(jsonEncode(stored));
+      store = PriceTarget.loadCache(dir, [for (final g in _games) g.appid]); // v4.1.0: own games only
     } catch (_) {}
     final own = await PriceTarget.loadOwn(dir);
     if (!mounted) return;
@@ -14301,11 +14420,12 @@ class _PreviewShellState extends State<PreviewShell>
     _ssQuery.text = _ssTextCtrl.text;
     _ssSaveLater();
     final gen = ++_ssGen;
-    final cat = _ensureCatalog();
-    final owned = {for (final g in _games) g.appid};
     final query = SsQuery.fromJson(_ssQuery.toJson())..limit = 0;
     setState(() => _ssBusy = true);
     try {
+      final cat = await _ensureCatalog();
+      if (!mounted || gen != _ssGen) return;
+      final owned = {for (final g in _games) g.appid};
       final res = await ssSearch(cat, query, owned: owned, tags: _ssTagNames(), shouldStop: () => gen != _ssGen);
       if (!mounted || gen != _ssGen) return;
       setState(() {
@@ -14973,7 +15093,6 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: () {
                     setState(() => _catalogCache = true);
                     _saveUiPref({'catalog_cache': true});
-                    _ensureCatalog();
                     unawaited(_maybeStartCatalog());
                     _ssRun();
                   },
@@ -17534,6 +17653,18 @@ class _PreviewShellState extends State<PreviewShell>
       ),
     );
   }
+
+  /// Instead of "Start" while the running games change hands (v4.1.0).
+  Widget _takeoverButton(AppPalette p, String mode) => KeyedSubtree(
+        key: ValueKey('takeover_$mode'),
+        child: _actionButton(
+          p: p,
+          label: tr('↻ {0} laufen – wird übernommen', [_takeover[mode] ?? 0]),
+          icon: Icons.sync_rounded,
+          color: p.success,
+          onTap: () => _takeoverBlocks(mode),
+        ),
+      );
 
   Widget _actionButton({
     required AppPalette p,
