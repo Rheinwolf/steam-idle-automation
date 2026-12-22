@@ -36,6 +36,7 @@ import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
 import 'core/key_redeem.dart';
 import 'core/l10n.dart';
+import 'core/media_library.dart';
 
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
@@ -68,6 +69,7 @@ import 'core/updater.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
 import 'free_filter_box.dart';
+import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
@@ -438,6 +440,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _ownPlayPaused = false;
   // v4.0.2: switching between Steam accounts
   AccOptions _accOpts = AccOptions.defaults;
+  MediaOptions _mediaOpts = MediaOptions.defaults; // v4.0.6: screenshots and Workshop
   bool _accBusy = false;
   String _accStatus = '';
   String _accActive = ''; // whose lists this window shows
@@ -6296,6 +6299,53 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  /// v4.0.6: screenshots and Workshop files of this PC.
+  Future<void> _openMedia() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    final account = Savegames.accountId(await _wishSteamId());
+    final names = <int, String>{};
+    for (final lib in await StorageScan.libraryFolders(steamDir.path)) {
+      final (found, _) = await StorageScan.scanLibrary(lib, sizeOf: (_) async => 0);
+      for (final a in found.apps) {
+        names[a.appid] = a.name;
+      }
+    }
+    for (final g in _games) {
+      names[g.appid] = g.name;
+    }
+    if (!mounted) return;
+    final age = cacheMaxAge(cacheRuleFor(_cacheRules, 'workshop_details'), 'workshop_details');
+    await showDialog<void>(
+      context: context,
+      builder: (_) => MediaDialog(
+        palette: AppPalette.of(widget.preset),
+        options: _mediaOpts,
+        host: MediaHost(
+          steam: steamDir.path,
+          account: account,
+          dataDir: _dataDir,
+          cacheFile: '${CacheDir.of(_dataDir)}${Platform.pathSeparator}workshop_details.json',
+          cacheDays: age == null ? 7 : age / 86400,
+          names: names,
+          save: (patch) {
+            _mediaOpts = _mediaOpts.patched(patch);
+            _saveUiPref(patch);
+          },
+          confirm: _confirm,
+          toast: _showToast,
+          log: (msg) => _addLog(msg, tag: 'media'),
+          openPath: _openFolder,
+          openUrl: _openWebUrl,
+        ),
+      ),
+    );
+  }
+
   // -- Wishlist and deal alarm (E) --------------------------------------------
 
   Future<String> _wishSteamId() async {
@@ -7333,7 +7383,8 @@ class _PreviewShellState extends State<PreviewShell>
 
   void _openWebUrl(String url) {
     if (Platform.isWindows) {
-      unawaited(Process.run('cmd', ['/c', 'start', '', url]));
+      // not through cmd: there an "&" in the address ends the command
+      unawaited(Process.run('rundll32', ['url.dll,FileProtocolHandler', url]));
     } else if (Platform.isMacOS) {
       unawaited(Process.run('open', [url]));
     } else {
@@ -7509,6 +7560,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
+          _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
           _odShowNumbers();
@@ -12018,6 +12070,7 @@ class _PreviewShellState extends State<PreviewShell>
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
         'steam_tags': 'Tag-Namen (Store-Suche)',
+        'workshop_details': 'Workshop-Namen und -Versionen',
       }[doc] ??
       doc);
 
@@ -15614,6 +15667,13 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.save_alt_rounded, size: 15),
                   label: Text(tr('Spielstände …'), style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('media_open'),
+                  onPressed: () => unawaited(_openMedia()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.photo_library_outlined, size: 15),
+                  label: Text('${medT('med_title')} …', style: const TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   key: const ValueKey('collections_open'),
