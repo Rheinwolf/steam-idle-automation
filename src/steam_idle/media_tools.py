@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_manager, cache_store, config as cfg, media_library as ml, savegames, storage
+from . import cache_manager, cache_store, config as cfg, media_library as ml, safe_store, savegames, storage
 from .cleanup import steam_is_running
 from .library import find_steam_folder, installed_apps, library_folders
 from .save_tools import NoSteam, SaveTools
@@ -62,7 +62,7 @@ class MediaTools:
 
     def folder(self) -> Path:
         own = self.s.shots_backup_dir.strip()
-        return Path(own).expanduser() if own else cfg.DATA_DIR / "screenshots"
+        return Path(own).expanduser() if own else Path(safe_store.inside(cfg.DATA_DIR, "screenshots"))
 
     def namer(self) -> Callable[[Any], str]:
         """Name of a game by its folder: library, what is installed, the catalog, then Steam's list of shortcuts."""

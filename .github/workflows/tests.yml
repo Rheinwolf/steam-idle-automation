@@ -558,7 +558,11 @@ jobs:
             dist/SteamIdleAutomation-v0.0.1-Flutter-Dart-linux-$a.tar.gz \
             installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
+          # Like on a user's computer: the folder the window was built in is not there (v4.0.3's
+          # release build stopped because the libraries still pointed to it).
+          mv installer_ui installer_ui-away
           bash packaging/check_linux_setup.sh dist/SteamIdleAutomation-v0.0.1-Linux-Setup.run 0.0.1
+          mv installer_ui-away installer_ui
 
   windows-arm64-python:
     # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper
