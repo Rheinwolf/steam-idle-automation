@@ -8,7 +8,8 @@ import time
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import __version__, autostart, config as cfg, handoff, safe_store, self_update, updater
+from . import (__version__, autostart, config as cfg, handoff, safe_store, self_update, update_auto, update_permission,
+               updater)
 from .debug_log import dlog_info, dlog_warn
 
 EDITION = "python"
@@ -43,24 +44,40 @@ def has_file(info: updater.ReleaseInfo) -> bool:
     return any(f"-{system}-" in name.lower() for name in info.assets)
 
 
-def look(settings: object) -> updater.Look:
+def look(settings: object, seen: Optional[updater.Look] = None, sign_only: bool = False) -> updater.Look:
+    """Ask GitHub. ``sign_only``: a frequent look, ``seen`` still holds as long as the newest number is known."""
+    if sign_only and seen is not None:
+        known = max([__version__, *(r.version for r in seen.releases if not r.unfinished)], key=updater.parse_version)
+        number = updater.newest_number()
+        if number and not updater.is_newer(number, known):
+            return seen
     return updater.look(has_file, updater.options_from(settings)["update_unfinished"])
 
 
-def next_look_seconds(settings: object, found: Optional[updater.Look]) -> int:
-    """Look again soon while a version is being built, else every few hours."""
-    opts = updater.options_from(settings)
-    if found is not None and found.building is not None:
-        return opts["update_pending_minutes"] * 60
-    return opts["update_check_hours"] * 3600
-
-
 # -- before the change ------------------------------------------------------------------
-def install(zip_path: Path, info: updater.ReleaseInfo) -> Path:
-    """Put the new files in place. On failure nothing has changed. May ask Windows for admin rights."""
+def installs_alone(copy: Optional[self_update.CopyInfo] = None) -> bool:
+    """Can this copy change to a new version without a question of Windows? Not on the window's thread."""
+    copy = copy or self_update.detect_copy()
+    return copy.can_swap and (not self_update.needs_elevation(copy) or update_permission.granted(copy))
+
+
+def install(zip_path: Path, info: updater.ReleaseInfo, quietly: bool = False) -> Path:
+    """Put the new files in place. On failure nothing has changed. May ask Windows for admin rights.
+
+    ``quietly``: an automatic update, a question of Windows would come out of nowhere.
+    """
     copy = self_update.detect_copy()
     if not self_update.needs_elevation(copy):
         return self_update.install(zip_path, copy)
+    if update_permission.granted(copy):
+        try:
+            return update_permission.install(copy, info.version)
+        except self_update.SelfUpdateError as exc:
+            if quietly:
+                raise
+            dlog_warn("update", f"{exc}, asking Windows instead")
+    elif quietly:
+        raise self_update.SelfUpdateError("no permission to install by itself")
     dlog_info("update", f"{copy.folder} needs admin rights, asking Windows")
     return self_update.install_elevated(zip_path, copy, info.version, info.digests.get(zip_path.name, ""))
 
@@ -75,13 +92,28 @@ def baton_file() -> Path:
     return handoff.app_handoff_file(cfg.DATA_DIR, EDITION)
 
 
-def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str]) -> None:
+def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str], extra: Optional[dict] = None) -> None:
+    """``extra``: how the window looked (see :func:`window_extra`)."""
     try:
         handoff.save_app_handoff(baton_file(), handoff.Handoff(
             edition=EDITION, old_pid=os.getpid(), created=time.time(), version_from=__version__,
-            jobs=list(jobs), modes=list(modes)))
+            jobs=list(jobs), modes=list(modes), extra=extra or {}))
     except OSError as exc:
         dlog_warn("update", f"hand-over file not written: {exc}")
+
+
+def options(settings: object) -> dict:
+    return updater.options_from(settings)
+
+
+def window_extra(state: str, page: str, auto: bool) -> dict:
+    """``state``: tray | minimized | behind | front; the new version comes back the same way."""
+    return {"auto": auto, "page": page, "window": state}
+
+
+def set_mode(settings: cfg.Settings, mode: str) -> None:
+    settings.update_mode = mode
+    settings.update_auto_download = mode != update_auto.OFF
 
 
 def start_setup(path: Path) -> None:

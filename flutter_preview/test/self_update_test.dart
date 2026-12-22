@@ -225,6 +225,10 @@ void main() {
     expect(Handoff.loadApp(path, now: now), isNull);
     Handoff.saveApp(path, HandoffData(edition: 'flutter', oldPid: 1, created: now - 1000, versionFrom: 'x'));
     expect(Handoff.loadApp(path, now: now), isNull);
+    // read in the same blink: 1000.06 is written as 1000.1
+    Handoff.saveApp(path, HandoffData(edition: 'flutter', oldPid: 1, created: 1000.06, versionFrom: 'x'));
+    expect(Handoff.loadApp(path, now: 990, consume: false), isNull);
+    expect(Handoff.loadApp(path, now: 1000.06), isNotNull);
   });
 
   test('the file the Python app writes can be read (same format)', () {

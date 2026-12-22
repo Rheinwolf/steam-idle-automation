@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.7.7] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
+
 ## [1.7.6] – 2026-12-22
 
 ### Nieuw – Regelnummers in elke spellenlijst

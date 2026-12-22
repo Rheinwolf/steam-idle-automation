@@ -292,6 +292,7 @@ steam-idle serve playtime
 | 1.7.4 | Imagens de toda a loja Steam com antecedência, se você quiser: tamanho medido antes, pausar e continuar | ✅ |
 | 1.7.5 | Jogos sem licença contam como verificados em vez de ficarem abertos para sempre | ✅ |
 | 1.7.6 | Números de linha à esquerda em cada lista de jogos, só como orientação ao rolar | ✅ |
+| 1.7.7 | Atualizações automáticas: desativadas, só baixar ou instalar sozinho, nos seus horários e sem pergunta do Windows | ✅ |
 
 ## Comunidade
 

@@ -6,11 +6,13 @@ import tkinter as tk
 from tkinter import scrolledtext, ttk
 from typing import Callable, Iterable
 
-from . import __version__, changelog, config as cfg, updater
+from . import __version__, changelog, config as cfg, update_auto, update_tools, updater
 from .i18n import LANGUAGE_NAMES
 
-NUMBERS = ("update_check_hours", "update_pending_minutes")
-SWITCHES = ("update_log_others", "update_log_tests")
+# Shown at once; everything else is behind "Advanced".
+BASIC = ("update_mode", "update_check_start", "update_check_plan", "update_check_every", "update_check_unit",
+         "update_check_day", "update_check_hour", "update_check_minute", "update_unfinished")
+HINTS = {"update_mode": "update_mode_hint", "update_check_unit": "update_check_unit_hint"}
 
 
 class ChangelogFrame(ttk.Frame):
@@ -122,34 +124,75 @@ class UpdateOptionsMixin:
 
     def _build_update_options(self, parent: ttk.Frame) -> None:
         t, opts = self.t, updater.options_from(self.settings)
-        self._update_choices = {
-            "update_unfinished": {v: t(f"update_unfinished_{v}") for v in updater.UNFINISHED},
-            "update_log_language": {"": t("update_log_language_app"), **LANGUAGE_NAMES},
-        }
+        self._update_choices = {key: {v: t(f"{key}_{v}") for v in values} for key, values in updater.CHOICES.items()}
+        self._update_choices["update_log_language"] = {"": t("update_log_language_app"), **LANGUAGE_NAMES}
+        self._update_widgets: dict[str, ttk.Widget] = {}
+        more = ttk.Frame(parent)
 
-        def line(key: str) -> ttk.Frame:
-            row = ttk.Frame(parent)
-            row.pack(anchor="w", pady=(2, 0))
-            ttk.Label(row, text=t(key)).pack(side="left", padx=(0, 6))
-            return row
-
-        for key in updater.OPTIONS:
-            if key in SWITCHES:
+        def draw(key: str, box: ttk.Frame) -> None:
+            if isinstance(updater.OPTIONS[key], bool):
                 self.vars[key] = tk.BooleanVar(value=opts[key])
-                ttk.Checkbutton(parent, text=t(key), variable=self.vars[key]).pack(anchor="w", pady=(2, 0))
-            elif key in NUMBERS:
-                self.vars[key] = tk.StringVar(value=str(opts[key]))
-                low, high = updater.LIMITS[key]
-                ttk.Spinbox(line(key), from_=low, to=high, width=6, textvariable=self.vars[key]).pack(side="left")
+                widget: ttk.Widget = ttk.Checkbutton(box, text=t(key), variable=self.vars[key],
+                                                     command=self._fit_update_options)
+                widget.pack(anchor="w", pady=(2, 0))
             else:
-                texts = self._update_choices[key]
-                self.vars[key] = tk.StringVar(value=texts.get(opts[key], texts[updater.OPTIONS[key]]))
-                ttk.Combobox(line(key), values=list(texts.values()), state="readonly", width=46,
-                             textvariable=self.vars[key]).pack(side="left")
+                row = ttk.Frame(box)
+                row.pack(anchor="w", pady=(2, 0))
+                ttk.Label(row, text=t(key)).pack(side="left", padx=(0, 6))
+                if key in updater.LIMITS:
+                    self.vars[key] = tk.StringVar(value=str(opts[key]))
+                    low, high = updater.LIMITS[key]
+                    widget = ttk.Spinbox(row, from_=low, to=high, width=6, textvariable=self.vars[key])
+                else:
+                    texts = self._update_choices[key]
+                    self.vars[key] = tk.StringVar(value=texts.get(opts[key], texts[updater.OPTIONS[key]]))
+                    widget = ttk.Combobox(row, values=list(texts.values()), state="readonly", width=46,
+                                          textvariable=self.vars[key])
+                    widget.bind("<<ComboboxSelected>>", lambda _e: self._fit_update_options(), add="+")
+                widget.pack(side="left")
+            self._update_widgets[key] = widget
+            if key in HINTS:
+                ttk.Label(box, text=t(HINTS[key]), style="Muted.TLabel", wraplength=780, justify="left"
+                          ).pack(anchor="w", padx=(22, 0))
 
-    def _sync_update_options(self) -> None:
+        for key in BASIC:
+            draw(key, parent)
+            if key == "update_mode":
+                self._update_widgets["check_updates"] = box = ttk.Checkbutton(
+                    parent, text=t("check_updates_only"), variable=self.vars["check_updates"], command=self._fit_update_options)
+                box.pack(anchor="w", pady=(2, 0))
+                self._build_update_permission(parent)
+        for key in updater.OPTIONS:
+            if key not in BASIC:
+                draw(key, more)
+
+        def fold() -> None:
+            if more.winfo_manager():
+                more.pack_forget()
+            else:
+                more.pack(anchor="w", padx=(22, 0), after=btn)
+            btn.configure(text=t("schedule_advanced") + (" ▾" if more.winfo_manager() else " ▸"))
+
+        btn = ttk.Button(parent, text=t("schedule_advanced") + " ▸", style="Compact.TButton", command=fold)
+        btn.pack(anchor="w", pady=(4, 0))
+        self._fit_update_options()
+
+    def _fit_update_options(self) -> None:
+        """Grey out what changes nothing at the moment."""
+        opts = self._read_update_options()
+        off = opts["update_mode"] == update_auto.OFF
+        looking = not off or bool(self.vars["check_updates"].get())
+        for key, widget in self._update_widgets.items():
+            fits = off if key == "check_updates" else update_auto.fits(key, opts, looking)
+            widget.state(["!disabled"] if fits else ["disabled"])
+
+    def _read_update_options(self) -> dict:
         raw = {key: self.vars[key].get() for key in updater.OPTIONS}
         for key, texts in self._update_choices.items():
             raw[key] = next((value for value, text in texts.items() if text == raw[key]), updater.OPTIONS[key])
-        for key, value in updater.options_from(raw).items():
+        return updater.options_from(raw)
+
+    def _sync_update_options(self) -> None:
+        for key, value in self._read_update_options().items():
             setattr(self.settings, key, value)
+        update_tools.set_mode(self.settings, self.settings.update_mode)

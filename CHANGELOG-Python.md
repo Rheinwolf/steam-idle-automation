@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.7.7] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
+
 ## [1.7.6] – 2026-12-22
 
 ### New – Row numbers in every game list

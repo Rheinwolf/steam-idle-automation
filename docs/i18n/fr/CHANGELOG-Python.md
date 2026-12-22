@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.7.7] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
+
 ## [1.7.6] – 2026-12-22
 
 ### Nouveau – Numéros de ligne dans chaque liste de jeux

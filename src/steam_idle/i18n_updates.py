@@ -184,12 +184,6 @@ _ROWS = {
         "Узяти, щойно з'явиться файл для цього ПК", "Bu bilgisayarın dosyası gelir gelmez al", "このPC用のファイルができ次第使う",
         "本机所需文件一就绪就使用", "本機所需檔案一就緒就使用", "이 PC용 파일이 준비되는 즉시 사용", "خذه فور توفر ملف هذا الحاسوب",
         "इस PC की फ़ाइल आते ही लें"),
-    "update_check_hours": (
-        "Look for updates every (hours)", "Nach Updates suchen alle (Stunden)", "Chercher des mises à jour toutes les (heures)",
-        "Buscar actualizaciones cada (horas)", "Cerca aggiornamenti ogni (ore)", "Procurar atualizações a cada (horas)",
-        "Naar updates zoeken elke (uren)", "Szukaj aktualizacji co (godziny)", "Искать обновления каждые (часы)",
-        "Шукати оновлення кожні (години)", "Güncellemeleri denetleme aralığı (saat)", "更新を確認する間隔（時間）", "检查更新的间隔（小时）",
-        "檢查更新的間隔（小時）", "업데이트 확인 간격(시간)", "البحث عن تحديثات كل (ساعات)", "अपडेट कितने घंटे में खोजें"),
     "update_pending_minutes": (
         "While a version is being built, look again every (minutes)", "Während eine Version gebaut wird, nachsehen alle (Minuten)",
         "Pendant la préparation d'une version, revérifier toutes les (minutes)", "Mientras se crea una versión, volver a mirar cada (minutos)",
