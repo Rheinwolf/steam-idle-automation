@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.2.7] – 2026-12-22
+
+### Eklendi – Animasyonlu tanıtımı olan karşılama ekranı
+- **Güzel bir ilk dakika:** açılışta önce logo görünür, sonra kendi kütüphanenin kapakları geçer. Solda dili, pencereyi, tasarımı ve Steam hesabını seçersin; her şey hemen yeni renklerle görünür.
+- **Dört sayfalık tanıtım:** dört küçük animasyonlu sahne programın ne yaptığını gösterir: oyunları çalıştırmak, başarımları açmak, ücretsiz oyunları toplamak, arkana yaslanmak. Tek tıkla geçilir.
+- **Yalnızca bir kez ve asla ayak bağı değil:** programı ilk kez kendin başlattığında açılır, otomatik başlatmada ve güncellemeden sonra açılmaz. *Ayarlar → Karşılama ekranı* onu yeniden gösterir ve 14 seçeneği vardır.
+- **Bilgisayarı yormaz:** resimler yalnızca bilgisayarındaki Steam klasöründen gelir, hiçbir şey indirilmez. Her şey ekran kartı olmadan çizilir, yani oyun katmanları uyumaya devam eder.
+- **Tests:** +24 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

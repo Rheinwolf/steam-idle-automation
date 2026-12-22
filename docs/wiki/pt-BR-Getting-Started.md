@@ -9,6 +9,8 @@
 
 Você pode fechar a janela a qualquer momento. Os jogos em andamento param de forma limpa, e a próxima vez continua de onde parou.
 
+> 👋 No primeiro início abre uma tela de boas-vindas: escolha ali idioma, janela, design e conta, veja a breve introdução ou pule. Ela fica em *Configurações → Tela de boas-vindas*.
+
 ## As abas
 
 | Aba | O que tem |

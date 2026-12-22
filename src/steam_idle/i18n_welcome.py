@@ -152,7 +152,7 @@ Tempo der Animationen (%)
 Bilder abdunkeln (%)
 Sekunden je Wort
 Bilder pro Sekunde, höchstens
-Von selbst weiter nach … Sekunden (0 = auf den Knopf warten)
+Von selbst weiter nach … Sekunden (0 = nie)
 Diese Spiele nie zeigen (AppIDs)
 """,
 "fr": """

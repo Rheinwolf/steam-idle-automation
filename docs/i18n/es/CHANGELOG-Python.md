@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.2.7] – 2026-12-22
+
+### Añadido – Pantalla de bienvenida con una introducción animada
+- **Un primer minuto bonito:** al abrir aparece primero el logotipo y después pasan las portadas de tu propia biblioteca. A la izquierda eliges idioma, ventana, diseño y cuenta de Steam, y todo se ve al instante con los nuevos colores.
+- **Introducción de cuatro páginas:** cuatro pequeñas escenas animadas muestran lo que hace el programa: dejar correr juegos, desbloquear logros, conseguir juegos gratis, relajarse. Un clic la salta.
+- **Solo una vez y nunca estorba:** se abre la primera vez que inicias tú el programa, no en el inicio automático ni tras una actualización. *Ajustes → Pantalla de bienvenida* la muestra de nuevo y tiene 14 opciones.
+- **Ligera para el ordenador:** las imágenes salen solo de la carpeta de Steam en tu PC, no se descarga nada. Todo se dibuja sin la tarjeta gráfica, así que los overlays de juegos siguen dormidos.
+- **Tests:** +24 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -40,6 +40,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
+| `welcome_show` | `first` | Welkomstscherm: Welkomstscherm tonen: `first` = Alleen de eerste keer, `always` = Bij elke start, `never` = Nooit (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | aan / aan / aan / aan | Welkomstscherm: Animaties / Opening met het logo / Introductie met vier pagina's / Grote woorden over de afbeeldingen (Python, 4.2.7) |
+| `welcome_style` | `wall` | Welkomstscherm: Achtergrond: `wall` = Bewegende muur van je games, `single` = Steeds één grote afbeelding, `colors` = Alleen kleuren (Python, 4.2.7) |
+| `welcome_pick` | `played` | Welkomstscherm: Welke games: `played` = Meest gespeeld eerst, `random` = Willekeurig gemengd (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Welkomstscherm: Aantal afbeeldingen / Afbeeldingen donkerder maken (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Welkomstscherm: Snelheid van de animaties (%) / Seconden per woord / Beelden per seconde, maximaal (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welkomstscherm: Vanzelf verder na … seconden (0 = wachten op de knop) / Deze games nooit tonen (AppID's) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / aan | Python: Gevoel bij het glijden: `direct` = Start meteen, eindigt zacht (aanbevolen), `soft` = Start en eindigt zacht / Getekende regels klaarhouden (vloeiender scrollen, aanbevolen) (4.1.5) |
 | `row_numbers` | aan | Python: Regels van de spellenlijsten nummeren (alleen houvast bij het scrollen, sorteert niets) (4.1.9) |
 | `test_appid` | 480 | game voor de testknop |

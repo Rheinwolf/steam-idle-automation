@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.2.7] – 2026-12-22
+
+### Adicionado – Tela de boas-vindas com uma introdução animada
+- **Um belo primeiro minuto:** ao abrir, primeiro aparece o logotipo e depois passam as capas da sua própria biblioteca. À esquerda você escolhe idioma, janela, design e conta Steam, e tudo aparece na hora com as novas cores.
+- **Introdução com quatro páginas:** quatro pequenas cenas animadas mostram o que o programa faz: deixar jogos rodando, desbloquear conquistas, resgatar jogos grátis, relaxar. Um clique pula tudo.
+- **Só uma vez e nunca no caminho:** ela abre na primeira vez que você mesmo inicia o programa, não na inicialização automática nem depois de uma atualização. *Configurações → Tela de boas-vindas* mostra de novo e tem 14 opções.
+- **Leve para o computador:** as imagens vêm só da pasta do Steam no seu PC, nada é baixado. Tudo é desenhado sem a placa de vídeo, então os overlays de jogos continuam dormindo.
+- **Tests:** +24 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
