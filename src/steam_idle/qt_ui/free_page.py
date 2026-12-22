@@ -25,7 +25,7 @@ from . import market_dialog, tool_dialogs as tools
 from .common import add_tabs, flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
 from .side_panel import RoomForList, name_of
-from .tables import Column, ListTable, StatCard
+from .tables import Column, ListTable, StatCard, ZoomBar
 from .tool_dialogs import AMBER, GREEN, GREY, RED
 
 ROW_TEXTS = {WAITING: ("free_row_waiting", ""), CLAIM_CHECKING: ("free_row_checking", AMBER),
@@ -157,6 +157,7 @@ class FreePage(QWidget):
         guard_wheel(self.sort)
         pair_row.addWidget(self.sort)
         row.addWidget(pair)
+        row.addWidget(ZoomBar(win, self))
         root.addLayout(row)
 
         self.list = ListTable((

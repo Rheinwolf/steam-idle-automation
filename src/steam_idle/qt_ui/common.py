@@ -79,6 +79,36 @@ def clamp(value, low, high, default):
         return default
 
 
+LIST_ZOOM = (70, 250, 115)      # smallest, largest, recommended (percent)
+UI_ZOOM = (80, 90, 100, 110, 125, 150, 175, 200)
+
+
+def list_zoom(s: Settings) -> int:
+    return clamp(s.qt_list_zoom, *LIST_ZOOM)
+
+
+def list_text_percent(s: Settings) -> int:
+    """Text size of the lists: the general text size times the zoom of the lists."""
+    return round(clamp(s.qt_font_scale, 80, 150, 100) * list_zoom(s) / 100)
+
+
+def size_rows(s: Settings, table) -> int:
+    """Row height of a list for the current zoom; the game at the top stays at the top."""
+    head, bar = table.verticalHeader(), table.verticalScrollBar()
+    old, new = head.defaultSectionSize(), round(clamp(s.qt_row_height, 20, 60, 30) * list_zoom(s) / 100)
+    if old != new:
+        value = bar.value()
+        head.setDefaultSectionSize(new)
+        if value:
+            table.updateGeometries()        # the scroll bar learns its new length now, not later
+            bar.setValue(round(value / old) * new)
+    size = round(13 * list_text_percent(s) / 100)
+    if table.property("headerText") != size:
+        table.setProperty("headerText", size)
+        table.horizontalHeader().setStyleSheet(f"QHeaderView::section{{font-size:{size}px}}")
+    return new
+
+
 def apply_scrolling(s: Settings, delegate, widget, row_px: int = 0) -> None:
     snap = row_px if (row_px and s.qt_scroll_snap != "pixel") else 0
     scrolling.apply(delegate, widget, enabled=bool(s.qt_smooth_scroll),

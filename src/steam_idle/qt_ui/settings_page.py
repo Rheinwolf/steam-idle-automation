@@ -310,14 +310,21 @@ class GroupPage(ScrollArea):
 
 class SettingsPage(QWidget):
     LOOK = "look"
+    WIDTH = 1200        # menu and options together
 
     def __init__(self, win, look: ScrollArea) -> None:
         super().__init__(win)
         self.setObjectName("settings")
         self.win, self.t = win, win.t
         t = self.t
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(24, 16, 8, 0)
+        # One block in the middle, as in the Windows settings: a name and its switch stay close together.
+        whole = QHBoxLayout(self)
+        whole.setContentsMargins(24, 16, 8, 0)
+        self.block = QWidget(self)
+        self.block.setMaximumWidth(self.WIDTH)
+        whole.addWidget(self.block)
+        outer = QVBoxLayout(self.block)
+        outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(10)
         top = QHBoxLayout()
         top.addWidget(TitleLabel(plain(t("tab_settings")), self))
@@ -343,14 +350,19 @@ class SettingsPage(QWidget):
         self.pages: dict[str, GroupPage] = {}
         self.results: Optional[GroupPage] = None
         self.keys: list[str] = []
-        for group in sf.GROUPS:
-            self._entry(group.key, sf.short_title(plain(t(group.title))), getattr(FIF, group.icon))
-            if group.key == "library":
-                self._entry(self.LOOK, t("qt_settings_title"), FIF.PALETTE)
+        self._places: dict[int, str] = {}       # line of the menu -> group; headings are not in here
+        for heading, keys in sf.AREAS:
+            self._heading(plain(t(heading)))
+            for key in keys:
+                if key == self.LOOK:
+                    self._entry(key, t("qt_settings_title"), FIF.PALETTE)
+                else:
+                    group = sf.group(key)
+                    self._entry(key, sf.short_title(plain(t(group.title))), getattr(FIF, group.icon))
         self._paint_icons()
         qconfig.themeChanged.connect(self._paint_icons)
         self.current = ""
-        self.menu.currentRowChanged.connect(lambda i: self.open(self.keys[i]) if i >= 0 else None)
+        self.menu.currentRowChanged.connect(lambda i: self.open(self._places[i]) if i in self._places else None)
         self._wait = QTimer(self, singleShot=True, interval=200)
         self._wait.timeout.connect(self._show_results)
         self.search.textChanged.connect(lambda _x: self._wait.start())
@@ -358,18 +370,31 @@ class SettingsPage(QWidget):
         self._tick = QTimer(self, interval=1000)
         self._tick.timeout.connect(self._refresh_parts)
 
+    def _heading(self, text: str) -> None:
+        item = QListWidgetItem(text)
+        item.setFlags(Qt.ItemFlag.NoItemFlags)
+        item.setSizeHint(QSize(0, 34 if self.menu.count() else 26))
+        item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom)
+        self.menu.addItem(item)
+
+    def _row_of(self, key: str) -> int:
+        return next(i for i, k in self._places.items() if k == key)
+
     def _entry(self, key: str, text: str, icon) -> None:
         item = QListWidgetItem(text)
         item.setData(Qt.ItemDataRole.UserRole, icon)
         item.setToolTip(text)
         item.setSizeHint(QSize(0, 38))
         self.menu.addItem(item)
+        self._places[self.menu.count() - 1] = key
         self.keys.append(key)
 
     def _paint_icons(self, *_a) -> None:
         """List icons do not follow the theme by themselves, and Qt would tint the selected one."""
         for i in range(self.menu.count()):
             item = self.menu.item(i)
+            if i not in self._places:
+                continue
             pix = item.data(Qt.ItemDataRole.UserRole).icon().pixmap(QSize(18, 18), self.devicePixelRatioF())
             icon = QIcon(pix)
             icon.addPixmap(pix, QIcon.Mode.Selected)
@@ -379,13 +404,24 @@ class SettingsPage(QWidget):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         if not self.current:
-            self.menu.setCurrentRow(0)
+            self.menu.setCurrentRow(min(self._places))
         self.sync()
         self._tick.start()
 
     def hideEvent(self, e) -> None:  # noqa: N802
         super().hideEvent(e)
         self._tick.stop()
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        self.menu.setFixedWidth(256 if self.width() >= 1000 else 224)     # room for the long names
+
+    def wheelEvent(self, e) -> None:  # noqa: N802
+        """The wheel over the empty space left and right of the block scrolls the options as well."""
+        page = self.stack.currentWidget()
+        if not self.block.geometry().contains(e.position().toPoint()) and isinstance(page, ScrollArea):
+            page.scrollDelagate.verticalSmoothScroll.wheelEvent(e)
+        e.accept()
 
     def open(self, key: str) -> None:
         """Show one group; it is built the first time it is needed."""
@@ -394,9 +430,9 @@ class SettingsPage(QWidget):
             self.search.blockSignals(True)
             self.search.clear()
             self.search.blockSignals(False)
-        if self.menu.currentRow() != self.keys.index(key):
+        if self.menu.currentRow() != self._row_of(key):
             self.menu.blockSignals(True)
-            self.menu.setCurrentRow(self.keys.index(key))
+            self.menu.setCurrentRow(self._row_of(key))
             self.menu.blockSignals(False)
         if key == self.LOOK:
             self.stack.setCurrentWidget(self.look)
@@ -406,7 +442,7 @@ class SettingsPage(QWidget):
 
     def group_page(self, key: str) -> GroupPage:
         if key not in self.pages:
-            t, group = self.t, next(g for g in sf.GROUPS if g.key == key)
+            t, group = self.t, sf.group(key)
             title = plain(t(group.title))
             blocks = [(plain(t(s.title)).rstrip(":") if s.title else "", plain(t(s.hint)) if s.hint else "", s.items,
                        s.advanced, None) for s in group.sections]
@@ -424,7 +460,7 @@ class SettingsPage(QWidget):
             self.open(self.current or self.keys[0])
             return
         t, blocks = self.t, []
-        for group in sf.GROUPS:
+        for group in (sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK):
             name = plain(t(group.title))
             hits = [i for _s, i in group.items()
                     if isinstance(i, sf.Field) and all(w in sf.search_words(t, group, i) for w in words)]

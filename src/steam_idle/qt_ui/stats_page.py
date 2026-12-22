@@ -19,7 +19,7 @@ from .. import config as cfg
 from .. import price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
-from .common import apply_scrolling, clamp, mnemonic_safe, plain
+from .common import apply_scrolling, list_text_percent, mnemonic_safe, plain, size_rows
 from .extras_view import UnlockHistory, open_quickest
 
 
@@ -213,9 +213,12 @@ class StatsPage(ScrollArea):
         s = self.win.settings
         apply_scrolling(s, self.scrollDelagate, self)
         for table in (self.top_table, self.value_table):
-            table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
+            row = size_rows(s, table)
+            table.setFont(getFont(round(13 * list_text_percent(s) / 100)))
+            for c in range(1, table.model().columnCount()):
+                table.setColumnWidth(c, round(95 * list_text_percent(s) / 100))
             table.setAlternatingRowColors(bool(s.qt_alt_rows))
-            apply_scrolling(s, table.scrollDelagate, table, row_px=table.verticalHeader().defaultSectionSize())
+            apply_scrolling(s, table.scrollDelagate, table, row_px=row)
 
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)

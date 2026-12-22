@@ -10,6 +10,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
+from qt_box import on_a_box
 from steam_idle import config as cfg, pictures as gp
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
@@ -88,6 +89,7 @@ class LibraryPicturesTest(unittest.TestCase):
 
     def test_picture_appears_and_only_visible_rows_are_asked(self):
         pics = self.win.pictures
+        on_a_box(self.win, self.page, 1250, 800)
         self.pump(8, lambda: pics.get(100) is not None)
         self.assertIsNotNone(pics.get(100))
         self.pump(0.3)

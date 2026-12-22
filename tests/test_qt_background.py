@@ -374,7 +374,7 @@ class WindowTest(unittest.TestCase):
         self.s.remember_window = False
         third = self.new_window()
         third.background.restore_window()
-        self.assertEqual(third.width(), 1180)
+        self.assertEqual(third.width(), min(1360, third.screen().availableSize().width()))
 
     def test_maximized_window_returns_to_its_monitor(self):
         bg, rect = self.win.background, QRect(3000, 100, 900, 600)

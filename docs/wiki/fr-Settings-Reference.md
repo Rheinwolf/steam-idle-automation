@@ -39,6 +39,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ui_window` | `qt` | Python (1.5.8) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / activé | Python: Sensation du glissement: `direct` = Démarre aussitôt, finit en douceur (recommandé), `soft` = Démarre et finit en douceur / Garder les lignes dessinées prêtes (défilement plus fluide, recommandé) (1.7.2) |
 | `row_numbers` | activé | Python: Numéroter les lignes des listes de jeux (simple repère pour le défilement, ne trie rien) (1.7.6) |
 | `test_appid` | 480 | jeu du bouton de test |

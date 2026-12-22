@@ -6,6 +6,7 @@ import sys
 
 
 SMOKE_TEST = "--qt-smoke-test"
+ZOOM_MARK = "SIA_WINDOW_ZOOM"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -37,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     purchase_result.set_message_language(tr.language)
     _start_log(settings)
 
+    set_window_zoom(settings.qt_ui_zoom)
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
     app.setApplicationName("Steam Idle Automation")
@@ -73,6 +75,21 @@ def main(argv: list[str] | None = None) -> int:
     if SMOKE_TEST in sys.argv:
         print("QT-SMOKE closed", flush=True)
     return code
+
+
+def set_window_zoom(percent, env=None) -> None:
+    """Zoom of the whole window. Qt only looks at it once, before the first window.
+
+    A restart inherits the variable of the old window, so ``ZOOM_MARK`` tells our own value from one the
+    user has set in the system; that one stays as long as the program's own zoom is at 100 %.
+    """
+    from .common import clamp
+    env = os.environ if env is None else env
+    percent = clamp(percent, 80, 200, 100)
+    if env.pop(ZOOM_MARK, None) is not None:
+        env.pop("QT_SCALE_FACTOR", None)
+    if percent != 100:
+        env["QT_SCALE_FACTOR"], env[ZOOM_MARK] = f"{percent / 100:g}", "1"
 
 
 def end_process(code: int) -> None:

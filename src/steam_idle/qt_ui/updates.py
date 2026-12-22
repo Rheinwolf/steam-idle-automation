@@ -390,9 +390,7 @@ class Updates(QObject):
         if isinstance(baton, Exception):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
-        page = self.win.stackedWidget.currentWidget()
-        tools.save_baton(*baton, tools.window_extra(self.win.background.state(), page.objectName() if page else "",
-                                                    self.quiet))
+        tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 

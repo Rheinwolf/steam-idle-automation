@@ -294,6 +294,7 @@ steam-idle serve playtime
 | 1.7.6 | Numéros de ligne tout à gauche de chaque liste de jeux, simple repère pendant le défilement | ✅ |
 | 1.7.7 | Mises à jour automatiques : désactivées, télécharger seulement ou installer tout seul, à vos horaires et sans question de Windows | ✅ |
 | 1.7.8 | Les images du magasin se chargent de nouveau après le déménagement du serveur d’images de Steam, et les erreurs donnent la vraie raison | ✅ |
+| 1.7.9 | La nouvelle fenêtre est rangée et compacte : entrées de menu propres, paramètres centrés, zoom des listes et de la fenêtre | ✅ |
 
 ## Communauté
 

@@ -294,6 +294,7 @@ steam-idle serve playtime
 | 1.7.6 | Numeri di riga a sinistra in ogni elenco di giochi, solo come riferimento durante lo scorrimento | ✅ |
 | 1.7.7 | Aggiornamenti automatici: disattivati, solo scaricare o installare da solo, con i tuoi orari e senza domanda di Windows | ✅ |
 | 1.7.8 | Le immagini del negozio si caricano di nuovo dopo il trasloco del server delle immagini di Steam, e gli errori dicono il vero motivo | ✅ |
+| 1.7.9 | La nuova finestra è ordinata e compatta: voci di menu proprie, impostazioni centrate, zoom degli elenchi e della finestra | ✅ |
 
 ## Comunità
 

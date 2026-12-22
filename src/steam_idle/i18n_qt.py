@@ -668,9 +668,10 @@ TEXTS = {
 }
 
 from .i18n_qt_design import TEXTS as _DESIGN_TEXTS  # noqa: E402
+from .i18n_qt_layout import TEXTS as _LAYOUT_TEXTS  # noqa: E402
 from .i18n_qt_pages import TEXTS as _PAGE_TEXTS  # noqa: E402
 from .i18n_qt_smooth import TEXTS as _SMOOTH_TEXTS  # noqa: E402
 
-for _more in (_DESIGN_TEXTS, _PAGE_TEXTS, _SMOOTH_TEXTS):
+for _more in (_DESIGN_TEXTS, _LAYOUT_TEXTS, _PAGE_TEXTS, _SMOOTH_TEXTS):
     for _lang, _texts in _more.items():
         TEXTS[_lang].update(_texts)

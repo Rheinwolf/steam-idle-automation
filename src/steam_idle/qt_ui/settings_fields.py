@@ -345,7 +345,7 @@ GROUPS: tuple[Group, ...] = (
             switch("event_phone", "ev_phone"),
         ), advanced=True),
     )),
-    Group("run", "group_run", "PLAY", (
+    Group("run", "view_playtime", "PLAY", (
         Section(items=(
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
             Note(slot_pool, _pool_full),
@@ -530,7 +530,7 @@ GROUPS: tuple[Group, ...] = (
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),
         ), advanced=True),
     )),
-    Group("program", "group_extras", "APPLICATION", (
+    Group("program", "set_general", "APPLICATION", (
         Section(items=(
             choice("language", _LANGUAGES, hint="hint_language"),
             choice("close_action", _pairs("close_action_", cfg.CLOSE_ACTIONS), "close_action_label",
@@ -544,7 +544,14 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
-        Section("check_updates", (
+        Section("cleanup_steam_leftovers", (
+            switch("cleanup_steam_leftovers"),
+            Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
+        ), "steam_installed_hint", advanced=True),
+        Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
+    )),
+    Group("updates", "set_updates", "UPDATE", (
+        Section(items=(
             choice("update_mode", _pairs("update_mode_", update_auto.MODES), hint="update_mode_hint"),
             switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
@@ -572,18 +579,13 @@ GROUPS: tuple[Group, ...] = (
             _auto_number("update_min_gap_hours"),
             switch("update_tell_after", needs=_fits("update_tell_after")),
         ), advanced=True),
-        Section("check_updates", (
+        Section(items=(
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),
             switch("update_log_others"),
             switch("update_log_tests"),
         ), advanced=True),
-        Section("cleanup_steam_leftovers", (
-            switch("cleanup_steam_leftovers"),
-            Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
-        ), "steam_installed_hint", advanced=True),
-        Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
     )),
     Group("schedule", "schedule_group", "CALENDAR", (
         Section(items=(
@@ -753,6 +755,20 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(Part("security", ("transfer_export", "transfer_import")),), hint="security_intro"),
     )),
 )
+
+
+# The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
+AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("set_area_account", ("account", "accounts", "family")),
+    ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
+    ("set_area_library", ("library", "cache", "editor")),
+    ("set_area_program", ("look", "program", "updates", "security")),
+    ("set_area_access", ("remote", "ai", "cli")),
+)
+
+
+def group(key: str) -> Group:
+    return next(g for g in GROUPS if g.key == key)
 
 
 def short_title(text: str) -> str:

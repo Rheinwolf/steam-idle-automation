@@ -9,7 +9,7 @@ from dataclasses import replace
 from typing import Callable, Optional
 from urllib.parse import quote
 
-from PySide6.QtCore import QPoint, Qt, QTimer
+from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):
@@ -21,10 +21,11 @@ with contextlib.redirect_stdout(io.StringIO()):
 from .. import beat_times, config as cfg, family, game_cheats, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
-from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
+from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, LibraryView, Row,
+                        count_achievement_tabs)
 from . import gpu_guard, scrolling
 from .achievements_dialog import ask_own_price, ask_text
-from .common import add_tabs, apply_scrolling, clamp, flow_row, mnemonic_safe, plain, tell
+from .common import add_tabs, flow_row, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
@@ -33,7 +34,8 @@ from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLA
 from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
 from .storage_dialog import open_preview
-from .tables import ColumnSearch, ListDelegate, StatCard, WideColumn, counter_header
+from .tables import (ColumnSearch, ListDelegate, StatCard, WideColumn, ZoomBar, apply_list_look, counter_header,
+                     zoom_from)
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
                 (KIND_FAMILY, "include_family"), (KIND_EXTRA, "include_extra"))
@@ -78,7 +80,10 @@ class RunButton(PrimaryPushButton):
 
 
 class OverviewPage(QWidget):
+    """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
     REFRESH_MS = 1000
+    LOW = 640           # below this height the numbers above the list get smaller
+    mode_changed = Signal(str)
 
     def __init__(self, win) -> None:
         super().__init__(win)
@@ -89,6 +94,7 @@ class OverviewPage(QWidget):
         self.last: Optional[Snapshot] = None
         self._waiting: Optional[Snapshot] = None   # arrived while the list was scrolling
         self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
+        self._places: dict[str, int] = {}          # the row at the top of the list of each view
         self._ach_loaded = False
         self._not_before = 0.0
         self._mode_of_boxes = ""
@@ -98,16 +104,9 @@ class OverviewPage(QWidget):
         root.setContentsMargins(28, 20, 28, 16)
         root.setSpacing(10)
 
-        # title row + mode switch
-        top = QHBoxLayout()
-        top.addWidget(TitleLabel(plain(t("tab_dashboard")), self))
-        top.addStretch(1)
-        self.modes = SegmentedWidget(self)
-        self.modes.addItem(PLAYTIME, t("view_playtime"), lambda: self.set_mode(PLAYTIME))
-        self.modes.addItem(ACHIEVEMENTS, t("view_achievements"), lambda: self.set_mode(ACHIEVEMENTS))
-        self.modes.setCurrentItem(PLAYTIME)
-        top.addWidget(self.modes)
-        root.addLayout(top)
+        self.names = {PLAYTIME: plain(t("view_playtime")), ACHIEVEMENTS: plain(t("view_achievements"))}
+        self.title = TitleLabel(self.names[self.mode], self)
+        root.addWidget(self.title)
 
         # start / stop
         line = QHBoxLayout()
@@ -116,6 +115,19 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             btn.clicked.connect(lambda _c=False, m=mode: self.toggle_run(m))
             run.addWidget(btn)
+        self.slots_label = CaptionLabel("", self)
+        self.slots = SpinBox(self)
+        self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
+        self.slots.setFixedWidth(130)
+        self.slots.valueChanged.connect(lambda v: self.win.set_option(self._slots_key(), int(v)))
+        run.addWidget(self._pair(self.slots_label, self.slots))
+        self.order = ComboBox(self)
+        self.order.setMinimumWidth(280)
+        self.order.currentIndexChanged.connect(self._order_changed)
+        run.addWidget(self._pair(CaptionLabel(t("playtime_order") + ":", self), self.order))
+        self.shuffle_btn = PushButton(FIF.ROTATE, plain(t("ach_order_reshuffle")), self)
+        self.shuffle_btn.clicked.connect(lambda: self.win.live.reshuffle(self.mode))
+        run.addWidget(self.shuffle_btn)
         self.test_btn = PushButton(FIF.SPEED_HIGH, plain(t("test")), self)
         self.test_btn.clicked.connect(lambda: win.live.start_test())
         run.addWidget(self.test_btn)
@@ -125,13 +137,6 @@ class OverviewPage(QWidget):
         self.fast_btn = PushButton(FIF.CERTIFICATE, plain(t("xt_fast_btn")), self)
         self.fast_btn.clicked.connect(lambda: open_quickest(win))
         run.addWidget(self.fast_btn)
-        self.slots_label = CaptionLabel("", self)
-        self.slots = SpinBox(self)
-        self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
-        self.slots.setFixedWidth(130)
-        self.slots.valueChanged.connect(lambda v: self.win.set_option(self._slots_key(), int(v)))
-        run.addWidget(self.slots_label)
-        run.addWidget(self.slots)
         line.addLayout(run, 1)
         self.state_label = StrongBodyLabel("", self)
         line.addWidget(self.state_label)
@@ -181,9 +186,11 @@ class OverviewPage(QWidget):
         self.search_timer.timeout.connect(lambda: self.apply_search())
         self.search.textChanged.connect(lambda _t: self.search_timer.start())
         flt.addWidget(self.search)
+        self.zoom_bar = ZoomBar(win, self)
+        flt.addWidget(self.zoom_bar)
         root.addLayout(flt)
 
-        # order, and the status tabs of the achievements view
+        # the status tabs of the achievements view
         bar = QHBoxLayout()
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((tab, t("ach_tab_" + tab, n=0)) for tab in ACH_TABS), self.set_tab)
@@ -193,14 +200,6 @@ class OverviewPage(QWidget):
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
         bar.addWidget(self.retry_btn)
         bar.addStretch(1)
-        bar.addWidget(CaptionLabel(t("playtime_order") + ":", self))
-        self.order = ComboBox(self)
-        self.order.setMinimumWidth(280)
-        self.order.currentIndexChanged.connect(self._order_changed)
-        bar.addWidget(self.order)
-        self.shuffle_btn = PushButton(FIF.ROTATE, plain(t("ach_order_reshuffle")), self)
-        self.shuffle_btn.clicked.connect(lambda: self.win.live.reshuffle(self.mode))
-        bar.addWidget(self.shuffle_btn)
         root.addLayout(bar)
 
         # the table
@@ -264,23 +263,42 @@ class OverviewPage(QWidget):
         self.apply_search()
         self._update_numbers()
 
+    def _pair(self, label: QWidget, box: QWidget) -> QWidget:
+        """A name and its box stay side by side when the line breaks."""
+        both = QWidget(self)
+        lay = QHBoxLayout(both)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.addWidget(label)
+        lay.addWidget(box)
+        return both
+
     # -- look -------------------------------------------------------------------
     def apply_look(self) -> None:
         s = self.win.settings
-        self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
-        self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
-        self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
-        apply_scrolling(s, self.table.scrollDelagate, self.table,
-                        row_px=self.table.verticalHeader().defaultSectionSize())
+        apply_list_look(s, self.table)
         engine = scrolling.engine_of(self.table.scrollDelagate)
         if engine is not None and not self._linked:
             self._linked = True
             engine.stopped.connect(self._rested)
+            engine.zoom = lambda notches: zoom_from(self, notches)
         self.table.row_cache = bool(s.qt_row_cache)
         self.table.setColumnHidden(COL_PLACE, not s.row_numbers)
         self.column_search.place()
         self.table.forget_rows()
         self.table.viewport().update()
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        low = self.height() < self.LOW
+        if low != self.cards[0].low:
+            for card in self.cards:
+                card.set_low(low)
+            self.title.setHidden(low)       # the menu says it as well
+            self._show_search_row()
+
+    def _show_search_row(self) -> None:
+        """A low window needs the place for the list; a search that is in use stays visible."""
+        self.column_search.setVisible(self.height() >= self.LOW or any(self.column_search.queries().values()))
 
     # -- live data ----------------------------------------------------------------
     def load(self) -> None:
@@ -307,6 +325,9 @@ class OverviewPage(QWidget):
         self._show_waiting()
         last = self.last
         if last is None or not self.isVisible() or self.window().isMinimized() or self._scrolling():
+            return
+        if self.mode not in self._views:     # the first numbers of this view failed or got lost: ask again
+            self.refresh()
             return
         if time.monotonic() < self._not_before:
             return
@@ -375,6 +396,7 @@ class OverviewPage(QWidget):
     def _update_numbers(self) -> None:
         t, snap = self.win.t, self.last
         for mode, btn in self.run_buttons.items():
+            btn.setVisible(mode == self.mode)
             state = self._state(mode)
             btn.show_state(state.on or state.starting)
         self.test_btn.setEnabled(not (self._state(PLAYTIME).on or self._state(PLAYTIME).takeover))
@@ -465,16 +487,27 @@ class OverviewPage(QWidget):
     def set_mode(self, mode: str) -> None:
         if mode == self.mode:
             return
+        self._stand_still()
+        bar, height = self.table.verticalScrollBar(), max(1, self.table.verticalHeader().defaultSectionSize())
+        self._places[self.mode] = bar.value() // height if self.mode in self._views else 0
+        self._waiting = None
         self.mode = mode
-        self.modes.setCurrentItem(mode)
+        self.title.setText(self.names[mode])
+        self.mode_changed.emit(mode)
         self._sync_mode_boxes()
         if mode == ACHIEVEMENTS and not self._ach_loaded:
             self._ach_loaded = True
             self.win.live.load(True, silent=True)
-        self._stand_still()
-        known = self._views.get(mode)
+        known, last = self._views.get(mode), self.last
         if known is not None:       # at once, the engine sends today's numbers right after
-            self._show(replace(known, loading=self.last.loading if self.last else known.loading))
+            self._show(replace(known, playtime=last.playtime, achievements=last.achievements, loading=last.loading)
+                       if last is not None else known)
+            self.table.updateGeometries()       # the scroll bar learns the new length now, not later
+            bar.setValue(self._places.get(mode, 0) * height)
+        elif last is not None:      # never the list of the other view: it looked as if the switch did nothing
+            self._show(replace(last, mode=mode, view=LibraryView([], 0.0, 0, 0), loading=True, ach_line=""))
+        else:
+            self._update_numbers()
         self.refresh()
 
     def reread(self) -> None:
@@ -514,6 +547,7 @@ class OverviewPage(QWidget):
         self.shuffle_btn.setVisible(value == random_order)
         self.tabs.setVisible(self.mode == ACHIEVEMENTS)
         self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
+        self.test_btn.setVisible(self.mode == PLAYTIME)
         self.retry_btn.setVisible(False)
 
     def _order_changed(self, i: int) -> None:
