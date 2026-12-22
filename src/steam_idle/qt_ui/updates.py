@@ -242,6 +242,10 @@ class Updates(QObject):
         return QApplication.activeModalWidget() is not None or QApplication.activePopupWidget() is not None \
             or any(d.isVisible() for d in self.win.findChildren(QDialog))
 
+    def _tied_up(self) -> bool:
+        live = self.win.live
+        return self.auto.free_blocks(live.free_state()) or live.tied_up()
+
     def _auto_tick(self) -> None:
         front = QApplication.applicationState() == Qt.ApplicationState.ApplicationActive
         self.auto.see(front)
@@ -259,7 +263,7 @@ class Updates(QObject):
             return
         opts = tools.options(s)
         facts = self.auto.facts(info.version, info.published, front=front, away_minutes=update_auto.away_minutes(),
-                                games=self.win.live.playing(), dialog=self._dialog_open(), work=self.win.live.tied_up())
+                                games=self.win.live.playing(), dialog=self._dialog_open(), work=self._tied_up())
         step = self.auto.tick(opts, facts)
         self._show_count(info if step == "count" else None)
         if step == update_auto.GO:
@@ -358,7 +362,7 @@ class Updates(QObject):
                 return
             tell(self.win, t("update_apply_failed", error=str(exe)), error=True, title=t("update_title"))
             return
-        if self.quiet and (self._dialog_open() or self.win.live.tied_up()):
+        if self.quiet and (self._dialog_open() or self._tied_up()):
             QTimer.singleShot(AUTO_MS, lambda: self._swapped(info, exe))    # somebody came back: let them finish
             return
         dlog_info("update", f"v{info.version} is in place, handing over and restarting")
@@ -390,7 +394,8 @@ class Updates(QObject):
         if isinstance(baton, Exception):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
-        tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet))
+        tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet,
+                                                    self.win.live.engine.free_left))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 

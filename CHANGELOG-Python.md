@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.8.0] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
+
 ## [1.7.9] – 2026-12-22
 
 ### Changed – A tidy new window with zoom

@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 from PySide6.QtCore import QObject, Signal
 
 from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, price_target, remote_server, safe_store,
-               slot_share, steam_state)
+               slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
 from ..engine_accounts import AccountsMixin
@@ -682,10 +682,15 @@ class Live(QObject):
         return sum(len(r.snapshot().running) for r in list(self.engine.runners.values()) if r.is_alive())
 
     def tied_up(self) -> bool:
-        """Something runs that a new version could not carry on with: claiming, an account change, a test, cards."""
-        return self.engine.account_busy or self.engine.free.claiming or any(
+        """Something runs that a new version could not carry on with: an account change, a test, cards."""
+        return self.engine.account_busy or any(
             r.is_alive() and (mode not in ("playtime", "achievements") or r.fixed_seconds is not None)
             for mode, r in list(self.engine.runners.items()))
+
+    def free_state(self) -> str:
+        """Free Packages for :meth:`steam_idle.update_auto.Auto.free_blocks`."""
+        free = self.engine.free
+        return "" if not free.claiming else update_auto.FREE_REST if free.rest else update_auto.FREE_BUSY
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""

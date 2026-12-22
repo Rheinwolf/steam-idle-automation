@@ -101,6 +101,15 @@ String updateDecide(Map<String, Object> o, UpdateFacts f) {
   return 'go';
 }
 
+/// Free Packages: sits out Steam's limit | adds packages right now.
+const String kFreeRest = 'rest', kFreeBusy = 'busy';
+
+/// How long an update lets packages be added before it goes ahead anyway.
+const Duration kFreePatience = Duration(minutes: 10);
+
+/// A trial claim in the middle of the wait does not count as work.
+const Duration kFreeTrial = Duration(seconds: 20);
+
 double _minutes(Duration d) => d.isNegative ? 0 : d.inMilliseconds / 60000;
 
 /// One per window. [tick] is called about once a second while a version is ready and answers
@@ -116,7 +125,7 @@ class UpdateAuto {
   final DateTime Function() _clock;
   late final DateTime _started;
   late DateTime _seenFront;
-  DateTime? _laterUntil, _countUntil, _lastTime;
+  DateTime? _laterUntil, _countUntil, _lastTime, _freeBusy, _freeRested;
   String _lastVersion = '';
   String reason = '';
 
@@ -130,6 +139,23 @@ class UpdateAuto {
   /// Called all the time, so that "not used for five minutes" is known when a version comes.
   void see(bool front) {
     if (front) _seenFront = _clock();
+  }
+
+  /// Does Free Packages hold the update up? Ask about once a second while a version is ready.
+  ///
+  /// It runs for days, so waiting for its end would mean: never. Its break is the good moment (the
+  /// new version sits out the rest of it), and without a break the patience ends at some point.
+  bool freeBlocks(String state) {
+    final now = _clock(), rested = _freeRested;
+    if (state != kFreeBusy) {
+      _freeBusy = null;
+      _freeRested = state == kFreeRest ? now : null;
+      return false;
+    }
+    if (rested != null && !now.isBefore(rested) && now.difference(rested) <= kFreeTrial) return false;
+    var since = _freeBusy;
+    if (since == null || now.isBefore(since)) since = _freeBusy = now;
+    return now.difference(since) < kFreePatience;
   }
 
   int get left {

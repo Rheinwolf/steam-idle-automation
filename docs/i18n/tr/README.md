@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 1.7.7 | Otomatik güncellemeler: kapalı, yalnızca indir veya kendiliğinden kur; kendi arama saatlerinle ve Windows sorusu olmadan | ✅ |
 | 1.7.8 | Steam resim sunucusunu taşıdıktan sonra mağaza resimleri yeniden yükleniyor ve hatalar gerçek nedeni söylüyor | ✅ |
 | 1.7.9 | Yeni pencere düzenli ve derli toplu: ayrı menü girişleri, ortalanmış ayarlar, listeler ve pencere için yakınlaştırma | ✅ |
+| 1.8.0 | Otomatik güncellemeler artık Free Packages'ı beklemiyor; o da sonra kaldığı yerden devam ediyor | ✅ |
 
 ## Topluluk
 

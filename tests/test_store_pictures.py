@@ -33,6 +33,7 @@ class FakeSteam:
         self.errors, self.asset_errors = [], []
         self.no_large = set()
         self.wait = None                 # an Event: pictures stop here
+        self.hold = None                 # (number, Event): so many pictures come at once, the others wait
         self.lock = threading.Lock()
 
     def __call__(self, req, timeout=None):
@@ -49,6 +50,8 @@ class FakeSteam:
         assert host == "shared.steamstatic.com", url
         if self.wait is not None:
             self.wait.wait(5)
+        if self.hold is not None and len(self.loaded) >= self.hold[0]:
+            self.hold[1].wait(20)
         with self.lock:
             if self.asset_errors:
                 self._raise(url, self.asset_errors.pop(0))
@@ -144,10 +147,13 @@ class LoadingTest(Base):
         self.steam.wait = threading.Event()
         o = self.make()
         self.until(o, sp.RUNNING)
+        self.steam.hold = (150, o._worker.halt)          # stops within the second hundred, however fast the computer is
         self.steam.wait.set()
-        while o.status.files < 100:
+        end = time.monotonic() + 20
+        while o.status.files < 100 and time.monotonic() < end:
             time.sleep(0.005)
         o.close()
+        self.steam.hold = None
         loaded = len(self.steam.loaded)
         self.assertLess(loaded, 250)
         kept = sp.Archive(o.archive.path)

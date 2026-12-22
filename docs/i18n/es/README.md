@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 1.7.7 | Actualizaciones automáticas: desactivadas, solo descargar o instalar por sí solo, con tus horarios y sin preguntas de Windows | ✅ |
 | 1.7.8 | Las imágenes de la tienda vuelven a cargarse tras la mudanza del servidor de imágenes de Steam, y los errores indican el motivo real | ✅ |
 | 1.7.9 | La ventana nueva está ordenada y es compacta: entradas de menú propias, ajustes centrados, zoom de las listas y de la ventana | ✅ |
+| 1.8.0 | Las actualizaciones automáticas ya no esperan a Free Packages, que después sigue donde estaba | ✅ |
 
 ## Comunidad
 

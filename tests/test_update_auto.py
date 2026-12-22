@@ -42,6 +42,15 @@ class RulesTest(unittest.TestCase):
             with self.subTest(case):
                 self.assertEqual(ua.decide(opts(**case["opts"]), ua.Facts(**case["facts"])), case["want"])
 
+    def test_free_packages_never_hold_an_update_up_for_good(self):
+        for case in SHARED["free"]:
+            with self.subTest(case["why"]), tempfile.TemporaryDirectory() as tmp:
+                now = [1000.0]
+                auto = ua.Auto(Path(tmp), clock=lambda: now[0])
+                for seconds, state, want in case["steps"]:
+                    now[0] = 1000.0 + seconds
+                    self.assertIs(auto.free_blocks(state), want, (seconds, state))
+
     def test_next_look(self):
         for case in SHARED["next"]:
             with self.subTest(case):

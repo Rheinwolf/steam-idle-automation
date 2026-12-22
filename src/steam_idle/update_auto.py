@@ -23,6 +23,9 @@ UNUSED, AWAY, NO_GAMES, START, NOW = WHEN = ("unused", "away", "no_games", "star
 START_MINUTES = 10          # "right after the start" means this long
 STATE_FILE = "update_auto_python.json"
 GO = "go"
+FREE_REST, FREE_BUSY = "rest", "busy"   # Free Packages: sits out Steam's limit | adds packages right now
+FREE_PATIENCE = 600.0       # seconds an update lets packages be added before it goes ahead anyway
+FREE_TRIAL = 20.0           # a trial claim in the middle of the wait does not count as work
 
 
 def mode_from(raw: Mapping) -> str:
@@ -68,7 +71,7 @@ class Facts:
     uptime_minutes: float = 0.0             # since the program was started
     games: int = 0                          # running games
     dialog: bool = False                    # a question or an editor is open
-    work: bool = False                      # something that cannot be handed over (claiming, account change)
+    work: bool = False                      # something that cannot be handed over (an account change, a test run)
     later: bool = False                     # "Later" was pressed and still counts
     tried: bool = False                     # this version was already tried once by itself
 
@@ -122,6 +125,8 @@ class Auto:
         self.seen_front = clock()
         self.later_until = 0.0
         self.count_until: Optional[float] = None
+        self.free_busy: Optional[float] = None      # since when packages are added without a break
+        self.free_rested: Optional[float] = None    # last seen waiting for Steam's limit
         self.reason = ""
         state = safe_store.read_json(self.file, default={}, expect=dict) or {}
         self.last_version = str(state.get("version") or "")
@@ -134,6 +139,23 @@ class Auto:
         """Called all the time, so that "not used for five minutes" is known when a version comes."""
         if front:
             self.seen_front = self.clock()
+
+    def free_blocks(self, state: str) -> bool:
+        """Does Free Packages hold the update up? Ask about once a second while a version is ready.
+
+        It runs for days, so waiting for its end would mean: never. Its break is the good moment (the
+        new version sits out the rest of it), and without a break the patience ends at some point:
+        stopping between two packages loses nothing.
+        """
+        t = self.clock()
+        if state != FREE_BUSY:
+            self.free_busy, self.free_rested = None, t if state == FREE_REST else None
+            return False
+        if self.free_rested is not None and 0 <= t - self.free_rested <= FREE_TRIAL:
+            return False
+        if self.free_busy is None or t < self.free_busy:
+            self.free_busy = t
+        return t - self.free_busy < FREE_PATIENCE
 
     @property
     def left(self) -> int:

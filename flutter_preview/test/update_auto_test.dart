@@ -60,6 +60,29 @@ void main() {
         expect(updateDecide(_opts(c['opts'] as Map<String, dynamic>), _facts(c['facts'] as Map<String, dynamic>)), c['want'], reason: '$c');
       }
     });
+    test('Free Packages never hold an update up for good', () {
+      for (final c in _cases('free')) {
+        final start = DateTime(2026, 12, 22, 7);
+        var t = start;
+        final auto = UpdateAuto(dir.path, clock: () => t);
+        for (final step in (c['steps'] as List).cast<List>()) {
+          t = start.add(Duration(seconds: step[0] as int));
+          expect(auto.freeBlocks(step[1] as String), step[2], reason: '${c['why']}: $step');
+        }
+      }
+    });
+    test('Free Packages go on in the next version', () {
+      final at = DateTime(2026, 12, 22, 7);
+      Map<String, dynamic> pass(FreeNote n) => jsonDecode(jsonEncode({'free': n.toJson()})) as Map<String, dynamic>;
+      final rest = FreeNote.read(pass(FreeNote(until: at.add(const Duration(minutes: 40)), reason: 'limit', claimed: 7)), now: at)!;
+      expect((rest.until, rest.reason, rest.claimed), (at.add(const Duration(minutes: 40)), 'limit', 7));
+      final busy = FreeNote.read(pass(const FreeNote(claimed: 3)), now: at)!;
+      expect((busy.until, busy.claimed), (null, 3));
+      expect(FreeNote.read(const {'auto': true}), isNull);
+      expect(FreeNote.read(pass(FreeNote(until: at.subtract(const Duration(minutes: 1)))), now: at)!.until, isNull);
+      expect(FreeNote.read(pass(FreeNote(until: at.add(const Duration(days: 3)))), now: at)!.until, isNull);
+      expect(FreeNote.read(const {'free': {'until': 'x', 'claimed': 'y'}}, now: null)!.claimed, 0);
+    });
     test('next look', () {
       for (final c in _cases('next')) {
         final got = updateNextLook(_opts(c['opts'] as Map<String, dynamic>), DateTime.parse(c['last'] as String));

@@ -307,6 +307,7 @@ steam-idle serve playtime
 | 1.7.7 | Automatic updates: off, load only or install by itself, with your own search times and no Windows question | ✅ |
 | 1.7.8 | Store pictures load again after Steam moved its picture server, and errors name the real reason | ✅ |
 | 1.7.9 | The new window is sorted and compact: own menu entries, centred settings, zoom for the lists and the window | ✅ |
+| 1.8.0 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
 
 ## For developers
 

@@ -358,6 +358,32 @@
       ]
     }
   ],
+  "free": [
+    {
+      "why": "not running",
+      "steps": [[0, "", false], [3600, "", false]]
+    },
+    {
+      "why": "the break after Steam's limit is a good moment",
+      "steps": [[0, "busy", true], [60, "rest", false], [61, "rest", false]]
+    },
+    {
+      "why": "a trial claim during the break does not count",
+      "steps": [[0, "rest", false], [1, "busy", false], [20, "busy", false], [21, "busy", true]]
+    },
+    {
+      "why": "no break for ten minutes: the patience ends",
+      "steps": [[0, "busy", true], [599, "busy", true], [600, "busy", false], [700, "busy", false]]
+    },
+    {
+      "why": "after a break the patience starts anew",
+      "steps": [[0, "busy", true], [500, "rest", false], [530, "busy", true], [1100, "busy", true], [1130, "busy", false]]
+    },
+    {
+      "why": "stopped and started again",
+      "steps": [[0, "rest", false], [1, "", false], [2, "busy", true]]
+    }
+  ],
   "mode": [
     {
       "raw": {},
