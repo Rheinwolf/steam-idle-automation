@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/changelog.dart';
 import 'core/l10n.dart';
+import 'core/update_auto.dart';
 import 'core/update_texts.dart';
 import 'core/updater.dart';
 import 'theme.dart';
@@ -205,13 +206,32 @@ class _ChangeLogViewState extends State<ChangeLogView> {
   }
 }
 
-/// v4.1.4: the options for updates and the change log ("Advanced").
+/// v4.2.0: always visible, as far as they change something; all others are behind "Advanced".
+const _basicOptions = [
+  'update_mode', 'update_check_start', 'update_check_plan', 'update_check_every', 'update_check_unit', //
+  'update_check_day', 'update_check_hour', 'update_check_minute', 'update_unfinished',
+];
+const _optionHints = {'update_mode': 'update_mode_hint', 'update_check_unit': 'update_check_unit_hint'};
+
+/// v4.1.4: the options for updates and the change log.
 class UpdateOptionsBox extends StatefulWidget {
-  const UpdateOptionsBox({super.key, required this.palette, required this.options, required this.onChanged});
+  const UpdateOptionsBox(
+      {super.key,
+      required this.palette,
+      required this.options,
+      required this.onChanged,
+      this.checkUpdates = true,
+      this.onCheckUpdates,
+      this.permission});
 
   final AppPalette palette;
   final Map<String, Object> options;
   final ValueChanged<Map<String, Object>> onChanged;
+
+  /// Only asked at the level "off": still look and tell about new versions? (`check_updates`)
+  final bool checkUpdates;
+  final ValueChanged<bool>? onCheckUpdates;
+  final Widget? permission;
 
   @override
   State<UpdateOptionsBox> createState() => _UpdateOptionsBoxState();
@@ -269,23 +289,52 @@ class _UpdateOptionsBoxState extends State<UpdateOptionsBox> {
     );
   }
 
-  Widget _switch(String key) {
+  Widget _switch(String key, String text, bool value, ValueChanged<bool> onChanged) {
     final p = widget.palette;
     return SwitchListTile(
       key: ValueKey(key),
       contentPadding: EdgeInsets.zero,
       dense: true,
       activeThumbColor: p.accent,
-      value: widget.options[key] == true,
-      onChanged: (v) => _set(key, v),
-      title: Text(updateT(key), style: TextStyle(color: p.text, fontSize: 12.5)),
+      value: value,
+      onChanged: onChanged,
+      title: Text(text, style: TextStyle(color: p.text, fontSize: 12.5)),
     );
+  }
+
+  List<Widget> _option(String key) {
+    final hint = _optionHints[key], choices = kUpdateChoices[key];
+    return [
+      if (key == 'update_log_language')
+        _choice(key, {'': updateT('update_log_language_app'), ...L10n.languageNames})
+      else if (choices != null)
+        _choice(key, {for (final c in choices) c: updateT('${key}_$c')})
+      else if (kUpdateDefaults[key] is bool)
+        _switch(key, updateT(key), widget.options[key] == true, (v) => _set(key, v))
+      else
+        _number(key),
+      if (hint != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Text(updateT(hint), style: TextStyle(color: widget.palette.muted, fontSize: 11.5)),
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final p = widget.palette;
+    final p = widget.palette, off = widget.options['update_mode'] == kUpdateOff;
+    bool fits(String key) => updateFits(key, widget.options, looking: !off || widget.checkUpdates);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final key in _basicOptions)
+        if (fits(key)) ...[
+          ..._option(key),
+          if (key == 'update_mode') ...[
+            if (off && widget.onCheckUpdates != null)
+              _switch('check_updates_switch', updateT('check_updates_only'), widget.checkUpdates, widget.onCheckUpdates!),
+            ?widget.permission,
+          ],
+        ],
       TextButton.icon(
         key: const ValueKey('updates_advanced'),
         onPressed: () => setState(() => _open = !_open),
@@ -293,12 +342,8 @@ class _UpdateOptionsBoxState extends State<UpdateOptionsBox> {
         label: Text(paceT('pace_advanced'), style: TextStyle(color: p.accent, fontSize: 12)),
       ),
       if (_open) ...[
-        _choice('update_unfinished', {for (final c in kUnfinishedChoices) c: updateT('update_unfinished_$c')}),
-        _number('update_check_hours'),
-        _number('update_pending_minutes'),
-        _choice('update_log_language', {'': updateT('update_log_language_app'), ...L10n.languageNames}),
-        _switch('update_log_others'),
-        _switch('update_log_tests'),
+        for (final key in kUpdateDefaults.keys)
+          if (!_basicOptions.contains(key) && fits(key)) ..._option(key),
       ],
     ]);
   }

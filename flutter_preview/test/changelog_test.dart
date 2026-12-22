@@ -59,7 +59,7 @@ void main() {
     expect(AppUpdater.hasFile(own, canSwap: false, system: 'linux'), isFalse);
   });
 
-  test('options: broken values fall back, the program looks again sooner while something is built', () {
+  test('options: broken values fall back', () {
     final o = AppUpdater.normalize({
       'update_unfinished': 'x',
       'update_check_hours': 0,
@@ -67,10 +67,8 @@ void main() {
       'update_log_language': '../../etc',
       'update_log_others': 1,
     });
-    expect(o, {...kUpdateDefaults, 'update_check_hours': 1});
+    expect(o, {...kUpdateDefaults, 'update_check_every': 1}); // the name before v4.2.0
     expect(const AppConfig().updateOptions, kUpdateDefaults);
-    expect(UpdateLook.next(kUpdateDefaults, null), const Duration(hours: 6));
-    expect(UpdateLook.next(kUpdateDefaults, UpdateLook(building: _release('4.1.1'))), const Duration(minutes: 15));
   });
 
   test('versions and lines (cases shared with the Python app)', () {
@@ -190,11 +188,12 @@ void main() {
                         onChanged: (o) => set(() => options = o)))))));
     await tester.tap(find.byKey(const ValueKey('updates_advanced')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('update_check_hours')), '12');
+    await tester.enterText(find.byKey(const ValueKey('update_check_every')), '12');
     await tester.enterText(find.byKey(const ValueKey('update_pending_minutes')), '1'); // below the limit
+    await tester.ensureVisible(find.byKey(const ValueKey('update_log_others')));
     await tester.tap(find.byKey(const ValueKey('update_log_others')));
     await tester.pumpAndSettle();
-    expect(options, {...kUpdateDefaults, 'update_check_hours': 12, 'update_log_others': true});
+    expect(options, {...kUpdateDefaults, 'update_check_every': 12, 'update_log_others': true});
   });
 
   testWidgets('the settings open the big window without an update', (tester) async {

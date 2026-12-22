@@ -546,7 +546,7 @@ GROUPS: tuple[Group, ...] = (
         ), "autostart_hint"),
         Section("check_updates", (
             choice("update_mode", _pairs("update_mode_", update_auto.MODES), hint="update_mode_hint"),
-            switch("check_updates", when=lambda s: s.update_mode == update_auto.OFF),
+            switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
             switch("update_check_start", needs=_fits("update_check_start")),
             choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),

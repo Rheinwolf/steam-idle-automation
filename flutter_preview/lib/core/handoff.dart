@@ -160,6 +160,7 @@ class Handoff {
     final body = {
       'created': (data.created * 10).round() / 10,
       'edition': data.edition,
+      if (data.extra.isNotEmpty) 'extra': data.extra,
       'jobs': [for (final j in jobs) j.toJson()],
       'modes': (data.modes.toSet().toList()..sort()),
       'old_pid': data.oldPid,
@@ -204,6 +205,7 @@ class Handoff {
       versionFrom: '${raw['version_from'] ?? ''}',
       jobs: jobs,
       modes: [for (final m in (raw['modes'] as List? ?? const [])) '$m'],
+      extra: raw['extra'] is Map<String, dynamic> ? raw['extra'] as Map<String, dynamic> : const {},
     );
   }
 }
@@ -295,6 +297,7 @@ class HandoffData {
     required this.versionFrom,
     List<HandoffJob>? jobs,
     List<String>? modes,
+    this.extra = const {},
   })  : jobs = jobs ?? [],
         modes = modes ?? [];
 
@@ -302,6 +305,9 @@ class HandoffData {
   final int oldPid;
   final double created;
   final String versionFrom;
+
+  /// How the window looked (v4.2.0): `auto`, `page`, `window` = tray | minimized | behind | front.
+  final Map<String, dynamic> extra;
   List<HandoffJob> jobs;
   final List<String> modes;
 

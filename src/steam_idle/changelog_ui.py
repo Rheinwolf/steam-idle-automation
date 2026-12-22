@@ -159,7 +159,7 @@ class UpdateOptionsMixin:
             draw(key, parent)
             if key == "update_mode":
                 self._update_widgets["check_updates"] = box = ttk.Checkbutton(
-                    parent, text=t("check_updates"), variable=self.vars["check_updates"], command=self._fit_update_options)
+                    parent, text=t("check_updates_only"), variable=self.vars["check_updates"], command=self._fit_update_options)
                 box.pack(anchor="w", pady=(2, 0))
                 self._build_update_permission(parent)
         for key in updater.OPTIONS:

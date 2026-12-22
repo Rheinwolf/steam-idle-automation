@@ -74,6 +74,9 @@ import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
+import 'core/update_auto.dart';
+import 'core/update_permission.dart';
+import 'core/update_watch.dart';
 import 'core/updater.dart';
 import 'core/changelog.dart';
 import 'changelog_view.dart';
@@ -106,13 +109,16 @@ import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
 import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
+import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
 const String kAppVersion = '4.1.9';
 
-void main(List<String> args) {
+Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
   if (ElevatedUpdate.isHelperCall(args)) exit(ElevatedUpdate.helperMain(args));
+  // v4.2.0: the task that installs updates without a question of Windows, and its set-up.
+  if (UpdatePermission.isCall(args)) exit(await UpdatePermission.main(args, kAppVersion));
   Autostart.launchArgs = args;
   _waitForPreviousVersion(args);
   WidgetsFlutterBinding.ensureInitialized();
@@ -610,8 +616,6 @@ class _PreviewShellState extends State<PreviewShell>
   String _numberFormat = 'auto';
   String _storeLanguage = 'auto';
   bool _checkUpdates = true;
-  // v3.6.8: built-in updater (download in the background, swap, restart in seconds)
-  bool _updateAutoDownload = true;
   // v4.1.6: a Setup started by hand may swap the files while the games run on
   bool _setupLiveUpdate = true;
   int _setupLiveWait = SetupLive.waitMinutes;
@@ -624,7 +628,12 @@ class _PreviewShellState extends State<PreviewShell>
   bool _updateDownloading = false;
   int _updatePercent = -1;
   bool _closingForUpdate = false;
-  Timer? _updateRecheckTimer;
+  // v4.2.0: when to look and when to install by itself; both know the last run (update_*_flutter.json)
+  Timer? _updateTimer;
+  UpdateWatch? _updateWatch;
+  UpdateAuto? _updateAuto;
+  bool? _updatesAlone; // can this copy install without a question of Windows? null = not asked yet
+  final _updateNotice = ValueNotifier<UpdateNotice?>(null);
   UpdateLook _updateSeen = const UpdateLook(); // the last answer of GitHub
   Map<String, Object> _updateOpts = Map.of(kUpdateDefaults); // v4.1.4: updater.dart
   bool _autostartOn = false;
@@ -811,9 +820,16 @@ class _PreviewShellState extends State<PreviewShell>
         if (!mounted) return;
         try {
           final st = await ConfigStore.loadReadOnly();
-          if (st.config.checkUpdates && mounted) await _checkForUpdates(manual: false);
+          _checkUpdates = st.config.checkUpdates;
+          _updateOpts = Map.of(st.config.updateOptions);
         } catch (_) {}
-        _scheduleNextUpdateCheck();
+        final watch = UpdateWatch(_dataDir), auto = UpdateAuto(_dataDir);
+        await watch.load();
+        await auto.load();
+        if (!mounted || _disposed) return;
+        _updateWatch = watch;
+        _updateAuto = auto;
+        _updateTimer = Timer.periodic(const Duration(seconds: 1), (_) => _updateTick());
       });
     }
   }
@@ -1417,22 +1433,27 @@ class _PreviewShellState extends State<PreviewShell>
     UpdateLook? seen;
     String error = '';
     try {
+      if (!manual && (_updateWatch?.signIsEnough(_updateOpts) ?? false)) {
+        final number = await AppUpdater.newestNumber(kAppVersion);
+        if (!AppUpdater.signIsNew(number, _updateSeen, kAppVersion)) seen = _updateSeen;
+      }
       final canSwap = Platform.isWindows && SelfUpdate.detectCopy().canSwap;
-      seen = await AppUpdater.look(kAppVersion, (r) => AppUpdater.hasFile(r, canSwap: canSwap),
+      seen ??= await AppUpdater.look(kAppVersion, (r) => AppUpdater.hasFile(r, canSwap: canSwap),
           unfinished: '${_updateOpts['update_unfinished']}');
     } catch (e) {
       error = e.toString();
     }
     if (!mounted) return;
+    final same = identical(seen, _updateSeen);
+    unawaited(_updateWatch?.looked(_updateOpts, failed: seen == null, building: seen?.building != null, full: !same));
     setState(() => _updateChecking = false);
+    if (same) return; // the newest number is still the one we know
     if (seen == null) {
       DebugLogger.instance.info('update', 'update check failed: $error');
-      _scheduleNextUpdateCheck();
       if (manual) _showToast(tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [error]));
       return;
     }
     _updateSeen = seen;
-    _scheduleNextUpdateCheck();
     final info = seen.offer;
     if (seen.building != null) {
       DebugLogger.instance.info('update',
@@ -1455,7 +1476,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     // v3.6.8: download quietly, then show "Jetzt aktualisieren" – no dialog in your face.
     final asset = _selfUpdateAsset(info);
-    if (asset != null && _updateAutoDownload && !manual) {
+    if (asset != null && _updateOpts['update_mode'] != kUpdateOff && !manual) {
       if (_updateZipPath == null && !_updateDownloading) unawaited(_startUpdateDownload(info, asset));
       return;
     }
@@ -1463,16 +1484,123 @@ class _PreviewShellState extends State<PreviewShell>
     await _showUpdateDialog(info);
   }
 
-  void _scheduleNextUpdateCheck() {
-    _updateRecheckTimer?.cancel();
-    if (!mounted || _disposed) return;
-    _updateRecheckTimer = Timer(UpdateLook.next(_updateOpts, _updateSeen), () {
-      if (_checkUpdates && _updateZipPath == null && !_updateDownloading && !_updateChecking) {
-        unawaited(_checkForUpdates(manual: false));
-      } else {
-        _scheduleNextUpdateCheck();
+  // -- v4.2.0: automatic updates (update_watch.dart, update_auto.dart) ---------
+
+  /// Once a second: is it time to look, or a good moment to install?
+  void _updateTick() {
+    final watch = _updateWatch, auto = _updateAuto;
+    if (!mounted || _disposed || _closingForUpdate || watch == null || auto == null) return;
+    auto.see(_windowFocused);
+    final mode = _updateOpts['update_mode'], idle = !(_updateChecking || _updateDownloading || _swappingFiles);
+    if (idle && (mode != kUpdateOff || _checkUpdates) && watch.due(_updateOpts)) {
+      unawaited(_checkForUpdates(manual: false));
+      return;
+    }
+    final info = _updateInfo;
+    if (mode != kUpdateAuto || info == null || _updateZipPath == null || _swappingFiles) return _showUpdateCount(null);
+    if (_updatesAlone == null) {
+      _updatesAlone = false; // asked once; the answer comes in a moment
+      unawaited(_askUpdatesAlone());
+    }
+    if (_updatesAlone != true) return _showUpdateCount(null);
+    final step = auto.tick(
+        _updateOpts,
+        auto.facts(info.version, info.published,
+            front: _windowFocused,
+            awayMinutes: ElevatedUpdate.awayMinutes(),
+            games: _runningGameCount,
+            dialog: _questionOpen,
+            work: _tiedUp));
+    _showUpdateCount(step == 'count' ? info.version : null);
+    if (step == 'go') unawaited(_installQuietly());
+  }
+
+  /// A dialog, a menu or an editor is on top of the main window.
+  bool get _questionOpen => Navigator.of(context).canPop();
+
+  /// Something runs that a new version could not carry on with.
+  bool get _tiedUp =>
+      _freeRunning || _cardFarmer != null || _workerMgr.blocked || _accBusy || _loginActive || _ludBusy || _svtBusy;
+
+  Future<bool> _askUpdatesAlone() async {
+    final copy = SelfUpdate.detectCopy();
+    return _updatesAlone = copy.canSwap && (!ElevatedUpdate.needed(copy) || await UpdatePermission.granted(copy));
+  }
+
+  /// The notice before it starts, with a way out.
+  void _showUpdateCount(String? version) {
+    if (version == null) {
+      if (_updateNotice.value?.counting ?? false) _updateNotice.value = null;
+      return;
+    }
+    _updateNotice.value = UpdateNotice(updateT('upd_auto_count', {'version': version, 'seconds': _updateAuto!.left}),
+        counting: true,
+        buttons: [
+          (updateT('upd_auto_now'), () => unawaited(_installQuietly())),
+          (
+            updateT('upd_auto_later'),
+            () {
+              _updateAuto!.later(_updateOpts);
+              _updateNotice.value = null;
+            }
+          ),
+        ]);
+  }
+
+  void _tellUpdate(String text, {bool changes = false}) => _updateNotice.value = UpdateNotice(text, buttons: [
+        if (changes)
+          (
+            updateT('upd_log_btn'),
+            () {
+              _updateNotice.value = null;
+              unawaited(_showUpdateDialog(null));
+            }
+          ),
+        (tr('Schließen'), () => _updateNotice.value = null),
+      ]);
+
+  Future<void> _installQuietly() async {
+    final info = _updateInfo, zip = _updateZipPath;
+    if (info == null || zip == null || _swappingFiles) return;
+    _updateNotice.value = null;
+    if (!File(zip).existsSync()) {
+      // somebody tidied the temp folder up
+      _updateZipPath = null;
+      final asset = _selfUpdateAsset(info);
+      if (asset != null) await _startUpdateDownload(info, asset);
+      return;
+    }
+    await _updateAuto!.remember(info.version);
+    await _applySelfUpdate(info, quietly: true);
+  }
+
+  /// Files of the all-users installation: the permitted task, else Windows asks once.
+  Future<String> _installLocked(UpdateInfo info, String zip, SelfUpdateCopy copy, {required bool quietly}) async {
+    if (await UpdatePermission.granted(copy)) {
+      try {
+        return await UpdatePermission.install(copy, info.version);
+      } on SelfUpdateError catch (e) {
+        if (quietly) rethrow;
+        DebugLogger.instance.warn('update', '${e.message}, asking Windows instead');
       }
-    });
+    } else if (quietly) {
+      throw const SelfUpdateError('no permission to install by itself');
+    }
+    DebugLogger.instance.info('update', '${copy.folder} needs admin rights, asking Windows');
+    final name = zip.split(Platform.pathSeparator).last;
+    return ElevatedUpdate.install(zip, copy, info.version, sha256: info.digests[name] ?? '');
+  }
+
+  /// Stand where the window of the old version stood, and never jump into the picture.
+  Future<void> _comeBack(HandoffData data) async {
+    final tab = NavTab.values.asNameMap()['${data.extra['page']}'];
+    if (tab != null && mounted) setState(() => _tab = tab);
+    if (DesktopShell.supported) unawaited(_desktop.comeBack('${data.extra['window']}'));
+    if (data.extra['auto'] != true || data.versionFrom == kAppVersion) return;
+    try {
+      if ((await ConfigStore.loadReadOnly()).config.updateOptions['update_tell_after'] != true) return;
+    } catch (_) {}
+    if (mounted) _tellUpdate(updateT('upd_auto_done', {'version': kAppVersion, 'old': data.versionFrom}), changes: true);
   }
 
   // -- v3.6.8: built-in updater ------------------------------------------------
@@ -1508,6 +1636,13 @@ class _PreviewShellState extends State<PreviewShell>
         _updateDownloading = false;
       });
       DebugLogger.instance.info('update', 'update ${info.version} downloaded to $path');
+      if (_updateOpts['update_mode'] == kUpdateAuto) {
+        final alone = await _askUpdatesAlone();
+        if (!mounted) return;
+        final text = updateT(alone ? 'upd_auto_wait' : 'upd_auto_locked', {'version': info.version});
+        alone ? _addLog(text) : _tellUpdate(text);
+        return;
+      }
       _addLog(tr('✅ Update v{0} ist bereit – links auf „Jetzt aktualisieren“ klicken (dauert nur Sekunden, laufende Spiele laufen weiter).', [info.version]));
       _showToast(tr('⬆ Update v{0} bereit – „Jetzt aktualisieren“ startet es in Sekunden.', [info.version]));
     } catch (e) {
@@ -1528,29 +1663,25 @@ class _PreviewShellState extends State<PreviewShell>
   /// Swaps the program files, hands the running workers over, starts the new
   /// version and closes this one – the games keep running. Only returns when
   /// something went wrong, with the text for the update window.
-  Future<String> _applySelfUpdate(UpdateInfo info) async {
+  Future<String> _applySelfUpdate(UpdateInfo info, {bool quietly = false}) async {
     final zip = _updateZipPath;
     if (zip == null || _closingForUpdate || _swappingFiles) return '';
     _swappingFiles = true;
     try {
-      return await _swapAndRestart(info, zip);
+      return await _swapAndRestart(info, zip, quietly: quietly);
     } finally {
       _swappingFiles = false;
     }
   }
 
-  Future<String> _swapAndRestart(UpdateInfo info, String zip) async {
+  Future<String> _swapAndRestart(UpdateInfo info, String zip, {required bool quietly}) async {
     final copy = SelfUpdate.detectCopy();
     _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
     String newExe;
     try {
-      if (ElevatedUpdate.needed(copy)) {
-        DebugLogger.instance.info('update', '${copy.folder} needs admin rights, asking Windows');
-        final name = zip.split(Platform.pathSeparator).last;
-        newExe = await ElevatedUpdate.install(zip, copy, info.version, sha256: info.digests[name] ?? '');
-      } else {
-        newExe = SelfUpdate.install(zip, copy);
-      }
+      newExe = ElevatedUpdate.needed(copy)
+          ? await _installLocked(info, zip, copy, quietly: quietly)
+          : SelfUpdate.install(zip, copy);
     } on ElevationDeclined {
       final msg = tr('Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.');
       DebugLogger.instance.info('update', 'the Windows question was declined, nothing changed');
@@ -1559,11 +1690,20 @@ class _PreviewShellState extends State<PreviewShell>
     } catch (e) {
       final msg = e is SelfUpdateError ? e.message : e.toString();
       DebugLogger.instance.warn('update', 'install failed: $msg');
+      if (quietly) {
+        final text = updateT('upd_auto_failed', {'version': info.version, 'error': msg});
+        _addLog(text);
+        if (mounted) _tellUpdate(text);
+        return text;
+      }
       _addLog(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
-    final (jobs, modes) = await _handGamesOver();
+    while (quietly && mounted && (_questionOpen || _tiedUp)) {
+      await Future<void>.delayed(const Duration(seconds: 1)); // let them finish first
+    }
+    final (jobs, modes) = await _handGamesOver(quietly: quietly);
     final replaced = copy.kind == SelfUpdateCopy.kindOnefile ? copy.exe : null;
     try {
       await SelfUpdate.launch(newExe, SelfUpdate.restartArgs(pid, replacedOnefile: replaced));
@@ -1590,7 +1730,8 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Lets go of the running games without stopping them; the next start of the program finds them.
-  Future<(List<HandoffJob>, List<String>)> _handGamesOver() async {
+  Future<(List<HandoffJob>, List<String>)> _handGamesOver({bool quietly = false}) async {
+    final window = DesktopShell.supported ? await _desktop.stands(front: _windowFocused) : 'front';
     final modes = <String>[
       if (_playtimeRunning) 'playtime',
       if (_achRunning) 'achievements',
@@ -1621,6 +1762,7 @@ class _PreviewShellState extends State<PreviewShell>
           versionFrom: kAppVersion,
           jobs: jobs,
           modes: modes,
+          extra: {'auto': quietly, 'page': _tab.name, 'window': window},
         ),
       );
     } catch (e) {
@@ -1642,7 +1784,7 @@ class _PreviewShellState extends State<PreviewShell>
     final (jobs, modes) = await _handGamesOver();
     DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes over, waiting for the Setup');
     // Nothing may start by itself while the files are being replaced.
-    for (final t in [_setupTimer, _schedTimer, _playTimer, _cacheTimer, _cacheLiveTimer, _freeWatchTimer, _updateRecheckTimer]) {
+    for (final t in [_setupTimer, _schedTimer, _playTimer, _cacheTimer, _cacheLiveTimer, _freeWatchTimer, _updateTimer]) {
       t?.cancel();
     }
     try {
@@ -1683,6 +1825,7 @@ class _PreviewShellState extends State<PreviewShell>
     // First of all, before anything slow: show that the games are still running.
     final data = Handoff.loadApp(Handoff.appFile(_dataDir));
     if (data != null && mounted) setState(() => _takeover = data.takeoverCounts());
+    if (data != null) unawaited(_comeBack(data));
     try {
       await _takeOverRunning(data);
     } finally {
@@ -1872,7 +2015,7 @@ class _PreviewShellState extends State<PreviewShell>
                 Text(
                   info != null
                       ? updateT('upd_building_offer', {'newer': building.version, 'version': info.version})
-                      : _checkUpdates
+                      : _checkUpdates || options['update_mode'] != kUpdateOff
                           ? updateT('upd_building_auto', {'minutes': options['update_pending_minutes']})
                           : updateT('upd_building_manual'),
                   key: const ValueKey('update_building'),
@@ -2763,7 +2906,7 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
-  /// Settings row: on/off switch for the start-up check + "check now" button.
+  /// Settings row: what a Setup may do, "check now", the change log. The rest is in UpdateOptionsBox.
   Widget _updateRow(AppPalette p) {
     return Wrap(
       spacing: 10,
@@ -2771,36 +2914,6 @@ class _PreviewShellState extends State<PreviewShell>
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(tr('⬆ Updates:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Switch(
-              key: const ValueKey('check_updates_switch'),
-              value: _checkUpdates,
-              onChanged: (v) {
-                setState(() => _checkUpdates = v);
-                unawaited(ConfigStore.savePatch({'check_updates': v}));
-              },
-            ),
-            Text(tr('Beim Start nach Updates suchen'), style: TextStyle(color: p.muted, fontSize: 12)),
-          ],
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Switch(
-              key: const ValueKey('update_auto_download_switch'),
-              value: _updateAutoDownload,
-              onChanged: (v) {
-                setState(() => _updateAutoDownload = v);
-                unawaited(ConfigStore.savePatch({'update_auto_download': v}));
-              },
-            ),
-            Flexible(
-              child: Text(tr('Updates im Hintergrund laden (Ein-Klick-Update ohne Installer)'), style: TextStyle(color: p.muted, fontSize: 12)),
-            ),
-          ],
-        ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -2876,6 +2989,11 @@ class _PreviewShellState extends State<PreviewShell>
   void showToast(String text) {
     if (mounted) _showToast(text);
   }
+
+  @override
+  String get trayNews =>
+      _updateNotice.value?.text ??
+      (_updateZipPath == null ? '' : tr('⟳ v{0} – Jetzt aktualisieren', [_updateInfo!.version]));
 
   @override
   Future<void> startAchievementsAsked() async {
@@ -3120,7 +3238,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
-    _updateRecheckTimer?.cancel();
+    _updateTimer?.cancel();
+    _updateNotice.dispose();
     _setupTimer?.cancel();
     _setupLive.close();
     _desktop.dispose();
@@ -8173,7 +8292,6 @@ class _PreviewShellState extends State<PreviewShell>
               fallback: _langFallback, direction: _textDirection, numberFormat: _numberFormat, storeLanguage: _storeLanguage);
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
-          _updateAutoDownload = userState.config.updateAutoDownload;
           _setupLiveUpdate = userState.config.setupLiveUpdate;
           _setupLiveWait = userState.config.setupLiveWaitMinutes;
           _autostartResume = userState.config.autostartResume;
@@ -10340,6 +10458,7 @@ class _PreviewShellState extends State<PreviewShell>
                         onPointerDown: (_) => _clearRowSelection(),
                         child: _buildTopBar(p),
                       ),
+                      UpdateNoticeBar(palette: p, notice: _updateNotice),
                       Expanded(
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 180),
@@ -16163,10 +16282,16 @@ class _PreviewShellState extends State<PreviewShell>
               key: ValueKey('update_options_$_accGen'),
               palette: p,
               options: _updateOpts,
+              checkUpdates: _checkUpdates,
+              onCheckUpdates: (v) {
+                setState(() => _checkUpdates = v);
+                _saveUiPref({'check_updates': v});
+              },
+              permission: UpdatePermissionRow(palette: p, onChanged: _askUpdatesAlone),
               onChanged: (next) {
                 setState(() => _updateOpts = next);
-                _saveUiPref(next);
-                _scheduleNextUpdateCheck();
+                // the old name keeps a version before v4.2.0 in step
+                _saveUiPref({...next, 'update_auto_download': next['update_mode'] != kUpdateOff});
               },
             ),
             const SizedBox(height: 10),

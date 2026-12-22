@@ -40,6 +40,16 @@ _ROWS = {
         "Kendiliğinden kur, çalışan oyunlar devam etsin", "自動でインストールし、実行中のゲームはそのまま続ける", "自动安装，正在运行的游戏继续运行",
         "自動安裝，執行中的遊戲繼續執行", "자동으로 설치하고 실행 중인 게임은 계속 유지", "التثبيت تلقائيًا مع استمرار الألعاب قيد التشغيل",
         "अपने आप इंस्टॉल करें, चल रहे गेम चलते रहें"),
+    "check_updates_only": (
+        "Still look for new versions and only tell me", "Trotzdem nach neuen Versionen suchen und nur Bescheid sagen",
+        "Chercher quand même de nouvelles versions et seulement me prévenir",
+        "Buscar versiones nuevas de todos modos y solo avisarme", "Cercare comunque nuove versioni e solo avvisarmi",
+        "Procurar novas versões mesmo assim e só me avisar", "Toch naar nieuwe versies zoeken en het alleen melden",
+        "Mimo to szukaj nowych wersji i tylko powiadamiaj", "Всё равно искать новые версии и только сообщать",
+        "Усе одно шукати нові версії й лише повідомляти", "Yine de yeni sürümleri ara ve yalnızca haber ver",
+        "それでも新しいバージョンを探し、知らせるだけにする", "仍然检查新版本，但只通知我", "仍然檢查新版本，但只通知我",
+        "그래도 새 버전을 찾아보고 알림만 받기", "البحث عن إصدارات جديدة مع ذلك وإخباري فقط",
+        "फिर भी नए वर्ज़न खोजें और सिर्फ़ मुझे बताएँ"),
     "update_mode_hint": (
         "Installing by itself waits for a good moment. The window closes for a few seconds and comes back in the same place, or stays hidden if it was.",
         "Das Installieren von selbst wartet auf einen guten Moment. Das Fenster ist ein paar Sekunden weg und kommt an derselben Stelle wieder, oder bleibt versteckt, wenn es das war.",
