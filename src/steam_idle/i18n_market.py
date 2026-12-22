@@ -24,7 +24,7 @@ mk_opt_keep_copies mk_opt_keep_foil mk_opt_kinds mk_opt_exclude mk_opt_daily_ite
 mk_opt_price_pause mk_opt_sell_pause mk_opt_backoff_minutes mk_opt_price_hours mk_opt_currency mk_opt_destroy_enabled
 mk_strategy_lowest mk_strategy_undercut mk_strategy_median mk_strategy_higher
 cards_order cards_order_fewest_drops cards_order_most_drops cards_order_least_played cards_order_most_played
-cards_order_name cards_order_appid cards_order_random cards_warmup_hours cards_warmup_parallel""".split()
+cards_order_name cards_order_appid cards_order_random cards_warmup_hours cards_warmup_parallel mk_col_ask""".split()
 
 _BLOCKS = {
 "en": """
@@ -150,6 +150,7 @@ by AppID
 random
 Warm-up: first run games below this many hours together (0 = off):
 Games at the same time during the warm-up:
+Your price
 """,
 "de": """
 ,
@@ -274,6 +275,7 @@ nach AppID
 zufällig
 Aufwärmen: Spiele unter so vielen Stunden zuerst gemeinsam laufen lassen (0 = aus):
 Spiele gleichzeitig beim Aufwärmen:
+Dein Preis
 """,
 "fr": """
 ,
@@ -398,6 +400,7 @@ par AppID
 aléatoire
 Échauffement : lancer d'abord ensemble les jeux sous ce nombre d'heures (0 = désactivé) :
 Jeux simultanés pendant l'échauffement :
+Ton prix
 """,
 "es": """
 ,
@@ -522,6 +525,7 @@ por AppID
 aleatorio
 Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado):
 Juegos a la vez durante el calentamiento:
+Tu precio
 """,
 "it": """
 ,
@@ -646,6 +650,7 @@ per AppID
 casuale
 Riscaldamento: avvia prima insieme i giochi sotto queste ore (0 = disattivato):
 Giochi in contemporanea durante il riscaldamento:
+Il tuo prezzo
 """,
 "pt-BR": """
 ,
@@ -770,6 +775,7 @@ por AppID
 aleatória
 Aquecimento: rodar primeiro juntos os jogos abaixo destas horas (0 = desativado):
 Jogos ao mesmo tempo no aquecimento:
+Seu preço
 """,
 "nl": """
 ,
@@ -894,6 +900,7 @@ op AppID
 willekeurig
 Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit):
 Spellen tegelijk tijdens het opwarmen:
+Jouw prijs
 """,
 "pl": """
 ,
@@ -1018,6 +1025,7 @@ według AppID
 losowo
 Rozgrzewka: najpierw uruchom razem gry poniżej tylu godzin (0 = wyłączone):
 Gry jednocześnie podczas rozgrzewki:
+Twoja cena
 """,
 "ru": """
 ,
@@ -1142,6 +1150,7 @@ Steam не отдаёт инвентарь.
 случайно
 Разогрев: сначала запускать вместе игры, где меньше этого числа часов (0 = выкл.):
 Игр одновременно во время разогрева:
+Ваша цена
 """,
 "uk": """
 ,
@@ -1266,6 +1275,7 @@ Steam не віддає інвентар.
 випадково
 Розігрів: спершу запускати разом ігри, де менше стільки годин (0 = вимк.):
 Ігор одночасно під час розігріву:
+Ваша ціна
 """,
 "tr": """
 ,
@@ -1390,6 +1400,7 @@ AppID'ye göre
 rastgele
 Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı):
 Isınmada aynı anda çalışan oyun:
+Senin fiyatın
 """,
 "ja": """
 .
@@ -1514,6 +1525,7 @@ AppID順
 ランダム
 ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ）：
 ウォームアップ中の同時起動数：
+出品価格
 """,
 "zh-CN": """
 .
@@ -1638,6 +1650,7 @@ Steam 不提供该库存。
 随机
 预热：先一起运行低于此小时数的游戏（0 = 关闭）：
 预热时同时运行的游戏数：
+你的价格
 """,
 "zh-TW": """
 .
@@ -1762,6 +1775,7 @@ Steam 不提供該物品庫。
 隨機
 預熱：先一起執行低於此小時數的遊戲（0 = 關閉）：
 預熱時同時執行的遊戲數：
+你的價格
 """,
 "ko": """
 .
@@ -1886,6 +1900,7 @@ AppID순
 무작위
 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔):
 예열 중 동시에 실행할 게임 수:
+내 가격
 """,
 "ar": """
 .
@@ -2010,6 +2025,7 @@ AppID순
 عشوائي
 الإحماء: شغّل أولًا معًا الألعاب التي تقل عن هذا العدد من الساعات (0 = متوقف):
 الألعاب المتزامنة أثناء الإحماء:
+سعرك
 """,
 "hi": """
 .
@@ -2134,6 +2150,7 @@ AppID से
 यादृच्छिक
 वार्म-अप: पहले इतने घंटों से कम वाले गेम साथ चलाएँ (0 = बंद):
 वार्म-अप में एक साथ गेम:
+आपका मूल्य
 """,
 }
 

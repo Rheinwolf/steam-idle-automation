@@ -502,6 +502,7 @@ class Listing:
     net: int
     created: float = 0.0
     waiting: bool = False       # not confirmed in the Steam app yet
+    hash_name: str = ""
 
 
 def parse_listings(data: Any) -> list[Listing]:
@@ -514,7 +515,8 @@ def parse_listings(data: Any) -> list[Listing]:
             net = to_number(row.get("price"), 0)
             out.append(Listing(str(row["listingid"]), str(asset.get("name") or asset.get("market_name") or "?"),
                                str(asset.get("type") or ""), net + to_number(row.get("fee"), 0), net,
-                               float(to_number(row.get("time_created"), 0)), part == "listings_to_confirm"))
+                               float(to_number(row.get("time_created"), 0)), part == "listings_to_confirm",
+                               str(asset.get("market_hash_name") or "")))
     return out
 
 

@@ -1,0 +1,818 @@
+{
+ "about": "Shared by tests/test_market.py and flutter_preview/test/market_test.dart. The markup is made up after the shape of Steam's pages.",
+ "money": [
+  [
+   "0,59€",
+   59
+  ],
+  [
+   "$1,234.56",
+   123456
+  ],
+  [
+   "1.234,5 €",
+   123450
+  ],
+  [
+   "1,--€",
+   100
+  ],
+  [
+   "¥ 12",
+   1200
+  ],
+  [
+   "free",
+   null
+  ],
+  [
+   "",
+   null
+  ]
+ ],
+ "fees": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   19,
+   21
+  ],
+  [
+   20,
+   23
+  ],
+  [
+   100,
+   115
+  ],
+  [
+   1000,
+   1150
+  ]
+ ],
+ "seller_gets": [
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   22,
+   19
+  ],
+  [
+   23,
+   20
+  ],
+  [
+   59,
+   52
+  ],
+  [
+   115,
+   100
+  ]
+ ],
+ "inventory": [
+  {
+   "success": 1,
+   "more_items": 1,
+   "last_assetid": "5",
+   "assets": [
+    {
+     "classid": "1",
+     "instanceid": "0",
+     "assetid": "1",
+     "amount": "1"
+    },
+    {
+     "classid": "1",
+     "instanceid": "0",
+     "assetid": "2",
+     "amount": "1"
+    },
+    {
+     "classid": "1",
+     "instanceid": "0",
+     "assetid": "3",
+     "amount": "1"
+    },
+    {
+     "classid": "2",
+     "instanceid": "0",
+     "assetid": "4",
+     "amount": "1"
+    },
+    {
+     "classid": "9",
+     "instanceid": "0",
+     "assetid": "5",
+     "amount": "1"
+    }
+   ],
+   "descriptions": [
+    {
+     "classid": "1",
+     "instanceid": "0",
+     "name": "Red Spy",
+     "market_hash_name": "440-Red Spy",
+     "type": "Team Game Trading Card",
+     "marketable": 1,
+     "tradable": 1,
+     "tags": [
+      {
+       "category": "Game",
+       "internal_name": "app_440",
+       "localized_tag_name": "Team Game"
+      },
+      {
+       "category": "item_class",
+       "internal_name": "item_class_2",
+       "localized_tag_name": "x"
+      },
+      {
+       "category": "cardborder",
+       "internal_name": "cardborder_0",
+       "localized_tag_name": "x"
+      }
+     ],
+     "owner_actions": [
+      {
+       "link": "javascript:GetGooValue( '%contextid%', '%assetid%', 440, 2, 0 )",
+       "name": "Turn into Gems..."
+      }
+     ]
+    },
+    {
+     "classid": "2",
+     "instanceid": "0",
+     "name": "Red Spy (Foil)",
+     "market_hash_name": "440-Red Spy (Foil)",
+     "type": "Team Game Trading Card",
+     "marketable": 1,
+     "tradable": 1,
+     "tags": [
+      {
+       "category": "Game",
+       "internal_name": "app_440",
+       "localized_tag_name": "Team Game"
+      },
+      {
+       "category": "item_class",
+       "internal_name": "item_class_2",
+       "localized_tag_name": "x"
+      },
+      {
+       "category": "cardborder",
+       "internal_name": "cardborder_1",
+       "localized_tag_name": "x"
+      }
+     ],
+     "owner_actions": [
+      {
+       "link": "javascript:GetGooValue( '%contextid%', '%assetid%', 440, 2, 1 )",
+       "name": "Turn into Gems..."
+      }
+     ]
+    },
+    {
+     "classid": "9",
+     "instanceid": "0",
+     "name": "Old Thing",
+     "market_hash_name": "570-Old Thing",
+     "type": "Dota <3 Trading Card",
+     "marketable": 0,
+     "tradable": 0,
+     "tags": [
+      {
+       "category": "Game",
+       "internal_name": "app_570",
+       "localized_tag_name": "Dota <3"
+      },
+      {
+       "category": "item_class",
+       "internal_name": "item_class_4",
+       "localized_tag_name": "x"
+      }
+     ],
+     "owner_descriptions": [
+      {
+       "type": "html",
+       "value": "<b>Tradable After</b>: 1 Jan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "success": 1,
+   "assets": [
+    {
+     "classid": "7",
+     "instanceid": "0",
+     "assetid": "70",
+     "amount": "1234"
+    },
+    {
+     "classid": "8",
+     "instanceid": "0",
+     "assetid": "80",
+     "amount": "1"
+    },
+    {
+     "classid": "404",
+     "instanceid": "0",
+     "assetid": "90",
+     "amount": "1"
+    }
+   ],
+   "descriptions": [
+    {
+     "classid": "7",
+     "instanceid": "0",
+     "name": "Gems",
+     "market_hash_name": "753-Gems",
+     "type": "Steam Trading Card",
+     "marketable": 0,
+     "tradable": 0,
+     "tags": [
+      {
+       "category": "Game",
+       "internal_name": "app_753",
+       "localized_tag_name": "Steam"
+      },
+      {
+       "category": "item_class",
+       "internal_name": "item_class_7",
+       "localized_tag_name": "x"
+      }
+     ]
+    },
+    {
+     "classid": "8",
+     "instanceid": "0",
+     "name": "Night Sky",
+     "market_hash_name": "620-Night Sky",
+     "type": "Portal Trading Card",
+     "marketable": 1,
+     "tradable": 1,
+     "tags": [
+      {
+       "category": "Game",
+       "internal_name": "app_620",
+       "localized_tag_name": "Portal"
+      },
+      {
+       "category": "item_class",
+       "internal_name": "item_class_3",
+       "localized_tag_name": "x"
+      }
+     ],
+     "owner_actions": [
+      {
+       "link": "javascript:GetGooValue( '%contextid%', '%assetid%', 620, 5, 0 )",
+       "name": "Turn into Gems..."
+      }
+     ],
+     "market_fee": "0.10"
+    }
+   ]
+  }
+ ],
+ "badges": "<div><div class=\"badge_row is_link\"><a class=\"badge_row_overlay\" href=\"https://steamcommunity.com/id/x/gamecards/440/\"></a><div class=\"badge_title_stats\">No card drops remaining</div><div class=\"badge_title\">\n Team &amp; Game &nbsp;<span class=\"badge_view_details\">View details</span></div><div>Level 2, 100 XP</div><div class=\"badge_progress_info\">6 of 7 cards collected</div></div><div class=\"badge_row is_link\"><a class=\"badge_row_overlay\" href=\"https://steamcommunity.com/id/x/gamecards/620/?border=1\"></a><div class=\"badge_title_stats\">3 card drops remaining</div><div class=\"badge_title\">\n Portal &nbsp;<span class=\"badge_view_details\">View details</span></div><a class=\"badge_craft_button\">Ready</a><div>Level 0, 100 XP</div><div class=\"badge_progress_info\">5 of 5 cards collected</div></div></div>",
+ "cards": "<div class=\"badge_card_set_card owned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\"><div class=\"badge_card_set_text_qty\">(2)</div>Red Spy</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div><div class=\"badge_card_set_card unowned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\">Blue &amp; Green</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div><div class=\"badge_card_set_card owned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\"><div class=\"badge_card_set_text_qty\">(1)</div>Heavy/Light</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div>",
+ "listings": {
+  "success": true,
+  "total_count": 2,
+  "listings": [
+   {
+    "listingid": "11",
+    "time_created": 1700000000,
+    "price": 4,
+    "fee": 2,
+    "asset": {
+     "name": "Red Spy",
+     "market_hash_name": "440-Red Spy",
+     "type": "Team Game Trading Card"
+    }
+   }
+  ],
+  "listings_to_confirm": [
+   {
+    "listingid": "12",
+    "time_created": 1700000001,
+    "price": 100,
+    "fee": 15,
+    "asset": {
+     "name": "Night Sky",
+     "market_hash_name": "620-Night Sky",
+     "type": "Portal Profile Background"
+    }
+   }
+  ],
+  "listings_on_hold": []
+ },
+ "wallet": {
+  "page": "var g_rgWalletInfo = {\"wallet_currency\":3,\"wallet_fee\":\"1\",\"wallet_fee_minimum\":\"1\",\"wallet_fee_percent\":\"0.05\",\"wallet_publisher_fee_percent_default\":\"0.10\",\"wallet_currency_increment\":\"1\"};",
+  "currency": 3
+ },
+ "farming": {
+  "games": [
+   [
+    10,
+    "B",
+    3,
+    0.5
+   ],
+   [
+    20,
+    "a",
+    1,
+    4.0
+   ],
+   [
+    30,
+    "C",
+    5,
+    0.0
+   ],
+   [
+    40,
+    "D",
+    0,
+    9.0
+   ]
+  ],
+  "seed": 12345,
+  "orders": {
+   "fewest_drops": [
+    20,
+    10,
+    30
+   ],
+   "most_drops": [
+    30,
+    10,
+    20
+   ],
+   "least_played": [
+    30,
+    10,
+    20
+   ],
+   "most_played": [
+    20,
+    10,
+    30
+   ],
+   "name": [
+    20,
+    10,
+    30
+   ],
+   "appid": [
+    10,
+    20,
+    30
+   ],
+   "random": [
+    20,
+    30,
+    10
+   ]
+  },
+  "rounds": [
+   {
+    "parallel": 1,
+    "hours": 0,
+    "side": 5,
+    "run": [
+     20
+    ]
+   },
+   {
+    "parallel": 1,
+    "hours": 2,
+    "side": 5,
+    "run": [
+     10,
+     30
+    ]
+   },
+   {
+    "parallel": 1,
+    "hours": 2,
+    "side": 1,
+    "run": [
+     10
+    ]
+   },
+   {
+    "parallel": 2,
+    "hours": 0.0,
+    "side": 1,
+    "run": [
+     20,
+     10
+    ]
+   }
+  ]
+ },
+ "prices": {
+  "440-Red Spy": [
+   6,
+   8
+  ],
+  "440-Red Spy (Foil)": [
+   45,
+   50
+  ],
+  "620-Night Sky": [
+   300,
+   250
+  ]
+ },
+ "plans": [
+  {
+   "name": "defaults",
+   "options": {},
+   "items": [
+    "440-Red Spy",
+    "440-Red Spy (Foil)",
+    "620-Night Sky",
+    "570-Old Thing",
+    "753-Gems"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "lines": [
+    [
+     "440-Red Spy",
+     [
+      "1",
+      "2"
+     ],
+     6,
+     4
+    ]
+   ],
+   "skipped": [
+    [
+     "440-Red Spy (Foil)",
+     "foil"
+    ],
+    [
+     "620-Night Sky",
+     "kept"
+    ],
+    [
+     "570-Old Thing",
+     "not_marketable"
+    ],
+    [
+     "753-Gems",
+     "not_marketable"
+    ]
+   ]
+  },
+  {
+   "name": "everything goes, dear one alone",
+   "options": {
+    "market_keep_copies": 0,
+    "market_keep_foil": false
+   },
+   "items": [
+    "620-Night Sky"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "lines": [
+    [
+     "620-Night Sky",
+     [
+      "80"
+     ],
+     300,
+     261
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "dear one in a group",
+   "options": {
+    "market_keep_copies": 0,
+    "market_keep_foil": false,
+    "market_strategy": "median"
+   },
+   "items": [
+    "440-Red Spy",
+    "440-Red Spy (Foil)",
+    "620-Night Sky"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "lines": [
+    [
+     "440-Red Spy",
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     8,
+     6
+    ],
+    [
+     "440-Red Spy (Foil)",
+     [
+      "4"
+     ],
+     50,
+     44
+    ]
+   ],
+   "skipped": [
+    [
+     "620-Night Sky",
+     "review"
+    ]
+   ]
+  },
+  {
+   "name": "undercut, daily limit",
+   "options": {
+    "market_keep_copies": 0,
+    "market_strategy": "undercut",
+    "market_daily_items": 10
+   },
+   "items": [
+    "440-Red Spy"
+   ],
+   "sold": [
+    8,
+    100
+   ],
+   "lines": [
+    [
+     "440-Red Spy",
+     [
+      "1",
+      "2"
+     ],
+     5,
+     3
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "value limit reached",
+   "options": {
+    "market_keep_copies": 0,
+    "market_daily_value": 1.0
+   },
+   "items": [
+    "440-Red Spy"
+   ],
+   "sold": [
+    1,
+    98
+   ],
+   "lines": [],
+   "skipped": [
+    [
+     "440-Red Spy",
+     "limit"
+    ]
+   ]
+  },
+  {
+   "name": "excluded and too cheap",
+   "options": {
+    "market_keep_copies": 0,
+    "market_exclude": "620",
+    "market_min_price": 0.1,
+    "market_adjust_percent": 10
+   },
+   "items": [
+    "440-Red Spy",
+    "620-Night Sky"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "lines": [],
+   "skipped": [
+    [
+     "440-Red Spy",
+     "too_cheap"
+    ],
+    [
+     "620-Night Sky",
+     "excluded"
+    ]
+   ]
+  }
+ ],
+ "parsed": {
+  "items": [
+   [
+    "570-Old Thing",
+    "Old Thing",
+    "Dota <3",
+    570,
+    "emoticon",
+    false,
+    [
+     "5"
+    ],
+    1,
+    [
+     0,
+     0,
+     0
+    ],
+    "Tradable After: 1 Jan"
+   ],
+   [
+    "620-Night Sky",
+    "Night Sky",
+    "Portal",
+    620,
+    "background",
+    true,
+    [
+     "80"
+    ],
+    1,
+    [
+     620,
+     5,
+     0
+    ],
+    ""
+   ],
+   [
+    "753-Gems",
+    "Gems",
+    "Steam",
+    753,
+    "gems",
+    false,
+    [
+     "70"
+    ],
+    1234,
+    [
+     0,
+     0,
+     0
+    ],
+    ""
+   ],
+   [
+    "440-Red Spy",
+    "Red Spy",
+    "Team Game",
+    440,
+    "card",
+    true,
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    3,
+    [
+     440,
+     2,
+     0
+    ],
+    ""
+   ],
+   [
+    "440-Red Spy (Foil)",
+    "Red Spy (Foil)",
+    "Team Game",
+    440,
+    "foil",
+    true,
+    [
+     "4"
+    ],
+    1,
+    [
+     440,
+     2,
+     1
+    ],
+    ""
+   ]
+  ],
+  "badges": [
+   [
+    440,
+    "Team & Game",
+    false,
+    2,
+    6,
+    7,
+    false,
+    0
+   ],
+   [
+    620,
+    "Portal",
+    true,
+    0,
+    5,
+    5,
+    true,
+    3
+   ]
+  ],
+  "cards": [
+   [
+    "Red Spy",
+    2
+   ],
+   [
+    "Blue & Green",
+    0
+   ],
+   [
+    "Heavy/Light",
+    1
+   ]
+  ],
+  "listings": [
+   [
+    "12",
+    "Night Sky",
+    "Portal Profile Background",
+    115,
+    100,
+    true,
+    "620-Night Sky"
+   ],
+   [
+    "11",
+    "Red Spy",
+    "Team Game Trading Card",
+    6,
+    4,
+    false,
+    "440-Red Spy"
+   ]
+  ]
+ },
+ "options": [
+  {
+   "in": {
+    "market_sell_enabled": "yes",
+    "market_strategy": "x",
+    "market_undercut": -5,
+    "market_kinds": "foil, card,nonsense",
+    "market_exclude": "730;10",
+    "market_currency": 999,
+    "market_price_pause": 0,
+    "market_min_price": "0,5"
+   },
+   "out": {
+    "market_sell_enabled": false,
+    "market_strategy": "lowest",
+    "market_undercut": 0,
+    "market_kinds": "card,foil",
+    "market_exclude": "10, 730",
+    "market_currency": 3,
+    "market_price_pause": 2.0,
+    "market_min_price": 0.5
+   }
+  }
+ ]
+}

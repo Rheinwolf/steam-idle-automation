@@ -131,8 +131,8 @@ class ExtrasMixin:
 
     def _extras_options(self, keys: Iterable[str]) -> None:
         run = self.runners.get(CARDS)
-        if run is not None and {"cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours", "cards_warmup_parallel",
-                                 "excluded"} & set(keys):
+        if run is not None and {"cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours",
+                                 "cards_warmup_parallel", "excluded"} & set(keys):
             run.wanted, run.warmup = self.settings.cards_parallel, self.settings.cards_warmup_parallel
             run.set_schedule_cap(0)
             run.farmer.check_seconds = cf.normalize_check_minutes(self.settings.cards_check_minutes) * 60

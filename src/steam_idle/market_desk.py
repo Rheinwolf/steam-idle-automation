@@ -13,10 +13,31 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import market as mk
+from . import card_farming as cf, config as cfg, market as mk
 from .debug_log import dlog_info, dlog_warn
 
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
+
+
+# the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
+BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
+                 ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"))
+MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("market_review_above", "money"),
+                ("market_daily_value", "money"), ("market_kinds", "kinds"), ("market_exclude", "text"),
+                ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"), ("market_backoff_minutes", "int"),
+                ("market_price_hours", "int"), ("market_currency", "currency"), ("market_destroy_enabled", "check"))
+
+
+def option_label(t: Callable[..., str], key: str) -> str:
+    """The text of an option with its recommended value where one word says it."""
+    label = t("mk_opt_" + key.removeprefix("market_"))
+    value = mk.DEFAULTS[key]
+    if key == "market_strategy":
+        return t("pace_rec", label=label, value=t("mk_strategy_" + value))
+    if isinstance(value, (bool, str)) or key == "market_currency":
+        return label
+    text = f"{value:g}"
+    return t("pace_rec", label=label, value=text.replace(".", ",") if t("mk_comma") == "," else text)
 
 
 class NotAllowed(Exception):
@@ -249,13 +270,52 @@ class MarketDesk:
 
     def _read_listings(self) -> str:
         self.listings = self._patient(lambda: self.client.listings(pause=lambda: self.pause(1.5)))
+        return self.listing_summary()
+
+    def listing_summary(self) -> str:
         return self.t("mk_listing_summary", n=len(self.listings), waiting=sum(x.waiting for x in self.listings),
                       value=self.money(sum(x.net for x in self.listings)))
+
+    def load_listing_prices(self) -> bool:
+        names = [x.hash_name for x in self.listings if x.hash_name]
+
+        def work() -> str:
+            self._ask_prices(names)
+            return self.listing_summary()
+        return self.run("prices", work)
+
+    def listing_offer(self, listing: mk.Listing) -> Optional[int]:
+        """The cheapest offer of everybody, to compare the own listing with."""
+        price = self.book.get(listing.hash_name, self.currency, self.options["market_price_hours"])
+        return price.lowest if price is not None else None
+
+    # -- words for the windows ---------------------------------------------------------------------
+    def badge_state(self, badge: mk.Badge) -> str:
+        return self.t("mk_state_ready") if badge.ready else self.t("mk_state_missing", n=badge.missing)
+
+    def better_text(self, item: mk.Item) -> str:
+        if not item.marketable:
+            return self.t("mk_locked")
+        found = self.better(item)
+        return self.t("mk_better_" + found) if found else ""
+
+    def preview(self, plan: mk.Plan) -> tuple[str, str]:
+        """What the question before a sale says, and the exact list below it."""
+        t = self.t
+        head = t("mk_plan_text", pieces=plan.pieces, gross=self.money(plan.gross), net=self.money(plan.net)) \
+            if plan.lines else t("mk_plan_empty")
+        rows = [f"{len(x.assets)} × {x.item.name} ({x.item.game}): {self.money(x.price)} → {self.money(x.net)}"
+                for x in plan.lines]
+        if plan.skipped:
+            rows += ["", t("mk_skipped", n=len(plan.skipped))]
+            rows += [f"– {item.name} ({item.game}): {t('mk_skip_' + why)}" for item, why in plan.skipped]
+        return head, "\n".join(rows).strip()
 
     # -- sending ---------------------------------------------------------------------------------
     def plan(self, items: Iterable[mk.Item]) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
-        prices = {i.hash_name: p for i in (chosen := list(items)) if (p := self.price_of(i)) is not None}
+        chosen = list(items)
+        prices = {i.hash_name: p for i in chosen if (p := self.price_of(i)) is not None}
         return mk.make_plan(chosen, prices, self.wallet, self.options, sold, value)
 
     def prepare(self, items: Iterable[mk.Item]) -> bool:
@@ -380,3 +440,15 @@ class MarketDesk:
             self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
             return self.t("mk_crafted", name=badge.name)
         return self.run("craft", work)
+
+
+def open_desk(settings: Callable[[], Any], t: Callable[..., str], *, changed: Callable[[], None],
+              allowed: Callable[[], bool]) -> Optional[MarketDesk]:
+    """A desk for the account of the web login, ``None`` without one."""
+    s = settings()
+    session = cf.CommunitySession(s.free_sessionid, s.free_steam_login_secure)
+    steamid = cf.steamid_from_login_secure(s.free_steam_login_secure)
+    if not session.is_configured or steamid is None:
+        return None
+    return MarketDesk(settings, mk.MarketClient(session, steamid), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
+                      log=cfg.DATA_DIR / mk.LOG_FILE, changed=changed, allowed=allowed)
