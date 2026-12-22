@@ -190,7 +190,8 @@ class Handoff {
     if (raw is! Map<String, dynamic> || raw['edition'] != edition) return null;
     final created = (raw['created'] as num?)?.toDouble() ?? 0.0;
     final age = (now ?? nowSeconds()) - created;
-    if (age < 0 || age > maxAgeSeconds) return null;
+    // the file holds tenths of a second, maybe rounded up: read at once, it is a blink "from the future"
+    if (age < -0.1 || age > maxAgeSeconds) return null;
     final jobs = <HandoffJob>[];
     for (final j in (raw['jobs'] as List? ?? const [])) {
       if (j is Map<String, dynamic>) {

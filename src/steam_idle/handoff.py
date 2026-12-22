@@ -332,7 +332,8 @@ def load_app_handoff(path: Path, edition: str, now: Optional[float] = None,
         created = float(data.get("created") or 0.0)
     except (TypeError, ValueError):
         return None
-    if not (0 <= now - created <= MAX_AGE_SECONDS):
+    # the file holds tenths of a second, maybe rounded up: read at once, it is a blink "from the future"
+    if not (-0.1 <= now - created <= MAX_AGE_SECONDS):
         return None
     jobs = [j for j in (HandoffJob.from_dict(x) for x in data.get("jobs") or [] if isinstance(x, dict)) if j]
     return Handoff(
