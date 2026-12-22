@@ -20,6 +20,7 @@ from ..config import Settings
 from . import scrolling
 from .common import apply_scrolling, clamp, plain
 from .fast_table import FastTable
+from .list_pictures import VisibleRows
 from .models import CELL_ROLE, NO_SORT, ROW_ROLE
 
 
@@ -36,6 +37,9 @@ class ListDelegate(TableItemDelegate):
         super().__init__(parent)
         self.bar_column = bar_column
         self.pictures = None                    # list_pictures.Pictures, for lists with game pictures
+        self.picture_column = 0
+        self.picture_of: Callable[[Any], int] = lambda row: row.appid
+        self.picture_switch = "on"              # which setting of ``pictures`` counts here
         self.no_picture: Callable[[], None] = lambda: None
         self._texts: dict[tuple[str, int], QStaticText] = {}
         self.style_number = 0                   # rises when finished rows would look different
@@ -69,15 +73,20 @@ class ListDelegate(TableItemDelegate):
             return 12
         return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
 
+    @property
+    def with_pictures(self) -> bool:
+        return self.pictures is not None and getattr(self.pictures, self.picture_switch)
+
     def row_look(self, item: Any, row: int) -> tuple:
         """Everything besides the data that changes how a row looks; :class:`FastTable` compares it."""
         picture = None
-        if self.pictures is not None and self.pictures.on:
-            picture = self.pictures.get(item.appid)
+        shown = self.with_pictures
+        if shown:
+            picture = self.pictures.get(self.picture_of(item))
             if picture is None:
                 self.no_picture()
         return (row in self.selectedRows, self.pressedRow == row, self.hoverRow == row,
-                self.pictures is not None and self.pictures.on, id(picture) if picture is not None else 0)
+                shown, id(picture) if picture is not None else 0)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         cell = index.data(CELL_ROLE)
@@ -100,7 +109,7 @@ class ListDelegate(TableItemDelegate):
         if column == 0 and row in self.selectedRows and self.parent().horizontalScrollBar().value() == 0:
             self._drawIndicator(painter, option, index)
         left, width = rect.left() + (16 if column == 0 else 11), rect.width() - (24 if column == 0 else 20)
-        if column == 0 and self.pictures is not None and self.pictures.on:
+        if column == self.picture_column and self.with_pictures:
             shift = self._paint_picture(painter, rect, left, index, dark)
             left, width = left + shift, width - shift
         if column == self.bar_column:
@@ -127,7 +136,7 @@ class ListDelegate(TableItemDelegate):
         """The game's picture in front of its name, or a quiet empty frame. Returns the room it takes."""
         height = rect.height() - 4
         width = self.pictures.set_size(height, self.parent().devicePixelRatioF())
-        pix = self.pictures.get(index.data(ROW_ROLE).appid)
+        pix = self.pictures.get(self.picture_of(index.data(ROW_ROLE)))
         if pix is None:
             painter.setBrush(QColor(255, 255, 255, 14) if dark else QColor(0, 0, 0, 12))
             painter.drawRect(left, rect.top() + 2, width, height)
@@ -376,6 +385,15 @@ class ListTable(QWidget):
         lay.addWidget(self.table, 1)
         self._after = QTimer(self, interval=120)
         self._after.timeout.connect(self._catch_up)
+
+    def show_pictures(self, pictures: Any, column: int, appid_of: Callable[[Any], int]) -> None:
+        """The game's picture in front of the text of this column (v4.1.7)."""
+        delegate, rows = self.table.delegate, self.model.rows
+        delegate.pictures, delegate.picture_column, delegate.picture_of = pictures, column, appid_of
+        delegate.picture_switch = "on_in_store"
+        self.visible_rows = VisibleRows(self.table, pictures, lambda i: appid_of(rows()[i]) if i < len(rows()) else None,
+                                        self.scrolling)
+        delegate.no_picture = self.visible_rows.painted_without
 
     def apply_look(self, s: Settings) -> None:
         self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))

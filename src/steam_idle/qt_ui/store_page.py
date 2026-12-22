@@ -164,6 +164,7 @@ class StorePage(QWidget):
                                       color=self.cells.color) for k in self.keys],
                               lambda h: h.appid, t, self, on_header=self._header_clicked)
         self.table = self.list.table
+        self.list.show_pictures(win.pictures, self.keys.index("name"), lambda h: h.appid)
         self.table.installEventFilter(self)
         self.list.activated.connect(self.activate)
         self.list.menu.connect(lambda hit, pos: self.row_menu(hit).exec(pos))

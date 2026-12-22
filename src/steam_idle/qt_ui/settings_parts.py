@@ -30,6 +30,7 @@ from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, pl
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
+from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
@@ -675,7 +676,7 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes, "pictures": GamePictures,
+    "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,

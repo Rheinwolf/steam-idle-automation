@@ -8,8 +8,12 @@ import time
 from typing import Any
 
 from . import card_farming, config as cfg, play_detect, wishlist
+from .cache_manager import describe_bytes
+from .engine_catalog import num
+from .eta import format_eta_duration
 from .library import detect_local_steam_id, find_steam_folder
-from .store_pictures import Estimate, Sources, StorePictures
+from .store_pictures import (GB, RUNNING, W_CATALOG, W_CATALOG_OFF, W_OFFLINE, W_STEAM, Estimate, Sources, Status,
+                             StorePictures)
 
 
 def wishes(settings: Any, log=lambda _text: None) -> list[int]:
@@ -23,6 +27,46 @@ def wishes(settings: Any, log=lambda _text: None) -> list[int]:
     except Exception as exc:  # noqa: BLE001 - only the order of the pictures depends on it
         log(f"[store pictures] wishlist: {exc.__class__.__name__}")
         return []
+
+
+def state_text(t: Any, st: Status) -> str:
+    """What the archive is doing, one line for both windows."""
+    text = t("spic_st_" + st.state, time=time.strftime("%H:%M", time.localtime(st.until)), detail=st.detail)
+    if st.state != RUNNING:
+        return text
+    text += " · " + t("spic_progress", done=num(t, st.done), total=num(t, st.total), percent=int(100 * st.done / max(1, st.total)))
+    return text + (" · " + t("spic_rate", rate=round(st.rate), time=format_eta_duration(t, st.seconds)) if st.rate >= 0.5 else "")
+
+
+def disk_text(t: Any, st: Status) -> str:
+    return t("spic_state", files=num(t, st.files), size=describe_bytes(st.size)) if st.files else ""
+
+
+def estimate_text(t: Any, e: Estimate, settings: Any) -> tuple[str, bool]:
+    """The question before the start, or (``False``) why there is nothing to ask."""
+    if e.error == W_CATALOG_OFF:
+        return t("spic_need_catalog"), True
+    if e.error in (W_STEAM, W_OFFLINE):
+        return t("spic_st_" + e.error, time=time.strftime("%H:%M")), False
+    if e.error == W_CATALOG:
+        return t("spic_st_catalog"), False
+    if not e.count:
+        return t("spic_nothing"), False
+    text = t("spic_ask", count=num(t, e.count), size=describe_bytes(e.size), time=format_eta_duration(t, e.seconds),
+             sample=e.sample, free=describe_bytes(e.free) if e.free >= 0 else "?")
+    if 0 <= e.free < e.size + settings.spic_min_free_gb * GB:
+        text = t("spic_tight", free=settings.spic_min_free_gb) + "\n\n" + text
+    return text, True
+
+
+def measured(pictures: StorePictures) -> Estimate:
+    """:meth:`StorePictures.estimate`, but the catalog may still be on its way into memory."""
+    end = time.monotonic() + 60.0
+    while True:
+        result = pictures.estimate()
+        if result.error != W_CATALOG or time.monotonic() > end:
+            return result
+        time.sleep(0.5)
 
 
 class PlayWatch:
@@ -65,9 +109,4 @@ class PicturesMixin:
 
     def store_pictures_estimate(self) -> Estimate:
         """Not on the engine thread: reads the catalog list and loads a few pictures."""
-        end = time.monotonic() + 60.0
-        while True:              # the catalog may still be on its way into memory
-            result = self.store_pictures.estimate()
-            if result.error != "catalog" or time.monotonic() > end:
-                return result
-            time.sleep(0.5)
+        return measured(self.store_pictures)

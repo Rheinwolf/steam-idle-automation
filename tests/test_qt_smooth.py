@@ -38,7 +38,7 @@ class SourceTest(unittest.TestCase):
     def test_nonsense_in_the_file_becomes_the_default(self):
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "config.json"
-            for raw, wanted in (('"lots"', 64), ("5", 16), ("99999", 1024), ("128", 128)):
+            for raw, wanted in (('"lots"', 256), ("5", 16), ("99999", 8192), ("128", 128)):
                 file.write_text('{"qt_pic_memory_mb": %s}' % raw, encoding="utf-8")
                 self.assertEqual(cfg.load_settings(file).qt_pic_memory_mb, wanted)
 
@@ -357,7 +357,7 @@ class WindowTest(QtCase):
         rest.assert_not_called()
         self.assertFalse(pics._fill_timer.isActive())
         small = pics.room
-        self.win.set_option("qt_pic_memory_mb", 256)
+        self.win.set_option("qt_pic_memory_mb", 1024)
         self.assertGreater(pics.room, small)
 
 

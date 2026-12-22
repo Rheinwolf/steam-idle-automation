@@ -698,6 +698,7 @@ class Settings:
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
     pic_library: bool = True               # show them in the library list
+    pic_store_lists: bool = True           # ... and in the Store search and Free Packages (v4.1.7)
     pic_steam_lookup: bool = True          # look up the picture of newer games in Steam's store details
     pic_sgdb: bool = True                  # games without one: SteamGridDB, only with sgdb_key
     pic_sgdb_style: str = "any"            # any | alternate | blurred | white_logo | material | no_logo

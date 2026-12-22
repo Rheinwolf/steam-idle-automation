@@ -321,6 +321,9 @@ class Archive:
                 return None
             return bytes(row[0]) if row else None
 
+    def has(self, appid: int) -> bool:
+        return self.read(appid) is not None
+
     def put(self, new: Iterable[tuple[int, bytes, str, int]], none: Iterable[int], same: Iterable[int], q: int,
             ) -> None:
         """One box: new pictures ``(app, picture, version, size step)``, apps without one, unchanged ones."""
@@ -867,6 +870,9 @@ class StorePictures:
     # -- orders ------------------------------------------------------------------------------------------------
     def read(self, appid: int) -> Optional[bytes]:
         return self.archive.read(appid)
+
+    def has(self, appid: int) -> bool:
+        return self.archive.has(appid)
 
     def count(self) -> None:
         """Fill the numbers of the status when nothing is running. Not in the window thread."""

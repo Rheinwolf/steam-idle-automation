@@ -90,6 +90,7 @@ from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .slot_share_ui import SlotShareMixin
 from .family_ui import FamilyMixin
+from .store_pictures_ui import StorePicturesMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, update_tools
@@ -391,12 +392,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+         "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
-        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -435,7 +436,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -496,6 +497,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._events_init()
+        self._spic_init()
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=self._community_opener,
@@ -1602,6 +1604,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._build_share_group(inner)
         self._build_family_group(inner)
         self._build_cache_group(inner)
+        self._build_store_pictures_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
@@ -3028,6 +3031,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             self._ff_check_play(now)
             self._check_schedule(now)
         self._check_accounts(now)
+        self._spic_tick(now)
         if self._account_busy:
             self._event_desk.stop()
         else:
@@ -4881,6 +4885,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._pace_apply()
         self._share_apply()
         self._family_apply()
+        self._spic_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -13591,6 +13596,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 self._free_scan_thread.join(timeout=3)
         else:
             self._closing = True
+        self._spic_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
             try:
                 self.root.after_cancel(self._realtime_feed_after_id)  # type: ignore[arg-type]
@@ -13948,6 +13954,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._pace_apply()
         self._share_apply()
         self._family_apply()
+        self._spic_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
