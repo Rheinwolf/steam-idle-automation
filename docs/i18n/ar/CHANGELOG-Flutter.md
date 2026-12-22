@@ -18,6 +18,7 @@
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
 - **الاختبارات:** +13 (`flutter_preview/test/mcp_test.dart`)
+
 ## [3.9.7] – 2026-12-21
 
 ### إصلاح
@@ -42,7 +43,7 @@
 ## [3.9.3] – 2026-12-21
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
-- **الاختبارات:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **الاختبارات:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 

@@ -231,7 +231,8 @@ class StatsPage(ScrollArea):
         german = decimal_comma(t.language)
         source = price_target.normalize_source(self.win.settings.price_source)
         try:
-            store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME)
+            store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME,
+                                            [g.appid for g in games])
             own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
         except Exception:  # noqa: BLE001 – a broken cache file must not break the page
             store, own = {}, {}

@@ -3,7 +3,7 @@ name: Release and package
 # Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
 # both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
 # programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
-# program with only its own changes (CHANGELOG-Python.md / CHANGELOG-Flutter.md):
+# program and the phone app, "No individual changes" if there are none (packaging/release_notes.py, v3.9.9):
 # - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
 #   server image with a Steam client (:X.Y.Z-server, :server)
 # - Windows: ONE animated Windows Setup (v3.6.7) for both programs and both
@@ -23,7 +23,10 @@ name: Release and package
 # - Flutter edition also for Linux x86_64/ARM64 (.tar.gz) and macOS (Portable .zip), v3.6.9
 # - ONE Setup per platform with both programs: Windows Setup.exe, Linux
 #   x86_64/arm64 Setup.run (self-extracting), macOS Setup.dmg (v3.6.9)
-# On the release page itself stay only: the Setups, phone apps, Claude extension, Update ZIPs
+# - ONE Portable ZIP per platform with both programs (packaging/pack_portables.sh, v3.9.4)
+# Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
+# few Macs. mac-files.yml adds those files to the finished release later.
+# On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Claude extension, Update ZIPs
 # and source. Every other single file is packed into ONE "All-Files" ZIP by
 # the last job (pack-all-files, v3.6.7: shorter, clearer release page).
 on:
@@ -109,64 +112,12 @@ jobs:
         # The newest plugin file goes into every release by itself, with its own link in the notes.
         run: python3 packaging/gen_mcp_files.py --mcpb
 
-      - name: Build release notes (one section per edition)
+      - name: Build release notes (packaging/release_notes.py)
         env:
           V: ${{ steps.v.outputs.version }}
           REPO: ${{ github.repository }}
         run: |
-          section() {
-            awk -v v="$V" '
-              $0 ~ "^## \\[" v "\\]" {on=1; next}
-              on && /^## \[/ {exit}
-              on {print}
-            ' "$1" | sed -e 's/^### /#### /' -e "s#](CHANGELOG.md)#](https://github.com/${REPO}/blob/main/CHANGELOG.md)#g"
-          }
-          dl="https://github.com/${REPO}/releases/download/v${V}/SteamIdleAutomation-v${V}"
-          shared="$(section CHANGELOG.md)"
-          py="$(section CHANGELOG-Python.md)"
-          fl="$(section CHANGELOG-Flutter.md)"
-          mo="$(section CHANGELOG-Mobile.md)"
-          {
-            echo "Two separate programs in one release – the classic **Python/Tkinter** and the modern **Flutter/Dart** program. Install the one you use, or both side by side: each has its own folder, shortcut, uninstaller and update check."
-            echo
-            echo "## ⬇️ Downloads"
-            echo
-            echo "| Platform | File |"
-            echo "|---|---|"
-            echo "| 🪟 **Windows** (x64 + ARM64, picked automatically) | [Windows Setup](${dl}-Windows-Setup.exe) – one animated Setup for both programs: choose Python, Flutter or both; it shows what is new and what gets updated (from which version to which) |"
-            echo "| 🤖 **Claude** (AI plugin) | [Claude extension (.mcpb)](${dl}-Claude-Extension.mcpb) – open it with the Claude app and click *Install*, then press *Connect Claude* in the program (Settings → AI assistants). As a plugin for Claude Code: *+ → Plugins → Add marketplace* → \`${REPO}\` |"
-            echo "| 🐧 **Linux** | [x86_64 Setup](${dl}-Linux-x86_64-Setup.run) · [ARM64 Setup](${dl}-Linux-arm64-Setup.run) – one Setup for both programs: start it with sh file.run (or make it executable and double-click), pick Python, Flutter or both; it shows new install or update |"
-            echo "| 🍏 **macOS** (Apple Silicon) | [macOS Setup (.dmg)](${dl}-macOS-Setup.dmg) – both programs in one disk image: drag the one(s) you want into *Applications* |"
-            echo "| 📱 **Android** | [Android app (.apk)](${dl}-Android.apk) – remote control for the PC programs |"
-            echo "| 📲 **iPhone** | [iPhone app (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa) – native, Liquid Glass on iOS 26 (runs from iOS 17; the classic Flutter build is in the All-Files ZIP) |"
-            echo "| 📦 **All single files** | [All-Files ZIP](${dl}-All-Files.zip) – every program's own Setup and Portable for Windows x64/ARM64, macOS and Linux (.dmg, .zip, .AppImage, .deb, .tar.gz), with SHA256SUMS.txt |"
-            echo
-            echo "<sub>The four …-windows-…-Update.zip files are for the programs' built-in updater; you don't need to download them.</sub>"
-            echo
-            if [ -n "$(echo "$shared" | tr -d '[:space:]')" ]; then
-              echo "## ✨ What's new in both programs"
-              echo
-              echo "$shared"
-              echo
-            fi
-            echo "## 🐍 Python/Tkinter"
-            echo
-            echo "**Single files** (in the [All-Files ZIP](${dl}-All-Files.zip)): Windows Setup + Portable (x64, ARM64), macOS (Apple Silicon) .dmg + Portable, Linux x86_64/ARM64 .AppImage, .deb, .tar.gz"
-            echo
-            if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No individual changes – rebuilt with the shared version number."; fi
-            echo
-            echo "## 🎯 Flutter/Dart"
-            echo
-            echo "**Single files** (in the [All-Files ZIP](${dl}-All-Files.zip)): Windows Setup, Portable (single EXE) and Portable ZIP (x64, ARM64), macOS (Apple Silicon) Portable .zip, Linux x86_64/ARM64 .tar.gz"
-            echo
-            if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No individual changes – rebuilt with the shared version number."; fi
-            echo
-            echo "## 📱 Phone app (Android + iPhone)"
-            echo
-            echo "Remote control for either PC program (Settings → Phone remote → scan the QR code)."
-            echo
-            if [ -n "$(echo "$mo" | tr -d '[:space:]')" ]; then echo "$mo"; else echo "No individual changes – rebuilt with the shared version number."; fi
-          } > notes.md
+          python3 packaging/release_notes.py "$V" "$REPO" > notes.md
           cat notes.md
 
       - name: Create GitHub release
@@ -182,6 +133,16 @@ jobs:
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 
+      # Several releases may be built at the same time (v3.9.4): the highest version stays "Latest".
+      - name: Keep "Latest" on the highest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          newest="$(bash packaging/newest_release.sh)"
+          echo "newest: $newest"
+          gh release edit "$newest" --latest
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
@@ -190,11 +151,16 @@ jobs:
           password: ${{ github.token }}
 
       - name: Publish package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" .
           docker push "$image:${{ steps.v.outputs.version }}"
-          docker push "$image:latest"
+          if [ "$(bash packaging/newest_release.sh)" = "v${{ steps.v.outputs.version }}" ]; then
+            docker push "$image:latest"
+          fi
 
   server-image:
     # v3.9.8: second package tag with a Steam client and the server mode (Linux x86-64).
@@ -230,9 +196,15 @@ jobs:
           password: ${{ github.token }}
 
       - name: Publish the server image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          for tag in "$(cat VERSION)-server" server; do
+          tags="$(cat VERSION)-server"
+          # releases may be built at the same time: "server" stays on the highest version
+          if [ "$(bash packaging/newest_release.sh)" = "v$(cat VERSION)" ]; then tags="$tags server"; fi
+          for tag in $tags; do
             docker tag steam-idle-server "$image:$tag"
             docker push "$image:$tag"
           done
@@ -721,78 +693,6 @@ jobs:
           v="${{ needs.release.outputs.version }}"
           gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Windows-Setup.exe" --clobber
 
-  build-macos-arm64:
-    needs: release
-    runs-on: macos-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Python 3.12 + Tkinter + PyInstaller (Apple Silicon)
-        run: |
-          brew install python@3.12 python-tk@3.12
-          PY="$(brew --prefix python@3.12)/libexec/bin/python3"
-          "$PY" -m venv .venv
-          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
-
-      - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip
-        run: .venv/bin/python packaging/build.py --smoke-test
-
-      - name: Upload macOS ARM64 DMG + Portable ZIP to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64.dmg" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64-Portable.zip" \
-            --clobber
-
-      # v3.6.9: the Flutter edition for macOS and ONE Setup .dmg with both programs.
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-      - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          (cd flutter_preview && flutter pub get && flutter build macos --release --build-name "$v" \
-            && cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
-          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
-          python3 packaging/macos_setup.py flutter-app --version "$v" --app "$app" --worker flutter_preview/build/steam_worker
-          python3 packaging/macos_setup.py setup --version "$v" --python-app dist/SteamIdleAutomation.app --flutter-app "$app"
-          # smoke test: the app keeps running (perl alarm = exit 142 after 20 s)
-          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
-          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
-
-      - name: Upload the Flutter macOS Portable and the macOS Setup to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-macos-arm64-Portable.zip" \
-            "dist/SteamIdleAutomation-v$v-macOS-Setup.dmg" \
-            --clobber
-
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release
@@ -963,17 +863,13 @@ jobs:
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Android.apk" --clobber
 
-  build-mobile-ios:
-    # The phone app for the iPhone, built WITHOUT a signature (no Apple developer
-    # account). Sideloadly/AltStore sign it with the user's own Apple ID when installing.
-    needs: release
-    runs-on: macos-latest
-    timeout-minutes: 60
+  pack-portables-windows:
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64]
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Check out (SHA-256 repository)
-        shell: bash
         env:
           TOKEN: ${{ github.token }}
         run: |
@@ -981,38 +877,31 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-
-      # v3.8.5: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
-      # and is THE "-iOS-unsigned.ipa". The Flutter build of the same app stays available as
-      # "-iOS-Flutter-classic.ipa" in the All-Files ZIP (e.g. for iPhones older than iOS 17).
-      - name: Build the native iPhone app (unsigned IPA)
-        run: bash packaging/build_ios_native.sh "${{ needs.release.outputs.version }}" "$PWD/dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa"
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Build the classic Flutter IPA
-        working-directory: mobile
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          IFS=. read -r a b c <<< "$v"
-          flutter pub get
-          flutter build ios --release --no-codesign --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
-          rm -rf Payload && mkdir Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          mkdir -p ../dist
-          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-Flutter-classic.ipa" Payload
-
-      - name: Upload to release
+      - name: One Portable ZIP per platform, both programs inside
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/pack_portables.sh "${{ needs.release.outputs.version }}" windows
+
+  pack-portables-linux:
+    needs: [release, build-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-Flutter-classic.ipa" --clobber
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: One Portable ZIP per platform, both programs inside
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/pack_portables.sh "${{ needs.release.outputs.version }}" linux
 
   pack-all-files:
     # Keeps the release page short (v3.6.7, Tobias' wish): on top only the
@@ -1020,7 +909,7 @@ jobs:
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -1049,7 +938,7 @@ jobs:
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios, pack-all-files]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:

@@ -80,7 +80,7 @@ class ElevatedUpdate {
     final staged = File('$folder${Platform.pathSeparator}$stageZipName');
     try {
       SelfUpdate.sweepLeftovers(folder); // the normal program may not delete here
-      File(args[1]).copySync(staged.path);
+      File(downloadedZip(args[1])).copySync(staged.path);
       if (fileSha256(staged.path) != expected) return checksum;
       SelfUpdate.install(staged.path, me);
     } catch (_) {
@@ -96,6 +96,21 @@ class ElevatedUpdate {
       } catch (_) {} // only tidying up: the new version is in place
     }
     return ok;
+  }
+
+  /// The update file as a real path in a temp or user folder: the admin rights
+  /// must not be usable to open just any file. The user folders count as a
+  /// whole, because another account answering Windows has another temp folder.
+  static String downloadedZip(String path, {List<String>? roots}) {
+    final sep = Platform.pathSeparator;
+    final real = File(path).resolveSymbolicLinksSync();
+    final home = Platform.environment[Platform.isWindows ? 'USERPROFILE' : 'HOME'] ?? '';
+    for (final allowed in roots ?? [Directory.systemTemp.path, if (home.isNotEmpty) Directory(home).parent.path]) {
+      if (!Directory(allowed).existsSync()) continue;
+      final root = Directory(allowed).resolveSymbolicLinksSync();
+      if (real.startsWith(root.endsWith(sep) ? root : '$root$sep') && root != sep) return real;
+    }
+    throw const SelfUpdateError('the update file is not in a temp or user folder');
   }
 
   static void _afterSwap(String folder, String version) {

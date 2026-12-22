@@ -17,7 +17,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Grafik katmanı yok:** pencere Direct3D ve OpenGL olmadan çizilir, bu yüzden MSI Afterburner ve RivaTuner görünmez.
 - **Klasik pencere şimdilik kalıyor:** sol alttaki *Klasik pencere* programı onunla yeniden başlatır, oradaki ayarlardaki *Yeni pencere (Qt)* geri getirir. Çalışan oyunlar devam eder.
 - **Bilmekte fayda var:** Qt birlikte geldiği için indirme daha büyük. Yeni pencerenin açılamadığı yerde (örneğin 14'ten eski macOS) klasik pencere kendiliğinden açılır.
-- **Testler:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Testler:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 ## [3.9.9] – 2026-12-21
 
-Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Düzeltildi – Güncellemeden sonra yeniden başlatma
+- **Pencere hemen kullanılabilir:** mağaza kataloğu ve fiyat listesi arka planda okunur. Önceden program açıldıktan sonra yaklaşık on saniye “yanıt vermiyor” gösterebiliyordu.
+- **Çalışan oyunlar artık durmuş görünmüyor:** yeni sürüm onları devralana kadar program bunu belirtir. Hiçbir oyun iki kez çalışmasın diye *Başlat* bu sürede kilitlidir.
+- **Doğru monitör:** ekranı kaplayan pencere ana monitörde değil, bulunduğu monitörde açılır.
+- **Testler:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ## [3.9.4] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Testler:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Testler:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

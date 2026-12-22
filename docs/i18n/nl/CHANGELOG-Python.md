@@ -17,7 +17,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Geen grafische overlay:** het venster tekent zonder Direct3D en OpenGL, dus MSI Afterburner en RivaTuner blijven buiten beeld.
 - **Het klassieke venster blijft voorlopig:** *Klassiek venster* linksonder start het programma daarmee opnieuw, *Nieuw venster (Qt)* in de instellingen daarvan brengt je terug. Lopende games gaan door.
 - **Goed om te weten:** de download is groter omdat Qt wordt meegeleverd. Waar het nieuwe venster niet kan openen (bijvoorbeeld macOS vóór 14), opent vanzelf het klassieke.
-- **Tests:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 ## [3.9.9] – 2026-12-21
 
-Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Opgelost – Herstart na een update
+- **Het venster is meteen bruikbaar:** de winkelcatalogus en de prijslijst worden op de achtergrond gelezen. Voorheen kon het programma na de start zo'n tien seconden “reageert niet” tonen.
+- **Lopende games lijken niet meer gestopt:** tot de nieuwe versie ze heeft overgenomen, staat dat erbij. *Start* blijft zo lang geblokkeerd, zodat geen game dubbel draait.
+- **Juiste monitor:** een gemaximaliseerd venster opent op de monitor waar het stond, niet op de hoofdmonitor.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ## [3.9.4] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

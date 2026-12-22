@@ -17,7 +17,7 @@
 - **Без графического оверлея:** окно рисуется без Direct3D и OpenGL, поэтому MSI Afterburner и RivaTuner в нём не появляются.
 - **Классическое окно пока остаётся:** *Классическое окно* внизу слева перезапускает программу с ним, *Новое окно (Qt)* в его настройках возвращает обратно. Запущенные игры продолжают работать.
 - **Полезно знать:** загрузка стала больше, потому что в неё входит Qt. Там, где новое окно не открывается (например, macOS старше 14), само открывается классическое.
-- **Тесты:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Тесты:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
-- **Тесты:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Исправлено – Перезапуск после обновления
+- **Окном можно пользоваться сразу:** каталог магазина и список цен читаются в фоне. Раньше после запуска программа могла около десяти секунд показывать «не отвечает».
+- **Запущенные игры больше не выглядят остановленными:** пока новая версия их не приняла, программа сообщает об этом. *Старт* на это время заблокирован, чтобы ни одна игра не запустилась дважды.
+- **Нужный монитор:** развёрнутое окно открывается на том мониторе, где оно было, а не на главном.
+- **Тесты:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@
 ## [3.9.4] – 2026-12-21
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
-- **Тесты:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Тесты:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
-- **Тесты:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Тесты:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

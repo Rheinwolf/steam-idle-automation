@@ -843,10 +843,15 @@ class FreeEngine(ClaimMixin):
     STATES = {WAITING: "waiting", CLAIM_CHECKING: "claiming", CLAIM_CLAIMING: "claiming", CLAIM_OK: "claimed",
               CLAIM_OWNED: "claimed", CLAIM_RATE_LIMITED: "cooldown", CLAIM_OFFLINE: "waiting"}
 
+    @staticmethod
+    def saved_login() -> bool:
+        """Is there a sign-in from the Mini-Browser that new cookies can be read from?"""
+        return cfg.LOGIN_PROFILE_DIR.is_dir()
+
     def remote_status(self) -> dict:
         counts = collections.Counter(self.STATES.get(code, "skipped") for _i, code, _d in self._view.entries)
         return {"running": self.claiming,
-                "available": bool(self.session().is_configured or cfg.LOGIN_PROFILE_DIR.is_dir()),
+                "available": bool(self.session().is_configured or self.saved_login()),
                 "waiting": counts["waiting"] + counts["claiming"] + counts["cooldown"],
                 "claimed": counts["claimed"],
                 "skipped": counts["skipped"], "total": len(self._view.entries),

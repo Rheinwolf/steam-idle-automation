@@ -1,5 +1,6 @@
 """Icon next to the clock, closing, window memory, autostart and updates of the Qt window."""
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -19,6 +20,7 @@ try:
     import PySide6  # noqa: F401
     import qfluentwidgets  # noqa: F401
     HAVE_QT = True
+    from PySide6.QtCore import QRect
 except ImportError:
     HAVE_QT = False
 
@@ -52,6 +54,7 @@ class Base:
     def request_stop(self): self.stopped = True
     def post(self, fn): fn()
     def _run(self, mode, runner): self.runners[mode] = runner
+    def _stop_mode(self, mode): self._want = [m for m in self._want if m != mode]
 
 
 class Engine(engine_lifecycle.LifecycleMixin, Base):
@@ -84,6 +87,33 @@ class LifecycleTest(unittest.TestCase):
         again = Runner("idle")
         new._run("playtime", again)                 # the baton is passed only once
         self.assertEqual(again.adopted, [])
+
+    def test_games_are_shown_until_their_run_begins(self):
+        e = Engine()
+        jobs = [job("idle", 10), job("idle", 11), job("achievements", 12)]
+        with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
+                mock.patch.object(handoff, "claim_worker", return_value=True):
+            e.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, ["playtime", "achievements"]))
+        self.assertEqual((e._handed_over("playtime"), e._handed_over("achievements")), (2, 1))
+        e._run("playtime", Runner("idle"))
+        self.assertEqual((e._handed_over("playtime"), e._handed_over("achievements")), (0, 1))
+
+    def test_stop_before_the_run_begins_ends_the_kept_games(self):
+        e = Engine()
+        folder = Path(tempfile.mkdtemp(prefix="steam_idle_"))
+        self.addCleanup(shutil.rmtree, folder, True)
+        kept, other = job("idle", 10), job("achievements", 12)
+        kept.stop_file, other.stop_file = str(folder / "stop_10"), str(folder / "stop_12")
+        with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
+                mock.patch.object(handoff, "claim_worker", return_value=True):
+            e.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", [kept, other], ["playtime", "achievements"]))
+        e._stop_mode("playtime")
+        self.assertTrue((folder / "stop_10").exists())
+        self.assertFalse((folder / "stop_12").exists())
+        self.assertEqual((e._handed_over("playtime"), e._want), (0, ["achievements"]))
+        run = Runner("idle")
+        e._run("playtime", run)
+        self.assertEqual(run.adopted, [])
 
     def test_a_test_run_stays_and_stops(self):
         e = Engine()
@@ -318,14 +348,46 @@ class WindowTest(unittest.TestCase):
         self.win.setGeometry(40, 30, 1000, 640)
         self.spin()
         self.win.background.save_window()
-        self.assertEqual(window_memory.load(self.bg.window_file()).w, 1000)
-        other = self.new_window()
-        other.background.restore_window()
-        self.assertEqual((other.width(), other.height()), (1000, 640))
+        win, steps = self.win, [("set", self.win.geometry().getRect(), self.win.normalGeometry().getRect())]
+        for _start in range(3):                     # it must not grow a little with every start
+            saved = window_memory.load(self.bg.window_file())
+            steps.append(("saved", saved.x, saved.y, saved.w, saved.h))
+            win.hide()
+            win = self.new_window()
+            win.background.restore_window()
+            steps.append(("restored", win.geometry().getRect(), win.normalGeometry().getRect()))
+            win.show()
+            self.spin()
+            steps.append(("shown", win.geometry().getRect(), win.normalGeometry().getRect()))
+            win.background.save_window()
+        self.assertEqual((win.width(), win.height()), (1000, 640), steps)
         self.s.remember_window = False
         third = self.new_window()
         third.background.restore_window()
         self.assertEqual(third.width(), 1180)
+
+    def test_maximized_window_returns_to_its_monitor(self):
+        bg, rect = self.win.background, QRect(3000, 100, 900, 600)
+        far = SimpleNamespace(geometry=lambda: QRect(2560, 0, 1920, 1080), name=lambda: "second")
+        self.win.showMaximized()
+        with mock.patch.object(self.bg.QGuiApplication, "screenAt", return_value=far), \
+                mock.patch.object(self.win, "setGeometry") as move:
+            bg._wanted = (rect, self.win.windowState())
+            bg.check_monitor()
+            move.assert_called_once_with(rect)
+            bg.check_monitor()                      # only once after the start
+            move.assert_called_once()
+        self.assertTrue(self.win.isMaximized())
+
+    def test_kept_games_are_on_the_overview(self):
+        engine, page = self.win.live.engine, self.win.overview
+        engine._kept = {"playtime": 3}
+        page.on_snapshot(engine.snapshot("playtime"))
+        self.assertIn(self.win.t("takeover_row", count=3), page.state_label.text())
+        self.assertIn("3 /", page.card_running.value.text())
+        self.assertTrue(page.run_buttons["playtime"].on)
+        self.assertFalse(page.test_btn.isEnabled())
+        self.assertTrue(engine.remote_status()["playtime"]["running"])
 
     # -- autostart ------------------------------------------------------------------------------------
     def test_autostart_begins_hidden(self):

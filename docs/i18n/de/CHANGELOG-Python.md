@@ -17,7 +17,7 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Kein Grafik-Overlay:** Das Fenster zeichnet ohne Direct3D und OpenGL, deshalb bleiben MSI Afterburner und RivaTuner draußen.
 - **Das klassische Fenster bleibt vorerst:** *Klassisches Fenster* unten links startet das Programm damit neu, *Neues Fenster (Qt)* in dessen Einstellungen führt zurück. Laufende Spiele laufen weiter.
 - **Gut zu wissen:** Der Download ist größer, weil Qt mitgeliefert wird. Wo das neue Fenster nicht aufgeht (zum Beispiel auf macOS vor 14), öffnet sich von selbst das klassische.
-- **Tests:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 ## [3.9.9] – 2026-12-21
 
-Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Behoben – Neustart nach einem Update
+- **Das Fenster ist sofort bedienbar:** Store-Katalog und Preisliste werden im Hintergrund gelesen. Vorher konnte das Programm nach dem Start rund zehn Sekunden „reagiert nicht“ zeigen.
+- **Laufende Spiele erscheinen nicht mehr als gestoppt:** bis die neue Version sie übernommen hat, steht dort „wird übernommen“. *Start* bleibt so lange gesperrt, damit kein Spiel doppelt läuft.
+- **Richtiger Monitor:** ein maximiertes Fenster öffnet sich auf dem Monitor, auf dem es war, nicht auf dem Hauptmonitor.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 ## [3.9.4] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

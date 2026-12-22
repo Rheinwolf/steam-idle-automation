@@ -162,7 +162,7 @@ class CatalogMixin:
 
         def work() -> None:
             try:
-                cat = catalog.SteamCatalog(path)
+                cat = catalog.load_gently(path)
             except Exception as exc:  # noqa: BLE001 - a broken cache must not end the program
                 dlog_error("catalog", f"could not be read: {exc}", exc_info=exc)
                 cat = catalog.SteamCatalog(None)

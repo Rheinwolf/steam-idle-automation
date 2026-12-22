@@ -53,7 +53,7 @@ jobs:
       - name: Qt tests on real Windows (incl. no GPU rendering DLL)
         shell: bash
         env:
-          PYTHONPATH: src:tests
+          PYTHONPATH: src;tests   # Windows separates with ";"
         run: |
           # one process per file: windows of earlier tests would stay in memory
           for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n"; done

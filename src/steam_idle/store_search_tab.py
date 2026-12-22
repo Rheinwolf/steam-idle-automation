@@ -434,7 +434,12 @@ class StoreSearchTabMixin:
         def work() -> None:
             nonlocal cat
             if cat is None:
-                cat = catalog.SteamCatalog(path)
+                loader = self._catalog_loader   # v3.9.9: the start may be reading it right now
+                if loader is not None and loader[1] == path:
+                    loader[0].join()
+                    cat = loader[2].get("cat")
+            if cat is None:
+                cat = catalog.SteamCatalog(path, gentle=True)
             try:
                 result = ss.search(cat, query, owned, tags, should_stop=lambda: gen != self._ss_gen)
             except Exception as exc:  # noqa: BLE001 – never let a search take the app down

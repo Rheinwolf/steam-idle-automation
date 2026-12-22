@@ -17,7 +17,7 @@
 - **グラフィックのオーバーレイなし：** Direct3D も OpenGL も使わずに描画するため、MSI Afterburner や RivaTuner は表示されません。
 - **従来のウィンドウも当面残ります：** 左下の「従来のウィンドウ」で切り替えて再起動し、その設定の「新しいウィンドウ (Qt)」で戻れます。実行中のゲームは続きます。
 - **補足：** Qt を同梱するためダウンロードが大きくなりました。新しいウィンドウを開けない環境（macOS 14 より前など）では、自動で従来のウィンドウが開きます。
-- **テスト:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **テスト:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### 修正 – アップデート後の再起動
+- **ウィンドウをすぐに操作可能：** ストアのカタログと価格リストをバックグラウンドで読み込みます。以前は起動後に約10秒間「応答なし」と表示されることがありました。
+- **実行中のゲームが停止中と表示されない：** 新しいバージョンが引き継ぐまで、引き継ぎ中と表示します。ゲームが二重に動かないよう、その間は*開始*を押せません。
+- **正しいモニター：** 最大化したウィンドウは、メインモニターではなく元のモニターで開きます。
+- **テスト:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@
 ## [3.9.4] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **テスト:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **テスト:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

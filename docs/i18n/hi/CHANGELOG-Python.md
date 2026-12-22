@@ -17,7 +17,7 @@
 - **कोई ग्राफ़िक ओवरले नहीं:** विंडो Direct3D और OpenGL के बिना बनती है, इसलिए MSI Afterburner और RivaTuner उसमें नहीं दिखते।
 - **क्लासिक विंडो फ़िलहाल बनी रहेगी:** नीचे बाईं ओर *क्लासिक विंडो* प्रोग्राम को उसके साथ फिर शुरू करता है, उसकी सेटिंग्स में *नई विंडो (Qt)* वापस लाता है। चल रहे गेम चलते रहते हैं।
 - **जानने लायक:** Qt साथ आने से डाउनलोड बड़ा है। जहाँ नई विंडो नहीं खुल सकती (जैसे macOS 14 से पुराना), वहाँ क्लासिक विंडो अपने आप खुलती है।
-- **टेस्ट:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **टेस्ट:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### ठीक किया गया – अपडेट के बाद फिर से शुरू
+- **विंडो तुरंत इस्तेमाल की जा सकती है:** स्टोर कैटलॉग और मूल्य सूची बैकग्राउंड में पढ़ी जाती हैं। पहले शुरू होने के बाद प्रोग्राम लगभग दस सेकंड तक “प्रतिसाद नहीं दे रहा” दिखा सकता था।
+- **चल रहे गेम अब रुके हुए नहीं दिखते:** जब तक नया संस्करण उन्हें सँभाल नहीं लेता, प्रोग्राम यह बताता है। तब तक *शुरू* बंद रहता है, ताकि कोई गेम दो बार न चले।
+- **सही मॉनिटर:** बड़ी की गई विंडो उसी मॉनिटर पर खुलती है जहाँ वह थी, मुख्य मॉनिटर पर नहीं।
+- **टेस्ट:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@
 ## [3.9.4] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **टेस्ट:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **टेस्ट:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

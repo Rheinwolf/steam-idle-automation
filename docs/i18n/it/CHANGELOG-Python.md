@@ -17,7 +17,7 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Nessun overlay grafico:** la finestra viene disegnata senza Direct3D e OpenGL, quindi MSI Afterburner e RivaTuner restano fuori.
 - **La finestra classica per ora resta:** *Finestra classica* in basso a sinistra riavvia il programma con essa, *Nuova finestra (Qt)* nelle sue impostazioni riporta indietro. I giochi in corso continuano.
 - **Buono a sapersi:** il download è più grande perché include Qt. Dove la nuova finestra non può aprirsi (per esempio su macOS prima della 14), si apre da sola quella classica.
-- **Test:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Test:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -26,8 +26,11 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corretto – Riavvio dopo un aggiornamento
+- **La finestra è subito utilizzabile:** il catalogo del negozio e il listino prezzi vengono letti in background. Prima il programma poteva mostrare «non risponde» per circa dieci secondi dopo l'avvio.
+- **I giochi in esecuzione non appaiono più come fermati:** finché la nuova versione non li ha presi in carico, il programma lo indica. *Avvia* resta bloccato nel frattempo, così nessun gioco parte due volte.
+- **Monitor giusto:** una finestra ingrandita si apre sul monitor in cui si trovava, non su quello principale.
+- **Test:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -56,12 +59,12 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Test:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Test:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 
