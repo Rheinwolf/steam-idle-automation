@@ -5,6 +5,13 @@ Además del idle, ambos programas traen una pequeña caja de herramientas, sobre
 ## 🃏 Cromos (3.1.5)
 Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias cada 20 minutos (`cards_check_minutes`). 4 juegos a la vez por defecto (`cards_parallel`). Necesita el inicio de sesión de Free Packages.
 
+4.0.4: **Consigue cromos en tu orden:** siete órdenes (menos cromos restantes, menos jugado, aleatorio …) y un calentamiento opcional que primero ejecuta muchos juegos a la vez hasta que puedan soltar cromos.
+
+## 🛒 Inventario y mercado (4.0.4)
+- **Inventario y mercado** (junto a los cromos): todos tus objetos de Steam con la oferta más barata, lo que recibes tras las comisiones de Steam, su valor en gemas y si rinde más vender o convertir en gemas. Las insignias muestran qué cromos faltan y cuánto cuestan. Tus propias ofertas se comparan con la más barata.
+- **Solo se vende tras tu sí:** está desactivado hasta que lo permitas. Después ves la lista exacta con precios y la confirmas, y Steam pregunta otra vez en su propia app del móvil. Se queda una copia de cada objeto y todos los cromos reflectantes, los objetos caros solo se ofrecen de uno en uno, hay un límite diario y una venta cuya respuesta se perdió nunca se repite.
+- **Ajustable:** regla de precio, precio mínimo, pausas, límites y más (`market_*`, `cards_order`, `cards_warmup_*` en `config.json`). Probado con datos de ejemplo, todavía no con una venta real en Steam.
+
 ## 💖 Lista de deseados y alarma de ofertas (3.1.9)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

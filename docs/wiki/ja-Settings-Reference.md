@@ -108,6 +108,26 @@
 | キー | 初期値 | 意味 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | トレーディングカード |
+| `cards_order` | fewest_drops | 順番: `fewest_drops` 残りドロップが少ない順, `most_drops` 残りドロップが多い順, `least_played` プレイ時間が短い順, `most_played` プレイ時間が長い順, `name` 名前順, `appid` AppID順, `random` ランダム (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ） / ウォームアップ中の同時起動数 (4.0.4) |
+| `market_sell_enabled` | off | 販売を許可（必ずプレビューと確認あり） (4.0.4) |
+| `market_strategy` | lowest | 価格のルール: `lowest` 最安の出品と同じ, `undercut` 最安の出品の少し下, `median` 最近の販売の中央値, `higher` 出品と中央値の高い方 (4.0.4) |
+| `market_undercut` | 1 | 値下げ幅（1/100単位） (4.0.4) |
+| `market_adjust_percent` | 0 | 価格の増減（%） (4.0.4) |
+| `market_min_price` | 0.05 | 購入者が支払う最低価格 (4.0.4) |
+| `market_review_above` | 2 | この価格を超えたら1個ずつ（0 = オフ） (4.0.4) |
+| `market_keep_copies` | 1 | 各アイテムの手元に残す数 (4.0.4) |
+| `market_keep_foil` | on | フォイルカードは販売しない (4.0.4) |
+| `market_kinds` | card | 「おすすめを選択」の対象: `card` カード, `foil` フォイルカード, `booster` ブースターパック, `background` 背景, `emoticon` エモーティコン, `gems` ジェム, `other` その他 (4.0.4) |
+| `market_exclude` | "" | 販売しないゲーム（AppID） (4.0.4) |
+| `market_daily_items` | 50 | 1日の最大個数（0 = 無制限） (4.0.4) |
+| `market_daily_value` | 0 | 1日の最大金額（0 = 無制限） (4.0.4) |
+| `market_price_pause` | 4 | 価格取得の間隔（秒） (4.0.4) |
+| `market_sell_pause` | 5 | 販売の間隔（秒） (4.0.4) |
+| `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (4.0.4) |
+| `market_price_hours` | 12 | 価格を使う時間（時間） (4.0.4) |
+| `market_currency` | 3 | ウォレットが不明なときの通貨 (4.0.4) |
+| `market_destroy_enabled` | off | ジェムとバッジを許可（元に戻せません） (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

@@ -4,6 +4,16 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.0.4] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/market_test.dart`)
+
+## [4.0.3] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -19,7 +19,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 変更履歴 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 システムごとに 1 つの Setup：** Windows は `…-Windows-Setup.exe`（アニメーション付き、x64/ARM64 を自動選択）、Linux は `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run`（`sh <ファイル>` で起動）、macOS は `…-macOS-Setup.dmg`。どれにも両方のプログラムが入っています。必要なプログラムを選ぶと、Windows と Linux の Setup はそれぞれ新規インストールか更新かを表示します。各プログラムは名前・フォルダー・ショートカット・アンインストーラー・更新チェックを個別に保ちます。上の表の個別ファイル（Setup、Portable、パッケージ）はすべてリリースページの `…-All-Files.zip` に入っています。
+**🧩 システムごとに 1 つの Setup：** Windows は `…-Windows-Setup.exe`（アニメーション付き、x64/ARM64 を自動選択）、Linux は `…-Linux-Setup.run`（アニメーション付き、x86_64/ARM64 を自動選択、`sh <ファイル>` で起動）、macOS は `…-macOS-Setup.dmg`。どれにも両方のプログラムが入っています。必要なプログラムを選ぶと、Windows と Linux の Setup はそれぞれ新規インストールか更新かを表示します。各プログラムは名前・フォルダー・ショートカット・アンインストーラー・更新チェックを個別に保ちます。上の表の個別ファイル（Setup、Portable、パッケージ）はすべてリリースページの `…-All-Files.zip` に入っています。
 
 **🎒 Linux と Mac のポータブル版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(または `-arm64-`)はファイル 1 つだけ。実行可能にして(`chmod +x`、または *プロパティ → 実行を許可*)ダブルクリックするだけで、インストール不要です。Mac では `…-Python-Tkinter-macos-arm64-Portable.zip` を展開して `SteamIdleAutomation.app` を起動します(初回は Apple の署名がないため 右クリック → **開く**)。
 
@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | わかりやすいセーブデータ編集、20 本のチートメニュー、専用 GitHub リポジトリの MOD(オフラインゲームのみ) | ✅ |
 | 4.0.1 | デザイン、回る光、なめらかなスクロールを備えた新しい Python ウィンドウ (Qt)。従来のウィンドウも引き続き利用可能 | ✅ |
 | 4.0.2 | 自分の Steam アカウントをパスワードなしで切り替え。リストと設定はアカウントごとに別々 | ✅ |
+| 4.0.3 | Linux 用のアニメーション付き Setup を 1 つに：両プログラム、x86_64 と ARM64 を 1 ファイルで | ✅ |
+| 4.0.4 | トレーディングカード、インベントリ、コミュニティマーケットをひとつのウィンドウに:価格、ジェムの価値、足りないカード、売却はあなたの「はい」の後だけ | ✅ |
 
 ## コミュニティ
 

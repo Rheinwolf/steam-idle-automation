@@ -5,6 +5,13 @@ Besides idling, both programs bring a small toolbox. Most of it is in **⚙ Sett
 ## 🃏 Trading cards (3.1.5)
 Idles games that still have card drops and checks your badges page every 20 minutes (`cards_check_minutes`). 4 games at once by default (`cards_parallel`). Needs the Free Packages login.
 
+4.0.4: **Farm cards in your order:** seven orders (fewest drops, least played, random …) and an optional warm-up that first runs many games side by side until their cards can drop.
+
+## 🛒 Inventory & market (4.0.4)
+- **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
+- **Selling only after your yes:** it is switched off until you allow it. Then you see the exact list with prices and confirm it, and Steam asks once more in its own phone app. One copy of every item and all foil cards stay, expensive items are only offered one at a time, there is a daily limit, and a sale whose answer got lost is never repeated.
+- **Adjustable:** price rule, lowest price, pauses, limits and more (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Tested with sample data, not yet with a real sale on Steam.
+
 ## 💖 Wishlist and deal alarm (3.1.9)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 

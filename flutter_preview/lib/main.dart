@@ -86,7 +86,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.0.2';
+const String kAppVersion = '4.0.4';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1112,7 +1112,7 @@ class _PreviewShellState extends State<PreviewShell>
     return {'ok': false, 'error': 'unknown action'};
   }
 
-  // -- AI assistants (v3.9.9) --------------------------------------------------
+  // -- AI assistants (v4.0.3) --------------------------------------------------
   late final AiController _ai = AiController(
     bridge: this,
     version: kAppVersion,
@@ -15954,7 +15954,7 @@ class _PreviewShellState extends State<PreviewShell>
               maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
             ),
           ]),
-          // Card 12 (v3.9.9): AI assistants (MCP)
+          // Card 12 (v4.0.3): AI assistants (MCP)
           _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
             AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),

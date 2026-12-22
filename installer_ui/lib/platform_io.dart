@@ -1,4 +1,4 @@
-// Desktop: the real Windows backend (or the demo with --demo / off Windows).
+// Desktop: the real Windows or Linux backend (or the demo with --demo).
 
 import 'dart:convert';
 import 'dart:io';
@@ -8,6 +8,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'backend.dart';
 import 'backend_io.dart';
+import 'backend_linux.dart';
 
 /// `--name value` or `--name=value` from the command line.
 String? argValue(List<String> args, String name) {
@@ -38,16 +39,46 @@ class _WindowedBackend extends WindowsBackend {
   Future<void> startDrag() => windowManager.startDragging();
 }
 
+class _LinuxWindowedBackend extends LinuxBackend with WindowListener {
+  _LinuxWindowedBackend(super.info);
+
+  @override
+  Future<void> minimize() => windowManager.minimize();
+
+  @override
+  Future<void> startDrag() => windowManager.startDragging();
+
+  // Alt+F4 or "Close" in the taskbar: ask like the ✕ button, and never stop a
+  // running installation halfway.
+  @override
+  void onWindowClose() => onCloseRequest?.call();
+}
+
+/// Tells setup.sh that the window is really on the screen. If this file does
+/// not appear, setup.sh ends the window and shows the classic menu instead.
+Future<void> reportReady(List<String> args) async {
+  final path = argValue(args, 'ready');
+  if (path == null) return;
+  await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
+  File(path).writeAsStringSync('ok');
+}
+
 Future<SetupBackend> createBackend(List<String> args) async {
   final lang = argValue(args, 'lang') ?? (Platform.localeName.toLowerCase().startsWith('de') ? 'de' : 'en');
   final info = SetupInfo(
     version: argValue(args, 'version') ?? '0.0.0',
     arch: argValue(args, 'arch') == 'arm64' ? 'arm64' : 'x64',
-    osName: Platform.isWindows ? windowsName() : Platform.operatingSystem,
+    osName: Platform.isWindows ? windowsName() : (Platform.isLinux ? linuxName() : Platform.operatingSystem),
     german: lang == 'de',
     payload: argValue(args, 'payload') ?? '',
     selfTest: args.contains('--selftest'),
+    autopilot: args.contains('--autopilot'),
   );
+  if (Platform.isLinux && !args.contains('--demo')) {
+    final backend = _LinuxWindowedBackend(info);
+    windowManager.addListener(backend);
+    return backend;
+  }
   if (args.contains('--demo') || !Platform.isWindows) return DemoBackend(info: info);
   final py = int.tryParse(argValue(args, 'py-files') ?? '') ?? 0;
   final fl = int.tryParse(argValue(args, 'fl-files') ?? '') ?? 0;
@@ -111,7 +142,7 @@ Future<SetupBackend> createBackend(List<String> args) async {
 }
 
 Future<void> initWindow() async {
-  if (!Platform.isWindows) return;
+  if (!Platform.isWindows && !Platform.isLinux) return;
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
   const options = WindowOptions(
@@ -122,6 +153,7 @@ Future<void> initWindow() async {
     titleBarStyle: TitleBarStyle.hidden,
     backgroundColor: Color(0xFF0B111B),
   );
+  if (Platform.isLinux) await windowManager.setPreventClose(true);
   await windowManager.waitUntilReadyToShow(options, () async {
     await windowManager.show();
     await windowManager.focus();

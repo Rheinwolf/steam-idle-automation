@@ -73,7 +73,7 @@ class ReleaseNotesTest(unittest.TestCase):
         text = release_notes.build("1.2.3", "o/r", self.root)
         text = release_notes.add_links(text, "1.2.3", "o/r", {f"SteamIdleAutomation-v1.2.3-{n}" for n in release_notes.LATER})
         files = re.findall(r'/v1\.2\.3/([^"]+)"', text)
-        self.assertEqual(len(files), 12)
+        self.assertEqual(len(files), 11)
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         keep = script[script.index("keep() {"):script.index("\n}\n") + 3]
         gone = ["Python-Tkinter-Portable.exe", "Flutter-Dart-Portable.zip", "Flutter-Dart-windows-arm64-Portable.zip",
@@ -141,7 +141,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn("GH_REPO: ${{ github.repository }}", job)
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         self.assertLess(script.index("-All-Files.zip\" --clobber"), script.index("-X DELETE"))
-        for kept in ("*-Windows-Setup.exe", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
+        for kept in ("*-Windows-Setup.exe", "*-Linux-Setup.run", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
                      "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb"):
             self.assertIn(kept, script)
         repack = (WORKFLOW.parent / "repack-release.yml").read_text(encoding="utf-8")

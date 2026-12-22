@@ -5,6 +5,13 @@ Além do idle, os dois programas trazem uma pequena caixa de ferramentas, quase 
 ## 🃏 Cartas colecionáveis (3.1.5)
 Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias a cada 20 minutos (`cards_check_minutes`). 4 jogos ao mesmo tempo por padrão (`cards_parallel`). Precisa do login de Free Packages.
 
+4.0.4: **Obtenha cartas na sua ordem:** sete ordens (menos cartas restantes, menos jogado, aleatório …) e um aquecimento opcional que primeiro roda muitos jogos lado a lado até que as cartas possam cair.
+
+## 🛒 Inventário e mercado (4.0.4)
+- **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
+- **Só vende depois do seu sim:** fica desligado até você permitir. Depois você vê a lista exata com os preços e confirma, e o Steam pergunta mais uma vez no próprio app do celular. Uma cópia de cada item e todas as cartas brilhantes ficam, itens caros só são oferecidos um por vez, há um limite diário, e uma venda cuja resposta se perdeu nunca é repetida.
+- **Ajustável:** regra de preço, preço mínimo, pausas, limites e mais (`market_*`, `cards_order`, `cards_warmup_*` em `config.json`). Testado com dados de exemplo, ainda não com uma venda real no Steam.
+
 ## 💖 Lista de desejos e alarme de ofertas (3.1.9)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 

@@ -108,6 +108,26 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
+| `cards_order` | fewest_drops | Volgorde: `fewest_drops` minste drops eerst, `most_drops` meeste drops eerst, `least_played` minst gespeeld eerst, `most_played` meest gespeeld eerst, `name` op naam, `appid` op AppID, `random` willekeurig (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit) / Spellen tegelijk tijdens het opwarmen (4.0.4) |
+| `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (4.0.4) |
+| `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (4.0.4) |
+| `market_undercut` | 1 | Onderbieden met (cent) (4.0.4) |
+| `market_adjust_percent` | 0 | Prijs verhogen of verlagen (%) (4.0.4) |
+| `market_min_price` | 0.05 | Laagste prijs die de koper betaalt (4.0.4) |
+| `market_review_above` | 2 | Boven deze prijs alleen één voor één (0 = uit) (4.0.4) |
+| `market_keep_copies` | 1 | Exemplaren van elk voorwerp die blijven (4.0.4) |
+| `market_keep_foil` | on | Glimmende kaarten nooit verkopen (4.0.4) |
+| `market_kinds` | card | “Voorstellen” kiest: `card` Kaart, `foil` Glimmende kaart, `booster` Boosterpack, `background` Achtergrond, `emoticon` Emoticon, `gems` Edelstenen, `other` Overig (4.0.4) |
+| `market_exclude` | "" | Voorwerpen van deze spellen nooit verkopen (AppID's) (4.0.4) |
+| `market_daily_items` | 50 | Hoogstens stuks per dag (0 = geen limiet) (4.0.4) |
+| `market_daily_value` | 0 | Hoogstens bedrag per dag (0 = geen limiet) (4.0.4) |
+| `market_price_pause` | 4 | Pauze tussen prijzen (seconden) (4.0.4) |
+| `market_sell_pause` | 5 | Pauze tussen verkopen (seconden) (4.0.4) |
+| `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (4.0.4) |
+| `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (4.0.4) |
+| `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (4.0.4) |
+| `market_destroy_enabled` | off | Edelstenen en badges toestaan (onomkeerbaar) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

@@ -5,6 +5,13 @@ Poza idlowaniem oba programy mają małą skrzynkę narzędzi, głównie w **⚙
 ## 🃏 Karty kolekcjonerskie (3.1.5)
 Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę odznak (`cards_check_minutes`). Domyślnie 4 gry naraz (`cards_parallel`). Wymaga logowania Free Packages.
 
+4.0.4: **Zdobywanie kart w twojej kolejności:** siedem kolejności (najmniej kart do zdobycia, najmniej grane, losowo …) i opcjonalna rozgrzewka, w której najpierw wiele gier działa obok siebie, aż ich karty mogą wypaść.
+
+## 🛒 Ekwipunek i rynek (4.0.4)
+- **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
+- **Sprzedaż tylko po twoim „tak”:** jest wyłączona, dopóki na nią nie pozwolisz. Potem widzisz dokładną listę z cenami i ją potwierdzasz, a Steam pyta jeszcze raz we własnej aplikacji na telefon. Zostaje jeden egzemplarz każdego przedmiotu i wszystkie karty foliowane, drogie przedmioty są wystawiane tylko pojedynczo, jest dzienny limit, a sprzedaż bez odpowiedzi nigdy nie jest powtarzana.
+- **Do ustawienia:** reguła ceny, najniższa cena, przerwy, limity i więcej (`market_*`, `cards_order`, `cards_warmup_*` w `config.json`). Sprawdzone na przykładowych danych, jeszcze nie przy prawdziwej sprzedaży na Steam.
+
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

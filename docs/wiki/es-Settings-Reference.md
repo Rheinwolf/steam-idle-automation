@@ -108,6 +108,26 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | Clave | Defecto | Significado |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cromos |
+| `cards_order` | fewest_drops | Orden: `fewest_drops` primero los de menos cromos pendientes, `most_drops` primero los de más cromos pendientes, `least_played` primero los menos jugados, `most_played` primero los más jugados, `name` por nombre, `appid` por AppID, `random` aleatorio (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado) / Juegos a la vez durante el calentamiento (4.0.4) |
+| `market_sell_enabled` | off | Permitir vender (siempre con vista previa y pregunta) (4.0.4) |
+| `market_strategy` | lowest | Regla de precio: `lowest` igual que la oferta más barata, `undercut` justo por debajo de la oferta más barata, `median` mediana de las ventas recientes, `higher` el mayor entre oferta y mediana (4.0.4) |
+| `market_undercut` | 1 | Rebajar en (céntimos) (4.0.4) |
+| `market_adjust_percent` | 0 | Subir o bajar el precio (%) (4.0.4) |
+| `market_min_price` | 0.05 | Precio mínimo que paga el comprador (4.0.4) |
+| `market_review_above` | 2 | Por encima de este precio, solo de uno en uno (0 = desactivado) (4.0.4) |
+| `market_keep_copies` | 1 | Copias de cada artículo que se quedan (4.0.4) |
+| `market_keep_foil` | on | No vender nunca cromos reflectantes (4.0.4) |
+| `market_kinds` | card | «Sugerir» elige: `card` Cromo, `foil` Cromo reflectante, `booster` Paquete de refuerzo, `background` Fondo, `emoticon` Emoticono, `gems` Gemas, `other` Otro (4.0.4) |
+| `market_exclude` | "" | No vender nunca artículos de estos juegos (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Unidades al día como máximo (0 = sin límite) (4.0.4) |
+| `market_daily_value` | 0 | Importe al día como máximo (0 = sin límite) (4.0.4) |
+| `market_price_pause` | 4 | Pausa entre precios (segundos) (4.0.4) |
+| `market_sell_pause` | 5 | Pausa entre ventas (segundos) (4.0.4) |
+| `market_backoff_minutes` | 5 | Espera tras «demasiadas solicitudes» (minutos) (4.0.4) |
+| `market_price_hours` | 12 | Usar un precio durante (horas) (4.0.4) |
+| `market_currency` | 3 | Moneda mientras no se conozca la cartera (4.0.4) |
+| `market_destroy_enabled` | off | Permitir gemas e insignias (no se puede deshacer) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

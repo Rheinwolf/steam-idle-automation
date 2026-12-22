@@ -108,6 +108,26 @@
 | Ключ | Типово | Значення |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | колекційні картки |
+| `cards_order` | fewest_drops | Порядок: `fewest_drops` спершу з найменшим залишком карток, `most_drops` спершу з найбільшим залишком карток, `least_played` спершу найменше зіграні, `most_played` спершу найбільше зіграні, `name` за назвою, `appid` за AppID, `random` випадково (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Розігрів: спершу запускати разом ігри, де менше стільки годин (0 = вимк.) / Ігор одночасно під час розігріву (4.0.4) |
+| `market_sell_enabled` | off | Дозволити продаж (завжди з переглядом і запитанням) (4.0.4) |
+| `market_strategy` | lowest | Правило ціни: `lowest` як найдешевша пропозиція, `undercut` трохи нижче найдешевшої пропозиції, `median` медіана останніх продажів, `higher` більше з пропозиції та медіани (4.0.4) |
+| `market_undercut` | 1 | Знизити на (соті) (4.0.4) |
+| `market_adjust_percent` | 0 | Підвищити або знизити ціну (%) (4.0.4) |
+| `market_min_price` | 0.05 | Найнижча ціна для покупця (4.0.4) |
+| `market_review_above` | 2 | Понад цю ціну лише по одному (0 = вимк.) (4.0.4) |
+| `market_keep_copies` | 1 | Скільки примірників кожного предмета залишати (4.0.4) |
+| `market_keep_foil` | on | Ніколи не продавати металеві картки (4.0.4) |
+| `market_kinds` | card | «Запропонувати» вибирає: `card` Картка, `foil` Металева картка, `booster` Набір карток, `background` Тло, `emoticon` Смайлик, `gems` Самоцвіти, `other` Інше (4.0.4) |
+| `market_exclude` | "" | Ніколи не продавати предмети цих ігор (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Не більше штук на день (0 = без обмеження) (4.0.4) |
+| `market_daily_value` | 0 | Не більше суми на день (0 = без обмеження) (4.0.4) |
+| `market_price_pause` | 4 | Пауза між цінами (секунди) (4.0.4) |
+| `market_sell_pause` | 5 | Пауза між продажами (секунди) (4.0.4) |
+| `market_backoff_minutes` | 5 | Очікування після «забагато запитів» (хвилини) (4.0.4) |
+| `market_price_hours` | 12 | Використовувати ціну протягом (годин) (4.0.4) |
+| `market_currency` | 3 | Валюта, поки гаманець невідомий (4.0.4) |
+| `market_destroy_enabled` | off | Дозволити самоцвіти та значки (незворотно) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

@@ -108,6 +108,26 @@
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集换式卡牌 |
+| `cards_order` | fewest_drops | 顺序: `fewest_drops` 剩余掉落最少的优先, `most_drops` 剩余掉落最多的优先, `least_played` 游玩最少的优先, `most_played` 游玩最多的优先, `name` 按名称, `appid` 按 AppID, `random` 随机 (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 预热：先一起运行低于此小时数的游戏（0 = 关闭） / 预热时同时运行的游戏数 (4.0.4) |
+| `market_sell_enabled` | off | 允许出售（始终有预览和确认） (4.0.4) |
+| `market_strategy` | lowest | 价格规则: `lowest` 与最低报价相同, `undercut` 略低于最低报价, `median` 近期成交的中位数, `higher` 报价与中位数中较高者 (4.0.4) |
+| `market_undercut` | 1 | 低于最低价（百分之一单位） (4.0.4) |
+| `market_adjust_percent` | 0 | 提高或降低价格（%） (4.0.4) |
+| `market_min_price` | 0.05 | 买家支付的最低价格 (4.0.4) |
+| `market_review_above` | 2 | 高于此价格只能逐件出售（0 = 关闭） (4.0.4) |
+| `market_keep_copies` | 1 | 每种物品保留的数量 (4.0.4) |
+| `market_keep_foil` | on | 从不出售闪亮卡牌 (4.0.4) |
+| `market_kinds` | card | “推荐选择”包括: `card` 卡牌, `foil` 闪亮卡牌, `booster` 补充包, `background` 背景, `emoticon` 表情, `gems` 宝石, `other` 其他 (4.0.4) |
+| `market_exclude` | "" | 从不出售这些游戏的物品（AppID） (4.0.4) |
+| `market_daily_items` | 50 | 每天最多件数（0 = 不限） (4.0.4) |
+| `market_daily_value` | 0 | 每天最多金额（0 = 不限） (4.0.4) |
+| `market_price_pause` | 4 | 价格查询间隔（秒） (4.0.4) |
+| `market_sell_pause` | 5 | 出售间隔（秒） (4.0.4) |
+| `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (4.0.4) |
+| `market_price_hours` | 12 | 价格有效时间（小时） (4.0.4) |
+| `market_currency` | 3 | 钱包未知时使用的货币 (4.0.4) |
+| `market_destroy_enabled` | off | 允许宝石和徽章操作（无法撤销） (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

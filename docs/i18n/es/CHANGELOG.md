@@ -9,6 +9,22 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.4] – 2026-12-22
+
+### Añadido – Cromos, inventario y mercado de la comunidad en una sola ventana
+- **Inventario y mercado** (junto a los cromos): todos tus objetos de Steam con la oferta más barata, lo que recibes tras las comisiones de Steam, su valor en gemas y si rinde más vender o convertir en gemas. Las insignias muestran qué cromos faltan y cuánto cuestan. Tus propias ofertas se comparan con la más barata.
+- **Solo se vende tras tu sí:** está desactivado hasta que lo permitas. Después ves la lista exacta con precios y la confirmas, y Steam pregunta otra vez en su propia app del móvil. Se queda una copia de cada objeto y todos los cromos reflectantes, los objetos caros solo se ofrecen de uno en uno, hay un límite diario y una venta cuya respuesta se perdió nunca se repite.
+- **Consigue cromos en tu orden:** siete órdenes (menos cromos restantes, menos jugado, aleatorio …) y un calentamiento opcional que primero ejecuta muchos juegos a la vez hasta que puedan soltar cromos.
+- **Ajustable:** regla de precio, precio mínimo, pausas, límites y más (`market_*`, `cards_order`, `cards_warmup_*` en `config.json`). Probado con datos de ejemplo, todavía no con una venta real en Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Nuevo – Un Setup animado para Linux
+- **Un archivo en lugar de dos:** `…-Linux-Setup.run` contiene ambos programas para x86_64 y ARM64 y elige solo los correctos. Antes había una descarga por procesador.
+- **La ventana animada de Windows:** los mismos cinco pasos con el logotipo 3D, instalación o actualización por programa (de qué versión a cuál), lista de archivos en vivo, acceso directo en el escritorio por programa y botón de inicio al final.
+- **También funciona sin ella:** sin escritorio, sin GTK 3 o si la ventana no se abre, aparece el menú sencillo. `--yes`, `--all`, `--python` y `--flutter` funcionan como antes, `--classic` pide el menú sencillo.
+- **Más limpio:** al desinstalar en Linux también se quita el acceso directo del escritorio, y un Setup ya no corta la conexión de un asistente de IA.
+
 ## [4.0.2] – 2026-12-21
 
 ### Añadido – Cambiar entre tus cuentas de Steam sin contraseña

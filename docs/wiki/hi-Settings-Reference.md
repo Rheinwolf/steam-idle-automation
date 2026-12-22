@@ -108,6 +108,26 @@
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ट्रेडिंग कार्ड |
+| `cards_order` | fewest_drops | क्रम: `fewest_drops` सबसे कम बचे ड्रॉप पहले, `most_drops` सबसे अधिक बचे ड्रॉप पहले, `least_played` सबसे कम खेले गए पहले, `most_played` सबसे अधिक खेले गए पहले, `name` नाम से, `appid` AppID से, `random` यादृच्छिक (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | वार्म-अप: पहले इतने घंटों से कम वाले गेम साथ चलाएँ (0 = बंद) / वार्म-अप में एक साथ गेम (4.0.4) |
+| `market_sell_enabled` | off | बेचने की अनुमति दें (हमेशा पूर्वावलोकन और पुष्टि के साथ) (4.0.4) |
+| `market_strategy` | lowest | मूल्य नियम: `lowest` सबसे सस्ते प्रस्ताव जितना, `undercut` सबसे सस्ते प्रस्ताव से थोड़ा कम, `median` हाल की बिक्री का माध्यक, `higher` प्रस्ताव और माध्यक में से अधिक (4.0.4) |
+| `market_undercut` | 1 | इतना कम रखें (सौवाँ भाग) (4.0.4) |
+| `market_adjust_percent` | 0 | मूल्य बढ़ाएँ या घटाएँ (%) (4.0.4) |
+| `market_min_price` | 0.05 | ख़रीदार का न्यूनतम मूल्य (4.0.4) |
+| `market_review_above` | 2 | इस मूल्य से ऊपर केवल एक-एक (0 = बंद) (4.0.4) |
+| `market_keep_copies` | 1 | हर आइटम की रखी जाने वाली प्रतियाँ (4.0.4) |
+| `market_keep_foil` | on | फ़ॉइल कार्ड कभी न बेचें (4.0.4) |
+| `market_kinds` | card | “सुझाव दें” चुनता है: `card` कार्ड, `foil` फ़ॉइल कार्ड, `booster` बूस्टर पैक, `background` पृष्ठभूमि, `emoticon` इमोटिकॉन, `gems` रत्न, `other` अन्य (4.0.4) |
+| `market_exclude` | "" | इन गेम के आइटम कभी न बेचें (AppID) (4.0.4) |
+| `market_daily_items` | 50 | प्रतिदिन अधिकतम नग (0 = कोई सीमा नहीं) (4.0.4) |
+| `market_daily_value` | 0 | प्रतिदिन अधिकतम राशि (0 = कोई सीमा नहीं) (4.0.4) |
+| `market_price_pause` | 4 | मूल्यों के बीच विराम (सेकंड) (4.0.4) |
+| `market_sell_pause` | 5 | बिक्री के बीच विराम (सेकंड) (4.0.4) |
+| `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
+| `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
+| `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
+| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
