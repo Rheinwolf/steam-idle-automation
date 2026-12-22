@@ -17,16 +17,16 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import beat_times, config as cfg, game_cheats, slot_share
+from .. import beat_times, config as cfg, family, game_cheats, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
-from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
+from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
 from . import gpu_guard
 from .achievements_dialog import ask_own_price, ask_text
 from .common import apply_scrolling, clamp, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
-from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
+from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
 from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
@@ -34,7 +34,7 @@ from .storage_dialog import open_preview
 from .tables import ColumnSearch, ListDelegate, StatCard
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
-                (KIND_EXTRA, "include_extra"))
+                (KIND_FAMILY, "include_family"), (KIND_EXTRA, "include_extra"))
 ORDERS = {PLAYTIME: ("playtime_order", "pt_order_", PT_ORDER_MODES, PT_ORDER_RANDOM),
           ACHIEVEMENTS: ("achievements_order", "ach_order_", ACH_ORDER_MODES, ACH_ORDER_RANDOM)}
 SLOT_KEYS = {PLAYTIME: "max_parallel", ACHIEVEMENTS: "achievements_max_parallel"}
@@ -218,7 +218,7 @@ class OverviewPage(QWidget):
         self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
         hh = self.table.horizontalHeader()
         hh.setSectionResizeMode(COL_NAME, QHeaderView.ResizeMode.Stretch)
-        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
+        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_OWNER, 130), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
                            (COL_STATE, 170)):
             hh.setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
             self.table.setColumnWidth(col, width)
@@ -229,6 +229,8 @@ class OverviewPage(QWidget):
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
         self.table.setColumnHidden(COL_BEAT, True)   # until a time is known
+        self.table.setColumnHidden(COL_OWNER, True)  # until something is borrowed
+        self.kind_boxes[KIND_FAMILY].hide()
         rows = self.model.rows
         self.visible_rows = VisibleRows(self.table, win.pictures, lambda i: rows()[i].appid if i < len(rows()) else None,
                                         self._scrolling)
@@ -307,17 +309,19 @@ class OverviewPage(QWidget):
         achievements = self.mode == ACHIEVEMENTS
         self.model.set_rows(snap.view.rows, achievements=achievements, loading=snap.loading,
                             endless=self.win.t("endless_label") if state.endless else "")
-        self._show_beat_column()
+        self._show_extra_columns()
         self._update_numbers()
 
-    def _show_beat_column(self) -> None:
-        """The playthrough times only take room when they are wanted and at least one is known."""
-        hidden = not (self.win.settings.beat_column and beat_times.any_shown())
-        if self.table.isColumnHidden(COL_BEAT) != hidden:
-            if hidden:
-                self.column_search.boxes[COL_BEAT].clear()
-            self.table.setColumnHidden(COL_BEAT, hidden)
-            self.column_search.place()
+    def _show_extra_columns(self) -> None:
+        """Playthrough times and owners only take room when they are wanted and at least one is known."""
+        s = self.win.settings
+        for col, wanted in ((COL_BEAT, s.beat_column and beat_times.any_shown()), (COL_OWNER, family.shows_owner(s))):
+            if self.table.isColumnHidden(col) == bool(wanted):
+                if not wanted:
+                    self.column_search.boxes[col].clear()
+                self.table.setColumnHidden(col, not wanted)
+                self.column_search.place()
+        self.kind_boxes[KIND_FAMILY].setVisible(family.borrowed_count(family.current()) > 0)
 
     def _state(self, mode: str) -> RunState:
         if self.last is None:

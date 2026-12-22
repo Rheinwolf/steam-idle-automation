@@ -14,14 +14,14 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 
-from .. import beat_times, column_filter
-from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
+from .. import beat_times, column_filter, family
+from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ORDER, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
 
-COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(7)
-COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE)
-COLUMN_KEYS = ("name", "appid", "kind", "played", "beat", "progress", "state")
+COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(8)
+COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE)
+COLUMN_KEYS = ("name", "appid", "kind", "owner", "played", "beat", "progress", "state")
 CELL_ROLE = Qt.ItemDataRole.UserRole + 4       # (text, right aligned, colour or "", progress) in one call
 ROW_ROLE = Qt.ItemDataRole.UserRole + 5        # the Row itself
 NO_SORT = -1                                   # the order in which the games are worked through
@@ -34,13 +34,13 @@ class LibraryModel(QAbstractTableModel):
         self._all: list[Row] = []
         self._rows: list[Row] = []
         self._headers = [tr("col_" + k) for k in COLUMN_KEYS]
-        self._kind_text = {k: tr("kind_" + k) for k in (KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA)}
+        self._kind_text = {k: tr("kind_" + k) for k in (KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA, KIND_FAMILY)}
         self.achievements = False
         self.loading = False
         self.endless = ""
         self.sort_column, self.sort_reverse = NO_SORT, False
         self.needle = ""
-        self.kinds = {KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA}
+        self.kinds = {KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA, KIND_FAMILY}
         self.tab = ACH_TAB_ALL
         self.pictures = None                   # list_pictures.Pictures: names who made a picture
         self.queries: dict[int, str] = {}      # column -> text of its own search box
@@ -81,6 +81,7 @@ class LibraryModel(QAbstractTableModel):
 
     def _sort_key(self) -> Callable[[Row], object]:
         return {COL_NAME: lambda r: r.name.casefold(), COL_APPID: lambda r: r.appid, COL_KIND: lambda r: r.kind,
+                COL_OWNER: lambda r: family.owner_text(r.appid).casefold(),
                 COL_PLAYED: lambda r: r.played_hours, COL_BEAT: lambda r: beat_times.shown(r.appid), COL_PROGRESS: lambda r: r.fraction,
                 COL_STATE: lambda r: (ORDER[r.state], r.state)}[self.sort_column]
 
@@ -134,6 +135,8 @@ class LibraryModel(QAbstractTableModel):
             return str(r.appid)
         if c == COL_KIND:
             return self._kind_text.get(r.kind, r.kind)
+        if c == COL_OWNER:
+            return family.owner_text(r.appid)
         if c == COL_PLAYED:
             return f"{r.played_hours:,.1f}"
         if c == COL_BEAT:
@@ -156,7 +159,10 @@ class LibraryModel(QAbstractTableModel):
             return r
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_NAME:
             author = self.pictures.author(r.appid) if self.pictures is not None else ""
-            return f"{r.name}\nAppID {r.appid}" + (f"\n{self._t('pic_by', name=author)}" if author else "")
+            return "\n".join(filter(None, (r.name, f"AppID {r.appid}", family.tip(self._t, r.appid),
+                                           self._t("pic_by", name=author) if author else "")))
+        if role == Qt.ItemDataRole.ToolTipRole and c in (COL_KIND, COL_OWNER):
+            return family.tip(self._t, r.appid) or None
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_BEAT:
             return beat_times.tip(self._t, r.appid) or None
         return None

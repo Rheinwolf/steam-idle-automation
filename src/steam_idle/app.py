@@ -69,8 +69,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            stream_all_kinds, cached_kinds_view, rewalk_free_searches, verify_session, internet_available,
                            wait_for_internet)
 from .i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, TEXTS, Translator, decimal_comma, steam_language
-from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
-                      fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
+from .library import (KIND_FAMILY, KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
+                      fetch_library, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo)
 from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
                        count_achievement_tabs, filter_achievement_tab, without_protected,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
@@ -88,6 +88,7 @@ from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .slot_share_ui import SlotShareMixin
+from .family_ui import FamilyMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update
@@ -388,12 +389,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
-        ["group_extras", "pace_group", "share_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
-        ["group_library", "group_extras", "pace_group", "share_group", "editor_group"],
+        ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -437,7 +438,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, SlotShareMixin, ServerModeMixin):
+class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -781,7 +782,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         filters.pack(fill="x", pady=(14, 6))
         ttk.Label(filters, text=t("library"), style="Section.TLabel").pack(side="left")
         ttk.Label(filters, text="   " + t("filter_label"), style="Muted.TLabel").pack(side="left")
-        for key in ("include_games", "include_free", "include_apps", "include_extra"):
+        for key in ("include_games", "include_free", "include_apps", "include_family", "include_extra"):
             self.vars[key] = tk.BooleanVar(value=getattr(self.settings, key))
             ttk.Checkbutton(filters, text=t(key), variable=self.vars[key], command=self._filters_changed
                             ).pack(side="left", padx=(8, 0))
@@ -1552,6 +1553,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self._build_editor_group(inner)
         self._build_pace_group(inner)
         self._build_share_group(inner)
+        self._build_family_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
@@ -2288,7 +2290,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             self._update_ach_tab_buttons(count_achievement_tabs(view.rows))
             rows = []
             for row in filter_achievement_tab(view.rows, self._ach_status_tab):
-                state = t(self.ROW_KEYS[row.state])
+                state = self._row_state(row)
                 if row.state == ROW_RUNNING and row.detail:
                     state = t(self.STATE_KEYS.get(row.detail, "state_achievements"))
                 if row.state == ROW_NO_ACHIEVEMENTS:
@@ -2303,7 +2305,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                     bar = progress_bar(row.fraction)
                 tag = {ROW_RUNNING: "running", ROW_CHECKED: "checked", ROW_DONE: "done",
                        ROW_NO_ACHIEVEMENTS: "muted", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
-                rows.append((str(row.appid), (row.name, t("kind_" + row.kind), metric,
+                rows.append((str(row.appid), (row.name, self._kind_label(row), metric,
                                               beat_times.text(beat_times.shown(row.appid)), bar, state),
                              (tag,) if tag else ()))
             self._show_rows(rows)
@@ -2317,14 +2319,14 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                                 total=view.counted, all=len(view.rows)))
         rows = []
         for row in view.rows:
-            state = t(self.ROW_KEYS[row.state])
+            state = self._row_state(row)
             if row.state == ROW_RUNNING and row.detail:
                 state = t(self.STATE_KEYS.get(row.detail, "state_running"))
             target = row.target
             played = f"{row.played_hours:.1f}" + (f" / {target:.1f}".rstrip("0").rstrip(".") if target > 0 else "")
             bar = t("endless_label") if (row.state == ROW_RUNNING and snap and snap.endless) else progress_bar(row.fraction)
             tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
-            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played,
+            rows.append((str(row.appid), (row.name, self._kind_label(row), played,
                                           beat_times.text(beat_times.shown(row.appid)), bar, state),
                          (tag,) if tag else ()))
         self._show_rows(rows)
@@ -2879,7 +2881,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
 
     def _filters_changed(self) -> None:
         s = self.settings
-        for key in ("include_games", "include_free", "include_apps", "include_extra"):
+        for key in ("include_games", "include_free", "include_apps", "include_family", "include_extra"):
             setattr(s, key, bool(self.vars[key].get()))
         s.name_filter = self.vars["name_filter"].get()
         self._save_settings(s)
@@ -4830,6 +4832,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._family_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -5293,8 +5296,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 self.vars["price_status"].set("")
             self._apply_retarget()
             return
-        appids = [g.appid for g in games if g.kind != "free"]
-        free_ids = {g.appid for g in games if g.kind == "free"}
+        appids = [g.appid for g in games if g.kind not in (KIND_FREE, KIND_FAMILY)]
+        free_ids = {g.appid for g in games if g.kind in (KIND_FREE, KIND_FAMILY)}
         source, country, key = s.price_source, s.price_country, s.itad_key
         goal, cap = s.price_goal, s.price_max_hours
         data_dir, cache_dir = cfg.DATA_DIR, cfg.CACHE_DIR
@@ -5509,7 +5512,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             self.stats_status.set(self.t("stats_empty"))
             return
         s = self.settings
-        appids = [g.appid for g in games if g.kind != KIND_FREE]
+        appids = [g.appid for g in games if g.kind not in (KIND_FREE, KIND_FAMILY)]
         key, country = s.itad_key, s.price_country
         source = price_target.SOURCE_LOWEST if key.strip() else price_target.SOURCE_REGULAR
         self.stats_status.set(self.t("price_loading", count=len(appids)))
@@ -5587,11 +5590,12 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             self.status.set(self.t("loading"))
         self._render()
         settings = self.settings
+        borrowed = self._family_hook()
 
         def work():
             try:
                 games = fetch_library(settings.api_key, settings.steam_id, settings.steam_path,
-                                      settings.extra_appids, log=self.log)
+                                      settings.extra_appids, log=self.log, family=borrowed)
             except LibraryError as exc:
                 message = str(exc)  # "exc" is deleted when the except block ends
 
@@ -5631,6 +5635,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 self.games = merged
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
+                self._family_rules(merged, announce=not silent)
                 self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
@@ -5804,7 +5809,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         cat = self._catalog
         if cat is None or not cat.apps:
             return t("profile_catalog_wait")
-        owned = {g.appid for g in (self.games or [])}
+        owned = own_appids(self.games or [])
         rest = {a: c for a, c in cat.profile_candidates().items() if a not in owned}
         summ = profile_features.summarize(rest, self._profile_statuses)
         if not summ.open:
@@ -6706,7 +6711,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         """v3.6.3: the rows of the catalog statistics window (also used by tests)."""
         t, n = self.t, self._num
         cat = self._ensure_catalog()
-        owned = {g.appid for g in (self.games or [])}
+        owned = own_appids(self.games or [])
         st = catalog.stats(cat, owned)
         dec = "," if decimal_comma(self.t.language) else "."
         def pct(part: int, whole: int) -> str:
@@ -6743,9 +6748,10 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             rows = build_achievement_view(self.games or [], self.settings, self.ach_done, None,
                                           self.session_unlocked, False, self.session_ach_totals,
                                           random_seed=self._ach_random_seed).rows
-        owned: dict[int, tuple[int, Optional[int]]] = {g.appid: (0, None) for g in (self.games or [])}
+        owned: dict[int, tuple[int, Optional[int]]] = {a: (0, None) for a in own_appids(self.games or [])}
         for r in rows:
-            owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+            if r.kind != KIND_FAMILY:
+                owned[r.appid] = (r.unlocked or 0, r.total_achievements)
         known = self._free_cache.achievements
         free: list[tuple[int, str, Optional[int]]] = []
         for entry in self._free_cache.searches.values():
@@ -11504,7 +11510,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         ud = self._store_userdata
         if ud is None or not ud.owned_apps:
             return fallback
-        strict = set(ud.owned_apps) | {g.appid for g in (self.games or [])}
+        strict = set(ud.owned_apps) | own_appids(self.games or [])
         try:
             strict |= load_claimed(cfg.CLAIMED_FREE_FILE).appids
         except Exception:  # noqa: BLE001 – a broken history file must not break claiming
@@ -11656,7 +11662,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         if steam_cached is not None and (now - steam_cached[0]) < 30.0:
             owned_apps, owned_subs = steam_cached[1], steam_cached[2]
         else:
-            owned_apps = {g.appid for g in (self.games or [])}
+            owned_apps = own_appids(self.games or [])
             steam = find_steam_folder(self.settings.steam_path)
             if steam is not None:
                 owned_apps |= set(read_packageinfo(steam).keys())
@@ -12507,7 +12513,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 # Stage 1: Claim free packages continuously from the live-sorted full catalog!
                 if s.pipeline_claim:
                     steam = find_steam_folder(s.steam_path)
-                    owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
+                    owned_apps = own_appids(self.games or []) | set(read_packageinfo(steam).keys())
                     owned_subs = read_owned_package_ids(steam)
                     self._refresh_store_userdata(session)
                     if s.free_owned_from_steam and self._store_userdata is not None:
@@ -12686,7 +12692,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
 
                 # Build ordered probe list starting with the first cooldown-rejected item!
                 steam = find_steam_folder(s.steam_path)
-                owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
+                owned_apps = own_appids(self.games or []) | set(read_packageinfo(steam).keys())
                 owned_subs = read_owned_package_ids(steam)
                 if s.free_owned_from_steam and self._store_userdata is not None:
                     owned_apps |= self._store_userdata.owned_apps
@@ -13837,6 +13843,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._family_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()

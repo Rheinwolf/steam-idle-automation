@@ -1,0 +1,683 @@
+{
+ "about": "Steam family (v4.1.2): checked by tests/test_family.py and flutter_preview/test/family_test.dart. Made-up accounts and games.",
+ "now": 1800000000,
+ "me": "76561198000000001",
+ "defaults": {
+  "family_enabled": true,
+  "include_family": true,
+  "family_show_all": true,
+  "family_owner_column": true,
+  "family_playtime": true,
+  "family_idle": false,
+  "family_achievements": false,
+  "family_quiet_days": 14,
+  "family_min_copies": 1,
+  "family_max_parallel": 0,
+  "family_guard_own_days": 0,
+  "family_skip_members": [],
+  "family_refresh_hours": 24
+ },
+ "normalized": [
+  [
+   {
+    "family_quiet_days": 9999,
+    "family_min_copies": 0,
+    "family_max_parallel": -3,
+    "family_refresh_hours": "abc"
+   },
+   {
+    "family_quiet_days": 365,
+    "family_min_copies": 1,
+    "family_max_parallel": 0,
+    "family_refresh_hours": 24
+   }
+  ],
+  [
+   {
+    "family_idle": "yes",
+    "family_skip_members": " Anna, ;Ben,anna"
+   },
+   {
+    "family_idle": false,
+    "family_skip_members": [
+     "Anna",
+     "Ben"
+    ]
+   }
+  ],
+  [
+   {
+    "family_idle": true,
+    "family_quiet_days": 0,
+    "family_min_copies": "3"
+   },
+   {
+    "family_idle": true,
+    "family_quiet_days": 0,
+    "family_min_copies": 3
+   }
+  ]
+ ],
+ "group": {
+  "response": {
+   "family_groupid": "4711",
+   "is_not_member_of_any_group": false,
+   "family_group": {
+    "name": "Test family",
+    "members": [
+     {
+      "steamid": "76561198000000001",
+      "role": 1
+     },
+     {
+      "steamid": "76561198000000002",
+      "role": 1
+     },
+     {
+      "steamid": "76561198000000003",
+      "role": 1
+     },
+     {
+      "steamid": "76561198000000004",
+      "role": 2
+     }
+    ]
+   }
+  }
+ },
+ "no_family": [
+  {
+   "response": {
+    "family_groupid": "0",
+    "is_not_member_of_any_group": true
+   }
+  }
+ ],
+ "bad_groups": [
+  {},
+  {
+   "response": []
+  },
+  {
+   "response": {}
+  },
+  {
+   "response": {
+    "family_groupid": "0"
+   }
+  }
+ ],
+ "library": {
+  "response": {
+   "apps": [
+    {
+     "appid": 10,
+     "name": "Mine alone",
+     "owner_steamids": [
+      "76561198000000001"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 20,
+     "name": "Anna's quiet game",
+     "owner_steamids": [
+      "76561198000000002"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 30,
+     "name": "Anna plays this",
+     "owner_steamids": [
+      "76561198000000002"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 40,
+     "name": "Two copies, one busy",
+     "owner_steamids": [
+      "76561198000000002",
+      "76561198000000003"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 50,
+     "name": "Two copies, both busy",
+     "owner_steamids": [
+      "76561198000000002",
+      "76561198000000003"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 60,
+     "name": "Shared by two",
+     "owner_steamids": [
+      "76561198000000001",
+      "76561198000000002"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 70,
+     "name": "Not for families",
+     "owner_steamids": [
+      "76561198000000002"
+     ],
+     "exclude_reason": 1
+    },
+    {
+     "appid": 80,
+     "name": "My private game",
+     "owner_steamids": [
+      "76561198000000001"
+     ],
+     "exclude_reason": 4
+    },
+    {
+     "appid": 90,
+     "name": "My key without sharing",
+     "owner_steamids": [
+      "76561198000000001"
+     ],
+     "exclude_reason": 1
+    },
+    {
+     "appid": 100,
+     "name": "Free game",
+     "owner_steamids": [
+      "76561198000000001"
+     ],
+     "exclude_reason": 3
+    },
+    {
+     "appid": 110,
+     "name": "Ben's never played",
+     "owner_steamids": [
+      "76561198000000003"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": 120,
+     "name": "Some Redistributable",
+     "owner_steamids": [
+      "76561198000000003"
+     ],
+     "exclude_reason": 0
+    },
+    {
+     "appid": "x",
+     "name": "broken"
+    },
+    "broken"
+   ]
+  }
+ },
+ "playtime": {
+  "response": {
+   "entries": [
+    {
+     "steamid": "76561198000000001",
+     "appid": 20,
+     "seconds_played": 7200,
+     "latest_played": 1797408000
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 20,
+     "seconds_played": 600,
+     "latest_played": 1796544000
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 30,
+     "seconds_played": 3600,
+     "latest_played": 1799827200
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 40,
+     "seconds_played": 3600,
+     "latest_played": 1799913600
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 50,
+     "seconds_played": 60,
+     "latest_played": 1799740800
+    },
+    {
+     "steamid": "76561198000000004",
+     "appid": 50,
+     "seconds_played": 60,
+     "latest_played": 1799654400
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 60,
+     "seconds_played": 60,
+     "latest_played": 1799913600
+    },
+    {
+     "steamid": "76561198000000004",
+     "appid": 60,
+     "seconds_played": 60,
+     "latest_played": 1799827200
+    },
+    {
+     "steamid": "76561198000000004",
+     "appid": 10,
+     "seconds_played": 60,
+     "latest_played": 1799913600
+    },
+    {
+     "steamid": "76561198000000002",
+     "appid": 20,
+     "seconds_played": 60,
+     "latest_played": 1796976000
+    }
+   ]
+  }
+ },
+ "names": {
+  "response": {
+   "players": [
+    {
+     "steamid": "76561198000000001",
+     "personaname": "Me"
+    },
+    {
+     "steamid": "76561198000000002",
+     "personaname": "Anna"
+    },
+    {
+     "steamid": "76561198000000003",
+     "personaname": "Ben"
+    }
+   ]
+  }
+ },
+ "borrowed": [
+  20,
+  30,
+  40,
+  50,
+  110,
+  120
+ ],
+ "owners": {
+  "20": [
+   "Anna"
+  ],
+  "40": [
+   "Anna",
+   "Ben"
+  ],
+  "999": []
+ },
+ "last_other": {
+  "20": [
+   "Anna",
+   1796976000
+  ],
+  "50": [
+   "Anna",
+   1799740800
+  ],
+  "110": null
+ },
+ "members": [
+  [
+   "Me",
+   true,
+   "adult",
+   5,
+   2,
+   1,
+   1
+  ],
+  [
+   "…0004",
+   false,
+   "child",
+   0,
+   0,
+   0,
+   3
+  ],
+  [
+   "Anna",
+   false,
+   "adult",
+   6,
+   5,
+   2,
+   0
+  ],
+  [
+   "Ben",
+   false,
+   "adult",
+   4,
+   4,
+   2,
+   0
+  ]
+ ],
+ "not_shared": {
+  "partner": [
+   "My key without sharing"
+  ],
+  "private": [
+   "My private game"
+  ]
+ },
+ "reasons": [
+  [
+   0,
+   ""
+  ],
+  [
+   1,
+   "partner"
+  ],
+  [
+   2,
+   "license"
+  ],
+  [
+   3,
+   "free"
+  ],
+  [
+   4,
+   "private"
+  ],
+  [
+   5,
+   "other"
+  ],
+  [
+   7,
+   "dlc"
+  ],
+  [
+   8,
+   "unreleased"
+  ],
+  [
+   9,
+   "parent"
+  ],
+  [
+   12,
+   "license"
+  ],
+  [
+   24,
+   "pending"
+  ],
+  [
+   25,
+   "refund"
+  ],
+  [
+   26,
+   "license"
+  ],
+  [
+   99,
+   "other"
+  ]
+ ],
+ "library_before": [
+  {
+   "appid": 10,
+   "name": "Mine alone",
+   "minutes": 100,
+   "kind": "game"
+  },
+  {
+   "appid": 20,
+   "name": "Anna's quiet game",
+   "minutes": 0,
+   "kind": "app"
+  },
+  {
+   "appid": 30,
+   "name": "Anna plays this",
+   "minutes": 5,
+   "kind": "extra"
+  },
+  {
+   "appid": 40,
+   "name": "Two copies, one busy",
+   "minutes": 9,
+   "kind": "game"
+  },
+  {
+   "appid": 60,
+   "name": "Shared by two",
+   "minutes": 1,
+   "kind": "game"
+  }
+ ],
+ "library_licensed": [
+  10,
+  60,
+  40
+ ],
+ "library_after": [
+  [
+   30,
+   "extra",
+   5
+  ],
+  [
+   20,
+   "family",
+   120
+  ],
+  [
+   110,
+   "family",
+   0
+  ],
+  [
+   10,
+   "game",
+   100
+  ],
+  [
+   60,
+   "game",
+   1
+  ],
+  [
+   50,
+   "family",
+   0
+  ],
+  [
+   40,
+   "game",
+   9
+  ]
+ ],
+ "library_after_played_only": [
+  [
+   30,
+   "extra",
+   5
+  ],
+  [
+   20,
+   "family",
+   120
+  ],
+  [
+   10,
+   "game",
+   100
+  ],
+  [
+   60,
+   "game",
+   1
+  ],
+  [
+   40,
+   "game",
+   9
+  ]
+ ],
+ "holds": [
+  {
+   "why": "switched off",
+   "options": {},
+   "held": {
+    "20": "off",
+    "30": "off",
+    "110": "off"
+   }
+  },
+  {
+   "why": "idle on, two weeks of quiet",
+   "options": {
+    "family_idle": true
+   },
+   "held": {
+    "20": "",
+    "30": "in_use",
+    "40": "",
+    "50": "in_use",
+    "110": "",
+    "10": "",
+    "60": ""
+   }
+  },
+  {
+   "why": "only achievements on",
+   "options": {
+    "family_achievements": true
+   },
+   "held": {
+    "20": "off"
+   },
+   "achievements": {
+    "20": "",
+    "30": "in_use"
+   }
+  },
+  {
+   "why": "one day of quiet",
+   "options": {
+    "family_idle": true,
+    "family_quiet_days": 1
+   },
+   "held": {
+    "30": "",
+    "50": "",
+    "40": ""
+   }
+  },
+  {
+   "why": "nobody is asked",
+   "options": {
+    "family_idle": true,
+    "family_quiet_days": 0
+   },
+   "held": {
+    "30": "",
+    "50": ""
+   }
+  },
+  {
+   "why": "two copies wanted",
+   "options": {
+    "family_idle": true,
+    "family_min_copies": 2
+   },
+   "held": {
+    "20": "copies",
+    "40": "",
+    "50": "in_use"
+   }
+  },
+  {
+   "why": "Anna is left out by name",
+   "options": {
+    "family_idle": true,
+    "family_skip_members": [
+     "ANNA"
+    ]
+   },
+   "held": {
+    "20": "member",
+    "40": "member",
+    "110": ""
+   }
+  },
+  {
+   "why": "Ben is left out by ID",
+   "options": {
+    "family_idle": true,
+    "family_skip_members": [
+     "76561198000000003"
+    ]
+   },
+   "held": {
+    "20": "",
+    "40": "member",
+    "110": "member"
+   }
+  },
+  {
+   "why": "own shared games, too",
+   "options": {
+    "family_guard_own_days": 7
+   },
+   "held": {
+    "60": "in_use",
+    "10": "in_use",
+    "20": "off"
+   }
+  },
+  {
+   "why": "playtimes unknown",
+   "options": {
+    "family_idle": true
+   },
+   "play_known": false,
+   "held": {
+    "20": "no_data",
+    "110": "no_data",
+    "10": ""
+   }
+  },
+  {
+   "why": "playtimes unknown but not needed",
+   "options": {
+    "family_idle": true,
+    "family_quiet_days": 0
+   },
+   "play_known": false,
+   "held": {
+    "20": ""
+   }
+  },
+  {
+   "why": "game no longer in the family",
+   "options": {
+    "family_idle": true
+   },
+   "held": {
+    "999": "no_data"
+   }
+  }
+ ]
+}
