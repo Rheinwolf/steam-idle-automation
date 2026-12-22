@@ -222,7 +222,8 @@ class LiveState:
 
 def load_state(path: Path) -> LiveState:
     try:
-        return LiveState.from_json(json.loads(Path(path).read_text(encoding="utf-8")))
+        with open(safe_store.inside(path.parent, path.name), encoding="utf-8") as file:
+            return LiveState.from_json(json.load(file))
     except (OSError, ValueError):
         return LiveState()
 
@@ -439,7 +440,6 @@ class LiveFinder:
 
     def save(self) -> None:
         try:
-            self._from.parent.mkdir(parents=True, exist_ok=True)
             safe_store.atomic_write_json(self._from, self._state.to_json(), indent=None)
         except OSError as exc:
             dlog_warn("free", f"live state not saved: {exc}")
