@@ -39,6 +39,7 @@ class QtToolsTest(unittest.TestCase):
         old = cfg.DATA_DIR
         cfg.set_data_dir(self.root / "data")
         self.addCleanup(cfg.set_data_dir, old)
+        self.addCleanup(cache_store.close_all)      # Windows deletes no open file
         self.asked, self.answer, self.said, self.typed = [], True, [], None
 
         def ask(_win, text, _title=""):
