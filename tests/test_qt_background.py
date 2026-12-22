@@ -348,10 +348,19 @@ class WindowTest(unittest.TestCase):
         self.win.setGeometry(40, 30, 1000, 640)
         self.spin()
         self.win.background.save_window()
-        self.assertEqual(window_memory.load(self.bg.window_file()).w, 1000)
-        other = self.new_window()
-        other.background.restore_window()
-        self.assertEqual((other.width(), other.height()), (1000, 640))
+        win, steps = self.win, [("set", self.win.geometry().getRect(), self.win.normalGeometry().getRect())]
+        for _start in range(3):                     # it must not grow a little with every start
+            saved = window_memory.load(self.bg.window_file())
+            steps.append(("saved", saved.x, saved.y, saved.w, saved.h))
+            win.hide()
+            win = self.new_window()
+            win.background.restore_window()
+            steps.append(("restored", win.geometry().getRect(), win.normalGeometry().getRect()))
+            win.show()
+            self.spin()
+            steps.append(("shown", win.geometry().getRect(), win.normalGeometry().getRect()))
+            win.background.save_window()
+        self.assertEqual((win.width(), win.height()), (1000, 640), steps)
         self.s.remember_window = False
         third = self.new_window()
         third.background.restore_window()

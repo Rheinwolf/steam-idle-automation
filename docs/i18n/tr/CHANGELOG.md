@@ -41,6 +41,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
 - *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
 - **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
+- **Daha anlaşılır sürüm sayfası:** indirme tablosunda her platformun yanında Setup ve Portable için birer kutu var; bağlantılar ve kısa açıklamayla. Her programın ve telefon uygulamasının yine kendi bölümü var; orada yeni bir şey yoksa bunu kısa bir cümle söylüyor.
 
 ## [3.9.7] – 2026-12-21
 
@@ -70,6 +71,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
 - **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+- **Daha düzenli sürüm sayfası:** her platformun bir Setup ve bir Portable kutusu olan tek bir satırı var. Yeni: her platform için iki programı da içeren bir `…-Portable.zip`. Mac ve iPhone dosyaları sürümden sonra eklenir.
 
 ## [3.9.3] – 2026-12-21
 

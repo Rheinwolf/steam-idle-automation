@@ -41,6 +41,7 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Un plugin real:** una extensión para la app de Claude (`.mcpb`, un clic) y un plugin para Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nunca mantiene abierto el programa, así que ya no estorba a las actualizaciones. El archivo más reciente va en cada versión, con su propio enlace.
 - **Más opciones** en *Avanzado*: qué herramientas puede usar una IA, entradas por respuesta, claves erróneas hasta el bloqueo, duración del bloqueo, botón de prueba. La versión más nueva de MCP (2026-07-28) es compatible junto a las anteriores.
 - **Línea de estado, `/sia-reload`, a prueba de actualizaciones:** Claude Code muestra *Steam Idle Automation cargado y en marcha* con un pequeño resumen (17 idiomas, opciones con `/sia-bar`). `/sia-reload` contacta con el programa y Claude comenta en directo, en tu idioma, qué funciona. El plugin y la extensión sobreviven a una actualización, se reconectan solos y explican el programa a un Claude que no lo conoce.
+- **Página de versión más clara:** junto a cada plataforma, la tabla de descargas tiene una casilla para el Setup y otra para la versión portable, con enlaces y una breve descripción. Cada programa y la app móvil vuelven a tener su propia sección; si no hay nada nuevo, una frase lo dice.
 
 ## [3.9.7] – 2026-12-21
 
@@ -70,6 +71,7 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Los playtests son un tipo propio:** desactivado por defecto. El programa se une directamente a los playtests abiertos; en los cerrados solo solicita acceso si lo permites. No cuentan para el límite de activaciones de Steam.
 - **El canje se pausa mientras juegas:** si se ejecuta un juego que el programa no ha iniciado, el canje espera y sigue en cuanto lo cierras, si quieres tras unos minutos más. Activado por defecto.
 - **Después de actualizar:** el catálogo pregunta una vez a Steam por los idiomas de todos los títulos (unos 25 minutos en segundo plano). Todas las opciones están en `config.json` (`free_*`).
+- **Página de versión más ordenada:** cada plataforma tiene una fila con una casilla Setup y otra Portable. Nuevo: un `…-Portable.zip` por plataforma con los dos programas. Los archivos para Mac y iPhone llegan después de la publicación.
 
 ## [3.9.3] – 2026-12-21
 
