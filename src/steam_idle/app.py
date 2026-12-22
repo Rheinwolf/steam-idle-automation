@@ -88,12 +88,13 @@ from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
+from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, self_update, setup_live, update_tools
+from . import handoff, self_update, setup_live, update_auto, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -436,7 +437,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -619,8 +620,6 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.root.after(800, self._report_storage_recovery)
         self._self_update_init()
         self.root.after(4000, self._restore_login_from_profile)  # v3.7.0
-        if self.settings.check_updates:
-            self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
             self.root.after(300, self._remote_start)
         if self.settings.ai_enabled:
@@ -1423,12 +1422,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
         self.vars["check_updates"] = tk.BooleanVar(value=s.check_updates)
-        self.vars["update_auto_download"] = tk.BooleanVar(value=s.update_auto_download)
         update_checks = ttk.Frame(extras)
-        ttk.Checkbutton(update_checks, text=t("check_updates"), variable=self.vars["check_updates"]
-                        ).pack(anchor="w")
-        ttk.Checkbutton(update_checks, text=t("update_auto_download"), variable=self.vars["update_auto_download"]
-                        ).pack(anchor="w", pady=(2, 0))
         self._build_update_options(update_checks)
         self.vars["setup_live_update"] = tk.BooleanVar(value=s.setup_live_update)
         ttk.Checkbutton(update_checks, text=t("setup_live_update"), variable=self.vars["setup_live_update"]
@@ -4937,7 +4931,6 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
-        s.update_auto_download = bool(self.vars["update_auto_download"].get())
         self._sync_update_options()
         s.setup_live_update = bool(self.vars["setup_live_update"].get())
         s.setup_live_wait_minutes = setup_live.clamp_wait(self.vars["setup_live_wait_minutes"].get())
@@ -13093,10 +13086,12 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         if getattr(self, "_update_checking", False):
             return
         self._update_checking = True
+        before = self._update_seen
+        sign = not manual and self._watch.sign_is_enough(update_tools.options(self.settings))
 
         def work() -> None:
             try:
-                seen, error = update_tools.look(self.settings), ""
+                seen, error = update_tools.look(self.settings, before, sign), ""
             except Exception as exc:  # network, GitHub limit, …
                 seen, error = None, str(exc)
             self.events.put(("call", lambda: self._on_update_result(seen, error, manual)))
@@ -13106,10 +13101,13 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _on_update_result(self, seen: Optional["updater.Look"], error: str, manual: bool) -> None:
         self._update_checking = False
         info, building = (seen.offer, seen.building) if seen is not None else (None, None)
+        same = seen is self._update_seen
+        self._watch.looked(update_tools.options(self.settings), failed=seen is None, building=building is not None,
+                           full=not same)
+        if same and not manual:             # the newest number is still the one we know
+            return
         if seen is not None:
             self._update_seen = seen
-        self._schedule_next_update_check(update_tools.next_look_seconds(self.settings, seen) * 1000,
-                                         sooner=building is not None or not manual)
         if error:
             dlog_info("update", f"update check failed: {error}")
             if manual:
@@ -13134,30 +13132,10 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 self._show_update_dialog(info)
             return
         self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
-        if not manual and self.settings.update_auto_download and self._self_update_asset(info) is not None:
+        if not manual and self.settings.update_mode != update_auto.OFF and self._self_update_asset(info) is not None:
             self._start_update_download(info)  # quietly in the background, then the button appears
             return
         self._show_update_dialog(info)
-
-    def _schedule_next_update_check(self, delay_ms: int, sooner: bool = True) -> None:
-        """v3.6.8: look again every few hours while the program runs (not only at start)."""
-        if getattr(self, "_closing", False):
-            return
-        if getattr(self, "_update_recheck_id", None) is not None:
-            if not sooner:
-                return
-            self.root.after_cancel(self._update_recheck_id)
-            self._update_recheck_id = None
-
-        def again() -> None:
-            self._update_recheck_id = None
-            if self.settings.check_updates and not getattr(self, "_update_applying", False):
-                self.on_check_updates(manual=False)
-
-        try:
-            self._update_recheck_id = self.root.after(delay_ms, again)
-        except tk.TclError:
-            pass
 
     # -- v3.6.8: update without a Setup, games keep running ------------------------
     def _self_update_init(self) -> None:
@@ -13166,7 +13144,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._update_seen = updater.Look()      # the last answer of GitHub
         self._update_downloading = False
         self._update_applying = False
-        self._update_recheck_id = None
+        self._auto_update_init()
         self._restart_cmd: Optional[list[str]] = None
         self._handoff: Optional[handoff.Handoff] = None
         self._setup_live = setup_live.SetupLive()   # v4.1.6: a Setup may ask to swap the files under the running games
@@ -13195,6 +13173,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                                 old=(data.version_from if data else "?") or "?"))
         if data is None:
             return
+        self._come_back(data.extra, data.version_from or "?")
         me = os.getpid()
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]
@@ -13336,16 +13315,12 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _on_update_downloaded(self, info: "updater.ReleaseInfo", path: Path, then_apply: bool) -> None:
         self._update_downloading = False
         self._update_ready = (info, path)
-        self._append(self.t("update_ready_log", version=info.version))
         self._set_update_button(self.t("update_btn_ready", version=info.version))
         if then_apply:
+            self._append(self.t("update_ready_log", version=info.version))
             self._apply_self_update()
-            return
-        if self._in_tray:
-            try:
-                self._tray_icon.notify(self.t("update_title"), self.t("update_ready_log", version=info.version))  # type: ignore[union-attr]
-            except Exception:  # noqa: BLE001
-                pass
+        else:
+            self._tell_ready(info.version)
 
     def _set_update_button(self, text: Optional[str], enabled: bool = True) -> None:
         btn = getattr(self, "btn_update_ready", None)
@@ -13395,7 +13370,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 head += "\n" + t("upd_building_offer", newer=building.version, version=info.version)
         elif building is not None:
             head = t("upd_building", version=building.version) + " " + (
-                t("upd_building_auto", minutes=self.settings.update_pending_minutes) if self.settings.check_updates
+                t("upd_building_auto", minutes=self.settings.update_pending_minutes) if update_auto.looks(self.settings)
                 else t("upd_building_manual"))
         else:
             head = t("update_current", version=__version__, edition=updater.EDITION)
@@ -13480,43 +13455,34 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 total += len(sched.snapshot().running)
         return total
 
-    def _apply_self_update(self) -> None:
+    def _apply_self_update(self, quietly: bool = False) -> None:
         """Swap the files, hand the running games over, restart into the new version."""
         ready = self._update_ready
         if ready is None or self._update_applying:
             return
         info, zip_path = ready
         copy = self_update.detect_copy()
-        self._update_applying = True
+        self._update_applying, self._update_quiet = True, quietly
+        self._show_count(None)
         self.status.set(self.t("update_applying", version=info.version))
         self._set_update_button(self.t("update_applying", version=info.version), enabled=False)
         try:
             self.root.update_idletasks()
         except tk.TclError:
             pass
-        if self_update.needs_elevation(copy):
-            # v3.9.3: all-users installation. Windows asks once; the window stays
-            # alive meanwhile and the games keep running whatever the answer is.
-            dlog_info("update", f"{copy.folder} needs admin rights, asking Windows")
-            digest = next((d for n, d in info.digests.items() if n == zip_path.name), "")
 
-            def work() -> None:
-                try:
-                    exe = self_update.install_elevated(zip_path, copy, info.version, digest)
-                except Exception as exc:  # noqa: BLE001
-                    err = exc  # "exc" is gone once the except block ends
-                    self.events.put(("call", lambda: self._on_self_update_failed(info, err)))
-                    return
-                self.events.put(("call", lambda: self._finish_self_update(info, copy, exe)))
+        def work() -> None:
+            # Admin rights (all-users installation): the task of update_permission, else Windows asks
+            # once. The window stays alive and the games keep running whatever the answer is.
+            try:
+                exe = update_tools.install(zip_path, info, quietly)     # on failure nothing has changed
+            except Exception as exc:  # noqa: BLE001
+                err = exc  # "exc" is gone once the except block ends
+                self.events.put(("call", lambda: self._on_self_update_failed(info, err)))
+                return
+            self.events.put(("call", lambda: self._finish_self_update(info, copy, exe)))
 
-            threading.Thread(target=work, name="update-apply", daemon=True).start()
-            return
-        try:
-            new_exe = self_update.install(zip_path, copy)  # on failure nothing has changed
-        except (self_update.SelfUpdateError, OSError) as exc:
-            self._on_self_update_failed(info, exc)
-            return
-        self._finish_self_update(info, copy, new_exe)
+        threading.Thread(target=work, name="update-apply", daemon=True).start()
 
     @staticmethod
     def _enable_widget(widget: "ttk.Button") -> None:
@@ -13537,10 +13503,19 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             messagebox.showinfo(self.t("update_title"), self.t("update_admin_declined"))
             return
         dlog_error("update", f"update could not be applied: {exc}")
+        if self._update_quiet:
+            text = self.t("upd_auto_failed", version=info.version, error=str(exc))
+            self.status.set(text)
+            self._append(text)
+            self._tray_tell(text)
+            return
         messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
 
     def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
         """The new files are in place: hand the running games over and restart."""
+        if self._update_quiet and (self._question_open() or self._tied_up()):
+            self.root.after(1000, lambda: self._finish_self_update(info, copy, new_exe))   # let them finish first
+            return
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
         self._restart_with(self_update.restart_command(
             new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None))
@@ -13611,7 +13586,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         try:
             handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), handoff.Handoff(
                 edition="python", old_pid=os.getpid(), created=time.time(), version_from=__version__,
-                jobs=records, modes=modes))
+                jobs=records, modes=modes, extra=self._restart_extra()))
         except OSError as exc:
             dlog_warn("update", f"hand-over file not written: {exc}")
         self._restart_cmd = cmd
@@ -14066,6 +14041,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        self._sync_update_options()
         self._sync_autostart_vars_to_settings()
         self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()

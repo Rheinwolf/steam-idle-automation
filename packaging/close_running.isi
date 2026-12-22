@@ -153,7 +153,8 @@ begin
             Result := Result + Id + ' ';
             if (Pos('steam_worker', Lowercase(Exes[I])) = 1) or (Pos(' --worker', CommandLine) > 0) then
               SiaWorkerPids := SiaWorkerPids + Id + ' '
-            else if (CommandLine = '') or (Pos(' --cli', CommandLine) > 0) or (Pos(' --apply-update', CommandLine) > 0) then
+            else if (CommandLine = '') or (Pos(' --cli', CommandLine) > 0) or (Pos(' --apply-update', CommandLine) > 0)
+                    or (Pos(' --update-', CommandLine) > 0) then  { v4.2.0: --update-task, --update-permission }
               SiaOtherPids := SiaOtherPids + Id + ' '
             else
               SiaWindowPids := SiaWindowPids + Id + ' ';

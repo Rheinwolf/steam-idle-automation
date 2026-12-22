@@ -95,4 +95,54 @@ if ($AiBridge) {
   Write-Host "OK: the AI bridge also survived the Setup."
 }
 Stop-Process -Id $again.Id -Force
+
+# v4.2.0: the permission to update without a question of Windows (update_permission.*). The task runs
+# with system rights and without a screen; there is nothing newer than this version, so it ends with 30.
+function Run-Program([string[]] $arguments) {
+  $x = Start-Process $prog -PassThru -ArgumentList $arguments
+  if (-not $x.WaitForExit(60000)) { $x.Kill(); throw "$arguments does not end" }
+  return $x.ExitCode
+}
+$task = if ($Exe -eq "SteamIdleAutomation.exe") { "Update Python" } else { "Update Flutter" }
+$code = Run-Program "--update-permission", "on"
+if ($code -ne 0) { throw "the permission was not given: exit code $code" }
+$service = New-Object -ComObject Schedule.Service
+$service.Connect()
+$folder = $service.GetFolder("\Steam Idle Automation")
+$registered = $folder.GetTask($task)
+$rights = $registered.GetSecurityDescriptor(4)
+Write-Host $registered.Xml
+Write-Host "rights: $rights"
+if ($registered.Xml -notmatch "--update-task" -or $registered.Xml -notmatch "S-1-5-18") { throw "the task is not what it should be" }
+if ($rights -match ";;;(WD|BU|AU)\)" -or $rights -match "\(A;[^)]*(FA|FW|GA|GW|WD|WO)[^)]*;;;IU\)") { throw "normal users could change the task" }
+if ($rights -notmatch ";;;IU\)") { throw "a signed-in person may not start the task" }
+$result = Join-Path $dir ".sia-update-result.json"
+schtasks.exe /Run /TN "\Steam Idle Automation\$task"
+if ($LASTEXITCODE) { throw "the task does not start" }
+$until = (Get-Date).AddSeconds(90)
+while (-not (Test-Path $result)) {
+  if ((Get-Date) -gt $until) { schtasks.exe /Query /TN "\Steam Idle Automation\$task" /V /FO LIST; throw "the task left no answer" }
+  Start-Sleep 1
+}
+$answer = Get-Content $result -Raw
+Write-Host "answer of the task: $answer"
+$answer = $answer | ConvertFrom-Json
+# Without a login GitHub answers only 60 questions an hour, and the runners share their addresses.
+if ($answer.code -notin 0, 30 -and $answer.detail -notmatch "403|429|rate limit") { throw "the task ended with $($answer.code)" }
+$code = Run-Program "--update-permission", "off"
+if ($code -ne 0) { throw "the permission was not taken back: exit code $code" }
+if ($folder.GetTasks(1).Count) { throw "the task is still there" }
+# The uninstaller takes it along, too.
+$code = Run-Program "--update-permission", "on"
+if ($code -ne 0) { throw "the permission was not given again: exit code $code" }
+$p = Start-Process (Join-Path $dir "unins000.exe") -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+$until = (Get-Date).AddSeconds(30)
+while ($folder.GetTasks(1).Count) {
+  if ((Get-Date) -gt $until) { throw "the uninstaller left the task behind" }
+  Start-Sleep 1
+}
+# ci_live_setup.ps1 goes on with an all-users installation.
+$p = Start-Process (Resolve-Path $Setup) -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/ALLUSERS', '/NORESTART'
+if ($p.ExitCode) { throw "Setup exit code $($p.ExitCode) after the uninstallation" }
+Write-Host "OK: one permission, the task runs without a screen, and it is gone after the uninstallation."
 Write-Host "OK: all-users update without a Setup, the running program stayed alive, the new one starts."

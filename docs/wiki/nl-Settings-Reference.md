@@ -16,10 +16,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_language` | `auto` | Flutter (3.8.6): Steam Store-gegevens (genres, namen) in de app-taal (`auto`, aanbevolen) of altijd `english`; Hindi krijgt altijd Engels |
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
-| `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
-| `update_auto_download` | aan | update op de achtergrond downloaden; ⟳ Update now zet hem in seconden over (3.6.8) |
+| `check_updates` | aan | `update_mode` = `off`: Toch naar nieuwe versies zoeken en het alleen melden |
+| `update_mode` | `load` | Automatische updates: `off` = Uit, `load` = Alleen downloaden en melden wanneer de update klaarstaat (aanbevolen), `auto` = Vanzelf installeren, draaiende games gaan door (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Bij het starten naar updates zoeken / Tijdens het draaien naar updates zoeken: `every` = Steeds opnieuw met een tussenpoos (aanbevolen), `clock` = Op een vast tijdstip (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | Zoeken elke (1–999) / Eenheid: `minutes` = minuten, `hours` = uren, `days` = dagen, `weeks` = weken, `months` = maanden (30 dagen) (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dag: `any` = Elke dag, `mon` = maandag, `tue` = dinsdag, `wed` = woensdag, `thu` = donderdag, `fri` = vrijdag, `sat` = zaterdag, `sun` = zondag / Uur (0 tot 23) / Minuut (0 tot 59) (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Goed moment: `unused` = Als ik dit programma een tijdje niet gebruik (aanbevolen), `away` = Als er niemand achter de pc zit (geen muis, geen toetsenbord), `no_games` = Als hier geen game draait, `start` = Alleen direct na het starten van het programma, `now` = Meteen, zodra de update is gedownload / Zo lang zonder gebruik wachten (minuten) (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Alleen op bepaalde uren van de dag installeren / Van (uur, 0 tot 23) / Tot (uur, 0 tot 23) (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Zo lang van tevoren melden (seconden, 0 = niet) / “Later” betekent: opnieuw na (uren) / Achteraf melden wat er is geïnstalleerd (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Alleen versies installeren die minstens zo lang uit zijn (uren) / Minstens zo veel tijd tussen twee automatische updates (uren) (4.2.0) |
 | `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Naar updates zoeken elke (uren) / Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
+| `update_pending_minutes` | 15 | Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Taal van de wijzigingen ("" = Zelfde als het programma) / Wijzigingen: ook het andere programma en de telefoon-app tonen / Wijzigingen: ook de regels over nieuwe tests tonen (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Een zelf gestarte Setup mag het programma bijwerken terwijl het draait: games lopen door, het programma start vanzelf opnieuw. Uit: de Setup vraagt het en sluit het programma eerst, zoals voorheen. De games stoppen dan. / Maximaal zo lang op de Setup wachten (minuten), 1–60 (4.1.6) |
 | `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |

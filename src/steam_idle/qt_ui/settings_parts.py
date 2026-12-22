@@ -20,7 +20,8 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TitleLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                remote_server, remote_tls, safe_store, secret_box, transfer_pack, unlock_pacing as up, __version__)
+                remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
+                update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
@@ -255,6 +256,52 @@ class UpdateCheck(Part):
     def build(self) -> None:
         self.row(self.button("check_updates_now_btn", lambda: self.win.updates.check(manual=True), FIF.SYNC),
                  self.button("upd_log_btn", lambda: self.win.updates.show_log(), FIF.HISTORY))
+
+
+class UpdatePermission(Part):
+    """All-users installation: one question of Windows for good instead of one per update (v4.2.0)."""
+
+    def build(self) -> None:
+        self.copy = self_update.detect_copy()
+        self.needed = update_permission.protected(self.copy) and self_update.needs_elevation(self.copy)
+        self.given: Optional[bool] = None
+        self.asking = False
+        self.state = self.note()
+        self.allow = self.button("upd_perm_allow_btn", lambda: self.change(True), FIF.CERTIFICATE)
+        self.revoke = self.button("upd_perm_revoke_btn", lambda: self.change(False), FIF.CANCEL)
+        self.row(self.allow, self.revoke)
+        self.note(self.t("upd_perm_hint"))
+        if self.needed:
+            self.look()
+
+    def shown(self) -> bool:
+        return self.needed and self.s.update_mode != update_auto.OFF
+
+    def sync(self) -> None:
+        self.say(self.state, "" if self.given is None else self.t("upd_perm_on" if self.given else "upd_perm_off"))
+        self.allow.setVisible(self.given is not True)
+        self.revoke.setVisible(self.given is True)
+        for b in (self.allow, self.revoke):
+            b.setEnabled(not self.asking)
+
+    def look(self) -> None:
+        def answer(given) -> None:
+            self.given = given is True
+            self.sync()
+
+        in_background(self, lambda: update_permission.granted(self.copy), answer)
+
+    def change(self, on: bool) -> None:
+        def answer(res) -> None:
+            self.asking = False
+            if isinstance(res, Exception):
+                self.done(self.t("upd_perm_failed", error=str(res)), error=True)
+            self.look()
+            self.win.updates.ask_alone()
+
+        self.asking = True
+        self.sync()
+        in_background(self, lambda: update_permission.ask(on, self.copy), answer)
 
 
 class Autostart(Part):
@@ -678,7 +725,7 @@ PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
-    "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
+    "autostart": Autostart, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,

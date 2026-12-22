@@ -37,6 +37,8 @@ abstract class DesktopShellHost {
   /// Stops workers etc. before the process ends.
   Future<void> beforeQuit();
   void showToast(String text);
+  /// One line about an update, '' = nothing new; the tray menu shows it (v4.2.0).
+  String get trayNews;
   /// Achievements are never started blindly from the tray: ask like the button does.
   Future<void> startAchievementsAsked();
 }
@@ -87,6 +89,7 @@ class DesktopShell with WindowListener, TrayListener {
   final WindowPort _window = _RealWindow();
   Timer? _timer;
   String _lastTip = '';
+  final Completer<void> _started = Completer<void>();
 
   /// Real desktop run (not a widget test, not a phone).
   static bool get supported {
@@ -112,6 +115,8 @@ class DesktopShell with WindowListener, TrayListener {
       await syncTray();
     } catch (e) {
       DebugLogger.instance.warn('window', 'desktop shell not available: $e');
+    } finally {
+      _started.complete();
     }
   }
 
@@ -354,6 +359,7 @@ class DesktopShell with WindowListener, TrayListener {
     final ach = status['achievements'] as Map? ?? const {};
     final menu = Menu(items: [
       MenuItem(label: tr('🎮 Steam Idle Automation – Übersicht'), disabled: true),
+      if (host.trayNews.isNotEmpty) MenuItem(key: 'open', label: host.trayNews),
       MenuItem.separator(),
       for (final line in overviewLines(status)) MenuItem(label: line, disabled: true),
       MenuItem.separator(),
@@ -429,6 +435,27 @@ class DesktopShell with WindowListener, TrayListener {
     if (await windowManager.isMinimized()) await windowManager.restore();
     await windowManager.focus();
     await syncTray();
+  }
+
+  /// tray | minimized | behind | front: how the window stands, for the version after an update (v4.2.0).
+  Future<String> stands({required bool front}) async {
+    if (inTray) return 'tray';
+    if (_ready && await windowManager.isMinimized()) return 'minimized';
+    return front ? 'front' : 'behind';
+  }
+
+  /// The other half of [stands].
+  Future<void> comeBack(String state) async {
+    await _started.future;
+    if (!_ready) return;
+    switch (state) {
+      case 'tray':
+        if (!await hideToTray()) await windowManager.minimize();
+      case 'minimized':
+        await windowManager.minimize();
+      case 'behind':
+        if (await windowManager.isFocused()) await windowManager.blur();
+    }
   }
 
   /// Autostart "minimized": next to the clock when the tray is in use, else the taskbar.

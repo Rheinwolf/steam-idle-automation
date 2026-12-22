@@ -292,6 +292,7 @@ steam-idle serve playtime
 | 4.1.7 | Le immagini di tutto il negozio di Steam in anticipo, se vuoi: dimensione misurata prima, pausa e ripresa | ✅ |
 | 4.1.8 | I giochi senza licenza valgono come verificati invece di restare aperti per sempre | ✅ |
 | 4.1.9 | Numeri di riga a sinistra in ogni elenco di giochi, solo come riferimento durante lo scorrimento | ✅ |
+| 4.2.0 | Aggiornamenti automatici: disattivati, solo scaricare o installare da solo, con i tuoi orari e senza domanda di Windows | ✅ |
 
 ## Comunità
 

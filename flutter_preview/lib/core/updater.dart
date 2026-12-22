@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' as crypto;
 
 import 'config_store.dart';
+import 'update_auto.dart';
+import 'update_watch.dart';
 
 /// The download is not from GitHub, has an unsafe name or a wrong checksum.
 class UpdateVerifyError implements Exception {
@@ -181,6 +183,32 @@ class AppUpdater {
     }
   }
 
+  /// The number of the newest finished version, read from where `…/releases/latest` points to.
+  ///
+  /// This page does not count against GitHub's limit of 60 questions an hour, so looking every
+  /// minute is fine. `''` = the answer was not understood.
+  static Future<String> newestNumber(String currentVersion, {HttpClient? client}) async {
+    final http = client ?? HttpClient();
+    http.connectionTimeout = const Duration(seconds: 10);
+    try {
+      final req = await http.headUrl(Uri.parse(releasesPage));
+      req.followRedirects = false;
+      req.headers.set(HttpHeaders.userAgentHeader, 'SteamIdleAutomation-Flutter/$currentVersion');
+      final resp = await req.close().timeout(const Duration(seconds: 15));
+      await resp.drain<void>();
+      if (!resp.isRedirect && resp.statusCode ~/ 100 != 3) throw HttpException('GitHub HTTP ${resp.statusCode}');
+      final parts = (resp.headers.value(HttpHeaders.locationHeader) ?? '').split('/tag/');
+      final number = parts.length > 1 ? parseVersion(parts.last).join('.') : '0.0.0';
+      return number == '0.0.0' ? '' : number;
+    } finally {
+      if (client == null) http.close(force: true);
+    }
+  }
+
+  /// Is [number] a version the last answer [seen] did not know yet? An unknown answer counts as new.
+  static bool signIsNew(String number, UpdateLook seen, String current) =>
+      number.isEmpty || [current, for (final r in seen.releases) if (!r.unfinished) r.version].every((v) => isNewer(number, v));
+
   static List<UpdateInfo> parseReleases(Object? data) {
     if (data is! List) throw const FormatException('unexpected answer from GitHub');
     return [
@@ -228,10 +256,11 @@ class AppUpdater {
         for (final MapEntry(:key, :value) in kUpdateDefaults.entries)
           key: switch (value) {
             bool() => raw[key] is bool ? raw[key] as bool : value,
-            int() => _number(raw[key], value, kUpdateLimits[key]!),
-            _ => key == 'update_log_language'
-                ? (_languageRe.hasMatch('${raw[key]}') ? '${raw[key]}' : value)
-                : (kUnfinishedChoices.contains(raw[key]) ? raw[key] as String : value),
+            // v4.1.4 to v4.1.9 only knew "every ... hours"
+            int() => _number(raw[key] ?? (key == 'update_check_every' ? raw['update_check_hours'] : null), value, kUpdateLimits[key]!),
+            _ when key == 'update_mode' => updateModeFrom(raw),
+            _ when key == 'update_log_language' => _languageRe.hasMatch('${raw[key]}') ? '${raw[key]}' : value,
+            _ => kUpdateChoices[key]!.contains(raw[key]) ? raw[key] as String : value,
           },
       };
   static final RegExp _languageRe = RegExp(r'^[a-z]{2}(-[A-Z]{2})?$');
@@ -323,14 +352,51 @@ class _DigestSink implements Sink<crypto.Digest> {
 /// v4.1.4: what happens while a version is being built, and what the change log shows.
 const Map<String, Object> kUpdateDefaults = {
   'update_unfinished': 'previous', // take the newest finished one | wait | early: as soon as our file is there
-  'update_check_hours': 6,
+  'update_check_start': true, // v4.2.0 (update_watch.dart): look right after the start
+  'update_check_plan': 'every', // every ... | clock = at a fixed time
+  'update_check_every': 6,
+  'update_check_unit': 'hours',
+  'update_check_day': 'any',
+  'update_check_hour': 3,
+  'update_check_minute': 0,
   'update_pending_minutes': 15,
   'update_log_language': '', // '' = language of the program
   'update_log_others': false,
   'update_log_tests': false,
+  // v4.2.0 (update_auto.dart): off | load and tell | install by itself, and when that is welcome
+  'update_mode': kUpdateLoad,
+  'update_install_when': 'unused',
+  'update_quiet_minutes': 5,
+  'update_hours_on': false,
+  'update_hours_from': 2,
+  'update_hours_to': 7,
+  'update_countdown_seconds': 30,
+  'update_later_hours': 4,
+  'update_min_age_hours': 0,
+  'update_min_gap_hours': 0,
+  'update_tell_after': true,
 };
-const kUnfinishedChoices = ['previous', 'wait', 'early'];
-const Map<String, (int, int)> kUpdateLimits = {'update_check_hours': (1, 168), 'update_pending_minutes': (5, 240)};
+final Map<String, List<String>> kUpdateChoices = {
+  'update_unfinished': const ['previous', 'wait', 'early'],
+  'update_mode': kUpdateModes,
+  'update_check_plan': kUpdatePlans,
+  'update_check_unit': kUpdateUnitMinutes.keys.toList(),
+  'update_check_day': kUpdateDays,
+  'update_install_when': kUpdateWhen,
+};
+const Map<String, (int, int)> kUpdateLimits = {
+  'update_check_every': (1, 999),
+  'update_check_hour': (0, 23),
+  'update_check_minute': (0, 59),
+  'update_pending_minutes': (5, 240),
+  'update_quiet_minutes': (1, 240),
+  'update_hours_from': (0, 23),
+  'update_hours_to': (0, 23),
+  'update_countdown_seconds': (0, 600),
+  'update_later_hours': (1, 168),
+  'update_min_age_hours': (0, 336),
+  'update_min_gap_hours': (0, 336),
+};
 
 /// The answer of GitHub: what this copy can take now and what is still being built.
 class UpdateLook {
@@ -338,11 +404,6 @@ class UpdateLook {
   final UpdateInfo? offer;
   final UpdateInfo? building;
   final List<UpdateInfo> releases;
-
-  /// Look again soon while a version is being built, else every few hours.
-  static Duration next(Map<String, Object> options, UpdateLook? seen) => seen?.building != null
-      ? Duration(minutes: options['update_pending_minutes'] as int)
-      : Duration(hours: options['update_check_hours'] as int);
 }
 
 class UpdateInfo {

@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect
-from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, updater
+from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -121,6 +121,14 @@ def playtime_mode(t: Tr, s: Settings) -> str:
     if target <= 0:
         return t("playtime_mode_pass_only", hours=f"{limit:g}")
     return t("playtime_mode_both", target=f"{target:g}", hours=f"{limit:g}")
+
+
+def _fits(key: str) -> Callable[[Settings], bool]:
+    return lambda s: update_auto.fits(key, updater.options_from(s), update_auto.looks(s))
+
+
+def _auto_number(key: str, step: float = 1) -> Field:
+    return number(key, *updater.LIMITS[key], step, needs=_fits(key))
 
 
 def _endless(s: Settings) -> bool:
@@ -537,14 +545,34 @@ GROUPS: tuple[Group, ...] = (
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
         Section("check_updates", (
-            switch("check_updates"),
-            switch("update_auto_download"),
+            choice("update_mode", _pairs("update_mode_", update_auto.MODES), hint="update_mode_hint"),
+            switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
+            Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
+            switch("update_check_start", needs=_fits("update_check_start")),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),
+            number("update_check_every", *updater.LIMITS["update_check_every"], when=_fits("update_check_every")),
+            choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
+                   when=_fits("update_check_unit")),
+            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), when=_fits("update_check_day")),
+            number("update_check_hour", *updater.LIMITS["update_check_hour"], when=_fits("update_check_hour")),
+            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, when=_fits("update_check_minute")),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
+        Section("update_mode_auto", (
+            choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_fits("update_install_when")),
+            _auto_number("update_quiet_minutes"),
+            switch("update_hours_on", needs=_fits("update_hours_on")),
+            _auto_number("update_hours_from"),
+            _auto_number("update_hours_to"),
+            _auto_number("update_countdown_seconds", 5),
+            _auto_number("update_later_hours"),
+            _auto_number("update_min_age_hours"),
+            _auto_number("update_min_gap_hours"),
+            switch("update_tell_after", needs=_fits("update_tell_after")),
+        ), advanced=True),
         Section("check_updates", (
-            number("update_check_hours", *updater.LIMITS["update_check_hours"]),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),

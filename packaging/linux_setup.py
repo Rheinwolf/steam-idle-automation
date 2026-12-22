@@ -206,7 +206,7 @@ live_window() {  # the one window that can be updated while it runs, else nothin
     args=" $(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)"
     case "$args" in
       *" --worker "*) continue ;;             # a running game
-      *" --cli "*|*" --apply-update "*) return 0 ;;
+      *" --cli "*|*" --apply-update "*|*" --update-"*) return 0 ;;
     esac
     [ -z "$found" ] || return 0                # two windows: too crowded
     found="$pid"

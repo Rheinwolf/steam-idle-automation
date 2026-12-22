@@ -292,6 +292,7 @@ steam-idle serve playtime
 | 4.1.7 | Las imágenes de toda la tienda de Steam por adelantado, si quieres: tamaño medido antes, pausar y seguir | ✅ |
 | 4.1.8 | Los juegos sin licencia cuentan como comprobados en vez de seguir abiertos para siempre | ✅ |
 | 4.1.9 | Números de fila a la izquierda de cada lista de juegos, solo como orientación al desplazarse | ✅ |
+| 4.2.0 | Actualizaciones automáticas: desactivadas, solo descargar o instalar por sí solo, con tus horarios y sin preguntas de Windows | ✅ |
 
 ## Comunidad
 

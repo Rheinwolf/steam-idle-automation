@@ -50,7 +50,7 @@ class ElevatedUpdate {
     }
     final args = [applyFlag, zipPath, sha256.isEmpty ? fileSha256(zipPath) : sha256, version];
     // The call blocks until Windows was answered and the files are swapped: not on the window's thread.
-    final code = await (run ?? (e, a) => Isolate.run(() => _runAsAdmin(e, a)))(exe, args);
+    final code = await (run ?? runAsAdmin)(exe, args);
     switch (code) {
       case ok:
         return '$folder${Platform.pathSeparator}${SelfUpdate.appExeName}';
@@ -143,6 +143,26 @@ class ElevatedUpdate {
     return '"$escaped"';
   }
 
+  /// Starts [exe] with admin rights (Windows asks once) and waits for its exit code.
+  static Future<int> runAsAdmin(String exe, List<String> args) => Isolate.run(() => _runAsAdmin(exe, args));
+
+  /// From the part of the registry only administrators can change, never from the environment.
+  static List<String> programFiles() {
+    if (!Platform.isWindows) return const [];
+    final w = _WinApi();
+    return [
+      for (final name in const ['ProgramFilesDir', 'ProgramFilesDir (x86)'])
+        ?w.regRead(_WinApi.hklm, r'SOFTWARE\Microsoft\Windows\CurrentVersion', name),
+    ];
+  }
+
+  static String systemDir() => _WinApi().systemDir();
+
+  static _WinApi? _input;
+
+  /// Minutes since the last key or mouse movement anywhere on this PC (Windows only, else 0).
+  static double awayMinutes() => Platform.isWindows ? (_input ??= _WinApi()).awayMilliseconds() / 60000 : 0;
+
   static int _runAsAdmin(String exe, List<String> args) =>
       _WinApi().runAsAdmin(exe, args.map(quoteArg).join(' '), File(exe).parent.path);
 }
@@ -203,6 +223,21 @@ class _WinApi {
     _k32.lookupFunction<Int32 Function(Pointer<Uint16>, Pointer<Uint16>, Uint32),
         int Function(Pointer<Uint16>, Pointer<Uint16>, int)>('MoveFileExW')(_str(path), nullptr, 0x4);
   }
+
+  String systemDir() {
+    final buf = _alloc(600).cast<Uint16>();
+    final n = _k32.lookupFunction<Uint32 Function(Pointer<Uint16>, Uint32), int Function(Pointer<Uint16>, int)>(
+        'GetSystemDirectoryW')(buf, 300);
+    return String.fromCharCodes(buf.asTypedList(n));
+  }
+
+  // Asked once a second: one piece of memory for all calls.
+  late final Pointer<Uint32> _lastInput = _alloc(8).cast<Uint32>()..value = 8; // LASTINPUTINFO: cbSize, dwTime
+  late final _getLastInput = DynamicLibrary.open('user32.dll')
+      .lookupFunction<Int32 Function(Pointer<Uint32>), int Function(Pointer<Uint32>)>('GetLastInputInfo');
+  late final _tickCount = _k32.lookupFunction<Uint32 Function(), int Function()>('GetTickCount');
+
+  int awayMilliseconds() => _getLastInput(_lastInput) == 0 ? 0 : (_tickCount() - (_lastInput + 1).value) & 0xFFFFFFFF;
 
   String? regRead(int hive, String key, String name) {
     final get = _adv.lookupFunction<

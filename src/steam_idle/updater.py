@@ -52,13 +52,51 @@ UNFINISHED = (PREVIOUS, WAIT, EARLY)
 BUILD_HOURS = 6                 # a version without its files after this time is broken, not "being built"
 OPTIONS = {
     "update_unfinished": PREVIOUS,      # take the newest finished one | wait | take it as soon as our file is there
-    "update_check_hours": 6,            # look again this often while the program runs
+    "update_check_start": True,         # look right after the start
+    "update_check_plan": "every",       # v4.2.0 (update_watch): every ... | clock = at a fixed time
+    "update_check_every": 6,
+    "update_check_unit": "hours",       # minutes | hours | days | weeks | months
+    "update_check_day": "any",          # clock: any | mon ... sun
+    "update_check_hour": 3,
+    "update_check_minute": 0,
     "update_pending_minutes": 15,       # ... and this often while a new version is being built
     "update_log_language": "",          # change log: "" = language of the program
     "update_log_others": False,         # change log: also the other program and the phone app
     "update_log_tests": False,          # change log: also the lines about new tests
+    # v4.2.0 (update_auto): off | load and tell | install by itself, and when that is welcome
+    "update_mode": "load",
+    "update_install_when": "unused",    # unused = our windows were not in front | away | no_games | start | now
+    "update_quiet_minutes": 5,          # ... for this long
+    "update_hours_on": False,           # only between these hours of the day
+    "update_hours_from": 2,
+    "update_hours_to": 7,
+    "update_countdown_seconds": 30,     # notice with "Now" and "Later" before it starts, 0 = without
+    "update_later_hours": 4,            # what "Later" means
+    "update_min_age_hours": 0,          # let others try a new version first
+    "update_min_gap_hours": 0,          # at least this long between two automatic updates
+    "update_tell_after": True,          # say afterwards what was installed
 }
-LIMITS = {"update_check_hours": (1, 168), "update_pending_minutes": (5, 240)}
+CHOICES = {
+    "update_unfinished": UNFINISHED,
+    "update_mode": ("off", "load", "auto"),
+    "update_check_plan": ("every", "clock"),
+    "update_check_unit": ("minutes", "hours", "days", "weeks", "months"),
+    "update_check_day": ("any", "mon", "tue", "wed", "thu", "fri", "sat", "sun"),
+    "update_install_when": ("unused", "away", "no_games", "start", "now"),
+}
+LIMITS = {
+    "update_check_every": (1, 999),
+    "update_check_hour": (0, 23),
+    "update_check_minute": (0, 59),
+    "update_pending_minutes": (5, 240),
+    "update_quiet_minutes": (1, 240),
+    "update_hours_from": (0, 23),
+    "update_hours_to": (0, 23),
+    "update_countdown_seconds": (0, 600),
+    "update_later_hours": (1, 168),
+    "update_min_age_hours": (0, 336),
+    "update_min_gap_hours": (0, 336),
+}
 
 
 def options_from(settings: object) -> dict:
@@ -69,8 +107,8 @@ def options_from(settings: object) -> dict:
         raw = get(key, default)
         if isinstance(default, bool):
             out[key] = raw if isinstance(raw, bool) else default
-        elif key == "update_unfinished":
-            out[key] = raw if raw in UNFINISHED else default
+        elif key in CHOICES:
+            out[key] = raw if raw in CHOICES[key] else default
         elif key == "update_log_language":
             out[key] = raw if isinstance(raw, str) and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", raw) else ""
         else:
@@ -310,6 +348,30 @@ def choose(releases: list[ReleaseInfo], current: str, has_file: Callable[[Releas
     if unfinished == WAIT and building is not None:
         offer = None
     return Look(offer, building, releases)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_a, **_k):  # type: ignore[no-untyped-def]
+        return None
+
+
+def newest_number(timeout: float = 15.0, opener: Optional[Callable[..., object]] = None) -> str:
+    """The number of the newest finished version, read from where ``…/releases/latest`` points to.
+
+    This page does not count against GitHub's limit of 60 questions an hour, so looking every
+    minute is fine. ``""`` = the answer was not understood.
+    """
+    req = urllib.request.Request(RELEASES_URL, method="HEAD",
+                                 headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})
+    try:
+        with (opener or urllib.request.build_opener(_NoRedirect).open)(req, timeout=timeout) as resp:  # type: ignore[attr-defined]
+            target = resp.headers.get("Location") or ""
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (301, 302, 303, 307, 308):
+            raise
+        target = exc.headers.get("Location") or ""
+    number = parse_version(target.rsplit("/tag/", 1)[1]) if "/tag/" in target else (0, 0, 0)
+    return "" if number == (0, 0, 0) else ".".join(str(n) for n in number)
 
 
 def look(has_file: Callable[[ReleaseInfo], bool], unfinished: str = PREVIOUS,

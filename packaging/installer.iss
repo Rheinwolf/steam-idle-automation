@@ -96,7 +96,12 @@ Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desk
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Check: not SiaWasLive; Flags: nowait postinstall skipifsilent
 
+; v4.2.0: the permission to update without a question of Windows (update_permission.*)
+[UninstallRun]
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""\Steam Idle Automation\Update Python"" /F"; Check: IsAdminInstallMode; Flags: runhidden; RunOnceId: "UpdateTask"
+
 [UninstallDelete]
+Type: files; Name: "{app}\.sia-update-result.json"
 Type: files; Name: "{app}\installed.flag"
 
 #include "update_mode.isi"

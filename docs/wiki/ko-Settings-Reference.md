@@ -16,10 +16,17 @@
 | `store_language` | `auto` | Flutter (3.8.6): Steam 상점 데이터(장르, 이름)를 앱 언어(`auto`, 권장) 또는 항상 `english`로; 힌디어는 항상 영어 |
 | `steam_path` | 자동 | Steam 폴더 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
-| `check_updates` | 켜짐 | 시작 시 새 릴리스 확인 |
-| `update_auto_download` | 켜짐 | 업데이트를 백그라운드에서 다운로드, ⟳ Update now로 몇 초 만에 교체 (3.6.8) |
+| `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |
+| `update_mode` | `load` | 자동 업데이트: `off` = 끄기, `load` = 내려받기만 하고 준비되면 알림(권장), `auto` = 자동으로 설치하고 실행 중인 게임은 계속 유지 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `clock` = 정해진 시각에 (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | 확인 간격 (1–999) / 단위: `minutes` = 분, `hours` = 시간, `days` = 일, `weeks` = 주, `months` = 개월(30일) (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 요일: `any` = 매일, `mon` = 월요일, `tue` = 화요일, `wed` = 수요일, `thu` = 목요일, `fri` = 금요일, `sat` = 토요일, `sun` = 일요일 / 시(0~23) / 분(0~59) (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 나온 지 이만큼 지난 버전만 설치(시간) / 두 자동 업데이트 사이의 최소 간격(시간) (4.2.0) |
 | `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 업데이트 확인 간격(시간) / 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
+| `update_pending_minutes` | 15 | 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 다른 프로그램과 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 직접 실행한 설치 프로그램이 실행 중인 프로그램을 업데이트하도록 허용: 게임은 계속 실행되고 프로그램은 스스로 다시 시작됩니다. 끔: 설치 프로그램이 이전처럼 먼저 묻고 프로그램을 닫습니다. 이때 게임도 멈춥니다. / 설치 프로그램을 기다리는 최대 시간(분), 1–60 (4.1.6) |
 | `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |

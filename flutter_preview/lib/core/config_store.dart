@@ -49,7 +49,6 @@ class AppConfig {
     this.numberFormat = 'auto',
     this.storeLanguage = 'auto',
     this.checkUpdates = true,
-    this.updateAutoDownload = true,
     this.setupLiveUpdate = true,
     this.setupLiveWaitMinutes = SetupLive.waitMinutes,
     this.autostartResume = true,
@@ -240,9 +239,6 @@ class AppConfig {
   /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
   final bool checkUpdates;
 
-  /// v3.6.8: download a found update in the background so it can be applied in seconds
-  /// (`update_auto_download`, shared with the Python app).
-  final bool updateAutoDownload;
 
   /// v4.1.6: a Setup may replace the files while the games run on (`setup_live_update`), and how
   /// long the program waits for it at most (`setup_live_wait_minutes`); both shared with Python.
@@ -801,7 +797,6 @@ class ConfigStore {
             numberFormat: _choice(raw['number_format'], const ['auto', 'comma', 'point'], 'auto'),
             storeLanguage: _choice(raw['store_language'], const ['auto', 'english'], 'auto'),
             checkUpdates: raw['check_updates'] != false,
-            updateAutoDownload: raw['update_auto_download'] != false,
             setupLiveUpdate: raw['setup_live_update'] != false,
             setupLiveWaitMinutes: SetupLive.clampWait(raw['setup_live_wait_minutes']),
             autostartResume: raw['autostart_resume'] != false,

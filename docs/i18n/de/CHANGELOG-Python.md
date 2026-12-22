@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.2.0] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
+
 ## [4.1.9] – 2026-12-22
 
 ### Neu – Zeilennummern in jeder Spieleliste

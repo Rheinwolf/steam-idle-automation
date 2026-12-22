@@ -16,10 +16,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `store_language` | `auto` | Flutter (3.8.6): Steam-Store-Daten (Genres, Namen) in der App-Sprache (`auto`, empfohlen) oder immer `english`; Hindi bekommt immer Englisch |
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigene `steamclient64.dll` (empfohlen); `game` = Debug: `steam_api64.dll` eines Spiels, sonst Steams eigene. Das alte `auto` wird zu `steamclient` |
-| `check_updates` | an | beim Start nach neuem Release suchen |
-| `update_auto_download` | an | gefundenes Update im Hintergrund laden; ⟳ Jetzt aktualisieren tauscht es dann in Sekunden ein (3.6.8) |
+| `check_updates` | an | `update_mode` = `off`: Trotzdem nach neuen Versionen suchen und nur Bescheid sagen |
+| `update_mode` | `load` | Automatische Updates: `off` = Aus, `load` = Nur laden und Bescheid sagen, wenn das Update bereitsteht (empfohlen), `auto` = Von selbst installieren, laufende Spiele laufen weiter (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Beim Programmstart nach Updates suchen / Während es läuft, nach Updates suchen: `every` = Immer wieder in einem Abstand (empfohlen), `clock` = Zu einer festen Uhrzeit (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | Suchen alle (1–999) / Einheit: `minutes` = Minuten, `hours` = Stunden, `days` = Tage, `weeks` = Wochen, `months` = Monate (30 Tage) (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Tag: `any` = Jeden Tag, `mon` = Montag, `tue` = Dienstag, `wed` = Mittwoch, `thu` = Donnerstag, `fri` = Freitag, `sat` = Samstag, `sun` = Sonntag / Stunde (0 bis 23) / Minute (0 bis 59) (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Guter Moment: `unused` = Wenn ich das Programm eine Weile nicht benutze (empfohlen), `away` = Wenn niemand am PC ist (keine Maus, keine Tastatur), `no_games` = Wenn hier gerade kein Spiel läuft, `start` = Nur direkt nach dem Programmstart, `now` = Sofort, sobald es geladen ist / So lange unbenutzt abwarten (Minuten) (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Nur zu bestimmten Uhrzeiten installieren / Von (Uhr, 0 bis 23) / Bis (Uhr, 0 bis 23) (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | So lange vorher ankündigen (Sekunden, 0 = gar nicht) / „Später“ heißt: wieder nach (Stunden) / Danach Bescheid sagen, was installiert wurde (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Nur Versionen installieren, die mindestens so lange draußen sind (Stunden) / Zwischen zwei automatischen Updates mindestens so lange warten (Stunden) (4.2.0) |
 | `update_unfinished` | `previous` | Wenn die neueste Version noch gebaut wird: `previous` = Neueste fertige Version nehmen (empfohlen), `wait` = Auf die neueste Version warten, `early` = Nehmen, sobald die Datei für diesen PC da ist (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Nach Updates suchen alle (Stunden) / Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
+| `update_pending_minutes` | 15 | Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Sprache des Änderungsprotokolls ("" = Wie das Programm) / Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen / Änderungsprotokoll: auch die Zeilen über neue Tests zeigen (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Ein selbst gestartetes Setup darf das Programm im laufenden Betrieb aktualisieren: Spiele laufen weiter, das Programm startet von selbst neu. Aus: Das Setup fragt und beendet das Programm zuerst, wie bisher. Die Spiele stoppen dann. / Höchstens so lange auf das Setup warten (Minuten), 1–60 (4.1.6) |
 | `autostart` | aus | mit dem PC starten (ein Anmelde-Eintrag pro Version) |

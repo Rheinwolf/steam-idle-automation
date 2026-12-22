@@ -14,7 +14,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device,  # noqa: E402
-                        update_tools, updater, window_memory)
+                        update_auto, update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
 
@@ -419,7 +419,7 @@ class WindowTest(unittest.TestCase):
         u, info, file = self.win.updates, self.info(), self.dir / "x-Update.zip"
         file.write_bytes(b"zip")
         launched = []
-        with mock.patch.object(update_tools, "look", lambda _s: updater.Look(info)), \
+        with mock.patch.object(update_tools, "look", lambda *_a: updater.Look(info)), \
                 mock.patch.object(update_tools, "swap_file", lambda _i: ("x-Update.zip", "https://x")), \
                 mock.patch.object(updater, "download", lambda *_a, **_k: file), \
                 mock.patch.object(update_tools, "install", lambda *_a: Path("new.exe")), \
@@ -439,6 +439,95 @@ class WindowTest(unittest.TestCase):
         self.assertEqual(self.asked, [])
         baton = handoff.load_app_handoff(handoff.app_handoff_file(self.dir, "python"), "python")
         self.assertEqual((len(baton.jobs), baton.modes), (2, ["playtime"]))
+
+    def auto_update(self, **options):
+        """A window at the level "install by itself" with a loaded version."""
+        for key, value in {"update_mode": "auto", "update_install_when": "now", **options}.items():
+            setattr(self.s, key, value)
+        u, file = self.win.updates, self.dir / "x-Update.zip"
+        file.write_bytes(b"zip")
+        self.now = time.time()
+        u.auto = update_auto.Auto(self.dir, clock=lambda: self.now)
+        u.watch.looked(update_tools.options(self.s))
+        for target, name, value in ((update_tools, "swap_file", lambda _i: (file.name, "https://x")),
+                                    (update_tools, "installs_alone", lambda: self.alone),
+                                    (updater, "download", lambda *_a, **_k: file),
+                                    (update_tools, "look", lambda *_a: updater.Look(self.info()))):
+            mock.patch.object(target, name, value).start()
+        self.alone = True
+        return u
+
+    def test_update_by_itself_with_notice_and_way_out(self):
+        u = self.auto_update()
+        u.check()
+        self.assertIsNone(u.bar)                    # nothing to do for anybody
+        u._auto_tick()
+        self.assertIn("9.9.9", u.count_bar.contentLabel.text())
+        dialog = self.up.QDialog(self.win)          # a question is open: not now
+        dialog.show()
+        u._auto_tick()
+        self.spin()
+        self.assertIsNone(u.count_bar)
+        dialog.close()
+        dialog.deleteLater()
+        self.spin()
+        u._auto_tick()
+        u.later()
+        u._auto_tick()
+        self.assertEqual(u.auto.reason, "later")
+        self.now += 4 * 3600
+        u._auto_tick()
+        self.now += 30
+        self.win.live.engine.runners = {"playtime": Runner("idle")}
+        self.win.background.hide_window()
+        launched = []
+        with mock.patch.object(update_tools, "install", lambda _p, _i, quietly: Path("new.exe")), \
+                mock.patch.object(self.win.live, "tied_up", lambda: False), \
+                mock.patch.object(self.win.live, "playing", lambda: 2), \
+                mock.patch.object(self.up.self_update, "launch", launched.append):
+            u._auto_tick()
+            self.spin()
+            self.win.live.engine.runners = {}
+            u.finish()
+        self.assertEqual(len(launched), 1)
+        self.assertEqual(self.asked, [])
+        baton = handoff.load_app_handoff(update_tools.baton_file(), "python")
+        self.assertEqual((baton.extra["auto"], baton.extra["window"], baton.modes), (True, "tray", ["playtime"]))
+
+    def test_failed_update_by_itself_is_not_repeated(self):
+        u = self.auto_update(update_countdown_seconds=0)
+        u.check()
+        with mock.patch.object(update_tools, "install", side_effect=OSError("locked")) as install:
+            u._auto_tick()
+            u._auto_tick()
+        install.assert_called_once()
+        self.assertTrue(any("locked" in str(x) for x in self.said))
+        self.assertFalse(u.busy)
+        self.assertEqual(u.auto.reason, "tried")
+
+    def test_locked_program_folder_is_told_once(self):
+        u = self.auto_update()
+        self.alone = False
+        u.check()
+        self.assertIsNotNone(u.bar)
+        with mock.patch.object(update_tools, "install") as install:
+            u._auto_tick()
+        install.assert_not_called()
+
+    def test_new_version_stands_where_the_old_one_stood(self):
+        update_tools.save_baton([], [], update_tools.window_extra("tray", "", True))
+        old = handoff.load_app_handoff(update_tools.baton_file(), "python")
+        old.version_from = "1.0.0"
+        win = self.new_window()
+        with mock.patch.object(update_tools, "after_update", lambda *_a: (True, old)), \
+                mock.patch.object(win.live.engine, "take_over"), \
+                mock.patch.object(win.updates, "tell_installed") as tell:
+            win.start(["--after-update", "1"])
+            self.assertTrue(win.background.hidden)
+            end = time.monotonic() + 5
+            while not tell.called and time.monotonic() < end:
+                self.app.processEvents()
+        tell.assert_called_once_with("1.0.0")
 
     def test_a_setup_gets_the_files_while_the_games_run_on(self):
         """v4.1.6: the window goes, the hand-over stays, and the program starts again when the Setup is done."""
@@ -486,7 +575,7 @@ class WindowTest(unittest.TestCase):
 
     def test_check_by_hand_always_answers(self):
         u = self.win.updates
-        with mock.patch.object(update_tools, "look", lambda _s: updater.Look()):
+        with mock.patch.object(update_tools, "look", lambda *_a: updater.Look()):
             u.check()
             self.assertEqual(self.said, [])
             u.check(manual=True)
@@ -506,12 +595,12 @@ class WindowTest(unittest.TestCase):
     def test_version_without_files_is_explained(self):
         u, shown = self.win.updates, []
         seen = updater.Look(None, self.info(), [self.info()])
-        with mock.patch.object(update_tools, "look", lambda _s: seen), \
+        with mock.patch.object(update_tools, "look", lambda *_a: seen), \
                 mock.patch.object(changelog, "read", lambda *_a: changelog.Log()), \
                 mock.patch.object(self.up.UpdateDialog, "exec", lambda dialog: shown.append(dialog)):
             u.check()
             self.assertEqual(shown, [])         # by itself it only looks again soon
-            self.assertEqual(u._again.interval(), 15 * 60 * 1000)
+            self.assertIsNotNone(u.watch.retry)
             u.check(manual=True)
             self.spin()
         self.addCleanup(shown[0].done, 0)

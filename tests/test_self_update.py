@@ -72,6 +72,12 @@ class WorkerOwnerTests(unittest.TestCase):
         self.assertEqual(data.modes, ["playtime"])
         self.assertFalse(path.exists())  # read once
 
+    def test_app_handoff_read_in_the_same_blink(self):
+        path = handoff.app_handoff_file(self.tmp, "python")
+        handoff.save_app_handoff(path, handoff.Handoff("python", 1, 1000.06, "3.6.7"))   # written as 1000.1
+        self.assertIsNone(handoff.load_app_handoff(path, "python", now=990.0, consume=False))
+        self.assertIsNotNone(handoff.load_app_handoff(path, "python", now=1000.06))
+
     def test_process_stamp(self):
         self.assertTrue(handoff.pid_alive(os.getpid()))
         stamp = handoff.pid_created(os.getpid())

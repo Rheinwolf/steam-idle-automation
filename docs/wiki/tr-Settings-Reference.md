@@ -16,10 +16,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `store_language` | `auto` | Flutter (3.8.6): Steam mağaza verileri (türler, adlar) uygulama dilinde (`auto`, önerilen) ya da her zaman `english`; Hintçe her zaman İngilizce alır |
 | `steam_path` | otomatik | Steam klasörü |
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
-| `check_updates` | açık | başlarken yeni sürüm ara |
-| `update_auto_download` | açık | güncellemeyi arka planda indir; ⟳ Update now saniyeler içinde uygular (3.6.8) |
+| `check_updates` | açık | `update_mode` = `off`: Yine de yeni sürümleri ara ve yalnızca haber ver |
+| `update_mode` | `load` | Otomatik güncellemeler: `off` = Kapalı, `load` = Yalnızca indir ve güncelleme hazır olunca haber ver (önerilir), `auto` = Kendiliğinden kur, çalışan oyunlar devam etsin (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Program başlarken güncelleme ara / Çalışırken güncelleme ara: `every` = Belirli aralıklarla (önerilir), `clock` = Belirli bir saatte (4.2.0) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | Arama aralığı (1–999) / Birim: `minutes` = dakika, `hours` = saat, `days` = gün, `weeks` = hafta, `months` = ay (30 gün) (4.2.0) |
+| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Gün: `any` = Her gün, `mon` = Pazartesi, `tue` = Salı, `wed` = Çarşamba, `thu` = Perşembe, `fri` = Cuma, `sat` = Cumartesi, `sun` = Pazar / Saat (0-23) / Dakika (0-59) (4.2.0) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Uygun an: `unused` = Bu programı bir süre kullanmadığımda (önerilir), `away` = Bilgisayar başında kimse yokken (fare ve klavye boşta), `no_games` = Burada hiçbir oyun çalışmıyorken, `start` = Yalnızca program başladıktan hemen sonra, `now` = İndirilir indirilmez / Kullanılmadan bu kadar bekle (dakika) (4.2.0) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Yalnızca günün belirli saatlerinde kur / Başlangıç (saat, 0-23) / Bitiş (saat, 0-23) (4.2.0) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Bu kadar önce haber ver (saniye, 0 = hiç) / “Sonra” şu demek: şu kadar sonra yeniden (saat) / Sonrasında neyin kurulduğunu söyle (4.2.0) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Yalnızca en az bu kadar süredir yayında olan sürümleri kur (saat) / İki otomatik güncelleme arasında en az bu kadar süre bırak (saat) (4.2.0) |
 | `update_unfinished` | `previous` | En yeni sürüm hâlâ hazırlanıyorsa: `previous` = Tamamlanmış en yeni sürümü al (önerilen), `wait` = En yeni sürümü bekle, `early` = Bu bilgisayarın dosyası gelir gelmez al (4.1.4) |
-| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Güncellemeleri denetleme aralığı (saat) / Sürüm hazırlanırken yeniden bakma aralığı (dakika) (4.1.4) |
+| `update_pending_minutes` | 15 | Sürüm hazırlanırken yeniden bakma aralığı (dakika) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Değişiklik günlüğünün dili ("" = Programla aynı) / Değişiklik günlüğü: diğer programı ve telefon uygulamasını da göster / Değişiklik günlüğü: yeni testlerle ilgili satırları da göster (4.1.4) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Sizin başlattığınız kurulum, programı çalışırken güncelleyebilir: oyunlar sürer, program kendiliğinden yeniden başlar. Kapalı: kurulum eskisi gibi sorar ve önce programı kapatır. O zaman oyunlar durur. / Kurulum için en fazla bekleme (dakika), 1–60 (4.1.6) |
 | `autostart` | kapalı | bilgisayarla birlikte başlat (sürüm başına bir oturum açma kaydı) |

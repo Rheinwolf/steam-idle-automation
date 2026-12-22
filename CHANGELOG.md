@@ -9,6 +9,15 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.0] – 2026-12-22
+
+### Added – Automatic updates, as on a phone
+- **Three levels:** off, load only and tell you (as before), or install by itself. Running games keep going; the window is gone for a few seconds and comes back where it was, or stays hidden if it was hidden.
+- **A good moment:** installing by itself waits until you have not used the program for a while. You can also choose: nobody at the PC, no game running, only right after the start, or at once, and only at certain hours. A notice with *Later* comes first, and a version that did not work is never tried again by itself.
+- **When and how often it looks:** from every minute to every few months, or at a fixed time and day. With short intervals it only reads the number of the newest version, so GitHub's limit is not reached.
+- **No more Windows question:** if the program is installed for all users, you can allow updates once in Settings. A task of the Windows Task Scheduler then does only one thing: load the newest finished version of this program from GitHub, check it and put it in place. You can take the permission back at any time, and the program itself still runs without admin rights.
+- **One last click:** the step to 4.2.0 still needs you. All options are in `config.json` (`update_mode`, `update_check_*`, `update_install_when` and more).
+
 ## [4.1.8] – 2026-12-22
 
 ### Fixed – Games without a licence stayed "open" forever
