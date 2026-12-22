@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.6.1] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
 ## [1.6.0] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

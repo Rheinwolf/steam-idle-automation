@@ -276,6 +276,7 @@ steam-idle serve playtime
 | 1.5.8 | Nueva ventana de Python (Qt) con diseños, luz giratoria y desplazamiento suave; la ventana clásica sigue disponible | ✅ |
 | 1.5.9 | Cambiar entre tus propias cuentas de Steam sin contraseña; cada cuenta con sus listas y ajustes | ✅ |
 | 1.6.0 | Un Setup animado para Linux: ambos programas, x86_64 y ARM64 en un solo archivo | ✅ |
+| 1.6.1 | Cromos, inventario y mercado de la comunidad en una sola ventana: precios, valor en gemas, cromos que faltan, venta solo tras tu sí | ✅ |
 
 ## Comunidad
 

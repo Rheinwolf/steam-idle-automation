@@ -276,6 +276,7 @@ steam-idle serve playtime
 | 1.5.8 | Tasarımlar, dolaşan ışık ve akıcı kaydırma ile yeni Python penceresi (Qt); klasik pencere kullanılabilir kalır | ✅ |
 | 1.5.9 | Kendi Steam hesapların arasında parolasız geçiş; her hesabın kendi listeleri ve ayarları var | ✅ |
 | 1.6.0 | Linux için tek animasyonlu Setup: iki program, x86_64 ve ARM64 tek dosyada | ✅ |
+| 1.6.1 | Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede: fiyatlar, mücevher değerleri, eksik kartlar, yalnızca sen evet dersen satış | ✅ |
 
 ## Topluluk
 

@@ -276,6 +276,7 @@ steam-idle serve playtime
 | 1.5.8 | Nova janela Python (Qt) com designs, luz em movimento e rolagem suave; a janela clássica continua disponível | ✅ |
 | 1.5.9 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
 | 1.6.0 | Um Setup animado para Linux: os dois programas, x86_64 e ARM64 em um único arquivo | ✅ |
+| 1.6.1 | Cartas colecionáveis, inventário e mercado da comunidade em uma só janela: preços, valor em gemas, cartas que faltam, venda só depois do seu sim | ✅ |
 
 ## Comunidade
 

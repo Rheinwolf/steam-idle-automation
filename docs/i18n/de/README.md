@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 1.5.8 | Neues Python-Fenster (Qt) mit Designs, Farbumlauf und flüssigem Scrollen; das klassische Fenster bleibt erreichbar | ✅ |
 | 1.5.9 | Zwischen eigenen Steam-Konten ohne Passwort wechseln; jedes Konto mit eigenen Listen und Einstellungen | ✅ |
 | 1.6.0 | Ein animiertes Setup für Linux: beide Programme, x86_64 und ARM64 in einer Datei | ✅ |
+| 1.6.1 | Sammelkarten, Inventar und Community-Markt in einem Fenster: Preise, Edelstein-Werte, fehlende Karten, Verkaufen nur nach deinem Ja | ✅ |
 
 ## Community
 

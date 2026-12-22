@@ -6,7 +6,8 @@ import io
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import (QAbstractTableModel, QItemSelection, QItemSelectionModel, QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer,
+                            Signal)
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
 from PySide6.QtWidgets import QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
 
@@ -356,6 +357,16 @@ class ListTable(QWidget):
     def selected(self) -> list:
         rows = self.model.rows()
         return [rows[ix.row()] for ix in self.table.selectionModel().selectedRows()]
+
+    def select(self, wanted: Callable[[Any], bool]) -> None:
+        """Mark exactly these rows."""
+        model, picked = self.table.selectionModel(), QItemSelection()
+        for i, row in enumerate(self.model.rows()):
+            if wanted(row):
+                ix = self.model.index(i, 0)
+                picked.select(ix, ix)
+        flags = QItemSelectionModel.SelectionFlag
+        model.select(picked, flags.ClearAndSelect | flags.Rows)
 
     def _menu(self, pos: QPoint) -> None:
         row = self.table.indexAt(pos).data(ROW_ROLE)

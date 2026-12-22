@@ -108,6 +108,26 @@
 | المفتاح | الافتراضي | المعنى |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | بطاقات التداول |
+| `cards_order` | fewest_drops | الترتيب: `fewest_drops` الأقل بطاقات متبقية أولًا, `most_drops` الأكثر بطاقات متبقية أولًا, `least_played` الأقل لعبًا أولًا, `most_played` الأكثر لعبًا أولًا, `name` حسب الاسم, `appid` حسب AppID, `random` عشوائي (1.6.1) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | الإحماء: شغّل أولًا معًا الألعاب التي تقل عن هذا العدد من الساعات (0 = متوقف) / الألعاب المتزامنة أثناء الإحماء (1.6.1) |
+| `market_sell_enabled` | off | السماح بالبيع (دائمًا مع معاينة وسؤال) (1.6.1) |
+| `market_strategy` | lowest | قاعدة السعر: `lowest` مثل أرخص عرض, `undercut` أقل قليلًا من أرخص عرض, `median` وسيط المبيعات الأخيرة, `higher` الأعلى بين العرض والوسيط (1.6.1) |
+| `market_undercut` | 1 | خفض السعر بمقدار (أجزاء المئة) (1.6.1) |
+| `market_adjust_percent` | 0 | رفع السعر أو خفضه (%) (1.6.1) |
+| `market_min_price` | 0.05 | أدنى سعر يدفعه المشتري (1.6.1) |
+| `market_review_above` | 2 | فوق هذا السعر واحدًا واحدًا فقط (0 = متوقف) (1.6.1) |
+| `market_keep_copies` | 1 | عدد النسخ التي تبقى من كل عنصر (1.6.1) |
+| `market_keep_foil` | on | عدم بيع البطاقات اللامعة أبدًا (1.6.1) |
+| `market_kinds` | card | «اقتراح» يختار: `card` بطاقة, `foil` بطاقة لامعة, `booster` حزمة بطاقات, `background` خلفية, `emoticon` رمز تعبيري, `gems` جواهر, `other` أخرى (1.6.1) |
+| `market_exclude` | "" | عدم بيع عناصر هذه الألعاب أبدًا (AppID) (1.6.1) |
+| `market_daily_items` | 50 | أقصى عدد قطع يوميًا (0 = بلا حد) (1.6.1) |
+| `market_daily_value` | 0 | أقصى مبلغ يوميًا (0 = بلا حد) (1.6.1) |
+| `market_price_pause` | 4 | الفاصل بين الأسعار (ثوانٍ) (1.6.1) |
+| `market_sell_pause` | 5 | الفاصل بين عمليات البيع (ثوانٍ) (1.6.1) |
+| `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (1.6.1) |
+| `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (1.6.1) |
+| `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (1.6.1) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (1.6.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

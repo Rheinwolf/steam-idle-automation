@@ -108,6 +108,26 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | Chiave | Predefinito | Significato |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | carte collezionabili |
+| `cards_order` | fewest_drops | Ordine: `fewest_drops` prima quelli con meno carte rimaste, `most_drops` prima quelli con più carte rimaste, `least_played` prima i meno giocati, `most_played` prima i più giocati, `name` per nome, `appid` per AppID, `random` casuale (1.6.1) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Riscaldamento: avvia prima insieme i giochi sotto queste ore (0 = disattivato) / Giochi in contemporanea durante il riscaldamento (1.6.1) |
+| `market_sell_enabled` | off | Consenti la vendita (sempre con anteprima e domanda) (1.6.1) |
+| `market_strategy` | lowest | Regola del prezzo: `lowest` come l'offerta più bassa, `undercut` appena sotto l'offerta più bassa, `median` mediana delle vendite recenti, `higher` il maggiore tra offerta e mediana (1.6.1) |
+| `market_undercut` | 1 | Ribassa di (centesimi) (1.6.1) |
+| `market_adjust_percent` | 0 | Aumenta o riduci il prezzo (%) (1.6.1) |
+| `market_min_price` | 0.05 | Prezzo minimo pagato dall'acquirente (1.6.1) |
+| `market_review_above` | 2 | Sopra questo prezzo solo uno alla volta (0 = disattivato) (1.6.1) |
+| `market_keep_copies` | 1 | Copie di ogni oggetto che restano (1.6.1) |
+| `market_keep_foil` | on | Non vendere mai le carte foil (1.6.1) |
+| `market_kinds` | card | “Suggerisci” sceglie: `card` Carta, `foil` Carta foil, `booster` Pacchetto di espansione, `background` Sfondo, `emoticon` Emoticon, `gems` Gemme, `other` Altro (1.6.1) |
+| `market_exclude` | "" | Non vendere mai oggetti di questi giochi (AppID) (1.6.1) |
+| `market_daily_items` | 50 | Pezzi al giorno al massimo (0 = senza limite) (1.6.1) |
+| `market_daily_value` | 0 | Importo al giorno al massimo (0 = senza limite) (1.6.1) |
+| `market_price_pause` | 4 | Pausa tra i prezzi (secondi) (1.6.1) |
+| `market_sell_pause` | 5 | Pausa tra le vendite (secondi) (1.6.1) |
+| `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (1.6.1) |
+| `market_price_hours` | 12 | Usa un prezzo per (ore) (1.6.1) |
+| `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (1.6.1) |
+| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (1.6.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
