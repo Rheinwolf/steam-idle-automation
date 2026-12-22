@@ -2506,4 +2506,13 @@ const Map<String, String> plTexts = {
   'anderer Grund': 'inny powód',
   'Was die Bibliothek zeigt': 'Co pokazuje biblioteka',
   'Wann geliehene Spiele laufen': 'Kiedy działają pożyczone gry',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': 'Widoczne: {0}',
+  'Gaming • Glow & Glas': 'Gaming • blask i szkło',
+  'Verspielt • XP & Badges': 'Zabawny • XP i odznaki',
+  'Clean • Ruhig & Modern': 'Czysty • spokojny i nowoczesny',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Lokalna biblioteka Steam (gry: {0})',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + lokalnie (gry: {0})',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Pilot aktywny na porcie {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Nie udało się uruchomić pilota: {0}',
 };

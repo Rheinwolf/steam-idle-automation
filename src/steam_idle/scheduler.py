@@ -189,6 +189,7 @@ class SteamSlotPool:
         # v4.0.9 (slot_share): what Achievements asks Playtime for; written by its runner only
         self.borrowed = 0
         self.wanted: frozenset[int] = frozenset()  # the games that start next
+        self._asked: dict[int, str] = {}  # v4.1.3: games of trading cards that wait for a place
 
     def ask(self, borrowed: int, wanted: Iterable[int] = ()) -> None:
         self.borrowed, self.wanted = max(0, int(borrowed)), frozenset(wanted)
@@ -206,6 +207,34 @@ class SteamSlotPool:
             self._active[appid] = owner
             dlog_debug("pool", f"acquire OK appid={appid} owner={owner} ({len(self._active)}/{self.max_slots})")
             return True
+
+    @property
+    def asked(self) -> int:
+        """Places somebody waits for in :meth:`wait_acquire` (Playtime makes room for them)."""
+        return len(self._asked)
+
+    def wait_acquire(self, appid: int, owner: str, seconds: float,
+                     cancelled: Callable[[], bool] = lambda: False) -> bool:
+        """v4.1.3: like :meth:`try_acquire`, but with shared places a full pool is no final answer.
+
+        Playtime fills every place then. It sees that somebody asks, pauses one game and the
+        place it leaves goes to this ``owner``."""
+        if self.try_acquire(appid, owner):
+            return True
+        if seconds <= 0 or self.owner_of(appid) is not None:
+            return False
+        until = time.monotonic() + seconds
+        with self._lock:
+            self._asked[appid] = owner
+        try:
+            while time.monotonic() < until and not cancelled() and self.owner_of(appid) is None:
+                time.sleep(0.2)
+                if self.counts()[0] < self.max_slots and self.try_acquire(appid, owner):
+                    return True
+            return False
+        finally:
+            with self._lock:
+                self._asked.pop(appid, None)
 
     def release(self, appid: int) -> None:
         with self._lock:
@@ -734,6 +763,7 @@ class Scheduler:
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v4.1.2)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
+        self._was_shared = False          # Playtime runs (or ran a moment ago) with shared places
         self._loan = slot_share.Loan()
         self._lock = threading.Lock()
         self._stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_"))
@@ -900,6 +930,7 @@ class Scheduler:
         _, owners = self.slot_pool.counts()
         ach = owners.get(MODE_ACHIEVEMENTS, 0)
         others = sum(n for owner, n in owners.items() if owner not in (MODE_IDLE, MODE_ACHIEVEMENTS))
+        others += self.slot_pool.asked
         return slot_share.playtime_limit(share["slot_share_total"], others, max(ach, self.slot_pool.borrowed))
 
     def _share_waiting(self, share: dict) -> list[int]:
@@ -965,7 +996,11 @@ class Scheduler:
             return
         share = self._share()
         if share is None:
+            if self._was_shared:  # v4.1.3: switched off while more games run than Playtime may have on its own
+                self._was_shared = False
+                self._stop_surplus()
             return
+        self._was_shared = True
         with self._lock:
             active = [j for j in self.jobs if j.game.appid not in self._requeue]
             count = len(active) - self._playtime_places(share)
@@ -992,17 +1027,23 @@ class Scheduler:
         if cap == getattr(self, "schedule_cap", 0):
             return
         self.schedule_cap = cap
+        extra = self._stop_surplus()
+        dlog_info("sched", f"Schedule cap mode={self.mode} cap={cap} stopping={extra}")
+        self._wake.set()
+        self._notify()
+
+    def _stop_surplus(self) -> int:
+        """Games above the limit go back to the front of the queue. Returns how many."""
         extra = []
         with self._lock:
-            over = len(self.jobs) - self.parallel_limit
+            active = [j for j in self.jobs if j.game.appid not in self._requeue]
+            over = len(active) - self.parallel_limit
             if over > 0:
-                extra = list(self.jobs)[-over:]
+                extra = active[-over:]
                 self._requeue.update(j.game.appid for j in extra)
         for job in extra:
             job.request_stop()
-        dlog_info("sched", f"Schedule cap mode={self.mode} cap={cap} stopping={len(extra)}")
-        self._wake.set()
-        self._notify()
+        return len(extra)
 
     def is_alive(self) -> bool:
         return self._thread.is_alive()

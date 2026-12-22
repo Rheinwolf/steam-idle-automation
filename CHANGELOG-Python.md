@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.3] – 2026-12-22
+
+### Fixed – Small windows
+- **New window:** in a narrow window the rows of buttons continue on a second line, the filter panel folds away, and game names stay readable instead of shrinking to three letters.
+- **Classic window:** the status line at the bottom and the buttons of the SteamDB import were pushed out of the picture and are visible again. Rows of buttons continue on a second line, and the filters of *Free Packages* fold to one line in a low window (a click on the title opens them).
+- **Command line and server:** changed family and target settings are also noticed while the library is loading.
+- **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

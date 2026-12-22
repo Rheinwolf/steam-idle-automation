@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.1.3] – 2026-12-22
+
+### Naprawiono – Pozostałe niemieckie teksty i małe okna
+- **Wszystko w twoim języku:** niektóre filtry, kafelki z liczbami, opisy motywów i wiersze dziennika były w pozostałych 16 językach wciąż po niemiecku.
+- **Wyszukiwanie w sklepie w małym oknie:** lista zachowuje swoje miejsce, zamiast wychodzić poza krawędź.
+- **Otwieranie linków i folderów:** jeśli system nie ma do tego programu, informuje o tym wiersz w dzienniku zamiast błędu.
+- **Testy:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

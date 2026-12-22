@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.3] – 2026-12-22
+
+### Naprawiono – Funkcje, które sobie przeszkadzały
+- **Karty kolekcjonerskie znów dostają miejsce:** przy *wspólnych miejscach* czas gry zajmował wszystkie, a uruchomienie kart czekało bez końca. Teraz gra z czasu gry ustępuje miejsca.
+- **Wyłączenie *wspólnych miejsc* działa od razu:** nadmiarowe gry się zatrzymują. Wcześniej działało dalej do 32, choć zwykły limit był niższy.
+- **Cel zmieniony podczas wczytywania biblioteki:** program pyta ponownie dla nowego celu. Wcześniej gry mogły działać ze starym celem albo bez żadnego.
+
 ## [4.1.2] – 2026-12-22
 
 ### Nowość – Gry z rodziny Steam

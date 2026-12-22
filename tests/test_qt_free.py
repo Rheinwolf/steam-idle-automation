@@ -24,10 +24,11 @@ class FreePageTest(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication([])
 
     def setUp(self):
-        from steam_idle.qt_ui import free_page, tool_dialogs, window as qw
+        from steam_idle.qt_ui import free_page, side_panel, tool_dialogs, window as qw
         self.fp, self.td = free_page, tool_dialogs
         for p in (mock.patch.object(qw.MainWindow, "_begin", lambda _self: None),
-                  mock.patch.object(qw, "save_settings", lambda _s: None)):
+                  mock.patch.object(qw, "save_settings", lambda _s: None),
+                  mock.patch.object(side_panel, "NARROW", 0)):      # small screens fold the panel, see test_qt_ui
             p.start()
             self.addCleanup(p.stop)
         self.s = Settings(language="en", free_sessionid="sid", free_steam_login_secure="1%7C%7Cx")

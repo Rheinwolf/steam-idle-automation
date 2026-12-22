@@ -8,6 +8,7 @@ import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/l10n_en.dart';
 import 'package:steam_idle_preview/models.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
+import 'package:steam_idle_preview/core/scheduler.dart';
 import 'package:steam_idle_preview/core/slot_share.dart';
 import 'package:steam_idle_preview/core/slot_share_texts.dart';
 import 'package:steam_idle_preview/core/unlock_pacing.dart';
@@ -68,6 +69,21 @@ void main() {
     expect(next(), [1, 2]);
     expect(next(first: {3}), [3, 1]);
     expect(next(first: {3}, skip: {1}), [3, 2]);
+  });
+
+  test('v4.1.3: trading cards get a place while Playtime fills all of them', () async {
+    final pool = SteamSlotPool(maxSlots: 2);
+    pool.tryAcquire(1, 'idle');
+    pool.tryAcquire(2, 'idle');
+    final waiting = pool.waitForRoom(9, const Duration(seconds: 5));
+    expect(pool.asked, 1); // Playtime sees it and pauses one game
+    pool.release(2);
+    await waiting;
+    expect((pool.asked, pool.tryAcquire(9, 'cards')), (0, true));
+    await pool.waitForRoom(10, const Duration(seconds: 5), cancelled: () => true);
+    await pool.waitForRoom(10, const Duration(milliseconds: 250));
+    await pool.waitForRoom(1, const Duration(seconds: 5)); // runs already: nothing to wait for
+    expect((pool.asked, pool.activeCount), (0, 2));
   });
 
   test('every text exists in English', () {

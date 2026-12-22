@@ -2506,4 +2506,13 @@ const Map<String, String> zhTwTexts = {
   'anderer Grund': '其他原因',
   'Was die Bibliothek zeigt': '收藏庫中顯示的內容',
   'Wann geliehene Spiele laufen': '借用的遊戲何時執行',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '顯示 {0} 個',
+  'Gaming • Glow & Glas': '遊戲風 • 光暈與玻璃',
+  'Verspielt • XP & Badges': '趣味 • 經驗值與徽章',
+  'Clean • Ruhig & Modern': '簡潔 • 沉靜現代',
+  'Lokale Steam-Bibliothek ({0} Spiele)': '本機 Steam 收藏庫（{0} 款遊戲）',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + 本機（{0} 款遊戲）',
+  'Fernbedienung aktiv auf Port {0} ({1})': '遙控已在連接埠 {0} 上啟用（{1}）',
+  'Fernbedienung konnte nicht starten: {0}': '無法啟動遙控：{0}',
 };

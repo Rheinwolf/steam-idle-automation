@@ -13,7 +13,7 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (DoubleSpinBox, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
+    from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
                                 SubtitleLabel)
 
 from ..config import Settings
@@ -31,6 +31,44 @@ def plain(text: str) -> str:
 
 def mnemonic_safe(text: str) -> str:
     return text.replace("&", "&&")   # Qt would turn "&" into a keyboard shortcut
+
+
+class FlowRow(FlowLayout):
+    """Everything as high as a button, so that labels and boxes stand in the middle of the line."""
+
+    def addWidget(self, w: QWidget) -> None:  # noqa: N802
+        w.setMinimumHeight(max(33, w.minimumHeight()))
+        super().addWidget(w)
+
+    def _doLayout(self, rect, move: bool):  # noqa: N802
+        """Hidden buttons take no room (the original leaves a gap, or skips everything on a page not shown yet)."""
+        items = self._items
+        self._items = [i for i in items if i.widget() is None or not i.widget().isHidden()]
+        try:
+            height = super()._doLayout(rect, move)
+        finally:
+            self._items = items
+        if move:    # small things (check boxes) into the middle of their line
+            lines: dict[int, list] = {}
+            for item in items:
+                if item.widget() is not None and not item.widget().isHidden():
+                    lines.setdefault(item.geometry().y(), []).append(item)
+            for line in lines.values():
+                tall = max(i.geometry().height() for i in line)
+                for item in line:
+                    box = item.geometry()
+                    if box.height() < tall:
+                        item.setGeometry(box.translated(0, (tall - box.height()) // 2))
+        return height
+
+
+def flow_row(gap: int = 8) -> FlowRow:
+    """A row that goes on in a second line instead of cutting its texts off in a narrow window."""
+    row = FlowRow()
+    row.setContentsMargins(0, 0, 0, 0)
+    row.setHorizontalSpacing(gap)
+    row.setVerticalSpacing(6)
+    return row
 
 
 def clamp(value, low, high, default):
@@ -177,6 +215,14 @@ class NameDialog(MessageBoxBase):
 
 def ask(win, text: str, title: str = "") -> bool:
     return bool(MessageBox(title or win.t("title"), text, win).exec())
+
+
+def show_path(win, target: Path) -> None:
+    """``open_path`` for a button: when the system has no program for it, the window says so."""
+    try:
+        open_path(target)
+    except OSError as exc:
+        tell(win, str(exc), error=True)
 
 
 def tell(win, text: str, *, error: bool = False, title: str = "") -> None:

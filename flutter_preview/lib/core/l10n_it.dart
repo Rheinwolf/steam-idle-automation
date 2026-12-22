@@ -2506,4 +2506,13 @@ const Map<String, String> itTexts = {
   'anderer Grund': 'altro motivo',
   'Was die Bibliothek zeigt': 'Cosa mostra la libreria',
   'Wann geliehene Spiele laufen': 'Quando partono i giochi in prestito',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visibili',
+  'Gaming • Glow & Glas': 'Gaming • bagliore e vetro',
+  'Verspielt • XP & Badges': 'Giocoso • XP e medaglie',
+  'Clean • Ruhig & Modern': 'Pulito • calmo e moderno',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Libreria Steam locale ({0} giochi)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + locale ({0} giochi)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Telecomando attivo sulla porta {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Impossibile avviare il telecomando: {0}',
 };

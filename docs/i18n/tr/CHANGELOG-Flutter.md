@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.1.3] – 2026-12-22
+
+### Düzeltildi – Kalan Almanca metinler ve küçük pencereler
+- **Her şey kendi dilinizde:** bazı filtreler, sayı kutuları, tema açıklamaları ve günlük satırları diğer 16 dilde hâlâ Almancaydı.
+- **Küçük pencerede mağaza araması:** liste kenardan taşmak yerine yerini koruyor.
+- **Bağlantı ve klasör açma:** sistemde bunun için bir program yoksa hata yerine günlükte bir satır bunu bildirir.
+- **Testler:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

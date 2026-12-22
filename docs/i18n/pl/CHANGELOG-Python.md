@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.1.3] – 2026-12-22
+
+### Naprawiono – Małe okna
+- **Nowe okno:** w wąskim oknie rzędy przycisków przechodzą do drugiego wiersza, panel filtrów się zwija, a nazwy gier pozostają czytelne, zamiast kurczyć się do trzech liter.
+- **Klasyczne okno:** pasek stanu na dole i przyciski importu SteamDB były wypchnięte poza obraz i znów są widoczne. Rzędy przycisków przechodzą do drugiego wiersza, a filtry *Free Packages* w niskim oknie zwijają się do jednego wiersza (kliknięcie tytułu je otwiera).
+- **Wiersz poleceń i serwer:** zmienione ustawienia rodziny i celu są zauważane także podczas wczytywania biblioteki.
+- **Testy:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
