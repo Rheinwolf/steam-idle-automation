@@ -37,6 +37,8 @@ class FreeEngineCase(unittest.TestCase):
                  "FREE_WATCH_FILE": root / "watch.json", "ETA_STATS_FILE": root / "eta.json",
                  "CACHE_DIR": root / "cache", "LOGIN_PROFILE_DIR": root / "profile"}
         (root / "cache").mkdir()
+        self.root = root
+        self.patch(cfg, "DATA_DIR", root)
         for name, value in paths.items():
             self.patch(cfg, name, value)
         self.patch(fe, "read_packageinfo", lambda _steam: {})
@@ -200,7 +202,7 @@ class ClaimTests(FreeEngineCase):
         self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_auth_expired"))
 
     def test_login_is_renewed_from_the_saved_sign_in(self) -> None:
-        cfg.LOGIN_PROFILE_DIR.mkdir()
+        (self.root / "profile").mkdir()
         self.patch(fc, "internet_available", lambda: True)
         self.patch(fc, "verify_session", lambda session: (session.sessionid == "new", "tobi"))
         self.patch(fc, "refresh_steam_cookies_headless", lambda *_a, **_kw: mock.Mock(

@@ -52,7 +52,8 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Nessun overlay grafico:** la finestra viene disegnata senza Direct3D e OpenGL, quindi MSI Afterburner e RivaTuner restano fuori.
 - **La finestra classica per ora resta:** *Finestra classica* in basso a sinistra riavvia il programma con essa, *Nuova finestra (Qt)* nelle sue impostazioni riporta indietro. I giochi in corso continuano.
 - **Buono a sapersi:** il download è più grande perché include Qt. Dove la nuova finestra non può aprirsi (per esempio su macOS prima della 14), si apre da sola quella classica.
-- **Test:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Corretto – dopo una pausa:** quando il programma era in pausa perché stavi giocando, un altro dispositivo era in uso o lo chiedeva una pianificazione, i giochi in pausa si chiudevano subito dopo il riavvio e uscivano dalla sessione. Ora proseguono.
+- **Test:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 

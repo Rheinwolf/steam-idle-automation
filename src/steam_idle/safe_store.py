@@ -70,6 +70,15 @@ def _log(level: str, message: str) -> None:
         pass
 
 
+def inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path; refused if ``..`` or a link leads out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise OSError(f"{name!r} leads out of {base}")
+    return full
+
+
 def _key(path: Path) -> str:
     try:
         return str(Path(path).resolve())
