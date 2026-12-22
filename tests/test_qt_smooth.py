@@ -11,6 +11,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
+from qt_box import on_a_box
 from steam_idle import config as cfg, i18n_qt_smooth
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
@@ -358,20 +359,22 @@ class WindowTest(QtCase):
 
     def test_menu_shows_its_names_while_there_is_room(self):
         panel = self.win.navigationInterface.panel
-        self.win.resize(1300, 800)
+        self.win.NAV_WIDE = 980         # Windows makes no window larger than its screen: GitHub's has 1024 x 768
+        self.win.navigationInterface.setMinimumExpandWidth(980)
+        self.win.resize(1010, 700)
         self.pump(2, lambda: panel.width() > 200)
         self.assertGreater(panel.width(), 200)
-        self.win.resize(950, 700)
+        self.win.resize(920, 700)
         self.pump(3, lambda: panel.width() < 60)
         self.assertLess(panel.width(), 60)
         self.assertTrue(self.win.settings.qt_nav_open)
-        self.win.resize(1300, 800)
+        self.win.resize(1010, 700)
         self.pump(3, lambda: panel.width() > 200)
         self.assertGreater(panel.width(), 200)
         self.click(panel.menuButton)            # closed by hand: it stays closed
         self.assertFalse(self.win.settings.qt_nav_open)
         self.pump(3, lambda: panel.width() < 60)
-        self.win.resize(1400, 800)
+        self.win.resize(1020, 700)
         self.pump(0.2)
         self.assertLess(panel.width(), 60)
 
@@ -421,13 +424,13 @@ class WindowTest(QtCase):
     def test_low_window_keeps_room_for_the_list(self):
         """Also what remains of a screen when the whole window is zoomed to 150 %."""
         page = self.page
-        self.win.resize(900, 600)
+        box = on_a_box(self.win, page, 850, 550)
         self.pump(0.2)
         self.assertGreater(page.table.viewport().height(), 90)
         for card in page.cards:
             self.assertGreaterEqual(card.value.height(), card.value.sizeHint().height())
         self.assertFalse(page.column_search.isVisible() or page.title.isVisible())
-        self.win.resize(1300, 850)
+        box.resize(1250, 800)
         self.pump(0.2)
         self.assertTrue(page.column_search.isVisible() and page.title.isVisible())
 

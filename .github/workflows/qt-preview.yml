@@ -50,6 +50,22 @@ jobs:
           python packaging/check_bootloader.py
           python -c "import PySide6; print('PySide6', PySide6.__version__)"
 
+      - name: Screen of this computer and the window sizes it allows
+        shell: bash
+        run: |
+          python - <<'PY'
+          from PySide6.QtWidgets import QApplication, QWidget
+          app = QApplication([])
+          screen = app.primaryScreen()
+          print("screen", screen.size(), "free", screen.availableSize(), "scale", screen.devicePixelRatio(), screen.logicalDotsPerInch())
+          win = QWidget()
+          win.show()
+          for size in ((900, 600), (1300, 850), (900, 600), (2400, 700)):
+              win.resize(*size)
+              app.processEvents()
+              print(size, "->", win.size())
+          PY
+
       - name: Qt tests on real Windows (incl. no GPU rendering DLL)
         shell: bash
         env:

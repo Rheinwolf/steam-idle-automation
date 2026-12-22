@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from qt_box import on_a_box
 from steam_idle import schedule
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
@@ -117,7 +118,7 @@ class SettingsPageTest(unittest.TestCase):
         from PySide6.QtCore import QPoint, QPointF, Qt
         from PySide6.QtGui import QWheelEvent
         page = self.page
-        self.win.resize(2400, 700)
+        on_a_box(self.win, page, 2350, 650)
         self.pump(0.1)
         self.assertEqual(page.block.width(), page.WIDTH)
         left, right = page.block.x(), page.width() - page.block.geometry().right()
