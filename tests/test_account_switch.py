@@ -150,7 +150,7 @@ class VdfTests(unittest.TestCase):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         self.steam, self.data = Path(tmp.name) / "Steam", Path(tmp.name) / "data"
         self.data.mkdir()

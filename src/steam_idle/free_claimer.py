@@ -67,7 +67,7 @@ class ClaimMixin:
         if self._blocked():
             return "busy"
         flt, session, use_store = self.current_filter(), self.session(), self.has_source()
-        if not session.is_configured and not cfg.LOGIN_PROFILE_DIR.is_dir():
+        if not session.is_configured and not self.saved_login():
             return "login"
         if not use_store and not self.imported:
             return "source"
@@ -469,7 +469,7 @@ class ClaimRun:
     def renew_login(self) -> bool:
         """Get fresh cookies from the saved sign-in, without a window."""
         e, t = self.e, self.t
-        if not cfg.LOGIN_PROFILE_DIR.is_dir() or self.stop.is_set():
+        if not e.saved_login() or self.stop.is_set():
             return False
         now = time.monotonic()
         self.renewals = [ts for ts in self.renewals if now - ts < RENEW_BRAKE_WINDOW]
@@ -698,9 +698,10 @@ class Cooldown:
         self.top = {it.key for it in refused}
         pool = [it for it in run.open_items() if it.playtest_of is None] if run.use_store else []
         pool = random.sample(pool, min(50, len(pool)))
-        self.trials = list({it.key: it for it in [
-            *pool[::-1], *(FreeItem(subid=sid, source="import") for sid in run.imported[::-1]), *refused[::-1]]
-        }.values())[::-1]
+        trials: dict[str, FreeItem] = {}
+        for it in (*refused, *(FreeItem(subid=sid, source="import") for sid in run.imported), *pool):
+            trials.setdefault(it.key, it)               # refused ones stay in front, also when the pool has them too
+        self.trials = list(trials.values())
         self.attempt = 0
 
     @property

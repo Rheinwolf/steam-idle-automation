@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import ctypes
+import gc
 import os
 import queue
 import random
@@ -87,7 +88,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import account_switch, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -530,6 +531,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._catalog: Optional[catalog.SteamCatalog] = None   # v3.6.2: whole Steam catalog
         self._coll_store: dict[int, catalog.CatalogApp] = {}   # v3.9.6: store facts for the collection rules
         self._catalog_prog: Optional[catalog.CatalogProgress] = None
+        self._catalog_loader: Optional[tuple[threading.Thread, Path, dict]] = None   # v3.9.9: reading it right now
+        self._catalog_waiters: list = []
         self._catalog_running = False
         self._catalog_stop = False
         self._catalog_gen = 0
@@ -1405,6 +1408,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.5: what the window's X does + notification area + window memory
         close_row = ttk.Frame(extras)
+        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="right", padx=(12, 0))
         ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
         self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
         close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
@@ -2185,6 +2189,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if snap is None:
             snap = self.ach_snapshot if is_ach_view else self.playtime_snapshot
         active = sched is not None
+        takeover = 0 if active else self._takeover_count("achievements" if is_ach_view else "playtime")
         running = snap.running if snap and active else []
         waiting_standby = bool(active and snap and snap.waiting_for_games)
         limit = (sched.parallel_limit if active
@@ -2192,6 +2197,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if waiting_standby:
             self.card_vars["card_running"].set(t("standby_card_value"))
             self.card_vars["card_queue"].set("0")
+        elif takeover:
+            self.card_vars["card_running"].set(f"{takeover} / {limit}")
+            self.card_vars["card_queue"].set("…")
         else:
             self.card_vars["card_running"].set(f"{len(running)} / {limit}")
             self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
@@ -2242,8 +2250,12 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if self.games is None:
             self.card_vars["card_done"].set("–")
             self.overall_bar["value"] = 0
-            self.overall_text.set(t("library_loading") if self.loading else t("library_missing"))
-            self._show_rows([("_empty", (t("library_loading") if self.loading else t("library_missing"), "", "", "", ""),
+            if takeover:
+                text = t("takeover_row", count=takeover)
+            else:
+                text = t("library_loading") if self.loading else t("library_missing")
+            self.overall_text.set(text)
+            self._show_rows([("_empty", (text, "", "", "", ""),
                               ("muted",))])
             return
 
@@ -3984,9 +3996,12 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         else:
             playtime = {"active": 0, "open": 0, "done": 0, "total": 0, "progress": 0.0, "eta": "–", "eta_sub": ""}
             achievements = {"active": 0, "open_games": 0, "unlocked": 0, "total": 0, "eta": "–", "eta_sub": ""}
-        playtime.update({"running": pt_active, "slots": s.max_parallel,
+        if self.games is None:   # v3.9.9: right after an update the games already run
+            playtime["active"] = 0 if pt_active else self._takeover_count("playtime")
+            achievements["active"] = 0 if ach_active else self._takeover_count("achievements")
+        playtime.update({"running": bool(pt_active or self._takeover_count("playtime")), "slots": s.max_parallel,
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
-        achievements.update({"running": ach_active, "slots": s.achievements_max_parallel,
+        achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
         entries = getattr(self, "_free_all_entries", [])
         counts = {"waiting": 0, "claimed": 0, "skipped": 0}
@@ -4592,6 +4607,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if cfg.resolve_cache_dir(custom) == cfg.CACHE_DIR and custom == self.settings.cache_dir:
             return
         old = cfg.CACHE_DIR
+        if self._catalog_loader is not None:
+            self._catalog_loader[0].join()   # it reads the file that is about to move
+            self._catalog_loader = None
         # running scans keep their objects but must not write to the old folder any more
         self._catalog_gen += 1
         if self._catalog is not None:
@@ -4826,15 +4844,17 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         ach_on = self.ach_scheduler is not None
         free_on = self.pipeline_active
         scan_on = self._free_scan_active
-        steam_busy = playtime_on or ach_on
+        pt_take = 0 if playtime_on else self._takeover_count("playtime")
+        ach_take = 0 if ach_on else self._takeover_count("achievements")
+        steam_busy = bool(playtime_on or ach_on or pt_take or ach_take)
 
         if self.view_mode == "achievements":
-            self.btn["start"].state(["disabled"] if ach_on else ["!disabled"])
+            self.btn["start"].state(["disabled"] if ach_on or ach_take else ["!disabled"])
             self.btn["stop"].state(["!disabled"] if ach_on else ["disabled"])
         else:
-            self.btn["start"].state(["disabled"] if playtime_on else ["!disabled"])
+            self.btn["start"].state(["disabled"] if playtime_on or pt_take else ["!disabled"])
             self.btn["stop"].state(["!disabled"] if playtime_on else ["disabled"])
-        self.btn["test"].state(["disabled"] if playtime_on else ["!disabled"])
+        self.btn["test"].state(["disabled"] if playtime_on or pt_take else ["!disabled"])
         self.btn["reload"].state(["disabled"] if self.loading else ["!disabled"])
 
         for b in (self.btn_reset, self.btn_cleanup, self.btn_restart_steam):
@@ -4870,7 +4890,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             parts.append("🎁")
         parts_str = " · ".join(parts)
 
-        if used >= STEAM_PARALLEL_LIMIT:
+        if pt_take or ach_take:
+            self.pill.configure(text=self.t("pill_takeover", count=pt_take + ach_take), style="PillRun.TLabel")
+        elif used >= STEAM_PARALLEL_LIMIT:
             self.pill.configure(text=self.t("pill_pool_full", parts=parts_str or "32"), style="PillWarn.TLabel")
         elif steam_busy and used == 0 and (pt_standby or ach_standby):
             self.pill.configure(text=self.t("pill_standby", parts=parts_str), style="PillStandby.TLabel")
@@ -5260,7 +5282,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                     except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
                         pass
                 self._render()
-                self._render_stats()
+                self._render_stats_if_open()
 
             self.events.put(("call", apply))
 
@@ -5341,14 +5363,27 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                     self._savetab_scan()
             elif self.tabs.select() == str(self.store_search_tab):
                 self._ss_on_tab_shown()
+            elif self._settings_tab_open():
+                self._refresh_profile_status()
+                self._refresh_cache_overview(live=True)
         except tk.TclError:
             pass
 
     def _stats_prices(self) -> tuple[dict[int, price_target.StorePrice], dict[int, float]]:
         data_dir = cfg.DATA_DIR
-        store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME)
+        # v3.9.9: only the own games, the file holds a price for every app on Steam
+        store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME,
+                                        [g.appid for g in (self.games or [])])
         own = price_target.load_own(data_dir / price_target.OWN_FILE_NAME)
         return store, own
+
+    def _render_stats_if_open(self) -> None:
+        """New numbers: draw them only if somebody looks; opening the tab draws them anyway."""
+        try:
+            if self.tabs.select() == str(self.stats_tab):
+                self._render_stats()
+        except tk.TclError:
+            pass
 
     def _render_stats(self) -> None:
         if not hasattr(self, "stats_cards"):
@@ -5508,6 +5543,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
 
                 def fail():
                     self.loading = False
+                    self._takeover_running = {}   # the start buttons work again and take the games over
                     self._pending_load_callbacks.clear()
                     if self.settings.auto_refresh_minutes > 0:
                         self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
@@ -5554,7 +5590,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 self._feed_active_schedulers(merged)
                 self._update_controls()
                 self._render()
-                self._render_stats()
+                self._render_stats_if_open()
                 pending_cbs = list(self._pending_load_callbacks)
                 self._pending_load_callbacks.clear()
                 ready_cbs = [cb for cb, need_ach in pending_cbs if include_achievements or not need_ach]
@@ -5766,6 +5802,12 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 self._start_profile_scan()
         self._refresh_profile_status()
 
+    def _settings_tab_open(self) -> bool:
+        try:
+            return self.tabs.select() == str(self.settings_tab)
+        except (tk.TclError, AttributeError):
+            return False
+
     def _refresh_profile_status(self) -> None:
         var = self._profile_status_var
         if var is not None:
@@ -5774,13 +5816,14 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             except tk.TclError:
                 pass
         pvar = getattr(self, "_profile_catalog_var", None)
-        if pvar is not None:
+        # v3.9.9: this one counts the whole catalog, so only while somebody can read it
+        if pvar is not None and self._settings_tab_open():
             try:
                 pvar.set(self._profile_catalog_status_text())
             except tk.TclError:
                 pass
         cvar = self._catalog_status_var
-        if cvar is not None:
+        if cvar is not None and self._settings_tab_open():
             try:
                 cvar.set(self._catalog_status_text())
             except tk.TclError:
@@ -5790,7 +5833,76 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
     def _catalog_path(self) -> Path:
         return cfg.CACHE_DIR / catalog.FILE_NAME
 
+    def _load_catalog_async(self, then=None) -> None:
+        """v3.9.9: read the catalog in a thread, then call ``then()`` in the window thread.
+
+        More than 300,000 apps take seconds; read in the window thread the program was "not
+        responding" a few seconds after every start.
+        """
+        if self._catalog is not None:
+            if then is not None:
+                then()
+            return
+        if then is not None and then not in self._catalog_waiters:
+            self._catalog_waiters.append(then)
+        if self._catalog_loader is not None:
+            return
+        path, known, box = self._catalog_path(), self._free_cache.achievements, {}
+        want_counts = self.settings.catalog_cache
+
+        def work() -> None:
+            started = time.monotonic()
+            collecting = gc.isenabled()
+            gc.disable()   # a million new objects: every full pass would stop all threads
+            try:
+                cat = catalog.SteamCatalog(path, gentle=True)
+                if want_counts:
+                    box["new"] = {a: c for a, c in cat.known_counts().items() if a not in known}
+                box["cat"] = cat
+                gc.freeze()   # they stay for the whole run: later passes need not look at them again
+            except Exception as exc:  # noqa: BLE001 - then the next use reads it the old way
+                dlog_warn("catalog", f"background load failed: {exc}")
+            finally:
+                if collecting:
+                    gc.enable()
+            dlog_debug("catalog", f"loaded in the background in {time.monotonic() - started:.1f}s")
+            self.events.put(("call", lambda: self._catalog_loaded(loader)))
+
+        thread = threading.Thread(target=work, name="catalog-load", daemon=True)
+        loader = (thread, path, box)
+        self._catalog_loader = loader
+        thread.start()
+
+    def _take_loaded_catalog(self, loader) -> None:
+        if self._catalog_loader is not loader:
+            return   # already taken over, or the catalog was deleted or moved meanwhile
+        self._catalog_loader = None
+        _thread, path, box = loader
+        if self._catalog is None and path == self._catalog_path() and "cat" in box:
+            self._catalog = box["cat"]
+            if self.settings.catalog_cache:
+                for appid, count in box.get("new", {}).items():
+                    self._free_cache.achievements.setdefault(appid, count)
+
+    def _catalog_loaded(self, loader) -> None:
+        self._take_loaded_catalog(loader)
+        waiters, self._catalog_waiters = self._catalog_waiters, []
+        if self._catalog is None:
+            if waiters and self.settings.catalog_cache:
+                self._ensure_catalog()
+            else:
+                return
+        for then in waiters:
+            then()
+        if self.settings.catalog_cache and self._profile_scan_running:
+            self._restart_profile_scan_soft()   # it began with the library only
+        self._refresh_profile_status()
+
     def _ensure_catalog(self) -> catalog.SteamCatalog:
+        loader = self._catalog_loader
+        if self._catalog is None and loader is not None:
+            loader[0].join()   # a click needs it right now: wait for the rest instead of reading it twice
+            self._take_loaded_catalog(loader)
         if self._catalog is None:
             self._catalog = catalog.SteamCatalog(self._catalog_path())
             self._merge_catalog_into_free_cache()
@@ -5805,7 +5917,10 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         """On: load the catalog and update it once a day (or finish an interrupted run)."""
         if not self.settings.catalog_cache or self._catalog_running:
             return
-        cat = self._ensure_catalog()
+        if self._catalog is None:
+            self._load_catalog_async(self._maybe_start_catalog)
+            return
+        cat = self._catalog
         refresh_after = cache_manager.catalog_refresh_after(
             cache_manager.rule_for(self.settings.cache_refresh, "steam_catalog"))
         if cat.is_due(refresh_after=refresh_after) and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
@@ -6037,7 +6152,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._cache_adv_toggle = toggle_adv
         self._cache_stats_toggle = toggle_stats
         tree.selection_set("steam_catalog")
-        self._refresh_cache_overview()
+        self._cache_info_running = False
         self.root.after(self.CACHE_OVERVIEW_TICK_MS, self._cache_overview_tick)
 
     CACHE_OVERVIEW_TICK_MS = 2000   # v3.7.7: the cache table updates itself while it is on screen
@@ -6047,7 +6162,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if tree is None or getattr(self, "_closing", False):
             return
         try:
-            if tree.winfo_ismapped():
+            if tree.winfo_viewable():   # v3.9.9: "ismapped" is also true on a tab that is not open
                 self._refresh_cache_overview(live=True)
         except tk.TclError:
             return
@@ -6074,12 +6189,26 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         tree = getattr(self, "_cache_tree", None)
         if tree is None:
             return
-        try:
-            info = cache_store.info(cfg.CACHE_DIR)
-            size = cache_store.file_size(cfg.CACHE_DIR)
-        except Exception as exc:  # noqa: BLE001
-            dlog_warn("cache", f"overview failed: {exc}")
-            info, size = {}, 0
+        if getattr(self, "_cache_info_running", False):
+            return
+        self._cache_info_running = True
+        folder = cfg.CACHE_DIR
+
+        def work() -> None:   # v3.9.9: counts every row of the file, far too slow for the window thread
+            try:
+                info, size = cache_store.info(folder), cache_store.file_size(folder)
+            except Exception as exc:  # noqa: BLE001
+                dlog_warn("cache", f"overview failed: {exc}")
+                info, size = {}, 0
+            self.events.put(("call", lambda: self._show_cache_overview(info, size, live)))
+
+        threading.Thread(target=work, name="cache-overview", daemon=True).start()
+
+    def _show_cache_overview(self, info: dict[str, dict], size: int, live: bool) -> None:
+        self._cache_info_running = False
+        tree = getattr(self, "_cache_tree", None)
+        if tree is None:
+            return
         busy = self._cache_busy()
         if info.get("free_cache"):   # v3.7.7: packages, not their achievement counts
             info["free_cache"]["rows"] = self._free_cache_package_count()
@@ -6205,8 +6334,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 self.on_catalog_update(rebuild=False)
                 return True
             if self.settings.catalog_cache and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
-                self._ensure_catalog()
-                self._start_catalog_update()
+                self._load_catalog_async(self._start_catalog_update)
                 return True
             return False
         if action == cache_manager.ACTION_PROFILE:
@@ -6251,6 +6379,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         elif doc == "steam_catalog":
             self._catalog_gen += 1
             self._catalog_stop = True
+            self._catalog_loader = None
             if self._catalog is not None:
                 self._catalog.detach()
             self._catalog = None
@@ -6385,23 +6514,20 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if last and time.time() - last < price_target.CACHE_MAX_AGE:
             return
         cat = self._catalog
-        have = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME)
-        fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
-                 and (p.lowest is not None or not self.settings.itad_key.strip())}
-        todo = [a for a in cache_manager.catalog_price_apps(cat.apps, have) if a not in fresh]
-        if not todo:
-            self._cache_mark_refreshed("catalog_prices")
-            return
         s = self.settings
         source = price_target.SOURCE_LOWEST if s.itad_key.strip() else price_target.SOURCE_REGULAR
         country, key, folder = s.price_country or "DE", s.itad_key, cfg.CACHE_DIR
         self._catalog_prices_running = True
         self._catalog_prices_stop = False
-        dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
 
         def work() -> None:
-            done = 0
+            done, todo = 0, None
             try:
+                have = price_target.load_cache(folder / price_target.CACHE_FILE_NAME)
+                fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
+                         and (p.lowest is not None or not key.strip())}
+                todo = [a for a in cache_manager.catalog_price_apps(cat.apps, have) if a not in fresh]
+                dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
                 for start in range(0, len(todo), cache_manager.CATALOG_PRICE_CHUNK):
                     if self._catalog_prices_stop or not self.settings.catalog_prices:
                         break
@@ -6415,9 +6541,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             finally:
                 def finish() -> None:
                     self._catalog_prices_running = False
-                    if done >= len(todo):
+                    if todo is not None and done >= len(todo):
                         self._cache_mark_refreshed("catalog_prices")
-                    dlog_info("cache", f"catalog prices: {done} of {len(todo)} apps")
+                    dlog_info("cache", f"catalog prices: {done} of {len(todo or [])} apps")
                     self._refresh_cache_overview()
                 self.events.put(("call", finish))
 
@@ -6432,6 +6558,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             if not messagebox.askyesno(self.t("catalog_rebuild_title"), self.t("catalog_rebuild_confirm")):
                 return
             self._catalog_gen += 1
+            self._catalog_loader = None
             if self._catalog is not None:
                 self._catalog.detach()
             self._catalog = None
@@ -6587,6 +6714,22 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         now = time.monotonic()
         hit = getattr(self, "_ach_pot_cache", None)
         if hit is not None and now - hit[0] < 30 and hit[1] == len(rows):
+            return hit[2]
+        if hit is not None and self._catalog is not None:
+            # v3.9.9: with the whole catalog this takes a moment: show the last sum until the new one is there
+            if not getattr(self, "_ach_pot_running", False):
+                self._ach_pot_running = True
+
+                def work() -> None:
+                    try:
+                        pot = self.achievement_potential(rows)
+                    except Exception as exc:  # noqa: BLE001 - e.g. a list that changed meanwhile: next time
+                        dlog_debug("ui", f"achievement potential: {exc}")
+                        pot = hit[2]
+                    self._ach_pot_cache = (time.monotonic(), len(rows), pot)
+                    self._ach_pot_running = False
+
+                threading.Thread(target=work, name="ach-potential", daemon=True).start()
             return hit[2]
         pot = self.achievement_potential(rows)
         self._ach_pot_cache = (now, len(rows), pot)
@@ -7445,7 +7588,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             return
         sel = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
         watch = bool(self.settings.watch_for_new_games)
-        if not sel.todo and not watch:
+        if not sel.todo and not watch and not self._handed_over(MODE_ACHIEVEMENTS):
+            self._end_takeover("achievements")
             self._append(self.t("ach_nothing"))
             self.status.set(self.t("ach_nothing"))
             return
@@ -7478,7 +7622,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._start_waits_for_prices = False
         sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
         watch = bool(self.settings.watch_for_new_games)
-        if not sel.todo and not watch:
+        if not sel.todo and not watch and not self._handed_over(MODE_IDLE):
+            self._end_takeover("playtime")
             self._append(self.t("nothing"))
             self.status.set(self.t("nothing"))
             return
@@ -8178,6 +8323,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
     def _autostart_resume(self, modes: list[str]) -> None:
         dll = self._dll()
         if dll is None:
+            for mode in modes:
+                self._end_takeover(mode)
             return
         names = ", ".join(self.t("autostart_mode_" + m) for m in modes)
         self._append(self.t("autostart_resumed", modes=names))
@@ -12818,8 +12965,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 except OSError as exc:
                     dlog_warn("update", f"could not move the autostart entry: {exc}")
         data = handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), "python")
-        self._append(self.t("update_done_log", version=__version__,
-                            old=(data.version_from if data else "?") or "?"))
+        if data is None or data.version_from != __version__:    # the same version: only another window
+            self._append(self.t("update_done_log", version=__version__,
+                                old=(data.version_from if data else "?") or "?"))
         if data is None:
             return
         me = os.getpid()
@@ -12831,7 +12979,24 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             self._append(self.t("update_games_kept", count=len(claimed)))
         modes = [m for m in data.modes if m in ("playtime", "achievements")]
         if modes:
+            # the games run although this window does not know them yet: say so instead of "stopped"
+            runner = {"playtime": MODE_IDLE, "achievements": MODE_ACHIEVEMENTS}
+            self._takeover_running = {m: sum(1 for j in claimed if j.mode == runner[m]) for m in modes}
+            self._update_controls()
+            self._render()
             self.root.after(1500, lambda: self._autostart_resume(modes))
+
+    def _takeover_count(self, mode: str) -> int:
+        """Games of the previous version that keep running until the library is there (v3.9.9)."""
+        return getattr(self, "_takeover_running", {}).get(mode, 0)
+
+    def _end_takeover(self, mode: str) -> None:
+        if getattr(self, "_takeover_running", {}).pop(mode, 0):
+            self._update_controls()
+
+    def _handed_over(self, mode: str) -> bool:
+        data = getattr(self, "_handoff", None)
+        return data is not None and bool(data.jobs_for(mode))
 
     def _take_handoff(self, mode: str) -> list["handoff.HandoffJob"]:
         data = getattr(self, "_handoff", None)
@@ -12845,6 +13010,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if scheduler.fixed_seconds is not None:
             return
         records = self._take_handoff(scheduler.mode)
+        self._end_takeover("achievements" if scheduler.mode == MODE_ACHIEVEMENTS else "playtime")
         if records:
             games = scheduler.adopt(records)
             if games:
@@ -13138,6 +13304,20 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
     def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
         """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
+        self._restart_with(self_update.restart_command(
+            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None))
+
+    def _open_qt_window(self) -> None:
+        """v4.0.1: restart with the Qt window; the running games go on."""
+        why = window_choice.problem(window_choice.QT)
+        if why:
+            messagebox.showwarning(self.t("title"), why)
+            return
+        self.settings.ui_window = window_choice.QT
+        self._save_settings(self.settings)
+        self._restart_with(window_choice.restart_command())
+
+    def _restart_with(self, cmd: list[str]) -> None:
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
         for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
@@ -13157,8 +13337,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 jobs=records, modes=modes))
         except OSError as exc:
             dlog_warn("update", f"hand-over file not written: {exc}")
-        self._restart_cmd = self_update.restart_command(
-            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+        self._restart_cmd = cmd
         self._closing_for_update = True
         self.on_close()
 
@@ -13296,15 +13475,32 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             self._win_normal = (x, y, w, h)
             dlog_info("window", f"restored {saved.state} at {x},{y} {w}x{h} on {mon.name or 'monitor'} ({how})")
             if saved.state == "zoomed":
-                self.root.after(50, self._apply_zoomed)
+                self.root.after(50, lambda: self._apply_zoomed((x, y, w, h)))
             elif saved.state == "fullscreen":
                 self.root.after(80, lambda: self._toggle_fullscreen(True))
         except Exception as exc:  # noqa: BLE001 - a bad file must never stop the start
             dlog_warn("window", f"could not restore the window position: {exc}")
 
-    def _apply_zoomed(self) -> None:
+    def _apply_zoomed(self, wanted: Optional[tuple[int, int, int, int]] = None) -> None:
+        """Maximize on the monitor of ``wanted`` (the restored normal rectangle).
+
+        Tk moves a window only when it is idle. While the start was still busy this timer came
+        first, so Windows maximized the window where it was created: on the main monitor (v3.9.9).
+        """
         try:
+            if wanted is not None:
+                self.root.geometry(window_memory.format_geometry(*wanted))
+                self.root.update_idletasks()
             self.root.state("zoomed")
+            if wanted is not None:
+                self.root.update_idletasks()
+                if window_memory.on_other_monitor(self.root, wanted):
+                    dlog_info("window", "maximized on the wrong monitor, moving it")
+                    self.root.state("normal")
+                    self.root.geometry(window_memory.format_geometry(*wanted))
+                    self.root.update_idletasks()
+                    self.root.state("zoomed")
+                self._win_normal = wanted
         except tk.TclError:
             try:
                 self.root.attributes("-zoomed", True)   # Linux window managers

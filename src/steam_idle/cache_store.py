@@ -40,6 +40,7 @@ DB_NAME = "steam_cache.db"
 SCHEMA_VERSION = 1
 SPLIT_MIN = 32            # maps with more entries are stored one entry per row
 BUSY_TIMEOUT_MS = 10000
+GENTLE_ROWS = 400         # a gentle load pauses for a millisecond after this many rows
 
 _lock = threading.RLock()
 _conns: dict[str, sqlite3.Connection] = {}
@@ -209,11 +210,27 @@ def _natural(value: Any) -> Any:
     return value
 
 
-def _rows_to_doc(rows: Iterable[tuple[str, str, str]]) -> dict:
+def _breathe(count: int) -> None:
+    """Every GENTLE_ROWS rows: let the other threads (the window!) work for a moment."""
+    if count % GENTLE_ROWS == 0:
+        time.sleep(0.001)
+
+
+def _sorted_keys(entries: dict) -> list:
+    """0 to infinity, A to Z. App ids only (the big documents): by number, many times faster."""
+    if all(k.isdecimal() for k in entries):
+        return sorted(entries, key=int)
+    return sorted(entries, key=natural_key)
+
+
+def _rows_to_doc(rows: Iterable[tuple[str, str, str]], gentle: bool = False) -> dict:
     doc: dict[str, Any] = {}
     maps: dict[str, dict] = {}
-    for part, key, text in rows:
-        value = json.loads(text)
+    for count, (part, key, text) in enumerate(rows, 1):
+        if gentle:
+            _breathe(count)
+        # plain numbers (300,000 achievement counts at every start): no need for the JSON parser
+        value = int(text) if text.isdecimal() and text.isascii() else json.loads(text)
         if part == "":
             if value == {"__map__": True}:
                 maps.setdefault(key, {})
@@ -224,8 +241,21 @@ def _rows_to_doc(rows: Iterable[tuple[str, str, str]]) -> dict:
             maps.setdefault(part, {})[key] = value
             doc.setdefault(part, maps[part])
     for name, entries in maps.items():   # 0 to infinity, A to Z – like the JSON files before
-        doc[name] = {k: entries[k] for k in sorted(entries, key=natural_key)}
+        doc[name] = {k: entries[k] for k in _sorted_keys(entries)}
     return doc
+
+
+def _reader(folder: Path) -> Optional[sqlite3.Connection]:
+    """A second connection just for a long read, so nobody waits for the lock meanwhile (v3.9.9).
+
+    The write-ahead log lets it read while the main connection writes. ``None`` in RAM-only
+    mode: that database exists only inside the main connection.
+    """
+    if _memory_only:
+        return None
+    _connect(folder)   # creates the file and its tables
+    return sqlite3.connect(_inside(folder, DB_NAME), timeout=BUSY_TIMEOUT_MS / 1000,
+                           check_same_thread=False, isolation_level=None)
 
 
 def _split(path: Path) -> tuple[Path, str]:
@@ -241,10 +271,13 @@ def exists(path: Path) -> bool:
         return conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
 
 
-def load(path: Path, default: Any = None) -> Any:
+def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
     """The document for the cache file ``path`` (``…/steam_catalog.json``), or ``default``.
 
     A JSON file left from before v3.7.4 is taken over once and then deleted.
+    ``gentle`` (v3.9.9, for background threads): read with a connection of its own and pause
+    briefly again and again. The whole Steam catalog is more than 300,000 rows; read in one
+    go it froze the window for seconds.
     """
     folder, doc = _split(path)
     with _lock:
@@ -256,12 +289,58 @@ def load(path: Path, default: Any = None) -> Any:
                 known = True
         if not known:
             return default
+        reader = _reader(folder) if gentle else None
+    if reader is not None:
+        return _load_gently(reader, folder, doc, default)
+    with _lock:
         rows = conn.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key", (doc,)).fetchall()
         _rows[(_folder_key(folder), doc)] = {(p, k): v for p, k, v in rows}
         try:
             return _rows_to_doc(rows)
         except ValueError:
             return default
+
+
+def _load_gently(reader: sqlite3.Connection, folder: Path, doc: str, default: Any) -> Any:
+    texts: dict[tuple[str, str], str] = {}
+
+    def rows():
+        for part, key, value in reader.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key",
+                                               (doc,)):
+            texts[(part, key)] = value
+            yield part, key, value
+
+    try:
+        result = _rows_to_doc(rows(), gentle=True)
+    except (ValueError, sqlite3.Error):
+        return default
+    finally:
+        reader.close()
+    with _lock:
+        _rows.setdefault((_folder_key(folder), doc), texts)   # a save meanwhile knows better
+    return result
+
+
+def load_entries(path: Path, part: str, keys: Iterable[Any]) -> dict[str, Any]:
+    """Only the entries ``keys`` of the big map ``part``: 3,000 of 160,000 prices in milliseconds."""
+    folder, doc = _split(path)
+    wanted = [str(k) for k in keys]
+    with _lock:
+        conn = _connect(folder)
+        row = conn.execute("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", (doc, part)).fetchone()
+        if row is not None and json.loads(row[0]) == {"__map__": True}:
+            out: dict[str, Any] = {}
+            for start in range(0, len(wanted), 500):
+                chunk = wanted[start:start + 500]
+                marks = ",".join("?" * len(chunk))
+                for key, value in conn.execute(
+                        f"SELECT key, value FROM docs WHERE doc=? AND part=? AND key IN ({marks})",
+                        (doc, part, *chunk)):
+                    out[key] = json.loads(value)
+            return out
+    whole = load(path, {})   # a small document (one row), or a JSON file from before v3.7.4
+    entries = whole.get(part) if isinstance(whole, dict) else None
+    return {k: entries[k] for k in wanted if k in entries} if isinstance(entries, dict) else {}
 
 
 def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: str) -> bool:
@@ -283,9 +362,10 @@ def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: str
     return True
 
 
-def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict) -> int:
+def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
+           new: Optional[dict[tuple[str, str], str]] = None) -> int:
     key = (_folder_key(folder), doc)
-    new = _doc_rows(payload)
+    new = _doc_rows(payload) if new is None else new
     old = _rows.get(key)
     if old is None:
         old = {(p, k): v for p, k, v in
@@ -324,8 +404,9 @@ def save(path: Path, payload: dict) -> int:
     """Store ``payload`` as the document of the cache file ``path``. Returns how many rows changed."""
     folder, doc = _split(path)
     try:
+        new = _doc_rows(payload)   # seconds for the whole catalog: before the lock (v3.9.9)
         with _lock:
-            return _write(_connect(folder), folder, doc, payload)
+            return _write(_connect(folder), folder, doc, payload, new)
     except sqlite3.Error as exc:
         raise OSError(f"cache database: {exc}") from exc
 
@@ -412,28 +493,40 @@ def export_json(path: Path, target: Path) -> bool:
 
 
 def info(folder: Path) -> dict[str, dict]:
-    """``{doc: {"rows": n, "bytes": size of the values, "updated_at": t}}`` for the settings."""
+    """``{doc: {"rows": n, "bytes": size of the values, "updated_at": t}}`` for the settings.
+
+    Reads every row of the file (more than 100 MB for a full catalog): call it from a thread.
+    """
     with _lock:
-        conn = _connect(folder)
-        out: dict[str, dict] = {}
-        for doc, updated in conn.execute("SELECT doc, updated_at FROM doc_info").fetchall():
-            out[doc] = {"rows": 0, "bytes": 0, "updated_at": float(updated)}
-        # v3.7.7: size = every row of the document; entries = the rows of its main list
-        # ("items" where there is one), not e.g. the achievement counts next to it.
-        main: set[str] = set()
-        for doc, part, rows, size in conn.execute(
-                "SELECT doc, part, COUNT(*), SUM(LENGTH(value)) FROM docs GROUP BY doc, part").fetchall():
-            if doc not in out:
-                continue
-            out[doc]["bytes"] += int(size or 0)
-            if not part:
-                continue
-            if part == "items":
-                out[doc]["rows"] = int(rows)
-                main.add(doc)
-            elif doc not in main:
-                out[doc]["rows"] += int(rows)
-        return out
+        conn = _reader(folder)
+        if conn is None:
+            return _info(_connect(folder))
+    try:
+        return _info(conn)
+    finally:
+        conn.close()
+
+
+def _info(conn: sqlite3.Connection) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for doc, updated in conn.execute("SELECT doc, updated_at FROM doc_info").fetchall():
+        out[doc] = {"rows": 0, "bytes": 0, "updated_at": float(updated)}
+    # v3.7.7: size = every row of the document; entries = the rows of its main list
+    # ("items" where there is one), not e.g. the achievement counts next to it.
+    main: set[str] = set()
+    for doc, part, rows, size in conn.execute(
+            "SELECT doc, part, COUNT(*), SUM(LENGTH(value)) FROM docs GROUP BY doc, part").fetchall():
+        if doc not in out:
+            continue
+        out[doc]["bytes"] += int(size or 0)
+        if not part:
+            continue
+        if part == "items":
+            out[doc]["rows"] = int(rows)
+            main.add(doc)
+        elif doc not in main:
+            out[doc]["rows"] += int(rows)
+    return out
 
 
 def file_size(folder: Path) -> int:
