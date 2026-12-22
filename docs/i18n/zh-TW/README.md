@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 3.9.8 | 命令列與無視窗伺服器模式，另有內含 Steam 的 Docker 映像檔 | ✅ |
 | 3.9.9 | Flutter 程式也有 AI 助理；每個版本附真正的 Claude 外掛；帶指示燈的連線視窗 | ✅ |
 | 4.0.0 | 明文存檔、20 款遊戲的作弊選單、來自獨立 GitHub 儲存庫的模組(僅限離線遊戲) | ✅ |
+| 4.0.1 | 新的 Python 視窗 (Qt)，具備設計、環繞光和流暢捲動；經典視窗仍可使用 | ✅ |
 | 4.0.2 | 不需密碼即可切換自己的 Steam 帳戶；每個帳戶都有自己的清單和設定 | ✅ |
 | 4.0.9 | 將空閒的成就位置用於遊戲時間 | ✅ |
 
@@ -287,3 +288,5 @@ steam-idle serve playtime
 ## 授權條款
 
 [MIT](../../../LICENSE)——僅英文授權條款具有法律效力。
+
+封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。

@@ -14,6 +14,16 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Cambiado – Ventana nueva (Qt)
+- **Fluida y moderna:** el programa se abre con una ventana nueva. Las listas se desplazan con suavidad y se detienen en filas completas, y se ve igual en Windows, macOS y Linux. Se han trasladado todas las páginas y opciones.
+- **Diseños y luz giratoria:** diseños listos o tus propios colores, y una luz de color que recorre la ventana, las tarjetas o la tabla. Todo se puede ajustar y desactivar.
+- **Sin overlay gráfico:** la ventana se dibuja sin Direct3D ni OpenGL, así que MSI Afterburner y RivaTuner no aparecen en ella.
+- **La ventana clásica se queda por ahora:** *Ventana clásica*, abajo a la izquierda, reinicia el programa con ella; *Ventana nueva (Qt)* en sus ajustes te lleva de vuelta. Los juegos en marcha siguen activos.
+- **Bueno saberlo:** la descarga es mayor porque incluye Qt. Donde la ventana nueva no puede abrirse (por ejemplo, macOS anterior a 14), se abre sola la clásica.
+- **Pruebas:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
@@ -21,8 +31,11 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corregido – Reinicio tras una actualización
+- **La ventana se puede usar enseguida:** el catálogo de la tienda y la lista de precios se leen en segundo plano. Antes, el programa podía mostrar «no responde» unos diez segundos tras el inicio.
+- **Los juegos en marcha ya no aparecen como detenidos:** hasta que la nueva versión los asume, el programa lo indica. *Iniciar* queda bloqueado mientras tanto, para que ningún juego se ejecute dos veces.
+- **Monitor correcto:** una ventana maximizada se abre en el monitor donde estaba, no en el principal.
+- **Pruebas:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -51,12 +64,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Pruebas:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Pruebas:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

@@ -14,6 +14,16 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Alterado – Nova janela (Qt)
+- **Fluida e moderna:** o programa abre com uma nova janela. As listas rolam suavemente e param em linhas inteiras, e o visual é igual no Windows, macOS e Linux. Todas as páginas e opções foram transferidas.
+- **Designs e luz em movimento:** designs prontos ou suas próprias cores, e uma luz colorida que percorre a janela, os cartões ou a tabela. Tudo é ajustável e pode ser desligado.
+- **Sem overlay gráfico:** a janela é desenhada sem Direct3D nem OpenGL, então o MSI Afterburner e o RivaTuner ficam de fora.
+- **A janela clássica fica por enquanto:** *Janela clássica*, embaixo à esquerda, reinicia o programa com ela; *Nova janela (Qt)* nas configurações dela leva de volta. Os jogos em execução continuam.
+- **Bom saber:** o download é maior porque inclui o Qt. Onde a nova janela não consegue abrir (por exemplo, macOS anterior ao 14), a clássica abre sozinha.
+- **Testes:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
@@ -21,8 +31,11 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corrigido – Reinício após uma atualização
+- **A janela pode ser usada na hora:** o catálogo da loja e a lista de preços são lidos em segundo plano. Antes, o programa podia mostrar “não está respondendo” por cerca de dez segundos após o início.
+- **Jogos em execução não aparecem mais como parados:** até a nova versão assumi-los, o programa avisa isso. *Iniciar* fica bloqueado enquanto isso, para nenhum jogo rodar duas vezes.
+- **Monitor certo:** uma janela maximizada abre no monitor em que estava, não no principal.
+- **Testes:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -51,12 +64,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Testes:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Testes:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

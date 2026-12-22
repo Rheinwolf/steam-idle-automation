@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-import time
 from pathlib import Path
 
 from PySide6.QtCore import QRect, QSize, Qt
@@ -15,20 +14,23 @@ from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QW
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, LineEdit, MessageBoxBase,
-                                PasswordLineEdit, PlainTextEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
+                                PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
                                 TitleLabel)
 
-from .. import (ai_server, autostart, cli, config as cfg, key_vault, mcp_setup, other_device, price_target, qrcodegen,
+from .. import (autostart, cli, config as cfg, key_vault, other_device, price_target, qrcodegen,
                 remote_server, remote_tls, safe_store, secret_box, transfer_pack, unlock_pacing as up, __version__)
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
-from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
+from .collections_dialog import open_collections
+from .common import TextDialog, ask, in_background, mnemonic_safe, open_folder, plain, tell
 from .part_accounts import AccountBackups, Accounts
+from .part_ai import Ai, AiRules
 from .part_base import Part
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_schedule import ScheduleRules
+from .storage_dialog import open_storage
 
 
 class HelpText(Part):
@@ -143,8 +145,7 @@ class DataFolder(Part):
         self.sync()
 
     def _open(self) -> None:
-        cfg.DATA_DIR.mkdir(parents=True, exist_ok=True)
-        open_path(cfg.DATA_DIR)
+        open_folder(cfg.DATA_DIR)
 
     def _chosen(self, i: int) -> None:
         if i >= 0:
@@ -218,6 +219,8 @@ class SteamTools(Part):
         self.buttons = [self.button("cleanup_now_btn", self._clean, FIF.BROOM),
                         self.button("restart_steam_btn", self._restart, FIF.SYNC)]
         self.row(*self.buttons)
+        self.row(self.button("storage_win_open", lambda: open_storage(self.win), FIF.SAVE),
+                 self.button("coll_open", lambda: open_collections(self.win), FIF.TAG))
 
     def _steam(self):
         """The Steam folder, or None after telling why it cannot be used now."""
@@ -461,108 +464,6 @@ class Remote(Part):
             self.win.set_option("remote_pair_secret", dialog.edit.text())
 
 
-# -- AI assistants -----------------------------------------------------------------------------
-class AiAppsDialog(MessageBoxBase):
-    def __init__(self, win) -> None:
-        super().__init__(win)
-        self.win, self.t = win, win.t
-        t = win.t
-        self.viewLayout.addWidget(SubtitleLabel(plain(t("ai_other_apps")), self))
-        intro = CaptionLabel(t("ai_setup_intro"), self)
-        intro.setWordWrap(True)
-        self.viewLayout.addWidget(intro)
-        self.app = ComboBox(self)
-        self.app.addItems([mcp_setup.CLIENT_NAMES[c] for c in mcp_setup.CLIENTS])
-        self.viewLayout.addWidget(self.app)
-        self.place, self.hint = CaptionLabel("", self), CaptionLabel("", self)
-        self.text = PlainTextEdit(self)
-        self.text.setReadOnly(True)
-        self.text.setLineWrapMode(PlainTextEdit.LineWrapMode.NoWrap)
-        self.text.setStyleSheet(self.text.styleSheet() + "\nPlainTextEdit{font-family:Consolas,monospace}")
-        self.text.setMinimumSize(620, 240)
-        for w in (self.place, self.text, self.hint):
-            self.viewLayout.addWidget(w)
-        self.place.setWordWrap(True)
-        self.hint.setWordWrap(True)
-        self.yesButton.setText(plain(t("ai_copy")))
-        self.cancelButton.setText(plain(t("coll_close")))
-        self.app.currentIndexChanged.connect(self._show)
-        self._show(0)
-
-    def _show(self, i: int) -> None:
-        client = mcp_setup.CLIENTS[max(0, i)]
-        s = self.win.settings
-        self.text.setPlainText(mcp_setup.snippet(client, *mcp_setup.stdio_command(),
-                                                 ai_server.endpoint_url(s.ai_port), s.ai_key))
-        self.place.setText(mcp_setup.CLIENT_PLACES[client])
-        kind = {"http": "http", "claude_code": "cli"}.get(client, "file")
-        self.hint.setText(self.t("ai_setup_hint_" + kind))
-
-
-class Ai(Part):
-    def build(self) -> None:
-        t = self.t
-        self.state = self.note()
-        self.body = QWidget(self)
-        outer, self.lay = self.lay, QVBoxLayout(self.body)   # row() and note() below fill the body
-        self.lay.setContentsMargins(0, 0, 0, 0)
-        self.lay.setSpacing(8)
-        self.row(self.button("ai_connect_claude", self._connect, FIF.ROBOT, primary=True),
-                 self.button("ai_other_apps", self._others, FIF.APPLICATION))
-        self.note(t("ai_connect_hint"))
-        self.address = BodyLabel("", self)
-        self.address.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.row(self.address, self.button("ai_copy", lambda: self.copy(ai_server.endpoint_url(self.s.ai_port)),
-                                           FIF.COPY), title=plain(t("ai_address")))
-        self.key = BodyLabel("", self)
-        self.eye = self.button("ai_show", self._eye, FIF.VIEW)
-        self.row(self.key, self.eye, self.button("ai_copy", lambda: self.copy(self.s.ai_key), FIF.COPY),
-                 self.button("ai_new_key", self._new_key, FIF.SYNC), title=plain(t("ai_key")))
-        self.client = self.note()
-        self.lay = outer
-        self.lay.addWidget(self.body)
-        self.visible_key = False
-
-    def tick(self) -> None:
-        s, t, server = self.s, self.t, self.win.live.engine._ai
-        running = bool(server and server.running)
-        self.body.setVisible(bool(s.ai_enabled and running))
-        mode = t("ai_mode_control" if s.ai_control else "ai_mode_read")
-        self.say(self.state, "" if not s.ai_enabled else f"{t('ai_active')} · {mode}" if running else t("remote_off"))
-        self.address.setText(ai_server.endpoint_url(s.ai_port))
-        self.key.setText(s.ai_key if self.visible_key else ai_server.mask_key(s.ai_key))
-        self.eye.setText(plain(t("ai_hide" if self.visible_key else "ai_show")))
-        if server is not None and server.last_client:
-            when = time.strftime("%H:%M", time.localtime(server.last_seen)) if server.last_seen else "–"
-            self.say(self.client, t("ai_last_client", client=server.last_client, time=when))
-        else:
-            self.say(self.client, t("ai_no_client"))
-
-    sync = tick
-
-    def _eye(self) -> None:
-        self.visible_key = not self.visible_key
-        self.tick()
-
-    def _new_key(self) -> None:
-        if ask(self.win, self.t("ai_new_key_confirm")):
-            self.win.set_option("ai_key", ai_server.generate_key())
-
-    def _connect(self) -> None:
-        try:
-            files = mcp_setup.install_claude_desktop(*mcp_setup.stdio_command())
-        except (mcp_setup.SetupError, OSError) as exc:
-            tell(self.win, self.t("ai_connect_failed", error=exc), error=True)
-            return
-        self.log(self.t("ai_log_connected", file=", ".join(map(str, files))))
-        tell(self.win, self.t("ai_connect_done", file=str(files[0]) if files else "–"))
-
-    def _others(self) -> None:
-        dialog = AiAppsDialog(self.win)
-        if dialog.exec():
-            self.copy(dialog.text.toPlainText().strip())
-
-
 class CommandLine(Part):
     def build(self) -> None:
         for key, word in (("cli_try", "status"), ("cli_serve", "serve")):
@@ -700,7 +601,7 @@ PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
-    "remote": Remote, "ai": Ai, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
+    "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups,
 }

@@ -4,6 +4,7 @@ import io
 import json
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -49,6 +50,11 @@ class UpdaterTests(unittest.TestCase):
         self.assertEqual(updater.parse_version("v2.10.3"), (2, 10, 3))
         self.assertEqual(updater.parse_version("2.8"), (2, 8, 0))
         self.assertEqual(updater.parse_version("nonsense"), (0, 0, 0))
+        # endless digits (broken file): fast and without an exception
+        start = time.perf_counter()
+        self.assertEqual(updater.parse_version("0" * 200_000), (0, 0, 0))
+        self.assertEqual(updater.parse_version("9" * 5_000 + ".1"), (0, 0, 0))
+        self.assertLess(time.perf_counter() - start, 1.0)
         self.assertTrue(updater.is_newer("v2.10.0", "2.9.9"))
         self.assertFalse(updater.is_newer("v2.8.0", "2.8.0"))
         self.assertFalse(updater.is_newer("v2.7.9", "2.8.0"))

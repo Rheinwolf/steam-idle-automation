@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 3.9.8 | Opdrachtregel en servermodus zonder venster, plus een Docker-image met Steam | ✅ |
 | 3.9.9 | AI-assistenten ook in het Flutter-programma; echte Claude-plugin in elke release; verbindvenster met lampjes | ✅ |
 | 4.0.0 | Savegames in gewone taal, cheatmenu voor 20 games, mods uit hun eigen GitHub-repository (alleen offline games) | ✅ |
+| 4.0.1 | Nieuw Python-venster (Qt) met designs, rondlopend licht en vloeiend scrollen; het klassieke venster blijft beschikbaar | ✅ |
 | 4.0.2 | Zonder wachtwoord wisselen tussen je eigen Steam-accounts; elk account met eigen lijsten en instellingen | ✅ |
 | 4.0.9 | Vrije achievement-plekken voor speeltijd gebruiken | ✅ |
 
@@ -287,3 +288,5 @@ Dit project is alleen bedoeld voor gebruik met **je eigen** Steam-account. Speel
 ## Licentie
 
 [MIT](../../../LICENSE) – alleen de Engelse licentietekst is juridisch bindend.
+
+Het kant-en-klare Python-programma bevat ook PySide6 (LGPLv3) en PySide6-Fluent-Widgets (GPLv3) en wordt daarom onder de voorwaarden van de GPLv3 verspreid. De broncode in deze repository blijft MIT.

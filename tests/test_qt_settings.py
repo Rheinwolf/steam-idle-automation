@@ -260,7 +260,7 @@ class SettingsPageTest(unittest.TestCase):
 
     def test_dialogs_and_qr(self):
         from steam_idle import remote_tls
-        from steam_idle.qt_ui import settings_parts as parts
+        from steam_idle.qt_ui import part_ai, settings_parts as parts
         d = parts.PasswordDialog(self.win, confirm=True)
         d.edits[0].setText("short")
         self.assertFalse(d.validate())
@@ -275,7 +275,7 @@ class SettingsPageTest(unittest.TestCase):
         self.assertTrue(d.yesButton.isEnabled())
         d.close()
         self.s.ai_key = "secret-key"
-        d = parts.AiAppsDialog(self.win)
+        d = part_ai.AiAppsDialog(self.win)
         for i in range(d.app.count()):
             d.app.setCurrentIndex(i)
             self.assertTrue(d.text.toPlainText())

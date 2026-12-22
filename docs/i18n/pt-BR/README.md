@@ -273,6 +273,7 @@ steam-idle serve playtime
 | 3.9.8 | Linha de comando e modo servidor sem janela, além de uma imagem Docker com Steam | ✅ |
 | 3.9.9 | Assistentes de IA também no programa Flutter; plugin de verdade para o Claude em cada versão; janela de conexão com luzes | ✅ |
 | 4.0.0 | Jogos salvos em texto claro, menu de trapaças para 20 jogos, mods do próprio repositório no GitHub (somente jogos offline) | ✅ |
+| 4.0.1 | Nova janela Python (Qt) com designs, luz em movimento e rolagem suave; a janela clássica continua disponível | ✅ |
 | 4.0.2 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
 | 4.0.9 | Usar vagas de conquistas livres para tempo de jogo | ✅ |
 
@@ -287,3 +288,5 @@ Este projeto destina-se apenas à **sua própria** conta Steam. Acumular tempo d
 ## Licença
 
 [MIT](../../../LICENSE) – apenas o texto em inglês da licença tem validade jurídica.
+
+O programa Python empacotado também contém PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e, por isso, é distribuído sob os termos da GPLv3. O código-fonte deste repositório continua MIT.

@@ -56,6 +56,15 @@ EXCLUDES = [
 ]
 
 
+# Qt parts that draw through the GPU (would wake MSI Afterburner) or are not used at all
+QT_EXCLUDES = [
+    "PySide6.QtQuick", "PySide6.QtQml", "PySide6.QtQuickWidgets", "PySide6.QtQuickControls2",
+    "PySide6.QtOpenGL", "PySide6.QtOpenGLWidgets", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineWidgets",
+    "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore", "PySide6.QtCharts", "PySide6.QtGraphs",
+    "PySide6.QtMultimedia", "PySide6.QtPdf", "PySide6.QtDataVisualization", "PySide6.QtBluetooth",
+]
+
+
 def read_version() -> str:
     return (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
@@ -131,6 +140,10 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)
     cmd += ["--hidden-import", "steam_idle.headless"]
+    # The Qt window (requirements-qt.txt); its icons and styles are data files of qfluentwidgets
+    cmd += ["--collect-data", "qfluentwidgets", "--collect-submodules", "steam_idle"]
+    for mod in QT_EXCLUDES:
+        cmd += ["--exclude-module", mod]
     if _X64_WORKER is not None:
         # Windows ARM64: Valve's Steam DLL is x64-only, so workers run in this bundled x64 helper
         cmd += ["--add-binary", f"{_X64_WORKER}{os.pathsep}."]
@@ -275,47 +288,6 @@ def build_portable(version: str) -> Path:
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
     return DIST / f"{name}.exe"
-
-
-# Qt preview (PySide6 + QFluentWidgets): own portable EXE, not part of the release yet.
-QT_PREVIEW_ENTRY = ROOT / "packaging" / "qt_preview_entry.py"
-# Qt parts that draw through the GPU (would wake MSI Afterburner) or are not used at all
-QT_EXCLUDES = [
-    "PySide6.QtQuick", "PySide6.QtQml", "PySide6.QtQuickWidgets", "PySide6.QtQuickControls2",
-    "PySide6.QtOpenGL", "PySide6.QtOpenGLWidgets", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineWidgets",
-    "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore", "PySide6.QtCharts", "PySide6.QtGraphs",
-    "PySide6.QtMultimedia", "PySide6.QtPdf", "PySide6.QtDataVisualization", "PySide6.QtBluetooth",
-]
-
-
-def build_qt_preview(version: str) -> Path:
-    name = f"SteamIdleAutomation-v{version}-Python-Qt-Preview{windows_tag()}-Portable"
-    cmd = [
-        *_pyinstaller_common(version, windowed=True),
-        *_version_file_args(version, name, f"{PRODUCT} (Qt preview)"),
-        "--collect-data", "qfluentwidgets",
-        "--collect-submodules", "steam_idle",
-        "--hidden-import", "steam_idle.qt_ui.main",
-        "--onefile",
-        "--name", name,
-        "--workpath", str(BUILD / "qt_preview"),
-        "--specpath", str(BUILD / "spec"),
-        "--distpath", str(DIST),
-    ]
-    for mod in QT_EXCLUDES:
-        cmd += ["--exclude-module", mod]
-    cmd.append(str(QT_PREVIEW_ENTRY))
-    subprocess.run(cmd, cwd=ROOT, check=True)
-    return DIST / (name + (".exe" if sys.platform == "win32" else ""))
-
-
-def smoke_test_qt_preview(path: Path) -> None:
-    """Open the preview window for a few seconds; fails when a GPU rendering DLL got loaded."""
-    proc = subprocess.run([str(path), "--qt-smoke-test"], capture_output=True, text=True, timeout=180)
-    out = (proc.stdout or "") + (proc.stderr or "")
-    print(out.strip())
-    if proc.returncode != 0 or "QT-SMOKE gpu=none" not in out:
-        raise SystemExit(f"Qt preview smoke test failed (exit {proc.returncode})")
 
 
 # v3.9.8: the command line next to the program. The .exe is a window program; inside a
@@ -700,6 +672,7 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
         print(f"Smoke test OK: {label} ({mode})")
     if mcp:
         _smoke_self_check(label, exe, extra_env)
+        _smoke_qt_window(label, exe, extra_env)
         _smoke_mcp(label, exe, extra_env)
         _smoke_cli(label, exe, extra_env)
 
@@ -744,6 +717,28 @@ def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = 
         if f"sqlite {want}" not in proc.stdout:
             raise RuntimeError(f"{label} does not use SQLite {want}: {proc.stdout.strip()!r}")
     print(f"Smoke test OK: {label} (self-check: {proc.stdout.strip()})")
+
+
+def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+    """Open the Qt window for a few seconds; fails when a GPU rendering library got loaded (overlays)."""
+    import tempfile
+    cmd = [str(exe), "--qt-smoke-test"]
+    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+        if not shutil.which("xvfb-run"):
+            if os.environ.get("CI"):
+                raise RuntimeError("xvfb-run is missing: the Qt window cannot be tested")
+            print(f"Smoke test skipped: {label} (Qt window, no display)")
+            return
+        cmd = ["xvfb-run", "-a", *cmd]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", **(extra_env or {}))
+        env.update(dict.fromkeys(("HOME", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME"), tmp))  # an empty data folder
+        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              timeout=180)
+    if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout:
+        raise RuntimeError(f"Qt window failed for {label}: exit={proc.returncode}, "
+                           f"stdout={proc.stdout[-2000:]!r}, stderr={proc.stderr[-2000:]!r}")
+    print(f"Smoke test OK: {label} (Qt window: {next(x for x in proc.stdout.splitlines() if 'QT-SMOKE' in x)})")
 
 
 def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
@@ -833,8 +828,6 @@ def main() -> int:
     parser.add_argument("--portable", action="store_true", help="Windows: portable .exe / macOS: .zip / Linux: .AppImage + .tar.gz")
     parser.add_argument("--installer", action="store_true", help="Windows: setup.exe / macOS: .dmg / Linux: .deb")
     parser.add_argument("--smoke-test", action="store_true", help="Smoke-test built executables after building")
-    parser.add_argument("--qt-preview", action="store_true",
-                        help="Build only the portable Qt preview (PySide6 + QFluentWidgets must be installed)")
     parser.add_argument("--version-file", nargs=2, metavar=("EXE_NAME", "DESCRIPTION"),
                         help="Only write build/version/<EXE_NAME>.txt (Windows version info for "
                              "PyInstaller --version-file), print its path and exit")
@@ -862,12 +855,6 @@ def main() -> int:
     ensure_icons()
     version = read_version()
     DIST.mkdir(parents=True, exist_ok=True)
-    if args.qt_preview:
-        exe = build_qt_preview(version)
-        if args.smoke_test:
-            smoke_test_qt_preview(exe)
-        print(f"\nBuilt: {exe}  ({exe.stat().st_size / (1024 * 1024):.1f} MB)")
-        return 0
     if args.x64_worker_only:
         helper = build_x64_worker(version)
         if args.smoke_test:

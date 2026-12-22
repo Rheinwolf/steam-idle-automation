@@ -21,11 +21,13 @@ from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
 from . import gpu_guard
+from .achievements_dialog import ask_own_price
 from .common import apply_scrolling, clamp, mnemonic_safe, plain
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
 from .rows import FIRST_DEMO_APPID
+from .storage_dialog import open_preview
 from .tables import ColumnSearch, ListDelegate, StatCard
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
@@ -110,6 +112,9 @@ class OverviewPage(QWidget):
         self.test_btn = PushButton(FIF.SPEED_HIGH, plain(t("test")), self)
         self.test_btn.clicked.connect(lambda: win.live.start_test())
         run.addWidget(self.test_btn)
+        self.show_btn = PushButton(FIF.VIEW, plain(t("show")), self)
+        self.show_btn.clicked.connect(lambda: open_preview(win))
+        run.addWidget(self.show_btn)
         run.addSpacing(10)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
@@ -140,7 +145,11 @@ class OverviewPage(QWidget):
         root.addWidget(self.overall)
         self.overall_text = CaptionLabel("", self)
         self.overall_text.setWordWrap(True)
-        root.addWidget(self.overall_text)
+        self.total_text = CaptionLabel("", self)     # all modes side by side
+        below = QHBoxLayout()
+        below.addWidget(self.overall_text, 1)
+        below.addWidget(self.total_text)
+        root.addLayout(below)
 
         # what belongs to the run
         flt = QHBoxLayout()
@@ -298,12 +307,16 @@ class OverviewPage(QWidget):
         state = self._state(self.mode)
         if snap is None or not (state.on or state.starting):
             return ""
+        if state.takeover:
+            return t("takeover_row", count=state.takeover)
         if snap.waiting_for_steam:
             return t("qt_wait_steam")
         if state.starting:
             return t("qt_starting")
         if snap.own_play:
             return t("play_paused_status", games=", ".join(snap.own_play))
+        if snap.other_play:
+            return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
         return t("standby_card_value") if state.standby else ""
@@ -313,7 +326,7 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             state = self._state(mode)
             btn.show_state(state.on or state.starting)
-        self.test_btn.setEnabled(not self._state(PLAYTIME).on)
+        self.test_btn.setEnabled(not (self._state(PLAYTIME).on or self._state(PLAYTIME).takeover))
         self.state_label.setText(self._state_text())
         self.reload_btn.setEnabled(not (snap and snap.loading))
         achievements = self.mode == ACHIEVEMENTS
@@ -322,6 +335,9 @@ class OverviewPage(QWidget):
         if view is None or not view.rows:
             for card in self.cards:
                 card.set("–")
+            state = self._state(self.mode)
+            if state.takeover:       # right after an update the games already run
+                self.card_running.set(f"{state.takeover} / {state.slots}")
             self.overall.setValue(0)
             self.overall_text.setText(t("library_missing") if snap and not snap.loading else t("library_loading"))
         else:
@@ -331,7 +347,8 @@ class OverviewPage(QWidget):
             self.card_running.set(t("standby_card_value") if state.standby else f"{state.active} / {state.slots}")
             self.card_queue.set(number(waiting))
             self.card_done.set(f"{number(view.done)} / {number(view.counted)}", f"{view.fraction * 100:.1f} %")
-            self.card_eta.set(*snap.eta)
+            self.card_eta.set(snap.eta.value, snap.eta.sub)
+            self.card_eta.setToolTip(snap.eta.why)
             self.overall.setValue(int(view.fraction * 1000))
             if achievements and snap.ach_line:
                 text = snap.ach_line
@@ -349,6 +366,11 @@ class OverviewPage(QWidget):
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
         self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
                                    total=number(len(self.model.all_rows()))))
+        total = snap.total if snap else None
+        self.total_text.setVisible(bool(total and total.why))
+        if total and total.why:
+            self.total_text.setText(f"{t('total_eta_title')}: {total.value}" + (f" · {total.sub}" if total.sub else ""))
+            self.total_text.setToolTip(total.why)
         gpu = gpu_guard.gpu_render_modules()
         self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
                                   else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
@@ -486,7 +508,11 @@ class OverviewPage(QWidget):
                 add(FIF.UPDATE, "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
         else:
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
+            if row.appid < FIRST_DEMO_APPID:
+                add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
         menu.addSeparator()
+        if row.appid < FIRST_DEMO_APPID:
+            add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
         add(FIF.GLOBE, "free_ctx_open_steam", lambda: self._open_store(row))
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.EDIT, "sed_open_btn", lambda: self.win.open_saves(row.appid, True))

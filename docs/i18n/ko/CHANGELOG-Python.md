@@ -14,6 +14,16 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### 변경 – 새 창 (Qt)
+- **부드럽고 현대적:** 프로그램이 새 창으로 열립니다. 목록이 부드럽게 스크롤되고 줄 단위로 멈추며 Windows, macOS, Linux에서 똑같이 보입니다. 모든 페이지와 모든 옵션을 옮겼습니다.
+- **디자인과 회전하는 빛:** 준비된 디자인이나 나만의 색상, 그리고 창, 카드 또는 표 둘레를 도는 색색의 빛이 있습니다. 모두 조절하거나 끌 수 있습니다.
+- **그래픽 오버레이 없음:** 창을 Direct3D와 OpenGL 없이 그리므로 MSI Afterburner와 RivaTuner가 나타나지 않습니다.
+- **기존 창은 당분간 유지:** 왼쪽 아래의 *기존 창*을 누르면 기존 창으로 다시 시작하고, 그 설정의 *새 창 (Qt)*으로 돌아옵니다. 실행 중인 게임은 계속 실행됩니다.
+- **참고:** Qt가 포함되어 다운로드가 더 큽니다. 새 창을 열 수 없는 환경(예: 14 이전 macOS)에서는 기존 창이 자동으로 열립니다.
+- **테스트:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
@@ -21,8 +31,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### 수정 – 업데이트 후 다시 시작
+- **창을 바로 사용할 수 있음:** 상점 카탈로그와 가격 목록을 백그라운드에서 읽습니다. 이전에는 시작 후 약 10초 동안 “응답 없음”이 표시될 수 있었습니다.
+- **실행 중인 게임이 더 이상 중지로 표시되지 않음:** 새 버전이 넘겨받을 때까지 넘겨받는 중이라고 표시합니다. 게임이 두 번 실행되지 않도록 그동안 *시작*은 잠겨 있습니다.
+- **올바른 모니터:** 최대화된 창은 주 모니터가 아니라 원래 있던 모니터에서 열립니다.
+- **테스트:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -51,12 +64,12 @@
 ## [3.9.4] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **테스트:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **테스트:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

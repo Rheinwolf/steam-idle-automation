@@ -17,28 +17,32 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import card_farming, config as cfg, other_device, price_target, remote_server, slot_share, steam_state
-from ..config import Settings
+from .. import (card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
+               slot_share, steam_state)
+from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
 from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
-from ..eta import load_eta_stats
+from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load, load_eta_stats,
+                   playtime_load)
+from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
 from ..free_engine import FreeEngine
 from ..freepackages import FreeItem
 from ..headless import ACHIEVEMENTS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
-from ..scheduler import MODE_ACHIEVEMENTS, Scheduler
+from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
 from .rows import demo_games
 
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
-QUIET_KEYS = {"ai_control"}        # … except this one: it counts at once without a restart
+# … except these: they count at once without a restart
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
@@ -56,6 +60,7 @@ class RunState:
     standby: bool = False     # everything done, waits for new games
     endless: bool = False
     paused: bool = False
+    takeover: int = 0         # games of the previous version, running until the library is there
 
 
 @dataclass(frozen=True)
@@ -65,7 +70,7 @@ class Snapshot:
     view: LibraryView
     playtime: RunState
     achievements: RunState
-    eta: tuple[str, str]
+    eta: EtaText
     loaded: bool
     loading: bool
     steam: str = steam_state.UNKNOWN
@@ -73,6 +78,8 @@ class Snapshot:
     own_play: tuple[str, ...] = ()
     schedule_paused: frozenset[str] = field(default_factory=frozenset)
     ach_line: str = ""        # counts of the achievements view, one line
+    other_play: str = ""      # the game on another device that pauses the run
+    total: EtaText = EtaText()   # all modes side by side
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
@@ -91,6 +98,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self._active_since: Optional[float] = None
         self._accounts_init()
+        self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
         self._lifecycle_init()
         self._catalog_init()
         self.free = FreeEngine(
@@ -103,6 +111,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
+        self._report_repairs()
         self._sync_secrets()
         self._sync_servers()
         self.free.start()
@@ -121,6 +130,20 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         finally:
             self._shutdown()
         return self.exit_code
+
+    def _report_repairs(self) -> None:
+        """Say so when a damaged file was replaced by its last good copy."""
+        for path in (cfg.CONFIG_FILE, cfg.DONE_FILE, cfg.ACHIEVEMENTS_DONE_FILE):
+            status = safe_store.last_status(path)
+            if status in (safe_store.STATUS_RECOVERED, safe_store.STATUS_CORRUPT):
+                text = self.t("store_recovered" if status == safe_store.STATUS_RECOVERED else "store_corrupt",
+                              file=path.name)
+                self.log(text)
+                self._emit("answer", text)
+        try:
+            safe_store.cleanup_stray_temp_files(cfg.DATA_DIR)
+        except OSError:
+            pass     # leftovers of crashed saves are harmless
 
     def _safely(self, fn: Callable[[], None]) -> None:
         """One broken action must not take the running games down with it."""
@@ -274,6 +297,26 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             self._control_sync()
         if any(k.startswith(SERVER_KEYS) and k not in QUIET_KEYS for k in keys):
             self._sync_servers()
+        elif "ai_plugin_link" in keys:
+            self._sync_plugin_link()
+        if self._ai is not None and keys & {"ai_lock_tries", "ai_lock_seconds"}:
+            self._ai.max_failures = int(self.settings.ai_lock_tries)
+            self._ai.lockout_seconds = float(self.settings.ai_lock_seconds)
+
+    def _sync_servers(self) -> None:
+        super()._sync_servers()
+        self._sync_plugin_link()
+
+    def _sync_plugin_link(self) -> None:
+        """The file in which Claude's extension or plugin finds port and key."""
+        s = self.settings
+        try:
+            if s.ai_enabled and s.ai_plugin_link and s.ai_key:
+                mcp_setup.write_connection(s.ai_port, s.ai_key)
+            else:
+                mcp_setup.remove_connection()
+        except (OSError, ValueError) as exc:
+            self._show(self.t("ai_wiz_failed", error=exc))
 
     def _certificate(self, starting: bool):
         """"Renew at every start" means the start of the program, not every restart of the remote."""
@@ -436,9 +479,48 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         slots = slot_share.playtime_slots(self.settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
-            return RunState(starting=mode in self._want, slots=slots)
+            kept = self._handed_over(mode)
+            return RunState(starting=mode in self._want or kept > 0, active=kept, slots=slots, takeover=kept)
         return RunState(True, False, len(snap.running), len(snap.pending), slots, snap.waiting_for_games,
                         snap.endless, runner.is_paused)
+
+    def _inflow(self) -> Any:
+        free = self.free
+        return inflow_of(free._last_eta, free._open_ach_share, free._open_avg_ach) if free.claiming else None
+
+    def _eta_text(self, mode: str, snap) -> EtaText:
+        s = self.settings
+        if self.games is None:
+            return EtaText()
+        if snap is not None and snap.waiting_for_games:
+            return standby_text(self.t, self.loading, self._next_refresh - time.monotonic()
+                                if s.auto_refresh_minutes > 0 else None)
+        ach = mode == ACHIEVEMENTS
+        fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
+            else (estimate_playtime_eta, self.done, s.max_parallel)
+        others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
+        est = fn(self._wanted_games(self.games), done, s, snap, snap is not None, self.eta_stats,
+                 effective_parallel=min(limit, max(1, STEAM_PARALLEL_LIMIT - others)), inflow=self._inflow())
+        return mode_text(self.t, est, ach)
+
+    def _total(self, snap_p, snap_a) -> EtaText:
+        """Free Packages, achievements and playtime together: the simulation runs at most every 10 seconds."""
+        running = (snap_p is not None, snap_a is not None, self.free.claiming)
+        now = time.monotonic()
+        if running == self._total_for and now < self._total_until:
+            return self._total_text
+        s, games = self.settings, self.games
+        others = sum(n for owner, n in self.slot_pool.counts()[1].items() if owner not in (MODE_IDLE, MODE_ACHIEVEMENTS))
+        est = self.free._last_eta if self.free.claiming or not any(running) else None
+        ach = achievements_load(self._wanted_games(games or []), self.ach_done, s, snap_a, True, self.eta_stats,
+                                inflow=self._inflow()) if snap_a is not None else None
+        pt = playtime_load(self._wanted_games(games or []), self.done, s, snap_p, True, self.eta_stats) \
+            if snap_p is not None else None
+        self._total_text = total_text(self.t, self.eta_stats, free_load(est), ach, pt,
+                                      max(1, STEAM_PARALLEL_LIMIT - others), any(running),
+                                      est.confidence if est is not None else None)
+        self._total_for, self._total_until = running, now + 10.0
+        return self._total_text
 
     def snapshot(self, mode: str) -> Snapshot:
         began = time.perf_counter()
@@ -457,11 +539,13 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             names = tuple(g.name for g in self.games or [] if g.appid in playing) or tuple(map(str, sorted(playing)))
         return Snapshot(
             mode, view, self._run_state(PLAYTIME, snap_p), self._run_state(ACHIEVEMENTS, snap_a),
-            self._eta(mode == ACHIEVEMENTS, snap_a if mode == ACHIEVEMENTS else snap_p),
+            self._eta_text(mode, snap_a if mode == ACHIEVEMENTS else snap_p),
             self.games is not None, self.loading, self.steam,
             self._steam_down or bool(self._want and not self._ready() and not self._probing), names,
             frozenset(self._schedule_paused & set(self.runners)),
-            self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "", time.perf_counter() - began)
+            self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "",
+            self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
+            time.perf_counter() - began)
 
 
 class Live(QObject):
