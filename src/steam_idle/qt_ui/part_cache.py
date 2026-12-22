@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import cache_manager as cm, cache_store, config as cfg
 from ..eta import format_eta_duration
-from .common import IntBox, ask, in_background, open_folder, plain, tell
+from .common import IntBox, ask, in_background, open_path, plain, tell
 from .part_base import Part
 
 
@@ -45,7 +45,7 @@ class CachePlace(Part):
 
     def _open(self) -> None:
         if cfg.check_cache_dir(str(cfg.CACHE_DIR)) is not None:
-            open_folder(cfg.CACHE_DIR)
+            open_path(cfg.CACHE_DIR)
 
     def _browse(self) -> None:
         folder = self.pick_folder("cache_dir", str(cfg.CACHE_DIR))
