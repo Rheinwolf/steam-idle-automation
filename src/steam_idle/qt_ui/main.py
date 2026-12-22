@@ -20,7 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, config as cfg, purchase_result, update_tools, welcome
+    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools, welcome
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
@@ -29,9 +29,17 @@ def main(argv: list[str] | None = None) -> int:
     if SMOKE_TEST in sys.argv:
         _report_crashes()
     update_tools.wait_for_old_version(sys.argv[1:])
+    if folder_move.pending():
+        from .part_folders import finish_move
+        set_window_zoom(load_settings().qt_ui_zoom)      # Qt reads it only once
+        QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
+        moved_folders = finish_move(QApplication.instance() or QApplication(sys.argv if argv is None else argv))
+    else:
+        moved_folders = None
     imported = cfg.ensure_data_dir()
     settings = load_settings()
     cfg.set_cache_dir(settings.cache_dir)
+    cfg.set_log_dir(settings.log_dir)
     moved = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
     cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)
     tr = Translator(settings.language)
@@ -54,6 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     for key, folder, files in (("storage_migrated", cfg.DATA_DIR, imported), ("cache_dir_moved", cfg.CACHE_DIR, moved)):
         if files:
             win.live.engine.log(tr(key, path=str(folder), files=", ".join(files)))
+    if moved_folders is not None:
+        win.tell_moved(moved_folders)
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])

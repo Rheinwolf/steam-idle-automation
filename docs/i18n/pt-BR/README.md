@@ -298,6 +298,8 @@ steam-idle serve playtime
 | 4.2.3 | As atualizações automáticas não esperam mais pelo Free Packages, que depois continua de onde estava | ✅ |
 | 4.2.4 | O Free Packages também continua após uma atualização quando o login da Steam não está salvo | ✅ |
 | 4.2.5 | O tempo de jogo é contado uma só vez: horas certas após atualizar, parar ou pausar | ✅ |
+| 4.2.6 | Todas as pastas em uma visão geral: mover cada uma para seu próprio lugar, copiada e comparada com segurança | ✅ |
+| 4.2.7 | Uma tela de boas-vindas com imagens da sua biblioteca e uma introdução animada em quatro páginas | ✅ |
 
 ## Comunidade
 

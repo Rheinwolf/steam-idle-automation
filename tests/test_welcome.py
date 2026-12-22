@@ -98,6 +98,11 @@ class HandoverTest(unittest.TestCase):
         with mock.patch.object(window_choice, "problem", lambda _kind: "no PySide6"):
             self.assertTrue(self.run_with("print('stop')"))
 
+    def test_folders_that_still_move_come_first(self):
+        with mock.patch("steam_idle.folder_move.pending", lambda: True):
+            self.assertTrue(self.run_with("print('stop')"))
+        self.assertFalse(cfg.CONFIG_FILE.exists())
+
     def test_open_window_ends_when_the_screen_was_closed(self):
         with mock.patch.object(welcome, "show_first", lambda _argv: False), \
                 mock.patch.object(window_choice, "choose", side_effect=AssertionError):

@@ -113,6 +113,9 @@ def show_first(argv: Iterable[str]) -> bool:
     """Show the screen if it is wanted. ``False`` = the user closed it and wants no program at all."""
     global _open
     try:
+        from . import folder_move
+        if folder_move.pending():       # settings are on the move: nobody else may write them now
+            return True
         if _old_data_waits() or not wanted(argv, options_from(cfg.load_settings())):
             return True
         from . import window_choice
