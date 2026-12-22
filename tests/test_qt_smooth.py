@@ -16,6 +16,7 @@ from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.library import KIND_GAME
 from steam_idle.progress import ACH_TABS, Row, achievement_tab_of
+from steam_idle.safe_store import inside
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 QT_DIR = Path(__file__).resolve().parents[1] / "src" / "steam_idle" / "qt_ui"
@@ -292,7 +293,8 @@ class WindowTest(QtCase):
             self.pump(0.4)
             look()
             self.assertGreater(len(drawn), 5)
-            self.assertEqual(table.ground().alpha(), 255)
+            # Windows 11 has the see-through Mica window, everywhere else the page is one solid colour
+            self.assertEqual(table.ground().alpha(), 0 if self.win.isMicaEffectEnabled() else 255)
             drawn.clear()
             QTest.mouseMove(table.viewport(), QPoint(300, 100))
             self.win.set_option("qt_row_cache", False)
@@ -327,14 +329,15 @@ class WindowTest(QtCase):
 
     def test_pictures_of_the_whole_library_are_read_ahead(self):
         from PySide6.QtGui import QColor, QImage
-        folder = Path(cfg.CACHE_DIR) / "cover_cache"
+        folder = Path(inside(cfg.CACHE_DIR, "cover_cache"))
         folder.mkdir()
         image = QImage(460, 215, QImage.Format.Format_RGB32)
         image.fill(QColor("#ff0000"))
         for row in self.rows:
             if row.appid not in (150, 151):
-                image.save(str(folder / f"{row.appid}.jpg"), "JPG")
-        (folder / "151.jpg").write_bytes(b"\xff\xd8 broken " * 60)
+                image.save(inside(folder, f"{row.appid}.jpg"), "JPG")
+        damaged = Path(inside(folder, "151.jpg"))
+        damaged.write_bytes(b"\xff\xd8 broken " * 60)
         pics, ids = self.win.pictures, [r.appid for r in self.rows]
         pics._fill_timer.setInterval(10)
         self.page.model.set_rows(self.rows)
@@ -345,7 +348,7 @@ class WindowTest(QtCase):
         self.pump(5, lambda: any("/150/" in u or "150" in u for u in self.asked))
         self.assertTrue(any("150" in u for u in self.asked), self.asked[:4])         # fetched quietly
         self.assertFalse(any("/120/" in u for u in self.asked))                      # those on the disk are not
-        self.assertFalse((folder / "151.jpg").exists())                              # damaged: fetched anew
+        self.assertFalse(damaged.exists())                                           # damaged: fetched anew
 
     def test_read_ahead_options(self):
         pics = self.win.pictures
