@@ -44,7 +44,10 @@ TARGET_PRICE = "price"
 # a price (free games, apps, tools, games Steam no longer sells) until the fixed
 # target playtime ``skip_above_hours``
 TARGET_COMBO = "combo"
-TARGET_MODES = (TARGET_HOURS, TARGET_PRICE, TARGET_COMBO)
+# beat: as long as people need to finish the game (v4.0.7, see ``beat_times``); it only shares the
+# registry of targets below
+TARGET_BEAT = "beat"
+TARGET_MODES = (TARGET_HOURS, TARGET_PRICE, TARGET_COMBO, TARGET_BEAT)
 
 SOURCE_REGULAR = "regular"
 SOURCE_CURRENT = "current"
@@ -78,6 +81,11 @@ def uses_prices(mode: object) -> bool:
 
 def normalize_source(value: object) -> str:
     return value if value in SOURCES else SOURCE_REGULAR
+
+
+def per_game(mode: object) -> bool:
+    """True when every game has its own target that must be loaded before a run can start."""
+    return normalize_mode(mode) != TARGET_HOURS
 
 
 @dataclass
@@ -253,7 +261,8 @@ def parse_price(text: str) -> Optional[float]:
     return value if value > 0 else None
 
 
-def parse_csv(text: str, names: Optional[Mapping[str, int]] = None) -> tuple[dict[int, float], list[str]]:
+def parse_csv(text: str, names: Optional[Mapping[str, int]] = None,
+              parse: Callable[[str], Optional[float]] = parse_price) -> tuple[dict[int, float], list[str]]:
     """Read ``appid;price`` or ``name;price`` lines (``,`` ``;`` or tab separated).
 
     Returns the prices found and the lines that could not be used. A header line
@@ -276,7 +285,7 @@ def parse_csv(text: str, names: Optional[Mapping[str, int]] = None) -> tuple[dic
             bad.append(delim.join(row))
             continue
         key, price_text = cells[0], cells[-1]
-        price = parse_price(price_text)
+        price = parse(price_text)
         appid: Optional[int] = int(key) if key.isdigit() else names.get(key.lower())
         if appid is None and len(cells) > 2 and cells[1].isdigit():
             appid = int(cells[1])

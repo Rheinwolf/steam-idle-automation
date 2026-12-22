@@ -24,7 +24,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, cache_manager, cache_store, card_farming, config as cfg,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
+               config as cfg,
                control, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
                schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
@@ -153,7 +154,7 @@ class Engine:
 
     def _sync_secrets(self) -> None:
         s = self.settings
-        get_logger().set_secrets([s.api_key, s.itad_key, s.remote_token, s.remote_pair_secret, s.ai_key,
+        get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
                                   s.free_sessionid, s.free_steam_login_secure])
 
     # -- log ---------------------------------------------------------------------
@@ -403,6 +404,10 @@ class Engine:
         threading.Thread(target=work, daemon=True).start()
 
     def _prices(self, games: list[Game], s: cfg.Settings) -> Optional[dict]:
+        if beat_times.is_beat(s.target_mode):
+            result = beat_times.refresh([g.appid for g in games], cfg.CACHE_DIR, cfg.DATA_DIR, s, log=self._show)
+            self._show(beat_times.status(self.t, result))
+            return dict(result.targets)
         if not price_target.uses_prices(s.target_mode):
             return None
         own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)

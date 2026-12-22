@@ -9,6 +9,16 @@
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 - **テスト:** +7 (`flutter_preview/test/slot_share_test.dart`)
 
+## [4.0.8] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +7 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

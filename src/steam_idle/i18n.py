@@ -3342,6 +3342,12 @@ from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.0.8: quickest 100 %, guide search, unlocks per day, also in their own file (all 17 languages)
+from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.8: command line and server mode, also in their own file (all 17 languages)
 from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
 
@@ -3358,6 +3364,12 @@ for _lang, _texts in _AI_TEXTS.items():
 from .i18n_accounts import TEXTS as _ACCOUNT_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACCOUNT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.0.7: playthrough times as the target
+from .i18n_beat_times import TEXTS as _BEAT_TEXTS  # noqa: E402
+
+for _lang, _texts in _BEAT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.

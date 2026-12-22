@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'beat_times.dart';
 import 'debug_log.dart';
 import 'safe_store.dart';
 import 'steam_paths.dart';
@@ -46,7 +47,9 @@ final Map<String, List<String>> kAccPartKeys = {
     'hours_per_game', 'max_parallel', 'skip_above_hours', 'playtime_order', 'target_mode', //
     'price_source', 'price_goal', 'price_max_hours', 'unlock_achievements', 'achievements_max_parallel',
     'achievements_max', 'achievements_delay_seconds', 'achievements_delay_max_seconds', 'achievements_natural',
-    'achievements_order', ...kPaceDefaults.keys, ...kShareDefaults.keys,
+    'achievements_order', ...kPaceDefaults.keys,
+    ...kBeatDefaults.keys.where((k) => !kBeatNoTarget.contains(k)),
+    ...kShareDefaults.keys,
   ],
   kAccLibrary: [
     'excluded', 'extra_appids', 'name_filter', 'include_games', 'include_free', 'include_apps', //

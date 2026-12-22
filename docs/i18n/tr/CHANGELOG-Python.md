@@ -9,6 +9,16 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +20 (`tests/test_slot_share.py`)
 
+## [4.0.8] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +16 (`tests/test_ach_extras.py`)
+
+## [4.0.7] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
 ## [4.0.2] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

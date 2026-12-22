@@ -18,6 +18,7 @@
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
+| `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |

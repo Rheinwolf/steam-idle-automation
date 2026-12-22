@@ -18,6 +18,7 @@
 | `window_python.json`, `window_flutter.json` | где окно было в прошлый раз (монитор, позиция, размер, развёрнуто/полный экран) |
 | `first_seen.json` | когда игра впервые появилась (защита возврата) |
 | `own_prices.json` | ваши собственные цены (цель «цена за час») |
+| `own_times.json` (4.0.7) | ваше собственное время прохождения |
 | `free_watch.json`, `wishlist_alerts.json` | память наблюдателя и сигнала скидки |
 | `keys_redeemed.json` | активированные ключи, **замаскированы** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | сертификат пульта с телефона |

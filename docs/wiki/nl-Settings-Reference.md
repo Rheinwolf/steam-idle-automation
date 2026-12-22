@@ -63,8 +63,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `slot_share_slow_minutes` | 30 | Ontgrendelen geldt als traag vanaf (minuten per spel) |
 | `slot_share_slow_max` | 0 | Trage ontgrendelingen tegelijk (0 = geen eigen limiet) |
 | `playtime_order` | `least_left` | volgorde |
-| `target_mode` | `hours` | `hours` of `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leeg | doel prijs per uur |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | uitspeeltijd als doel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | toegang tot IGDB, kolom in de bibliotheek, dagen tot IGDB opnieuw wordt gevraagd (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |
@@ -91,6 +93,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
 | `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
 | `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Snelste 100 %: volgorde (`effort`, `rarest`, `open`, `progress`, `hours`), hoogste aantal open achievements, laagste percentage, laagste voortgang, welke games wegblijven, gewicht van zeldzame |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Hoe lang wereldwijde percentages geldig blijven, tegelijk gelezen games, pauze tussen twee verzoeken |
+| `ach_guide_*` | `steam` | Gidsen zoeken: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigen adres, extra woorden, exacte woordgroep, volgorde op Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Grafiek: periode in dagen (0 = alles), staaf per `day`/`week`/`month`/`year`, bron, logaritmische schaal, lopend totaal |
 | `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (3.5.2) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (3.6.2) |

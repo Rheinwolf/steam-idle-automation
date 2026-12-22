@@ -9,6 +9,16 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +7 (`flutter_preview/test/slot_share_test.dart`)
 
+## [4.0.8] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +7 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

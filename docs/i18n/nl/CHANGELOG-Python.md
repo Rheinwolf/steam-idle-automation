@@ -9,6 +9,16 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +20 (`tests/test_slot_share.py`)
 
+## [4.0.8] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +16 (`tests/test_ach_extras.py`)
+
+## [4.0.7] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
 ## [4.0.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

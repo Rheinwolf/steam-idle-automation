@@ -63,8 +63,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `slot_share_slow_minutes` | 30 | O desbloqueio conta como lento a partir de (minutos por jogo) |
 | `slot_share_slow_max` | 0 | Desbloqueios lentos ao mesmo tempo (0 = sem limite próprio) |
 | `playtime_order` | `least_left` | ordem |
-| `target_mode` | `hours` | `hours` ou `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | tempo para zerar como objetivo (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | acesso ao IGDB, coluna da biblioteca, dias até consultar o IGDB de novo (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sim / `pause` (`notify`) / `playtime, achievements, cards` | Jogando em outro dispositivo |
@@ -91,6 +93,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_pace_friend_speed` | 1 | Velocidade (2 = duas vezes mais rápido que o amigo) |
 | `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `skip` = deixar bloqueadas |
 | `ach_pace_fallback` | `global` | Quando o perfil não mostra nada de um jogo: `global` = usar as taxas mundiais / `skip` = não mexer no jogo |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % mais rápidos: ordem (`effort`, `rarest`, `open`, `progress`, `hours`), máximo de conquistas em aberto, taxa mínima, progresso mínimo, jogos que ficam de fora, peso das raras |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Por quanto tempo as taxas mundiais valem, jogos lidos ao mesmo tempo, pausa entre duas consultas |
+| `ach_guide_*` | `steam` | Busca de guias: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), endereço próprio, palavras extras, frase exata, ordem no Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Gráfico: período em dias (0 = tudo), barra por `day`/`week`/`month`/`year`, fonte, escala logarítmica, total acumulado |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |

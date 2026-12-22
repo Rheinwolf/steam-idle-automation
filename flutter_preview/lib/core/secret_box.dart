@@ -33,7 +33,7 @@ class SecretBox {
   static const nonceBytes = 12;
   static const entropy = 'SteamIdleAutomation/config-secrets/v1';
   static const keys = [
-    'api_key', 'itad_key', 'remote_token', 'remote_pair_secret', 'ai_key',
+    'api_key', 'itad_key', 'igdb_client_secret', 'remote_token', 'remote_pair_secret', 'ai_key',
     'free_sessionid', 'free_steam_login_secure', // v3.7.9: the Steam login cookies too
   ];
 

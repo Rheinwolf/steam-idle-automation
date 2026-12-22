@@ -15,6 +15,21 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Places partagées (temps de jeu + succès) :** Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succès attendent, autant de jeux que nécessaire se mettent en pause, les succès sont débloqués, puis la place est rendue. Les deux modes doivent être en marche.
 - **Désactivé par défaut, tout est réglable :** nombre de places, jeu qui laisse sa place (par défaut le plus éloigné de son objectif), nombre de jeux en attente nécessaire, protection des jeux presque terminés, délai de restitution et limite propre aux déblocages lents. Plusieurs jeux de succès simultanés empruntent autant de places. Les jeux en pause reprennent en premier (`slot_share*` dans `config.json`).
 
+## [4.0.8] – 2026-12-22
+
+### Ajouté – 100 % les plus rapides, recherche de guides et succès au fil du temps
+- **Quel jeu est presque terminé ?** *100 % les plus rapides …* dans l'aperçu et dans les statistiques classe tes jeux inachevés selon ce qui reste à faire, d'après les taux de déblocage mondiaux des succès qui te manquent. L'effort est un nombre de points pour comparer les jeux, pas un nombre d'heures.
+- **Un guide pour chaque succès :** *Chercher un guide* ouvre une recherche sur ce succès précis, sur Steam, Google, DuckDuckGo, Bing, YouTube ou à ta propre adresse. La fenêtre Python classique a aussi ce bouton ; la liste et le graphique n'existent que dans la nouvelle fenêtre et dans Flutter.
+- **Succès au fil du temps :** un graphique en barres dans les statistiques montre tes déblocages par jour, semaine, mois ou année, avec le meilleur jour et les jours d'affilée. Avec une clé API, les dates viennent de Steam ; sans clé, des fichiers du client Steam sur ce PC. Toutes les options sont dans les réglages (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
+## [4.0.7] – 2026-12-22
+
+### Ajouté – Idler aussi longtemps qu'il faut pour finir le jeu
+- **Nouvel objectif :** Chaque jeu tourne jusqu'à atteindre le temps nécessaire pour le finir : histoire, histoire avec extras ou 100 %. Un pourcentage, des heures en plus et des limites basse et haute l'ajustent.
+- **D'où viennent les temps :** D'IGDB, la base de données de jeux de Twitch, avec votre propre clé gratuite, ou de vous : clic droit sur un jeu ou import CSV. Vos propres temps l'emportent toujours. HowLongToBeat ne laisse pas les programmes lire ses temps, le menu du clic droit ouvre donc seulement sa recherche dans le navigateur.
+- **Nouvelle colonne :** La bibliothèque affiche ce temps à côté des heures jouées dès qu'il est connu. La colonne se trie, se filtre et se désactive.
+- **Bon à savoir :** La partie IGDB a été testée avec des réponses simulées, pas encore avec une vraie clé. Les jeux sans temps sont ignorés ou prennent le temps de jeu cible fixe, au choix. Options : `beat_*` dans `config.json`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Ajouté – Changer de compte Steam sans mot de passe

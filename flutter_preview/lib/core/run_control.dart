@@ -142,7 +142,7 @@ class RunControl {
   /// run or the other app, must not hide a game that is still below the
   /// target). Without a target the saved done list is used.
   static bool isPlaytimeDone(Set<int> doneIds, int appid, double playtimeMinutes, AppConfig cfg) {
-    if (PriceTarget.isPriceMode(cfg)) {
+    if (PriceTarget.perGame(cfg)) {
       final target = PriceTarget.targetHoursFor(appid, cfg);
       return target > 0 && playtimeMinutes >= target * 60.0;
     }

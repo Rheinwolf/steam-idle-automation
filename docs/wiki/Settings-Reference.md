@@ -63,8 +63,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_slow_minutes` | 30 | Unlocking counts as slow from (minutes per game) |
 | `slot_share_slow_max` | 0 | Slow unlocks at the same time (0 = no extra limit) |
 | `playtime_order` | `least_left` | order |
-| `target_mode` | `hours` | `hours` or `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
@@ -91,6 +93,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_pace_friend_speed` | 1 | Speed (2 = twice as fast as the friend) |
 | `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `skip` = leave them locked |
 | `ach_pace_fallback` | `global` | When the profile shows nothing for a game: `global` = use the worldwide unlock rates / `skip` = leave the game alone |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Quickest 100 %: order (`effort`, `rarest`, `open`, `progress`, `hours`), most open achievements, lowest rate, lowest progress, which games are left out, weight of rare ones |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | How long worldwide rates stay fresh, games read at the same time, pause between two requests |
+| `ach_guide_*` | `steam` | Guide search: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), own address, extra words, exact phrase, order on Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Chart: period in days (0 = everything), bar per `day`/`week`/`month`/`year`, source, logarithmic scale, running total |
 | `ach_count_library` | on | count every achievement of the library |
 | `ach_count_steam` | on | count like the Steam profile (3.5.2) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (3.6.2) |

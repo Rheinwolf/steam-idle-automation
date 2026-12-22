@@ -63,8 +63,10 @@
 | `slot_share_slow_minutes` | 30 | Відкриття вважається повільним від (хвилин на гру) |
 | `slot_share_slow_max` | 0 | Повільних відкриттів одночасно (0 = без окремої межі) |
 | `playtime_order` | `least_left` | порядок |
-| `target_mode` | `hours` | `hours` або `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / порожньо | ціль «ціна за годину» |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | час проходження як ціль (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | доступ до IGDB, стовпець бібліотеки, днів до нового запиту до IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
 | `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | увімк. / `pause` (`notify`) / `playtime, achievements, cards` | Гра на іншому пристрої |
@@ -91,6 +93,10 @@
 | `ach_pace_friend_speed` | 1 | Швидкість (2 = удвічі швидше за друга) |
 | `ach_pace_missing` | `global` | Досягнення, яких немає в друга: `global` = відкрити потім за світовим відсотком / `skip` = залишити закритими |
 | `ach_pace_fallback` | `global` | Якщо в профілі немає даних про гру: `global` = використати світовий відсоток / `skip` = не чіпати гру |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Найшвидші 100 %: порядок (`effort`, `rarest`, `open`, `progress`, `hours`), максимум невідкритих досягнень, найменший відсоток, найменший прогрес, які ігри пропускати, вага рідкісних |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Як довго чинні світові відсотки, скільки ігор читати одночасно, пауза між запитами |
+| `ach_guide_*` | `steam` | Пошук посібників: сайт (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), власна адреса, додаткові слова, точна фраза, порядок у Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Діаграма: період у днях (0 = усе), стовпчик на `day`/`week`/`month`/`year`, джерело, логарифмічна шкала, наростаючий підсумок |
 | `ach_count_library` | увімк. | рахувати всі досягнення бібліотеки |
 | `ach_count_steam` | увімк. | рахувати як профіль Steam (3.5.2) |
 | `catalog_cache` | вимк. | кешувати відповіді для кожного застосунку Steam, а не лише вашої бібліотеки (3.6.2) |

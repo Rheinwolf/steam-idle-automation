@@ -15,6 +15,21 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Gedeelde plekken (speeltijd + achievements):** Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pauzeren er zoveel speeltijdspellen als nodig, worden de achievements ontgrendeld en gaat de plek terug. Beide modi moeten actief zijn.
 - **Standaard uit, alles instelbaar:** aantal plekken, welk spel plaatsmaakt (standaard het verst van zijn doel), vanaf hoeveel wachtende spellen, bescherming voor bijna voltooide spellen, hoe snel de plek teruggaat en een eigen grens voor langzaam ontgrendelen. Meerdere achievement-spellen tegelijk lenen evenveel plekken. Gepauzeerde spellen gaan als eerste verder (`slot_share*` in `config.json`).
 
+## [4.0.8] – 2026-12-22
+
+### Toegevoegd – Snelste 100 %, gidsen zoeken en achievements door de tijd
+- **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.
+- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres. Het klassieke Python-venster heeft deze knop ook; lijst en grafiek zijn er alleen in het nieuwe venster en in Flutter.
+- **Achievements door de tijd:** een staafdiagram in de statistieken toont je ontgrendelingen per dag, week, maand of jaar, met de beste dag en dagen op rij. Met een API-sleutel komen de tijden van Steam, zonder sleutel uit de bestanden van de Steam-client op deze pc. Alle opties staan in de instellingen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
+## [4.0.7] – 2026-12-22
+
+### Toegevoegd – Idlen zo lang als nodig is om het spel uit te spelen
+- **Nieuw doel:** Elk spel draait tot het de tijd heeft die je nodig hebt om het uit te spelen: verhaal, verhaal met extra's of 100 %. Een percentage, extra uren en een onder- en bovengrens passen dit aan.
+- **Waar de tijden vandaan komen:** Van IGDB, de gamedatabase van Twitch, met je eigen gratis sleutel, of van jou: rechtsklik op een spel of importeer een CSV-bestand. Eigen tijden winnen altijd. HowLongToBeat laat programma's zijn tijden niet uitlezen, dus het rechtsklikmenu opent alleen de zoekpagina in de browser.
+- **Nieuwe kolom:** De bibliotheek toont deze tijd naast de gespeelde uren zodra die bekend is. Je kunt erop sorteren, erin zoeken en de kolom uitzetten.
+- **Goed om te weten:** Het IGDB-deel is getest met nagemaakte antwoorden, nog niet met een echte sleutel. Spellen zonder tijd worden overgeslagen of nemen de vaste doelspeeltijd, wat je wilt. Opties: `beat_*` in `config.json`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts

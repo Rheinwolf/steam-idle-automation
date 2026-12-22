@@ -9,6 +9,16 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +20 (`tests/test_slot_share.py`)
 
+## [4.0.8] – 2026-12-22
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +16 (`tests/test_ach_extras.py`)
+
+## [4.0.7] – 2026-12-22
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
 ## [4.0.2] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

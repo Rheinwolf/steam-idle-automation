@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, other_device, play_detect, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, other_device, play_detect, price_target, slot_share, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -111,6 +111,8 @@ def playtime_mode(t: Tr, s: Settings) -> str:
         return t("playtime_mode_price")
     if mode == price_target.TARGET_COMBO:
         return t("playtime_mode_combo", target=f"{target:g}") if target > 0 else t("playtime_mode_combo_no_free")
+    if mode == price_target.TARGET_BEAT:
+        return t("playtime_mode_beat")
     if limit <= 0 and target <= 0:
         return t("playtime_mode_endless")
     if limit <= 0:
@@ -187,6 +189,8 @@ def target_summary(t: Tr, sig: dict) -> str:
         return t("retarget_sum_price", goal=goal)
     if mode == price_target.TARGET_COMBO:
         return t("retarget_sum_combo", goal=goal, rest=f"{target:g} h" if target > 0 else t("retarget_rest_none"))
+    if mode == price_target.TARGET_BEAT:
+        return bt.summary(t, sig)
     if target <= 0 and once <= 0:
         return t("retarget_sum_endless")
     if target <= 0:
@@ -197,12 +201,21 @@ def target_summary(t: Tr, sig: dict) -> str:
 
 # These change what a running playtime run works towards, so the page asks first.
 TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
-               "price_max_hours", "price_country")
+               "price_max_hours", "price_country",
+               *(k for k in bt.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
 
 
 # -- conditions --------------------------------------------------------------------------
 def _prices(s: Settings) -> bool:
     return price_target.uses_prices(s.target_mode)
+
+
+def _beat(s: Settings) -> bool:
+    return bt.is_beat(s.target_mode)
+
+
+def _beat_used(s: Settings) -> bool:
+    return _beat(s) or s.beat_column
 
 
 def _pace_on(s: Settings) -> bool:
@@ -227,6 +240,11 @@ def _country(text: str) -> bool:
 
 def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) -> Field:
     return number(key, low, high, step, label, digits=1 if isinstance(up.DEFAULTS[key], float) else 0, **kw)
+
+
+def _extra(key: str, label: str, step: float = 1) -> Field:
+    low, high = ax.LIMITS[key]
+    return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
 
 
 def _share(key: str, label: str, step: float = 1) -> Field:
@@ -308,6 +326,23 @@ GROUPS: tuple[Group, ...] = (
                   when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
             Part("prices", ("price_import_csv", "price_reload")),
         )),
+        Section("group_beat", (
+            choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=_beat_used),
+            switch("beat_column"),
+            Field("igdb_client_id", TEXT, clean=str.strip, when=_beat_used),
+            Field("igdb_client_secret", SECRET, hint="hint_igdb", clean=str.strip, when=_beat_used),
+            Part("beat_times", ("igdb_get_key", "beat_import_csv", "beat_reload")),
+        ), "beat_intro"),
+        Section("group_beat", (
+            switch("beat_next_best", needs=_beat_used),
+            choice("beat_missing", _pairs("beat_missing_", bt.MISSING), needs=_beat),
+            number("beat_factor", *bt.LIMITS["beat_factor"], 5, needs=_beat),
+            number("beat_extra_hours", *bt.LIMITS["beat_extra_hours"], digits=1, needs=_beat),
+            number("beat_min_hours", *bt.LIMITS["beat_min_hours"], digits=1, needs=_beat),
+            number("beat_max_hours", *bt.LIMITS["beat_max_hours"], 5, digits=1, needs=_beat),
+            number("beat_min_reports", *bt.LIMITS["beat_min_reports"], needs=_beat_used),
+            number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
+        ), advanced=True),
         Section(items=(
             switch("slot_share_same_game", "share_same_game", needs=on("slot_share")),
             choice("slot_share_resume", _pairs("share_resume_", slot_share.RESUMES), "share_resume",
@@ -365,6 +400,40 @@ GROUPS: tuple[Group, ...] = (
             _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
             _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
             _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+        ), advanced=True),
+        Section("xt_section_fast", (
+            choice("ach_fast_sort", _pairs("xt_sort_", ax.SORTS), "xt_sort"),
+            _extra("ach_fast_max_open", "xt_max_open"),
+            _extra("ach_fast_min_rate", "xt_min_rate", 0.5),
+            _extra("ach_fast_min_progress", "xt_min_progress", 5),
+            switch("ach_fast_only_started", "xt_only_started"),
+            switch("ach_fast_hide_excluded", "xt_hide_excluded"),
+            switch("ach_fast_hide_limited", "xt_hide_limited"),
+            switch("ach_fast_free_games", "xt_free_games"),
+        )),
+        Section("xt_section_guide", (
+            choice("ach_guide_site", tuple((v, "xt_site_" + v) for v in ax.GUIDE_SITES), "xt_guide_site"),
+            Field("ach_guide_custom", TEXT, "xt_guide_custom", hint="xt_guide_custom_hint", clean=str.strip,
+                  check=lambda x: not x.strip() or ax.custom_ok(x), when=lambda s: s.ach_guide_site == "custom"),
+            Field("ach_guide_words", TEXT, "xt_guide_words", clean=str.strip),
+            switch("ach_guide_quotes", "xt_guide_quotes"),
+            choice("ach_guide_order", _pairs("xt_order_", ax.GUIDE_ORDERS), "xt_guide_order",
+                   when=lambda s: s.ach_guide_site == "steam"),
+        )),
+        Section("xt_section_chart", (
+            choice("ach_chart_span", tuple((v, f"xt_span_{v}") for v in ax.SPANS), "xt_span"),
+            choice("ach_chart_group", _pairs("xt_group_", ax.GROUPS), "xt_group"),
+            choice("ach_chart_source", _pairs("xt_source_", ax.SOURCES), "xt_source"),
+            switch("ach_chart_log", "xt_log"),
+            switch("ach_chart_total", "xt_total"),
+        )),
+        Section("xt_section_fast", (
+            switch("ach_fast_relative", "xt_relative"),
+            _extra("ach_fast_overlap", "xt_overlap", 5),
+            _extra("ach_fast_rarity", "xt_rarity", 0.1),
+            _extra("ach_rates_days", "xt_rates_days"),
+            _extra("ach_scan_parallel", "xt_parallel"),
+            _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
     )),
     Group("library", "group_library", "LIBRARY", (

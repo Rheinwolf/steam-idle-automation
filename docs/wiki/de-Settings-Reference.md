@@ -63,8 +63,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `slot_share_slow_minutes` | 30 | Freischalten gilt als langsam ab (Minuten pro Spiel) |
 | `slot_share_slow_max` | 0 | Langsame Freischaltungen gleichzeitig (0 = keine eigene Grenze) |
 | `playtime_order` | `least_left` | Reihenfolge |
-| `target_mode` | `hours` | `hours` oder `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leer | Ziel Preis pro Stunde |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | Durchspielzeit als Ziel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | Zugang zu IGDB, Spalte in der Bibliothek, Tage bis zur nächsten IGDB-Anfrage (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | an / `pause` (`notify`) / `playtime, achievements, cards` | Spielen auf einem anderen Gerät |
@@ -91,6 +93,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_pace_friend_speed` | 1 | Tempo (2 = doppelt so schnell wie der Freund) |
 | `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `skip` = gesperrt lassen |
 | `ach_pace_fallback` | `global` | Wenn das Profil zu einem Spiel nichts zeigt: `global` = die weltweiten Quoten nehmen / `skip` = das Spiel in Ruhe lassen |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Schnellste 100 %: Reihenfolge (`effort`, `rarest`, `open`, `progress`, `hours`), höchstens offene Achievements, kleinste Quote, kleinster Fortschritt, welche Spiele fehlen sollen, Gewicht der seltenen |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Wie lange weltweite Quoten frisch bleiben, gleichzeitig gelesene Spiele, Pause zwischen zwei Anfragen |
+| `ach_guide_*` | `steam` | Anleitungssuche: Seite (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigene Adresse, zusätzliche Wörter, genaue Wortfolge, Reihenfolge bei Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Diagramm: Zeitraum in Tagen (0 = alles), Balken pro `day`/`week`/`month`/`year`, Quelle, logarithmische Skala, laufende Summe |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |

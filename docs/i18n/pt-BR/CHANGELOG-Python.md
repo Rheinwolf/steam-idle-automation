@@ -9,6 +9,16 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +20 (`tests/test_slot_share.py`)
 
+## [4.0.8] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +16 (`tests/test_ach_extras.py`)
+
+## [4.0.7] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
 ## [4.0.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

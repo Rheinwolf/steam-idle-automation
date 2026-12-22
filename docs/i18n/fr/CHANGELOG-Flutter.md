@@ -9,6 +9,16 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +7 (`flutter_preview/test/slot_share_test.dart`)
 
+## [4.0.8] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +7 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

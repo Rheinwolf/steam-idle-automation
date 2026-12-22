@@ -14,10 +14,12 @@ const List<String> kCaches = [
   'free_cache',
   'appdetails_cache',
   'prices_cache',
+  'beat_times', // v4.0.7: playthrough times
   'store_tags_cache',
   'license_kinds_cache',
   'ludusavi_manifest',
   'steam_tags', // v3.9.2: tag names of the Store search
+  'ach_extras_cache', // v4.0.8: unlock times and worldwide rates
 ];
 
 const String kCacheActionCatalog = 'catalog';
@@ -31,10 +33,12 @@ const Map<String, String> kCacheAction = {
   'free_cache': kCacheActionFree,
   'appdetails_cache': kCacheActionEmpty,
   'prices_cache': kCacheActionEmpty,
+  'beat_times': kCacheActionEmpty,
   'store_tags_cache': kCacheActionEmpty,
   'license_kinds_cache': kCacheActionEmpty,
   'ludusavi_manifest': kCacheActionLudusavi,
   'steam_tags': kCacheActionEmpty,
+  'ach_extras_cache': kCacheActionEmpty,
 };
 
 const String kCacheUnitAuto = 'auto';
@@ -129,7 +133,7 @@ double? cacheMaxAge(CacheRule rule, [String doc = '']) {
 const int kProfileMinAgeSeconds = 7 * 24 * 3600;
 
 /// v3.8.9: caches that only fill when something needs them (no background scan of their own).
-const Set<String> kCacheOnDemand = {'appdetails_cache', 'store_tags_cache', 'license_kinds_cache'};
+const Set<String> kCacheOnDemand = {'appdetails_cache', 'beat_times', 'store_tags_cache', 'license_kinds_cache', 'ach_extras_cache'};
 
 /// v3.8.9: how far the Steam-profile check reaches (`profile_scan_scope` in config.json).
 const List<String> kProfileScanScopes = ['library', 'catalog'];

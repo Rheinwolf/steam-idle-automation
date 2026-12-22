@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import webbrowser
 from pathlib import Path
 
 from PySide6.QtCore import QRect, QSize, Qt
@@ -17,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
                                 TitleLabel)
 
-from .. import (autostart, cli, config as cfg, key_vault, other_device, price_target, qrcodegen,
+from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, price_target, qrcodegen,
                 remote_server, remote_tls, safe_store, secret_box, transfer_pack, unlock_pacing as up, __version__)
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
@@ -103,6 +104,33 @@ class Prices(Part):
             tell(self.win, str(exc), error=True)
             return
         self.done(self.t("price_imported", count=len(found), bad=len(bad)))
+        self.win.live.refresh_targets()
+
+
+class BeatTimes(Part):
+    def build(self) -> None:
+        self.row(self.button("igdb_get_key", lambda: webbrowser.open(beat_times.KEY_PAGE), FIF.LINK),
+                 self.button("beat_reload", self.win.live.reload_beat, FIF.SYNC),
+                 self.button("beat_import_csv", self._import, FIF.DOCUMENT))
+
+    def shown(self) -> bool:
+        return sf._beat_used(self.s)
+
+    def _import(self) -> None:
+        file = self.pick_file("beat_import_csv", "CSV (*.csv *.txt);;* (*)")
+        if file is not None:
+            self.import_file(file)
+
+    def import_file(self, file: Path) -> None:
+        path = cfg.DATA_DIR / beat_times.OWN_FILE_NAME
+        try:
+            text = file.read_text(encoding="utf-8-sig", errors="replace")
+            found, bad = beat_times.parse_csv(text, {g.name: g.appid for g in self.win.games()})
+            beat_times.save_own(path, {**beat_times.load_own(path), **found})
+        except OSError as exc:
+            tell(self.win, str(exc), error=True)
+            return
+        self.done(self.t("beat_imported", count=len(found), bad=len(bad)))
         self.win.live.refresh_targets()
 
 
@@ -599,6 +627,7 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
+    "beat_times": BeatTimes,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,

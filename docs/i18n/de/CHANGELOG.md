@@ -15,6 +15,21 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Geteilte Plätze (Spielzeit + Achievements):** Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren so viele Spielzeit-Spiele wie nötig, die Achievements werden freigeschaltet und der Platz geht zurück. Dafür müssen beide Modi laufen.
 - **Standardmäßig aus, alles einstellbar:** Zahl der Plätze, welches Spiel Platz macht (Standard: das am weitesten vom Ziel entfernte), ab wie vielen wartenden Spielen, Schutz für fast fertige Spiele, wie schnell der Platz zurückgeht und eine eigene Grenze für langsame Freischaltungen. Mehrere Achievement-Spiele gleichzeitig leihen sich entsprechend viele Plätze. Pausierte Spiele laufen zuerst weiter (`slot_share*` in `config.json`).
 
+## [4.0.8] – 2026-12-22
+
+### Neu – Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf
+- **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.
+- **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse. Den Knopf hat auch das klassische Python-Fenster; Liste und Diagramm gibt es nur im neuen Fenster und in Flutter.
+- **Achievements im Zeitverlauf:** ein Balkendiagramm in der Statistik zeigt deine Freischaltungen pro Tag, Woche, Monat oder Jahr, mit bestem Tag und Tagen in Folge. Mit API-Key kommen die Zeiten von Steam, ohne aus den Dateien des Steam-Clients auf diesem PC. Alle Optionen stehen in den Einstellungen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
+## [4.0.7] – 2026-12-22
+
+### Neu – So lange idlen, wie man zum Durchspielen braucht
+- **Neues Ziel:** Jedes Spiel läuft, bis es die Zeit hat, die man zum Durchspielen braucht: Story, Story mit Extras oder 100 %. Prozentwert, Zusatzstunden sowie Unter- und Obergrenze passen sie an.
+- **Woher die Zeiten kommen:** Von IGDB, der Spieledatenbank von Twitch, mit deinem eigenen kostenlosen Schlüssel, oder von dir: Rechtsklick auf ein Spiel oder CSV-Import. Eigene Zeiten gewinnen immer. HowLongToBeat lässt Programme seine Zeiten nicht auslesen, deshalb öffnet das Rechtsklick-Menü nur dessen Suche im Browser.
+- **Neue Spalte:** Die Bibliothek zeigt diese Zeit neben den gespielten Stunden, sobald eine bekannt ist. Sie lässt sich sortieren, durchsuchen und abschalten.
+- **Gut zu wissen:** Der IGDB-Teil wurde mit nachgestellten Antworten getestet, noch nicht mit einem echten Schlüssel. Spiele ohne Zeit werden ausgelassen oder nehmen die feste Ziel-Spielzeit, ganz wie du willst. Optionen: `beat_*` in `config.json`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln

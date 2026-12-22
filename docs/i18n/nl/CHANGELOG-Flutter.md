@@ -9,6 +9,16 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +7 (`flutter_preview/test/slot_share_test.dart`)
 
+## [4.0.8] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +7 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

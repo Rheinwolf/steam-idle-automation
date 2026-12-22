@@ -63,8 +63,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `slot_share_slow_minutes` | 30 | Le déblocage est dit lent à partir de (minutes par jeu) |
 | `slot_share_slow_max` | 0 | Déblocages lents simultanés (0 = pas de limite propre) |
 | `playtime_order` | `least_left` | ordre |
-| `target_mode` | `hours` | `hours` ou `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vide | cible prix par heure |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | temps pour finir le jeu comme objectif (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | accès à IGDB, colonne de la bibliothèque, jours avant de réinterroger IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | activé / 14 / 2,0 | protection remboursement |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |
@@ -91,6 +93,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_pace_friend_speed` | 1 | Vitesse (2 = deux fois plus vite que l'ami) |
 | `ach_pace_missing` | `global` | Succès que l'ami n'a pas: `global` = débloquer ensuite selon le taux mondial / `skip` = les laisser verrouillés |
 | `ach_pace_fallback` | `global` | Si le profil ne montre rien pour un jeu: `global` = utiliser les taux mondiaux / `skip` = ne pas toucher au jeu |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % les plus rapides : ordre (`effort`, `rarest`, `open`, `progress`, `hours`), nombre maximal de succès ouverts, taux minimal, progression minimale, jeux à écarter, poids des succès rares |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Durée de validité des taux mondiaux, jeux lus en même temps, pause entre deux requêtes |
+| `ach_guide_*` | `steam` | Recherche de guides : site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), adresse personnelle, mots en plus, expression exacte, ordre sur Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Graphique : période en jours (0 = tout), barre par `day`/`week`/`month`/`year`, source, échelle logarithmique, total cumulé |
 | `ach_count_library` | activé | compter tous les succès de la bibliothèque |
 | `ach_count_steam` | activé | compter comme le profil Steam (3.5.2) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (3.6.2) |

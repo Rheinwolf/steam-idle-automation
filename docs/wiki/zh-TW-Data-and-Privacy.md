@@ -18,6 +18,7 @@
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
 | `own_prices.json` | 你自己的價格（每小時價格目標） |
+| `own_times.json` (4.0.7) | 你自己填寫的破關時間 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |

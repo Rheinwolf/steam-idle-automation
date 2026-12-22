@@ -63,8 +63,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `slot_share_slow_minutes` | 30 | Odblokowywanie uznaje się za wolne od (minut na grę) |
 | `slot_share_slow_max` | 0 | Wolne odblokowania naraz (0 = bez osobnego limitu) |
 | `playtime_order` | `least_left` | kolejność |
-| `target_mode` | `hours` | `hours` lub `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | czas ukończenia jako cel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
@@ -91,6 +93,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
 | `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
 | `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Najszybsze 100 %: kolejność (`effort`, `rarest`, `open`, `progress`, `hours`), najwięcej brakujących osiągnięć, najniższy wskaźnik, najmniejszy postęp, pomijane gry, waga rzadkich |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Jak długo światowe wskaźniki są aktualne, liczba gier czytanych naraz, przerwa między zapytaniami |
+| `ach_guide_*` | `steam` | Szukanie poradników: strona (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), własny adres, dodatkowe słowa, dokładna fraza, kolejność na Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Wykres: okres w dniach (0 = wszystko), słupek na `day`/`week`/`month`/`year`, źródło, skala logarytmiczna, suma narastająca |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |

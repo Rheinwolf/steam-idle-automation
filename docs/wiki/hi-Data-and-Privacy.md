@@ -18,6 +18,7 @@
 | `window_python.json`, `window_flutter.json` | पिछली बार विंडो कहाँ थी (मॉनिटर, स्थिति, आकार, मैक्सिमाइज़/फ़ुलस्क्रीन) |
 | `first_seen.json` | गेम पहली बार कब दिखा (रिफ़ंड सुरक्षा) |
 | `own_prices.json` | आपकी अपनी कीमतें (प्रति घंटा कीमत लक्ष्य) |
+| `own_times.json` (4.0.7) | आपके अपने पूरा करने के समय |
 | `free_watch.json`, `wishlist_alerts.json` | वॉचर और सेल अलार्म की याद |
 | `keys_redeemed.json` | रिडीम की गई कुंजियाँ, **छिपाई हुई** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | फ़ोन रिमोट सर्टिफ़िकेट |

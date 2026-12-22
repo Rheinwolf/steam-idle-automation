@@ -15,6 +15,21 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Ortak yerler (oyun süresi + başarımlar):** Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gereken sayıda oyun duraklatılır, başarımlar açılır ve yer geri verilir. Her iki mod da çalışıyor olmalıdır.
 - **Varsayılan olarak kapalı, her şey ayarlanabilir:** yer sayısı, hangi oyunun yer açacağı (varsayılan: hedefinden en uzak olan), kaç bekleyen oyundan itibaren, bitmek üzere olan oyunların korunması, yerin ne zaman geri verileceği ve yavaş açmalar için ayrı bir sınır. Aynı anda birden çok başarım oyunu o kadar yer ödünç alır. Duraklatılan oyunlar önce devam eder (`config.json` içinde `slot_share*`).
 
+## [4.0.8] – 2026-12-22
+
+### Eklendi – En hızlı %100, rehber arama ve zaman içinde başarımlar
+- **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.
+- **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar. Bu düğme klasik Python penceresinde de var; liste ve grafik yalnızca yeni pencerede ve Flutter'da bulunur.
+- **Zaman içinde başarımlar:** istatistiklerdeki çubuk grafik, açtığın başarımları gün, hafta, ay veya yıl olarak gösterir; en iyi gün ve art arda günler de yer alır. API anahtarı varsa tarihler Steam'den, yoksa bu bilgisayardaki Steam istemcisinin dosyalarından gelir. Tüm seçenekler ayarlardadır (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
+## [4.0.7] – 2026-12-22
+
+### Eklendi – Oyunu bitirmek için gereken süre kadar idle
+- **Yeni hedef:** Her oyun, bitirmek için gereken süreye ulaşana kadar çalışır: hikâye, ekstralarla hikâye veya %100. Yüzde, ek saat, alt ve üst sınır ile ayarlanır.
+- **Süreler nereden geliyor:** Twitch'in oyun veritabanı IGDB'den, kendi ücretsiz anahtarınla, ya da senden: oyuna sağ tıkla veya CSV içe aktar. Kendi sürelerin her zaman önceliklidir. HowLongToBeat, programların sürelerini okumasına izin vermiyor; bu yüzden sağ tık menüsü yalnızca aramasını tarayıcıda açar.
+- **Yeni sütun:** Kütüphane bu süreyi, bilinir bilinmez oynanan saatlerin yanında gösterir. Sıralanabilir, aranabilir ve kapatılabilir.
+- **Bilmekte fayda var:** IGDB bölümü taklit yanıtlarla test edildi, henüz gerçek bir anahtarla değil. Süresi olmayan oyunlar atlanır ya da sabit hedef oynama süresini kullanır, nasıl istersen. Seçenekler: `config.json` içinde `beat_*`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş

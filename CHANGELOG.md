@@ -15,6 +15,21 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Shared places (playtime + achievements):** Playtime fills every place. When games with new achievements are waiting, as many playtime games as needed pause, the achievements are unlocked, and the place goes back. Both modes have to be running.
 - **Off by default, everything adjustable:** the number of places, which game makes room (by default the one furthest from its target), from how many waiting games on, protection for almost finished games, how soon the place goes back and an extra limit for slow unlock runs. Several achievement games at once borrow that many places. Paused games continue first (`slot_share*` in `config.json`).
 
+## [4.0.8] – 2026-12-22
+
+### Added – Quickest 100 %, guide search and achievements over time
+- **Which game is nearly done?** *Quickest 100 % …* in the overview and in the statistics ranks your unfinished games by how much is still in the way, from the worldwide unlock rates of the achievements you still need. Effort is a number of points for comparing games, not a number of hours.
+- **A guide for every achievement:** *Search a guide* opens a search for exactly this achievement, on Steam, Google, DuckDuckGo, Bing, YouTube or an address of your own. The classic Python window has this button too; list and chart are only in the new window and in Flutter.
+- **Achievements over time:** a bar chart in the statistics shows your unlocks per day, week, month or year, with best day and days in a row. With an API key the times come from Steam, without one from the files of the Steam client on this PC. Every option is in the settings (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
+## [4.0.7] – 2026-12-22
+
+### Added – Idle as long as people need to finish the game
+- **New target:** Each game runs until it has the time people need to finish it: story, story with extras or 100 %. A percentage, extra hours and a lower and upper limit adjust it.
+- **Where the times come from:** From IGDB, the game database of Twitch, with your own free key, or from you: right-click a game or import a CSV file. Your own times always win. HowLongToBeat does not let programs read its times, so the right-click menu only opens its search in the browser.
+- **New column:** The library shows this time next to the hours played as soon as one is known. It can be sorted, searched and switched off.
+- **Good to know:** The IGDB part was tested with imitated answers, not yet with a real key. Games without a time are left out or use the fixed target playtime, as you like. Options: `beat_*` in `config.json`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Added – Switch between your own Steam accounts without a password

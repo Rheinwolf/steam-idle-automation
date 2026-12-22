@@ -63,8 +63,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `slot_share_slow_minutes` | 30 | Açma şu süreden itibaren yavaş sayılır (oyun başına dakika) |
 | `slot_share_slow_max` | 0 | Aynı anda yavaş açma (0 = ek sınır yok) |
 | `playtime_order` | `least_left` | sıra |
-| `target_mode` | `hours` | `hours` veya `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | hedef olarak bitirme süresi (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB erişimi, kütüphane sütunu, IGDB'ye yeniden sorulana kadar geçen gün (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |
@@ -91,6 +93,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
 | `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
 | `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | En hızlı %100: sıralama (`effort`, `rarest`, `open`, `progress`, `hours`), en fazla açık kalan başarım, en düşük oran, en düşük ilerleme, dışarıda kalan oyunlar, nadir olanların ağırlığı |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Dünya geneli oranların ne kadar geçerli kaldığı, aynı anda okunan oyunlar, iki istek arasındaki ara |
+| `ach_guide_*` | `steam` | Rehber arama: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), kendi adresin, ek kelimeler, tam ifade, Steam'deki sıralama |
+| `ach_chart_*` | 90, `day`, `auto` | Grafik: gün olarak dönem (0 = tümü), `day`/`week`/`month`/`year` başına çubuk, kaynak, logaritmik ölçek, birikimli toplam |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |

@@ -63,8 +63,10 @@
 | `slot_share_slow_minutes` | 30 | 解鎖達到此時長即視為緩慢（每個遊戲的分鐘數） |
 | `slot_share_slow_max` | 0 | 同時進行的緩慢解鎖數（0 = 無單獨限制） |
 | `playtime_order` | `least_left` | 順序 |
-| `target_mode` | `hours` | `hours` 或 `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以破關時間為目標 (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
@@ -91,6 +93,10 @@
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
 | `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `skip` = 保持鎖定 |
 | `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解鎖成就上限、最低解鎖率、最低進度、排除哪些遊戲、稀有成就的權重 |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解鎖率的有效期、同時讀取的遊戲數、兩次請求之間的間隔 |
+| `ach_guide_*` | `steam` | 指南搜尋：網站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自訂網址、附加詞語、精確片語、Steam 上的排序 |
+| `ach_chart_*` | 90, `day`, `auto` | 圖表：期間天數（0 = 全部）、每條為 `day`/`week`/`month`/`year`、來源、對數刻度、累計總數 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |

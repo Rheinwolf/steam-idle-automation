@@ -63,8 +63,10 @@
 | `slot_share_slow_minutes` | 30 | 解除を「遅い」とみなす長さ（1ゲームあたりの分） |
 | `slot_share_slow_max` | 0 | 同時に行う遅い解除の数（0＝追加の制限なし） |
 | `playtime_order` | `least_left` | 順序 |
-| `target_mode` | `hours` | `hours` または `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 1 時間あたり価格の目標 |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | クリア時間を目標にする (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB へのアクセス、ライブラリの列、IGDB に再度問い合わせるまでの日数 (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
@@ -91,6 +93,10 @@
 | `ach_pace_friend_speed` | 1 | 速さ（2 = フレンドの2倍） |
 | `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `skip` = ロックしたままにする |
 | `ach_pace_fallback` | `global` | プロフィールにそのゲームの情報がない場合: `global` = 世界の解除率を使う / `skip` = そのゲームには触れない |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 最短で100 %: 並び順（`effort`、`rarest`、`open`、`progress`、`hours`）、未解除数の上限、最低解除率、最低進捗、除外するゲーム、珍しい実績の重み |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 世界の解除率を有効とする日数、同時に読み込むゲーム数、リクエスト間の休止 |
+| `ach_guide_*` | `steam` | ガイド検索: サイト（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、独自アドレス、追加の語、完全一致、Steam での並び順 |
+| `ach_chart_*` | 90, `day`, `auto` | グラフ: 期間の日数（0 = すべて）、棒の単位 `day`/`week`/`month`/`year`、取得元、対数目盛、累計 |
 | `ach_count_library` | オン | ライブラリの全実績を数える |
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |

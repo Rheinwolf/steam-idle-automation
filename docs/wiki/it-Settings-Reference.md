@@ -63,8 +63,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `slot_share_slow_minutes` | 30 | Lo sblocco è considerato lento da (minuti per gioco) |
 | `slot_share_slow_max` | 0 | Sblocchi lenti contemporanei (0 = nessun limite proprio) |
 | `playtime_order` | `least_left` | ordine |
-| `target_mode` | `hours` | `hours` o `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vuoto | obiettivo prezzo all'ora |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | tempo per finire il gioco come obiettivo (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | accesso a IGDB, colonna della libreria, giorni prima di chiedere di nuovo a IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
@@ -91,6 +93,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_pace_friend_speed` | 1 | Velocità (2 = il doppio dell'amico) |
 | `ach_pace_missing` | `global` | Achievement che l'amico non ha: `global` = sbloccare dopo in base alla percentuale mondiale / `skip` = lasciarli bloccati |
 | `ach_pace_fallback` | `global` | Se il profilo non mostra nulla per un gioco: `global` = usare le percentuali mondiali / `skip` = non toccare il gioco |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % più rapidi: ordine (`effort`, `rarest`, `open`, `progress`, `hours`), massimo di achievement mancanti, percentuale minima, progresso minimo, giochi da escludere, peso di quelli rari |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Quanto restano valide le percentuali mondiali, giochi letti insieme, pausa tra due richieste |
+| `ach_guide_*` | `steam` | Ricerca di guide: sito (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), indirizzo proprio, parole extra, frase esatta, ordine su Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Grafico: periodo in giorni (0 = tutto), barra per `day`/`week`/`month`/`year`, fonte, scala logaritmica, totale progressivo |
 | `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |

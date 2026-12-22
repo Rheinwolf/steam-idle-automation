@@ -63,8 +63,10 @@
 | `slot_share_slow_minutes` | 30 | يُعد الفتح بطيئًا بدءًا من (دقائق لكل لعبة) |
 | `slot_share_slow_max` | 0 | عمليات الفتح البطيئة معًا (0 = بلا حد خاص) |
 | `playtime_order` | `least_left` | الترتيب |
-| `target_mode` | `hours` | ‏`hours` أو `price` |
+| `target_mode` | `hours` | ‏`hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | وقت الإنهاء كهدف (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | الوصول إلى IGDB، عمود المكتبة، الأيام حتى سؤال IGDB مجددًا (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
@@ -91,6 +93,10 @@
 | `ach_pace_friend_speed` | 1 | السرعة (2 = ضعف سرعة الصديق) |
 | `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `skip` = اتركها مقفلة |
 | `ach_pace_fallback` | `global` | عندما لا يعرض الملف شيئًا عن لعبة: `global` = استخدم النسب العالمية / `skip` = اترك اللعبة كما هي |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | أسرع 100 %: الترتيب (`effort`، `rarest`، `open`، `progress`، `hours`)، أقصى عدد للإنجازات المتبقية، أدنى نسبة، أدنى تقدّم، الألعاب المستبعدة، وزن الإنجازات النادرة |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | مدة صلاحية النسب العالمية، عدد الألعاب المقروءة معًا، التوقف بين طلبين |
+| `ach_guide_*` | `steam` | البحث عن الأدلة: الموقع (`steam`، `google`، `duckduckgo`، `bing`، `youtube`، `custom`)، عنوان خاص، كلمات إضافية، عبارة مطابقة، الترتيب في Steam |
+| `ach_chart_*` | 90, `day`, `auto` | الرسم البياني: الفترة بالأيام (0 = الكل)، عمود لكل `day`/`week`/`month`/`year`، المصدر، مقياس لوغاريتمي، المجموع التراكمي |
 | `ach_count_library` | مفعّل | عدّ كل إنجازات المكتبة |
 | `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (3.5.2) |
 | `catalog_cache` | معطّل | تخزين النتائج مؤقتًا لكل تطبيق على Steam، لا لمكتبتك فقط (3.6.2) |

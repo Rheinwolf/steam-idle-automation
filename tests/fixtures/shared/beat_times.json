@@ -1,0 +1,310 @@
+{
+ "defaults": {
+  "beat_kind": "main",
+  "beat_next_best": true,
+  "beat_factor": 100,
+  "beat_extra_hours": 0.0,
+  "beat_min_hours": 0.0,
+  "beat_max_hours": 0.0,
+  "beat_min_reports": 1,
+  "beat_missing": "skip",
+  "beat_column": true,
+  "beat_cache_days": 30
+ },
+ "normalized": [
+  [
+   {},
+   {
+    "beat_kind": "main",
+    "beat_next_best": true,
+    "beat_factor": 100,
+    "beat_extra_hours": 0.0,
+    "beat_min_hours": 0.0,
+    "beat_max_hours": 0.0,
+    "beat_min_reports": 1,
+    "beat_missing": "skip",
+    "beat_column": true,
+    "beat_cache_days": 30
+   }
+  ],
+  [
+   {
+    "beat_kind": "full",
+    "beat_factor": "150",
+    "beat_extra_hours": -5,
+    "beat_cache_days": 9999
+   },
+   {
+    "beat_kind": "full",
+    "beat_next_best": true,
+    "beat_factor": 150,
+    "beat_extra_hours": 0.0,
+    "beat_min_hours": 0.0,
+    "beat_max_hours": 0.0,
+    "beat_min_reports": 1,
+    "beat_missing": "skip",
+    "beat_column": true,
+    "beat_cache_days": 365
+   }
+  ],
+  [
+   {
+    "beat_kind": "x",
+    "beat_factor": "abc",
+    "beat_missing": null,
+    "beat_column": "yes",
+    "beat_min_reports": 2.9
+   },
+   {
+    "beat_kind": "main",
+    "beat_next_best": true,
+    "beat_factor": 100,
+    "beat_extra_hours": 0.0,
+    "beat_min_hours": 0.0,
+    "beat_max_hours": 0.0,
+    "beat_min_reports": 2,
+    "beat_missing": "skip",
+    "beat_column": true,
+    "beat_cache_days": 30
+   }
+  ],
+  [
+   {
+    "beat_next_best": false,
+    "beat_missing": "fixed",
+    "beat_max_hours": 40.5,
+    "beat_min_hours": 3
+   },
+   {
+    "beat_kind": "main",
+    "beat_next_best": false,
+    "beat_factor": 100,
+    "beat_extra_hours": 0.0,
+    "beat_min_hours": 3.0,
+    "beat_max_hours": 40.5,
+    "beat_min_reports": 1,
+    "beat_missing": "fixed",
+    "beat_column": true,
+    "beat_cache_days": 30
+   }
+  ]
+ ],
+ "hours": [
+  [
+   "12.5",
+   12.5
+  ],
+  [
+   "12,5 h",
+   12.5
+  ],
+  [
+   "12½ Hours",
+   12.5
+  ],
+  [
+   "½",
+   0.5
+  ],
+  [
+   "3 ¼",
+   3.25
+  ],
+  [
+   "12h 30m",
+   12.5
+  ],
+  [
+   "45 min",
+   0.75
+  ],
+  [
+   "12:30",
+   12.5
+  ],
+  [
+   "8 Std.",
+   8.0
+  ],
+  [
+   "8 Stunden",
+   8.0
+  ],
+  [
+   "90 Minuten",
+   1.5
+  ],
+  [
+   "1 std 5 min",
+   1.0833333333333333
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "abc",
+   null
+  ],
+  [
+   "0",
+   null
+  ],
+  [
+   "-3",
+   null
+  ],
+  [
+   "h",
+   null
+  ],
+  [
+   "12:75",
+   null
+  ],
+  [
+   "1.000,5",
+   null
+  ]
+ ],
+ "times": {
+  "1": [
+   10,
+   20,
+   null,
+   5
+  ],
+  "2": [
+   null,
+   8.4,
+   12.6,
+   1
+  ],
+  "3": [
+   null,
+   null,
+   30,
+   2
+  ],
+  "4": [
+   null,
+   null,
+   null,
+   0
+  ]
+ },
+ "own": {
+  "5": 3.25,
+  "2": 9
+ },
+ "targets": [
+  [
+   {},
+   {
+    "1": 10.0,
+    "2": 9.0,
+    "3": 30.0,
+    "4": null,
+    "5": 3.25,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_kind": "full"
+   },
+   {
+    "1": 20.0,
+    "2": 9.0,
+    "3": 30.0,
+    "4": null,
+    "5": 3.25,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_kind": "extra",
+    "beat_next_best": false
+   },
+   {
+    "1": 20.0,
+    "2": 9.0,
+    "3": null,
+    "4": null,
+    "5": 3.25,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_min_reports": 3
+   },
+   {
+    "1": 10.0,
+    "2": 9.0,
+    "3": null,
+    "4": null,
+    "5": 3.25,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_factor": 133,
+    "beat_extra_hours": 0.5
+   },
+   {
+    "1": 13.8,
+    "2": 12.47,
+    "3": 40.4,
+    "4": null,
+    "5": 4.8225,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_min_hours": 15,
+    "beat_max_hours": 25
+   },
+   {
+    "1": 15.0,
+    "2": 15.0,
+    "3": 25.0,
+    "4": null,
+    "5": 15.0,
+    "6": null
+   }
+  ],
+  [
+   {
+    "beat_kind": "full",
+    "beat_factor": 50,
+    "beat_max_hours": 5
+   },
+   {
+    "1": 5.0,
+    "2": 4.5,
+    "3": 5.0,
+    "4": null,
+    "5": 1.625,
+    "6": null
+   }
+  ]
+ ],
+ "csv": {
+  "text": "AppID;Hours\n10;12h 30m\nPortal;3,5\nNope;4\n20;abc\n",
+  "names": {
+   "Portal": 400
+  },
+  "found": {
+   "10": 12.5,
+   "400": 3.5
+  },
+  "bad": [
+   "Nope;4",
+   "20;abc"
+  ]
+ }
+}

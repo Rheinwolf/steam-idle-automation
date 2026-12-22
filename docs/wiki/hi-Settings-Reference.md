@@ -63,8 +63,10 @@
 | `slot_share_slow_minutes` | 30 | अनलॉक इतने से धीमा माना जाए (प्रति गेम मिनट) |
 | `slot_share_slow_max` | 0 | एक साथ धीमे अनलॉक (0 = अलग सीमा नहीं) |
 | `playtime_order` | `least_left` | क्रम |
-| `target_mode` | `hours` | `hours` या `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | पूरा करने का समय लक्ष्य के रूप में (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB की पहुँच, लाइब्रेरी का कॉलम, IGDB से दोबारा पूछने तक के दिन (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
@@ -91,6 +93,10 @@
 | `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
 | `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
 | `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | सबसे तेज़ 100 %: क्रम (`effort`, `rarest`, `open`, `progress`, `hours`), बची उपलब्धियों की अधिकतम संख्या, न्यूनतम दर, न्यूनतम प्रगति, कौन से गेम छोड़ने हैं, दुर्लभ का वज़न |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | दुनिया भर की दरें कितने दिन मान्य रहें, एक साथ पढ़े जाने वाले गेम, दो अनुरोधों के बीच विराम |
+| `ach_guide_*` | `steam` | गाइड की खोज: साइट (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), अपना पता, अतिरिक्त शब्द, सटीक वाक्यांश, Steam पर क्रम |
+| `ach_chart_*` | 90, `day`, `auto` | चार्ट: दिनों में अवधि (0 = सब), प्रति `day`/`week`/`month`/`year` एक बार, स्रोत, लघुगणकीय पैमाना, कुल जोड़ |
 | `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |

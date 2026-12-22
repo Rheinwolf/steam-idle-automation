@@ -9,6 +9,16 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +7 (`flutter_preview/test/slot_share_test.dart`)
 
+## [4.0.8] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +7 (`flutter_preview/test/beat_times_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -27,6 +27,12 @@ Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejśc
 - **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
 - **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
 
+## Najszybsze 100 %, szukanie poradników i osiągnięcia w czasie (4.0.8)
+
+- **Która gra jest prawie ukończona?** *Najszybsze 100 % …* w przeglądzie i w statystykach układa nieukończone gry według tego, ile jeszcze zostało, na podstawie światowych wskaźników odblokowań brakujących ci osiągnięć. Wysiłek to liczba punktów do porównywania gier, a nie liczba godzin.
+- **Poradnik do każdego osiągnięcia:** *Szukaj poradnika* otwiera wyszukiwanie dokładnie tego osiągnięcia na Steam, w Google, DuckDuckGo, Bing, YouTube lub pod własnym adresem. Klasyczne okno Pythona też ma ten przycisk; lista i wykres są tylko w nowym oknie i we Flutterze.
+- **Osiągnięcia w czasie:** wykres słupkowy w statystykach pokazuje twoje odblokowania na dzień, tydzień, miesiąc lub rok, z najlepszym dniem i dniami z rzędu. Z kluczem API daty pochodzą ze Steam, bez klucza z plików klienta Steam na tym komputerze. Wszystkie opcje są w ustawieniach (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## Listy
 
 Zakładki **Wszystkie / Otwarte / Ukończone / Sprawdzone / Pominięte**. *Sprawdzone* to gry, w których nic nie dało się odblokować (np. osiągnięcia chronione przez serwer).
