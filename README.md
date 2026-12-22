@@ -284,6 +284,7 @@ steam-idle serve playtime
 | 1.5.4 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
 | 1.5.5 | Command line and server mode without a window, plus a Docker image with Steam | ✅ |
 | 1.5.6 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
+| 1.5.7 | Savegames in plain words, cheat menu for 20 games, mods from their own GitHub repository (offline games only) | ✅ |
 
 ## For developers
 

@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.5.7] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +12 (`flutter_preview/test/game_cheats_test.dart`)
+
 ## [1.5.6] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

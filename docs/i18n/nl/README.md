@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 1.5.4 | Ontgrendeltempo als bij echt spelen: volgorde en pauzes uit wereldwijde percentages of het openbare profiel van een vriend | ✅ |
 | 1.5.5 | Opdrachtregel en servermodus zonder venster, plus een Docker-image met Steam | ✅ |
 | 1.5.6 | AI-assistenten ook in het Flutter-programma; echte Claude-plugin in elke release; verbindvenster met lampjes | ✅ |
+| 1.5.7 | Savegames in gewone taal, cheatmenu voor 20 games, mods uit hun eigen GitHub-repository (alleen offline games) | ✅ |
 
 ## Community
 

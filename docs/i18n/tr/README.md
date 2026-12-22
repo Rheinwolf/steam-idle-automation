@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 1.5.4 | Gerçek bir oynanış gibi açma temposu: sıra ve aralar dünya oranlarından veya bir arkadaşın herkese açık profilinden | ✅ |
 | 1.5.5 | Komut satırı ve penceresiz sunucu modu, ayrıca Steam içeren bir Docker imajı | ✅ |
 | 1.5.6 | Flutter programında da yapay zekâ asistanları; her sürümde gerçek Claude eklentisi; lambalı bağlantı penceresi | ✅ |
+| 1.5.7 | Anlaşılır oyun kayıtları, 20 oyun için hile menüsü, kendi GitHub deposundan modlar (yalnızca çevrimdışı oyunlar) | ✅ |
 
 ## Topluluk
 

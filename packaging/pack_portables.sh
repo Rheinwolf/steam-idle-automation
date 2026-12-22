@@ -40,6 +40,13 @@ case "$system" in
       pack "Linux-$a"
     done ;;
   macos)
+    # A second attempt (the iPhone job got its Mac later): the single files are already in the
+    # All-Files ZIP and the Portable ZIP is on the page. Nothing left to do then.
+    names="$(gh release view "v$v" --repo "$GH_REPO" --json assets --jq '.assets[].name')"
+    if ! grep -q -- "-macos-arm64-Portable.zip$" <<<"$names" && grep -qx "$p-macOS-Portable.zip" <<<"$names"; then
+      echo "already packed: $p-macOS-Portable.zip"
+      exit 0
+    fi
     d="$work/macOS/$p-macOS-Portable"
     for e in Python-Tkinter Flutter-Dart; do
       get "$p-$e-macos-arm64-Portable.zip" "$work"
