@@ -8,7 +8,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import (QAbstractTableModel, QEvent, QItemSelection, QItemSelectionModel, QModelIndex, QObject, QPoint, QPointF,
                             QRect, QRectF, Qt, QTimer, Signal)
-from PySide6.QtGui import QColor, QFontMetrics, QPainter, QStaticText
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QStaticText
 from PySide6.QtWidgets import QHBoxLayout, QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -159,11 +159,19 @@ class StatCard(SimpleCardWidget):
         for w in (self.title, self.value, self.sub):
             lay.addWidget(w)
         self.sub.hide()
+        self.low = False
+
+    def set_low(self, low: bool) -> None:
+        """Without the second line and with a smaller number, for a low window."""
+        self.low = low
+        self.layout().setContentsMargins(16, *((4, 16, 4) if low else (10, 16, 10)))
+        self.value.setFont(getFont(18 if low else 28, QFont.Weight.DemiBold))
+        self.sub.setVisible(not low and bool(self.sub.text()))
 
     def set(self, value: str, sub: str = "") -> None:
         self.value.setText(value)
         self.sub.setText(sub)
-        self.sub.setVisible(bool(sub))
+        self.sub.setVisible(bool(sub) and not self.low)
 
 
 def counter_header(header: QHeaderView, model: Any, counters: Iterable[int]) -> None:

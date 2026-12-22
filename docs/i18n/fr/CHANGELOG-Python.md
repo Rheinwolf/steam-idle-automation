@@ -11,7 +11,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Changer de vue change vraiment :** après un clic sur les succès, l’ancienne liste du temps de jeu ne reste plus affichée pendant que le programme est occupé. Les champs de recherche sont de nouveau au-dessus de leurs colonnes.
 - **Zoom :** agrandir ou réduire les listes avec les boutons à côté de la recherche, Ctrl + molette ou Ctrl + et Ctrl − (70–250 %). Toute la fenêtre peut aussi être agrandie (80–200 %, après un redémarrage).
 - **Des paramètres comme dans Windows :** compacts, centrés et répartis en cinq domaines au lieu d’être étirés sur tout l’écran. Les mises à jour ont leur propre page.
-- **Tests :** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+- **Tests :** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.1] – 2026-12-22
 

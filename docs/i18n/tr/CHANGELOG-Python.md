@@ -11,7 +11,7 @@
 - **Geçiş gerçekten geçiş:** başarımlara tıkladıktan sonra program meşgulken eski oynama süresi listesi artık ekranda kalmıyor. Arama kutuları yine sütunlarının üstünde.
 - **Yakınlaştırma:** listeleri aramanın yanındaki düğmelerle, Ctrl + fare tekerleğiyle veya Ctrl + ve Ctrl − ile büyütüp küçültün (%70–250). Pencerenin tamamı da büyütülebilir (%80–200, yeniden başlatınca).
 - **Windows gibi ayarlar:** tüm ekrana yayılmak yerine derli toplu, ortada ve beş bölüme ayrılmış. Güncellemelerin kendi sayfası var.
-- **Testler:** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+- **Testler:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.1] – 2026-12-22
 

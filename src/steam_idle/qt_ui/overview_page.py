@@ -82,6 +82,7 @@ class RunButton(PrimaryPushButton):
 class OverviewPage(QWidget):
     """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
     REFRESH_MS = 1000
+    LOW = 640           # below this height the numbers above the list get smaller
     mode_changed = Signal(str)
 
     def __init__(self, win) -> None:
@@ -285,6 +286,19 @@ class OverviewPage(QWidget):
         self.column_search.place()
         self.table.forget_rows()
         self.table.viewport().update()
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        low = self.height() < self.LOW
+        if low != self.cards[0].low:
+            for card in self.cards:
+                card.set_low(low)
+            self.title.setHidden(low)       # the menu says it as well
+            self._show_search_row()
+
+    def _show_search_row(self) -> None:
+        """A low window needs the place for the list; a search that is in use stays visible."""
+        self.column_search.setVisible(self.height() >= self.LOW or any(self.column_search.queries().values()))
 
     # -- live data ----------------------------------------------------------------
     def load(self) -> None:

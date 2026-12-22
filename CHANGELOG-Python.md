@@ -11,7 +11,7 @@ Both programs share one version number and come in the same release. A version t
 - **A switch is a switch:** a click on *Achievements* no longer leaves the old playtime list standing while the program is busy. The search boxes stand above their columns again.
 - **Zoom:** make the lists larger or smaller with the buttons next to the search, Ctrl + mouse wheel or Ctrl + and Ctrl − (70–250 %). The whole window can be enlarged as well (80–200 %, after a restart).
 - **Settings like in Windows:** compact, in the middle and sorted into five areas instead of stretched across the whole screen. Updates have their own page.
-- **Tests:** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+- **Tests:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.1] – 2026-12-22
 

@@ -11,7 +11,7 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Cambiare vista funziona davvero:** dopo un clic sugli obiettivi la vecchia lista del tempo di gioco non resta più lì mentre il programma è occupato. I campi di ricerca stanno di nuovo sopra le loro colonne.
 - **Zoom:** ingrandisci o riduci gli elenchi con i pulsanti accanto alla ricerca, Ctrl + rotellina o Ctrl + e Ctrl − (70–250 %). Si può ingrandire anche tutta la finestra (80–200 %, dopo un riavvio).
 - **Impostazioni come in Windows:** compatte, al centro e ordinate in cinque aree invece di stese su tutto lo schermo. Gli aggiornamenti hanno una pagina propria.
-- **Test:** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+- **Test:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.1] – 2026-12-22
 

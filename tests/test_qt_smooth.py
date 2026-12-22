@@ -418,6 +418,19 @@ class WindowTest(QtCase):
                     left = header.mapTo(page, header.rect().topLeft()).x() + header.sectionViewportPosition(col)
                     self.assertLessEqual(abs(page.column_search.x() + box.x() - left), 4, (mode, col))
 
+    def test_low_window_keeps_room_for_the_list(self):
+        """Also what remains of a screen when the whole window is zoomed to 150 %."""
+        page = self.page
+        self.win.resize(900, 600)
+        self.pump(0.2)
+        self.assertGreater(page.table.viewport().height(), 90)
+        for card in page.cards:
+            self.assertGreaterEqual(card.value.height(), card.value.sizeHint().height())
+        self.assertFalse(page.column_search.isVisible() or page.title.isVisible())
+        self.win.resize(1300, 850)
+        self.pump(0.2)
+        self.assertTrue(page.column_search.isVisible() and page.title.isVisible())
+
     def test_zoom_of_the_window(self):
         from steam_idle.qt_ui import window as qw
         from steam_idle.qt_ui.main import ZOOM_MARK, set_window_zoom

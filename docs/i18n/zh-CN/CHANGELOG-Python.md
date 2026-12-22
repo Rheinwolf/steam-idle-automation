@@ -11,7 +11,7 @@
 - **切换真正生效：** 点击成就后，即使程序正忙，也不再停留在旧的游戏时长列表。搜索框重新对齐到各自的列上方。
 - **缩放：** 用搜索框旁的按钮、Ctrl + 鼠标滚轮或 Ctrl + 和 Ctrl − 放大或缩小列表（70–250 %）。整个窗口也可以放大（80–200 %，重启后生效）。
 - **像 Windows 一样的设置：** 紧凑、居中，分为五个区域，不再横跨整个屏幕。更新有了自己的页面。
-- **Tests:** +9 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
+- **Tests:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.1] – 2026-12-22
 
