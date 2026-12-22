@@ -735,11 +735,12 @@ def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = N
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         env = dict(os.environ, PYTHONIOENCODING="utf-8", **(extra_env or {}))
         env.update(dict.fromkeys(("HOME", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME"), tmp))  # an empty data folder
-        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                              timeout=180)
-    if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout:
-        raise RuntimeError(f"Qt window failed for {label}: exit={proc.returncode}, "
-                           f"stdout={proc.stdout[-2000:]!r}, stderr={proc.stderr[-2000:]!r}")
+        for turn in range(3 if os.environ.get("CI") else 1):     # a crash while closing does not come every time
+            proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                  timeout=180)
+            if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout or "QT-SMOKE closed" not in proc.stdout:
+                raise RuntimeError(f"Qt window failed for {label} (start {turn + 1}): exit={proc.returncode}, "
+                                   f"stdout={proc.stdout[-2000:]!r}, stderr={proc.stderr[-6000:]!r}")
     print(f"Smoke test OK: {label} (Qt window: {next(x for x in proc.stdout.splitlines() if 'QT-SMOKE' in x)})")
 
 

@@ -32,7 +32,8 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Geen grafische overlay:** het venster tekent zonder Direct3D en OpenGL, dus MSI Afterburner en RivaTuner blijven buiten beeld.
 - **Het klassieke venster blijft voorlopig:** *Klassiek venster* linksonder start het programma daarmee opnieuw, *Nieuw venster (Qt)* in de instellingen daarvan brengt je terug. Lopende games gaan door.
 - **Goed om te weten:** de download is groter omdat Qt wordt meegeleverd. Waar het nieuwe venster niet kan openen (bijvoorbeeld macOS vóór 14), opent vanzelf het klassieke.
-- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Opgelost – na een pauze:** had het programma gepauzeerd omdat je zelf speelde, een ander apparaat in gebruik was of een schema dat vroeg, dan stopten de gepauzeerde spellen direct na de herstart weer en vielen ze uit de sessie. Nu gaan ze verder.
+- **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 
