@@ -24,6 +24,7 @@ import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'slot_share.dart';
+import 'updater.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
@@ -100,6 +101,7 @@ class AppConfig {
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.pictureOptions = kPictureDefaults,
+    this.updateOptions = kUpdateDefaults,
     this.sgdbKey = '',
     this.catalogCache = false,
     this.cacheDir = '',
@@ -321,6 +323,9 @@ class AppConfig {
 
   /// v4.1.1: where missing game pictures come from (`pic_*` keys, see picture_finder.dart).
   final Map<String, Object> pictureOptions;
+
+  /// v4.1.4: updates and their change log (`update_*` keys, see updater.dart).
+  final Map<String, Object> updateOptions;
   final String sgdbKey;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
@@ -826,6 +831,7 @@ class ConfigStore {
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             pictureOptions: PictureFinder.normalize(raw),
+            updateOptions: AppUpdater.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
