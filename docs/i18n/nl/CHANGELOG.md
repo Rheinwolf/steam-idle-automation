@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.3] – 2026-12-22
+
+### Nieuw – Eén geanimeerde Setup voor Linux
+- **Eén bestand in plaats van twee:** `…-Linux-Setup.run` bevat beide programma's voor x86_64 en ARM64 en kiest zelf de juiste. Voorheen was er een aparte download per processor.
+- **Het geanimeerde venster van Windows:** dezelfde vijf stappen met het 3D-logo, installatie of update per programma (van welke naar welke versie), live bestandslijst, snelkoppeling op het bureaublad per programma en een startknop aan het eind.
+- **Werkt ook zonder:** zonder bureaublad, zonder GTK 3 of als het venster niet opent, neemt het eenvoudige menu het over. `--yes`, `--all`, `--python` en `--flutter` werken als voorheen, `--classic` vraagt om het eenvoudige menu.
+- **Netter:** verwijderen onder Linux haalt nu ook de snelkoppeling van het bureaublad weg, en een Setup verbreekt de verbinding van een AI-assistent niet meer.
+
 ## [4.0.2] – 2026-12-21
 
 ### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts

@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.3] – 2026-12-22
+
+### 新增 – Linux 只需一個有動畫的安裝程式
+- **一個檔案取代兩個：** `…-Linux-Setup.run` 包含兩個程式的 x86_64 與 ARM64 版本，並自動選擇合適的版本。以前每種處理器都要分開下載。
+- **與 Windows 相同的動畫視窗：** 同樣的五個步驟與 3D 標誌，每個程式顯示全新安裝或更新（從哪個版本到哪個版本）、即時檔案清單、每個程式的桌面捷徑，最後還有啟動按鈕。
+- **沒有它也能用：** 沒有桌面、沒有 GTK 3 或視窗打不開時，會改用簡單選單。`--yes`、`--all`、`--python` 與 `--flutter` 和以前一樣，`--classic` 使用簡單選單。
+- **更整潔：** 在 Linux 上解除安裝時現在也會移除桌面捷徑，安裝程式也不再中斷 AI 助理的連線。
+
 ## [4.0.2] – 2026-12-21
 
 ### 新增 – 不需密碼即可切換自己的 Steam 帳戶

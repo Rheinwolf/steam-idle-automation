@@ -98,16 +98,12 @@ class _BackgroundPainter extends CustomPainter {
       final cx = size.width * (bx + 0.12 * math.sin(t * sp + i * 2.1));
       final cy = size.height * (by + 0.08 * math.cos(t * sp * 1.3 + i));
       final radius = size.shortestSide * r;
-      canvas.drawCircle(
-        Offset(cx, cy),
+      _drawRadial(
+        canvas,
+        Rect.fromCircle(center: Offset(cx, cy), radius: radius),
+        [color.withValues(alpha: 0.20 + 0.10 * energy), color.withValues(alpha: 0)],
+        const [0, 1],
         radius,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              color.withValues(alpha: 0.20 + 0.10 * energy),
-              color.withValues(alpha: 0),
-            ],
-          ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: radius)),
       );
     }
 
@@ -175,15 +171,31 @@ class _BackgroundPainter extends CustomPainter {
     );
 
     // vignette
+    _drawRadial(canvas, rect, [
+      Colors.transparent,
+      Colors.black.withValues(alpha: 0.55),
+    ], const [0.55, 1], size.shortestSide);
+  }
+
+  /// Fills [area] with a round gradient around its middle. It is drawn small and
+  /// scaled up: some Linux graphics drivers calculate the distance with 16 bits,
+  /// which overflows at 256 pixels and left a hard circle in the picture (v4.0.3).
+  void _drawRadial(Canvas canvas, Rect area, List<Color> colors, List<double> stops, double radius) {
+    const scale = 16.0;
+    canvas.save();
+    canvas.translate(area.center.dx, area.center.dy);
+    canvas.scale(scale);
+    final small = Rect.fromCenter(center: Offset.zero, width: area.width / scale, height: area.height / scale);
     canvas.drawRect(
-      rect,
+      small,
       Paint()
         ..shader = RadialGradient(
-          radius: 1.0,
-          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.55)],
-          stops: const [0.55, 1],
-        ).createShader(rect),
+          radius: radius / area.shortestSide,
+          colors: colors,
+          stops: stops,
+        ).createShader(small),
     );
+    canvas.restore();
   }
 
   @override

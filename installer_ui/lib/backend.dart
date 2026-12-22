@@ -1,5 +1,6 @@
 // What the Setup window needs from the PC, behind one interface:
-// the real Windows side (backend_io.dart) and a demo for previews and tests.
+// the real Windows side (backend_io.dart), the real Linux side
+// (backend_linux.dart, v4.0.3) and a demo for previews and tests.
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -17,6 +18,7 @@ class SetupInfo {
     required this.german,
     this.payload = '',
     this.selfTest = false,
+    this.autopilot = false,
   });
 
   final String version;
@@ -27,6 +29,9 @@ class SetupInfo {
   final bool german;
   final String payload;
   final bool selfTest;
+
+  /// CI only (Linux): the window walks through its pages by itself, installs and ends.
+  final bool autopilot;
 
   String get archLabel => arch == 'arm64' ? 'ARM64' : 'x64';
 }
@@ -44,6 +49,7 @@ class AppState {
     this.setupBytes = 0,
     this.expectedFiles = 0,
     this.available = true,
+    this.target,
   });
 
   final AppKind kind;
@@ -58,6 +64,9 @@ class AppState {
 
   /// False when this Setup does not carry the program (it is then hidden).
   final bool available;
+
+  /// Folder a new installation goes to, when it is known before (Linux).
+  final String? target;
 
   bool get installed => installedVersion != null;
   String get exeName => kind == AppKind.python ? 'SteamIdleAutomation.exe' : 'steam_idle_preview.exe';
@@ -110,6 +119,9 @@ abstract class SetupBackend {
 
   Future<void> minimize() async {}
   Future<void> startDrag() async {}
+
+  /// Set by the window: what to do when the system asks it to close (Alt+F4).
+  Future<void> Function()? onCloseRequest;
 }
 
 /// Pretend PC for previews (web build) and widget tests.

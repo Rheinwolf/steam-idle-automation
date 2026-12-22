@@ -7,7 +7,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 | System | File | What it is |
 |---|---|---|
 | Windows – both programs | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | one animated installer for both programs and both architectures (x64/ARM64), tick what you want |
-| Linux – both programs | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | one Setup for both programs: `sh <file>`, pick Python, Flutter or both; shows new install or update |
+| Linux – both programs | `…-Linux-Setup.run` | one Setup for both programs: `sh <file>`, pick Python, Flutter or both; shows new install or update; animated, picks x86_64 or ARM64 by itself |
 | macOS – both programs | `…-macOS-Setup.dmg` | both apps in one disk image: drag the one(s) you want into *Applications* |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / one file, no install |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / one file, no install |
@@ -26,7 +26,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 - **Windows Setup:** double-click, confirm the Windows question (UAC), click *Next* until *Finish*. Running a newer Setup later simply updates the program: it skips the licence and folder pages and only shows *Keep the desktop shortcut* (ticked when the shortcut is on your desktop now – untick it to remove the shortcut). If the program is running, the Setup asks first and closes it (gently, firmly after 6 seconds).
 - **Windows Setup (animated):** `…-Windows-Setup.exe` shows for each program whether it is installed new or updated, closes a running program first and copies with a live file list. If the animation cannot start (or with `/VERYSILENT`) the classic wizard runs. All other files in the table – single Setups, Portables, macOS, Linux – are inside `…-All-Files.zip` on the release page.
 - **Tidier release page (3.9.4):** each platform has one row with a Setup and a Portable box. New is one `…-Portable.zip` per platform with both programs. Mac and iPhone files follow after the release.
-- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run` (ARM64: `…-Linux-arm64-Setup.run`). It shows new install or update for each program, asks which one(s) you want (window or text menu), closes a running program first and installs into your home folder (no `sudo`). Without questions: `--yes --all` (or `--python` / `--flutter`).
+- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Since 4.0.3 one file for x86_64 and ARM64 with the same animated window as on Windows. Without a desktop, or if the window cannot open, a simple menu asks instead (`--classic` always uses it). It shows new install or update for each program, asks which one(s) you want (window or text menu), closes a running program first and installs into your home folder (no `sudo`). Without questions: `--yes --all` (or `--python` / `--flutter`).
 - **Windows Portable:** double-click the `.exe`. SmartScreen may warn ("unknown publisher") – *More info → Run anyway*.
 - **macOS:** open the `.dmg`, drag the app into *Applications*. First start: right-click → **Open** (the app is not signed by Apple). Or in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
