@@ -11,6 +11,7 @@ picture again.
 
 The sheet has the colour of the page behind the table: Qt draws text on a see-through picture a little
 bolder and without ClearType. Only where the page itself is see-through (Mica) the sheet is so too.
+And a widget draws the rows (:class:`_Hand`): a painter used on a picture directly never gives ClearType.
 
 A row is drawn again when it could look different: other data, column widths, font, theme or size, or
 when it is marked or under the mouse.
@@ -19,7 +20,7 @@ from __future__ import annotations
 
 import contextlib
 import io
-from typing import Optional
+from typing import Callable, Optional
 
 from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QRegion
@@ -29,6 +30,32 @@ from .scrolling import is_moving
 
 with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import TableView, isDarkTheme, themeColor
+
+
+class _Hand(QWidget):
+    """Never shown; draws into the sheet, so that the text gets the same smoothing as in the window."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground)
+        self._job: Optional[Callable[[QPainter], None]] = None
+
+    def draw(self, sheet: QPixmap, size: QSize, region: QRegion, job: Callable[[QPainter], None]) -> None:
+        self.resize(size)
+        self._job = job
+        try:
+            self.render(sheet, region.boundingRect().topLeft(), region, QWidget.RenderFlag(0))
+        finally:
+            self._job = None
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        if self._job is None:
+            return
+        painter = QPainter(self)
+        try:
+            self._job(painter)
+        finally:
+            painter.end()            # an error in one row must not leave the sheet locked for ever
 
 
 class FastTable(TableView):
@@ -42,6 +69,7 @@ class FastTable(TableView):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self._states = {}
+        self._hand = _Hand()
         header = self.horizontalHeader()
         for signal in (header.sectionResized, header.sectionMoved, header.sectionCountChanged):
             signal.connect(self.forget_rows)
@@ -108,13 +136,15 @@ class FastTable(TableView):
         stale = [(row, state) for row in range(first, last + 1)
                  if states.get(row) != (state := look_of(rows[row], row))]
         if stale:
-            painter = QPainter(self._sheet)
-            try:
+            region = QRegion()
+            for row, _state in stale:
+                region += QRect(0, (row - top) * height, width, height)
+
+            def job(painter: QPainter) -> None:
                 for row, state in stale:
                     self._draw(painter, model, row, (row - top) * height, width, height)
                     states[row] = state
-            finally:
-                painter.end()        # an error in one row must not leave the sheet locked for ever
+            self._hand.draw(self._sheet, QSize(width, 3 * room * height), region, job)
         # In whole pixels of the screen, so that text stays sharp at 125 % or 150 % as well.
         y, away = round(self.rowViewportPosition(first) * ratio), round((first - top) * height * ratio)
         tall = round((last + 1 - top) * height * ratio) - away

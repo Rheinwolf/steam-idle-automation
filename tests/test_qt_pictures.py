@@ -46,7 +46,7 @@ class LibraryPicturesTest(unittest.TestCase):
         image.save(buffer, "PNG")
         self.red = bytes(buffer.data().data()).ljust(400, b"\0")
         self.asked = []
-        self.s = Settings(language="en")
+        self.s = Settings(language="en", qt_row_height=20)    # enough rows on the small screen of a test machine too
         self.win = qw.MainWindow(self.s, Translator("en"))
         self.win.pictures._opener = self.net
         self.page = self.win.overview
