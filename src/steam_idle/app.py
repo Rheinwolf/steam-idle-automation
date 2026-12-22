@@ -13367,7 +13367,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
-        self._event_desk.stop()
+        if self._event_desk is not None:
+            self._event_desk.stop()
         if getattr(self, "card_farmer", None) is not None:
             self.card_farmer.stop()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
