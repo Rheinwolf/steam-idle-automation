@@ -188,7 +188,7 @@ class LogPage(QWidget):
                      duration=5000, parent=self.win)
 
     def _open_file(self) -> None:
-        if not cfg.LOG_FILE.is_file():
+        if not self.logger.file_size():
             self._missing()
             return
         try:
@@ -197,7 +197,7 @@ class LogPage(QWidget):
             InfoBar.error(plain(self.win.t("tab_log")), str(exc), duration=6000, parent=self.win)
 
     def _clear_file(self) -> None:
-        if (not cfg.LOG_FILE.is_file() or self.logger.file_size() == 0) and not self.logger.part_paths():
+        if not self.logger.file_size() and not self.logger.part_paths():
             self._missing()
             return
         box = MessageBox(plain(self.win.t("log_clear_file")),

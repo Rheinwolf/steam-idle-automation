@@ -27,7 +27,8 @@
 - **無圖形覆蓋層：** 視窗繪製不使用 Direct3D 和 OpenGL，因此 MSI Afterburner 和 RivaTuner 不會出現在其中。
 - **經典視窗暫時保留：** 左下角的「經典視窗」會以該視窗重新啟動程式，其設定中的「新視窗 (Qt)」可切換回來。執行中的遊戲會繼續執行。
 - **須知：** 由於附帶 Qt，下載檔案較大。在新視窗無法開啟的系統上（例如 14 之前的 macOS），會自動開啟經典視窗。
-- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **修正 – 暫停之後：** 當程式因您正在玩遊戲、其他裝置正在使用或排程要求而暫停時，被暫停的遊戲在重新啟動後會立即結束並退出本次執行。現在它們會繼續執行。
+- **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 

@@ -23,7 +23,7 @@ from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
-from .common import TextDialog, ask, in_background, mnemonic_safe, open_folder, plain, tell
+from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
@@ -145,7 +145,10 @@ class DataFolder(Part):
         self.sync()
 
     def _open(self) -> None:
-        open_folder(cfg.DATA_DIR)
+        try:
+            open_path(cfg.DATA_DIR)
+        except OSError as exc:
+            tell(self.win, str(exc), error=True)
 
     def _chosen(self, i: int) -> None:
         if i >= 0:

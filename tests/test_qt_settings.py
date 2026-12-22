@@ -240,7 +240,7 @@ class SettingsPageTest(unittest.TestCase):
             cache_store.close_all()
 
     def test_catalog_block(self):
-        from steam_idle import config as cfg
+        from steam_idle import cache_store, config as cfg
         from steam_idle.qt_ui import part_catalog as pcat
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
             self.page.open("cache")
@@ -257,6 +257,9 @@ class SettingsPageTest(unittest.TestCase):
             self.pump(3, lambda: self.engine_jobs() or dialog.table.rowCount() > 0)
             self.assertGreater(dialog.table.rowCount(), 7)
             dialog.close()
+            cache = self.page.pages["cache"].parts().values()
+            self.pump(3, lambda: not any(getattr(p, "_reading", False) for p in cache))
+            cache_store.close_all()                      # Windows deletes no open file
 
     def test_dialogs_and_qr(self):
         from steam_idle import remote_tls
