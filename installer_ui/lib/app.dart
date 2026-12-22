@@ -79,7 +79,23 @@ class SetupHomeState extends State<SetupHome> {
   @override
   void initState() {
     super.initState();
+    widget.backend.onCloseRequest = askCancel;
     _detect();
+  }
+
+  /// CI only: Welcome → Programs → Check → Install → Done without a mouse.
+  Future<void> _autopilot() async {
+    const wait = Duration(milliseconds: 1500);
+    for (final p in [1, 2]) {
+      await Future<void>.delayed(wait);
+      if (!mounted) return;
+      go(p);
+    }
+    await Future<void>.delayed(wait);
+    await startInstall();
+    await Future<void>.delayed(wait);
+    final failed = runs.values.any((r) => r.phase != Phase.done);
+    await widget.backend.quit(failed ? 3 : 0);
   }
 
   Future<void> _detect() async {
@@ -99,6 +115,7 @@ class SetupHomeState extends State<SetupHome> {
       if (widget.startPage == 2) page = 2;
     });
     if (widget.startPage >= 3) unawaited(startInstall());
+    if (info.autopilot) unawaited(_autopilot());
   }
 
   bool get anyUpdate => (apps ?? []).any((a) => selected.contains(a.kind) && a.installed);
@@ -1013,7 +1030,7 @@ class _SummaryCard extends StatelessWidget {
           Pill(text: stText, color: stColor, icon: stIcon),
           const SizedBox(height: 8),
           row(Icons.memory_rounded, s.archLabel, archText),
-          row(Icons.folder_rounded, s.folder, app.location ?? s.folderNew),
+          row(Icons.folder_rounded, s.folder, app.location ?? app.target ?? s.folderNew),
           row(Icons.person_rounded, s.forWhom, app.adminInstall ? s.forAll : s.forMe),
           row(Icons.inventory_2_rounded, s.size, app.setupBytes > 0 ? _mb(app.setupBytes) : '–'),
           row(Icons.desktop_windows_rounded, s.desktopShort, desktopHint(app, desktop, s).$1, color: desktopHint(app, desktop, s).$2),
@@ -1129,6 +1146,7 @@ class InstallingPage extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontFamily: 'Consolas',
+                                fontFamilyFallback: const ['DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono', 'monospace'],
                                 fontSize: 12.5,
                                 color: i == 0 ? Sia.cyan : Sia.muted,
                               ),
