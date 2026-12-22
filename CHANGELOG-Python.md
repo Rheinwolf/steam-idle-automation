@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.8.1] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
+
 ## [1.8.0] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

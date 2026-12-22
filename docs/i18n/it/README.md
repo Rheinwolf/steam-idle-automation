@@ -296,6 +296,7 @@ steam-idle serve playtime
 | 1.7.8 | Le immagini del negozio si caricano di nuovo dopo il trasloco del server delle immagini di Steam, e gli errori dicono il vero motivo | ✅ |
 | 1.7.9 | La nuova finestra è ordinata e compatta: voci di menu proprie, impostazioni centrate, zoom degli elenchi e della finestra | ✅ |
 | 1.8.0 | Gli aggiornamenti automatici non aspettano più Free Packages, che poi riprende da dove era | ✅ |
+| 1.8.1 | Free Packages continua dopo un aggiornamento anche quando l'accesso a Steam non è salvato | ✅ |
 
 ## Comunità
 
