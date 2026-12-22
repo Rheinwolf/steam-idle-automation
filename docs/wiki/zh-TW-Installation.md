@@ -7,7 +7,7 @@
 | 系統 | 檔案 | 說明 |
 |---|---|---|
 | Windows – 兩個程式 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 適用於兩個程式和兩種架構 (x64/ARM64) 的一個動畫安裝程式，勾選你想要的 |
-| Linux – 兩個程式 | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | 兩個程式共用一個安裝程式：`sh <檔案>`，選擇 Python、Flutter 或兩者；顯示全新安裝或更新 |
+| Linux – 兩個程式 | `…-Linux-Setup.run` | 兩個程式共用一個安裝程式：`sh <檔案>`，選擇 Python、Flutter 或兩者；顯示全新安裝或更新；有動畫，自動選擇 x86_64 或 ARM64 |
 | macOS – 兩個程式 | `…-macOS-Setup.dmg` | 兩個 App 放在一個磁碟映像中：把需要的拖到*應用程式* |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
@@ -26,7 +26,7 @@
 - **Windows 安裝程式：** 按兩下，確認 Windows 的提問（UAC），一直點選 *下一步* 直到 *完成*。之後執行較新的安裝程式會直接更新程式：略過授權和資料夾頁面，只顯示 *保留桌面捷徑*（如果捷徑現在在桌面上則已勾選——取消勾選即刪除）。如果程式正在執行，安裝程式會先詢問並將其關閉（先溫和，6 秒後強制）。
 - **Windows 安裝程式（動畫）：** `…-Windows-Setup.exe` 為每個程式顯示是全新安裝還是更新，先關閉正在執行的程式，並在複製時即時顯示檔案清單。如果動畫無法啟動（或使用 `/VERYSILENT`），則執行傳統精靈。表中的所有其他檔案——個別安裝程式、可攜版、macOS、Linux——都在發行頁面的 `…-All-Files.zip` 中。
 - **更整潔的發行頁面 (3.9.4)：** 每個平台一列，分別有 Setup 和 Portable 兩個框。新增：每個平台一個包含兩個程式的 `…-Portable.zip`。Mac 和 iPhone 檔案會在發行後補上。
-- **Linux 安裝程式（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run`（ARM64：`…-Linux-arm64-Setup.run`）。為每個程式顯示全新安裝或更新，詢問要安裝哪個（視窗或文字選單），先關閉正在執行的程式，並安裝到你的家目錄（不需 `sudo`）。不詢問：`--yes --all`（或 `--python` / `--flutter`）。
+- **Linux 安裝程式（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`。從 4.0.3 起，x86_64 與 ARM64 共用一個檔案，並使用與 Windows 相同的動畫視窗。沒有桌面或視窗無法開啟時，會由簡單選單詢問（`--classic` 一律使用該選單）。為每個程式顯示全新安裝或更新，詢問要安裝哪個（視窗或文字選單），先關閉正在執行的程式，並安裝到你的家目錄（不需 `sudo`）。不詢問：`--yes --all`（或 `--python` / `--flutter`）。
 - **Windows Portable：** 雙擊 `.exe`。SmartScreen 可能會警告（「未知釋出者」）——*更多資訊 → 仍要執行*。
 - **macOS：** 開啟 `.dmg`，把應用拖進*應用程式*。首次啟動：右鍵 → **開啟**（應用未經 Apple 簽名）。或在終端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`

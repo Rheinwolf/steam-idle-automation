@@ -19,6 +19,16 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
+## [4.0.4] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/market_test.dart`)
+
+## [4.0.3] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -34,6 +34,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Mai soldi, punti o voti:** non si compra nulla, non si spendono punti e il tuo voto agli Steam Awards resta tuo. I giochi dell'elenco risultano poi già visti. Se Steam cambia qualcosa, il programma lo dice e si ferma invece di indovinare.
 - **Molte opzioni** in *Avanzate*: quale elenco, quanti al giorno, pausa, ora, quali messaggi, quanti giorni prima (`event_*` in `config.json`). I due programmi condividono i progressi, nulla viene fatto due volte. Verificato con uno Steam simulato; i passaggi con accesso non sono ancora stati eseguiti su un account reale.
 
+## [4.0.4] – 2026-12-22
+
+### Aggiunto – Carte collezionabili, inventario e mercato della comunità in un'unica finestra
+- **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
+- **Si vende solo dopo il tuo sì:** è disattivato finché non lo permetti. Poi vedi l'elenco esatto con i prezzi e lo confermi, e Steam chiede ancora una volta nella propria app per telefono. Restano una copia di ogni oggetto e tutte le carte foil, gli oggetti costosi vengono offerti solo uno alla volta, c'è un limite giornaliero e una vendita la cui risposta è andata persa non viene mai ripetuta.
+- **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
+- **Regolabile:** regola del prezzo, prezzo minimo, pause, limiti e altro (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Provato con dati di esempio, non ancora con una vera vendita su Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Novità – Un Setup animato per Linux
+- **Un file invece di due:** `…-Linux-Setup.run` contiene entrambi i programmi per x86_64 e ARM64 e sceglie da solo quelli giusti. Prima c'era un download per ogni processore.
+- **La finestra animata di Windows:** gli stessi cinque passaggi con il logo 3D, installazione o aggiornamento per programma (da quale versione a quale), elenco dei file in diretta, collegamento sul desktop per programma e pulsante di avvio alla fine.
+- **Funziona anche senza:** senza desktop, senza GTK 3 o se la finestra non si apre, subentra il menu semplice. `--yes`, `--all`, `--python` e `--flutter` funzionano come prima, `--classic` richiede il menu semplice.
+- **Più pulito:** la disinstallazione su Linux rimuove anche il collegamento sul desktop, e un Setup non interrompe più la connessione di un assistente IA.
+
 ## [4.0.2] – 2026-12-21
 
 ### Aggiunto – Passare da un tuo account Steam all'altro senza password

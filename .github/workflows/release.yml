@@ -22,7 +22,8 @@ name: Release and package
 # - Claude extension (.mcpb, v3.9.9): the AI plugin file, its own row in the downloads
 # - Flutter edition also for Linux x86_64/ARM64 (.tar.gz) and macOS (Portable .zip), v3.6.9
 # - ONE Setup per platform with both programs: Windows Setup.exe, Linux
-#   x86_64/arm64 Setup.run (self-extracting), macOS Setup.dmg (v3.6.9)
+#   Setup.run (self-extracting, animated window, x86_64 + ARM64 in one file since
+#   v4.0.3), macOS Setup.dmg (v3.6.9)
 # - ONE Portable ZIP per platform with both programs (packaging/pack_portables.sh, v3.9.4)
 # Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
 # few Macs. mac-files.yml adds those files to the finished release later.
@@ -750,7 +751,8 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
             --clobber
 
-      # v3.6.9: the Flutter edition for Linux and ONE Setup .run with both programs.
+      # v3.6.9: the Flutter edition for Linux. v4.0.3: plus the animated Setup window; the
+      # job build-linux-setup joins both processors into ONE Setup .run.
       - name: Set up Flutter (stable)
         if: matrix.tar_arch == 'x86_64'
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
@@ -770,7 +772,7 @@ jobs:
       - name: Claude extension with this version (v3.9.9, bundled in the app)
         shell: bash
         run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-      - name: Build the Flutter app (Linux), its package and the Linux Setup
+      - name: Build the Flutter app (Linux), its package and the Setup window
         run: |
           set -euo pipefail
           v="${{ needs.release.outputs.version }}"
@@ -780,26 +782,71 @@ jobs:
           (cd flutter_preview && flutter pub get && flutter build linux --release --build-name "$v" \
             && cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o "../build/linux/$b/release/bundle/steam_worker")
           python3 packaging/linux_setup.py flutter-tar --version "$v" --arch "$a" --bundle "flutter_preview/build/linux/$b/release/bundle"
-          python3 packaging/linux_setup.py setup --version "$v" --arch "$a" \
-            --python-tar "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" \
-            --flutter-tar "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-$a.tar.gz"
-          # smoke test: install both into an empty home, start the Flutter app
-          H="$(mktemp -d)"
-          HOME="$H" sh "dist/SteamIdleAutomation-v$v-Linux-$a-Setup.run" --yes --all
-          test -x "$H/.local/share/steam-idle-automation/SteamIdleAutomation"
-          test -x "$H/.local/share/steam-idle-automation-flutter/steam_worker"
-          rc=0; HOME="$H" xvfb-run -a timeout 20 "$H/.local/bin/steam-idle-automation-flutter" || rc=$?
-          [ "$rc" = 124 ] || { echo "::error::the installed Flutter app ended early (exit $rc)"; exit 1; }
+          (cd installer_ui && flutter pub get && flutter build linux --release --build-name "$v")
+          mkdir -p setup-part
+          tar -czf "setup-part/setup-window-$a.tar.gz" -C "installer_ui/build/linux/$b/release/bundle" .
+          cp "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" \
+             "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-$a.tar.gz" setup-part/
 
-      - name: Upload the Flutter Linux package and the Linux Setup to release
+      - name: Upload the Flutter Linux package to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${{ needs.release.outputs.version }}"
-          gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-${{ matrix.tar_arch }}.tar.gz" \
-            "dist/SteamIdleAutomation-v$v-Linux-${{ matrix.tar_arch }}-Setup.run" \
-            --clobber
+          gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-${{ matrix.tar_arch }}.tar.gz" --clobber
+
+      - name: Hand the parts over to build-linux-setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-setup-${{ matrix.tar_arch }}
+          path: setup-part/
+          compression-level: 0
+          retention-days: 3
+
+  build-linux-setup:
+    # v4.0.3: ONE Setup .run for Linux with both programs, both processors (x86_64 +
+    # ARM64, detected by itself) and the animated window of the Windows Setup
+    # (installer_ui/). Without a desktop, or if the window cannot start, the text menu.
+    # The upload comes last, after the file was tried on this machine.
+    needs: [release, build-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Get the programs and Setup windows of both processors
+        uses: actions/download-artifact@v4
+        with:
+          pattern: linux-setup-*
+          path: parts
+          merge-multiple: true
+
+      - name: Build the Linux Setup and install with it (text mode and animated window)
+        env:
+          V: ${{ needs.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0t64 libayatana-appindicator3-1
+          part() { echo "$1 parts/SteamIdleAutomation-v$V-Python-Tkinter-linux-$1.tar.gz parts/SteamIdleAutomation-v$V-Flutter-Dart-linux-$1.tar.gz parts/setup-window-$1.tar.gz"; }
+          # shellcheck disable=SC2046
+          python3 packaging/linux_setup.py setup --version "$V" --part $(part x86_64) --part $(part arm64)
+          bash packaging/check_linux_setup.sh "dist/SteamIdleAutomation-v$V-Linux-Setup.run" "$V"
+
+      - name: Upload the Linux Setup to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: ${{ needs.release.outputs.version }}
+        run: gh release upload "v$V" "dist/SteamIdleAutomation-v$V-Linux-Setup.run" --clobber
 
   build-mobile-android:
     # The phone app for Android. Signed with the project's release key (GitHub
@@ -905,11 +952,11 @@ jobs:
 
   pack-all-files:
     # Keeps the release page short (v3.6.7, Tobias' wish): on top only the
-    # Setups for Windows, Linux (x86_64/arm64) and macOS (v3.6.9), the phone apps, the Update ZIPs for the built-in updater
+    # Setups for Windows, Linux and macOS (v3.6.9), the phone apps, the Update ZIPs for the built-in updater
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -938,7 +985,7 @@ jobs:
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:

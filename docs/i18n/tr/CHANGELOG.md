@@ -34,6 +34,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
 - **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
 
+## [4.0.4] – 2026-12-22
+
+### Eklendi – Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede
+- **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
+- **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
+- **Kartları istediğin sırayla topla:** yedi sıralama (en az kart kalan, en az oynanan, rastgele …) ve isteğe bağlı ısınma: önce birçok oyun, kartları düşebilene kadar yan yana çalışır.
+- **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
+
+## [4.0.3] – 2026-12-22
+
+### Yeni – Linux için tek animasyonlu Setup
+- **İki yerine tek dosya:** `…-Linux-Setup.run` iki programı da x86_64 ve ARM64 için içerir ve doğru olanları kendisi seçer. Önceden her işlemci için ayrı bir indirme vardı.
+- **Windows'taki animasyonlu pencere:** 3D logolu aynı beş adım, program başına kurulum veya güncelleme (hangi sürümden hangisine), canlı dosya listesi, program başına masaüstü kısayolu ve sonda başlat düğmesi.
+- **Onsuz da çalışır:** masaüstü yoksa, GTK 3 yoksa veya pencere açılmazsa basit menü devreye girer. `--yes`, `--all`, `--python` ve `--flutter` eskisi gibi çalışır, `--classic` basit menüyü açar.
+- **Daha düzenli:** Linux'ta kaldırma artık masaüstü kısayolunu da siler ve Setup bir yapay zekâ asistanının bağlantısını artık kesmez.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
