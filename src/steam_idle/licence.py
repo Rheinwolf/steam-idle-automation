@@ -125,7 +125,6 @@ def _change(edit: Callable[[dict[int, Refusal]], None]) -> None:
         return
     data[_account] = rows
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
         safe_store.atomic_write_json(path, {"version": VERSION, "accounts": {
             account: {str(a): {"at": round(r.at, 3), "licensed": r.licensed} for a, r in sorted(apps.items())}
             for account, apps in sorted(data.items()) if apps}}, keep_backup=False)
