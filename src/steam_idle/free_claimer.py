@@ -65,7 +65,7 @@ class ClaimMixin:
     def start_claiming(self) -> str:
         """Start adding packages. Returns "" or why not: "busy", "login", "source"."""
         flt, session, use_store = self.current_filter(), self.session(), self.has_source()
-        if not session.is_configured and not cfg.LOGIN_PROFILE_DIR.is_dir():
+        if not session.is_configured and not self.saved_login():
             return "login"
         if not use_store and not self.imported:
             return "source"
@@ -465,7 +465,7 @@ class ClaimRun:
     def renew_login(self) -> bool:
         """Get fresh cookies from the saved sign-in, without a window."""
         e, t = self.e, self.t
-        if not cfg.LOGIN_PROFILE_DIR.is_dir() or self.stop.is_set():
+        if not e.saved_login() or self.stop.is_set():
             return False
         now = time.monotonic()
         self.renewals = [ts for ts in self.renewals if now - ts < RENEW_BRAKE_WINDOW]
