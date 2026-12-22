@@ -286,6 +286,7 @@ steam-idle serve playtime
 | 1.6.8 | Ontbrekende spelafbeeldingen van Steam en SteamGridDB, afbeeldingen in de Python-bibliotheeklijst | ✅ |
 | 1.6.9 | Steam-familie: geleende spellen met hun eigenaar en voorzichtige regels voor het idlen | ✅ |
 | 1.7.0 | Alle nieuwe functies samen getest: gedeelde plekken, kleine vensters en Duitse restteksten opgelost | ✅ |
+| 1.7.1 | Updatevenster met het hele wijzigingslogboek in jouw taal; onvoltooide releases worden overgeslagen | ✅ |
 
 ## Community
 

@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 1.6.8 | Missing game pictures filled in from Steam and SteamGridDB, pictures in the Python library list | ✅ |
 | 1.6.9 | Steam family: borrowed games with their owner and careful rules for idling them | ✅ |
 | 1.7.0 | All new functions tested together: shared places, small windows and leftover German texts fixed | ✅ |
+| 1.7.1 | Update window with the whole change log in your language; unfinished releases are skipped | ✅ |
 
 ## For developers
 

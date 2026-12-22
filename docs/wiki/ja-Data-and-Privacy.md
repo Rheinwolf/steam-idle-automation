@@ -16,6 +16,7 @@
 | `steam_cache.db` (1.3.1) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
 | `cover_cache/` (1.6.8) | ゲーム画像 (Steam, SteamGridDB) |
 | `family.json` (1.6.9) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
+| `changelog_cache.json` (1.7.1) | 変更履歴, GitHub から読み込み |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |

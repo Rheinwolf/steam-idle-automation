@@ -4,6 +4,11 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [1.7.1] – 2026-12-22
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
+
 ## [1.7.0] – 2026-12-22
 
 ### Behoben – Deutsche Reste und kleine Fenster

@@ -16,6 +16,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `steam_cache.db` (1.3.1) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
 | `cover_cache/` (1.6.8) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `family.json` (1.6.9) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
+| `changelog_cache.json` (1.7.1) | Wijzigingen, geladen van GitHub |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |

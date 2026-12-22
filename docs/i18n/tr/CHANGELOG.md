@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.7.1] – 2026-12-22
+
+### Yeni – Tüm değişiklik günlüğünü gösteren güncelleme penceresi
+- **Artık boş güncelleme yok:** yeni bir sürüm, Windows dosyalarından 10 ila 30 dakika önce GitHub'da görünür. Bu sürede program yalnızca indirme sayfasını sunabiliyordu. Artık en yeni tamamlanmış sürümü alıyor, daha yenisinin hazırlandığını söylüyor ve kendiliğinden yeniden bakıyor.
+- **Tüm sürümlerle büyük pencere:** önce sizinkinden sonraki tüm sürümler, altında eskileri, aramayla birlikte. Güncelleme olmadan da açılır (Ayarlar, "Değişiklik günlüğü").
+- **Kendi dilinizde:** metin GitHub'daki çevrilmiş günlüklerden gelir, çevirisi olmayan yerler İngilizcedir. Önbellek klasöründe saklanır ve çevrimdışı okunabilir.
+- **Ayarlanabilir:** tamamlanmış sürümü almak, en yenisini beklemek veya dosyası gelir gelmez almak, ne sıklıkla bakılacağı, günlüğün dili ve diğer programla yeni testlerin gösterilip gösterilmeyeceği (`config.json` içinde `update_*`).
+- **Sürümler hazır olunca görünür:** yeni bir sürüm, tüm Windows dosyaları eklenene kadar GitHub'da ön sürüm olarak işaretlenir. Böylece programın eski sürümleri de onu artık çok erken görmez.
+
 ## [1.7.0] – 2026-12-22
 
 ### Düzeltildi – Birbirinin önüne geçen işlevler

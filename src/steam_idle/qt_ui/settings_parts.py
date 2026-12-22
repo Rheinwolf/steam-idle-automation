@@ -252,7 +252,8 @@ class DoneLists(Part):
 
 class UpdateCheck(Part):
     def build(self) -> None:
-        self.row(self.button("check_updates_now_btn", lambda: self.win.updates.check(manual=True), FIF.SYNC))
+        self.row(self.button("check_updates_now_btn", lambda: self.win.updates.check(manual=True), FIF.SYNC),
+                 self.button("upd_log_btn", lambda: self.win.updates.show_log(), FIF.HISTORY))
 
 
 class Autostart(Part):
