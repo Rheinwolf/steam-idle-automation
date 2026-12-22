@@ -21,7 +21,7 @@ from ..config import DATA_DIR
 from ..engine_catalog import num
 from ..save_tools import Saves, SaveTools, folder_of
 from ..storage import human_size
-from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
+from .common import ask, in_background, mnemonic_safe, open_folder, open_path, plain, tell
 from .save_editor_dialog import SaveEditorDialog
 from .side_panel import SidePanel, name_of
 from .tables import Column, ListTable
@@ -573,7 +573,6 @@ class SavesPage(QWidget):
     def open_folder(self) -> None:
         folder = self.tools.folder()
         try:
-            folder.mkdir(parents=True, exist_ok=True)
-            open_path(folder)
+            open_folder(folder)
         except OSError as exc:
             tell(self.win, str(exc), error=True)

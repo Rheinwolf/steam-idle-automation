@@ -20,7 +20,7 @@ from ..engine_catalog import num
 from ..library import find_steam_folder
 from ..save_tools import SaveTools, install_folder
 from ..storage import human_size
-from .common import NameDialog, ask, guard_wheel, mnemonic_safe, open_path, plain, tell
+from .common import NameDialog, ask, guard_wheel, mnemonic_safe, open_folder, plain, tell
 from .side_panel import SidePanel, name_of
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREY, RED, ToolDialog
@@ -533,8 +533,7 @@ class SaveEditorDialog(ToolDialog):
 
     def open_backups(self) -> None:
         folder = self.tools.editor_folder() / (str(self.appid) if self.appid else "files")
-        folder.mkdir(parents=True, exist_ok=True)
-        open_path(folder)
+        open_folder(folder)
 
     def reject(self) -> None:
         if self._may_leave():

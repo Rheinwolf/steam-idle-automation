@@ -9,7 +9,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from steam_idle import safe_store
+from steam_idle import cache_store, safe_store
 from test_account_switch import A, B, C  # noqa: E402
 import test_engine_accounts as base  # noqa: E402
 
@@ -19,6 +19,7 @@ HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.fin
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
 class WindowTest(base.Base):
     def test_table_switch_and_pages(self):
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
             os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtWidgets import QApplication
