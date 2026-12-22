@@ -514,6 +514,10 @@ class Engine:
             self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
 
     # -- runs ----------------------------------------------------------------------------------
+    def _handed_over(self, _mode: str) -> int:
+        """Games that run already because another program left them behind (only behind a window)."""
+        return 0
+
     def _start_wanted(self) -> None:
         def go(games: list[Game]) -> None:
             modes, self._want = self._want, []
@@ -535,7 +539,7 @@ class Engine:
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
             sel = select_games(pool, self.done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("nothing"))
                 return
             if not sel.todo:
@@ -551,7 +555,7 @@ class Engine:
             done = self.done
         else:
             sel = select_achievement_games(pool, self.ach_done, s, random_seed=self._seed)
-            if not sel.todo and not watch:
+            if not sel.todo and not watch and not self._handed_over(mode):
                 self.log(t("ach_nothing"))
                 return
             if sel.todo:
@@ -869,15 +873,15 @@ class Engine:
             "library": {"total": len(self.games or []), "loading": self.loading,
                         "source": t("remote_source_api") if s.api_key else t("remote_source_local")},
             "playtime": {
-                "active": len(run_p), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
+                "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
-                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None, "slots": s.max_parallel,
+                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": s.max_parallel,
                 "standby": bool(snap_p and snap_p.waiting_for_games)},
             "achievements": {
-                "active": len(run_a),
+                "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),
                 "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total, "eta": eta_a[0],
-                "eta_sub": eta_a[1], "running": snap_a is not None, "slots": s.achievements_max_parallel,
+                "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},

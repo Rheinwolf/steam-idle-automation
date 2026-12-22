@@ -9,6 +9,16 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Gewijzigd – Nieuw venster (Qt)
+- **Vloeiend en modern:** het programma opent met een nieuw venster. Lijsten scrollen vloeiend en stoppen op hele rijen, en het ziet er op Windows, macOS en Linux hetzelfde uit. Alle pagina's en alle opties zijn verhuisd.
+- **Designs en rondlopend licht:** kant-en-klare designs of eigen kleuren, plus een gekleurd licht dat rond het venster, de kaarten of de tabel loopt. Alles is instelbaar en kan uit.
+- **Geen grafische overlay:** het venster tekent zonder Direct3D en OpenGL, dus MSI Afterburner en RivaTuner blijven buiten beeld.
+- **Het klassieke venster blijft voorlopig:** *Klassiek venster* linksonder start het programma daarmee opnieuw, *Nieuw venster (Qt)* in de instellingen daarvan brengt je terug. Lopende games gaan door.
+- **Goed om te weten:** de download is groter omdat Qt wordt meegeleverd. Waar het nieuwe venster niet kan openen (bijvoorbeeld macOS vóór 14), opent vanzelf het klassieke.
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
@@ -16,8 +26,11 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 ## [3.9.9] – 2026-12-21
 
-Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Opgelost – Herstart na een update
+- **Het venster is meteen bruikbaar:** de winkelcatalogus en de prijslijst worden op de achtergrond gelezen. Voorheen kon het programma na de start zo'n tien seconden “reageert niet” tonen.
+- **Lopende games lijken niet meer gestopt:** tot de nieuwe versie ze heeft overgenomen, staat dat erbij. *Start* blijft zo lang geblokkeerd, zodat geen game dubbel draait.
+- **Juiste monitor:** een gemaximaliseerd venster opent op de monitor waar het stond, niet op de hoofdmonitor.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -46,12 +59,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ## [3.9.4] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 
@@ -220,6 +233,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Packages voor elke release:** de workflow *Record a deployment* controleert nu ook of de versie zijn package op ghcr.io heeft. Ontbreekt het, dan bouwt hij het één keer vanaf de tag van die versie en publiceert het. Alleen 0.1.1 ontbrak; alle andere releases hadden er al een.
 - **Deployments voor elke release:** alle 111 releases, van 0.1.1 tot 3.5.7, staan nu als GitHub-deployments geregistreerd met een link naar hun releasepagina.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Gewijzigd – Windows-.exe-bestanden lijken voor Microsoft Defender niet meer op malware
@@ -276,6 +290,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Twee tellingen, elk aan of uit te zetten:** *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit op (zoals voorheen). *Zoals het Steam-profiel* laat de spellen weg waarvan de winkelpagina "Steam is learning about this game" zegt – Steam telt die niet mee in de prestatie- en voltooid-cijfers van het profiel, daarom toonde het profiel er minder. Beide schakelaars staan in de Instellingen naast *Natuurlijk ontgrendelen*; *Waarom twee getallen?* legt het uitgebreid uit.
 - **Hoe de app het uitzoekt:** meer dan 100 prestaties of Steam-ruilkaarten tellen altijd; anders wordt de winkelpagina één keer gelezen (één pagina per 2 seconden, zodat Steam nooit blokkeert) en onthouden in `profile_features_cache.json` (gedeeld door beide programma's).
 - **Tests:** 9 nieuwe tests (`test_profile_features.py`), 579 in totaal.
+
 ## [3.5.1] – 2026-12-20
 
 ### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
@@ -290,6 +305,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eén eindtijd voor alles:** Een nieuwe balk *Totale resterende tijd (alle modi)* bovenaan het overzicht vertelt hoe lang het duurt tot Free Packages alles heeft opgehaald, alle prestaties ontgrendeld zijn en elk spel zijn doeluren heeft bereikt. De modi draaien naast elkaar, dus het is niet de som van de drie ETA's maar het moment waarop de traagste modus klaar is – de *bottleneck*, direct naast de datum vermeld.
 - **Bewust parallel berekend:** opgehaalde spellen komen binnen in het gemeten Free Packages-tempo, een spel met prestaties wordt eerst ontgrendeld en daarna geïdled, Prestaties en Speeltijd houden hun eigen limieten en delen de 32 plaatsen van Steam. Je dagritme maakt van de looptijd een echte datum. Draait er nog niets, dan toont het een voorbeeld van de aangevinkte Free Packages-stappen. Beweeg de muis erover voor de berekening stap voor stap.
 - **Tests:** 13 nieuwe tests (`test_total_eta.py`, gevallen gedeeld met het Flutter-programma), 564 in totaal.
+
 ## [3.4.9] – 2026-12-20
 
 ### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
@@ -438,6 +454,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
 - **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
 - **Tests:** 6 nieuwe tests (`test_stats_dashboard.py`), in totaal 396.
+
 ## [3.2.8] – 2026-12-19
 
 ### Beveiliging – Veiligere updates en telefoonbediening
@@ -610,6 +627,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **macOS-portable-ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip` bevat dezelfde ad-hoc ondertekende `SteamIdleAutomation.app` als de `.dmg`, plus een korte *First Launch*-notitie. Uitpakken, neerzetten waar je wilt, starten (eerste keer: rechtsklik → *Open*).
 - **Gegevensmap naast de AppImage:** een AppImage draait vanuit een tijdelijke map die bij elke start verandert. Het programma gebruikt nu de map waarin het `.AppImage`-bestand staat als eigen map, dus *Gegevensmap → Naast het programma* en een `libsteam_api.so` daarnaast werken.
 - **Gecontroleerd in elke pull request:** een nieuwe check bouwt en test de AppImage (x86_64 + ARM64) en de macOS-ZIP. 4 nieuwe tests (`test_portable_builds.py`).
+
 ## [3.0.3] – 2026-12-19
 
 ### Opgelost – Free Packages: de echte limiet van Steam en duidelijke foutmeldingen

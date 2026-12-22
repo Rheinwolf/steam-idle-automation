@@ -9,15 +9,18 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 from typing import Iterable, Optional
 
 from . import autostart, control, handoff
 from .cleanup import steam_is_running
 from .debug_log import LVL_WARN, dlog_info, dlog_warn
 from .remote_server import UiThreadBridge
+from .scheduler import MODE_ACHIEVEMENTS, MODE_IDLE
 
 STEAM_CHECK_SECONDS = 5.0
 MODES = ("playtime", "achievements")
+RUNNER_MODES = {"playtime": MODE_IDLE, "achievements": MODE_ACHIEVEMENTS}
 
 
 class LifecycleMixin:
@@ -27,6 +30,7 @@ class LifecycleMixin:
         self._resume_next = 0.0
         self._resume_steam: Optional[float] = None
         self._baton: Optional[handoff.Handoff] = None
+        self._kept: dict[str, int] = {}     # its games that run on while the library is still being read
         self._control_allowed = False       # first look for a server mode that is already running
 
     def _lifecycle_tick(self, now: float) -> None:
@@ -87,13 +91,31 @@ class LifecycleMixin:
         kept = [j for j in baton.jobs if handoff.same_process(j.pid, j.created)
                 and handoff.claim_worker(j.stop_file, me)]
         self._baton = baton
+        self._kept = {m: sum(1 for j in kept if j.mode == RUNNER_MODES[m]) for m in MODES}
         dlog_info("update", f"after update: {len(kept)}/{len(baton.jobs)} worker(s) claimed, modes={baton.modes}")
         if kept:
             self.log(self.t("update_games_kept", count=len(kept)))
         self.resume(baton.modes)
 
+    def _handed_over(self, mode: str) -> int:
+        """Games of the previous version that already run although their run has not begun here."""
+        return self._kept.get(mode, 0)
+
+    def _stop_mode(self, mode: str) -> None:
+        """Stopped before the run began: the games kept so far must not run on without anybody watching."""
+        if self._baton is not None:
+            for job in self._baton.jobs_for(RUNNER_MODES.get(mode, "")):
+                try:
+                    Path(handoff.safe_stop_file(job.stop_file)).write_text("stop", encoding="utf-8")
+                except OSError as exc:
+                    dlog_warn("update", f"[{job.appid}] could not be stopped: {exc}")
+            self._baton.jobs = [j for j in self._baton.jobs if j.mode != RUNNER_MODES.get(mode)]
+        self._kept.pop(mode, None)
+        super()._stop_mode(mode)
+
     def _run(self, mode: str, runner) -> None:
         if self._baton is not None and runner.fixed_seconds is None:
+            self._kept.pop(mode, None)
             jobs = self._baton.jobs_for(runner.mode)
             self._baton.jobs = [j for j in self._baton.jobs if j.mode != runner.mode]
             games = runner.adopt(jobs) if jobs else []

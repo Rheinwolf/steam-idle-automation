@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Güncellendi: v{old} → v{version}.",
     "update_games_kept": "Güncelleme sırasında çalışmaya devam eden oyunlar: {count}.",
     "update_adopted": "Önceki sürümden devralındı: {count} çalışan oyun ({games}).",
+    "pill_takeover": "↻  {count} çalışıyor – devralınıyor",
+    "takeover_row": "{count} oyun çalışmaya devam ediyor ve önceki sürümden devralınıyor …",
     "cleanup_steam_leftovers": "Kaldırılan oyunlardan kalan Steam artıklarını otomatik temizle (boş gölgelendirici önbelleği ve kayıt defteri)",
     "cleanup_now_btn": "🧹 Steam artıklarını şimdi temizle",
     "restart_steam_btn": "🔄 Steam'i yeniden başlat",

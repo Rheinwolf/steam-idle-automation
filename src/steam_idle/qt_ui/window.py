@@ -380,6 +380,7 @@ class MainWindow(FluentWindow):
             self.background.start_quietly()
         else:
             self.show()
+            QTimer.singleShot(100, self.background.check_monitor)
 
     def _login_renewed(self, sessionid: str, secure: str) -> None:
         self.set_option("free_sessionid", sessionid)

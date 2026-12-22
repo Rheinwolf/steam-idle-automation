@@ -307,6 +307,8 @@ class OverviewPage(QWidget):
         state = self._state(self.mode)
         if snap is None or not (state.on or state.starting):
             return ""
+        if state.takeover:
+            return t("takeover_row", count=state.takeover)
         if snap.waiting_for_steam:
             return t("qt_wait_steam")
         if state.starting:
@@ -324,7 +326,7 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             state = self._state(mode)
             btn.show_state(state.on or state.starting)
-        self.test_btn.setEnabled(not self._state(PLAYTIME).on)
+        self.test_btn.setEnabled(not (self._state(PLAYTIME).on or self._state(PLAYTIME).takeover))
         self.state_label.setText(self._state_text())
         self.reload_btn.setEnabled(not (snap and snap.loading))
         achievements = self.mode == ACHIEVEMENTS
@@ -333,6 +335,9 @@ class OverviewPage(QWidget):
         if view is None or not view.rows:
             for card in self.cards:
                 card.set("–")
+            state = self._state(self.mode)
+            if state.takeover:       # right after an update the games already run
+                self.card_running.set(f"{state.takeover} / {state.slots}")
             self.overall.setValue(0)
             self.overall_text.setText(t("library_missing") if snap and not snap.loading else t("library_loading"))
         else:

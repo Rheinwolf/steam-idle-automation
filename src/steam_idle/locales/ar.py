@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "حُدِّث: v{old} → v{version}.",
     "update_games_kept": "استمرت {count} لعبة في العمل خلال التحديث.",
     "update_adopted": "تُولّيَت من الإصدار السابق: {count} لعبة قيد التشغيل ({games}).",
+    "pill_takeover": "↻  {count} قيد التشغيل – جارٍ التولّي",
+    "takeover_row": "تستمر {count} لعبة في العمل ويجري تولّيها من الإصدار السابق…",
     "cleanup_steam_leftovers": "تنظيف بقايا Steam للألعاب المُزالة تلقائيًا (ذاكرة التظليل الفارغة والسجل)",
     "cleanup_now_btn": "🧹 تنظيف بقايا Steam الآن",
     "restart_steam_btn": "🔄 إعادة تشغيل Steam",

@@ -61,6 +61,7 @@ class RunState:
     standby: bool = False     # everything done, waits for new games
     endless: bool = False
     paused: bool = False
+    takeover: int = 0         # games of the previous version, running until the library is there
 
 
 @dataclass(frozen=True)
@@ -493,7 +494,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         slots = self.settings.max_parallel if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
-            return RunState(starting=mode in self._want, slots=slots)
+            kept = self._handed_over(mode)
+            return RunState(starting=mode in self._want or kept > 0, active=kept, slots=slots, takeover=kept)
         return RunState(True, False, len(snap.running), len(snap.pending), slots, snap.waiting_for_games,
                         snap.endless, runner.is_paused)
 
