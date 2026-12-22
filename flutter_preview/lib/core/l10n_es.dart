@@ -2598,6 +2598,7 @@ const Map<String, String> esTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Espera las horas elegidas',
   'Pause, solange du spielst': 'En pausa mientras juegas',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam pide una pausa, próximo intento a las {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'Las imágenes de prueba no llegaron de Steam ({detail}). Inténtalo de nuevo en unos minutos.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam no responde, próximo intento a las {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Detenido: en la unidad solo queda el espacio que debe quedar libre.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Detenido: se ha alcanzado tu límite en GB.',

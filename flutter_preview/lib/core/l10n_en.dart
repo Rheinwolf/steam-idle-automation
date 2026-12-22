@@ -2618,6 +2618,7 @@ const Map<String, String> enTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Waiting for the chosen hours',
   'Pause, solange du spielst': 'Paused while you are playing',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam asks for a break, next try at {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'The test pictures did not arrive from Steam ({detail}). Please try again in a few minutes.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'No answer from Steam, next try at {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Stopped: the drive has reached the room that must stay free.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Stopped: your limit in GB is reached.',

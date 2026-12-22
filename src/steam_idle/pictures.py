@@ -57,7 +57,7 @@ RETRY_DAYS = (1, 365)
 
 STEAM_FIXED = "https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/header.jpg"
 STEAM_ITEMS = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
-STEAM_ASSETS = "https://shared.cloudflare.steamstatic.com/store_item_assets/"
+STEAM_ASSETS = "https://shared.steamstatic.com/store_item_assets/"
 SGDB_GRIDS = "https://www.steamgriddb.com/api/v2/grids/steam/"
 SGDB_HOST = "steamgriddb.com"
 SGDB_SIZES = "460x215,920x430"

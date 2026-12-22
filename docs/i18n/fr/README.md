@@ -293,6 +293,7 @@ steam-idle serve playtime
 | 4.1.8 | Les jeux sans licence comptent comme vérifiés au lieu de rester ouverts pour toujours | ✅ |
 | 4.1.9 | Numéros de ligne tout à gauche de chaque liste de jeux, simple repère pendant le défilement | ✅ |
 | 4.2.0 | Mises à jour automatiques : désactivées, télécharger seulement ou installer tout seul, à vos horaires et sans question de Windows | ✅ |
+| 4.2.1 | Les images du magasin se chargent de nouveau après le déménagement du serveur d’images de Steam, et les erreurs donnent la vraie raison | ✅ |
 
 ## Communauté
 

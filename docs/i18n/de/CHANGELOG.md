@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.1] – 2026-12-22
+
+### Behoben – Store-Bilder: „Steam antwortet nicht“
+- **Steam ist umgezogen:** Der Bild-Server von Steam hat eine neue Adresse und antwortet unter der alten nur noch mit „umgezogen“. Das Programm ging diesem Hinweis nicht nach, deshalb scheiterte das Laden der Store-Bilder schon bei den Testbildern. Jetzt nutzt es die neue Adresse und folgt einem weiteren Umzug von selbst, aber nur zu Servern von Steam.
+- **Die Meldung nennt den wahren Grund:** Statt nur „Steam antwortet nicht“ steht jetzt dabei, was passiert ist, zum Beispiel `HTTP 301` oder `TimeoutError`.
+- **Ein verlorenes Bild stoppt nicht mehr alles:** Das Messen vor dem Start verkraftet einzelne fehlgeschlagene Testbilder.
+
 ## [4.2.0] – 2026-12-22
 
 ### Neu – Automatische Updates wie auf dem Handy

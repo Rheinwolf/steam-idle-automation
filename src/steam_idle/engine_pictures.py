@@ -32,6 +32,8 @@ def wishes(settings: Any, log=lambda _text: None) -> list[int]:
 def state_text(t: Any, st: Status) -> str:
     """What the archive is doing, one line for both windows."""
     text = t("spic_st_" + st.state, time=time.strftime("%H:%M", time.localtime(st.until)), detail=st.detail)
+    if st.state in (W_STEAM, W_OFFLINE) and st.detail:
+        text += f" ({st.detail})"
     if st.state != RUNNING:
         return text
     percent = int(100 * st.done / max(1, st.total))
@@ -50,7 +52,7 @@ def estimate_text(t: Any, e: Estimate, settings: Any) -> tuple[str, bool]:
     if e.error == W_CATALOG_OFF:
         return t("spic_need_catalog"), True
     if e.error in (W_STEAM, W_OFFLINE):
-        return t("spic_st_" + e.error, time=time.strftime("%H:%M")), False
+        return t("spic_test_failed", detail=e.detail or "?"), False
     if e.error == W_CATALOG:
         return t("spic_st_catalog"), False
     if not e.count:

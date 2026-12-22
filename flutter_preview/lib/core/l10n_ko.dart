@@ -2598,6 +2598,7 @@ const Map<String, String> koTexts = {
   'Wartet auf die eingestellten Uhrzeiten': '정한 시간대를 기다리는 중',
   'Pause, solange du spielst': '게임하는 동안 일시 중지',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam이 쉬어 달라고 합니다. 다음 시도 {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': '테스트 이미지를 Steam에서 받지 못했습니다({detail}). 몇 분 뒤에 다시 시도해 주세요.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam 응답 없음, 다음 시도 {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': '중지됨: 드라이브에 남겨 둘 공간만 남았습니다.',
   'Angehalten: Deine Grenze in GB ist erreicht.': '중지됨: 정한 GB 한도에 도달했습니다.',

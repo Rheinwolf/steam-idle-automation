@@ -167,6 +167,12 @@ def free_bytes(folder: Path) -> int:
 
 
 # -- questions to Steam ------------------------------------------------------------------------------
+def _reason(exc: BaseException) -> str:
+    """What really went wrong: urllib wraps "no such host", "certificate" ... in one general error."""
+    inner = getattr(exc, "reason", None)
+    return (inner if isinstance(inner, BaseException) else exc).__class__.__name__
+
+
 class Web:
     """Downloads. Picture lines stay open: one greeting per line instead of one per picture."""
 
@@ -175,6 +181,7 @@ class Web:
         self._keep = opener is None and not urllib.request.getproxies().get("https")
         self._lines = threading.local()
         self._host = urllib.parse.urlsplit(STEAM_ASSETS).hostname or ""
+        self._now = self._host           # where Steam sent us last
 
     def get(self, url: str) -> Optional[bytes]:
         """The answer, or ``None`` when there is nothing at this address."""
@@ -187,7 +194,7 @@ class Web:
             exc.close()
             return self._refused(exc.code, exc.headers)
         except (OSError, ValueError, http.client.HTTPException) as exc:
-            raise Offline(exc.__class__.__name__) from None
+            raise Offline(_reason(exc)) from None
 
     @staticmethod
     def _refused(code: int, headers: Any) -> None:
@@ -199,14 +206,34 @@ class Web:
         raise Offline(f"HTTP {code}")
 
     def _get_kept(self, url: str) -> Optional[bytes]:
+        """Over an open line. ``http.client`` does not follow a "moved" by itself (Steam moved its picture server
+        in December 2026), so this does, and goes straight to the new house from then on."""
         parts = urllib.parse.urlsplit(url)
-        path = parts.path + ("?" + parts.query if parts.query else "")
+        host, path = self._now, parts.path + ("?" + parts.query if parts.query else "")
+        for _hop in range(4):
+            status, headers, data = self._ask(host, path)
+            if status == 200:
+                self._now = host
+                return data
+            if status not in (301, 302, 303, 307, 308):
+                return self._refused(status, headers)
+            to = urllib.parse.urlsplit(urllib.parse.urljoin(f"https://{host}{path}", headers.get("Location") or ""))
+            name = to.hostname or ""
+            if to.scheme != "https" or not name.endswith(".steamstatic.com") or to.port not in (None, 443):
+                break                    # only to another house of Steam
+            host, path = name, to.path + ("?" + to.query if to.query else "")
+        raise Offline(f"HTTP {status}")
+
+    def _ask(self, host: str, path: str) -> tuple[int, Any, bytes]:
         for fresh in (False, True):          # the server may have hung up an idle line: once more with a new one
-            line = None if fresh else getattr(self._lines, "line", None)
+            line = getattr(self._lines, "line", None)
+            if line is not None and (fresh or self._lines.host != host):
+                self._hang_up()
+                line = None
             reused = line is not None
             if line is None:
-                line = http.client.HTTPSConnection(self._host, timeout=12.0)
-            self._lines.line = line
+                line = http.client.HTTPSConnection(host, timeout=12.0)
+            self._lines.line, self._lines.host = line, host
             try:
                 line.request("GET", path, headers={"User-Agent": USER_AGENT})
                 resp = line.getresponse()
@@ -217,8 +244,9 @@ class Web:
                 self._hang_up()
                 if reused:
                     continue
-                raise Offline(exc.__class__.__name__) from None
-            return data if resp.status == 200 else self._refused(resp.status, resp.headers)
+                self._now = self._host       # the next question starts at the usual door again
+                raise Offline(_reason(exc)) from None
+            return resp.status, resp.headers, data
         raise Offline("no line")
 
     def _hang_up(self) -> None:
@@ -473,6 +501,7 @@ class Estimate:
     seconds: float = 0.0
     free: int = -1
     error: str = ""                  # a state: W_CATALOG_OFF, W_CATALOG, W_OFFLINE, W_STEAM
+    detail: str = ""                 # W_OFFLINE / W_STEAM: what happened
 
     @property
     def size(self) -> int:
@@ -914,16 +943,31 @@ class StorePictures:
         free = free_bytes(folder_for(opts))
         if not todo:
             return Estimate(have=len(ids), free=free)
+        failed: list[Exception] = []                 # one lost picture of forty does not spoil the measuring
+
+        def size_of(place: Place) -> int:
+            if len(failed) >= 5:
+                return 0
+            try:
+                data = self.web.get(place.url)
+            except (Refused, Offline) as exc:
+                failed.append(exc)
+                return 0
+            return len(data) if data and is_picture(data) else 0
+
         began = time.monotonic()
         try:
             found = places(random.sample(todo, min(SAMPLE, len(todo))), opts["spic_size"], self.web)
             asked = time.monotonic() - began
             began = time.monotonic()
             with ThreadPoolExecutor(opts["spic_parallel"]) as pool:
-                sizes = [len(b) for b in pool.map(lambda p: self.web.get(p.url), found.values()) if b and is_picture(b)]
+                sizes = [n for n in pool.map(size_of, found.values()) if n]
+            if failed and not sizes:
+                raise failed[0]
         except (Refused, Offline) as exc:
+            self.src.log(f"[store pictures] measuring: {exc}")
             return Estimate(len(todo), len(ids) - len(todo), free=free,
-                            error=W_STEAM if isinstance(exc, Refused) else W_OFFLINE)
+                            error=W_STEAM if isinstance(exc, Refused) else W_OFFLINE, detail=str(exc))
         spent = max(0.001, time.monotonic() - began)
         average = sum(sizes) // len(sizes) if sizes else 0
         rate = min(max(1, len(sizes)) / spent, float(opts["spic_per_second"]))
