@@ -297,6 +297,7 @@ steam-idle serve playtime
 | 4.2.2 | La ventana nueva está ordenada y es compacta: entradas de menú propias, ajustes centrados, zoom de las listas y de la ventana | ✅ |
 | 4.2.3 | Las actualizaciones automáticas ya no esperan a Free Packages, que después sigue donde estaba | ✅ |
 | 4.2.4 | Free Packages también continúa tras una actualización cuando la sesión de Steam no está guardada | ✅ |
+| 4.2.5 | El tiempo de juego se cuenta una sola vez: horas correctas tras actualizar, detener o pausar | ✅ |
 | 4.2.9 | Las actualizaciones pueden avisar por push en vez de buscarse; la hora fija de búsqueda ha desaparecido | ✅ |
 
 ## Comunidad

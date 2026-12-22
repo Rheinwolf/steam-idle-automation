@@ -16,6 +16,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Alle 5 Minuten heißt alle 5 Minuten:** die feste Uhrzeit mit Tag, Stunde und Minute ist weg. Wer sie gewählt hatte, bekommt jetzt den Abstand, der daneben eingestellt ist.
 - **Nur was zählt:** das klassische Fenster blendet Update-Optionen aus, die bei deiner Auswahl nichts bewirken.
 
+## [4.2.5] – 2026-12-22
+
+### Behoben – Spielzeit wird nur einmal gezählt
+- **Nach einem Update:** Spiele, die während eines Updates weiterlaufen, zeigen wieder die richtigen Stunden. Vorher konnte die schon gespielte Zeit doppelt zählen, sodass ein Spiel 29,5 Stunden anzeigte, obwohl es erst 22 hatte. Beendet wurden die Spiele immer zur richtigen Zeit, nur die Anzeige war falsch. In der Flutter-App betraf das nur Spiele, die bei 0 Stunden gestartet waren.
+
 ## [4.2.4] – 2026-12-22
 
 ### Behoben – Free Packages nach einem Update

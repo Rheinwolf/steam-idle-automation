@@ -8,7 +8,8 @@ from typing import Iterable, Mapping, Optional
 from . import family, licence
 from .config import Settings
 from .library import Game
-from .scheduler import Snapshot, achievement_sort_key, game_target, lacks_price, passes_filter, playtime_sort_key
+from .scheduler import (Snapshot, achievement_sort_key, game_target, lacks_price, note_hours, passes_filter,
+                        playtime_sort_key)
 
 # Row states, in the order they are sorted in the table
 ROW_RUNNING = "running"
@@ -146,20 +147,19 @@ def live_played_hours(library_hours: float, job) -> float:
 
 
 def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapshot: Optional[Snapshot],
-               session_seconds: Optional[dict[int, float]] = None, active: bool = False,
+               session_hours: Optional[Mapping[int, float]] = None, active: bool = False,
                *, random_seed: Optional[int] = None) -> LibraryView:
     """Playtime overview of the whole library.
 
-    ``session_seconds``: time already idled in this session for titles whose run has ended.
-    Playtime from the Web API only changes when the library is loaded again, so the
-    window adds what it has idled itself to show up-to-date numbers.
+    ``session_hours``: hours the titles had when their run in this session ended.
+    Steam reports late, so the higher number of the two is shown. They are never added
+    up: a library loaded during the run already contains part of it (v4.2.5).
     """
-    session = dict(session_seconds or {})
+    session = dict(session_hours or {})
     running = {}
     pending: dict[int, int] = {}  # appid -> position in the live queue
     if snapshot is not None:
-        for appid, seconds in snapshot.completed.items():
-            session[appid] = session.get(appid, 0.0) + seconds
+        note_hours(session, snapshot.completed)
         if active:
             running = {job.appid: job for job in snapshot.running}
             pending = {g.appid: i for i, g in enumerate(snapshot.pending)}
@@ -168,7 +168,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     for game in games:
         target = game_target(game.appid, settings)
         job = running.get(game.appid)
-        played = game.playtime_hours + session.get(game.appid, 0.0) / 3600
+        played = max(game.playtime_hours, session.get(game.appid, 0.0))
         if job is not None:
             played = live_played_hours(played, job)
         if target > 0:

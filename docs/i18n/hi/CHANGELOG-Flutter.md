@@ -10,6 +10,12 @@
 
 - **टेस्ट:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
+## [4.2.5] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [4.2.4] – 2026-12-22
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

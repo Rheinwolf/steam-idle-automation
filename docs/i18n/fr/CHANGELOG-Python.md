@@ -10,6 +10,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +9 (`tests/test_update_auto.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Corrigé – Le temps de jeu n'est compté qu'une fois
+- **Après un arrêt ou une pause :** une session n'est plus ajoutée à des heures que Steam a déjà mises à jour. Avant, ces jeux passaient pour terminés et étaient oubliés au démarrage suivant, jusqu'au redémarrage du programme.
+- **Tests :** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

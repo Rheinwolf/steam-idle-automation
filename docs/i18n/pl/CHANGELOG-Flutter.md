@@ -10,6 +10,12 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
+## [4.2.5] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [4.2.4] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

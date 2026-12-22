@@ -10,6 +10,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +9 (`tests/test_update_auto.py`)
 
+## [4.2.5] – 2026-12-22
+
+### Opgelost – Speeltijd wordt één keer geteld
+- **Na stoppen of pauzeren:** een sessie wordt niet meer opgeteld bij uren die Steam al heeft bijgewerkt. Eerder golden zulke spellen als klaar en werden ze bij de volgende start overgeslagen, tot het programma opnieuw werd gestart.
+- **Tests:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

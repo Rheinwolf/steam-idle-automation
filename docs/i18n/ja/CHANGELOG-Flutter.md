@@ -10,6 +10,12 @@
 
 - **テスト:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
+## [4.2.5] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [4.2.4] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

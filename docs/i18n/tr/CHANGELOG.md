@@ -16,6 +16,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir.
 - **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
 
+## [4.2.5] – 2026-12-22
+
+### Düzeltildi – Oynama süresi bir kez sayılıyor
+- **Güncellemeden sonra:** güncelleme sırasında çalışmaya devam eden oyunlar yeniden doğru saatleri gösteriyor. Önceden oynanmış süre iki kez sayılabiliyordu; bir oyun yalnızca 22 saati varken 29,5 saat gösteriyordu. Oyunlar her zaman doğru anda bitti, yalnızca gösterim yanlıştı. Flutter uygulamasında bu yalnızca 0 saatte başlatılan oyunlarda oluyordu.
+
 ## [4.2.4] – 2026-12-22
 
 ### Düzeltildi – Güncellemeden sonra Free Packages

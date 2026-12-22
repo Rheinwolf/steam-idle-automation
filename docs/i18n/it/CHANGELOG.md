@@ -16,6 +16,11 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Ogni 5 minuti vuol dire ogni 5 minuti:** l'orario fisso con giorno, ora e minuto non c'è più. Se lo avevi scelto, ora vale l'intervallo impostato lì accanto.
 - **Solo ciò che conta:** la finestra classica nasconde le opzioni di aggiornamento che non hanno effetto con la tua scelta.
 
+## [4.2.5] – 2026-12-22
+
+### Corretto – Il tempo di gioco viene contato una sola volta
+- **Dopo un aggiornamento:** i giochi che restano in esecuzione durante un aggiornamento mostrano di nuovo le ore giuste. Prima il tempo già giocato poteva essere contato due volte: un gioco mostrava 29,5 ore anche se ne aveva solo 22. I giochi sono sempre terminati al momento giusto, era sbagliata solo la visualizzazione. Nell'app Flutter riguardava solo i giochi avviati a 0 ore.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corretto – Free Packages dopo un aggiornamento
