@@ -149,10 +149,7 @@ class FoldersMixin:
             self._fold_do(self._desk.all_in_one, chosen)
 
     def _fold_open(self, place: str) -> None:
-        folder = fm.current(place, self.settings)
-        while not folder.is_dir() and folder != folder.parent:
-            folder = folder.parent
-        self._open_path(folder)
+        self._open_path(fm.nearest(place, self.settings))
 
     def _fold_option(self, key: str, value: str) -> None:
         setattr(self.settings, key, value)

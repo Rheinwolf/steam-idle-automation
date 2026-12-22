@@ -122,10 +122,7 @@ class FoldersPart(Part):
             self._do(self.desk.discard)
 
     def _open(self, place: str) -> None:
-        folder = fm.current(place, self.s)
-        while not folder.is_dir() and folder != folder.parent:
-            folder = folder.parent
-        show_path(self.win, folder)
+        show_path(self.win, fm.nearest(place, self.s))
 
     # -- moving ----------------------------------------------------------------------------
     def _tied_up(self) -> bool:
