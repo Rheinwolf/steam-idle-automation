@@ -156,6 +156,7 @@ class WelcomeWindowTest(unittest.TestCase):
             win.close()
 
     def test_nothing_is_cut_off_in_any_language(self):
+        from PySide6.QtWidgets import QWidget
         from steam_idle.i18n_welcome import TEXTS
         win = self.window()
         for lang in TEXTS:
