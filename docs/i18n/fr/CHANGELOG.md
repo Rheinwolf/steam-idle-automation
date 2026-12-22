@@ -33,6 +33,9 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
 - **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
 
+### Corrigé
+- **Setup Linux :** la fenêtre animée s'ouvre maintenant sur chaque ordinateur, pas seulement sur celui qui l'a construite.
+
 ## [4.0.5] – 2026-12-22
 
 ### Ajouté – Assistant pour les événements Steam
