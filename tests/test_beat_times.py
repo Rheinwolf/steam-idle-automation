@@ -1,6 +1,7 @@
 """Playthrough times as the idle target (v4.0.7): choice of the time, own times, IGDB, cache, scheduler."""
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -198,6 +199,44 @@ class SharedRulesTest(BeatCase):
             self.assertEqual({str(a): h for a, h in got.items()}, want, opts)
         csv = data["csv"]
         self.assertEqual(bt.parse_csv(csv["text"], csv["names"]), ({int(a): h for a, h in csv["found"].items()}, csv["bad"]))
+
+
+@unittest.skipIf(sys.platform != "win32" and not os.environ.get("DISPLAY"), "needs a display")
+class ClassicWindowTest(BeatCase):
+    """The settings box, the column and own times in the Tk window."""
+
+    def test_box_column_and_own_time(self):
+        import tkinter as tk
+        from unittest import mock
+
+        from steam_idle import config as cfg
+        from steam_idle.app import App, apply_theme
+
+        old = cfg.DATA_DIR
+        cfg.set_data_dir(self.dir)
+        self.addCleanup(cfg.set_data_dir, old)
+        cfg.save_settings(Settings(steam_path="__nonexistent__", language="en"), cfg.CONFIG_FILE)
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        apply_theme(root)
+        app = App(root)
+        self.addCleanup(app._dlog.remove_listener, app._on_dlog_entry)
+        app.vars["beat_kind"].set(app.t("beat_kind_full"))
+        app.vars["beat_factor"].set("150")
+        app.vars["beat_extra_hours"].set("nonsense")
+        app._beat_apply()
+        self.assertEqual((app.settings.beat_kind, app.settings.beat_factor, app.settings.beat_extra_hours), ("full", 150, 0.0))
+        with mock.patch.object(app, "_refresh_price_targets") as refresh, \
+                mock.patch("steam_idle.beat_times_ui.simpledialog.askstring", side_effect=["12h 30m", None, ""]):
+            for want in ({10: 12.5}, {10: 12.5}, {}):
+                app._ask_own_time(10, "Alpha")
+                self.assertEqual(bt.load_own(self.dir / bt.OWN_FILE_NAME), want)
+            self.assertEqual(refresh.call_count, 2)
+        self.assertNotIn("beat", app.lib_vtable.tree.cget("displaycolumns"))
+        bt.set_shown({10: 12.5})
+        app._beat_columns()
+        self.assertIn("beat", app.lib_vtable.tree.cget("displaycolumns"))
 
 
 if __name__ == "__main__":

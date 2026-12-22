@@ -865,7 +865,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 ("name", t("col_name"), 310, "w", True),
                 ("kind", t("col_kind"), 110, "w", False),
                 ("played", t("col_played"), 110, "e", False),
-                ("beat", t("col_beat"), 110, "e", False),
+                ("beat", t("col_beat"), 130, "e", False),
                 ("progress", t("col_progress"), 195, "w", False),
                 ("state", t("col_state"), 175, "w", False),
             ),

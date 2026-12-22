@@ -114,7 +114,8 @@ void main() {
 
     await BeatTimes.saveOwn(dir.path, {20: 4});
     final none = await refresh([20, 30], _Igdb([], []), id: '');
-    expect((none.error, none.targets), ('no_key', {20: 4.0, 30: null}));
+    expect(none.error, 'no_key');
+    expect(none.targets, {20: 4.0, 30: null});
 
     for (final code in ['login', 'network']) {
       BeatTimes.forgetToken();
@@ -191,8 +192,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('beat_advanced')));
     await tester.pump();
     await tester.enterText(find.byKey(const ValueKey('beat_factor')), '150');
+    await tester.pump();
     await tester.enterText(find.byKey(const ValueKey('beat_extra_hours')), '1,5');
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('beat_column')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('beat_reload')));
     await tester.pump();
     expect((options['beat_factor'], options['beat_extra_hours'], options['beat_column'], saved), (150, 1.5, false, 1));
