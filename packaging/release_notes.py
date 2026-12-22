@@ -38,10 +38,11 @@ DOWNLOADS = (
          "shows what is new and what gets updated (from which version to which)"),
         ("🎒 Portable", [("x64 (.zip)", "Windows-x64-Portable.zip"), ("ARM64 (.zip)", "Windows-arm64-Portable.zip")],
          _UNZIP)]),
-    ("🐧&nbsp;<b>Linux</b>", [
-        ("📦 Setup", [("x86_64 (.run)", "Linux-x86_64-Setup.run"), ("ARM64 (.run)", "Linux-arm64-Setup.run")],
-         "one Setup for both programs: start it with <code>sh file.run</code> (or make it executable and "
-         "double-click), pick Python, Flutter or both; it shows new install or update"),
+    ("🐧&nbsp;<b>Linux</b><br>(x86_64&nbsp;+&nbsp;ARM64)", [
+        ("📦 Setup", [("Linux Setup (.run)", "Linux-Setup.run")],
+         "one animated Setup for both programs: choose Python, Flutter or both; it picks x86_64 or ARM64 by itself "
+         "and shows what gets updated; start it with <code>sh file.run</code> (or make it executable and "
+         "double-click), without a desktop it asks in the terminal"),
         ("🎒 Portable", [("x86_64 (.zip)", "Linux-x86_64-Portable.zip"), ("ARM64 (.zip)", "Linux-arm64-Portable.zip")],
          _UNZIP)]),
     ("🍏&nbsp;<b>macOS</b><br>(Apple&nbsp;Silicon)", [

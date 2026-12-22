@@ -90,7 +90,7 @@ from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -697,7 +697,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                                     ("stop", self.on_stop, "CompactDanger.TButton"),
                                     ("show", self.on_show, "Compact.TButton"),
                                     ("test", self.on_test, "Compact.TButton"),
-                                    ("cards_open", self._open_card_farming, "Compact.TButton")):
+                                    ("cards_open", self._open_card_farming, "Compact.TButton"),
+                                    ("mk_open", lambda: market_window.open_market(self), "Compact.TButton")):
             self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 6))
         self.btn["stop"].state(["disabled"])
@@ -9221,7 +9222,9 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
 
         self.card_farmer = card_farming.CardFarmer(
             fetch, start, release, on_event, max_parallel=s.cards_parallel,
-            check_minutes=s.cards_check_minutes, excluded=s.excluded)
+            check_minutes=s.cards_check_minutes, excluded=s.excluded, order=s.cards_order,
+            warmup_hours=s.cards_warmup_hours, warmup_parallel=s.cards_warmup_parallel,
+            seed=random.randrange(1, 1 << 31))
         self.card_farmer.start()
         self._append(t("cards_on", n=s.cards_parallel, minutes=s.cards_check_minutes))
         return True
@@ -9256,7 +9259,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         win = tk.Toplevel(self.root)
         self._card_win = win
         win.title(t("cards_title"))
-        win.geometry("820x560")
+        win.geometry("860x660")
         win.transient(self.root)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
@@ -9271,6 +9274,19 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         ttk.Label(opts, text=t("cards_check_minutes")).pack(side="left")
         ttk.Spinbox(opts, from_=card_farming.MIN_CHECK_MINUTES, to=card_farming.MAX_CHECK_MINUTES, increment=5,
                     width=5, textvariable=mins).pack(side="left", padx=(4, 0))
+        more = ttk.Frame(frame)
+        more.pack(fill="x", pady=(0, 6))
+        orders = {t(f"cards_order_{k}"): k for k in card_farming.ORDERS}
+        order = tk.StringVar(value=t(f"cards_order_{self.settings.cards_order}"))
+        warm = tk.StringVar(value=f"{self.settings.cards_warmup_hours:g}")
+        warm_par = tk.StringVar(value=str(self.settings.cards_warmup_parallel))
+        for i, (key, box) in enumerate((
+                ("cards_order", ttk.Combobox(more, textvariable=order, values=list(orders), state="readonly", width=32)),
+                ("cards_warmup_hours", ttk.Spinbox(more, from_=0, to=card_farming.WARMUP_MAX_HOURS, increment=0.5,
+                                                   width=6, textvariable=warm)),
+                ("cards_warmup_parallel", ttk.Spinbox(more, from_=1, to=32, width=6, textvariable=warm_par)))):
+            ttk.Label(more, text=t(key), wraplength=520, justify="left").grid(row=i, column=0, sticky="w", pady=2)
+            box.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
         cols = ("name", "appid", "drops", "hours", "state")
         tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
         for col, width in zip(cols, (380, 90, 90, 90, 120)):
@@ -9288,11 +9304,12 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             games = farmer.todo if farmer is not None and farmer.rounds > 0 else state["games"]
             running = farmer.running_appids() if farmer is not None else set()
             tree.delete(*tree.get_children())
-            for g in card_farming.with_drops(games, self.settings.excluded):
+            left = card_farming.with_drops(games, self.settings.excluded, self.settings.cards_order,
+                                           farmer.seed if farmer is not None else 0)
+            for g in left:
                 tree.insert("", "end", iid=str(g.appid), values=(
                     g.name, g.appid, g.drops, f"{g.hours:g}",
                     t("cards_state_running") if g.appid in running else ""))
-            left = card_farming.with_drops(games, self.settings.excluded)
             if state["busy"]:
                 status.set(t("cards_loading"))
             elif farmer is not None:
@@ -9327,21 +9344,37 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 self.events.put(("call", done))
             threading.Thread(target=work, daemon=True).start()
 
-        def start() -> None:
+        def save() -> None:
             s = self.settings
             s.cards_parallel = max(1, min(32, int(par.get()) if par.get().strip().isdigit() else s.cards_parallel))
             s.cards_check_minutes = card_farming.normalize_check_minutes(mins.get())
             mins.set(str(s.cards_check_minutes))
+            s.cards_order = orders.get(order.get(), s.cards_order)
+            s.cards_warmup_hours = max(0.0, min(market.to_number(warm.get(), s.cards_warmup_hours),
+                                                card_farming.WARMUP_MAX_HOURS))
+            s.cards_warmup_parallel = max(1, min(32, market.to_number(warm_par.get(), s.cards_warmup_parallel)))
             try:
                 self._save_settings(s)
             except OSError:
                 pass
+
+        def reorder(_event=None) -> None:
+            save()
+            farmer = getattr(self, "card_farmer", None)
+            if farmer is not None:
+                farmer.order = self.settings.cards_order
+            fill()
+
+        def start() -> None:
+            save()
             if self._start_card_farming():
                 fill()
 
         def stop() -> None:
             self._stop_card_farming()
             fill()
+
+        more.winfo_children()[1].bind("<<ComboboxSelected>>", reorder)
 
         def close() -> None:
             self._card_ui_hook = None

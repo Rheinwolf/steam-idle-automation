@@ -41,6 +41,22 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Jamais d'argent, de points ni de votes :** rien n'est acheté, aucun point n'est dépensé, et ton vote aux Steam Awards reste le tien. Les jeux de la liste comptent ensuite comme vus. Si Steam change quelque chose, le programme le dit et s'arrête au lieu de deviner.
 - **Beaucoup d'options** sous *Avancé* : quelle liste, combien par jour, pause, heure, quels messages, combien de jours avant (`event_*` dans `config.json`). Les deux programmes partagent la progression, rien n'est fait deux fois. Vérifié avec un Steam simulé ; les étapes avec connexion n'ont pas encore tourné sur un vrai compte.
 
+## [4.0.4] – 2026-12-22
+
+### Ajouté – Cartes à échanger, inventaire et marché de la communauté dans une seule fenêtre
+- **Inventaire et marché** (à côté des cartes à échanger) : tous vos objets Steam avec l'offre la moins chère, ce que vous recevez après les frais de Steam, leur valeur en gemmes et ce qui rapporte le plus, la vente ou les gemmes. Les badges montrent quelles cartes manquent et leur prix. Vos propres annonces sont comparées à l'offre la moins chère.
+- **Vente uniquement après votre accord :** elle est désactivée tant que vous ne l'autorisez pas. Vous voyez ensuite la liste exacte avec les prix et la confirmez, puis Steam redemande dans sa propre application mobile. Un exemplaire de chaque objet et toutes les cartes brillantes restent, les objets chers ne sont proposés qu'un par un, il y a une limite par jour, et une vente restée sans réponse n'est jamais répétée.
+- **Obtenir les cartes dans l'ordre de votre choix :** sept ordres (moins de cartes restantes, moins joué, aléatoire …) et un échauffement facultatif qui lance d'abord beaucoup de jeux côte à côte jusqu'à ce que leurs cartes puissent tomber.
+- **Réglable :** règle de prix, prix minimum, pauses, limites et plus (`market_*`, `cards_order`, `cards_warmup_*` dans `config.json`). Testé avec des données d'exemple, pas encore avec une vraie vente sur Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Nouveau – Un Setup animé pour Linux
+- **Un fichier au lieu de deux :** `…-Linux-Setup.run` contient les deux programmes pour x86_64 et ARM64 et choisit tout seul les bons. Avant, il y avait un téléchargement par processeur.
+- **La fenêtre animée de Windows :** les mêmes cinq étapes avec le logo 3D, installation ou mise à jour par programme (de quelle version à laquelle), liste des fichiers en direct, raccourci sur le bureau par programme et bouton de démarrage à la fin.
+- **Fonctionne aussi sans elle :** sans bureau, sans GTK 3 ou si la fenêtre ne s'ouvre pas, le menu simple prend le relais. `--yes`, `--all`, `--python` et `--flutter` fonctionnent comme avant, `--classic` demande le menu simple.
+- **Plus propre :** la désinstallation sous Linux supprime aussi le raccourci du bureau, et un Setup ne coupe plus la connexion d'un assistant IA.
+
 ## [4.0.2] – 2026-12-21
 
 ### Ajouté – Changer de compte Steam sans mot de passe

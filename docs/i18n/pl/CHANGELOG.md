@@ -41,6 +41,22 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
 - **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
 
+## [4.0.4] – 2026-12-22
+
+### Dodano – Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie
+- **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
+- **Sprzedaż tylko po twoim „tak”:** jest wyłączona, dopóki na nią nie pozwolisz. Potem widzisz dokładną listę z cenami i ją potwierdzasz, a Steam pyta jeszcze raz we własnej aplikacji na telefon. Zostaje jeden egzemplarz każdego przedmiotu i wszystkie karty foliowane, drogie przedmioty są wystawiane tylko pojedynczo, jest dzienny limit, a sprzedaż bez odpowiedzi nigdy nie jest powtarzana.
+- **Zdobywanie kart w twojej kolejności:** siedem kolejności (najmniej kart do zdobycia, najmniej grane, losowo …) i opcjonalna rozgrzewka, w której najpierw wiele gier działa obok siebie, aż ich karty mogą wypaść.
+- **Do ustawienia:** reguła ceny, najniższa cena, przerwy, limity i więcej (`market_*`, `cards_order`, `cards_warmup_*` w `config.json`). Sprawdzone na przykładowych danych, jeszcze nie przy prawdziwej sprzedaży na Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Nowość – Jeden animowany Setup dla Linuksa
+- **Jeden plik zamiast dwóch:** `…-Linux-Setup.run` zawiera oba programy dla x86_64 i ARM64 i sam wybiera właściwe. Wcześniej był osobny plik do pobrania dla każdego procesora.
+- **Animowane okno z Windows:** te same pięć kroków z logo 3D, instalacja lub aktualizacja dla każdego programu (z jakiej wersji na jaką), lista plików na żywo, skrót na pulpicie dla każdego programu i przycisk uruchomienia na końcu.
+- **Działa też bez niego:** bez pulpitu, bez GTK 3 lub gdy okno się nie otworzy, włącza się proste menu. `--yes`, `--all`, `--python` i `--flutter` działają jak dotąd, `--classic` wybiera proste menu.
+- **Porządniej:** odinstalowanie w Linuksie usuwa teraz także skrót z pulpitu, a Setup nie zrywa już połączenia asystenta AI.
+
 ## [4.0.2] – 2026-12-21
 
 ### Dodano – Przełączanie między własnymi kontami Steam bez hasła

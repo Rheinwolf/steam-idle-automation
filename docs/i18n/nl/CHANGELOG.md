@@ -41,6 +41,22 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
 - **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
 
+## [4.0.4] – 2026-12-22
+
+### Toegevoegd – Ruilkaarten, inventaris en communitymarkt in één venster
+- **Inventaris & markt** (naast de ruilkaarten): al je Steam-voorwerpen met het goedkoopste aanbod, wat je krijgt na de kosten van Steam, hun waarde in edelstenen en of verkopen of edelstenen meer oplevert. Bij badges zie je welke kaarten ontbreken en wat ze kosten. Je eigen aanbiedingen worden vergeleken met de goedkoopste.
+- **Verkopen alleen na jouw ja:** het staat uit tot je het toestaat. Daarna zie je de exacte lijst met prijzen en bevestig je die, en Steam vraagt het nog eens in de eigen telefoon-app. Eén exemplaar van elk voorwerp en alle glimmende kaarten blijven, dure voorwerpen worden alleen één voor één aangeboden, er is een daglimiet, en een verkoop waarvan het antwoord verloren ging wordt nooit herhaald.
+- **Kaarten verzamelen in jouw volgorde:** zeven volgordes (minste kaarten over, minst gespeeld, willekeurig …) en een optionele opwarming die eerst veel spellen naast elkaar laat lopen tot hun kaarten kunnen vallen.
+- **Instelbaar:** prijsregel, laagste prijs, pauzes, limieten en meer (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Getest met voorbeeldgegevens, nog niet met een echte verkoop op Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Nieuw – Eén geanimeerde Setup voor Linux
+- **Eén bestand in plaats van twee:** `…-Linux-Setup.run` bevat beide programma's voor x86_64 en ARM64 en kiest zelf de juiste. Voorheen was er een aparte download per processor.
+- **Het geanimeerde venster van Windows:** dezelfde vijf stappen met het 3D-logo, installatie of update per programma (van welke naar welke versie), live bestandslijst, snelkoppeling op het bureaublad per programma en een startknop aan het eind.
+- **Werkt ook zonder:** zonder bureaublad, zonder GTK 3 of als het venster niet opent, neemt het eenvoudige menu het over. `--yes`, `--all`, `--python` en `--flutter` werken als voorheen, `--classic` vraagt om het eenvoudige menu.
+- **Netter:** verwijderen onder Linux haalt nu ook de snelkoppeling van het bureaublad weg, en een Setup verbreekt de verbinding van een AI-assistent niet meer.
+
 ## [4.0.2] – 2026-12-21
 
 ### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts

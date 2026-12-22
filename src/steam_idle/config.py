@@ -648,6 +648,29 @@ class Settings:
     igdb_client_secret: str = ""
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
+    # v4.0.4: which game first (card_farming.ORDERS) and the warm-up: games below N hours run together first
+    cards_order: str = "fewest_drops"
+    cards_warmup_hours: float = 0.0        # 0 = no warm-up
+    cards_warmup_parallel: int = 20
+    # v4.0.4 inventory & market (market.DEFAULTS explains every key); nothing is sold while this is off
+    market_sell_enabled: bool = False
+    market_strategy: str = "lowest"
+    market_undercut: int = 1
+    market_adjust_percent: int = 0
+    market_min_price: float = 0.05
+    market_review_above: float = 2.0
+    market_keep_copies: int = 1
+    market_keep_foil: bool = True
+    market_kinds: str = "card"
+    market_exclude: str = ""
+    market_daily_items: int = 50
+    market_daily_value: float = 0.0
+    market_price_pause: float = 4.0
+    market_sell_pause: float = 5.0
+    market_backoff_minutes: int = 5
+    market_price_hours: int = 12
+    market_currency: int = 3
+    market_destroy_enabled: bool = False
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -1061,6 +1084,13 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
+    from . import card_farming, market
+    settings.cards_order = card_farming.normalize_order(settings.cards_order)
+    settings.cards_warmup_hours = max(0.0, min(market.to_number(settings.cards_warmup_hours, 0.0),
+                                               card_farming.WARMUP_MAX_HOURS))
+    settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
+    for key, value in market.options_from(settings).items():
+        setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():

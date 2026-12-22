@@ -5,6 +5,13 @@ Neben dem Idlen bringen beide Programme einen kleinen Werkzeugkasten mit. Das me
 ## 🃏 Sammelkarten (3.1.5)
 Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine Abzeichen-Seite (`cards_check_minutes`). Standardmäßig 4 Spiele gleichzeitig (`cards_parallel`). Braucht den Free-Packages-Login.
 
+4.0.4: **Karten in deiner Reihenfolge farmen:** sieben Reihenfolgen (wenigste Drops, am wenigsten gespielt, zufällig …) und auf Wunsch ein Aufwärmen, bei dem viele Spiele zuerst nebeneinander laufen, bis ihre Karten fallen können.
+
+## 🛒 Inventar & Markt (4.0.4)
+- **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
+- **Verkauft wird nur nach deinem Ja:** Es ist ausgeschaltet, bis du es erlaubst. Dann siehst du die genaue Liste mit Preisen und bestätigst sie, und Steam fragt noch einmal in der eigenen Handy-App. Ein Exemplar jedes Gegenstands und alle Glanzkarten bleiben, teure Sachen gehen nur einzeln, es gibt eine Tagesgrenze, und ein Verkauf ohne Antwort wird nie wiederholt.
+- **Einstellbar:** Preisregel, niedrigster Preis, Pausen, Grenzen und mehr (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Mit Beispieldaten getestet, noch nicht mit einem echten Verkauf bei Steam.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 
