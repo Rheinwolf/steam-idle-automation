@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.8] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +15 (`tests/test_ach_extras.py`)
+
 ## [4.0.1] – 2026-12-22
 
 ### Alterado – Nova janela (Qt)

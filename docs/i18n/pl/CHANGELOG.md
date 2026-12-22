@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.8] – 2026-12-22
+
+### Dodano – Najszybsze 100 %, szukanie poradników i osiągnięcia w czasie
+- **Która gra jest prawie ukończona?** *Najszybsze 100 % …* w przeglądzie i w statystykach układa nieukończone gry według tego, ile jeszcze zostało, na podstawie światowych wskaźników odblokowań brakujących ci osiągnięć. Wysiłek to liczba punktów do porównywania gier, a nie liczba godzin.
+- **Poradnik do każdego osiągnięcia:** *Szukaj poradnika* otwiera wyszukiwanie dokładnie tego osiągnięcia na Steam, w Google, DuckDuckGo, Bing, YouTube lub pod własnym adresem. Klasyczne okno Pythona też ma ten przycisk; lista i wykres są tylko w nowym oknie i we Flutterze.
+- **Osiągnięcia w czasie:** wykres słupkowy w statystykach pokazuje twoje odblokowania na dzień, tydzień, miesiąc lub rok, z najlepszym dniem i dniami z rzędu. Z kluczem API daty pochodzą ze Steam, bez klucza z plików klienta Steam na tym komputerze. Wszystkie opcje są w ustawieniach (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Nowość – Zapisy gry zwykłym językiem, menu kodów i mody

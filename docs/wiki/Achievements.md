@@ -27,6 +27,12 @@ For the Achievements mode: order and pauses follow a real playthrough instead of
 - **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
 - **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
 
+## Quickest 100 %, guide search and achievements over time (4.0.8)
+
+- **Which game is nearly done?** *Quickest 100 % …* in the overview and in the statistics ranks your unfinished games by how much is still in the way, from the worldwide unlock rates of the achievements you still need. Effort is a number of points for comparing games, not a number of hours.
+- **A guide for every achievement:** *Search a guide* opens a search for exactly this achievement, on Steam, Google, DuckDuckGo, Bing, YouTube or an address of your own. The classic Python window has this button too; list and chart are only in the new window and in Flutter.
+- **Achievements over time:** a bar chart in the statistics shows your unlocks per day, week, month or year, with best day and days in a row. With an API key the times come from Steam, without one from the files of the Steam client on this PC. Every option is in the settings (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## Lists
 
 Tabs **All / Open / Finished / Checked / Skipped**. *Checked* are games where nothing could be unlocked (e.g. server-protected achievements).

@@ -27,6 +27,12 @@ Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'
 - **Ou comme le profil public d'un ami :** le même ordre et les mêmes pauses que ses dates de déblocage, plus vite si tu veux. Les succès que l'ami n'a pas et les jeux que le profil ne montre pas suivent les taux mondiaux ou restent verrouillés – à toi de choisir.
 - **Désactivé par défaut, chaque valeur réglable :** nouveau groupe *Rythme de déblocage (comme une vraie partie)* dans les réglages avec variation aléatoire, pause minimale et maximale et aperçu en direct (`ach_pace_*` dans `config.json`). La liste d'exclusion s'applique toujours, une exécution arrêtée reprend plus tard et Steam affiche comme toujours la vraie date de déblocage.
 
+## 100 % les plus rapides, recherche de guides et succès au fil du temps (4.0.8)
+
+- **Quel jeu est presque terminé ?** *100 % les plus rapides …* dans l'aperçu et dans les statistiques classe tes jeux inachevés selon ce qui reste à faire, d'après les taux de déblocage mondiaux des succès qui te manquent. L'effort est un nombre de points pour comparer les jeux, pas un nombre d'heures.
+- **Un guide pour chaque succès :** *Chercher un guide* ouvre une recherche sur ce succès précis, sur Steam, Google, DuckDuckGo, Bing, YouTube ou à ta propre adresse. La fenêtre Python classique a aussi ce bouton ; la liste et le graphique n'existent que dans la nouvelle fenêtre et dans Flutter.
+- **Succès au fil du temps :** un graphique en barres dans les statistiques montre tes déblocages par jour, semaine, mois ou année, avec le meilleur jour et les jours d'affilée. Avec une clé API, les dates viennent de Steam ; sans clé, des fichiers du client Steam sur ce PC. Toutes les options sont dans les réglages (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## Listes
 
 Onglets **Tous / Ouverts / Terminés / Vérifiés / Ignorés**. *Vérifiés* = jeux où rien n'a pu être débloqué (ex. succès protégés par le serveur).

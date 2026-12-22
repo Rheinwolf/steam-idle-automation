@@ -27,6 +27,12 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 - **O como el perfil público de un amigo:** el mismo orden y las mismas pausas que sus fechas de desbloqueo, más rápido si quieres. Los logros que el amigo no tiene y los juegos que el perfil no muestra siguen los porcentajes mundiales o quedan bloqueados: tú decides.
 - **Desactivado por defecto, cada valor ajustable:** nuevo grupo *Ritmo de desbloqueo (como una partida)* en los ajustes con variación aleatoria, pausa mínima y máxima y vista previa en vivo (`ach_pace_*` en `config.json`). La lista de exclusión sigue vigente, una ejecución detenida continúa más tarde y Steam muestra como siempre la fecha real de desbloqueo.
 
+## 100 % más rápidos, búsqueda de guías y logros a lo largo del tiempo (4.0.8)
+
+- **¿Qué juego está casi terminado?** *100 % más rápidos …* en el resumen y en las estadísticas ordena tus juegos sin terminar según lo que aún falta, a partir de los porcentajes mundiales de desbloqueo de los logros que te faltan. El esfuerzo es una puntuación para comparar juegos, no un número de horas.
+- **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia. La ventana clásica de Python también tiene este botón; la lista y el gráfico solo están en la ventana nueva y en Flutter.
+- **Logros a lo largo del tiempo:** un gráfico de barras en las estadísticas muestra tus desbloqueos por día, semana, mes o año, con el mejor día y los días seguidos. Con una clave API las fechas vienen de Steam; sin ella, de los archivos del cliente de Steam en este PC. Todas las opciones están en los ajustes (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## Listas
 
 Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* son juegos donde no se pudo desbloquear nada (p. ej. logros protegidos por servidor).

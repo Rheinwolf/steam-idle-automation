@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.8] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +11 (`flutter_preview/test/ach_extras_test.dart`)
+
 ## [4.0.0] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

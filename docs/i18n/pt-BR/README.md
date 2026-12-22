@@ -274,6 +274,7 @@ steam-idle serve playtime
 | 3.9.9 | Assistentes de IA também no programa Flutter; plugin de verdade para o Claude em cada versão; janela de conexão com luzes | ✅ |
 | 4.0.0 | Jogos salvos em texto claro, menu de trapaças para 20 jogos, mods do próprio repositório no GitHub (somente jogos offline) | ✅ |
 | 4.0.1 | Nova janela Python (Qt) com designs, luz em movimento e rolagem suave; a janela clássica continua disponível | ✅ |
+| 4.0.8 | 100 % mais rápidos da biblioteca, busca de guia para cada conquista, gráfico dos seus desbloqueios | ✅ |
 
 ## Comunidade
 
