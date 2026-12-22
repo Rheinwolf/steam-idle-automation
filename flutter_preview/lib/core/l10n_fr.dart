@@ -2420,4 +2420,7 @@ const Map<String, String> frTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Ton rythme de déblocage est lent : une place prêtée reste prise environ {time} par jeu (exemple : 40 succès).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} se met en pause pour laisser la place aux succès et reprendra ensuite.',
+  'wird übernommen': 'reprise',
+  '↻ {0} laufen – wird übernommen': '↻ {0} en cours – reprise',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} jeu(x) continuent et sont en train d\'être repris de la version précédente …',
 };
