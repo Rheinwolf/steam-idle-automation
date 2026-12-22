@@ -14,6 +14,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | pamięć podręczna danych ze sklepu Steam; `free_cache.json` i `appdetails_cache.json` są zapisywane czytelnie, jeden wpis w wierszu (3.3.8) |
 | `steam_catalog.json` (3.6.2) | wszystkie pamięci podręczne, we własnym folderze (domyślnie `<folder danych>\cache`, do zmiany w ustawieniach); nowość w 3.6.2: `steam_catalog.json` = każda aplikacja Steam z liczbą osiągnięć |
 | `steam_cache.db` (3.7.4) | każda pamięć podręczna w jednym pliku SQLite w folderze cache (katalog, sprawdzanie profilu, wyszukiwanie Free Packages, szczegóły sklepu, ceny, tagi, rodzaje licencji); powyższe pliki JSON są przejmowane raz i potem usuwane. *Ustawienia → Zarządzanie cache*: odśwież, usuń, eksportuj do JSON, tylko RAM |
+| `cover_cache/` (4.1.1) | Obrazki gier (Steam, SteamGridDB) |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
 | `window_python.json`, `window_flutter.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
@@ -42,14 +43,14 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 ## Co trafia dokąd
 
-- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal i GitHubem (sprawdzanie aktualizacji).
+- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB i GitHubem (sprawdzanie aktualizacji).
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 
 ## Sekrety
 
 - **Hasło do Steam:** nigdy niepotrzebne, nigdy niezapisywane.
-- **Wszystkie inne sekrety** (klucz API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal, zapamiętane logowanie do Steam): w `config.json`, zaszyfrowane AES-256-GCM (`sia1:…`). Klucz główny leży w sejfie systemu (Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie) albo, bez sejfu, w pliku klucza czytelnym tylko dla ciebie (`master_key.json`). Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
+- **Wszystkie inne sekrety** (klucz API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal/SteamGridDB, zapamiętane logowanie do Steam): w `config.json`, zaszyfrowane AES-256-GCM (`sia1:…`). Klucz główny leży w sejfie systemu (Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie) albo, bez sejfu, w pliku klucza czytelnym tylko dla ciebie (`master_key.json`). Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
 - **Nowy PC lub konto (3.7.9):** *Ustawienia → Szyfrowanie i przeprowadzka → Utwórz paczkę przeprowadzki*, wybierz hasło, skopiuj folder danych i paczkę, a potem na nowym PC *Importuj paczkę przeprowadzki*.
 - Nie udostępniaj `config.json` ani zrzutów ekranu ustawień.
 

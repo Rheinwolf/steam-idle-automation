@@ -2420,6 +2420,9 @@ const Map<String, String> zhTwTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32 個位置全部占用：你自己啟動的遊戲不會記錄遊戲時間。請減小數量，或開啟自己玩時暫停。',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': '你的解鎖節奏較慢：借出的位置每個遊戲會占用約 {time}（範例：40 個成就）。',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} 暫停，為成就讓出位置，之後繼續。',
+  'wird übernommen': '正在接管',
+  '↻ {0} laufen – wird übernommen': '↻ {0} 個執行中 – 正在接管',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} 個遊戲仍在執行，正在從上一版本接管…',
   // v4.1.1: game pictures
   'Spielbilder': '遊戲圖片',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': '每張圖片只載入一次，並儲存在快取資料夾中。先詢問 Steam，只有 Steam 沒有圖片的遊戲才詢問 SteamGridDB。SteamGridDB 需要你自己的免費金鑰；沒有金鑰就絕不會詢問。',

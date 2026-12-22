@@ -14,6 +14,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (3.3.8) |
 | `steam_catalog.json` (3.6.2) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 3.6.2: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
 | `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
+| `cover_cache/` (4.1.1) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
@@ -42,14 +43,14 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 ## Wat gaat waarheen
 
-- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal en GitHub (updatecontrole).
+- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB en GitHub (updatecontrole).
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
 
 ## Geheimen
 
 - **Steam-wachtwoord:** nooit nodig, nooit opgeslagen.
-- **Alle andere geheimen** (API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal-sleutel, onthouden Steam-aanmelding): in `config.json`, versleuteld met AES-256-GCM (`sia1:…`). De hoofdsleutel staat in de kluis van het systeem (Windows DPAPI, macOS-sleutelhanger, Linux Secret Service) of, zonder kluis, in een sleutelbestand dat alleen jij kunt lezen (`master_key.json`). Het logboek verbergt sleutels, cookies en codes automatisch.
+- **Alle andere geheimen** (API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal/SteamGridDB-sleutel, onthouden Steam-aanmelding): in `config.json`, versleuteld met AES-256-GCM (`sia1:…`). De hoofdsleutel staat in de kluis van het systeem (Windows DPAPI, macOS-sleutelhanger, Linux Secret Service) of, zonder kluis, in een sleutelbestand dat alleen jij kunt lezen (`master_key.json`). Het logboek verbergt sleutels, cookies en codes automatisch.
 - **Nieuwe pc of account (3.7.9):** *Instellingen → Versleuteling & verhuizing → Verhuispakket maken*, kies een wachtwoord, kopieer de gegevensmap en het pakket en kies daarna op de nieuwe pc *Verhuispakket importeren*.
 - Deel `config.json` of schermafbeeldingen van de instellingen niet.
 

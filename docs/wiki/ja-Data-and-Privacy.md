@@ -14,6 +14,7 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(3.3.8) |
 | `steam_catalog.json` (3.6.2) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。3.6.2 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
 | `steam_cache.db` (3.7.4) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
+| `cover_cache/` (4.1.1) | ゲーム画像 (Steam, SteamGridDB) |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
@@ -42,14 +43,14 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB と GitHub（更新確認）**だけ**です。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。
 
 ## 秘密情報
 
 - **Steam パスワード:** 一切不要で、保存もされません。
-- **その他すべての秘密情報**（API キー、スマホのペアリング、AI キー、IsThereAnyDeal キー、記憶した Steam ログイン）: `config.json` に AES-256-GCM で暗号化して保存（`sia1:…`）。マスターキーはシステムの金庫（Windows DPAPI、macOS キーチェーン、Linux Secret Service）に、金庫がない場合は自分だけが読めるキーファイル（`master_key.json`）にあります。ログはキー・Cookie・コードを自動で隠します。
+- **その他すべての秘密情報**（API キー、スマホのペアリング、AI キー、IsThereAnyDeal/SteamGridDB キー、記憶した Steam ログイン）: `config.json` に AES-256-GCM で暗号化して保存（`sia1:…`）。マスターキーはシステムの金庫（Windows DPAPI、macOS キーチェーン、Linux Secret Service）に、金庫がない場合は自分だけが読めるキーファイル（`master_key.json`）にあります。ログはキー・Cookie・コードを自動で隠します。
 - **新しい PC やアカウント（3.7.9）:** *設定 → 暗号化と引っ越し → 引っ越しパッケージを作成* でパスワードを選び、データフォルダーとパッケージをコピーし、新しい PC で *引っ越しパッケージをインポート* します。
 - `config.json` や設定のスクリーンショットを共有しないでください。
 

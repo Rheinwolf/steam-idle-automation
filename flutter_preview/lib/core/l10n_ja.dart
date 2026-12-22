@@ -2420,6 +2420,9 @@ const Map<String, String> jaTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32枠すべてが使用中です。自分で起動したゲームのプレイ時間は記録されません。数を減らすか、プレイ中の一時停止をオンにしてください。',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': '解除ペースが遅いため、貸した枠は1ゲームあたり約{time}使われます（例：実績40個）。',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} は実績に枠を譲るため一時停止し、その後再開します。',
+  'wird übernommen': '引き継ぎ中',
+  '↻ {0} laufen – wird übernommen': '↻ {0} 本実行中 – 引き継ぎ中',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} 本のゲームは実行を続けています。前のバージョンから引き継いでいます…',
   // v4.1.1: game pictures
   'Spielbilder': 'ゲーム画像',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': '画像は一度だけ読み込まれ、キャッシュフォルダーに保存されます。まずSteamに問い合わせ、Steamに画像がないゲームだけSteamGridDBに問い合わせます。SteamGridDBには自分の無料キーが必要で、キーがなければ問い合わせません。',

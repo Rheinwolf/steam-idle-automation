@@ -4,6 +4,19 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.1.1] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +9 (`flutter_preview/test/picture_finder_test.dart`)
+
+## [4.1.0] – 2026-12-22
+
+### Corregido – Reinicio tras una actualización
+- **La ventana se puede usar enseguida:** el catálogo de la tienda y la lista de precios se leen en segundo plano. Antes, el programa podía mostrar «no responde» unos diez segundos tras el inicio.
+- **Los juegos en marcha ya no aparecen como detenidos:** hasta que la nueva versión los asume, el programa lo indica. *Iniciar* queda bloqueado mientras tanto, para que ningún juego se ejecute dos veces.
+- **Monitor correcto:** una ventana maximizada se abre en el monitor donde estaba, no en el principal. También funciona si los monitores usan escalas distintas.
+- **Pruebas:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

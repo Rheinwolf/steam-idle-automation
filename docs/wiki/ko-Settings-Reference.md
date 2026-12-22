@@ -56,6 +56,11 @@
 | `excluded` | 안티치트 게임 | 절대 시작 안 함 |
 | `auto_refresh_minutes` | 3 | 실행 중 라이브러리 다시 불러오기, 0 = 끔 |
 | `watch_for_new_games` | 켜짐 | 종료 대신 대기 모드 |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 켜짐 / 켜짐 / 켜짐 | 게임 이미지 – 라이브러리 목록에 이미지 표시 / 최신 게임의 이미지를 Steam에서 찾기 / 빠진 이미지를 SteamGridDB에서 채우기 (4.1.1) |
+| `sgdb_key` | 비어 있음 | SteamGridDB 키. 무료: 그곳에 Steam으로 로그인한 뒤 API 페이지에서 키를 복사하세요. 암호화되어 저장됩니다. |
+| `pic_sgdb_style` | `any` | SteamGridDB 이미지 스타일: `any` = 평점이 가장 높은 이미지, 모든 스타일, `alternate` = 다른 아트워크, `blurred` = 흐린 배경, `white_logo` = 흰색 로고, `material` = 플랫하고 단순함, `no_logo` = 로고 없음 |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | 꺼짐 / 꺼짐 | 장난 이미지 허용 / 성인용으로 표시된 이미지 허용 |
+| `pic_retry_days` | 14 | 빠진 이미지를 다시 찾는 간격(일), 1–365 |
 
 ## 플레이 시간
 | 키 | 기본값 | 의미 |

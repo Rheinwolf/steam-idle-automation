@@ -282,6 +282,8 @@ steam-idle serve playtime
 | 4.0.7 | 挂机目标“通关所需的时间”（IGDB 或自己的时间），库中新增一列 | ✅ |
 | 4.0.8 | 库中最快 100 %、为每个成就搜索指南、解锁走势图 | ✅ |
 | 4.0.9 | 将空闲的成就位置用于游戏时间 | ✅ |
+| 4.1.0 | Flutter 程序：更新后立即可用，正在运行的游戏保持可见，窗口在正确的显示器上打开 | ✅ |
+| 4.1.1 | 用 Steam 和 SteamGridDB 补全缺失的游戏图片，Python 库列表显示图片 | ✅ |
 
 ## 社区
 
@@ -295,4 +297,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。
 
-打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。
+打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

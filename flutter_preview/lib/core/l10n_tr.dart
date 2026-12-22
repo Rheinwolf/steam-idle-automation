@@ -2420,6 +2420,9 @@ const Map<String, String> trTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Açma temposu yavaş: ödünç verilen yer oyun başına yaklaşık {time} dolu kalır (örnek: 40 başarım).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} başarımlara yer açmak için duraklatıldı, sonra devam edecek.',
+  'wird übernommen': 'devralınıyor',
+  '↻ {0} laufen – wird übernommen': '↻ {0} çalışıyor – devralınıyor',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} oyun çalışmaya devam ediyor ve önceki sürümden devralınıyor …',
   // v4.1.1: game pictures
   'Spielbilder': 'Oyun resimleri',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': 'Her resim bir kez yüklenir ve önbellek klasöründe kalır. Önce Steam\'e, yalnızca Steam\'de resmi olmayan oyunlar için SteamGridDB\'ye sorulur. SteamGridDB için kendi ücretsiz anahtarınız gerekir; anahtar yoksa hiç sorulmaz.',

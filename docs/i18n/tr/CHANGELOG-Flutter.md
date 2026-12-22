@@ -4,6 +4,19 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.1.1] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +9 (`flutter_preview/test/picture_finder_test.dart`)
+
+## [4.1.0] – 2026-12-22
+
+### Düzeltildi – Güncellemeden sonra yeniden başlatma
+- **Pencere hemen kullanılabilir:** mağaza kataloğu ve fiyat listesi arka planda okunur. Önceden program açıldıktan sonra yaklaşık on saniye “yanıt vermiyor” gösterebiliyordu.
+- **Çalışan oyunlar artık durmuş görünmüyor:** yeni sürüm onları devralana kadar program bunu belirtir. Hiçbir oyun iki kez çalışmasın diye *Başlat* bu sürede kilitlidir.
+- **Doğru monitör:** ekranı kaplayan pencere ana monitörde değil, bulunduğu monitörde açılır. Monitörlerin ölçeklemesi farklı olduğunda da çalışır.
+- **Testler:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

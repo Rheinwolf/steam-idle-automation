@@ -9,6 +9,16 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.1] – 2026-12-22
+
+### Novo – Imagens de jogos que faltam são preenchidas
+- **Imagens onde não havia:** a Steam guarda as imagens dos jogos recentes em um novo tipo de endereço, por isso ficavam vazias no Flutter. Agora os dois programas procuram o endereço na Steam, sem chave.
+- **Imagens na lista da biblioteca:** a nova janela Python mostra a imagem na frente do nome de cada jogo. Só as linhas visíveis são carregadas, cada imagem uma vez. Os dois programas compartilham a pasta. A janela clássica continua sem imagens.
+- **SteamGridDB para o que ainda faltar (opcional):** com sua própria chave gratuita, jogos sem imagem na Steam recebem uma desta coleção de jogadores. Sem chave, ela nunca é consultada. Estilo, imagens de piada e adultas e a espera são ajustáveis (`pic_*` e `sgdb_key` no `config.json`). Até agora testado só com respostas simuladas, não com uma chave real.
+
+### Alterado – Códigos QR
+- **Pacote oficial em vez de uma cópia:** o código QR para o celular agora vem do pacote `qrcodegen` 1.8.0 (Project Nayuki, MIT), não de uma cópia no nosso código-fonte. O código tem a mesma aparência de antes.
+
 ## [4.0.9] – 2026-12-22
 
 ### Adicionado – Usar vagas de conquistas livres para tempo de jogo

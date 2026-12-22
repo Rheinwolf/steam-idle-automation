@@ -14,6 +14,7 @@
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
 | `steam_catalog.json` (3.6.2) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 3.6.2 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
 | `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
+| `cover_cache/` (4.1.1) | 게임 이미지 (Steam, SteamGridDB) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
@@ -42,14 +43,14 @@
 
 ## 무엇이 어디로 가나요
 
-- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal, GitHub(업데이트 확인)와만 통신합니다.
+- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB, GitHub(업데이트 확인)와만 통신합니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
 
 ## 비밀 정보
 
 - **Steam 비밀번호:** 전혀 필요 없고 저장되지도 않습니다.
-- **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
+- **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal/SteamGridDB 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
 - **새 PC 또는 계정(3.7.9):** *설정 → 암호화 및 이사 → 이사 패키지 만들기*에서 비밀번호를 고르고, 데이터 폴더와 패키지를 복사한 뒤 새 PC에서 *이사 패키지 가져오기*를 누르세요.
 - `config.json`이나 설정 화면 스크린샷을 공유하지 마세요.
 

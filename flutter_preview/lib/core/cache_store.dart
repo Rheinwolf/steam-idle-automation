@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:sqlite3/sqlite3.dart';
 
@@ -60,6 +62,129 @@ class CacheStore {
     }
     _conns.clear();
     _rows.clear();
+  }
+
+  // -- v4.1.0: reading and writing big caches without stopping the window ----------------
+
+  /// Off in most tests: their fake clock never lets another isolate finish.
+  static bool useIsolates = !Platform.environment.containsKey('FLUTTER_TEST');
+
+  /// Runs [work] on the caches in an isolate of its own, so the window keeps drawing.
+  /// The isolate opens (and closes) its own connection to steam_cache.db.
+  ///
+  /// [work] must be made in a static or top-level function: a closure that sees a widget
+  /// cannot be sent. With "RAM only" the data exists in this isolate alone: runs right here.
+  static Future<T> inBackground<T>(FutureOr<T> Function() work) async {
+    if (_memoryOnly || !useIsolates) return work();
+    return Isolate.run(_isolated(work));
+  }
+
+  static Future<T> Function() _isolated<T>(FutureOr<T> Function() work) => () async {
+        try {
+          return await work();
+        } finally {
+          _closeQuietly();
+        }
+      };
+
+  /// Like [closeAll] without emptying the write-ahead log (another connection is using it).
+  static void _closeQuietly() {
+    for (final db in _conns.values) {
+      try {
+        db.close();
+      } catch (_) {}
+    }
+    _conns.clear();
+    _rows.clear();
+  }
+
+  /// Opens the database once in the background. The first start after an update checks the
+  /// whole file ([_maintain]) – seconds in which the window would not react.
+  static Future<void> warmUp(String folder) async {
+    try {
+      await _warmUp(folder);
+    } catch (_) {} // the next access opens it as before
+  }
+
+  static Future<void> _warmUp(String folder) => inBackground(() => _connect(folder).userVersion);
+
+  /// [info], [fileSize] and [legacyJsonFiles] in the background.
+  static Future<(Map<String, Map<String, num>>, int, int)> overview(String folder, List<String> names) =>
+      inBackground(() => (info(folder), fileSize(folder), legacyJsonFiles(folder, names).length));
+
+  /// The entries [keys] of the big map [part] only (`apps` → `"620"`), or null without the document.
+  static Map<String, dynamic>? loadEntries(String path, String part, Iterable<String> keys) {
+    final (folder, doc) = _split(path);
+    try {
+      final db = _connect(folder);
+      final top = db.select("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", [doc, part]);
+      if (top.isEmpty) {
+        final whole = load(path); // not there, or an old JSON file to take over
+        if (whole == null) return null;
+        final m = whole[part];
+        return {for (final k in keys) if (m is Map && m.containsKey(k)) k: m[k]};
+      }
+      final text = top.first['value'] as String;
+      if (text != mapMarker) {
+        final m = jsonDecode(text);
+        return {for (final k in keys) if (m is Map && m.containsKey(k)) k: m[k]};
+      }
+      final out = <String, dynamic>{};
+      final get = db.prepare('SELECT value FROM docs WHERE doc=? AND part=? AND key=?');
+      try {
+        for (final k in keys) {
+          final r = get.select([doc, part, k]);
+          if (r.isNotEmpty) out[k] = jsonDecode(r.first['value'] as String);
+        }
+      } finally {
+        get.close();
+      }
+      return out;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Writes only [entries] of the big map [part] and the small top-level values [top];
+  /// everything else of the document stays. False when the document is not stored that way
+  /// (missing, or still small): then [save] the whole document.
+  static bool saveEntries(String path, String part, Map<String, Object?> entries, {Map<String, Object?> top = const {}}) {
+    final (folder, doc) = _split(path);
+    try {
+      final db = _connect(folder);
+      final mark = db.select("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", [doc, part]);
+      if (mark.isEmpty || mark.first['value'] != mapMarker) return false;
+      final known = _rows['${_folderKey(folder)}|$doc'];
+      final rows = <(String, String, String)>[
+        for (final e in top.entries) ('', e.key, dumps(e.value)),
+        for (final e in entries.entries) (part, e.key, dumps(e.value)),
+      ];
+      db.execute('BEGIN IMMEDIATE');
+      try {
+        final ins = db.prepare('INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)');
+        for (final (p, k, v) in rows) {
+          ins.execute([doc, p, k, v]);
+        }
+        ins.close();
+        db.execute('INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)',
+            [doc, DateTime.now().millisecondsSinceEpoch / 1000.0]);
+        db.execute('COMMIT');
+      } catch (_) {
+        try {
+          db.execute('ROLLBACK');
+        } catch (_) {}
+        rethrow;
+      }
+      if (known != null) {
+        for (final (p, k, v) in rows) {
+          known['$p\u0000$k'] = v;
+        }
+      }
+      _checkpoint(db, 'PASSIVE');
+      return true;
+    } on SqliteException catch (e) {
+      throw FileSystemException('cache database: ${e.message}', dbPath(folder));
+    }
   }
 
   static Database _open(String folder, bool memory) {

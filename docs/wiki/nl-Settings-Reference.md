@@ -56,6 +56,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `excluded` | anti-cheat-games | worden nooit gestart |
 | `auto_refresh_minutes` | 3 | bibliotheek herladen tijdens het lopen, 0 = uit |
 | `watch_for_new_games` | aan | stand-by in plaats van stoppen |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | aan / aan / aan | Spelafbeeldingen – Afbeeldingen in de bibliotheeklijst tonen / Afbeelding van nieuwere spellen bij Steam opzoeken / Gaten vullen vanuit SteamGridDB (4.1.1) |
+| `sgdb_key` | leeg | SteamGridDB-sleutel. Gratis: log daar in met Steam en kopieer de sleutel van de API-pagina. Hij wordt versleuteld opgeslagen. |
+| `pic_sgdb_style` | `any` | Stijl van SteamGridDB-afbeeldingen: `any` = Best beoordeeld, elke stijl, `alternate` = Ander artwork, `blurred` = Vage achtergrond, `white_logo` = Wit logo, `material` = Vlak en eenvoudig, `no_logo` = Zonder logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | uit / uit | Grappige afbeeldingen toestaan / Als 18+ gemarkeerde afbeeldingen toestaan |
+| `pic_retry_days` | 14 | Ontbrekende afbeeldingen opnieuw zoeken na (dagen), 1–365 |
 
 ## Speeltijd
 | Sleutel | Standaard | Betekenis |

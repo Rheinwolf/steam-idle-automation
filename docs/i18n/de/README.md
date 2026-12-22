@@ -287,6 +287,8 @@ steam-idle serve playtime
 | 4.0.7 | Idle-Ziel „so lange, wie man zum Durchspielen braucht“ (IGDB oder eigene Zeiten) mit Spalte in der Bibliothek | ✅ |
 | 4.0.8 | Schnellste 100 % in der Bibliothek, Anleitungssuche für jedes Achievement, Diagramm deiner Freischaltungen | ✅ |
 | 4.0.9 | Freie Achievement-Plätze für Spielzeit nutzen | ✅ |
+| 4.1.0 | Flutter-Programm: nach einem Update sofort bedienbar, laufende Spiele bleiben sichtbar, Fenster öffnet auf dem richtigen Monitor | ✅ |
+| 4.1.1 | Fehlende Spielbilder von Steam und SteamGridDB, Bilder in der Python-Bibliotheksliste | ✅ |
 
 ## Community
 
@@ -300,4 +302,4 @@ Dieses Projekt ist nur für die Nutzung mit **deinem eigenen** Steam-Konto gedac
 
 [MIT](../../../LICENSE) – der Lizenztext ist nur auf Englisch rechtsverbindlich.
 
-Das fertige Python-Programm enthält außerdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird deshalb zu den Bedingungen der GPLv3 weitergegeben. Der Quellcode in diesem Repository bleibt MIT.
+Das fertige Python-Programm enthält außerdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird deshalb zu den Bedingungen der GPLv3 weitergegeben. Der Quellcode in diesem Repository bleibt MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

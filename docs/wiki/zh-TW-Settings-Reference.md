@@ -56,6 +56,11 @@
 | `excluded` | 反作弊遊戲 | 永不啟動 |
 | `auto_refresh_minutes` | 3 | 執行時重新載入收藏庫，0 = 關 |
 | `watch_for_new_games` | 開 | 待機而不是結束 |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 開 / 開 / 開 | 遊戲圖片 – 在收藏庫清單中顯示圖片 / 在 Steam 查找較新遊戲的圖片 / 用 SteamGridDB 補齊缺少的圖片 (4.1.1) |
+| `sgdb_key` | 空 | SteamGridDB 金鑰. 免費：在該網站用 Steam 登入，並從 API 頁面複製金鑰。金鑰會加密儲存。 |
+| `pic_sgdb_style` | `any` | SteamGridDB 圖片的風格: `any` = 評分最高，任意風格, `alternate` = 其他美術圖, `blurred` = 模糊背景, `white_logo` = 白色標誌, `material` = 扁平簡潔, `no_logo` = 無標誌 |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | 關 / 關 | 允許搞笑圖片 / 允許標記為成人的圖片 |
+| `pic_retry_days` | 14 | 多少天後重新查找缺少的圖片, 1–365 |
 
 ## 遊戲時間
 | 鍵 | 預設值 | 含義 |

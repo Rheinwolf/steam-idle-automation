@@ -4,6 +4,19 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.1] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +9 (`flutter_preview/test/picture_finder_test.dart`)
+
+## [4.1.0] – 2026-12-22
+
+### Fixed – Restart after an update
+- **The window can be used at once:** the store catalog and the price list are read in the background. Before, the program could show “not responding” for about ten seconds after the start.
+- **Running games are no longer shown as stopped:** until the new version has taken them over, it says “being taken over”. *Start* stays locked that long, so no game runs twice.
+- **Right monitor:** a maximized window opens on the monitor it was on, not on the main one. This also works when the monitors use different scaling.
+- **Tests:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.0.9] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

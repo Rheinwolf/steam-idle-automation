@@ -2440,6 +2440,9 @@ const Map<String, String> enTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Your unlock pace is slow: a borrowed place stays taken for about {time} per game (example: 40 achievements).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} pauses to make room for achievements and continues afterwards.',
+  'wird übernommen': 'being taken over',
+  '↻ {0} laufen – wird übernommen': '↻ {0} running – being taken over',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} game(s) keep running and are being taken over from the previous version …',
   // v4.1.1: game pictures
   'Spielbilder': 'Game pictures',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': 'Each picture is loaded once and kept in the cache folder. The app asks Steam first and SteamGridDB only for games Steam has no picture for. SteamGridDB needs your own free key; without one it is never asked.',

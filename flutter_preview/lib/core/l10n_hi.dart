@@ -2420,6 +2420,9 @@ const Map<String, String> hiTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'सभी 32 जगहें भरी हैं: आपके खुद शुरू किए गेम का समय नहीं गिना जाएगा। संख्या घटाएँ या खुद खेलते समय रुकने का विकल्प चालू करें।',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'आपकी अनलॉक गति धीमी है: दी गई जगह हर गेम में लगभग {time} भरी रहती है (उदाहरण: 40 उपलब्धियाँ)।',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} उपलब्धियों को जगह देने के लिए रुका है और बाद में आगे चलेगा।',
+  'wird übernommen': 'लिए जा रहे हैं',
+  '↻ {0} laufen – wird übernommen': '↻ {0} चल रहे हैं – लिए जा रहे हैं',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} गेम चलते रहे हैं और पिछले संस्करण से लिए जा रहे हैं…',
   // v4.1.1: game pictures
   'Spielbilder': 'गेम की तस्वीरें',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': 'हर तस्वीर एक बार लोड होती है और कैश फ़ोल्डर में रहती है। पहले Steam से पूछा जाता है, और SteamGridDB से केवल उन गेम के लिए जिनकी तस्वीर Steam के पास नहीं है। SteamGridDB के लिए आपकी अपनी मुफ़्त कुंजी चाहिए; उसके बिना उससे कभी नहीं पूछा जाता।',

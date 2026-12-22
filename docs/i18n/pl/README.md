@@ -282,6 +282,8 @@ steam-idle serve playtime
 | 4.0.7 | Cel „tak długo, jak trwa ukończenie gry” (IGDB lub własne czasy) z kolumną w bibliotece | ✅ |
 | 4.0.8 | Najszybsze 100 % w bibliotece, szukanie poradnika do każdego osiągnięcia, wykres twoich odblokowań | ✅ |
 | 4.0.9 | Wykorzystuj wolne miejsca osiągnięć na czas gry | ✅ |
+| 4.1.0 | Program Flutter: gotowy do użycia zaraz po aktualizacji, działające gry pozostają widoczne, okno na właściwym monitorze | ✅ |
+| 4.1.1 | Brakujące obrazki gier ze Steam i SteamGridDB, obrazki na liście biblioteki w Pythonie | ✅ |
 
 ## Społeczność
 
@@ -295,4 +297,4 @@ Ten projekt jest przeznaczony wyłącznie do użytku z **Twoim własnym** kontem
 
 [MIT](../../../LICENSE) – prawnie wiążący jest wyłącznie angielski tekst licencji.
 
-Gotowy program w Pythonie zawiera też PySide6 (LGPLv3) i PySide6-Fluent-Widgets (GPLv3), dlatego jest rozpowszechniany na warunkach GPLv3. Kod źródłowy w tym repozytorium pozostaje na licencji MIT.
+Gotowy program w Pythonie zawiera też PySide6 (LGPLv3) i PySide6-Fluent-Widgets (GPLv3), dlatego jest rozpowszechniany na warunkach GPLv3. Kod źródłowy w tym repozytorium pozostaje na licencji MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

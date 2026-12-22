@@ -2420,6 +2420,9 @@ const Map<String, String> arTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'كل الأماكن الـ32 مشغولة: اللعبة التي تشغلها بنفسك لن تسجل وقتًا. قلّل العدد أو فعّل الإيقاف المؤقت أثناء لعبك.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'وتيرة الفتح بطيئة: يبقى المكان المُعار مشغولًا نحو {time} لكل لعبة (مثال: 40 إنجازًا).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} تتوقف مؤقتًا لإفساح المكان للإنجازات ثم تتابع بعدها.',
+  'wird übernommen': 'جارٍ التولّي',
+  '↻ {0} laufen – wird übernommen': '↻ {0} قيد التشغيل – جارٍ التولّي',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': 'تستمر {0} لعبة في العمل ويجري تولّيها من الإصدار السابق…',
   // v4.1.1: game pictures
   'Spielbilder': 'صور الألعاب',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': 'تُحمَّل كل صورة مرة واحدة وتبقى في مجلد ذاكرة التخزين المؤقت. يُسأل Steam أولًا، ولا يُسأل SteamGridDB إلا عن الألعاب التي لا صورة لها في Steam. يحتاج SteamGridDB إلى مفتاحك المجاني الخاص، وبدونه لا يُسأل أبدًا.',

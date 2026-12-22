@@ -14,6 +14,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | cache dei dati del negozio Steam; `free_cache.json` e `appdetails_cache.json` vengono salvati leggibili, una voce per riga (3.3.8) |
 | `steam_catalog.json` (3.6.2) | tutte le cache, in una cartella propria (predefinita `<cartella dati>\cache`, modificabile nelle impostazioni); novità 3.6.2: `steam_catalog.json` = ogni app di Steam con il suo numero di obiettivi |
 | `steam_cache.db` (3.7.4) | tutte le cache in un file SQLite nella cartella cache (catalogo, controllo del profilo, ricerca Free Packages, dettagli store, prezzi, tag, tipi di licenza); le cache JSON sopra vengono riprese una volta e poi eliminate. *Impostazioni → Gestione cache*: aggiorna, elimina, esporta come JSON, solo memoria |
+| `cover_cache/` (4.1.1) | Immagini dei giochi (Steam, SteamGridDB) |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json`, `window_flutter.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
@@ -42,14 +43,14 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 
 ## Cosa va dove
 
-- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal e GitHub (controllo aggiornamenti).
+- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB e GitHub (controllo aggiornamenti).
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 
 ## Segreti
 
 - **Password di Steam:** mai necessaria, mai salvata.
-- **Tutti gli altri segreti** (chiave API, abbinamento del telefono, chiave IA, chiave IsThereAnyDeal, accesso Steam memorizzato): in `config.json`, cifrati con AES-256-GCM (`sia1:…`). La chiave principale sta nella cassaforte del sistema (Windows DPAPI, portachiavi di macOS, Secret Service di Linux) oppure, senza, in un file di chiave leggibile solo da te (`master_key.json`). Il registro nasconde automaticamente chiavi, cookie e codici.
+- **Tutti gli altri segreti** (chiave API, abbinamento del telefono, chiave IA, chiave IsThereAnyDeal/SteamGridDB, accesso Steam memorizzato): in `config.json`, cifrati con AES-256-GCM (`sia1:…`). La chiave principale sta nella cassaforte del sistema (Windows DPAPI, portachiavi di macOS, Secret Service di Linux) oppure, senza, in un file di chiave leggibile solo da te (`master_key.json`). Il registro nasconde automaticamente chiavi, cookie e codici.
 - **Nuovo PC o account (3.7.9):** *Impostazioni → Cifratura e trasloco → Crea pacchetto di trasloco*, scegli una password, copia la cartella dei dati e il pacchetto, poi *Importa pacchetto di trasloco* sul nuovo PC.
 - Non condividere `config.json` né screenshot delle impostazioni.
 

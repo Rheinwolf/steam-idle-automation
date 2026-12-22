@@ -56,6 +56,11 @@
 | `excluded` | 反作弊游戏 | 永不启动 |
 | `auto_refresh_minutes` | 3 | 运行时重新加载库，0 = 关 |
 | `watch_for_new_games` | 开 | 待机而不是结束 |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 开 / 开 / 开 | 游戏图片 – 在库列表中显示图片 / 在 Steam 查找较新游戏的图片 / 用 SteamGridDB 补全缺失图片 (4.1.1) |
+| `sgdb_key` | 空 | SteamGridDB 密钥. 免费：在该网站用 Steam 登录，并从 API 页面复制密钥。密钥会加密保存。 |
+| `pic_sgdb_style` | `any` | SteamGridDB 图片的风格: `any` = 评分最高，任意风格, `alternate` = 其他美术图, `blurred` = 模糊背景, `white_logo` = 白色标志, `material` = 扁平简洁, `no_logo` = 无标志 |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | 关 / 关 | 允许搞笑图片 / 允许标记为成人的图片 |
+| `pic_retry_days` | 14 | 多少天后重新查找缺失图片, 1–365 |
 
 ## 游戏时间
 | 键 | 默认值 | 含义 |

@@ -294,6 +294,8 @@ steam-idle serve playtime
 | 4.0.7 | Idle target “as long as people need to finish the game” (IGDB or your own times) with a library column | ✅ |
 | 4.0.8 | Quickest 100 % in your library, guide search for every achievement, chart of your unlocks over time | ✅ |
 | 4.0.9 | Use free achievement places for playtime | ✅ |
+| 4.1.0 | Flutter program: usable right after an update, running games stay visible, window opens on the right monitor | ✅ |
+| 4.1.1 | Missing game pictures filled in from Steam and SteamGridDB, pictures in the Python library list | ✅ |
 
 ## For developers
 
@@ -321,4 +323,4 @@ This project is meant for use with **your own** Steam account only. Idling playt
 
 [MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.
 
-The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT.
+The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

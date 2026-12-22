@@ -14,6 +14,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Zwischenspeicher von Steam-Store-Daten; `free_cache.json` und `appdetails_cache.json` werden lesbar gespeichert, ein Eintrag pro Zeile (3.3.8) |
 | `steam_catalog.json` (3.6.2) | alle Caches, in einem eigenen Ordner (Standard `<Datenordner>\cache`, in den Einstellungen änderbar); neu in 3.6.2: `steam_catalog.json` = jede App auf Steam mit ihrer Achievement-Zahl |
 | `steam_cache.db` (3.7.4) | jeder Cache in einer SQLite-Datei im Cache-Ordner (Katalog, Profil-Prüfung, Free-Packages-Suche, Store-Details, Preise, Tags, Lizenzarten); die JSON-Caches oben werden einmal übernommen und danach gelöscht. *Einstellungen → Cache-Verwaltung*: aktualisieren, löschen, als JSON exportieren, nur Arbeitsspeicher |
+| `cover_cache/` (4.1.1) | Spielbilder (Steam, SteamGridDB) |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
 | `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
@@ -42,14 +43,14 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 
 ## Was geht wohin
 
-- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal und GitHub (Update-Prüfung).
+- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB und GitHub (Update-Prüfung).
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
 
 ## Geheimnisse
 
 - **Steam-Passwort:** nie gebraucht, nie gespeichert.
-- **Alle anderen Geheimnisse** (API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal-Schlüssel, gemerkte Steam-Anmeldung): in `config.json`, mit AES-256-GCM verschlüsselt (`sia1:…`). Der Hauptschlüssel liegt im Tresor des Systems (Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service) oder, ohne Tresor, in einer nur für dich lesbaren Schlüsseldatei (`master_key.json`). Das Log versteckt Keys, Cookies und Codes automatisch.
+- **Alle anderen Geheimnisse** (API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal/SteamGridDB-Schlüssel, gemerkte Steam-Anmeldung): in `config.json`, mit AES-256-GCM verschlüsselt (`sia1:…`). Der Hauptschlüssel liegt im Tresor des Systems (Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service) oder, ohne Tresor, in einer nur für dich lesbaren Schlüsseldatei (`master_key.json`). Das Log versteckt Keys, Cookies und Codes automatisch.
 - **Neuer PC oder neues Konto (3.7.9):** *Einstellungen → Verschlüsselung & Umzug → Umzugspaket erstellen*, Passwort wählen, Datenordner und Paket kopieren, dann auf dem neuen PC *Umzugspaket importieren*.
 - Teile `config.json` oder Screenshots der Einstellungen nicht.
 

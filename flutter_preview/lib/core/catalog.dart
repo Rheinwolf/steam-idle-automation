@@ -255,6 +255,20 @@ class SteamCatalog {
   bool complete = false;
   int resumeAppid = 0;
   bool _dirty = false;
+  // v4.1.0: what changed since the last save. Once the whole catalog is stored, only these
+  // apps are written (before: all 316,000 compared again on every save, seconds each time).
+  final Set<int> _changed = {};
+  bool _stored = false;
+  int _revision = 0;
+
+  void _touch(int appid) {
+    _changed.add(appid);
+    _dirty = true;
+    _revision++;
+  }
+
+  /// [load] without stopping the window (v4.1.0). The numbers the window shows come along.
+  static Future<SteamCatalog> loadInBackground(String? path) => CacheStore.inBackground(() => load(path));
 
   static SteamCatalog load(String? path) {
     final c = SteamCatalog(path);
@@ -262,6 +276,7 @@ class SteamCatalog {
     try {
       final raw = CacheStore.load(path); // v3.7.4: steam_cache.db
       if (raw == null) return c;
+      c._stored = true;
       c.syncedAt = raw['synced_at'] is num
           ? (raw['synced_at'] as num).toDouble()
           : 0;
@@ -282,6 +297,7 @@ class SteamCatalog {
       c.syncedAt = 0;
       c.complete = false;
       c.resumeAppid = 0;
+      c._stored = false;
     }
     return c;
   }
@@ -291,6 +307,15 @@ class SteamCatalog {
     for (final e in apps.entries)
       if ((e.value.achievements ?? 0) > 0) e.key: e.value.achievements!,
   };
+
+  /// How many apps have achievements (without building the whole map, v4.1.0).
+  int get withAchievements {
+    var n = 0;
+    for (final e in apps.values) {
+      if ((e.achievements ?? 0) > 0) n++;
+    }
+    return n;
+  }
 
   /// Every app whose count is known (also 0) – for the Free Packages cache.
   Map<int, int> knownCounts() => {
@@ -342,7 +367,30 @@ class SteamCatalog {
   /// Apps the Steam-profile check should visit -> their achievement count.
   /// v3.7.1: also apps the store says have achievements whose count is not
   /// known yet (value 1 = "some"). Store apps without achievements stay out.
-  Map<int, int> profileCandidates() => {
+  Map<int, int> profileCandidates() {
+    // v4.1.0: the settings ask for this on every redraw. A big catalog that changes all the
+    // time (update running) is looked through at most every 10 s.
+    final now = DateTime.now();
+    final old = _candidates;
+    if (old != null && (_candidatesRev == _revision && _candidatesApps == apps.length ||
+        apps.length > 20000 && now.difference(_candidatesAt).inSeconds < 10)) {
+      return old;
+    }
+    _candidatesRev = _revision;
+    _candidatesApps = apps.length;
+    _candidatesAt = now;
+    return _candidates = Map.unmodifiable(_profileCandidates());
+  }
+
+  List<(int, int, String)>? _freeAll;
+  DateTime _freeAllAt = DateTime.fromMillisecondsSinceEpoch(0);
+  int _freeAllRev = -1;
+  Map<int, int>? _candidates;
+  int _candidatesRev = -1;
+  int _candidatesApps = -1;
+  DateTime _candidatesAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  Map<int, int> _profileCandidates() => {
     for (final e in apps.entries.toList())
       if (e.value.storeAch != false &&
           ((e.value.achievements ?? 0) > 0 ||
@@ -354,7 +402,14 @@ class SteamCatalog {
   /// a finished catalog is only updated by hand, an unfinished one is still completed).
   bool isDue({int? now, double? refreshAfter = kCatalogRefreshAfterSec * 1.0}) {
     final stamp = now ?? _nowSec();
-    if (!complete || needsCounts().isNotEmpty || needsDetails(now: stamp).isNotEmpty) return true;
+    if (!complete) return true;
+    for (final e in apps.values) {
+      // same rules as needsCounts / needsDetails, but without sorting the whole catalog
+      if (e.achievements == null && e.storeAch != false) return true;
+      if (e.detailsAt <= 0 || stamp - e.detailsAt > kCatalogDetailsTtlSec) return true;
+      if (e.freeNow && e.comingSoon == null) return true;
+      if (e.kind != null && e.kind! >= 0 && e.dv < kCatDetailsVersion) return true;
+    }
     return refreshAfter != null && stamp - syncedAt > refreshAfter;
   }
 
@@ -362,7 +417,7 @@ class SteamCatalog {
   List<int> setDetails(int appid, Map item, double now) {
     final e = apps[appid] ??= CatalogApp();
     e.detailsAt = now;
-    _dirty = true;
+    _touch(appid);
     if ((item['success'] is num ? (item['success'] as num).toInt() : 0) != 1) {
       e.kind = kCatKindNoStore;
       e.comingSoon = null;
@@ -491,7 +546,7 @@ class SteamCatalog {
   bool addFound(int appid) {
     if (appid <= 0 || apps.containsKey(appid)) return false;
     apps[appid] = CatalogApp();
-    _dirty = true;
+    _touch(appid);
     return true;
   }
 
@@ -509,32 +564,39 @@ class SteamCatalog {
     } else {
       e.name = name;
     }
-    _dirty = true;
+    _touch(appid);
     return true;
   }
 
   void setCount(int appid, int count) {
     (apps[appid] ??= CatalogApp()).achievements = count < 0 ? 0 : count;
-    _dirty = true;
+    _touch(appid);
   }
 
   void detach() {
     path = null;
     _dirty = false;
+    _changed.clear();
   }
 
   void save({bool force = false}) {
     final p = path;
     if ((!_dirty && !force) || p == null) return;
+    final top = <String, Object?>{
+      'version': kCatalogVersion,
+      'synced_at': (syncedAt * 10).round() / 10,
+      'complete': complete,
+      'resume_appid': resumeAppid,
+    };
     try {
-      final keys = apps.keys.toList()..sort();
-      CacheStore.save(p, { // v3.7.4: only the changed rows of steam_cache.db
-        'version': kCatalogVersion,
-        'synced_at': (syncedAt * 10).round() / 10,
-        'complete': complete,
-        'resume_appid': resumeAppid,
-        'apps': {for (final k in keys) '$k': apps[k]!.toJson()},
-      });
+      final patched = _stored &&
+          CacheStore.saveEntries(p, 'apps', {for (final k in _changed) '$k': apps[k]!.toJson()}, top: top);
+      if (!patched) {
+        final keys = apps.keys.toList()..sort();
+        CacheStore.save(p, {...top, 'apps': {for (final k in keys) '$k': apps[k]!.toJson()}});
+        _stored = true;
+      }
+      _changed.clear();
       _dirty = false;
     } catch (_) {
       // cache only: written again with the next batch
@@ -663,7 +725,7 @@ Future<CatalogProgress> catalogUpdate(
   final sid = steamId.trim();
   final prog = CatalogProgress(
     apps: catalog.apps.length,
-    withAchievements: catalog.achievementTotals().length,
+    withAchievements: catalog.withAchievements,
   );
   void report() {
     prog.apps = catalog.apps.length;
@@ -783,12 +845,12 @@ Future<CatalogProgress> catalogUpdate(
       i = end;
       prog.done = i;
       if ((i ~/ kCatalogCountBatch) % 20 == 0) catalog.save();
-      prog.withAchievements = catalog.achievementTotals().length;
+      prog.withAchievements = catalog.withAchievements;
       report();
       await wait(countDelay);
     }
     catalog.save();
-    prog.withAchievements = catalog.achievementTotals().length;
+    prog.withAchievements = catalog.withAchievements;
   }
 
   // v3.7.1: achievement counts FIRST – the Steam-profile check waits for them. Before they
@@ -918,6 +980,21 @@ double catalogSecondsLeft(CatalogProgress p) {
     return batches * (kCatalogCountDelay.inMilliseconds / 1000 + 0.7);
   }
   return p.phase == kCatPhaseList ? 60 : 0;
+}
+
+/// [catalogFreeCandidates] of every kind, remembered for 10 s (v4.1.0): the achievement tab
+/// asks on every redraw, and looking through 316,000 apps each time made it stutter.
+List<(int, int, String)> catalogFreeOfEveryKind(SteamCatalog catalog) {
+  final now = DateTime.now();
+  final old = catalog._freeAll;
+  if (old != null &&
+      now.difference(catalog._freeAllAt).inSeconds < 10 &&
+      (catalog.apps.length > 20000 || catalog._freeAllRev == catalog._revision)) {
+    return old;
+  }
+  catalog._freeAllAt = now;
+  catalog._freeAllRev = catalog._revision;
+  return catalog._freeAll = catalogFreeCandidates(catalog, kCatFreeKinds.values.toSet());
 }
 
 /// Apps the catalog knows to cost nothing right now: (appid, package, name), sorted 0 to ∞.

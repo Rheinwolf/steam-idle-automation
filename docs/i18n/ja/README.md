@@ -282,6 +282,8 @@ steam-idle serve playtime
 | 4.0.7 | 放置の目標「クリアに必要な時間だけ」（IGDB または自分の時間）とライブラリの列 | ✅ |
 | 4.0.8 | ライブラリ内の最短100 %、実績ごとのガイド検索、解除した実績のグラフ | ✅ |
 | 4.0.9 | 空いている実績枠をプレイ時間に使う | ✅ |
+| 4.1.0 | Flutter版：アップデート直後から操作可能、実行中のゲームを表示、ウィンドウは正しいモニターで開く | ✅ |
+| 4.1.1 | 足りないゲーム画像をSteamとSteamGridDBから補完、Pythonのライブラリ一覧に画像 | ✅ |
 
 ## コミュニティ
 
@@ -295,4 +297,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 法的拘束力を持つのは英語のライセンス文のみです。
 
-配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。
+配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).

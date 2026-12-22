@@ -56,6 +56,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `excluded` | anti-cheat games | never started |
 | `auto_refresh_minutes` | 3 | reload library while running, 0 = off |
 | `watch_for_new_games` | on | standby instead of ending |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | on / on / on | Game pictures – Show pictures in the library list / Look up the picture of newer games at Steam / Fill the gaps from SteamGridDB (4.1.1) |
+| `sgdb_key` | empty | SteamGridDB key. Free: sign in there with Steam and copy the key from the API page. It is stored encrypted. |
+| `pic_sgdb_style` | `any` | Style of SteamGridDB pictures: `any` = Best rated, any style, `alternate` = Other artwork, `blurred` = Blurred background, `white_logo` = White logo, `material` = Flat and simple, `no_logo` = Without logo |
+| `pic_sgdb_humor` / `pic_sgdb_nsfw` | off / off | Allow joke pictures / Allow pictures marked as adult |
+| `pic_retry_days` | 14 | Search again for missing pictures after (days), 1–365 |
 
 ## Playtime
 | Key | Default | Meaning |

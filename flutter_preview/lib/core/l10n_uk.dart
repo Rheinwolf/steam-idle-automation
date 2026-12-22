@@ -2420,6 +2420,9 @@ const Map<String, String> ukTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'Усі 32 місця зайняті: гра, яку ви запустите самі, не зарахує час. Зменште число або ввімкніть паузу, коли ви граєте.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Темп відкриття повільний: позичене місце зайняте приблизно {time} на гру (приклад: 40 досягнень).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} призупинено, щоб звільнити місце для досягнень, далі продовжиться.',
+  'wird übernommen': 'передача',
+  '↻ {0} laufen – wird übernommen': '↻ Працює: {0} – передача',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': 'Ігри працюють далі й передаються з попередньої версії: {0} …',
   // v4.1.1: game pictures
   'Spielbilder': 'Зображення ігор',
   'Jedes Bild wird einmal geladen und liegt dann im Cache-Ordner. Zuerst wird Steam gefragt, SteamGridDB nur bei Spielen, für die Steam kein Bild hat. SteamGridDB braucht deinen eigenen kostenlosen Schlüssel, ohne ihn wird es nie gefragt.': 'Кожне зображення завантажується один раз і лишається в папці кешу. Спочатку запитується Steam, а SteamGridDB — лише для ігор без зображення у Steam. Для SteamGridDB потрібен ваш власний безкоштовний ключ; без нього запитів не буде.',
