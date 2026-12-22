@@ -9,6 +9,11 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.5] – 2026-12-22
+
+### 修正 – プレイ時間を一度だけ数える
+- **アップデート後：** アップデート中も動き続けるゲームが、再び正しい時間を表示します。以前はすでにプレイした時間が二重に数えられ、実際は 22 時間のゲームが 29.5 時間と表示されることがありました。ゲームは常に正しい時刻に終了しており、誤っていたのは表示だけです。Flutter アプリでは 0 時間から開始したゲームだけが対象でした。
+
 ## [4.2.4] – 2026-12-22
 
 ### 修正 – アップデート後の Free Packages

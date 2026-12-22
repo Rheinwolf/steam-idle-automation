@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.2.5] – 2026-12-22
+
+### Corrigido – O tempo de jogo é contado uma só vez
+- **Após parar ou pausar:** uma sessão não é mais somada a horas que a Steam já atualizou. Antes, esses jogos eram dados como concluídos e ficavam de fora no início seguinte, até o programa ser reiniciado.
+- **Testes:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
