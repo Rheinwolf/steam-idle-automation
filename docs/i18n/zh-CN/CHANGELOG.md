@@ -9,6 +9,13 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.1] – 2026-12-22
+
+### 修复 – 商店图片：“Steam 没有响应”
+- **Steam 搬家了：** Steam 的图片服务器换了新地址，旧地址只会回答“已迁移”。程序没有跟随这个提示，所以加载商店图片时在测试图片阶段就失败了。现在程序使用新地址，并会自动跟随下一次迁移，但只会前往 Steam 的服务器。
+- **提示会说明真正的原因：** 不再只显示“Steam 没有响应”，而是写明发生了什么，例如 `HTTP 301` 或 `TimeoutError`。
+- **丢失一张图片不再让一切停下：** 开始前的测量可以容忍个别测试图片失败。
+
 ## [4.2.0] – 2026-12-22
 
 ### 新增 – 像手机一样的自动更新

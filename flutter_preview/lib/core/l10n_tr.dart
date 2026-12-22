@@ -2598,6 +2598,7 @@ const Map<String, String> trTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Seçilen saatleri bekliyor',
   'Pause, solange du spielst': 'Siz oynarken duraklatıldı',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam mola istiyor, sonraki deneme {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'Deneme resimleri Steam\'den gelmedi ({detail}). Lütfen birkaç dakika sonra tekrar deneyin.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam yanıt vermiyor, sonraki deneme {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Durdu: sürücüde yalnızca boş kalması gereken yer kaldı.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Durdu: GB sınırınıza ulaşıldı.',

@@ -30,7 +30,8 @@ class WordsTest(unittest.TestCase):
             for state in states:
                 text = state_text(t, sp.Status(state=state, done=5, total=10, rate=2.0, detail="why"))
                 self.assertTrue(text and "spic_" not in text and "{" not in text, f"{lang} {state}: {text}")
-            for estimate in (ASK, sp.Estimate(error=sp.W_CATALOG_OFF), sp.Estimate(error=sp.W_STEAM), sp.Estimate()):
+            for estimate in (ASK, sp.Estimate(error=sp.W_CATALOG_OFF), sp.Estimate(error=sp.W_STEAM, detail="HTTP 429"),
+                             sp.Estimate(error=sp.W_CATALOG), sp.Estimate()):
                 text, _ = estimate_text(t, estimate, Settings())
                 self.assertTrue("spic_" not in text and "{" not in text, f"{lang}: {text}")
 
@@ -41,7 +42,9 @@ class WordsTest(unittest.TestCase):
         tight, _ = estimate_text(t, sp.Estimate(count=1000, average=42_000, sample=40, seconds=120, free=2 * sp.GB), s)
         self.assertTrue(tight.startswith(t("spic_tight", free=5)))
         self.assertTrue(estimate_text(t, sp.Estimate(error=sp.W_CATALOG_OFF), s)[1])
-        self.assertFalse(estimate_text(t, sp.Estimate(error=sp.W_OFFLINE), s)[1])
+        text, question = estimate_text(t, sp.Estimate(error=sp.W_OFFLINE, detail="HTTP 500"), s)
+        self.assertTrue(not question and "HTTP 500" in text, text)      # the real reason, no "next try at"
+        self.assertIn("(gaierror)", state_text(t, sp.Status(state=sp.W_OFFLINE, detail="gaierror")))
         self.assertEqual(estimate_text(t, sp.Estimate(have=5), s), (t("spic_nothing"), False))
 
 

@@ -197,7 +197,7 @@ class PictureFinder {
       final appid = item['appid'] ?? item['id'];
       if (appid is! int || name is! String || pattern is! String || !pattern.contains(r'${FILENAME}')) continue;
       final uri = Uri.tryParse(
-          'https://shared.cloudflare.steamstatic.com/store_item_assets/${pattern.replaceAll(r'${FILENAME}', name)}');
+          'https://shared.steamstatic.com/store_item_assets/${pattern.replaceAll(r'${FILENAME}', name)}');
       if (uri != null) out[appid] = uri;
     }
     return out;

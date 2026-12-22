@@ -21,6 +21,7 @@ String _clock(int unix) {
 /// What the archive is doing, in one line.
 String storePictureState(PicStatus s) {
   final text = storePictureT('spic_st_${s.state}', {'time': _clock(s.until), 'detail': s.detail});
+  if (s.detail.isNotEmpty && (s.state == PicState.steam || s.state == PicState.offline)) return '$text (${s.detail})';
   if (s.state != PicState.running) return text;
   return [
     text,
@@ -34,6 +35,9 @@ String storePictureState(PicStatus s) {
 /// The question before the start; `question` false = nothing to ask, only to say.
 ({String text, bool question}) storePictureQuestion(PicEstimate e, Map<String, Object> options) {
   if (e.error == PicState.catalogOff) return (text: storePictureT('spic_need_catalog'), question: true);
+  if (e.error == PicState.steam || e.error == PicState.offline) {
+    return (text: storePictureT('spic_test_failed', {'detail': e.detail.isEmpty ? '?' : e.detail}), question: false);
+  }
   if (e.error.isNotEmpty) return (text: storePictureT('spic_st_${e.error}', {'time': _clock(0)}), question: false);
   if (e.count == 0) return (text: storePictureT('spic_nothing'), question: false);
   final least = options['spic_min_free_gb']! as int;

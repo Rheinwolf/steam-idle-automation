@@ -2598,6 +2598,7 @@ const Map<String, String> hiTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'चुने गए घंटों की प्रतीक्षा',
   'Pause, solange du spielst': 'आपके खेलने तक रुका है',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam विराम चाहता है, अगली कोशिश {time} बजे',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'परीक्षण तस्वीरें Steam से नहीं पहुँचीं ({detail})। कृपया कुछ मिनट बाद फिर कोशिश करें।',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam से जवाब नहीं, अगली कोशिश {time} बजे',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'रुका: ड्राइव पर केवल वही जगह बची है जो खाली रहनी चाहिए।',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'रुका: आपकी GB सीमा पूरी हो गई।',

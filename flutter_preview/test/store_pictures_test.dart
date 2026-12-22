@@ -45,7 +45,7 @@ class _Steam {
       };
       return (status: 200, body: Uint8List.fromList(utf8.encode(jsonEncode(body))), after: 0);
     }
-    expect(uri.host, 'shared.cloudflare.steamstatic.com');
+    expect(uri.host, 'shared.steamstatic.com');
     await wait;
     if (assetErrors.isNotEmpty) return assetErrors.removeAt(0);
     loaded.add(uri);
@@ -277,7 +277,14 @@ void main() {
     expect(e.seconds, greaterThan(0));
     expect(File(o.path).existsSync(), isFalse, reason: 'measuring keeps nothing');
     steam.errors.add(_Steam.no(500));
-    expect((await o.estimate()).error, PicState.offline);
+    final off = await o.estimate();
+    expect((off.error, off.detail), (PicState.offline, 'HTTP 500'));
+    steam.assetErrors.add(_Steam.no(500)); // one lost picture of forty
+    final most = await o.estimate();
+    expect((most.error, most.sample), ('', 39));
+    steam.assetErrors.addAll([for (var i = 0; i < 40; i++) _Steam.no(500)]);
+    expect((await o.estimate()).detail, 'HTTP 500');
+    steam.assetErrors.clear();
     catalog = null;
     catalogOn = false;
     expect((await o.estimate()).error, PicState.catalogOff);

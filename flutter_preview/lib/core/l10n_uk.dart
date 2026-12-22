@@ -2598,6 +2598,7 @@ const Map<String, String> ukTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Чекає на вибрані години',
   'Pause, solange du spielst': 'Пауза, поки ви граєте',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam просить паузу, наступна спроба о {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'Пробні зображення не надійшли від Steam ({detail}). Спробуйте ще раз за кілька хвилин.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam не відповідає, наступна спроба о {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Зупинено: на диску лишилося тільки місце, що має бути вільним.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Зупинено: досягнуто вашої межі в ГБ.',

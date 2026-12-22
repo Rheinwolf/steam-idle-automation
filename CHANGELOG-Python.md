@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.2.1] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +6 (`tests/test_store_pictures.py`)
+
 ## [4.2.0] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).
