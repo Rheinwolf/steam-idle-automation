@@ -427,7 +427,8 @@ def cmd_check(args) -> int:
 
 # -- server mode -------------------------------------------------------------------------------------------------
 def _serve_overrides(args) -> dict:
-    values = {"max_parallel": args.slots, "hours_per_game": args.hours, "skip_above_hours": args.target,
+    values = {"max_parallel": args.slots, "slot_share_total": args.slots,
+              "hours_per_game": args.hours, "skip_above_hours": args.target,
               "achievements_max_parallel": args.achievement_slots, "steam_path": args.steam_path,
               "auto_refresh_minutes": args.refresh}
     found = {k: v for k, v in values.items() if v is not None}
