@@ -23,6 +23,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
 | `steam_idle.log` (+ części) | plik dziennika |
 | `accounts/` (4.0.2) | listy i ustawienia kont, które nie są w użyciu, jeden folder na konto, sekrety zaszyfrowane; w `steam_backup/` są kopie ustawień Steam. Pakiet przeniesienia zawiera tylko dane logowania używanego konta |
+| `screenshots/` (4.0.6) | kopie usuniętych zrzutów (`shots_backup_dir` zmienia folder). O nazwy elementów Warsztatu program pyta Steam bez twojego konta i zapisuje je w pamięci podręcznej |
 | `control_….json` (3.9.8) | jak wiersz poleceń znajduje działający program (port i jednorazowy klucz, czytelny tylko dla ciebie, usuwany przy zamknięciu) |
 | `savegames/`, `collections_backup/` | kopie zapasowe |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |

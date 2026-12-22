@@ -23,6 +23,7 @@
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |
 | `accounts/` (4.0.2) | 当前未使用的账户的列表和设置，每个账户一个文件夹，机密信息已加密；`steam_backup/` 中是 Steam 设置的备份。迁移包只包含当前使用账户的登录数据 |
+| `screenshots/` (4.0.6) | 已删除截图的备份（`shots_backup_dir` 可更改文件夹）。创意工坊物品的名称在不使用你账户的情况下向 Steam 查询并缓存 |
 | `control_….json` (3.9.8) | 命令行如何找到正在运行的程序（端口和一次性密钥，只有你能读取，程序结束时删除） |
 | `savegames/`、`collections_backup/` | 备份 |
 | `location.json`（每个用户） | 当前使用哪个数据文件夹 |

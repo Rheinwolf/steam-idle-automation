@@ -13,6 +13,7 @@ import 'free_filter.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'media_library.dart' show MediaOptions;
 import 'account_switch.dart';
 import 'event_helper.dart';
 import 'other_device.dart';
@@ -136,6 +137,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -388,6 +390,8 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+  /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
+  final MediaOptions? media;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -837,6 +841,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),

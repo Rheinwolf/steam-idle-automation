@@ -9,6 +9,18 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.6] – 2026-12-22
+
+### Aggiunto – Screenshot e file del Workshop in un'unica finestra
+- **Tutti gli screenshot di questo PC:** ordinati per gioco, con anteprima, ricerca, filtri e dimensione. I nomi dei giochi vengono dal tuo PC, quindi funziona anche offline.
+- **Eliminare con rete di sicurezza:** Steam deve essere chiuso, il programma chiede prima e ogni immagine finisce in un backup ZIP. Un clic riporta tutto, compresa la voce nell'elenco di Steam.
+- **Esportare e aggiungere:** salva le immagini come ZIP o cartella con nomi leggibili, oppure metti le tue immagini PNG e JPG nell'elenco screenshot di Steam. Il programma non carica e non pubblica nulla, lo fai tu in Steam.
+- **Workshop:** ogni elemento scaricato con nome, dimensione e stato: aggiornato, versione più recente in attesa, mancante, rimosso dal Workshop. I resti di giochi non più installati vanno nel cestino dopo una domanda.
+- **Opzioni:** `shots_*` e `workshop_*` in `config.json`. Finora provato solo con cartelle Steam inventate, non con una vera.
+
+### Corretto
+- **Setup per Linux:** la finestra animata ora si apre su ogni computer, non solo su quello che l'ha creata.
+
 ## [4.0.5] – 2026-12-22
 
 ### Aggiunto – Assistente per gli eventi di Steam

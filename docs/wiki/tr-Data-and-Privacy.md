@@ -23,6 +23,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |
 | `accounts/` (4.0.2) | kullanılmayan hesapların listeleri ve ayarları, hesap başına bir klasör, gizli bilgiler şifreli; `steam_backup/` Steam ayarlarının yedeklerini içerir. Taşıma paketi yalnızca kullanılan hesabın giriş bilgilerini içerir |
+| `screenshots/` (4.0.6) | silinen ekran görüntülerinin yedekleri (`shots_backup_dir` klasörü değiştirir). Atölye öğelerinin adları hesabın olmadan Steam'e sorulur ve önbelleğe alınır |
 | `control_….json` (3.9.8) | komut satırının çalışan programı nasıl bulduğu (bağlantı noktası ve tek kullanımlık anahtar, yalnızca siz okuyabilirsiniz, kapanışta silinir) |
 | `savegames/`, `collections_backup/` | yedekler |
 | `location.json` (kullanıcı başına) | hangi veri klasörünün etkin olduğu |

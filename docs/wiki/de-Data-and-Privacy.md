@@ -23,6 +23,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
 | `steam_idle.log` (+ Teile) | Log-Datei |
 | `accounts/` (4.0.2) | Listen und Einstellungen der gerade nicht benutzten Konten, ein Ordner je Konto, Geheimnisse verschlüsselt; in `steam_backup/` liegen die Sicherungen der Steam-Einstellungen. Das Umzugspaket enthält nur die Login-Daten des gerade benutzten Kontos |
+| `screenshots/` (4.0.6) | Sicherungen gelöschter Screenshots (`shots_backup_dir` ändert den Ordner). Namen von Workshop-Inhalten werden ohne dein Konto bei Steam erfragt und zwischengespeichert |
 | `control_….json` (3.9.8) | wie die Kommandozeile das laufende Programm findet (Port und Einmal-Schlüssel, nur für dich lesbar, wird beim Beenden gelöscht) |
 | `savegames/`, `collections_backup/` | Sicherungen |
 | `location.json` (pro Benutzer) | welcher Datenordner aktiv ist |

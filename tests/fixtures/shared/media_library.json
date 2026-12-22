@@ -1,0 +1,127 @@
+{
+  "about": "Made-up data for tests/test_media_library.py and flutter_preview/test/media_library_test.dart",
+  "index": "\"screenshots\"\n{\n\t\"220\"\n\t{\n\t\t\"0\"\n\t\t{\n\t\t\t\"type\"\t\t\"1\"\n\t\t\t\"filename\"\t\t\"220/screenshots/20260102030405_1.jpg\"\n\t\t\t\"thumbnail\"\t\t\"220/screenshots/thumbnails/20260102030405_1.jpg\"\n\t\t\t\"width\"\t\t\"1920\"\n\t\t\t\"height\"\t\t\"1080\"\n\t\t\t\"creation\"\t\t\"1767323045\"\n\t\t\t\"caption\"\t\t\"A \\\"quote\\\" and a \\\\ slash\"\n\t\t\t\"publishedfileid\"\t\t\"0\"\n\t\t\t\"UnknownKey\"\t\t\"stays\"\n\t\t}\n\t\t\"1\"\n\t\t{\n\t\t\t\"type\"\t\t\"1\"\n\t\t\t\"filename\"\t\t\"220/screenshots/20260102030406_1.jpg\"\n\t\t\t\"creation\"\t\t\"1767323046\"\n\t\t\t\"publishedfileid\"\t\t\"3141592653\"\n\t\t}\n\t}\n\t\"shortcutnames\"\n\t{\n\t\t\"13900000000000000001\"\t\t\"My Emulator\"\n\t}\n}\n",
+  "broken": [
+    "\"a\" {",
+    "\"a\" }",
+    "{ }",
+    "\"a\" \"b\" }",
+    "\"a\"",
+    "\"a\" \"b"
+  ],
+  "defaults": {
+    "shots_show": "all",
+    "shots_sort": "newest",
+    "shots_double": "open",
+    "shots_thumb_size": 160,
+    "shots_autoscan": true,
+    "shots_all_accounts": false,
+    "shots_export_kind": "zip",
+    "shots_export_readable": true,
+    "shots_export_folders": true,
+    "shots_add_date": "file",
+    "shots_add_quality": 90,
+    "shots_add_max_side": 0,
+    "shots_backup_dir": "",
+    "shots_backup_keep": 20,
+    "workshop_show": "all",
+    "workshop_double": "web",
+    "workshop_titles": true
+  },
+  "options": [
+    {
+      "raw": {
+        "shots_show": "x",
+        "shots_thumb_size": 9999,
+        "shots_add_quality": "a",
+        "shots_autoscan": 3,
+        "shots_backup_dir": null
+      },
+      "want": {
+        "shots_show": "all",
+        "shots_thumb_size": 400,
+        "shots_add_quality": 90,
+        "shots_autoscan": true,
+        "shots_backup_dir": ""
+      }
+    },
+    {
+      "raw": {
+        "shots_sort": "largest",
+        "shots_backup_keep": -1,
+        "workshop_titles": false,
+        "shots_backup_dir": " D:\\x "
+      },
+      "want": {
+        "shots_sort": "largest",
+        "shots_backup_keep": 0,
+        "workshop_titles": false,
+        "shots_backup_dir": "D:\\x"
+      }
+    }
+  ],
+  "bad_members": [
+    "../x.jpg",
+    "7/220/screenshots/../../x.jpg",
+    "7/220/screenshots/x.exe",
+    "a/220/screenshots/x.jpg",
+    "7/220/screenshots/c:x.jpg",
+    "/7/220/screenshots/x.jpg"
+  ],
+  "manifest": {
+    "created": 1767225600.5,
+    "files": 1,
+    "size": 1,
+    "games": [
+      "300"
+    ],
+    "entries": [
+      {
+        "account": 7,
+        "game": "300",
+        "entry": [
+          [
+            "filename",
+            "300/screenshots/20260101000000_1.jpg"
+          ],
+          [
+            "caption",
+            "from Python"
+          ],
+          [
+            "block",
+            [
+              [
+                "a",
+                "b"
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "details": {
+    "response": {
+      "publishedfiledetails": [
+        {
+          "publishedfileid": "1",
+          "result": 1,
+          "title": "Fresh",
+          "time_updated": 500,
+          "subscriptions": 12
+        },
+        {
+          "publishedfileid": "2",
+          "result": 1,
+          "title": "Old",
+          "time_updated": 900
+        },
+        {
+          "publishedfileid": "5",
+          "result": 9
+        }
+      ]
+    }
+  }
+}

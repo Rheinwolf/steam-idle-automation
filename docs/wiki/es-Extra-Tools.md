@@ -61,6 +61,13 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Muchas opciones** en *Avanzado*: qué lista, cuántas al día, pausa, hora, qué avisos, cuántos días antes (`event_*` en `config.json`). Los dos programas comparten el progreso, nada se hace dos veces. Comprobado con un Steam simulado; los pasos con inicio de sesión aún no se han ejecutado en una cuenta real.
 - El móvil necesita la app 4.0.5 y muestra el mensaje en el idioma del programa del PC. El ayudante funciona en las ventanas de ambos programas, no en el modo servidor.
 
+## 📸 Capturas de pantalla y archivos de Workshop en una sola ventana (4.0.6)
+- **Todas las capturas de este PC:** ordenadas por juego, con vista previa, búsqueda, filtros y tamaño. Los nombres de los juegos salen de tu PC, así que también funciona sin conexión.
+- **Borrar con red de seguridad:** Steam debe estar cerrado, el programa pregunta antes y cada imagen va a una copia ZIP. Un clic lo devuelve todo, incluida la entrada en la lista de Steam.
+- **Exportar y añadir:** guarda imágenes como ZIP o carpeta con nombres legibles, o pon tus propias imágenes PNG y JPG en la lista de capturas de Steam. El programa no sube ni publica nada, eso lo haces tú en Steam.
+- **Workshop:** cada elemento descargado con nombre, tamaño y estado: actualizado, versión más nueva pendiente, falta, retirado de Workshop. Los restos de juegos que ya no están instalados van a la papelera tras preguntar.
+- **Opciones:** `shots_*` y `workshop_*` en `config.json`. Hasta ahora solo probado con carpetas de Steam inventadas, no con una real.
+
 ## 🔎 Búsqueda en la tienda (3.9.2)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).
 

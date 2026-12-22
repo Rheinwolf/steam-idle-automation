@@ -61,6 +61,13 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Many options** under *Advanced*: which queue, how many per day, pause, time of day, which messages, how many days before (`event_*` in `config.json`). Both programs share the progress, so nothing is done twice. Checked with a simulated Steam; the steps that need a login have not run on a real account yet.
 - The phone needs app version 4.0.5 and shows the message in the language of the PC program. The helper runs in the windows of both programs, not in server mode.
 
+## 📸 Screenshots and Workshop files in one window (4.0.6)
+- **Every screenshot on this PC:** sorted by game, with preview, search, filters and size. The game names come from your PC, so this works offline too.
+- **Deleting with a safety net:** Steam has to be closed, the program asks first, and every picture goes into a backup ZIP. One click brings it all back, including the entry in Steam's list.
+- **Export and add:** save pictures as a ZIP or folder with readable names, or put your own PNG and JPG pictures into Steam's screenshot list. Nothing is uploaded or published by the program, you do that yourself in Steam.
+- **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
+- **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
+
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

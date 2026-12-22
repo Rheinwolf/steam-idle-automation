@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | منفصل لكل حساب: `lists` = الألعاب المكتملة, `free` = سجل Free Packages, `targets` = إعدادات وقت اللعب والإنجازات, `library` = الاستثناءات ومرشحات المكتبة |
 | `account_start_steam` / `account_silent` / `account_go_online` | مفعّل / مفعّل / مفعّل | تشغيل Steam مجددًا بعد ذلك / تشغيل Steam مصغّرًا / إيقاف وضع عدم الاتصال في Steam للحساب |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | معطّل / 60 / 120 / 10 | إنهاء Steam بالقوة إذا لم يُغلق (قد تكون الحفظات السحابية ناقصة) / ثواني الانتظار حتى يُغلق Steam / ثواني انتظار تسجيل الدخول / عدد النسخ المحفوظة (0 = الكل) |
+| `shots_show` | `all` | لقطات الشاشة: `all` = كل الصور, `local` = غير المرفوعة فقط, `uploaded` = المرفوعة فقط, `unlisted` = غير الموجودة في قائمة Steam فقط |
+| `shots_sort` | `newest` | لقطات الشاشة – الترتيب: `newest` = الأحدث أولًا, `oldest` = الأقدم أولًا, `largest` = الأكبر أولًا, `smallest` = الأصغر أولًا |
+| `shots_double` / `workshop_double` | `open` / `web` | النقر المزدوج: `open` = فتح, `folder` = فتح المجلد, `steam` = مدير لقطات الشاشة في Steam / `web` = صفحة الورشة, `steam` = فتح في Steam, `folder` = فتح المجلد |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / مفعّل / معطّل | عرض المعاينة بالبكسل / القراءة عند فتح الصفحة / عرض كل حسابات Steam على هذا الجهاز |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / مفعّل / مفعّل | التصدير: `zip` = ملف ZIP واحد, `folder` = مجلد / تسمية الملفات حسب اللعبة والتاريخ / مجلد لكل لعبة |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | إضافة الصور: `file` = استخدام تاريخ الملف, `now` = استخدام تاريخ اليوم / جودة JPG بالنسبة المئوية / الضلع الأطول بالبكسل (0 = أقصى ما يسمح به Steam) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | مجلد النسخ الاحتياطية / عدد النسخ المحفوظة (0 = الكل) |
+| `workshop_show` / `workshop_titles` | `all` / مفعّل | الورشة: `all` = كل العناصر, `outdated` = ما ينتظر تحديثًا فقط, `problems` = ما فيه مشكلة فقط, `orphan` = الألعاب غير المثبَّتة فقط / سؤال Steam عن الأسماء وأحدث الإصدارات |
 | `event_mode` | `remind` (`off`, `auto`) | فعاليات Steam – ما يُسمح للتطبيق بفعله: `off` = لا شيء, `remind` = التذكير فقط (لا يغيّر شيئًا في Steam), `auto` = تصفح القائمة وأخذ العناصر المجانية تلقائيًا |
 | `event_queue_type` | `new` (`soon`, `releases`) | فعاليات Steam – أي قائمة: `new` = جديد لك, `soon` = قريبًا, `releases` = كل الإصدارات الجديدة |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | مفعّل / معطّل / مفعّل / مفعّل / مفعّل | فعاليات Steam – تصفح قائمة الاكتشاف عندما تمنح التخفيضات شيئًا مقابل ذلك / حتى بدون تخفيضات (لا يمنح شيئًا) / أخذ الملصق المجاني لليوم إن وُجد في التخفيضات / رسالة على هذا الكمبيوتر / رسالة على الهاتف |

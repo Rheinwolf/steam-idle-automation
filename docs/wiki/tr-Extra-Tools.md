@@ -61,6 +61,13 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
 - Telefonda 4.0.5 sürümü gerekir ve mesaj bilgisayardaki programın dilinde görünür. Yardımcı iki programın pencerelerinde çalışır, sunucu modunda çalışmaz.
 
+## 📸 Ekran görüntüleri ve Atölye dosyaları tek pencerede (4.0.6)
+- **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
+- **Güvenlik ağıyla silme:** Steam kapalı olmalı, program önce sorar ve her resim bir yedek ZIP'e girer. Tek tık her şeyi geri getirir, Steam'in listesindeki kayıt dahil.
+- **Dışa aktarma ve ekleme:** resimleri okunur adlarla ZIP veya klasör olarak kaydet ya da kendi PNG ve JPG resimlerini Steam'in ekran görüntüsü listesine koy. Program hiçbir şey yüklemez veya yayınlamaz, bunu Steam'de kendin yaparsın.
+- **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
+- **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
+
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

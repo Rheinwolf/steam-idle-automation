@@ -681,6 +681,24 @@ class Settings:
     savetab_backups: bool = True           # show backup count + date of the last backup
     savetab_sort: str = "name"             # name | modified | size | appid
     savetab_double: str = "edit"           # double-click: edit | places | folder | backup
+    # v4.0.6 screenshots and Workshop (see media_library.DEFAULTS)
+    shots_show: str = "all"                # all | local | uploaded | unlisted (missing in Steam's list)
+    shots_sort: str = "newest"             # newest | oldest | largest | smallest
+    shots_double: str = "open"             # double-click: open | folder | steam
+    shots_thumb_size: int = 160            # width of the previews, 80-400
+    shots_autoscan: bool = True            # read the folders the first time the page is opened
+    shots_all_accounts: bool = False       # every Steam account of this PC, not only the own one
+    shots_export_kind: str = "zip"         # zip | folder
+    shots_export_readable: bool = True     # "Game 2026-12-21 23-45-10.jpg" instead of Steam's numbers
+    shots_export_folders: bool = True      # one folder per game
+    shots_add_date: str = "file"           # own pictures: date of the file | now
+    shots_add_quality: int = 90            # own pictures: JPG quality, 50-100
+    shots_add_max_side: int = 0            # own pictures: longest side in pixels, 0 = as large as Steam allows
+    shots_backup_dir: str = ""             # deleted screenshots go here first; "" = data folder/screenshots
+    shots_backup_keep: int = 20            # 0 = keep all
+    workshop_show: str = "all"             # all | outdated | problems | orphan
+    workshop_double: str = "web"           # double-click: web | steam | folder
+    workshop_titles: bool = True           # ask Steam for names and newest versions (public, no login)
     # v4.0.0 plain-text savegames + cheat menu (see game_cheats.DEFAULTS)
     cheats_prefer: bool = True             # "Edit save" opens the plain view first when the game supports it
     cheats_only_library: bool = False      # list only games of the own library
@@ -823,6 +841,8 @@ class Settings:
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_saves_panel: bool = True             # Savegames: the options panel is open
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
+    qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
+    qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -962,6 +982,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import save_browser as _sb
         for key, value in _sb.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import media_library as _ml
+        for key, value in _ml.options_from(settings).items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

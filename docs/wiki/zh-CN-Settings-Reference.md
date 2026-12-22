@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | 每个账户分开保存: `lists` = 已完成的游戏, `free` = Free Packages 历史, `targets` = 游戏时长和成就设置, `library` = 排除项和库筛选 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 开 / 开 / 开 | 之后重新启动 Steam / 最小化启动 Steam / 为该账户关闭 Steam 离线模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 关 / 60 / 120 / 10 | Steam 无法关闭时强制结束（云存档可能不完整） / 等待 Steam 关闭的秒数 / 等待登录的秒数 / 保留的备份数（0 = 全部） |
+| `shots_show` | `all` | 截图: `all` = 所有图片, `local` = 仅未上传的, `uploaded` = 仅已上传的, `unlisted` = 仅 Steam 列表中缺少的 |
+| `shots_sort` | `newest` | 截图 – 顺序: `newest` = 最新的在前, `oldest` = 最旧的在前, `largest` = 最大的在前, `smallest` = 最小的在前 |
+| `shots_double` / `workshop_double` | `open` / `web` | 双击: `open` = 打开, `folder` = 打开文件夹, `steam` = Steam 截图管理器 / `web` = 创意工坊页面, `steam` = 在 Steam 中打开, `folder` = 打开文件夹 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 开 / 关 | 预览宽度（像素） / 打开页面时读取 / 显示这台电脑上的所有 Steam 账户 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 开 / 开 | 导出: `zip` = 一个 ZIP 文件, `folder` = 一个文件夹 / 按游戏和日期命名文件 / 每个游戏一个文件夹 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 添加图片: `file` = 使用文件的日期, `now` = 使用今天的日期 / JPG 质量（百分比） / 最长边（像素，0 = Steam 允许的最大值） |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 备份文件夹 / 保留的备份数（0 = 全部） |
+| `workshop_show` / `workshop_titles` | `all` / 开 | 创意工坊: `all` = 所有物品, `outdated` = 仅等待更新的, `problems` = 仅有问题的, `orphan` = 仅未安装的游戏 / 向 Steam 查询名称和最新版本 |
 | `event_mode` | `remind` (`off`, `auto`) | Steam 活动 – 允许应用做什么: `off` = 什么都不做, `remind` = 仅提醒（不更改 Steam 上的任何内容）, `auto` = 自动浏览队列并领取免费物品 |
 | `event_queue_type` | `new` (`soon`, `releases`) | Steam 活动 – 哪个队列: `new` = 为您推荐的新品, `soon` = 即将推出, `releases` = 所有新品 |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |

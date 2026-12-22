@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | アカウントごとに分けるもの: `lists` = 完了したゲーム, `free` = Free Packages の履歴, `targets` = プレイ時間と実績の設定, `library` = 除外とライブラリのフィルター |
 | `account_start_steam` / `account_silent` / `account_go_online` | オン / オン / オン | その後 Steam を再起動する / Steam を最小化して起動する / アカウントの Steam オフラインモードを解除する |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | オフ / 60 / 120 / 10 | Steam が終了しない場合は強制終了する（クラウドセーブが不完全になる可能性があります） / Steam の終了を待つ秒数 / サインインを待つ秒数 / 残すバックアップの数（0 = すべて） |
+| `shots_show` | `all` | スクリーンショット: `all` = すべての画像, `local` = 未アップロードのみ, `uploaded` = アップロード済みのみ, `unlisted` = Steam の一覧にないもののみ |
+| `shots_sort` | `newest` | スクリーンショット – 並び順: `newest` = 新しい順, `oldest` = 古い順, `largest` = 大きい順, `smallest` = 小さい順 |
+| `shots_double` / `workshop_double` | `open` / `web` | ダブルクリック: `open` = 開く, `folder` = フォルダーを開く, `steam` = Steam のスクリーンショット管理 / `web` = ワークショップのページ, `steam` = Steam で開く, `folder` = フォルダーを開く |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / オン / オフ | プレビューの幅（ピクセル） / ページを開いたら読み込む / この PC のすべての Steam アカウントを表示 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / オン / オン | エクスポート: `zip` = 1 つの ZIP ファイル, `folder` = フォルダー / ゲーム名と日付でファイル名を付ける / ゲームごとにフォルダーを分ける |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 画像の追加: `file` = ファイルの日付を使う, `now` = 今日の日付を使う / JPG の品質（%） / 長辺のピクセル数（0 = Steam の上限まで） |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | バックアップフォルダー / 残すバックアップの数（0 = すべて） |
+| `workshop_show` / `workshop_titles` | `all` / オン | ワークショップ: `all` = すべてのアイテム, `outdated` = 更新待ちのみ, `problems` = 問題のあるもののみ, `orphan` = 未インストールのゲームのみ / 名前と最新バージョンを Steam に問い合わせる |
 | `event_mode` | `remind` (`off`, `auto`) | Steam イベント – アプリに許可すること: `off` = 何もしない, `remind` = お知らせのみ（Steam 側は何も変えません）, `auto` = 自動でキューを巡回し、無料アイテムを受け取る |
 | `event_queue_type` | `new` (`soon`, `releases`) | Steam イベント – 対象のキュー: `new` = あなたへの新着, `soon` = 近日登場, `releases` = すべての新作 |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |

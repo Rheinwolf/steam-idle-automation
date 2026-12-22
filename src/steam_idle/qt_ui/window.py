@@ -28,6 +28,7 @@ from .free_page import FreePage
 from .glow import GlowOverlay
 from .live import Live
 from .log_page import LogPage
+from .media_page import MediaPage
 from .overview_page import OverviewPage
 from .saves_page import SavesPage
 from .settings_page import SettingsPage
@@ -313,6 +314,7 @@ class MainWindow(FluentWindow):
         self.free = FreePage(self)
         self.store = StorePage(self)
         self.saves = SavesPage(self)
+        self.media = MediaPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
@@ -321,6 +323,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")))
         self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")))
         self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")))
+        self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
@@ -396,6 +399,7 @@ class MainWindow(FluentWindow):
             self.last_wishlist = None
             self.overview.reread()
             self.free.sync()
+            self.media.forget()
             QTimer.singleShot(1500, self.steam_login.restore)
         if news.done:
             self.settings_page.sync()
@@ -467,7 +471,7 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free, self.store, self.saves) and page.isVisible():
+        if page in (self.overview, self.free, self.store, self.saves, self.media) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
@@ -481,7 +485,8 @@ class MainWindow(FluentWindow):
                    for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
                              self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
                              self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
-                             self.saves.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
+                             self.saves.panel.scrollDelagate, *self.media.delegates(),
+                             self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -506,6 +511,7 @@ class MainWindow(FluentWindow):
             self.free.apply_look()
             self.store.apply_look()
             self.saves.apply_look()
+            self.media.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()

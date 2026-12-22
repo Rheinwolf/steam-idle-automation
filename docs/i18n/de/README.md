@@ -283,6 +283,7 @@ steam-idle serve playtime
 | 4.0.3 | Ein animiertes Setup für Linux: beide Programme, x86_64 und ARM64 in einer Datei | ✅ |
 | 4.0.4 | Sammelkarten, Inventar und Community-Markt in einem Fenster: Preise, Edelstein-Werte, fehlende Karten, Verkaufen nur nach deinem Ja | ✅ |
 | 4.0.5 | Helfer für Steam-Events: was der Sale gratis gibt, was noch offen ist, Termine und Erinnerungen; Entdeckungsliste auf Wunsch | ✅ |
+| 4.0.6 | Screenshots verwalten (sichern, zurückholen, exportieren, hinzufügen) und Workshop-Dateien samt Resten deinstallierter Spiele | ✅ |
 
 ## Community
 

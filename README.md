@@ -290,6 +290,7 @@ steam-idle serve playtime
 | 4.0.3 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
 | 4.0.4 | Trading cards, inventory and Community Market in one window: prices, gem values, missing cards, selling only after your yes | ✅ |
 | 4.0.5 | Steam event helper: what the sale gives for free, what is still open, dates and reminders; discovery queue on request | ✅ |
+| 4.0.6 | Manage screenshots (backup, restore, export, add) and Workshop files, including leftovers of uninstalled games | ✅ |
 
 ## For developers
 

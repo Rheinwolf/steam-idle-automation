@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | हर खाते के लिए अलग: `lists` = पूरे हुए गेम, `free` = Free Packages का इतिहास, `targets` = खेल-समय और उपलब्धि सेटिंग्स, `library` = अपवाद और लाइब्रेरी फ़िल्टर |
 | `account_start_steam` / `account_silent` / `account_go_online` | चालू / चालू / चालू | बाद में Steam फिर शुरू करें / Steam को छोटा करके शुरू करें / खाते के लिए Steam का ऑफ़लाइन मोड बंद करें |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | बंद / 60 / 120 / 10 | Steam बंद न हो तो ज़बरदस्ती समाप्त करें (क्लाउड सेव अधूरे रह सकते हैं) / Steam के बंद होने तक प्रतीक्षा के सेकंड / साइन-इन की प्रतीक्षा के सेकंड / कितने बैकअप रखें (0 = सभी) |
+| `shots_show` | `all` | स्क्रीनशॉट: `all` = सभी तस्वीरें, `local` = केवल जो अपलोड नहीं हैं, `uploaded` = केवल अपलोड की हुई, `unlisted` = केवल जो Steam की सूची में नहीं हैं |
+| `shots_sort` | `newest` | स्क्रीनशॉट – क्रम: `newest` = सबसे नई पहले, `oldest` = सबसे पुरानी पहले, `largest` = सबसे बड़ी पहले, `smallest` = सबसे छोटी पहले |
+| `shots_double` / `workshop_double` | `open` / `web` | डबल-क्लिक: `open` = खोलें, `folder` = फ़ोल्डर खोलें, `steam` = Steam का स्क्रीनशॉट मैनेजर / `web` = वर्कशॉप पेज, `steam` = Steam में खोलें, `folder` = फ़ोल्डर खोलें |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / चालू / बंद | पूर्वावलोकन की चौड़ाई (पिक्सेल) / पेज खुलने पर पढ़ें / इस पीसी के सभी Steam खाते दिखाएँ |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / चालू / चालू | निर्यात: `zip` = एक ZIP फ़ाइल, `folder` = एक फ़ोल्डर / फ़ाइलों के नाम गेम और तारीख के अनुसार रखें / हर गेम का अलग फ़ोल्डर |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | तस्वीरें जोड़ना: `file` = फ़ाइल की तारीख इस्तेमाल करें, `now` = आज की तारीख इस्तेमाल करें / JPG गुणवत्ता (प्रतिशत) / सबसे लंबी भुजा पिक्सेल में (0 = जितना Steam अनुमति दे) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | बैकअप फ़ोल्डर / रखे जाने वाले बैकअप (0 = सभी) |
+| `workshop_show` / `workshop_titles` | `all` / चालू | वर्कशॉप: `all` = सभी आइटम, `outdated` = केवल जिनका अपडेट बाकी है, `problems` = केवल जिनमें समस्या है, `orphan` = केवल इंस्टॉल न किए गए गेम / Steam से नाम और नवीनतम संस्करण पूछें |
 | `event_mode` | `remind` (`off`, `auto`) | Steam इवेंट – ऐप क्या कर सकता है: `off` = कुछ नहीं, `remind` = सिर्फ़ याद दिलाए (Steam पर कुछ नहीं बदलता), `auto` = खुद कतार देखे और मुफ़्त आइटम ले |
 | `event_queue_type` | `new` (`soon`, `releases`) | Steam इवेंट – कौन-सी कतार: `new` = आपके लिए नया, `soon` = जल्द आ रहा है, `releases` = सभी नई रिलीज़ |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | चालू / बंद / चालू / चालू / चालू | Steam इवेंट – जब सेल इसके बदले कुछ दे, तब डिस्कवरी कतार देखें / सेल के बिना भी (कुछ नहीं मिलता) / अगर सेल में हो, तो दिन का मुफ़्त स्टिकर लें / इस PC पर संदेश / फ़ोन पर संदेश |

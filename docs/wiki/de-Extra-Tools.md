@@ -61,6 +61,13 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
 - Das Handy braucht die App ab Version 4.0.5 und zeigt die Meldung in der Sprache des PC-Programms. Der Helfer läuft in den Fenstern beider Programme, nicht im Server-Modus.
 
+## 📸 Screenshots und Workshop-Dateien in einem Fenster (4.0.6)
+- **Alle Screenshots dieses PCs:** nach Spiel sortiert, mit Vorschau, Suche, Filtern und Größe. Die Spielnamen kommen von deinem PC, das klappt also auch offline.
+- **Löschen mit Netz und doppeltem Boden:** Steam muss geschlossen sein, das Programm fragt vorher, und jedes Bild landet in einer Sicherungs-ZIP. Ein Klick holt alles zurück, samt Eintrag in Steams Liste.
+- **Exportieren und hinzufügen:** Bilder als ZIP oder Ordner mit lesbaren Namen speichern oder eigene PNG- und JPG-Bilder in Steams Screenshot-Liste legen. Das Programm lädt nichts hoch und veröffentlicht nichts, das machst du selbst in Steam.
+- **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
+- **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
+
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

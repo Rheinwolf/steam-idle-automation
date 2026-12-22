@@ -34,6 +34,14 @@
 | `account_parts` | `lists, free, targets, library` | 每個帳戶分開儲存: `lists` = 已完成的遊戲, `free` = Free Packages 歷史, `targets` = 遊戲時數和成就設定, `library` = 排除項目和收藏庫篩選 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 開 / 開 / 開 | 之後重新啟動 Steam / 最小化啟動 Steam / 為該帳戶關閉 Steam 離線模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 關 / 60 / 120 / 10 | Steam 無法關閉時強制結束（雲端存檔可能不完整） / 等待 Steam 關閉的秒數 / 等待登入的秒數 / 保留的備份數（0 = 全部） |
+| `shots_show` | `all` | 擷圖: `all` = 所有圖片, `local` = 僅未上傳的, `uploaded` = 僅已上傳的, `unlisted` = 僅 Steam 清單中缺少的 |
+| `shots_sort` | `newest` | 擷圖 – 順序: `newest` = 最新的在前, `oldest` = 最舊的在前, `largest` = 最大的在前, `smallest` = 最小的在前 |
+| `shots_double` / `workshop_double` | `open` / `web` | 按兩下: `open` = 開啟, `folder` = 開啟資料夾, `steam` = Steam 擷圖管理員 / `web` = 工作坊頁面, `steam` = 在 Steam 中開啟, `folder` = 開啟資料夾 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 開 / 關 | 預覽寬度（像素） / 開啟頁面時讀取 / 顯示這台電腦上的所有 Steam 帳戶 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 開 / 開 | 匯出: `zip` = 一個 ZIP 檔案, `folder` = 一個資料夾 / 依遊戲和日期命名檔案 / 每款遊戲一個資料夾 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 新增圖片: `file` = 使用檔案的日期, `now` = 使用今天的日期 / JPG 品質（百分比） / 最長邊（像素，0 = Steam 允許的最大值） |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 備份資料夾 / 保留的備份數（0 = 全部） |
+| `workshop_show` / `workshop_titles` | `all` / 開 | 工作坊: `all` = 所有物品, `outdated` = 僅等待更新的, `problems` = 僅有問題的, `orphan` = 僅未安裝的遊戲 / 向 Steam 查詢名稱和最新版本 |
 | `event_mode` | `remind` (`off`, `auto`) | Steam 活動 – 允許應用程式做什麼: `off` = 什麼都不做, `remind` = 僅提醒（不更改 Steam 上的任何內容）, `auto` = 自動瀏覽佇列並領取免費物品 |
 | `event_queue_type` | `new` (`soon`, `releases`) | Steam 活動 – 哪個佇列: `new` = 為您推薦的新品, `soon` = 即將推出, `releases` = 所有新品 |
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
