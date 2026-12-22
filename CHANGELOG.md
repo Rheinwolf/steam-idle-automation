@@ -33,6 +33,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **A real plugin:** an extension for the Claude app (`.mcpb`, one click) and a plugin for Claude Code (marketplace `Rheinwolf/steam-idle-automation`). It never keeps the program open, so it no longer gets in the way of updates. The newest file is attached to every release, with its own download link.
 - **More options** under *Advanced*: which tools an AI may use, entries per answer, wrong keys until the lock, lock time, test button. The newest MCP version (2026-07-28) is supported next to the older ones.
 - **Status line, `/sia-reload`, survives updates:** Claude Code shows *Steam Idle Automation loaded and running* with a small overview (17 languages, `/sia-bar` for the options). `/sia-reload` pings the program and Claude comments live, in your language, on what works. Plugin and extension keep running through an update and reconnect by themselves, and they explain the program to a Claude that does not know it.
+- **Clearer release page:** the download table has one box for the Setup and one for the Portable next to each platform, with links and a short description. Every program and the phone app have their own section again; if nothing is new there, one sentence says so.
 
 ## [3.9.7] – 2026-12-21
 
@@ -62,6 +63,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Playtests are a type of their own:** switched off by default. Open playtests are joined directly, closed ones are only requested if you allow it. They do not count towards Steam's activation limit.
 - **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
 - **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
+- **Tidier release page:** each platform has one row with a Setup and a Portable box. New is one `…-Portable.zip` per platform with both programs. Mac and iPhone files follow after the release.
 
 ## [3.9.3] – 2026-12-21
 

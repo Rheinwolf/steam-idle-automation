@@ -33,6 +33,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Prawdziwa wtyczka:** rozszerzenie dla aplikacji Claude (`.mcpb`, jedno kliknięcie) i wtyczka dla Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nigdy nie trzyma programu otwartego, więc nie przeszkadza już w aktualizacjach. Najnowszy plik jest dołączony do każdego wydania, z własnym linkiem.
 - **Więcej opcji** w sekcji *Zaawansowane*: z jakich narzędzi może korzystać AI, wpisy na odpowiedź, błędne klucze do blokady, czas blokady, przycisk testu. Najnowsza wersja MCP (2026-07-28) działa obok starszych.
 - **Wiersz stanu, `/sia-reload`, odporność na aktualizacje:** Claude Code pokazuje *Steam Idle Automation wczytany i działa* z małym przeglądem (17 języków, opcje przez `/sia-bar`). `/sia-reload` odzywa się do programu, a Claude na żywo, w Twoim języku, komentuje, co działa. Wtyczka i rozszerzenie przetrwają aktualizację, same łączą się ponownie i objaśniają program Claude'owi, który go nie zna.
+- **Czytelniejsza strona wydania:** obok każdej platformy tabela pobierania ma pole dla Setupu i pole dla wersji Portable, z linkami i krótkim opisem. Każdy program i aplikacja na telefon znów mają własną sekcję; jeśli nie ma tam nic nowego, mówi o tym jedno zdanie.
 
 ## [3.9.7] – 2026-12-21
 
@@ -62,6 +63,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
 - **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
+- **Przejrzystsza strona wydania:** każda platforma ma jeden wiersz z polem Setup i polem Portable. Nowość: jeden plik `…-Portable.zip` na platformę z oboma programami. Pliki dla Maca i iPhone'a pojawiają się po wydaniu.
 
 ## [3.9.3] – 2026-12-21
 

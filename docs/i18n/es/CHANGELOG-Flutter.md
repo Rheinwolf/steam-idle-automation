@@ -43,7 +43,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 ## [3.9.3] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Pruebas:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 
@@ -225,6 +225,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Dos recuentos, cada uno se puede activar o desactivar:** *Toda la biblioteca* suma cada logro de cada juego que posees (como antes). *Como el perfil de Steam* deja fuera los juegos cuya página de la tienda dice «Steam is learning about this game»: Steam no los cuenta en las cifras de logros y juegos completados del perfil, por eso el perfil mostraba menos. Ambos interruptores están en Ajustes junto a *Desbloqueo natural*; *¿Por qué dos números?* lo explica en detalle.
 - **Cómo lo averigua la aplicación:** más de 100 logros o cromos de Steam siempre cuentan; si no, se lee la página de la tienda una vez (una página cada 2 segundos, para que Steam nunca bloquee) y se recuerda en `profile_features_cache.json` (compartido por ambos programas).
 - **Pruebas:** 4 pruebas nuevas (`profile_features_test.dart`), 226 en total.
+
 ## [3.5.1] – 2026-12-20
 
 ### Añadido – Objetivo combinado: juegos de pago por precio, el resto por tiempo de juego
@@ -239,6 +240,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Una sola hora de fin para todo:** Un nuevo mosaico *Total (todos los modos)* en las vistas Tiempo de juego, Logros y Free Packages te dice cuánto falta hasta que Free Packages lo haya reclamado todo, todos los logros estén desbloqueados y cada juego haya alcanzado sus horas objetivo. Los modos funcionan a la vez, así que no es la suma de los tres ETA, sino el momento en que termina el modo más lento: el *cuello de botella*, indicado junto a la fecha.
 - **Calculado en paralelo:** los juegos reclamados llegan a la velocidad medida de Free Packages, un juego con logros primero se desbloquea y luego se idlea, Logros y Tiempo de juego mantienen sus propios límites y comparten los 32 puestos de Steam. Tu ritmo diario convierte el tiempo de ejecución en una fecha real. Si no hay nada en marcha, muestra una vista previa de los pasos de Free Packages marcados. Pasa el ratón por encima para ver el cálculo paso a paso.
 - **Pruebas:** 12 pruebas nuevas (`total_eta_test.dart`, los mismos casos que el programa Python), 218 en total.
+
 ## [3.4.9] – 2026-12-20
 
 ### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes
@@ -370,6 +372,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Nueva página Estadísticas:** títulos, jugados vs. nunca iniciados, tiempo total, media y mediana por juego jugado, un gráfico de distribución del tiempo de juego y tus juegos más jugados. Logros: desbloqueados del total, juegos perfectos, juegos empezados y progreso medio.
 - **Valor de la cuenta como SteamDB:** valor de tu biblioteca a precio normal, precio actual y precio más bajo de la historia (clave de IsThereAnyDeal), valor de los juegos nunca jugados, tu precio por hora global, cuántos juegos ya redondean a 0,00 €/h y dos listas: horas más caras y juegos casi a 0,00 €/h. *Cargar precios* obtiene precios de la tienda sin clave API; los precios propios siempre ganan.
 - **Pruebas:** 5 pruebas nuevas (`stats_dashboard_test.dart`), 164 en total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Seguridad – Actualizaciones y mando del móvil más seguros
@@ -416,6 +419,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Partidas guardadas:** un nuevo botón en Ajustes muestra cada juego con partidas de Steam Cloud en este PC (archivos, tamaño, último cambio). Haz copia de los juegos elegidos o de todos como archivos ZIP en la carpeta que quieras, conserva las N más recientes por juego y restaura cualquier copia. Para llevarlas a otro PC, copia la carpeta, elígela allí y restaura. Ambas apps usan el mismo formato ZIP.
 - **Restauración segura:** antes de cada restauración se copian primero los archivos actuales (estas copias de seguridad nunca se borran), los archivos que no están en la copia se quedan, las rutas inseguras de un ZIP se rechazan y la app avisa si Steam sigue abierto.
 - **Pruebas:** 5 pruebas nuevas (`savegames_test.dart`), 134 en total.
+
 ## [3.2.1] – 2026-12-19
 
 ### Seguridad – Control remoto móvil cifrado
