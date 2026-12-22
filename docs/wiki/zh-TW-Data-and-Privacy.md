@@ -25,6 +25,7 @@
 | `own_prices.json` | 你自己的價格（每小時價格目標） |
 | `own_times.json` (4.0.7) | 你自己填寫的破關時間 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
+| `free_live.json` (4.2.7) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |

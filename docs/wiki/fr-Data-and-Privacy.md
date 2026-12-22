@@ -25,6 +25,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `own_prices.json` | vos propres prix (cible prix par heure) |
 | `own_times.json` (4.0.7) | vos propres temps de jeu pour finir un jeu |
 | `free_watch.json`, `wishlist_alerts.json` | mémoire du veilleur et de l'alerte promo |
+| `free_live.json` (4.2.7) | trouvailles en direct et paquets gratuits pas encore sortis (liste des changements de Steam) |
 | `keys_redeemed.json` | clés activées, **masquées** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
 | `steam_idle.log` (+ parties) | fichier journal |

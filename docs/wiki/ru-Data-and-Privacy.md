@@ -25,6 +25,7 @@
 | `own_prices.json` | ваши собственные цены (цель «цена за час») |
 | `own_times.json` (4.0.7) | ваше собственное время прохождения |
 | `free_watch.json`, `wishlist_alerts.json` | память наблюдателя и сигнала скидки |
+| `free_live.json` (4.2.7) | находки и ещё не вышедшие бесплатные пакеты (список изменений Steam) |
 | `keys_redeemed.json` | активированные ключи, **замаскированы** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | сертификат пульта с телефона |
 | `steam_idle.log` (+ части) | файл журнала |

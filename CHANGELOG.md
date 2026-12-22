@@ -16,6 +16,21 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Every 5 minutes means every 5 minutes:** the fixed time with day, hour and minute is gone. If you had chosen it, the interval next to it now applies.
 - **Only what counts:** the classic window hides update options that have no effect with your choice.
 
+## [4.2.7] – 2026-12-22
+
+### New – New free packages live from Steam
+- **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
+- **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.
+- **Free, but not out yet:** such packages are remembered and added once they are released. What was missed while the program was closed is made up for at the next start.
+- **You decide:** eight options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
+
+## [4.2.6] – 2026-12-22
+
+### Added – One place for all folders
+- **Every folder at its own place:** settings and progress, caches, store pictures, savegame backups, screenshots and log files stand in one overview. Each can have a place of its own, or all of them go into one folder. *Default* brings each one back at any time.
+- **Copy, compare, only then delete:** choose the new places and confirm. The program copies every file, compares the copy with the original and deletes the original only after that. If anything goes wrong, everything stays where it was. For settings and caches the program restarts once; running games keep going.
+- **Ready for a new installation:** if the chosen folder already holds settings or caches of the program, it asks whether to use them or to set them aside. Caches on another drive can so be used again after Windows was installed anew.
+
 ## [4.2.5] – 2026-12-22
 
 ### Fixed – Playtime is counted once

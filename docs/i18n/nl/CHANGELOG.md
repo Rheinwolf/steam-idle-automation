@@ -16,6 +16,21 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat.
 - **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
 
+## [4.2.7] – 2026-12-22
+
+### Nieuw – Nieuwe gratis pakketten live van Steam
+- **Minuten in plaats van de volgende zoekronde:** Steam houdt een openbare lijst bij van alles wat in de winkel verandert. Het programma leest die nu elke vijf minuten, en een nieuw gratis pakket komt vooraan in de rij van Free Packages, vóór de duizenden die al wachten. Tot nu toe dook het pas op als de hele lijst opnieuw werd doorzocht.
+- **Zonder aanmelden:** de lijst wordt anoniem gelezen, zonder je account, naam of wachtwoord. Alleen voor het ophalen is zoals altijd je Steam-login nodig.
+- **Gratis, maar nog niet uit:** zulke pakketten worden onthouden en toegevoegd zodra ze verschijnen. Wat gebeurde terwijl het programma dicht was, wordt bij de volgende start ingehaald.
+- **Jij beslist:** acht opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
+
+## [4.2.6] – 2026-12-22
+
+### Nieuw – Eén plek voor alle mappen
+- **Elke map op zijn eigen plek:** instellingen en voortgang, caches, winkelafbeeldingen, back-ups van savegames, screenshots en logbestanden staan in één overzicht. Elk kan een eigen plek hebben, of alles gaat in één map. *Standaard* haalt elk ervan op elk moment terug.
+- **Kopiëren, vergelijken en pas dan wissen:** kies de nieuwe plekken en bevestig. Het programma kopieert elk bestand, vergelijkt de kopie met het origineel en wist het origineel pas daarna. Gaat er iets mis, dan blijft alles waar het was. Voor instellingen en caches start het programma één keer opnieuw; lopende games gaan door.
+- **Klaar voor een nieuwe installatie:** staan er in de gekozen map al instellingen of caches van het programma, dan vraagt het of het die moet gebruiken of opzij moet leggen. Zo zijn caches op een andere schijf na een nieuwe installatie van Windows weer te gebruiken.
+
 ## [4.2.5] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld

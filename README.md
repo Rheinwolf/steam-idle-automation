@@ -310,6 +310,8 @@ steam-idle serve playtime
 | 4.2.3 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
 | 4.2.4 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
+| 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
+| 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
 | 4.2.8 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
 
 ## For developers

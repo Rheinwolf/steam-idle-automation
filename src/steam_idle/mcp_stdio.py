@@ -52,7 +52,7 @@ def data_dir() -> Path:
         if safe:
             return Path(safe)
     from . import config as cfg
-    return cfg.DATA_DIR
+    return cfg.resolve_data_dir()        # this process may live longer than the folder it started with
 
 
 def config_file(folder: Optional[Path] = None) -> Optional[Path]:

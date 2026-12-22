@@ -10,6 +10,18 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
+## [4.2.7] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +23 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+
+## [4.2.6] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

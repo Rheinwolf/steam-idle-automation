@@ -25,6 +25,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (4.0.7) | twoje własne czasy ukończenia |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
+| `free_live.json` (4.2.7) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
 | `steam_idle.log` (+ części) | plik dziennika |
