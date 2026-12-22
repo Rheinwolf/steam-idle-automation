@@ -436,7 +436,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
-  // v4.0.3: switching between Steam accounts
+  // v4.0.2: switching between Steam accounts
   AccOptions _accOpts = AccOptions.defaults;
   bool _accBusy = false;
   String _accStatus = '';
@@ -3289,7 +3289,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
-  // -- Switching between Steam accounts (v4.0.3) ---------------------------------
+  // -- Switching between Steam accounts (v4.0.2) ---------------------------------
   /// Nothing may start while the account changes.
   bool _accBlocked() {
     if (_accBusy) _showToast(accT('acc_busy'));
@@ -7347,7 +7347,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (!_accRecovered) {
         _accRecovered = true;
         final store = ProfileStore(ConfigStore.activeDataDir());
-        await store.recover(); // v4.0.3: finish an account switch that a crash interrupted
+        await store.recover(); // v4.0.2: finish an account switch that a crash interrupted
         _accActive = await store.active();
       }
       final userState = await ConfigStore.loadReadOnly(asBaseline: true);
@@ -15843,7 +15843,7 @@ class _PreviewShellState extends State<PreviewShell>
           _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
             AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),
-          // Card 13 (v4.0.3): switching between Steam accounts
+          // Card 13 (v4.0.2): switching between Steam accounts
           _settingsCard(p, '👥 ${accT('acc_title')}', [
             AccountsCard(
               palette: p,
