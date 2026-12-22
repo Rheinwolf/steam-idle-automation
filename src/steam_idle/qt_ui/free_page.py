@@ -8,7 +8,7 @@ from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QPoint, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (Action, CaptionLabel, ComboBox, DropDownPushButton, FluentIcon as FIF,
@@ -22,9 +22,9 @@ from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CL
                             normalize_view_sort, status_tab_of)
 from ..store_userdata import base_appid_from_reason
 from . import market_dialog, tool_dialogs as tools
-from .common import ask, guard_wheel, mnemonic_safe, plain, tell
+from .common import flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
-from .side_panel import name_of
+from .side_panel import RoomForList, name_of
 from .tables import Column, ListTable, StatCard
 from .tool_dialogs import AMBER, GREEN, GREY, RED
 
@@ -82,11 +82,13 @@ class FreePage(QWidget):
 
         top = QHBoxLayout()
         top.setSpacing(8)
-        top.addWidget(TitleLabel(plain(t("view_free")), self))
+        title = TitleLabel(plain(t("view_free")), self)
+        title.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        top.addWidget(title)
         top.addSpacing(8)
         self.badge = CaptionLabel("", self)
-        top.addWidget(self.badge)
-        top.addStretch(1)
+        self.badge.setWordWrap(True)        # two lines rather than half a sentence
+        top.addWidget(self.badge, 1)
         self.login_btn = PushButton(FIF.PEOPLE, "", self)
         self.login_btn.clicked.connect(lambda: win.steam_login.sign_in())
         top.addWidget(self.login_btn)
@@ -135,8 +137,7 @@ class FreePage(QWidget):
             label.setWordWrap(True)
             root.addWidget(label)
 
-        row = QHBoxLayout()
-        row.setSpacing(8)
+        row = flow_row()
         self.tabs = SegmentedWidget(self)
         for tab in STATUS_TABS:
             self.tabs.addItem(tab, t(f"free_tab_{tab}", n=0), lambda k=tab: self.set_tab(k))
@@ -145,15 +146,18 @@ class FreePage(QWidget):
         self.retry_btn = PushButton(FIF.UPDATE, name_of(t, "free_skipped_retry_all").rstrip(" ▾"), self)
         self.retry_btn.clicked.connect(self._retry_menu)
         row.addWidget(self.retry_btn)
-        row.addStretch(1)
-        row.addWidget(CaptionLabel(t("free_view_sort_label"), self))
-        self.sort = ComboBox(self)
+        pair = QWidget(self)        # the label and its box stay side by side
+        pair_row = QHBoxLayout(pair)
+        pair_row.setContentsMargins(0, 0, 0, 0)
+        pair_row.addWidget(CaptionLabel(t("free_view_sort_label"), pair))
+        self.sort = ComboBox(pair)
         self.sort.addItems([plain(t(f"free_view_sort_{k}")) for k in VIEW_SORTS])
         self.sort.currentIndexChanged.connect(self._sort_changed)
         self.sort.activated.connect(self._sort_chosen)
         self._sort_was = -1
         guard_wheel(self.sort)
-        row.addWidget(self.sort)
+        pair_row.addWidget(self.sort)
+        row.addWidget(pair)
         root.addLayout(row)
 
         self.list = ListTable((
@@ -173,6 +177,7 @@ class FreePage(QWidget):
         outer.addLayout(root, 1)
         self.panel = FilterPanel(self, win)
         self.panel.setVisible(self.filter_btn.isChecked())
+        self.room = RoomForList(self, self.panel, self.filter_btn)
         self.panel.preset_used.connect(self.sync)
         outer.addWidget(self.panel)
 

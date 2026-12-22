@@ -10,6 +10,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, Optional
 
+from . import button_rows
 from . import game_cheats as gc
 from . import game_mods, play_detect, save_editor
 from .save_tools import install_folder
@@ -98,6 +99,7 @@ class CheatWindow:
         for k in reversed(BASIC):
             ttk.Checkbutton(bottom, text=self.tx(k.replace("cheats_", "opt_")), variable=self.v_opts[k],
                             command=self._options_changed).pack(side="right", padx=(0, 12))
+        button_rows.wrap(bottom)
         ttk.Label(frame, textvariable=self.status, style="Muted.TLabel", wraplength=1120,
                   justify="left").pack(side="bottom", anchor="w", pady=(6, 0))
         self.adv = ttk.LabelFrame(frame, text=self.tx("advanced"), padding=6)

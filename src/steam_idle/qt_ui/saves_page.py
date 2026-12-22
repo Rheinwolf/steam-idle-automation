@@ -23,7 +23,7 @@ from ..save_tools import EDITOR_FOLDER, Saves, SaveTools, folder_of
 from ..storage import human_size
 from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
 from .save_editor_dialog import SaveEditorDialog
-from .side_panel import SidePanel, name_of
+from .side_panel import RoomForList, SidePanel, name_of
 from .tables import Column, ListTable
 from .tool_dialogs import GREY, ToolDialog
 
@@ -262,6 +262,7 @@ class SavesPage(QWidget):
         outer.addLayout(root, 1)
         self.panel = SavesPanel(self, win)
         self.panel.setVisible(self.panel_btn.isChecked())
+        self.room = RoomForList(self, self.panel, self.panel_btn)
         self.panel.shown.connect(self.render_rows)
         self.panel.searched.connect(lambda: self._changed.start())
         outer.addWidget(self.panel)

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, config as cfg, schedule, store_search as ss, wishlist
+from . import card_farming as cf, config as cfg, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
@@ -204,7 +204,8 @@ class ExtrasMixin:
         stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_cards_"))
 
         def start(game: cf.CardGame) -> Optional[Job]:
-            if not self.slot_pool.try_acquire(game.appid, CARDS):
+            if not self.slot_pool.wait_acquire(game.appid, CARDS, slot_share.ask_seconds(self.settings),
+                                               lambda: farmer.stopping or farmer.paused):
                 return None
             try:
                 return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir, lambda _job, _line: None,

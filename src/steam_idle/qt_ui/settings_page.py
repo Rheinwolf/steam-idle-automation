@@ -93,7 +93,7 @@ class Row(QWidget):
         box = ComboBox(self)
         values = [v for v, _k in self.field.choices]
         box.addItems([plain(sf.choice_text(self.page.t, k)) for _v, k in self.field.choices])
-        box.setMaximumWidth(330)
+        box.setMaximumWidth(560)      # the longest choices (French, Russian) need about 520
         box.setMinimumWidth(170)
         self._show = lambda v: box.setCurrentIndex(values.index(v) if v in values else 0)
         box.currentIndexChanged.connect(lambda i: self.commit(values[i]) if i >= 0 else None)

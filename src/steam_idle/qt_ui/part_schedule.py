@@ -231,7 +231,7 @@ class ScheduleRules(Part):
             options = [o for o in schedule.OUTSIDE if mode in schedule.PAUSABLE or o != "pause"]
             box = ComboBox(self)
             box.addItems([plain(t("schedule_outside_" + o)) for o in options])
-            box.setMaximumWidth(300)
+            box.setMaximumWidth(420)
             box.setAccessibleName(name)
             box.currentIndexChanged.connect(lambda k, m=mode, o=options: self.set_mode(m, outside=o[k]))
             sw = SwitchButton(self)

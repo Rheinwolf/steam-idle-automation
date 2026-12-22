@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.7.0] – 2026-12-22
+
+### Fixed – Functions that got in each other's way
+- **Trading cards get their place again:** with *Shared places* on, Playtime kept every place and the card run waited forever. Now a playtime game makes room for it.
+- **Switching *Shared places* off works at once:** the extra playtime games stop. Before, up to 32 kept running although the normal limit was lower.
+- **Target changed while the library loads:** the program now asks again for the new target. Before, the games could run with the old target or without one.
+
 ## [1.6.9] – 2026-12-22
 
 ### Added – Games from the Steam family

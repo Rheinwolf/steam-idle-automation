@@ -31,7 +31,7 @@ from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
 from ..event_desk import EventDesk
 from ..free_engine import FreeEngine
 from ..freepackages import FreeItem
-from ..headless import ACHIEVEMENTS, PLAYTIME, TICK_SECONDS, Engine, Options
+from ..headless import ACHIEVEMENTS, LOAD_KEYS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
@@ -47,9 +47,6 @@ QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page",
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
-RELOAD_KEYS = {"api_key", "steam_id", "steam_path", "extra_appids", "target_mode", "price_source", "price_goal",
-               "price_max_hours", "price_country", "itad_key", "igdb_client_id", "igdb_client_secret",
-               "family_enabled", "family_show_all", "family_playtime", "family_refresh_hours", *beat_times.DEFAULTS}
 
 
 @dataclass(frozen=True)
@@ -301,11 +298,11 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
             self._refund_guard(self.games, True)
-        if keys & RELOAD_KEYS and self.games is not None:
+        if keys & LOAD_KEYS and self.games is not None:
             self._load_library(lambda _games: self._retarget(), silent=True)
         elif keys & TARGET_KEYS:
             self._retarget()
-        if self.games is not None and not keys & RELOAD_KEYS and any(k.startswith("family_") for k in keys):
+        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith("family_") for k in keys):
             self._family_rules(True)
             self._retarget()
         if keys & {"playtime_order", "achievements_order"}:

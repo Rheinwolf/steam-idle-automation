@@ -24,7 +24,7 @@ from ..engine_catalog import num
 from ..media_tools import MediaTools, Workshop
 from ..storage import human_size
 from .common import apply_scrolling, ask, in_background, mnemonic_safe, open_path, plain, tell
-from .side_panel import SidePanel, name_of
+from .side_panel import RoomForList, SidePanel, name_of
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREY, RED, ToolDialog
 
@@ -453,6 +453,7 @@ class MediaPage(QWidget):
         outer.addLayout(root, 1)
         self.panel = MediaPanel(self, win)
         self.panel.setVisible(self.panel_btn.isChecked())
+        self.room = RoomForList(self, self.panel, self.panel_btn)
         self.panel.shown.connect(self._look_changed)
         self.panel.searched.connect(self._rescan)
         outer.addWidget(self.panel)

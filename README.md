@@ -297,6 +297,7 @@ steam-idle serve playtime
 | 1.6.7 | Flutter program: usable right after an update, running games stay visible, window opens on the right monitor | ✅ |
 | 1.6.8 | Missing game pictures filled in from Steam and SteamGridDB, pictures in the Python library list | ✅ |
 | 1.6.9 | Steam family: borrowed games with their owner and careful rules for idling them | ✅ |
+| 1.7.0 | All new functions tested together: shared places, small windows and leftover German texts fixed | ✅ |
 
 ## For developers
 

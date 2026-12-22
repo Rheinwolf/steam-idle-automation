@@ -285,6 +285,7 @@ steam-idle serve playtime
 | 1.6.7 | Flutter programı: güncellemeden hemen sonra kullanılabilir, çalışan oyunlar görünür kalır, pencere doğru monitörde açılır | ✅ |
 | 1.6.8 | Eksik oyun resimleri Steam ve SteamGridDB'den, Python kütüphane listesinde resimler | ✅ |
 | 1.6.9 | Steam ailesi: sahipleriyle ödünç oyunlar ve idle için dikkatli kurallar | ✅ |
+| 1.7.0 | Tüm yeni işlevler birlikte test edildi: ortak yerler, küçük pencereler ve kalan Almanca metinler düzeltildi | ✅ |
 
 ## Topluluk
 

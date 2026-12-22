@@ -20,7 +20,7 @@ from .. import catalog, store_search as ss
 from ..engine_catalog import CatalogStatus, num
 from ..library import own_appids
 from .common import NameDialog, TextDialog, guard_wheel, in_background, mnemonic_safe, plain, tell
-from .side_panel import name_of
+from .side_panel import RoomForList, name_of
 from .store_filters import KIND_CHOICES, StorePanel
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY
@@ -172,6 +172,7 @@ class StorePage(QWidget):
         outer.addLayout(root, 1)
         self.panel = StorePanel(self, win)
         self.panel.setVisible(self.filter_btn.isChecked())
+        self.room = RoomForList(self, self.panel, self.filter_btn)
         self.panel.filtered.connect(self._filtered)
         self.panel.looked.connect(self._looked)
         outer.addWidget(self.panel)

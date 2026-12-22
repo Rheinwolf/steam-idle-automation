@@ -5,7 +5,7 @@ import contextlib
 import io
 from typing import Any, Callable, Iterable
 
-from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidgetItem, QSizePolicy, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -96,6 +96,45 @@ class PickDialog(MessageBoxBase):
     def chosen(self) -> list[int]:
         items = (self.list.item(i) for i in range(self.list.count()))
         return sorted(it.data(Qt.ItemDataRole.UserRole) for it in items if it.checkState() == Qt.CheckState.Checked)
+
+
+NARROW = 1000            # a page narrower than this has no room for a list and a panel side by side
+
+
+class RoomForList(QObject):
+    """Folds the panel beside a list away while the page is narrow, and brings it back when it is wide again.
+
+    Only the view changes, not the saved choice. A click on the button still opens the panel.
+    """
+
+    def __init__(self, page: QWidget, panel: QWidget, button) -> None:
+        super().__init__(page)
+        self.page, self.panel, self.button = page, panel, button
+        self.narrow = False
+        self.folded = False
+        page.installEventFilter(self)
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802
+        if event.type() == QEvent.Type.Resize and obj is self.page:
+            narrow = event.size().width() < NARROW
+            if narrow != self.narrow:
+                self.narrow = narrow
+                QTimer.singleShot(0, self, self.fit)
+        return False
+
+    def fit(self) -> None:
+        if self.narrow and self.button.isChecked():
+            self.folded = True
+            self._show(False)
+        elif not self.narrow and self.folded:
+            self.folded = False
+            self._show(True)
+
+    def _show(self, on: bool) -> None:
+        self.button.blockSignals(True)
+        self.button.setChecked(on)
+        self.button.blockSignals(False)
+        self.panel.setVisible(on)
 
 
 TITLE_WIDTH = 250       # a longer heading would push the whole column out of view

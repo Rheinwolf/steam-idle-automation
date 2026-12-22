@@ -285,6 +285,7 @@ steam-idle serve playtime
 | 1.6.7 | Programa Flutter: utilizable justo después de una actualización, juegos en marcha siempre visibles, ventana en el monitor correcto | ✅ |
 | 1.6.8 | Imágenes de juegos que faltan desde Steam y SteamGridDB, imágenes en la lista de la biblioteca de Python | ✅ |
 | 1.6.9 | Familia de Steam: juegos prestados con su propietario y reglas prudentes para el idle | ✅ |
+| 1.7.0 | Todas las funciones nuevas probadas juntas: plazas compartidas, ventanas pequeñas y restos de textos en alemán corregidos | ✅ |
 
 ## Comunidad
 
