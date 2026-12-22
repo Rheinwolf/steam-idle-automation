@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.7] – 2026-12-22
+
+### Added – Idle as long as people need to finish the game
+- **New target:** Each game runs until it has the time people need to finish it: story, story with extras or 100 %. A percentage, extra hours and a lower and upper limit adjust it.
+- **Where the times come from:** From IGDB, the game database of Twitch, with your own free key, or from you: right-click a game or import a CSV file. Your own times always win. HowLongToBeat does not let programs read its times, so the right-click menu only opens its search in the browser.
+- **New column:** The library shows this time next to the hours played as soon as one is known. It can be sorted, searched and switched off.
+- **Good to know:** The IGDB part was tested with imitated answers, not yet with a real key. Games without a time are left out or use the fixed target playtime, as you like. Options: `beat_*` in `config.json`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Added – Switch between your own Steam accounts without a password

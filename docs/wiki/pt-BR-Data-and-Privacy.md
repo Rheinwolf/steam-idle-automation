@@ -18,6 +18,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `window_python.json`, `window_flutter.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
+| `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |

@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Same version as the whole project (file VERSION in the repository root); the build passes it
 # with --build-name, and a test checks that this line, lib/version.dart and VERSION agree.
-version: 4.0.2+40002
+version: 4.0.7+40007
 
 environment:
   sdk: ^3.8.0

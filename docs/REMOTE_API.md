@@ -164,7 +164,7 @@ Pairing by typing the address: the app reads the certificate, shows its fingerpr
 
 ### Stored encrypted (Windows)
 
-`api_key`, `itad_key`, `remote_token`, `remote_pair_secret` and `ai_key` are written to `config.json` as `dpapi1:<base64>`: `CryptProtectData` with the user's Windows login, entropy `SteamIdleAutomation/config-secrets/v1`, no UI. Both PC programs read each other's values; a value that cannot be opened (copied from another PC or user) is treated as empty and logged. Linux/macOS keep plain text. Phone apps keep their pairings in Keystore / Keychain.
+`api_key`, `itad_key`, `igdb_client_secret`, `remote_token`, `remote_pair_secret` and `ai_key` are written to `config.json` as `dpapi1:<base64>`: `CryptProtectData` with the user's Windows login, entropy `SteamIdleAutomation/config-secrets/v1`, no UI. Both PC programs read each other's values; a value that cannot be opened (copied from another PC or user) is treated as empty and logged. Linux/macOS keep plain text. Phone apps keep their pairings in Keystore / Keychain.
 
 ### Finding the PC again (UDP discovery)
 

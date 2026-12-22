@@ -29,6 +29,8 @@ The queue contains your whole library – bought games, free licenses, installed
 
 **Combined (3.5.1):** `target_mode` = `combo` idles games with a price until the price per hour goal and everything without a price (free games, apps, tools) until the fixed target playtime. With target playtime 0 only games with a price run.
 
+**Idle as long as people need to finish the game (4.0.7, `target_mode` = `beat`):** Each game runs until it has the time people need to finish it: story, story with extras or 100 %. A percentage, extra hours and a lower and upper limit adjust it. From IGDB, the game database of Twitch, with your own free key, or from you: right-click a game or import a CSV file. Your own times always win. HowLongToBeat does not let programs read its times, so the right-click menu only opens its search in the browser.
+
 **Live change (3.5.1):** all four target kinds (fixed playtime, endless with both values 0, price per hour, combined) can be switched while Playtime runs; the program asks first and then restarts only the running games whose time left changes.
 
 ## While it runs

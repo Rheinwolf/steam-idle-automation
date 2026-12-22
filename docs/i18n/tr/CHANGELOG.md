@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.7] – 2026-12-22
+
+### Eklendi – Oyunu bitirmek için gereken süre kadar idle
+- **Yeni hedef:** Her oyun, bitirmek için gereken süreye ulaşana kadar çalışır: hikâye, ekstralarla hikâye veya %100. Yüzde, ek saat, alt ve üst sınır ile ayarlanır.
+- **Süreler nereden geliyor:** Twitch'in oyun veritabanı IGDB'den, kendi ücretsiz anahtarınla, ya da senden: oyuna sağ tıkla veya CSV içe aktar. Kendi sürelerin her zaman önceliklidir. HowLongToBeat, programların sürelerini okumasına izin vermiyor; bu yüzden sağ tık menüsü yalnızca aramasını tarayıcıda açar.
+- **Yeni sütun:** Kütüphane bu süreyi, bilinir bilinmez oynanan saatlerin yanında gösterir. Sıralanabilir, aranabilir ve kapatılabilir.
+- **Bilmekte fayda var:** IGDB bölümü taklit yanıtlarla test edildi, henüz gerçek bir anahtarla değil. Süresi olmayan oyunlar atlanır ya da sabit hedef oynama süresini kullanır, nasıl istersen. Seçenekler: `config.json` içinde `beat_*`.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
