@@ -114,7 +114,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.3';
+const String kAppVersion = '4.2.4';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -622,6 +622,8 @@ class _PreviewShellState extends State<PreviewShell>
   final SetupLive _setupLive = SetupLive();
   Timer? _setupTimer;
   bool _swappingFiles = false;
+  FreeNote? _freeWaiting; // Free Packages of the version before, while the Steam login is still being restored
+  Future<void>? _loginRestore; // running since the library was loaded
   HandoffData? _handoffWaiting; // of the version before, while the library is still being read
   UpdateInfo? _updateInfo;
   String? _updateZipPath;
@@ -1774,8 +1776,9 @@ class _PreviewShellState extends State<PreviewShell>
     _achRunning = false;
     final jobs = <HandoffJob>[];
     final waiting = _handoffWaiting;
-    final free = _freeNote ?? (waiting == null ? null : FreeNote.read(waiting.extra));
+    final free = _freeNote ?? _freeWaiting ?? (waiting == null ? null : FreeNote.read(waiting.extra));
     _freeRunning = false;
+    _freeWaiting = null;
     // Let the package that is being added right now finish.
     for (var i = 0; i < 50 && _freeLoopActive; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -1922,9 +1925,27 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(tr('🎮 {0} laufende Spiele aus v{1} übernommen – sie liefen beim Update einfach weiter.', [adopted, data.versionFrom]));
     }
     final free = FreeNote.read(data.extra);
-    if (free != null && !_freeRunning && _usingRealSteam && _userConfig.hasFreeSession) await _toggleFreeAutoClaim(free);
+    if (free != null) unawaited(_carryOnFree(free));
     if (data.modes.contains('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
     if (data.modes.contains('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
+  }
+
+  /// The previous version was adding packages: go on as soon as the library and the Steam login are there.
+  /// v4.2.4: a login that is not saved is read from the Mini-Browser first, that takes some seconds.
+  Future<void> _carryOnFree(FreeNote note) async {
+    _freeWaiting = note;
+    while (mounted && !_disposed && _loadingSteam && _freeWaiting != null) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    await _loginRestore;
+    if (!mounted || _disposed || _freeWaiting == null) return; // handed on to the next version meanwhile
+    _freeWaiting = null;
+    if (_freeRunning) return; // started by hand
+    if (!_usingRealSteam || !_userConfig.hasFreeSession) {
+      _addLog(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    await _toggleFreeAutoClaim(note);
   }
 
   String get _leftoverFile => '$_dataDir${Platform.pathSeparator}${SelfUpdate.leftoverFileName}';
@@ -8496,7 +8517,7 @@ class _PreviewShellState extends State<PreviewShell>
         _syncAmbientController();
         unawaited(_updateRefundGuard(announce: true));
         unawaited(_refreshPriceTargets());
-        unawaited(_restoreLoginFromProfile());
+        unawaited(_loginRestore = _restoreLoginFromProfile());
         _refreshCacheOverview();
         _showToast(
           freeRes.packages.isNotEmpty

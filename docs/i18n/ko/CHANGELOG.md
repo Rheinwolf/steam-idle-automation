@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.4] – 2026-12-22
+
+### 수정 – 업데이트 후 Free Packages
+- **로그인을 저장하지 않아도 이어집니다:** Steam 로그인 기억이 꺼져 있으면 프로그램의 두 부분이 미니 브라우저에서 동시에 로그인을 읽으며 서로 방해해, 업데이트 후 Free Packages가 꺼진 채로 남을 수 있었습니다. 이제 한쪽이 다른 쪽을 기다립니다.
+- **시작이 느려도 괜찮습니다:** Flutter 앱은 Free Packages를 조용히 건너뛰지 않고 라이브러리와 로그인이 준비될 때까지 기다립니다.
+
 ## [4.2.3] – 2026-12-22
 
 ### 수정 – 자동 업데이트와 Free Packages

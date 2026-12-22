@@ -308,6 +308,7 @@ steam-idle serve playtime
 | 4.2.1 | Store pictures load again after Steam moved its picture server, and errors name the real reason | ✅ |
 | 4.2.2 | The new window is sorted and compact: own menu entries, centred settings, zoom for the lists and the window | ✅ |
 | 4.2.3 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
+| 4.2.4 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
 
 ## For developers
 
