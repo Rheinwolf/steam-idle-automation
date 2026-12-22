@@ -10,7 +10,7 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Numeri all'estrema sinistra:** gli elenchi *Tempo di gioco* e *Obiettivi* ora contano le loro righe, come faceva già Free Packages: semplici numeri che mostrano a che punto dell'elenco ti trovi mentre scorri. Ripartono da 1 dopo ogni nuovo ordine, scheda o ricerca.
 - **Solo un riferimento:** i numeri non ordinano nulla; l'ordine viene sempre dal menu. Un clic su «#» non cambia nulla, e l'inutile campo di ricerca sopra di esso in Free Packages è sparito.
 - **Disattivabile:** nuova opzione nelle impostazioni di entrambe le finestre, salvata come `row_numbers` in `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

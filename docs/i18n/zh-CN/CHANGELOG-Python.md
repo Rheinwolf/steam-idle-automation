@@ -10,7 +10,7 @@
 - **最左侧的数字:** *游戏时长* 和 *成就* 列表现在也会像 Free Packages 一样为行计数：简单的数字，滚动时可看出自己在列表中的位置。每次更换排序、标签页或搜索后，都会重新从 1 开始。
 - **仅供参考:** 数字不会排序任何内容，顺序仍由菜单决定。点击“#”不会有任何变化，Free Packages 中它上方那个没有用处的搜索框也已移除。
 - **可以关闭:** 两个窗口的设置中都有新选项，以 `row_numbers` 保存在 `config.json` 中。
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

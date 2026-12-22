@@ -10,7 +10,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Nummers helemaal links:** de lijsten *Speeltijd* en *Achievements* tellen nu hun regels, zoals Free Packages al deed: gewone nummers die tijdens het scrollen laten zien waar je in de lijst bent. Na elke nieuwe volgorde, elk tabblad en elke zoekopdracht begint het tellen weer bij 1.
 - **Alleen houvast:** de nummers sorteren niets; de volgorde komt nog steeds uit het menu. Een klik op “#” verandert niets, en het nutteloze zoekveld erboven bij Free Packages is weg.
 - **Uit te zetten:** nieuwe optie in de instellingen van beide vensters, opgeslagen als `row_numbers` in `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

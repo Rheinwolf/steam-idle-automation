@@ -10,7 +10,7 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Zahlen ganz links:** Die Listen *Spielzeit* und *Achievements* zählen ihre Zeilen jetzt mit, so wie es Free Packages schon konnte: schlichte Zahlen, die beim Scrollen zeigen, an welcher Stelle der Liste du gerade bist. Nach jeder neuen Reihenfolge, jedem Reiter und jeder Suche beginnt die Zählung wieder bei 1.
 - **Reine Orientierung:** Die Zahlen sortieren nichts, die Reihenfolge kommt weiterhin aus dem Auswahlmenü. Ein Klick auf „#“ ändert nichts, und das nutzlose Suchfeld darüber bei Free Packages ist weg.
 - **Abschaltbar:** neue Option in den Einstellungen beider Fenster, gespeichert als `row_numbers` in der `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

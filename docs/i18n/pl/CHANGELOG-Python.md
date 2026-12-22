@@ -10,7 +10,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Numery po lewej stronie:** listy *Czas gry* i *Osiągnięcia* liczą teraz swoje wiersze, tak jak robiło to już Free Packages: zwykłe numery pokazują podczas przewijania, w którym miejscu listy jesteś. Po każdej zmianie kolejności, karty lub wyszukiwania liczenie zaczyna się znów od 1.
 - **Tylko orientacja:** numery niczego nie sortują; kolejność nadal ustala menu. Kliknięcie „#” niczego nie zmienia, a bezużyteczne pole wyszukiwania nad nim we Free Packages zniknęło.
 - **Można wyłączyć:** nowa opcja w ustawieniach obu okien, zapisywana jako `row_numbers` w `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

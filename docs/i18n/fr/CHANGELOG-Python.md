@@ -10,7 +10,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Des numéros tout à gauche :** les listes *Temps de jeu* et *Succès* comptent désormais leurs lignes, comme Free Packages le faisait déjà : de simples numéros qui indiquent où vous en êtes dans la liste pendant le défilement. Le compte repart de 1 après chaque nouvel ordre, onglet ou recherche.
 - **Un simple repère :** les numéros ne trient rien ; l'ordre vient toujours du menu. Un clic sur « # » ne change rien, et le champ de recherche inutile au-dessus, dans Free Packages, a disparu.
 - **Désactivable :** nouvelle option dans les réglages des deux fenêtres, enregistrée sous `row_numbers` dans `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 
