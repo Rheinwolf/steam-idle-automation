@@ -2506,4 +2506,13 @@ const Map<String, String> trTexts = {
   'anderer Grund': 'başka neden',
   'Was die Bibliothek zeigt': 'Kütüphanede gösterilenler',
   'Wann geliehene Spiele laufen': 'Ödünç oyunlar ne zaman çalışır',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} görünür',
+  'Gaming • Glow & Glas': 'Oyun • ışıltı ve cam',
+  'Verspielt • XP & Badges': 'Eğlenceli • XP ve rozetler',
+  'Clean • Ruhig & Modern': 'Sade • sakin ve modern',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Yerel Steam kütüphanesi ({0} oyun)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + yerel ({0} oyun)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Uzaktan kumanda {0} numaralı bağlantı noktasında etkin ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Uzaktan kumanda başlatılamadı: {0}',
 };

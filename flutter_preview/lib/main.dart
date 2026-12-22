@@ -101,7 +101,7 @@ import 'slot_share_card.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.1.2';
+const String kAppVersion = '4.1.3';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -252,6 +252,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   TotalEta? _totalEtaCache;
+  String _totalEtaLang = '';
   DateTime _totalEtaAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// v3.5.0: one finish time for Free Packages + Achievements + Playtime running side by
@@ -259,7 +260,8 @@ class _PreviewShellState extends State<PreviewShell>
   TotalEta _totalEta() {
     final now = DateTime.now();
     final cached = _totalEtaCache;
-    if (cached != null && now.difference(_totalEtaAt).inSeconds < 10) return cached;
+    if (cached != null && _totalEtaLang == L10n.language && now.difference(_totalEtaAt).inSeconds < 10) return cached;
+    _totalEtaLang = L10n.language;
     final c = _userConfig;
     final running = _playtimeRunning || _achRunning || _freeRunning;
     final useFree = running ? (_freeRunning && c.pipelineClaim) : c.pipelineClaim;
@@ -325,6 +327,7 @@ class _PreviewShellState extends State<PreviewShell>
   final _igdbSecretCtrl = TextEditingController();
   String _beatStatus = '';
   int _beatGen = 0;
+  int _targetGen = 0;
   int _beatFormGen = 0; // new key = the box shows the options again after a declined change
   Map<String, Object> _extraOpts = Map.of(kExtrasDefaults);
   late final ExtrasRunner _extras = ExtrasRunner(() => CacheDir.file(_cacheDataDir, kExtrasCacheFile));
@@ -337,6 +340,7 @@ class _PreviewShellState extends State<PreviewShell>
   final _sgdbKeyCtrl = TextEditingController();
   final ShareLoan _shareLoan = ShareLoan();
   Set<int> _shareWanted = {}; // achievement games that start next
+  bool _shareWasOn = false; // Playtime runs (or ran a moment ago) with shared places
   final Set<int> _shareStopping = {}; // playtime games that are just making room
   final Set<int> _shareLent = {}; // ... and wait to go on
   bool _editorAdvanced = false;
@@ -812,11 +816,11 @@ class _PreviewShellState extends State<PreviewShell>
         _remoteAddrs = addrs;
         if (_remoteQrIndex >= addrs.length) _remoteQrIndex = 0;
       });
-      _addLog('Fernbedienung aktiv auf Port $_remotePort (${addrs.map((a) => a.ip).join(', ')})', tag: 'remote');
+      _addLog(tr('Fernbedienung aktiv auf Port {0} ({1})', [_remotePort, addrs.map((a) => a.ip).join(', ')]), tag: 'remote');
     } catch (e) {
       if (!mounted) return;
       setState(() => _remoteError = tr('Port {0} ist belegt (läuft die andere Steam-Idle-App mit Fernbedienung?).', [_remotePort]));
-      _addLog('Fernbedienung konnte nicht starten: $e', tag: 'remote', severity: 'warn');
+      _addLog(tr('Fernbedienung konnte nicht starten: {0}', [e]), tag: 'remote', severity: 'warn');
     }
   }
 
@@ -1021,7 +1025,7 @@ class _PreviewShellState extends State<PreviewShell>
     active.sort((a, b) => (b['progress'] as double).compareTo(a['progress'] as double));
     int freeCount(FreePkgState st) => _freePackages.where((p) => p.state == st).length;
     return {
-      'library': {'total': _games.length, 'source': _librarySourceLabel, 'loading': _loadingSteam},
+      'library': {'total': _games.length, 'source': trDyn(_librarySourceLabel), 'loading': _loadingSteam},
       'playtime': {
         'running': _playtimeRunning || (_takeover['playtime'] ?? 0) > 0,
         'standby': _playtimeStandby,
@@ -1958,9 +1962,10 @@ class _PreviewShellState extends State<PreviewShell>
   /// (combo mode: they use the fixed target playtime instead).
   Future<void> _refreshPriceTargets({bool force = false}) async {
     final cfg = _userConfig;
+    final gen = ++_targetGen; // v4.1.3: an answer for a target that was changed meanwhile is dropped
     if (_usingRealSteam && PriceTarget.isBeatMode(cfg)) {
       final result = await _loadBeatTimes(force: force);
-      if (result == null) return;
+      if (result == null || gen != _targetGen) return;
       PriceTarget.setTargets(result.targets);
       if (_priceStatus.isNotEmpty) setState(() => _priceStatus = '');
       _applyGameTargets(cfg);
@@ -1989,6 +1994,7 @@ class _PreviewShellState extends State<PreviewShell>
         itadKey: cfg.itadKey,
         log: (m) => DebugLogger.instance.info('price', m),
         maxAge: force ? 0 : PriceTarget.cacheMaxAge);
+    if (gen != _targetGen) return;
     final targets = PriceTarget.computeTargets(paid, store, own, cfg.priceSource, cfg.priceGoal, cfg.priceMaxHours);
     for (final g in _games) {
       if (g.isFree || g.isFamily) targets[g.appid] = null;
@@ -2922,7 +2928,8 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
-  void _addLog(String msg, {String tag = 'app', String severity = 'info'}) {
+  void _addLog(String text, {String tag = 'app', String severity = 'info'}) {
+    final msg = text.replaceAll(RegExp(r'\s*\n\s*'), ' · '); // every line of the log has the same height
     if (severity == 'warn') {
       DebugLogger.instance.warn(tag, msg);
     } else if (severity == 'error') {
@@ -3139,6 +3146,16 @@ class _PreviewShellState extends State<PreviewShell>
     if (ok) _showToast(msg);
   }
 
+  /// Hands a folder or an address to the system. A computer without a program
+  /// for that (e.g. a slim Linux without xdg-open) gets a line in the log.
+  Future<void> _openOutside(String command, List<String> args) async {
+    try {
+      await Process.run(command, args);
+    } catch (e) {
+      _addLog('⚠️ $command: $e', severity: 'warn');
+    }
+  }
+
   void _openFolder(String dirPath) {
     if (dirPath.isEmpty) return;
     final dir = Directory(dirPath);
@@ -3149,11 +3166,11 @@ class _PreviewShellState extends State<PreviewShell>
       } catch (_) {}
     }
     if (Platform.isWindows) {
-      unawaited(Process.run('explorer', [dirPath]));
+      unawaited(_openOutside('explorer', [dirPath]));
     } else if (Platform.isMacOS) {
-      unawaited(Process.run('open', [dirPath]));
+      unawaited(_openOutside('open', [dirPath]));
     } else {
-      unawaited(Process.run('xdg-open', [dirPath]));
+      unawaited(_openOutside('xdg-open', [dirPath]));
     }
   }
 
@@ -4549,9 +4566,17 @@ class _PreviewShellState extends State<PreviewShell>
     }
     final cfg = _userConfig;
     final dll = _steamDllPath!;
-    final farmer = CardFarmer(
+    late final CardFarmer farmer;
+    farmer = CardFarmer(
       fetch: () => CardFarming.fetch(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
-      startGame: (g) => _workerMgr.startGame(appid: g.appid, dllPath: dll, seconds: 0, owner: 'cards'),
+      startGame: (g) async {
+        if (SlotShare.isOn(_shareOpts) && _playtimeRunning) {
+          await _slotPool.waitForRoom(g.appid, const Duration(seconds: 30),
+              cancelled: () => _disposed || farmer.stopping || farmer.paused);
+          if (_disposed || farmer.stopping || farmer.paused) return false;
+        }
+        return _workerMgr.startGame(appid: g.appid, dllPath: dll, seconds: 0, owner: 'cards');
+      },
       stopGame: (id) => _workerMgr.stopGame(id),
       isRunning: (id) => _slotPool.ownerOf(id) == 'cards',
       onEvent: _cardEvent,
@@ -7738,11 +7763,11 @@ class _PreviewShellState extends State<PreviewShell>
   void _openWebUrl(String url) {
     if (Platform.isWindows) {
       // not through cmd: there an "&" in the address ends the command
-      unawaited(Process.run('rundll32', ['url.dll,FileProtocolHandler', url]));
+      unawaited(_openOutside('rundll32', ['url.dll,FileProtocolHandler', url]));
     } else if (Platform.isMacOS) {
-      unawaited(Process.run('open', [url]));
+      unawaited(_openOutside('open', [url]));
     } else {
-      unawaited(Process.run('xdg-open', [url]));
+      unawaited(_openOutside('xdg-open', [url]));
     }
   }
 
@@ -8018,8 +8043,8 @@ class _PreviewShellState extends State<PreviewShell>
         _refreshCacheOverview();
         _showToast(
           freeRes.packages.isNotEmpty
-              ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
-              : tr('📂 {0} geladen!', [res.sourceLabel]),
+              ? tr('📂 {0} + {1} Free Packages geladen!', [trDyn(res.sourceLabel), freeRes.packages.length])
+              : tr('📂 {0} geladen!', [trDyn(res.sourceLabel)]),
         );
         // Background-enrich cached Free Packages whose achievement count is still
         // unknown (works with AND without API key – keyless public fallback).
@@ -8709,7 +8734,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Places Playtime may use right now (0 while Achievements needs all of them).
   int get _sharePlaytimePlaces {
     final ach = _slotPool.activeForOwner('achievements');
-    final others = _slotPool.activeCount - ach - _slotPool.activeForOwner('idle');
+    final others = _slotPool.activeCount - ach - _slotPool.activeForOwner('idle') + _slotPool.asked;
     return SlotShare.playtimeLimit(SlotShare.total(_shareOpts), others, math.max(ach, _shareLoan.borrowed));
   }
 
@@ -8764,7 +8789,15 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Playtime: pauses games until Achievements has the places it needs.
   Future<void> _shareGive() async {
-    if (!SlotShare.isOn(_shareOpts) || !_playtimeRunning || _ptPaused || _disposed) return;
+    if (!_playtimeRunning || _ptPaused || _disposed) return;
+    if (!SlotShare.isOn(_shareOpts)) {
+      if (_shareWasOn) {
+        _shareWasOn = false;
+        await _stopSurplus();
+      }
+      return;
+    }
+    _shareWasOn = true;
     final now = DateTime.now();
     final active = [
       for (final id in _workerMgr.runningAppIdsForOwner('idle'))
@@ -8784,6 +8817,20 @@ class _PreviewShellState extends State<PreviewShell>
     for (final id in picked) {
       final name = _games.where((g) => g.appid == id).map((g) => g.name).firstOrNull ?? 'App $id';
       _addLog(shareT('share_log_paused', {'name': name}), tag: 'sched');
+      await _workerMgr.stopGame(id);
+    }
+  }
+
+  /// v4.1.3: shared places were switched off while more games run than Playtime may have on its own.
+  /// Without this Achievements waited until the extra games were done.
+  Future<void> _stopSurplus() async {
+    final active = [
+      for (final id in _workerMgr.runningAppIdsForOwner('idle'))
+        if (!_shareStopping.contains(id)) id
+    ];
+    final extra = active.skip(math.max(1, _ptSlotsNow)).toList();
+    _shareStopping.addAll(extra);
+    for (final id in extra) {
       await _workerMgr.stopGame(id);
     }
   }
@@ -10348,7 +10395,7 @@ class _PreviewShellState extends State<PreviewShell>
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      _librarySourceLabel,
+                      trDyn(_librarySourceLabel),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: p.muted, fontSize: 11.5, fontWeight: FontWeight.w600),
@@ -10556,13 +10603,13 @@ class _PreviewShellState extends State<PreviewShell>
                 // Status filter strip
                 Row(
                   children: [
-                    _statusPill(p, StatusFilter.all, 'Alle (${_games.length})'),
+                    _statusPill(p, StatusFilter.all, tr('Alle ({0})', [_games.length])),
                     const SizedBox(width: 6),
-                    _statusPill(p, StatusFilter.running, 'Laufend ($running)'),
+                    _statusPill(p, StatusFilter.running, '${tr('Laufend')} ($running)'),
                     const SizedBox(width: 6),
-                    _statusPill(p, StatusFilter.open, 'Offen ($open)'),
+                    _statusPill(p, StatusFilter.open, tr('Offen ({0})', [open])),
                     const SizedBox(width: 6),
-                    _statusPill(p, StatusFilter.done, 'Fertig ($done)'),
+                    _statusPill(p, StatusFilter.done, tr('Fertig ({0})', [done])),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -11488,7 +11535,7 @@ class _PreviewShellState extends State<PreviewShell>
                         '$totalLoaded',
                         _scanningFreeStore
                             ? tr('Scan S.{0} (+{1})', [_freeScanPage, _freeScanAddedSession])
-                            : '${pkgs.length} sichtbar',
+                            : tr('{0} sichtbar', [pkgs.length]),
                         p.accent,
                       ),
                     ),
@@ -11604,8 +11651,8 @@ class _PreviewShellState extends State<PreviewShell>
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    _freeStatusPill(p, 'all', 'Alle ($totalLoaded)'),
-                    _freeStatusPill(p, 'waiting', 'Offen ($totalOpen)'),
+                    _freeStatusPill(p, 'all', tr('Alle ({0})', [totalLoaded])),
+                    _freeStatusPill(p, 'waiting', tr('Offen ({0})', [totalOpen])),
                     _freeStatusPill(p, 'claimed', tr('Hinzugefügt ({0})', [totalClaimed])),
                     _freeStatusPill(p, 'skipped', tr('Überspr. ({0})', [totalSkipped])),
                     if (_freeStatusFilter == 'skipped')
@@ -14400,7 +14447,7 @@ class _PreviewShellState extends State<PreviewShell>
               borderRadius: BorderRadius.circular(p.cardRadius * 0.75),
               border: Border.all(color: p.cardBorder),
             ),
-            child: ListView.builder(
+            child: Material(type: MaterialType.transparency, child: ListView.builder(
               key: const ValueKey('svt_list'),
               itemCount: rows.length,
               itemBuilder: (ctx, i) {
@@ -14430,7 +14477,7 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 );
               },
-            ),
+            )),
           ),
         ),
         const SizedBox(height: 8),
@@ -14476,7 +14523,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   static const Map<String, double> _ssColWidth = {
-    'appid': 76, 'kind': 96, 'ach': 64, 'price': 96, 'orig': 84, 'discount': 64, 'ppa': 88,
+    'appid': 76, 'kind': 96, 'ach': 64, 'price': 96, 'orig': 84, 'discount': 78, 'ppa': 88,
     'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'cards': 52,
     'tags': 220, 'dev': 150, 'pub': 150, 'owned': 58,
   };
@@ -15296,30 +15343,42 @@ class _PreviewShellState extends State<PreviewShell>
               ),
             ],
           ),
-          if (_ssAdvanced || _ssOptsOpen)
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (_ssAdvanced) _ssForm(p),
-                    if (_ssOptsOpen) _ssOptions(p),
-                  ],
-                ),
-              ),
-            ),
-          const SizedBox(height: 6),
-          Text(status.toString(), key: const ValueKey('ss_status'), style: TextStyle(color: p.accent, fontSize: 11.5)),
-          const SizedBox(height: 4),
           Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                color: p.card,
-                borderRadius: BorderRadius.circular(p.cardRadius * 0.6),
-                border: Border.all(color: p.cardBorder),
+            child: LayoutBuilder(
+              builder: (context, room) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                if (_ssAdvanced || _ssOptsOpen)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      // the list keeps at least 140 px, however small the window is
+                      maxHeight: math.max(0, math.min(MediaQuery.sizeOf(context).height * 0.45, room.maxHeight - 140)),
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (_ssAdvanced) _ssForm(p),
+                          if (_ssOptsOpen) _ssOptions(p),
+                        ],
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 6),
+                Text(status.toString(), key: const ValueKey('ss_status'), style: TextStyle(color: p.accent, fontSize: 11.5)),
+                const SizedBox(height: 4),
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: p.card,
+                      borderRadius: BorderRadius.circular(p.cardRadius * 0.6),
+                      border: Border.all(color: p.cardBorder),
+                    ),
+                    child: _ssTable(p),
+                  ),
+                ),
+                ],
               ),
-              child: _ssTable(p),
             ),
           ),
         ],
@@ -15799,7 +15858,7 @@ class _PreviewShellState extends State<PreviewShell>
                             ),
                             const SizedBox(height: 6),
                             Text(preset.label, style: TextStyle(color: pal.text, fontSize: 14, fontWeight: FontWeight.w800)),
-                            Text(preset.subtitle, style: TextStyle(color: pal.muted, fontSize: 11)),
+                            Text(tr(preset.subtitle), style: TextStyle(color: pal.muted, fontSize: 11)),
                           ],
                         ),
                       ),
@@ -16178,7 +16237,7 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Gekaufte Spiele'), _includeGames, (v) => setState(() => _includeGames = v)),
-                _miniToggleChip(p, 'Gratis-Lizenzen', _includeFree, (v) => setState(() => _includeFree = v)),
+                _miniToggleChip(p, tr('Gratis-Lizenzen'), _includeFree, (v) => setState(() => _includeFree = v)),
                 _miniToggleChip(p, tr('Apps & Tools'), _includeApps, (v) => setState(() => _includeApps = v)),
                 _miniToggleChip(p, tr('Manuelle AppIDs'), _includeExtra, (v) => setState(() => _includeExtra = v)),
                 _miniToggleChip(p, famT('include_family'), _familyOpts['include_family'] == true,

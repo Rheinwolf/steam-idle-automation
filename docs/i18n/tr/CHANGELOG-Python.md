@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.1.3] – 2026-12-22
+
+### Düzeltildi – Küçük pencereler
+- **Yeni pencere:** dar bir pencerede düğme sıraları ikinci satırda devam eder, filtre paneli katlanır ve oyun adları üç harfe küçülmek yerine okunur kalır.
+- **Klasik pencere:** alttaki durum satırı ve SteamDB içe aktarma düğmeleri görüntünün dışına itilmişti, yeniden görünüyor. Düğme sıraları ikinci satırda devam eder, *Free Packages* filtreleri alçak bir pencerede tek satıra katlanır (başlığa tıklamak onları açar).
+- **Komut satırı ve sunucu:** değiştirilen aile ve hedef ayarları kütüphane yüklenirken de fark edilir.
+- **Testler:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

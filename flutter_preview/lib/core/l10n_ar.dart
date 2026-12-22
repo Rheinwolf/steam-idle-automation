@@ -2506,4 +2506,13 @@ const Map<String, String> arTexts = {
   'anderer Grund': 'سبب آخر',
   'Was die Bibliothek zeigt': 'ما تعرضه المكتبة',
   'Wann geliehene Spiele laufen': 'متى تعمل الألعاب المستعارة',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} ظاهرة',
+  'Gaming • Glow & Glas': 'ألعاب • توهج وزجاج',
+  'Verspielt • XP & Badges': 'مرح • نقاط خبرة وشارات',
+  'Clean • Ruhig & Modern': 'نظيف • هادئ وعصري',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'مكتبة Steam المحلية ({0} لعبة)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + محلي ({0} لعبة)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'جهاز التحكم نشط على المنفذ {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'تعذر تشغيل جهاز التحكم: {0}',
 };

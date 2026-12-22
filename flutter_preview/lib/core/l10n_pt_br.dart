@@ -2506,4 +2506,13 @@ const Map<String, String> ptBrTexts = {
   'anderer Grund': 'outro motivo',
   'Was die Bibliothek zeigt': 'O que a biblioteca mostra',
   'Wann geliehene Spiele laufen': 'Quando os jogos emprestados rodam',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visíveis',
+  'Gaming • Glow & Glas': 'Gaming • brilho e vidro',
+  'Verspielt • XP & Badges': 'Divertido • XP e insígnias',
+  'Clean • Ruhig & Modern': 'Limpo • calmo e moderno',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Biblioteca Steam local ({0} jogos)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + local ({0} jogos)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Controle remoto ativo na porta {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Não foi possível iniciar o controle remoto: {0}',
 };

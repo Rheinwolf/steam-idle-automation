@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.1.3] – 2026-12-22
+
+### Corretto – Finestre piccole
+- **Nuova finestra:** in una finestra stretta le file di pulsanti continuano su una seconda riga, il pannello dei filtri si richiude e i nomi dei giochi restano leggibili invece di ridursi a tre lettere.
+- **Finestra classica:** la riga di stato in basso e i pulsanti dell'importazione SteamDB finivano fuori dall'immagine e sono di nuovo visibili. Le file di pulsanti continuano su una seconda riga e i filtri dei *Free Packages* si richiudono in una riga in una finestra bassa (un clic sul titolo li apre).
+- **Riga di comando e server:** le impostazioni di famiglia e obiettivo modificate vengono notate anche durante il caricamento della libreria.
+- **Test:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

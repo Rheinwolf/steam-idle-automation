@@ -2506,4 +2506,13 @@ const Map<String, String> ruTexts = {
   'anderer Grund': 'другая причина',
   'Was die Bibliothek zeigt': 'Что показывает библиотека',
   'Wann geliehene Spiele laufen': 'Когда запускаются одолженные игры',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': 'Видно: {0}',
+  'Gaming • Glow & Glas': 'Гейминг • свечение и стекло',
+  'Verspielt • XP & Badges': 'Игривый • XP и значки',
+  'Clean • Ruhig & Modern': 'Чистый • спокойный и современный',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Локальная библиотека Steam (игр: {0})',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + локально (игр: {0})',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Пульт работает на порту {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Не удалось запустить пульт: {0}',
 };

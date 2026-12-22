@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.3] – 2026-12-22
+
+### Behoben – Funktionen, die sich in die Quere kamen
+- **Sammelkarten bekommen wieder ihren Platz:** Mit *Geteilte Plätze* behielt die Spielzeit alle Plätze, und der Karten-Lauf wartete ewig. Jetzt macht ein Spielzeit-Spiel Platz.
+- ***Geteilte Plätze* ausschalten wirkt sofort:** Die überzähligen Spielzeit-Spiele hören auf. Vorher liefen bis zu 32 weiter, obwohl die normale Grenze niedriger war.
+- **Ziel geändert, während die Bibliothek lädt:** Das Programm fragt jetzt für das neue Ziel noch einmal nach. Vorher konnten die Spiele mit dem alten Ziel oder ganz ohne laufen.
+
 ## [4.1.2] – 2026-12-22
 
 ### Neu – Spiele aus der Steam-Familie

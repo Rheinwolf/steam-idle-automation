@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.3] – 2026-12-22
+
+### Opgelost – Functies die elkaar in de weg zaten
+- **Ruilkaarten krijgen weer hun plaats:** met *gedeelde plekken* hield de speeltijd alle plaatsen bezet en wachtte de kaartenrun eindeloos. Nu maakt een speeltijdspel plaats.
+- ***Gedeelde plekken* uitschakelen werkt meteen:** de overtollige spellen stoppen. Eerder liepen er tot 32 door, hoewel de normale grens lager was.
+- **Doel gewijzigd terwijl de bibliotheek laadt:** het programma vraagt nu opnieuw voor het nieuwe doel. Eerder konden de spellen met het oude doel of zonder doel lopen.
+
 ## [4.1.2] – 2026-12-22
 
 ### Nieuw – Spellen van de Steam-familie

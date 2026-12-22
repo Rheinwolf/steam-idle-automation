@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.1.3] – 2026-12-22
+
+### Corregido – Restos de textos en alemán y ventanas pequeñas
+- **Todo en tu idioma:** algunos filtros, casillas de cifras, descripciones de temas y líneas del registro seguían en alemán en los otros 16 idiomas.
+- **Búsqueda en la tienda en una ventana pequeña:** la lista conserva su sitio en vez de salirse del borde.
+- **Abrir enlaces y carpetas:** si el sistema no tiene un programa para ello, una línea del registro lo dice en lugar de un error.
+- **Pruebas:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

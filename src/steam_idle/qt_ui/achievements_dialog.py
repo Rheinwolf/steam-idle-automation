@@ -21,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SegmentedWidget, SubtitleLabel)
 
 from .. import ach_extras, achievement_view as av, config as cfg, price_target, stats_editor as se
-from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
+from .common import ask, in_background, mnemonic_safe, plain, show_path, tell
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, show
 
@@ -470,7 +470,7 @@ class BackupsDialog(ToolDialog):
         self.table.table.selectRow(0)
         self.table.activated.connect(lambda _b: self.take())
         self.button("stats_restore", self.take, primary=True)
-        self.button("stats_open_backups", lambda: open_path(se.backup_dir(cfg.DATA_DIR, page.dialog.appid)))
+        self.button("stats_open_backups", lambda: show_path(page.dialog.win, se.backup_dir(cfg.DATA_DIR, page.dialog.appid)))
 
     def take(self) -> None:
         picked = self.table.selected()
