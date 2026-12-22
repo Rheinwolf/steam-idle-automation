@@ -61,6 +61,14 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `pic_sgdb_style` | `any` | Estilo das imagens do SteamGridDB: `any` = Mais bem avaliadas, qualquer estilo, `alternate` = Outra arte, `blurred` = Fundo desfocado, `white_logo` = Logo branco, `material` = Plano e simples, `no_logo` = Sem logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | desligado / desligado | Permitir imagens de piada / Permitir imagens marcadas como adultas |
 | `pic_retry_days` | 14 | Procurar de novo imagens ausentes após (dias), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sim / sim / sim / sim / sim | Família Steam (jogos emprestados) (4.1.2) – Ler a família Steam / Família (emprestados) / Listar também jogos emprestáveis que nunca joguei / Mostrar a coluna "Dono" na biblioteca / Ler quem jogou o quê e quando |
+| `family_idle` / `family_achievements` | não / não | Rodar jogos emprestados (tempo de jogo) / Desbloquear conquistas em jogos emprestados |
+| `family_quiet_days` | 14 | Deixar um jogo em paz se outros o jogaram nos últimos … dias (0 = desligado) [0–365] |
+| `family_min_copies` | 1 | Somente jogos que a família possui pelo menos … vezes [1–6] |
+| `family_max_parallel` | 0 | Jogos emprestados ao mesmo tempo (0 = sem limite próprio) [0–32] |
+| `family_guard_own_days` | 0 | Deixar também meus jogos compartilhados em paz se outros os jogaram nos últimos … dias (0 = desligado) [0–365] |
+| `family_skip_members` | vazio | Nunca rodar jogos destas pessoas (Nomes ou SteamID64, separados por vírgulas) |
+| `family_refresh_hours` | 24 | Perguntar de novo ao Steam após … horas [1–720] |
 
 ## Tempo de jogo
 | Chave | Padrão | Significado |

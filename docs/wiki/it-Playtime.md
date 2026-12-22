@@ -41,6 +41,15 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - Se il gioco in attesa è già in esecuzione, usa il proprio posto.
 - Tutti i 32 posti sono occupati: un gioco avviato da te non conta tempo. Abbassa il numero o attiva la pausa mentre giochi.
 
+## Giochi della famiglia di Steam (4.1.2)
+
+- **Vedere di chi è un gioco:** i giochi che la tua famiglia di Steam ti presta compaiono ora nella libreria con il proprietario. Una tabella mostra quanto ciascuno possiede, condivide e prende in prestito, e quali tuoi giochi la famiglia non può usare e perché.
+- **L’idle dei giochi in prestito è spento di base:** un gioco in prestito in esecuzione occupa una copia della famiglia. Una volta attivato, il programma lascia in pace i giochi usati da altri negli ultimi 14 giorni, a meno che una copia sia libera. Giorni, copie, giochi contemporanei e membri esclusi sono regolabili, e gli achievement hanno un interruttore proprio (`family_*` in `config.json`).
+- **Comportamento cambiato:** finora i giochi in prestito installati venivano eseguiti senza che si notasse. Ora aspettano il tuo permesso. Avviare a mano un singolo gioco funziona sempre.
+- **Sola lettura:** il programma non invita e non rimuove nessuno e non approva nulla. Serve l’accesso a Steam, e Steam non dice chi sta giocando in questo momento. Finora provato solo con risposte simulate, non con una famiglia vera.
+- Achievement e tempo di gioco valgono per il tuo account, non per il proprietario. Evita i giochi multigiocatore con anti-cheat: un ban colpisce anche il proprietario.
+- Contano le copie: se la famiglia ne possiede più di quante altri ne abbiano usate di recente, una è libera e il gioco può partire.
+
 ## Durante l'esecuzione
 
 - La lista mostra ogni gioco con *ore attuali / obiettivo*, tempo rimanente e stato (in corso, in attesa, finito).

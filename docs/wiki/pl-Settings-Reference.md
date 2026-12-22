@@ -61,6 +61,14 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pic_sgdb_style` | `any` | Styl obrazków SteamGridDB: `any` = Najwyżej oceniane, dowolny styl, `alternate` = Inna grafika, `blurred` = Rozmyte tło, `white_logo` = Białe logo, `material` = Płaski i prosty, `no_logo` = Bez logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | wył. / wył. | Zezwalaj na żartobliwe obrazki / Zezwalaj na obrazki oznaczone jako dla dorosłych |
 | `pic_retry_days` | 14 | Szukaj ponownie brakujących obrazków po (dniach), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | wł. / wł. / wł. / wł. / wł. | Rodzina Steam (pożyczone gry) (4.1.2) – Odczytuj rodzinę Steam / Rodzina (pożyczone) / Pokaż też gry do pożyczenia, w które nigdy nie grałem / Pokaż kolumnę „Właściciel” w bibliotece / Odczytuj, kto w co i kiedy grał |
+| `family_idle` / `family_achievements` | wył. / wył. | Uruchamiaj pożyczone gry (czas gry) / Odblokowuj osiągnięcia w pożyczonych grach |
+| `family_quiet_days` | 14 | Zostaw grę w spokoju, jeśli inni grali w nią w ostatnich … dniach (0 = wył.) [0–365] |
+| `family_min_copies` | 1 | Tylko gry, które rodzina posiada co najmniej … razy [1–6] |
+| `family_max_parallel` | 0 | Pożyczone gry jednocześnie (0 = bez osobnego limitu) [0–32] |
+| `family_guard_own_days` | 0 | Zostaw w spokoju także moje udostępnione gry, jeśli inni grali w nie w ostatnich … dniach (0 = wył.) [0–365] |
+| `family_skip_members` | puste | Nigdy nie uruchamiaj gier tych osób (Nazwy lub SteamID64, oddzielone przecinkami) |
+| `family_refresh_hours` | 24 | Pytaj Steam ponownie po … godzinach [1–720] |
 
 ## Czas gry
 | Klucz | Domyślnie | Znaczenie |

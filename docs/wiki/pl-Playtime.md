@@ -41,6 +41,15 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
 
+## Gry z rodziny Steam (4.1.2)
+
+- **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
+- **Idle pożyczonych gier jest domyślnie wyłączony:** działająca pożyczona gra zajmuje egzemplarz rodziny. Po włączeniu program nie rusza gier, w które inni grali w ostatnich 14 dniach, chyba że jakiś egzemplarz jest wolny. Dni, egzemplarze, liczbę gier naraz i pomijanych członków można ustawić, a osiągnięcia mają własny przełącznik (`family_*` w `config.json`).
+- **Zmienione działanie:** zainstalowane pożyczone gry działały dotąd niezauważenie. Teraz czekają na twoją zgodę. Pojedynczą grę zawsze można uruchomić ręcznie.
+- **Tylko odczyt:** program nikogo nie zaprasza, nikogo nie usuwa i niczego nie zatwierdza. Potrzebuje logowania do Steam, a Steam nie podaje, kto właśnie gra. Na razie sprawdzone tylko z udawanymi odpowiedziami, nie z prawdziwą rodziną.
+- Osiągnięcia i czas gry liczą się na twoje konto, nie właściciela. Omijaj gry wieloosobowe z systemem anti-cheat: blokada dotyka też właściciela.
+- Liczą się egzemplarze: jeśli rodzina ma ich więcej, niż inni ostatnio używali, jeden jest wolny i gra może działać.
+
 ## W trakcie działania
 
 - Lista pokazuje każdą grę z *godziny teraz / cel*, pozostałym czasem i stanem (działa, czeka, gotowe).

@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.2] – 2026-12-22
+
+### Added – Games from the Steam family
+- **See whose game it is:** games your Steam family lends you now appear in the library with their owner. A table shows who owns, shares and borrows how much, and which of your games the family cannot play and why.
+- **Idling borrowed games is off by default:** a running borrowed game occupies a copy in the family. Once switched on, the program leaves games alone that others played in the last 14 days, unless a copy is free. Days, copies, games at the same time and members to leave out are adjustable, and achievements have their own switch (`family_*` in `config.json`).
+- **Changed behaviour:** borrowed games you had installed used to run along unnoticed. They now wait until you allow it. Starting a single game by hand always works.
+- **Read only:** the program invites nobody, removes nobody and approves nothing. It needs the Steam login, and Steam does not say who is playing right now. So far tested with imitated answers only, not with a real family.
+
 ## [4.1.1] – 2026-12-22
 
 ### Added – Missing game pictures are filled in

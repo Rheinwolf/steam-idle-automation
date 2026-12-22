@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.2] – 2026-12-22
+
+### Nowość – Gry z rodziny Steam
+- **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
+- **Idle pożyczonych gier jest domyślnie wyłączony:** działająca pożyczona gra zajmuje egzemplarz rodziny. Po włączeniu program nie rusza gier, w które inni grali w ostatnich 14 dniach, chyba że jakiś egzemplarz jest wolny. Dni, egzemplarze, liczbę gier naraz i pomijanych członków można ustawić, a osiągnięcia mają własny przełącznik (`family_*` w `config.json`).
+- **Zmienione działanie:** zainstalowane pożyczone gry działały dotąd niezauważenie. Teraz czekają na twoją zgodę. Pojedynczą grę zawsze można uruchomić ręcznie.
+- **Tylko odczyt:** program nikogo nie zaprasza, nikogo nie usuwa i niczego nie zatwierdza. Potrzebuje logowania do Steam, a Steam nie podaje, kto właśnie gra. Na razie sprawdzone tylko z udawanymi odpowiedziami, nie z prawdziwą rodziną.
+
 ## [4.1.1] – 2026-12-22
 
 ### Nowość – Uzupełnianie brakujących obrazków gier

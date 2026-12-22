@@ -41,6 +41,15 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+## Jeux de la famille Steam (4.1.2)
+
+- **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.
+- **L’idle des jeux empruntés est désactivé par défaut :** un jeu emprunté en cours occupe un exemplaire de la famille. Une fois activé, le programme laisse tranquilles les jeux auxquels d’autres ont joué ces 14 derniers jours, sauf si un exemplaire est libre. Jours, exemplaires, jeux simultanés et membres exclus sont réglables, et les succès ont leur propre option (`family_*` dans `config.json`).
+- **Comportement modifié :** les jeux empruntés installés tournaient jusqu’ici sans que cela se voie. Ils attendent maintenant ton accord. Lancer un seul jeu à la main reste toujours possible.
+- **Lecture seule :** le programme n’invite personne, ne retire personne et n’approuve rien. Il a besoin de la connexion Steam, et Steam ne dit pas qui joue en ce moment. Testé pour l’instant seulement avec des réponses simulées, pas avec une vraie famille.
+- Les succès et le temps de jeu comptent pour votre compte, pas pour le propriétaire. Évitez les jeux multijoueurs avec anti-triche : un bannissement touche aussi le propriétaire.
+- Ce sont les exemplaires qui comptent : si la famille en possède plus que d'autres n'en ont utilisé récemment, l'un est libre et le jeu peut tourner.
+
 ## Pendant l'exécution
 
 - La liste montre chaque jeu avec *heures actuelles / cible*, temps restant et état (en cours, en attente, terminé).

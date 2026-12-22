@@ -41,6 +41,15 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
 
+## Steam ailesinden oyunlar (4.1.2)
+
+- **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
+- **Ödünç oyunlarda idle varsayılan olarak kapalı:** çalışan bir ödünç oyun ailenin bir kopyasını meşgul eder. Açıldığında program, boşta bir kopya yoksa başkalarının son 14 günde oynadığı oyunlara dokunmaz. Gün, kopya, aynı anda çalışan oyun sayısı ve hariç tutulan üyeler ayarlanabilir; başarımların kendi anahtarı vardır (`config.json` içinde `family_*`).
+- **Değişen davranış:** yüklü ödünç oyunlar şimdiye kadar fark edilmeden çalışıyordu. Artık sen izin verene kadar bekliyorlar. Tek bir oyunu elle başlatmak her zaman mümkün.
+- **Yalnızca okur:** program kimseyi davet etmez, kimseyi çıkarmaz ve hiçbir şeyi onaylamaz. Steam girişi gerekir ve Steam şu anda kimin oynadığını söylemez. Şimdilik yalnızca taklit yanıtlarla denendi, gerçek bir aileyle değil.
+- Başarımlar ve oyun süresi sahibine değil sizin hesabınıza sayılır. Hile korumalı çok oyunculu oyunlardan uzak durun: yasaklama oyunun sahibini de etkiler.
+- Kopyalar sayılır: ailede, başkalarının son zamanlarda kullandığından fazla kopya varsa biri boştadır ve oyun çalışabilir.
+
 ## Çalışırken
 
 - Liste her oyunu *şimdiki saat / hedef*, kalan süre ve durumla (çalışıyor, bekliyor, bitti) gösterir.

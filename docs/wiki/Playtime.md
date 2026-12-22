@@ -41,6 +41,15 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - If the waiting game is idling itself, it uses its own place.
 - All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
 
+## Games from the Steam family (4.1.2)
+
+- **See whose game it is:** games your Steam family lends you now appear in the library with their owner. A table shows who owns, shares and borrows how much, and which of your games the family cannot play and why.
+- **Idling borrowed games is off by default:** a running borrowed game occupies a copy in the family. Once switched on, the program leaves games alone that others played in the last 14 days, unless a copy is free. Days, copies, games at the same time and members to leave out are adjustable, and achievements have their own switch (`family_*` in `config.json`).
+- **Changed behaviour:** borrowed games you had installed used to run along unnoticed. They now wait until you allow it. Starting a single game by hand always works.
+- **Read only:** the program invites nobody, removes nobody and approves nothing. It needs the Steam login, and Steam does not say who is playing right now. So far tested with imitated answers only, not with a real family.
+- Achievements and playtime count for your account, not for the owner. Leave multiplayer games with anti-cheat alone: a cheating ban also hits the owner.
+- Copies count: if the family owns more copies than other people played lately, one is free and the game may run.
+
 ## While it runs
 
 - The list shows every game with *hours now / target*, time left and status (running, waiting, done).

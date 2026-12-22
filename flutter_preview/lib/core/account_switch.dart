@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'beat_times.dart';
 import 'debug_log.dart';
+import 'family.dart' show kFamilyDefaults;
 import 'safe_store.dart';
 import 'steam_paths.dart';
 import 'slot_share.dart';
@@ -53,7 +54,7 @@ final Map<String, List<String>> kAccPartKeys = {
   ],
   kAccLibrary: [
     'excluded', 'extra_appids', 'name_filter', 'include_games', 'include_free', 'include_apps', //
-    'include_extra', 'collections_auto_rules',
+    'include_extra', 'collections_auto_rules', ...kFamilyDefaults.keys,
   ],
 };
 

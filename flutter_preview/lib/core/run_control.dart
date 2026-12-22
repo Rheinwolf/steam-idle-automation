@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'eta.dart';
+import 'family.dart';
 import 'l10n.dart';
 import 'price_target.dart';
 import 'refund_guard.dart';
@@ -67,7 +68,7 @@ class RunControl {
   /// running game climbs live as its hours grow (no separate block on top).
   static List<PreviewGame> sortPlaytimeView(List<PreviewGame> games, AppConfig cfg, String order, {int seed = 0}) {
     int bucket(PreviewGame g) => switch (g.state) {
-          GameRunState.running || GameRunState.queued => 0,
+          GameRunState.running || GameRunState.queued => g.isOpen ? 0 : 2,
           GameRunState.done => 1,
           _ => 2,
         };
@@ -83,7 +84,8 @@ class RunControl {
 
   /// Queued games that may start right now, at most [room]. With [cfg] the
   /// queue follows the chosen order (default: least time left to the target
-  /// first); without it the list order is kept. [skip] stays queued, [first] goes in front (v4.0.9).
+  /// first); without it the list order is kept. [skip] stays queued, [first] goes in front (v4.0.9),
+  /// at most [borrowed] games of the Steam family (v4.1.2, null = no limit).
   static List<PreviewGame> nextPlaytimeGames(
     List<PreviewGame> games,
     int room,
@@ -93,11 +95,13 @@ class RunControl {
     int seed = 0,
     Set<int> skip = const {},
     Set<int> first = const {},
+    int? borrowed,
   }) {
     if (room <= 0) return const [];
     final queued = games
         .where((g) =>
             g.state == GameRunState.queued &&
+            g.ptHold.isEmpty &&
             !isRunning(g.appid) &&
             !skip.contains(g.appid) &&
             !RefundGuard.isHeld(g.appid) &&
@@ -106,22 +110,21 @@ class RunControl {
     if (cfg != null) {
       queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
     }
-    if (first.isNotEmpty) {
-      return [...queued.where((g) => first.contains(g.appid)), ...queued.where((g) => !first.contains(g.appid))]
-          .take(room)
-          .toList();
-    }
-    return queued.take(room).toList();
+    final inOrder = first.isEmpty
+        ? queued
+        : [...queued.where((g) => first.contains(g.appid)), ...queued.where((g) => !first.contains(g.appid))];
+    return Family.limit(inOrder, borrowed).take(room).toList();
   }
 
   /// Status tabs above the Achievements table (like the Free Packages tabs).
   static const achievementTabs = ['all', 'open', 'done', 'checked', 'skipped'];
 
-  /// The Achievements tab a game belongs to: skipped (no achievements or
-  /// excluded), done (100 %), checked (protected) or open.
+  /// The Achievements tab a game belongs to: skipped (no achievements,
+  /// excluded or held back by the family rules), done (100 %), checked (protected) or open.
   static String achievementTabOf(PreviewGame g) {
     if (g.state == GameRunState.excluded || g.achTotal == 0) return 'skipped';
     if (g.achTotal > 0 && g.achUnlocked >= g.achTotal) return 'done';
+    if (g.achHold.isNotEmpty) return 'skipped';
     if (g.achCheckedProtected) return 'checked';
     return 'open';
   }
@@ -196,7 +199,8 @@ class RunControl {
 
   /// Merges a freshly loaded library into the running list without touching
   /// the state of games that are running, done or excluded. New games are
-  /// appended (queued, or done when listed in [doneIds]). Returns how many
+  /// appended (queued, or done when listed in [doneIds]); borrowed games that
+  /// left the Steam family go. Returns how many
   /// games were added.
   static int mergeLibrary(
     List<PreviewGame> current,
@@ -205,6 +209,8 @@ class RunControl {
     Set<int> achDoneIds = const {},
     AppConfig? cfg,
   }) {
+    final still = {for (final f in fresh) f.appid};
+    current.removeWhere((g) => g.isFamily && g.state != GameRunState.running && !still.contains(g.appid));
     final byId = {for (final g in current) g.appid: g};
     var added = 0;
     for (final f in fresh) {
@@ -220,6 +226,7 @@ class RunControl {
         added++;
         continue;
       }
+      old.isFamily = f.isFamily;
       // Steam is the source of truth for playtime and achievements.
       if (f.playtimeMinutes > old.playtimeMinutes) old.playtimeMinutes = f.playtimeMinutes;
       if (f.achTotal >= 0) {

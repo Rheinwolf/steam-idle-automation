@@ -49,7 +49,7 @@ TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", 
                "price_max_hours"}
 RELOAD_KEYS = {"api_key", "steam_id", "steam_path", "extra_appids", "target_mode", "price_source", "price_goal",
                "price_max_hours", "price_country", "itad_key", "igdb_client_id", "igdb_client_secret",
-               *beat_times.DEFAULTS}
+               "family_enabled", "family_show_all", "family_playtime", "family_refresh_hours", *beat_times.DEFAULTS}
 
 
 @dataclass(frozen=True)
@@ -305,6 +305,9 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             self._load_library(lambda _games: self._retarget(), silent=True)
         elif keys & TARGET_KEYS:
             self._retarget()
+        if self.games is not None and not keys & RELOAD_KEYS and any(k.startswith("family_") for k in keys):
+            self._family_rules(True)
+            self._retarget()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
         if any(k.startswith("other_device_") for k in keys):
@@ -382,7 +385,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
 
     def reload_prices(self) -> None:
         """Ask for all prices again, however fresh the saved ones are."""
-        s, ids = replace(self.settings), [g.appid for g in self.games or [] if g.kind != "free"]
+        s, ids = replace(self.settings), [g.appid for g in self.games or [] if g.kind not in ("free", "family")]
 
         def work() -> None:
             try:

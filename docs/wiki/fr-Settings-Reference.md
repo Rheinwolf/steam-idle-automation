@@ -61,6 +61,14 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `pic_sgdb_style` | `any` | Style des images SteamGridDB: `any` = Les mieux notées, tous styles, `alternate` = Autre illustration, `blurred` = Arrière-plan flou, `white_logo` = Logo blanc, `material` = Plat et sobre, `no_logo` = Sans logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | désactivé / désactivé | Autoriser les images humoristiques / Autoriser les images marquées pour adultes |
 | `pic_retry_days` | 14 | Rechercher à nouveau les images manquantes après (jours), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | activé / activé / activé / activé / activé | Famille Steam (jeux empruntés) (4.1.2) – Lire la famille Steam / Famille (empruntés) / Lister aussi les jeux empruntables jamais joués / Afficher la colonne « Propriétaire » dans la bibliothèque / Lire qui a joué à quel jeu et quand |
+| `family_idle` / `family_achievements` | désactivé / désactivé | Faire tourner les jeux empruntés (temps de jeu) / Débloquer les succès des jeux empruntés |
+| `family_quiet_days` | 14 | Laisser un jeu tranquille si d'autres y ont joué ces … derniers jours (0 = désactivé) [0–365] |
+| `family_min_copies` | 1 | Seulement les jeux possédés au moins … fois par la famille [1–6] |
+| `family_max_parallel` | 0 | Jeux empruntés en même temps (0 = pas de limite propre) [0–32] |
+| `family_guard_own_days` | 0 | Laisser aussi mes propres jeux partagés tranquilles si d'autres y ont joué ces … derniers jours (0 = désactivé) [0–365] |
+| `family_skip_members` | vide | Ne jamais faire tourner les jeux de ces personnes (Noms ou SteamID64, séparés par des virgules) |
+| `family_refresh_hours` | 24 | Redemander à Steam après … heures [1–720] |
 
 ## Temps de jeu
 | Clé | Défaut | Signification |
