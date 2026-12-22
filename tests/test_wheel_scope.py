@@ -7,6 +7,7 @@ also scrolled the settings page behind it.
 
 import os
 import sys
+import time
 import tkinter as tk
 import unittest
 from pathlib import Path
@@ -73,7 +74,15 @@ class TkTests(unittest.TestCase):
         self.dialog.geometry("200x150+500+0")
         self.dialog_text = tk.Text(self.dialog)
         self.dialog_text.pack(fill="both", expand=True)
+        self.dialog.attributes("-topmost", True)
         self.root.update()
+        # a busy Windows shows a new window a moment later; until then nothing is under the pointer there
+        end = time.monotonic() + 5
+        while time.monotonic() < end:
+            ev = self._ev_on(self.dialog_text)
+            if self.root.winfo_containing(ev.x_root, ev.y_root) is self.dialog_text:
+                break
+            time.sleep(0.02)
 
     def tearDown(self) -> None:
         self.root.destroy()
