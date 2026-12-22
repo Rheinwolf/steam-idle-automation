@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | 开 / 关 / 关 | 切换前询问 / 显示登录名 / 也允许未记住登录的账户（Steam 会询问密码） |
+| `account_after` | `none` (`same`, `last`) | Steam 账户 – 切换之后: `none` = 不启动任何功能, `same` = 继续之前运行的功能, `last` = 启动该账户上次运行的功能 |
+| `account_parts` | `lists, free, targets, library` | 每个账户分开保存: `lists` = 已完成的游戏, `free` = Free Packages 历史, `targets` = 游戏时长和成就设置, `library` = 排除项和库筛选 |
+| `account_start_steam` / `account_silent` / `account_go_online` | 开 / 开 / 开 | 之后重新启动 Steam / 最小化启动 Steam / 为该账户关闭 Steam 离线模式 |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 关 / 60 / 120 / 10 | Steam 无法关闭时强制结束（云存档可能不完整） / 等待 Steam 关闭的秒数 / 等待登录的秒数 / 保留的备份数（0 = 全部） |
 
 ## 库
 | 键 | 默认值 | 含义 |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | 每次运行的上限，0 = 无 |
 | `max_parallel` | 30 | 同时运行的游戏数（1–32） |
 | `playtime_order` | `least_left` | 顺序 |
-| `target_mode` | `hours` | `hours` 或 `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小时价格目标 |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以通关时间为目标 (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 访问、库中的列、多少天后重新询问 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 开 / 14 / 2.0 | 退款保护 |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |

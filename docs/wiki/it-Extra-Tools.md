@@ -40,6 +40,13 @@ Crea collezioni Steam aggiuntive secondo le regole che spunti: genere, fasce di 
 ## 🧹 Residui di Steam
 Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disinstallati (attivo per impostazione predefinita, `cleanup_steam_leftovers`). Pulsanti *Pulisci residui di Steam* e *Riavvia Steam*.
 
+## 👥 Account Steam (4.0.2)
+- **Un clic invece dell'accesso:** *Impostazioni → Account Steam* mostra gli account che Steam ricorda già su questo PC. Il programma ferma ciò che è in corso, chiude Steam, imposta l'altro account e riavvia Steam. Le password non vengono mai lette, chieste o salvate.
+- **Ogni account conserva le sue cose:** giochi finiti, cronologia dei Free Packages, impostazioni di tempo di gioco e achievement, esclusioni, chiave Web API e accesso al negozio appartengono a un account e tornano con lui. Scegli tu cosa tenere separato. Se un programma cambia account, l'altro lo segue.
+- **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
+- **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
+- Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.
+
 ## 🔎 Ricerca nello Store (3.9.2)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).
 

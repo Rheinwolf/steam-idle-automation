@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `test_appid` | 480 | テストボタン用のゲーム |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | オン / オフ / オフ | 切り替える前に確認する / ログイン名を表示する / ログインが記憶されていないアカウントも許可する（Steam がパスワードを尋ねます） |
+| `account_after` | `none` (`same`, `last`) | Steam アカウント – 切り替えた後: `none` = 何も開始しない, `same` = 実行していたものを続ける, `last` = そのアカウントで最後に実行していたものを開始 |
+| `account_parts` | `lists, free, targets, library` | アカウントごとに分けるもの: `lists` = 完了したゲーム, `free` = Free Packages の履歴, `targets` = プレイ時間と実績の設定, `library` = 除外とライブラリのフィルター |
+| `account_start_steam` / `account_silent` / `account_go_online` | オン / オン / オン | その後 Steam を再起動する / Steam を最小化して起動する / アカウントの Steam オフラインモードを解除する |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | オフ / 60 / 120 / 10 | Steam が終了しない場合は強制終了する（クラウドセーブが不完全になる可能性があります） / Steam の終了を待つ秒数 / サインインを待つ秒数 / 残すバックアップの数（0 = すべて） |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | 1 回の実行の上限、0 = なし |
 | `max_parallel` | 30 | 同時ゲーム数 (1–32) |
 | `playtime_order` | `least_left` | 順序 |
-| `target_mode` | `hours` | `hours` または `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 1 時間あたり価格の目標 |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | クリア時間を目標にする (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB へのアクセス、ライブラリの列、IGDB に再度問い合わせるまでの日数 (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |

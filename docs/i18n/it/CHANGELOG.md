@@ -16,6 +16,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo. Anche la finestra Python classica ha questo pulsante; elenco e grafico ci sono solo nella nuova finestra e in Flutter.
 - **Achievement nel tempo:** un grafico a barre nelle statistiche mostra i tuoi sblocchi per giorno, settimana, mese o anno, con il giorno migliore e i giorni di fila. Con una chiave API le date arrivano da Steam, senza chiave dai file del client Steam su questo PC. Tutte le opzioni sono nelle impostazioni (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Aggiunto – Idle per il tempo che serve a finire il gioco
+- **Nuovo obiettivo:** Ogni gioco resta attivo finché raggiunge il tempo che serve per finirlo: storia, storia con extra o 100 %. Si regola con una percentuale, ore aggiuntive e un limite minimo e massimo.
+- **Da dove arrivano i tempi:** Da IGDB, il database di giochi di Twitch, con la tua chiave gratuita, oppure da te: clic destro su un gioco o importazione CSV. I tuoi tempi vincono sempre. HowLongToBeat non permette ai programmi di leggere i suoi tempi, quindi il menu del clic destro apre solo la sua ricerca nel browser.
+- **Nuova colonna:** La libreria mostra questo tempo accanto alle ore giocate appena è noto. Si può ordinare, cercare e disattivare.
+- **Buono a sapersi:** La parte IGDB è stata provata con risposte simulate, non ancora con una chiave vera. I giochi senza tempo vengono saltati o usano il tempo di gioco obiettivo fisso, come preferisci. Opzioni: `beat_*` in `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Aggiunto – Passare da un tuo account Steam all'altro senza password
+- **Un clic invece dell'accesso:** *Impostazioni → Account Steam* mostra gli account che Steam ricorda già su questo PC. Il programma ferma ciò che è in corso, chiude Steam, imposta l'altro account e riavvia Steam. Le password non vengono mai lette, chieste o salvate.
+- **Ogni account conserva le sue cose:** giochi finiti, cronologia dei Free Packages, impostazioni di tempo di gioco e achievement, esclusioni, chiave Web API e accesso al negozio appartengono a un account e tornano con lui. Scegli tu cosa tenere separato. Se un programma cambia account, l'altro lo segue.
+- **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
+- **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Novità – Salvataggi in chiaro, menu trucchi e mod

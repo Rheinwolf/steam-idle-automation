@@ -112,6 +112,13 @@ void main() {
         await tester.tap(advanced);
         await tester.pump(const Duration(milliseconds: 100));
         expect(find.byKey(const ValueKey('other_device_skip_devices')), findsOneWidget);
+        // v4.0.2: "Steam accounts" as well
+        final accounts = find.byKey(const ValueKey('account_advanced'));
+        await tester.ensureVisible(accounts);
+        await tester.pump();
+        await tester.tap(accounts);
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const ValueKey('account_backup_keep')), findsOneWidget);
       }
       expect(find.text(tr('🌐 Sprache:')), findsOneWidget);
       if (lang == 'ar') {

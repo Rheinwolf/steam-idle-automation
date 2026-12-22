@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): оформлення, власні кольори й рухоме світло (місце, стиль, кольори, швидкість, ширина …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): плавне прокручування, зупинка на цілих рядках, рядків за крок коліщатка, висота рядка, розмір тексту |
 | `test_appid` | 480 | гра для кнопки тесту |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | увімк. / вимк. / вимк. | Запитувати перед переходом / Показувати імена для входу / Дозволити й акаунти без запам'ятаного входу (Steam запитає пароль) |
+| `account_after` | `none` (`same`, `last`) | Акаунти Steam – Після переходу: `none` = Нічого не запускати, `same` = Продовжити те, що працювало, `last` = Запустити те, що останнім працювало на цьому акаунті |
+| `account_parts` | `lists, free, targets, library` | Окремо для кожного акаунта: `lists` = Завершені ігри, `free` = Історія Free Packages, `targets` = Налаштування часу гри й досягнень, `library` = Винятки та фільтри бібліотеки |
+| `account_start_steam` / `account_silent` / `account_go_online` | увімк. / увімк. / увімк. | Потім знову запустити Steam / Запускати Steam згорнутим / Вимикати автономний режим Steam для акаунта |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | вимк. / 60 / 120 / 10 | Примусово завершити Steam, якщо він не закривається (хмарні збереження можуть бути неповними) / Скільки секунд чекати на закриття Steam / Скільки секунд чекати на вхід / Скільки копій зберігати (0 = усі) |
 
 ## Бібліотека
 | Ключ | Типово | Значення |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | верхня межа за прохід, 0 = немає |
 | `max_parallel` | 30 | ігор одночасно (1–32) |
 | `playtime_order` | `least_left` | порядок |
-| `target_mode` | `hours` | `hours` або `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / порожньо | ціль «ціна за годину» |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | час проходження як ціль (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | доступ до IGDB, стовпець бібліотеки, днів до нового запиту до IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
 | `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | увімк. / `pause` (`notify`) / `playtime, achievements, cards` | Гра на іншому пристрої |

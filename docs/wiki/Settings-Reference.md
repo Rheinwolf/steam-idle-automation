@@ -29,6 +29,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `test_appid` | 480 | game for the test button |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | on / off / off | Ask before switching / Show login names / Also allow accounts without a remembered login (Steam then asks for the password) |
+| `account_after` | `none` (`same`, `last`) | Steam accounts – After the switch: `none` = Start nothing, `same` = Continue what was running before, `last` = Start what ran last on that account |
+| `account_parts` | `lists, free, targets, library` | Separate for each account: `lists` = Finished games, `free` = Free Packages history, `targets` = Playtime and achievement settings, `library` = Exclusions and library filters |
+| `account_start_steam` / `account_silent` / `account_go_online` | on / on / on | Start Steam again afterwards / Start Steam minimized / Turn off Steam's offline mode for the account |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | off / 60 / 120 / 10 | End Steam by force if it does not close (cloud saves may be incomplete) / Seconds to wait until Steam has closed / Seconds to wait for the sign-in / Backups to keep (0 = all) |
 
 ## Library
 | Key | Default | Meaning |
@@ -46,8 +51,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `hours_per_game` | 12 | upper limit per run, 0 = none |
 | `max_parallel` | 30 | games at once (1–32) |
 | `playtime_order` | `least_left` | order |
-| `target_mode` | `hours` | `hours` or `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |

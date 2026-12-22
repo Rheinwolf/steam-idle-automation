@@ -16,6 +16,22 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Un guide pour chaque succès :** *Chercher un guide* ouvre une recherche sur ce succès précis, sur Steam, Google, DuckDuckGo, Bing, YouTube ou à ta propre adresse. La fenêtre Python classique a aussi ce bouton ; la liste et le graphique n'existent que dans la nouvelle fenêtre et dans Flutter.
 - **Succès au fil du temps :** un graphique en barres dans les statistiques montre tes déblocages par jour, semaine, mois ou année, avec le meilleur jour et les jours d'affilée. Avec une clé API, les dates viennent de Steam ; sans clé, des fichiers du client Steam sur ce PC. Toutes les options sont dans les réglages (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Ajouté – Idler aussi longtemps qu'il faut pour finir le jeu
+- **Nouvel objectif :** Chaque jeu tourne jusqu'à atteindre le temps nécessaire pour le finir : histoire, histoire avec extras ou 100 %. Un pourcentage, des heures en plus et des limites basse et haute l'ajustent.
+- **D'où viennent les temps :** D'IGDB, la base de données de jeux de Twitch, avec votre propre clé gratuite, ou de vous : clic droit sur un jeu ou import CSV. Vos propres temps l'emportent toujours. HowLongToBeat ne laisse pas les programmes lire ses temps, le menu du clic droit ouvre donc seulement sa recherche dans le navigateur.
+- **Nouvelle colonne :** La bibliothèque affiche ce temps à côté des heures jouées dès qu'il est connu. La colonne se trie, se filtre et se désactive.
+- **Bon à savoir :** La partie IGDB a été testée avec des réponses simulées, pas encore avec une vraie clé. Les jeux sans temps sont ignorés ou prennent le temps de jeu cible fixe, au choix. Options : `beat_*` dans `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Ajouté – Changer de compte Steam sans mot de passe
+- **Un clic au lieu d'une connexion :** *Paramètres → Comptes Steam* affiche les comptes que Steam a déjà mémorisés sur ce PC. Le programme arrête ce qui tourne, ferme Steam, règle l'autre compte et relance Steam. Les mots de passe ne sont jamais lus, demandés ni enregistrés.
+- **Chaque compte garde ses données :** jeux terminés, historique des Free Packages, réglages de temps de jeu et de succès, exclusions, clé Web API et connexion au magasin appartiennent à un compte et reviennent avec lui. Vous choisissez ce qui reste séparé. Si un programme change de compte, l'autre suit.
+- **Rien ne se perd :** les deux réglages de Steam sont sauvegardés avant chaque changement et remis en place en cas d'erreur, un changement interrompu par un plantage est terminé au démarrage suivant, puis le programme vérifie qui est vraiment connecté.
+- **Après le changement**, rien ne démarre par défaut ; au choix, ce qui tournait avant ou ce qui tournait en dernier sur ce compte. Sous *Avancé* : temps d'attente, nombre de sauvegardes, mode hors ligne, Steam réduit au démarrage, noms de connexion (`account_*` dans `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Ajouté – Sauvegardes en clair, menu de triche et mods

@@ -8,9 +8,11 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'beat_times.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'account_switch.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -88,6 +90,7 @@ class AppConfig {
     this.achCountSteam = true,
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
+    this.beatOptions = kBeatDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
@@ -128,6 +131,7 @@ class AppConfig {
     this.scheduleLog = true,
     this.scheduleApplyParallel = true,
     this.otherDevice = const OdOptions(),
+    this.accounts,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -152,6 +156,8 @@ class AppConfig {
     this.priceMaxHours = 0.0,
     this.priceCountry = 'DE',
     this.itadKey = '',
+    this.igdbClientId = '',
+    this.igdbClientSecret = '',
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
     this.freeSortBy = 'achievements_desc',
@@ -290,6 +296,9 @@ class AppConfig {
   /// v3.9.7: unlock pace (`ach_pace_*` keys, see unlock_pacing.dart).
   final Map<String, Object> paceOptions;
 
+  /// v4.0.7: playthrough time as target and column (`beat_*`).
+  final Map<String, Object> beatOptions;
+
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
 
@@ -374,6 +383,9 @@ class AppConfig {
   /// v3.9.5: pause while playing on another device (see other_device.dart; same keys as Python).
   final OdOptions otherDevice;
 
+  /// v4.0.2: switching between Steam accounts (see account_switch.dart; same keys as Python).
+  final AccOptions? accounts;
+
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
   final String steamLibrary;
@@ -415,6 +427,8 @@ class AppConfig {
   final double priceMaxHours;
   final String priceCountry;
   final String itadKey;
+  final String igdbClientId;
+  final String igdbClientSecret;
   final int refundGuardDays;
   final double refundGuardHours;
   final String freeSortBy;
@@ -626,6 +640,22 @@ class ConfigStore {
         copied.add(name);
       } catch (_) {}
     }
+    // v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)
+    try {
+      final accounts = Directory('$sourceDir${sep}accounts');
+      if (accounts.existsSync()) {
+        final files = [
+          for (final e in accounts.listSync())
+            if (e is File) e else if (e is Directory) ...e.listSync().whereType<File>(),
+        ];
+        for (final f in files.where((f) => f.path.endsWith('.json'))) {
+          final dst = File('$targetDir$sep${f.path.substring(source.path.length + 1)}');
+          if (!overwrite && dst.existsSync()) continue;
+          dst.parent.createSync(recursive: true);
+          f.copySync(dst.path);
+        }
+      }
+    } catch (_) {}
     return copied;
   }
 
@@ -762,6 +792,7 @@ class ConfigStore {
             achCountSteam: raw['ach_count_steam'] != false,
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
+            beatOptions: BeatTimes.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
@@ -801,6 +832,7 @@ class ConfigStore {
             scheduleLog: raw['schedule_log'] != false,
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             otherDevice: OdOptions.fromConfig(raw),
+            accounts: AccOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
@@ -846,6 +878,8 @@ class ConfigStore {
                 ? '${raw['price_country']}'.trim().toUpperCase()
                 : 'DE',
             itadKey: '${raw['itad_key'] ?? ''}'.trim(),
+            igdbClientId: '${raw['igdb_client_id'] ?? ''}'.trim(),
+            igdbClientSecret: '${raw['igdb_client_secret'] ?? ''}'.trim(),
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),

@@ -18,10 +18,12 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
+| `own_times.json` (4.0.7) | kendi bitirme sürelerin |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |
+| `accounts/` (4.0.2) | kullanılmayan hesapların listeleri ve ayarları, hesap başına bir klasör, gizli bilgiler şifreli; `steam_backup/` Steam ayarlarının yedeklerini içerir. Taşıma paketi yalnızca kullanılan hesabın giriş bilgilerini içerir |
 | `control_….json` (3.9.8) | komut satırının çalışan programı nasıl bulduğu (bağlantı noktası ve tek kullanımlık anahtar, yalnızca siz okuyabilirsiniz, kapanışta silinir) |
 | `savegames/`, `collections_backup/` | yedekler |
 | `location.json` (kullanıcı başına) | hangi veri klasörünün etkin olduğu |

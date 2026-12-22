@@ -6,6 +6,7 @@ import io
 import time
 import webbrowser
 from typing import Callable, Optional
+from urllib.parse import quote
 
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
@@ -16,16 +17,16 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import game_cheats
+from .. import beat_times, config as cfg, game_cheats
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
 from . import gpu_guard
-from .achievements_dialog import ask_own_price
-from .common import apply_scrolling, clamp, mnemonic_safe, plain
+from .achievements_dialog import ask_own_price, ask_text
+from .common import apply_scrolling, clamp, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
-from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
+from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
 from .rows import FIRST_DEMO_APPID
 from .storage_dialog import open_preview
@@ -215,7 +216,7 @@ class OverviewPage(QWidget):
         self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
         hh = self.table.horizontalHeader()
         hh.setSectionResizeMode(COL_NAME, QHeaderView.ResizeMode.Stretch)
-        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_PLAYED, 90), (COL_PROGRESS, 230),
+        for col, width in ((COL_APPID, 100), (COL_KIND, 150), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
                            (COL_STATE, 170)):
             hh.setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
             self.table.setColumnWidth(col, width)
@@ -225,6 +226,7 @@ class OverviewPage(QWidget):
         self.table.doubleClicked.connect(lambda ix: self._open_store(ix.data(ROW_ROLE)))
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
+        self.table.setColumnHidden(COL_BEAT, True)   # until a time is known
         self.column_search = ColumnSearch(self, self.table, COLUMNS, t)
         self.column_search.changed.connect(self.apply_search)
         root.addWidget(self.column_search)
@@ -299,7 +301,17 @@ class OverviewPage(QWidget):
         achievements = self.mode == ACHIEVEMENTS
         self.model.set_rows(snap.view.rows, achievements=achievements, loading=snap.loading,
                             endless=self.win.t("endless_label") if state.endless else "")
+        self._show_beat_column()
         self._update_numbers()
+
+    def _show_beat_column(self) -> None:
+        """The playthrough times only take room when they are wanted and at least one is known."""
+        hidden = not (self.win.settings.beat_column and beat_times.any_shown())
+        if self.table.isColumnHidden(COL_BEAT) != hidden:
+            if hidden:
+                self.column_search.boxes[COL_BEAT].clear()
+            self.table.setColumnHidden(COL_BEAT, hidden)
+            self.column_search.place()
 
     def _state(self, mode: str) -> RunState:
         if self.last is None:
@@ -426,6 +438,20 @@ class OverviewPage(QWidget):
             self.win.live.load(True, silent=True)
         self.refresh()
 
+    def reread(self) -> None:
+        """Other settings are loaded (another Steam account): show them instead of writing the old ones back."""
+        s = self.win.settings
+        self.search_timer.stop()
+        widgets = [(self.search, lambda: self.search.setText(s.name_filter or ""))]
+        widgets += [(box, lambda b=box, k=key: b.setChecked(bool(getattr(s, k))))
+                    for (kind, key) in KIND_OPTIONS for box in (self.kind_boxes[kind],)]
+        for widget, show in widgets:
+            widget.blockSignals(True)
+            show()
+            widget.blockSignals(False)
+        self._sync_mode_boxes()
+        self.apply_search()
+
     def _sync_mode_boxes(self) -> None:
         """Order list and number of games at once belong to the shown mode."""
         s, t = self.win.settings, self.win.t
@@ -497,6 +523,8 @@ class OverviewPage(QWidget):
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
             if row.appid < FIRST_DEMO_APPID:
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
+                add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
+                add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
@@ -509,6 +537,31 @@ class OverviewPage(QWidget):
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
         add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
         return menu
+
+    def ask_own_time(self, row: Row) -> None:
+        t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME
+        own = beat_times.load_own(path)
+        answer = ask_text(self.win, plain(t("beat_own_title")), plain(t("beat_own_prompt", name=row.name)),
+                          f"{own[row.appid]:g}" if row.appid in own else "")
+        if answer is not None:
+            self.save_own_time(row, answer.strip())
+
+    def save_own_time(self, row: Row, text: str) -> None:
+        t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME
+        hours, own = beat_times.parse_hours(text), beat_times.load_own(path)
+        if hours is None and text:
+            tell(self.win, t("beat_own_bad"), error=True)
+            return
+        own.pop(row.appid, None)
+        if hours is not None:
+            own[row.appid] = hours
+        try:
+            beat_times.save_own(path, own)
+        except OSError as exc:
+            tell(self.win, str(exc), error=True)
+            return
+        tell(self.win, t("beat_own_saved", name=row.name, hours=beat_times.text(hours)))
+        self.win.live.refresh_targets()
 
     def _start_single_achievements(self, row: Row) -> None:
         t = self.win.t

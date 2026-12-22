@@ -102,9 +102,11 @@ class ExtrasHost {
     required this.openUrl,
     this.excluded = _none,
     this.limited = _none,
+    this.hours = _noHours,
   });
 
   static Iterable<int> _none() => const [];
+  static Map<int, double> _noHours() => const {};
 
   final ExtrasRunner runner;
   final List<ExtrasGame> Function() games;
@@ -116,6 +118,9 @@ class ExtrasHost {
   final void Function(FastCandidate c) openAchievements;
   final void Function(String url) openUrl;
   final Iterable<int> Function() excluded, limited;
+
+  /// How long games take to 100 %, as far as v4.0.7 has looked it up.
+  final Map<int, double> Function() hours;
 }
 
 String _fixed(double v, [int digits = 1]) {
@@ -179,10 +184,12 @@ class QuickestDialog extends StatefulWidget {
 class _QuickestDialogState extends State<QuickestDialog> {
   List<FastCandidate> _rows = [];
   int _missing = 0;
+  Map<int, double> _hours = const {};
 
   @override
   void initState() {
     super.initState();
+    _hours = widget.host.hours(); // read once: the list is sorted again after every game
     widget.host.runner.addListener(_refresh);
     _work();
   }
@@ -195,7 +202,8 @@ class _QuickestDialogState extends State<QuickestDialog> {
 
   void _work() {
     final h = widget.host, cache = h.runner.cache, games = h.games();
-    _rows = AchExtras.quickest(games, cache, h.steamId(), h.options(), excluded: h.excluded(), limited: h.limited());
+    _rows = AchExtras.quickest(games, cache, h.steamId(), h.options(),
+        excluded: h.excluded(), limited: h.limited(), hours: _hours);
     _missing = games.where((g) => g.total > g.unlocked && !cache.rates.containsKey(g.appid)).length;
   }
 

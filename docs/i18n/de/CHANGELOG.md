@@ -16,6 +16,22 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse. Den Knopf hat auch das klassische Python-Fenster; Liste und Diagramm gibt es nur im neuen Fenster und in Flutter.
 - **Achievements im Zeitverlauf:** ein Balkendiagramm in der Statistik zeigt deine Freischaltungen pro Tag, Woche, Monat oder Jahr, mit bestem Tag und Tagen in Folge. Mit API-Key kommen die Zeiten von Steam, ohne aus den Dateien des Steam-Clients auf diesem PC. Alle Optionen stehen in den Einstellungen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Neu – So lange idlen, wie man zum Durchspielen braucht
+- **Neues Ziel:** Jedes Spiel läuft, bis es die Zeit hat, die man zum Durchspielen braucht: Story, Story mit Extras oder 100 %. Prozentwert, Zusatzstunden sowie Unter- und Obergrenze passen sie an.
+- **Woher die Zeiten kommen:** Von IGDB, der Spieledatenbank von Twitch, mit deinem eigenen kostenlosen Schlüssel, oder von dir: Rechtsklick auf ein Spiel oder CSV-Import. Eigene Zeiten gewinnen immer. HowLongToBeat lässt Programme seine Zeiten nicht auslesen, deshalb öffnet das Rechtsklick-Menü nur dessen Suche im Browser.
+- **Neue Spalte:** Die Bibliothek zeigt diese Zeit neben den gespielten Stunden, sobald eine bekannt ist. Sie lässt sich sortieren, durchsuchen und abschalten.
+- **Gut zu wissen:** Der IGDB-Teil wurde mit nachgestellten Antworten getestet, noch nicht mit einem echten Schlüssel. Spiele ohne Zeit werden ausgelassen oder nehmen die feste Ziel-Spielzeit, ganz wie du willst. Optionen: `beat_*` in `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln
+- **Ein Klick statt Anmelden:** *Einstellungen → Steam-Konten* zeigt die Konten, die sich Steam auf diesem PC schon gemerkt hat. Das Programm stoppt, was läuft, schließt Steam, stellt das andere Konto ein und startet Steam neu. Passwörter werden nie gelesen, abgefragt oder gespeichert.
+- **Jedes Konto behält seine Sachen:** erledigte Spiele, Verlauf der Free Packages, Spielzeit- und Achievement-Einstellungen, Ausschlüsse, Web-API-Key und Store-Login gehören zu einem Konto und sind beim Zurückwechseln wieder da. Du wählst, was getrennt bleibt. Wechselt das eine Programm, zieht das andere mit.
+- **Nichts geht verloren:** Die beiden Steam-Einstellungen werden vor jedem Wechsel gesichert und bei einem Fehler zurückgelegt, ein durch einen Absturz unterbrochener Wechsel wird beim nächsten Start beendet, und danach prüft das Programm, wer wirklich angemeldet ist.
+- **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Neu – Spielstände im Klartext, Cheat-Menü und Mods

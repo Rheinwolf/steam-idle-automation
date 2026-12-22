@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'ai_panel.dart';
 import 'core/achievement_view.dart';
 import 'core/stats_editor.dart';
-import 'core/safe_store.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
@@ -26,8 +25,12 @@ import 'core/free_filter.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'accounts_card.dart';
+import 'core/account_switch.dart';
 import 'core/game_cheats.dart';
 import 'core/other_device.dart';
+import 'core/safe_store.dart';
+import 'core/steam_paths.dart';
 import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
@@ -37,6 +40,8 @@ import 'core/l10n.dart';
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
+import 'beat_times_card.dart';
+import 'core/beat_times.dart';
 import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
@@ -297,6 +302,13 @@ class _PreviewShellState extends State<PreviewShell>
   // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
   Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
   Map<String, Object> _paceOpts = Map.of(kPaceDefaults);
+  // v4.0.7: playthrough time as target and column (config.json keys, see kBeatDefaults)
+  Map<String, Object> _beatOpts = Map.of(kBeatDefaults);
+  final _igdbIdCtrl = TextEditingController();
+  final _igdbSecretCtrl = TextEditingController();
+  String _beatStatus = '';
+  int _beatGen = 0;
+  int _beatFormGen = 0; // new key = the box shows the options again after a declined change
   Map<String, Object> _extraOpts = Map.of(kExtrasDefaults);
   late final ExtrasRunner _extras = ExtrasRunner(() => CacheDir.file(_cacheDataDir, kExtrasCacheFile));
   String _extrasSid = '';
@@ -439,6 +451,15 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v4.0.2: switching between Steam accounts
+  AccOptions _accOpts = AccOptions.defaults;
+  bool _accBusy = false;
+  String _accStatus = '';
+  String _accActive = ''; // whose lists this window shows
+  int _accGen = 0; // a new number rebuilds the cards that belong to one account
+  bool _accRecovered = false;
+  DateTime? _accNextCheck;
+  bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
   final OdProber _odProber = OdProber();
@@ -664,6 +685,7 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) {
       unawaited(_checkOwnPlay());
       unawaited(_checkOtherDevice());
+      unawaited(_accFollow());
     });
     // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
     _schedTimer = Timer(const Duration(seconds: 20), () {
@@ -1774,7 +1796,91 @@ class _PreviewShellState extends State<PreviewShell>
       'price_max_hours': (double.tryParse(_priceMaxCtrl.text.trim().replaceAll(',', '.')) ?? 0.0).clamp(0.0, 1000000.0),
       'price_country': RegExp(r'^[A-Z]{2}$').hasMatch(country) ? country : 'DE',
       'itad_key': _itadKeyCtrl.text.trim(),
+      ...BeatTimes.normalize(_beatOpts),
+      'igdb_client_id': _igdbIdCtrl.text.trim(),
+      'igdb_client_secret': _igdbSecretCtrl.text.trim(),
     };
+  }
+
+  /// Playthrough times (cache: `beat_cache_days`) of all games; `null` = a newer request is on its way.
+  Future<BeatResult?> _loadBeatTimes({bool force = false}) async {
+    final gen = ++_beatGen;
+    final cfg = _userConfig;
+    final ids = [for (final g in _games) g.appid];
+    setState(() => _beatStatus = beatT('beat_loading', {'count': ids.length}));
+    final result = await BeatTimes.refresh(ids, _priceDataDir, cfg.beatOptions,
+        clientId: cfg.igdbClientId,
+        secret: cfg.igdbClientSecret,
+        force: force,
+        log: (m) => DebugLogger.instance.info('beat', m));
+    if (!mounted || gen != _beatGen) return null;
+    setState(() => _beatStatus = BeatTimes.status(result));
+    return result;
+  }
+
+  Future<void> _saveOwnTimes(Map<int, double> own) async {
+    await BeatTimes.saveOwn(_priceDataDir, own);
+    await _refreshPriceTargets();
+  }
+
+  Future<void> _askOwnTime(PreviewGame g) async {
+    final own = await BeatTimes.loadOwn(_priceDataDir);
+    if (!mounted) return;
+    final answer = await _askText(
+        title: beatT('beat_own_title'),
+        help: beatT('beat_own_prompt', {'name': g.name}),
+        value: own[g.appid]?.toString() ?? '',
+        fieldKey: 'own_time_field');
+    if (answer == null) return;
+    final hours = BeatTimes.parseHours(answer);
+    if (hours == null && answer.trim().isNotEmpty) {
+      _showToast('⚠ ${beatT('beat_own_bad')}');
+      return;
+    }
+    own.remove(g.appid);
+    if (hours != null) own[g.appid] = hours;
+    await _saveOwnTimes(own);
+    _addLog('⏱ ${beatT('beat_own_saved', {'name': g.name, 'hours': BeatTimes.text(hours)})}');
+  }
+
+  Future<void> _importOwnTimes() async {
+    final text = await _askText(
+        title: beatT('beat_import_csv'), hint: '2835570;12,5\nThe Village;3h 30m', lines: 12, fieldKey: 'time_csv_field');
+    if (text == null || text.trim().isEmpty) return;
+    final (found, bad) = BeatTimes.parseCsv(text, {for (final g in _games) g.name: g.appid});
+    await _saveOwnTimes(await BeatTimes.loadOwn(_priceDataDir)..addAll(found));
+    final msg = beatT('beat_imported', {'count': found.length, 'bad': bad.length});
+    _addLog('⏱ $msg');
+    _showToast(msg);
+  }
+
+  /// One text field in a dialog; `null` = cancelled.
+  Future<String?> _askText(
+      {required String title, required String fieldKey, String? help, String? hint, String value = '', int lines = 1}) async {
+    final ctrl = TextEditingController(text: value);
+    final answer = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 520,
+          child: TextField(
+            key: ValueKey(fieldKey),
+            controller: ctrl,
+            autofocus: true,
+            maxLines: lines,
+            decoration: InputDecoration(hintText: hint, helperText: help, helperMaxLines: 4),
+            onSubmitted: lines == 1 ? (v) => Navigator.pop(ctx, v) : null,
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr('Speichern'))),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    return answer;
   }
 
   /// Price-per-hour target: loads prices (cache: 1 day) and gives every game
@@ -1782,7 +1888,22 @@ class _PreviewShellState extends State<PreviewShell>
   /// (combo mode: they use the fixed target playtime instead).
   Future<void> _refreshPriceTargets({bool force = false}) async {
     final cfg = _userConfig;
-    if (!_usingRealSteam || !PriceTarget.isPriceMode(cfg)) {
+    if (_usingRealSteam && PriceTarget.isBeatMode(cfg)) {
+      final result = await _loadBeatTimes(force: force);
+      if (result == null) return;
+      PriceTarget.setTargets(result.targets);
+      if (_priceStatus.isNotEmpty) setState(() => _priceStatus = '');
+      _applyGameTargets(cfg);
+      _addLog('⏱ $_beatStatus');
+      return;
+    }
+    if (_usingRealSteam && cfg.beatOptions['beat_column'] == true) {
+      unawaited(_loadBeatTimes(force: force && !PriceTarget.usesPrices(cfg.targetMode))); // only for the column
+    } else {
+      _beatGen++;
+      BeatTimes.setShown(const {});
+    }
+    if (!_usingRealSteam || !PriceTarget.usesPrices(cfg.targetMode)) {
       PriceTarget.clear();
       if (mounted && _priceStatus.isNotEmpty) setState(() => _priceStatus = '');
       _applyGameTargets(cfg);
@@ -1826,7 +1947,7 @@ class _PreviewShellState extends State<PreviewShell>
             RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
           g.state = GameRunState.done;
         } else if (g.state == GameRunState.done &&
-            (PriceTarget.isPriceMode(cfg) || cfg.skipAboveHours > 0) &&
+            (PriceTarget.perGame(cfg) || cfg.skipAboveHours > 0) &&
             !PriceTarget.lacksPrice(g.appid, cfg) &&
             !RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
           g.state = GameRunState.queued;
@@ -1894,6 +2015,8 @@ class _PreviewShellState extends State<PreviewShell>
       _priceGoalCtrl.text = c.priceGoal.toStringAsFixed(2);
       _priceMaxCtrl.text = c.priceMaxHours.toStringAsFixed(0);
       _priceCountryCtrl.text = c.priceCountry;
+      _beatOpts = Map.of(c.beatOptions);
+      _beatFormGen++;
     });
   }
 
@@ -1998,6 +2121,7 @@ class _PreviewShellState extends State<PreviewShell>
       PriceTarget.modeHours: tr('Feste Ziel-Spielzeit (oben)'),
       PriceTarget.modePrice: tr('Bis Preis pro Stunde erreicht'),
       PriceTarget.modeCombo: tr('Kombiniert: Kaufspiele nach Preis, Rest nach Spielzeit'),
+      PriceTarget.modeBeat: beatT('target_mode_beat'),
     };
     final sourceLabels = {
       PriceTarget.sourceRegular: tr('Steam-Normalpreis (ohne Rabatt)'),
@@ -2643,6 +2767,8 @@ class _PreviewShellState extends State<PreviewShell>
     _priceMaxCtrl.dispose();
     _priceCountryCtrl.dispose();
     _itadKeyCtrl.dispose();
+    _igdbIdCtrl.dispose();
+    _igdbSecretCtrl.dispose();
     _refundHoursCtrl.dispose();
     _freeScrollCtrl.dispose();
     for (final c in _colFilterCtrls.values) {
@@ -2829,6 +2955,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...fileSecrets,
       'api_key': _apiKeyCtrl.text.trim(),
       'itad_key': _itadKeyCtrl.text.trim(),
+      'igdb_client_secret': _igdbSecretCtrl.text.trim(),
       'remote_token': _remoteToken,
       'remote_pair_secret': _remotePairSecret,
       if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
@@ -2884,6 +3011,7 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() {
       if (secrets['api_key'] != null) _apiKeyCtrl.text = secrets['api_key']!;
       if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
+      if (secrets['igdb_client_secret'] != null) _igdbSecretCtrl.text = secrets['igdb_client_secret']!;
       if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
       if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
       if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
@@ -3127,6 +3255,8 @@ class _PreviewShellState extends State<PreviewShell>
             enabled: g.state != GameRunState.excluded),
         if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
         _ctxItem('own_price', Icons.euro_rounded, tr('€ Eigenen Preis eintragen…'), enabled: _usingRealSteam),
+        _ctxItem('own_time', Icons.timer_outlined, beatT('beat_ctx_own'), enabled: _usingRealSteam),
+        _ctxItem('beat_lookup', Icons.travel_explore_rounded, beatT('beat_ctx_lookup')),
       ],
       const PopupMenuDivider(),
       _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
@@ -3151,6 +3281,10 @@ class _PreviewShellState extends State<PreviewShell>
         await _toggleSingleGameIdle(g);
       case 'own_price':
         await _askOwnPrice(g);
+      case 'own_time':
+        await _askOwnTime(g);
+      case 'beat_lookup':
+        _openWebUrl(BeatTimes.lookupUrl(g.name));
       case 'requeue':
         setState(() {
           g.state = GameRunState.queued;
@@ -3280,6 +3414,169 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('▶ Dein Spiel ist zu – Idlen läuft weiter.'));
       if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
     }
+  }
+
+  // -- Switching between Steam accounts (v4.0.2) ---------------------------------
+  /// Nothing may start while the account changes.
+  bool _accBlocked() {
+    if (_accBusy) _showToast(accT('acc_busy'));
+    return _accBusy;
+  }
+
+  Future<(List<SteamAccount>, String)> _accLoad() async {
+    final steam = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    final accounts = readAccounts(steam?.path);
+    return (accounts, await _accOwner(accounts));
+  }
+
+  /// Whose lists are loaded: the noted account, else the SteamID in the settings, else Steam's.
+  Future<String> _accOwner(List<SteamAccount> accounts) async {
+    final noted = await ProfileStore(_dataDir).active();
+    if (noted.isNotEmpty) return noted;
+    if (validSteamId(_userConfig.steamId)) return _userConfig.steamId;
+    return accounts.where((a) => a.mostRecent).map((a) => a.steamId).followedBy(const ['']).first;
+  }
+
+  void _accSay(String text) {
+    if (!mounted || _disposed) return;
+    setState(() => _accStatus = text);
+    _addLog(text, tag: 'accounts');
+  }
+
+  List<String> get _accRunning => [
+        for (final m in const ['playtime', 'achievements', 'cards', 'free'])
+          if (_schedRunning(m)) m,
+      ];
+
+  Future<void> _accStopAll() async {
+    if (_playtimeRunning) await _togglePlaytimeBatch();
+    if (_achRunning) await _toggleAchBatch();
+    _cardFarmer?.stop();
+    if (_freeRunning) await _toggleFreeAutoClaim();
+    _scanningFreeStore = false;
+  }
+
+  Future<void> _accSwitch(SteamAccount a, {required bool listsOnly}) async {
+    if (_accBlocked()) return;
+    if (_accOpts.on('account_confirm')) {
+      final ok = await _confirm(
+        title: accT('acc_title'),
+        message: accT(listsOnly ? 'acc_confirm_lists' : 'acc_confirm', {'name': a.name}),
+      );
+      if (!ok || !mounted || _accBusy) return;
+    }
+    var modes = _accRunning;
+    setState(() => _accBusy = true);
+    _workerMgr.blocked = true;
+    AccOutcome out;
+    try {
+      _accSay(accT(modes.isEmpty ? 'acc_busy' : 'acc_stopping'));
+      await _accStopAll();
+      const owners = ['idle', 'achievements', 'cards', 'test'];
+      for (final owner in owners) {
+        await _workerMgr.stopOwner(owner);
+      }
+      bool waiting() =>
+          owners.any((o) => _workerMgr.activeCountForOwner(o) > 0) ||
+          _accRunning.isNotEmpty || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
+      final until = DateTime.now().add(const Duration(seconds: 90));
+      while (waiting() && DateTime.now().isBefore(until)) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        if (!mounted || _disposed) return;
+      }
+      if (waiting()) {
+        _accSay(accT('acc_stop_timeout'));
+        return;
+      }
+      final (accounts, old) = await _accLoad();
+      final steam = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+      if (listsOnly) {
+        try {
+          await ProfileStore(_dataDir).swap(old, a.steamId, parts: _accOpts.parts, modes: modes);
+          out = AccOutcome('lists', account: a);
+        } catch (e) {
+          out = AccOutcome('profile_failed', account: a, detail: '$e');
+        }
+      } else if (steam == null || accounts.isEmpty) {
+        out = AccOutcome('steam_not_found', account: a);
+      } else {
+        out = await AccountSwitcher(steam.path, _dataDir, _accOpts).switchTo(a.steamId,
+            old: old, modes: modes, onStep: (s) => _accSay(accT('acc_step_$s', {'name': a.name})));
+      }
+      if (!mounted || _disposed) return;
+      await _accReload(); // also after a failure: the files were put back
+    } finally {
+      _workerMgr.blocked = false;
+      if (mounted && !_disposed) {
+        setState(() {
+          _accBusy = false;
+          _accGen++;
+        });
+      }
+    }
+    if (!mounted || _disposed) return;
+    final text = accT('acc_res_${out.code}', {'name': a.name, 'detail': out.detail});
+    _accSay(text);
+    _showToast(text);
+    if (!listsOnly && !out.switched) return;
+    if (_userConfig.apiKey.isEmpty) _addLog(accT('acc_new_key'), tag: 'accounts');
+    // Never start anything on an account nobody confirmed.
+    if (_accOpts.after == 'none' || !const {'lists', 'ok'}.contains(out.code)) return;
+    if (_accOpts.after == 'last') modes = await ProfileStore(_dataDir).lastModes(a.steamId);
+    for (final m in const ['playtime', 'achievements', 'cards', 'free']) {
+      if (modes.contains(m) && _usingRealSteam) await _schedStart(m);
+    }
+  }
+
+  /// Files -> memory and form. What this window knew about the previous account is dropped.
+  Future<void> _accReload() async {
+    for (final name in const ['config.json', 'done.json', 'achievements_done.json', 'claimed_free.json', 'free_watch.json']) {
+      SafeStore.forget(SteamPaths.join([_dataDir, name]));
+    }
+    _accActive = await ProfileStore(_dataDir).active();
+    setState(() {
+      _games = [];
+      _freePackages = [];
+      _doneIds.clear();
+      _achDoneIds.clear();
+      _achFailedIds.clear();
+      _ptStartMinutes.clear();
+      _libraryOwnedIds = {};
+      _loginRestoreTried = false;
+      _lastAutoRefresh = null;
+    });
+    await _loadRealSteamLibrary(silentIfEmpty: true);
+    if (!mounted || _disposed) return;
+    // An empty library leaves the form alone – it must never keep the other account's login.
+    final c = _userConfig;
+    _apiKeyCtrl.text = c.apiKey;
+    _steamIdCtrl.text = c.steamId;
+    _freeSessionIdCtrl.text = c.freeSessionId;
+    _freeLoginSecureCtrl.text = c.freeSteamLoginSecure;
+    _excludedCtrl.text = (c.excluded.toList()..sort()).join(', ');
+    _extraAppIdsCtrl.text = c.extraAppIds.join(', ');
+  }
+
+  /// The Python app shares these files: follow it when it switched.
+  Future<void> _accFollow() async {
+    final now = DateTime.now();
+    if (_accBusy || _disposed || !mounted || !_usingRealSteam || _loadingSteam) return;
+    if (_accNextCheck != null && now.isBefore(_accNextCheck!)) return;
+    _accNextCheck = now.add(const Duration(seconds: 10));
+    final store = ProfileStore(_dataDir);
+    if (store.busy) return; // the other app is in the middle of it
+    final active = await store.active();
+    if (active.isEmpty || active == _accActive || _accBusy || !mounted) return;
+    if (_accRunning.isNotEmpty) {
+      await _accStopAll(); // what runs belongs to the other account; load once it ended
+      return;
+    }
+    await _accReload();
+    if (!mounted || _disposed) return;
+    final (accounts, _) = await _accLoad();
+    final name = accounts.where((a) => a.steamId == active).map((a) => a.name).followedBy([active]).first;
+    setState(() => _accGen++);
+    _accSay(accT('acc_external', {'name': name}));
   }
 
   // -- Playing on another device (v3.9.5) --------------------------------------
@@ -3621,7 +3918,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Every 15 seconds: which function may run now? Pauses, stops, starts and caps them.
   Future<void> _checkSchedule() async {
-    if (_disposed || !mounted) return;
+    if (_disposed || !mounted || _accBusy) return;
     final now = DateTime.now();
     if (!_schedEnabled || _schedRules.isEmpty) {
       _schedWatcher.reset();
@@ -4119,6 +4416,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<bool> _startCardFarming() async {
     if (_cardFarmer != null) return true;
+    if (_accBlocked()) return false;
     final steamId = _cardSteamId;
     if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
       _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
@@ -7184,6 +7482,12 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _loadRealSteamLibrary({bool silentIfEmpty = false}) async {
     setState(() => _loadingSteam = true);
     try {
+      if (!_accRecovered) {
+        _accRecovered = true;
+        final store = ProfileStore(ConfigStore.activeDataDir());
+        await store.recover(); // v4.0.2: finish an account switch that a crash interrupted
+        _accActive = await store.active();
+      }
       final userState = await ConfigStore.loadReadOnly(asBaseline: true);
       DebugLogger.instance.showDebugInWindow = userState.config.debugShowInWindow;
       DebugLogger.instance.setSecrets([
@@ -7193,6 +7497,7 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.remoteToken,
         userState.config.remotePairSecret,
         userState.config.itadKey,
+        userState.config.igdbClientSecret,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -7342,6 +7647,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
           _odShowNumbers();
@@ -7367,6 +7673,10 @@ class _PreviewShellState extends State<PreviewShell>
           _priceMaxCtrl.text = userState.config.priceMaxHours.toStringAsFixed(0);
           _priceCountryCtrl.text = userState.config.priceCountry;
           _itadKeyCtrl.text = userState.config.itadKey;
+          _igdbIdCtrl.text = userState.config.igdbClientId;
+          _igdbSecretCtrl.text = userState.config.igdbClientSecret;
+          _beatOpts = Map.of(userState.config.beatOptions);
+          _beatFormGen++;
           _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
@@ -7776,6 +8086,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_afterRunCleanup());
       return;
     }
+    if (_accBlocked()) return;
     if (_canRunNativeSteamworks) {
       unawaited(Autostart.markRunning(_dataDir, 'playtime'));
       setState(() {
@@ -7985,12 +8296,13 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.remoteToken,
       _userConfig.remotePairSecret,
       _userConfig.itadKey,
+      _userConfig.igdbClientSecret,
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
 
   Future<void> _runSteamMiniBrowserLogin() async {
-    if (_loginActive) return;
+    if (_loginActive || _accBlocked()) return;
     setState(() => _loginActive = true);
     final profileDir =
         '$_dataDir${Platform.pathSeparator}steam_login_profile';
@@ -8025,6 +8337,7 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.remoteToken,
         _userConfig.remotePairSecret,
         _userConfig.itadKey,
+        _userConfig.igdbClientSecret,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -8045,6 +8358,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_afterRunCleanup());
       return;
     }
+    if (_accBlocked()) return;
     if (_canRunNativeSteamworks && !_freeRunning && !confirmed) {
       final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
       final pace = _userConfig.paceOptions;
@@ -8127,6 +8441,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⏹ Free Packages Pipeline gestoppt.'));
       return;
     }
+    if (_accBlocked()) return;
     setState(() {
       _freeRunning = true;
       _freeClaimPauseReason = '';
@@ -8137,7 +8452,8 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     _showToast(tr('🚀 Free Packages gestartet – holt nur Pakete (Achievements und Spielzeit startest du in ihren Tabs).'));
-    unawaited(_runRealFreeLoop());
+    _freeLoopActive = true;
+    unawaited(_runRealFreeLoop().whenComplete(() => _freeLoopActive = false));
   }
 
   /// Waits [duration] while showing [reason] plus a live countdown in the
@@ -9849,13 +10165,16 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildCompactGameTable(AppPalette p, List<PreviewGame> games) {
+    final showBeat = _userConfig.beatOptions['beat_column'] == true && BeatTimes.anyShown;
     final cf = _cfQueries('pt');
+    if (!showBeat) cf.remove('beat'); // no hidden filter
     if (filtersActive(cf)) {
       games = games
           .where((g) => rowMatches(cf, {
                 'name': g.name,
                 'appid': '${g.appid}',
                 'time': _ptTimeText(g),
+                'beat': BeatTimes.text(BeatTimes.shown(g.appid)),
                 'ach': g.achLabel,
                 'status': _ptStatusText(g),
               }))
@@ -9885,6 +10204,11 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(flex: 4, child: Text(tr('Spiel'), style: _thStyle(p))),
                 SizedBox(width: 78, child: Text('AppID', style: _thStyle(p))),
                 Expanded(flex: 3, child: Text(tr('Spielzeit / Ziel'), style: _thStyle(p))),
+                if (showBeat)
+                  SizedBox(
+                    width: 108,
+                    child: Text(beatT('col_beat'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _thStyle(p)),
+                  ),
                 SizedBox(width: 108, child: Text(tr('Achievements'), style: _thStyle(p))),
                 SizedBox(width: 108, child: Text(tr('Status'), style: _thStyle(p))),
                 SizedBox(width: 84, child: Align(alignment: Alignment.centerRight, child: Text(tr('Aktion'), style: _thStyle(p)))),
@@ -9897,6 +10221,7 @@ class _PreviewShellState extends State<PreviewShell>
             Expanded(flex: 4, child: _cfField(p, 'pt', 'name')),
             SizedBox(width: 78, child: _cfField(p, 'pt', 'appid')),
             Expanded(flex: 3, child: _cfField(p, 'pt', 'time')),
+            if (showBeat) SizedBox(width: 108, child: _cfField(p, 'pt', 'beat')),
             SizedBox(width: 108, child: _cfField(p, 'pt', 'ach')),
             SizedBox(width: 108, child: _cfField(p, 'pt', 'status')),
             _cfClearButton(p, 'pt', 84),
@@ -10022,6 +10347,17 @@ class _PreviewShellState extends State<PreviewShell>
                               ],
                             ),
                           ),
+                          if (showBeat)
+                            SizedBox(
+                              width: 108,
+                              child: Tooltip(
+                                message: BeatTimes.tip(g.appid),
+                                child: Text(
+                                  BeatTimes.text(BeatTimes.shown(g.appid)),
+                                  style: TextStyle(color: p.muted, fontSize: 11.5),
+                                ),
+                              ),
+                            ),
                           SizedBox(
                             width: 108,
                             child: Text(
@@ -11847,6 +12183,7 @@ class _PreviewShellState extends State<PreviewShell>
         'free_cache': 'Free-Packages-Suche',
         'appdetails_cache': 'Store-Details (Apps)',
         'prices_cache': 'Preise',
+        'beat_times': 'Durchspielzeiten',
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
@@ -12607,6 +12944,8 @@ class _PreviewShellState extends State<PreviewShell>
             'füllt sich nur BEI BEDARF beim Einlösen von Free Packages, und nur für Apps, die der Steam-Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Mit eingeschaltetem Katalog bleibt er deshalb klein – ein paar Dutzend Einträge sind normal, kein Fehler. Eine Aktualisierungsregel markiert die Einträge nur als alt; geladen wird erst, wenn ein Einlösen sie braucht.',
         'prices_cache':
             'aktuelle und niedrigste Preise. Füllt sich bei Bedarf für das Preis-Ziel, und für den ganzen Katalog, wenn „Preise für den ganzen Katalog“ (②) an ist.',
+        'beat_times':
+            'wie lange man für ein Spiel braucht (IGDB). Füllt sich bei Bedarf für das Durchspiel-Ziel und die Spalte in der Bibliothek. Eigene Zeiten liegen getrennt davon.',
         'store_tags_cache':
             'das Haupt-Tag deiner Spiele im Store, damit sie in Steam-Sammlungen einsortiert werden können. Füllt sich bei Bedarf beim Aufräumen der Sammlungen.',
         'license_kinds_cache':
@@ -14456,6 +14795,7 @@ class _PreviewShellState extends State<PreviewShell>
         openUrl: _openWebUrl,
         excluded: () => _userConfig.excluded,
         limited: () => [for (final e in _profileStatuses.entries) if (e.value == kPfLimited) e.key],
+        hours: () => BeatTimes.fullHours(_priceDataDir),
       );
 
   Future<void> _findExtrasSid() async {
@@ -15406,7 +15746,9 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 8),
             Text(
-              _ptTargetMode == PriceTarget.modePrice
+              _ptTargetMode == PriceTarget.modeBeat
+                  ? beatT('playtime_mode_beat')
+                  : _ptTargetMode == PriceTarget.modePrice
                   ? tr('Jedes Spiel läuft bis zu seinem eigenen Ziel aus dem Preis pro Stunde (siehe unten).')
                   : _ptTargetMode == PriceTarget.modeCombo
                       ? ((double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0) > 0
@@ -15421,6 +15763,20 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 8),
             _priceTargetBox(p),
+            const SizedBox(height: 8),
+            BeatTimesBox(
+              key: ValueKey('beat_box_${_accGen}_$_beatFormGen'),
+              palette: p,
+              options: _beatOpts,
+              onChanged: (o) => setState(() => _beatOpts = o),
+              clientId: _igdbIdCtrl,
+              clientSecret: _igdbSecretCtrl,
+              status: _beatStatus,
+              onSave: _savePriceSettings,
+              onReload: _usingRealSteam ? () => _savePriceSettings(force: true) : null,
+              onImport: _usingRealSteam ? _importOwnTimes : null,
+              onGetKey: () => _openWebUrl(BeatTimes.keyPage),
+            ),
             const SizedBox(height: 2),
             Text(
               RunControl.pacingPreview(
@@ -15725,6 +16081,7 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 11 (v3.9.7): unlock pace like a real playthrough
           _settingsCard(p, '🎯 ${paceT('pace_group')}', [
             UnlockPacingCard(
+              key: ValueKey('pace_card_$_accGen'),
               palette: p,
               options: _paceOpts,
               onChanged: (o) => setState(() => _paceOpts = o),
@@ -15736,7 +16093,27 @@ class _PreviewShellState extends State<PreviewShell>
           _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
             AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),
-          // Card 13 (v4.0.8): quickest 100 %, guide search, achievements over time
+          // Card 13 (v4.0.2): switching between Steam accounts
+          _settingsCard(p, '👥 ${accT('acc_title')}', [
+            AccountsCard(
+              palette: p,
+              options: _accOpts,
+              onOptions: (patch) {
+                setState(() => _accOpts = _accOpts.patched(patch));
+                _saveUiPref(_accOpts.toConfig());
+              },
+              load: _accLoad,
+              onSwitch: (a, {required listsOnly}) => unawaited(_accSwitch(a, listsOnly: listsOnly)),
+              onOpenBackups: () {
+                final dir = Directory(ProfileStore(_dataDir).backups)..createSync(recursive: true);
+                _openFolder(dir.path);
+              },
+              busy: _accBusy,
+              status: _accStatus,
+              generation: _accGen,
+            ),
+          ]),
+          // Card 14 (v4.0.8): quickest 100 %, guide search, achievements over time
           _settingsCard(p, '🏁 ${extrasT('xt_section_fast')}', [
             AchExtrasCard(palette: p, options: _extraOpts, onChanged: (o) => setState(() => _extraOpts = o)),
           ]),
@@ -16676,7 +17053,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _maybeRunFreeWatch() {
-    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam) return;
+    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam || _accBusy) return;
     if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatchWhenQuiet());
   }
 
@@ -16689,7 +17066,7 @@ class _PreviewShellState extends State<PreviewShell>
         _ffWatchAfter = DateTime.now().add(const Duration(minutes: 1));
         return;
       }
-      if (!mounted || _freeWatchBusy || _freeRunning) return;
+      if (!mounted || _freeWatchBusy || _freeRunning || _accBusy) return;
     }
     await _runFreeWatch();
   }

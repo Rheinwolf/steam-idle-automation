@@ -16,6 +16,22 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **A guide for every achievement:** *Search a guide* opens a search for exactly this achievement, on Steam, Google, DuckDuckGo, Bing, YouTube or an address of your own. The classic Python window has this button too; list and chart are only in the new window and in Flutter.
 - **Achievements over time:** a bar chart in the statistics shows your unlocks per day, week, month or year, with best day and days in a row. With an API key the times come from Steam, without one from the files of the Steam client on this PC. Every option is in the settings (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Added – Idle as long as people need to finish the game
+- **New target:** Each game runs until it has the time people need to finish it: story, story with extras or 100 %. A percentage, extra hours and a lower and upper limit adjust it.
+- **Where the times come from:** From IGDB, the game database of Twitch, with your own free key, or from you: right-click a game or import a CSV file. Your own times always win. HowLongToBeat does not let programs read its times, so the right-click menu only opens its search in the browser.
+- **New column:** The library shows this time next to the hours played as soon as one is known. It can be sorted, searched and switched off.
+- **Good to know:** The IGDB part was tested with imitated answers, not yet with a real key. Games without a time are left out or use the fixed target playtime, as you like. Options: `beat_*` in `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Added – Switch between your own Steam accounts without a password
+- **One click instead of signing in:** *Settings → Steam accounts* lists the accounts Steam on this PC already remembers. The program stops what is running, closes Steam, sets the other account and starts Steam again. Passwords are never read, asked for or stored.
+- **Every account keeps its own things:** finished games, Free Packages history, playtime and achievement settings, exclusions, Web API key and store login belong to one account and come back when you return. You choose what is kept apart. If one program switches, the other one follows.
+- **Nothing gets lost:** the two Steam settings are backed up before every switch and put back if something fails, a switch interrupted by a crash is finished on the next start, and afterwards the program checks who really signed in.
+- **After the switch** nothing starts by default; if you like, what was running before or what ran last on that account. Under *Advanced*: waiting times, number of backups, offline mode, start Steam minimized, show login names (`account_*` in `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Added – Savegames in plain words, cheat menu and mods

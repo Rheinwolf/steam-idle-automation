@@ -29,6 +29,8 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 
 **Kombiniert (3.5.1):** `target_mode` = `combo` idlet Spiele mit Preis bis zum Preis-pro-Stunde-Ziel und alles ohne Preis (Gratisspiele, Apps, Tools) bis zur festen Ziel-Spielzeit. Bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
 
+**So lange idlen, wie man zum Durchspielen braucht (4.0.7, `target_mode` = `beat`):** Jedes Spiel läuft, bis es die Zeit hat, die man zum Durchspielen braucht: Story, Story mit Extras oder 100 %. Prozentwert, Zusatzstunden sowie Unter- und Obergrenze passen sie an. Von IGDB, der Spieledatenbank von Twitch, mit deinem eigenen kostenlosen Schlüssel, oder von dir: Rechtsklick auf ein Spiel oder CSV-Import. Eigene Zeiten gewinnen immer. HowLongToBeat lässt Programme seine Zeiten nicht auslesen, deshalb öffnet das Rechtsklick-Menü nur dessen Suche im Browser.
+
 **Live umstellen (3.5.1):** Alle vier Ziel-Arten (feste Spielzeit, endlos mit beiden Werten 0, Preis pro Stunde, kombiniert) lassen sich umstellen, während Playtime läuft; das Programm fragt vorher nach und startet nur die laufenden Spiele neu, deren Restzeit sich ändert.
 
 ## Während es läuft

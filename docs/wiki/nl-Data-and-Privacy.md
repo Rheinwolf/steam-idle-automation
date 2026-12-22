@@ -18,10 +18,12 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
+| `own_times.json` (4.0.7) | je eigen uitspeeltijden |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |
+| `accounts/` (4.0.2) | lijsten en instellingen van de accounts die niet in gebruik zijn, één map per account, geheimen versleuteld; in `steam_backup/` staan de back-ups van de Steam-instellingen. Het verhuispakket bevat alleen de inloggegevens van het account in gebruik |
 | `control_….json` (3.9.8) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |

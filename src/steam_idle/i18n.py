@@ -3354,6 +3354,18 @@ from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
 for _lang, _texts in _AI_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.0.2: switching between Steam accounts, also in their own file (all 17 languages)
+from .i18n_accounts import TEXTS as _ACCOUNT_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACCOUNT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.0.7: playthrough times as the target
+from .i18n_beat_times import TEXTS as _BEAT_TEXTS  # noqa: E402
+
+for _lang, _texts in _BEAT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",

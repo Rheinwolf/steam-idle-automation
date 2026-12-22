@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | 켜짐 / 꺼짐 / 꺼짐 | 전환하기 전에 묻기 / 로그인 이름 표시 / 로그인이 기억되지 않은 계정도 허용(Steam이 비밀번호를 묻습니다) |
+| `account_after` | `none` (`same`, `last`) | Steam 계정 – 전환한 뒤: `none` = 아무것도 시작하지 않기, `same` = 실행하던 기능 계속하기, `last` = 그 계정에서 마지막으로 실행한 기능 시작 |
+| `account_parts` | `lists, free, targets, library` | 계정마다 따로 보관: `lists` = 완료한 게임, `free` = Free Packages 기록, `targets` = 플레이 시간 및 도전 과제 설정, `library` = 제외 목록과 라이브러리 필터 |
+| `account_start_steam` / `account_silent` / `account_go_online` | 켜짐 / 켜짐 / 켜짐 | 이후 Steam 다시 시작 / Steam을 최소화하여 시작 / 계정의 Steam 오프라인 모드 끄기 |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 꺼짐 / 60 / 120 / 10 | Steam이 닫히지 않으면 강제 종료(클라우드 저장이 불완전할 수 있음) / Steam이 닫힐 때까지 기다리는 시간(초) / 로그인을 기다리는 시간(초) / 보관할 백업 수(0 = 모두) |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | 실행당 상한, 0 = 없음 |
 | `max_parallel` | 30 | 동시 게임 수(1–32) |
 | `playtime_order` | `least_left` | 순서 |
-| `target_mode` | `hours` | `hours` 또는 `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 비어 있음 | 시간당 가격 목표 |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 클리어 시간을 목표로 사용 (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 접근, 라이브러리 열, IGDB에 다시 물어보기까지의 일수 (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |

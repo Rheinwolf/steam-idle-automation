@@ -29,6 +29,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `test_appid` | 480 | jogo do botão de teste |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | sim / não / não | Perguntar antes de trocar / Mostrar nomes de login / Permitir também contas sem login lembrado (o Steam pedirá a senha) |
+| `account_after` | `none` (`same`, `last`) | Contas Steam – Depois da troca: `none` = Não iniciar nada, `same` = Continuar o que estava rodando, `last` = Iniciar o que rodou por último nessa conta |
+| `account_parts` | `lists, free, targets, library` | Separado para cada conta: `lists` = Jogos concluídos, `free` = Histórico dos Free Packages, `targets` = Configurações de tempo de jogo e conquistas, `library` = Exclusões e filtros da biblioteca |
+| `account_start_steam` / `account_silent` / `account_go_online` | sim / sim / sim | Abrir o Steam de novo depois / Abrir o Steam minimizado / Desligar o modo offline do Steam para a conta |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | não / 60 / 120 / 10 | Forçar o encerramento do Steam se ele não fechar (saves na nuvem podem ficar incompletos) / Segundos de espera até o Steam fechar / Segundos de espera pelo login / Cópias a manter (0 = todas) |
 
 ## Biblioteca
 | Chave | Padrão | Significado |
@@ -46,8 +51,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `hours_per_game` | 12 | limite por sessão, 0 = nenhum |
 | `max_parallel` | 30 | jogos ao mesmo tempo (1–32) |
 | `playtime_order` | `least_left` | ordem |
-| `target_mode` | `hours` | `hours` ou `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | tempo para zerar como objetivo (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | acesso ao IGDB, coluna da biblioteca, dias até consultar o IGDB de novo (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sim / `pause` (`notify`) / `playtime, achievements, cards` | Jogando em outro dispositivo |

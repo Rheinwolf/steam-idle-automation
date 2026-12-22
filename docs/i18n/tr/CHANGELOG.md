@@ -16,6 +16,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar. Bu düğme klasik Python penceresinde de var; liste ve grafik yalnızca yeni pencerede ve Flutter'da bulunur.
 - **Zaman içinde başarımlar:** istatistiklerdeki çubuk grafik, açtığın başarımları gün, hafta, ay veya yıl olarak gösterir; en iyi gün ve art arda günler de yer alır. API anahtarı varsa tarihler Steam'den, yoksa bu bilgisayardaki Steam istemcisinin dosyalarından gelir. Tüm seçenekler ayarlardadır (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Eklendi – Oyunu bitirmek için gereken süre kadar idle
+- **Yeni hedef:** Her oyun, bitirmek için gereken süreye ulaşana kadar çalışır: hikâye, ekstralarla hikâye veya %100. Yüzde, ek saat, alt ve üst sınır ile ayarlanır.
+- **Süreler nereden geliyor:** Twitch'in oyun veritabanı IGDB'den, kendi ücretsiz anahtarınla, ya da senden: oyuna sağ tıkla veya CSV içe aktar. Kendi sürelerin her zaman önceliklidir. HowLongToBeat, programların sürelerini okumasına izin vermiyor; bu yüzden sağ tık menüsü yalnızca aramasını tarayıcıda açar.
+- **Yeni sütun:** Kütüphane bu süreyi, bilinir bilinmez oynanan saatlerin yanında gösterir. Sıralanabilir, aranabilir ve kapatılabilir.
+- **Bilmekte fayda var:** IGDB bölümü taklit yanıtlarla test edildi, henüz gerçek bir anahtarla değil. Süresi olmayan oyunlar atlanır ya da sabit hedef oynama süresini kullanır, nasıl istersen. Seçenekler: `config.json` içinde `beat_*`.
+
+## [4.0.2] – 2026-12-21
+
+### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
+- **Giriş yapmak yerine tek tık:** *Ayarlar → Steam hesapları*, Steam'in bu bilgisayarda zaten hatırladığı hesapları gösterir. Program çalışanları durdurur, Steam'i kapatır, diğer hesabı ayarlar ve Steam'i yeniden başlatır. Parolalar asla okunmaz, sorulmaz veya kaydedilmez.
+- **Her hesap kendi verilerini korur:** biten oyunlar, Free Packages geçmişi, oyun süresi ve başarım ayarları, hariç tutulanlar, Web API anahtarı ve mağaza girişi tek bir hesaba aittir ve onunla geri gelir. Neyin ayrı tutulacağını sen seçersin. Bir program hesap değiştirirse diğeri de onu izler.
+- **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
+- **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar

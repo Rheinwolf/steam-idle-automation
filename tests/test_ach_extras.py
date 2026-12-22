@@ -95,6 +95,13 @@ class ListTest(unittest.TestCase):
         self.assertEqual(self.ids(excluded=[1], limited=[3], ach_fast_hide_excluded=True, ach_fast_hide_limited=True),
                          [2])
 
+    def test_real_hours_come_from_the_playthrough_times(self):
+        from steam_idle import beat_times as bt
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
+            self.assertEqual(ax.known_hours(), {})
+            bt.save_cache(Path(tmp) / bt.CACHE_FILE_NAME, {1: bt.BeatTime(5, 8, 12.5), 2: bt.BeatTime(main=3)})
+            self.assertEqual(ax.known_hours(), {1: 12.5})
+
     def test_days(self):
         noon = dt.datetime(2026, 1, 2, 12).timestamp()
         days, undated = ax.count_days({1: {"a": int(noon), "b": int(noon) + 60, "c": 0}, 2: {"a": 2 ** 62}})

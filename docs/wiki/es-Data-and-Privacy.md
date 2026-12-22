@@ -18,10 +18,12 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `window_python.json`, `window_flutter.json` | dónde estaba la ventana la última vez (monitor, posición, tamaño, maximizada/pantalla completa) |
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
 | `own_prices.json` | tus precios propios (objetivo precio por hora) |
+| `own_times.json` (4.0.7) | tus propios tiempos para terminar un juego |
 | `free_watch.json`, `wishlist_alerts.json` | memoria del vigilante y de la alarma de ofertas |
 | `keys_redeemed.json` | claves activadas, **enmascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado del mando móvil |
 | `steam_idle.log` (+ partes) | archivo de registro |
+| `accounts/` (4.0.2) | listas y ajustes de las cuentas que no están en uso, una carpeta por cuenta, secretos cifrados; `steam_backup/` contiene las copias de los ajustes de Steam. El paquete de traslado solo incluye los datos de acceso de la cuenta en uso |
 | `control_….json` (3.9.8) | cómo encuentra la línea de comandos el programa en marcha (puerto y clave de un solo uso, solo legible por ti, se borra al cerrar) |
 | `savegames/`, `collections_backup/` | copias de seguridad |
 | `location.json` (por usuario) | qué carpeta de datos está activa |

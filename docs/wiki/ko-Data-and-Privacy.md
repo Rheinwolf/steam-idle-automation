@@ -18,10 +18,12 @@
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
+| `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
+| `accounts/` (4.0.2) | 사용 중이 아닌 계정의 목록과 설정, 계정마다 폴더 하나, 비밀 정보는 암호화됨. `steam_backup/`에는 Steam 설정 백업이 있습니다. 이전 패키지에는 사용 중인 계정의 로그인 데이터만 들어 있습니다 |
 | `control_….json` (3.9.8) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
 | `savegames/`, `collections_backup/` | 백업 |
 | `location.json` (사용자별) | 어떤 데이터 폴더가 활성인지 |

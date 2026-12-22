@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import ach_extras as ax, other_device, play_detect, price_target, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, other_device, play_detect, price_target, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -111,6 +111,8 @@ def playtime_mode(t: Tr, s: Settings) -> str:
         return t("playtime_mode_price")
     if mode == price_target.TARGET_COMBO:
         return t("playtime_mode_combo", target=f"{target:g}") if target > 0 else t("playtime_mode_combo_no_free")
+    if mode == price_target.TARGET_BEAT:
+        return t("playtime_mode_beat")
     if limit <= 0 and target <= 0:
         return t("playtime_mode_endless")
     if limit <= 0:
@@ -173,6 +175,8 @@ def target_summary(t: Tr, sig: dict) -> str:
         return t("retarget_sum_price", goal=goal)
     if mode == price_target.TARGET_COMBO:
         return t("retarget_sum_combo", goal=goal, rest=f"{target:g} h" if target > 0 else t("retarget_rest_none"))
+    if mode == price_target.TARGET_BEAT:
+        return bt.summary(t, sig)
     if target <= 0 and once <= 0:
         return t("retarget_sum_endless")
     if target <= 0:
@@ -183,12 +187,21 @@ def target_summary(t: Tr, sig: dict) -> str:
 
 # These change what a running playtime run works towards, so the page asks first.
 TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
-               "price_max_hours", "price_country")
+               "price_max_hours", "price_country",
+               *(k for k in bt.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
 
 
 # -- conditions --------------------------------------------------------------------------
 def _prices(s: Settings) -> bool:
     return price_target.uses_prices(s.target_mode)
+
+
+def _beat(s: Settings) -> bool:
+    return bt.is_beat(s.target_mode)
+
+
+def _beat_used(s: Settings) -> bool:
+    return _beat(s) or s.beat_column
 
 
 def _pace_on(s: Settings) -> bool:
@@ -245,6 +258,25 @@ GROUPS: tuple[Group, ...] = (
             Part("cookie_help", ("free_cookie_help_btn",)),
         ), advanced=True),
     )),
+    Group("accounts", "acc_title", "SYNC", (
+        Section(items=(
+            Part("accounts", ("acc_switch", "acc_lists_only", "acc_refresh", "acc_col_name")),
+            choice("account_after", _pairs("acc_after_", account_switch.AFTER_MODES), "acc_after", "acc_after_hint"),
+        ), hint="acc_hint"),
+        Section(items=(
+            Field("account_parts", MULTI, "acc_parts", choices=_pairs("acc_part_", account_switch.PARTS)),
+            switch("account_confirm", "acc_opt_confirm"),
+            switch("account_start_steam", "acc_opt_start_steam"),
+            switch("account_silent", "acc_opt_silent", needs=on("account_start_steam")),
+            switch("account_go_online", "acc_opt_go_online"),
+            switch("account_show_login", "acc_opt_show_login"),
+            switch("account_allow_unsaved", "acc_opt_allow_unsaved"),
+            switch("account_force_close", "acc_opt_force_close"),
+            *(number(key, low, high, 1 if key == "account_backup_keep" else 5, key.replace("account_", "acc_"))
+              for key, (_default, low, high) in account_switch.LIMITS.items()),
+            Part("account_backups", ("acc_open_backups",)),
+        ), advanced=True),
+    )),
     Group("run", "group_run", "PLAY", (
         Section(items=(
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT),
@@ -268,6 +300,23 @@ GROUPS: tuple[Group, ...] = (
                   when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
             Part("prices", ("price_import_csv", "price_reload")),
         )),
+        Section("group_beat", (
+            choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=_beat_used),
+            switch("beat_column"),
+            Field("igdb_client_id", TEXT, clean=str.strip, when=_beat_used),
+            Field("igdb_client_secret", SECRET, hint="hint_igdb", clean=str.strip, when=_beat_used),
+            Part("beat_times", ("igdb_get_key", "beat_import_csv", "beat_reload")),
+        ), "beat_intro"),
+        Section("group_beat", (
+            switch("beat_next_best", needs=_beat_used),
+            choice("beat_missing", _pairs("beat_missing_", bt.MISSING), needs=_beat),
+            number("beat_factor", *bt.LIMITS["beat_factor"], 5, needs=_beat),
+            number("beat_extra_hours", *bt.LIMITS["beat_extra_hours"], digits=1, needs=_beat),
+            number("beat_min_hours", *bt.LIMITS["beat_min_hours"], digits=1, needs=_beat),
+            number("beat_max_hours", *bt.LIMITS["beat_max_hours"], 5, digits=1, needs=_beat),
+            number("beat_min_reports", *bt.LIMITS["beat_min_reports"], needs=_beat_used),
+            number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
+        ), advanced=True),
         Section(items=(
             Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
             Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),

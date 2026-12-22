@@ -7,7 +7,17 @@ Both programs share one version number and come in the same release. A version t
 ## [4.0.8] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +11 (`flutter_preview/test/ach_extras_test.dart`)
+- **Tests:** +12 (`flutter_preview/test/ach_extras_test.dart`)
+
+## [4.0.7] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +7 (`flutter_preview/test/beat_times_test.dart`)
+
+## [4.0.2] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +9 (`flutter_preview/test/account_switch_test.dart`)
 
 ## [4.0.0] – 2026-12-21
 
@@ -225,6 +235,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Two counts, each can be switched on or off:** *Whole library* adds up every achievement of every game you own (as before). *Like the Steam profile* leaves out the games whose store page says "Steam is learning about this game" – Steam does not count them in the profile's achievement and completed-games numbers, which is why the profile showed fewer. Both switches sit in the Settings next to *Natural unlocking*; *Why two numbers?* explains it in detail.
 - **How the app finds out:** more than 100 achievements or Steam Trading Cards always count; otherwise the store page is read once (one page every 2 seconds, so Steam never blocks) and remembered in `profile_features_cache.json` (shared by both programs).
 - **Tests:** 4 new tests (`profile_features_test.dart`), 226 in total.
+
 ## [3.5.1] – 2026-12-20
 
 ### Added – Combined target: paid games by price, everything else by playtime
@@ -239,6 +250,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **One finish time for everything:** A new *Total (all modes)* tile in the Playtime, Achievements and Free Packages views tells you how long it takes until Free Packages has claimed everything, every achievement is unlocked and every game has reached its target hours. The modes run side by side, so it is not the sum of the three ETAs but the moment the slowest mode is done – the *bottleneck*, named right next to the date.
 - **Parallel on purpose:** claimed games arrive at the measured Free Packages speed, a game with achievements is unlocked first and idled afterwards, Achievements and Playtime keep their own limits and share Steam's 32 places. Your daily rhythm turns the running time into a real date. With nothing running it previews the Free Packages steps you ticked. Hover it for the step-by-step calculation.
 - **Tests:** 12 new tests (`total_eta_test.dart`, the same cases as the Python program), 218 in total.
+
 ## [3.4.9] – 2026-12-20
 
 ### Changed – the Settings page uses the width of big screens
@@ -370,6 +382,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **New Statistics page:** titles, played vs. never started, total playtime, average and median per played game, a playtime distribution chart and your most played games. Achievements: unlocked of total, perfect games, started games and average completion.
 - **Account value like SteamDB:** the value of your library at regular price, current price and lowest price ever (IsThereAnyDeal key), the value of games you never played, your overall price per hour, how many games already round to 0.00 €/h and two lists: most expensive hours and games almost at 0.00 €/h. *Load prices* fetches store prices without an API key; own prices always win.
 - **Tests:** 5 new tests (`stats_dashboard_test.dart`), 164 in total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Security – Safer updates and phone remote
@@ -416,6 +429,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Savegames:** a new button in Settings lists every game with Steam Cloud saves on this PC (files, size, last change). Back up selected games or all of them as ZIP files into a backup folder of your choice, keep the newest N per game, and restore any backup. To move saves to another PC, copy the backup folder, choose it there and restore. Both apps use the same ZIP format.
 - **Safe restore:** before every restore the current files are backed up first (these safety copies are never pruned), files not in the backup are left alone, unsafe paths in a ZIP are refused, and the app warns when Steam is still running.
 - **Tests:** 5 new tests (`savegames_test.dart`), 134 in total.
+
 ## [3.2.1] – 2026-12-19
 
 ### Security – Encrypted phone remote

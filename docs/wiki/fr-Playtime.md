@@ -29,6 +29,8 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 
 **Combiné (3.5.1) :** `target_mode` = `combo` fait tourner les jeux avec un prix jusqu'à l'objectif de prix par heure et tout ce qui n'a pas de prix (jeux gratuits, applications, outils) jusqu'au temps de jeu cible fixe. Avec un temps cible de 0, seuls les jeux avec un prix tournent.
 
+**Idler aussi longtemps qu'il faut pour finir le jeu (4.0.7, `target_mode` = `beat`):** Chaque jeu tourne jusqu'à atteindre le temps nécessaire pour le finir : histoire, histoire avec extras ou 100 %. Un pourcentage, des heures en plus et des limites basse et haute l'ajustent. D'IGDB, la base de données de jeux de Twitch, avec votre propre clé gratuite, ou de vous : clic droit sur un jeu ou import CSV. Vos propres temps l'emportent toujours. HowLongToBeat ne laisse pas les programmes lire ses temps, le menu du clic droit ouvre donc seulement sa recherche dans le navigateur.
+
 **Changement en direct (3.5.1) :** les quatre types de cible (temps fixe, sans fin avec les deux valeurs à 0, prix par heure, combiné) se changent pendant que Playtime tourne ; le programme demande d'abord puis ne redémarre que les jeux en cours dont le temps restant change.
 
 ## Pendant l'exécution

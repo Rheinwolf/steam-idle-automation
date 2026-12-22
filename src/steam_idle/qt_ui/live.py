@@ -17,10 +17,11 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import (card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
                steam_state)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
+from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
@@ -46,7 +47,8 @@ QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page",
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
 RELOAD_KEYS = {"api_key", "steam_id", "steam_path", "extra_appids", "target_mode", "price_source", "price_goal",
-               "price_max_hours", "price_country", "itad_key"}
+               "price_max_hours", "price_country", "itad_key", "igdb_client_id", "igdb_client_secret",
+               *beat_times.DEFAULTS}
 
 
 @dataclass(frozen=True)
@@ -82,7 +84,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
+class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -91,11 +93,12 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         self.demo: list[Game] = []
         self.listeners.append(emit)
         self._protected_retry: set[int] = set()
-        self._cert_seen = False
+        self._cert_seen = self._beat_busy = False
         self._schedule_first = False   # like the classic window: a schedule may start a run right away
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self._active_since: Optional[float] = None
+        self._accounts_init()
         self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
         self._lifecycle_init()
         self._catalog_init()
@@ -153,11 +156,17 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     def _shutdown(self) -> None:
         self._control_stop()
+        self._accounts_shutdown()
         self.free.close(wait=5.0)
         self._catalog_shutdown()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
+        if self.account_busy:       # everything ends, nothing begins
+            self._reap()
+            self._reap_cards()
+            self._accounts_tick()
+            return
         super()._tick(now)
         self._lifecycle_tick(now)
         self._reap_cards()
@@ -217,6 +226,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         return super().remote_list(list_name, flt, query, offset, limit)
 
     def remote_action(self, action: str, body: dict) -> dict:
+        if self.account_busy:
+            return {"ok": False, "error": self.t("acc_busy")}
         if action == "free_start" and not self.stop_event.is_set():
             why = self.free.start_claiming()
             if why in ("", "busy"):
@@ -238,6 +249,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     # -- library ----------------------------------------------------------------
     def _load_library(self, then=None, *, silent=False, achievements=None) -> None:
+        if self.account_busy:
+            return
         was = self.loading
         super()._load_library(then, silent=silent, achievements=achievements)
         if not was:
@@ -251,6 +264,7 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         if self._protected_retry:
             fresh = without_protected(fresh, self._protected_retry) or []
         super()._loaded(fresh, targets, silent)
+        self._beat_column()
         self.free.forget_owned()
         self.free._changed()
         self._catalog_library()
@@ -310,6 +324,46 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         """"Renew at every start" means the start of the program, not every restart of the remote."""
         starting, self._cert_seen = starting and not self._cert_seen, True
         return super()._certificate(starting)
+
+    # -- playthrough times ---------------------------------------------------------
+    def _prices(self, games: list[Game], s: Settings) -> Optional[dict]:
+        if not s.beat_column and not beat_times.is_beat(s.target_mode):
+            beat_times.set_shown({})
+        return super()._prices(games, s)
+
+    def _beat_column(self) -> None:
+        """The times are only shown, not the target: the library does not wait for them."""
+        if self.settings.beat_column and not beat_times.is_beat(self.settings.target_mode):
+            self._beat_work(force=False)
+
+    def reload_beat(self) -> None:
+        self.log(self.t("beat_loading", count=len(self.games or [])))
+        self._beat_work(force=True)
+
+    def _beat_work(self, force: bool) -> None:
+        s, ids = replace(self.settings), [g.appid for g in self.games or []]
+        if self._beat_busy or not ids:
+            return
+        self._beat_busy = True
+
+        def work() -> None:
+            text = ""
+            try:
+                text = beat_times.status(self.t, beat_times.refresh(ids, cfg.CACHE_DIR, cfg.DATA_DIR, s, force=force,
+                                                                    log=self._show))
+            except Exception as exc:  # noqa: BLE001 - the times are a bonus
+                text = f"{exc.__class__.__name__}: {exc}"
+            self.post(lambda: ready(text))
+
+        def ready(text: str) -> None:
+            self._beat_busy = False
+            if force:
+                self.log(text)
+                if beat_times.is_beat(self.settings.target_mode):
+                    self._load_library(lambda _games: self._retarget(), silent=True)
+            self._emit("library", self.games)
+
+        threading.Thread(target=work, name="beat-times", daemon=True).start()
 
     def reload_prices(self) -> None:
         """Ask for all prices again, however fresh the saved ones are."""
@@ -379,6 +433,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
     def start_single(self, mode: str, appid: int) -> str:
         """"Idle this game now" / "unlock this game now". Returns the text for the user."""
         t = self.t
+        if self.account_busy:
+            return t("acc_busy")
         game = next((g for g in self.games or [] if g.appid == appid), None)
         if game is None:
             return t("library_missing")
@@ -425,6 +481,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     def start_test(self) -> str:
         """The two-minute test with the AppID from the settings."""
+        if self.account_busy:
+            return self.t("acc_busy")
         appid = self.settings.test_appid
         library = self._library_file()
         if PLAYTIME in self.runners:
@@ -551,6 +609,7 @@ class Live(QObject):
     tags = Signal(object)             # Steam's tag names have arrived
     catalog = Signal(object)          # engine_catalog.CatalogStatus
     ludusavi = Signal(object)         # ludusavi.FetchResult
+    account = Signal(object)          # engine_accounts.AccountNews
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -566,7 +625,7 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
-                 "catalog": self.catalog, "ludusavi": self.ludusavi,
+                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -587,7 +646,7 @@ class Live(QObject):
             self._thread.join(timeout=wait)
 
     def busy(self) -> bool:
-        return self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
+        return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
@@ -635,6 +694,9 @@ class Live(QObject):
 
     def reload_prices(self) -> None:
         self.post(self.engine.reload_prices)
+
+    def reload_beat(self) -> None:
+        self.post(self.engine.reload_beat)
 
     def refresh_targets(self) -> None:
         """Own prices or caches changed: work out again what every game still needs."""

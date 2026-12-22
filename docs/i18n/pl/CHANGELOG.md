@@ -16,6 +16,22 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Poradnik do każdego osiągnięcia:** *Szukaj poradnika* otwiera wyszukiwanie dokładnie tego osiągnięcia na Steam, w Google, DuckDuckGo, Bing, YouTube lub pod własnym adresem. Klasyczne okno Pythona też ma ten przycisk; lista i wykres są tylko w nowym oknie i we Flutterze.
 - **Osiągnięcia w czasie:** wykres słupkowy w statystykach pokazuje twoje odblokowania na dzień, tydzień, miesiąc lub rok, z najlepszym dniem i dniami z rzędu. Z kluczem API daty pochodzą ze Steam, bez klucza z plików klienta Steam na tym komputerze. Wszystkie opcje są w ustawieniach (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Dodano – Idle tak długo, jak trwa ukończenie gry
+- **Nowy cel:** Każda gra działa, aż osiągnie czas potrzebny do jej ukończenia: fabuła, fabuła z dodatkami albo 100 %. Można to dopasować procentem, dodatkowymi godzinami oraz dolną i górną granicą.
+- **Skąd pochodzą czasy:** Z IGDB, bazy gier Twitcha, z twoim własnym darmowym kluczem, albo od ciebie: prawy przycisk myszy na grze lub import CSV. Własne czasy zawsze wygrywają. HowLongToBeat nie pozwala programom odczytywać swoich czasów, dlatego menu prawego przycisku tylko otwiera jego wyszukiwarkę w przeglądarce.
+- **Nowa kolumna:** Biblioteka pokazuje ten czas obok rozegranych godzin, gdy tylko jest znany. Można po nim sortować, wyszukiwać i go wyłączyć.
+- **Warto wiedzieć:** Część IGDB sprawdzono na podrobionych odpowiedziach, jeszcze nie z prawdziwym kluczem. Gry bez czasu są pomijane albo używają stałego docelowego czasu gry, jak wolisz. Opcje: `beat_*` w `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Dodano – Przełączanie między własnymi kontami Steam bez hasła
+- **Jedno kliknięcie zamiast logowania:** *Ustawienia → Konta Steam* pokazuje konta, które Steam na tym komputerze już pamięta. Program zatrzymuje to, co działa, zamyka Steam, ustawia drugie konto i uruchamia Steam ponownie. Hasła nigdy nie są odczytywane, wymagane ani zapisywane.
+- **Każde konto zachowuje swoje dane:** ukończone gry, historia Free Packages, ustawienia czasu gry i osiągnięć, wykluczenia, klucz Web API i logowanie do sklepu należą do jednego konta i wracają razem z nim. Ty wybierasz, co ma być osobno. Gdy jeden program zmieni konto, drugi podąży za nim.
+- **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
+- **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Nowość – Zapisy gry zwykłym językiem, menu kodów i mody

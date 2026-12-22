@@ -16,6 +16,22 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia. La ventana clásica de Python también tiene este botón; la lista y el gráfico solo están en la ventana nueva y en Flutter.
 - **Logros a lo largo del tiempo:** un gráfico de barras en las estadísticas muestra tus desbloqueos por día, semana, mes o año, con el mejor día y los días seguidos. Con una clave API las fechas vienen de Steam; sin ella, de los archivos del cliente de Steam en este PC. Todas las opciones están en los ajustes (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
+## [4.0.7] – 2026-12-22
+
+### Añadido – Idle durante lo que se tarda en terminar el juego
+- **Nuevo objetivo:** Cada juego corre hasta alcanzar el tiempo que se tarda en terminarlo: historia, historia con extras o 100 %. Se ajusta con un porcentaje, horas extra y un límite inferior y superior.
+- **De dónde salen los tiempos:** De IGDB, la base de datos de juegos de Twitch, con tu propia clave gratuita, o de ti: clic derecho en un juego o importación CSV. Tus propios tiempos siempre ganan. HowLongToBeat no deja que los programas lean sus tiempos, así que el menú del clic derecho solo abre su búsqueda en el navegador.
+- **Nueva columna:** La biblioteca muestra este tiempo junto a las horas jugadas en cuanto se conoce. Se puede ordenar, buscar y desactivar.
+- **Conviene saber:** La parte de IGDB se probó con respuestas simuladas, todavía no con una clave real. Los juegos sin tiempo se omiten o usan el tiempo objetivo fijo, como prefieras. Opciones: `beat_*` en `config.json`.
+
+## [4.0.2] – 2026-12-21
+
+### Añadido – Cambiar entre tus cuentas de Steam sin contraseña
+- **Un clic en lugar de iniciar sesión:** *Ajustes → Cuentas de Steam* muestra las cuentas que Steam ya recuerda en este PC. El programa detiene lo que está en marcha, cierra Steam, pone la otra cuenta y vuelve a abrir Steam. Las contraseñas nunca se leen, se piden ni se guardan.
+- **Cada cuenta conserva lo suyo:** juegos terminados, historial de Free Packages, ajustes de tiempo de juego y logros, exclusiones, clave Web API e inicio de sesión de la tienda pertenecen a una cuenta y vuelven con ella. Tú eliges qué se separa. Si un programa cambia de cuenta, el otro lo sigue.
+- **No se pierde nada:** los dos ajustes de Steam se guardan antes de cada cambio y se restauran si algo falla, un cambio interrumpido por un cierre inesperado se termina en el siguiente inicio, y después el programa comprueba quién ha iniciado sesión de verdad.
+- **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
+
 ## [4.0.0] – 2026-12-21
 
 ### Nuevo – Partidas guardadas en texto claro, menú de trucos y mods

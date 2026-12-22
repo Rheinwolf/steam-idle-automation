@@ -1,7 +1,10 @@
 """v3.9.4: Macs never hold up a pull request or a release; their files are added afterwards."""
 
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -72,6 +75,19 @@ class MacWorkflowTest(unittest.TestCase):
         self.assertNotIn("cancel-in-progress: true", text)
         self.assertIn('gh release edit "$newest" --latest', text)
         self.assertIn("newest_release.sh)\" = \"v", text)  # Docker "latest" too
+
+    @unittest.skipIf(sys.platform == "win32", "bash script")
+    def test_second_attempt_skips_the_finished_portable_zip(self) -> None:
+        # v3.9.4: the iPhone job got its Mac later, the second attempt failed here and "later" stayed on the page
+        with tempfile.TemporaryDirectory() as tmp:
+            gh = Path(tmp) / "gh"
+            gh.write_text("#!/bin/sh\n[ \"$2\" = view ] && echo SteamIdleAutomation-v9.9.9-macOS-Portable.zip && exit 0\nexit 1\n")
+            gh.chmod(0o755)
+            env = {**os.environ, "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r"}
+            done = subprocess.run(["bash", str(ROOT / "packaging/pack_portables.sh"), "9.9.9", "macos"],
+                                  cwd=tmp, env=env, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("already packed", done.stdout)
 
     def test_later_boxes_become_links_when_the_file_is_there(self) -> None:
         body = release_notes.downloads("3.9.4", "o/r")

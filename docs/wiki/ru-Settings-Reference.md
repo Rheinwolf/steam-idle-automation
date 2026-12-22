@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): оформление, свои цвета и бегущий свет (место, вид, цвета, скорость, ширина …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): плавная прокрутка, остановка на целых строках, строк за щелчок колеса, высота строки, размер текста |
 | `test_appid` | 480 | игра для кнопки теста |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | вкл / выкл / выкл | Спрашивать перед переходом / Показывать имена для входа / Разрешить и аккаунты без запомненного входа (Steam спросит пароль) |
+| `account_after` | `none` (`same`, `last`) | Аккаунты Steam – После перехода: `none` = Ничего не запускать, `same` = Продолжить то, что работало, `last` = Запустить то, что последним работало на этом аккаунте |
+| `account_parts` | `lists, free, targets, library` | Отдельно для каждого аккаунта: `lists` = Завершённые игры, `free` = История Free Packages, `targets` = Настройки времени игры и достижений, `library` = Исключения и фильтры библиотеки |
+| `account_start_steam` / `account_silent` / `account_go_online` | вкл / вкл / вкл | Затем снова запустить Steam / Запускать Steam свёрнутым / Отключать автономный режим Steam для аккаунта |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | выкл / 60 / 120 / 10 | Принудительно завершить Steam, если он не закрывается (облачные сохранения могут быть неполными) / Сколько секунд ждать закрытия Steam / Сколько секунд ждать входа / Сколько копий хранить (0 = все) |
 
 ## Библиотека
 | Ключ | По умолчанию | Значение |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | верхний предел за проход, 0 = нет |
 | `max_parallel` | 30 | игр одновременно (1–32) |
 | `playtime_order` | `least_left` | порядок |
-| `target_mode` | `hours` | `hours` или `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / пусто | цель «цена за час» |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | время прохождения как цель (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | доступ к IGDB, столбец библиотеки, дней до нового запроса к IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | вкл / 14 / 2.0 | защита возврата |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | вкл / `pause` (`notify`) / `playtime, achievements, cards` | Игра на другом устройстве |

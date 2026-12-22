@@ -18,10 +18,12 @@
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
+| `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
 | `steam_idle.log`（＋分割ファイル） | ログファイル |
+| `accounts/` (4.0.2) | 使用していないアカウントのリストと設定。アカウントごとに 1 フォルダー、秘密情報は暗号化。`steam_backup/` には Steam の設定のバックアップが入ります。移行パッケージに含まれるログイン情報は使用中のアカウントの分だけです |
 | `control_….json` (3.9.8) | コマンドラインが動作中のプログラムを見つけるための情報（ポートと使い捨てキー。本人だけが読め、終了時に削除） |
 | `savegames/`、`collections_backup/` | バックアップ |
 | `location.json`（ユーザーごと） | どのデータフォルダーが有効か |

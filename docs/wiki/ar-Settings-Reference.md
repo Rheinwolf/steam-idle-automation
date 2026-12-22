@@ -29,6 +29,11 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): التمرير السلس، التوقف عند صفوف كاملة، عدد الصفوف لكل نقرة عجلة، ارتفاع الصف، حجم النص |
 | `test_appid` | 480 | لعبة زر الاختبار |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | مفعّل / معطّل / معطّل | السؤال قبل التبديل / إظهار أسماء تسجيل الدخول / السماح أيضًا بالحسابات دون دخول محفوظ (سيطلب Steam كلمة المرور) |
+| `account_after` | `none` (`same`, `last`) | حسابات Steam – بعد التبديل: `none` = عدم بدء أي شيء, `same` = متابعة ما كان يعمل, `last` = بدء آخر ما عمل على ذلك الحساب |
+| `account_parts` | `lists, free, targets, library` | منفصل لكل حساب: `lists` = الألعاب المكتملة, `free` = سجل Free Packages, `targets` = إعدادات وقت اللعب والإنجازات, `library` = الاستثناءات ومرشحات المكتبة |
+| `account_start_steam` / `account_silent` / `account_go_online` | مفعّل / مفعّل / مفعّل | تشغيل Steam مجددًا بعد ذلك / تشغيل Steam مصغّرًا / إيقاف وضع عدم الاتصال في Steam للحساب |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | معطّل / 60 / 120 / 10 | إنهاء Steam بالقوة إذا لم يُغلق (قد تكون الحفظات السحابية ناقصة) / ثواني الانتظار حتى يُغلق Steam / ثواني انتظار تسجيل الدخول / عدد النسخ المحفوظة (0 = الكل) |
 
 ## المكتبة
 | المفتاح | الافتراضي | المعنى |
@@ -46,8 +51,10 @@
 | `hours_per_game` | 12 | الحد الأعلى لكل تشغيل، 0 = بلا حد |
 | `max_parallel` | 30 | ألعاب في آن واحد (1–32) |
 | `playtime_order` | `least_left` | الترتيب |
-| `target_mode` | `hours` | ‏`hours` أو `price` |
+| `target_mode` | `hours` | ‏`hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | وقت الإنهاء كهدف (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | الوصول إلى IGDB، عمود المكتبة، الأيام حتى سؤال IGDB مجددًا (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |

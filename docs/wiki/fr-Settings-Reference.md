@@ -29,6 +29,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `test_appid` | 480 | jeu du bouton de test |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | activé / désactivé / désactivé | Demander avant de changer / Afficher les noms de connexion / Autoriser aussi les comptes sans connexion mémorisée (Steam demande alors le mot de passe) |
+| `account_after` | `none` (`same`, `last`) | Comptes Steam – Après le changement: `none` = Ne rien démarrer, `same` = Continuer ce qui tournait avant, `last` = Démarrer ce qui tournait en dernier sur ce compte |
+| `account_parts` | `lists, free, targets, library` | Séparé pour chaque compte: `lists` = Jeux terminés, `free` = Historique des Free Packages, `targets` = Réglages du temps de jeu et des succès, `library` = Exclusions et filtres de la bibliothèque |
+| `account_start_steam` / `account_silent` / `account_go_online` | activé / activé / activé | Redémarrer Steam ensuite / Démarrer Steam réduit / Désactiver le mode hors ligne de Steam pour le compte |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | désactivé / 60 / 120 / 10 | Forcer l'arrêt de Steam s'il ne se ferme pas (les sauvegardes cloud peuvent être incomplètes) / Secondes d'attente jusqu'à la fermeture de Steam / Secondes d'attente de la connexion / Sauvegardes à conserver (0 = toutes) |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |
@@ -46,8 +51,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `hours_per_game` | 12 | limite par session, 0 = aucune |
 | `max_parallel` | 30 | jeux simultanés (1–32) |
 | `playtime_order` | `least_left` | ordre |
-| `target_mode` | `hours` | `hours` ou `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vide | cible prix par heure |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | temps pour finir le jeu comme objectif (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | accès à IGDB, colonne de la bibliothèque, jours avant de réinterroger IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | activé / 14 / 2,0 | protection remboursement |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |

@@ -29,6 +29,8 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 
 **Gecombineerd (3.5.1):** `target_mode` = `combo` idlet games met een prijs tot het prijs-per-uur-doel en alles zonder prijs (gratis games, apps, tools) tot de vaste doelspeeltijd. Met doelspeeltijd 0 draaien alleen games met een prijs.
 
+**Idlen zo lang als nodig is om het spel uit te spelen (4.0.7, `target_mode` = `beat`):** Elk spel draait tot het de tijd heeft die je nodig hebt om het uit te spelen: verhaal, verhaal met extra's of 100 %. Een percentage, extra uren en een onder- en bovengrens passen dit aan. Van IGDB, de gamedatabase van Twitch, met je eigen gratis sleutel, of van jou: rechtsklik op een spel of importeer een CSV-bestand. Eigen tijden winnen altijd. HowLongToBeat laat programma's zijn tijden niet uitlezen, dus het rechtsklikmenu opent alleen de zoekpagina in de browser.
+
 **Live wijzigen (3.5.1):** alle vier doelsoorten (vaste speeltijd, eindeloos met beide waarden 0, prijs per uur, gecombineerd) zijn te wisselen terwijl Playtime loopt; het programma vraagt eerst en herstart alleen lopende games waarvan de resttijd verandert.
 
 ## Terwijl het loopt

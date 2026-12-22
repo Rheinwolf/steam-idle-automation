@@ -29,6 +29,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `test_appid` | 480 | gra dla przycisku testu |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
+| `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |
+| `account_parts` | `lists, free, targets, library` | Osobno dla każdego konta: `lists` = Ukończone gry, `free` = Historia Free Packages, `targets` = Ustawienia czasu gry i osiągnięć, `library` = Wykluczenia i filtry biblioteki |
+| `account_start_steam` / `account_silent` / `account_go_online` | wł. / wł. / wł. | Potem ponownie uruchom Steam / Uruchamiaj Steam zminimalizowany / Wyłącz tryb offline Steam dla konta |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | wył. / 60 / 120 / 10 | Wymuś zakończenie Steam, jeśli się nie zamknie (zapisy w chmurze mogą być niepełne) / Ile sekund czekać na zamknięcie Steam / Ile sekund czekać na zalogowanie / Ile kopii zachować (0 = wszystkie) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |
@@ -46,8 +51,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `hours_per_game` | 12 | limit na sesję, 0 = brak |
 | `max_parallel` | 30 | jednocześnie (1–32) |
 | `playtime_order` | `least_left` | kolejność |
-| `target_mode` | `hours` | `hours` lub `price` |
+| `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | czas ukończenia jako cel (4.0.7) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |

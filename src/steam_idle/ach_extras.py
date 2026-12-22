@@ -670,7 +670,7 @@ class Runner:
 def known_hours() -> dict[int, float]:
     """How long games take to 100 %, if the app has looked that up; empty without such data."""
     try:
-        from .beat_times import full_hours          # type: ignore[import-not-found]  # comes with v4.0.7
+        from .beat_times import full_hours
         from .config import CACHE_DIR
         return full_hours(CACHE_DIR)
     except Exception:  # noqa: BLE001 - the ranking works without hours

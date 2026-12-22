@@ -17,6 +17,7 @@ class CacheDir {
     'store_tags_cache.json',
     'license_kinds_cache.json',
     'prices_cache.json',
+    'beat_times.json',
     'ach_extras_cache.json',
     'steam_cache.db', // v3.7.4: all caches in one SQLite file (the .json names: left-overs)
   ];

@@ -184,10 +184,12 @@ void main() {
   group('windows', () {
     late Map<String, Object> options;
     late List<String> opened;
+    var hours = <int, double>{};
     late ExtrasHost host;
     setUp(() {
       options = _opts();
       opened = [];
+      hours = {};
       final runner = ExtrasRunner(() => '');
       final now = DateTime.now().millisecondsSinceEpoch / 1000;
       host = ExtrasHost(
@@ -200,6 +202,7 @@ void main() {
         read: () {},
         openAchievements: (c) => opened.add(c.name),
         openUrl: opened.add,
+        hours: () => hours,
       );
       runner.useCache(ExtrasCache(null)
         ..putRates(1, {'a': 80, 'b': 70}, now)
@@ -227,6 +230,13 @@ void main() {
       await t.pump();
       expect(options['ach_fast_only_started'], true);
       expect(find.text('Far'), findsNothing);
+    });
+
+    testWidgets('known playthrough times appear as hours left', (t) async {
+      hours = {1: 10};
+      await pump(t, QuickestDialog(host: host, palette: palette));
+      expect(find.text(extrasT('xt_col_hours')), findsWidgets);
+      expect(find.textContaining(RegExp(r'^\d+[.,]\d h$')), findsOneWidget);
     });
 
     testWidgets('the chart shows bars and changes its grouping', (t) async {
