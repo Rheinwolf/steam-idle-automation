@@ -82,6 +82,14 @@ class LifecycleMixin:
                 continue
             modes.append(mode)
             del self.runners[mode]
+        if self._baton is not None:     # not picked up yet: the library of this version is still being read
+            for job in self._baton.jobs:
+                try:
+                    handoff.write_worker_handoff(job.stop_file, time.time() + handoff.WORKER_GRACE_SECONDS)
+                    jobs.append(job)
+                except OSError as exc:
+                    dlog_warn("update", f"[{job.appid}] could not hand the worker over: {exc}")
+            modes += [m for m in self._baton.modes if m not in modes and self._kept.get(m)]
         self.request_stop()
         return jobs, modes
 

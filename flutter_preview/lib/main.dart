@@ -66,6 +66,7 @@ import 'core/scheduler.dart';
 import 'core/handoff.dart';
 import 'core/elevate.dart';
 import 'core/self_update.dart';
+import 'core/setup_live.dart';
 import 'core/schedule.dart';
 import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
@@ -569,6 +570,13 @@ class _PreviewShellState extends State<PreviewShell>
   bool _checkUpdates = true;
   // v3.6.8: built-in updater (download in the background, swap, restart in seconds)
   bool _updateAutoDownload = true;
+  // v4.1.5: a Setup started by hand may swap the files while the games run on
+  bool _setupLiveUpdate = true;
+  int _setupLiveWait = SetupLive.waitMinutes;
+  final SetupLive _setupLive = SetupLive();
+  Timer? _setupTimer;
+  bool _swappingFiles = false;
+  HandoffData? _handoffWaiting; // of the version before, while the library is still being read
   UpdateInfo? _updateInfo;
   String? _updateZipPath;
   bool _updateDownloading = false;
@@ -748,6 +756,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_selfUpdateInit());
+      _setupTimer = Timer.periodic(SetupLive.poll, (_) => unawaited(_lookForSetup()));
       unawaited(_initRemoteFromConfig());
       unawaited(_ai.load());
       unawaited(_autostartBegin());
@@ -1462,7 +1471,16 @@ class _PreviewShellState extends State<PreviewShell>
   /// something went wrong, with the text for the update window.
   Future<String> _applySelfUpdate(UpdateInfo info) async {
     final zip = _updateZipPath;
-    if (zip == null || _closingForUpdate) return '';
+    if (zip == null || _closingForUpdate || _swappingFiles) return '';
+    _swappingFiles = true;
+    try {
+      return await _swapAndRestart(info, zip);
+    } finally {
+      _swappingFiles = false;
+    }
+  }
+
+  Future<String> _swapAndRestart(UpdateInfo info, String zip) async {
     final copy = SelfUpdate.detectCopy();
     _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
     String newExe;
@@ -1486,33 +1504,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
-    final modes = <String>[
-      if (_playtimeRunning) 'playtime',
-      if (_achRunning) 'achievements',
-    ];
-    // Stop the loops first (they would refill the slots), then let go of the workers.
-    _playtimeRunning = false;
-    _achRunning = false;
-    final jobs = <HandoffJob>[];
-    for (final j in _workerMgr.detachForHandoff()) {
-      final g = _games.where((x) => x.appid == j.appid).firstOrNull;
-      jobs.add(j.withInfo(name: g?.name, playtimeMinutes: _ptStartMinutes[j.appid] ?? g?.playtimeMinutes));
-    }
-    try {
-      Handoff.saveApp(
-        Handoff.appFile(_dataDir),
-        HandoffData(
-          edition: 'flutter',
-          oldPid: pid,
-          created: Handoff.nowSeconds(),
-          versionFrom: kAppVersion,
-          jobs: jobs,
-          modes: modes,
-        ),
-      );
-    } catch (e) {
-      DebugLogger.instance.warn('update', 'could not save the hand-over: $e');
-    }
+    final (jobs, modes) = _handGamesOver();
     final replaced = copy.kind == SelfUpdateCopy.kindOnefile ? copy.exe : null;
     try {
       await SelfUpdate.launch(newExe, SelfUpdate.restartArgs(pid, replacedOnefile: replaced));
@@ -1534,6 +1526,80 @@ class _PreviewShellState extends State<PreviewShell>
       try {
         await _desktop.quit();
       } catch (_) {}
+    }
+    exit(0);
+  }
+
+  /// Lets go of the running games without stopping them; the next start of the program finds them.
+  (List<HandoffJob>, List<String>) _handGamesOver() {
+    final modes = <String>[
+      if (_playtimeRunning) 'playtime',
+      if (_achRunning) 'achievements',
+    ];
+    // Stop the loops first (they would refill the slots), then let go of the workers.
+    _playtimeRunning = false;
+    _achRunning = false;
+    final jobs = <HandoffJob>[];
+    final waiting = _handoffWaiting;
+    _handoffWaiting = null;
+    if (waiting != null) {
+      modes.addAll(waiting.modes);
+      jobs.addAll(waiting.jobs);
+    }
+    for (final j in _workerMgr.detachForHandoff()) {
+      final g = _games.where((x) => x.appid == j.appid).firstOrNull;
+      jobs.add(j.withInfo(name: g?.name, playtimeMinutes: _ptStartMinutes[j.appid] ?? g?.playtimeMinutes));
+    }
+    try {
+      Handoff.saveApp(
+        Handoff.appFile(_dataDir),
+        HandoffData(
+          edition: 'flutter',
+          oldPid: pid,
+          created: Handoff.nowSeconds(),
+          versionFrom: kAppVersion,
+          jobs: jobs,
+          modes: modes,
+        ),
+      );
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'could not save the hand-over: $e');
+    }
+    return (jobs, modes);
+  }
+
+  /// Somebody started the Setup by hand: hand the games over, wait without a window and come back
+  /// in the version that is installed then (v4.1.5).
+  Future<void> _lookForSetup() async {
+    if (_closingForUpdate || _setupLive.tick(_setupLiveUpdate) == null) return;
+    if (_swappingFiles) {
+      _setupLive.refuse();
+      return;
+    }
+    _closingForUpdate = true;
+    _addLog(tr('Ein Setup tauscht die Programmdateien aus. Laufende Spiele laufen weiter, das Programm kommt von selbst zurück.'));
+    final (jobs, modes) = _handGamesOver();
+    DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes over, waiting for the Setup');
+    // Nothing may start by itself while the files are being replaced.
+    for (final t in [_setupTimer, _schedTimer, _playTimer, _cacheTimer, _cacheLiveTimer, _freeWatchTimer, _updateRecheckTimer]) {
+      t?.cancel();
+    }
+    try {
+      await _remote?.stop().timeout(const Duration(seconds: 2));
+      await _ai.stop().timeout(const Duration(seconds: 2));
+    } catch (_) {}
+    if (DesktopShell.supported) await _desktop.vanish();
+    CacheStore.closeAll();
+    await _setupLive.standBy(Handoff.appFile(_dataDir), minutes: _setupLiveWait);
+    CacheStore.closeAll();
+    try {
+      await _setupLive.startAgain();
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'could not start again: $e');
+      if (DesktopShell.supported) await _desktop.showWindow();
+      _showToast(tr('⚠ Die neue Version konnte nicht gestartet werden ({0}). Bitte die App von Hand neu öffnen – deine Spiele laufen noch {1} Minuten weiter.',
+          [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
+      return;
     }
     exit(0);
   }
@@ -1571,15 +1637,19 @@ class _PreviewShellState extends State<PreviewShell>
     try {
       if (await Autostart.isEnabled()) await Autostart.setEnabled(true);
     } catch (_) {}
-    _addLog(tr('✅ Aktualisiert auf v{0} – ohne Installer, in Sekunden.', [kAppVersion]));
+    if (data?.versionFrom != kAppVersion) {
+      _addLog(tr('✅ Aktualisiert auf v{0}.', [kAppVersion]));
+    }
     if (data == null) return;
+    _handoffWaiting = data;
     // Wait for the Steam library (game names, playtimes) before taking over.
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final until = DateTime.now().add(const Duration(seconds: 90));
     while (mounted && _loadingSteam && DateTime.now().isBefore(until)) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
     }
-    if (!mounted || _disposed) return;
+    if (!mounted || _disposed || _handoffWaiting == null) return;
+    _handoffWaiting = null;
     var adopted = 0;
     for (final rec in data.jobs) {
       final g = _games.where((x) => x.appid == rec.appid).firstOrNull;
@@ -2536,6 +2606,50 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ],
         ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('setup_live_update_switch'),
+              value: _setupLiveUpdate,
+              onChanged: (v) {
+                setState(() => _setupLiveUpdate = v);
+                unawaited(ConfigStore.savePatch({'setup_live_update': v}));
+              },
+            ),
+            Flexible(
+              child: Tooltip(
+                message: tr('Aus: Das Setup fragt und beendet das Programm zuerst, wie bisher. Die Spiele stoppen dann.'),
+                child: Text(
+                    tr('Ein selbst gestartetes Setup darf das Programm im laufenden Betrieb aktualisieren: Spiele laufen weiter, das Programm startet von selbst neu'),
+                    style: TextStyle(color: p.muted, fontSize: 12)),
+              ),
+            ),
+          ],
+        ),
+        if (_setupLiveUpdate)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(tr('Höchstens so lange auf das Setup warten (Minuten)'), style: TextStyle(color: p.muted, fontSize: 12)),
+              ),
+              const SizedBox(width: 8),
+              DropdownButton<int>(
+                key: const ValueKey('setup_live_wait'),
+                value: _setupLiveWait,
+                items: [
+                  for (final m in {1, 2, 5, 10, 15, 20, 30, 45, 60, _setupLiveWait}.toList()..sort())
+                    DropdownMenuItem(value: m, child: Text('$m', style: const TextStyle(fontSize: 12))),
+                ],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _setupLiveWait = v);
+                  unawaited(ConfigStore.savePatch({'setup_live_wait_minutes': v}));
+                },
+              ),
+            ],
+          ),
         OutlinedButton.icon(
           key: const ValueKey('check_updates_now'),
           onPressed: _updateChecking ? null : () => _checkForUpdates(manual: true),
@@ -2799,6 +2913,8 @@ class _PreviewShellState extends State<PreviewShell>
     _disposed = true;
     _updatePendingTimer?.cancel();
     _updateRecheckTimer?.cancel();
+    _setupTimer?.cancel();
+    _setupLive.close();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
     _events.dispose();
@@ -7810,6 +7926,8 @@ class _PreviewShellState extends State<PreviewShell>
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
           _updateAutoDownload = userState.config.updateAutoDownload;
+          _setupLiveUpdate = userState.config.setupLiveUpdate;
+          _setupLiveWait = userState.config.setupLiveWaitMinutes;
           _autostartResume = userState.config.autostartResume;
           _autostartMinimized = userState.config.autostartMinimized;
           _autostartDelay = userState.config.autostartDelay;

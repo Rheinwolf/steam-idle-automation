@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, pictures, price_target, slot_share, stats_editor, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, pictures, price_target, setup_live, slot_share, stats_editor, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -505,11 +505,13 @@ GROUPS: tuple[Group, ...] = (
             switch("check_updates"),
             switch("update_auto_download"),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
+            switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
         Section("check_updates", (
             number("update_check_hours", *updater.LIMITS["update_check_hours"]),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
+            number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),
             switch("update_log_others"),
             switch("update_log_tests"),

@@ -18,11 +18,23 @@
 ; (Windows allows that for files in use), so the new ones can take their place.
 ; The AI app starts the new version by itself the next time.
 ;
+; v4.1.5: a running window that shows the sign "Global\SiaLive-<pid>" does not have
+; to be closed at all. Setup writes a request file into the program folder, the
+; program lets go of its games, closes its window and waits; the games keep running.
+; Setup swaps the files (those in use are set aside), deletes the request, and the
+; program starts again in the new version. No sign, no answer or /SIACLOSE: closed
+; as before. The other side: src/steam_idle/setup_live.py and
+; flutter_preview/lib/core/setup_live.dart (same names!).
+;
 ; Provides (no event functions of its own):
 ;   SiaInstallDir(UninstallKey)          folder of an existing installation or ''
 ;   SiaAskAndClose(Name, Dirs, Exes, Ask) True when nothing is running (any more)
 ;   SiaSetAside(Dir)                     makes room when an AI bridge uses the files
 ;   SiaPutBack()                         undo for files that got no new version
+;   SiaLiveWindow(Dir, Exes)             id of a window that can be updated while it runs, or ''
+;   SiaLiveBegin(Dir, Exes)              hand-over; True: the window waits, the games run on
+;   SiaLiveEnd()                         the files are in place (or never will be): come back
+;   SiaWasLive()                         was the program updated while it ran?
 
 [CustomMessages]
 english.SiaRunningAsk=%1 is running right now.%n%nTo update it, Setup has to close it first. Games that are idling right now are stopped; your settings and progress stay saved.%n%nClose it now and continue?
@@ -39,10 +51,19 @@ const
   SiaFirmWaitMs = 5000;
   SiaUpdaterWaitMs = 15000;
   SiaOldSuffix = '.sia-old';
+  SiaRequestName = '.sia-setup-request.json';
+  SiaHeardWaitMs = 15000;
+  SiaReadyWaitMs = 90000;
 
 var
   SiaBridgePids: String;            { AI bridges found by the last check }
   SiaAsideFrom, SiaAsideTo: TArrayOfString;
+  SiaWindowPids, SiaWorkerPids, SiaOtherPids: String;  { what the last check found, by kind }
+  SiaKeepPids: String;              { handed over: this Setup leaves them alone }
+  SiaLiveRequest: String;           { our request file, '' when there is none }
+
+function SiaCurrentProcessId(): Cardinal;
+  external 'GetCurrentProcessId@kernel32.dll stdcall';
 
 function SiaMoveFileEx(Existing, NewName: String; Flags: Cardinal): BOOL;
   external 'MoveFileExW@kernel32.dll stdcall';
@@ -107,10 +128,13 @@ function SiaFindPids(const Dirs, Exes: TArrayOfString; var Ok: Boolean): String;
 var
   Locator, Service, Items, Item: Variant;
   I, J: Integer;
-  Path, CommandLine: String;
+  Path, CommandLine, Id: String;
 begin
   Result := ' ';
   SiaBridgePids := ' ';
+  SiaWindowPids := ' ';
+  SiaWorkerPids := ' ';
+  SiaOtherPids := ' ';
   Ok := False;
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
@@ -121,11 +145,19 @@ begin
         Item := Items.ItemIndex(J);
         if VarIsNull(Item.ExecutablePath) then Path := '' else Path := Item.ExecutablePath;
         if VarIsNull(Item.CommandLine) then CommandLine := '' else CommandLine := Item.CommandLine;
+        Id := IntToStr(Item.ProcessId);
         if SiaInDirs(Path, Dirs) then
           if Pos(' --mcp', CommandLine) > 0 then
-            SiaBridgePids := SiaBridgePids + IntToStr(Item.ProcessId) + ' '
-          else
-            Result := Result + IntToStr(Item.ProcessId) + ' ';
+            SiaBridgePids := SiaBridgePids + Id + ' '
+          else if Pos(' ' + Id + ' ', SiaKeepPids) = 0 then begin
+            Result := Result + Id + ' ';
+            if (Pos('steam_worker', Lowercase(Exes[I])) = 1) or (Pos(' --worker', CommandLine) > 0) then
+              SiaWorkerPids := SiaWorkerPids + Id + ' '
+            else if (CommandLine = '') or (Pos(' --cli', CommandLine) > 0) or (Pos(' --apply-update', CommandLine) > 0) then
+              SiaOtherPids := SiaOtherPids + Id + ' '
+            else
+              SiaWindowPids := SiaWindowPids + Id + ' ';
+          end;
       end;
     end;
     Ok := True;
@@ -163,6 +195,8 @@ begin
   ByName := not Ok;
   if Ok then
     Result := Trim(Pids) <> ''
+  else if Trim(SiaKeepPids) <> '' then
+    Result := False  { by name we could not tell the handed-over games from others }
   else
     Result := SiaTasklistFinds(Exes);
 end;
@@ -267,7 +301,9 @@ begin
         FileName := Dir + Rec.Name;
         if (Rec.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0 then
           SiaFindInUse(FileName + '\', Found)
-        else if Pos(SiaOldSuffix, Lowercase(Rec.Name)) > 0 then
+        else if CompareText(Rec.Name, SiaRequestName) = 0 then begin
+          { the sign for the waiting program must stay where it is }
+        end else if Pos(SiaOldSuffix, Lowercase(Rec.Name)) > 0 then
           DeleteFile(FileName)
         else if SiaInUse(FileName) then begin
           SetArrayLength(Found, GetArrayLength(Found) + 1);
@@ -286,8 +322,9 @@ var
   Target: String;
   I, N: Integer;
 begin
-  if (Dir = '') or (Trim(SiaBridgePids) = '') then exit;
-  Log('Running-program check: AI bridge (' + Trim(SiaBridgePids) + ') stays alive, making room for the new files');
+  if (Dir = '') or (Trim(SiaBridgePids + SiaKeepPids) = '') then exit;
+  if Trim(SiaBridgePids) <> '' then
+    Log('Running-program check: AI bridge (' + Trim(SiaBridgePids) + ') stays alive, making room for the new files');
   SetArrayLength(Found, 0);
   SiaFindInUse(AddBackslash(Dir), Found);
   for I := 0 to GetArrayLength(Found) - 1 do begin
@@ -324,15 +361,128 @@ begin
   SetArrayLength(SiaAsideTo, 0);
 end;
 
-{ v3.9.3: started by the program's own update window (/SIAUPDATE). The program
-  is closing itself right now and the user already agreed: do not ask again. }
-function SiaFromUpdater(): Boolean;
+function SiaHasParam(const Name: String): Boolean;
 var
   I: Integer;
 begin
   Result := False;
   for I := 1 to ParamCount do
-    if CompareText(ParamStr(I), '/SIAUPDATE') = 0 then Result := True;
+    if CompareText(ParamStr(I), Name) = 0 then Result := True;
+end;
+
+{ v3.9.3: started by the program's own update window (/SIAUPDATE). The program
+  is closing itself right now and the user already agreed: do not ask again. }
+function SiaFromUpdater(): Boolean;
+begin
+  Result := SiaHasParam('/SIAUPDATE');
+end;
+
+{ ---- v4.1.5: update while the program runs ------------------------------- }
+
+{ Exactly one window runs from Dir and it knows this conversation: its process
+  id. A second window, the server mode or an older version: '' (close it). }
+function SiaLiveWindow(const Dir: String; const Exes: TArrayOfString): String;
+var
+  Dirs: TArrayOfString;
+  Pid: String;
+  Ok: Boolean;
+begin
+  Result := '';
+  { /SIACLOSE: the user prefers the old way (switch in the Setup window) }
+  if (Dir = '') or SiaFromUpdater() or SiaHasParam('/SIACLOSE') then exit;
+  SetArrayLength(Dirs, 1);
+  Dirs[0] := Dir;
+  SiaFindPids(Dirs, Exes, Ok);
+  Pid := Trim(SiaWindowPids);
+  if (not Ok) or (Pid = '') or (Pos(' ', Pid) > 0) or (Trim(SiaOtherPids) <> '') then exit;
+  if CheckForMutexes('Global\SiaLive-' + Pid) then Result := Pid;
+end;
+
+{ Deletes the request: whoever waits for it starts again right now. }
+procedure SiaLiveEnd();
+var
+  Tries: Integer;
+begin
+  if SiaLiveRequest = '' then exit;
+  Tries := 0;
+  while FileExists(SiaLiveRequest) and (not DeleteFile(SiaLiveRequest)) and (Tries < 20) do begin
+    Sleep(100);
+    Tries := Tries + 1;
+  end;
+  Log('SIA-LIVE: request withdrawn, the program comes back');
+  SiaLiveRequest := '';
+end;
+
+function SiaLiveBegin(const Dir: String; const Exes: TArrayOfString): Boolean;
+var
+  Pid, Token, Workers, Problem, Temp: String;
+  Heard, Ready: Boolean;
+  Waited: Integer;
+  Dirs: TArrayOfString;
+  Ok: Boolean;
+begin
+  Result := False;
+  Pid := SiaLiveWindow(Dir, Exes);
+  if Pid = '' then exit;
+  Workers := SiaWorkerPids;
+  Token := GetDateTimeString('yyyymmddhhnnss', #0, #0) + IntToStr(SiaCurrentProcessId());
+  SiaLiveRequest := AddBackslash(Dir) + SiaRequestName;
+  Temp := SiaLiveRequest + '.tmp';
+  DeleteFile(SiaLiveRequest);
+  Problem := '';
+  if not SaveStringToFile(Temp, '{"pid":' + IntToStr(SiaCurrentProcessId()) + ',"token":"' + Token +
+                          '","v":1,"version":"{#AppVersion}"}', False) then
+    Problem := 'the request could not be written'
+  else if not RenameFile(Temp, SiaLiveRequest) then
+    Problem := 'the request could not be put in place';
+  if Problem = '' then begin
+    Log('SIA-LIVE: asked window ' + Pid);
+    Heard := False;
+    Waited := 0;
+    while (not Heard) and (Waited < SiaHeardWaitMs) do begin
+      Heard := CheckForMutexes('Global\SiaHeard-' + Pid + '-' + Token);
+      if not Heard then Sleep(100);
+      Waited := Waited + 100;
+    end;
+    if not Heard then Problem := 'no answer';
+  end;
+  if Problem = '' then begin
+    Ready := False;
+    Waited := 0;
+    while (not Ready) and (Problem = '') do begin
+      { the program shows "ready" first and takes "heard" away much later }
+      Heard := CheckForMutexes('Global\SiaHeard-' + Pid + '-' + Token);
+      Ready := CheckForMutexes('Global\SiaReady-' + Pid + '-' + Token);
+      if not Ready then begin
+        if not Heard then
+          Problem := 'the program is busy or gone'
+        else if Waited >= SiaReadyWaitMs then
+          Problem := 'the program took too long'
+        else
+          Sleep(100);
+      end;
+      Waited := Waited + 100;
+    end;
+  end;
+  if Problem <> '' then begin
+    DeleteFile(Temp);
+    Log('SIA-LIVE: fallback, ' + Problem);
+    SiaLiveEnd();
+    exit;
+  end;
+  { Games that ended meanwhile are gone, none was started. }
+  SetArrayLength(Dirs, 1);
+  Dirs[0] := Dir;
+  SiaFindPids(Dirs, Exes, Ok);
+  if Ok then Workers := SiaWorkerPids;
+  SiaKeepPids := ' ' + Pid + Workers;
+  Log('SIA-LIVE: ready, the window waits, games keep running (' + Trim(Workers) + ')');
+  Result := True;
+end;
+
+function SiaWasLive(): Boolean;
+begin
+  Result := Trim(SiaKeepPids) <> '';
 end;
 
 { The whole check: nothing running -> True. Running -> ask (if Ask), close,
