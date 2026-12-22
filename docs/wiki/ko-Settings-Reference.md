@@ -21,6 +21,7 @@
 | `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
 | `update_check_hours` / `update_pending_minutes` | 6 / 15 | 업데이트 확인 간격(시간) / 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 다른 프로그램과 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 직접 실행한 설치 프로그램이 실행 중인 프로그램을 업데이트하도록 허용: 게임은 계속 실행되고 프로그램은 스스로 다시 시작됩니다. 끔: 설치 프로그램이 이전처럼 먼저 묻고 프로그램을 닫습니다. 이때 게임도 멈춥니다. / 설치 프로그램을 기다리는 최대 시간(분), 1–60 (4.1.6) |
 | `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |

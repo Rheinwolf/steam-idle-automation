@@ -271,6 +271,20 @@ class DesktopShell with WindowListener, TrayListener {
     await windowManager.destroy();
   }
 
+  /// The window and the icon next to the clock go away, the program itself stays (v4.1.6: it waits
+  /// for a Setup). [quit] would end the whole program with its window.
+  Future<void> vanish() async {
+    _timer?.cancel();
+    try {
+      await saveWindow();
+      if (_trayShown) await trayManager.destroy();
+      _trayShown = false;
+      await windowManager.hide();
+    } catch (e) {
+      DebugLogger.instance.warn('tray', 'the window could not be hidden: $e');
+    }
+  }
+
   // -- tray -------------------------------------------------------------------
   bool get _trayWanted =>
       traySupported && (host.closeAction == 'tray' || host.minimizeToTray || inTray);

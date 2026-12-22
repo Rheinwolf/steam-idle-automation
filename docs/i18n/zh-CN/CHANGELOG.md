@@ -9,6 +9,14 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### 新增 – 安装程序可在游戏运行时更新
+- **游戏继续运行：** 游戏运行时也可以启动新的 Windows 或 Linux 安装程序。程序交出正在运行的游戏，只关闭自己的窗口；安装程序替换文件后，程序会自动以新版本回来并重新接管游戏。
+- **安全的退路：** 如果程序没有回应或打开了两个窗口，安装程序会像以前一样先询问并关闭程序。即使安装被取消或崩溃，程序也会回来。
+- **可以调整：** 安装窗口和设置中各有一个开关，还可以设定程序等待安装程序的时间（`setup_live_update`, `setup_live_wait_minutes`；`/SIACLOSE`, `--close`）。
+- **从下一次更新开始：** 正在运行的程序必须是 4.1.6 或更新版本。用安装程序升级到 4.1.6 时，程序会最后一次被关闭。
+
 ## [4.1.5] – 2026-12-22
 
 ### 修复 – 切换窗口时游戏继续运行

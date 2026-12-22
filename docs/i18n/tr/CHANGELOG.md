@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Yeni – Kurulum, oyunlar çalışırken günceller
+- **Oyunlar sürer:** oyunlar çalışırken yeni bir Windows veya Linux kurulumu başlatabilirsiniz. Program oyunlarını devreder ve yalnızca penceresini kapatır, kurulum dosyaları değiştirir, program yeni sürümde kendiliğinden geri gelir ve oyunları yeniden devralır.
+- **Güvenli geri dönüş:** program yanıt vermezse veya iki pencere açıksa kurulum eskisi gibi sorar ve önce programı kapatır. Kurulum iptal edilir veya çökerse program yine de geri gelir.
+- **Ayarlanabilir:** kurulum penceresinde ve ayarlarda birer anahtar, ayrıca programın kurulumu ne kadar bekleyeceği (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Bir sonraki güncellemeden itibaren:** bunun için çalışan program 4.1.6 veya daha yeni olmalıdır. Kurulumla 4.1.6 sürümüne geçiş onu son bir kez kapatır.
+
 ## [4.1.5] – 2026-12-22
 
 ### Düzeltildi – Pencere değiştirince oyunlar çalışmaya devam eder

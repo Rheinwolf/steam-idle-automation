@@ -71,9 +71,13 @@ def restart_command(new_exe: Path) -> list[str]:
                                        copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
 
 
+def baton_file() -> Path:
+    return handoff.app_handoff_file(cfg.DATA_DIR, EDITION)
+
+
 def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str]) -> None:
     try:
-        handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, EDITION), handoff.Handoff(
+        handoff.save_app_handoff(baton_file(), handoff.Handoff(
             edition=EDITION, old_pid=os.getpid(), created=time.time(), version_from=__version__,
             jobs=list(jobs), modes=list(modes)))
     except OSError as exc:

@@ -288,6 +288,7 @@ steam-idle serve playtime
 | 4.1.3 | Alle nieuwe functies samen getest: gedeelde plekken, kleine vensters en Duitse restteksten opgelost | ✅ |
 | 4.1.4 | Updatevenster met het hele wijzigingslogboek in jouw taal; onvoltooide releases worden overgeslagen | ✅ |
 | 4.1.5 | Nieuw venster: vloeiend scrollen, filters zonder wachten, afbeeldingen vooraf geladen; spellen blijven draaien bij een vensterwissel | ✅ |
+| 4.1.6 | De Setup werkt bij terwijl games draaien | ✅ |
 
 ## Community
 

@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Added – The Setup updates while games are running
+- **Games keep running:** you can start a new Windows or Linux Setup while games are idling. The program hands its games over and closes only its window, the Setup replaces the files, and the program comes back by itself in the new version and takes the games over again.
+- **Safe way back:** if the program does not answer or two windows are open, the Setup asks and closes the program first, as before. If the Setup is cancelled or crashes, the program comes back all the same.
+- **Adjustable:** a switch in the Setup window and one in Settings, plus how long the program waits for the Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **From the next update on:** the running program must be 4.1.6 or newer for this. The step to 4.1.6 with the Setup closes it one last time.
+
 ## [4.1.5] – 2026-12-22
 
 ### Fixed – Games keep running when you change the window

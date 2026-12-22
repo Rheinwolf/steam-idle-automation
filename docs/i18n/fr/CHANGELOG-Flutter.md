@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.1.6] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +6 (`test/setup_live_test.dart`)
+
 ## [4.1.5] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

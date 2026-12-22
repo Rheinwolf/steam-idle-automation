@@ -30,6 +30,7 @@ import 'unlock_pacing.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
 import 'cache_store.dart';
+import 'setup_live.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
@@ -47,6 +48,8 @@ class AppConfig {
     this.storeLanguage = 'auto',
     this.checkUpdates = true,
     this.updateAutoDownload = true,
+    this.setupLiveUpdate = true,
+    this.setupLiveWaitMinutes = SetupLive.waitMinutes,
     this.autostartResume = true,
     this.autostartMinimized = true,
     this.autostartDelay = 60,
@@ -235,6 +238,11 @@ class AppConfig {
   /// v3.6.8: download a found update in the background so it can be applied in seconds
   /// (`update_auto_download`, shared with the Python app).
   final bool updateAutoDownload;
+
+  /// v4.1.6: a Setup may replace the files while the games run on (`setup_live_update`), and how
+  /// long the program waits for it at most (`setup_live_wait_minutes`); both shared with Python.
+  final bool setupLiveUpdate;
+  final int setupLiveWaitMinutes;
 
   /// L: after an autostart carry on with the modes that ran (`autostart_resume`, shared with Python).
   final bool autostartResume;
@@ -782,6 +790,8 @@ class ConfigStore {
             storeLanguage: _choice(raw['store_language'], const ['auto', 'english'], 'auto'),
             checkUpdates: raw['check_updates'] != false,
             updateAutoDownload: raw['update_auto_download'] != false,
+            setupLiveUpdate: raw['setup_live_update'] != false,
+            setupLiveWaitMinutes: SetupLive.clampWait(raw['setup_live_wait_minutes']),
             autostartResume: raw['autostart_resume'] != false,
             autostartMinimized: raw['autostart_minimized'] != false,
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),

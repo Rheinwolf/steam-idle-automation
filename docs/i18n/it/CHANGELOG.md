@@ -9,6 +9,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.6] – 2026-12-22
+
+### Novità – Il Setup aggiorna mentre i giochi sono in esecuzione
+- **I giochi continuano:** puoi avviare un nuovo Setup per Windows o Linux mentre i giochi sono in esecuzione. Il programma cede i suoi giochi e chiude solo la finestra, il Setup sostituisce i file, poi il programma torna da solo nella nuova versione e riprende i giochi.
+- **Ritorno sicuro:** se il programma non risponde o sono aperte due finestre, il Setup chiede e chiude prima il programma, come finora. Se il Setup viene annullato o si blocca, il programma torna comunque.
+- **Regolabile:** un interruttore nella finestra del Setup e uno nelle impostazioni, oltre a quanto il programma aspetta il Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
+- **Dal prossimo aggiornamento:** il programma in esecuzione deve essere la 4.1.6 o più recente. Il passaggio alla 4.1.6 con il Setup lo chiude un'ultima volta.
+
 ## [4.1.5] – 2026-12-22
 
 ### Corretto – I giochi restano attivi quando cambi finestra
