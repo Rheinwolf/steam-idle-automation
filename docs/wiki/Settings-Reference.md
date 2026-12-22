@@ -61,6 +61,14 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pic_sgdb_style` | `any` | Style of SteamGridDB pictures: `any` = Best rated, any style, `alternate` = Other artwork, `blurred` = Blurred background, `white_logo` = White logo, `material` = Flat and simple, `no_logo` = Without logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | off / off | Allow joke pictures / Allow pictures marked as adult |
 | `pic_retry_days` | 14 | Search again for missing pictures after (days), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | on / on / on / on / on | Steam family (borrowed games) (4.1.2) – Read the Steam family / Family (borrowed) / Also list borrowable games I never played / Show the "Owner" column in the library / Read who played which game and when |
+| `family_idle` / `family_achievements` | off / off | Idle borrowed games (playtime) / Unlock achievements in borrowed games |
+| `family_quiet_days` | 14 | Leave a game alone if others played it in the last … days (0 = off) [0–365] |
+| `family_min_copies` | 1 | Only games the family owns at least … times [1–6] |
+| `family_max_parallel` | 0 | Borrowed games at the same time (0 = no extra limit) [0–32] |
+| `family_guard_own_days` | 0 | Also leave my own shared games alone if others played them in the last … days (0 = off) [0–365] |
+| `family_skip_members` | empty | Never idle games of these people (Names or SteamID64, separated by commas) |
+| `family_refresh_hours` | 24 | Ask Steam again after … hours [1–720] |
 
 ## Playtime
 | Key | Default | Meaning |

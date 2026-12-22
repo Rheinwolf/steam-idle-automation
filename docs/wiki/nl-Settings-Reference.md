@@ -61,6 +61,14 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pic_sgdb_style` | `any` | Stijl van SteamGridDB-afbeeldingen: `any` = Best beoordeeld, elke stijl, `alternate` = Ander artwork, `blurred` = Vage achtergrond, `white_logo` = Wit logo, `material` = Vlak en eenvoudig, `no_logo` = Zonder logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | uit / uit | Grappige afbeeldingen toestaan / Als 18+ gemarkeerde afbeeldingen toestaan |
 | `pic_retry_days` | 14 | Ontbrekende afbeeldingen opnieuw zoeken na (dagen), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | aan / aan / aan / aan / aan | Steam-familie (geleende spellen) (4.1.2) – Steam-familie uitlezen / Familie (geleend) / Ook leenbare spellen tonen die ik nooit heb gespeeld / Kolom "Eigenaar" in de bibliotheek tonen / Uitlezen wie welk spel wanneer speelde |
+| `family_idle` / `family_achievements` | uit / uit | Geleende spellen laten draaien (speeltijd) / Achievements in geleende spellen ontgrendelen |
+| `family_quiet_days` | 14 | Spel met rust laten als anderen het de laatste … dagen speelden (0 = uit) [0–365] |
+| `family_min_copies` | 1 | Alleen spellen die de familie minstens … keer bezit [1–6] |
+| `family_max_parallel` | 0 | Geleende spellen tegelijk (0 = geen eigen limiet) [0–32] |
+| `family_guard_own_days` | 0 | Ook mijn eigen gedeelde spellen met rust laten als anderen ze de laatste … dagen speelden (0 = uit) [0–365] |
+| `family_skip_members` | leeg | Nooit spellen van deze personen laten draaien (Namen of SteamID64, gescheiden door komma's) |
+| `family_refresh_hours` | 24 | Steam na … uur opnieuw vragen [1–720] |
 
 ## Speeltijd
 | Sleutel | Standaard | Betekenis |

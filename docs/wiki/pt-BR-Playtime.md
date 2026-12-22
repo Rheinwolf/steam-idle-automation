@@ -41,6 +41,15 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - Se o jogo em espera já está em execução, ele usa a própria vaga.
 - Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
 
+## Jogos da família Steam (4.1.2)
+
+- **Ver de quem é um jogo:** os jogos que a sua família Steam empresta agora aparecem na biblioteca com o dono. Uma tabela mostra quanto cada um possui, compartilha e pega emprestado, e quais jogos seus a família não pode jogar e por quê.
+- **O idle de jogos emprestados vem desligado:** um jogo emprestado em execução ocupa uma cópia da família. Depois de ligado, o programa deixa em paz os jogos que outros jogaram nos últimos 14 dias, a menos que haja uma cópia livre. Dias, cópias, jogos ao mesmo tempo e membros excluídos são ajustáveis, e as conquistas têm chave própria (`family_*` em `config.json`).
+- **Comportamento alterado:** até agora, jogos emprestados instalados rodavam junto sem ninguém notar. Agora esperam a sua permissão. Iniciar um único jogo à mão sempre funciona.
+- **Somente leitura:** o programa não convida nem remove ninguém e não aprova nada. Ele precisa do login do Steam, e o Steam não diz quem está jogando agora. Até agora testado só com respostas simuladas, não com uma família real.
+- Conquistas e tempo de jogo contam para a sua conta, não para o dono. Evite jogos multijogador com antitrapaça: um banimento também atinge o dono.
+- O que conta são as cópias: se a família tem mais do que outros usaram recentemente, uma está livre e o jogo pode rodar.
+
 ## Enquanto roda
 
 - A lista mostra cada jogo com *horas atuais / alvo*, tempo restante e status (rodando, esperando, concluído).

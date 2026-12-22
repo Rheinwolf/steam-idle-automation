@@ -61,6 +61,14 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 圖片的風格: `any` = 評分最高，任意風格, `alternate` = 其他美術圖, `blurred` = 模糊背景, `white_logo` = 白色標誌, `material` = 扁平簡潔, `no_logo` = 無標誌 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 關 / 關 | 允許搞笑圖片 / 允許標記為成人的圖片 |
 | `pic_retry_days` | 14 | 多少天後重新查找缺少的圖片, 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 開 / 開 / 開 / 開 / 開 | Steam 家庭（借用的遊戲） (4.1.2) – 讀取 Steam 家庭 / 家庭（借用） / 也列出我從未玩過的可借用遊戲 / 在收藏庫中顯示「擁有者」欄 / 讀取誰在何時玩過什麼 |
+| `family_idle` / `family_achievements` | 關 / 關 | 掛機借用的遊戲（遊戲時間） / 在借用的遊戲中解鎖成就 |
+| `family_quiet_days` | 14 | 若他人在最近 … 天內玩過，就不碰該遊戲（0 = 關閉） [0–365] |
+| `family_min_copies` | 1 | 僅限家庭至少擁有 … 份的遊戲 [1–6] |
+| `family_max_parallel` | 0 | 同時執行的借用遊戲（0 = 無單獨限制） [0–32] |
+| `family_guard_own_days` | 0 | 若他人在最近 … 天內玩過，也不碰我自己共享的遊戲（0 = 關閉） [0–365] |
+| `family_skip_members` | 空 | 絕不掛機這些人的遊戲 (名稱或 SteamID64，以逗號分隔) |
+| `family_refresh_hours` | 24 | 每隔 … 小時重新詢問 Steam [1–720] |
 
 ## 遊戲時間
 | 鍵 | 預設值 | 含義 |

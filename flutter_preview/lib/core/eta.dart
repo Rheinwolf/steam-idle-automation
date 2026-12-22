@@ -539,7 +539,7 @@ class EtaEngine {
     }
     final ratio = playtimeOverheadRatio();
     final todo = games
-        .where((g) => g.state == GameRunState.queued || g.state == GameRunState.running)
+        .where((g) => g.isOpen)
         .map((g) => runSecondsForGame(g, cfg) * ratio)
         .where((s) => s > 0)
         .toList();
@@ -583,7 +583,8 @@ class EtaEngine {
   EtaResult estimateAchievements(List<PreviewGame> games, AppConfig cfg, int parallel,
       {bool running = false, FreeInflow? inflow}) {
     final open = games
-        .where((g) => g.hasOpenAchievements && g.state != GameRunState.excluded && g.state != GameRunState.done)
+        .where((g) =>
+            g.hasOpenAchievements && g.achHold.isEmpty && g.state != GameRunState.excluded && g.state != GameRunState.done)
         .toList();
     if (open.isEmpty && (inflow == null || inflow.count < 1)) {
       return EtaResult(seconds: 0, label: tr('Fertig'), subLabel: tr('0 offen'));
@@ -877,7 +878,7 @@ class EtaEngine {
   ModeLoad playtimeLoad(List<PreviewGame> games, AppConfig cfg, int parallel) {
     final ratio = playtimeOverheadRatio();
     final pending = games
-        .where((g) => g.state == GameRunState.queued || g.state == GameRunState.running)
+        .where((g) => g.isOpen)
         .map((g) => runSecondsForGame(g, cfg) * ratio)
         .where((s) => s > 0)
         .toList();
@@ -892,7 +893,8 @@ class EtaEngine {
   /// Achievements' remaining work (open games, like [estimateAchievements]).
   ModeLoad achievementsLoad(List<PreviewGame> games, AppConfig cfg, int parallel, {FreeInflow? inflow}) {
     final open = games
-        .where((g) => g.hasOpenAchievements && g.state != GameRunState.excluded && g.state != GameRunState.done)
+        .where((g) =>
+            g.hasOpenAchievements && g.achHold.isEmpty && g.state != GameRunState.excluded && g.state != GameRunState.done)
         .toList();
     final (perGame, perAchBase) = achModel(cfg.achievementsDelaySeconds);
     final perAch = perAchBase + (cfg.achievementsNatural ? math.max(0.0, cfg.achievementsDelayMaxSeconds) / 2 : 0.0);

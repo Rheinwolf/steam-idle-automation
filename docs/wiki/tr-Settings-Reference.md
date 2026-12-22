@@ -61,6 +61,14 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pic_sgdb_style` | `any` | SteamGridDB resimlerinin tarzı: `any` = En yüksek puanlı, her tarz, `alternate` = Farklı görsel, `blurred` = Bulanık arka plan, `white_logo` = Beyaz logo, `material` = Düz ve sade, `no_logo` = Logosuz |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | kapalı / kapalı | Şaka resimlerine izin ver / Yetişkin olarak işaretlenen resimlere izin ver |
 | `pic_retry_days` | 14 | Eksik resimleri yeniden arama süresi (gün), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | açık / açık / açık / açık / açık | Steam ailesi (ödünç oyunlar) (4.1.2) – Steam ailesini oku / Aile (ödünç) / Hiç oynamadığım ödünç alınabilir oyunları da listele / Kütüphanede "Sahibi" sütununu göster / Kimin neyi ne zaman oynadığını oku |
+| `family_idle` / `family_achievements` | kapalı / kapalı | Ödünç oyunları çalıştır (oyun süresi) / Ödünç oyunlarda başarımları aç |
+| `family_quiet_days` | 14 | Başkaları son … günde oynadıysa oyuna dokunma (0 = kapalı) [0–365] |
+| `family_min_copies` | 1 | Yalnızca ailenin en az … kez sahip olduğu oyunlar [1–6] |
+| `family_max_parallel` | 0 | Aynı anda ödünç oyun (0 = ayrı sınır yok) [0–32] |
+| `family_guard_own_days` | 0 | Başkaları son … günde oynadıysa kendi paylaşılan oyunlarıma da dokunma (0 = kapalı) [0–365] |
+| `family_skip_members` | boş | Bu kişilerin oyunlarını asla çalıştırma (Adlar veya SteamID64, virgülle ayrılmış) |
+| `family_refresh_hours` | 24 | Steam'e … saat sonra yeniden sor [1–720] |
 
 ## Oyun süresi
 | Anahtar | Varsayılan | Anlamı |

@@ -17,6 +17,7 @@ import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
 import 'account_switch.dart';
 import 'event_helper.dart';
+import 'family.dart' show kFamilyDefaults, normalizeFamily;
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -99,6 +100,7 @@ class AppConfig {
     this.beatOptions = kBeatDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.familyOptions = kFamilyDefaults,
     this.pictureOptions = kPictureDefaults,
     this.sgdbKey = '',
     this.catalogCache = false,
@@ -318,6 +320,9 @@ class AppConfig {
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
+  final Map<String, Object> familyOptions;
 
   /// v4.1.1: where missing game pictures come from (`pic_*` keys, see picture_finder.dart).
   final Map<String, Object> pictureOptions;
@@ -825,6 +830,7 @@ class ConfigStore {
             beatOptions: BeatTimes.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            familyOptions: normalizeFamily(raw),
             pictureOptions: PictureFinder.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,

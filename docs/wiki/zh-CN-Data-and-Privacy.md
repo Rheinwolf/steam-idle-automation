@@ -15,6 +15,7 @@
 | `steam_catalog.json` (3.6.2) | 所有缓存，放在独立文件夹（默认 `<数据文件夹>\cache`，可在设置中更改）；3.6.2 新增：`steam_catalog.json` = Steam 上每个应用及其成就数量 |
 | `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
 | `cover_cache/` (4.1.1) | 游戏图片 (Steam, SteamGridDB) |
+| `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `eta_stats.json` | 时间估算学到的内容 |
 | `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |

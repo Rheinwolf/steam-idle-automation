@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
+import 'family.dart';
 import 'price_target.dart';
 import 'run_control.dart';
 import 'steam_paths.dart';
@@ -40,6 +41,7 @@ class SteamLibraryService {
     final cfg = userState.config;
     final byId = <int, PreviewGame>{};
     var usedWebApi = false;
+    final licensed = <int>{}; // bought, or typed in by hand: never "borrowed"
 
     // 1. Steam Web API (complete library incl. unplayed & free licenses)
     if (cfg.hasWebApi) {
@@ -49,6 +51,7 @@ class SteamLibraryService {
           byId[g.appid] = g;
         }
         if (apiGames.isNotEmpty) usedWebApi = true;
+        licensed.addAll(byId.keys);
       } catch (_) {
         // Fall through cleanly to local Steam manifests
       }
@@ -119,6 +122,7 @@ class SteamLibraryService {
 
     // 4. Extra manual AppIDs from settings (`extra_appids`)
     if (cfg.includeExtra && cfg.extraAppIds.isNotEmpty) {
+      licensed.addAll(cfg.extraAppIds);
       for (final aid in cfg.extraAppIds) {
         if (aid <= 0 || byId.containsKey(aid)) continue;
         byId[aid] = PreviewGame(
@@ -137,15 +141,24 @@ class SteamLibraryService {
       }
     }
 
+    // 5. Games borrowed from the Steam family (v4.1.2)
+    Family.applyToLibrary(byId, await Family.load(cfg, cfg.steamId), cfg.familyOptions,
+        keep: licensed,
+        isSystem: (appid, name) => _systemAppIds.contains(appid) || _systemNameRe.hasMatch(name),
+        user: userState);
+
     // Apply library type filters & persistent name filter from Settings
     final needle = cfg.nameFilter.trim().toLowerCase();
     final list = byId.values.where((g) {
       if (g.isFree && !cfg.includeFree) return false;
-      if (!g.isFree && !cfg.includeGames) return false;
+      if (g.isFamily && cfg.familyOptions['include_family'] != true) return false;
+      if (!g.isFree && !g.isFamily && !cfg.includeGames) return false;
       if (needle.isNotEmpty && !g.name.toLowerCase().contains(needle)) return false;
       return true;
     }).toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+    Family.updateHeld(list, cfg.familyOptions); // before anything can start
 
     DebugLogger.instance.debug(
       'lib',
