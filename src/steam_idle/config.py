@@ -700,12 +700,37 @@ class Settings:
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
     pic_library: bool = True               # show them in the library list
+    pic_store_lists: bool = True           # ... and in the Store search and Free Packages (v4.1.7)
     pic_steam_lookup: bool = True          # look up the picture of newer games in Steam's store details
     pic_sgdb: bool = True                  # games without one: SteamGridDB, only with sgdb_key
     pic_sgdb_style: str = "any"            # any | alternate | blurred | white_logo | material | no_logo
     pic_sgdb_humor: bool = False
     pic_sgdb_nsfw: bool = False
     pic_retry_days: int = 14               # ask again for games nobody has a picture for
+    # v4.1.7: collect the pictures of the whole Steam store (store_pictures.DEFAULTS has the same values)
+    spic_on: bool = False
+    spic_paused: bool = False
+    spic_scope: str = "store"              # store | library | wishlist
+    spic_size: str = "normal"              # small | normal | large
+    spic_games: bool = True
+    spic_dlc: bool = True
+    spic_demos: bool = True
+    spic_software: bool = True
+    spic_other: bool = True                # soundtracks, videos, series, mods, hardware
+    spic_soon: bool = True                 # not released yet
+    spic_min_reviews: int = 0              # only games with at least this many reviews
+    spic_folder: str = ""                  # "" = the cache folder
+    spic_place: str = ""                   # where the file lies now (written by the app)
+    spic_cap_gb: int = 0                   # 0 = no limit
+    spic_min_free_gb: int = 5              # always leave this much room on the drive
+    spic_parallel: int = 6
+    spic_per_second: int = 20              # pictures per second at most
+    spic_mbit: int = 0                     # 0 = no limit
+    spic_when: str = "always"              # always | idle | window
+    spic_from_hour: int = 22
+    spic_to_hour: int = 7
+    spic_pause_playing: bool = True
+    spic_refresh_days: int = 90            # look for changed pictures again, 0 = never
     sgdb_key: str = ""                     # own free SteamGridDB key
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
@@ -934,7 +959,7 @@ class Settings:
     qt_row_cache: bool = True               # keep finished rows as pictures: less work per frame while scrolling
     qt_pic_preload: bool = True             # read all cached game pictures into memory, not only the visible ones
     qt_pic_prefetch: bool = True            # quietly fetch the missing ones of the whole library from Steam
-    qt_pic_memory_mb: int = 64              # memory for finished pictures (16–1024)
+    qt_pic_memory_mb: int = 256             # memory for finished pictures (16–8192)
     qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
     qt_row_height: int = 30                 # table row height in pixels (20–60)
     qt_alt_rows: bool = True                # alternate row colours in tables
@@ -1186,8 +1211,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
-    for key, value in pictures.options_from(settings).items():
+    from . import store_pictures
+    for key, value in (*pictures.options_from(settings).items(), *store_pictures.options_from(settings).items()):
         setattr(settings, key, value)
+    settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     from . import family
     for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items()):
@@ -1279,9 +1306,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         except (TypeError, ValueError):
             setattr(settings, key, default)
     try:
-        settings.qt_pic_memory_mb = max(16, min(int(settings.qt_pic_memory_mb), 1024))
+        settings.qt_pic_memory_mb = max(16, min(int(settings.qt_pic_memory_mb), 8192))
     except (TypeError, ValueError):
-        settings.qt_pic_memory_mb = 64
+        settings.qt_pic_memory_mb = 256
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

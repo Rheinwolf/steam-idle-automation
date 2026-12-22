@@ -66,7 +66,19 @@
 | `pic_sgdb_style` | `any` | SteamGridDB 圖片的風格: `any` = 評分最高，任意風格, `alternate` = 其他美術圖, `blurred` = 模糊背景, `white_logo` = 白色標誌, `material` = 扁平簡潔, `no_logo` = 無標誌 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 關 / 關 | 允許搞笑圖片 / 允許標記為成人的圖片 |
 | `pic_retry_days` | 14 | 多少天後重新查找缺少的圖片, 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 開 / 開 / 64 | Python: 啟動後將所有已儲存的圖片讀入記憶體（建議） / 在背景從 Steam 取得整個收藏庫缺少的圖片（建議） / 圖片佔用記憶體（MB，建議 64）, 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 開 / 開 / 256 | Python: 啟動後將所有已儲存的圖片讀入記憶體（建議） / 在背景從 Steam 取得整個收藏庫缺少的圖片（建議） / 圖片佔用記憶體（MB，建議 256）, 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | 開 | 在商店搜尋和 Free Packages 中也顯示圖片 (4.1.7) |
+| `spic_on` / `spic_paused` | 關 / 關 | 整個 Steam 商店的圖片 / 已由你暫停 (4.1.7) |
+| `spic_scope` | `store` | 哪些圖片: `store` = 整個商店（先載入收藏庫和願望清單）, `library` = 僅我的收藏庫, `wishlist` = 僅我的願望清單 (4.1.7) |
+| `spic_size` | `normal` | 圖片大小: `small` = 小，231 x 87（每張約 12 KB）, `normal` = 一般，460 x 215（每張約 42 KB，建議）, `large` = 大，920 x 430（每張約 95 KB） (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | 開 / 開 / 開 / 開 / 開 / 開 | 遊戲的圖片 / DLC 的圖片 / 試玩版的圖片 / 軟體的圖片 / 其他一切（原聲帶、影片、模組、硬體） / 包括尚未發行的 (4.1.7) |
+| `spic_min_reviews` | 0 | 僅限評論數至少為此值的遊戲（0 = 全部） (4.1.7) |
+| `spic_folder` | "" | 這些圖片的儲存位置 (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | 這些圖片最多佔用（GB，0 = 不限） / 磁碟一律保留的可用空間（GB） (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 同時載入的圖片數（建議 6） / 每秒最多圖片數（建議 20，減輕 Steam 伺服器負擔） / 速度限制（Mbit/s，0 = 無） (4.1.7) |
+| `spic_when` | `always` | 何時載入: `always` = 一律在背景（建議）, `idle` = 僅當應用程式沒有其他工作時, `window` = 僅在特定時段 (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 從（小時，0–23） / 到（小時，0–23） (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | 開 / 90 | 我玩遊戲時暫停（建議） / 多少天後檢查變更的圖片（0 = 從不） (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 開 / 開 / 開 / 開 / 開 | Steam 家庭（借用的遊戲） (4.1.2) – 讀取 Steam 家庭 / 家庭（借用） / 也列出我從未玩過的可借用遊戲 / 在收藏庫中顯示「擁有者」欄 / 讀取誰在何時玩過什麼 |
 | `family_idle` / `family_achievements` | 關 / 關 | 掛機借用的遊戲（遊戲時間） / 在借用的遊戲中解鎖成就 |
 | `family_quiet_days` | 14 | 若他人在最近 … 天內玩過，就不碰該遊戲（0 = 關閉） [0–365] |

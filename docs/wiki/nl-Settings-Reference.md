@@ -66,7 +66,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pic_sgdb_style` | `any` | Stijl van SteamGridDB-afbeeldingen: `any` = Best beoordeeld, elke stijl, `alternate` = Ander artwork, `blurred` = Vage achtergrond, `white_logo` = Wit logo, `material` = Vlak en eenvoudig, `no_logo` = Zonder logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | uit / uit | Grappige afbeeldingen toestaan / Als 18+ gemarkeerde afbeeldingen toestaan |
 | `pic_retry_days` | 14 | Ontbrekende afbeeldingen opnieuw zoeken na (dagen), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | aan / aan / 64 | Python: Alle opgeslagen afbeeldingen na de start in het geheugen laden (aanbevolen) / Ontbrekende afbeeldingen van de hele bibliotheek rustig bij Steam ophalen (aanbevolen) / Geheugen voor afbeeldingen (MB, 64 aanbevolen), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | aan / aan / 256 | Python: Alle opgeslagen afbeeldingen na de start in het geheugen laden (aanbevolen) / Ontbrekende afbeeldingen van de hele bibliotheek rustig bij Steam ophalen (aanbevolen) / Geheugen voor afbeeldingen (MB, 256 aanbevolen), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | aan | Ook afbeeldingen tonen in de winkelzoekfunctie en bij Free Packages (4.1.7) |
+| `spic_on` / `spic_paused` | uit / uit | Afbeeldingen van de hele Steam-winkel / Door jou gepauzeerd (4.1.7) |
+| `spic_scope` | `store` | Welke afbeeldingen: `store` = Hele winkel (bibliotheek en verlanglijst eerst), `library` = Alleen mijn bibliotheek, `wishlist` = Alleen mijn verlanglijst (4.1.7) |
+| `spic_size` | `normal` | Grootte van de afbeeldingen: `small` = Klein, 231 x 87 (elk ongeveer 12 KB), `normal` = Normaal, 460 x 215 (elk ongeveer 42 KB, aanbevolen), `large` = Groot, 920 x 430 (elk ongeveer 95 KB) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | aan / aan / aan / aan / aan / aan | Afbeeldingen van spellen / Afbeeldingen van DLC / Afbeeldingen van demo's / Afbeeldingen van software / Al het andere (soundtracks, video's, mods, hardware) / Ook wat nog niet uit is (4.1.7) |
+| `spic_min_reviews` | 0 | Alleen spellen met minstens zoveel recensies (0 = alle) (4.1.7) |
+| `spic_folder` | "" | Waar deze afbeeldingen staan (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Maximale ruimte voor deze afbeeldingen (GB, 0 = geen grens) / Altijd vrij laten op de schijf (GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Afbeeldingen tegelijk (6 aanbevolen) / Maximaal aantal afbeeldingen per seconde (20 aanbevolen, spaart de servers van Steam) / Snelheidslimiet (Mbit/s, 0 = geen) (4.1.7) |
+| `spic_when` | `always` | Wanneer laden: `always` = Altijd, op de achtergrond (aanbevolen), `idle` = Alleen als de app niets anders doet, `window` = Alleen op bepaalde uren (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | Van (uur, 0–23) / Tot (uur, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | aan / 90 | Pauzeren terwijl ik speel (aanbevolen) / Gewijzigde afbeeldingen zoeken na (dagen, 0 = nooit) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | aan / aan / aan / aan / aan | Steam-familie (geleende spellen) (4.1.2) – Steam-familie uitlezen / Familie (geleend) / Ook leenbare spellen tonen die ik nooit heb gespeeld / Kolom "Eigenaar" in de bibliotheek tonen / Uitlezen wie welk spel wanneer speelde |
 | `family_idle` / `family_achievements` | uit / uit | Geleende spellen laten draaien (speeltijd) / Achievements in geleende spellen ontgrendelen |
 | `family_quiet_days` | 14 | Spel met rust laten als anderen het de laatste … dagen speelden (0 = uit) [0–365] |

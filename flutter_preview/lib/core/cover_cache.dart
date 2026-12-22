@@ -46,10 +46,23 @@ class CoverCache {
   static const String modeAll = 'all';
 
   static const int _maxConcurrent = 6;
-  static const int _maxRamEntries = 180;
 
   /// v4.1.1: games without a picture at Steam's fixed address.
   late PictureFinder finder = PictureFinder(fetch: _fetch);
+
+  /// v4.1.7: the pictures of the whole store, when they were loaded in advance.
+  Future<Uint8List?> Function(int appid)? archive;
+
+  int _ramLimit = 64 << 20, _ramSize = 0;
+
+  /// [mb] for pictures: a quarter as files in memory, the rest for what is ready to be drawn.
+  void setMemory(int mb) {
+    _ramLimit = mb << 18;
+    PaintingBinding.instance.imageCache
+      ..maximumSize = mb * 4 // small covers need little: let the size decide, not the number
+      ..maximumSizeBytes = (mb << 20) - _ramLimit;
+    _trimRam();
+  }
 
   /// Tests answer here instead of the network.
   @visibleForTesting
@@ -114,11 +127,26 @@ class CoverCache {
   Uint8List? getCachedBytesSync(int appid) => _ramBytes[appid];
 
   void _putRam(int appid, Uint8List bytes) {
-    _ramBytes.remove(appid);
+    _ramSize += bytes.length - (_ramBytes.remove(appid)?.length ?? 0);
     _ramBytes[appid] = bytes;
-    while (_ramBytes.length > _maxRamEntries) {
-      _ramBytes.remove(_ramBytes.keys.first);
+    _trimRam();
+  }
+
+  void _trimRam() {
+    while (_ramSize > _ramLimit && _ramBytes.isNotEmpty) {
+      _ramSize -= _ramBytes.remove(_ramBytes.keys.first)!.length;
     }
+  }
+
+  void _clearRam() {
+    _ramBytes.clear();
+    _ramSize = 0;
+  }
+
+  Future<Uint8List?> _fromArchive(int appid) async {
+    final bytes = await archive?.call(appid);
+    if (bytes != null) _putRam(appid, bytes);
+    return bytes;
   }
 
   Future<({File? file, Uint8List? bytes})> fetch(
@@ -127,7 +155,7 @@ class CoverCache {
     bool forceRefresh = false,
   }) async {
     if (appid <= 0) return (file: null, bytes: null);
-    if (!forceRefresh && _failed.contains(appid)) return (file: null, bytes: null);
+    if (!forceRefresh && _failed.contains(appid)) return (file: null, bytes: await _fromArchive(appid));
 
     if (!forceRefresh) {
       final cachedFile = _diskResolved[appid];
@@ -149,6 +177,10 @@ class CoverCache {
         }
       }
     }
+    if (!forceRefresh) {
+      final stored = await _fromArchive(appid);
+      if (stored != null) return (file: null, bytes: stored);
+    }
 
     final completer = Completer<({File? file, Uint8List? bytes})>();
     _queue.add(_CoverJob(
@@ -167,7 +199,7 @@ class CoverCache {
     _failed.clear();
     finder.forgetMissing();
     if (forceAllVisible) {
-      _ramBytes.clear();
+      _clearRam();
       _diskResolved.clear();
     }
     try {
@@ -200,7 +232,7 @@ class CoverCache {
       }
     }
     _diskResolved.clear();
-    _ramBytes.clear();
+    _clearRam();
     _failed.clear();
     finder.forgetAll();
     try {
@@ -304,8 +336,9 @@ class CoverCache {
 
   Future<void> _deliver(_CoverJob job, Uint8List? bytes) async {
     if (bytes == null) {
-      _failed.add(job.appid);
-      job.completer.complete((file: null, bytes: null));
+      final stored = await _fromArchive(job.appid); // offline, perhaps
+      if (stored == null) _failed.add(job.appid);
+      job.completer.complete((file: null, bytes: stored));
       return;
     }
     if (job.persist && job.diskFile != null) {

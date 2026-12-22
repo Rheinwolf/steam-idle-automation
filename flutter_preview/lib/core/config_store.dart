@@ -24,6 +24,7 @@ import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
+import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
 import 'slot_share.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
@@ -106,6 +107,8 @@ class AppConfig {
     this.shareOptions = kShareDefaults,
     this.familyOptions = kFamilyDefaults,
     this.pictureOptions = kPictureDefaults,
+    this.storePictureOptions = kStorePictureDefaults,
+    this.storePicturePlace = '',
     this.updateOptions = kUpdateDefaults,
     this.sgdbKey = '',
     this.catalogCache = false,
@@ -336,6 +339,10 @@ class AppConfig {
 
   /// v4.1.1: where missing game pictures come from (`pic_*` keys, see picture_finder.dart).
   final Map<String, Object> pictureOptions;
+
+  /// v4.1.7: pictures of the whole Steam store (`spic_*` keys, see store_pictures.dart).
+  final Map<String, Object> storePictureOptions;
+  final String storePicturePlace; // `spic_place`: where their file lies now
 
   /// v4.1.4: updates and their change log (`update_*` keys, see updater.dart).
   final Map<String, Object> updateOptions;
@@ -847,6 +854,8 @@ class ConfigStore {
             shareOptions: SlotShare.normalize(raw),
             familyOptions: normalizeFamily(raw),
             pictureOptions: PictureFinder.normalize(raw),
+            storePictureOptions: normalizeStorePictures(raw),
+            storePicturePlace: '${raw['spic_place'] ?? ''}'.trim(),
             updateOptions: AppUpdater.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,

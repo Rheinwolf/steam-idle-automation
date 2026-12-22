@@ -68,6 +68,13 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
 - **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
 
+## 🖼️ Pictures of the whole Steam store in advance (4.1.7)
+- **The whole store on your disk:** an option in Settings loads the pictures of all Steam store pages into one file. The Store search and Free Packages then show their pictures at once, even without internet. Off by default.
+- **You know the size before you start:** the program loads a few real pictures and tells you how much room and time the rest needs. Measured in December 2026 for the whole store: about 12 GB in normal size, 3 GB small, 25 GB large, several hours in the background.
+- **Your choice:** whole store, only your library or only your wishlist; games, DLCs, demos and more; picture size, folder, limit in GB, speed and time of day (`spic_*`). It pauses while you play yourself.
+- **Stop and go on:** pause at any time, after a restart it continues where it stopped. Both programs share the file and never load the same picture twice. Deleting always asks first.
+- **More memory for pictures:** 256 MB instead of 64, up to 8 GB (`qt_pic_memory_mb`). The classic Python window shows no pictures itself, but can load them for the others.
+
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

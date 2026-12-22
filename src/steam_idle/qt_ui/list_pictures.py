@@ -1,4 +1,4 @@
-"""The game pictures of the library list: finding them in the background, ready to paint.
+"""The game pictures of the lists: finding them in the background, ready to paint.
 
 :class:`Pictures` belongs to the window. The list asks for a picture while painting and gets it
 at once or not at all. Files are read and made small outside the window thread: first those of the
@@ -11,9 +11,9 @@ import threading
 import time
 from collections import OrderedDict, deque
 from pathlib import Path
-from typing import Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional, Union
 
-from PySide6.QtCore import QObject, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QImage, QImageReader, QPixmap
 
 from .. import config as cfg, pictures as gp
@@ -22,9 +22,15 @@ from .rows import FIRST_DEMO_APPID
 RATIO = 460 / 215
 
 
-def read_picture(file: Path, size: QSize) -> QImage:
+def read_picture(source: Union[Path, bytes], size: QSize) -> QImage:
     """The picture filling ``size``; a null image when the file is damaged. Works in any thread."""
-    reader = QImageReader(str(file))
+    if isinstance(source, bytes):
+        room = QByteArray(source)                    # both live until the picture is read
+        device = QBuffer(room)
+        device.open(QIODevice.OpenModeFlag.ReadOnly)
+        reader = QImageReader(device)
+    else:
+        reader = QImageReader(str(source))
     reader.setDecideFormatFromContent(True)          # SteamGridDB also has PNG, the name always ends in .jpg
     full = reader.size()
     if full.isValid():                               # JPEG can leave out what is not needed: many times faster
@@ -45,8 +51,10 @@ class Reader:
     """
     BATCH = 12
 
-    def __init__(self, deliver: Callable[[int, list], None], missing: Callable[[list[int], bool], None]) -> None:
-        self._deliver, self._missing = deliver, missing
+    def __init__(self, deliver: Callable[[int, list], None], missing: Callable[[list[int], bool], None],
+                 archive: Callable[[int], Optional[bytes]] = lambda _appid: None) -> None:
+        self._deliver, self._missing, self._archive = deliver, missing, archive
+        self.damaged: set[int] = set()               # in the archive, but not a picture
         self._wake = threading.Condition()
         self._first: deque[int] = deque()            # on the screen
         self._fresh: deque[int] = deque()            # just downloaded
@@ -131,6 +139,12 @@ class Reader:
                 file = folder / f"{appid}.jpg"
                 before = self._state(file)
                 image = read_picture(file, size)
+                if image.isNull():                   # v4.1.7: perhaps the archive of the whole store has it
+                    body = self._archive(appid) if appid not in self.damaged else None
+                    if body is not None:
+                        image = read_picture(body, size)
+                        if image.isNull():
+                            self.damaged.add(appid)
                 if image.isNull():
                     self._drop_damaged(file, before)
                     gone.append(appid)
@@ -153,14 +167,17 @@ class Pictures(QObject):
     _gone = Signal(list, bool)                       # games without a file, are they on the screen?
     FILL_AFTER_MS = 15_000                           # missing pictures of the whole library: not right at the start
 
-    def __init__(self, settings, log: Callable[[str], None], parent=None, opener=None) -> None:
+    def __init__(self, settings, log: Callable[[str], None], parent=None, opener=None,
+                 archive: Any = None) -> None:
+        """``archive``: :class:`steam_idle.store_pictures.StorePictures`, asked when the folder has no file."""
         super().__init__(parent)
+        self._archive = archive
         self.settings, self._log, self._opener = settings, log, opener
         self._made: OrderedDict[int, QPixmap] = OrderedDict()
         self._size, self._ratio = QSize(56, 26), 1.0
         self._generation = 0                         # rises with the size: late pictures of the old size are dropped
         self._finder: Optional[gp.Finder] = None
-        self._reader = Reader(self._deliver, self._tell_gone)
+        self._reader = Reader(self._deliver, self._tell_gone, *((archive.read,) if archive is not None else ()))
         self._library: tuple[int, ...] = ()
         self._gaps: dict[int, None] = {}             # games of the library without a file
         self._ready.connect(self._keep, Qt.ConnectionType.QueuedConnection)
@@ -173,6 +190,11 @@ class Pictures(QObject):
     @property
     def on(self) -> bool:
         return bool(self.settings.pic_library)
+
+    @property
+    def on_in_store(self) -> bool:
+        """In the lists of the Store search and Free Packages."""
+        return bool(self.settings.pic_store_lists)
 
     @property
     def store(self) -> gp.Store:
@@ -188,6 +210,8 @@ class Pictures(QObject):
             extra = {"opener": self._opener} if self._opener else {}
             self._finder = gp.Finder(gp.Store(cfg.CACHE_DIR), gp.options_from(self.settings), self.settings.sgdb_key,
                                      self._reader.one_more, log=self._log, **extra)
+            if self._archive is not None:
+                self._finder.store.elsewhere = lambda a: a not in self._reader.damaged and self._archive.has(a)
         return self._finder
 
     def _job(self) -> tuple:
@@ -219,7 +243,7 @@ class Pictures(QObject):
     def room(self) -> int:
         """How many pictures of the present size fit into the memory set aside for them."""
         one = max(1, round(self._size.width() * self._size.height() * self._ratio * self._ratio * 4))
-        return max(200, max(16, min(1024, int(self.settings.qt_pic_memory_mb))) * 1024 * 1024 // one)
+        return max(200, max(16, min(8192, int(self.settings.qt_pic_memory_mb))) * 1024 * 1024 // one)
 
     def get(self, appid: int) -> Optional[QPixmap]:
         pix = self._made.get(appid)
@@ -229,7 +253,7 @@ class Pictures(QObject):
 
     def want(self, appids: Iterable[int], look: bool = True) -> None:
         """These games are on the screen. ``look``: search for those that are not on the disk."""
-        if self.on:
+        if self.on or self.on_in_store:
             self._reader.show([a for a in appids if a not in self._made and 0 < a < FIRST_DEMO_APPID], self._job(), look)
 
     def library(self, appids: Iterable[int]) -> None:
@@ -268,7 +292,7 @@ class Pictures(QObject):
             pass
 
     def _search(self, appids: list[int], visible: bool) -> None:
-        if not self.on:
+        if not (self.on or visible and self.on_in_store):
             return
         if visible:
             self.finder.want(appids)

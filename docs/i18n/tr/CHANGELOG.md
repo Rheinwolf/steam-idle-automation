@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.7] – 2026-12-22
+
+### Yeni – Tüm Steam mağazasının resimleri önceden
+- **Bütün mağaza diskinizde:** ayarlardaki bir seçenek, tüm Steam mağaza sayfalarının resimlerini tek bir dosyaya yükler. Mağaza araması ve Free Packages resimlerini böylece hemen, internet olmadan da gösterir. Varsayılan olarak kapalıdır.
+- **Boyutu başlamadan önce bilirsiniz:** program birkaç gerçek resim yükler ve geri kalanın ne kadar yer ve zaman istediğini söyler. Aralık 2026'da tüm mağaza için ölçüldü: normal boyutta yaklaşık 12 GB, küçükte 3 GB, büyükte 25 GB, arka planda birkaç saat.
+- **Siz seçersiniz:** tüm mağaza, yalnızca kütüphaneniz veya yalnızca istek listeniz; oyunlar, DLC'ler, demolar ve daha fazlası; resim boyutu, klasör, GB sınırı, hız ve saat (`spic_*`). Siz oynarken ara verir.
+- **Durdurun ve sürdürün:** istediğiniz an duraklatın, yeniden başlatınca kaldığı yerden devam eder. İki program aynı dosyayı kullanır ve hiçbir resmi iki kez yüklemez. Silmeden önce her zaman sorulur.
+- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`). Klasik Python penceresi resim göstermez, ama diğerleri için yükleyebilir.
+
 ## [4.1.6] – 2026-12-22
 
 ### Yeni – Kurulum, oyunlar çalışırken günceller
