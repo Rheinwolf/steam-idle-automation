@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import ach_extras as ax, cache_manager as cm, config as cfg
+from steam_idle import ach_extras as ax, cache_manager as cm, cache_store, config as cfg
 from steam_idle.config import Settings
 from steam_idle.library import STEAMID64_BASE, Game
 
@@ -101,6 +101,7 @@ class ListTest(unittest.TestCase):
             self.assertEqual(ax.known_hours(), {})
             bt.save_cache(Path(tmp) / bt.CACHE_FILE_NAME, {1: bt.BeatTime(5, 8, 12.5), 2: bt.BeatTime(main=3)})
             self.assertEqual(ax.known_hours(), {1: 12.5})
+            cache_store.close_all()
 
     def test_days(self):
         noon = dt.datetime(2026, 1, 2, 12).timestamp()
@@ -112,6 +113,7 @@ class ScanTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)      # Windows deletes no open file
         self.dir = Path(tmp.name)
         self.path = self.dir / ax.CACHE_FILE
         self.asked = []
@@ -217,6 +219,7 @@ class QtExtrasTest(unittest.TestCase):
         self.ev = extras_view
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)      # Windows deletes no open file
         old = cfg.DATA_DIR
         cfg.set_data_dir(Path(tmp.name) / "data")
         self.addCleanup(cfg.set_data_dir, old)

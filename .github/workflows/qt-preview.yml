@@ -56,7 +56,9 @@ jobs:
           PYTHONPATH: src;tests   # Windows separates with ";"
         run: |
           # one process per file: windows of earlier tests would stay in memory
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n"; done
+          bad=""
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n" || bad="$bad $n"; done
+          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
 
       - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
         run: python packaging/build.py --portable --smoke-test
@@ -95,4 +97,6 @@ jobs:
           PYTHONPATH: src:tests
         run: |
           # one process per file, see above
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n"; done
+          bad=""
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n" || bad="$bad $n"; done
+          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }

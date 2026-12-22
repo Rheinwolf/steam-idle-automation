@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import (achievement_view as av, beat_times, catalog as cat, collection_rules as cr, collections_tidy as ct,
+from steam_idle import (achievement_view as av, cache_store, beat_times, catalog as cat, collection_rules as cr, collections_tidy as ct,
                         config as cfg, price_target, stats_editor as se, storage)
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
@@ -39,6 +39,7 @@ class QtToolsTest(unittest.TestCase):
         old = cfg.DATA_DIR
         cfg.set_data_dir(self.root / "data")
         self.addCleanup(cfg.set_data_dir, old)
+        self.addCleanup(cache_store.close_all)      # Windows deletes no open file
         self.asked, self.answer, self.said, self.typed = [], True, [], None
 
         def ask(_win, text, _title=""):
