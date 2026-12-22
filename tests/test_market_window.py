@@ -7,7 +7,7 @@ import types
 import unittest
 from unittest import mock
 
-from steam_idle import market as mk
+from steam_idle import cache_store, market as mk
 from steam_idle.i18n import Translator
 
 from tests.test_market import make_desk
@@ -24,6 +24,7 @@ class MarketWindowTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         try:
             root = tk.Tk()
         except tk.TclError as exc:

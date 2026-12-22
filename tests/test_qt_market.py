@@ -7,7 +7,7 @@ import time
 import unittest
 from unittest import mock
 
-from steam_idle import market as mk, market_desk as md
+from steam_idle import cache_store, market as mk, market_desk as md
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 
@@ -30,6 +30,7 @@ class MarketDialogTest(unittest.TestCase):
         self.md = market_dialog
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         for p in (mock.patch.object(qw.MainWindow, "_begin", lambda _self: None),
                   mock.patch.object(qw, "save_settings", lambda _s: None)):
             p.start()
