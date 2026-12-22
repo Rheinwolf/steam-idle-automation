@@ -42,6 +42,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Adding pictures: `file` = Use the date of the file, `now` = Use today's date / JPG quality in percent / Longest side in pixels (0 = as large as Steam allows) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Backup folder / Backups to keep (0 = all) |
 | `workshop_show` / `workshop_titles` | `all` / on | Workshop: `all` = All items, `outdated` = Only with an update waiting, `problems` = Only with a problem, `orphan` = Only games that are not installed / Ask Steam for names and newest versions |
+| `event_mode` | `remind` (`off`, `auto`) | Steam events – What the app may do: `off` = Nothing, `remind` = Only remind me (changes nothing on Steam), `auto` = Go through the queue and take free items by itself |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam events – Which queue: `new` = New for you, `soon` = Coming soon, `releases` = All new releases |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | on / off / on / on / on | Steam events – Go through the discovery queue when the sale gives something for it / Also without a sale (gives nothing) / Take the free sticker of the day, if the sale has one / Message on this PC / Message on the phone |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam events – Hours between two checks [1–48] / Not before this hour of the day (0–23) [0–23] / Queues per day at most [1–10] / Pause per game in seconds [1–60] / Announce this many days ahead (0 = only at the start) [0–14] / Warn this many days before the end (0 = never) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam events – Tell me about: `sale` = Start of a big sale, `open` = Items still open today, `ending` = End of a sale with open items, `awards` = Steam Awards, `nextfest` = Next Fest with free demos, `fest` = Themed fests |
 
 ## Library
 | Key | Default | Meaning |

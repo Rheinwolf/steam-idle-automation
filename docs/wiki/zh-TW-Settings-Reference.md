@@ -42,6 +42,11 @@
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 新增圖片: `file` = 使用檔案的日期, `now` = 使用今天的日期 / JPG 品質（百分比） / 最長邊（像素，0 = Steam 允許的最大值） |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 備份資料夾 / 保留的備份數（0 = 全部） |
 | `workshop_show` / `workshop_titles` | `all` / 開 | 工作坊: `all` = 所有物品, `outdated` = 僅等待更新的, `problems` = 僅有問題的, `orphan` = 僅未安裝的遊戲 / 向 Steam 查詢名稱和最新版本 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活動 – 允許應用程式做什麼: `off` = 什麼都不做, `remind` = 僅提醒（不更改 Steam 上的任何內容）, `auto` = 自動瀏覽佇列並領取免費物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活動 – 哪個佇列: `new` = 為您推薦的新品, `soon` = 即將推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活動 – 兩次檢查之間的小時數 [1–48] / 不早於這個鐘點（0–23） [0–23] / 每天最多佇列數 [1–10] / 每款遊戲的停頓秒數 [1–60] / 提前多少天預告（0 = 僅開始時） [0–14] / 結束前多少天提醒（0 = 從不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活動 – 提醒內容: `sale` = 大型特賣開始, `open` = 今天尚未領取的物品, `ending` = 特賣即將結束且仍有物品未領, `awards` = Steam 大獎, `nextfest` = 提供免費試玩的 Next Fest, `fest` = 主題遊戲節 |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |

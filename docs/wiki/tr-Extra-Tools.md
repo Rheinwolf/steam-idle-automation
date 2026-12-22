@@ -47,6 +47,13 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
 - Hesap ekleme: Steam'de “Hesap değiştir”i seçin (“Oturumu kapat” değil), bir kez giriş yapın ve “Beni hatırla”yı işaretleyin.
 
+## 🎪 Steam etkinlikleri (4.0.5)
+- **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
+- **Önce sadece hatırlatma:** varsayılan olarak program yalnızca haber verir, bu bilgisayarda ve telefonda, ve her mesaj bir kez gelir. İzin verirsen her gün keşif listeni gezer, ama yalnızca indirim bunun karşılığında bir şey verdiği sürece ve her oyundan sonra ara vererek. Varsa günün ücretsiz çıkartmasını da alır.
+- **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
+- **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
+- Telefonda 4.0.5 sürümü gerekir ve mesaj bilgisayardaki programın dilinde görünür. Yardımcı iki programın pencerelerinde çalışır, sunucu modunda çalışmaz.
+
 ## 📸 Ekran görüntüleri ve Atölye dosyaları tek pencerede (4.0.6)
 - **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
 - **Güvenlik ağıyla silme:** Steam kapalı olmalı, program önce sorar ve her resim bir yedek ZIP'e girer. Tek tık her şeyi geri getirir, Steam'in listesindeki kayıt dahil.

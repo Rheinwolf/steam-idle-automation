@@ -47,6 +47,13 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Na de wissel** start er standaard niets; als je wilt wat er eerder liep of wat het laatst op dat account liep. Onder *Geavanceerd*: wachttijden, aantal back-ups, offlinemodus, Steam geminimaliseerd starten, inlognamen tonen (`account_*` in `config.json`).
 - Account toevoegen: kies in Steam “Van account wisselen” (niet “Afmelden”), meld je één keer aan en vink “Mij onthouden” aan.
 
+## 🎪 Steam-evenementen (4.0.5)
+- **Wat loopt er en wat staat nog open:** *Instellingen → Steam-evenementen* toont de huidige Steam-uitverkoop, hoeveel van de gratis items je al hebt, wat er vandaag is gedaan en de data van de volgende uitverkopen, festivals en Next Fest.
+- **Eerst alleen een herinnering:** standaard laat het programma het je alleen weten, op deze pc en op de telefoon, en elk bericht komt één keer. Als je het toestaat, loopt het elke dag je ontdekkingslijst door, maar alleen zolang de uitverkoop er iets voor geeft en met een pauze na elk spel. Ook de gratis sticker van de dag neemt het mee, als die er is.
+- **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
+- **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
+- De telefoon heeft app-versie 4.0.5 nodig en toont het bericht in de taal van het pc-programma. De hulp werkt in de vensters van beide programma's, niet in de servermodus.
+
 ## 📸 Screenshots en Workshop-bestanden in één venster (4.0.6)
 - **Alle screenshots op deze pc:** per spel gesorteerd, met voorbeeld, zoeken, filters en grootte. De spelnamen komen van je pc, dus het werkt ook offline.
 - **Verwijderen met vangnet:** Steam moet gesloten zijn, het programma vraagt eerst en elke afbeelding gaat in een back-up-ZIP. Eén klik haalt alles terug, ook de vermelding in de lijst van Steam.

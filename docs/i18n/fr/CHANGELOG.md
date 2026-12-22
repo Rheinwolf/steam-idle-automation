@@ -18,6 +18,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
 - **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
 
+## [4.0.5] – 2026-12-22
+
+### Ajouté – Assistant pour les événements Steam
+- **Ce qui est en cours et ce qui reste :** *Paramètres → Événements Steam* montre les soldes Steam du moment, combien de leurs objets gratuits tu as déjà, ce qui a été fait aujourd'hui et les dates des prochaines soldes, des festivals et du Next Fest.
+- **D'abord un simple rappel :** par défaut, le programme te prévient seulement, sur ce PC et sur le téléphone, et chaque message n'arrive qu'une fois. Si tu l'autorises, il parcourt chaque jour ta liste de découvertes, mais seulement tant que les soldes donnent quelque chose pour cela et avec une pause après chaque jeu. Il prend aussi l'autocollant gratuit du jour s'il y en a un.
+- **Jamais d'argent, de points ni de votes :** rien n'est acheté, aucun point n'est dépensé, et ton vote aux Steam Awards reste le tien. Les jeux de la liste comptent ensuite comme vus. Si Steam change quelque chose, le programme le dit et s'arrête au lieu de deviner.
+- **Beaucoup d'options** sous *Avancé* : quelle liste, combien par jour, pause, heure, quels messages, combien de jours avant (`event_*` dans `config.json`). Les deux programmes partagent la progression, rien n'est fait deux fois. Vérifié avec un Steam simulé ; les étapes avec connexion n'ont pas encore tourné sur un vrai compte.
+
 ## [4.0.2] – 2026-12-21
 
 ### Ajouté – Changer de compte Steam sans mot de passe
@@ -42,6 +50,7 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Un vrai plugin :** une extension pour l'app Claude (`.mcpb`, un clic) et un plugin pour Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Il ne garde jamais le programme ouvert et ne gêne donc plus les mises à jour. Le fichier le plus récent est joint à chaque version, avec son propre lien.
 - **Plus d'options** sous *Avancé* : outils autorisés pour une IA, entrées par réponse, clés fausses avant blocage, durée du blocage, bouton de test. La dernière version de MCP (2026-07-28) est prise en charge à côté des anciennes.
 - **Ligne d'état, `/sia-reload`, résiste aux mises à jour :** Claude Code affiche *Steam Idle Automation chargé et actif* avec un petit aperçu (17 langues, options avec `/sia-bar`). `/sia-reload` contacte le programme et Claude commente en direct, dans ta langue, ce qui marche. Le plugin et l'extension survivent à une mise à jour, se reconnectent tout seuls et expliquent le programme à un Claude qui ne le connaît pas.
+- **Page de version plus claire :** à côté de chaque plateforme, le tableau des téléchargements a une case pour le Setup et une pour la version portable, avec liens et courte description. Chaque programme et l’application mobile ont de nouveau leur propre section ; s’il n’y a rien de neuf, une phrase le dit.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Les playtests sont un type à part :** désactivé par défaut. Le programme rejoint directement les playtests ouverts ; pour les fermés, il ne demande l'accès que si vous l'autorisez. Ils ne comptent pas dans la limite d'activation de Steam.
 - **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
 - **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
+- **Page de version plus claire :** chaque plateforme a une ligne avec une case Setup et une case Portable. Nouveau : un `…-Portable.zip` par plateforme avec les deux programmes. Les fichiers Mac et iPhone suivent après la publication.
 
 ## [3.9.3] – 2026-12-21
 

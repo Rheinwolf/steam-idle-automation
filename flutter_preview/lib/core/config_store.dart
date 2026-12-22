@@ -13,6 +13,7 @@ import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
 import 'account_switch.dart';
+import 'event_helper.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -129,6 +130,7 @@ class AppConfig {
     this.scheduleApplyParallel = true,
     this.otherDevice = const OdOptions(),
     this.accounts,
+    this.events,
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -376,6 +378,8 @@ class AppConfig {
   /// v4.0.2: switching between Steam accounts (see account_switch.dart; same keys as Python).
   final AccOptions? accounts;
 
+  /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
+  final EvOptions? events;
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -822,6 +826,7 @@ class ConfigStore {
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
+            events: EvOptions.fromConfig(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

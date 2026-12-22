@@ -42,6 +42,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Dodawanie obrazów: `file` = Użyj daty pliku, `now` = Użyj dzisiejszej daty / Jakość JPG w procentach / Dłuższy bok w pikselach (0 = tyle, ile pozwala Steam) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Folder kopii zapasowych / Ile kopii zachować (0 = wszystkie) |
 | `workshop_show` / `workshop_titles` | `all` / wł. | Warsztat: `all` = Wszystkie elementy, `outdated` = Tylko z oczekującą aktualizacją, `problems` = Tylko z problemem, `orphan` = Tylko niezainstalowane gry / Pytaj Steam o nazwy i najnowsze wersje |
+| `event_mode` | `remind` (`off`, `auto`) | Wydarzenia Steam – Co aplikacja może robić: `off` = Nic, `remind` = Tylko przypominać (nic nie zmienia na Steam), `auto` = Sama przeglądać kolejkę i odbierać darmowe przedmioty |
+| `event_queue_type` | `new` (`soon`, `releases`) | Wydarzenia Steam – Która kolejka: `new` = Nowości dla ciebie, `soon` = Wkrótce, `releases` = Wszystkie nowe wydania |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | wł. / wył. / wł. / wł. / wł. | Wydarzenia Steam – Przeglądaj kolejkę odkryć, gdy wyprzedaż coś za to daje / Także bez wyprzedaży (nic nie daje) / Odbierz darmową naklejkę dnia, jeśli wyprzedaż ją ma / Wiadomość na tym komputerze / Wiadomość na telefonie |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Wydarzenia Steam – Godziny między sprawdzeniami [1–48] / Nie przed tą godziną (0–23) [0–23] / Najwyżej tyle kolejek dziennie [1–10] / Przerwa na grę w sekundach [1–60] / Zapowiadaj tyle dni wcześniej (0 = dopiero na początku) [0–14] / Ostrzegaj tyle dni przed końcem (0 = nigdy) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Wydarzenia Steam – Powiadamiaj o: `sale` = Początek dużej wyprzedaży, `open` = Przedmioty jeszcze do odebrania dziś, `ending` = Koniec wyprzedaży z brakującymi przedmiotami, `awards` = Steam Awards, `nextfest` = Next Fest z darmowymi demami, `fest` = Festiwale tematyczne |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |

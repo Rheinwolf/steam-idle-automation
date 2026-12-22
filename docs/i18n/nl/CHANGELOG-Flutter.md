@@ -9,6 +9,11 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +17 (`flutter_preview/test/media_library_test.dart`, `flutter_preview/test/media_dialog_test.dart`)
 
+## [4.0.5] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/event_helper_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
@@ -48,7 +53,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ## [3.9.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Tests:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 
@@ -230,6 +235,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Twee tellingen, elk aan of uit te zetten:** *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit op (zoals voorheen). *Zoals het Steam-profiel* laat de spellen weg waarvan de winkelpagina "Steam is learning about this game" zegt – Steam telt die niet mee in de prestatie- en voltooid-cijfers van het profiel, daarom toonde het profiel er minder. Beide schakelaars staan in de Instellingen naast *Natuurlijk ontgrendelen*; *Waarom twee getallen?* legt het uitgebreid uit.
 - **Hoe de app het uitzoekt:** meer dan 100 prestaties of Steam-ruilkaarten tellen altijd; anders wordt de winkelpagina één keer gelezen (één pagina per 2 seconden, zodat Steam nooit blokkeert) en onthouden in `profile_features_cache.json` (gedeeld door beide programma's).
 - **Tests:** 4 nieuwe tests (`profile_features_test.dart`), 226 in totaal.
+
 ## [3.5.1] – 2026-12-20
 
 ### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
@@ -244,6 +250,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eén eindtijd voor alles:** Een nieuwe tegel *Totaal (alle modi)* in de weergaven Speeltijd, Prestaties en Free Packages vertelt hoe lang het duurt tot Free Packages alles heeft opgehaald, alle prestaties ontgrendeld zijn en elk spel zijn doeluren heeft bereikt. De modi draaien naast elkaar, dus het is niet de som van de drie ETA's maar het moment waarop de traagste modus klaar is – de *bottleneck*, direct naast de datum vermeld.
 - **Bewust parallel berekend:** opgehaalde spellen komen binnen in het gemeten Free Packages-tempo, een spel met prestaties wordt eerst ontgrendeld en daarna geïdled, Prestaties en Speeltijd houden hun eigen limieten en delen de 32 plaatsen van Steam. Je dagritme maakt van de looptijd een echte datum. Draait er nog niets, dan toont het een voorbeeld van de aangevinkte Free Packages-stappen. Beweeg de muis erover voor de berekening stap voor stap.
 - **Tests:** 12 nieuwe tests (`total_eta_test.dart`, dezelfde gevallen als het Python-programma), 218 in totaal.
+
 ## [3.4.9] – 2026-12-20
 
 ### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
@@ -375,6 +382,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
 - **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
 - **Tests:** 5 nieuwe tests (`stats_dashboard_test.dart`), in totaal 164.
+
 ## [3.2.8] – 2026-12-19
 
 ### Beveiliging – Veiligere updates en telefoonbediening
@@ -421,6 +429,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Savegames:** een nieuwe knop in Instellingen toont elk spel met Steam Cloud-saves op deze pc (bestanden, grootte, laatste wijziging). Maak een back-up van gekozen spellen of alle spellen als ZIP-bestanden in een map naar keuze, bewaar de nieuwste N per spel en zet elke back-up terug. Naar een andere pc: kopieer de map, kies hem daar en zet terug. Beide apps gebruiken hetzelfde ZIP-formaat.
 - **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
 - **Tests:** 5 nieuwe tests (`savegames_test.dart`), in totaal 134.
+
 ## [3.2.1] – 2026-12-19
 
 ### Beveiliging – Versleutelde telefoonbediening

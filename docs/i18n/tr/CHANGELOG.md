@@ -18,6 +18,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
 - **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
 
+## [4.0.5] – 2026-12-22
+
+### Eklendi – Steam etkinlik yardımcısı
+- **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
+- **Önce sadece hatırlatma:** varsayılan olarak program yalnızca haber verir, bu bilgisayarda ve telefonda, ve her mesaj bir kez gelir. İzin verirsen her gün keşif listeni gezer, ama yalnızca indirim bunun karşılığında bir şey verdiği sürece ve her oyundan sonra ara vererek. Varsa günün ücretsiz çıkartmasını da alır.
+- **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
+- **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
@@ -42,6 +50,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
 - *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
 - **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
+- **Daha anlaşılır sürüm sayfası:** indirme tablosunda her platformun yanında Setup ve Portable için birer kutu var; bağlantılar ve kısa açıklamayla. Her programın ve telefon uygulamasının yine kendi bölümü var; orada yeni bir şey yoksa bunu kısa bir cümle söylüyor.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
 - **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+- **Daha düzenli sürüm sayfası:** her platformun bir Setup ve bir Portable kutusu olan tek bir satırı var. Yeni: her platform için iki programı da içeren bir `…-Portable.zip`. Mac ve iPhone dosyaları sürümden sonra eklenir.
 
 ## [3.9.3] – 2026-12-21
 

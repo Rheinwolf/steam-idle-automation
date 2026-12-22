@@ -18,6 +18,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Warsztat:** każdy pobrany element z nazwą, rozmiarem i stanem: aktualny, czeka nowsza wersja, brakuje, usunięty z Warsztatu. Resztki po grach, które nie są już zainstalowane, po pytaniu trafiają do kosza.
 - **Opcje:** `shots_*` i `workshop_*` w `config.json`. Na razie sprawdzone tylko na zmyślonych folderach Steam, nie na prawdziwym.
 
+## [4.0.5] – 2026-12-22
+
+### Dodano – Pomocnik wydarzeń Steam
+- **Co trwa i co zostało:** *Ustawienia → Wydarzenia Steam* pokazuje bieżącą wyprzedaż Steam, ile jej darmowych przedmiotów już masz, co zrobiono dzisiaj oraz terminy kolejnych wyprzedaży, festiwali i Next Fest.
+- **Najpierw tylko przypomnienie:** domyślnie program tylko daje znać, na tym komputerze i na telefonie, a każda wiadomość przychodzi raz. Jeśli pozwolisz, codziennie przegląda twoją kolejkę odkryć, ale tylko dopóki wyprzedaż coś za to daje i z przerwą po każdej grze. Zabiera też darmową naklejkę dnia, jeśli jest.
+- **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
+- **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
+
 ## [4.0.2] – 2026-12-21
 
 ### Dodano – Przełączanie między własnymi kontami Steam bez hasła
@@ -42,6 +50,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Prawdziwa wtyczka:** rozszerzenie dla aplikacji Claude (`.mcpb`, jedno kliknięcie) i wtyczka dla Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nigdy nie trzyma programu otwartego, więc nie przeszkadza już w aktualizacjach. Najnowszy plik jest dołączony do każdego wydania, z własnym linkiem.
 - **Więcej opcji** w sekcji *Zaawansowane*: z jakich narzędzi może korzystać AI, wpisy na odpowiedź, błędne klucze do blokady, czas blokady, przycisk testu. Najnowsza wersja MCP (2026-07-28) działa obok starszych.
 - **Wiersz stanu, `/sia-reload`, odporność na aktualizacje:** Claude Code pokazuje *Steam Idle Automation wczytany i działa* z małym przeglądem (17 języków, opcje przez `/sia-bar`). `/sia-reload` odzywa się do programu, a Claude na żywo, w Twoim języku, komentuje, co działa. Wtyczka i rozszerzenie przetrwają aktualizację, same łączą się ponownie i objaśniają program Claude'owi, który go nie zna.
+- **Czytelniejsza strona wydania:** obok każdej platformy tabela pobierania ma pole dla Setupu i pole dla wersji Portable, z linkami i krótkim opisem. Każdy program i aplikacja na telefon znów mają własną sekcję; jeśli nie ma tam nic nowego, mówi o tym jedno zdanie.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
 - **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
+- **Przejrzystsza strona wydania:** każda platforma ma jeden wiersz z polem Setup i polem Portable. Nowość: jeden plik `…-Portable.zip` na platformę z oboma programami. Pliki dla Maca i iPhone'a pojawiają się po wydaniu.
 
 ## [3.9.3] – 2026-12-21
 

@@ -42,6 +42,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Bilder hinzufügen: `file` = Datum der Datei verwenden, `now` = Heutiges Datum verwenden / JPG-Qualität in Prozent / Längste Seite in Pixeln (0 = so groß, wie Steam erlaubt) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Ordner für Sicherungen / Sicherungen behalten (0 = alle) |
 | `workshop_show` / `workshop_titles` | `all` / an | Workshop: `all` = Alle Beiträge, `outdated` = Nur mit wartendem Update, `problems` = Nur mit einem Problem, `orphan` = Nur nicht installierte Spiele / Namen und neueste Versionen bei Steam abfragen |
+| `event_mode` | `remind` (`off`, `auto`) | Steam-Events – Was die App darf: `off` = Nichts, `remind` = Nur erinnern (ändert nichts bei Steam), `auto` = Liste selbst durchgehen und Gratis-Gegenstände abholen |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam-Events – Welche Liste: `new` = Neu für dich, `soon` = Demnächst, `releases` = Alle Neuerscheinungen |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | an / aus / an / an / an | Steam-Events – Entdeckungsliste durchgehen, wenn der Sale dafür etwas gibt / Auch ohne Sale (bringt nichts) / Gratis-Sticker des Tages abholen, falls der Sale einen hat / Meldung auf diesem PC / Meldung auf dem Handy |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-Events – Stunden zwischen zwei Event-Prüfungen [1–48] / Nicht vor dieser Uhrzeit (Stunde, 0–23) [0–23] / Höchstens so viele Listen pro Tag [1–10] / Pause pro Spiel in Sekunden [1–60] / So viele Tage vorher ankündigen (0 = erst zum Start) [0–14] / So viele Tage vor dem Ende warnen (0 = nie) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam-Events – Melden bei: `sale` = Beginn eines großen Sales, `open` = Heute noch offene Gegenstände, `ending` = Ende eines Sales mit offenen Gegenständen, `awards` = Steam-Awards-Abstimmung, `nextfest` = Next Fest mit Gratis-Demos, `fest` = Themen-Festivals |
 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |

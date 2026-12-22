@@ -42,6 +42,11 @@
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 이미지 추가: `file` = 파일 날짜 사용, `now` = 오늘 날짜 사용 / JPG 품질(퍼센트) / 가장 긴 변(픽셀, 0 = Steam이 허용하는 최대) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 백업 폴더 / 보관할 백업 수(0 = 모두) |
 | `workshop_show` / `workshop_titles` | `all` / 켜짐 | 창작마당: `all` = 모든 항목, `outdated` = 업데이트 대기 중인 것만, `problems` = 문제가 있는 것만, `orphan` = 설치되지 않은 게임만 / 이름과 최신 버전을 Steam에 문의 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 이벤트 – 앱이 할 수 있는 일: `off` = 아무것도 안 함, `remind` = 알림만 (Steam에서 아무것도 바꾸지 않음), `auto` = 스스로 대기열을 둘러보고 무료 아이템 받기 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 이벤트 – 어떤 대기열: `new` = 나를 위한 신제품, `soon` = 출시 예정, `releases` = 모든 신제품 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 이벤트 – 확인 간격(시간) [1–48] / 이 시각 이전에는 하지 않음(0–23시) [0–23] / 하루 최대 대기열 수 [1–10] / 게임당 멈춤 시간(초) [1–60] / 며칠 전에 미리 알릴지(0 = 시작할 때만) [0–14] / 종료 며칠 전에 경고할지(0 = 안 함) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 이벤트 – 알림 받을 내용: `sale` = 대규모 할인 시작, `open` = 오늘 아직 받지 않은 아이템, `ending` = 받지 않은 아이템이 있는 할인의 종료, `awards` = Steam 어워드, `nextfest` = 무료 데모가 있는 Next Fest, `fest` = 테마 축제 |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |

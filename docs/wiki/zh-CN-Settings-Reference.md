@@ -42,6 +42,11 @@
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 添加图片: `file` = 使用文件的日期, `now` = 使用今天的日期 / JPG 质量（百分比） / 最长边（像素，0 = Steam 允许的最大值） |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 备份文件夹 / 保留的备份数（0 = 全部） |
 | `workshop_show` / `workshop_titles` | `all` / 开 | 创意工坊: `all` = 所有物品, `outdated` = 仅等待更新的, `problems` = 仅有问题的, `orphan` = 仅未安装的游戏 / 向 Steam 查询名称和最新版本 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活动 – 允许应用做什么: `off` = 什么都不做, `remind` = 仅提醒（不更改 Steam 上的任何内容）, `auto` = 自动浏览队列并领取免费物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活动 – 哪个队列: `new` = 为您推荐的新品, `soon` = 即将推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活动 – 两次检查之间的小时数 [1–48] / 不早于这个钟点（0–23） [0–23] / 每天最多队列数 [1–10] / 每个游戏的停顿秒数 [1–60] / 提前多少天预告（0 = 仅开始时） [0–14] / 结束前多少天提醒（0 = 从不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活动 – 提醒内容: `sale` = 大型特卖开始, `open` = 今天尚未领取的物品, `ending` = 特卖即将结束且仍有物品未领, `awards` = Steam 大奖, `nextfest` = 提供免费试玩的 Next Fest, `fest` = 主题游戏节 |
 
 ## 库
 | 键 | 默认值 | 含义 |

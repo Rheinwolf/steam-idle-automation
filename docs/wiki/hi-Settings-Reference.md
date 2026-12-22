@@ -42,6 +42,11 @@
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | तस्वीरें जोड़ना: `file` = फ़ाइल की तारीख इस्तेमाल करें, `now` = आज की तारीख इस्तेमाल करें / JPG गुणवत्ता (प्रतिशत) / सबसे लंबी भुजा पिक्सेल में (0 = जितना Steam अनुमति दे) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | बैकअप फ़ोल्डर / रखे जाने वाले बैकअप (0 = सभी) |
 | `workshop_show` / `workshop_titles` | `all` / चालू | वर्कशॉप: `all` = सभी आइटम, `outdated` = केवल जिनका अपडेट बाकी है, `problems` = केवल जिनमें समस्या है, `orphan` = केवल इंस्टॉल न किए गए गेम / Steam से नाम और नवीनतम संस्करण पूछें |
+| `event_mode` | `remind` (`off`, `auto`) | Steam इवेंट – ऐप क्या कर सकता है: `off` = कुछ नहीं, `remind` = सिर्फ़ याद दिलाए (Steam पर कुछ नहीं बदलता), `auto` = खुद कतार देखे और मुफ़्त आइटम ले |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam इवेंट – कौन-सी कतार: `new` = आपके लिए नया, `soon` = जल्द आ रहा है, `releases` = सभी नई रिलीज़ |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | चालू / बंद / चालू / चालू / चालू | Steam इवेंट – जब सेल इसके बदले कुछ दे, तब डिस्कवरी कतार देखें / सेल के बिना भी (कुछ नहीं मिलता) / अगर सेल में हो, तो दिन का मुफ़्त स्टिकर लें / इस PC पर संदेश / फ़ोन पर संदेश |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam इवेंट – दो जाँचों के बीच घंटे [1–48] / दिन के इस घंटे से पहले नहीं (0–23) [0–23] / प्रतिदिन अधिकतम कतारें [1–10] / हर गेम पर विराम, सेकंड में [1–60] / इतने दिन पहले बताएँ (0 = सिर्फ़ शुरुआत पर) [0–14] / अंत से इतने दिन पहले चेताएँ (0 = कभी नहीं) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam इवेंट – इनके बारे में बताएँ: `sale` = बड़ी सेल की शुरुआत, `open` = आज बाकी आइटम, `ending` = बाकी आइटम वाली सेल का अंत, `awards` = Steam Awards, `nextfest` = मुफ़्त डेमो वाला Next Fest, `fest` = थीम वाले फ़ेस्ट |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |

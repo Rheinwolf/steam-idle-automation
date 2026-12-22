@@ -42,6 +42,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Añadir imágenes: `file` = Usar la fecha del archivo, `now` = Usar la fecha de hoy / Calidad JPG en porcentaje / Lado más largo en píxeles (0 = el máximo que permite Steam) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Carpeta de copias / Copias que conservar (0 = todas) |
 | `workshop_show` / `workshop_titles` | `all` / sí | Workshop: `all` = Todos los elementos, `outdated` = Solo con actualización pendiente, `problems` = Solo con algún problema, `orphan` = Solo juegos no instalados / Preguntar a Steam por nombres y últimas versiones |
+| `event_mode` | `remind` (`off`, `auto`) | Eventos de Steam – Qué puede hacer la aplicación: `off` = Nada, `remind` = Solo recordármelo (no cambia nada en Steam), `auto` = Recorrer la lista y recoger los objetos gratuitos por sí sola |
+| `event_queue_type` | `new` (`soon`, `releases`) | Eventos de Steam – Qué lista: `new` = Nuevo para ti, `soon` = Próximamente, `releases` = Todos los lanzamientos |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sí / no / sí / sí / sí | Eventos de Steam – Recorrer la lista de descubrimientos cuando las rebajas den algo por ello / También sin rebajas (no da nada) / Recoger la pegatina gratuita del día, si las rebajas la tienen / Mensaje en este PC / Mensaje en el teléfono |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventos de Steam – Horas entre dos comprobaciones [1–48] / No antes de esta hora del día (0–23) [0–23] / Máximo de listas al día [1–10] / Pausa por juego en segundos [1–60] / Anunciar con estos días de antelación (0 = solo al empezar) [0–14] / Avisar estos días antes del final (0 = nunca) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Eventos de Steam – Avisarme de: `sale` = Inicio de unas grandes rebajas, `open` = Objetos pendientes de hoy, `ending` = Fin de unas rebajas con objetos pendientes, `awards` = Steam Awards, `nextfest` = Next Fest con demos gratuitas, `fest` = Festivales temáticos |
 
 ## Biblioteca
 | Clave | Defecto | Significado |

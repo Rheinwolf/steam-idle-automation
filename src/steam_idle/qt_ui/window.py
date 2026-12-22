@@ -299,6 +299,7 @@ class MainWindow(FluentWindow):
         self.live = Live(settings, self)
         self.steam_login = SteamLogin(self)
         self.background = Background(self)
+        self.live.event_note.connect(self._event_note)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
@@ -336,6 +337,13 @@ class MainWindow(FluentWindow):
         self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
         QTimer.singleShot(50, self._begin)
+
+    def _event_note(self, title: str, text: str) -> None:
+        """News about Steam events: in the window while it is open, else next to the clock."""
+        if self.background.hidden or self.isMinimized():
+            self.background.notify(title, text, always=True)
+        else:
+            tell(self, text, title=title)
 
     def _begin(self) -> None:
         self.live.start()

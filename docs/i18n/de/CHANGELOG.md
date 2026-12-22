@@ -18,6 +18,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
 - **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
 
+## [4.0.5] – 2026-12-22
+
+### Neu – Helfer für Steam-Events
+- **Was läuft und was noch offen ist:** *Einstellungen → Steam-Events* zeigt den aktuellen Steam-Sale, wie viele seiner Gratis-Gegenstände du schon hast, was heute erledigt wurde und die Termine der nächsten Sales, Festivals und des Next Fest.
+- **Erst einmal nur erinnern:** Standardmäßig sagt das Programm nur Bescheid, auf diesem PC und auf dem Handy, und jede Meldung kommt einmal. Wenn du es erlaubst, geht es täglich deine Entdeckungsliste durch, aber nur solange der Sale dafür etwas gibt und mit einer Pause nach jedem Spiel. Den Gratis-Sticker des Tages nimmt es mit, falls der Sale einen hat.
+- **Nie Geld, Punkte oder Stimmen:** Es wird nichts gekauft, es werden keine Punkte ausgegeben, und deine Stimme bei den Steam Awards bleibt deine. Spiele aus der Liste gelten danach als angesehen. Ändert Steam etwas, sagt das Programm das und hört auf, statt zu raten.
+- **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
+
 ## [4.0.2] – 2026-12-21
 
 ### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln
@@ -42,6 +50,7 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Ein echtes Plugin:** eine Erweiterung für die Claude-App (`.mcpb`, ein Klick) und ein Plugin für Claude Code (Marketplace `Rheinwolf/steam-idle-automation`). Es hält das Programm nie offen und stört deshalb keine Updates mehr. Die neueste Datei hängt an jedem Release, mit eigenem Download-Link.
 - **Mehr Optionen** unter *Erweitert*: welche Werkzeuge eine KI nutzen darf, Einträge je Antwort, falsche Schlüssel bis zur Sperre, Sperrzeit, Test-Knopf. Die neueste MCP-Version (2026-07-28) wird neben den älteren unterstützt.
 - **Statuszeile, `/sia-reload`, updatefest:** Claude Code zeigt *Steam Idle Automation geladen und läuft* mit kleiner Übersicht (17 Sprachen, Optionen mit `/sia-bar`). `/sia-reload` pingt das Programm an, und Claude kommentiert live in deiner Sprache, was klappt. Plugin und Erweiterung überstehen ein Update, verbinden sich selbst wieder und erklären das Programm auch einem Claude, der es nicht kennt.
+- **Übersichtlichere Release-Seite:** Die Download-Tabelle hat neben jeder Plattform je ein Feld für Setup und Portable, mit Links und kurzer Beschreibung. Jedes Programm und die Handy-App haben wieder einen eigenen Abschnitt; gibt es dort nichts Neues, sagt das ein kurzer Satz.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Playtests sind eine eigene Art:** standardmäßig aus. Offenen Playtests tritt das Programm direkt bei, bei geschlossenen fragt es nur an, wenn du das erlaubst. Sie zählen nicht zu Steams Aktivierungslimit.
 - **Einlösen pausiert, während du spielst:** läuft ein Spiel, das das Programm nicht gestartet hat, wartet das Einlösen und geht weiter, sobald du es schließt, auf Wunsch erst nach ein paar Extraminuten. Standardmäßig an.
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den Sprachen aller Titel (etwa 25 Minuten im Hintergrund). Alle Optionen stehen in `config.json` (`free_*`).
+- **Aufgeräumte Release-Seite:** jede Plattform hat eine Zeile mit einem Kasten für Setup und einem für Portable. Neu ist je Plattform eine `…-Portable.zip` mit beiden Programmen. Mac- und iPhone-Dateien folgen nach dem Release.
 
 ## [3.9.3] – 2026-12-21
 

@@ -23,12 +23,13 @@ from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
-from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
+from .common import TextDialog, ask, in_background, mnemonic_safe, open_folder, plain, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
+from .part_events import SteamEvents
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -145,8 +146,7 @@ class DataFolder(Part):
         self.sync()
 
     def _open(self) -> None:
-        cfg.DATA_DIR.mkdir(parents=True, exist_ok=True)
-        open_path(cfg.DATA_DIR)
+        open_folder(cfg.DATA_DIR)
 
     def _chosen(self, i: int) -> None:
         if i >= 0:
@@ -604,5 +604,5 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents,
 }

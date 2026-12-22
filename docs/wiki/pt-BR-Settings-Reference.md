@@ -42,6 +42,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Adicionar imagens: `file` = Usar a data do arquivo, `now` = Usar a data de hoje / Qualidade JPG em porcentagem / Lado maior em pixels (0 = o máximo que o Steam permite) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Pasta de backup / Backups a manter (0 = todos) |
 | `workshop_show` / `workshop_titles` | `all` / sim | Oficina: `all` = Todos os itens, `outdated` = Só com atualização pendente, `problems` = Só com algum problema, `orphan` = Só jogos não instalados / Perguntar ao Steam nomes e versões mais recentes |
+| `event_mode` | `remind` (`off`, `auto`) | Eventos da Steam – O que o app pode fazer: `off` = Nada, `remind` = Só me lembrar (não muda nada na Steam), `auto` = Percorrer a lista e pegar os itens gratuitos sozinho |
+| `event_queue_type` | `new` (`soon`, `releases`) | Eventos da Steam – Qual lista: `new` = Novidades para você, `soon` = Em breve, `releases` = Todos os lançamentos |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sim / não / sim / sim / sim | Eventos da Steam – Percorrer a lista de descobertas quando a promoção der algo por isso / Também sem promoção (não rende nada) / Pegar o adesivo gratuito do dia, se a promoção tiver um / Mensagem neste PC / Mensagem no celular |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventos da Steam – Horas entre duas verificações [1–48] / Não antes desta hora do dia (0–23) [0–23] / Máximo de listas por dia [1–10] / Pausa por jogo em segundos [1–60] / Anunciar com tantos dias de antecedência (0 = só no início) [0–14] / Avisar tantos dias antes do fim (0 = nunca) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Eventos da Steam – Avisar sobre: `sale` = Início de uma grande promoção, `open` = Itens que ainda faltam hoje, `ending` = Fim de uma promoção com itens faltando, `awards` = Steam Awards, `nextfest` = Next Fest com demos gratuitas, `fest` = Festivais temáticos |
 
 ## Biblioteca
 | Chave | Padrão | Significado |

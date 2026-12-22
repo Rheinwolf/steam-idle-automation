@@ -42,6 +42,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Aggiunta di immagini: `file` = Usa la data del file, `now` = Usa la data di oggi / Qualità JPG in percentuale / Lato più lungo in pixel (0 = il massimo consentito da Steam) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Cartella dei backup / Backup da conservare (0 = tutti) |
 | `workshop_show` / `workshop_titles` | `all` / sì | Workshop: `all` = Tutti gli elementi, `outdated` = Solo con aggiornamento in attesa, `problems` = Solo con un problema, `orphan` = Solo giochi non installati / Chiedi a Steam nomi e ultime versioni |
+| `event_mode` | `remind` (`off`, `auto`) | Eventi di Steam – Che cosa può fare l'app: `off` = Niente, `remind` = Solo ricordarmelo (non cambia nulla su Steam), `auto` = Scorrere la lista e prendere gli oggetti gratuiti da sola |
+| `event_queue_type` | `new` (`soon`, `releases`) | Eventi di Steam – Quale lista: `new` = Novità per te, `soon` = In arrivo, `releases` = Tutte le nuove uscite |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sì / no / sì / sì / sì | Eventi di Steam – Scorri la lista delle scoperte quando i saldi danno qualcosa in cambio / Anche senza saldi (non dà nulla) / Prendi l'adesivo gratuito del giorno, se i saldi ne hanno uno / Messaggio su questo PC / Messaggio sul telefono |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventi di Steam – Ore tra due controlli [1–48] / Non prima di quest'ora del giorno (0–23) [0–23] / Numero massimo di liste al giorno [1–10] / Pausa per gioco in secondi [1–60] / Annuncia con questi giorni di anticipo (0 = solo all'inizio) [0–14] / Avvisa questi giorni prima della fine (0 = mai) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Eventi di Steam – Avvisami per: `sale` = Inizio di grandi saldi, `open` = Oggetti ancora da prendere oggi, `ending` = Fine dei saldi con oggetti mancanti, `awards` = Steam Awards, `nextfest` = Next Fest con demo gratuite, `fest` = Festival a tema |
 
 ## Libreria
 | Chiave | Predefinito | Significato |

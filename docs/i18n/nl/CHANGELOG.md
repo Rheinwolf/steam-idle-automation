@@ -18,6 +18,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Workshop:** elk gedownload item met naam, grootte en toestand: actueel, nieuwere versie wacht, ontbreekt, uit de Workshop verwijderd. Resten van spellen die niet meer geïnstalleerd zijn gaan na een vraag naar de prullenbak.
 - **Opties:** `shots_*` en `workshop_*` in `config.json`. Tot nu toe alleen getest met verzonnen Steam-mappen, niet met een echte.
 
+## [4.0.5] – 2026-12-22
+
+### Toegevoegd – Hulp voor Steam-evenementen
+- **Wat loopt er en wat staat nog open:** *Instellingen → Steam-evenementen* toont de huidige Steam-uitverkoop, hoeveel van de gratis items je al hebt, wat er vandaag is gedaan en de data van de volgende uitverkopen, festivals en Next Fest.
+- **Eerst alleen een herinnering:** standaard laat het programma het je alleen weten, op deze pc en op de telefoon, en elk bericht komt één keer. Als je het toestaat, loopt het elke dag je ontdekkingslijst door, maar alleen zolang de uitverkoop er iets voor geeft en met een pauze na elk spel. Ook de gratis sticker van de dag neemt het mee, als die er is.
+- **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
+- **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
+
 ## [4.0.2] – 2026-12-21
 
 ### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts
@@ -42,6 +50,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Een echte plugin:** een extensie voor de Claude-app (`.mcpb`, één klik) en een plugin voor Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Hij houdt het programma nooit open en zit updates dus niet meer in de weg. Het nieuwste bestand hangt aan elke release, met een eigen link.
 - **Meer opties** onder *Geavanceerd*: welke hulpmiddelen een AI mag gebruiken, items per antwoord, foute sleutels tot de blokkade, duur van de blokkade, testknop. De nieuwste MCP-versie (2026-07-28) werkt naast de oudere.
 - **Statusregel, `/sia-reload`, bestand tegen updates:** Claude Code toont *Steam Idle Automation geladen en actief* met een klein overzicht (17 talen, opties met `/sia-bar`). `/sia-reload` pingt het programma en Claude vertelt live in je eigen taal wat werkt. Plugin en extensie overleven een update, verbinden vanzelf opnieuw en leggen het programma uit aan een Claude die het niet kent.
+- **Duidelijkere releasepagina:** naast elk platform heeft de downloadtabel een vak voor de Setup en een voor de Portable, met links en een korte beschrijving. Elk programma en de telefoon-app hebben weer een eigen sectie; is daar niets nieuws, dan zegt één zin dat.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
 - **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
 - **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+- **Overzichtelijkere releasepagina:** elk platform heeft één rij met een vak voor Setup en een voor Portable. Nieuw is één `…-Portable.zip` per platform met beide programma's. Bestanden voor Mac en iPhone volgen na de release.
 
 ## [3.9.3] – 2026-12-21
 

@@ -636,6 +636,21 @@ class Settings:
     account_shutdown_seconds: int = 60     # 10-600
     account_login_seconds: int = 120       # wait for the sign-in, 10-900
     account_backup_keep: int = 10          # backups of the Steam settings, 0 = all
+    # v4.0.5 Steam events: discovery queue, free stickers, dates (see event_helper.py)
+    event_mode: str = "remind"             # off | remind (only looks) | auto (goes through the queue)
+    event_check_hours: int = 6             # 1-48
+    event_start_hour: int = 0              # not before this hour of the day, 0-23
+    event_queue: bool = True               # discovery queue, only while a sale gives something for it
+    event_queue_type: str = "new"          # new | soon | releases
+    event_queues_max: int = 3              # queues per day, 1-10
+    event_queue_always: bool = False       # also without a sale
+    event_item_seconds: int = 5            # pause per game, 1-60
+    event_sticker: bool = True             # take the free sticker of the day, if the sale has one
+    event_notify: list[str] = field(default_factory=lambda: ["sale", "open", "ending", "awards", "nextfest"])  # + fest
+    event_days_before: int = 1             # announce events this many days ahead, 0-14
+    event_last_days: int = 2               # warn this many days before the end, 0-14
+    event_desktop: bool = True             # message on the PC
+    event_phone: bool = True               # message on the phone
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1006,6 +1021,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import event_helper
+    for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

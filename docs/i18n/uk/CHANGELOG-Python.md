@@ -9,6 +9,11 @@
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 - **Тести:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
+## [4.0.5] – 2026-12-22
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
+
 ## [4.0.2] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

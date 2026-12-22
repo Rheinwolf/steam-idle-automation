@@ -18,6 +18,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
 - **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
 
+## [4.0.5] – 2026-12-22
+
+### Adicionado – Ajudante para eventos do Steam
+- **O que está rolando e o que falta:** *Configurações → Eventos da Steam* mostra a promoção atual do Steam, quantos dos itens grátis você já tem, o que foi feito hoje e as datas das próximas promoções, festivais e do Next Fest.
+- **Primeiro, só um lembrete:** por padrão o programa apenas avisa, neste PC e no celular, e cada mensagem chega uma vez. Se você permitir, ele percorre todo dia a sua lista de descoberta, mas só enquanto a promoção der algo por isso e com uma pausa depois de cada jogo. Ele também pega o adesivo grátis do dia, se houver.
+- **Nunca dinheiro, pontos ou votos:** nada é comprado, nenhum ponto é gasto e o seu voto no Steam Awards continua sendo seu. Os jogos da lista passam a contar como vistos. Se o Steam mudar algo, o programa avisa e para, em vez de adivinhar.
+- **Muitas opções** em *Avançado*: qual lista, quantas por dia, pausa, horário, quais mensagens, quantos dias antes (`event_*` no `config.json`). Os dois programas dividem o progresso, nada é feito duas vezes. Testado com um Steam simulado; os passos com login ainda não rodaram em uma conta real.
+
 ## [4.0.2] – 2026-12-21
 
 ### Adicionado – Trocar entre suas contas Steam sem senha
@@ -42,6 +50,7 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Um plugin de verdade:** uma extensão para o app Claude (`.mcpb`, um clique) e um plugin para o Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Ele nunca mantém o programa aberto, então não atrapalha mais as atualizações. O arquivo mais novo vai em cada versão, com link próprio.
 - **Mais opções** em *Avançado*: quais ferramentas uma IA pode usar, entradas por resposta, chaves erradas até o bloqueio, tempo de bloqueio, botão de teste. A versão mais nova do MCP (2026-07-28) é aceita ao lado das antigas.
 - **Linha de status, `/sia-reload`, resiste a atualizações:** o Claude Code mostra *Steam Idle Automation carregado e em execução* com um pequeno resumo (17 idiomas, opções com `/sia-bar`). `/sia-reload` chama o programa, e o Claude comenta ao vivo, no seu idioma, o que funciona. O plugin e a extensão sobrevivem a uma atualização, reconectam sozinhos e explicam o programa a um Claude que não o conhece.
+- **Página de versão mais clara:** ao lado de cada plataforma, a tabela de downloads tem um campo para o Setup e outro para a versão portátil, com links e uma breve descrição. Cada programa e o app de celular voltam a ter sua própria seção; se não houver nada novo, uma frase avisa.
 
 ## [3.9.7] – 2026-12-21
 
@@ -71,6 +80,7 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
 - **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
 - **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
+- **Página de versão mais organizada:** cada plataforma tem uma linha com uma caixa Setup e outra Portable. Novo: um `…-Portable.zip` por plataforma com os dois programas. Os arquivos para Mac e iPhone vêm depois do lançamento.
 
 ## [3.9.3] – 2026-12-21
 

@@ -58,6 +58,12 @@ def open_path(target: Path) -> None:
         subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(target)])
 
 
+def open_folder(folder: Path) -> None:
+    """Open one of the program's own folders; it is created if nothing was saved there yet."""
+    folder.mkdir(parents=True, exist_ok=True)
+    open_path(folder)
+
+
 class Reply(QObject):
     """Carries the result of a another thread back into the window's thread."""
     result = Signal(object)

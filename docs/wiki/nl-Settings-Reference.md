@@ -42,6 +42,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Afbeeldingen toevoegen: `file` = Datum van het bestand gebruiken, `now` = Datum van vandaag gebruiken / JPG-kwaliteit in procent / Langste zijde in pixels (0 = zo groot als Steam toestaat) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Back-upmap / Te bewaren back-ups (0 = alle) |
 | `workshop_show` / `workshop_titles` | `all` / aan | Workshop: `all` = Alle items, `outdated` = Alleen met wachtende update, `problems` = Alleen met een probleem, `orphan` = Alleen niet-geïnstalleerde spellen / Namen en nieuwste versies bij Steam opvragen |
+| `event_mode` | `remind` (`off`, `auto`) | Steam-evenementen – Wat de app mag doen: `off` = Niets, `remind` = Alleen herinneren (verandert niets op Steam), `auto` = Zelf de wachtrij doorlopen en gratis items ophalen |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam-evenementen – Welke wachtrij: `new` = Nieuw voor jou, `soon` = Binnenkort, `releases` = Alle nieuwe uitgaven |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | aan / uit / aan / aan / aan | Steam-evenementen – De ontdekkingswachtrij doorlopen als de uitverkoop er iets voor geeft / Ook zonder uitverkoop (levert niets op) / De gratis sticker van de dag ophalen, als de uitverkoop er een heeft / Melding op deze pc / Melding op de telefoon |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-evenementen – Uren tussen twee controles [1–48] / Niet vóór dit uur van de dag (0–23) [0–23] / Hoogstens zoveel wachtrijen per dag [1–10] / Pauze per spel in seconden [1–60] / Zoveel dagen vooraf aankondigen (0 = pas bij het begin) [0–14] / Zoveel dagen voor het einde waarschuwen (0 = nooit) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam-evenementen – Melden bij: `sale` = Begin van een grote uitverkoop, `open` = Items die vandaag nog openstaan, `ending` = Einde van een uitverkoop met open items, `awards` = Steam Awards, `nextfest` = Next Fest met gratis demo's, `fest` = Themafestivals |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |

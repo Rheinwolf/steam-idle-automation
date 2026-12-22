@@ -42,6 +42,11 @@
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 画像の追加: `file` = ファイルの日付を使う, `now` = 今日の日付を使う / JPG の品質（%） / 長辺のピクセル数（0 = Steam の上限まで） |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | バックアップフォルダー / 残すバックアップの数（0 = すべて） |
 | `workshop_show` / `workshop_titles` | `all` / オン | ワークショップ: `all` = すべてのアイテム, `outdated` = 更新待ちのみ, `problems` = 問題のあるもののみ, `orphan` = 未インストールのゲームのみ / 名前と最新バージョンを Steam に問い合わせる |
+| `event_mode` | `remind` (`off`, `auto`) | Steam イベント – アプリに許可すること: `off` = 何もしない, `remind` = お知らせのみ（Steam 側は何も変えません）, `auto` = 自動でキューを巡回し、無料アイテムを受け取る |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam イベント – 対象のキュー: `new` = あなたへの新着, `soon` = 近日登場, `releases` = すべての新作 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |

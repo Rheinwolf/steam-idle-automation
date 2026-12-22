@@ -42,6 +42,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Resim ekleme: `file` = Dosyanın tarihini kullan, `now` = Bugünün tarihini kullan / JPG kalitesi (yüzde) / En uzun kenar (piksel, 0 = Steam'in izin verdiği kadar) |
 | `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Yedek klasörü / Saklanacak yedek sayısı (0 = hepsi) |
 | `workshop_show` / `workshop_titles` | `all` / açık | Atölye: `all` = Tüm öğeler, `outdated` = Yalnızca güncelleme bekleyenler, `problems` = Yalnızca sorunlu olanlar, `orphan` = Yalnızca yüklü olmayan oyunlar / Adları ve en yeni sürümleri Steam'e sor |
+| `event_mode` | `remind` (`off`, `auto`) | Steam etkinlikleri – Uygulama ne yapabilir: `off` = Hiçbir şey, `remind` = Yalnızca hatırlat (Steam'de hiçbir şeyi değiştirmez), `auto` = Kuyruğu kendisi gezsin ve ücretsiz öğeleri alsın |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam etkinlikleri – Hangi kuyruk: `new` = Sizin için yeni, `soon` = Yakında, `releases` = Tüm yeni çıkanlar |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | açık / kapalı / açık / açık / açık | Steam etkinlikleri – İndirim bunun için bir şey veriyorsa keşif kuyruğunu gez / İndirim yokken de (bir şey kazandırmaz) / İndirimde varsa günün ücretsiz çıkartmasını al / Bu bilgisayarda ileti / Telefonda ileti |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam etkinlikleri – İki denetim arasındaki saat [1–48] / Günün bu saatinden önce değil (0–23) [0–23] / Günde en fazla kuyruk [1–10] / Oyun başına saniye olarak ara [1–60] / Şu kadar gün önce duyur (0 = yalnızca başlangıçta) [0–14] / Bitişten şu kadar gün önce uyar (0 = asla) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam etkinlikleri – Şunları bildir: `sale` = Büyük bir indirimin başlangıcı, `open` = Bugün hâlâ açık olan öğeler, `ending` = Açık öğeleri olan bir indirimin sonu, `awards` = Steam Awards, `nextfest` = Ücretsiz demolarla Next Fest, `fest` = Temalı festivaller |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |
