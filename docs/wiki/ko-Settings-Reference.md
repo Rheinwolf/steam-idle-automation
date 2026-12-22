@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | 계정마다 따로 보관: `lists` = 완료한 게임, `free` = Free Packages 기록, `targets` = 플레이 시간 및 도전 과제 설정, `library` = 제외 목록과 라이브러리 필터 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 켜짐 / 켜짐 / 켜짐 | 이후 Steam 다시 시작 / Steam을 최소화하여 시작 / 계정의 Steam 오프라인 모드 끄기 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 꺼짐 / 60 / 120 / 10 | Steam이 닫히지 않으면 강제 종료(클라우드 저장이 불완전할 수 있음) / Steam이 닫힐 때까지 기다리는 시간(초) / 로그인을 기다리는 시간(초) / 보관할 백업 수(0 = 모두) |
+| `shots_show` | `all` | 스크린샷: `all` = 모든 이미지, `local` = 업로드하지 않은 것만, `uploaded` = 업로드한 것만, `unlisted` = Steam 목록에 없는 것만 |
+| `shots_sort` | `newest` | 스크린샷 – 정렬: `newest` = 최신순, `oldest` = 오래된순, `largest` = 큰 순, `smallest` = 작은 순 |
+| `shots_double` / `workshop_double` | `open` / `web` | 두 번 클릭: `open` = 열기, `folder` = 폴더 열기, `steam` = Steam 스크린샷 관리자 / `web` = 창작마당 페이지, `steam` = Steam에서 열기, `folder` = 폴더 열기 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 켜짐 / 꺼짐 | 미리보기 너비(픽셀) / 페이지를 열 때 읽기 / 이 PC의 모든 Steam 계정 표시 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 켜짐 / 켜짐 | 내보내기: `zip` = ZIP 파일 하나, `folder` = 폴더 / 게임과 날짜로 파일 이름 지정 / 게임마다 폴더 하나 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 이미지 추가: `file` = 파일 날짜 사용, `now` = 오늘 날짜 사용 / JPG 품질(퍼센트) / 가장 긴 변(픽셀, 0 = Steam이 허용하는 최대) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 백업 폴더 / 보관할 백업 수(0 = 모두) |
+| `workshop_show` / `workshop_titles` | `all` / 켜짐 | 창작마당: `all` = 모든 항목, `outdated` = 업데이트 대기 중인 것만, `problems` = 문제가 있는 것만, `orphan` = 설치되지 않은 게임만 / 이름과 최신 버전을 Steam에 문의 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 이벤트 – 앱이 할 수 있는 일: `off` = 아무것도 안 함, `remind` = 알림만 (Steam에서 아무것도 바꾸지 않음), `auto` = 스스로 대기열을 둘러보고 무료 아이템 받기 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 이벤트 – 어떤 대기열: `new` = 나를 위한 신제품, `soon` = 출시 예정, `releases` = 모든 신제품 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 이벤트 – 확인 간격(시간) [1–48] / 이 시각 이전에는 하지 않음(0–23시) [0–23] / 하루 최대 대기열 수 [1–10] / 게임당 멈춤 시간(초) [1–60] / 며칠 전에 미리 알릴지(0 = 시작할 때만) [0–14] / 종료 며칠 전에 경고할지(0 = 안 함) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 이벤트 – 알림 받을 내용: `sale` = 대규모 할인 시작, `open` = 오늘 아직 받지 않은 아이템, `ending` = 받지 않은 아이템이 있는 할인의 종료, `awards` = Steam 어워드, `nextfest` = 무료 데모가 있는 Next Fest, `fest` = 테마 축제 |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |
@@ -126,6 +139,26 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 트레이딩 카드 |
+| `cards_order` | fewest_drops | 순서: `fewest_drops` 남은 드롭이 적은 순, `most_drops` 남은 드롭이 많은 순, `least_played` 적게 플레이한 순, `most_played` 많이 플레이한 순, `name` 이름순, `appid` AppID순, `random` 무작위 (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔) / 예열 중 동시에 실행할 게임 수 (4.0.4) |
+| `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (4.0.4) |
+| `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (4.0.4) |
+| `market_undercut` | 1 | 낮출 금액 (1/100 단위) (4.0.4) |
+| `market_adjust_percent` | 0 | 가격 올리기 또는 내리기 (%) (4.0.4) |
+| `market_min_price` | 0.05 | 구매자가 내는 최저 가격 (4.0.4) |
+| `market_review_above` | 2 | 이 가격을 넘으면 하나씩만 (0 = 끔) (4.0.4) |
+| `market_keep_copies` | 1 | 아이템마다 보관할 개수 (4.0.4) |
+| `market_keep_foil` | on | 은박 카드는 절대 판매 안 함 (4.0.4) |
+| `market_kinds` | card | ‘추천 선택’ 대상: `card` 카드, `foil` 은박 카드, `booster` 부스터 팩, `background` 배경, `emoticon` 이모티콘, `gems` 보석, `other` 기타 (4.0.4) |
+| `market_exclude` | "" | 절대 판매하지 않을 게임 (AppID) (4.0.4) |
+| `market_daily_items` | 50 | 하루 최대 개수 (0 = 제한 없음) (4.0.4) |
+| `market_daily_value` | 0 | 하루 최대 금액 (0 = 제한 없음) (4.0.4) |
+| `market_price_pause` | 4 | 가격 조회 간격 (초) (4.0.4) |
+| `market_sell_pause` | 5 | 판매 간격 (초) (4.0.4) |
+| `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
+| `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
+| `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
+| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

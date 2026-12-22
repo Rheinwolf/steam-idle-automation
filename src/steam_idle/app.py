@@ -82,6 +82,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from .accounts_ui import AccountsMixin
+from .events_ui import EventsMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
@@ -90,7 +91,7 @@ from .slot_share_ui import SlotShareMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -387,11 +388,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "share_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -436,7 +437,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, SlotShareMixin, ServerModeMixin):
+class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -496,6 +497,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
+        self._events_init()
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(community=self._community_opener)
         self._other_next_check = 0.0
@@ -696,7 +698,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                                     ("stop", self.on_stop, "CompactDanger.TButton"),
                                     ("show", self.on_show, "Compact.TButton"),
                                     ("test", self.on_test, "Compact.TButton"),
-                                    ("cards_open", self._open_card_farming, "Compact.TButton")):
+                                    ("cards_open", self._open_card_farming, "Compact.TButton"),
+                                    ("mk_open", lambda: market_window.open_market(self), "Compact.TButton")):
             self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 6))
         self.btn["stop"].state(["disabled"])
@@ -1553,6 +1556,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._build_security_group(inner)
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
+        self._build_events_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -2974,6 +2978,10 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             self._ff_check_play(now)
             self._check_schedule(now)
         self._check_accounts(now)
+        if self._account_busy:
+            self._event_desk.stop()
+        else:
+            self._event_desk.tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4035,6 +4043,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                      "waiting": counts["waiting"], "claimed": counts["claimed"], "skipped": counts["skipped"],
                      "total": len(entries), "claimed_session": self._free_session_claimed,
                      "pause_reason": "", "pause_until": None},
+            "steam_events": self._event_desk.status(),
             "active": active,
         }
 
@@ -4818,6 +4827,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._pace_apply()
         self._share_apply()
         self._accounts_apply()
+        self._events_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -9221,7 +9231,9 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
 
         self.card_farmer = card_farming.CardFarmer(
             fetch, start, release, on_event, max_parallel=s.cards_parallel,
-            check_minutes=s.cards_check_minutes, excluded=s.excluded)
+            check_minutes=s.cards_check_minutes, excluded=s.excluded, order=s.cards_order,
+            warmup_hours=s.cards_warmup_hours, warmup_parallel=s.cards_warmup_parallel,
+            seed=random.randrange(1, 1 << 31))
         self.card_farmer.start()
         self._append(t("cards_on", n=s.cards_parallel, minutes=s.cards_check_minutes))
         return True
@@ -9256,7 +9268,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         win = tk.Toplevel(self.root)
         self._card_win = win
         win.title(t("cards_title"))
-        win.geometry("820x560")
+        win.geometry("860x660")
         win.transient(self.root)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
@@ -9271,6 +9283,19 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         ttk.Label(opts, text=t("cards_check_minutes")).pack(side="left")
         ttk.Spinbox(opts, from_=card_farming.MIN_CHECK_MINUTES, to=card_farming.MAX_CHECK_MINUTES, increment=5,
                     width=5, textvariable=mins).pack(side="left", padx=(4, 0))
+        more = ttk.Frame(frame)
+        more.pack(fill="x", pady=(0, 6))
+        orders = {t(f"cards_order_{k}"): k for k in card_farming.ORDERS}
+        order = tk.StringVar(value=t(f"cards_order_{self.settings.cards_order}"))
+        warm = tk.StringVar(value=f"{self.settings.cards_warmup_hours:g}")
+        warm_par = tk.StringVar(value=str(self.settings.cards_warmup_parallel))
+        for i, (key, box) in enumerate((
+                ("cards_order", ttk.Combobox(more, textvariable=order, values=list(orders), state="readonly", width=32)),
+                ("cards_warmup_hours", ttk.Spinbox(more, from_=0, to=card_farming.WARMUP_MAX_HOURS, increment=0.5,
+                                                   width=6, textvariable=warm)),
+                ("cards_warmup_parallel", ttk.Spinbox(more, from_=1, to=32, width=6, textvariable=warm_par)))):
+            ttk.Label(more, text=t(key), wraplength=520, justify="left").grid(row=i, column=0, sticky="w", pady=2)
+            box.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
         cols = ("name", "appid", "drops", "hours", "state")
         tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
         for col, width in zip(cols, (380, 90, 90, 90, 120)):
@@ -9288,11 +9313,12 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             games = farmer.todo if farmer is not None and farmer.rounds > 0 else state["games"]
             running = farmer.running_appids() if farmer is not None else set()
             tree.delete(*tree.get_children())
-            for g in card_farming.with_drops(games, self.settings.excluded):
+            left = card_farming.with_drops(games, self.settings.excluded, self.settings.cards_order,
+                                           farmer.seed if farmer is not None else 0)
+            for g in left:
                 tree.insert("", "end", iid=str(g.appid), values=(
                     g.name, g.appid, g.drops, f"{g.hours:g}",
                     t("cards_state_running") if g.appid in running else ""))
-            left = card_farming.with_drops(games, self.settings.excluded)
             if state["busy"]:
                 status.set(t("cards_loading"))
             elif farmer is not None:
@@ -9327,21 +9353,37 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                 self.events.put(("call", done))
             threading.Thread(target=work, daemon=True).start()
 
-        def start() -> None:
+        def save() -> None:
             s = self.settings
             s.cards_parallel = max(1, min(32, int(par.get()) if par.get().strip().isdigit() else s.cards_parallel))
             s.cards_check_minutes = card_farming.normalize_check_minutes(mins.get())
             mins.set(str(s.cards_check_minutes))
+            s.cards_order = orders.get(order.get(), s.cards_order)
+            s.cards_warmup_hours = max(0.0, min(market.to_number(warm.get(), s.cards_warmup_hours),
+                                                card_farming.WARMUP_MAX_HOURS))
+            s.cards_warmup_parallel = max(1, min(32, market.to_number(warm_par.get(), s.cards_warmup_parallel)))
             try:
                 self._save_settings(s)
             except OSError:
                 pass
+
+        def reorder(_event=None) -> None:
+            save()
+            farmer = getattr(self, "card_farmer", None)
+            if farmer is not None:
+                farmer.order = self.settings.cards_order
+            fill()
+
+        def start() -> None:
+            save()
             if self._start_card_farming():
                 fill()
 
         def stop() -> None:
             self._stop_card_farming()
             fill()
+
+        more.winfo_children()[1].bind("<<ComboboxSelected>>", reorder)
 
         def close() -> None:
             self._card_ui_hook = None
@@ -13410,6 +13452,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if self._event_desk is not None:
+            self._event_desk.stop()
         if getattr(self, "card_farmer", None) is not None:
             self.card_farmer.stop()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
@@ -13790,6 +13834,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._pace_apply()
         self._share_apply()
         self._accounts_apply()
+        self._events_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))

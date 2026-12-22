@@ -30,6 +30,39 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **New column:** The library shows this time next to the hours played as soon as one is known. It can be sorted, searched and switched off.
 - **Good to know:** The IGDB part was tested with imitated answers, not yet with a real key. Games without a time are left out or use the fixed target playtime, as you like. Options: `beat_*` in `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Added – Screenshots and Workshop files in one window
+- **Every screenshot on this PC:** sorted by game, with preview, search, filters and size. The game names come from your PC, so this works offline too.
+- **Deleting with a safety net:** Steam has to be closed, the program asks first, and every picture goes into a backup ZIP. One click brings it all back, including the entry in Steam's list.
+- **Export and add:** save pictures as a ZIP or folder with readable names, or put your own PNG and JPG pictures into Steam's screenshot list. Nothing is uploaded or published by the program, you do that yourself in Steam.
+- **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
+- **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
+
+## [4.0.5] – 2026-12-22
+
+### Added – Steam event helper
+- **What is on and what is still open:** *Settings → Steam events* shows the current Steam sale, how many of its free items you already have, what was done today and the dates of the coming sales, festivals and Next Fest.
+- **A reminder first:** by default the program only tells you, on this PC and on the phone, and every message comes once. If you allow it, it goes through your discovery queue every day, but only while the sale gives something for it and with a pause after every game. It also takes the free sticker of the day if the sale has one.
+- **Never money, points or votes:** nothing is bought, no points are spent, and the vote in the Steam Awards stays yours. Games from the queue count as viewed afterwards. If Steam changes something, the program says so and stops instead of guessing.
+- **Many options** under *Advanced*: which queue, how many per day, pause, time of day, which messages, how many days before (`event_*` in `config.json`). Both programs share the progress, so nothing is done twice. Checked with a simulated Steam; the steps that need a login have not run on a real account yet.
+
+## [4.0.4] – 2026-12-22
+
+### Added – Trading cards, inventory and Community Market in one window
+- **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
+- **Selling only after your yes:** it is switched off until you allow it. Then you see the exact list with prices and confirm it, and Steam asks once more in its own phone app. One copy of every item and all foil cards stay, expensive items are only offered one at a time, there is a daily limit, and a sale whose answer got lost is never repeated.
+- **Farm cards in your order:** seven orders (fewest drops, least played, random …) and an optional warm-up that first runs many games side by side until their cards can drop.
+- **Adjustable:** price rule, lowest price, pauses, limits and more (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Tested with sample data, not yet with a real sale on Steam.
+
+## [4.0.3] – 2026-12-22
+
+### New – One animated Setup for Linux
+- **One file instead of two:** `…-Linux-Setup.run` holds both programs for x86_64 and ARM64 and picks the right ones by itself. Before, there was a separate download per processor.
+- **The animated window from Windows:** the same five steps with the 3D logo, install or update per program (from which version to which), live file list, desktop shortcut per program and a start button at the end.
+- **Works without it too:** without a desktop, without GTK 3 or if the window does not open, the simple menu takes over. `--yes`, `--all`, `--python` and `--flutter` work as before, `--classic` asks for the simple menu.
+- **Tidier:** uninstalling on Linux now also removes the desktop shortcut, and a Setup no longer closes the connection of an AI assistant.
+
 ## [4.0.2] – 2026-12-21
 
 ### Added – Switch between your own Steam accounts without a password

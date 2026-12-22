@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | हर खाते के लिए अलग: `lists` = पूरे हुए गेम, `free` = Free Packages का इतिहास, `targets` = खेल-समय और उपलब्धि सेटिंग्स, `library` = अपवाद और लाइब्रेरी फ़िल्टर |
 | `account_start_steam` / `account_silent` / `account_go_online` | चालू / चालू / चालू | बाद में Steam फिर शुरू करें / Steam को छोटा करके शुरू करें / खाते के लिए Steam का ऑफ़लाइन मोड बंद करें |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | बंद / 60 / 120 / 10 | Steam बंद न हो तो ज़बरदस्ती समाप्त करें (क्लाउड सेव अधूरे रह सकते हैं) / Steam के बंद होने तक प्रतीक्षा के सेकंड / साइन-इन की प्रतीक्षा के सेकंड / कितने बैकअप रखें (0 = सभी) |
+| `shots_show` | `all` | स्क्रीनशॉट: `all` = सभी तस्वीरें, `local` = केवल जो अपलोड नहीं हैं, `uploaded` = केवल अपलोड की हुई, `unlisted` = केवल जो Steam की सूची में नहीं हैं |
+| `shots_sort` | `newest` | स्क्रीनशॉट – क्रम: `newest` = सबसे नई पहले, `oldest` = सबसे पुरानी पहले, `largest` = सबसे बड़ी पहले, `smallest` = सबसे छोटी पहले |
+| `shots_double` / `workshop_double` | `open` / `web` | डबल-क्लिक: `open` = खोलें, `folder` = फ़ोल्डर खोलें, `steam` = Steam का स्क्रीनशॉट मैनेजर / `web` = वर्कशॉप पेज, `steam` = Steam में खोलें, `folder` = फ़ोल्डर खोलें |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / चालू / बंद | पूर्वावलोकन की चौड़ाई (पिक्सेल) / पेज खुलने पर पढ़ें / इस पीसी के सभी Steam खाते दिखाएँ |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / चालू / चालू | निर्यात: `zip` = एक ZIP फ़ाइल, `folder` = एक फ़ोल्डर / फ़ाइलों के नाम गेम और तारीख के अनुसार रखें / हर गेम का अलग फ़ोल्डर |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | तस्वीरें जोड़ना: `file` = फ़ाइल की तारीख इस्तेमाल करें, `now` = आज की तारीख इस्तेमाल करें / JPG गुणवत्ता (प्रतिशत) / सबसे लंबी भुजा पिक्सेल में (0 = जितना Steam अनुमति दे) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | बैकअप फ़ोल्डर / रखे जाने वाले बैकअप (0 = सभी) |
+| `workshop_show` / `workshop_titles` | `all` / चालू | वर्कशॉप: `all` = सभी आइटम, `outdated` = केवल जिनका अपडेट बाकी है, `problems` = केवल जिनमें समस्या है, `orphan` = केवल इंस्टॉल न किए गए गेम / Steam से नाम और नवीनतम संस्करण पूछें |
+| `event_mode` | `remind` (`off`, `auto`) | Steam इवेंट – ऐप क्या कर सकता है: `off` = कुछ नहीं, `remind` = सिर्फ़ याद दिलाए (Steam पर कुछ नहीं बदलता), `auto` = खुद कतार देखे और मुफ़्त आइटम ले |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam इवेंट – कौन-सी कतार: `new` = आपके लिए नया, `soon` = जल्द आ रहा है, `releases` = सभी नई रिलीज़ |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | चालू / बंद / चालू / चालू / चालू | Steam इवेंट – जब सेल इसके बदले कुछ दे, तब डिस्कवरी कतार देखें / सेल के बिना भी (कुछ नहीं मिलता) / अगर सेल में हो, तो दिन का मुफ़्त स्टिकर लें / इस PC पर संदेश / फ़ोन पर संदेश |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam इवेंट – दो जाँचों के बीच घंटे [1–48] / दिन के इस घंटे से पहले नहीं (0–23) [0–23] / प्रतिदिन अधिकतम कतारें [1–10] / हर गेम पर विराम, सेकंड में [1–60] / इतने दिन पहले बताएँ (0 = सिर्फ़ शुरुआत पर) [0–14] / अंत से इतने दिन पहले चेताएँ (0 = कभी नहीं) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam इवेंट – इनके बारे में बताएँ: `sale` = बड़ी सेल की शुरुआत, `open` = आज बाकी आइटम, `ending` = बाकी आइटम वाली सेल का अंत, `awards` = Steam Awards, `nextfest` = मुफ़्त डेमो वाला Next Fest, `fest` = थीम वाले फ़ेस्ट |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -126,6 +139,26 @@
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ट्रेडिंग कार्ड |
+| `cards_order` | fewest_drops | क्रम: `fewest_drops` सबसे कम बचे ड्रॉप पहले, `most_drops` सबसे अधिक बचे ड्रॉप पहले, `least_played` सबसे कम खेले गए पहले, `most_played` सबसे अधिक खेले गए पहले, `name` नाम से, `appid` AppID से, `random` यादृच्छिक (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | वार्म-अप: पहले इतने घंटों से कम वाले गेम साथ चलाएँ (0 = बंद) / वार्म-अप में एक साथ गेम (4.0.4) |
+| `market_sell_enabled` | off | बेचने की अनुमति दें (हमेशा पूर्वावलोकन और पुष्टि के साथ) (4.0.4) |
+| `market_strategy` | lowest | मूल्य नियम: `lowest` सबसे सस्ते प्रस्ताव जितना, `undercut` सबसे सस्ते प्रस्ताव से थोड़ा कम, `median` हाल की बिक्री का माध्यक, `higher` प्रस्ताव और माध्यक में से अधिक (4.0.4) |
+| `market_undercut` | 1 | इतना कम रखें (सौवाँ भाग) (4.0.4) |
+| `market_adjust_percent` | 0 | मूल्य बढ़ाएँ या घटाएँ (%) (4.0.4) |
+| `market_min_price` | 0.05 | ख़रीदार का न्यूनतम मूल्य (4.0.4) |
+| `market_review_above` | 2 | इस मूल्य से ऊपर केवल एक-एक (0 = बंद) (4.0.4) |
+| `market_keep_copies` | 1 | हर आइटम की रखी जाने वाली प्रतियाँ (4.0.4) |
+| `market_keep_foil` | on | फ़ॉइल कार्ड कभी न बेचें (4.0.4) |
+| `market_kinds` | card | “सुझाव दें” चुनता है: `card` कार्ड, `foil` फ़ॉइल कार्ड, `booster` बूस्टर पैक, `background` पृष्ठभूमि, `emoticon` इमोटिकॉन, `gems` रत्न, `other` अन्य (4.0.4) |
+| `market_exclude` | "" | इन गेम के आइटम कभी न बेचें (AppID) (4.0.4) |
+| `market_daily_items` | 50 | प्रतिदिन अधिकतम नग (0 = कोई सीमा नहीं) (4.0.4) |
+| `market_daily_value` | 0 | प्रतिदिन अधिकतम राशि (0 = कोई सीमा नहीं) (4.0.4) |
+| `market_price_pause` | 4 | मूल्यों के बीच विराम (सेकंड) (4.0.4) |
+| `market_sell_pause` | 5 | बिक्री के बीच विराम (सेकंड) (4.0.4) |
+| `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
+| `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
+| `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
+| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

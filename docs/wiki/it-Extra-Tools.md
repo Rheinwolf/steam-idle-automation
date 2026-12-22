@@ -5,6 +5,13 @@ Oltre all'idle, entrambi i programmi offrono una piccola cassetta degli attrezzi
 ## 🃏 Carte collezionabili (3.1.5)
 Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina delle medaglie ogni 20 minuti (`cards_check_minutes`). 4 giochi contemporanei per impostazione predefinita (`cards_parallel`). Richiede l'accesso Free Packages.
 
+4.0.4: **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
+
+## 🛒 Inventario e mercato (4.0.4)
+- **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
+- **Si vende solo dopo il tuo sì:** è disattivato finché non lo permetti. Poi vedi l'elenco esatto con i prezzi e lo confermi, e Steam chiede ancora una volta nella propria app per telefono. Restano una copia di ogni oggetto e tutte le carte foil, gli oggetti costosi vengono offerti solo uno alla volta, c'è un limite giornaliero e una vendita la cui risposta è andata persa non viene mai ripetuta.
+- **Regolabile:** regola del prezzo, prezzo minimo, pause, limiti e altro (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Provato con dati di esempio, non ancora con una vera vendita su Steam.
+
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 
@@ -46,6 +53,20 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
 - **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
 - Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.
+
+## 🎪 Eventi di Steam (4.0.5)
+- **Cosa c'è e cosa manca:** *Impostazioni → Eventi di Steam* mostra i saldi di Steam in corso, quanti dei loro oggetti gratuiti hai già, cosa è stato fatto oggi e le date dei prossimi saldi, dei festival e del Next Fest.
+- **Prima solo un promemoria:** di norma il programma ti avvisa soltanto, su questo PC e sul telefono, e ogni messaggio arriva una volta sola. Se lo permetti, scorre ogni giorno il tuo elenco delle scoperte, ma solo finché i saldi danno qualcosa in cambio e con una pausa dopo ogni gioco. Prende anche l'adesivo gratuito del giorno, se c'è.
+- **Mai soldi, punti o voti:** non si compra nulla, non si spendono punti e il tuo voto agli Steam Awards resta tuo. I giochi dell'elenco risultano poi già visti. Se Steam cambia qualcosa, il programma lo dice e si ferma invece di indovinare.
+- **Molte opzioni** in *Avanzate*: quale elenco, quanti al giorno, pausa, ora, quali messaggi, quanti giorni prima (`event_*` in `config.json`). I due programmi condividono i progressi, nulla viene fatto due volte. Verificato con uno Steam simulato; i passaggi con accesso non sono ancora stati eseguiti su un account reale.
+- Il telefono ha bisogno dell'app 4.0.5 e mostra il messaggio nella lingua del programma sul PC. L'assistente funziona nelle finestre di entrambi i programmi, non in modalità server.
+
+## 📸 Screenshot e file del Workshop in un'unica finestra (4.0.6)
+- **Tutti gli screenshot di questo PC:** ordinati per gioco, con anteprima, ricerca, filtri e dimensione. I nomi dei giochi vengono dal tuo PC, quindi funziona anche offline.
+- **Eliminare con rete di sicurezza:** Steam deve essere chiuso, il programma chiede prima e ogni immagine finisce in un backup ZIP. Un clic riporta tutto, compresa la voce nell'elenco di Steam.
+- **Esportare e aggiungere:** salva le immagini come ZIP o cartella con nomi leggibili, oppure metti le tue immagini PNG e JPG nell'elenco screenshot di Steam. Il programma non carica e non pubblica nulla, lo fai tu in Steam.
+- **Workshop:** ogni elemento scaricato con nome, dimensione e stato: aggiornato, versione più recente in attesa, mancante, rimosso dal Workshop. I resti di giochi non più installati vanno nel cestino dopo una domanda.
+- **Opzioni:** `shots_*` e `workshop_*` in `config.json`. Finora provato solo con cartelle Steam inventate, non con una vera.
 
 ## 🔎 Ricerca nello Store (3.9.2)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).

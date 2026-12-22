@@ -19,7 +19,7 @@ Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apa
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Wijzigingslog | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Eén Setup per systeem:** Windows `…-Windows-Setup.exe` (geanimeerd, kiest zelf x64 of ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (start met `sh <bestand>`) en macOS `…-macOS-Setup.dmg` – elk bevat beide programma's. Je kiest welk(e) programma('s) je wilt, en de Setups voor Windows en Linux tonen per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt zijn eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, pakketten) staan in `…-All-Files.zip` op de releasepagina.
+**🧩 Eén Setup per systeem:** Windows `…-Windows-Setup.exe` (geanimeerd, kiest zelf x64 of ARM64), Linux `…-Linux-Setup.run` (geanimeerd, kiest zelf x86_64 of ARM64, start met `sh <bestand>`) en macOS `…-macOS-Setup.dmg` – elk bevat beide programma's. Je kiest welk(e) programma('s) je wilt, en de Setups voor Windows en Linux tonen per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt zijn eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, pakketten) staan in `…-All-Files.zip` op de releasepagina.
 
 **🎒 Portable op Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (of `-arm64-`) is ÉÉN bestand – maak het uitvoerbaar (`chmod +x`, of *Eigenschappen → Uitvoeren toestaan*) en dubbelklik, niets te installeren. Op een Mac pak je `…-Python-Tkinter-macos-arm64-Portable.zip` uit en start je `SteamIdleAutomation.app` (eerste keer: rechtsklik → **Open**, omdat de app niet door Apple ondertekend is).
 
@@ -275,6 +275,10 @@ steam-idle serve playtime
 | 4.0.0 | Savegames in gewone taal, cheatmenu voor 20 games, mods uit hun eigen GitHub-repository (alleen offline games) | ✅ |
 | 4.0.1 | Nieuw Python-venster (Qt) met designs, rondlopend licht en vloeiend scrollen; het klassieke venster blijft beschikbaar | ✅ |
 | 4.0.2 | Zonder wachtwoord wisselen tussen je eigen Steam-accounts; elk account met eigen lijsten en instellingen | ✅ |
+| 4.0.3 | Eén geanimeerde Setup voor Linux: beide programma's, x86_64 en ARM64 in één bestand | ✅ |
+| 4.0.4 | Ruilkaarten, inventaris en communitymarkt in één venster: prijzen, waarde in edelstenen, ontbrekende kaarten, verkopen alleen na jouw ja | ✅ |
+| 4.0.5 | Hulp voor Steam-evenementen: wat de uitverkoop gratis geeft, wat nog openstaat, data en herinneringen; ontdekkingslijst op verzoek | ✅ |
+| 4.0.6 | Screenshots beheren (back-up, terugzetten, exporteren, toevoegen) en Workshop-bestanden, ook resten van verwijderde spellen | ✅ |
 | 4.0.7 | Idle-doel “zo lang als nodig is om het spel uit te spelen” (IGDB of eigen tijden) met kolom in de bibliotheek | ✅ |
 | 4.0.8 | Snelste 100 % in je bibliotheek, gids zoeken voor elke achievement, grafiek van je ontgrendelingen | ✅ |
 | 4.0.9 | Vrije achievement-plekken voor speeltijd gebruiken | ✅ |

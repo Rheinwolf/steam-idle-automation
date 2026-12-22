@@ -30,6 +30,39 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Nuova colonna:** La libreria mostra questo tempo accanto alle ore giocate appena è noto. Si può ordinare, cercare e disattivare.
 - **Buono a sapersi:** La parte IGDB è stata provata con risposte simulate, non ancora con una chiave vera. I giochi senza tempo vengono saltati o usano il tempo di gioco obiettivo fisso, come preferisci. Opzioni: `beat_*` in `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Aggiunto – Screenshot e file del Workshop in un'unica finestra
+- **Tutti gli screenshot di questo PC:** ordinati per gioco, con anteprima, ricerca, filtri e dimensione. I nomi dei giochi vengono dal tuo PC, quindi funziona anche offline.
+- **Eliminare con rete di sicurezza:** Steam deve essere chiuso, il programma chiede prima e ogni immagine finisce in un backup ZIP. Un clic riporta tutto, compresa la voce nell'elenco di Steam.
+- **Esportare e aggiungere:** salva le immagini come ZIP o cartella con nomi leggibili, oppure metti le tue immagini PNG e JPG nell'elenco screenshot di Steam. Il programma non carica e non pubblica nulla, lo fai tu in Steam.
+- **Workshop:** ogni elemento scaricato con nome, dimensione e stato: aggiornato, versione più recente in attesa, mancante, rimosso dal Workshop. I resti di giochi non più installati vanno nel cestino dopo una domanda.
+- **Opzioni:** `shots_*` e `workshop_*` in `config.json`. Finora provato solo con cartelle Steam inventate, non con una vera.
+
+## [4.0.5] – 2026-12-22
+
+### Aggiunto – Assistente per gli eventi di Steam
+- **Cosa c'è e cosa manca:** *Impostazioni → Eventi di Steam* mostra i saldi di Steam in corso, quanti dei loro oggetti gratuiti hai già, cosa è stato fatto oggi e le date dei prossimi saldi, dei festival e del Next Fest.
+- **Prima solo un promemoria:** di norma il programma ti avvisa soltanto, su questo PC e sul telefono, e ogni messaggio arriva una volta sola. Se lo permetti, scorre ogni giorno il tuo elenco delle scoperte, ma solo finché i saldi danno qualcosa in cambio e con una pausa dopo ogni gioco. Prende anche l'adesivo gratuito del giorno, se c'è.
+- **Mai soldi, punti o voti:** non si compra nulla, non si spendono punti e il tuo voto agli Steam Awards resta tuo. I giochi dell'elenco risultano poi già visti. Se Steam cambia qualcosa, il programma lo dice e si ferma invece di indovinare.
+- **Molte opzioni** in *Avanzate*: quale elenco, quanti al giorno, pausa, ora, quali messaggi, quanti giorni prima (`event_*` in `config.json`). I due programmi condividono i progressi, nulla viene fatto due volte. Verificato con uno Steam simulato; i passaggi con accesso non sono ancora stati eseguiti su un account reale.
+
+## [4.0.4] – 2026-12-22
+
+### Aggiunto – Carte collezionabili, inventario e mercato della comunità in un'unica finestra
+- **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
+- **Si vende solo dopo il tuo sì:** è disattivato finché non lo permetti. Poi vedi l'elenco esatto con i prezzi e lo confermi, e Steam chiede ancora una volta nella propria app per telefono. Restano una copia di ogni oggetto e tutte le carte foil, gli oggetti costosi vengono offerti solo uno alla volta, c'è un limite giornaliero e una vendita la cui risposta è andata persa non viene mai ripetuta.
+- **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
+- **Regolabile:** regola del prezzo, prezzo minimo, pause, limiti e altro (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Provato con dati di esempio, non ancora con una vera vendita su Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Novità – Un Setup animato per Linux
+- **Un file invece di due:** `…-Linux-Setup.run` contiene entrambi i programmi per x86_64 e ARM64 e sceglie da solo quelli giusti. Prima c'era un download per ogni processore.
+- **La finestra animata di Windows:** gli stessi cinque passaggi con il logo 3D, installazione o aggiornamento per programma (da quale versione a quale), elenco dei file in diretta, collegamento sul desktop per programma e pulsante di avvio alla fine.
+- **Funziona anche senza:** senza desktop, senza GTK 3 o se la finestra non si apre, subentra il menu semplice. `--yes`, `--all`, `--python` e `--flutter` funzionano come prima, `--classic` richiede il menu semplice.
+- **Più pulito:** la disinstallazione su Linux rimuove anche il collegamento sul desktop, e un Setup non interrompe più la connessione di un assistente IA.
+
 ## [4.0.2] – 2026-12-21
 
 ### Aggiunto – Passare da un tuo account Steam all'altro senza password

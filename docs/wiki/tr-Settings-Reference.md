@@ -34,6 +34,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `account_parts` | `lists, free, targets, library` | Her hesap için ayrı: `lists` = Tamamlanan oyunlar, `free` = Free Packages geçmişi, `targets` = Oynama süresi ve başarım ayarları, `library` = Hariç tutulanlar ve kütüphane filtreleri |
 | `account_start_steam` / `account_silent` / `account_go_online` | açık / açık / açık | Sonra Steam'i yeniden başlat / Steam'i simge durumunda başlat / Hesap için Steam'in çevrimdışı modunu kapat |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | kapalı / 60 / 120 / 10 | Kapanmazsa Steam'i zorla sonlandır (bulut kayıtları eksik kalabilir) / Steam'in kapanması için beklenecek saniye / Giriş için beklenecek saniye / Saklanacak yedek sayısı (0 = hepsi) |
+| `shots_show` | `all` | Ekran görüntüleri: `all` = Tüm resimler, `local` = Yalnızca yüklenmemiş olanlar, `uploaded` = Yalnızca yüklenmiş olanlar, `unlisted` = Yalnızca Steam'in listesinde olmayanlar |
+| `shots_sort` | `newest` | Ekran görüntüleri – Sıralama: `newest` = Önce en yeni, `oldest` = Önce en eski, `largest` = Önce en büyük, `smallest` = Önce en küçük |
+| `shots_double` / `workshop_double` | `open` / `web` | Çift tıklama: `open` = Aç, `folder` = Klasörü aç, `steam` = Steam'in ekran görüntüsü yöneticisi / `web` = Atölye sayfası, `steam` = Steam'de aç, `folder` = Klasörü aç |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / açık / kapalı | Önizleme genişliği (piksel) / Sayfa açılınca oku / Bu bilgisayardaki tüm Steam hesaplarını göster |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / açık / açık | Dışa aktarma: `zip` = Tek ZIP dosyası, `folder` = Klasör / Dosyaları oyuna ve tarihe göre adlandır / Her oyun için ayrı klasör |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Resim ekleme: `file` = Dosyanın tarihini kullan, `now` = Bugünün tarihini kullan / JPG kalitesi (yüzde) / En uzun kenar (piksel, 0 = Steam'in izin verdiği kadar) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Yedek klasörü / Saklanacak yedek sayısı (0 = hepsi) |
+| `workshop_show` / `workshop_titles` | `all` / açık | Atölye: `all` = Tüm öğeler, `outdated` = Yalnızca güncelleme bekleyenler, `problems` = Yalnızca sorunlu olanlar, `orphan` = Yalnızca yüklü olmayan oyunlar / Adları ve en yeni sürümleri Steam'e sor |
+| `event_mode` | `remind` (`off`, `auto`) | Steam etkinlikleri – Uygulama ne yapabilir: `off` = Hiçbir şey, `remind` = Yalnızca hatırlat (Steam'de hiçbir şeyi değiştirmez), `auto` = Kuyruğu kendisi gezsin ve ücretsiz öğeleri alsın |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam etkinlikleri – Hangi kuyruk: `new` = Sizin için yeni, `soon` = Yakında, `releases` = Tüm yeni çıkanlar |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | açık / kapalı / açık / açık / açık | Steam etkinlikleri – İndirim bunun için bir şey veriyorsa keşif kuyruğunu gez / İndirim yokken de (bir şey kazandırmaz) / İndirimde varsa günün ücretsiz çıkartmasını al / Bu bilgisayarda ileti / Telefonda ileti |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam etkinlikleri – İki denetim arasındaki saat [1–48] / Günün bu saatinden önce değil (0–23) [0–23] / Günde en fazla kuyruk [1–10] / Oyun başına saniye olarak ara [1–60] / Şu kadar gün önce duyur (0 = yalnızca başlangıçta) [0–14] / Bitişten şu kadar gün önce uyar (0 = asla) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam etkinlikleri – Şunları bildir: `sale` = Büyük bir indirimin başlangıcı, `open` = Bugün hâlâ açık olan öğeler, `ending` = Açık öğeleri olan bir indirimin sonu, `awards` = Steam Awards, `nextfest` = Ücretsiz demolarla Next Fest, `fest` = Temalı festivaller |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |
@@ -126,6 +139,26 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
+| `cards_order` | fewest_drops | Sıra: `fewest_drops` önce en az kart kalanlar, `most_drops` önce en çok kart kalanlar, `least_played` önce en az oynananlar, `most_played` önce en çok oynananlar, `name` ada göre, `appid` AppID'ye göre, `random` rastgele (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı) / Isınmada aynı anda çalışan oyun (4.0.4) |
+| `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (4.0.4) |
+| `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (4.0.4) |
+| `market_undercut` | 1 | Şu kadar altına in (kuruş) (4.0.4) |
+| `market_adjust_percent` | 0 | Fiyatı artır veya düşür (%) (4.0.4) |
+| `market_min_price` | 0.05 | Alıcının ödeyeceği en düşük fiyat (4.0.4) |
+| `market_review_above` | 2 | Bu fiyatın üstünde yalnızca tek tek (0 = kapalı) (4.0.4) |
+| `market_keep_copies` | 1 | Her eşyadan kalacak kopya (4.0.4) |
+| `market_keep_foil` | on | Parlak kartları asla satma (4.0.4) |
+| `market_kinds` | card | “Öner” şunları seçer: `card` Kart, `foil` Parlak kart, `booster` Destek paketi, `background` Arka plan, `emoticon` İfade, `gems` Mücevher, `other` Diğer (4.0.4) |
+| `market_exclude` | "" | Bu oyunların eşyalarını asla satma (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Günde en fazla adet (0 = sınırsız) (4.0.4) |
+| `market_daily_value` | 0 | Günde en fazla tutar (0 = sınırsız) (4.0.4) |
+| `market_price_pause` | 4 | Fiyatlar arası bekleme (saniye) (4.0.4) |
+| `market_sell_pause` | 5 | Satışlar arası bekleme (saniye) (4.0.4) |
+| `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
+| `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
+| `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

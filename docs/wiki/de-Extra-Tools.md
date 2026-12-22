@@ -5,6 +5,13 @@ Neben dem Idlen bringen beide Programme einen kleinen Werkzeugkasten mit. Das me
 ## 🃏 Sammelkarten (3.1.5)
 Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine Abzeichen-Seite (`cards_check_minutes`). Standardmäßig 4 Spiele gleichzeitig (`cards_parallel`). Braucht den Free-Packages-Login.
 
+4.0.4: **Karten in deiner Reihenfolge farmen:** sieben Reihenfolgen (wenigste Drops, am wenigsten gespielt, zufällig …) und auf Wunsch ein Aufwärmen, bei dem viele Spiele zuerst nebeneinander laufen, bis ihre Karten fallen können.
+
+## 🛒 Inventar & Markt (4.0.4)
+- **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
+- **Verkauft wird nur nach deinem Ja:** Es ist ausgeschaltet, bis du es erlaubst. Dann siehst du die genaue Liste mit Preisen und bestätigst sie, und Steam fragt noch einmal in der eigenen Handy-App. Ein Exemplar jedes Gegenstands und alle Glanzkarten bleiben, teure Sachen gehen nur einzeln, es gibt eine Tagesgrenze, und ein Verkauf ohne Antwort wird nie wiederholt.
+- **Einstellbar:** Preisregel, niedrigster Preis, Pausen, Grenzen und mehr (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Mit Beispieldaten getestet, noch nicht mit einem echten Verkauf bei Steam.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 
@@ -46,6 +53,20 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Nichts geht verloren:** Die beiden Steam-Einstellungen werden vor jedem Wechsel gesichert und bei einem Fehler zurückgelegt, ein durch einen Absturz unterbrochener Wechsel wird beim nächsten Start beendet, und danach prüft das Programm, wer wirklich angemeldet ist.
 - **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
 - Konto hinzufügen: in Steam „Account wechseln“ wählen (nicht „Abmelden“), einmal anmelden und „Angemeldet bleiben“ ankreuzen.
+
+## 🎪 Steam-Events (4.0.5)
+- **Was läuft und was noch offen ist:** *Einstellungen → Steam-Events* zeigt den aktuellen Steam-Sale, wie viele seiner Gratis-Gegenstände du schon hast, was heute erledigt wurde und die Termine der nächsten Sales, Festivals und des Next Fest.
+- **Erst einmal nur erinnern:** Standardmäßig sagt das Programm nur Bescheid, auf diesem PC und auf dem Handy, und jede Meldung kommt einmal. Wenn du es erlaubst, geht es täglich deine Entdeckungsliste durch, aber nur solange der Sale dafür etwas gibt und mit einer Pause nach jedem Spiel. Den Gratis-Sticker des Tages nimmt es mit, falls der Sale einen hat.
+- **Nie Geld, Punkte oder Stimmen:** Es wird nichts gekauft, es werden keine Punkte ausgegeben, und deine Stimme bei den Steam Awards bleibt deine. Spiele aus der Liste gelten danach als angesehen. Ändert Steam etwas, sagt das Programm das und hört auf, statt zu raten.
+- **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
+- Das Handy braucht die App ab Version 4.0.5 und zeigt die Meldung in der Sprache des PC-Programms. Der Helfer läuft in den Fenstern beider Programme, nicht im Server-Modus.
+
+## 📸 Screenshots und Workshop-Dateien in einem Fenster (4.0.6)
+- **Alle Screenshots dieses PCs:** nach Spiel sortiert, mit Vorschau, Suche, Filtern und Größe. Die Spielnamen kommen von deinem PC, das klappt also auch offline.
+- **Löschen mit Netz und doppeltem Boden:** Steam muss geschlossen sein, das Programm fragt vorher, und jedes Bild landet in einer Sicherungs-ZIP. Ein Klick holt alles zurück, samt Eintrag in Steams Liste.
+- **Exportieren und hinzufügen:** Bilder als ZIP oder Ordner mit lesbaren Namen speichern oder eigene PNG- und JPG-Bilder in Steams Screenshot-Liste legen. Das Programm lädt nichts hoch und veröffentlicht nichts, das machst du selbst in Steam.
+- **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
+- **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
 
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).

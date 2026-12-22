@@ -30,6 +30,39 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Yeni sütun:** Kütüphane bu süreyi, bilinir bilinmez oynanan saatlerin yanında gösterir. Sıralanabilir, aranabilir ve kapatılabilir.
 - **Bilmekte fayda var:** IGDB bölümü taklit yanıtlarla test edildi, henüz gerçek bir anahtarla değil. Süresi olmayan oyunlar atlanır ya da sabit hedef oynama süresini kullanır, nasıl istersen. Seçenekler: `config.json` içinde `beat_*`.
 
+## [4.0.6] – 2026-12-22
+
+### Eklendi – Ekran görüntüleri ve Atölye dosyaları tek pencerede
+- **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
+- **Güvenlik ağıyla silme:** Steam kapalı olmalı, program önce sorar ve her resim bir yedek ZIP'e girer. Tek tık her şeyi geri getirir, Steam'in listesindeki kayıt dahil.
+- **Dışa aktarma ve ekleme:** resimleri okunur adlarla ZIP veya klasör olarak kaydet ya da kendi PNG ve JPG resimlerini Steam'in ekran görüntüsü listesine koy. Program hiçbir şey yüklemez veya yayınlamaz, bunu Steam'de kendin yaparsın.
+- **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
+- **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
+
+## [4.0.5] – 2026-12-22
+
+### Eklendi – Steam etkinlik yardımcısı
+- **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
+- **Önce sadece hatırlatma:** varsayılan olarak program yalnızca haber verir, bu bilgisayarda ve telefonda, ve her mesaj bir kez gelir. İzin verirsen her gün keşif listeni gezer, ama yalnızca indirim bunun karşılığında bir şey verdiği sürece ve her oyundan sonra ara vererek. Varsa günün ücretsiz çıkartmasını da alır.
+- **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
+- **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
+
+## [4.0.4] – 2026-12-22
+
+### Eklendi – Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede
+- **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
+- **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
+- **Kartları istediğin sırayla topla:** yedi sıralama (en az kart kalan, en az oynanan, rastgele …) ve isteğe bağlı ısınma: önce birçok oyun, kartları düşebilene kadar yan yana çalışır.
+- **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
+
+## [4.0.3] – 2026-12-22
+
+### Yeni – Linux için tek animasyonlu Setup
+- **İki yerine tek dosya:** `…-Linux-Setup.run` iki programı da x86_64 ve ARM64 için içerir ve doğru olanları kendisi seçer. Önceden her işlemci için ayrı bir indirme vardı.
+- **Windows'taki animasyonlu pencere:** 3D logolu aynı beş adım, program başına kurulum veya güncelleme (hangi sürümden hangisine), canlı dosya listesi, program başına masaüstü kısayolu ve sonda başlat düğmesi.
+- **Onsuz da çalışır:** masaüstü yoksa, GTK 3 yoksa veya pencere açılmazsa basit menü devreye girer. `--yes`, `--all`, `--python` ve `--flutter` eskisi gibi çalışır, `--classic` basit menüyü açar.
+- **Daha düzenli:** Linux'ta kaldırma artık masaüstü kısayolunu da siler ve Setup bir yapay zekâ asistanının bağlantısını artık kesmez.
+
 ## [4.0.2] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş

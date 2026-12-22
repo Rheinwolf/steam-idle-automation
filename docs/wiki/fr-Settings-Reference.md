@@ -34,6 +34,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `account_parts` | `lists, free, targets, library` | Séparé pour chaque compte: `lists` = Jeux terminés, `free` = Historique des Free Packages, `targets` = Réglages du temps de jeu et des succès, `library` = Exclusions et filtres de la bibliothèque |
 | `account_start_steam` / `account_silent` / `account_go_online` | activé / activé / activé | Redémarrer Steam ensuite / Démarrer Steam réduit / Désactiver le mode hors ligne de Steam pour le compte |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | désactivé / 60 / 120 / 10 | Forcer l'arrêt de Steam s'il ne se ferme pas (les sauvegardes cloud peuvent être incomplètes) / Secondes d'attente jusqu'à la fermeture de Steam / Secondes d'attente de la connexion / Sauvegardes à conserver (0 = toutes) |
+| `shots_show` | `all` | Captures d'écran: `all` = Toutes les images, `local` = Seulement celles qui ne sont pas en ligne, `uploaded` = Seulement celles en ligne, `unlisted` = Seulement celles absentes de la liste de Steam |
+| `shots_sort` | `newest` | Captures d'écran – Ordre: `newest` = Plus récentes d'abord, `oldest` = Plus anciennes d'abord, `largest` = Plus grandes d'abord, `smallest` = Plus petites d'abord |
+| `shots_double` / `workshop_double` | `open` / `web` | Double-clic: `open` = Ouvrir, `folder` = Ouvrir le dossier, `steam` = Gestionnaire de captures de Steam / `web` = Page du Workshop, `steam` = Ouvrir dans Steam, `folder` = Ouvrir le dossier |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / activé / désactivé | Largeur de l'aperçu en pixels / Lire à l'ouverture de la page / Afficher tous les comptes Steam de ce PC |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / activé / activé | Exportation: `zip` = Un fichier ZIP, `folder` = Un dossier / Nommer les fichiers d'après le jeu et la date / Un dossier par jeu |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Ajout d'images: `file` = Utiliser la date du fichier, `now` = Utiliser la date du jour / Qualité JPG en pour cent / Côté le plus long en pixels (0 = le maximum permis par Steam) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Dossier de sauvegarde / Sauvegardes à conserver (0 = toutes) |
+| `workshop_show` / `workshop_titles` | `all` / activé | Workshop: `all` = Tous les éléments, `outdated` = Seulement avec une mise à jour en attente, `problems` = Seulement avec un problème, `orphan` = Seulement les jeux non installés / Demander à Steam les noms et dernières versions |
+| `event_mode` | `remind` (`off`, `auto`) | Événements Steam – Ce que l'application peut faire: `off` = Rien, `remind` = Seulement me rappeler (ne change rien sur Steam), `auto` = Parcourir la liste et prendre les objets gratuits toute seule |
+| `event_queue_type` | `new` (`soon`, `releases`) | Événements Steam – Quelle liste: `new` = Nouveautés pour vous, `soon` = Prochainement, `releases` = Toutes les nouvelles sorties |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | activé / désactivé / activé / activé / activé | Événements Steam – Parcourir la liste de découvertes quand les soldes offrent quelque chose pour cela / Aussi hors soldes (ne rapporte rien) / Prendre l'autocollant gratuit du jour, si les soldes en proposent un / Message sur ce PC / Message sur le téléphone |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Événements Steam – Heures entre deux vérifications [1–48] / Pas avant cette heure de la journée (0–23) [0–23] / Nombre maximal de listes par jour [1–10] / Pause par jeu en secondes [1–60] / Annoncer autant de jours à l'avance (0 = seulement au début) [0–14] / Avertir autant de jours avant la fin (0 = jamais) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Événements Steam – M'avertir pour: `sale` = Début de grandes soldes, `open` = Objets encore à récupérer aujourd'hui, `ending` = Fin de soldes avec des objets manquants, `awards` = Steam Awards, `nextfest` = Next Fest avec démos gratuites, `fest` = Festivals thématiques |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |
@@ -126,6 +139,26 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | Clé | Défaut | Signification |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cartes à collectionner |
+| `cards_order` | fewest_drops | Ordre: `fewest_drops` moins de cartes à obtenir d'abord, `most_drops` plus de cartes à obtenir d'abord, `least_played` moins joués d'abord, `most_played` plus joués d'abord, `name` par nom, `appid` par AppID, `random` aléatoire (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Échauffement : lancer d'abord ensemble les jeux sous ce nombre d'heures (0 = désactivé) / Jeux simultanés pendant l'échauffement (4.0.4) |
+| `market_sell_enabled` | off | Autoriser la vente (toujours avec aperçu et question) (4.0.4) |
+| `market_strategy` | lowest | Règle de prix: `lowest` comme l'offre la moins chère, `undercut` juste sous l'offre la moins chère, `median` médiane des ventes récentes, `higher` le plus élevé entre offre et médiane (4.0.4) |
+| `market_undercut` | 1 | Passer sous l'offre de (centimes) (4.0.4) |
+| `market_adjust_percent` | 0 | Augmenter ou baisser le prix (%) (4.0.4) |
+| `market_min_price` | 0.05 | Prix minimum payé par l'acheteur (4.0.4) |
+| `market_review_above` | 2 | Au-dessus de ce prix, un seul à la fois (0 = désactivé) (4.0.4) |
+| `market_keep_copies` | 1 | Exemplaires de chaque objet à garder (4.0.4) |
+| `market_keep_foil` | on | Ne jamais vendre les cartes brillantes (4.0.4) |
+| `market_kinds` | card | « Suggérer » choisit: `card` Carte, `foil` Carte brillante, `booster` Paquet booster, `background` Arrière-plan, `emoticon` Émoticône, `gems` Gemmes, `other` Autre (4.0.4) |
+| `market_exclude` | "" | Ne jamais vendre les objets de ces jeux (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Pièces par jour au maximum (0 = sans limite) (4.0.4) |
+| `market_daily_value` | 0 | Montant par jour au maximum (0 = sans limite) (4.0.4) |
+| `market_price_pause` | 4 | Pause entre les prix (secondes) (4.0.4) |
+| `market_sell_pause` | 5 | Pause entre les ventes (secondes) (4.0.4) |
+| `market_backoff_minutes` | 5 | Attente après « trop de requêtes » (minutes) (4.0.4) |
+| `market_price_hours` | 12 | Utiliser un prix pendant (heures) (4.0.4) |
+| `market_currency` | 3 | Devise tant que le porte-monnaie est inconnu (4.0.4) |
+| `market_destroy_enabled` | off | Autoriser gemmes et badges (irréversible) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alerte promo |
 | `savegame_dir` / `savegame_keep` | dossier de données / 10 | sauvegardes de jeu |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

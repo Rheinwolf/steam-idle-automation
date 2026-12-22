@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'card_farming.dart';
+import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,7 +14,9 @@ import 'beat_times.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'media_library.dart' show MediaOptions;
 import 'account_switch.dart';
+import 'event_helper.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -125,6 +129,10 @@ class AppConfig {
     this.freeWatchClaim = true,
     this.cardsParallel = 4,
     this.cardsCheckMinutes = 20,
+    this.cardsOrder = 'fewest_drops',
+    this.cardsWarmupHours = 0,
+    this.cardsWarmupParallel = 20,
+    this.marketOptions = kMarketDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -134,6 +142,8 @@ class AppConfig {
     this.scheduleApplyParallel = true,
     this.otherDevice = const OdOptions(),
     this.accounts,
+    this.events,
+    this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -372,6 +382,10 @@ class AppConfig {
   /// Card farming (#15): games idled at the same time / badges page check interval.
   final int cardsParallel;
   final int cardsCheckMinutes;
+  final String cardsOrder; // v4.0.4
+  final double cardsWarmupHours;
+  final int cardsWarmupParallel;
+  final Map<String, Object> marketOptions;
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -389,6 +403,11 @@ class AppConfig {
 
   /// v4.0.2: switching between Steam accounts (see account_switch.dart; same keys as Python).
   final AccOptions? accounts;
+
+  /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
+  final EvOptions? events;
+  /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
+  final MediaOptions? media;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -829,6 +848,10 @@ class ConfigStore {
             freeWatchClaim: raw['free_watch_claim'] != false,
             cardsParallel: _toInt(raw['cards_parallel'], 4).clamp(1, 32),
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
+            cardsOrder: CardFarming.normalizeOrder(raw['cards_order']),
+            cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
+            cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
+            marketOptions: marketOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,
@@ -838,6 +861,8 @@ class ConfigStore {
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
+            events: EvOptions.fromConfig(raw),
+            media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),

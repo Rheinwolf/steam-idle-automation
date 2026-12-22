@@ -10,3 +10,5 @@ Future<SetupBackend> createBackend(List<String> args) async {
 }
 
 Future<void> initWindow() async {}
+
+Future<void> reportReady(List<String> args) async {}

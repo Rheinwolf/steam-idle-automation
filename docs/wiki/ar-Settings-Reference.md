@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | منفصل لكل حساب: `lists` = الألعاب المكتملة, `free` = سجل Free Packages, `targets` = إعدادات وقت اللعب والإنجازات, `library` = الاستثناءات ومرشحات المكتبة |
 | `account_start_steam` / `account_silent` / `account_go_online` | مفعّل / مفعّل / مفعّل | تشغيل Steam مجددًا بعد ذلك / تشغيل Steam مصغّرًا / إيقاف وضع عدم الاتصال في Steam للحساب |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | معطّل / 60 / 120 / 10 | إنهاء Steam بالقوة إذا لم يُغلق (قد تكون الحفظات السحابية ناقصة) / ثواني الانتظار حتى يُغلق Steam / ثواني انتظار تسجيل الدخول / عدد النسخ المحفوظة (0 = الكل) |
+| `shots_show` | `all` | لقطات الشاشة: `all` = كل الصور, `local` = غير المرفوعة فقط, `uploaded` = المرفوعة فقط, `unlisted` = غير الموجودة في قائمة Steam فقط |
+| `shots_sort` | `newest` | لقطات الشاشة – الترتيب: `newest` = الأحدث أولًا, `oldest` = الأقدم أولًا, `largest` = الأكبر أولًا, `smallest` = الأصغر أولًا |
+| `shots_double` / `workshop_double` | `open` / `web` | النقر المزدوج: `open` = فتح, `folder` = فتح المجلد, `steam` = مدير لقطات الشاشة في Steam / `web` = صفحة الورشة, `steam` = فتح في Steam, `folder` = فتح المجلد |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / مفعّل / معطّل | عرض المعاينة بالبكسل / القراءة عند فتح الصفحة / عرض كل حسابات Steam على هذا الجهاز |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / مفعّل / مفعّل | التصدير: `zip` = ملف ZIP واحد, `folder` = مجلد / تسمية الملفات حسب اللعبة والتاريخ / مجلد لكل لعبة |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | إضافة الصور: `file` = استخدام تاريخ الملف, `now` = استخدام تاريخ اليوم / جودة JPG بالنسبة المئوية / الضلع الأطول بالبكسل (0 = أقصى ما يسمح به Steam) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | مجلد النسخ الاحتياطية / عدد النسخ المحفوظة (0 = الكل) |
+| `workshop_show` / `workshop_titles` | `all` / مفعّل | الورشة: `all` = كل العناصر, `outdated` = ما ينتظر تحديثًا فقط, `problems` = ما فيه مشكلة فقط, `orphan` = الألعاب غير المثبَّتة فقط / سؤال Steam عن الأسماء وأحدث الإصدارات |
+| `event_mode` | `remind` (`off`, `auto`) | فعاليات Steam – ما يُسمح للتطبيق بفعله: `off` = لا شيء, `remind` = التذكير فقط (لا يغيّر شيئًا في Steam), `auto` = تصفح القائمة وأخذ العناصر المجانية تلقائيًا |
+| `event_queue_type` | `new` (`soon`, `releases`) | فعاليات Steam – أي قائمة: `new` = جديد لك, `soon` = قريبًا, `releases` = كل الإصدارات الجديدة |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | مفعّل / معطّل / مفعّل / مفعّل / مفعّل | فعاليات Steam – تصفح قائمة الاكتشاف عندما تمنح التخفيضات شيئًا مقابل ذلك / حتى بدون تخفيضات (لا يمنح شيئًا) / أخذ الملصق المجاني لليوم إن وُجد في التخفيضات / رسالة على هذا الكمبيوتر / رسالة على الهاتف |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | فعاليات Steam – الساعات بين كل تحقق وآخر [1–48] / ليس قبل هذه الساعة من اليوم (0–23) [0–23] / أقصى عدد قوائم في اليوم [1–10] / التوقف لكل لعبة بالثواني [1–60] / الإعلان قبل هذا العدد من الأيام (0 = عند البداية فقط) [0–14] / التنبيه قبل النهاية بهذا العدد من الأيام (0 = أبدًا) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | فعاليات Steam – أخبرني عن: `sale` = بداية تخفيضات كبيرة, `open` = عناصر لم تؤخذ اليوم بعد, `ending` = نهاية تخفيضات مع عناصر متبقية, `awards` = جوائز Steam, `nextfest` = مهرجان Next Fest مع عروض تجريبية مجانية, `fest` = المهرجانات الموضوعية |
 
 ## المكتبة
 | المفتاح | الافتراضي | المعنى |
@@ -126,6 +139,26 @@
 | المفتاح | الافتراضي | المعنى |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | بطاقات التداول |
+| `cards_order` | fewest_drops | الترتيب: `fewest_drops` الأقل بطاقات متبقية أولًا, `most_drops` الأكثر بطاقات متبقية أولًا, `least_played` الأقل لعبًا أولًا, `most_played` الأكثر لعبًا أولًا, `name` حسب الاسم, `appid` حسب AppID, `random` عشوائي (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | الإحماء: شغّل أولًا معًا الألعاب التي تقل عن هذا العدد من الساعات (0 = متوقف) / الألعاب المتزامنة أثناء الإحماء (4.0.4) |
+| `market_sell_enabled` | off | السماح بالبيع (دائمًا مع معاينة وسؤال) (4.0.4) |
+| `market_strategy` | lowest | قاعدة السعر: `lowest` مثل أرخص عرض, `undercut` أقل قليلًا من أرخص عرض, `median` وسيط المبيعات الأخيرة, `higher` الأعلى بين العرض والوسيط (4.0.4) |
+| `market_undercut` | 1 | خفض السعر بمقدار (أجزاء المئة) (4.0.4) |
+| `market_adjust_percent` | 0 | رفع السعر أو خفضه (%) (4.0.4) |
+| `market_min_price` | 0.05 | أدنى سعر يدفعه المشتري (4.0.4) |
+| `market_review_above` | 2 | فوق هذا السعر واحدًا واحدًا فقط (0 = متوقف) (4.0.4) |
+| `market_keep_copies` | 1 | عدد النسخ التي تبقى من كل عنصر (4.0.4) |
+| `market_keep_foil` | on | عدم بيع البطاقات اللامعة أبدًا (4.0.4) |
+| `market_kinds` | card | «اقتراح» يختار: `card` بطاقة, `foil` بطاقة لامعة, `booster` حزمة بطاقات, `background` خلفية, `emoticon` رمز تعبيري, `gems` جواهر, `other` أخرى (4.0.4) |
+| `market_exclude` | "" | عدم بيع عناصر هذه الألعاب أبدًا (AppID) (4.0.4) |
+| `market_daily_items` | 50 | أقصى عدد قطع يوميًا (0 = بلا حد) (4.0.4) |
+| `market_daily_value` | 0 | أقصى مبلغ يوميًا (0 = بلا حد) (4.0.4) |
+| `market_price_pause` | 4 | الفاصل بين الأسعار (ثوانٍ) (4.0.4) |
+| `market_sell_pause` | 5 | الفاصل بين عمليات البيع (ثوانٍ) (4.0.4) |
+| `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (4.0.4) |
+| `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (4.0.4) |
+| `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (4.0.4) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

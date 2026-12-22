@@ -5,6 +5,13 @@ Idle dışında iki programda da küçük bir alet çantası var – çoğunlukl
 ## 🃏 Koleksiyon kartları (3.1.5)
 Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada kontrol eder (`cards_check_minutes`). Varsayılan aynı anda 4 oyun (`cards_parallel`). Free Packages oturumu gerekir.
 
+4.0.4: **Kartları istediğin sırayla topla:** yedi sıralama (en az kart kalan, en az oynanan, rastgele …) ve isteğe bağlı ısınma: önce birçok oyun, kartları düşebilene kadar yan yana çalışır.
+
+## 🛒 Envanter ve pazar (4.0.4)
+- **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
+- **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
+- **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
+
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 
@@ -46,6 +53,20 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
 - **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
 - Hesap ekleme: Steam'de “Hesap değiştir”i seçin (“Oturumu kapat” değil), bir kez giriş yapın ve “Beni hatırla”yı işaretleyin.
+
+## 🎪 Steam etkinlikleri (4.0.5)
+- **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
+- **Önce sadece hatırlatma:** varsayılan olarak program yalnızca haber verir, bu bilgisayarda ve telefonda, ve her mesaj bir kez gelir. İzin verirsen her gün keşif listeni gezer, ama yalnızca indirim bunun karşılığında bir şey verdiği sürece ve her oyundan sonra ara vererek. Varsa günün ücretsiz çıkartmasını da alır.
+- **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
+- **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
+- Telefonda 4.0.5 sürümü gerekir ve mesaj bilgisayardaki programın dilinde görünür. Yardımcı iki programın pencerelerinde çalışır, sunucu modunda çalışmaz.
+
+## 📸 Ekran görüntüleri ve Atölye dosyaları tek pencerede (4.0.6)
+- **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
+- **Güvenlik ağıyla silme:** Steam kapalı olmalı, program önce sorar ve her resim bir yedek ZIP'e girer. Tek tık her şeyi geri getirir, Steam'in listesindeki kayıt dahil.
+- **Dışa aktarma ve ekleme:** resimleri okunur adlarla ZIP veya klasör olarak kaydet ya da kendi PNG ve JPG resimlerini Steam'in ekran görüntüsü listesine koy. Program hiçbir şey yüklemez veya yayınlamaz, bunu Steam'de kendin yaparsın.
+- **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
+- **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
 
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).

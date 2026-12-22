@@ -5,6 +5,13 @@ Poza idlowaniem oba programy mają małą skrzynkę narzędzi, głównie w **⚙
 ## 🃏 Karty kolekcjonerskie (3.1.5)
 Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę odznak (`cards_check_minutes`). Domyślnie 4 gry naraz (`cards_parallel`). Wymaga logowania Free Packages.
 
+4.0.4: **Zdobywanie kart w twojej kolejności:** siedem kolejności (najmniej kart do zdobycia, najmniej grane, losowo …) i opcjonalna rozgrzewka, w której najpierw wiele gier działa obok siebie, aż ich karty mogą wypaść.
+
+## 🛒 Ekwipunek i rynek (4.0.4)
+- **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
+- **Sprzedaż tylko po twoim „tak”:** jest wyłączona, dopóki na nią nie pozwolisz. Potem widzisz dokładną listę z cenami i ją potwierdzasz, a Steam pyta jeszcze raz we własnej aplikacji na telefon. Zostaje jeden egzemplarz każdego przedmiotu i wszystkie karty foliowane, drogie przedmioty są wystawiane tylko pojedynczo, jest dzienny limit, a sprzedaż bez odpowiedzi nigdy nie jest powtarzana.
+- **Do ustawienia:** reguła ceny, najniższa cena, przerwy, limity i więcej (`market_*`, `cards_order`, `cards_warmup_*` w `config.json`). Sprawdzone na przykładowych danych, jeszcze nie przy prawdziwej sprzedaży na Steam.
+
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 
@@ -46,6 +53,20 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
 - **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
 - Dodawanie konta: w Steam wybierz „Zmień konto” (nie „Wyloguj”), zaloguj się raz i zaznacz „Zapamiętaj mnie”.
+
+## 🎪 Wydarzenia Steam (4.0.5)
+- **Co trwa i co zostało:** *Ustawienia → Wydarzenia Steam* pokazuje bieżącą wyprzedaż Steam, ile jej darmowych przedmiotów już masz, co zrobiono dzisiaj oraz terminy kolejnych wyprzedaży, festiwali i Next Fest.
+- **Najpierw tylko przypomnienie:** domyślnie program tylko daje znać, na tym komputerze i na telefonie, a każda wiadomość przychodzi raz. Jeśli pozwolisz, codziennie przegląda twoją kolejkę odkryć, ale tylko dopóki wyprzedaż coś za to daje i z przerwą po każdej grze. Zabiera też darmową naklejkę dnia, jeśli jest.
+- **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
+- **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
+- Telefon potrzebuje aplikacji 4.0.5 i pokazuje wiadomość w języku programu na PC. Pomocnik działa w oknach obu programów, nie w trybie serwera.
+
+## 📸 Zrzuty ekranu i pliki Warsztatu w jednym oknie (4.0.6)
+- **Wszystkie zrzuty na tym komputerze:** ułożone według gier, z podglądem, wyszukiwaniem, filtrami i rozmiarem. Nazwy gier pochodzą z twojego komputera, więc działa to też offline.
+- **Usuwanie z zabezpieczeniem:** Steam musi być zamknięty, program najpierw pyta, a każdy obraz trafia do kopii ZIP. Jedno kliknięcie przywraca wszystko, razem z wpisem na liście Steam.
+- **Eksport i dodawanie:** zapisz obrazy jako ZIP lub folder z czytelnymi nazwami albo dodaj własne obrazy PNG i JPG do listy zrzutów Steam. Program niczego nie wysyła ani nie publikuje, robisz to sam w Steam.
+- **Warsztat:** każdy pobrany element z nazwą, rozmiarem i stanem: aktualny, czeka nowsza wersja, brakuje, usunięty z Warsztatu. Resztki po grach, które nie są już zainstalowane, po pytaniu trafiają do kosza.
+- **Opcje:** `shots_*` i `workshop_*` w `config.json`. Na razie sprawdzone tylko na zmyślonych folderach Steam, nie na prawdziwym.
 
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).

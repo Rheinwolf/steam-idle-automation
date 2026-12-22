@@ -19,7 +19,7 @@ Steam Idle Automation to **dwa niezależne programy**, które możesz instalowa�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Dziennik zmian | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Jeden Setup na system:** Windows `…-Windows-Setup.exe` (animowany, sam wybiera x64 lub ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (uruchom przez `sh <plik>`) i macOS `…-macOS-Setup.dmg` – każdy zawiera oba programy. Wybierasz, który program(y) chcesz, a Setupy dla Windows i Linuksa pokazują dla każdego, czy będzie nowa instalacja, czy aktualizacja. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (Setupy, Portable, pakiety) są w `…-All-Files.zip` na stronie wydania.
+**🧩 Jeden Setup na system:** Windows `…-Windows-Setup.exe` (animowany, sam wybiera x64 lub ARM64), Linux `…-Linux-Setup.run` (animowany, sam wybiera x86_64 lub ARM64, uruchom przez `sh <plik>`) i macOS `…-macOS-Setup.dmg` – każdy zawiera oba programy. Wybierasz, który program(y) chcesz, a Setupy dla Windows i Linuksa pokazują dla każdego, czy będzie nowa instalacja, czy aktualizacja. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (Setupy, Portable, pakiety) są w `…-All-Files.zip` na stronie wydania.
 
 **🎒 Wersja przenośna na Linux i Maca:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (lub `-arm64-`) to JEDEN plik – nadaj mu prawo wykonywania (`chmod +x` albo *Właściwości → Zezwól na uruchamianie*) i kliknij dwukrotnie, bez instalacji. Na Macu rozpakuj `…-Python-Tkinter-macos-arm64-Portable.zip` i uruchom `SteamIdleAutomation.app` (za pierwszym razem: prawy klik → **Otwórz**, bo aplikacja nie jest podpisana przez Apple).
 
@@ -275,6 +275,10 @@ steam-idle serve playtime
 | 4.0.0 | Zapisy gry zwykłym językiem, menu kodów dla 20 gier, mody z ich własnego repozytorium GitHub (tylko gry offline) | ✅ |
 | 4.0.1 | Nowe okno Pythona (Qt) z motywami, krążącym światłem i płynnym przewijaniem; klasyczne okno pozostaje dostępne | ✅ |
 | 4.0.2 | Przełączanie między własnymi kontami Steam bez hasła; każde konto z własnymi listami i ustawieniami | ✅ |
+| 4.0.3 | Jeden animowany Setup dla Linuksa: oba programy, x86_64 i ARM64 w jednym pliku | ✅ |
+| 4.0.4 | Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie: ceny, wartość w klejnotach, brakujące karty, sprzedaż tylko po twoim „tak” | ✅ |
+| 4.0.5 | Pomocnik wydarzeń Steam: co wyprzedaż daje za darmo, co zostało, terminy i przypomnienia; kolejka odkryć na życzenie | ✅ |
+| 4.0.6 | Zarządzanie zrzutami (kopia, przywracanie, eksport, dodawanie) i plikami Warsztatu, także resztkami po odinstalowanych grach | ✅ |
 | 4.0.7 | Cel „tak długo, jak trwa ukończenie gry” (IGDB lub własne czasy) z kolumną w bibliotece | ✅ |
 | 4.0.8 | Najszybsze 100 % w bibliotece, szukanie poradnika do każdego osiągnięcia, wykres twoich odblokowań | ✅ |
 | 4.0.9 | Wykorzystuj wolne miejsca osiągnięć na czas gry | ✅ |

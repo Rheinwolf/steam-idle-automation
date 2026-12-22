@@ -18,7 +18,7 @@ Steam Idle Automation comes as **two independent programs** that you can install
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
+**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-Setup.run` (animated, picks x86_64 or ARM64 by itself, start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
 
 **🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
@@ -287,6 +287,10 @@ steam-idle serve playtime
 | 4.0.0 | Savegames in plain words, cheat menu for 20 games, mods from their own GitHub repository (offline games only) | ✅ |
 | 4.0.1 | New Python window (Qt) with designs, running light and smooth scrolling; the classic window stays available | ✅ |
 | 4.0.2 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
+| 4.0.3 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
+| 4.0.4 | Trading cards, inventory and Community Market in one window: prices, gem values, missing cards, selling only after your yes | ✅ |
+| 4.0.5 | Steam event helper: what the sale gives for free, what is still open, dates and reminders; discovery queue on request | ✅ |
+| 4.0.6 | Manage screenshots (backup, restore, export, add) and Workshop files, including leftovers of uninstalled games | ✅ |
 | 4.0.7 | Idle target “as long as people need to finish the game” (IGDB or your own times) with a library column | ✅ |
 | 4.0.8 | Quickest 100 % in your library, guide search for every achievement, chart of your unlocks over time | ✅ |
 | 4.0.9 | Use free achievement places for playtime | ✅ |

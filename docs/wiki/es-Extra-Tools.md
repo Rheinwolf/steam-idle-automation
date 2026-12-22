@@ -5,6 +5,13 @@ Además del idle, ambos programas traen una pequeña caja de herramientas, sobre
 ## 🃏 Cromos (3.1.5)
 Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias cada 20 minutos (`cards_check_minutes`). 4 juegos a la vez por defecto (`cards_parallel`). Necesita el inicio de sesión de Free Packages.
 
+4.0.4: **Consigue cromos en tu orden:** siete órdenes (menos cromos restantes, menos jugado, aleatorio …) y un calentamiento opcional que primero ejecuta muchos juegos a la vez hasta que puedan soltar cromos.
+
+## 🛒 Inventario y mercado (4.0.4)
+- **Inventario y mercado** (junto a los cromos): todos tus objetos de Steam con la oferta más barata, lo que recibes tras las comisiones de Steam, su valor en gemas y si rinde más vender o convertir en gemas. Las insignias muestran qué cromos faltan y cuánto cuestan. Tus propias ofertas se comparan con la más barata.
+- **Solo se vende tras tu sí:** está desactivado hasta que lo permitas. Después ves la lista exacta con precios y la confirmas, y Steam pregunta otra vez en su propia app del móvil. Se queda una copia de cada objeto y todos los cromos reflectantes, los objetos caros solo se ofrecen de uno en uno, hay un límite diario y una venta cuya respuesta se perdió nunca se repite.
+- **Ajustable:** regla de precio, precio mínimo, pausas, límites y más (`market_*`, `cards_order`, `cards_warmup_*` en `config.json`). Probado con datos de ejemplo, todavía no con una venta real en Steam.
+
 ## 💖 Lista de deseados y alarma de ofertas (3.1.9)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 
@@ -46,6 +53,20 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **No se pierde nada:** los dos ajustes de Steam se guardan antes de cada cambio y se restauran si algo falla, un cambio interrumpido por un cierre inesperado se termina en el siguiente inicio, y después el programa comprueba quién ha iniciado sesión de verdad.
 - **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
 - Añadir una cuenta: en Steam elige «Cambiar de cuenta» (no «Cerrar sesión»), inicia sesión una vez y marca «Recordarme».
+
+## 🎪 Eventos de Steam (4.0.5)
+- **Qué hay y qué falta:** *Ajustes → Eventos de Steam* muestra las rebajas actuales de Steam, cuántos de sus objetos gratuitos ya tienes, lo que se hizo hoy y las fechas de las próximas rebajas, festivales y del Next Fest.
+- **Primero, solo un aviso:** por defecto el programa solo te avisa, en este PC y en el móvil, y cada mensaje llega una vez. Si lo permites, recorre cada día tu lista de descubrimientos, pero solo mientras las rebajas den algo por ello y con una pausa después de cada juego. También recoge la pegatina gratis del día si la hay.
+- **Nunca dinero, puntos ni votos:** no se compra nada, no se gastan puntos y tu voto en los Steam Awards sigue siendo tuyo. Los juegos de la lista cuentan después como vistos. Si Steam cambia algo, el programa lo dice y se detiene en lugar de adivinar.
+- **Muchas opciones** en *Avanzado*: qué lista, cuántas al día, pausa, hora, qué avisos, cuántos días antes (`event_*` en `config.json`). Los dos programas comparten el progreso, nada se hace dos veces. Comprobado con un Steam simulado; los pasos con inicio de sesión aún no se han ejecutado en una cuenta real.
+- El móvil necesita la app 4.0.5 y muestra el mensaje en el idioma del programa del PC. El ayudante funciona en las ventanas de ambos programas, no en el modo servidor.
+
+## 📸 Capturas de pantalla y archivos de Workshop en una sola ventana (4.0.6)
+- **Todas las capturas de este PC:** ordenadas por juego, con vista previa, búsqueda, filtros y tamaño. Los nombres de los juegos salen de tu PC, así que también funciona sin conexión.
+- **Borrar con red de seguridad:** Steam debe estar cerrado, el programa pregunta antes y cada imagen va a una copia ZIP. Un clic lo devuelve todo, incluida la entrada en la lista de Steam.
+- **Exportar y añadir:** guarda imágenes como ZIP o carpeta con nombres legibles, o pon tus propias imágenes PNG y JPG en la lista de capturas de Steam. El programa no sube ni publica nada, eso lo haces tú en Steam.
+- **Workshop:** cada elemento descargado con nombre, tamaño y estado: actualizado, versión más nueva pendiente, falta, retirado de Workshop. Los restos de juegos que ya no están instalados van a la papelera tras preguntar.
+- **Opciones:** `shots_*` y `workshop_*` en `config.json`. Hasta ahora solo probado con carpetas de Steam inventadas, no con una real.
 
 ## 🔎 Búsqueda en la tienda (3.9.2)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).

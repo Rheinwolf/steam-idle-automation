@@ -661,6 +661,29 @@ class Settings:
     igdb_client_secret: str = ""
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
+    # v4.0.4: which game first (card_farming.ORDERS) and the warm-up: games below N hours run together first
+    cards_order: str = "fewest_drops"
+    cards_warmup_hours: float = 0.0        # 0 = no warm-up
+    cards_warmup_parallel: int = 20
+    # v4.0.4 inventory & market (market.DEFAULTS explains every key); nothing is sold while this is off
+    market_sell_enabled: bool = False
+    market_strategy: str = "lowest"
+    market_undercut: int = 1
+    market_adjust_percent: int = 0
+    market_min_price: float = 0.05
+    market_review_above: float = 2.0
+    market_keep_copies: int = 1
+    market_keep_foil: bool = True
+    market_kinds: str = "card"
+    market_exclude: str = ""
+    market_daily_items: int = 50
+    market_daily_value: float = 0.0
+    market_price_pause: float = 4.0
+    market_sell_pause: float = 5.0
+    market_backoff_minutes: int = 5
+    market_price_hours: int = 12
+    market_currency: int = 3
+    market_destroy_enabled: bool = False
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -687,6 +710,21 @@ class Settings:
     account_shutdown_seconds: int = 60     # 10-600
     account_login_seconds: int = 120       # wait for the sign-in, 10-900
     account_backup_keep: int = 10          # backups of the Steam settings, 0 = all
+    # v4.0.5 Steam events: discovery queue, free stickers, dates (see event_helper.py)
+    event_mode: str = "remind"             # off | remind (only looks) | auto (goes through the queue)
+    event_check_hours: int = 6             # 1-48
+    event_start_hour: int = 0              # not before this hour of the day, 0-23
+    event_queue: bool = True               # discovery queue, only while a sale gives something for it
+    event_queue_type: str = "new"          # new | soon | releases
+    event_queues_max: int = 3              # queues per day, 1-10
+    event_queue_always: bool = False       # also without a sale
+    event_item_seconds: int = 5            # pause per game, 1-60
+    event_sticker: bool = True             # take the free sticker of the day, if the sale has one
+    event_notify: list[str] = field(default_factory=lambda: ["sale", "open", "ending", "awards", "nextfest"])  # + fest
+    event_days_before: int = 1             # announce events this many days ahead, 0-14
+    event_last_days: int = 2               # warn this many days before the end, 0-14
+    event_desktop: bool = True             # message on the PC
+    event_phone: bool = True               # message on the phone
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -694,6 +732,24 @@ class Settings:
     savetab_backups: bool = True           # show backup count + date of the last backup
     savetab_sort: str = "name"             # name | modified | size | appid
     savetab_double: str = "edit"           # double-click: edit | places | folder | backup
+    # v4.0.6 screenshots and Workshop (see media_library.DEFAULTS)
+    shots_show: str = "all"                # all | local | uploaded | unlisted (missing in Steam's list)
+    shots_sort: str = "newest"             # newest | oldest | largest | smallest
+    shots_double: str = "open"             # double-click: open | folder | steam
+    shots_thumb_size: int = 160            # width of the previews, 80-400
+    shots_autoscan: bool = True            # read the folders the first time the page is opened
+    shots_all_accounts: bool = False       # every Steam account of this PC, not only the own one
+    shots_export_kind: str = "zip"         # zip | folder
+    shots_export_readable: bool = True     # "Game 2026-12-21 23-45-10.jpg" instead of Steam's numbers
+    shots_export_folders: bool = True      # one folder per game
+    shots_add_date: str = "file"           # own pictures: date of the file | now
+    shots_add_quality: int = 90            # own pictures: JPG quality, 50-100
+    shots_add_max_side: int = 0            # own pictures: longest side in pixels, 0 = as large as Steam allows
+    shots_backup_dir: str = ""             # deleted screenshots go here first; "" = data folder/screenshots
+    shots_backup_keep: int = 20            # 0 = keep all
+    workshop_show: str = "all"             # all | outdated | problems | orphan
+    workshop_double: str = "web"           # double-click: web | steam | folder
+    workshop_titles: bool = True           # ask Steam for names and newest versions (public, no login)
     # v4.0.0 plain-text savegames + cheat menu (see game_cheats.DEFAULTS)
     cheats_prefer: bool = True             # "Edit save" opens the plain view first when the game supports it
     cheats_only_library: bool = False      # list only games of the own library
@@ -836,6 +892,8 @@ class Settings:
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_saves_panel: bool = True             # Savegames: the options panel is open
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
+    qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
+    qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -979,6 +1037,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
+        from . import media_library as _ml
+        for key, value in _ml.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         from . import game_cheats as _gc
         for key, value in _gc.options_from(settings).items():
             setattr(settings, key, value)
@@ -1033,9 +1097,19 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
+    from . import card_farming, market
+    settings.cards_order = card_farming.normalize_order(settings.cards_order)
+    settings.cards_warmup_hours = max(0.0, min(market.to_number(settings.cards_warmup_hours, 0.0),
+                                               card_farming.WARMUP_MAX_HOURS))
+    settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
+    for key, value in market.options_from(settings).items():
+        setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import event_helper
+    for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

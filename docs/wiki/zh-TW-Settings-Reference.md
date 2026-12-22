@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | 每個帳戶分開儲存: `lists` = 已完成的遊戲, `free` = Free Packages 歷史, `targets` = 遊戲時數和成就設定, `library` = 排除項目和收藏庫篩選 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 開 / 開 / 開 | 之後重新啟動 Steam / 最小化啟動 Steam / 為該帳戶關閉 Steam 離線模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 關 / 60 / 120 / 10 | Steam 無法關閉時強制結束（雲端存檔可能不完整） / 等待 Steam 關閉的秒數 / 等待登入的秒數 / 保留的備份數（0 = 全部） |
+| `shots_show` | `all` | 擷圖: `all` = 所有圖片, `local` = 僅未上傳的, `uploaded` = 僅已上傳的, `unlisted` = 僅 Steam 清單中缺少的 |
+| `shots_sort` | `newest` | 擷圖 – 順序: `newest` = 最新的在前, `oldest` = 最舊的在前, `largest` = 最大的在前, `smallest` = 最小的在前 |
+| `shots_double` / `workshop_double` | `open` / `web` | 按兩下: `open` = 開啟, `folder` = 開啟資料夾, `steam` = Steam 擷圖管理員 / `web` = 工作坊頁面, `steam` = 在 Steam 中開啟, `folder` = 開啟資料夾 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 開 / 關 | 預覽寬度（像素） / 開啟頁面時讀取 / 顯示這台電腦上的所有 Steam 帳戶 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 開 / 開 | 匯出: `zip` = 一個 ZIP 檔案, `folder` = 一個資料夾 / 依遊戲和日期命名檔案 / 每款遊戲一個資料夾 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 新增圖片: `file` = 使用檔案的日期, `now` = 使用今天的日期 / JPG 品質（百分比） / 最長邊（像素，0 = Steam 允許的最大值） |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 備份資料夾 / 保留的備份數（0 = 全部） |
+| `workshop_show` / `workshop_titles` | `all` / 開 | 工作坊: `all` = 所有物品, `outdated` = 僅等待更新的, `problems` = 僅有問題的, `orphan` = 僅未安裝的遊戲 / 向 Steam 查詢名稱和最新版本 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活動 – 允許應用程式做什麼: `off` = 什麼都不做, `remind` = 僅提醒（不更改 Steam 上的任何內容）, `auto` = 自動瀏覽佇列並領取免費物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活動 – 哪個佇列: `new` = 為您推薦的新品, `soon` = 即將推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活動 – 兩次檢查之間的小時數 [1–48] / 不早於這個鐘點（0–23） [0–23] / 每天最多佇列數 [1–10] / 每款遊戲的停頓秒數 [1–60] / 提前多少天預告（0 = 僅開始時） [0–14] / 結束前多少天提醒（0 = 從不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活動 – 提醒內容: `sale` = 大型特賣開始, `open` = 今天尚未領取的物品, `ending` = 特賣即將結束且仍有物品未領, `awards` = Steam 大獎, `nextfest` = 提供免費試玩的 Next Fest, `fest` = 主題遊戲節 |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |
@@ -126,6 +139,26 @@
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集換式卡牌 |
+| `cards_order` | fewest_drops | 順序: `fewest_drops` 剩餘掉落最少的優先, `most_drops` 剩餘掉落最多的優先, `least_played` 遊玩最少的優先, `most_played` 遊玩最多的優先, `name` 依名稱, `appid` 依 AppID, `random` 隨機 (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 預熱：先一起執行低於此小時數的遊戲（0 = 關閉） / 預熱時同時執行的遊戲數 (4.0.4) |
+| `market_sell_enabled` | off | 允許出售（一律有預覽和確認） (4.0.4) |
+| `market_strategy` | lowest | 價格規則: `lowest` 與最低報價相同, `undercut` 略低於最低報價, `median` 近期成交的中位數, `higher` 報價與中位數中較高者 (4.0.4) |
+| `market_undercut` | 1 | 低於最低價（百分之一單位） (4.0.4) |
+| `market_adjust_percent` | 0 | 提高或降低價格（%） (4.0.4) |
+| `market_min_price` | 0.05 | 買家支付的最低價格 (4.0.4) |
+| `market_review_above` | 2 | 高於此價格只能逐件出售（0 = 關閉） (4.0.4) |
+| `market_keep_copies` | 1 | 每種物品保留的數量 (4.0.4) |
+| `market_keep_foil` | on | 永不出售閃亮卡片 (4.0.4) |
+| `market_kinds` | card | 「推薦選取」包括: `card` 卡片, `foil` 閃亮卡片, `booster` 擴充包, `background` 背景, `emoticon` 表情符號, `gems` 寶石, `other` 其他 (4.0.4) |
+| `market_exclude` | "" | 永不出售這些遊戲的物品（AppID） (4.0.4) |
+| `market_daily_items` | 50 | 每天最多件數（0 = 不限） (4.0.4) |
+| `market_daily_value` | 0 | 每天最多金額（0 = 不限） (4.0.4) |
+| `market_price_pause` | 4 | 價格查詢間隔（秒） (4.0.4) |
+| `market_sell_pause` | 5 | 出售間隔（秒） (4.0.4) |
+| `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (4.0.4) |
+| `market_price_hours` | 12 | 價格有效時間（小時） (4.0.4) |
+| `market_currency` | 3 | 錢包未知時使用的貨幣 (4.0.4) |
+| `market_destroy_enabled` | off | 允許寶石和徽章操作（無法復原） (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

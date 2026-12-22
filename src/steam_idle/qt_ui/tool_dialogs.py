@@ -18,7 +18,7 @@ from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
-from .common import DecimalBox, IntBox, ask, in_background, mnemonic_safe, plain, tell
+from .common import DecimalBox, IntBox, ask, guard_wheel, in_background, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
 from .tables import Column, ListTable
 
@@ -405,6 +405,20 @@ class CardsDialog(ToolDialog):
         self.running: frozenset[int] = frozenset()
         self.row(t("cards_parallel"), self.number("cards_parallel", 1, 32), t("cards_check_minutes"),
                  self.number("cards_check_minutes", cf.MIN_CHECK_MINUTES, cf.MAX_CHECK_MINUTES, 5))
+        order = ComboBox(self)
+        order.addItems([plain(t("cards_order_" + k)) for k in cf.ORDERS])
+        order.setCurrentIndex(cf.ORDERS.index(cf.normalize_order(self.s.cards_order)))
+        order.currentIndexChanged.connect(self._order_changed)
+        guard_wheel(order)
+        self.order = order
+        self.row(t("cards_order"), order, t("cards_warmup_parallel"), self.number("cards_warmup_parallel", 1, 32))
+        warm = DecimalBox(self, 1)
+        warm.setRange(0, cf.WARMUP_MAX_HOURS)
+        warm.setSingleStep(0.5)
+        warm.setValue(self.s.cards_warmup_hours)
+        warm.setFixedWidth(130)
+        warm.valueChanged.connect(lambda v: win.set_option("cards_warmup_hours", float(v)))
+        self.row(t("cards_warmup_hours"), warm)
         self.table = self.list((
             Column(t("cards_col_name"), lambda g: g.name),
             Column(t("cards_col_appid"), lambda g: str(g.appid), 100, key=lambda g: g.appid, right=True),
@@ -417,6 +431,11 @@ class CardsDialog(ToolDialog):
         self.reload_btn = self.button("lic_reload", lambda: win.live.post(win.live.engine.load_cards))
         win.live.cards.connect(self.show_status)
         win.live.call(win.live.engine.card_status, self, self._first)
+
+    def _order_changed(self, index: int) -> None:
+        self.win.set_option("cards_order", cf.ORDERS[index])
+        self.win.flush()
+        self.win.live.call(self.win.live.engine.card_status, self, self.show_status)
 
     def _first(self, status) -> None:
         self.show_status(status)

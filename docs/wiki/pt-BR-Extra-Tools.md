@@ -5,6 +5,13 @@ Além do idle, os dois programas trazem uma pequena caixa de ferramentas, quase 
 ## 🃏 Cartas colecionáveis (3.1.5)
 Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias a cada 20 minutos (`cards_check_minutes`). 4 jogos ao mesmo tempo por padrão (`cards_parallel`). Precisa do login de Free Packages.
 
+4.0.4: **Obtenha cartas na sua ordem:** sete ordens (menos cartas restantes, menos jogado, aleatório …) e um aquecimento opcional que primeiro roda muitos jogos lado a lado até que as cartas possam cair.
+
+## 🛒 Inventário e mercado (4.0.4)
+- **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
+- **Só vende depois do seu sim:** fica desligado até você permitir. Depois você vê a lista exata com os preços e confirma, e o Steam pergunta mais uma vez no próprio app do celular. Uma cópia de cada item e todas as cartas brilhantes ficam, itens caros só são oferecidos um por vez, há um limite diário, e uma venda cuja resposta se perdeu nunca é repetida.
+- **Ajustável:** regra de preço, preço mínimo, pausas, limites e mais (`market_*`, `cards_order`, `cards_warmup_*` em `config.json`). Testado com dados de exemplo, ainda não com uma venda real no Steam.
+
 ## 💖 Lista de desejos e alarme de ofertas (3.1.9)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 
@@ -46,6 +53,20 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Nada se perde:** as duas configurações da Steam são salvas antes de cada troca e restauradas se algo falhar, uma troca interrompida por uma falha é concluída no próximo início, e depois o programa verifica quem realmente entrou.
 - **Depois da troca**, nada começa por padrão; se quiser, o que rodava antes ou o que rodou por último nessa conta. Em *Avançado*: tempos de espera, número de backups, modo offline, abrir a Steam minimizada, mostrar nomes de login (`account_*` no `config.json`).
 - Adicionar uma conta: no Steam, escolha “Trocar de conta” (não “Sair”), entre uma vez e marque “Lembrar de mim”.
+
+## 🎪 Eventos da Steam (4.0.5)
+- **O que está rolando e o que falta:** *Configurações → Eventos da Steam* mostra a promoção atual do Steam, quantos dos itens grátis você já tem, o que foi feito hoje e as datas das próximas promoções, festivais e do Next Fest.
+- **Primeiro, só um lembrete:** por padrão o programa apenas avisa, neste PC e no celular, e cada mensagem chega uma vez. Se você permitir, ele percorre todo dia a sua lista de descoberta, mas só enquanto a promoção der algo por isso e com uma pausa depois de cada jogo. Ele também pega o adesivo grátis do dia, se houver.
+- **Nunca dinheiro, pontos ou votos:** nada é comprado, nenhum ponto é gasto e o seu voto no Steam Awards continua sendo seu. Os jogos da lista passam a contar como vistos. Se o Steam mudar algo, o programa avisa e para, em vez de adivinhar.
+- **Muitas opções** em *Avançado*: qual lista, quantas por dia, pausa, horário, quais mensagens, quantos dias antes (`event_*` no `config.json`). Os dois programas dividem o progresso, nada é feito duas vezes. Testado com um Steam simulado; os passos com login ainda não rodaram em uma conta real.
+- O celular precisa do app 4.0.5 e mostra a mensagem no idioma do programa do PC. O ajudante funciona nas janelas dos dois programas, não no modo servidor.
+
+## 📸 Capturas de tela e arquivos da Oficina em uma só janela (4.0.6)
+- **Todas as capturas deste PC:** organizadas por jogo, com prévia, busca, filtros e tamanho. Os nomes dos jogos vêm do seu PC, então também funciona offline.
+- **Excluir com rede de segurança:** a Steam precisa estar fechada, o programa pergunta antes e cada imagem vai para um backup ZIP. Um clique traz tudo de volta, inclusive o registro na lista da Steam.
+- **Exportar e adicionar:** salve imagens como ZIP ou pasta com nomes legíveis, ou coloque suas próprias imagens PNG e JPG na lista de capturas da Steam. O programa não envia nem publica nada, isso você faz na Steam.
+- **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
+- **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
 
 ## 🔎 Busca na loja (3.9.2)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).

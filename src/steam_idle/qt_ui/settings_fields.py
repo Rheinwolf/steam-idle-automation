@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, other_device, play_detect, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, other_device, play_detect, price_target, slot_share, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -295,6 +295,28 @@ GROUPS: tuple[Group, ...] = (
             *(number(key, low, high, 1 if key == "account_backup_keep" else 5, key.replace("account_", "acc_"))
               for key, (_default, low, high) in account_switch.LIMITS.items()),
             Part("account_backups", ("acc_open_backups",)),
+        ), advanced=True),
+    )),
+    Group("events", "ev_title", "CALENDAR", (
+        Section(items=(
+            choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
+            Part("events", ("ev_check", "ev_run", "ev_open_queue", "ev_open_items", "ev_dates")),
+        ), hint="ev_hint"),
+        Section(items=(
+            switch("event_queue", "ev_queue"),
+            choice("event_queue_type", _pairs("ev_type_", event_helper.QUEUE_TYPES), "ev_queue_type",
+                   needs=on("event_queue")),
+            *(number(key, *event_helper.LIMITS[key][1:], label=key.replace("event_", "ev_"), needs=on("event_queue"))
+              for key in ("event_queues_max", "event_item_seconds")),
+            switch("event_queue_always", "ev_queue_always", needs=on("event_queue")),
+            switch("event_sticker", "ev_sticker"),
+            *(number(key, *event_helper.LIMITS[key][1:], label=key.replace("event_", "ev_"))
+              for key in ("event_check_hours", "event_start_hour")),
+            Field("event_notify", MULTI, "ev_notify", choices=_pairs("ev_tell_", event_helper.NOTICES)),
+            *(number(key, *event_helper.LIMITS[key][1:], label=key.replace("event_", "ev_"))
+              for key in ("event_days_before", "event_last_days")),
+            switch("event_desktop", "ev_desktop"),
+            switch("event_phone", "ev_phone"),
         ), advanced=True),
     )),
     Group("run", "group_run", "PLAY", (

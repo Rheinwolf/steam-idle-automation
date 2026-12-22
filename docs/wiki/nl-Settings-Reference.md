@@ -34,6 +34,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `account_parts` | `lists, free, targets, library` | Apart voor elk account: `lists` = Voltooide spellen, `free` = Geschiedenis van Free Packages, `targets` = Instellingen voor speeltijd en prestaties, `library` = Uitsluitingen en bibliotheekfilters |
 | `account_start_steam` / `account_silent` / `account_go_online` | aan / aan / aan | Steam daarna weer starten / Steam geminimaliseerd starten / Offlinemodus van Steam voor het account uitschakelen |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | uit / 60 / 120 / 10 | Steam geforceerd beëindigen als het niet sluit (cloudsaves kunnen onvolledig zijn) / Seconden wachten tot Steam gesloten is / Seconden wachten op het aanmelden / Back-ups bewaren (0 = alle) |
+| `shots_show` | `all` | Screenshots: `all` = Alle afbeeldingen, `local` = Alleen niet-geüploade, `uploaded` = Alleen geüploade, `unlisted` = Alleen wat in de lijst van Steam ontbreekt |
+| `shots_sort` | `newest` | Screenshots – Volgorde: `newest` = Nieuwste eerst, `oldest` = Oudste eerst, `largest` = Grootste eerst, `smallest` = Kleinste eerst |
+| `shots_double` / `workshop_double` | `open` / `web` | Dubbelklik: `open` = Openen, `folder` = Map openen, `steam` = Screenshotbeheer van Steam / `web` = Workshop-pagina, `steam` = Openen in Steam, `folder` = Map openen |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / aan / uit | Breedte van het voorbeeld in pixels / Inlezen bij het openen van de pagina / Alle Steam-accounts van deze pc tonen |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / aan / aan | Export: `zip` = Eén ZIP-bestand, `folder` = Een map / Bestanden naar spel en datum noemen / Eén map per spel |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Afbeeldingen toevoegen: `file` = Datum van het bestand gebruiken, `now` = Datum van vandaag gebruiken / JPG-kwaliteit in procent / Langste zijde in pixels (0 = zo groot als Steam toestaat) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Back-upmap / Te bewaren back-ups (0 = alle) |
+| `workshop_show` / `workshop_titles` | `all` / aan | Workshop: `all` = Alle items, `outdated` = Alleen met wachtende update, `problems` = Alleen met een probleem, `orphan` = Alleen niet-geïnstalleerde spellen / Namen en nieuwste versies bij Steam opvragen |
+| `event_mode` | `remind` (`off`, `auto`) | Steam-evenementen – Wat de app mag doen: `off` = Niets, `remind` = Alleen herinneren (verandert niets op Steam), `auto` = Zelf de wachtrij doorlopen en gratis items ophalen |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam-evenementen – Welke wachtrij: `new` = Nieuw voor jou, `soon` = Binnenkort, `releases` = Alle nieuwe uitgaven |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | aan / uit / aan / aan / aan | Steam-evenementen – De ontdekkingswachtrij doorlopen als de uitverkoop er iets voor geeft / Ook zonder uitverkoop (levert niets op) / De gratis sticker van de dag ophalen, als de uitverkoop er een heeft / Melding op deze pc / Melding op de telefoon |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-evenementen – Uren tussen twee controles [1–48] / Niet vóór dit uur van de dag (0–23) [0–23] / Hoogstens zoveel wachtrijen per dag [1–10] / Pauze per spel in seconden [1–60] / Zoveel dagen vooraf aankondigen (0 = pas bij het begin) [0–14] / Zoveel dagen voor het einde waarschuwen (0 = nooit) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam-evenementen – Melden bij: `sale` = Begin van een grote uitverkoop, `open` = Items die vandaag nog openstaan, `ending` = Einde van een uitverkoop met open items, `awards` = Steam Awards, `nextfest` = Next Fest met gratis demo's, `fest` = Themafestivals |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |
@@ -126,6 +139,26 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
+| `cards_order` | fewest_drops | Volgorde: `fewest_drops` minste drops eerst, `most_drops` meeste drops eerst, `least_played` minst gespeeld eerst, `most_played` meest gespeeld eerst, `name` op naam, `appid` op AppID, `random` willekeurig (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit) / Spellen tegelijk tijdens het opwarmen (4.0.4) |
+| `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (4.0.4) |
+| `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (4.0.4) |
+| `market_undercut` | 1 | Onderbieden met (cent) (4.0.4) |
+| `market_adjust_percent` | 0 | Prijs verhogen of verlagen (%) (4.0.4) |
+| `market_min_price` | 0.05 | Laagste prijs die de koper betaalt (4.0.4) |
+| `market_review_above` | 2 | Boven deze prijs alleen één voor één (0 = uit) (4.0.4) |
+| `market_keep_copies` | 1 | Exemplaren van elk voorwerp die blijven (4.0.4) |
+| `market_keep_foil` | on | Glimmende kaarten nooit verkopen (4.0.4) |
+| `market_kinds` | card | “Voorstellen” kiest: `card` Kaart, `foil` Glimmende kaart, `booster` Boosterpack, `background` Achtergrond, `emoticon` Emoticon, `gems` Edelstenen, `other` Overig (4.0.4) |
+| `market_exclude` | "" | Voorwerpen van deze spellen nooit verkopen (AppID's) (4.0.4) |
+| `market_daily_items` | 50 | Hoogstens stuks per dag (0 = geen limiet) (4.0.4) |
+| `market_daily_value` | 0 | Hoogstens bedrag per dag (0 = geen limiet) (4.0.4) |
+| `market_price_pause` | 4 | Pauze tussen prijzen (seconden) (4.0.4) |
+| `market_sell_pause` | 5 | Pauze tussen verkopen (seconden) (4.0.4) |
+| `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (4.0.4) |
+| `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (4.0.4) |
+| `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (4.0.4) |
+| `market_destroy_enabled` | off | Edelstenen en badges toestaan (onomkeerbaar) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

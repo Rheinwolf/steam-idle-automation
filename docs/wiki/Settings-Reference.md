@@ -34,6 +34,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `account_parts` | `lists, free, targets, library` | Separate for each account: `lists` = Finished games, `free` = Free Packages history, `targets` = Playtime and achievement settings, `library` = Exclusions and library filters |
 | `account_start_steam` / `account_silent` / `account_go_online` | on / on / on | Start Steam again afterwards / Start Steam minimized / Turn off Steam's offline mode for the account |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | off / 60 / 120 / 10 | End Steam by force if it does not close (cloud saves may be incomplete) / Seconds to wait until Steam has closed / Seconds to wait for the sign-in / Backups to keep (0 = all) |
+| `shots_show` | `all` | Screenshots: `all` = All pictures, `local` = Only those not uploaded, `uploaded` = Only uploaded ones, `unlisted` = Only those missing in Steam's list |
+| `shots_sort` | `newest` | Screenshots – Order: `newest` = Newest first, `oldest` = Oldest first, `largest` = Largest first, `smallest` = Smallest first |
+| `shots_double` / `workshop_double` | `open` / `web` | Double-click: `open` = Open, `folder` = Open folder, `steam` = Steam's screenshot manager / `web` = Workshop page, `steam` = Open in Steam, `folder` = Open folder |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / on / off | Preview width in pixels / Read when the page is opened / Show all Steam accounts of this PC |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / on / on | Export: `zip` = One ZIP file, `folder` = A folder / Name files after game and date / One folder per game |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Adding pictures: `file` = Use the date of the file, `now` = Use today's date / JPG quality in percent / Longest side in pixels (0 = as large as Steam allows) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Backup folder / Backups to keep (0 = all) |
+| `workshop_show` / `workshop_titles` | `all` / on | Workshop: `all` = All items, `outdated` = Only with an update waiting, `problems` = Only with a problem, `orphan` = Only games that are not installed / Ask Steam for names and newest versions |
+| `event_mode` | `remind` (`off`, `auto`) | Steam events – What the app may do: `off` = Nothing, `remind` = Only remind me (changes nothing on Steam), `auto` = Go through the queue and take free items by itself |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam events – Which queue: `new` = New for you, `soon` = Coming soon, `releases` = All new releases |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | on / off / on / on / on | Steam events – Go through the discovery queue when the sale gives something for it / Also without a sale (gives nothing) / Take the free sticker of the day, if the sale has one / Message on this PC / Message on the phone |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam events – Hours between two checks [1–48] / Not before this hour of the day (0–23) [0–23] / Queues per day at most [1–10] / Pause per game in seconds [1–60] / Announce this many days ahead (0 = only at the start) [0–14] / Warn this many days before the end (0 = never) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam events – Tell me about: `sale` = Start of a big sale, `open` = Items still open today, `ending` = End of a sale with open items, `awards` = Steam Awards, `nextfest` = Next Fest with free demos, `fest` = Themed fests |
 
 ## Library
 | Key | Default | Meaning |
@@ -126,6 +139,26 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | Key | Default | Meaning |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
+| `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
+| `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
+| `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
+| `market_undercut` | 1 | Undercut by (cents) (4.0.4) |
+| `market_adjust_percent` | 0 | Raise or lower the price (%) (4.0.4) |
+| `market_min_price` | 0.05 | Lowest price the buyer pays (4.0.4) |
+| `market_review_above` | 2 | Above this price only one at a time (0 = off) (4.0.4) |
+| `market_keep_copies` | 1 | Copies of each item that stay (4.0.4) |
+| `market_keep_foil` | on | Never sell foil cards (4.0.4) |
+| `market_kinds` | card | “Suggest” picks: `card` Card, `foil` Foil card, `booster` Booster pack, `background` Background, `emoticon` Emoticon, `gems` Gems, `other` Other (4.0.4) |
+| `market_exclude` | "" | Never sell items of these games (AppIDs) (4.0.4) |
+| `market_daily_items` | 50 | Pieces per day at most (0 = no limit) (4.0.4) |
+| `market_daily_value` | 0 | Amount per day at most (0 = no limit) (4.0.4) |
+| `market_price_pause` | 4 | Pause between prices (seconds) (4.0.4) |
+| `market_sell_pause` | 5 | Pause between sales (seconds) (4.0.4) |
+| `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
+| `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
+| `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
+| `market_destroy_enabled` | off | Allow gems and badges (cannot be undone) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

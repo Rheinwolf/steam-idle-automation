@@ -17,7 +17,27 @@
 ## [4.0.7] – 2026-12-22
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
-- **الاختبارات:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **الاختبارات:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
+## [4.0.6] – 2026-12-22
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
+
+## [4.0.5] – 2026-12-22
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
+
+## [4.0.4] – 2026-12-22
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.0.3] – 2026-12-22
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+- **الاختبارات:** +4 (`tests/test_desktop_setups.py`)
 
 ## [4.0.2] – 2026-12-21
 

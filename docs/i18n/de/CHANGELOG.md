@@ -30,6 +30,39 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Neue Spalte:** Die Bibliothek zeigt diese Zeit neben den gespielten Stunden, sobald eine bekannt ist. Sie lässt sich sortieren, durchsuchen und abschalten.
 - **Gut zu wissen:** Der IGDB-Teil wurde mit nachgestellten Antworten getestet, noch nicht mit einem echten Schlüssel. Spiele ohne Zeit werden ausgelassen oder nehmen die feste Ziel-Spielzeit, ganz wie du willst. Optionen: `beat_*` in `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Neu – Screenshots und Workshop-Dateien in einem Fenster
+- **Alle Screenshots dieses PCs:** nach Spiel sortiert, mit Vorschau, Suche, Filtern und Größe. Die Spielnamen kommen von deinem PC, das klappt also auch offline.
+- **Löschen mit Netz und doppeltem Boden:** Steam muss geschlossen sein, das Programm fragt vorher, und jedes Bild landet in einer Sicherungs-ZIP. Ein Klick holt alles zurück, samt Eintrag in Steams Liste.
+- **Exportieren und hinzufügen:** Bilder als ZIP oder Ordner mit lesbaren Namen speichern oder eigene PNG- und JPG-Bilder in Steams Screenshot-Liste legen. Das Programm lädt nichts hoch und veröffentlicht nichts, das machst du selbst in Steam.
+- **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
+- **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
+
+## [4.0.5] – 2026-12-22
+
+### Neu – Helfer für Steam-Events
+- **Was läuft und was noch offen ist:** *Einstellungen → Steam-Events* zeigt den aktuellen Steam-Sale, wie viele seiner Gratis-Gegenstände du schon hast, was heute erledigt wurde und die Termine der nächsten Sales, Festivals und des Next Fest.
+- **Erst einmal nur erinnern:** Standardmäßig sagt das Programm nur Bescheid, auf diesem PC und auf dem Handy, und jede Meldung kommt einmal. Wenn du es erlaubst, geht es täglich deine Entdeckungsliste durch, aber nur solange der Sale dafür etwas gibt und mit einer Pause nach jedem Spiel. Den Gratis-Sticker des Tages nimmt es mit, falls der Sale einen hat.
+- **Nie Geld, Punkte oder Stimmen:** Es wird nichts gekauft, es werden keine Punkte ausgegeben, und deine Stimme bei den Steam Awards bleibt deine. Spiele aus der Liste gelten danach als angesehen. Ändert Steam etwas, sagt das Programm das und hört auf, statt zu raten.
+- **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
+
+## [4.0.4] – 2026-12-22
+
+### Neu – Sammelkarten, Inventar und Community-Markt in einem Fenster
+- **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
+- **Verkauft wird nur nach deinem Ja:** Es ist ausgeschaltet, bis du es erlaubst. Dann siehst du die genaue Liste mit Preisen und bestätigst sie, und Steam fragt noch einmal in der eigenen Handy-App. Ein Exemplar jedes Gegenstands und alle Glanzkarten bleiben, teure Sachen gehen nur einzeln, es gibt eine Tagesgrenze, und ein Verkauf ohne Antwort wird nie wiederholt.
+- **Karten in deiner Reihenfolge farmen:** sieben Reihenfolgen (wenigste Drops, am wenigsten gespielt, zufällig …) und auf Wunsch ein Aufwärmen, bei dem viele Spiele zuerst nebeneinander laufen, bis ihre Karten fallen können.
+- **Einstellbar:** Preisregel, niedrigster Preis, Pausen, Grenzen und mehr (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Mit Beispieldaten getestet, noch nicht mit einem echten Verkauf bei Steam.
+
+## [4.0.3] – 2026-12-22
+
+### Neu – Ein animiertes Setup für Linux
+- **Eine Datei statt zwei:** `…-Linux-Setup.run` enthält beide Programme für x86_64 und ARM64 und nimmt selbst die richtigen. Vorher gab es einen eigenen Download pro Prozessor.
+- **Das animierte Fenster von Windows:** dieselben fünf Schritte mit 3D-Logo, Neuinstallation oder Update pro Programm (von welcher auf welche Version), Live-Dateiliste, Desktop-Verknüpfung pro Programm und Start-Knopf am Ende.
+- **Geht auch ohne:** Ohne Desktop, ohne GTK 3 oder wenn das Fenster nicht aufgeht, übernimmt das einfache Menü. `--yes`, `--all`, `--python` und `--flutter` funktionieren wie bisher, `--classic` holt das einfache Menü.
+- **Aufgeräumter:** Die Deinstallation unter Linux entfernt jetzt auch die Desktop-Verknüpfung, und ein Setup trennt nicht mehr die Verbindung eines KI-Assistenten.
+
 ## [4.0.2] – 2026-12-21
 
 ### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln

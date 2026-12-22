@@ -7,7 +7,7 @@
 | システム | ファイル | 内容 |
 |---|---|---|
 | Windows – 両方のプログラム | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 両プログラム・両アーキテクチャ (x64/ARM64) 用のアニメーション付きインストーラー 1 つ、必要なものにチェック |
-| Linux – 両プログラム | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | 両プログラム用の 1 つの Setup：`sh <ファイル>`、Python・Flutter・両方を選択、新規インストールか更新かを表示 |
+| Linux – 両プログラム | `…-Linux-Setup.run` | 両プログラム用の 1 つの Setup：`sh <ファイル>`、Python・Flutter・両方を選択、新規インストールか更新かを表示；アニメーション付き、x86_64/ARM64 を自動選択 |
 | macOS – 両プログラム | `…-macOS-Setup.dmg` | 両アプリを 1 つのディスクイメージに：必要なものを*アプリケーション*へドラッグ |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
@@ -26,7 +26,7 @@
 - **Windows Setup：** ダブルクリックし、Windows の確認（UAC）を承認して、*完了*まで*次へ*をクリックします。後で新しい Setup を実行すると、そのまま更新されます。ライセンスとフォルダーのページは省略され、*デスクトップのショートカットを残す* だけが表示されます（今ショートカットがデスクトップにあればチェック済み。外すと削除）。プログラムが実行中なら、Setup はまず尋ねてから終了させます（穏やかに、6 秒後は強制的に）。
 - **Windows セットアップ（アニメーション）：** `…-Windows-Setup.exe` はプログラムごとに新規インストールか更新かを表示し、実行中のプログラムを先に終了して、ファイル一覧をライブ表示しながらコピーします。アニメーションを起動できない場合（または `/VERYSILENT`）は従来のウィザードが動きます。表のその他のファイル（個別セットアップ、ポータブル、macOS、Linux）はすべてリリースページの `…-All-Files.zip` に入っています。
 - **見やすくなったリリースページ (3.9.4):** プラットフォームごとに 1 行で、Setup と Portable の枠が並びます。新しく、両方のプログラムが入った `…-Portable.zip` をプラットフォームごとに用意しました。Mac と iPhone のファイルはリリース後に追加されます。
-- **Linux Setup（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run`（ARM64：`…-Linux-arm64-Setup.run`）。各プログラムの新規インストール／更新を表示し、どれを入れるか尋ね（ウィンドウまたはテキストメニュー）、起動中のプログラムを先に閉じてホームフォルダーにインストールします（`sudo` 不要）。質問なし：`--yes --all`（または `--python` / `--flutter`）。
+- **Linux Setup（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`。4.0.3 からは x86_64 と ARM64 で 1 つのファイルになり、Windows と同じアニメーション付きウィンドウが開きます。デスクトップがない場合やウィンドウを開けない場合は、簡単なメニューが尋ねます（`--classic` で常にこのメニュー）。各プログラムの新規インストール／更新を表示し、どれを入れるか尋ね（ウィンドウまたはテキストメニュー）、起動中のプログラムを先に閉じてホームフォルダーにインストールします（`sudo` 不要）。質問なし：`--yes --all`（または `--python` / `--flutter`）。
 - **Windows Portable:** `.exe` をダブルクリック。SmartScreen が警告することがあります（「不明な発行元」）――*詳細情報 → 実行*。
 - **macOS:** `.dmg` を開き、アプリを*アプリケーション*へドラッグ。初回起動：右クリック → **開く**（Apple の署名がないため）。またはターミナルで：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

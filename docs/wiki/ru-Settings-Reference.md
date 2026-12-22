@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | Отдельно для каждого аккаунта: `lists` = Завершённые игры, `free` = История Free Packages, `targets` = Настройки времени игры и достижений, `library` = Исключения и фильтры библиотеки |
 | `account_start_steam` / `account_silent` / `account_go_online` | вкл / вкл / вкл | Затем снова запустить Steam / Запускать Steam свёрнутым / Отключать автономный режим Steam для аккаунта |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | выкл / 60 / 120 / 10 | Принудительно завершить Steam, если он не закрывается (облачные сохранения могут быть неполными) / Сколько секунд ждать закрытия Steam / Сколько секунд ждать входа / Сколько копий хранить (0 = все) |
+| `shots_show` | `all` | Скриншоты: `all` = Все изображения, `local` = Только незагруженные, `uploaded` = Только загруженные, `unlisted` = Только те, которых нет в списке Steam |
+| `shots_sort` | `newest` | Скриншоты – Порядок: `newest` = Сначала новые, `oldest` = Сначала старые, `largest` = Сначала большие, `smallest` = Сначала маленькие |
+| `shots_double` / `workshop_double` | `open` / `web` | Двойной щелчок: `open` = Открыть, `folder` = Открыть папку, `steam` = Менеджер скриншотов Steam / `web` = Страница Мастерской, `steam` = Открыть в Steam, `folder` = Открыть папку |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / вкл / выкл | Ширина превью в пикселях / Читать при открытии страницы / Показывать все аккаунты Steam на этом ПК |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / вкл / вкл | Экспорт: `zip` = Один файл ZIP, `folder` = Папка / Называть файлы по игре и дате / Отдельная папка для каждой игры |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | Добавление изображений: `file` = Использовать дату файла, `now` = Использовать сегодняшнюю дату / Качество JPG в процентах / Длинная сторона в пикселях (0 = сколько позволяет Steam) |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | Папка резервных копий / Сколько копий хранить (0 = все) |
+| `workshop_show` / `workshop_titles` | `all` / вкл | Мастерская: `all` = Все предметы, `outdated` = Только ждущие обновления, `problems` = Только с проблемой, `orphan` = Только неустановленные игры / Спрашивать у Steam названия и новейшие версии |
+| `event_mode` | `remind` (`off`, `auto`) | События Steam – Что приложению разрешено: `off` = Ничего, `remind` = Только напоминать (ничего не меняет в Steam), `auto` = Самому проходить список и забирать бесплатные предметы |
+| `event_queue_type` | `new` (`soon`, `releases`) | События Steam – Какой список: `new` = Новое для вас, `soon` = Скоро выйдет, `releases` = Все новинки |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | вкл / выкл / вкл / вкл / вкл | События Steam – Проходить список рекомендаций, когда распродажа что-то за это даёт / И без распродажи (ничего не даёт) / Забирать бесплатный стикер дня, если он есть в распродаже / Сообщение на этом ПК / Сообщение на телефоне |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | События Steam – Часов между проверками [1–48] / Не раньше этого часа (0–23) [0–23] / Не больше списков в день [1–10] / Пауза на игру в секундах [1–60] / Объявлять за столько дней (0 = только в начале) [0–14] / Предупреждать за столько дней до конца (0 = никогда) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | События Steam – Сообщать о: `sale` = Начало большой распродажи, `open` = Предметы, которые сегодня ещё не получены, `ending` = Конец распродажи с неполученными предметами, `awards` = Steam Awards, `nextfest` = Next Fest с бесплатными демоверсиями, `fest` = Тематические фестивали |
 
 ## Библиотека
 | Ключ | По умолчанию | Значение |
@@ -126,6 +139,26 @@
 | Ключ | По умолчанию | Значение |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | коллекционные карточки |
+| `cards_order` | fewest_drops | Порядок: `fewest_drops` сначала с наименьшим остатком карточек, `most_drops` сначала с наибольшим остатком карточек, `least_played` сначала наименее сыгранные, `most_played` сначала наиболее сыгранные, `name` по названию, `appid` по AppID, `random` случайно (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Разогрев: сначала запускать вместе игры, где меньше этого числа часов (0 = выкл.) / Игр одновременно во время разогрева (4.0.4) |
+| `market_sell_enabled` | off | Разрешить продажу (всегда с предпросмотром и вопросом) (4.0.4) |
+| `market_strategy` | lowest | Правило цены: `lowest` как самое дешёвое предложение, `undercut` чуть ниже самого дешёвого предложения, `median` медиана последних продаж, `higher` большее из предложения и медианы (4.0.4) |
+| `market_undercut` | 1 | Снизить на (сотые) (4.0.4) |
+| `market_adjust_percent` | 0 | Повысить или понизить цену (%) (4.0.4) |
+| `market_min_price` | 0.05 | Минимальная цена для покупателя (4.0.4) |
+| `market_review_above` | 2 | Выше этой цены только по одному (0 = выкл.) (4.0.4) |
+| `market_keep_copies` | 1 | Сколько экземпляров каждого предмета оставлять (4.0.4) |
+| `market_keep_foil` | on | Никогда не продавать металлические карточки (4.0.4) |
+| `market_kinds` | card | «Предложить» выбирает: `card` Карточка, `foil` Металлическая карточка, `booster` Набор карточек, `background` Фон, `emoticon` Смайлик, `gems` Самоцветы, `other` Другое (4.0.4) |
+| `market_exclude` | "" | Никогда не продавать предметы этих игр (AppID) (4.0.4) |
+| `market_daily_items` | 50 | Не больше штук в день (0 = без ограничения) (4.0.4) |
+| `market_daily_value` | 0 | Не больше суммы в день (0 = без ограничения) (4.0.4) |
+| `market_price_pause` | 4 | Пауза между ценами (секунды) (4.0.4) |
+| `market_sell_pause` | 5 | Пауза между продажами (секунды) (4.0.4) |
+| `market_backoff_minutes` | 5 | Ожидание после «слишком много запросов» (минуты) (4.0.4) |
+| `market_price_hours` | 12 | Использовать цену в течение (часов) (4.0.4) |
+| `market_currency` | 3 | Валюта, пока кошелёк неизвестен (4.0.4) |
+| `market_destroy_enabled` | off | Разрешить самоцветы и значки (необратимо) (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

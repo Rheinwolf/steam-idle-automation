@@ -34,6 +34,19 @@
 | `account_parts` | `lists, free, targets, library` | 每个账户分开保存: `lists` = 已完成的游戏, `free` = Free Packages 历史, `targets` = 游戏时长和成就设置, `library` = 排除项和库筛选 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 开 / 开 / 开 | 之后重新启动 Steam / 最小化启动 Steam / 为该账户关闭 Steam 离线模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 关 / 60 / 120 / 10 | Steam 无法关闭时强制结束（云存档可能不完整） / 等待 Steam 关闭的秒数 / 等待登录的秒数 / 保留的备份数（0 = 全部） |
+| `shots_show` | `all` | 截图: `all` = 所有图片, `local` = 仅未上传的, `uploaded` = 仅已上传的, `unlisted` = 仅 Steam 列表中缺少的 |
+| `shots_sort` | `newest` | 截图 – 顺序: `newest` = 最新的在前, `oldest` = 最旧的在前, `largest` = 最大的在前, `smallest` = 最小的在前 |
+| `shots_double` / `workshop_double` | `open` / `web` | 双击: `open` = 打开, `folder` = 打开文件夹, `steam` = Steam 截图管理器 / `web` = 创意工坊页面, `steam` = 在 Steam 中打开, `folder` = 打开文件夹 |
+| `shots_thumb_size` / `shots_autoscan` / `shots_all_accounts` | `160` / 开 / 关 | 预览宽度（像素） / 打开页面时读取 / 显示这台电脑上的所有 Steam 账户 |
+| `shots_export_kind` / `shots_export_readable` / `shots_export_folders` | `zip` / 开 / 开 | 导出: `zip` = 一个 ZIP 文件, `folder` = 一个文件夹 / 按游戏和日期命名文件 / 每个游戏一个文件夹 |
+| `shots_add_date` / `shots_add_quality` / `shots_add_max_side` | `file` / `90` / `0` | 添加图片: `file` = 使用文件的日期, `now` = 使用今天的日期 / JPG 质量（百分比） / 最长边（像素，0 = Steam 允许的最大值） |
+| `shots_backup_dir` / `shots_backup_keep` | "" / `20` | 备份文件夹 / 保留的备份数（0 = 全部） |
+| `workshop_show` / `workshop_titles` | `all` / 开 | 创意工坊: `all` = 所有物品, `outdated` = 仅等待更新的, `problems` = 仅有问题的, `orphan` = 仅未安装的游戏 / 向 Steam 查询名称和最新版本 |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活动 – 允许应用做什么: `off` = 什么都不做, `remind` = 仅提醒（不更改 Steam 上的任何内容）, `auto` = 自动浏览队列并领取免费物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活动 – 哪个队列: `new` = 为您推荐的新品, `soon` = 即将推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活动 – 两次检查之间的小时数 [1–48] / 不早于这个钟点（0–23） [0–23] / 每天最多队列数 [1–10] / 每个游戏的停顿秒数 [1–60] / 提前多少天预告（0 = 仅开始时） [0–14] / 结束前多少天提醒（0 = 从不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活动 – 提醒内容: `sale` = 大型特卖开始, `open` = 今天尚未领取的物品, `ending` = 特卖即将结束且仍有物品未领, `awards` = Steam 大奖, `nextfest` = 提供免费试玩的 Next Fest, `fest` = 主题游戏节 |
 
 ## 库
 | 键 | 默认值 | 含义 |
@@ -126,6 +139,26 @@
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集换式卡牌 |
+| `cards_order` | fewest_drops | 顺序: `fewest_drops` 剩余掉落最少的优先, `most_drops` 剩余掉落最多的优先, `least_played` 游玩最少的优先, `most_played` 游玩最多的优先, `name` 按名称, `appid` 按 AppID, `random` 随机 (4.0.4) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 预热：先一起运行低于此小时数的游戏（0 = 关闭） / 预热时同时运行的游戏数 (4.0.4) |
+| `market_sell_enabled` | off | 允许出售（始终有预览和确认） (4.0.4) |
+| `market_strategy` | lowest | 价格规则: `lowest` 与最低报价相同, `undercut` 略低于最低报价, `median` 近期成交的中位数, `higher` 报价与中位数中较高者 (4.0.4) |
+| `market_undercut` | 1 | 低于最低价（百分之一单位） (4.0.4) |
+| `market_adjust_percent` | 0 | 提高或降低价格（%） (4.0.4) |
+| `market_min_price` | 0.05 | 买家支付的最低价格 (4.0.4) |
+| `market_review_above` | 2 | 高于此价格只能逐件出售（0 = 关闭） (4.0.4) |
+| `market_keep_copies` | 1 | 每种物品保留的数量 (4.0.4) |
+| `market_keep_foil` | on | 从不出售闪亮卡牌 (4.0.4) |
+| `market_kinds` | card | “推荐选择”包括: `card` 卡牌, `foil` 闪亮卡牌, `booster` 补充包, `background` 背景, `emoticon` 表情, `gems` 宝石, `other` 其他 (4.0.4) |
+| `market_exclude` | "" | 从不出售这些游戏的物品（AppID） (4.0.4) |
+| `market_daily_items` | 50 | 每天最多件数（0 = 不限） (4.0.4) |
+| `market_daily_value` | 0 | 每天最多金额（0 = 不限） (4.0.4) |
+| `market_price_pause` | 4 | 价格查询间隔（秒） (4.0.4) |
+| `market_sell_pause` | 5 | 出售间隔（秒） (4.0.4) |
+| `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (4.0.4) |
+| `market_price_hours` | 12 | 价格有效时间（小时） (4.0.4) |
+| `market_currency` | 3 | 钱包未知时使用的货币 (4.0.4) |
+| `market_destroy_enabled` | off | 允许宝石和徽章操作（无法撤销） (4.0.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
