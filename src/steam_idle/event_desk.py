@@ -135,9 +135,12 @@ class EventDesk:
                 self.log(text)
                 if did or out.report.error:
                     texts.append(text)
-        elif out.overview.error and out.overview.error != self.problem:
-            self.log(t("ev_err_" + out.overview.error))
-        elif manual:
+        if out.overview.error and not (out.report is not None and out.report.error):
+            if out.overview.error != self.problem:  # the look failed, there was nothing to run
+                self.log(t("ev_err_" + out.overview.error))
+                if out.report is not None:
+                    texts.append(t("ev_err_" + out.overview.error))
+        elif manual and out.report is None:
             self.log(eh.overview_lines(t, out.overview, time.time(), signed_in=self.signed_in)[0])
         self.problem = out.overview.error or (out.report.error if out.report is not None else "")
         for n in out.notices:

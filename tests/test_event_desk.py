@@ -80,6 +80,14 @@ class DeskTest(unittest.TestCase):
             self.finish(desk)
         self.assertEqual(len(self.lines), 2)
 
+    def test_failed_look_in_automatic_mode_is_reported(self):
+        bad = eh.Outcome(eh.Overview(error=eh.CHANGED), (), eh.Report())
+        desk = self.desk(bad, bad)
+        for now in (0.0, 100.0):
+            desk.tick(now)
+            self.finish(desk)
+        self.assertEqual((len(self.lines), len(self.pc)), (1, 1))
+
     def test_not_while_the_account_changes_and_once_a_minute(self):
         desk = self.desk(eh.Outcome(eh.Overview()))
         self.blocked = True

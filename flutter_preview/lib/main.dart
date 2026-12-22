@@ -27,6 +27,8 @@ import 'core/card_farming.dart';
 import 'core/free_watch.dart';
 import 'accounts_card.dart';
 import 'core/account_switch.dart';
+import 'core/event_helper.dart';
+import 'events_card.dart';
 import 'core/game_cheats.dart';
 import 'core/other_device.dart';
 import 'core/safe_store.dart';
@@ -444,6 +446,20 @@ class _PreviewShellState extends State<PreviewShell>
   int _accGen = 0; // a new number rebuilds the cards that belong to one account
   bool _accRecovered = false;
   DateTime? _accNextCheck;
+  // v4.0.5: Steam events
+  late final EventDesk _events = EventDesk(
+    helper: EvHelper(() => _dataDir),
+    login: () => (
+      account: EventDesk.accountOf(_userConfig.freeSteamLoginSecure, _userConfig.steamId),
+      sessionId: _userConfig.freeSessionId,
+      loginSecure: _userConfig.freeSteamLoginSecure,
+      country: _wishCountry,
+    ),
+    log: (text) => _addLog('🎪 $text', tag: 'events'),
+    desktop: (title, text) => _showToast('🎪 $text'),
+    phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
+    blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
+  );
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
@@ -663,6 +679,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
+      if (_usingRealSteam) unawaited(_events.tick());
     });
     unawaited(CheatDefinitions.load().then((d) {
       if (mounted) setState(() => _cheatDefs = d);
@@ -991,6 +1008,7 @@ class _PreviewShellState extends State<PreviewShell>
         'pause_until': _freeClaimPauseUntil == null ? null : _freeClaimPauseUntil!.millisecondsSinceEpoch ~/ 1000,
       },
       'active': active,
+      'steam_events': _events.status(),
     };
   }
 
@@ -2618,6 +2636,7 @@ class _PreviewShellState extends State<PreviewShell>
     _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
+    _events.dispose();
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -3325,6 +3344,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_playtimeRunning) await _togglePlaytimeBatch();
     if (_achRunning) await _toggleAchBatch();
     _cardFarmer?.stop();
+    _events.stop();
     if (_freeRunning) await _toggleFreeAutoClaim();
     _scanningFreeStore = false;
   }
@@ -3351,7 +3371,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       bool waiting() =>
           owners.any((o) => _workerMgr.activeCountForOwner(o) > 0) ||
-          _accRunning.isNotEmpty || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
+          _accRunning.isNotEmpty || _events.running || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
       final until = DateTime.now().add(const Duration(seconds: 90));
       while (waiting() && DateTime.now().isBefore(until)) {
         await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -7509,6 +7529,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
+          _events.setOptions(userState.config.events ?? EvOptions.defaults);
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
           _odShowNumbers();
@@ -15861,6 +15882,19 @@ class _PreviewShellState extends State<PreviewShell>
               busy: _accBusy,
               status: _accStatus,
               generation: _accGen,
+            ),
+          ]),
+          // Card 14 (v4.0.5): Steam events
+          _settingsCard(p, '🎪 ${evT('ev_title')}', [
+            EventsCard(
+              palette: p,
+              desk: _events,
+              onOptions: (patch) {
+                _events.setOptions(_events.options.patched(patch));
+                _saveUiPref(_events.options.toConfig());
+              },
+              confirm: (message) => _confirm(title: evT('ev_title'), message: message),
+              openUrl: _openWebUrl,
             ),
           ]),
           ]),

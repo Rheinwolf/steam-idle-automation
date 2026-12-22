@@ -120,5 +120,7 @@ final class CoreTests: XCTestCase {
         var p = AppPrefs(); p.notifyStarted = true
         XCTAssertNotNil(Background.text(e, prefs: p))
         XCTAssertNotNil(Background.text(RemoteEvent(["kind": "game_finished", "name": "TF2"])))
+        XCTAssertEqual(Background.text(RemoteEvent(["kind": "notice", "text": "Winter Sale"])), "Winter Sale")
+        XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
     }
 }
