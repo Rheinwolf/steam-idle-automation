@@ -288,6 +288,7 @@ steam-idle serve playtime
 | 1.7.0 | Todas as novas funções testadas juntas: vagas compartilhadas, janelas pequenas e restos de textos em alemão corrigidos | ✅ |
 | 1.7.1 | Janela de atualização com todo o registro de alterações no seu idioma; versões incompletas são puladas | ✅ |
 | 1.7.2 | Janela nova: rolagem fluida, filtros sem espera, imagens carregadas antes; os jogos continuam ao trocar de janela | ✅ |
+| 1.7.3 | O Setup atualiza enquanto os jogos estão rodando | ✅ |
 
 ## Comunidade
 

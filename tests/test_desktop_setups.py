@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -151,7 +152,7 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertIn("--version 9.9.9 --arch " + ("arm64" if ARCH == "arm64" else "x64"), args)
         status = (self.home / "status").read_text().splitlines()
         self.assertEqual([line.split("|")[0] for line in status], ["python", "flutter"])
-        self.assertTrue(all(len(line.split("|")) == 7 for line in status), status)
+        self.assertTrue(all(len(line.split("|")) == 8 for line in status), status)
         self.assertEqual(status[0].split("|")[1], "")
         phases = [line for line in (self.home / "engine").read_text().splitlines() if line.startswith("@phase")]
         self.assertEqual(phases, ["@phase copy", "@phase register"])
@@ -182,6 +183,57 @@ class LinuxRunSetupTest(unittest.TestCase):
         self._run("--yes", "--python")
         self.assertIsNotNone(window.wait(timeout=5))
         self.assertIsNone(bridge.poll())
+
+    def _live_program(self, answer: str) -> tuple[subprocess.Popen, subprocess.Popen]:
+        """A pretend window that knows the conversation of setup_live.py, and a pretend game."""
+        self._run("--yes", "--python")
+        exe = self.home / ".local/share/steam-idle-automation/SteamIdleAutomation"
+        log = self.home / "window.log"
+        exe.write_text(f"""#!/usr/bin/env bash
+{{  # read as a whole: the file is replaced while it runs
+if [ "${{1:-}}" = --worker ]; then while :; do sleep 0.2; done; fi
+d="$(dirname "$0").sia-live"; mkdir -p "$d"; touch "$d/Live-$$"
+while [ ! -s "$d/request.json" ]; do sleep 0.05; done
+token="$(sed 's/.*"token":"\\([0-9A-Za-z]*\\)".*/\\1/' "$d/request.json")"
+{answer}
+touch "$d/Ready-$$-$token"
+while [ -e "$d/request.json" ]; do sleep 0.05; done
+echo "back, version $(cat "$(dirname "$0")/.sia-version")" > "{log}"
+rm -rf "$d"
+exit
+}}
+""", encoding="utf-8")
+        game = subprocess.Popen([str(exe), "--worker"])
+        window = subprocess.Popen([str(exe)])
+        for proc in (game, window):
+            self.addCleanup(proc.wait)
+            self.addCleanup(proc.kill)
+        live = Path(f"{exe.parent}.sia-live") / f"Live-{window.pid}"
+        for _ in range(100):
+            if live.exists():
+                break
+            time.sleep(0.05)
+        (exe.parent / ".sia-version").write_text("9.9.8\n")
+        return window, game
+
+    def test_running_program_is_updated_without_stopping_its_games(self):
+        window, game = self._live_program('touch "$d/Heard-$$-$token"')
+        out = self._run("--yes", "--python")
+        self.assertIn("keep running", out)
+        self.assertEqual(window.wait(timeout=5), 0)
+        self.assertEqual((self.home / "window.log").read_text(), "back, version 9.9.9\n")
+        self.assertIsNone(game.poll())
+
+    def test_switched_off_or_refused_the_program_is_closed_as_before(self):
+        window, game = self._live_program("exit_soon=1")
+        self._run("--yes", "--python", "--close")
+        self.assertNotEqual(window.wait(timeout=5), 0)
+        self.assertIsNotNone(game.wait(timeout=5))
+        window, game = self._live_program('touch "$d/Heard-$$-$token"; sleep 1; rm "$d/Heard-$$-$token"; sleep 60')
+        self.assertIn("closed as before", self._run("--yes", "--python"))
+        self.assertNotEqual(window.wait(timeout=5), 0)
+        self.assertIsNotNone(game.wait(timeout=5))
+        self.assertFalse((self.home / ".local/share/steam-idle-automation.sia-live/request.json").exists())
 
 
 class MacSetupNamesTest(unittest.TestCase):

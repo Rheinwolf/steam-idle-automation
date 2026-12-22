@@ -25,11 +25,11 @@ String linuxName([String? osRelease]) {
   }
 }
 
-/// `kind|version|folder|running|desktop|bytes|files` from `setup.sh --status`.
+/// `kind|version|folder|running|desktop|bytes|files|live` from `setup.sh --status`.
 /// The version is empty when the program is not installed, `?` when unknown.
 AppState? parseStatusLine(String line) {
   final p = line.trim().split('|');
-  if (p.length != 7) return null;
+  if (p.length != 8) return null;
   final kind = AppKind.values.where((k) => k.name == p[0]).firstOrNull;
   if (kind == null) return null;
   final installed = p[1].isNotEmpty;
@@ -42,6 +42,7 @@ AppState? parseStatusLine(String line) {
     desktopShortcut: p[4] == '1',
     setupBytes: int.tryParse(p[5]) ?? 0,
     expectedFiles: int.tryParse(p[6]) ?? 0,
+    live: p[7] == '1',
   );
 }
 
@@ -81,6 +82,7 @@ class LinuxBackend extends SetupBackend {
     '--engine',
     app.kind.name,
     desktopIcon ? '--desktop' : '--no-desktop',
+    if (!keepGames) '--close',
   ];
 
   @override

@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [1.7.3] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +6 (`test/setup_live_test.dart`)
+
 ## [1.7.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

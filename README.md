@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 1.7.0 | All new functions tested together: shared places, small windows and leftover German texts fixed | ✅ |
 | 1.7.1 | Update window with the whole change log in your language; unfinished releases are skipped | ✅ |
 | 1.7.2 | New window: smooth scrolling, filters without waiting, pictures read ahead; games keep running when you change the window | ✅ |
+| 1.7.3 | The Setup updates while games are running | ✅ |
 
 ## For developers
 

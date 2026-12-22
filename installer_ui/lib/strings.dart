@@ -54,6 +54,10 @@ class S {
   String stateSame(String v) => _('Reinstall $v', '$v neu installieren');
   String stateNewer(String v) => _('Installed: $v (newer)', 'Installiert: $v (neuer)');
   String get running => _('Running – will be closed briefly', 'Läuft – wird kurz beendet');
+  String get runningLive => _('Running – games keep going', 'Läuft – Spiele laufen weiter');
+  String get keepGames => _('Games keep running', 'Spiele laufen weiter');
+  String get keepGamesOn => _('only the window restarts', 'nur das Fenster startet neu');
+  String get keepGamesOff => _('they are stopped for the update', 'sie werden fürs Update gestoppt');
   String get notSelected => _('Will not be touched', 'Bleibt unverändert');
   String get desktopIcon => _('Shortcut on the desktop', 'Verknüpfung auf dem Desktop');
   String desktopIconFor(String app) => _('Desktop shortcut $app', 'Desktop-Verknüpfung $app');
@@ -94,6 +98,7 @@ class S {
   String get phaseWaiting => _('Waiting', 'Wartet');
   String get phasePrepare => _('Preparing', 'Vorbereiten');
   String get phaseClose => _('Closing the running program', 'Laufendes Programm wird beendet');
+  String get phaseHandover => _('Games keep running, the window steps aside', 'Spiele laufen weiter, das Fenster macht Platz');
   String get phaseCopy => _('Copying files', 'Dateien werden kopiert');
   String get phaseRegister => _('Shortcuts & uninstaller', 'Verknüpfungen & Deinstaller');
   String get phaseDone => _('Done', 'Fertig');
@@ -112,6 +117,7 @@ class S {
   );
   String get start => _('Start', 'Starten');
   String get started => _('Started', 'Gestartet');
+  String get backAgain => _('Running again', 'Läuft wieder');
   String get installedOk => _('installed', 'installiert');
   String get updatedOk => _('updated', 'aktualisiert');
   String get confirmCancel => _('Really cancel the Setup?', 'Setup wirklich abbrechen?');
