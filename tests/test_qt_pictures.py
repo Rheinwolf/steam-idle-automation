@@ -91,6 +91,11 @@ class LibraryPicturesTest(unittest.TestCase):
         self.assertLess(self.color_of_first().green(), 30)
         fixed = [u for u in self.asked if u.endswith("header.jpg")]
         self.assertLess(len(fixed), 60)
+        # every row on the screen, not only the last ones that were looked for on the disk
+        rows = self.page.table.rowAt(self.page.table.viewport().height() - 1) + 1
+        self.assertGreater(rows, 12)                # more than are read from the disk in one go
+        for appid in range(100, 100 + rows):
+            self.assertTrue(any(f"/{appid}/" in u for u in fixed), appid)
         self.assertEqual(len(fixed), len(set(fixed)))
 
     def test_switched_off_nothing_is_loaded_or_painted(self):
