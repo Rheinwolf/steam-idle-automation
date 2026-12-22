@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | Partidas guardadas en texto claro, menú de trucos para 20 juegos, mods desde su propio repositorio de GitHub (solo juegos sin conexión) | ✅ |
 | 4.0.1 | Nueva ventana de Python (Qt) con diseños, luz giratoria y desplazamiento suave; la ventana clásica sigue disponible | ✅ |
 | 4.0.2 | Cambiar entre tus propias cuentas de Steam sin contraseña; cada cuenta con sus listas y ajustes | ✅ |
+| 4.0.5 | Ayudante para los eventos de Steam: qué regalan las rebajas, qué falta, fechas y avisos; lista de descubrimientos si lo pides | ✅ |
+| 4.0.6 | Gestionar capturas (copia, restaurar, exportar, añadir) y archivos de Workshop, incluidos los restos de juegos desinstalados | ✅ |
 | 4.0.7 | Objetivo «lo que se tarda en terminar el juego» (IGDB o tiempos propios) con columna en la biblioteca | ✅ |
 | 4.0.8 | 100 % más rápidos de la biblioteca, búsqueda de guía para cada logro, gráfico de tus desbloqueos | ✅ |
 

@@ -24,6 +24,23 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Nieuwe kolom:** De bibliotheek toont deze tijd naast de gespeelde uren zodra die bekend is. Je kunt erop sorteren, erin zoeken en de kolom uitzetten.
 - **Goed om te weten:** Het IGDB-deel is getest met nagemaakte antwoorden, nog niet met een echte sleutel. Spellen zonder tijd worden overgeslagen of nemen de vaste doelspeeltijd, wat je wilt. Opties: `beat_*` in `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Toegevoegd – Screenshots en Workshop-bestanden in één venster
+- **Alle screenshots op deze pc:** per spel gesorteerd, met voorbeeld, zoeken, filters en grootte. De spelnamen komen van je pc, dus het werkt ook offline.
+- **Verwijderen met vangnet:** Steam moet gesloten zijn, het programma vraagt eerst en elke afbeelding gaat in een back-up-ZIP. Eén klik haalt alles terug, ook de vermelding in de lijst van Steam.
+- **Exporteren en toevoegen:** bewaar afbeeldingen als ZIP of map met leesbare namen, of zet je eigen PNG- en JPG-afbeeldingen in de screenshotlijst van Steam. Het programma uploadt en publiceert niets, dat doe je zelf in Steam.
+- **Workshop:** elk gedownload item met naam, grootte en toestand: actueel, nieuwere versie wacht, ontbreekt, uit de Workshop verwijderd. Resten van spellen die niet meer geïnstalleerd zijn gaan na een vraag naar de prullenbak.
+- **Opties:** `shots_*` en `workshop_*` in `config.json`. Tot nu toe alleen getest met verzonnen Steam-mappen, niet met een echte.
+
+## [4.0.5] – 2026-12-22
+
+### Toegevoegd – Hulp voor Steam-evenementen
+- **Wat loopt er en wat staat nog open:** *Instellingen → Steam-evenementen* toont de huidige Steam-uitverkoop, hoeveel van de gratis items je al hebt, wat er vandaag is gedaan en de data van de volgende uitverkopen, festivals en Next Fest.
+- **Eerst alleen een herinnering:** standaard laat het programma het je alleen weten, op deze pc en op de telefoon, en elk bericht komt één keer. Als je het toestaat, loopt het elke dag je ontdekkingslijst door, maar alleen zolang de uitverkoop er iets voor geeft en met een pauze na elk spel. Ook de gratis sticker van de dag neemt het mee, als die er is.
+- **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
+- **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
+
 ## [4.0.2] – 2026-12-21
 
 ### Toegevoegd – Zonder wachtwoord wisselen tussen je eigen Steam-accounts

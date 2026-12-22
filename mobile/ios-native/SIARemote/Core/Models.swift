@@ -177,7 +177,9 @@ struct GamePage { var total: Int; var offset: Int; var items: [Game] }
 struct RemoteEvent {
     var seq = 0, time = 0, appid = 0, count = 0
     var kind = "", name = "", mode = ""
+    var text = ""  // a ready-made message of the PC program (kind "notice"), in its language
     init(_ j: JSON) {
+        text = J.s(j["text"])
         seq = J.i(j["seq"]); time = J.i(j["time"]); kind = J.s(j["kind"]); appid = J.i(j["appid"])
         name = J.s(j["name"]); mode = J.s(j["mode"]); count = J.i(j["count"])
     }

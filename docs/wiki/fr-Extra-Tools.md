@@ -47,6 +47,20 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Après le changement**, rien ne démarre par défaut ; au choix, ce qui tournait avant ou ce qui tournait en dernier sur ce compte. Sous *Avancé* : temps d'attente, nombre de sauvegardes, mode hors ligne, Steam réduit au démarrage, noms de connexion (`account_*` dans `config.json`).
 - Ajouter un compte : dans Steam, choisissez « Changer de compte » (pas « Se déconnecter »), connectez-vous une fois et cochez « Se souvenir de moi ».
 
+## 🎪 Événements Steam (4.0.5)
+- **Ce qui est en cours et ce qui reste :** *Paramètres → Événements Steam* montre les soldes Steam du moment, combien de leurs objets gratuits tu as déjà, ce qui a été fait aujourd'hui et les dates des prochaines soldes, des festivals et du Next Fest.
+- **D'abord un simple rappel :** par défaut, le programme te prévient seulement, sur ce PC et sur le téléphone, et chaque message n'arrive qu'une fois. Si tu l'autorises, il parcourt chaque jour ta liste de découvertes, mais seulement tant que les soldes donnent quelque chose pour cela et avec une pause après chaque jeu. Il prend aussi l'autocollant gratuit du jour s'il y en a un.
+- **Jamais d'argent, de points ni de votes :** rien n'est acheté, aucun point n'est dépensé, et ton vote aux Steam Awards reste le tien. Les jeux de la liste comptent ensuite comme vus. Si Steam change quelque chose, le programme le dit et s'arrête au lieu de deviner.
+- **Beaucoup d'options** sous *Avancé* : quelle liste, combien par jour, pause, heure, quels messages, combien de jours avant (`event_*` dans `config.json`). Les deux programmes partagent la progression, rien n'est fait deux fois. Vérifié avec un Steam simulé ; les étapes avec connexion n'ont pas encore tourné sur un vrai compte.
+- Le téléphone a besoin de l'application 4.0.5 et affiche le message dans la langue du programme PC. L'assistant fonctionne dans les fenêtres des deux programmes, pas en mode serveur.
+
+## 📸 Captures d'écran et fichiers du Workshop dans une seule fenêtre (4.0.6)
+- **Toutes les captures de ce PC :** triées par jeu, avec aperçu, recherche, filtres et taille. Les noms des jeux viennent de ton PC, cela fonctionne donc aussi hors ligne.
+- **Supprimer sans risque :** Steam doit être fermé, le programme demande d'abord, et chaque image va dans une sauvegarde ZIP. Un clic ramène tout, y compris l'entrée dans la liste de Steam.
+- **Exporter et ajouter :** enregistre les images en ZIP ou dans un dossier avec des noms lisibles, ou place tes propres images PNG et JPG dans la liste de captures de Steam. Le programme n'envoie et ne publie rien, tu le fais toi-même dans Steam.
+- **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
+- **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
+
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

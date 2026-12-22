@@ -130,6 +130,13 @@ void main() {
     expect(BeatTimes.loadCache(dir.path)[1000]!.main, 2.0);
   });
 
+  test('a damaged file of own times comes back from its backup', () async {
+    await BeatTimes.saveOwn(dir.path, {10: 1.5});
+    await BeatTimes.saveOwn(dir.path, {10: 2.5});
+    File('${dir.path}/${BeatTimes.ownFile}').writeAsStringSync('{broken');
+    expect(await BeatTimes.loadOwn(dir.path), {10: 1.5});
+  });
+
   test('the target decides how long a game runs', () {
     final skip = AppConfig(targetMode: 'beat', skipAboveHours: 5);
     final fixed = AppConfig(

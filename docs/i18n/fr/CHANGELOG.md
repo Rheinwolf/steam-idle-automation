@@ -24,6 +24,23 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Nouvelle colonne :** La bibliothèque affiche ce temps à côté des heures jouées dès qu'il est connu. La colonne se trie, se filtre et se désactive.
 - **Bon à savoir :** La partie IGDB a été testée avec des réponses simulées, pas encore avec une vraie clé. Les jeux sans temps sont ignorés ou prennent le temps de jeu cible fixe, au choix. Options : `beat_*` dans `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Ajouté – Captures d'écran et fichiers du Workshop dans une seule fenêtre
+- **Toutes les captures de ce PC :** triées par jeu, avec aperçu, recherche, filtres et taille. Les noms des jeux viennent de ton PC, cela fonctionne donc aussi hors ligne.
+- **Supprimer sans risque :** Steam doit être fermé, le programme demande d'abord, et chaque image va dans une sauvegarde ZIP. Un clic ramène tout, y compris l'entrée dans la liste de Steam.
+- **Exporter et ajouter :** enregistre les images en ZIP ou dans un dossier avec des noms lisibles, ou place tes propres images PNG et JPG dans la liste de captures de Steam. Le programme n'envoie et ne publie rien, tu le fais toi-même dans Steam.
+- **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
+- **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
+
+## [4.0.5] – 2026-12-22
+
+### Ajouté – Assistant pour les événements Steam
+- **Ce qui est en cours et ce qui reste :** *Paramètres → Événements Steam* montre les soldes Steam du moment, combien de leurs objets gratuits tu as déjà, ce qui a été fait aujourd'hui et les dates des prochaines soldes, des festivals et du Next Fest.
+- **D'abord un simple rappel :** par défaut, le programme te prévient seulement, sur ce PC et sur le téléphone, et chaque message n'arrive qu'une fois. Si tu l'autorises, il parcourt chaque jour ta liste de découvertes, mais seulement tant que les soldes donnent quelque chose pour cela et avec une pause après chaque jeu. Il prend aussi l'autocollant gratuit du jour s'il y en a un.
+- **Jamais d'argent, de points ni de votes :** rien n'est acheté, aucun point n'est dépensé, et ton vote aux Steam Awards reste le tien. Les jeux de la liste comptent ensuite comme vus. Si Steam change quelque chose, le programme le dit et s'arrête au lieu de deviner.
+- **Beaucoup d'options** sous *Avancé* : quelle liste, combien par jour, pause, heure, quels messages, combien de jours avant (`event_*` dans `config.json`). Les deux programmes partagent la progression, rien n'est fait deux fois. Vérifié avec un Steam simulé ; les étapes avec connexion n'ont pas encore tourné sur un vrai compte.
+
 ## [4.0.2] – 2026-12-21
 
 ### Ajouté – Changer de compte Steam sans mot de passe

@@ -12,7 +12,17 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ## [4.0.7] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **Testler:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
+## [4.0.6] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
+
+## [4.0.5] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
 ## [4.0.2] – 2026-12-21
 

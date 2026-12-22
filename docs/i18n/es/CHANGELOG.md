@@ -24,6 +24,23 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Nueva columna:** La biblioteca muestra este tiempo junto a las horas jugadas en cuanto se conoce. Se puede ordenar, buscar y desactivar.
 - **Conviene saber:** La parte de IGDB se probó con respuestas simuladas, todavía no con una clave real. Los juegos sin tiempo se omiten o usan el tiempo objetivo fijo, como prefieras. Opciones: `beat_*` en `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Añadido – Capturas de pantalla y archivos de Workshop en una sola ventana
+- **Todas las capturas de este PC:** ordenadas por juego, con vista previa, búsqueda, filtros y tamaño. Los nombres de los juegos salen de tu PC, así que también funciona sin conexión.
+- **Borrar con red de seguridad:** Steam debe estar cerrado, el programa pregunta antes y cada imagen va a una copia ZIP. Un clic lo devuelve todo, incluida la entrada en la lista de Steam.
+- **Exportar y añadir:** guarda imágenes como ZIP o carpeta con nombres legibles, o pon tus propias imágenes PNG y JPG en la lista de capturas de Steam. El programa no sube ni publica nada, eso lo haces tú en Steam.
+- **Workshop:** cada elemento descargado con nombre, tamaño y estado: actualizado, versión más nueva pendiente, falta, retirado de Workshop. Los restos de juegos que ya no están instalados van a la papelera tras preguntar.
+- **Opciones:** `shots_*` y `workshop_*` en `config.json`. Hasta ahora solo probado con carpetas de Steam inventadas, no con una real.
+
+## [4.0.5] – 2026-12-22
+
+### Añadido – Ayudante para los eventos de Steam
+- **Qué hay y qué falta:** *Ajustes → Eventos de Steam* muestra las rebajas actuales de Steam, cuántos de sus objetos gratuitos ya tienes, lo que se hizo hoy y las fechas de las próximas rebajas, festivales y del Next Fest.
+- **Primero, solo un aviso:** por defecto el programa solo te avisa, en este PC y en el móvil, y cada mensaje llega una vez. Si lo permites, recorre cada día tu lista de descubrimientos, pero solo mientras las rebajas den algo por ello y con una pausa después de cada juego. También recoge la pegatina gratis del día si la hay.
+- **Nunca dinero, puntos ni votos:** no se compra nada, no se gastan puntos y tu voto en los Steam Awards sigue siendo tuyo. Los juegos de la lista cuentan después como vistos. Si Steam cambia algo, el programa lo dice y se detiene en lugar de adivinar.
+- **Muchas opciones** en *Avanzado*: qué lista, cuántas al día, pausa, hora, qué avisos, cuántos días antes (`event_*` en `config.json`). Los dos programas comparten el progreso, nada se hace dos veces. Comprobado con un Steam simulado; los pasos con inicio de sesión aún no se han ejecutado en una cuenta real.
+
 ## [4.0.2] – 2026-12-21
 
 ### Añadido – Cambiar entre tus cuentas de Steam sin contraseña

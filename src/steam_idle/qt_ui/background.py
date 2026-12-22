@@ -339,8 +339,9 @@ class Background(QObject):
             live.post(lambda: live.engine.remote_action(action, {}))
         QTimer.singleShot(400, self.ask_status)
 
-    def notify(self, title: str, text: str) -> None:
-        if self.icon is not None and self.hidden:
+    def notify(self, title: str, text: str, always: bool = False) -> None:
+        """``always``: also while the window is only minimized."""
+        if self.icon is not None and (self.hidden or always):
             self.icon.showMessage(title, text, QGuiApplication.windowIcon(), 10_000)
 
     # -- hide, show, close --------------------------------------------------------------------------

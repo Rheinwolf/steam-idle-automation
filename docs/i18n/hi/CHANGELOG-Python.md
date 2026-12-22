@@ -12,7 +12,17 @@
 ## [4.0.7] – 2026-12-22
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **टेस्ट:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+
+## [4.0.6] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
+
+## [4.0.5] – 2026-12-22
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
 ## [4.0.2] – 2026-12-21
 
