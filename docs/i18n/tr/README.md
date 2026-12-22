@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | Anlaşılır oyun kayıtları, 20 oyun için hile menüsü, kendi GitHub deposundan modlar (yalnızca çevrimdışı oyunlar) | ✅ |
 | 4.0.1 | Tasarımlar, dolaşan ışık ve akıcı kaydırma ile yeni Python penceresi (Qt); klasik pencere kullanılabilir kalır | ✅ |
 | 4.0.2 | Kendi Steam hesapların arasında parolasız geçiş; her hesabın kendi listeleri ve ayarları var | ✅ |
+| 4.0.5 | Steam etkinlik yardımcısı: indirimin ücretsiz verdikleri, kalanlar, tarihler ve hatırlatmalar; istenirse keşif listesi | ✅ |
+| 4.0.6 | Ekran görüntülerini (yedekleme, geri getirme, dışa aktarma, ekleme) ve kaldırılmış oyunların kalıntıları dahil Atölye dosyalarını yönetme | ✅ |
 | 4.0.7 | “Oyunu bitirmek için gereken süre kadar” hedefi (IGDB veya kendi sürelerin), kütüphanede sütunla | ✅ |
 
 ## Topluluk

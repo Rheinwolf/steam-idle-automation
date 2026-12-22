@@ -158,7 +158,8 @@ TOOLS: list[dict] = [
         "title": "Status overview",
         "description": "Everything the program's overview shows: library size, the three modes (Playtime, "
                        "Achievements, Free Packages) with running/standby, progress, done/open counts and time left, "
-                       "plus the games running right now. Also says whether you may control the program.",
+                       "plus the games running right now and, as steam_events, the current Steam sale: free items "
+                       "earned / in total, end, coming events. Also says whether you may control the program.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },

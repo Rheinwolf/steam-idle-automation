@@ -82,6 +82,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from .accounts_ui import AccountsMixin
+from .events_ui import EventsMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
@@ -386,11 +387,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -435,7 +436,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, ServerModeMixin):
+class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -495,6 +496,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
+        self._events_init()
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(community=self._community_opener)
         self._other_next_check = 0.0
@@ -1551,6 +1553,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._build_security_group(inner)
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
+        self._build_events_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -2971,6 +2974,10 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
             self._ff_check_play(now)
             self._check_schedule(now)
         self._check_accounts(now)
+        if self._account_busy:
+            self._event_desk.stop()
+        else:
+            self._event_desk.tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4032,6 +4039,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
                      "waiting": counts["waiting"], "claimed": counts["claimed"], "skipped": counts["skipped"],
                      "total": len(entries), "claimed_session": self._free_session_claimed,
                      "pause_reason": "", "pause_until": None},
+            "steam_events": self._event_desk.status(),
             "active": active,
         }
 
@@ -4809,6 +4817,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._editor_apply()
         self._pace_apply()
         self._accounts_apply()
+        self._events_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -13391,6 +13400,8 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if self._event_desk is not None:
+            self._event_desk.stop()
         if getattr(self, "card_farmer", None) is not None:
             self.card_farmer.stop()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
@@ -13770,6 +13781,7 @@ class App(AccountsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindow
         self._editor_apply()
         self._pace_apply()
         self._accounts_apply()
+        self._events_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))

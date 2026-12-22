@@ -17,6 +17,23 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **New column:** The library shows this time next to the hours played as soon as one is known. It can be sorted, searched and switched off.
 - **Good to know:** The IGDB part was tested with imitated answers, not yet with a real key. Games without a time are left out or use the fixed target playtime, as you like. Options: `beat_*` in `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Added – Screenshots and Workshop files in one window
+- **Every screenshot on this PC:** sorted by game, with preview, search, filters and size. The game names come from your PC, so this works offline too.
+- **Deleting with a safety net:** Steam has to be closed, the program asks first, and every picture goes into a backup ZIP. One click brings it all back, including the entry in Steam's list.
+- **Export and add:** save pictures as a ZIP or folder with readable names, or put your own PNG and JPG pictures into Steam's screenshot list. Nothing is uploaded or published by the program, you do that yourself in Steam.
+- **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
+- **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
+
+## [4.0.5] – 2026-12-22
+
+### Added – Steam event helper
+- **What is on and what is still open:** *Settings → Steam events* shows the current Steam sale, how many of its free items you already have, what was done today and the dates of the coming sales, festivals and Next Fest.
+- **A reminder first:** by default the program only tells you, on this PC and on the phone, and every message comes once. If you allow it, it goes through your discovery queue every day, but only while the sale gives something for it and with a pause after every game. It also takes the free sticker of the day if the sale has one.
+- **Never money, points or votes:** nothing is bought, no points are spent, and the vote in the Steam Awards stays yours. Games from the queue count as viewed afterwards. If Steam changes something, the program says so and stops instead of guessing.
+- **Many options** under *Advanced*: which queue, how many per day, pause, time of day, which messages, how many days before (`event_*` in `config.json`). Both programs share the progress, so nothing is done twice. Checked with a simulated Steam; the steps that need a login have not run on a real account yet.
+
 ## [4.0.2] – 2026-12-21
 
 ### Added – Switch between your own Steam accounts without a password

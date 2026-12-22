@@ -27,6 +27,8 @@ import 'core/card_farming.dart';
 import 'core/free_watch.dart';
 import 'accounts_card.dart';
 import 'core/account_switch.dart';
+import 'core/event_helper.dart';
+import 'events_card.dart';
 import 'core/game_cheats.dart';
 import 'core/other_device.dart';
 import 'core/safe_store.dart';
@@ -36,6 +38,7 @@ import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
 import 'core/key_redeem.dart';
 import 'core/l10n.dart';
+import 'core/media_library.dart';
 
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
@@ -70,6 +73,7 @@ import 'core/updater.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
 import 'free_filter_box.dart';
+import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
@@ -447,12 +451,27 @@ class _PreviewShellState extends State<PreviewShell>
   bool _ownPlayPaused = false;
   // v4.0.2: switching between Steam accounts
   AccOptions _accOpts = AccOptions.defaults;
+  MediaOptions _mediaOpts = MediaOptions.defaults; // v4.0.6: screenshots and Workshop
   bool _accBusy = false;
   String _accStatus = '';
   String _accActive = ''; // whose lists this window shows
   int _accGen = 0; // a new number rebuilds the cards that belong to one account
   bool _accRecovered = false;
   DateTime? _accNextCheck;
+  // v4.0.5: Steam events
+  late final EventDesk _events = EventDesk(
+    helper: EvHelper(() => _dataDir),
+    login: () => (
+      account: EventDesk.accountOf(_userConfig.freeSteamLoginSecure, _userConfig.steamId),
+      sessionId: _userConfig.freeSessionId,
+      loginSecure: _userConfig.freeSteamLoginSecure,
+      country: _wishCountry,
+    ),
+    log: (text) => _addLog('🎪 $text', tag: 'events'),
+    desktop: (title, text) => _showToast('🎪 $text'),
+    phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
+    blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
+  );
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
@@ -672,6 +691,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
+      if (_usingRealSteam) unawaited(_events.tick());
     });
     unawaited(CheatDefinitions.load().then((d) {
       if (mounted) setState(() => _cheatDefs = d);
@@ -1000,6 +1020,7 @@ class _PreviewShellState extends State<PreviewShell>
         'pause_until': _freeClaimPauseUntil == null ? null : _freeClaimPauseUntil!.millisecondsSinceEpoch ~/ 1000,
       },
       'active': active,
+      'steam_events': _events.status(),
     };
   }
 
@@ -2729,6 +2750,7 @@ class _PreviewShellState extends State<PreviewShell>
     _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
+    _events.dispose();
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -3025,7 +3047,8 @@ class _PreviewShellState extends State<PreviewShell>
   void _openFolder(String dirPath) {
     if (dirPath.isEmpty) return;
     final dir = Directory(dirPath);
-    if (!dir.existsSync()) {
+    if (!dir.existsSync() && !File(dirPath).existsSync()) {
+      // a file (e.g. a screenshot) opens in its own program
       try {
         dir.createSync(recursive: true);
       } catch (_) {}
@@ -3446,6 +3469,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_playtimeRunning) await _togglePlaytimeBatch();
     if (_achRunning) await _toggleAchBatch();
     _cardFarmer?.stop();
+    _events.stop();
     if (_freeRunning) await _toggleFreeAutoClaim();
     _scanningFreeStore = false;
   }
@@ -3472,7 +3496,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       bool waiting() =>
           owners.any((o) => _workerMgr.activeCountForOwner(o) > 0) ||
-          _accRunning.isNotEmpty || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
+          _accRunning.isNotEmpty || _events.running || _freeLoopActive || _freeWatchBusy || _loginActive || _loadingSteam;
       final until = DateTime.now().add(const Duration(seconds: 90));
       while (waiting() && DateTime.now().isBefore(until)) {
         await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -6417,6 +6441,53 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  /// v4.0.6: screenshots and Workshop files of this PC.
+  Future<void> _openMedia() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    final account = Savegames.accountId(await _wishSteamId());
+    final names = <int, String>{};
+    for (final lib in await StorageScan.libraryFolders(steamDir.path)) {
+      final (found, _) = await StorageScan.scanLibrary(lib, sizeOf: (_) async => 0);
+      for (final a in found.apps) {
+        names[a.appid] = a.name;
+      }
+    }
+    for (final g in _games) {
+      names[g.appid] = g.name;
+    }
+    if (!mounted) return;
+    final age = cacheMaxAge(cacheRuleFor(_cacheRules, 'workshop_details'), 'workshop_details');
+    await showDialog<void>(
+      context: context,
+      builder: (_) => MediaDialog(
+        palette: AppPalette.of(widget.preset),
+        options: _mediaOpts,
+        host: MediaHost(
+          steam: steamDir.path,
+          account: account,
+          dataDir: _dataDir,
+          cacheFile: '${CacheDir.of(_dataDir)}${Platform.pathSeparator}workshop_details.json',
+          cacheDays: age == null ? 7 : age / 86400,
+          names: names,
+          save: (patch) {
+            _mediaOpts = _mediaOpts.patched(patch);
+            _saveUiPref(patch);
+          },
+          confirm: _confirm,
+          toast: _showToast,
+          log: (msg) => _addLog(msg, tag: 'media'),
+          openPath: _openFolder,
+          openUrl: _openWebUrl,
+        ),
+      ),
+    );
+  }
+
   // -- Wishlist and deal alarm (E) --------------------------------------------
 
   Future<String> _wishSteamId() async {
@@ -7454,7 +7525,8 @@ class _PreviewShellState extends State<PreviewShell>
 
   void _openWebUrl(String url) {
     if (Platform.isWindows) {
-      unawaited(Process.run('cmd', ['/c', 'start', '', url]));
+      // not through cmd: there an "&" in the address ends the command
+      unawaited(Process.run('rundll32', ['url.dll,FileProtocolHandler', url]));
     } else if (Platform.isMacOS) {
       unawaited(Process.run('open', [url]));
     } else {
@@ -7631,6 +7703,8 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
+          _events.setOptions(userState.config.events ?? EvOptions.defaults);
+          _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
           _odShowNumbers();
@@ -12167,6 +12241,7 @@ class _PreviewShellState extends State<PreviewShell>
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
         'steam_tags': 'Tag-Namen (Store-Suche)',
+        'workshop_details': 'Workshop-Namen und -Versionen',
       }[doc] ??
       doc);
 
@@ -15783,6 +15858,13 @@ class _PreviewShellState extends State<PreviewShell>
                   label: Text(tr('Spielstände …'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
+                  key: const ValueKey('media_open'),
+                  onPressed: () => unawaited(_openMedia()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.photo_library_outlined, size: 15),
+                  label: Text('${medT('med_title')} …', style: const TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
                   key: const ValueKey('collections_open'),
                   onPressed: () => unawaited(_openCollections()),
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
@@ -16028,6 +16110,19 @@ class _PreviewShellState extends State<PreviewShell>
               busy: _accBusy,
               status: _accStatus,
               generation: _accGen,
+            ),
+          ]),
+          // Card 14 (v4.0.5): Steam events
+          _settingsCard(p, '🎪 ${evT('ev_title')}', [
+            EventsCard(
+              palette: p,
+              desk: _events,
+              onOptions: (patch) {
+                _events.setOptions(_events.options.patched(patch));
+                _saveUiPref(_events.options.toConfig());
+              },
+              confirm: (message) => _confirm(title: evT('ev_title'), message: message),
+              openUrl: _openWebUrl,
             ),
           ]),
           ]),

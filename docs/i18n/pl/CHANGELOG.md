@@ -17,6 +17,23 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Nowa kolumna:** Biblioteka pokazuje ten czas obok rozegranych godzin, gdy tylko jest znany. Można po nim sortować, wyszukiwać i go wyłączyć.
 - **Warto wiedzieć:** Część IGDB sprawdzono na podrobionych odpowiedziach, jeszcze nie z prawdziwym kluczem. Gry bez czasu są pomijane albo używają stałego docelowego czasu gry, jak wolisz. Opcje: `beat_*` w `config.json`.
 
+## [4.0.6] – 2026-12-22
+
+### Dodano – Zrzuty ekranu i pliki Warsztatu w jednym oknie
+- **Wszystkie zrzuty na tym komputerze:** ułożone według gier, z podglądem, wyszukiwaniem, filtrami i rozmiarem. Nazwy gier pochodzą z twojego komputera, więc działa to też offline.
+- **Usuwanie z zabezpieczeniem:** Steam musi być zamknięty, program najpierw pyta, a każdy obraz trafia do kopii ZIP. Jedno kliknięcie przywraca wszystko, razem z wpisem na liście Steam.
+- **Eksport i dodawanie:** zapisz obrazy jako ZIP lub folder z czytelnymi nazwami albo dodaj własne obrazy PNG i JPG do listy zrzutów Steam. Program niczego nie wysyła ani nie publikuje, robisz to sam w Steam.
+- **Warsztat:** każdy pobrany element z nazwą, rozmiarem i stanem: aktualny, czeka nowsza wersja, brakuje, usunięty z Warsztatu. Resztki po grach, które nie są już zainstalowane, po pytaniu trafiają do kosza.
+- **Opcje:** `shots_*` i `workshop_*` w `config.json`. Na razie sprawdzone tylko na zmyślonych folderach Steam, nie na prawdziwym.
+
+## [4.0.5] – 2026-12-22
+
+### Dodano – Pomocnik wydarzeń Steam
+- **Co trwa i co zostało:** *Ustawienia → Wydarzenia Steam* pokazuje bieżącą wyprzedaż Steam, ile jej darmowych przedmiotów już masz, co zrobiono dzisiaj oraz terminy kolejnych wyprzedaży, festiwali i Next Fest.
+- **Najpierw tylko przypomnienie:** domyślnie program tylko daje znać, na tym komputerze i na telefonie, a każda wiadomość przychodzi raz. Jeśli pozwolisz, codziennie przegląda twoją kolejkę odkryć, ale tylko dopóki wyprzedaż coś za to daje i z przerwą po każdej grze. Zabiera też darmową naklejkę dnia, jeśli jest.
+- **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
+- **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
+
 ## [4.0.2] – 2026-12-21
 
 ### Dodano – Przełączanie między własnymi kontami Steam bez hasła

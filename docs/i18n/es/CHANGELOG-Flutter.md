@@ -9,6 +9,16 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
+## [4.0.6] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +17 (`flutter_preview/test/media_library_test.dart`, `flutter_preview/test/media_dialog_test.dart`)
+
+## [4.0.5] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +12 (`flutter_preview/test/event_helper_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

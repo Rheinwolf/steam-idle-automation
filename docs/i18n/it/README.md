@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | Salvataggi in chiaro, menu trucchi per 20 giochi, mod dal proprio repository GitHub (solo giochi offline) | ✅ |
 | 4.0.1 | Nuova finestra Python (Qt) con design, luce in movimento e scorrimento fluido; la finestra classica resta disponibile | ✅ |
 | 4.0.2 | Passare da un proprio account Steam all'altro senza password; ogni account con le sue liste e impostazioni | ✅ |
+| 4.0.5 | Assistente per gli eventi di Steam: cosa regalano i saldi, cosa manca, date e promemoria; elenco delle scoperte su richiesta | ✅ |
+| 4.0.6 | Gestire screenshot (backup, ripristino, esportazione, aggiunta) e file del Workshop, compresi i resti dei giochi disinstallati | ✅ |
 | 4.0.7 | Obiettivo «quanto serve per finire il gioco» (IGDB o tempi propri) con colonna nella libreria | ✅ |
 
 ## Comunità

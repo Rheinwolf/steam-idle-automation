@@ -280,6 +280,8 @@ steam-idle serve playtime
 | 4.0.0 | Spielstände im Klartext, Cheat-Menü für 20 Spiele, Mods aus dem eigenen GitHub-Repository (nur Offline-Spiele) | ✅ |
 | 4.0.1 | Neues Python-Fenster (Qt) mit Designs, Farbumlauf und flüssigem Scrollen; das klassische Fenster bleibt erreichbar | ✅ |
 | 4.0.2 | Zwischen eigenen Steam-Konten ohne Passwort wechseln; jedes Konto mit eigenen Listen und Einstellungen | ✅ |
+| 4.0.5 | Helfer für Steam-Events: was der Sale gratis gibt, was noch offen ist, Termine und Erinnerungen; Entdeckungsliste auf Wunsch | ✅ |
+| 4.0.6 | Screenshots verwalten (sichern, zurückholen, exportieren, hinzufügen) und Workshop-Dateien samt Resten deinstallierter Spiele | ✅ |
 | 4.0.7 | Idle-Ziel „so lange, wie man zum Durchspielen braucht“ (IGDB oder eigene Zeiten) mit Spalte in der Bibliothek | ✅ |
 
 ## Community
