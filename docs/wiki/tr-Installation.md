@@ -47,6 +47,8 @@ Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). 
 
 **3.9.3'ten beri – tüm kullanıcılar için kurulduğunda da (Program Files):** Windows bir kez programın değişiklik yapıp yapamayacağını sorar; *Evet* dendikten sonra güncelleme aynı şekilde, Setup olmadan ve oyunlar sürerken yapılır. Verileri programın hemen yanında olan bir kopya ve kaynak koddan çalıştırılan bir kopya Setup'ı veya indirme sayfasını kullanmaya devam eder.
 
+**4.1.4 – Tüm değişiklik günlüğünü gösteren güncelleme penceresi:** Artık boş güncelleme yok: yeni bir sürüm, Windows dosyalarından 10 ila 30 dakika önce GitHub'da görünür. Bu sürede program yalnızca indirme sayfasını sunabiliyordu. Artık en yeni tamamlanmış sürümü alıyor, daha yenisinin hazırlandığını söylüyor ve kendiliğinden yeniden bakıyor. Tüm sürümlerle büyük pencere: önce sizinkinden sonraki tüm sürümler, altında eskileri, aramayla birlikte. Güncelleme olmadan da açılır (Ayarlar, "Değişiklik günlüğü"). Kendi dilinizde: metin GitHub'daki çevrilmiş günlüklerden gelir, çevirisi olmayan yerler İngilizcedir. Önbellek klasöründe saklanır ve çevrimdışı okunabilir.
+
 ## Kaldırma
 
 Windows: *Ayarlar → Uygulamalar → Steam Idle Automation (…) → Kaldır*. `Belgeler/Steam Idle Automation` içindeki ayarlarınız ve ilerlemeniz kalır; her şeyin gitmesini istiyorsanız o klasörü elle silin.

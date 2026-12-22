@@ -18,6 +18,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `steam_library` | `steamclient` | `steamclient` = o `steamclient64.dll` da Steam (recomendado); `game` = depuração: o `steam_api64.dll` de um jogo, senão o da Steam. O antigo `auto` vira `steamclient` |
 | `check_updates` | sim | procurar versão nova ao abrir |
 | `update_auto_download` | sim | baixar a atualização em segundo plano; ⟳ Update now a aplica em segundos (3.6.8) |
+| `update_unfinished` | `previous` | Quando a versão mais recente ainda está sendo gerada: `previous` = Usar a versão pronta mais recente (recomendado), `wait` = Esperar pela versão mais recente, `early` = Usar assim que o arquivo para este PC estiver pronto (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Procurar atualizações a cada (horas) / Enquanto uma versão é gerada, verificar a cada (minutos) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Idioma do registro de alterações ("" = Igual ao programa) / Registro: mostrar também o outro programa e o app do celular / Registro: mostrar também as linhas sobre novos testes (4.1.4) |
 | `autostart` | não | iniciar com o PC (uma entrada de login por edição) |
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |

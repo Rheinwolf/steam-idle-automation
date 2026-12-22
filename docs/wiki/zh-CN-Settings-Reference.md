@@ -18,6 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | 启动时检查新版本 |
 | `update_auto_download` | 开 | 在后台下载更新；⟳ Update now 几秒内完成替换 (3.6.8) |
+| `update_unfinished` | `previous` | 最新版本仍在生成时: `previous` = 使用最新的完整版本（推荐）, `wait` = 等待最新版本, `early` = 本机所需文件一就绪就使用 (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 检查更新的间隔（小时） / 版本生成期间的复查间隔（分钟） (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示另一个程序和手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
 | `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |

@@ -18,6 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | 시작 시 새 릴리스 확인 |
 | `update_auto_download` | 켜짐 | 업데이트를 백그라운드에서 다운로드, ⟳ Update now로 몇 초 만에 교체 (3.6.8) |
+| `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 업데이트 확인 간격(시간) / 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 다른 프로그램과 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
 | `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |

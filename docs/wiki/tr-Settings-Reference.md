@@ -18,6 +18,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | başlarken yeni sürüm ara |
 | `update_auto_download` | açık | güncellemeyi arka planda indir; ⟳ Update now saniyeler içinde uygular (3.6.8) |
+| `update_unfinished` | `previous` | En yeni sürüm hâlâ hazırlanıyorsa: `previous` = Tamamlanmış en yeni sürümü al (önerilen), `wait` = En yeni sürümü bekle, `early` = Bu bilgisayarın dosyası gelir gelmez al (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Güncellemeleri denetleme aralığı (saat) / Sürüm hazırlanırken yeniden bakma aralığı (dakika) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Değişiklik günlüğünün dili ("" = Programla aynı) / Değişiklik günlüğü: diğer programı ve telefon uygulamasını da göster / Değişiklik günlüğü: yeni testlerle ilgili satırları da göster (4.1.4) |
 | `autostart` | kapalı | bilgisayarla birlikte başlat (sürüm başına bir oturum açma kaydı) |
 | `autostart_resume` | açık | yeniden başlatmadan sonra çalışan modlara devam et |
 | `autostart_minimized` | açık | bilgisayarla başlarken simge durumunda başlat |

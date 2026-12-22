@@ -87,11 +87,12 @@ from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
+from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .slot_share_ui import SlotShareMixin
 from .family_ui import FamilyMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, self_update
+from . import handoff, self_update, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -434,11 +435,7 @@ class _QuietMessages:
         return None
 
 
-UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6 hours
-UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
-
-
-class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -1421,11 +1418,13 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                         ).pack(anchor="w")
         ttk.Checkbutton(update_checks, text=t("update_auto_download"), variable=self.vars["update_auto_download"]
                         ).pack(anchor="w", pady=(2, 0))
+        self._build_update_options(update_checks)
         update_checks.grid(row=9, column=0, columnspan=3, sticky="w", pady=(6, 2))
         update_row = ttk.Frame(extras)
         self.btn_check_updates = ttk.Button(update_row, text=t("check_updates_now_btn"),
                                             command=lambda: self.on_check_updates(manual=True))
         self.btn_check_updates.pack(side="left")
+        ttk.Button(update_row, text=t("upd_log_btn"), command=self._show_changelog).pack(side="left", padx=(8, 0))
         ttk.Label(update_row, text=t("update_current", version=__version__, edition=updater.EDITION),
                   style="Muted.TLabel").pack(side="left", padx=(10, 0))
         update_row.grid(row=10, column=0, columnspan=3, sticky="w", pady=(2, 4))
@@ -4889,6 +4888,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
         s.update_auto_download = bool(self.vars["update_auto_download"].get())
+        self._sync_update_options()
         self._sync_autostart_vars_to_settings()
         self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()
@@ -13025,23 +13025,32 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
 
         def work() -> None:
             try:
-                info = updater.check_for_update()
-                error = ""
+                seen, error = update_tools.look(self.settings), ""
             except Exception as exc:  # network, GitHub limit, …
-                info, error = None, str(exc)
-            self.events.put(("call", lambda: self._on_update_result(info, error, manual)))
+                seen, error = None, str(exc)
+            self.events.put(("call", lambda: self._on_update_result(seen, error, manual)))
 
         threading.Thread(target=work, name="update-check", daemon=True).start()
 
-    def _on_update_result(self, info: Optional["updater.ReleaseInfo"], error: str, manual: bool) -> None:
+    def _on_update_result(self, seen: Optional["updater.Look"], error: str, manual: bool) -> None:
         self._update_checking = False
-        if not manual:
-            self._schedule_next_update_check()
+        info, building = (seen.offer, seen.building) if seen is not None else (None, None)
+        if seen is not None:
+            self._update_seen = seen
+        self._schedule_next_update_check(update_tools.next_look_seconds(self.settings, seen) * 1000,
+                                         sooner=building is not None or not manual)
         if error:
             dlog_info("update", f"update check failed: {error}")
             if manual:
                 messagebox.showwarning(self.t("update_title"), self.t("update_failed", error=error))
             return
+        if building is not None:
+            dlog_info("update", f"v{building.version} is out, its files are not there yet - "
+                                f"offering {info.version if info else 'nothing'}, looking again soon")
+            if info is None:
+                if manual:
+                    self._show_update_dialog(None)
+                return
         if info is None:
             dlog_info("update", f"up to date (v{__version__})")
             if manual:
@@ -13053,24 +13062,20 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             if manual:
                 self._show_update_dialog(info)
             return
-        if not manual and self._update_files_pending(info):
-            dlog_info("update", f"v{info.version} is out, its update file is not there yet - looking again later")
-            self._schedule_next_update_check(UPDATE_PENDING_MS)
-            return
         self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
         if not manual and self.settings.update_auto_download and self._self_update_asset(info) is not None:
             self._start_update_download(info)  # quietly in the background, then the button appears
             return
         self._show_update_dialog(info)
 
-    def _schedule_next_update_check(self, delay_ms: int = 0) -> None:
+    def _schedule_next_update_check(self, delay_ms: int, sooner: bool = True) -> None:
         """v3.6.8: look again every few hours while the program runs (not only at start)."""
         if getattr(self, "_closing", False):
             return
         if getattr(self, "_update_recheck_id", None) is not None:
-            if not delay_ms:
+            if not sooner:
                 return
-            self.root.after_cancel(self._update_recheck_id)  # sooner than planned
+            self.root.after_cancel(self._update_recheck_id)
             self._update_recheck_id = None
 
         def again() -> None:
@@ -13079,7 +13084,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 self.on_check_updates(manual=False)
 
         try:
-            self._update_recheck_id = self.root.after(delay_ms or UPDATE_RECHECK_MS, again)
+            self._update_recheck_id = self.root.after(delay_ms, again)
         except tk.TclError:
             pass
 
@@ -13087,6 +13092,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
     def _self_update_init(self) -> None:
         """Start of every run: tidy up after an update and take over the games of the old version."""
         self._update_ready: Optional[tuple["updater.ReleaseInfo", Path]] = None
+        self._update_seen = updater.Look()      # the last answer of GitHub
         self._update_downloading = False
         self._update_applying = False
         self._update_recheck_id = None
@@ -13213,11 +13219,6 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         # A locked program folder (all-users Setup) is fine since v3.9.3: Windows asks once.
         return info.asset_for("Update")
 
-    def _update_files_pending(self, info: "updater.ReleaseInfo") -> bool:
-        """v3.9.3: a brand-new release whose Update.zip is still being uploaded (takes up to an hour)."""
-        return (sys.platform == "win32" and self_update.detect_copy().can_swap
-                and info.asset_for("Update") is None)
-
     def _start_update_download(self, info: "updater.ReleaseInfo",
                                status: Optional[tk.StringVar] = None, then_apply: bool = False) -> None:
         asset = self._self_update_asset(info)
@@ -13292,7 +13293,12 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         if ready is not None:
             self._show_update_dialog(ready[0])
 
-    def _show_update_dialog(self, info: "updater.ReleaseInfo") -> None:
+    def _show_changelog(self) -> None:
+        """v4.1.4: the change log at any time; an update that is already out is offered in the same window."""
+        self._show_update_dialog(self._update_seen.offer)
+
+    def _show_update_dialog(self, info: Optional["updater.ReleaseInfo"]) -> None:
+        """``info`` = the version to change to; without one only the change log (and what is being built)."""
         t = self.t
         old = getattr(self, "_update_win", None)
         if old is not None:
@@ -13300,25 +13306,38 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 old.destroy()
             except tk.TclError:
                 pass
+        building = self._update_seen.building
         win = tk.Toplevel(self.root)
         self._update_win = win
-        win.title(t("update_title"))
-        win.geometry("660x500")
+        win.title(t("update_title") if info or building else t("upd_log_btn"))
+        width, height = min(1080, win.winfo_screenwidth() - 80), min(780, win.winfo_screenheight() - 120)
+        win.geometry(f"{width}x{height}")
+        win.minsize(640, 420)
         win.configure(bg=PANEL)
         win.transient(self.root)
-        ttk.Label(win, text=t("update_available", version=info.version, current=__version__,
-                              edition=updater.EDITION),
-                  padding=(14, 12, 14, 6), wraplength=620, justify="left").pack(fill="x")
-        notes = scrolledtext.ScrolledText(win, height=12, wrap="word", bg=FIELD, fg=TEXT,
-                                          insertbackground=TEXT, relief="flat", font=("Segoe UI", 10))
-        notes.insert("1.0", updater.plain_text(info.notes) or t("update_no_notes"))
-        notes.configure(state="disabled")
-        notes.pack(fill="both", expand=True, padx=14)
+        if info is not None:
+            head = t("update_available", version=info.version, current=__version__, edition=updater.EDITION)
+            if building is not None:
+                head += "\n" + t("upd_building_offer", newer=building.version, version=info.version)
+        elif building is not None:
+            head = t("upd_building", version=building.version) + " " + (
+                t("upd_building_auto", minutes=self.settings.update_pending_minutes) if self.settings.check_updates
+                else t("upd_building_manual"))
+        else:
+            head = t("update_current", version=__version__, edition=updater.EDITION)
+        ttk.Label(win, text=head, padding=(14, 12, 14, 6), wraplength=width - 40, justify="left").pack(fill="x")
+        bar = ttk.Frame(win, padding=(14, 8, 14, 14))
+        bar.pack(side="bottom", fill="x")
         status = tk.StringVar(value="")
         ttk.Label(win, textvariable=status, style="Muted.TLabel", padding=(14, 6, 14, 0),
-                  wraplength=620, justify="left").pack(fill="x")
-        bar = ttk.Frame(win, padding=(14, 8, 14, 14))
-        bar.pack(fill="x")
+                  wraplength=width - 40, justify="left").pack(side="bottom", fill="x")
+        ChangelogFrame(win, t, self.settings, (info or building).version if info or building else __version__,
+                       self._update_seen.releases, lambda fn: self.events.put(("call", fn)),
+                       {"field": FIELD, "text": TEXT, "accent": ACCENT, "panel": PANEL}
+                       ).pack(fill="both", expand=True, padx=14)
+        ttk.Button(bar, text=t("update_later_btn") if info else t("free_skipped_close"), command=win.destroy).pack(side="right")
+        if info is None:
+            return
         self_asset = self._self_update_asset(info)
         if self_asset is not None:
             running = self._running_game_count()
@@ -13374,11 +13393,10 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 btn_install.configure(command=install)
                 btn_install.pack(side="left")
             if not installed:
-                ttk.Label(win, text=t("update_portable_hint"), style="Muted.TLabel", wraplength=620,
-                          padding=(14, 0, 14, 10)).pack(fill="x")
+                status.set(t("update_portable_hint"))
         ttk.Button(bar, text=t("update_open_page_btn"),
                    command=lambda: webbrowser.open(info.page_url)).pack(side="left", padx=(8, 0))
-        ttk.Button(bar, text=t("update_later_btn"), command=win.destroy).pack(side="right")
+        button_rows.wrap(bar)
 
     def _running_game_count(self) -> int:
         total = 0

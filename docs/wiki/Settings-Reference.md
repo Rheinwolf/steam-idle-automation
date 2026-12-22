@@ -18,6 +18,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | look for a new release on start |
 | `update_auto_download` | on | download a found update in the background; ⟳ Update now then swaps it in seconds (3.6.8) |
+| `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Look for updates every (hours) / While a version is being built, look again every (minutes) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the other program and the phone app / Change log: also show the lines about new tests (4.1.4) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
