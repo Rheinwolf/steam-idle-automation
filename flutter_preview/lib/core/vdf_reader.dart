@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
+
+import 'licence.dart';
 
 /// Metadata for a single locally cached Steam app from `appinfo.vdf`.
 class LocalAppMeta {
@@ -31,9 +34,16 @@ class SteamVdfReader {
   static const Set<String> playableTypes = {'game', 'application', 'tool'};
 
   /// Reads all owned AppIDs and SubIDs from `<steam>/appcache/packageinfo.vdf`.
-  static Future<({Set<int> appIds, Set<int> subIds})> readPackageInfo(Directory steamDir) async {
+  ///
+  /// [weekends] and [licensed] (v4.1.8, licence.dart) are filled with the games only a free weekend covers (and its
+  /// end), and with those that have an ordinary package. Package 0 (tools for everybody) counts for neither.
+  static Future<({Set<int> appIds, Set<int> subIds})> readPackageInfo(Directory steamDir,
+      {Map<int, double>? weekends, Set<int>? licensed}) async {
     final appIds = <int>{};
     final subIds = <int>{};
+    var broken = false;
+    final lasting = <int>{};
+    final ends = <int, double>{};
     final file = File('${steamDir.path}${Platform.pathSeparator}appcache${Platform.pathSeparator}packageinfo.vdf');
     if (!await file.exists()) return (appIds: appIds, subIds: subIds);
 
@@ -62,13 +72,22 @@ class SteamVdfReader {
         final root = res.$1;
         final inner = root['$pkgId'] is Map ? root['$pkgId'] as Map : root;
         final appMap = inner['appids'];
+        final end = Licence.weekendEnd(inner);
         if (appMap is Map) {
           for (final v in appMap.values) {
-            if (v is int && v > 0) appIds.add(v);
+            if (v is! int || v <= 0) continue;
+            appIds.add(v);
+            if (pkgId == 0) continue;
+            end == null ? lasting.add(v) : ends[v] = math.max(ends[v] ?? 0, end);
           }
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      broken = true;
+    }
+    licensed?.addAll({...lasting, if (broken) ...ends.keys});
+    // a half-read file could hide the package that lasts
+    if (!broken) weekends?.addAll({...ends}..removeWhere((id, _) => lasting.contains(id)));
 
     return (appIds: appIds, subIds: subIds);
   }

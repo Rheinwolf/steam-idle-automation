@@ -670,7 +670,7 @@ void main() {
       expect(find.text('AppID'), findsAtLeastNWidgets(1));
 
       // v2.9.1: status tabs instead of the extra "Liste anzeigen" window
-      expect(find.textContaining('Geprüft – geschützt ('), findsOneWidget);
+      expect(find.textContaining('Geprüft ('), findsOneWidget);
       await tester.tap(find.textContaining('Übersprungen (').first);
       await tester.pump(const Duration(milliseconds: 200));
       await tester.tap(find.textContaining('Alle (').first);

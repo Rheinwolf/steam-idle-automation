@@ -16,7 +16,8 @@ Steam API down cleanly.
 Every status line starts with ``STATUS <state>`` so that the GUI can read it:
 ``starting``, ``running``, ``achievements``, ``finished``, ``stopped``, ``error``.
 
-Exit codes: 0 = finished or stopped, 2 = DLL problem, 3 = Steam init failed.
+Exit codes: 0 = finished or stopped, 2 = DLL problem, 3 = Steam init failed,
+6 = Steam refuses this game (no licence).
 """
 
 from __future__ import annotations
@@ -44,10 +45,13 @@ else:
 EXIT_OK = 0
 EXIT_DLL = 2
 EXIT_INIT = 3
+EXIT_NO_LICENCE = 6  # v4.1.8: Steam runs and is online, but refuses this game
 
 # In achievements-only mode the worker keeps Steam's callbacks running this long after
 # StoreStats, so the client has time to send the unlocks to the Steam servers.
 ACHIEVEMENT_FLUSH_SECONDS = 5.0
+
+REFUSED_RETRY_SECONDS = 2.0
 
 _stop_requested = False
 
@@ -357,6 +361,21 @@ def _pacing_planner(args: argparse.Namespace):
     return planner
 
 
+def _refused(exc: SteamworksError, dll: Path, steam_path: str = "") -> bool:
+    """Is it this game Steam turns away, and not every program (v4.1.8)?
+
+    ``ConnectToGlobalUser`` fails for both. A second process without an AppID gets through when Steam is
+    online and somebody is signed in. Offline mode stays an ordinary error: Steam knows too little then.
+    """
+    if "ConnectToGlobalUser" not in str(exc):
+        return False
+    if __package__ in (None, ""):
+        from steam_idle import steam_state
+    else:
+        from . import steam_state
+    return steam_state.answers(steam_path, library=Path(dll) if is_steamclient(dll) else None)
+
+
 def run(args: argparse.Namespace) -> int:
     global _handoff_file, _out_file
     appid = args.appid
@@ -390,8 +409,17 @@ def run(args: argparse.Namespace) -> int:
     try:
         method = steam.init()
     except SteamworksError as exc:
-        status(appid, "error", str(exc))
-        return EXIT_INIT
+        if not _refused(exc, dll, getattr(args, "steam_path", "") or ""):
+            status(appid, "error", str(exc))
+            return EXIT_INIT
+        # Steam may have been busy signing in a moment ago, so the game gets one more chance.
+        time.sleep(REFUSED_RETRY_SECONDS)
+        try:
+            steam = session(dll, log=lambda m: say(appid, m))
+            method = steam.init()
+        except SteamworksError:
+            status(appid, "no_licence", "Steam is signed in, but this account has no licence for this game")
+            return EXIT_NO_LICENCE
 
     stop_logged = False
 

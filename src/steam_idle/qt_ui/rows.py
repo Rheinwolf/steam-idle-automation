@@ -24,6 +24,8 @@ def state_text(row: Row, t: Callable[..., str]) -> str:
         return t(JOB_TEXTS.get(row.detail, "state_running"))
     if row.state == ROW_FILTERED and row.detail:
         return t("fam_hold_" + row.detail)      # a borrowed game says why it stays out
+    if row.state == ROW_CHECKED and row.detail:
+        return t("lic_checked")                 # v4.1.8: not protected, there is no licence
     return t(ROW_TEXTS[row.state])
 
 

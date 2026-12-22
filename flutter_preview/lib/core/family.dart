@@ -7,6 +7,8 @@ import 'cache_dir.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
 import 'family_texts.dart';
+import 'licence.dart';
+import 'licence_texts.dart';
 import 'other_device.dart';
 import 'price_target.dart';
 import 'run_control.dart';
@@ -538,8 +540,9 @@ class Family {
   static void updateHeld(Iterable<PreviewGame> games, Map<String, Object> opts, {double? now}) {
     final stamp = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
     for (final g in games) {
-      g.ptHold = holdReason(g, share, opts, now: stamp);
-      g.achHold = holdReason(g, share, opts, achievements: true, now: stamp);
+      final missing = Licence.held(g, now: stamp); // v4.1.8: comes before every family rule
+      g.ptHold = missing.isNotEmpty ? missing : holdReason(g, share, opts, now: stamp);
+      g.achHold = missing.isNotEmpty ? missing : holdReason(g, share, opts, achievements: true, now: stamp);
     }
   }
 
@@ -560,6 +563,17 @@ class Family {
   }
 
   // -- texts -------------------------------------------------------------------------------
+  static String holdText(String hold) => hold == Licence.noLicence ? licT('fam_hold_no_licence') : famT('fam_hold_$hold');
+
+  /// Short tag of a game that stays out of the run.
+  static String holdTag(String hold) =>
+      hold == Licence.noLicence ? licT('fam_hold_no_licence') : '👪 ${famT('st_kind_family')}';
+
+  /// Everything known about a game that stays out: missing licence, or the rule with the owner.
+  static String holdTip(PreviewGame g, String hold) => hold == Licence.noLicence
+      ? Licence.tip(g)
+      : [holdText(hold), tip(g.appid)].where((s) => s.isNotEmpty).join('\n');
+
   /// The "Owner" column: only borrowed games have somebody else's name there.
   static String ownerText(int appid) => share?.isBorrowed(appid) == true ? share!.owners(appid).join(', ') : '';
 

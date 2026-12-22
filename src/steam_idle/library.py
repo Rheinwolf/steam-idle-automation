@@ -15,6 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
+from . import config as cfg, licence
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 
 API_URL = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/"
@@ -492,15 +493,19 @@ def _read_appinfo_file(path: Path) -> dict[int, dict]:
     return apps
 
 
-def read_packageinfo(steam: Optional[Path]) -> dict[int, set[int]]:
+def read_packageinfo(steam: Optional[Path], weekends: Optional[dict[int, float]] = None) -> dict[int, set[int]]:
     """Read owned non-zero packages from ``appcache/packageinfo.vdf``.
 
     Returns ``{appid: set_of_billing_types}`` for every AppID covered by a non-zero
     package on this Steam installation (Package 0 is Valve's universal base package
     with 100+ dedicated servers and SDKs and is intentionally excluded).
+
+    ``weekends`` (v4.1.8) is filled with ``{appid: end}`` for games that only a free weekend covers.
     """
     if steam is None:
         return {}
+    lasting: set[int] = set()
+    broken = False
     path = steam / "appcache" / "packageinfo.vdf"
     try:
         buf = path.read_bytes()
@@ -530,6 +535,7 @@ def read_packageinfo(steam: Optional[Path]) -> dict[int, set[int]]:
         try:
             kv, pos = _read_bvdf(buf, pos, None)
         except (ValueError, struct.error, IndexError):
+            broken = True
             break
         if pkgid == 0:
             continue
@@ -537,6 +543,7 @@ def read_packageinfo(steam: Optional[Path]) -> dict[int, set[int]]:
         if not isinstance(pdict, dict):
             continue
         billing = int(pdict.get("billingtype", -1))
+        end = licence.weekend_end(pdict) if weekends is not None else None
         appids = pdict.get("appids", {})
         if isinstance(appids, dict):
             for raw in appids.values():
@@ -545,6 +552,14 @@ def read_packageinfo(steam: Optional[Path]) -> dict[int, set[int]]:
                 except (TypeError, ValueError):
                     continue
                 owned_apps.setdefault(aid, set()).add(billing)
+                if end is None:
+                    lasting.add(aid)
+                elif weekends is not None:
+                    weekends[aid] = max(weekends.get(aid, 0.0), end)
+    if weekends is not None:
+        for aid in list(weekends):
+            if aid in lasting or broken:  # a half-read file could hide the package that lasts
+                del weekends[aid]
     return owned_apps
 
 
@@ -647,7 +662,9 @@ def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list
     if steam is None:
         return [], {}, {}
     appinfo = read_appinfo(steam)
-    packages = read_packageinfo(steam)
+    weekends: dict[int, float] = {}
+    packages = read_packageinfo(steam, weekends)
+    licence.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends), weekends)
     playtimes = read_local_playtimes(steam, steam_id)
     names = {aid: info["name"] for aid, info in appinfo.items() if info.get("name")}
 

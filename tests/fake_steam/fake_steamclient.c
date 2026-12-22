@@ -82,6 +82,13 @@ static int32_t c_create_pipe(object_t *self) { return state_is("gone") ? 0 : ++p
 static bool c_release_pipe(object_t *self, int32_t pipe) { released_pipes++; return true; }
 static int32_t c_connect(object_t *self, int32_t pipe) {
     /* like the real one: without an AppID it connects although nobody is signed in */
+    /* v4.1.8: no licence for these AppIDs (",220,400,"); everything else connects */
+    const char *none = getenv("FAKE_NO_LICENCE"), *app = getenv("SteamAppId");
+    if (none && app) {
+        char want[24];
+        snprintf(want, sizeof want, ",%s,", app);
+        if (strstr(none, want)) return 0;
+    }
     if (getenv("FAKE_NOT_LOGGED_IN") || (state_is("out") && getenv("SteamAppId"))) return 0;
     return ++users;
 }

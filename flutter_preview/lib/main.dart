@@ -48,6 +48,8 @@ import 'core/beat_times.dart';
 import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
+import 'core/licence.dart';
+import 'core/licence_texts.dart';
 import 'core/refund_guard.dart';
 import 'collections_dialog.dart';
 import 'core/collection_rules.dart';
@@ -544,6 +546,8 @@ class _PreviewShellState extends State<PreviewShell>
   bool _refundGuard = true;
   int _refundGuardDays = 14;
   double _refundGuardHours = 2.0;
+  Map<String, Object> _licenceOpts = Map.of(kLicenceDefaults); // v4.1.8: licence.dart
+  final _licenceDaysCtrl = TextEditingController(text: '${kLicenceDefaults['licence_retry_days']}');
   final _refundDaysCtrl = TextEditingController(text: '14');
   // Price-per-hour target (price_target.dart)
   String _ptTargetMode = PriceTarget.modeHours;
@@ -2335,13 +2339,15 @@ class _PreviewShellState extends State<PreviewShell>
       final ids = _workerMgr.runningAppIdsForOwner(owner).toSet();
       for (final g in _games) {
         if (!ids.contains(g.appid) || held(g).isEmpty || _byHand.contains(g.appid)) continue;
-        left++;
+        if (g.isFamily || held(g) != Licence.noLicence) left++;
         unawaited(_workerMgr.stopGame(g.appid));
       }
     }
     if (left > 0) _addLog(famT('fam_log_left', {'count': left}), tag: 'sched');
-    final line = announce ? Family.statusLine(_games) : '';
-    if (line.isNotEmpty) _addLog(line, tag: 'lib');
+    if (!announce) return;
+    for (final line in [Family.statusLine(_games), Licence.statusLine(_games)]) {
+      if (line.isNotEmpty) _addLog(line, tag: 'lib');
+    }
   }
 
   /// The rules count at once; what decides which games are listed needs the library again.
@@ -2357,6 +2363,77 @@ class _PreviewShellState extends State<PreviewShell>
     }
     _familyRules();
     if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  // -- games without a licence (v4.1.8, licence.dart) ----------------------------
+  /// Started by hand: Steam is asked again, whatever it said before.
+  void _licenceRetry(Iterable<PreviewGame> games) {
+    if (!_usingRealSteam) return;
+    final again = games.where((g) => Licence.held(g).isNotEmpty).toList();
+    if (again.isEmpty) return;
+    Licence.retry(again);
+    _achFailedIds.removeAll(again.map((g) => g.appid));
+    setState(() => Family.updateHeld(_games, _familyOpts));
+  }
+
+  /// Steam turned this game away although it runs and is online; false = an ordinary error.
+  bool _licenceRefused(int appid) {
+    final g = _games.where((g) => g.appid == appid).firstOrNull;
+    if (g == null || !Licence.noteRefused(g)) return false;
+    setState(() {
+      if (g.state == GameRunState.running) g.state = GameRunState.queued;
+    });
+    _addLog('${g.name}: ${Licence.tip(g)}', tag: 'lib');
+    return true;
+  }
+
+  Future<void> _licenceChanged() async {
+    final next = normalizeLicence({..._licenceOpts, 'licence_retry_days': _licenceDaysCtrl.text});
+    setState(() => _licenceOpts = next);
+    _licenceDaysCtrl.text = '${next['licence_retry_days']}';
+    Licence.configure(next);
+    await ConfigStore.savePatch(next);
+    if (mounted) _familyRules();
+  }
+
+  Widget _licenceRow(AppPalette p) {
+    final on = _licenceOpts['licence_check'] == true;
+    final small = TextStyle(color: p.muted, fontSize: 12);
+    return Wrap(
+      spacing: 10,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('licence_check_switch'),
+              value: on,
+              onChanged: (v) {
+                _licenceOpts = {..._licenceOpts, 'licence_check': v};
+                unawaited(_licenceChanged());
+              },
+            ),
+            Flexible(child: Text(licT('licence_check'), style: small)),
+          ],
+        ),
+        Text(licT('licence_retry_days'), style: small),
+        SizedBox(
+          width: 64,
+          child: TextField(
+            key: const ValueKey('licence_days'),
+            controller: _licenceDaysCtrl,
+            enabled: on,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            decoration: const InputDecoration(isDense: true),
+            onSubmitted: (_) => _licenceChanged(),
+            onEditingComplete: _licenceChanged,
+          ),
+        ),
+        Text(licT('licence_check_hint'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+      ],
+    );
   }
 
   Widget _refundRow(AppPalette p) {
@@ -2877,6 +2954,7 @@ class _PreviewShellState extends State<PreviewShell>
     _playtimeScrollCtrl.dispose();
     _achScrollCtrl.dispose();
     _refundDaysCtrl.dispose();
+    _licenceDaysCtrl.dispose();
     _priceGoalCtrl.dispose();
     _priceMaxCtrl.dispose();
     _priceCountryCtrl.dispose();
@@ -3373,7 +3451,13 @@ class _PreviewShellState extends State<PreviewShell>
   /// Python app: start now, open store page, copy AppID (+ re-queue).
   Future<void> _showGameContextMenu(Offset pos, PreviewGame g, {required bool achievements}) async {
     final running = g.state == GameRunState.running;
+    final missing = Licence.tip(g);
     final items = <PopupMenuEntry<String>>[
+      if (missing.isNotEmpty) ...[
+        _ctxItem('', Icons.info_outline_rounded, missing, enabled: false),
+        _ctxItem('licence_retry', Icons.replay_rounded, licT('lic_retry')),
+        const PopupMenuDivider(),
+      ],
       if (achievements) ...[
         _ctxItem('ach_now', Icons.emoji_events_rounded, tr('Achievements jetzt freischalten'),
             enabled: g.hasOpenAchievements && !_slotPool.isRunning(g.appid)),
@@ -3402,6 +3486,8 @@ class _PreviewShellState extends State<PreviewShell>
     final choice = await _showCtxMenu(pos, items);
     if (!mounted || choice == null) return;
     switch (choice) {
+      case 'licence_retry':
+        _licenceRetry([g]);
       case 'ach_view':
         await _openAchievementView(g);
       case 'stats_edit':
@@ -7969,6 +8055,8 @@ class _PreviewShellState extends State<PreviewShell>
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
           _refundDaysCtrl.text = '$_refundGuardDays';
+          _licenceOpts = Map.of(userState.config.licenceOptions);
+          _licenceDaysCtrl.text = '${_licenceOpts['licence_retry_days']}';
           _ptTargetMode = PriceTarget.normalizeMode(userState.config.targetMode);
           _ptPriceSource = PriceTarget.normalizeSource(userState.config.priceSource);
           _priceGoalCtrl.text = userState.config.priceGoal.toStringAsFixed(2);
@@ -8285,6 +8373,11 @@ class _PreviewShellState extends State<PreviewShell>
         }
       }
     });
+    if (status == Licence.noLicence) {
+      // before the slot is refilled, or the same game would start again
+      status = _licenceRefused(appid) ? 'stopped' : 'error';
+      if (status == 'error' && owner == 'achievements') _achLastError[appid] = licT('fam_hold_no_licence');
+    }
     if (status != 'running') _shareStopping.remove(appid);
     // A finished/failed worker frees a slot: refill it right away (the
     // playtime loop also re-checks every few seconds).
@@ -8347,6 +8440,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _toggleSingleGameIdle(PreviewGame g) async {
     if (_takeoverBlocks('playtime')) return;
     final isRunning = g.state == GameRunState.running;
+    if (!isRunning) _licenceRetry([g]);
     if (_canRunNativeSteamworks) {
       if (isRunning) {
         await _workerMgr.stopGame(g.appid);
@@ -9669,6 +9763,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _unlockSingleGameAch(PreviewGame g) async {
+    _licenceRetry([g]);
     // A manual retry outside a run gets a fresh chance (and a fresh message).
     if (!_achRunning) _achFailedIds.remove(g.appid);
     if (_canRunNativeSteamworks) {
@@ -10734,7 +10829,7 @@ class _PreviewShellState extends State<PreviewShell>
                     GameRunState.running => tr('▶ Läuft'),
                     GameRunState.done => tr('✔ Fertig'),
                     GameRunState.excluded => tr('⊘ Ausgeschl.'),
-                    GameRunState.queued => g.ptHold.isEmpty ? tr('⏳ Wartet') : '👪 ${famT('st_kind_family')}',
+                    GameRunState.queued => g.ptHold.isEmpty ? tr('⏳ Wartet') : Family.holdTag(g.ptHold),
                   };
                   final held = g.state == GameRunState.queued && g.ptHold.isNotEmpty;
 
@@ -10868,7 +10963,7 @@ class _PreviewShellState extends State<PreviewShell>
                               alignment: Alignment.centerLeft,
                               child: held
                                   ? Tooltip(
-                                      message: famT('fam_hold_${g.ptHold}'), child: _tinyTag(p, statusText, statusColor))
+                                      message: Family.holdTip(g, g.ptHold), child: _tinyTag(p, statusText, statusColor))
                                   : _tinyTag(p, statusText, statusColor),
                             ),
                           ),
@@ -10989,7 +11084,7 @@ class _PreviewShellState extends State<PreviewShell>
                               ? tr('▶ Läuft')
                               : g.ptHold.isEmpty
                                   ? tr('⏳ Wartet')
-                                  : '👪 ${famT('st_kind_family')}',
+                                  : Family.holdTag(g.ptHold),
                           isRunning ? p.success : p.muted),
                     ),
                     const Spacer(),
@@ -11122,8 +11217,8 @@ class _PreviewShellState extends State<PreviewShell>
                 'name': g.name,
                 'appid': '${g.appid}',
                 'progress': '${(g.achProgress * 100).round()} %',
-                'stand': '${g.achLabel} ${g.achCheckedProtected ? tr('✔ geprüft') : ''}'
-                    '${g.achHold.isEmpty ? '' : ' ${famT('st_kind_family')}'}',
+                'stand': '${g.achLabel} ${g.achHold == Licence.noLicence ? licT('lic_checked') : g.achCheckedProtected ? tr('✔ geprüft') : ''}'
+                    '${g.achHold.isEmpty || g.achHold == Licence.noLicence ? '' : ' ${famT('st_kind_family')}'}',
               }))
           .toList();
     }
@@ -11193,7 +11288,7 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ),
           const SizedBox(height: 10),
-          // Status tabs (All / Open / Done / Checked – protected / Skipped) like
+          // Status tabs (All / Open / Done / Checked / Skipped) like
           // the Free Packages tabs; they replace the old "Liste anzeigen" window.
           Wrap(
             spacing: 6,
@@ -11202,10 +11297,10 @@ class _PreviewShellState extends State<PreviewShell>
               _achTabPill(p, 'all', tr('Alle ({0})', [tabCounts['all']])),
               _achTabPill(p, 'open', tr('Offen ({0})', [tabCounts['open']])),
               _achTabPill(p, 'done', tr('Fertig ({0})', [tabCounts['done']])),
-              _achTabPill(p, 'checked', tr('Geprüft – geschützt ({0})', [tabCounts['checked']])),
+              _achTabPill(p, 'checked', tr('Geprüft ({0})', [tabCounts['checked']])),
               _achTabPill(p, 'skipped', tr('Übersprungen ({0})', [tabCounts['skipped']])),
               // Like "Übersprungene erneut versuchen" in Free Packages: only on the
-              // protected tab, set apart from the pills and without a count (the
+              // checked tab, set apart from the pills and without a count (the
               // count is in its menu). Single titles: right-click › "Wieder in die
               // Achievement-Liste".
               if (_achTab == 'checked') ...[
@@ -11213,14 +11308,14 @@ class _PreviewShellState extends State<PreviewShell>
                 PopupMenuButton<String>(
                   key: const ValueKey('ach_retry_protected_menu'),
                   enabled: (tabCounts['checked'] ?? 0) > 0,
-                  tooltip: tr('Geschützte Titel erneut versuchen'),
+                  tooltip: tr('Erneut versuchen'),
                   onSelected: (v) {
                     if (v == 'all') unawaited(_retryProtectedAch());
                   },
                   itemBuilder: (_) => [
                     PopupMenuItem(
                       value: 'all',
-                      child: Text(tr('Alle geschützten Titel ({0})', [tabCounts['checked']])),
+                      child: Text(tr('Alle geprüften Titel ({0})', [tabCounts['checked']])),
                     ),
                     PopupMenuItem(
                       enabled: false,
@@ -11379,8 +11474,8 @@ class _PreviewShellState extends State<PreviewShell>
                                           ? _tinyTag(p, full ? '✔ 100 %' : '—', full ? p.success : p.muted)
                                           : g.achHold.isNotEmpty
                                           ? Tooltip(
-                                              message: [famT('fam_hold_${g.achHold}'), Family.tip(g.appid)].join('\n'),
-                                              child: _tinyTag(p, '👪 ${famT('st_kind_family')}', p.muted))
+                                              message: Family.holdTip(g, g.achHold),
+                                              child: _tinyTag(p, Family.holdTag(g.achHold), p.muted))
                                           : (g.achCheckedProtected
                                               ? Row(
                                                   mainAxisSize: MainAxisSize.min,
@@ -13699,6 +13794,7 @@ class _PreviewShellState extends State<PreviewShell>
       'collections_min_size': _collMinSize,
       ..._cardsPatch(),
       ..._marketOpts,
+      ...normalizeLicence({..._licenceOpts, 'licence_retry_days': _licenceDaysCtrl.text}),
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
@@ -15821,6 +15917,8 @@ class _PreviewShellState extends State<PreviewShell>
             _autostartRow(p),
             const SizedBox(height: 10),
             _refundRow(p),
+            const SizedBox(height: 10),
+            _licenceRow(p),
             const SizedBox(height: 14),
             Row(
               children: AppStylePreset.values.map((preset) {
@@ -17139,7 +17237,7 @@ class _PreviewShellState extends State<PreviewShell>
         GameRunState.running => tr('▶ Läuft'),
         GameRunState.done => tr('✔ Fertig'),
         GameRunState.excluded => tr('⊘ Ausgeschl.'),
-        GameRunState.queued => g.ptHold.isEmpty ? tr('⏳ Wartet') : famT('fam_hold_${g.ptHold}'),
+        GameRunState.queued => g.ptHold.isEmpty ? tr('⏳ Wartet') : Family.holdText(g.ptHold),
       };
 
   String _ptTimeText(PreviewGame g) =>
@@ -17515,21 +17613,22 @@ class _PreviewShellState extends State<PreviewShell>
     return vals;
   }
 
-  /// Sends every "Geprüft – geschützt" title back to "Offen" so the next
+  /// Sends every "Geprüft" title back to "Offen" so the next
   /// Achievements run checks it again against Steam's current list.
   Future<void> _retryProtectedAch() async {
     final ids = [for (final g in _games) if (RunControl.achievementTabOf(g) == 'checked') g.appid];
     if (ids.isEmpty) {
-      _showToast(tr('Gerade steht kein Titel unter „Geprüft – geschützt“.'));
+      _showToast(tr('Gerade steht kein Titel unter „Geprüft“.'));
       return;
     }
     final ok = await _confirm(
-      title: tr('Geschützte erneut versuchen?'),
-      message: tr('{0} Titel aus „Geprüft – geschützt“ zurück nach „Offen“ schicken? Der nächste Achievements-Lauf prüft sie noch einmal. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft nur, wenn das Spiel aktualisiert wurde oder vorher etwas schiefging.', ['${ids.length}']),
+      title: tr('Erneut versuchen'),
+      message: tr('{0} Titel aus „Geprüft“ zurück nach „Offen“ schicken? Der nächste Achievements-Lauf prüft sie noch einmal gegen Steams aktuelle Liste. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft nur, wenn das Spiel aktualisiert wurde oder vorher etwas schiefging.', ['${ids.length}']),
       okLabel: tr('Erneut versuchen'),
     );
     if (!ok) return;
     final wanted = ids.toSet();
+    _licenceRetry(_games.where((g) => wanted.contains(g.appid)));
     setState(() {
       for (final g in _games) {
         if (wanted.contains(g.appid)) g.achCheckedProtected = false;
@@ -17538,8 +17637,8 @@ class _PreviewShellState extends State<PreviewShell>
       _achTab = 'open';
     });
     if (_usingRealSteam) await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
-    _addLog(tr('🔁 {0} geschützte Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
-    _showToast(tr('🔁 {0} geschützte Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
+    _addLog(tr('🔁 {0} Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
+    _showToast(tr('🔁 {0} Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
   }
 
   Widget _achTabPill(AppPalette p, String id, String label) {

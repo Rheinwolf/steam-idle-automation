@@ -508,6 +508,9 @@ class Settings:
     family_guard_own_days: int = 0
     family_skip_members: list[str] = field(default_factory=list)
     family_refresh_hours: int = 24
+    # v4.1.8 games without a licence (licence.DEFAULTS explains both)
+    licence_check: bool = True
+    licence_retry_days: int = 7
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -1173,8 +1176,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in pictures.options_from(settings).items():
         setattr(settings, key, value)
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    from . import family
-    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items()):
+    from . import family, licence
+    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items(),
+                       *licence.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

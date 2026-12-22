@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, price_target, remote_server, safe_store,
                slot_share, steam_state)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -302,7 +302,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             self._load_library(lambda _games: self._retarget(), silent=True)
         elif keys & TARGET_KEYS:
             self._retarget()
-        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith("family_") for k in keys):
+        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_")) for k in keys):
             self._family_rules(True)
             self._retarget()
         if keys & {"playtime_order", "achievements_order"}:
@@ -461,6 +461,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         library = None if runner is not None else self._library_file()
         if runner is None and library is None:
             return t("dll_missing")
+        licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         if appid in done:
             done.discard(appid)
             cfg.save_done(done, file)
@@ -482,6 +483,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         games = [g for g in self.games or [] if g.appid in wanted]
         if not games:
             return 0
+        licence.retry(wanted)
         self.ach_done.difference_update(wanted)
         cfg.save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         if protected:

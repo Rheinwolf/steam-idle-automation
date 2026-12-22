@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'debug_log.dart';
 import 'handoff.dart';
+import 'licence.dart';
 import 'steam_paths.dart';
 import 'unlock_pacing.dart';
 
@@ -104,7 +105,7 @@ class NativeWorkerManager {
   bool blocked = false;
 
   /// `status` is `running`, `finished` (ran its full time), `stopped` (stop
-  /// file / Stop button, exit 0) or `error` (any other exit).
+  /// file / Stop button, exit 0), `no_licence` (v4.1.8: Steam refuses this game) or `error` (any other exit).
   final void Function(int appid, String owner, String status, String detail) onStatus;
 
   /// Called once per ended worker, before [onStatus], with how long it really
@@ -231,6 +232,8 @@ class NativeWorkerManager {
       ctx.sawStopped = true;
     } else if (line.startsWith('STATUS done')) {
       ctx.sawDone = true;
+    } else if (line.startsWith('STATUS no_licence')) {
+      ctx.noLicence = true;
     } else if (line.startsWith('STATUS running')) {
       job.state = 'running';
       onStatus(appid, owner, 'running', ctx.achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
@@ -289,7 +292,11 @@ class NativeWorkerManager {
     try {
       onRunEnded?.call(appid, owner, elapsed);
     } catch (_) {}
-    final status = code != 0 ? 'error' : (stopped ? 'stopped' : 'finished');
+    final status = ctx.noLicence
+        ? Licence.noLicence
+        : code != 0
+            ? 'error'
+            : (stopped ? 'stopped' : 'finished');
     onStatus(appid, owner, status, 'exit=$code');
   }
 
@@ -425,4 +432,5 @@ class _LineContext {
   final void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone;
   bool sawStopped = false;
   bool sawDone = false;
+  bool noLicence = false;
 }
