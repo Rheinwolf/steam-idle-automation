@@ -293,6 +293,7 @@ steam-idle serve playtime
 | 1.7.5 | Lisansı olmayan oyunlar sonsuza dek açık kalmak yerine kontrol edilmiş sayılır | ✅ |
 | 1.7.6 | Her oyun listesinin solunda satır numaraları, yalnızca kaydırırken yol göstermek için | ✅ |
 | 1.7.7 | Otomatik güncellemeler: kapalı, yalnızca indir veya kendiliğinden kur; kendi arama saatlerinle ve Windows sorusu olmadan | ✅ |
+| 1.7.8 | Steam resim sunucusunu taşıdıktan sonra mağaza resimleri yeniden yükleniyor ve hatalar gerçek nedeni söylüyor | ✅ |
 
 ## Topluluk
 

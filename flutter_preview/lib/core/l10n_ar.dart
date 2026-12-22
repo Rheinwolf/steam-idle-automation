@@ -2598,6 +2598,7 @@ const Map<String, String> arTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'ينتظر الساعات المحددة',
   'Pause, solange du spielst': 'متوقف مؤقتًا أثناء لعبك',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'يطلب Steam استراحة، المحاولة التالية في {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'لم تصل صور الاختبار من Steam ({detail}). يُرجى المحاولة مرة أخرى بعد بضع دقائق.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'لا رد من Steam، المحاولة التالية في {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'توقف: لم يبق على القرص إلا المساحة التي يجب أن تبقى فارغة.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'توقف: تم بلوغ حدك بالغيغابايت.',

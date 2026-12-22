@@ -293,6 +293,7 @@ steam-idle serve playtime
 | 1.7.5 | Los juegos sin licencia cuentan como comprobados en vez de seguir abiertos para siempre | ✅ |
 | 1.7.6 | Números de fila a la izquierda de cada lista de juegos, solo como orientación al desplazarse | ✅ |
 | 1.7.7 | Actualizaciones automáticas: desactivadas, solo descargar o instalar por sí solo, con tus horarios y sin preguntas de Windows | ✅ |
+| 1.7.8 | Las imágenes de la tienda vuelven a cargarse tras la mudanza del servidor de imágenes de Steam, y los errores indican el motivo real | ✅ |
 
 ## Comunidad
 

@@ -26,7 +26,7 @@ class FakeNet:
         url, host = req.full_url, urllib.parse.urlsplit(req.full_url).hostname
         self.asked.append((url, dict(req.header_items())))
         kind = {"cdn.cloudflare.steamstatic.com": "fixed", "api.steampowered.com": "details",
-                "shared.cloudflare.steamstatic.com": "asset", "www.steamgriddb.com": "sgdb"}.get(host, "file")
+                "shared.steamstatic.com": "asset", "www.steamgriddb.com": "sgdb"}.get(host, "file")
         answer = self.answers.get(kind, 404)
         if callable(answer):
             answer = answer(url)
@@ -93,7 +93,7 @@ class PicturesTest(unittest.TestCase):
         self.look(self.finder(net), 20, 30)
         self.assertEqual(self.found, [20])
         self.assertEqual(net.count("GetItems"), 1)
-        self.assertIn("https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/20/abc/header.jpg?t=1",
+        self.assertIn("https://shared.steamstatic.com/store_item_assets/steam/apps/20/abc/header.jpg?t=1",
                       [u for u, _h in net.asked])
         self.assertEqual(self.store.note(30)["src"], gp.SRC_NONE)
 

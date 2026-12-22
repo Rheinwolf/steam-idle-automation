@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.7.8] – 2026-12-22
+
+### Düzeltildi – Mağaza resimleri: “Steam yanıt vermiyor”
+- **Steam taşındı:** Steam’in resim sunucusunun yeni bir adresi var ve eski adreste yalnızca “taşındı” yanıtını veriyor. Program bu yönlendirmeyi izlemiyordu, bu yüzden yükleme daha deneme resimlerinde başarısız oluyordu. Artık yeni adresi kullanıyor ve sonraki bir taşınmayı kendiliğinden izliyor, ama yalnızca Steam sunucularına.
+- **İleti gerçek nedeni söylüyor:** yalnızca “Steam yanıt vermiyor” yerine ne olduğunu gösteriyor, örneğin `HTTP 301` veya `TimeoutError`.
+- **Kaybolan tek bir resim artık her şeyi durdurmuyor:** başlangıçtan önceki ölçüm, tek tük başarısız deneme resimlerine dayanıyor.
+
 ## [1.7.7] – 2026-12-22
 
 ### Yeni – Telefondaki gibi otomatik güncellemeler

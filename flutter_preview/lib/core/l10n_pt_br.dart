@@ -2598,6 +2598,7 @@ const Map<String, String> ptBrTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Espera os horários escolhidos',
   'Pause, solange du spielst': 'Em pausa enquanto você joga',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'A Steam pede uma pausa, próxima tentativa às {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'As imagens de teste não chegaram da Steam ({detail}). Tente de novo em alguns minutos.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Sem resposta da Steam, próxima tentativa às {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Parado: na unidade só resta o espaço que deve ficar livre.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Parado: o seu limite em GB foi atingido.',

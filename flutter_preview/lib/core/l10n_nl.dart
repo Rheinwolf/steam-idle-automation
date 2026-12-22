@@ -2598,6 +2598,7 @@ const Map<String, String> nlTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Wacht op de gekozen uren',
   'Pause, solange du spielst': 'Pauze zolang je speelt',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam vraagt om een pauze, volgende poging om {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'De testafbeeldingen kwamen niet aan van Steam ({detail}). Probeer het over een paar minuten opnieuw.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Geen antwoord van Steam, volgende poging om {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Gestopt: op de schijf is alleen nog de ruimte over die vrij moet blijven.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Gestopt: je limiet in GB is bereikt.',

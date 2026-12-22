@@ -46,7 +46,7 @@ class FakeSteam:
             self.asked.append(ids)
             return io.BytesIO(json.dumps({"response": {"store_items": [self._item(a) for a in ids if a not in self.none]}}
                                          ).encode())
-        assert host == "shared.cloudflare.steamstatic.com", url
+        assert host == "shared.steamstatic.com", url
         if self.wait is not None:
             self.wait.wait(5)
         with self.lock:
@@ -339,6 +339,86 @@ class LimitsTest(Base):
         self.assertEqual(ids(spic_min_reviews=100, spic_demos=False, spic_software=False), [2, 5, 9])
 
 
+class FakeLines:
+    """Stands in for ``http.client.HTTPSConnection``: hosts and what they answer."""
+
+    def __init__(self, answers):
+        self.answers, self.opened, self.asked = answers, [], []
+
+    def __call__(self, host, timeout=None):
+        self.opened.append(host)
+        fake = self
+
+        class Line:
+            def request(self, _method, path, headers=None):
+                fake.asked.append(host + path)
+                self.path = path
+
+            def getresponse(self):
+                status, head, body = fake.answers[host](self.path)
+                return mock.Mock(status=status, headers=head, will_close=False, read=lambda _n: body)
+
+            def close(self):
+                pass
+
+        return Line()
+
+
+class LineTest(unittest.TestCase):
+    """The way of a real PC without a proxy: open lines instead of urllib."""
+    OLD = "shared.steamstatic.com"
+    URL = f"https://{OLD}/store_item_assets/steam/apps/1/header.jpg?t=1"
+
+    def web(self, answers):
+        with mock.patch.object(sp.urllib.request, "getproxies", return_value={}):
+            web = sp.Web()
+        self.assertTrue(web._keep)
+        self.lines = FakeLines(answers)
+        patcher = mock.patch.object(sp.http.client, "HTTPSConnection", self.lines)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return web
+
+    @staticmethod
+    def moved(to):
+        return lambda path: (301, {"Location": to + path}, b"<html>")
+
+    def test_moved_server(self):
+        web = self.web({self.OLD: self.moved("https://new.steamstatic.com"),
+                        "new.steamstatic.com": lambda _p: (200, {}, JPEG)})
+        for _ in range(3):
+            self.assertEqual(web.get(self.URL), JPEG)
+        self.assertEqual(self.lines.opened, [self.OLD, "new.steamstatic.com"])      # asks at the old door only once
+        self.assertTrue(self.lines.asked[-1].endswith("/steam/apps/1/header.jpg?t=1"))
+
+    def test_new_house_gone_again(self):
+        def gone(_path):
+            raise OSError("x")
+        answers = {self.OLD: self.moved("https://new.steamstatic.com"), "new.steamstatic.com": lambda _p: (200, {}, JPEG)}
+        web = self.web(answers)
+        self.assertEqual(web.get(self.URL), JPEG)
+        answers.update({self.OLD: lambda _p: (200, {}, JPEG), "new.steamstatic.com": gone})
+        with self.assertRaises(sp.Offline):
+            web.get(self.URL)
+        self.assertEqual(web.get(self.URL), JPEG)
+
+    def test_moved_to_strangers_or_in_circles(self):
+        for to in ("https://evil.example", "http://new.steamstatic.com", f"https://{self.OLD}", ""):
+            with self.subTest(to), self.assertRaisesRegex(sp.Offline, "HTTP 301"):
+                self.web({self.OLD: self.moved(to)}).get(self.URL)
+
+    def test_other_answers(self):
+        self.assertIsNone(self.web({self.OLD: lambda _p: (404, {}, b"")}).get(self.URL))
+        with self.assertRaises(sp.Refused):
+            self.web({self.OLD: lambda _p: (429, {}, b"")}).get(self.URL)
+
+    def test_the_reason_inside(self):
+        def fail(*_a, **_k):
+            raise sp.urllib.error.URLError(TimeoutError("x"))
+        with self.assertRaisesRegex(sp.Offline, "TimeoutError"):
+            sp.Web(fail).get("https://api.steampowered.com/x")
+
+
 class FileTest(Base):
     def test_estimate_measures_real_pictures(self):
         o = self.make()
@@ -352,9 +432,20 @@ class FileTest(Base):
     def test_estimate_without_catalog_or_net(self):
         o = self.make()
         self.steam.errors = [OSError("x")]
-        self.assertEqual(o.estimate().error, sp.W_OFFLINE)
+        e = o.estimate()
+        self.assertEqual((e.error, e.detail), (sp.W_OFFLINE, "OSError"))
+        self.assertTrue(any("OSError" in line for line in self.logged))
         self.catalog = None
         self.assertEqual(o.estimate().error, sp.W_CATALOG)
+
+    def test_estimate_survives_a_lost_picture(self):
+        o = self.make()
+        self.steam.asset_errors = [500, 404]
+        e = o.estimate()
+        self.assertEqual((e.error, e.sample, e.average), ("", 38, 1000))
+        self.steam.asset_errors = [500] * 40
+        e = o.estimate()
+        self.assertEqual((e.error, e.detail), (sp.W_OFFLINE, "HTTP 500"))
 
     def test_delete(self):
         o = self.make()

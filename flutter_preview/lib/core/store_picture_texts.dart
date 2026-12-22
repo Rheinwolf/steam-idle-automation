@@ -62,6 +62,7 @@ const Map<String, String> kStorePictureDe = {
   'spic_st_hours': 'Wartet auf die eingestellten Uhrzeiten',
   'spic_st_playing': 'Pause, solange du spielst',
   'spic_st_steam': 'Steam bittet um eine Pause, nächster Versuch um {time}',
+  'spic_test_failed': 'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.',
   'spic_st_offline': 'Keine Antwort von Steam, nächster Versuch um {time}',
   'spic_st_disk': 'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.',
   'spic_st_cap': 'Angehalten: Deine Grenze in GB ist erreicht.',

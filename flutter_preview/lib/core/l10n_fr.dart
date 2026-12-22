@@ -2598,6 +2598,7 @@ const Map<String, String> frTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Attend les heures choisies',
   'Pause, solange du spielst': 'En pause pendant que vous jouez',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam demande une pause, prochain essai à {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'Les images de test ne sont pas arrivées de Steam ({detail}). Réessayez dans quelques minutes.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Pas de réponse de Steam, prochain essai à {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Arrêté : il ne reste sur le disque que la place à garder libre.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Arrêté : votre limite en Go est atteinte.',

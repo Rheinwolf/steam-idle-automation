@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.7.8] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +6 (`tests/test_store_pictures.py`)
+
 ## [1.7.7] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

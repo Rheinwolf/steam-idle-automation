@@ -2598,6 +2598,7 @@ const Map<String, String> ruTexts = {
   'Wartet auf die eingestellten Uhrzeiten': 'Ждёт выбранных часов',
   'Pause, solange du spielst': 'Пауза, пока вы играете',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam просит паузу, следующая попытка в {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'Пробные картинки не пришли от Steam ({detail}). Попробуйте ещё раз через несколько минут.',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam не отвечает, следующая попытка в {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': 'Остановлено: на диске осталось только место, которое должно быть свободным.',
   'Angehalten: Deine Grenze in GB ist erreicht.': 'Остановлено: достигнут ваш предел в ГБ.',

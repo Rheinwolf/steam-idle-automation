@@ -2598,6 +2598,7 @@ const Map<String, String> jaTexts = {
   'Wartet auf die eingestellten Uhrzeiten': '設定した時間帯を待っています',
   'Pause, solange du spielst': 'プレイ中のため一時停止',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steamが休憩を求めています。次の試行は{time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': 'テスト画像がSteamから届きませんでした（{detail}）。数分後にもう一度お試しください。',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steamから応答がありません。次の試行は{time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': '停止：ドライブの空きが残すべき容量になりました。',
   'Angehalten: Deine Grenze in GB ist erreicht.': '停止：設定した上限（GB）に達しました。',

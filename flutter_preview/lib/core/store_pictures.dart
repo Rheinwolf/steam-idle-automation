@@ -121,10 +121,10 @@ class PicStatus {
 
 class PicEstimate {
   const PicEstimate(
-      {this.count = 0, this.have = 0, this.average = 0, this.sample = 0, this.seconds = 0, this.free = -1, this.error = ''});
+      {this.count = 0, this.have = 0, this.average = 0, this.sample = 0, this.seconds = 0, this.free = -1, this.error = '', this.detail = ''});
   final int count, have, average, sample, free;
   final double seconds;
-  final String error;
+  final String error, detail; // detail: what went wrong on the way to Steam
   int get size => count * average;
 }
 
@@ -417,7 +417,7 @@ class PictureEngine {
       }
       if (appid is! int || name == null || pattern is! String || !pattern.contains(r'${FILENAME}')) continue;
       final uri = Uri.tryParse(
-          'https://shared.cloudflare.steamstatic.com/store_item_assets/${pattern.replaceAll(r'${FILENAME}', name).replaceFirst(RegExp('^/+'), '')}');
+          'https://shared.steamstatic.com/store_item_assets/${pattern.replaceAll(r'${FILENAME}', name).replaceFirst(RegExp('^/+'), '')}');
       if (uri == null) continue;
       // new pictures have a fingerprint as folder name; old ones only a time stamp behind the "?"
       final cut = pattern.indexOf('?');
@@ -671,6 +671,7 @@ class PictureEngine {
       some.add(todo[random.nextInt(todo.length)]);
     }
     final sizes = <int>[];
+    final failed = <Exception>[]; // one lost picture of forty does not spoil the measuring
     final double asked, spent;
     try {
       var began = _t;
@@ -679,18 +680,26 @@ class PictureEngine {
       began = _t;
       final rest = found.values.iterator;
       Future<void> line() async {
-        while (rest.moveNext()) {
-          final data = await _get(rest.current.uri);
-          if (data != null && PictureFinder.isPicture(data)) sizes.add(data.length);
+        while (failed.length < 5 && rest.moveNext()) {
+          final uri = rest.current.uri;
+          try {
+            final data = await _get(uri);
+            if (data != null && PictureFinder.isPicture(data)) sizes.add(data.length);
+          } on PicRefused catch (e) {
+            failed.add(e);
+          } on PicOffline catch (e) {
+            failed.add(e);
+          }
         }
       }
 
       await Future.wait([for (var i = 0; i < (o['spic_parallel']! as int); i++) line()]);
       spent = math.max(0.001, _t - began);
-    } on PicRefused {
-      return PicEstimate(count: todo.length, have: have, free: free, error: PicState.steam);
-    } on PicOffline {
-      return PicEstimate(count: todo.length, have: have, free: free, error: PicState.offline);
+      if (failed.isNotEmpty && sizes.isEmpty) throw failed.first;
+    } on PicRefused catch (e) {
+      return PicEstimate(count: todo.length, have: have, free: free, error: PicState.steam, detail: '$e');
+    } on PicOffline catch (e) {
+      return PicEstimate(count: todo.length, have: have, free: free, error: PicState.offline, detail: '$e');
     }
     final average = sizes.isEmpty ? 0 : sizes.reduce((a, b) => a + b) ~/ sizes.length;
     var rate = math.min(math.max(1, sizes.length) / spent, (o['spic_per_second']! as int).toDouble());

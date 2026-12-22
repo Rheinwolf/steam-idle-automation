@@ -293,6 +293,7 @@ steam-idle serve playtime
 | 1.7.5 | Spellen zonder licentie gelden als gecontroleerd in plaats van eeuwig open te blijven | ✅ |
 | 1.7.6 | Regelnummers links in elke spellenlijst, alleen als houvast bij het scrollen | ✅ |
 | 1.7.7 | Automatische updates: uit, alleen downloaden of vanzelf installeren, met je eigen zoektijden en zonder vraag van Windows | ✅ |
+| 1.7.8 | Winkelafbeeldingen laden weer nadat Steam zijn afbeeldingsserver verhuisde, en fouten noemen de echte reden | ✅ |
 
 ## Community
 

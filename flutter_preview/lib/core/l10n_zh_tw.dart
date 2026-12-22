@@ -2598,6 +2598,7 @@ const Map<String, String> zhTwTexts = {
   'Wartet auf die eingestellten Uhrzeiten': '等待設定的時段',
   'Pause, solange du spielst': '你玩遊戲時暫停',
   'Steam bittet um eine Pause, nächster Versuch um {time}': 'Steam 要求暫停，下次嘗試 {time}',
+  'Die Testbilder kamen nicht von Steam an ({detail}). Bitte versuch es in ein paar Minuten noch einmal.': '測試圖片未能從 Steam 取得（{detail}）。請過幾分鐘再試。',
   'Keine Antwort von Steam, nächster Versuch um {time}': 'Steam 無回應，下次嘗試 {time}',
   'Angehalten: Auf dem Laufwerk ist nur noch der Platz frei, der frei bleiben soll.': '已停止：磁碟只剩下需要保留的空間。',
   'Angehalten: Deine Grenze in GB ist erreicht.': '已停止：已達到你設定的 GB 上限。',

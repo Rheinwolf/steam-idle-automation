@@ -26,7 +26,7 @@ class _Net {
     final kind = switch (uri.host) {
       'cdn.cloudflare.steamstatic.com' => 'fixed',
       'api.steampowered.com' => 'details',
-      'shared.cloudflare.steamstatic.com' => 'asset',
+      'shared.steamstatic.com' => 'asset',
       'www.steamgriddb.com' => 'sgdb',
       _ => 'file',
     };
@@ -74,7 +74,7 @@ void main() {
     expect(got, [_jpeg, null]);
     expect(net.count('api.steampowered.com'), 1);
     expect(net.asked.last.$1.toString(),
-        'https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/20/abc/header.jpg?t=1');
+        'https://shared.steamstatic.com/store_item_assets/steam/apps/20/abc/header.jpg?t=1');
     expect(net.count('steamgriddb'), 0, reason: 'no key, no question');
     expect(f.worthAsking(30), isFalse);
   });

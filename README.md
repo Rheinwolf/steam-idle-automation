@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 1.7.5 | Games without a licence count as checked instead of staying open forever | ✅ |
 | 1.7.6 | Row numbers on the far left of every game list, only as a guide while scrolling | ✅ |
 | 1.7.7 | Automatic updates: off, load only or install by itself, with your own search times and no Windows question | ✅ |
+| 1.7.8 | Store pictures load again after Steam moved its picture server, and errors name the real reason | ✅ |
 
 ## For developers
 
