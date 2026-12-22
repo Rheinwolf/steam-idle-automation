@@ -24,6 +24,7 @@ from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
+from ..event_desk import EventDesk
 from ..eta import load_eta_stats
 from ..free_engine import FreeEngine
 from ..freepackages import FreeItem
@@ -100,6 +101,10 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog)
         self._extras_init()
+        self.steam_events = EventDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
+            changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._phone_note, blocked=lambda: self.account_busy)
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
@@ -130,8 +135,13 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
 
+    def _phone_note(self, title: str, text: str) -> None:
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+
     def _shutdown(self) -> None:
         self._control_stop()
+        self.steam_events.stop(wait=5.0)
         self._accounts_shutdown()
         self.free.close(wait=5.0)
         self._catalog_shutdown()
@@ -139,6 +149,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
 
     def _tick(self, now: float) -> None:
         if self.account_busy:       # everything ends, nothing begins
+            self.steam_events.stop()
             self._reap()
             self._reap_cards()
             self._accounts_tick()
@@ -147,6 +158,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self._lifecycle_tick(now)
         self._reap_cards()
         self._extras_tick(now)
+        self.steam_events.tick(now)
         self._catalog_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
@@ -194,7 +206,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
 
     def remote_status(self) -> dict:
-        return {**super().remote_status(), "free": self.free.remote_status()}
+        return {**super().remote_status(), "free": self.free.remote_status(),
+                "steam_events": self.steam_events.status()}
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free":
@@ -257,6 +270,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         self.free.options_changed(keys)
         self._extras_options(keys)
         self._catalog_options(keys)
+        if any(k.startswith("event_") for k in keys):
+            self.steam_events.options_changed()
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -484,6 +499,8 @@ class Live(QObject):
     catalog = Signal(object)          # engine_catalog.CatalogStatus
     ludusavi = Signal(object)         # ludusavi.FetchResult
     account = Signal(object)          # engine_accounts.AccountNews
+    events = Signal(object)           # the Steam event helper has news
+    event_note = Signal(str, str)     # title, text for the tray bubble
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -493,13 +510,13 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login"):
-                {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login
-                 }[kind].emit(*data)
+            if kind in ("run", "free_notice", "free_login", "event_note"):
+                {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
+                 "event_note": self.event_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
-                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account,
+                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
