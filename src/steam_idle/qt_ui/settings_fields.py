@@ -732,12 +732,13 @@ GROUPS: tuple[Group, ...] = (
     )),
     Group("folders", "fold_title", "FOLDER", (
         Section(items=(Part("folders", ("fold_data", "fold_cache", "fold_pictures", "fold_saves", "fold_shots", "fold_logs",
-                                        "storage_mode", "storage_appdata", "storage_local", "cache_dir")),)),
+                                        "storage_mode", "storage_appdata", "storage_local", "cache_dir")),),
+                hint="fold_hint"),
         Section(items=(
             choice("move_compare", _pairs("move_compare_", folder_move.COMPARE)),
             choice("move_originals", _pairs("move_originals_", folder_move.ORIGINALS)),
         ), advanced=True),
-    ), "fold_hint"),
+    )),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
         Section("cache_sec_catalog", (
