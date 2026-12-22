@@ -292,6 +292,42 @@ class Handoff:
         return [j for j in self.jobs if j.mode == mode]
 
 
+# Steam's limit lasts about 90 minutes; a longer wait in a note is nonsense (or the clock was changed).
+FREE_WAIT_MAX = 24 * 3600.0
+
+
+def free_note(rest: Optional[dict], claimed: int = 0, imported: Iterable[int] = ()) -> dict:
+    """v4.2.3: what the next program needs to carry on with Free Packages (``Handoff.extra["free"]``).
+
+    ``rest``: the wait that is running now, ``{"until": <unix time>, "reason": str, "window": bool}``
+    (``window``: the program's own counting ends it, no trial claims), or ``None`` while packages are added.
+    """
+    rest = rest or {}
+    return {"claimed": int(claimed), "imported": [int(s) for s in imported], "reason": str(rest.get("reason") or ""),
+            "until": round(float(rest.get("until") or 0.0), 1), "window": bool(rest.get("window"))}
+
+
+def read_free_note(extra: dict, now: Optional[float] = None) -> Optional[dict]:
+    """The note of the previous version, or ``None`` if it was not adding packages."""
+    raw = extra.get("free")
+    if not isinstance(raw, dict):
+        return None
+    now = time.time() if now is None else now
+    try:
+        imported = raw.get("imported")
+        note = free_note(raw, raw.get("claimed") or 0, imported if isinstance(imported, list) else ())
+    except (TypeError, ValueError, OverflowError):
+        return free_note(None)
+    if not now < note["until"] <= now + FREE_WAIT_MAX:
+        note["until"] = 0.0
+    return note
+
+
+def free_rest(note: Optional[dict]) -> Optional[dict]:
+    """The part of a note that says how long to wait; ``None``: start adding at once."""
+    return {k: note[k] for k in ("until", "reason", "window")} if note and note["until"] else None
+
+
 def save_app_handoff(path: Path, handoff: Handoff) -> None:
     data = {
         "created": round(handoff.created, 1),

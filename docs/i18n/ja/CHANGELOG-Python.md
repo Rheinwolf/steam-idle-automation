@@ -4,6 +4,12 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [4.2.3] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
+
 ## [4.2.2] – 2026-12-22
 
 ### 変更 – 整理された新しいウィンドウとズーム

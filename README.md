@@ -307,6 +307,7 @@ steam-idle serve playtime
 | 4.2.0 | Automatic updates: off, load only or install by itself, with your own search times and no Windows question | ✅ |
 | 4.2.1 | Store pictures load again after Steam moved its picture server, and errors name the real reason | ✅ |
 | 4.2.2 | The new window is sorted and compact: own menu entries, centred settings, zoom for the lists and the window | ✅ |
+| 4.2.3 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
 
 ## For developers
 

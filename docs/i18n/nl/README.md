@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 4.2.0 | Automatische updates: uit, alleen downloaden of vanzelf installeren, met je eigen zoektijden en zonder vraag van Windows | ✅ |
 | 4.2.1 | Winkelafbeeldingen laden weer nadat Steam zijn afbeeldingsserver verhuisde, en fouten noemen de echte reden | ✅ |
 | 4.2.2 | Het nieuwe venster is gesorteerd en compact: eigen menu-items, gecentreerde instellingen, zoom voor lijsten en venster | ✅ |
+| 4.2.3 | Automatische updates wachten niet meer op Free Packages, dat daarna verdergaat waar het was | ✅ |
 
 ## Community
 

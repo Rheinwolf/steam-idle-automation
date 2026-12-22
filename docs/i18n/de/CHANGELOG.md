@@ -9,6 +9,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.3] – 2026-12-22
+
+### Behoben – Automatische Updates und Free Packages
+- **Free Packages hält Updates nicht mehr auf:** Ein laufendes Free Packages galt auch dann als beschäftigt, wenn es nur auf das Ende der Steam-Pause wartete, und das dauert oft Stunden. Ein automatisches Update kam deshalb nie an die Reihe. Jetzt wird es in dieser Pause installiert; werden gerade Pakete geholt, wartet es höchstens zehn Minuten.
+- **Es macht dort weiter, wo es war:** Nach dem Update läuft Free Packages von selbst weiter, mit dem Rest der Pause und der Zahl der schon geholten Pakete.
+
 ## [4.2.1] – 2026-12-22
 
 ### Behoben – Store-Bilder: „Steam antwortet nicht“

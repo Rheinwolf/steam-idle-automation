@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 4.2.0 | Aggiornamenti automatici: disattivati, solo scaricare o installare da solo, con i tuoi orari e senza domanda di Windows | ✅ |
 | 4.2.1 | Le immagini del negozio si caricano di nuovo dopo il trasloco del server delle immagini di Steam, e gli errori dicono il vero motivo | ✅ |
 | 4.2.2 | La nuova finestra è ordinata e compatta: voci di menu proprie, impostazioni centrate, zoom degli elenchi e della finestra | ✅ |
+| 4.2.3 | Gli aggiornamenti automatici non aspettano più Free Packages, che poi riprende da dove era | ✅ |
 
 ## Comunità
 

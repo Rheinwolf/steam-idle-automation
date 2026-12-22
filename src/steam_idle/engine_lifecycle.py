@@ -31,6 +31,7 @@ class LifecycleMixin:
         self._resume_steam: Optional[float] = None
         self._baton: Optional[handoff.Handoff] = None
         self._kept: dict[str, int] = {}     # its games that run on while the library is still being read
+        self.free_left: Optional[dict] = None   # Free Packages was running when the games were handed over
         self._control_allowed = False       # first look for a server mode that is already running
 
     def _lifecycle_tick(self, now: float) -> None:
@@ -69,6 +70,7 @@ class LifecycleMixin:
 
     def hand_over(self) -> tuple[list[handoff.HandoffJob], list[str]]:
         """Let go of the running games without stopping them, then end this engine."""
+        self.free_left = self.free.baton()
         jobs: list[handoff.HandoffJob] = []
         modes = [m for m in (*self._want, *self._resume) if m in MODES]
         self._want, self._resume = [], []
@@ -107,6 +109,11 @@ class LifecycleMixin:
         if kept:
             self.log(self.t("update_games_kept", count=len(kept)))
         self.resume(baton.modes)
+        note = handoff.read_free_note(baton.extra)
+        if note is not None:
+            why = self.free.carry_on(note)
+            if why in ("login", "source"):
+                self.log(self.t("free_need_cookies" if why == "login" else "free_need_source"))
 
     def _own_appids(self) -> set[int]:
         """Games that still wait for their run belong to this program as well."""

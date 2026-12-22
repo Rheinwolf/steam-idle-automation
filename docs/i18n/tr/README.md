@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 4.2.0 | Otomatik güncellemeler: kapalı, yalnızca indir veya kendiliğinden kur; kendi arama saatlerinle ve Windows sorusu olmadan | ✅ |
 | 4.2.1 | Steam resim sunucusunu taşıdıktan sonra mağaza resimleri yeniden yükleniyor ve hatalar gerçek nedeni söylüyor | ✅ |
 | 4.2.2 | Yeni pencere düzenli ve derli toplu: ayrı menü girişleri, ortalanmış ayarlar, listeler ve pencere için yakınlaştırma | ✅ |
+| 4.2.3 | Otomatik güncellemeler artık Free Packages'ı beklemiyor; o da sonra kaldığı yerden devam ediyor | ✅ |
 
 ## Topluluk
 

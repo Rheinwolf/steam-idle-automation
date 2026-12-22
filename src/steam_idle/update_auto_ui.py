@@ -10,7 +10,7 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Callable, Optional
 
-from . import __version__, config as cfg, self_update, update_auto, update_permission, update_tools, update_watch
+from . import __version__, config as cfg, handoff, self_update, update_auto, update_permission, update_tools, update_watch
 from .debug_log import dlog_warn
 
 TICK_MS = 1000
@@ -86,8 +86,9 @@ class AutoUpdateMixin:
         return False
 
     def _tied_up(self) -> bool:
-        """Something runs that a new version could not carry on with."""
-        return bool(self.pipeline_active or self._account_busy or self.card_farmer is not None or self._login_active
+        """Something runs that a new version could not carry on with, or that needs a moment to come to a break."""
+        free = "" if not self.pipeline_active else update_auto.FREE_REST if self._free_rest else update_auto.FREE_BUSY
+        return bool(self._auto.free_blocks(free) or self._account_busy or self.card_farmer is not None or self._login_active
                     or self._free_scan_active
                     or any(s is not None and s.fixed_seconds is not None
                            for s in (self.playtime_scheduler, self.ach_scheduler)))
@@ -100,10 +101,18 @@ class AutoUpdateMixin:
         return "front" if self._window_in_front() else "behind"
 
     def _restart_extra(self) -> dict:
+        free = self._free_note()
         try:
-            return update_tools.window_extra(self._window_stands(), f"tab{self.tabs.index('current')}", self._update_quiet)
+            return update_tools.window_extra(self._window_stands(), f"tab{self.tabs.index('current')}",
+                                             self._update_quiet, free)
         except (AttributeError, tk.TclError):
-            return {}
+            return {"free": free} if free else {}
+
+    def _free_note(self) -> Optional[dict]:
+        """Free Packages is running: what the next version needs to carry on there (v4.2.3)."""
+        if not self.pipeline_active or self.pipeline_stop.is_set():
+            return None
+        return handoff.free_note(self._free_rest, self._free_session_claimed, self._free_imported_subids)
 
     def _come_back(self, extra: dict, old: str) -> None:
         """Stand where the window of the old version stood, and never jump into the picture."""

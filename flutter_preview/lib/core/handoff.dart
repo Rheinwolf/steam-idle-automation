@@ -290,6 +290,36 @@ class HandoffJob {
   }
 }
 
+/// v4.2.3: what the next program needs to carry on with Free Packages.
+class FreeNote {
+  const FreeNote({this.until, this.reason = '', this.claimed = 0});
+
+  /// End of the running wait for Steam's limit; `null` = start adding at once.
+  final DateTime? until;
+  final String reason;
+  final int claimed;
+
+  Map<String, dynamic> toJson() => {
+        'claimed': claimed,
+        'reason': reason,
+        'until': until == null ? 0 : until!.millisecondsSinceEpoch / 1000,
+      };
+
+  /// `null` if the previous version was not adding packages.
+  static FreeNote? read(Map<String, dynamic> extra, {DateTime? now}) {
+    final raw = extra['free'];
+    if (raw is! Map) return null;
+    final until = raw['until'], claimed = raw['claimed'], start = now ?? DateTime.now();
+    DateTime? end;
+    if (until is num && until.isFinite && until > 0 && until < 1e11) {
+      end = DateTime.fromMillisecondsSinceEpoch((until * 1000).round());
+      // longer than a day is nonsense (or the clock was changed)
+      if (!end.isAfter(start) || end.difference(start) > const Duration(hours: 24)) end = null;
+    }
+    return FreeNote(until: end, reason: end == null ? '' : '${raw['reason'] ?? ''}', claimed: claimed is int ? claimed : 0);
+  }
+}
+
 class HandoffData {
   HandoffData({
     required this.edition,
@@ -307,7 +337,8 @@ class HandoffData {
   final double created;
   final String versionFrom;
 
-  /// How the window looked (v4.2.0): `auto`, `page`, `window` = tray | minimized | behind | front.
+  /// How the window looked (v4.2.0): `auto`, `page`, `window` = tray | minimized | behind | front;
+  /// `free` (v4.2.3): see [FreeNote], if packages were being added.
   final Map<String, dynamic> extra;
   List<HandoffJob> jobs;
   final List<String> modes;

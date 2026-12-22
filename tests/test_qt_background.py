@@ -52,6 +52,7 @@ class Base:
     def __init__(self, **options):
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
+        self.free = SimpleNamespace(baton=lambda: None, carry_on=mock.Mock(return_value=""))
         folder = tempfile.mkdtemp(prefix="steam_idle_")
         atexit.register(shutil.rmtree, folder, True)
         self._other_prober = SimpleNamespace(memory=other_device.OwnMemory(path=lambda: Path(folder) / "own_games.json"))
@@ -96,6 +97,18 @@ class LifecycleTest(unittest.TestCase):
         again = Runner("idle")
         new._run("playtime", again)                 # the baton is passed only once
         self.assertEqual(again.adopted, [])
+
+    def test_free_packages_move_to_the_new_version(self):
+        old, new = Engine(), Engine()
+        note = handoff.free_note({"until": time.time() + 600, "reason": "limit"}, 4)
+        old.free.baton = lambda: note
+        old.hand_over()
+        extra = update_tools.window_extra("tray", "free", True, old.free_left)
+        new.take_over(handoff.Handoff("python", 1, time.time(), "4.2.3", [], [], extra))
+        new.free.carry_on.assert_called_once_with(note)
+        other = Engine()
+        other.hand_over()                           # nothing was running
+        self.assertNotIn("free", update_tools.window_extra("tray", "free", True, other.free_left))
 
     def test_games_are_shown_until_their_run_begins(self):
         e = Engine()
