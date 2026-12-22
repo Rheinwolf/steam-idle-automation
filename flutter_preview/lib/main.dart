@@ -112,7 +112,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.2';
+const String kAppVersion = '4.2.3';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1518,9 +1518,23 @@ class _PreviewShellState extends State<PreviewShell>
   /// A dialog, a menu or an editor is on top of the main window.
   bool get _questionOpen => Navigator.of(context).canPop();
 
-  /// Something runs that a new version could not carry on with.
+  /// Free Packages for [UpdateAuto.freeBlocks].
+  String get _freeState => !_freeRunning ? '' : (_freeClaimPauseUntil != null ? kFreeRest : kFreeBusy);
+
+  /// What the next version needs to carry on with Free Packages (v4.2.3).
+  FreeNote? get _freeNote => _freeRunning && _usingRealSteam && _userConfig.hasFreeSession
+      ? FreeNote(until: _freeClaimPauseUntil, reason: _freeClaimPauseReason, claimed: _freeClaimedSession)
+      : null;
+
+  /// Something runs that a new version could not carry on with, or that needs a moment to come to a break.
   bool get _tiedUp =>
-      _freeRunning || _cardFarmer != null || _workerMgr.blocked || _accBusy || _loginActive || _ludBusy || _svtBusy;
+      (_updateAuto?.freeBlocks(_freeState) ?? false) ||
+      _cardFarmer != null ||
+      _workerMgr.blocked ||
+      _accBusy ||
+      _loginActive ||
+      _ludBusy ||
+      _svtBusy;
 
   Future<bool> _askUpdatesAlone() async {
     final copy = SelfUpdate.detectCopy();
@@ -1741,6 +1755,12 @@ class _PreviewShellState extends State<PreviewShell>
     _achRunning = false;
     final jobs = <HandoffJob>[];
     final waiting = _handoffWaiting;
+    final free = _freeNote ?? (waiting == null ? null : FreeNote.read(waiting.extra));
+    _freeRunning = false;
+    // Let the package that is being added right now finish.
+    for (var i = 0; i < 50 && _freeLoopActive; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
     _handoffWaiting = null;
     if (waiting != null) {
       modes.addAll(waiting.modes);
@@ -1762,7 +1782,7 @@ class _PreviewShellState extends State<PreviewShell>
           versionFrom: kAppVersion,
           jobs: jobs,
           modes: modes,
-          extra: {'auto': quietly, 'page': _tab.name, 'window': window},
+          extra: {'auto': quietly, 'page': _tab.name, 'window': window, if (free != null) 'free': free.toJson()},
         ),
       );
     } catch (e) {
@@ -1882,6 +1902,8 @@ class _PreviewShellState extends State<PreviewShell>
     if (adopted > 0) {
       _addLog(tr('🎮 {0} laufende Spiele aus v{1} übernommen – sie liefen beim Update einfach weiter.', [adopted, data.versionFrom]));
     }
+    final free = FreeNote.read(data.extra);
+    if (free != null && !_freeRunning && _usingRealSteam && _userConfig.hasFreeSession) await _toggleFreeAutoClaim(free);
     if (data.modes.contains('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
     if (data.modes.contains('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
   }
@@ -9333,7 +9355,8 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
-  Future<void> _toggleFreeAutoClaim() async {
+  /// [note]: go on where the previous version stopped, and sit out what is left of Steam's limit.
+  Future<void> _toggleFreeAutoClaim([FreeNote? note]) async {
     if (_freeRunning) {
       setState(() => _freeRunning = false);
       _showToast(tr('⏹ Free Packages Pipeline gestoppt.'));
@@ -9342,8 +9365,9 @@ class _PreviewShellState extends State<PreviewShell>
     if (_accBlocked()) return;
     setState(() {
       _freeRunning = true;
-      _freeClaimPauseReason = '';
-      _freeClaimPauseUntil = null;
+      _freeClaimPauseReason = note?.reason ?? '';
+      _freeClaimPauseUntil = note?.until;
+      if (note != null) _freeClaimedSession += note.claimed;
     });
     if (!_usingRealSteam || !_userConfig.hasFreeSession) {
       _showToast(tr('🎁 Free Packages Demo gestartet (für Echtbetrieb bitte Steam-Login nutzen).'));
@@ -9351,7 +9375,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     _showToast(tr('🚀 Free Packages gestartet – holt nur Pakete (Achievements und Spielzeit startest du in ihren Tabs).'));
     _freeLoopActive = true;
-    unawaited(_runRealFreeLoop().whenComplete(() => _freeLoopActive = false));
+    unawaited(_runRealFreeLoop(note).whenComplete(() => _freeLoopActive = false));
   }
 
   /// Waits [duration] while showing [reason] plus a live countdown in the
@@ -9402,7 +9426,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// 1. Claim (up to "Batch-Größe" per round, 0 = non-stop),
   /// 2. reload the library, 3. start achievements, 4. start playtime,
   /// 5. "Endlos-Schleife": wait "Cooldown (Min.)" and start the next round.
-  Future<void> _runRealFreeLoop() async {
+  Future<void> _runRealFreeLoop([FreeNote? note]) async {
     var round = 0;
     var claimedThisRound = 0;
     _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
@@ -9412,6 +9436,8 @@ class _PreviewShellState extends State<PreviewShell>
     await _reviveFreeBaseGameSkips();
     await _revivePlaytests();
     _applyFreeListFilters();
+    final until = note?.until;
+    if (until != null) await _freeClaimPause(note!.reason, until.difference(DateTime.now()));
     while (_freeRunning && !_disposed) {
       if (_pipelineClaim) {
         final next = _filteredFreePackages(overrideStatusFilter: 'waiting')

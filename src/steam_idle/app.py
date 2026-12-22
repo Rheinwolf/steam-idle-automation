@@ -556,6 +556,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._playtime_was_standby = False
         self._ach_was_standby = False
         self.pipeline_active = False
+        self._free_rest: Optional[dict] = None     # the running wait for Steam's limit, see handoff.free_note
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
         self._login_active = False
@@ -12412,7 +12413,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._append(msg)
         return n
 
-    def on_start_pipeline(self) -> None:
+    def _carry_on_free(self, note: dict) -> None:
+        """The previous version was adding packages: go on, and sit out what is left of Steam's limit (v4.2.3)."""
+        if self.pipeline_active or getattr(self, "_closing", False):
+            return
+        if note["imported"] and not self._free_imported_subids:
+            self._free_imported_subids = list(note["imported"])
+        self.on_start_pipeline(note)
+
+    def on_start_pipeline(self, note: Optional[dict] = None) -> None:
+        """``note``: go on where the previous version stopped (:func:`steam_idle.handoff.read_free_note`)."""
         if self._account_blocked():
             return
         if self.pipeline_active:
@@ -12429,6 +12439,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             if cfg.LOGIN_PROFILE_DIR.is_dir():
                 # Allow the claimer to auto-renew silently from saved Mini-Browser profile!
                 pass
+            elif note:      # nobody may be there to answer
+                self._append(self.t("free_need_cookies"))
+                return
             elif messagebox.askyesno(self.t("title"), self.t("free_need_cookies_prompt")):
                 self.on_steam_mini_login()
                 return
@@ -12440,16 +12453,17 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             return
         # Free Packages only claims (3.4.8): no DLL needed, Achievements/Playtime run on their own tabs.
         dll: Optional[str] = None
+        self._free_rest = handoff.free_rest(note)
         self._append(self.t("free_pipeline_started"))
 
         self.pipeline_active = True
         self.pipeline_stop.clear()
         self._ff_check_play(time.monotonic(), force=True)   # already playing? then wait from the start
         self._free_eta_last_tick = time.monotonic()
-        self._free_session_claimed = 0
+        self._free_session_claimed = note["claimed"] if note else 0
         self._free_session_skipped = 0
         self._free_session_errors = 0
-        self.free_card_vars["free_card_claimed"].set("0")
+        self.free_card_vars["free_card_claimed"].set(str(self._free_session_claimed))
         self._refresh_skipped_card_count()
         self._update_controls()
 
@@ -12615,6 +12629,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 ))
 
             loop_idx = 0
+            carried = self._free_rest       # Steam's limit was already reached before the update
             restarted_after_cooldown = False
             probe_pre_claimed = 0
 
@@ -12750,7 +12765,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                         src = fresh if fresh else pool
                         return random.choice(src)
 
-                    if run_claim:
+                    if carried is not None:
+                        stats = BatchClaimStats(rate_limited=True, rate_limit_reason=carried["reason"],
+                                                window_full=carried["window"], resume_at=carried["until"])
+                    elif run_claim:
                         stats = claim_free_batch(
                             flt, session, owned_apps, owned_subs, history,
                             imported_subids=imported_subids or None,
@@ -12799,6 +12817,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                         next_claim_at = time.monotonic() + max(0.0, stats.resume_at - time.time()) + 15.0
                     else:
                         next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
+                    if carried is not None:
+                        next_claim_at = time.monotonic() + max(0.0, carried["until"] - time.time())
+                        carried = None
                     if stats.claimed > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                         self._free_claim_refresh_at = time.monotonic() + 5.0
                     sk_disp = max(len(history.skipped), self._free_session_skipped)
@@ -12869,6 +12890,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 probe_attempt = 0
                 auth_failed_in_probe = False
 
+                self._free_rest = {"until": time.time() + max(0.0, next_claim_at - time.monotonic()),
+                                   "reason": cooldown_reason, "window": window_wait}
                 # Wait out cooldown in background, optionally probing every N seconds for early unlock!
                 while not stop.is_set():
                     now = time.monotonic()
@@ -12967,6 +12990,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                     set_phase(t("free_phase_cooldown", clock=clock), banner)
                     time.sleep(min(1.0, max(0.2, left)))
 
+                self._free_rest = None
                 if auth_failed_in_probe or exhausted:
                     break
                 restarted_after_cooldown = True
@@ -12984,6 +13008,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                         if st_c in (CLAIM_CHECKING, CLAIM_CLAIMING):
                             self._free_item_states.pop(k, None)
                 self.pipeline_active = False
+                self._free_rest = None
                 self._free_eta_last_tick = None
                 self._update_controls()
                 if auth_expired:
@@ -13174,6 +13199,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         if data is None:
             return
         self._come_back(data.extra, data.version_from or "?")
+        note = handoff.read_free_note(data.extra)
+        if note is not None:
+            self.root.after(1500, lambda: self._carry_on_free(note))
         me = os.getpid()
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]

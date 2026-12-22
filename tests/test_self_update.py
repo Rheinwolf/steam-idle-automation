@@ -324,6 +324,28 @@ class AllUsersUpdateTests(unittest.TestCase):
         self.assertEqual(self_update._run_as_admin(Path(sys.executable), ["-c", "import sys; sys.exit(21)"]), 21)
 
 
+class FreeNoteTests(unittest.TestCase):
+    """v4.2.3: Free Packages goes on in the next version."""
+
+    def read(self, free):
+        return handoff.read_free_note({"free": free}, now=1000.0)
+
+    def test_way_there_and_back(self):
+        note = handoff.free_note({"until": 1600.04, "reason": "limit", "window": True}, 3, [7, 8])
+        self.assertEqual(self.read(json.loads(json.dumps(note))), note)
+        self.assertEqual(handoff.free_rest(note), {"until": 1600.0, "reason": "limit", "window": True})
+
+    def test_nothing_was_running(self):
+        self.assertIsNone(handoff.read_free_note({"auto": True}))
+        self.assertIsNone(handoff.free_rest(None))
+
+    def test_a_break_that_is_over_or_nonsense_is_no_break(self):
+        for until in (999.0, 1000.0 + 25 * 3600, 0):
+            self.assertIsNone(handoff.free_rest(self.read({"until": until, "claimed": 2})))
+        for broken in ({"until": "x"}, {"claimed": [1]}, {"imported": ["a"]}, {"imported": 5}, {"until": 1e999}):
+            self.assertIsNone(handoff.free_rest(self.read(broken)))
+
+
 class InstallerOrderTests(unittest.TestCase):
     """v3.9.3: the Setup used to start first and found the program still running."""
 

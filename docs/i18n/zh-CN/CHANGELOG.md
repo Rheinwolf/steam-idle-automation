@@ -9,6 +9,12 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.3] – 2026-12-22
+
+### 修复 – 自动更新与 Free Packages
+- **Free Packages 不再阻碍更新：** 运行中的 Free Packages 即使只是在等待 Steam 的暂停结束，也被视为忙碌，而这往往要几个小时，所以自动更新一直轮不到。现在更新会在这段暂停期间安装；如果正在领取礼包，最多等待十分钟。
+- **从原处继续：** 更新后，Free Packages 会带着剩余的暂停时间和已领取的礼包数量自动继续。
+
 ## [4.2.1] – 2026-12-22
 
 ### 修复 – 商店图片：“Steam 没有响应”

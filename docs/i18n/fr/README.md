@@ -295,6 +295,7 @@ steam-idle serve playtime
 | 4.2.0 | Mises à jour automatiques : désactivées, télécharger seulement ou installer tout seul, à vos horaires et sans question de Windows | ✅ |
 | 4.2.1 | Les images du magasin se chargent de nouveau après le déménagement du serveur d’images de Steam, et les erreurs donnent la vraie raison | ✅ |
 | 4.2.2 | La nouvelle fenêtre est rangée et compacte : entrées de menu propres, paramètres centrés, zoom des listes et de la fenêtre | ✅ |
+| 4.2.3 | Les mises à jour automatiques n'attendent plus Free Packages, qui reprend ensuite là où il en était | ✅ |
 
 ## Communauté
 

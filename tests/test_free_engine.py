@@ -266,6 +266,53 @@ class CooldownTests(FreeEngineCase):
             wait.trial("1")
 
 
+class CarryOnTests(FreeEngineCase):
+    """v4.2.3: an update in the middle of a run, the next version goes on."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.patch(fc, "verify_session", lambda _s: (True, "me"))
+        self.batches: list[float] = []
+        self.answer = BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
+
+        def batch(*_a, **_kw) -> BatchClaimStats:
+            self.batches.append(time.monotonic())
+            return self.answer
+
+        self.patch(fc, "claim_free_batch", batch)
+        self.settings.free_cooldown_probe_enabled = False
+        self.fill(game(1), game(2))
+
+    def test_the_break_is_noted(self) -> None:
+        self.assertIsNone(self.engine.baton())
+        self.engine.imported = [77]
+        self.assertEqual(self.engine.start_claiming(), "")
+        self.assertTrue(wait_for(lambda: self.engine.rest))
+        note = self.engine.baton()
+        self.assertAlmostEqual(note["until"], time.time() + self.settings.free_cooldown_minutes * 60, delta=10)
+        self.assertEqual((note["reason"], note["window"], note["imported"]), ("limit", False, [77]))
+        self.engine.stop_claiming()
+        self.assertIsNone(self.engine.baton(), "stopped by hand stays stopped")
+        self.assertTrue(wait_for(lambda: not self.engine.claiming))
+        self.assertIsNone(self.engine.rest)
+
+    def test_the_rest_of_the_break_is_sat_out(self) -> None:
+        note = {"until": time.time() + 0.8, "reason": "limit", "window": True, "claimed": 5, "imported": [77]}
+        begin = time.monotonic()
+        self.assertEqual(self.engine.carry_on(note), "")
+        self.assertEqual(self.engine.baton(), {**note, "until": round(note["until"], 1)})   # a second update at once
+        self.assertEqual(self.engine.status.claimed, 5)
+        self.assertTrue(wait_for(lambda: self.batches))
+        self.assertGreaterEqual(self.batches[0] - begin, 0.7)
+
+    def test_without_a_break_it_starts_at_once(self) -> None:
+        self.answer = BatchClaimStats(claimed=2, exhausted=True)
+        self.settings.pipeline_loop = False
+        self.engine.carry_on({"until": 0.0, "reason": "", "window": False, "claimed": 5, "imported": []})
+        self.assertTrue(wait_for(lambda: self.batches and not self.engine.claiming))
+        self.assertEqual(self.engine.status.claimed, 7)
+
+
 class SingleTests(FreeEngineCase):
     def single(self, item: FreeItem) -> None:
         self.assertTrue(self.engine.claim_single(item))

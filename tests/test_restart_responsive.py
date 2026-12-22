@@ -117,6 +117,54 @@ class RestartWindowTests(unittest.TestCase):
         self.assertEqual(app.pill.cget("text"), app.t("pill_idle"))
         self.assertTrue(app.btn["start"].instate(["!disabled"]))
 
+    def test_free_packages_let_an_update_through_and_go_on(self) -> None:
+        """v4.2.3: it ran for days and every automatic update waited for its end."""
+        from steam_idle import app as app_module
+        app = self.app
+        app.settings.free_sessionid, app.settings.free_steam_login_secure = "sid", "secure"
+        app.vars["free_sessionid"].set("sid")
+        app.vars["free_steam_login_secure"].set("secure")
+        app.vars["free_cooldown_probe_enabled"].set(False)
+        app._free_catalog_items = [app_module.FreeItem(appid=1, subid=2, name="One")]
+        app._free_scan_complete = True
+        batches = []
+
+        def batch(*_a, **_kw):
+            batches.append(time.time())
+            return app_module.BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
+
+        def spin(check) -> bool:
+            end = time.monotonic() + 10
+            while time.monotonic() < end and not check():
+                self.root.update()
+                time.sleep(0.01)
+            return bool(check())
+
+        with mock.patch.object(app_module, "claim_free_batch", batch), \
+                mock.patch.object(app_module, "verify_session", return_value=(True, "me")), \
+                mock.patch.object(app, "_load_free_cache_for_current_filter"), \
+                mock.patch.object(app, "_refresh_store_userdata"):
+            app.on_start_pipeline()
+            self.assertTrue(app._tied_up())                 # packages are being added: wait a moment
+            self.assertTrue(spin(lambda: app._free_rest))
+            self.assertFalse(app._tied_up())                # Steam's limit: the good moment
+            note = handoff.read_free_note(app._restart_extra())
+            self.assertGreater(note["until"], time.time() + 60)
+            self.assertEqual(note["reason"], "limit")
+            app.pipeline_stop.set()
+            self.assertTrue(spin(lambda: not app.pipeline_active))
+            self.assertIsNone(app._free_note())
+
+            before = len(batches)
+            until = time.time() + 1.5
+            app._carry_on_free({**note, "until": until, "claimed": 5})
+            self.assertEqual(app._free_session_claimed, 5)
+            self.assertAlmostEqual(app._free_rest["until"], until, places=2)
+            self.assertTrue(spin(lambda: len(batches) > before))
+            self.assertGreaterEqual(batches[-1], until - 0.1)
+            app.pipeline_stop.set()
+            self.assertTrue(spin(lambda: not app.pipeline_active))
+
     def test_without_an_update_nothing_changes(self) -> None:
         self.assertEqual(self.app._takeover_count("playtime"), 0)
         self.assertEqual(self.app.pill.cget("text"), self.app.t("pill_idle"))

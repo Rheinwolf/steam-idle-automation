@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, free_filter as ff, play_detect
+from . import config as cfg, free_filter as ff, handoff, play_detect
 from .debug_log import dlog_debug, dlog_warn
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB,
@@ -56,13 +56,27 @@ class ClaimMixin:
         self._next_play_check = 0.0
         self._claim_tick: Optional[float] = None
         self._eta_saved = 0.0
+        self.rest: Optional[dict] = None    # the running wait for Steam's limit, see handoff.free_note
 
     @property
     def claiming(self) -> bool:
         return self._status.claiming
 
     # -- start and stop --------------------------------------------------------------------------
-    def start_claiming(self) -> str:
+    def baton(self) -> Optional[dict]:
+        """What the next version needs to carry on with this run (v4.2.3); ``None``: nothing is running."""
+        if not self.claiming or self.claim_stop.is_set():
+            return None
+        return handoff.free_note(self.rest, self._status.claimed, list(self.imported))
+
+    def carry_on(self, note: dict) -> str:
+        """The previous version was adding packages: go on, and sit out what is left of Steam's limit."""
+        if note["imported"] and not self.imported:
+            self.imported = list(note["imported"])
+            self._set(imported=len(self.imported))
+        return self.start_claiming(note)
+
+    def start_claiming(self, note: Optional[dict] = None) -> str:
         """Start adding packages. Returns "" or why not: "busy", "login", "source"."""
         if self._blocked():
             return "busy"
@@ -74,7 +88,8 @@ class ClaimMixin:
         with self._lock:
             if self._status.claiming or self.closed.is_set():
                 return "busy"
-            self._set(claiming=True, stopping=False, claimed=0)
+            self.rest = handoff.free_rest(note)
+            self._set(claiming=True, stopping=False, claimed=note["claimed"] if note else 0)
         self.claim_stop = threading.Event()
         self.log(self.t("free_pipeline_started"))
         self._check_play(time.monotonic(), force=True)     # already playing? then wait from the start
@@ -84,6 +99,7 @@ class ClaimMixin:
             if not self.complete:
                 self.scan()                                # new packages stream in while the first are added
         run = ClaimRun(self, flt, session, list(self.imported), use_store)
+        run.claimed, run.carried = note["claimed"] if note else 0, self.rest
         self._claim_thread = threading.Thread(target=run.work, name="free-claim", daemon=True)
         self._claim_thread.start()
         return ""
@@ -414,6 +430,7 @@ class ClaimRun:
         self.e, self.flt, self.session, self.imported, self.use_store = engine, flt, session, imported, use_store
         self.s, self.t, self.log, self.stop = engine.settings, engine.t, engine.log, engine.claim_stop
         self.claimed = self.skipped = 0
+        self.carried: Optional[dict] = None     # Steam's limit was already reached before an update
         self.early = 0                    # added by a trial claim during the last wait
         self.offline_since: Optional[float] = None
         self.offline_logged = False
@@ -568,6 +585,12 @@ class ClaimRun:
             if self.s.pipeline_claim:
                 self.check_login()
             again = False
+            if self.carried is not None and not self.stop.is_set() and self.s.pipeline_claim:
+                left = max(0.0, self.carried["until"] - time.time())
+                if not Cooldown(self, time.monotonic() + left, self.carried["reason"], [],
+                                probing=not self.carried["window"]).wait():
+                    return
+                again = True
             while not self.stop.is_set() and self.one_round(again):
                 again = True
         except _LoginLost as exc:
@@ -596,6 +619,7 @@ class ClaimRun:
         else:
             phase, text = t("free_phase_done"), failed or t("free_pipeline_finished", **numbers)
         e.forget_owned()
+        e.rest = None
         e._set(claiming=False, stopping=False, phase=phase, line=text, skipped=e._skipped_count())
         e._changed()
         if not login_lost:
@@ -710,6 +734,14 @@ class Cooldown:
 
     def wait(self) -> bool:
         """``True``: try the whole list again; ``False``: nothing is left or you stopped."""
+        self.run.e.rest = {"until": time.time() + max(0.0, self.until - time.monotonic()), "reason": self.reason,
+                           "window": not self.probing}
+        try:
+            return self._wait()
+        finally:
+            self.run.e.rest = None
+
+    def _wait(self) -> bool:
         run, t = self.run, self.run.t
         next_try = time.monotonic() + self.pause
         while not run.stop.is_set():
