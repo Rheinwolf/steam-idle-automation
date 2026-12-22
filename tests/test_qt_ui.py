@@ -463,7 +463,9 @@ class QtWindowTest(unittest.TestCase):
             page.table.setColumnHidden(col, False)
         self.app.processEvents()
         self.assertGreaterEqual(header.sectionSize(COL_NAME), 180)
-        win.resize(1700, 800)
+        for col in (COL_BEAT, COL_OWNER):
+            page.table.setColumnHidden(col, True)
+        win.resize(1280, 760)       # Windows makes a window no wider than the screen
         self.app.processEvents()
         self.assertGreater(header.sectionSize(COL_NAME), 300)   # takes the rest again
         self.assertEqual(header.length(), page.table.viewport().width())
