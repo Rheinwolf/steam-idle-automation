@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | लक्ष्य प्लेटाइम, 0 = कोई लक्ष्य नहीं |
 | `hours_per_game` | 12 | हर रन की ऊपरी सीमा, 0 = कोई नहीं |
 | `max_parallel` | 30 | एक साथ गेम (1–32) |
+| `slot_share` | बंद | खाली उपलब्धि जगहों का उपयोग खेल के समय के लिए करें |
+| `slot_share_total` | 32 | दोनों मोड के लिए कुल जगहें (1–32) |
+| `slot_share_pick` | `most_left` | कौन सा गेम जगह देता है: `most_left` = लक्ष्य से सबसे दूर / `least_left` = लक्ष्य के सबसे पास / `newest` = सबसे बाद में शुरू हुआ / `longest_run` = सबसे लंबे समय से चल रहा |
+| `slot_share_same_game` | चालू | अगर इंतज़ार वाला गेम खुद चल रहा है, तो वह अपनी ही जगह लेता है |
+| `slot_share_resume` | `first` | रुके हुए गेम आगे चलते हैं: `first` = सबसे पहले, बाकी सब से पहले / `queue` = सामान्य क्रम में |
+| `slot_share_batch` | 1 | इतने गेम इंतज़ार करें तब जगह दें |
+| `slot_share_wait_minutes` | 60 | … या इतने मिनट इंतज़ार के बाद (0 = कभी नहीं) |
+| `slot_share_keep_minutes` | 5 | इतने समय में पूरे होने वाले गेम न रोकें (मिनट) |
+| `slot_share_min_run_minutes` | 0 | हर गेम कम से कम इतना चले (मिनट) |
+| `slot_share_return_seconds` | 30 | जगह इतने समय बाद लौटाएँ (सेकंड) |
+| `slot_share_slow_minutes` | 30 | अनलॉक इतने से धीमा माना जाए (प्रति गेम मिनट) |
+| `slot_share_slow_max` | 0 | एक साथ धीमे अनलॉक (0 = अलग सीमा नहीं) |
 | `playtime_order` | `least_left` | क्रम |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |

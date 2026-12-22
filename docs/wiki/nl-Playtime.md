@@ -33,6 +33,14 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 
 **Live wijzigen (3.5.1):** alle vier doelsoorten (vaste speeltijd, eindeloos met beide waarden 0, prijs per uur, gecombineerd) zijn te wisselen terwijl Playtime loopt; het programma vraagt eerst en herstart alleen lopende games waarvan de resttijd verandert.
 
+## Gedeelde plekken (speeltijd + achievements) (4.0.9)
+
+Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pauzeren er zoveel speeltijdspellen als nodig, worden de achievements ontgrendeld en gaat de plek terug. Beide modi moeten actief zijn.
+
+- **Standaard uit, alles instelbaar:** aantal plekken, welk spel plaatsmaakt (standaard het verst van zijn doel), vanaf hoeveel wachtende spellen, bescherming voor bijna voltooide spellen, hoe snel de plek teruggaat en een eigen grens voor langzaam ontgrendelen. Meerdere achievement-spellen tegelijk lenen evenveel plekken. Gepauzeerde spellen gaan als eerste verder (`slot_share*` in `config.json`).
+- Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
+- Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
+
 ## Terwijl het loopt
 
 - De lijst toont elke game met *uren nu / doel*, resterende tijd en status (actief, wachtend, klaar).

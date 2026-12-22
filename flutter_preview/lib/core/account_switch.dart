@@ -6,6 +6,7 @@ import 'beat_times.dart';
 import 'debug_log.dart';
 import 'safe_store.dart';
 import 'steam_paths.dart';
+import 'slot_share.dart';
 import 'unlock_pacing.dart';
 
 /// Switch between your own Steam accounts without ever touching a password (checklist K, v4.0.2).
@@ -48,6 +49,7 @@ final Map<String, List<String>> kAccPartKeys = {
     'achievements_max', 'achievements_delay_seconds', 'achievements_delay_max_seconds', 'achievements_natural',
     'achievements_order', ...kPaceDefaults.keys,
     ...kBeatDefaults.keys.where((k) => !kBeatNoTarget.contains(k)),
+    ...kShareDefaults.keys,
   ],
   kAccLibrary: [
     'excluded', 'extra_appids', 'name_filter', 'include_games', 'include_free', 'include_apps', //

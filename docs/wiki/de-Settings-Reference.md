@@ -63,6 +63,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `skip_above_hours` | 100 | Ziel-Spielzeit, 0 = kein Ziel |
 | `hours_per_game` | 12 | Obergrenze pro Lauf, 0 = keine |
 | `max_parallel` | 30 | gleichzeitig (1–32) |
+| `slot_share` | aus | Freie Achievement-Plätze für Spielzeit nutzen |
+| `slot_share_total` | 32 | Plätze für beide Modi zusammen (1–32) |
+| `slot_share_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
+| `slot_share_same_game` | an | Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz |
+| `slot_share_resume` | `first` | Pausierte Spiele laufen weiter: `first` = als Erstes, vor allen anderen / `queue` = in der normalen Reihenfolge |
+| `slot_share_batch` | 1 | Platz machen, sobald so viele Spiele warten |
+| `slot_share_wait_minutes` | 60 | … oder nach so vielen Minuten Wartezeit (0 = nie) |
+| `slot_share_keep_minutes` | 5 | Spiele nicht pausieren, die fertig sind in (Minuten) |
+| `slot_share_min_run_minutes` | 0 | Jedes Spiel mindestens laufen lassen (Minuten) |
+| `slot_share_return_seconds` | 30 | Platz zurückgeben nach (Sekunden) |
+| `slot_share_slow_minutes` | 30 | Freischalten gilt als langsam ab (Minuten pro Spiel) |
+| `slot_share_slow_max` | 0 | Langsame Freischaltungen gleichzeitig (0 = keine eigene Grenze) |
 | `playtime_order` | `least_left` | Reihenfolge |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leer | Ziel Preis pro Stunde |

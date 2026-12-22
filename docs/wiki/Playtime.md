@@ -33,6 +33,14 @@ The queue contains your whole library – bought games, free licenses, installed
 
 **Live change (3.5.1):** all four target kinds (fixed playtime, endless with both values 0, price per hour, combined) can be switched while Playtime runs; the program asks first and then restarts only the running games whose time left changes.
 
+## Shared places (playtime + achievements) (4.0.9)
+
+Playtime fills every place. When games with new achievements are waiting, as many playtime games as needed pause, the achievements are unlocked, and the place goes back. Both modes have to be running.
+
+- **Off by default, everything adjustable:** the number of places, which game makes room (by default the one furthest from its target), from how many waiting games on, protection for almost finished games, how soon the place goes back and an extra limit for slow unlock runs. Several achievement games at once borrow that many places. Paused games continue first (`slot_share*` in `config.json`).
+- If the waiting game is idling itself, it uses its own place.
+- All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
+
 ## While it runs
 
 - The list shows every game with *hours now / target*, time left and status (running, waiting, done).

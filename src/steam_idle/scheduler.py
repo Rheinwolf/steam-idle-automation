@@ -36,7 +36,8 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import handoff, price_target, refund_guard, unlock_pacing
+from . import handoff, price_target, refund_guard, slot_share, unlock_pacing
+from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
 
@@ -138,7 +139,7 @@ class Selection:
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
         durations = [run_seconds(g, settings) for g in self.todo]
-        return estimate_remaining([], durations, settings.max_parallel) / 3600
+        return estimate_remaining([], durations, slot_share.playtime_slots(settings)) / 3600
 
 
 def run_seconds(game: Game, settings: Settings) -> float:
@@ -183,6 +184,16 @@ class SteamSlotPool:
         self.max_slots = max(1, int(max_slots))
         self._lock = threading.Lock()
         self._active: dict[int, str] = {}  # appid -> owner tag ("idle" | "achievements" | "test")
+        # v4.0.9 (slot_share): what Achievements asks Playtime for; written by its runner only
+        self.borrowed = 0
+        self.wanted: frozenset[int] = frozenset()  # the games that start next
+
+    def ask(self, borrowed: int, wanted: Iterable[int] = ()) -> None:
+        self.borrowed, self.wanted = max(0, int(borrowed)), frozenset(wanted)
+
+    def owner_of(self, appid: int) -> Optional[str]:
+        with self._lock:
+            return self._active.get(appid)
 
     def try_acquire(self, appid: int, owner: str) -> bool:
         with self._lock:
@@ -715,6 +726,8 @@ class Scheduler:
         self._wake = threading.Event()
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
+        self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
+        self._loan = slot_share.Loan()
         self._lock = threading.Lock()
         self._stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_"))
         self._thread = threading.Thread(target=self._loop, daemon=True)
@@ -862,7 +875,107 @@ class Scheduler:
     def parallel_limit(self) -> int:
         base = self.settings.achievements_max_parallel if self.mode == MODE_ACHIEVEMENTS else self.settings.max_parallel
         cap = getattr(self, "schedule_cap", 0)
+        if self.mode == MODE_IDLE and getattr(self.settings, "slot_share", False):
+            share = self._share()
+            if share is not None:
+                base = max(1, self._playtime_places(share))
         return max(1, min(base, cap)) if cap and cap > 0 else base
+
+    # -- shared places (v4.0.9, slot_share.py) -------------------------------
+    def _share(self) -> Optional[dict]:
+        """The options while Playtime and Achievements share their places, else None."""
+        if self.slot_pool is None or self.fixed_seconds is not None or not getattr(self.settings, "slot_share", False):
+            return None
+        return slot_share.options_from(self.settings)
+
+    def _playtime_places(self, share: dict) -> int:
+        """Places Playtime may use right now (0 while Achievements needs all of them)."""
+        _, owners = self.slot_pool.counts()
+        ach = owners.get(MODE_ACHIEVEMENTS, 0)
+        others = sum(n for owner, n in owners.items() if owner not in (MODE_IDLE, MODE_ACHIEVEMENTS))
+        return slot_share.playtime_limit(share["slot_share_total"], others, max(ach, self.slot_pool.borrowed))
+
+    def _share_waiting(self, share: dict) -> list[int]:
+        """The next achievement games that could start (only as many as matter; caller holds the lock)."""
+        need = max(self.parallel_limit, share["slot_share_batch"])
+        slow_room, slow = self._slow_room(share), self._slow_test(share)
+        out: list[int] = []
+        for game in self.pending:
+            if len(out) >= need:
+                break
+            owner = self.slot_pool.owner_of(game.appid)
+            if owner is not None and not (owner == MODE_IDLE and share["slot_share_same_game"]):
+                continue
+            if slow_room is not None and slow(game):
+                if slow_room <= 0:
+                    continue
+                slow_room -= 1
+            out.append(game.appid)
+        return out
+
+    def _slow_room(self, share: dict) -> Optional[int]:
+        """How many more slow unlock runs may start; None = no extra limit."""
+        most = share["slot_share_slow_max"]
+        return max(0, most - sum(slot_share.is_slow(j.seconds, share) for j in self.jobs)) if most else None
+
+    def _slow_test(self, share: dict) -> Callable[[Game], bool]:
+        """Is this unlock run a slow one? Remembers equal games, a queue can hold thousands."""
+        known: dict[tuple, bool] = {}
+
+        def slow(game: Game) -> bool:
+            key = (game.achievements_unlocked, game.achievements_total)
+            if key not in known:
+                known[key] = slot_share.is_slow(self.seconds_for(game), share)
+            return known[key]
+        return slow
+
+    def _share_ask(self) -> None:
+        """Achievements: say how many places are needed."""
+        if self.mode != MODE_ACHIEVEMENTS or self.slot_pool is None:
+            return
+        share = self._share()
+        if share is None or self._stop.is_set() or self._paused.is_set():
+            self._loan.reset()
+            self.slot_pool.ask(0)
+            return
+        with self._lock:
+            waiting = self._share_waiting(share)
+            running, limit = len(self.jobs), self.parallel_limit
+        before = self._loan.borrowed
+        borrowed = self._loan.update(time.monotonic(), running, len(waiting), limit, share)
+        self.slot_pool.ask(borrowed, waiting[:max(0, limit - running)] if self._loan.open else ())
+        if borrowed != before:
+            dlog_info("sched", f"Shared places: Achievements needs {borrowed} (running={running} waiting={len(waiting)})")
+
+    def _share_end(self) -> None:
+        if self.mode == MODE_ACHIEVEMENTS and self.slot_pool is not None:
+            self._loan.reset()
+            self.slot_pool.ask(0)
+
+    def _share_give(self) -> None:
+        """Playtime: pause games until Achievements has the places it needs."""
+        if self.mode != MODE_IDLE or self._paused.is_set() or self._stop.is_set():
+            return
+        share = self._share()
+        if share is None:
+            return
+        with self._lock:
+            active = [j for j in self.jobs if j.game.appid not in self._requeue]
+            count = len(active) - self._playtime_places(share)
+            wanted = self.slot_pool.wanted
+            if count <= 0 and not wanted:
+                return
+            picked = set(slot_share.pick_to_pause(
+                [slot_share.Running(j.game.appid, j.remaining(), j.elapsed(), j.seconds <= 0) for j in active],
+                count, share, wanted))
+            jobs = [j for j in active if j.game.appid in picked]
+            self._requeue |= picked
+            self._lent |= picked
+        for job in jobs:
+            job.request_stop()
+            text = Translator(self.settings.language)("share_log_paused", name=job.game.name)
+            dlog_info("sched", f"[{job.game.appid}] {job.game.name}: paused to make room for Achievements")
+            self.log(text)
 
     def set_schedule_cap(self, cap: int) -> None:
         """v3.8.1: an idle schedule may lower the number of games at the same time (0 = no cap).
@@ -1180,11 +1293,16 @@ class Scheduler:
                             self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
                         continue
                     self.pending.insert(0, game)
+                    if job.game.appid in self._lent:
+                        self._lent.discard(job.game.appid)
+                        if slot_share.options_from(self.settings)["slot_share_resume"] == slot_share.RESUME_QUEUE:
+                            self._sort_playtime_pending()
                     dlog_debug("sched", f"requeued paused appid={game.appid} ran={job.elapsed():.0f}s")
                     if self.on_cleanup is not None:
                         self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
                     continue
                 self._requeue.discard(job.game.appid)
+                self._lent.discard(job.game.appid)
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if job.final_status == "finished":
                     self.finished += 1
@@ -1247,14 +1365,38 @@ class Scheduler:
             except Exception:
                 pass
 
+    def _places_now(self, share: Optional[dict]) -> int:
+        """Like :attr:`parallel_limit`, but Playtime may get no place at all while it lends them."""
+        limit = self.parallel_limit
+        return min(limit, self._playtime_places(share)) if share is not None and self.mode == MODE_IDLE else limit
+
     def _fill(self) -> None:
         if self._paused.is_set():
             return
         with self._lock:
             started = False
             idx = 0
-            while idx < len(self.pending) and len(self.jobs) < self.parallel_limit and not self._stop.is_set():
+            share = self._share()
+            slow = self._slow_test(share) if share is not None else None
+            reserved = 0  # places kept for games that Playtime is just letting go
+            while idx < len(self.pending) and not self._stop.is_set():
+                if len(self.jobs) + reserved >= self._places_now(share):
+                    break
                 game = self.pending[idx]
+                if share is not None:
+                    if self.mode == MODE_IDLE and game.appid in self.slot_pool.wanted:
+                        idx += 1  # Achievements comes first with this game
+                        continue
+                    if self.mode == MODE_ACHIEVEMENTS:
+                        if self.slot_pool.counts()[0] >= share["slot_share_total"]:
+                            break
+                        if game.appid in self.slot_pool.wanted and self.slot_pool.owner_of(game.appid) == MODE_IDLE:
+                            reserved += 1
+                            idx += 1
+                            continue
+                        if self._slow_room(share) == 0 and slow(game):
+                            idx += 1
+                            continue
                 if self.slot_pool is not None and not self.slot_pool.try_acquire(game.appid, self.mode):
                     # Either the shared 32-slot Steam pool is full or another runner is currently using this AppID
                     total_active, _ = self.slot_pool.counts()
@@ -1309,6 +1451,8 @@ class Scheduler:
         while not self._stop.is_set():
             self._reap()
             self._flush_cleanup(force=False)
+            self._share_ask()
+            self._share_give()
             self._fill()
             if not self.pending and not self.jobs and not self._paused.is_set():
                 if not self.watch_mode:
@@ -1324,6 +1468,7 @@ class Scheduler:
                     self._standby_cleanup_flushed = True
             self._wake.wait(0.5)
             self._wake.clear()
+        self._share_end()
         self._reap()
         if self.on_cleanup is not None and self._cleanup_queue and not self._stop.is_set():
             deadline = max(self._cleanup_queue.values())

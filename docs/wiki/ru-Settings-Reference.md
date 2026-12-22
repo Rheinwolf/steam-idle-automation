@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | целевое время, 0 = без цели |
 | `hours_per_game` | 12 | верхний предел за проход, 0 = нет |
 | `max_parallel` | 30 | игр одновременно (1–32) |
+| `slot_share` | выкл | Использовать свободные места достижений для времени игры |
+| `slot_share_total` | 32 | Места для обоих режимов вместе (1–32) |
+| `slot_share_pick` | `most_left` | Какая игра уступает место: `most_left` = Дальше всех от цели / `least_left` = Ближе всех к цели / `newest` = Запущена последней / `longest_run` = Работает дольше всех |
+| `slot_share_same_game` | вкл | Если ожидающая игра сама сейчас запущена, она использует своё место |
+| `slot_share_resume` | `first` | Приостановленные игры продолжаются: `first` = первыми, раньше всех остальных / `queue` = в обычном порядке |
+| `slot_share_batch` | 1 | Уступать место, когда ждёт столько игр |
+| `slot_share_wait_minutes` | 60 | … или после стольких минут ожидания (0 = никогда) |
+| `slot_share_keep_minutes` | 5 | Не приостанавливать игры, которые закончатся через (минут) |
+| `slot_share_min_run_minutes` | 0 | Каждая игра работает не менее (минут) |
+| `slot_share_return_seconds` | 30 | Вернуть место через (секунд) |
+| `slot_share_slow_minutes` | 30 | Открытие считается медленным от (минут на игру) |
+| `slot_share_slow_max` | 0 | Медленных открытий одновременно (0 = без отдельного предела) |
 | `playtime_order` | `least_left` | порядок |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / пусто | цель «цена за час» |

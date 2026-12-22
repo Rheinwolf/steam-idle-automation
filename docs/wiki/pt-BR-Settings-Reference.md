@@ -63,6 +63,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `skip_above_hours` | 100 | tempo alvo, 0 = sem alvo |
 | `hours_per_game` | 12 | limite por sessão, 0 = nenhum |
 | `max_parallel` | 30 | jogos ao mesmo tempo (1–32) |
+| `slot_share` | não | Usar vagas de conquistas livres para tempo de jogo |
+| `slot_share_total` | 32 | Vagas para os dois modos juntos (1–32) |
+| `slot_share_pick` | `most_left` | Qual jogo cede a vaga: `most_left` = O mais distante da meta / `least_left` = O mais próximo da meta / `newest` = Iniciado por último / `longest_run` = Em execução há mais tempo |
+| `slot_share_same_game` | sim | Se o jogo em espera já está em execução, ele usa a própria vaga |
+| `slot_share_resume` | `first` | Jogos pausados continuam: `first` = primeiro, antes de todos os outros / `queue` = na ordem normal |
+| `slot_share_batch` | 1 | Ceder a vaga quando este número de jogos esperar |
+| `slot_share_wait_minutes` | 60 | … ou após tantos minutos de espera (0 = nunca) |
+| `slot_share_keep_minutes` | 5 | Não pausar jogos que terminam em (minutos) |
+| `slot_share_min_run_minutes` | 0 | Deixar cada jogo rodar pelo menos (minutos) |
+| `slot_share_return_seconds` | 30 | Devolver a vaga após (segundos) |
+| `slot_share_slow_minutes` | 30 | O desbloqueio conta como lento a partir de (minutos por jogo) |
+| `slot_share_slow_max` | 0 | Desbloqueios lentos ao mesmo tempo (0 = sem limite próprio) |
 | `playtime_order` | `least_left` | ordem |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |

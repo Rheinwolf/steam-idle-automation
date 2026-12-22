@@ -9,6 +9,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.9] – 2026-12-22
+
+### Added – Use free achievement places for playtime
+- **Shared places (playtime + achievements):** Playtime fills every place. When games with new achievements are waiting, as many playtime games as needed pause, the achievements are unlocked, and the place goes back. Both modes have to be running.
+- **Off by default, everything adjustable:** the number of places, which game makes room (by default the one furthest from its target), from how many waiting games on, protection for almost finished games, how soon the place goes back and an extra limit for slow unlock runs. Several achievement games at once borrow that many places. Paused games continue first (`slot_share*` in `config.json`).
+
 ## [4.0.8] – 2026-12-22
 
 ### Added – Quickest 100 %, guide search and achievements over time

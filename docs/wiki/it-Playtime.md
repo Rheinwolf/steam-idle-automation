@@ -33,6 +33,14 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 
 **Cambio dal vivo (3.5.1):** i quattro tipi di obiettivo (tempo fisso, infinito con entrambi i valori a 0, prezzo all'ora, combinato) si possono cambiare mentre Playtime è attivo; il programma chiede prima e riavvia solo i giochi in corso il cui tempo rimanente cambia.
 
+## Posti condivisi (tempo di gioco + achievement) (4.0.9)
+
+Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement in attesa, si mettono in pausa i giochi necessari, gli achievement vengono sbloccati e il posto torna libero. Entrambe le modalità devono essere attive.
+
+- **Disattivato di default, tutto regolabile:** numero di posti, quale gioco fa posto (di default il più lontano dall'obiettivo), da quanti giochi in attesa, protezione per i giochi quasi finiti, quando il posto torna indietro e un limite a parte per gli sblocchi lenti. Più giochi achievement insieme prendono in prestito altrettanti posti. I giochi in pausa riprendono per primi (`slot_share*` in `config.json`).
+- Se il gioco in attesa è già in esecuzione, usa il proprio posto.
+- Tutti i 32 posti sono occupati: un gioco avviato da te non conta tempo. Abbassa il numero o attiva la pausa mentre giochi.
+
 ## Durante l'esecuzione
 
 - La lista mostra ogni gioco con *ore attuali / obiettivo*, tempo rimanente e stato (in corso, in attesa, finito).

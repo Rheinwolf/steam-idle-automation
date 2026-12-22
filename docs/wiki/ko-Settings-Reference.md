@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | 목표 플레이 시간, 0 = 목표 없음 |
 | `hours_per_game` | 12 | 실행당 상한, 0 = 없음 |
 | `max_parallel` | 30 | 동시 게임 수(1–32) |
+| `slot_share` | 꺼짐 | 비어 있는 도전 과제 자리를 플레이 시간에 사용 |
+| `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
+| `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
+| `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
+| `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
+| `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
+| `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |
+| `slot_share_keep_minutes` | 5 | 이 시간 안에 끝나는 게임은 정지하지 않음(분) |
+| `slot_share_min_run_minutes` | 0 | 각 게임을 최소 이만큼 실행(분) |
+| `slot_share_return_seconds` | 30 | 자리를 돌려주기까지(초) |
+| `slot_share_slow_minutes` | 30 | 느린 해제로 보는 기준(게임당 분) |
+| `slot_share_slow_max` | 0 | 동시에 진행할 느린 해제 수 (0 = 별도 제한 없음) |
 | `playtime_order` | `least_left` | 순서 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 비어 있음 | 시간당 가격 목표 |

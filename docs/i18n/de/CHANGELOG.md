@@ -9,6 +9,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.9] – 2026-12-22
+
+### Neu – Freie Achievement-Plätze für Spielzeit nutzen
+- **Geteilte Plätze (Spielzeit + Achievements):** Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren so viele Spielzeit-Spiele wie nötig, die Achievements werden freigeschaltet und der Platz geht zurück. Dafür müssen beide Modi laufen.
+- **Standardmäßig aus, alles einstellbar:** Zahl der Plätze, welches Spiel Platz macht (Standard: das am weitesten vom Ziel entfernte), ab wie vielen wartenden Spielen, Schutz für fast fertige Spiele, wie schnell der Platz zurückgeht und eine eigene Grenze für langsame Freischaltungen. Mehrere Achievement-Spiele gleichzeitig leihen sich entsprechend viele Plätze. Pausierte Spiele laufen zuerst weiter (`slot_share*` in `config.json`).
+
 ## [4.0.8] – 2026-12-22
 
 ### Neu – Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf

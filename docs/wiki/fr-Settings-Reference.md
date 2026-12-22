@@ -63,6 +63,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `skip_above_hours` | 100 | temps cible, 0 = pas de cible |
 | `hours_per_game` | 12 | limite par session, 0 = aucune |
 | `max_parallel` | 30 | jeux simultanés (1–32) |
+| `slot_share` | désactivé | Utiliser les places de succès libres pour le temps de jeu |
+| `slot_share_total` | 32 | Places pour les deux modes réunis (1–32) |
+| `slot_share_pick` | `most_left` | Quel jeu laisse sa place : `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
+| `slot_share_same_game` | activé | Si le jeu en attente tourne déjà, il utilise sa propre place |
+| `slot_share_resume` | `first` | Reprise des jeux en pause : `first` = en premier, avant tous les autres / `queue` = dans l'ordre normal |
+| `slot_share_batch` | 1 | Laisser la place dès que ce nombre de jeux attend |
+| `slot_share_wait_minutes` | 60 | … ou après ce nombre de minutes d'attente (0 = jamais) |
+| `slot_share_keep_minutes` | 5 | Ne pas interrompre les jeux terminés d'ici (minutes) |
+| `slot_share_min_run_minutes` | 0 | Laisser tourner chaque jeu au moins (minutes) |
+| `slot_share_return_seconds` | 30 | Rendre la place après (secondes) |
+| `slot_share_slow_minutes` | 30 | Le déblocage est dit lent à partir de (minutes par jeu) |
+| `slot_share_slow_max` | 0 | Déblocages lents simultanés (0 = pas de limite propre) |
 | `playtime_order` | `least_left` | ordre |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vide | cible prix par heure |

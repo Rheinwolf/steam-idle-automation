@@ -63,6 +63,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `skip_above_hours` | 100 | hedef oyun süresi, 0 = hedef yok |
 | `hours_per_game` | 12 | çalışma başına üst sınır, 0 = yok |
 | `max_parallel` | 30 | aynı anda oyun (1–32) |
+| `slot_share` | kapalı | Boş başarım yerlerini oyun süresi için kullan |
+| `slot_share_total` | 32 | İki mod için toplam yer (1–32) |
+| `slot_share_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
+| `slot_share_same_game` | açık | Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır |
+| `slot_share_resume` | `first` | Duraklatılan oyunların devamı: `first` = önce, diğerlerinden önce / `queue` = normal sırayla |
+| `slot_share_batch` | 1 | Bu kadar oyun beklediğinde yer aç |
+| `slot_share_wait_minutes` | 60 | … veya bu kadar dakika bekledikten sonra (0 = asla) |
+| `slot_share_keep_minutes` | 5 | Şu sürede bitecek oyunları duraklatma (dakika) |
+| `slot_share_min_run_minutes` | 0 | Her oyun en az şu kadar çalışsın (dakika) |
+| `slot_share_return_seconds` | 30 | Yeri şu süre sonra geri ver (saniye) |
+| `slot_share_slow_minutes` | 30 | Açma şu süreden itibaren yavaş sayılır (oyun başına dakika) |
+| `slot_share_slow_max` | 0 | Aynı anda yavaş açma (0 = ek sınır yok) |
 | `playtime_order` | `least_left` | sıra |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |

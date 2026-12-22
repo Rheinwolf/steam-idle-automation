@@ -33,6 +33,14 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 
 **Cambio en vivo (3.5.1):** los cuatro tipos de objetivo (tiempo fijo, sin fin con ambos valores en 0, precio por hora, combinado) se pueden cambiar mientras Playtime se ejecuta; el programa pregunta antes y solo reinicia los juegos en curso cuyo tiempo restante cambia.
 
+## Plazas compartidas (tiempo de juego + logros) (4.0.9)
+
+El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, se pausan los juegos necesarios, se desbloquean los logros y la plaza se devuelve. Ambos modos deben estar en marcha.
+
+- **Desactivado por defecto, todo ajustable:** número de plazas, qué juego deja sitio (por defecto el más lejos de su objetivo), a partir de cuántos juegos en espera, protección para juegos casi terminados, cuándo se devuelve la plaza y un límite propio para desbloqueos lentos. Varios juegos de logros a la vez toman prestadas otras tantas plazas. Los juegos en pausa continúan primero (`slot_share*` en `config.json`).
+- Si el juego en espera ya está en marcha, usa su propia plaza.
+- Las 32 plazas están ocupadas: un juego que inicies tú no contará tiempo. Baja el número o activa la pausa mientras juegas.
+
 ## Mientras se ejecuta
 
 - La lista muestra cada juego con *horas actuales / objetivo*, tiempo restante y estado (en marcha, esperando, terminado).

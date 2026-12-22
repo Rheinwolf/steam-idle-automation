@@ -33,6 +33,14 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 
 **Zmiana na żywo (3.5.1):** wszystkie cztery rodzaje celu (stały czas, bez końca przy obu wartościach 0, cena za godzinę, łączony) można przełączać w trakcie Playtime; program najpierw pyta, a potem restartuje tylko uruchomione gry, którym zmienia się pozostały czas.
 
+## Wspólne miejsca (czas gry + osiągnięcia) (4.0.9)
+
+Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, wstrzymywanych jest tyle gier, ile trzeba, osiągnięcia są odblokowywane, a miejsce wraca. Oba tryby muszą działać.
+
+- **Domyślnie wyłączone, wszystko można ustawić:** liczba miejsc, która gra ustępuje (domyślnie najdalsza od celu), od ilu czekających gier, ochrona gier prawie ukończonych, po jakim czasie miejsce wraca oraz osobny limit dla powolnego odblokowywania. Kilka gier z osiągnięciami naraz pożycza tyle samo miejsc. Wstrzymane gry ruszają pierwsze (`slot_share*` w `config.json`).
+- Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
+- Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
+
 ## W trakcie działania
 
 - Lista pokazuje każdą grę z *godziny teraz / cel*, pozostałym czasem i stanem (działa, czeka, gotowe).

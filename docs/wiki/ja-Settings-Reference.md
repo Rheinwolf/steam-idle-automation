@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | 目標プレイ時間、0 = 目標なし |
 | `hours_per_game` | 12 | 1 回の実行の上限、0 = なし |
 | `max_parallel` | 30 | 同時ゲーム数 (1–32) |
+| `slot_share` | オフ | 空いている実績枠をプレイ時間に使う |
+| `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
+| `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
+| `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
+| `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
+| `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
+| `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
+| `slot_share_keep_minutes` | 5 | この時間以内に終わるゲームは停止しない（分） |
+| `slot_share_min_run_minutes` | 0 | 各ゲームを最低これだけ動かす（分） |
+| `slot_share_return_seconds` | 30 | 枠を返すまでの時間（秒） |
+| `slot_share_slow_minutes` | 30 | 解除を「遅い」とみなす長さ（1ゲームあたりの分） |
+| `slot_share_slow_max` | 0 | 同時に行う遅い解除の数（0＝追加の制限なし） |
 | `playtime_order` | `least_left` | 順序 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 1 時間あたり価格の目標 |

@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | 目標遊戲時間，0 = 無目標 |
 | `hours_per_game` | 12 | 每次執行的上限，0 = 無 |
 | `max_parallel` | 30 | 同時執行的遊戲數（1–32） |
+| `slot_share` | 關 | 將空閒的成就位置用於遊戲時間 |
+| `slot_share_total` | 32 | 兩種模式合計的位置數（1–32） |
+| `slot_share_pick` | `most_left` | 由哪個遊戲讓出位置：`most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
+| `slot_share_same_game` | 開 | 如果等待的遊戲本身正在掛機，則使用它自己的位置 |
+| `slot_share_resume` | `first` | 暫停的遊戲如何繼續：`first` = 最先，優先於其他遊戲 / `queue` = 依正常順序 |
+| `slot_share_batch` | 1 | 等待的遊戲達到此數量時讓出位置 |
+| `slot_share_wait_minutes` | 60 | ……或等待這麼多分鐘後（0 = 從不） |
+| `slot_share_keep_minutes` | 5 | 不暫停將在此時間內完成的遊戲（分鐘） |
+| `slot_share_min_run_minutes` | 0 | 每個遊戲至少執行（分鐘） |
+| `slot_share_return_seconds` | 30 | 多久後歸還位置（秒） |
+| `slot_share_slow_minutes` | 30 | 解鎖達到此時長即視為緩慢（每個遊戲的分鐘數） |
+| `slot_share_slow_max` | 0 | 同時進行的緩慢解鎖數（0 = 無單獨限制） |
 | `playtime_order` | `least_left` | 順序 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |

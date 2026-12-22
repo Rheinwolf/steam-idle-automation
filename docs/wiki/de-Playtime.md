@@ -33,6 +33,14 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 
 **Live umstellen (3.5.1):** Alle vier Ziel-Arten (feste Spielzeit, endlos mit beiden Werten 0, Preis pro Stunde, kombiniert) lassen sich umstellen, während Playtime läuft; das Programm fragt vorher nach und startet nur die laufenden Spiele neu, deren Restzeit sich ändert.
 
+## Geteilte Plätze (Spielzeit + Achievements) (4.0.9)
+
+Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren so viele Spielzeit-Spiele wie nötig, die Achievements werden freigeschaltet und der Platz geht zurück. Dafür müssen beide Modi laufen.
+
+- **Standardmäßig aus, alles einstellbar:** Zahl der Plätze, welches Spiel Platz macht (Standard: das am weitesten vom Ziel entfernte), ab wie vielen wartenden Spielen, Schutz für fast fertige Spiele, wie schnell der Platz zurückgeht und eine eigene Grenze für langsame Freischaltungen. Mehrere Achievement-Spiele gleichzeitig leihen sich entsprechend viele Plätze. Pausierte Spiele laufen zuerst weiter (`slot_share*` in `config.json`).
+- Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
+- Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
+
 ## Während es läuft
 
 - Die Liste zeigt jedes Spiel mit *Stunden jetzt / Ziel*, Restzeit und Status (läuft, wartet, fertig).

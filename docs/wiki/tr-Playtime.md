@@ -33,6 +33,14 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 
 **Canlı değişiklik (3.5.1):** dört hedef türü (sabit süre, iki değer de 0 iken sonsuz, saat başına fiyat, birleşik) Playtime çalışırken değiştirilebilir; program önce sorar ve yalnızca kalan süresi değişen çalışan oyunları yeniden başlatır.
 
+## Ortak yerler (oyun süresi + başarımlar) (4.0.9)
+
+Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gereken sayıda oyun duraklatılır, başarımlar açılır ve yer geri verilir. Her iki mod da çalışıyor olmalıdır.
+
+- **Varsayılan olarak kapalı, her şey ayarlanabilir:** yer sayısı, hangi oyunun yer açacağı (varsayılan: hedefinden en uzak olan), kaç bekleyen oyundan itibaren, bitmek üzere olan oyunların korunması, yerin ne zaman geri verileceği ve yavaş açmalar için ayrı bir sınır. Aynı anda birden çok başarım oyunu o kadar yer ödünç alır. Duraklatılan oyunlar önce devam eder (`config.json` içinde `slot_share*`).
+- Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
+- 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
+
 ## Çalışırken
 
 - Liste her oyunu *şimdiki saat / hedef*, kalan süre ve durumla (çalışıyor, bekliyor, bitti) gösterir.

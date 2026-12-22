@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 4.0.6 | Ekran görüntülerini (yedekleme, geri getirme, dışa aktarma, ekleme) ve kaldırılmış oyunların kalıntıları dahil Atölye dosyalarını yönetme | ✅ |
 | 4.0.7 | “Oyunu bitirmek için gereken süre kadar” hedefi (IGDB veya kendi sürelerin), kütüphanede sütunla | ✅ |
 | 4.0.8 | Kütüphanedeki en hızlı %100, her başarım için rehber arama, açtığın başarımların grafiği | ✅ |
+| 4.0.9 | Boş başarım yerlerini oyun süresi için kullan | ✅ |
 
 ## Topluluk
 

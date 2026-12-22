@@ -33,6 +33,14 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 
 **Troca ao vivo (3.5.1):** os quatro tipos de alvo (tempo fixo, infinito com os dois valores em 0, preço por hora, combinado) podem ser trocados com o Playtime rodando; o programa pergunta antes e só reinicia os jogos em execução cujo tempo restante muda.
 
+## Vagas compartilhadas (tempo de jogo + conquistas) (4.0.9)
+
+O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas esperando, os jogos necessários são pausados, as conquistas são desbloqueadas e a vaga é devolvida. Os dois modos precisam estar em execução.
+
+- **Desativado por padrão, tudo ajustável:** número de vagas, qual jogo cede a vaga (por padrão o mais longe da meta), a partir de quantos jogos esperando, proteção para jogos quase prontos, quando a vaga volta e um limite próprio para desbloqueios lentos. Vários jogos de conquistas ao mesmo tempo pegam emprestadas tantas vagas quanto precisarem. Jogos pausados continuam primeiro (`slot_share*` em `config.json`).
+- Se o jogo em espera já está em execução, ele usa a própria vaga.
+- Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
+
 ## Enquanto roda
 
 - A lista mostra cada jogo com *horas atuais / alvo*, tempo restante e status (rodando, esperando, concluído).

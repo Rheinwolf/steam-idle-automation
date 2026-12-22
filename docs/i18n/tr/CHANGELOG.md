@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.9] – 2026-12-22
+
+### Eklendi – Boş başarım yerlerini oyun süresi için kullan
+- **Ortak yerler (oyun süresi + başarımlar):** Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gereken sayıda oyun duraklatılır, başarımlar açılır ve yer geri verilir. Her iki mod da çalışıyor olmalıdır.
+- **Varsayılan olarak kapalı, her şey ayarlanabilir:** yer sayısı, hangi oyunun yer açacağı (varsayılan: hedefinden en uzak olan), kaç bekleyen oyundan itibaren, bitmek üzere olan oyunların korunması, yerin ne zaman geri verileceği ve yavaş açmalar için ayrı bir sınır. Aynı anda birden çok başarım oyunu o kadar yer ödünç alır. Duraklatılan oyunlar önce devam eder (`config.json` içinde `slot_share*`).
+
 ## [4.0.8] – 2026-12-22
 
 ### Eklendi – En hızlı %100, rehber arama ve zaman içinde başarımlar

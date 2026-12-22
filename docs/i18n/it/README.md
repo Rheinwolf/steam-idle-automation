@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 4.0.6 | Gestire screenshot (backup, ripristino, esportazione, aggiunta) e file del Workshop, compresi i resti dei giochi disinstallati | ✅ |
 | 4.0.7 | Obiettivo «quanto serve per finire il gioco» (IGDB o tempi propri) con colonna nella libreria | ✅ |
 | 4.0.8 | 100 % più rapidi della libreria, ricerca di una guida per ogni achievement, grafico dei tuoi sblocchi | ✅ |
+| 4.0.9 | Usa i posti achievement liberi per il tempo di gioco | ✅ |
 
 ## Comunità
 

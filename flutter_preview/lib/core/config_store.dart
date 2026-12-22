@@ -22,6 +22,7 @@ import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'ach_extras.dart';
+import 'slot_share.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
@@ -96,6 +97,7 @@ class AppConfig {
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
     this.extrasOptions = kExtrasDefaults,
+    this.shareOptions = kShareDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -311,6 +313,8 @@ class AppConfig {
 
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
+  /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
+  final Map<String, Object> shareOptions;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -813,6 +817,7 @@ class ConfigStore {
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
+            shareOptions: SlotShare.normalize(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),

@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 4.0.6 | Gestionar capturas (copia, restaurar, exportar, añadir) y archivos de Workshop, incluidos los restos de juegos desinstalados | ✅ |
 | 4.0.7 | Objetivo «lo que se tarda en terminar el juego» (IGDB o tiempos propios) con columna en la biblioteca | ✅ |
 | 4.0.8 | 100 % más rápidos de la biblioteca, búsqueda de guía para cada logro, gráfico de tus desbloqueos | ✅ |
+| 4.0.9 | Usar las plazas de logros libres para tiempo de juego | ✅ |
 
 ## Comunidad
 

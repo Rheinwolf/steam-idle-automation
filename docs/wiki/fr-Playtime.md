@@ -33,6 +33,14 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 
 **Changement en direct (3.5.1) :** les quatre types de cible (temps fixe, sans fin avec les deux valeurs à 0, prix par heure, combiné) se changent pendant que Playtime tourne ; le programme demande d'abord puis ne redémarre que les jeux en cours dont le temps restant change.
 
+## Places partagées (temps de jeu + succès) (4.0.9)
+
+Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succès attendent, autant de jeux que nécessaire se mettent en pause, les succès sont débloqués, puis la place est rendue. Les deux modes doivent être en marche.
+
+- **Désactivé par défaut, tout est réglable :** nombre de places, jeu qui laisse sa place (par défaut le plus éloigné de son objectif), nombre de jeux en attente nécessaire, protection des jeux presque terminés, délai de restitution et limite propre aux déblocages lents. Plusieurs jeux de succès simultanés empruntent autant de places. Les jeux en pause reprennent en premier (`slot_share*` dans `config.json`).
+- Si le jeu en attente tourne déjà, il utilise sa propre place.
+- Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
+
 ## Pendant l'exécution
 
 - La liste montre chaque jeu avec *heures actuelles / cible*, temps restant et état (en cours, en attente, terminé).

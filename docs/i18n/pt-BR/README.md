@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 4.0.6 | Gerenciar capturas (backup, restauração, exportação, adição) e arquivos da Oficina, incluindo restos de jogos desinstalados | ✅ |
 | 4.0.7 | Objetivo “tempo necessário para zerar o jogo” (IGDB ou tempos próprios) com coluna na biblioteca | ✅ |
 | 4.0.8 | 100 % mais rápidos da biblioteca, busca de guia para cada conquista, gráfico dos seus desbloqueios | ✅ |
+| 4.0.9 | Usar vagas de conquistas livres para tempo de jogo | ✅ |
 
 ## Comunidade
 

@@ -201,7 +201,10 @@ void main() {
 
     setUp(() async {
       server = RemoteServer(bridge: _Bridge(), appKind: 'flutter', version: '3.6.5', maxFailures: 3);
-      await server.start(port: 0, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+      // Port 0 picks a free TCP port; the same UDP number can be taken, then another one is needed.
+      for (var i = 0; i < 20 && !server.discoverable; i++) {
+        await server.start(port: 0, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+      }
       client = HttpClient();
     });
     tearDown(() async {
@@ -225,6 +228,7 @@ void main() {
     });
 
     test('answers a padded discovery broadcast with port and ID only', () async {
+      expect(server.discoverable, isTrue);
       final sock = await RawDatagramSocket.bind(InternetAddress.loopbackIPv4, 0);
       final req = List<int>.filled(kDiscoverMinBytes, 0x20)..setAll(0, ascii.encode(kDiscoverMagic));
       final got = Completer<Datagram>();
@@ -243,6 +247,19 @@ void main() {
       expect(dg.data.length <= req.length, isTrue);
       expect(remoteDiscoverAnswer(ascii.encode(kDiscoverMagic), 1, secret, true), isNull);
       expect(remoteDiscoverAnswer(req, 1, '', true), isNull);
+    });
+
+    test('a taken UDP port only switches the discovery off', () async {
+      await server.stop();
+      final tcp = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = tcp.port;
+      final udp = await RawDatagramSocket.bind(InternetAddress.loopbackIPv4, port, reuseAddress: false);
+      await tcp.close();
+      await server.start(port: port, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+      expect(server.running, isTrue);
+      expect(server.discoverable, isFalse);
+      expect((await status('Bearer ABCD2345')).$1, 200);
+      udp.close();
     });
   });
 
