@@ -291,6 +291,7 @@ steam-idle serve playtime
 | 1.7.3 | Kurulum, oyunlar çalışırken günceller | ✅ |
 | 1.7.4 | İsterseniz tüm Steam mağazasının resimleri önceden: boyut önce ölçülür, duraklatılır ve sürdürülür | ✅ |
 | 1.7.5 | Lisansı olmayan oyunlar sonsuza dek açık kalmak yerine kontrol edilmiş sayılır | ✅ |
+| 1.7.6 | Her oyun listesinin solunda satır numaraları, yalnızca kaydırırken yol göstermek için | ✅ |
 
 ## Topluluk
 

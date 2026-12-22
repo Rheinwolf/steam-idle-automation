@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Tempo di gioco",
     "free_step_loop": "Ciclo continuo (lotto successivo dopo l'attesa)",
     "free_pipeline_hint": "Cookie di sessione, attesa e prova durante l'attesa si configurano in Impostazioni → Pacchetti gratuiti.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Gioco / pacchetto",
     "free_col_ach": "Obiettivi",

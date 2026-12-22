@@ -192,6 +192,7 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._switch_row(adv, "qt_scroll_accel", "qt_scroll_accel"))
         adv.addGroupWidget(self._switch_row(adv, "qt_row_cache", "qt_row_cache"))
         adv.addGroupWidget(self._switch_row(adv, "qt_alt_rows", "qt_alt_rows"))
+        adv.addGroupWidget(self._switch_row(adv, "row_numbers", "row_numbers"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
         adv.addGroupWidget(self._spin_row(adv, "qt_font_scale", "qt_font_scale", 80, 150, 100))
         adv.addGroupWidget(self._spin_row(adv, "qt_demo_rows", "qt_demo_rows", 0, 200_000, 0, step=10_000))
@@ -509,7 +510,8 @@ class MainWindow(FluentWindow):
         for tile in self.look.tiles:
             tile.update()
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
-                    "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache"):
+                    "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache",
+                    "row_numbers"):
             self.overview.apply_look()
             self.free.apply_look()
             self.store.apply_look()

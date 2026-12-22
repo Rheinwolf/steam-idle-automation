@@ -296,6 +296,7 @@ steam-idle serve playtime
 | 1.7.3 | Das Setup aktualisiert, während Spiele laufen | ✅ |
 | 1.7.4 | Auf Wunsch die Bilder des ganzen Steam-Stores im Voraus: Größe vorher gemessen, anhalten und weitermachen | ✅ |
 | 1.7.5 | Spiele ohne Lizenz gelten als geprüft, statt ewig offen zu bleiben | ✅ |
+| 1.7.6 | Zeilennummern ganz links in jeder Spieleliste, nur als Orientierung beim Scrollen | ✅ |
 
 ## Community
 

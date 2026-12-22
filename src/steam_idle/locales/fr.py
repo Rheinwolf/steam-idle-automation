@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Temps de jeu en idle",
     "free_step_loop": "Boucle continue (lot suivant après le délai)",
     "free_pipeline_hint": "Cookies de session, délai d'attente et test du délai se configurent sous Paramètres → Paquets gratuits.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Jeu / paquet",
     "free_col_ach": "Succès",

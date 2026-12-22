@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Награти час",
     "free_step_loop": "Безперервний цикл (наступна партія після перерви)",
     "free_pipeline_hint": "Cookie сесії, перерва та перевірка перерви налаштовуються в Налаштування → Безкоштовні пакети.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Гра / пакет",
     "free_col_ach": "Досягнення",

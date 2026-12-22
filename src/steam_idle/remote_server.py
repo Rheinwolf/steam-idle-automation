@@ -172,6 +172,7 @@ class DiscoveryResponder:
 
     def start(self, port: int, host: str = "0.0.0.0") -> bool:
         self.stop()
+        sock = None
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
@@ -179,6 +180,8 @@ class DiscoveryResponder:
             sock.bind((host, port))
             sock.settimeout(1.0)
         except OSError:
+            if sock is not None:
+                sock.close()
             return False  # the phone then simply cannot find a moved PC by itself
         self._sock = sock
         self._stop = threading.Event()

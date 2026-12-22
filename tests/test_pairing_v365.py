@@ -200,9 +200,17 @@ class OtpTests(unittest.TestCase):
 
 
 def _free_port():
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+    """Free for the server (TCP) and for the search in the network (UDP): Windows can lock whole ranges for only one."""
+    for _ in range(50):
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp, socket.socket() as tcp:
+            udp.bind(("127.0.0.1", 0))
+            port = udp.getsockname()[1]
+            try:
+                tcp.bind(("127.0.0.1", port))
+            except OSError:
+                continue
+            return port
+    raise OSError("no port is free for TCP and UDP")
 
 
 class _Bridge:
@@ -271,6 +279,18 @@ class ServerOtpAndDiscoveryTests(unittest.TestCase):
         self.assertLessEqual(len(data), len(req))
         self.assertNotIn(self.secret.encode(), data)
         self.assertNotIn(b"ABCD2345", data)
+
+    def test_discovery_without_its_port_leaves_nothing_open(self):
+        made = []
+        real = socket.socket
+
+        def taken(*args):
+            made.append(unittest.mock.Mock(wraps=real(*args)))
+            made[-1].bind.side_effect = OSError("locked")
+            return made[-1]
+        with unittest.mock.patch.object(rs.socket, "socket", taken):
+            self.assertFalse(rs.DiscoveryResponder(self.server).start(self.port, "127.0.0.1"))
+        made[0].close.assert_called_once()
 
     def test_discovery_ignores_short_or_foreign_requests(self):
         self.assertIsNone(rs.discover_answer(rs.DISCOVER_MAGIC, 1, self.secret, True))

@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Наиграть время",
     "free_step_loop": "Непрерывный цикл (следующая партия после перерыва)",
     "free_pipeline_hint": "Cookie сессии, перерыв и проверка перерыва настраиваются в Настройки → Бесплатные пакеты.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Игра / пакет",
     "free_col_ach": "Достижения",

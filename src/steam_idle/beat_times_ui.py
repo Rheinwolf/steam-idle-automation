@@ -140,8 +140,10 @@ class BeatTimesMixin:
             self.vars["beat_status"].set(text)
 
     def _beat_columns(self) -> None:
-        """The column only takes room when it is wanted and there is something in it."""
-        self.lib_vtable.set_hidden(() if self.settings.beat_column and bt.any_shown() else ("beat",))
+        """The column only takes room when it is wanted and there is something in it; so does the counter."""
+        s = self.settings
+        self.lib_vtable.set_hidden([col for col, wanted in (("place", s.row_numbers),
+                                                            ("beat", s.beat_column and bt.any_shown())) if not wanted])
 
     def _beat_reload(self) -> None:
         self._beat_apply()

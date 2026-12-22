@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. プレイ時間をアイドル",
     "free_step_loop": "連続ループ（クールダウン後に次のバッチ）",
     "free_pipeline_hint": "セッション Cookie、クールダウン、クールダウンの確認は 設定 → 無料パッケージ で設定します。",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "ゲーム / パッケージ",
     "free_col_ach": "実績",

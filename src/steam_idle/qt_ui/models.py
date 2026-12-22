@@ -19,11 +19,12 @@ from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ORDER, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
 
-COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(8)
-COLUMNS = (COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE)
-COLUMN_KEYS = ("name", "appid", "kind", "owner", "played", "beat", "progress", "state")
+COL_PLACE, COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(9)
+COLUMNS = (COL_PLACE, COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE)
+COLUMN_KEYS = ("place", "name", "appid", "kind", "owner", "played", "beat", "progress", "state")
 CELL_ROLE = Qt.ItemDataRole.UserRole + 4       # (text, right aligned, colour or "", progress) in one call
 ROW_ROLE = Qt.ItemDataRole.UserRole + 5        # the Row itself
+PLACE_COLOR = "#8a8a8a"
 NO_SORT = -1                                   # the order in which the games are worked through
 
 
@@ -33,7 +34,7 @@ class LibraryModel(QAbstractTableModel):
         self._t = tr
         self._all: list[Row] = []
         self._rows: list[Row] = []
-        self._headers = [tr("col_" + k) for k in COLUMN_KEYS]
+        self._headers = ["#" if k == "place" else tr("col_" + k) for k in COLUMN_KEYS]
         self._kind_text = {k: tr("kind_" + k) for k in (KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA, KIND_FAMILY)}
         self.achievements = False
         self.loading = False
@@ -113,6 +114,8 @@ class LibraryModel(QAbstractTableModel):
         self.dataChanged.emit(self.index(0, 0), self.index(len(shown) - 1, len(COLUMNS) - 1))
 
     def sort(self, column: int, order=Qt.SortOrder.AscendingOrder) -> None:
+        if column == COL_PLACE:                # only a counter (tables.counter_header puts the arrow back)
+            return
         self.sort_column, self.sort_reverse = column, order == Qt.SortOrder.DescendingOrder
         self.refresh()
 
@@ -150,6 +153,10 @@ class LibraryModel(QAbstractTableModel):
             return None
         r = self._rows[index.row()]
         c = index.column()
+        if c == COL_PLACE:                     # the place in the list as it is shown right now, not a value of the game
+            place = f"{index.row() + 1:,}"
+            return ((place, True, PLACE_COLOR, 0.0) if role == CELL_ROLE else place if role == Qt.ItemDataRole.DisplayRole
+                    else r if role == ROW_ROLE else None)
         if role == CELL_ROLE:   # the delegate paints from this: one call per cell instead of about ten
             return (self.text(r, c), c in (COL_APPID, COL_PLAYED, COL_BEAT),
                     STATE_COLORS.get(r.state, "") if c == COL_STATE else "", r.fraction)

@@ -1321,7 +1321,6 @@ TEXTS = {
     "free_step_playtime": "4. Idluj czas gry",
     "free_step_loop": "Ciągła pętla (następna partia po przerwie)",
     "free_pipeline_hint": "Ciasteczka sesji, przerwę i test przerwy ustawiasz w Ustawienia → Darmowe pakiety.",
-    "free_col_rank": "#",
     "free_col_id": "App / SubID",
     "free_col_name": "Gra / pakiet",
     "free_col_ach": "Osiągnięcia",
