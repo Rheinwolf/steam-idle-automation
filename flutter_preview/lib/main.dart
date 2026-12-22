@@ -516,7 +516,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
-  final OdProber _odProber = OdProber();
+  late final OdProber _odProber = OdProber(ownFile: () => '$_dataDir${Platform.pathSeparator}$kOdOwnFile');
   final OdWatcher _odWatcher = OdWatcher();
   DateTime? _odNextCheck;
   DateTime? _odRenewAt;
@@ -1527,7 +1527,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
-    final (jobs, modes) = _handGamesOver();
+    final (jobs, modes) = await _handGamesOver();
     final replaced = copy.kind == SelfUpdateCopy.kindOnefile ? copy.exe : null;
     try {
       await SelfUpdate.launch(newExe, SelfUpdate.restartArgs(pid, replacedOnefile: replaced));
@@ -1554,7 +1554,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Lets go of the running games without stopping them; the next start of the program finds them.
-  (List<HandoffJob>, List<String>) _handGamesOver() {
+  Future<(List<HandoffJob>, List<String>)> _handGamesOver() async {
     final modes = <String>[
       if (_playtimeRunning) 'playtime',
       if (_achRunning) 'achievements',
@@ -1573,6 +1573,8 @@ class _PreviewShellState extends State<PreviewShell>
       final g = _games.where((x) => x.appid == j.appid).firstOrNull;
       jobs.add(j.withInfo(name: g?.name, playtimeMinutes: _ptStartMinutes[j.appid] ?? g?.playtimeMinutes));
     }
+    _odProber.remember(jobs.map((j) => j.appid));
+    await _odProber.syncOwn(); // Steam still shows them when the new version looks
     try {
       Handoff.saveApp(
         Handoff.appFile(_dataDir),
@@ -1601,7 +1603,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     _closingForUpdate = true;
     _addLog(tr('Ein Setup tauscht die Programmdateien aus. Laufende Spiele laufen weiter, das Programm kommt von selbst zurück.'));
-    final (jobs, modes) = _handGamesOver();
+    final (jobs, modes) = await _handGamesOver();
     DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes over, waiting for the Setup');
     // Nothing may start by itself while the files are being replaced.
     for (final t in [_setupTimer, _schedTimer, _playTimer, _cacheTimer, _cacheLiveTimer, _freeWatchTimer, _updateRecheckTimer]) {
@@ -1665,6 +1667,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (data == null) return;
     _handoffWaiting = data;
+    _odProber.remember(data.jobs.map((j) => j.appid));
     // Wait for the Steam library (game names, playtimes) before taking over.
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final until = DateTime.now().add(const Duration(seconds: 90));
@@ -3903,6 +3906,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       return;
     }
+    _odProber.remember(_odOwn()); // also those that end before the next question
     if (_cardFarmer != null && _cardFarmer!.paused != _cardsPaused) _cardFarmer!.setPaused(_cardsPaused);
     final now = DateTime.now();
     if (_odBusy || (_odNextCheck != null && now.isBefore(_odNextCheck!))) return;
@@ -3910,15 +3914,18 @@ class _PreviewShellState extends State<PreviewShell>
     await _odProbe();
   }
 
+  /// The games this program runs right now.
+  Set<int> _odOwn() => {
+        for (final owner in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(owner),
+      };
+
   Future<void> _odProbe() async {
     if (_odBusy) return;
     _odBusy = true;
     OdResult res;
     try {
       final cfg = _userConfig;
-      final ours = {
-        for (final owner in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(owner),
-      };
+      final ours = _odOwn();
       res = await _odProber.probe(
         _odOpts,
         apiKey: cfg.apiKey,

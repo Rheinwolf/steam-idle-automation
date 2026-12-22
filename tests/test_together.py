@@ -4,9 +4,10 @@ from __future__ import annotations
 import threading
 import time
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import headless
+from steam_idle import headless, steam_state
 from steam_idle.config import Settings
 from steam_idle.library import Game
 
@@ -73,6 +74,48 @@ class LibraryTests(unittest.TestCase):
         self.go.set()
         engine.answer()
         self.assertEqual((engine.loaded, self.asked), ([(1, None, False)], 1))
+
+
+class FailedGamesTests(unittest.TestCase):
+    """v4.1.5: asking Steam why games failed takes long, the window must not wait for it."""
+
+    def setUp(self) -> None:
+        self.engine, self.go, self.answer = Engine(), threading.Event(), steam_state.NOT_RUNNING
+        run = mock.Mock()
+        run.snapshot.return_value = SimpleNamespace(history=[("One", "error", ""), ("Two", "done", "")])
+        self.run_ = self.engine.runners["playtime"] = run
+        self.engine.games = [Game(1, "One"), Game(2, "Two")]
+        self.engine._seen_history, self.engine._failed_games, self.engine._error_probe = {}, {}, False
+        self.engine._steam_down, self.engine._apply_pauses = False, lambda: None
+
+        def probe(_path):
+            self.go.wait(5)
+            if isinstance(self.answer, Exception):
+                raise self.answer
+            return self.answer
+        self.engine.probe = probe
+
+    def ask(self) -> None:
+        self.engine._check_errors(0.0)
+        self.engine._check_errors(0.0)                    # still waiting: no second question
+        self.assertEqual((self.engine.jobs, self.engine._error_probe), ([], True))
+        self.go.set()
+        self.engine.answer()
+        self.assertEqual((self.engine.jobs, self.engine._error_probe), ([], False))
+
+    def test_games_come_back_when_steam_is_gone(self) -> None:
+        self.ask()
+        games = self.run_.enqueue_games.call_args.args[0]
+        self.assertEqual([g.name for g in games], ["One"])
+        self.assertTrue(self.engine._steam_down)
+
+    def test_a_real_error_stays_an_error(self) -> None:
+        for self.answer in (steam_state.OK, RuntimeError("no answer")):
+            self.engine._seen_history = {}
+            self.go.clear()
+            self.ask()
+            self.run_.enqueue_games.assert_not_called()
+            self.assertFalse(self.engine._steam_down)
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ from . import (__version__, account_switch, ai_server, autostart, beat_times, ca
                control, family, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
                schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
-from .debug_log import LVL_INFO, LVL_WARN, get_logger
+from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator
@@ -114,7 +114,8 @@ class Engine:
         self._next_play_check = 0.0
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
-            community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
+            community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
+            memory=other_device.OwnMemory(path=lambda: cfg.DATA_DIR / other_device.OWN_FILE_NAME))
         self._family_reader = family.Reader(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
         self._family_force = False
@@ -126,6 +127,8 @@ class Engine:
         self._schedule_paused: set[str] = set()
         self._next_schedule = 0.0
         self._seen_history: dict[str, int] = {}
+        self._failed_games: dict[str, set[str]] = {}
+        self._error_probe = False
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
         self.control: Optional[control.ControlServer] = None
@@ -360,15 +363,39 @@ class Engine:
             history = runner.snapshot().history
             fresh = history[self._seen_history.get(mode, 0):]
             self._seen_history[mode] = len(history)
-            failed = {name for name, state, _detail in fresh if state == "error"}
-            if not failed or (not self._steam_down and self.probe(self.settings.steam_path) in steam_state.READY):
+            self._failed_games.setdefault(mode, set()).update(n for n, state, _detail in fresh if state == "error")
+        if self._error_probe or not any(self._failed_games.values()):
+            return
+        if self._steam_down:
+            self._requeue_failed(steam_state.NOT_RUNNING)
+            return
+        # Asking Steam takes up to half a minute: on its own thread, or the window waits for its numbers.
+        self._error_probe = True
+        path = self.settings.steam_path
+
+        def work() -> None:
+            try:
+                state = self.probe(path)
+            except Exception as exc:  # noqa: BLE001 - no answer: the games stay failed, the next error asks again
+                dlog_warn("steam", f"check after an error failed: {exc.__class__.__name__}")
+                state = steam_state.OK
+            self.post(lambda: self._requeue_failed(state))
+
+        threading.Thread(target=work, name="steam-check", daemon=True).start()
+
+    def _requeue_failed(self, state: str) -> None:
+        self._error_probe = False
+        everything, self._failed_games = self._failed_games, {}
+        for mode, failed in everything.items():
+            runner = self.runners.get(mode)
+            if runner is None or not failed or state in steam_state.READY:
                 continue
             back = [g for g in self.games or [] if g.name in failed]
             runner.pause()
             runner.enqueue_games(back, force_requeue=True, front=True)
             self._steam_down = True
             self.steam = steam_state.NOT_RUNNING
-            self._next_probe = now + 5.0
+            self._next_probe = time.monotonic() + 5.0
             self.log(f"Steam is gone: {len(back)} game(s) are back in the queue. Waiting for Steam.", LVL_WARN)
             self._apply_pauses()
 
@@ -710,7 +737,12 @@ class Engine:
                            (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
                            device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
 
+    def _own_appids(self) -> set[int]:
+        """The games this program runs right now."""
+        return set(self.slot_pool.active_appids())
+
     def _check_other_device(self, now: float) -> None:
+        self._other_prober.memory.add(self._own_appids())     # also those that end before the next question
         if not self.settings.other_device_enabled or play_detect.env_disabled() or not self.runners:
             self._other_next_check = 0.0
             self._other_blind = ""
@@ -723,7 +755,7 @@ class Engine:
         self._other_next_check = now + self.settings.other_device_check_seconds
         self._other_busy = True
         s = dataclasses.replace(self.settings)
-        ours, ignored = set(self.slot_pool.active_appids()), set(s.pause_ignore)
+        ours, ignored = self._own_appids(), set(s.pause_ignore)
 
         def work() -> None:
             try:

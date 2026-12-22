@@ -17,7 +17,9 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import column_filter
 from ..config import Settings
+from . import scrolling
 from .common import apply_scrolling, clamp, plain
+from .fast_table import FastTable
 from .models import CELL_ROLE, NO_SORT, ROW_ROLE
 
 
@@ -36,11 +38,13 @@ class ListDelegate(TableItemDelegate):
         self.pictures = None                    # list_pictures.Pictures, for lists with game pictures
         self.no_picture: Callable[[], None] = lambda: None
         self._texts: dict[tuple[str, int], QStaticText] = {}
+        self.style_number = 0                   # rises when finished rows would look different
         self.set_font_scale(100)
 
     def set_font_scale(self, percent: int) -> None:
         self.font = getFont(round(13 * percent / 100))
         self._metrics = QFontMetrics(self.font)
+        self.style_number += 1
         self._texts.clear()
 
     def _layout(self, text: str, width: int) -> QStaticText:
@@ -64,6 +68,16 @@ class ListDelegate(TableItemDelegate):
         if hover:
             return 12
         return 5 if row % 2 == 0 and self.parent().alternatingRowColors() else 0
+
+    def row_look(self, item: Any, row: int) -> tuple:
+        """Everything besides the data that changes how a row looks; :class:`FastTable` compares it."""
+        picture = None
+        if self.pictures is not None and self.pictures.on:
+            picture = self.pictures.get(item.appid)
+            if picture is None:
+                self.no_picture()
+        return (row in self.selectedRows, self.pressedRow == row, self.hoverRow == row,
+                self.pictures is not None and self.pictures.on, id(picture) if picture is not None else 0)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         cell = index.data(CELL_ROLE)
@@ -316,8 +330,9 @@ class ListTable(QWidget):
         """``on_header``: the owner sorts by itself, e.g. because the list only shows a part of its hits."""
         super().__init__(parent)
         self.model = ListModel(columns, key, self)
+        self._linked = False
         self._waiting: Optional[list] = None      # rows that arrived while the list was scrolling
-        self.table = TableView(self)
+        self.table = FastTable(self)
         self.table.delegate = ListDelegate(self.table)
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.model)
@@ -368,10 +383,16 @@ class ListTable(QWidget):
         self.table.delegate.set_font_scale(clamp(s.qt_font_scale, 80, 150, 100))
         apply_scrolling(s, self.table.scrollDelagate, self.table,
                         row_px=self.table.verticalHeader().defaultSectionSize())
+        engine = scrolling.engine_of(self.table.scrollDelagate)
+        if engine is not None and not self._linked:
+            self._linked = True
+            engine.stopped.connect(self._catch_up)
+        self.table.row_cache = bool(s.qt_row_cache)
+        self.table.forget_rows()
         self.table.viewport().update()
 
     def scrolling(self) -> bool:
-        return bool(self.table.scrollDelagate.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue)
+        return scrolling.is_moving(self.table.scrollDelagate)
 
     def set_rows(self, rows: Iterable[Any]) -> None:
         if self.scrolling():          # never let new rows disturb the glide
