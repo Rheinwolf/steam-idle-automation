@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.8] – 2026-12-22
+
+### 新增 – 新的免費套件由 Steam 即時送達
+- **只需幾分鐘，不必等下次搜尋：** Steam 有一份公開清單，記錄商店裡的所有變動。程式現在每五分鐘讀取一次，新的免費套件會排到 Free Packages 佇列的最前面，排在已在等待的數千個之前。以前只有重新搜尋整份清單時才會出現。
+- **不需登入：** 清單以匿名方式讀取，不使用你的帳戶、名字或密碼。只有領取時才需要登入 Steam，和以前一樣。
+- **免費但尚未發行：** 這些套件會被記住，一發行就新增。程式關閉期間錯過的內容會在下次啟動時補上。
+- **由你決定：** Free Packages 新增的 *Steam 即時動態* 框裡有八個選項：多久查看一次、哪些排到最前、哪些要通知、Free Packages 未執行時是否也立即領取（預設關閉），以及記住多久。
+
 ## [4.2.4] – 2026-12-22
 
 ### 修正 – 更新後的 Free Packages

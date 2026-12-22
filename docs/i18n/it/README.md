@@ -297,6 +297,7 @@ steam-idle serve playtime
 | 4.2.2 | La nuova finestra è ordinata e compatta: voci di menu proprie, impostazioni centrate, zoom degli elenchi e della finestra | ✅ |
 | 4.2.3 | Gli aggiornamenti automatici non aspettano più Free Packages, che poi riprende da dove era | ✅ |
 | 4.2.4 | Free Packages continua dopo un aggiornamento anche quando l'accesso a Steam non è salvato | ✅ |
+| 4.2.8 | I nuovi pacchetti gratuiti arrivano in diretta dall'elenco delle modifiche di Steam e passano in testa alla coda | ✅ |
 
 ## Comunità
 
