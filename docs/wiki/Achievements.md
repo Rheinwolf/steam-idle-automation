@@ -37,7 +37,8 @@ For the Achievements mode: order and pauses follow a real playthrough instead of
 
 Tabs **All / Open / Finished / Checked / Skipped**. *Checked* are games where nothing could be unlocked (e.g. server-protected achievements).
 
-- **Retry protected:** the Achievements tabs have a new button *🔁 Retry protected (n)*, like *Retry skipped* in Free Packages. It sends every title from *Checked – protected* back to *Open*, and the next Achievements run checks it again against Steam's current list. Achievements that Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry helps when a game was updated or something failed before. (3.3.7) Since 3.3.9 the button *🔁 Retry ▾* only appears on the *Checked – protected* tab, set apart and without a number; its menu offers all protected titles, and a single title is retried with a right-click.
+- **Retry protected:** the Achievements tabs have a new button *🔁 Retry protected (n)*, like *Retry skipped* in Free Packages. It sends every title from *Checked* back to *Open*, and the next Achievements run checks it again against Steam's current list. Achievements that Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry helps when a game was updated or something failed before. (3.3.7) Since 3.3.9 the button *🔁 Retry ▾* only appears on the *Checked* tab, set apart and without a number; its menu offers all protected titles, and a single title is retried with a right-click.
+- **No licence:** After a free weekend, a refund or a loan the game stays in the list, but Steam no longer starts it. Such games count as checked instead of failing in every run, and come back by themselves once you own them. (4.1.8)
 
 ## Protected achievements
 

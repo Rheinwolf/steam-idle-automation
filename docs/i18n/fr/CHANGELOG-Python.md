@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.1.8] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +13 (`tests/test_licence.py`)
+
 ## [4.1.6] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

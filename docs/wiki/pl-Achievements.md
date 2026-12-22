@@ -37,7 +37,8 @@ Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejśc
 
 Zakładki **Wszystkie / Otwarte / Ukończone / Sprawdzone / Pominięte**. *Sprawdzone* to gry, w których nic nie dało się odblokować (np. osiągnięcia chronione przez serwer).
 
-- **Ponów chronione:** karty Osiągnięć mają nowy przycisk *🔁 Ponów chronione (n)*, jak *Ponów pominięte* w Free Packages. Odsyła każdy tytuł z *Sprawdzone – chronione* z powrotem do *Otwarte*, a następny przebieg Osiągnięć sprawdza go ponownie z aktualną listą Steam. Osiągnięć, które Steam oznacza jako chronione (tylko serwer), nadal nie odblokuje żadne narzędzie – ponowienie pomaga, gdy gra została zaktualizowana lub wcześniej coś poszło nie tak. (3.3.7) Od 3.3.9 przycisk *🔁 Ponów ▾* pojawia się tylko na karcie *Sprawdzone – chronione*, z odstępem i bez liczby; jego menu oferuje wszystkie chronione tytuły, a pojedynczy tytuł ponawia się prawym klikiem.
+- **Ponów chronione:** karty Osiągnięć mają nowy przycisk *🔁 Ponów chronione (n)*, jak *Ponów pominięte* w Free Packages. Odsyła każdy tytuł z *Sprawdzone* z powrotem do *Otwarte*, a następny przebieg Osiągnięć sprawdza go ponownie z aktualną listą Steam. Osiągnięć, które Steam oznacza jako chronione (tylko serwer), nadal nie odblokuje żadne narzędzie – ponowienie pomaga, gdy gra została zaktualizowana lub wcześniej coś poszło nie tak. (3.3.7) Od 3.3.9 przycisk *🔁 Ponów ▾* pojawia się tylko na karcie *Sprawdzone*, z odstępem i bez liczby; jego menu oferuje wszystkie chronione tytuły, a pojedynczy tytuł ponawia się prawym klikiem.
+- **Brak licencji:** Po darmowym weekendzie, zwrocie lub wypożyczeniu gra zostaje na liście, ale Steam już jej nie uruchamia. Takie gry liczą się jako sprawdzone, zamiast zawodzić w każdym przebiegu, i wracają same, gdy tylko będą Twoje. (4.1.8)
 
 ## Chronione osiągnięcia
 

@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### 修正 – 沒有授權的遊戲一直停在「未完成」
+- **算作已檢查，不再一直未完成:** 免費週末、退款或借用結束後，遊戲仍留在清單中，但 Steam 不再啟動它。這類遊戲每輪都會失敗並回到 *未完成*，例如免費週末之後的 Palworld。現在它們算作 *已檢查*，並標註 *沒有授權*。
+- **它們會自動回來:** 一旦你擁有該遊戲，或在 7 天後再次詢問 Steam 時。天數可以調整，檢查也可以關閉（`config.json` 中的 `licence_check`、`licence_retry_days`）。手動啟動遊戲時總會重新詢問 Steam。
+- **不繞過任何限制:** 程式不會去動這些遊戲。分頁 *已檢查 – 受保護* 現在就叫 *已檢查*。
+
 ## [4.1.6] – 2026-12-22
 
 ### 新增 – 安裝程式可在遊戲執行時更新

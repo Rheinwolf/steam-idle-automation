@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 4.1.4 | Tüm değişiklik günlüğünü kendi dilinizde gösteren güncelleme penceresi; tamamlanmamış sürümler atlanır | ✅ |
 | 4.1.5 | Yeni pencere: akıcı kaydırma, beklemesiz filtreler, önceden yüklenen resimler; pencere değişince oyunlar çalışmaya devam eder | ✅ |
 | 4.1.6 | Kurulum, oyunlar çalışırken günceller | ✅ |
+| 4.1.8 | Lisansı olmayan oyunlar sonsuza dek açık kalmak yerine kontrol edilmiş sayılır | ✅ |
 
 ## Topluluk
 

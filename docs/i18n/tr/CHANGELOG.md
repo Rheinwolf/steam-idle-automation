@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.8] – 2026-12-22
+
+### Düzeltildi – Lisansı olmayan oyunlar sonsuza dek “açık” kalıyordu
+- **Sonsuza dek açık yerine kontrol edildi:** ücretsiz hafta sonu, iade veya ödünç sonrasında oyun, Steam onu artık başlatmasa da listede kalır. Böyle oyunlar her turda hata verip *Açık* bölümüne dönüyordu, örneğin ücretsiz hafta sonundan sonra Palworld. Artık *Lisans yok* notuyla *Kontrol edildi* sayılıyorlar.
+- **Kendiliğinden geri gelirler:** oyun senin olur olmaz ya da 7 gün sonra Steam'e yeniden sorulduğunda. Gün sayısı ayarlanabilir, denetim kapatılabilir (`config.json` içinde `licence_check`, `licence_retry_days`). Bir oyunu elle başlatmak Steam'e her zaman yeniden sorar.
+- **Hiçbir şey aşılmaz:** program bu oyunları rahat bırakır. *Kontrol edildi – korumalı* sekmesinin adı artık yalnızca *Kontrol edildi*.
+
 ## [4.1.6] – 2026-12-22
 
 ### Yeni – Kurulum, oyunlar çalışırken günceller

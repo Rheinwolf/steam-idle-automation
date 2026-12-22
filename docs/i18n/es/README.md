@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 4.1.4 | Ventana de actualización con todo el registro de cambios en tu idioma; las versiones sin terminar se saltan | ✅ |
 | 4.1.5 | Ventana nueva: desplazamiento fluido, filtros sin espera, imágenes cargadas de antemano; los juegos siguen al cambiar de ventana | ✅ |
 | 4.1.6 | El Setup actualiza mientras los juegos están en marcha | ✅ |
+| 4.1.8 | Los juegos sin licencia cuentan como comprobados en vez de seguir abiertos para siempre | ✅ |
 
 ## Comunidad
 
