@@ -284,6 +284,7 @@ steam-idle serve playtime
 | 4.0.9 | Vrije achievement-plekken voor speeltijd gebruiken | ✅ |
 | 4.1.0 | Flutter-programma: direct na een update bruikbaar, lopende games blijven zichtbaar, venster opent op de juiste monitor | ✅ |
 | 4.1.1 | Ontbrekende spelafbeeldingen van Steam en SteamGridDB, afbeeldingen in de Python-bibliotheeklijst | ✅ |
+| 4.1.2 | Steam-familie: geleende spellen met hun eigenaar en voorzichtige regels voor het idlen | ✅ |
 
 ## Community
 

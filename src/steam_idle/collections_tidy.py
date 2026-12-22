@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from .library import KIND_APP, KIND_FREE, Game
+from .library import KIND_APP, KIND_FAMILY, KIND_FREE, Game
 from . import cache_store, safe_store
 
 NS_FILE = "cloud-storage-namespace-1.json"
@@ -158,6 +158,8 @@ def build(games: Iterable[Game], rules: Iterable[str], *, prefix: str = DEFAULT_
                 put(label("kind_free"), g.appid)
             elif g.kind == KIND_APP:
                 put(label("kind_app"), g.appid)
+            elif g.kind == KIND_FAMILY:
+                put(label("kind_family"), g.appid)
         if RULE_DONE in rules and g.achievements_reachable_done:
             put(label("done"), g.appid)
     return [Collection(own_id(name), name, sorted(set(ids)), True)

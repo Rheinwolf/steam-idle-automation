@@ -284,6 +284,7 @@ steam-idle serve playtime
 | 4.0.9 | Usar vagas de conquistas livres para tempo de jogo | ✅ |
 | 4.1.0 | Programa Flutter: utilizável logo após uma atualização, jogos em execução sempre visíveis, janela no monitor certo | ✅ |
 | 4.1.1 | Imagens de jogos que faltam da Steam e do SteamGridDB, imagens na lista da biblioteca Python | ✅ |
+| 4.1.2 | Família Steam: jogos emprestados com o dono e regras cuidadosas para o idle | ✅ |
 
 ## Comunidade
 

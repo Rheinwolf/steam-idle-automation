@@ -61,6 +61,14 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pic_sgdb_style` | `any` | Stil der SteamGridDB-Bilder: `any` = Am besten bewertet, egal welcher Stil, `alternate` = Andere Grafik, `blurred` = Unscharfer Hintergrund, `white_logo` = Weißes Logo, `material` = Flach und schlicht, `no_logo` = Ohne Logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | aus / aus | Scherzbilder erlauben / Als „ab 18“ markierte Bilder erlauben |
 | `pic_retry_days` | 14 | Fehlende Bilder erneut suchen nach (Tagen), 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | an / an / an / an / an | Steam-Familie (geliehene Spiele) (4.1.2) – Steam-Familie auslesen / Familie (geliehen) / Auch leihbare Spiele auflisten, die ich nie gespielt habe / Spalte „Besitzer“ in der Bibliothek zeigen / Auslesen, wer welches Spiel wann gespielt hat |
+| `family_idle` / `family_achievements` | aus / aus | Geliehene Spiele idlen (Spielzeit) / Achievements in geliehenen Spielen freischalten |
+| `family_quiet_days` | 14 | Spiel in Ruhe lassen, wenn andere es in den letzten … Tagen gespielt haben (0 = aus) [0–365] |
+| `family_min_copies` | 1 | Nur Spiele, die die Familie mindestens … Mal besitzt [1–6] |
+| `family_max_parallel` | 0 | Geliehene Spiele gleichzeitig (0 = keine eigene Grenze) [0–32] |
+| `family_guard_own_days` | 0 | Auch eigene geteilte Spiele in Ruhe lassen, wenn andere sie in den letzten … Tagen gespielt haben (0 = aus) [0–365] |
+| `family_skip_members` | leer | Nie Spiele dieser Personen idlen (Namen oder SteamID64, durch Kommas getrennt) |
+| `family_refresh_hours` | 24 | Steam nach … Stunden neu fragen [1–720] |
 
 ## Spielzeit
 | Schlüssel | Standard | Bedeutung |

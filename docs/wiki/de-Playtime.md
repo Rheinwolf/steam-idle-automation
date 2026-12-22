@@ -41,6 +41,15 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
 - Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
 
+## Spiele aus der Steam-Familie (4.1.2)
+
+- **Sehen, wem ein Spiel gehört:** Spiele, die deine Steam-Familie dir leiht, stehen jetzt mit ihrem Besitzer in der Bibliothek. Eine Tabelle zeigt, wer wie viel besitzt, teilt und leiht und welche deiner Spiele die Familie warum nicht spielen kann.
+- **Geliehene Spiele idlen ist ab Werk aus:** Ein laufendes geliehenes Spiel belegt ein Exemplar der Familie. Eingeschaltet lässt das Programm Spiele in Ruhe, die andere in den letzten 14 Tagen gespielt haben, außer es ist ein Exemplar frei. Tage, Exemplare, Spiele gleichzeitig und ausgenommene Mitglieder sind einstellbar, Achievements haben einen eigenen Schalter (`family_*` in `config.json`).
+- **Geändertes Verhalten:** Installierte geliehene Spiele liefen bisher unbemerkt mit. Jetzt warten sie, bis du es erlaubst. Ein einzelnes Spiel von Hand starten geht immer.
+- **Nur lesen:** Das Programm lädt niemanden ein, entfernt niemanden und genehmigt nichts. Es braucht den Steam-Login, und Steam verrät nicht, wer gerade spielt. Bisher nur mit nachgestellten Antworten getestet, nicht mit einer echten Familie.
+- Achievements und Spielzeit zählen für dein Konto, nicht für den Besitzer. Lass Mehrspieler-Spiele mit Anti-Cheat in Ruhe: Eine Cheat-Sperre trifft auch den Besitzer.
+- Es zählen die Exemplare: Besitzt die Familie mehr davon, als andere zuletzt gespielt haben, ist eines frei und das Spiel darf laufen.
+
 ## Während es läuft
 
 - Die Liste zeigt jedes Spiel mit *Stunden jetzt / Ziel*, Restzeit und Status (läuft, wartet, fertig).

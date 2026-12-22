@@ -61,6 +61,14 @@
 | `pic_sgdb_style` | `any` | SteamGridDB画像のスタイル: `any` = 評価の高い順、スタイル不問, `alternate` = 別のアートワーク, `blurred` = ぼかした背景, `white_logo` = 白いロゴ, `material` = フラットでシンプル, `no_logo` = ロゴなし |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | オフ / オフ | ジョーク画像を許可 / 成人向けと表示された画像を許可 |
 | `pic_retry_days` | 14 | 見つからない画像を再検索するまでの日数, 1–365 |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | オン / オン / オン / オン / オン | Steam ファミリー（借りているゲーム） (4.1.2) – Steam ファミリーを読み取る / ファミリー（借用） / 一度も遊んでいない借用可能なゲームも一覧に表示 / ライブラリに「所有者」列を表示 / 誰がいつ何を遊んだかを読み取る |
+| `family_idle` / `family_achievements` | オフ / オフ | 借りたゲームを放置する（プレイ時間） / 借りたゲームの実績を解除する |
+| `family_quiet_days` | 14 | 他の人が過去 … 日以内に遊んだゲームには触れない（0＝オフ） [0–365] |
+| `family_min_copies` | 1 | ファミリーが … 本以上所有しているゲームのみ [1–6] |
+| `family_max_parallel` | 0 | 同時に動かす借用ゲーム（0＝個別の上限なし） [0–32] |
+| `family_guard_own_days` | 0 | 他の人が過去 … 日以内に遊んだ自分の共有ゲームにも触れない（0＝オフ） [0–365] |
+| `family_skip_members` | 空 | この人たちのゲームは放置しない (名前または SteamID64（カンマ区切り）) |
+| `family_refresh_hours` | 24 | Steam に再確認する間隔（時間） [1–720] |
 
 ## プレイ時間
 | キー | 初期値 | 意味 |

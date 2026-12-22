@@ -35,7 +35,7 @@ class CollectionPlan {
 /// The facts about one game the rules need.
 class TidyGame {
   TidyGame(this.appid,
-      {this.name = '', this.playtimeMinutes = 0, this.isFree = false, this.isApp = false, bool? achDone,
+      {this.name = '', this.playtimeMinutes = 0, this.isFree = false, this.isFamily = false, this.isApp = false, bool? achDone,
       this.achTotal, this.achUnlocked = 0, this.achProtected = 0, this.hasStats = true})
       : achDone = achDone ?? (achTotal != null && achTotal > 0 && achUnlocked + achProtected >= achTotal);
   final int appid;
@@ -46,6 +46,7 @@ class TidyGame {
   final bool hasStats;
   final double playtimeMinutes;
   final bool isFree;
+  final bool isFamily; // borrowed from the Steam family
   final bool isApp;
   final bool achDone;
 }
@@ -138,6 +139,8 @@ class CollectionsTidy {
       if (r.contains(ruleKind)) {
         if (g.isFree) {
           put(label('kind_free'), g.appid);
+        } else if (g.isFamily) {
+          put(label('kind_family'), g.appid);
         } else if (g.isApp) {
           put(label('kind_app'), g.appid);
         }

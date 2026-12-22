@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.2] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
+
 ## [4.1.1] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

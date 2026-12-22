@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import catalog, store_search as ss
 from ..engine_catalog import CatalogStatus, num
+from ..library import own_appids
 from .common import NameDialog, TextDialog, guard_wheel, in_background, mnemonic_safe, plain, tell
 from .side_panel import name_of
 from .store_filters import KIND_CHOICES, StorePanel
@@ -252,7 +253,7 @@ class StorePage(QWidget):
             self.run(keep_place=True)
 
     def _own_games(self) -> set[int]:
-        return {g.appid for g in self.win.live.engine.games or []}
+        return own_appids(self.win.live.engine.games or [])
 
     def _show_info(self) -> None:
         t, on = self.t, bool(self.win.settings.catalog_cache)

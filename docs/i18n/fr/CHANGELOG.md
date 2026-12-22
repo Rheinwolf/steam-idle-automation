@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.2] – 2026-12-22
+
+### Nouveau – Jeux de la famille Steam
+- **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.
+- **L’idle des jeux empruntés est désactivé par défaut :** un jeu emprunté en cours occupe un exemplaire de la famille. Une fois activé, le programme laisse tranquilles les jeux auxquels d’autres ont joué ces 14 derniers jours, sauf si un exemplaire est libre. Jours, exemplaires, jeux simultanés et membres exclus sont réglables, et les succès ont leur propre option (`family_*` dans `config.json`).
+- **Comportement modifié :** les jeux empruntés installés tournaient jusqu’ici sans que cela se voie. Ils attendent maintenant ton accord. Lancer un seul jeu à la main reste toujours possible.
+- **Lecture seule :** le programme n’invite personne, ne retire personne et n’approuve rien. Il a besoin de la connexion Steam, et Steam ne dit pas qui joue en ce moment. Testé pour l’instant seulement avec des réponses simulées, pas avec une vraie famille.
+
 ## [4.1.1] – 2026-12-22
 
 ### Nouveau – Les images de jeux manquantes sont complétées

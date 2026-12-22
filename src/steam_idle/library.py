@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Iterable, Mapping, Optional
+from typing import Callable, Iterable, Mapping, Optional
 
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 
@@ -26,7 +26,8 @@ KIND_GAME = "game"    # owned game (Web API or local Steam license)
 KIND_FREE = "free"    # free license (Web API include_free_sub or local FreeOnDemand license)
 KIND_APP = "app"      # app, tool or software (local Steam library or installed manifest)
 KIND_EXTRA = "extra"  # AppID typed in by hand
-KINDS = (KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA)
+KIND_FAMILY = "family"  # v4.1.2: borrowed from the Steam family (family.py)
+KINDS = (KIND_GAME, KIND_FREE, KIND_APP, KIND_FAMILY, KIND_EXTRA)
 
 # Steam's own helpers that are installed like apps but are no titles to idle
 SYSTEM_APPIDS = {228980, 1070560, 1391110, 1628350, 1493710, 1826330, 2180100, 2230260, 961940, 1420170}
@@ -79,6 +80,11 @@ class Game:
         if self.achievements_total is not None:
             return self.achievements_total > 0
         return self.has_stats
+
+
+def own_appids(games: Iterable[Game]) -> set[int]:
+    """AppIDs on this account; a game borrowed from the family is not owned (v4.1.2)."""
+    return {g.appid for g in games if getattr(g, "kind", "") != KIND_FAMILY}
 
 
 def parse_owned_games(payload: dict) -> list[Game]:
@@ -944,8 +950,11 @@ def read_protected_counts(steam: Optional[Path]) -> dict[int, int]:
 
 
 def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: Iterable[int] = (),
-                  log=lambda message: None) -> list[Game]:
+                  log=lambda message: None,
+                  family: Optional[Callable[[str, list[Game], set[int]], list[Game]]] = None) -> list[Game]:
     """The whole library from every available source.
+
+    ``family`` (v4.1.2) gets the SteamID64, the list and the licensed AppIDs and marks or adds borrowed games.
 
     * With API key (+ SteamID64, auto-detected from Steam if left empty): merges Steam Web API
       cloud data with the local Steam client cache for maximum accuracy and completeness.
@@ -986,6 +995,8 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
         dlog_debug("lib", f"Local Steam scan: local_games={len(local)} playtimes={len(local_playtimes)} names={len(extra_names)} installed={len(installed)} in {(time.monotonic() - t_loc) * 1000:.0f}ms")
     merged = merge_library(owned, free, installed, extra_ids, local=local,
                            local_playtimes=local_playtimes, extra_names=extra_names)
+    if family is not None:
+        merged = family(effective_sid, merged, {g.appid for g in (*owned, *free)})
     protected = read_protected_counts(steam)
     if protected:
         merged = [replace(g, achievements_protected=protected[g.appid]) if g.appid in protected else g

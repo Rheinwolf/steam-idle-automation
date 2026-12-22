@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import handoff, price_target, refund_guard, slot_share, unlock_pacing
+from . import family, handoff, price_target, refund_guard, slot_share, unlock_pacing
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -60,6 +60,7 @@ SKIP_NO_STATS = "no_stats"
 SKIP_FILTERED = "filtered"
 SKIP_REFUND = "refund"
 SKIP_NO_PRICE = "no_price"
+SKIP_FAMILY = "family"
 
 
 def price_mode(settings: Settings) -> bool:
@@ -122,7 +123,8 @@ def lacks_price(game: Game, settings: Settings) -> bool:
 def passes_filter(game: Game, settings: Settings) -> bool:
     """Type checkboxes and the name search from the settings."""
     allowed = {"game": settings.include_games, "free": settings.include_free,
-               "app": settings.include_apps, "extra": settings.include_extra}
+               "app": settings.include_apps, "extra": settings.include_extra,
+               "family": settings.include_family}
     if not allowed.get(game.kind, True):
         return False
     needle = settings.name_filter.strip().lower()
@@ -134,7 +136,7 @@ class Selection:
     todo: list[Game] = field(default_factory=list)
     skipped: dict[str, list[Game]] = field(default_factory=lambda: {
         SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: [],
-        SKIP_REFUND: [], SKIP_NO_PRICE: []})
+        SKIP_REFUND: [], SKIP_NO_PRICE: [], SKIP_FAMILY: []})
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
@@ -234,6 +236,8 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
+        elif family.held(game.appid):
+            selection.skipped[SKIP_FAMILY].append(game)
         elif lacks_price(game, settings):
             selection.skipped[SKIP_NO_PRICE].append(game)
         elif at_target(game, settings):
@@ -375,6 +379,8 @@ def select_achievement_games(
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
+        elif family.held(game.appid, True):
+            selection.skipped[SKIP_FAMILY].append(game)
         elif game.appid in done or game.achievements_reachable_done:
             selection.skipped[SKIP_DONE].append(game)
         elif not game.has_achievements:
@@ -726,6 +732,7 @@ class Scheduler:
         self._wake = threading.Event()
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
+        self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v4.1.2)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
         self._loan = slot_share.Loan()
         self._lock = threading.Lock()
@@ -1028,6 +1035,9 @@ class Scheduler:
         with self._lock:
             if self._stop.is_set():
                 return []
+            if front:
+                games = list(games)
+                self._by_hand.update(g.appid for g in games)
             running_ids = {j.game.appid for j in self.jobs}
             pending_ids = {g.appid for g in self.pending}
             to_prepend: list[Game] = []
@@ -1104,7 +1114,9 @@ class Scheduler:
                 if g.appid not in by_id and g.appid not in running_ids:
                     candidates.append(g)
             sel = select_games(candidates, self.done, self.settings, random_seed=self.playtime_seed)
-            self.pending = sel.todo
+            chosen = {g.appid for g in sel.todo}
+            self.pending = [g for g in self.pending if g.appid in self._by_hand and g.appid not in chosen
+                            and family.held(g.appid)] + sel.todo
             self._seen_appids.update(g.appid for g in self.pending)
             for job in self.jobs:
                 if job.state == "starting":
@@ -1125,6 +1137,32 @@ class Scheduler:
         self._wake.set()
         self._notify()
         return len(restart), len(self.pending)
+
+    def drop_held(self) -> int:
+        """Let go of games the family rules hold back by now (v4.1.2), waiting or running.
+
+        They leave the run and may come back once the rules allow them. Games started by hand stay.
+        """
+        if self.fixed_seconds is not None:
+            return 0
+        ach = self.mode == MODE_ACHIEVEMENTS
+        with self._lock:
+            out = {g.appid for g in (*self.pending, *(j.game for j in self.jobs))
+                   if g.appid not in self._by_hand and family.held(g.appid, ach)}
+            if not out:
+                return 0
+            jobs = [j for j in self.jobs if j.game.appid in out]
+            before = len(self.pending)
+            self.pending = [g for g in self.pending if g.appid not in out]
+            self.total = max(self.finished, self.total - (before - len(self.pending)) - len(jobs))
+            self._seen_appids -= out
+            self._requeue -= out
+        for job in jobs:
+            job.request_stop()
+        dlog_info("sched", f"Family rules: {len(out)} game(s) left the {self.mode} run ({len(jobs)} running)")
+        self._wake.set()
+        self._notify()
+        return len(out)
 
     def refresh_playtime_queue(
         self,
@@ -1397,6 +1435,11 @@ class Scheduler:
                         if self._slow_room(share) == 0 and slow(game):
                             idx += 1
                             continue
+                if (self.slot_pool is not None and self.fixed_seconds is None and family.is_borrowed(game.appid)
+                        and game.appid not in self._by_hand
+                        and family.is_full(self.slot_pool.active_appids(), self.settings)):
+                    idx += 1
+                    continue
                 if self.slot_pool is not None and not self.slot_pool.try_acquire(game.appid, self.mode):
                     # Either the shared 32-slot Steam pool is full or another runner is currently using this AppID
                     total_active, _ = self.slot_pool.counts()

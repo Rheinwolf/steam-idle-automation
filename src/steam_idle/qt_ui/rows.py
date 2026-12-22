@@ -22,6 +22,8 @@ STATE_COLORS = {ROW_RUNNING: "#4fa3e3", ROW_DONE: "#5fb85f", ROW_CHECKED: "#5fb8
 def state_text(row: Row, t: Callable[..., str]) -> str:
     if row.state == ROW_RUNNING and row.detail:
         return t(JOB_TEXTS.get(row.detail, "state_running"))
+    if row.state == ROW_FILTERED and row.detail:
+        return t("fam_hold_" + row.detail)      # a borrowed game says why it stays out
     return t(ROW_TEXTS[row.state])
 
 

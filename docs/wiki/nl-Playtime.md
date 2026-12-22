@@ -41,6 +41,15 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
 
+## Spellen van de Steam-familie (4.1.2)
+
+- **Zien van wie een spel is:** spellen die je Steam-familie je uitleent, staan nu met hun eigenaar in de bibliotheek. Een tabel toont wie hoeveel bezit, deelt en leent, en welke van jouw spellen de familie niet kan spelen en waarom.
+- **Geleende spellen idlen staat standaard uit:** een draaiend geleend spel houdt een exemplaar van de familie bezet. Eenmaal ingeschakeld laat het programma spellen met rust die anderen in de laatste 14 dagen speelden, tenzij er een exemplaar vrij is. Dagen, exemplaren, spellen tegelijk en uitgezonderde leden zijn instelbaar, en achievements hebben een eigen schakelaar (`family_*` in `config.json`).
+- **Gewijzigd gedrag:** geïnstalleerde geleende spellen draaiden tot nu toe ongemerkt mee. Nu wachten ze tot jij het toestaat. Eén spel met de hand starten kan altijd.
+- **Alleen lezen:** het programma nodigt niemand uit, verwijdert niemand en keurt niets goed. Het heeft de Steam-login nodig, en Steam vertelt niet wie er nu speelt. Tot nu toe alleen getest met nagemaakte antwoorden, niet met een echte familie.
+- Achievements en speeltijd tellen voor jouw account, niet voor de eigenaar. Laat multiplayerspellen met anti-cheat met rust: een ban raakt ook de eigenaar.
+- Het gaat om exemplaren: heeft de familie er meer dan anderen onlangs gebruikten, dan is er een vrij en mag het spel draaien.
+
 ## Terwijl het loopt
 
 - De lijst toont elke game met *uren nu / doel*, resterende tijd en status (actief, wachtend, klaar).

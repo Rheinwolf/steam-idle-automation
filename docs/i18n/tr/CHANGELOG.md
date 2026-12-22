@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.2] – 2026-12-22
+
+### Yeni – Steam ailesinden oyunlar
+- **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
+- **Ödünç oyunlarda idle varsayılan olarak kapalı:** çalışan bir ödünç oyun ailenin bir kopyasını meşgul eder. Açıldığında program, boşta bir kopya yoksa başkalarının son 14 günde oynadığı oyunlara dokunmaz. Gün, kopya, aynı anda çalışan oyun sayısı ve hariç tutulan üyeler ayarlanabilir; başarımların kendi anahtarı vardır (`config.json` içinde `family_*`).
+- **Değişen davranış:** yüklü ödünç oyunlar şimdiye kadar fark edilmeden çalışıyordu. Artık sen izin verene kadar bekliyorlar. Tek bir oyunu elle başlatmak her zaman mümkün.
+- **Yalnızca okur:** program kimseyi davet etmez, kimseyi çıkarmaz ve hiçbir şeyi onaylamaz. Steam girişi gerekir ve Steam şu anda kimin oynadığını söylemez. Şimdilik yalnızca taklit yanıtlarla denendi, gerçek bir aileyle değil.
+
 ## [4.1.1] – 2026-12-22
 
 ### Yeni – Eksik oyun resimleri tamamlanıyor

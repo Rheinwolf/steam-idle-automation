@@ -5,7 +5,8 @@
 /// 5 playtime/achievements, 6 Free Packages, 7 debug log, 8 stats & achievement editor (v3.8.0),
 /// 9 idle schedules (v3.8.1), 10 playing on another device (v3.9.5),
 /// 11 unlock pace (v3.9.7), 12 AI assistants (v3.9.9), 13 Steam accounts (v4.0.2),
-/// 14 Steam events (v4.0.5), 15 quickest 100 % and chart (v4.0.8), 16 shared places (v4.0.9).
+/// 14 Steam events (v4.0.5), 15 quickest 100 % and chart (v4.0.8), 16 shared places (v4.0.9),
+/// 17 Steam family (v4.1.2).
 library;
 
 /// Columns for a Settings page that is [width] logical pixels wide.
@@ -19,14 +20,14 @@ int settingsColumnsFor(double width) {
 /// to another column when something inside it opens or closes.
 const Map<int, List<List<int>>> kSettingsColumns = {
   1: [
-    [0, 1, 2, 3, 13, 4, 5, 16, 11, 15, 10, 9, 14, 6, 7, 8, 12],
+    [0, 1, 2, 3, 13, 4, 17, 5, 16, 11, 15, 10, 9, 14, 6, 7, 8, 12],
   ],
   2: [
     [3, 13, 4, 5, 16, 11, 10, 9, 14, 7],
-    [0, 12, 6, 8, 15, 1, 2],
+    [0, 12, 6, 17, 8, 15, 1, 2],
   ],
   3: [
-    [3, 13, 4, 2, 7],
+    [3, 13, 4, 17, 2, 7],
     [5, 16, 11, 10, 9, 14, 8, 0, 12],
     [6, 15, 1],
   ],
