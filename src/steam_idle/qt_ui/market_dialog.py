@@ -118,15 +118,15 @@ class MarketDialog(ToolDialog):
 
         page, self.items = self._page((
             Column(t("mk_col_name"), lambda i: i.name),
-            Column(t("mk_col_game"), lambda i: i.game, 190),
+            Column(t("mk_col_game"), lambda i: i.game, 180),
             Column(t("mk_col_kind"), lambda i: t("mk_kind_" + i.kind), 110),
             Column(t("mk_col_count"), lambda i: str(i.count), 70, key=lambda i: i.count, right=True),
-            Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 130, **cents(offer)),
+            Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 160, **cents(offer)),
             Column(t("mk_col_net"), lambda i: desk.money(desk.net_of(i)), 110, **cents(desk.net_of)),
             Column(t("mk_col_gems"), lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)), 90,
                    **cents(desk.gems_of)),
-            Column(t("mk_col_better"), desk.better_text, 110, color=lambda i: "" if i.marketable else GREY),
-            Column(t("mk_col_note"), lambda i: i.note, 160)), lambda i: i.key, (
+            Column(t("mk_col_better"), desk.better_text, 135, color=lambda i: "" if i.marketable else GREY),
+            Column(t("mk_col_note"), lambda i: i.note, 150)), lambda i: i.key, (
             ("mk_load", desk.load), ("mk_prices", lambda: desk.load_prices(self.chosen() or desk.items)),
             ("mk_gems", lambda: desk.load_gems(self.chosen() or desk.items)), ("mk_suggest", self.suggest),
             ("mk_sell", self.sell, True), ("mk_grind", self.grind),

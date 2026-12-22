@@ -43,14 +43,14 @@ class MarketWindow:
         nb = self.tabs = ttk.Notebook(frame)
         nb.pack(fill="both", expand=True, pady=(8, 0))
         self.items = self._list("items", (
-            ("mk_col_name", 260, lambda i: i.name, None), ("mk_col_game", 180, lambda i: i.game, None),
+            ("mk_col_name", 220, lambda i: i.name, None), ("mk_col_game", 160, lambda i: i.game, None),
             ("mk_col_kind", 90, lambda i: t("mk_kind_" + i.kind), None),
             ("mk_col_count", 60, lambda i: str(i.count), lambda i: i.count),
-            ("mk_col_price", 120, lambda i: desk.money(self._offer(i)), lambda i: self._offer(i) or -1),
-            ("mk_col_net", 90, lambda i: desk.money(desk.net_of(i)), lambda i: desk.net_of(i) or -1),
+            ("mk_col_price", 150, lambda i: desk.money(self._offer(i)), lambda i: self._offer(i) or -1),
+            ("mk_col_net", 110, lambda i: desk.money(desk.net_of(i)), lambda i: desk.net_of(i) or -1),
             ("mk_col_gems", 80, lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)),
              lambda i: desk.gems_of(i) or -1),
-            ("mk_col_better", 90, desk.better_text, None), ("mk_col_note", 150, lambda i: i.note, None)), (
+            ("mk_col_better", 130, desk.better_text, None), ("mk_col_note", 150, lambda i: i.note, None)), (
             ("mk_load", desk.load), ("mk_prices", lambda: desk.load_prices(self.chosen("items") or desk.items)),
             ("mk_gems", lambda: desk.load_gems(self.chosen("items") or desk.items)), ("mk_suggest", self.suggest),
             ("mk_sell", self.sell), ("mk_grind", self.grind),
@@ -86,8 +86,11 @@ class MarketWindow:
         row = ttk.Frame(page)
         row.pack(side="bottom", fill="x", pady=(6, 0))
         for i, (key, fn) in enumerate(buttons):
-            btn = ttk.Button(row, text=self.t(key), command=fn, style="Accent.TButton" if key == "mk_sell" else "TButton")
-            btn.grid(row=i // 5, column=i % 5, padx=(0, 6), pady=2, sticky="w")
+            if i % 5 == 0:
+                line = ttk.Frame(row)
+                line.pack(anchor="w", pady=2)
+            btn = ttk.Button(line, text=self.t(key), command=fn, style="Accent.TButton" if key == "mk_sell" else "TButton")
+            btn.pack(side="left", padx=(0, 6))
             if key != "mk_open_market":
                 self.work_buttons.append(btn)
         area = ttk.Frame(page)
