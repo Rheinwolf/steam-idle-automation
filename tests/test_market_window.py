@@ -1,4 +1,5 @@
 """The inventory and market window of the classic interface, with a desk that never asks Steam."""
+import gc
 import os
 import queue
 import sys
@@ -7,7 +8,7 @@ import types
 import unittest
 from unittest import mock
 
-from steam_idle import market as mk
+from steam_idle import cache_store, market as mk
 from steam_idle.i18n import Translator
 
 from tests.test_market import make_desk
@@ -24,11 +25,13 @@ class MarketWindowTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         try:
             root = tk.Tk()
         except tk.TclError as exc:
             self.skipTest(str(exc))
         root.withdraw()
+        self.addCleanup(self._forget)
         self.addCleanup(root.destroy)
         self.desk, self.client, self.s = make_desk(tmp.name)
         self.app = types.SimpleNamespace(root=root, t=Translator("de"), settings=self.s, events=queue.Queue(),
@@ -36,6 +39,12 @@ class MarketWindowTest(unittest.TestCase):
         self.desk.t = self.app.t
         self.win = mw.MarketWindow(self.app, self.desk)
         self.wait()
+
+    def _forget(self):
+        """Free the Tk interpreter here: Tcl ends the whole process (Tcl_AsyncDelete) when the
+        garbage collector does it later inside a thread of another test."""
+        self.win = self.app = self.desk = self.client = None
+        gc.collect()
 
     def wait(self):
         self.desk.join()

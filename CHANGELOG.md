@@ -26,6 +26,9 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
 - **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
 
+### Fixed
+- **Linux Setup:** the animated window now opens on every computer, not only on the one that built it.
+
 ## [4.0.5] – 2026-12-22
 
 ### Added – Steam event helper

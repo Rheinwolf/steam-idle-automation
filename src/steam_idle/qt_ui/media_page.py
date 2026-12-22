@@ -343,9 +343,10 @@ class BackupsDialog(ToolDialog):
         self.put_back(rows[0])
 
     def open_folder(self) -> None:
-        folder = self.tools.folder()
-        folder.mkdir(parents=True, exist_ok=True)
-        open_path(folder)
+        try:
+            open_path(self.tools.folder())
+        except OSError as exc:              # e.g. nothing was saved there yet
+            self.status.setText(str(exc))
 
 
 # -- the page -----------------------------------------------------------------------------------------------------------

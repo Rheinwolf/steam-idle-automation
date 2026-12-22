@@ -42,7 +42,8 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Sem overlay gráfico:** a janela é desenhada sem Direct3D nem OpenGL, então o MSI Afterburner e o RivaTuner ficam de fora.
 - **A janela clássica fica por enquanto:** *Janela clássica*, embaixo à esquerda, reinicia o programa com ela; *Nova janela (Qt)* nas configurações dela leva de volta. Os jogos em execução continuam.
 - **Bom saber:** o download é maior porque inclui o Qt. Onde a nova janela não consegue abrir (por exemplo, macOS anterior ao 14), a clássica abre sozinha.
-- **Testes:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Corrigido – depois de uma pausa:** quando o programa pausava porque você estava jogando, outro dispositivo estava em uso ou um agendamento pedia, os jogos pausados terminavam logo após reiniciar e saíam da sessão. Agora eles continuam.
+- **Testes:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 

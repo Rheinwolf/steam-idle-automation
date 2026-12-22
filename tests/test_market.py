@@ -7,7 +7,7 @@ import urllib.error
 from io import BytesIO
 from pathlib import Path
 
-from steam_idle import card_farming as cf, i18n_market, market as mk, market_desk as md
+from steam_idle import cache_store, card_farming as cf, i18n_market, market as mk, market_desk as md
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 
@@ -184,6 +184,7 @@ class DeskTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         self.dir = tmp.name
 
     def loaded(self, **options):

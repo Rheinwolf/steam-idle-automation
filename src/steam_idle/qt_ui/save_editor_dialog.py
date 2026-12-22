@@ -18,9 +18,9 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import game_cheats, save_editor as se, savegames
 from ..engine_catalog import num
 from ..library import find_steam_folder
-from ..save_tools import SaveTools, install_folder
+from ..save_tools import EDITOR_FOLDER, SaveTools, install_folder
 from ..storage import human_size
-from .common import NameDialog, ask, guard_wheel, mnemonic_safe, open_folder, plain, tell
+from .common import NameDialog, ask, guard_wheel, mnemonic_safe, open_path, plain, tell
 from .side_panel import SidePanel, name_of
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREY, RED, ToolDialog
@@ -532,8 +532,10 @@ class SaveEditorDialog(ToolDialog):
         self.status.setText(text)
 
     def open_backups(self) -> None:
-        folder = self.tools.editor_folder() / (str(self.appid) if self.appid else "files")
-        open_folder(folder)
+        try:
+            open_path(self.tools.make_folder(f"{EDITOR_FOLDER}/{self.appid or 'files'}"))
+        except OSError as exc:
+            tell(self.win, str(exc), error=True)
 
     def reject(self) -> None:
         if self._may_leave():

@@ -502,6 +502,10 @@ class Job:
         self.started = time.monotonic()
         self.state = "starting"
         self.stop_file = stop_dir / f"stop_{game.appid}"
+        try:
+            self.stop_file.unlink(missing_ok=True)      # from a pause: it would end the game again at once
+        except OSError as exc:
+            dlog_warn("sched", f"[{game.appid}] could not remove the old stop file: {exc}")
         self.final_status: Optional[str] = None
         self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
         self.achievements_remaining: Optional[int] = None

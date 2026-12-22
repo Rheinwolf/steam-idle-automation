@@ -26,6 +26,9 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
 - **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
 
+### Düzeltildi
+- **Linux kurulumu:** animasyonlu pencere artık yalnızca derlendiği bilgisayarda değil, her bilgisayarda açılıyor.
+
 ## [4.0.5] – 2026-12-22
 
 ### Eklendi – Steam etkinlik yardımcısı
