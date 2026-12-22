@@ -94,6 +94,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_pace_friend_speed` | 1 | Velocidade (2 = duas vezes mais rápido que o amigo) |
 | `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `skip` = deixar bloqueadas |
 | `ach_pace_fallback` | `global` | Quando o perfil não mostra nada de um jogo: `global` = usar as taxas mundiais / `skip` = não mexer no jogo |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % mais rápidos: ordem (`effort`, `rarest`, `open`, `progress`, `hours`), máximo de conquistas em aberto, taxa mínima, progresso mínimo, jogos que ficam de fora, peso das raras |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Por quanto tempo as taxas mundiais valem, jogos lidos ao mesmo tempo, pausa entre duas consultas |
+| `ach_guide_*` | `steam` | Busca de guias: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), endereço próprio, palavras extras, frase exata, ordem no Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Gráfico: período em dias (0 = tudo), barra por `day`/`week`/`month`/`year`, fonte, escala logarítmica, total acumulado |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |

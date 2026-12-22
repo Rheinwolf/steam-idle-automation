@@ -94,6 +94,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_pace_friend_speed` | 1 | Tempo (2 = doppelt so schnell wie der Freund) |
 | `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `skip` = gesperrt lassen |
 | `ach_pace_fallback` | `global` | Wenn das Profil zu einem Spiel nichts zeigt: `global` = die weltweiten Quoten nehmen / `skip` = das Spiel in Ruhe lassen |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Schnellste 100 %: Reihenfolge (`effort`, `rarest`, `open`, `progress`, `hours`), höchstens offene Achievements, kleinste Quote, kleinster Fortschritt, welche Spiele fehlen sollen, Gewicht der seltenen |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Wie lange weltweite Quoten frisch bleiben, gleichzeitig gelesene Spiele, Pause zwischen zwei Anfragen |
+| `ach_guide_*` | `steam` | Anleitungssuche: Seite (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigene Adresse, zusätzliche Wörter, genaue Wortfolge, Reihenfolge bei Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Diagramm: Zeitraum in Tagen (0 = alles), Balken pro `day`/`week`/`month`/`year`, Quelle, logarithmische Skala, laufende Summe |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |

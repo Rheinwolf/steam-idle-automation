@@ -94,6 +94,10 @@
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
 | `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `skip` = 保持锁定 |
 | `ach_pace_fallback` | `global` | 个人资料中没有某个游戏的数据时: `global` = 使用全球解锁率 / `skip` = 不处理该游戏 |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解锁成就上限、最低解锁率、最低进度、排除哪些游戏、稀有成就的权重 |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解锁率的有效期、同时读取的游戏数、两次请求之间的间隔 |
+| `ach_guide_*` | `steam` | 指南搜索：网站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自定义地址、附加词语、精确短语、Steam 上的排序 |
+| `ach_chart_*` | 90, `day`, `auto` | 图表：时间段天数（0 = 全部）、每柱为 `day`/`week`/`month`/`year`、来源、对数刻度、累计总数 |
 | `ach_count_library` | 开 | 统计库中所有成就 |
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |

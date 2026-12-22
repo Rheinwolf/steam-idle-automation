@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.8] – 2026-12-22
+
+### Toegevoegd – Snelste 100 %, gidsen zoeken en achievements door de tijd
+- **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.
+- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres. Het klassieke Python-venster heeft deze knop ook; lijst en grafiek zijn er alleen in het nieuwe venster en in Flutter.
+- **Achievements door de tijd:** een staafdiagram in de statistieken toont je ontgrendelingen per dag, week, maand of jaar, met de beste dag en dagen op rij. Met een API-sleutel komen de tijden van Steam, zonder sleutel uit de bestanden van de Steam-client op deze pc. Alle opties staan in de instellingen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## [4.0.7] – 2026-12-22
 
 ### Toegevoegd – Idlen zo lang als nodig is om het spel uit te spelen

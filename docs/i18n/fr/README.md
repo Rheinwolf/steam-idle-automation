@@ -280,6 +280,7 @@ steam-idle serve playtime
 | 4.0.5 | Assistant pour les événements Steam : ce que les soldes offrent, ce qui reste, dates et rappels ; liste de découvertes sur demande | ✅ |
 | 4.0.6 | Gérer les captures d'écran (sauvegarder, restaurer, exporter, ajouter) et les fichiers du Workshop, restes de jeux désinstallés compris | ✅ |
 | 4.0.7 | Objectif « aussi longtemps qu'il faut pour finir le jeu » (IGDB ou temps personnels) avec colonne dans la bibliothèque | ✅ |
+| 4.0.8 | 100 % les plus rapides de la bibliothèque, recherche de guide pour chaque succès, graphique de tes déblocages | ✅ |
 
 ## Communauté
 

@@ -94,6 +94,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
 | `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
 | `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | En hızlı %100: sıralama (`effort`, `rarest`, `open`, `progress`, `hours`), en fazla açık kalan başarım, en düşük oran, en düşük ilerleme, dışarıda kalan oyunlar, nadir olanların ağırlığı |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Dünya geneli oranların ne kadar geçerli kaldığı, aynı anda okunan oyunlar, iki istek arasındaki ara |
+| `ach_guide_*` | `steam` | Rehber arama: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), kendi adresin, ek kelimeler, tam ifade, Steam'deki sıralama |
+| `ach_chart_*` | 90, `day`, `auto` | Grafik: gün olarak dönem (0 = tümü), `day`/`week`/`month`/`year` başına çubuk, kaynak, logaritmik ölçek, birikimli toplam |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |

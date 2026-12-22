@@ -8,17 +8,19 @@ from __future__ import annotations
 import contextlib
 import io
 import time
+import webbrowser
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QItemSelection, QItemSelectionModel, Qt
+from PySide6.QtCore import QItemSelection, QItemSelectionModel, QPoint, Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, ComboBox, FlowLayout, LineEdit, MessageBoxBase,
-                                PrimaryPushButton, PushButton, SearchLineEdit, SegmentedWidget, SubtitleLabel)
+    from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FlowLayout, FluentIcon as FIF, LineEdit,
+                                MessageBoxBase, PrimaryPushButton, PushButton, RoundMenu, SearchLineEdit,
+                                SegmentedWidget, SubtitleLabel)
 
-from .. import achievement_view as av, config as cfg, price_target, stats_editor as se
+from .. import ach_extras, achievement_view as av, config as cfg, price_target, stats_editor as se
 from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, show
@@ -162,6 +164,23 @@ class AchievementsPage(GamePage):
                  ("achv_select_none", self.list.table.clearSelection, False))
         self.locked = self.bar(("achv_unlock", lambda: self.change(True), True),
                                ("achv_lock", lambda: self.change(False), False), ("achv_reload", self.load, False))
+        self.bar(("xt_guide_btn", self.guide, False))
+        self.list.menu.connect(self.row_menu)
+
+    def guide(self, row: Optional[av.AchievementRow] = None) -> None:
+        """Search a guide for one achievement in the browser."""
+        picked = row or next(iter(self.list.selected()), None)
+        if picked is None:
+            tell(self.win, self.t("xt_guide_pick"), error=True)
+            return
+        d = self.dialog
+        webbrowser.open(ach_extras.guide_url(d.appid, d.name, picked.display, ach_extras.options_from(d.s)))
+
+    def row_menu(self, row: av.AchievementRow, pos: QPoint) -> None:
+        menu = RoundMenu(parent=self)
+        menu.addAction(Action(FIF.SEARCH, mnemonic_safe(plain(self.t("xt_guide_btn"))), menu,
+                              triggered=lambda *_a: self.guide(row)))
+        menu.exec(pos)
 
     def invert(self) -> None:
         model, table = self.list.model, self.list.table

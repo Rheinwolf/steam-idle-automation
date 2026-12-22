@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.8] – 2026-12-22
+
+### Adicionado – 100 % mais rápidos, busca de guias e conquistas ao longo do tempo
+- **Qual jogo está quase pronto?** *100 % mais rápidos …* na visão geral e nas estatísticas ordena seus jogos inacabados pelo que ainda falta, com base nas taxas mundiais de desbloqueio das conquistas que você não tem. O esforço é uma pontuação para comparar jogos, não um número de horas.
+- **Um guia para cada conquista:** *Procurar um guia* abre uma busca por essa conquista exata no Steam, Google, DuckDuckGo, Bing, YouTube ou em um endereço próprio. A janela Python clássica também tem esse botão; a lista e o gráfico existem só na janela nova e no Flutter.
+- **Conquistas ao longo do tempo:** um gráfico de barras nas estatísticas mostra seus desbloqueios por dia, semana, mês ou ano, com o melhor dia e os dias seguidos. Com uma chave de API as datas vêm do Steam; sem ela, dos arquivos do cliente Steam neste PC. Todas as opções estão nas configurações (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## [4.0.7] – 2026-12-22
 
 ### Adicionado – Idle pelo tempo necessário para zerar o jogo

@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.8] – 2026-12-22
+
+### Neu – Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf
+- **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.
+- **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse. Den Knopf hat auch das klassische Python-Fenster; Liste und Diagramm gibt es nur im neuen Fenster und in Flutter.
+- **Achievements im Zeitverlauf:** ein Balkendiagramm in der Statistik zeigt deine Freischaltungen pro Tag, Woche, Monat oder Jahr, mit bestem Tag und Tagen in Folge. Mit API-Key kommen die Zeiten von Steam, ohne aus den Dateien des Steam-Clients auf diesem PC. Alle Optionen stehen in den Einstellungen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## [4.0.7] – 2026-12-22
 
 ### Neu – So lange idlen, wie man zum Durchspielen braucht

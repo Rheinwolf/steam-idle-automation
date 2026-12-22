@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -479,6 +479,31 @@ class Settings:
     ach_pace_friend_speed: float = 1.0
     ach_pace_missing: str = "global"
     ach_pace_fallback: str = "global"
+    # v4.0.8 quickest 100 %, guide search and unlocks per day (ach_extras.DEFAULTS)
+    ach_fast_sort: str = "effort"
+    ach_fast_max_open: int = 0
+    ach_fast_min_rate: float = 0.0
+    ach_fast_min_progress: int = 0
+    ach_fast_only_started: bool = False
+    ach_fast_hide_excluded: bool = False
+    ach_fast_hide_limited: bool = False
+    ach_fast_free_games: bool = True
+    ach_fast_relative: bool = True
+    ach_fast_overlap: int = 75
+    ach_fast_rarity: float = 0.7
+    ach_rates_days: int = 30
+    ach_scan_parallel: int = 4
+    ach_scan_delay_ms: int = 200
+    ach_guide_site: str = "steam"
+    ach_guide_custom: str = ""
+    ach_guide_words: str = ""
+    ach_guide_quotes: bool = False
+    ach_guide_order: str = "trend"
+    ach_chart_span: int = 90
+    ach_chart_group: str = "day"
+    ach_chart_source: str = "auto"
+    ach_chart_log: bool = False
+    ach_chart_total: bool = False
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
@@ -1089,8 +1114,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.achievements_delay_max_seconds = max(0.0, float(settings.achievements_delay_max_seconds))
     settings.achievements_natural = bool(settings.achievements_natural)
-    from . import unlock_pacing
-    for key, value in unlock_pacing.options_from(settings).items():
+    from . import ach_extras, unlock_pacing
+    for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

@@ -94,6 +94,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
 | `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
 | `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Snelste 100 %: volgorde (`effort`, `rarest`, `open`, `progress`, `hours`), hoogste aantal open achievements, laagste percentage, laagste voortgang, welke games wegblijven, gewicht van zeldzame |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Hoe lang wereldwijde percentages geldig blijven, tegelijk gelezen games, pauze tussen twee verzoeken |
+| `ach_guide_*` | `steam` | Gidsen zoeken: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigen adres, extra woorden, exacte woordgroep, volgorde op Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Grafiek: periode in dagen (0 = alles), staaf per `day`/`week`/`month`/`year`, bron, logaritmische schaal, lopend totaal |
 | `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (3.5.2) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (3.6.2) |

@@ -94,6 +94,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_pace_friend_speed` | 1 | Vitesse (2 = deux fois plus vite que l'ami) |
 | `ach_pace_missing` | `global` | Succès que l'ami n'a pas: `global` = débloquer ensuite selon le taux mondial / `skip` = les laisser verrouillés |
 | `ach_pace_fallback` | `global` | Si le profil ne montre rien pour un jeu: `global` = utiliser les taux mondiaux / `skip` = ne pas toucher au jeu |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % les plus rapides : ordre (`effort`, `rarest`, `open`, `progress`, `hours`), nombre maximal de succès ouverts, taux minimal, progression minimale, jeux à écarter, poids des succès rares |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Durée de validité des taux mondiaux, jeux lus en même temps, pause entre deux requêtes |
+| `ach_guide_*` | `steam` | Recherche de guides : site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), adresse personnelle, mots en plus, expression exacte, ordre sur Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Graphique : période en jours (0 = tout), barre par `day`/`week`/`month`/`year`, source, échelle logarithmique, total cumulé |
 | `ach_count_library` | activé | compter tous les succès de la bibliothèque |
 | `ach_count_steam` | activé | compter comme le profil Steam (3.5.2) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (3.6.2) |

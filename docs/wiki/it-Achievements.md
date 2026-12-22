@@ -27,6 +27,12 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 - **Oppure come il profilo pubblico di un amico:** lo stesso ordine e le stesse pause delle sue date di sblocco, più veloce se vuoi. Gli achievement che l'amico non ha e i giochi che il profilo non mostra seguono le percentuali mondiali o restano bloccati: decidi tu.
 - **Disattivato di default, ogni valore regolabile:** nuovo gruppo *Ritmo di sblocco (come una partita)* nelle impostazioni con variazione casuale, pausa minima e massima e anteprima dal vivo (`ach_pace_*` in `config.json`). L'elenco delle esclusioni resta valido, un'esecuzione fermata continua più tardi e Steam mostra come sempre la vera data di sblocco.
 
+## 100 % più rapidi, ricerca di guide e achievement nel tempo (4.0.8)
+
+- **Quale gioco è quasi finito?** *100 % più rapidi …* nella panoramica e nelle statistiche ordina i tuoi giochi incompleti in base a quanto manca, secondo le percentuali di sblocco mondiali degli achievement che ti mancano. Lo sforzo è un punteggio per confrontare i giochi, non un numero di ore.
+- **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo. Anche la finestra Python classica ha questo pulsante; elenco e grafico ci sono solo nella nuova finestra e in Flutter.
+- **Achievement nel tempo:** un grafico a barre nelle statistiche mostra i tuoi sblocchi per giorno, settimana, mese o anno, con il giorno migliore e i giorni di fila. Con una chiave API le date arrivano da Steam, senza chiave dai file del client Steam su questo PC. Tutte le opzioni sono nelle impostazioni (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
+
 ## Liste
 
 Schede **Tutti / Aperti / Finiti / Controllati / Saltati**. *Controllati* sono giochi in cui non si è potuto sbloccare nulla (es. obiettivi protetti dal server).

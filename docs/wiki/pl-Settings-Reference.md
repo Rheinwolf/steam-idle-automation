@@ -94,6 +94,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
 | `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
 | `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | Najszybsze 100 %: kolejność (`effort`, `rarest`, `open`, `progress`, `hours`), najwięcej brakujących osiągnięć, najniższy wskaźnik, najmniejszy postęp, pomijane gry, waga rzadkich |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Jak długo światowe wskaźniki są aktualne, liczba gier czytanych naraz, przerwa między zapytaniami |
+| `ach_guide_*` | `steam` | Szukanie poradników: strona (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), własny adres, dodatkowe słowa, dokładna fraza, kolejność na Steam |
+| `ach_chart_*` | 90, `day`, `auto` | Wykres: okres w dniach (0 = wszystko), słupek na `day`/`week`/`month`/`year`, źródło, skala logarytmiczna, suma narastająca |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |

@@ -94,6 +94,10 @@
 | `ach_pace_friend_speed` | 1 | 속도 (2 = 친구보다 두 배 빠름) |
 | `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `skip` = 잠긴 상태로 두기 |
 | `ach_pace_fallback` | `global` | 프로필에 게임 정보가 없을 때: `global` = 전 세계 해제율 사용 / `skip` = 그 게임은 건드리지 않기 |
+| `ach_fast_*` | `effort`, 0, 0, 0 … | 가장 빠른 100 %: 정렬(`effort`, `rarest`, `open`, `progress`, `hours`), 남은 도전 과제 최대 수, 최저 해제율, 최저 진행률, 제외할 게임, 희귀 과제의 비중 |
+| `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 전 세계 해제율의 유효 기간, 동시에 읽는 게임 수, 요청 사이의 간격 |
+| `ach_guide_*` | `steam` | 공략 검색: 사이트(`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), 직접 정한 주소, 추가 단어, 정확한 구문, Steam 정렬 순서 |
+| `ach_chart_*` | 90, `day`, `auto` | 차트: 기간(일, 0 = 전체), 막대 단위 `day`/`week`/`month`/`year`, 출처, 로그 눈금, 누적 합계 |
 | `ach_count_library` | 켜짐 | 라이브러리의 모든 도전 과제 집계 |
 | `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
 | `catalog_cache` | 꺼짐 | 라이브러리뿐 아니라 Steam의 모든 앱에 대한 결과를 캐시 (3.6.2) |

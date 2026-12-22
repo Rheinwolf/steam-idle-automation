@@ -24,6 +24,7 @@ from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row
 from . import gpu_guard
 from .achievements_dialog import ask_own_price, ask_text
 from .common import apply_scrolling, clamp, mnemonic_safe, plain, tell
+from .extras_view import open_quickest
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
@@ -116,6 +117,9 @@ class OverviewPage(QWidget):
         self.show_btn = PushButton(FIF.VIEW, plain(t("show")), self)
         self.show_btn.clicked.connect(lambda: open_preview(win))
         run.addWidget(self.show_btn)
+        self.fast_btn = PushButton(FIF.CERTIFICATE, plain(t("xt_fast_btn")), self)
+        self.fast_btn.clicked.connect(lambda: open_quickest(win))
+        run.addWidget(self.fast_btn)
         run.addSpacing(10)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
@@ -466,6 +470,7 @@ class OverviewPage(QWidget):
         self.slots_label.setText(t("achievements_max_parallel") + ":")
         self.shuffle_btn.setVisible(value == random_order)
         self.tabs.setVisible(self.mode == ACHIEVEMENTS)
+        self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
         self.retry_btn.setVisible(False)
 
     def _order_changed(self, i: int) -> None:

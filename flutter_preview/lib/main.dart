@@ -83,6 +83,9 @@ import 'theme.dart';
 import 'core/cache_dir.dart';
 import 'core/cache_manager.dart';
 import 'core/cache_store.dart';
+import 'ach_extras_view.dart';
+import 'core/ach_extras.dart';
+import 'core/ach_extras_texts.dart';
 import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 import 'cheat_dialog.dart';
@@ -92,7 +95,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.0.7';
+const String kAppVersion = '4.0.8';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -313,6 +316,9 @@ class _PreviewShellState extends State<PreviewShell>
   String _beatStatus = '';
   int _beatGen = 0;
   int _beatFormGen = 0; // new key = the box shows the options again after a declined change
+  Map<String, Object> _extraOpts = Map.of(kExtrasDefaults);
+  late final ExtrasRunner _extras = ExtrasRunner(() => CacheDir.file(_cacheDataDir, kExtrasCacheFile));
+  String _extrasSid = '';
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
@@ -7309,7 +7315,18 @@ class _PreviewShellState extends State<PreviewShell>
                           enabled: !busy,
                           onTap: () => editRow(r),
                           leading: SizedBox(width: 34, child: Text(flags, style: const TextStyle(fontSize: 14))),
-                          title: Text(r.display, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                          title: Row(children: [
+                            Expanded(
+                                child: Text(r.display,
+                                    style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600))),
+                            IconButton(
+                              key: ValueKey('guide_${r.name}'),
+                              tooltip: extrasT('xt_guide_btn'),
+                              visualDensity: VisualDensity.compact,
+                              icon: Icon(Icons.travel_explore_rounded, size: 17, color: p.accent),
+                              onPressed: () => _openWebUrl(AchExtras.guideUrl(g.appid, g.name, r.display, _extraOpts)),
+                            ),
+                          ]),
                           subtitle: Text('${r.name} · ${_statKindText(r.kind)} · $range',
                               style: TextStyle(color: p.muted, fontSize: 11.5)),
                           trailing: Text(
@@ -7874,6 +7891,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achCountSteam = userState.config.achCountSteam;
           _editorOpts = Map.of(userState.config.editorOptions);
           _paceOpts = Map.of(userState.config.paceOptions);
+          _extraOpts = Map.of(userState.config.extrasOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -9994,7 +10012,10 @@ class _PreviewShellState extends State<PreviewShell>
           borderRadius: BorderRadius.circular(p.cardRadius * 0.65),
           onTap: () {
             setState(() => _tab = tab);
-            if (tab == NavTab.stats) _loadStatsCache();
+            if (tab == NavTab.stats) {
+              _loadStatsCache();
+              unawaited(_findExtrasSid());
+            }
             if (tab == NavTab.saves && _svtOpts.autoscan) unawaited(_svtScan());
             if (tab == NavTab.storeSearch) _ssOnShown();
           },
@@ -12357,6 +12378,7 @@ class _PreviewShellState extends State<PreviewShell>
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
         'steam_tags': 'Tag-Namen (Store-Suche)',
         'workshop_details': 'Workshop-Namen und -Versionen',
+        'ach_extras_cache': 'Freischaltzeiten und weltweite Quoten',
       }[doc] ??
       doc);
 
@@ -12387,6 +12409,7 @@ class _PreviewShellState extends State<PreviewShell>
         'profile_features_cache': _profileScanRunning,
         'free_cache': _scanningFreeStore || _freeRunning,
         'prices_cache': _catalogPricesRunning,
+        'ach_extras_cache': _extras.running,
       };
 
   void _refreshCacheOverview() {
@@ -12476,6 +12499,8 @@ class _PreviewShellState extends State<PreviewShell>
         _catalogPricesStop = true;
       case 'ludusavi_manifest':
         _ludManifest = null;
+      case 'ach_extras_cache':
+        _extras.forget();
     }
   }
 
@@ -13097,7 +13122,8 @@ class _PreviewShellState extends State<PreviewShell>
       );
 
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
-  String _cacheDesc(String doc) => tr(const {
+  String _cacheDesc(String doc) => tr({
+        'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
         'steam_catalog':
             'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',
         'profile_features_cache':
@@ -13135,6 +13161,9 @@ class _PreviewShellState extends State<PreviewShell>
     _profileCache?.detach();
     _profileCache = null;
     _appDetailsCache = null;
+    _extras
+      ..save()
+      ..forget();
     await ConfigStore.savePatch({'cache_dir': custom});
     final st = await ConfigStore.loadReadOnly();
     final moved = ConfigStore.applyCacheDir(st.config, force: true);
@@ -13225,6 +13254,7 @@ class _PreviewShellState extends State<PreviewShell>
       'ach_count_steam': _achCountSteam,
       ...StatsEditor.normalizeOptions(_editorOpts),
       ...UnlockPacing.normalize(_paceOpts),
+      ...AchExtras.normalize(_extraOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -14934,6 +14964,51 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  // -- v4.0.8: quickest 100 % and achievements over time -------------------------------
+
+  ExtrasHost _extrasHost() => ExtrasHost(
+        runner: _extras,
+        games: () => [for (final g in _games) ExtrasGame(g.appid, g.name, g.achUnlocked, g.achTotal, isFree: g.isFree)],
+        steamId: () => _extrasSid,
+        hasKey: () => _apiKeyCtrl.text.trim().isNotEmpty,
+        options: () => _extraOpts,
+        setOption: (key, value) {
+          setState(() => _extraOpts = AchExtras.normalize({..._extraOpts, key: value}));
+          _saveUiPref({key: _extraOpts[key]});
+        },
+        read: () => unawaited(_readExtras()),
+        openAchievements: (c) {
+          for (final g in _games) {
+            if (g.appid == c.appid) unawaited(_openAchievementView(g));
+          }
+        },
+        openUrl: _openWebUrl,
+        excluded: () => _userConfig.excluded,
+        limited: () => [for (final e in _profileStatuses.entries) if (e.value == kPfLimited) e.key],
+        hours: () => BeatTimes.fullHours(_priceDataDir),
+      );
+
+  Future<void> _findExtrasSid() async {
+    final sid = await _wishSteamId();
+    if (mounted && sid != _extrasSid) setState(() => _extrasSid = sid);
+  }
+
+  Future<void> _readExtras() async {
+    await _findExtrasSid();
+    final dir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    await _extras.start(_extrasHost().games(), _extrasSid, _apiKeyCtrl.text.trim(), dir, _extraOpts);
+  }
+
+  Future<void> _openQuickest() async {
+    await _findExtrasSid();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => QuickestDialog(host: _extrasHost(), palette: AppPalette.of(widget.preset)),
+    );
+  }
+
   Widget _buildStatsView(AppPalette p) {
     final de = L10n.decimalComma;
     final cfg = _userConfig;
@@ -14983,6 +15058,12 @@ class _PreviewShellState extends State<PreviewShell>
               onPressed: _loadStatsCache,
               icon: const Icon(Icons.refresh_rounded, size: 15),
               label: Text(tr('Aktualisieren')),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('stats_fast'),
+              onPressed: _openQuickest,
+              icon: const Icon(Icons.emoji_events_outlined, size: 15),
+              label: Text(extrasT('xt_fast_btn')),
             ),
             FilledButton.icon(
               key: const ValueKey('stats_load_prices'),
@@ -15039,6 +15120,8 @@ class _PreviewShellState extends State<PreviewShell>
                 p.accentSecondary),
           ],
         ),
+        const SizedBox(height: 14),
+        UnlockHistoryCard(host: _extrasHost(), palette: p),
         const SizedBox(height: 14),
         Wrap(
           spacing: 10,
@@ -16239,6 +16322,10 @@ class _PreviewShellState extends State<PreviewShell>
               confirm: (message) => _confirm(title: evT('ev_title'), message: message),
               openUrl: _openWebUrl,
             ),
+          ]),
+          // Card 15 (v4.0.8): quickest 100 %, guide search, achievements over time
+          _settingsCard(p, '🏁 ${extrasT('xt_section_fast')}', [
+            AchExtrasCard(palette: p, options: _extraOpts, onChanged: (o) => setState(() => _extraOpts = o)),
           ]),
           ]),
         ],

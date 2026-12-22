@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.8] – 2026-12-22
+
+### 新增 – 最快 100 %、指南搜尋和成就時間走勢
+- **哪款遊戲快完成了？** 概覽和統計中的「最快 100 % …」按剩餘難度排列你未完成的遊戲，依據是你尚缺成就的全球解鎖率。工作量是用來比較遊戲的分數，不是小時數。
+- **每個成就都有指南：** 「搜尋指南」會在 Steam、Google、DuckDuckGo、Bing、YouTube 或你自己的網址上搜尋這個成就。經典 Python 視窗也有這個按鈕；清單和圖表只在新視窗和 Flutter 中提供。
+- **成就時間走勢：** 統計中的長條圖按日、週、月或年顯示你的解鎖數量，並列出最佳一天和連續天數。有 API 金鑰時時間來自 Steam，沒有時來自這台電腦上 Steam 用戶端的檔案。所有選項都在設定中（`ach_fast_*`、`ach_guide_*`、`ach_chart_*`）。
+
 ## [4.0.7] – 2026-12-22
 
 ### 新增 – 依破關所需的時間掛機
