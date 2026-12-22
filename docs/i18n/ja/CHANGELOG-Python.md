@@ -32,7 +32,7 @@
 ## [4.0.0] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +26 (`tests/test_game_cheats.py`)
+- **テスト:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 
