@@ -291,7 +291,8 @@ class WhileRunning(Case):
         self.assertEqual((s.savegame_dir, s.shots_backup_dir, s.log_dir, len(saved)),
                          (str(self.new / "s"), str(self.new / "p"), str(self.new / "l"), 1))
         self.assertEqual(cfg.LOG_FILE, self.new / "l" / "steam_idle.log")
-        self.assertEqual(cfg.LOG_FILE.read_text(), "one more line")
+        self.assertEqual((self.new / "l" / "steam_idle.log").read_text(), "one more line")
+        self.assertEqual(fm.nearest(fm.SAVES, s), self.new / "s")
         self.assertTrue((self.new / "s/620/2026-name.sav").is_file())
         self.assertFalse((self.old / "savegames").exists())
         self.assertFalse((self.old / "steam_idle.log.1").exists())

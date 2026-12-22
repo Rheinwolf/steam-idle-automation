@@ -154,6 +154,24 @@ def default(place: str, data: Path, cache: Optional[Path] = None) -> Path:
     return Path(data) / SUBFOLDER[place] if SUBFOLDER.get(place) else Path(data)
 
 
+def _has(folder: Path, name: str) -> bool:
+    """A real file of that name lies in the folder; a link that leads out of it does not count."""
+    try:
+        return os.path.isfile(safe_store.inside(folder, name))
+    except OSError:
+        return False
+
+
+def nearest(place: str, settings: Any) -> Path:
+    """The folder of ``place`` to show, or the first one above it that exists."""
+    folder = cfg.check_cache_dir(str(current(place, settings)))
+    while folder is not None:                       # every step up is checked again
+        if os.path.isdir(folder):
+            return folder
+        folder = cfg.check_cache_dir(str(folder.parent)) if folder != folder.parent else None
+    return Path(cfg.DATA_DIR)
+
+
 def _own(place: str, settings: Any) -> str:
     return str(getattr(settings, SETTING[place], "") or "").strip()
 
@@ -171,7 +189,7 @@ def current(place: str, settings: Any) -> Path:
         checked = cfg.check_cache_dir(own) if own else None
         want = checked if checked is not None else Path(cfg.CACHE_DIR)
         last = cfg.check_cache_dir(str(getattr(settings, "spic_place", "") or ""))
-        if last is not None and not (want / "store_pictures.db").exists() and (last / "store_pictures.db").is_file():
+        if last is not None and not _has(want, "store_pictures.db") and _has(last, "store_pictures.db"):
             return last
         return want
     return Path(own).expanduser() if own else default(place, cfg.DATA_DIR)
@@ -712,7 +730,7 @@ def finish_now(plan: Plan, mover: Mover, settings: Any, save: Callable[[Any], No
 
 # -- across a restart ------------------------------------------------------------------------------
 def _journal_file() -> Path:
-    return cfg.location_pointer_file().with_name(JOURNAL)
+    return Path(safe_store.inside(cfg.location_pointer_file().parent, JOURNAL))
 
 
 def save_journal(plan: Plan, mover: Mover, settings: Any) -> None:
@@ -736,7 +754,7 @@ def drop_journal() -> None:
 
 
 def pending() -> bool:
-    return _journal_file().is_file()
+    return _has(cfg.location_pointer_file().parent, JOURNAL)
 
 
 def _read_journal() -> Optional[tuple[Plan, Mover]]:
@@ -778,9 +796,10 @@ def _change_settings(data: Path, changes: Mapping[str, str]) -> None:
 def _bring_baton(old: Path, new: Path) -> None:
     """The games that run on while the program starts again; they belong to the program, not to a folder."""
     baton = "update_handoff_python.json"
-    if (old / baton).is_file():
-        shutil.copy2(old / baton, new / baton)
-        (old / baton).unlink()
+    if _has(old, baton):
+        source = safe_store.inside(old, baton)
+        shutil.copy2(source, safe_store.inside(new, baton))
+        os.unlink(source)
 
 
 def resume(report: Optional[Callable[[Progress], None]] = None) -> Optional[Result]:
