@@ -92,10 +92,11 @@ from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
+from .welcome_ui import WelcomeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, welcome, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -393,12 +394,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+         "cache_group", "store_pictures_group", "welcome_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
-        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "store_pictures_group", "welcome_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["cache_group", "store_pictures_group", "welcome_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -437,7 +438,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, WelcomeMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -1636,6 +1637,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._build_family_group(inner)
         self._build_cache_group(inner)
         self._build_store_pictures_group(inner)
+        self._build_welcome_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
@@ -4924,6 +4926,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._share_apply()
         self._family_apply()
         self._spic_apply()
+        self._welcome_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -14059,6 +14062,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._share_apply()
         self._family_apply()
         self._spic_apply()
+        self._welcome_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -14145,6 +14149,7 @@ def main() -> None:
                 pass
     apply_theme(root)
     App(root)
+    root.after_idle(welcome.window_ready)
     root.mainloop()
 
 

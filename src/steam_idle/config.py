@@ -989,6 +989,22 @@ class Settings:
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
+    # v4.2.7 welcome screen (welcome.DEFAULTS explains every key)
+    welcome_show: str = "first"
+    welcome_seen: int = 0
+    welcome_animation: bool = True
+    welcome_intro: bool = True
+    welcome_tour: bool = True
+    welcome_words: bool = True
+    welcome_style: str = "wall"
+    welcome_pick: str = "played"
+    welcome_pictures: int = 40
+    welcome_speed: int = 100
+    welcome_dim: int = 25
+    welcome_word_seconds: float = 2.4
+    welcome_fps: int = 60
+    welcome_auto_seconds: int = 0
+    welcome_skip_games: list[int] = field(default_factory=list)
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
@@ -1045,7 +1061,7 @@ class Settings:
 
 
 # AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
-ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "welcome_skip_games")
 
 
 def parse_excluded(text: str) -> list[int]:
@@ -1214,6 +1230,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import welcome
+    for key, value in welcome.options_from(settings).items():
         setattr(settings, key, value)
     from . import event_helper
     for key, value in event_helper.options_from(settings).items():
