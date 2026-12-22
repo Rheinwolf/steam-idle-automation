@@ -74,13 +74,17 @@ class LibraryPicturesTest(unittest.TestCase):
             time.sleep(0.005)
 
     def color_of_first(self):
+        """Mean colour of a spot in the picture's place. One pixel alone can be the coloured edge of a letter."""
+        from PySide6.QtCore import QRect
+        from PySide6.QtGui import QColor
         from steam_idle.qt_ui.models import COL_NAME
         rect = self.page.table.visualRect(self.page.model.index(0, COL_NAME))
         ratio = self.page.table.devicePixelRatioF()
-        point = (rect.topLeft() + rect.center()) / 2
-        point.setX(rect.left() + 30)
-        point.setY(rect.center().y())
-        return self.page.table.viewport().grab().toImage().pixelColor(point * ratio)
+        spot = QRect(round((rect.left() + 16) * ratio), round((rect.center().y() - 4) * ratio),
+                     round(26 * ratio), round(9 * ratio))
+        image = self.page.table.viewport().grab().toImage().copy(spot)
+        pixels = [image.pixelColor(x, y) for x in range(image.width()) for y in range(image.height())]
+        return QColor(*(sum(channel) // len(pixels) for channel in zip(*(p.getRgb()[:3] for p in pixels))))
 
     def test_picture_appears_and_only_visible_rows_are_asked(self):
         pics = self.win.pictures
