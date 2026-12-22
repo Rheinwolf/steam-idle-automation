@@ -587,7 +587,7 @@ class Settings:
     update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_push_rest_hours: int = 24      # v4.2.9, push: look this often anyway
+    update_push_rest_hours: int = 24      # v4.2.8, push: look this often anyway
     update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now

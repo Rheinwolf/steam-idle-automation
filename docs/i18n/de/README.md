@@ -303,7 +303,7 @@ steam-idle serve playtime
 | 4.2.3 | Automatische Updates warten nicht mehr auf Free Packages, das danach dort weitermacht, wo es war | ✅ |
 | 4.2.4 | Free Packages läuft nach einem Update auch dann weiter, wenn die Steam-Anmeldung nicht gespeichert ist | ✅ |
 | 4.2.5 | Spielzeit wird nur einmal gezählt: richtige Stunden nach Update, Stopp und Pause | ✅ |
-| 4.2.9 | Updates können sich per Push melden, statt gesucht zu werden; die feste Such-Uhrzeit ist weg | ✅ |
+| 4.2.8 | Updates können sich per Push melden, statt gesucht zu werden; die feste Such-Uhrzeit ist weg | ✅ |
 
 ## Community
 

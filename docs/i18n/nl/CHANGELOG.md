@@ -9,7 +9,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.2.9] – 2026-12-23
+## [4.2.8] – 2026-12-23
 
 ### Nieuw – Updates melden zich (push)
 - **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres.

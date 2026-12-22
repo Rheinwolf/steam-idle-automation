@@ -1,4 +1,4 @@
-"""Hear about a new version at once instead of asking again and again (v4.2.9).
+"""Hear about a new version at once instead of asking again and again (v4.2.8).
 
 Analogy: a doorbell. Until now the program walked to the letter box every few hours. With push it
 keeps a line open to the free service ntfy (https://ntfy.sh, no account), and the release run on

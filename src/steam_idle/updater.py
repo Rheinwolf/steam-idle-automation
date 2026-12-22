@@ -56,7 +56,7 @@ OPTIONS = {
     "update_check_plan": "every",       # v4.2.0 (update_watch): every ... | push = when told (update_push)
     "update_check_every": 6,
     "update_check_unit": "hours",       # minutes | hours | days | weeks | months
-    "update_push_rest_hours": 24,       # v4.2.9, push: look this often anyway
+    "update_push_rest_hours": 24,       # v4.2.8, push: look this often anyway
     "update_push_spread_seconds": 30,   # push: up to this long after the message, so not everybody comes at once
     "update_pending_minutes": 15,       # ... and this often while a new version is being built
     "update_log_language": "",          # change log: "" = language of the program

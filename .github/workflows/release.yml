@@ -715,7 +715,7 @@ jobs:
           gh release edit "$newest" --latest
 
   ring:
-    # v4.2.9: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
+    # v4.2.8: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
     # goes out; they look at GitHub themselves. If this fails they find it with their daily look.
     needs: [release, publish]
     runs-on: ubuntu-latest

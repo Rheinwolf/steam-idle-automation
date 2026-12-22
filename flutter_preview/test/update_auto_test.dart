@@ -124,7 +124,7 @@ void main() {
     }
   });
 
-  group('push (v4.2.9)', () {
+  group('push (v4.2.8)', () {
     late PushLine line;
     late UpdateWatch w;
     final o = _opts({'update_check_plan': 'push', 'update_push_spread_seconds': 0});
@@ -134,7 +134,7 @@ void main() {
     });
     void say(String event, [String version = '']) {
       line.hear(jsonEncode({'event': event, 'time': 1797978171, 'message': version}));
-      w.listen(o, looking: true, current: '4.2.9');
+      w.listen(o, looking: true, current: '4.2.8');
     }
 
     bool dueAfter(Duration d) {
@@ -153,7 +153,7 @@ void main() {
       say('open');
       await w.looked(o);
       expect(dueAfter(const Duration(hours: 23)), isFalse);
-      say('message', '4.2.9'); // already have it
+      say('message', '4.2.8'); // already have it
       expect(w.due(o), isFalse);
       say('message', '4.3.0');
       expect((w.due(o), w.signIsEnough(o)), (true, true));
@@ -423,7 +423,7 @@ void main() {
     }
 
     expect(k('update_check_every'), findsOneWidget);
-    expect(k('update_check_hour'), findsNothing); // gone since v4.2.9
+    expect(k('update_check_hour'), findsNothing); // gone since v4.2.8
     expect(k('check_updates_switch'), findsNothing);
     await pick('update_check_plan', 'update_check_plan_push');
     expect(k('update_check_every'), findsNothing);

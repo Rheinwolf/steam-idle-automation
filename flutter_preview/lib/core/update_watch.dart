@@ -5,7 +5,7 @@ import 'safe_store.dart';
 import 'update_push.dart';
 import 'updater.dart';
 
-/// When to look for a new version: every few minutes up to months, or when told (v4.2.9, update_push.dart).
+/// When to look for a new version: every few minutes up to months, or when told (v4.2.8, update_push.dart).
 ///
 /// Same rules as `src/steam_idle/update_watch.py`, checked with the same cases
 /// (`tests/fixtures/shared/update_auto.json`). The last look is kept in a file, so "every four

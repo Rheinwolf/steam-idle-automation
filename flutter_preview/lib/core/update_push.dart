@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'debug_log.dart';
 
-/// Hear about a new version at once instead of asking again and again (v4.2.9).
+/// Hear about a new version at once instead of asking again and again (v4.2.8).
 ///
 /// Same as `src/steam_idle/update_push.py`: an open line to the free service ntfy (no account), where
 /// the release run rings as soon as the files are attached. Anybody could ring there, so a ring is

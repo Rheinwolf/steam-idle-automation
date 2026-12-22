@@ -134,7 +134,7 @@ class UpdateOptionsMixin:
 
         def draw(key: str, box: ttk.Frame) -> None:
             if key.startswith(("update_check_", "update_push_")):
-                # v4.2.9: what does not count is not there; greyed out it still looked as if it did.
+                # v4.2.8: what does not count is not there; greyed out it still looked as if it did.
                 place = ttk.Frame(box)
                 place.pack(anchor="w", fill="x")
                 box = ttk.Frame(place)

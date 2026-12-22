@@ -180,7 +180,7 @@ class WatchTest(Folder):
 
 
 class PushTest(Folder):
-    """A free service rings when a version is out; the program then looks at GitHub as always (v4.2.9)."""
+    """A free service rings when a version is out; the program then looks at GitHub as always (v4.2.8)."""
 
     def setUp(self):
         super().setUp()

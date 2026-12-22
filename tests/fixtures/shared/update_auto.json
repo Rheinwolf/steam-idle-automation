@@ -621,23 +621,23 @@
       ]
     },
     {
-      "line": "{\"id\":\"a\",\"time\":1797978171,\"expires\":1798021371,\"event\":\"message\",\"topic\":\"x\",\"title\":\"Steam Idle Automation\",\"message\":\"4.2.9\"}",
+      "line": "{\"id\":\"a\",\"time\":1797978171,\"expires\":1798021371,\"event\":\"message\",\"topic\":\"x\",\"title\":\"Steam Idle Automation\",\"message\":\"4.2.8\"}",
       "want": [
         "message",
         1797978171,
-        "4.2.9"
+        "4.2.8"
       ]
     },
     {
-      "line": "{\"id\":\"a\",\"time\":1797978171,\"event\":\"message\",\"message\":\"4.2.9\\n\"}",
+      "line": "{\"id\":\"a\",\"time\":1797978171,\"event\":\"message\",\"message\":\"4.2.8\\n\"}",
       "want": [
         "message",
         1797978171,
-        "4.2.9"
+        "4.2.8"
       ]
     },
     {
-      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"https://example.com/4.2.9\"}",
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"https://example.com/4.2.8\"}",
       "want": [
         "message",
         5,
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"v4.2.9 is out\"}",
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"v4.2.8 is out\"}",
       "want": [
         "message",
         5,

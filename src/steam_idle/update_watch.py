@@ -7,7 +7,7 @@ GitHub answers only 60 questions an hour for one internet connection. A short in
 first reads the door sign (:func:`updater.newest_number`: which number does "latest" point at?),
 which is not counted, and only rings when the number there is new (:meth:`Watch.sign_is_enough`).
 
-v4.2.9: instead of an interval the program can be told (:mod:`update_push`). It then looks shortly
+v4.2.8: instead of an interval the program can be told (:mod:`update_push`). It then looks shortly
 after the message, and once a day anyway. The fixed time of day of v4.2.0 is gone: nobody could
 tell that "every 5 minutes" next to it did not count. Who had chosen it gets the interval.
 The Flutter edition (``flutter_preview/lib/core/update_watch.dart``) follows the same rules; both
