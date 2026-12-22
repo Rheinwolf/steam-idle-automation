@@ -5,12 +5,15 @@ settings and the library of the running program. Every method may run on a helpe
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, ludusavi, savegames
+from . import config as cfg, ludusavi, safe_store, savegames
 from .library import detect_local_steam_id, find_steam_folder, library_folders
+
+EDITOR_FOLDER = "editor"      # inside the backup folder: what the savegame editor put aside
 
 
 class NoSteam(Exception):
@@ -83,7 +86,13 @@ class SaveTools:
         return Path(own).expanduser() if own else cfg.DATA_DIR / "savegames"
 
     def editor_folder(self) -> Path:
-        return self.folder() / "editor"
+        return self.folder() / EDITOR_FOLDER
+
+    def make_folder(self, name: str) -> Path:
+        """The folder ``name`` inside the backup folder, created if nothing was saved there yet."""
+        path = safe_store.inside(self.folder(), name)
+        os.makedirs(path, exist_ok=True)
+        return Path(path)
 
     def namer(self) -> Callable[[int], str]:
         """Names for AppIDs: library first, then the Steam catalog if it is in memory."""

@@ -61,8 +61,8 @@ def open_window() -> int:
     if why:
         dlog_warn("app", f"the wanted window cannot open here, using '{kind}': {why}")
     if kind == QT:
-        from .qt_ui.main import main as qt_main
-        return qt_main()
+        from .qt_ui.main import end_process, main as qt_main
+        end_process(qt_main())
     sys.argv[1:] = [a for a in sys.argv[1:] if a not in FLAGS]
     from .app import main as app_main
     app_main()

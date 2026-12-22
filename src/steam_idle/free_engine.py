@@ -15,12 +15,13 @@ The claiming itself lives in :mod:`free_claimer`.
 from __future__ import annotations
 
 import collections
+import os
 import threading
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, config as cfg, free_filter as ff, free_watch, play_detect
+from . import cache_store, catalog, config as cfg, free_filter as ff, free_watch, play_detect, safe_store
 from .debug_log import dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -846,7 +847,10 @@ class FreeEngine(ClaimMixin):
     @staticmethod
     def saved_login() -> bool:
         """Is there a sign-in from the Mini-Browser that new cookies can be read from?"""
-        return cfg.LOGIN_PROFILE_DIR.is_dir()
+        try:
+            return os.path.isdir(safe_store.inside(cfg.DATA_DIR, cfg.LOGIN_PROFILE_DIR.name))
+        except OSError:
+            return False
 
     def remote_status(self) -> dict:
         counts = collections.Counter(self.STATES.get(code, "skipped") for _i, code, _d in self._view.entries)
