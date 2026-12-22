@@ -16,36 +16,8 @@ from steam_idle.savegames import STEAMID64_BASE
 
 LONG = "13900000000000000001"
 CLOSED = {"running": lambda: False}
-INDEX = '''"screenshots"
-{
-	"220"
-	{
-		"0"
-		{
-			"type"		"1"
-			"filename"		"220/screenshots/20260102030405_1.jpg"
-			"thumbnail"		"220/screenshots/thumbnails/20260102030405_1.jpg"
-			"width"		"1920"
-			"height"		"1080"
-			"creation"		"1767323045"
-			"caption"		"A \\"quote\\" and a \\\\ slash"
-			"publishedfileid"		"0"
-			"UnknownKey"		"stays"
-		}
-		"1"
-		{
-			"type"		"1"
-			"filename"		"220/screenshots/20260102030406_1.jpg"
-			"creation"		"1767323046"
-			"publishedfileid"		"3141592653"
-		}
-	}
-	"shortcutnames"
-	{
-		"13900000000000000001"		"My Emulator"
-	}
-}
-'''
+SHARED = json.loads((Path(__file__).parent / "fixtures/shared/media_library.json").read_text(encoding="utf-8"))
+INDEX = SHARED["index"]
 
 
 def make_steam(root: Path) -> Path:
@@ -95,17 +67,16 @@ class FormatTest(unittest.TestCase):
         self.assertEqual(ml.get(entry, "Caption"), 'A "quote" and a \\ slash')
 
     def test_broken_text(self):
-        for text in ('"a" {', '"a" }', '{ }', '"a" "b" }', '"a"', '"a" "b'):
+        for text in SHARED["broken"]:
             with self.subTest(text), self.assertRaises(ValueError):
                 ml.parse_vdf(text)
         self.assertEqual(ml.parse_vdf('\ufeff// note\n"a" "b"\n'), [("a", "b")])
 
     def test_options(self):
-        self.assertEqual(ml.options_from({}), ml.DEFAULTS)
-        odd = ml.options_from({"shots_show": "x", "shots_thumb_size": 9999, "shots_add_quality": "a",
-                               "shots_autoscan": 3, "shots_backup_dir": None})
-        self.assertEqual((odd["shots_show"], odd["shots_thumb_size"], odd["shots_add_quality"], odd["shots_autoscan"],
-                          odd["shots_backup_dir"]), ("all", 400, 90, True, ""))
+        self.assertEqual(ml.options_from({}), SHARED["defaults"])
+        for case in SHARED["options"]:
+            out = ml.options_from(case["raw"])
+            self.assertEqual({k: out[k] for k in case["want"]}, case["want"])
 
 
 class ShotTest(Base):
@@ -194,8 +165,7 @@ class ShotTest(Base):
         evil = self.zips / "screenshots-evil.zip"
         with zipfile.ZipFile(evil, "w") as z:
             z.writestr(ml.MANIFEST, json.dumps({"created": 1, "files": 1, "size": 1, "games": [], "entries": []}))
-            for name in ("../x.jpg", "7/220/screenshots/../../x.jpg", "7/220/screenshots/x.exe", "a/220/screenshots/x.jpg",
-                         "7/220/screenshots/c:x.jpg", "/7/220/screenshots/x.jpg"):
+            for name in SHARED["bad_members"]:
                 z.writestr(name, "x")
         before = self.files()
         self.assertEqual(ml.restore(evil, self.steam, self.zips, **CLOSED).done, 0)
