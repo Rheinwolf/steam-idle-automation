@@ -4,20 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
-
-## [4.2.7] – 2026-12-22
-
-### Added – Welcome screen with an animated introduction
-- **A nice first minute:** when you open the program, the logo appears first, then the covers of your own library move past. On the left you choose language, window, design and Steam account, everything shown at once in the new colours.
-- **Introduction in four pages:** four small animated scenes show what the program does: let games run, unlock achievements, grab free games, lean back. One click skips it.
-- **Only once, and never in the way:** it opens the first time you start the program yourself, not at an automatic start and not after an update. *Settings → Welcome screen* shows it again and has 14 options, from “at every start” to “no animations”.
-- **Light on the computer:** pictures come only from Steam's own folder on your PC, nothing is downloaded. Everything is drawn without the graphics card, so game overlays stay asleep.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
 
 ## [4.2.6] – 2026-12-22
 

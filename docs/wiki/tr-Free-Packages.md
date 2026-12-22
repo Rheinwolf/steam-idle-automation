@@ -26,7 +26,7 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 - **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
 
-### Yeni ücretsiz paketler Steam'den canlı (4.2.8)
+### Yeni ücretsiz paketler Steam'den canlı (4.2.7)
 
 - **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
 - **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.

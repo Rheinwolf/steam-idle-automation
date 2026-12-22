@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-/// Steam's own list of changes, read without an account (v4.2.8).
+/// Steam's own list of changes, read without an account (v4.2.7).
 ///
 /// Same talk as the Python app's `steam_stream.py`: an anonymous sign-in over an encrypted WebSocket,
 /// "what changed since number N?" and the details of packages. No name, password or cookie is involved.

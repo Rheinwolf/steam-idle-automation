@@ -57,9 +57,6 @@ def choose(argv: list[str]) -> tuple[str, str]:
 
 def open_window() -> int:
     """Open the window; returns when it is closed."""
-    from . import welcome
-    if not welcome.show_first(sys.argv[1:]):
-        return 0                        # closed there: no program wanted
     kind, why = choose(sys.argv[1:])
     if why:
         dlog_warn("app", f"the wanted window cannot open here, using '{kind}': {why}")

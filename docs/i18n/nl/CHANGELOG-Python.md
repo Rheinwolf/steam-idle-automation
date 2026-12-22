@@ -4,20 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
-
-## [4.2.7] – 2026-12-22
-
-### Toegevoegd – Welkomstscherm met een geanimeerde introductie
-- **Een mooie eerste minuut:** bij het openen verschijnt eerst het logo, daarna trekken de covers van je eigen bibliotheek voorbij. Links kies je taal, venster, ontwerp en Steam-account, en alles is meteen in de nieuwe kleuren te zien.
-- **Introductie met vier pagina's:** vier kleine geanimeerde scènes laten zien wat het programma doet: games laten draaien, prestaties ontgrendelen, gratis games meepakken, achteroverleunen. Eén klik slaat ze over.
-- **Maar één keer en nooit in de weg:** het opent de eerste keer dat je het programma zelf start, niet bij automatisch starten en niet na een update. *Instellingen → Welkomstscherm* toont het opnieuw en heeft 14 opties.
-- **Licht voor de computer:** de afbeeldingen komen alleen uit de eigen map van Steam op je pc, er wordt niets gedownload. Alles wordt zonder videokaart getekend, dus game-overlays blijven slapen.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
 
 ## [4.2.6] – 2026-12-22
 

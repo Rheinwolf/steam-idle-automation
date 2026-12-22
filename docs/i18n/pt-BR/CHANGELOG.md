@@ -9,7 +9,7 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 ### Novo – Novos pacotes grátis ao vivo da Steam
 - **Minutos em vez da próxima busca:** a Steam mantém uma lista pública de tudo o que muda na loja. O programa agora a lê a cada cinco minutos, e um novo pacote grátis vai para o começo da fila no Free Packages, antes dos milhares que já esperam. Até agora ele só aparecia quando a lista inteira era pesquisada de novo.

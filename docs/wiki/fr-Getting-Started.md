@@ -9,8 +9,6 @@
 
 Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent proprement, et le prochain lancement reprend là où vous vous étiez arrêté.
 
-> 👋 Au premier démarrage, un écran d'accueil s'ouvre : choisissez-y la langue, la fenêtre, le design et le compte, regardez la courte introduction ou passez-la. Vous le retrouvez sous *Paramètres → Écran d'accueil*.
-
 ## Les onglets
 
 | Onglet | Contenu |

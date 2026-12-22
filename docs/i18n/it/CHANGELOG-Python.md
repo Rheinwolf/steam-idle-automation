@@ -4,20 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Test:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
-
-## [4.2.7] – 2026-12-22
-
-### Aggiunto – Schermata di benvenuto con un'introduzione animata
-- **Un bel primo minuto:** all'apertura compare prima il logo, poi scorrono le copertine della tua libreria. A sinistra scegli lingua, finestra, design e account Steam, e tutto si vede subito con i nuovi colori.
-- **Introduzione in quattro pagine:** quattro piccole scene animate mostrano che cosa fa il programma: lasciar girare i giochi, sbloccare achievement, raccogliere giochi gratuiti, rilassarsi. Un clic la salta.
-- **Una volta sola e mai d'intralcio:** si apre la prima volta che avvii tu il programma, non con l'avvio automatico né dopo un aggiornamento. *Impostazioni → Schermata di benvenuto* la mostra di nuovo e ha 14 opzioni.
-- **Leggera per il computer:** le immagini arrivano solo dalla cartella di Steam sul tuo PC, non viene scaricato nulla. Tutto è disegnato senza scheda grafica, quindi gli overlay dei giochi continuano a dormire.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
 
 ## [4.2.6] – 2026-12-22
 

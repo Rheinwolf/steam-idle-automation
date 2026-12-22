@@ -9,8 +9,6 @@
 
 Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpiamente y el siguiente inicio continúa donde lo dejaste.
 
-> 👋 En el primer inicio se abre una pantalla de bienvenida: elige allí idioma, ventana, diseño y cuenta, mira la breve introducción o sáltala. La encuentras de nuevo en *Ajustes → Pantalla de bienvenida*.
-
 ## Las pestañas
 
 | Pestaña | Qué hay |

@@ -6,7 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/steam_stream.dart';
 
-/// Steam's list of changes over a pretend line (v4.2.8): messages, packed answers, errors.
+/// Steam's list of changes over a pretend line (v4.2.7): messages, packed answers, errors.
 List<int> _u32(int n) => [for (var i = 0; i < 4; i++) (n >> (8 * i)) & 0xFF];
 
 Uint8List _message(int kind, [List<int> body = const [], List<int> head = const []]) =>

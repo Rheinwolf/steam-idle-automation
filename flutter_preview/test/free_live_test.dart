@@ -13,7 +13,7 @@ import 'package:steam_idle_preview/free_live_box.dart';
 import 'package:steam_idle_preview/models.dart';
 import 'package:steam_idle_preview/theme.dart';
 
-/// New free packages from Steam's list of changes (v4.2.8). The cases are shared with the Python app.
+/// New free packages from Steam's list of changes (v4.2.7). The cases are shared with the Python app.
 final Map _cases = jsonDecode(File('../tests/fixtures/shared/free_live.json').readAsStringSync()) as Map;
 final double _now = (_cases['now'] as num).toDouble();
 

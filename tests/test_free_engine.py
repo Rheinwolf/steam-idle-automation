@@ -358,7 +358,7 @@ class SingleTests(FreeEngineCase):
 
 
 class LiveTests(FreeEngineCase):
-    """Finds from Steam's list of changes (v4.2.8)."""
+    """Finds from Steam's list of changes (v4.2.7)."""
 
     def setUp(self) -> None:
         super().setUp()

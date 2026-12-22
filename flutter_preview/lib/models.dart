@@ -93,7 +93,7 @@ class PreviewFreePackage {
   final bool hasTradingCards;
   /// v3.9.4: the playtest of this base game (then [appid] and [subid] are 0).
   final int playtestOf;
-  /// v4.2.8: found in Steam's list of changes (free_live.dart), not by the Store search.
+  /// v4.2.7: found in Steam's list of changes (free_live.dart), not by the Store search.
   final bool live;
   FreePkgState state;
   String detail;

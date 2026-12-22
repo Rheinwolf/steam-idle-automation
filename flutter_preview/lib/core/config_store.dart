@@ -469,7 +469,7 @@ class AppConfig {
   final Map<String, dynamic> storeSearch;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
-  /// v4.2.8: new free packages from Steam's list of changes (see free_live.dart).
+  /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
   final Map<String, Object> freeLive;
 
   /// D: rules and name prefix for the optional app-made Steam collections.

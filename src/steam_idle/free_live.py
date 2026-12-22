@@ -1,4 +1,4 @@
-"""New free packages the moment Steam creates them, instead of at the next Store search (v4.2.8).
+"""New free packages the moment Steam creates them, instead of at the next Store search (v4.2.7).
 
 Every few minutes :class:`LiveFinder` asks Steam's list of changes (:mod:`steam_stream`, no account
 needed) which packages are new or different. A free one is looked up in the Store:

@@ -16,11 +16,11 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.pop(var, None)
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
-    from PySide6.QtCore import Qt, QTimer
+    from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools, welcome
+    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
@@ -67,8 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])
-    QTimer.singleShot(0, welcome.window_ready)
     if SMOKE_TEST in sys.argv:
+        from PySide6.QtCore import QTimer
         from . import gpu_guard
 
         def report() -> None:

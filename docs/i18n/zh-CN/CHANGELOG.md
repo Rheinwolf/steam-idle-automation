@@ -9,7 +9,7 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 ### 新增 – 新的免费包由 Steam 实时送达
 - **只需几分钟，不必等下次搜索：** Steam 有一份公开列表，记录商店里的所有变化。程序现在每五分钟读取一次，新的免费包会排到 Free Packages 队列的最前面，排在已在等待的数千个之前。以前只有重新搜索整个列表时才会出现。

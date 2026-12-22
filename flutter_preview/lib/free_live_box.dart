@@ -30,7 +30,7 @@ String liveStatus(LiveFinder live) {
   ].join('  ·  ');
 }
 
-/// The "Live from Steam" box of the Free Packages tab (v4.2.8). It only edits [options]
+/// The "Live from Steam" box of the Free Packages tab (v4.2.7). It only edits [options]
 /// (normalized `free_live*` keys) and hands every change to [onChanged].
 class FreeLiveBox extends StatefulWidget {
   const FreeLiveBox({

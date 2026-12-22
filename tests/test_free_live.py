@@ -1,4 +1,4 @@
-"""New free packages from Steam's list of changes (v4.2.8). The cases are shared with the Flutter app."""
+"""New free packages from Steam's list of changes (v4.2.7). The cases are shared with the Flutter app."""
 from __future__ import annotations
 
 import collections

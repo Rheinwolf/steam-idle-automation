@@ -116,7 +116,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.8';
+const String kAppVersion = '4.2.7';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -482,7 +482,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
-  // v4.2.8: new free packages from Steam's list of changes
+  // v4.2.7: new free packages from Steam's list of changes
   Map<String, Object> _flOpts = liveNormalize(const {});
   final Map<String, int> _flTries = {};
   late final LiveFinder _live = LiveFinder(
@@ -1922,7 +1922,9 @@ class _PreviewShellState extends State<PreviewShell>
         ok = _workerMgr.adopt(rec, onAchProgress: _onAchProgress, onAchDone: _onAchDone);
       } else {
         if (rec.seconds <= 0) continue;
-        _ptStartMinutes[rec.appid] = rec.playtimeMinutes > 0 ? rec.playtimeMinutes : (g?.playtimeMinutes ?? 0);
+        // The playtime from the start of the run, also when it was 0: the library read
+        // just now already contains the run so far and would count it twice.
+        _ptStartMinutes[rec.appid] = rec.playtimeMinutes;
         _ptStartedAt[rec.appid] = DateTime.fromMillisecondsSinceEpoch((rec.startedWall * 1000).round());
         _ptRunSeconds[rec.appid] = rec.seconds;
         ok = _workerMgr.adopt(rec);
@@ -18260,7 +18262,7 @@ class _PreviewShellState extends State<PreviewShell>
     await _runFreeWatch();
   }
 
-  // -- Steam's list of changes (v4.2.8) --------------------------------------
+  // -- Steam's list of changes (v4.2.7) --------------------------------------
 
   /// The last column, with the mark of a live find in front.
   String _freeDetail(PreviewFreePackage pkg) =>

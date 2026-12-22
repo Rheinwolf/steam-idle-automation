@@ -26,7 +26,7 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
 - **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
 
-### New free packages live from Steam (4.2.8)
+### New free packages live from Steam (4.2.7)
 
 - **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
 - **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.

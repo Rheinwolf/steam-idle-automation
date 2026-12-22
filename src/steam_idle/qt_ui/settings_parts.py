@@ -21,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
                 remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
-                update_auto, update_permission, __version__, welcome)
+                update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
@@ -680,11 +680,6 @@ class Security(Part):
         self.page.sync()
 
 
-class Welcome(Part):
-    def build(self) -> None:
-        self.row(self.button("wel_replay", welcome.replay, FIF.PLAY))
-
-
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
@@ -693,5 +688,4 @@ PARTS: dict[str, type[Part]] = {
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
-    "welcome": Welcome,
 }

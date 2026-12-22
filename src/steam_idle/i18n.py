@@ -3382,7 +3382,7 @@ from .i18n_update_auto import TEXTS as _UPDATE_AUTO_TEXTS  # noqa: E402
 for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.2.8: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+# v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
 from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
 
 for _lang, _texts in _FREE_LIVE_TEXTS.items():
@@ -3557,10 +3557,4 @@ class Translator:
 from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
-    TEXTS.setdefault(_lang, {}).update(_texts)
-
-# v4.2.7: the welcome screen, also in its own file (all 17 languages)
-from .i18n_welcome import TEXTS as _WELCOME_TEXTS  # noqa: E402
-
-for _lang, _texts in _WELCOME_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

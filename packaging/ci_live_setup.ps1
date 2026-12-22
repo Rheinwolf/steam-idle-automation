@@ -9,7 +9,6 @@ param(
   [Parameter(Mandatory)] [string] $AppId
 )
 $ErrorActionPreference = "Stop"
-$env:SIA_NO_WELCOME = "1"   # nobody is here to press the button of the welcome screen
 $key = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
 $dir = (Get-ItemProperty $key).InstallLocation
 $prog = Join-Path $dir $Exe

@@ -1,4 +1,4 @@
-"""The "Live from Steam" box of the classic Free Packages tab (v4.2.8) - the Tk side of :mod:`free_live`.
+"""The "Live from Steam" box of the classic Free Packages tab (v4.2.7) - the Tk side of :mod:`free_live`.
 
 A mixin of :class:`app.App`. The listener works on a thread of its own; everything that touches the
 window comes back through the event queue.

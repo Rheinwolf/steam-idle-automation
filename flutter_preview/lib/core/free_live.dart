@@ -8,7 +8,7 @@ import 'catalog.dart';
 import 'safe_store.dart';
 import 'steam_stream.dart';
 
-/// New free packages the moment Steam creates them, instead of at the next Store search (v4.2.8).
+/// New free packages the moment Steam creates them, instead of at the next Store search (v4.2.7).
 ///
 /// Same rules as the Python app's `free_live.py`; both keep their state in `free_live.json`:
 /// a free package that can be had now is a *find* and goes in front of the queue, one that is not out

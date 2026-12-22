@@ -695,7 +695,7 @@ class Settings:
     free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
-    # v4.2.8: new free packages from Steam's own list of changes, read without an account (free_live.py)
+    # v4.2.7: new free packages from Steam's own list of changes, read without an account (free_live.py)
     free_live: bool = True
     free_live_minutes: int = 5             # look every N minutes
     free_live_first: str = "all"           # in front of the queue: all | timed (limited giveaways) | off
@@ -1017,22 +1017,6 @@ class Settings:
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
-    # v4.2.7 welcome screen (welcome.DEFAULTS explains every key)
-    welcome_show: str = "first"
-    welcome_seen: int = 0
-    welcome_animation: bool = True
-    welcome_intro: bool = True
-    welcome_tour: bool = True
-    welcome_words: bool = True
-    welcome_style: str = "wall"
-    welcome_pick: str = "played"
-    welcome_pictures: int = 40
-    welcome_speed: int = 100
-    welcome_dim: int = 25
-    welcome_word_seconds: float = 2.4
-    welcome_fps: int = 60
-    welcome_auto_seconds: int = 0
-    welcome_skip_games: list[int] = field(default_factory=list)
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
@@ -1089,7 +1073,7 @@ class Settings:
 
 
 # AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
-ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "welcome_skip_games")
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
 
 
 def parse_excluded(text: str) -> list[int]:
@@ -1260,9 +1244,6 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
-        setattr(settings, key, value)
-    from . import welcome
-    for key, value in welcome.options_from(settings).items():
         setattr(settings, key, value)
     from . import event_helper
     for key, value in event_helper.options_from(settings).items():

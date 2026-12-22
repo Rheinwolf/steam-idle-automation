@@ -9,8 +9,6 @@
 
 You can close the window at any time. Running games stop cleanly, and the next start continues where you left off.
 
-> 👋 At the first start a welcome screen opens: choose language, window, design and account there, look at the short introduction or skip it. You find it again under *Settings → Welcome screen*.
-
 ## The tabs
 
 | Tab | What's there |

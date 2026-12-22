@@ -1,4 +1,4 @@
-"""Texts for new free packages straight from Steam's list of changes (v4.2.8), in all 17 languages.
+"""Texts for new free packages straight from Steam's list of changes (v4.2.7), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. ``packaging/free_live_l10n.py`` writes the same wording
 into the Flutter app, so both programs always say the same thing.

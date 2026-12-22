@@ -40,13 +40,6 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
-| `welcome_show` | `first` | Écran d'accueil: Afficher l'écran d'accueil: `first` = Seulement la première fois, `always` = À chaque démarrage, `never` = Jamais (Python, 4.2.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | activé / activé / activé / activé | Écran d'accueil: Animations / Ouverture avec le logo / Introduction en quatre pages / Grands mots sur les images (Python, 4.2.7) |
-| `welcome_style` | `wall` | Écran d'accueil: Arrière-plan: `wall` = Mur animé de vos jeux, `single` = Une grande image à la fois, `colors` = Couleurs seulement (Python, 4.2.7) |
-| `welcome_pick` | `played` | Écran d'accueil: Quels jeux: `played` = Les plus joués d'abord, `random` = Mélange aléatoire (Python, 4.2.7) |
-| `welcome_pictures` / `welcome_dim` | 40 / 25 | Écran d'accueil: Nombre d'images / Assombrir les images (%) (Python, 4.2.7) |
-| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Écran d'accueil: Vitesse des animations (%) / Secondes par mot / Images par seconde, au maximum (Python, 4.2.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Écran d'accueil: Continuer tout seul après … secondes (0 = attendre le bouton) / Ne jamais montrer ces jeux (AppID) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / activé | Python: Sensation du glissement: `direct` = Démarre aussitôt, finit en douceur (recommandé), `soft` = Démarre et finit en douceur / Garder les lignes dessinées prêtes (défilement plus fluide, recommandé) (4.1.5) |
 | `row_numbers` | activé | Python: Numéroter les lignes des listes de jeux (simple repère pour le défilement, ne trie rien) (4.1.9) |
 | `test_appid` | 480 | jeu du bouton de test |

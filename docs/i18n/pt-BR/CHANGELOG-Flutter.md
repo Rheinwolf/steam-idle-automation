@@ -4,7 +4,7 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.2.8] – 2026-12-22
+## [4.2.7] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 

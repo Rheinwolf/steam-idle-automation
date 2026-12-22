@@ -1,4 +1,4 @@
-"""Steam's list of changes over a pretend line (v4.2.8): messages, packed answers, errors."""
+"""Steam's list of changes over a pretend line (v4.2.7): messages, packed answers, errors."""
 from __future__ import annotations
 
 import gzip

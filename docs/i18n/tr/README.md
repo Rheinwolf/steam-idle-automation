@@ -299,8 +299,7 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages, Steam oturumu kayıtlı değilken de güncellemeden sonra devam ediyor | ✅ |
 | 4.2.5 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
 | 4.2.6 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
-| 4.2.7 | Kendi kütüphanenden resimler ve dört sayfalık animasyonlu tanıtım içeren karşılama ekranı | ✅ |
-| 4.2.8 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
+| 4.2.7 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
 
 ## Topluluk
 

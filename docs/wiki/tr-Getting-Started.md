@@ -9,8 +9,6 @@
 
 Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce durur ve bir sonraki başlatma kaldığı yerden devam eder.
 
-> 👋 İlk başlatmada bir karşılama ekranı açılır: orada dili, pencereyi, tasarımı ve hesabı seç, kısa tanıtımı izle ya da geç. Onu yine *Ayarlar → Karşılama ekranı* altında bulursun.
-
 ## Sekmeler
 
 | Sekme | Neler var |
