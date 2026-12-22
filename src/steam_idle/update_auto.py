@@ -38,6 +38,25 @@ def looks(settings: object) -> bool:
     return getattr(settings, "update_mode", LOAD) != OFF or bool(getattr(settings, "check_updates", True))
 
 
+def fits(key: str, opts: Mapping, looking: bool = True) -> bool:
+    """Does this option change anything together with the others? (the settings grey it out otherwise)"""
+    if key.startswith("update_check_"):
+        by_clock = opts["update_check_plan"] == "clock"
+        return looking and (not by_clock if key in ("update_check_every", "update_check_unit")
+                            else by_clock if key in ("update_check_day", "update_check_hour", "update_check_minute")
+                            else True)
+    if key not in _ONLY_AUTO:
+        return True
+    return opts["update_mode"] == AUTO and (
+        opts["update_install_when"] in (UNUSED, AWAY) if key == "update_quiet_minutes"
+        else opts["update_hours_on"] if key in ("update_hours_from", "update_hours_to") else True)
+
+
+_ONLY_AUTO = ("update_install_when", "update_quiet_minutes", "update_hours_on", "update_hours_from", "update_hours_to",
+              "update_countdown_seconds", "update_later_hours", "update_min_age_hours", "update_min_gap_hours",
+              "update_tell_after")
+
+
 @dataclass(frozen=True)
 class Facts:
     """How things stand right now. Times in minutes, ages in hours; ``None`` = unknown."""

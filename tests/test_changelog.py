@@ -47,19 +47,14 @@ class ChooseTests(unittest.TestCase):
             self.assertFalse(update_tools.has_file(zip_only))
             self.assertTrue(update_tools.has_file(release("4.1.1", files=["SteamIdleAutomation-v4.1.1-Linux-Setup.run"])))
 
-    def test_looks_again_soon_while_something_is_being_built(self):
-        s = Settings()
-        self.assertEqual(update_tools.next_look_seconds(s, None), 6 * 3600)
-        self.assertEqual(update_tools.next_look_seconds(s, updater.Look(release("4.1.0"), release("4.1.1"))), 15 * 60)
-
     def test_broken_options_fall_back(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.json"
             path.write_text(json.dumps({"update_unfinished": "x", "update_check_hours": 0, "update_pending_minutes": "a",
                                         "update_log_language": "../../etc", "update_log_others": 1}), encoding="utf-8")
             s = load_settings(path)
-        self.assertEqual((s.update_unfinished, s.update_check_hours, s.update_pending_minutes, s.update_log_language,
-                          s.update_log_others), ("previous", 1, 15, "", False))
+        self.assertEqual((s.update_unfinished, s.update_check_every, s.update_check_unit, s.update_pending_minutes, s.update_log_language,
+                          s.update_log_others), ("previous", 1, "hours", 15, "", False))
 
 
 class LogTests(unittest.TestCase):

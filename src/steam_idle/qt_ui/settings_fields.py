@@ -123,12 +123,12 @@ def playtime_mode(t: Tr, s: Settings) -> str:
     return t("playtime_mode_both", target=f"{target:g}", hours=f"{limit:g}")
 
 
-def _auto(s: Settings) -> bool:
-    return s.update_mode == update_auto.AUTO
+def _fits(key: str) -> Callable[[Settings], bool]:
+    return lambda s: update_auto.fits(key, updater.options_from(s), update_auto.looks(s))
 
 
-def _clock(s: Settings) -> bool:
-    return s.update_check_plan == update_watch.CLOCK
+def _auto_number(key: str, step: float = 1) -> Field:
+    return number(key, *updater.LIMITS[key], step, needs=_fits(key))
 
 
 def _endless(s: Settings) -> bool:
@@ -548,33 +548,29 @@ GROUPS: tuple[Group, ...] = (
             choice("update_mode", _pairs("update_mode_", update_auto.MODES), hint="update_mode_hint"),
             switch("check_updates", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
-            switch("update_check_start", needs=update_auto.looks),
-            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=update_auto.looks),
-            number("update_check_every", *updater.LIMITS["update_check_every"], needs=update_auto.looks,
-                   when=lambda s: s.update_check_plan != update_watch.CLOCK),
+            switch("update_check_start", needs=_fits("update_check_start")),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),
+            number("update_check_every", *updater.LIMITS["update_check_every"], when=_fits("update_check_every")),
             choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
-                   needs=update_auto.looks, when=lambda s: s.update_check_plan != update_watch.CLOCK),
-            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), needs=update_auto.looks,
-                   when=_clock),
-            number("update_check_hour", *updater.LIMITS["update_check_hour"], needs=update_auto.looks, when=_clock),
-            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, needs=update_auto.looks,
-                   when=_clock),
+                   when=_fits("update_check_unit")),
+            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), when=_fits("update_check_day")),
+            number("update_check_hour", *updater.LIMITS["update_check_hour"], when=_fits("update_check_hour")),
+            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, when=_fits("update_check_minute")),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
         Section("update_mode_auto", (
-            choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_auto),
-            number("update_quiet_minutes", *updater.LIMITS["update_quiet_minutes"],
-                   needs=lambda s: _auto(s) and s.update_install_when in (update_auto.UNUSED, update_auto.AWAY)),
-            switch("update_hours_on", needs=_auto),
-            number("update_hours_from", *updater.LIMITS["update_hours_from"], needs=lambda s: _auto(s) and s.update_hours_on),
-            number("update_hours_to", *updater.LIMITS["update_hours_to"], needs=lambda s: _auto(s) and s.update_hours_on),
-            number("update_countdown_seconds", *updater.LIMITS["update_countdown_seconds"], step=5, needs=_auto),
-            number("update_later_hours", *updater.LIMITS["update_later_hours"], needs=_auto),
-            number("update_min_age_hours", *updater.LIMITS["update_min_age_hours"], needs=_auto),
-            number("update_min_gap_hours", *updater.LIMITS["update_min_gap_hours"], needs=_auto),
-            switch("update_tell_after", needs=_auto),
+            choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_fits("update_install_when")),
+            _auto_number("update_quiet_minutes"),
+            switch("update_hours_on", needs=_fits("update_hours_on")),
+            _auto_number("update_hours_from"),
+            _auto_number("update_hours_to"),
+            _auto_number("update_countdown_seconds", 5),
+            _auto_number("update_later_hours"),
+            _auto_number("update_min_age_hours"),
+            _auto_number("update_min_gap_hours"),
+            switch("update_tell_after", needs=_fits("update_tell_after")),
         ), advanced=True),
         Section("check_updates", (
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
