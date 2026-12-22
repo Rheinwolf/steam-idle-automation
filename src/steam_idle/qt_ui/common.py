@@ -3,14 +3,13 @@ from __future__ import annotations
 
 import contextlib
 import io
-import subprocess
-import sys
 import threading
 import unicodedata
 from pathlib import Path
 from typing import Any, Callable
 
-from PySide6.QtCore import QEvent, QObject, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, Qt, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -51,17 +50,8 @@ def apply_scrolling(s: Settings, delegate, widget, row_px: int = 0) -> None:
 
 def open_path(target: Path) -> None:
     """Open a file or folder with the system's own program."""
-    if sys.platform == "win32":
-        import os
-        os.startfile(str(target))  # type: ignore[attr-defined]
-    else:
-        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(target)])
-
-
-def open_folder(folder: Path) -> None:
-    """Open one of the program's own folders; it is created if nothing was saved there yet."""
-    folder.mkdir(parents=True, exist_ok=True)
-    open_path(folder)
+    if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(target))):
+        raise OSError(f"could not be opened: {target}")
 
 
 class Reply(QObject):

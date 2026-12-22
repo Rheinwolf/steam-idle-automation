@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TableWidget)
 
 from .. import account_switch as acc, config as cfg
-from .common import ask, open_folder, plain, tell
+from .common import ask, open_path, plain, tell
 from .part_base import Part
 
 LOGIN = 1       # column that is hidden by default
@@ -163,6 +163,8 @@ class AccountBackups(Part):
 
     def open(self) -> None:
         try:
-            open_folder(acc.inside(acc.ProfileStore(cfg.DATA_DIR).root, acc.BACKUP_DIR))
+            folder = acc.inside(acc.ProfileStore(cfg.DATA_DIR).root, acc.BACKUP_DIR)
+            folder.mkdir(parents=True, exist_ok=True)  # nothing saved there yet
+            open_path(folder)
         except OSError as exc:
             tell(self.win, str(exc), error=True)

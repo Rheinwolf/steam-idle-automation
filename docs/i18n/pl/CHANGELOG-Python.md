@@ -22,7 +22,8 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Bez nakładki graficznej:** okno rysuje się bez Direct3D i OpenGL, więc MSI Afterburner i RivaTuner się w nim nie pojawiają.
 - **Klasyczne okno na razie zostaje:** *Klasyczne okno* na dole po lewej uruchamia z nim program ponownie, a *Nowe okno (Qt)* w jego ustawieniach prowadzi z powrotem. Uruchomione gry działają dalej.
 - **Warto wiedzieć:** pobierany plik jest większy, bo zawiera Qt. Gdzie nowe okno nie może się otworzyć (na przykład macOS starszy niż 14), samo otwiera się klasyczne.
-- **Testy:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Naprawiono – po pauzie:** gdy program wstrzymał pracę, bo grasz, używane jest inne urządzenie albo wymagał tego harmonogram, wstrzymane gry kończyły się zaraz po ponownym uruchomieniu i wypadały z sesji. Teraz działają dalej.
+- **Testy:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 

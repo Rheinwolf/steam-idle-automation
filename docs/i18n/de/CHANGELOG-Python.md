@@ -22,7 +22,8 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Kein Grafik-Overlay:** Das Fenster zeichnet ohne Direct3D und OpenGL, deshalb bleiben MSI Afterburner und RivaTuner draußen.
 - **Das klassische Fenster bleibt vorerst:** *Klassisches Fenster* unten links startet das Programm damit neu, *Neues Fenster (Qt)* in dessen Einstellungen führt zurück. Laufende Spiele laufen weiter.
 - **Gut zu wissen:** Der Download ist größer, weil Qt mitgeliefert wird. Wo das neue Fenster nicht aufgeht (zum Beispiel auf macOS vor 14), öffnet sich von selbst das klassische.
-- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Behoben – nach einer Pause:** Hatte das Programm pausiert, weil du selbst gespielt hast, ein anderes Gerät aktiv war oder ein Zeitplan es so wollte, endeten die pausierten Spiele direkt nach dem Neustart wieder und fielen aus dem Lauf. Jetzt laufen sie weiter.
+- **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 

@@ -22,7 +22,8 @@
 - **无图形叠加层：** 窗口绘制不使用 Direct3D 和 OpenGL，因此 MSI Afterburner 和 RivaTuner 不会出现在其中。
 - **经典窗口暂时保留：** 左下角的“经典窗口”会以该窗口重新启动程序，其设置中的“新窗口 (Qt)”可切换回来。正在运行的游戏会继续运行。
 - **须知：** 由于附带 Qt，下载文件更大。在新窗口无法打开的系统上（例如 14 之前的 macOS），会自动打开经典窗口。
-- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **修复 – 暂停之后：** 当程序因您正在玩游戏、其他设备正在使用或计划要求而暂停时，被暂停的游戏在重新启动后会立即结束并退出本次运行。现在它们会继续运行。
+- **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
 ## [4.0.0] – 2026-12-21
 
