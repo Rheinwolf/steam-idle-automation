@@ -296,6 +296,7 @@ steam-idle serve playtime
 | 4.2.1 | Las imágenes de la tienda vuelven a cargarse tras la mudanza del servidor de imágenes de Steam, y los errores indican el motivo real | ✅ |
 | 4.2.2 | La ventana nueva está ordenada y es compacta: entradas de menú propias, ajustes centrados, zoom de las listas y de la ventana | ✅ |
 | 4.2.3 | Las actualizaciones automáticas ya no esperan a Free Packages, que después sigue donde estaba | ✅ |
+| 4.2.4 | Free Packages también continúa tras una actualización cuando la sesión de Steam no está guardada | ✅ |
 
 ## Comunidad
 

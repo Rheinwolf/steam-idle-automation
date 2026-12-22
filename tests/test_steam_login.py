@@ -7,12 +7,14 @@ import struct
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from steam_idle import steam_login  # noqa: E402
 from steam_idle.steam_login import (  # noqa: E402
     LoginCaptureResult,
     capture_steam_login,
@@ -101,6 +103,33 @@ class SteamLoginTests(unittest.TestCase):
             res = refresh_steam_cookies_headless(Path(tmp) / "nonexistent")
             self.assertFalse(res.ok)
             self.assertEqual(res.reason, "no_profile")
+
+    def test_two_refreshes_do_not_end_each_other(self) -> None:
+        """v4.2.4: after an update Free Packages and the window asked at once, and both ended without a login."""
+        running, most, lock = 0, 0, threading.Lock()
+
+        def capture(_profile, **_kw):
+            nonlocal running, most
+            with lock:
+                running += 1
+                most = max(most, running)
+            time.sleep(0.3)
+            with lock:
+                running -= 1
+            return LoginCaptureResult(ok=True, sessionid="s", steam_login_secure="t")
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(steam_login, "capture_steam_login", capture):
+            got: list[LoginCaptureResult] = []
+            threads = [threading.Thread(target=lambda: got.append(refresh_steam_cookies_headless(Path(tmp))))
+                       for _ in range(2)]
+            for th in threads:
+                th.start()
+            stopped = threading.Event()
+            stopped.set()
+            self.assertTrue(refresh_steam_cookies_headless(Path(tmp), stop_event=stopped).cancelled)
+            for th in threads:
+                th.join(10)
+        self.assertEqual(([r.ok for r in got], most), ([True, True], 1))
 
     def test_capture_steam_login_ignores_old_expired_token_then_captures_fresh(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
