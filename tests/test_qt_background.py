@@ -347,6 +347,7 @@ class WindowTest(unittest.TestCase):
     def test_window_comes_back_where_it_was(self):
         self.win.setGeometry(40, 30, 1000, 640)
         self.spin()
+        size = self.win.width(), self.win.height()  # Windows needs a few pixels more for its content
         self.win.background.save_window()
         win, steps = self.win, [("set", self.win.geometry().getRect(), self.win.normalGeometry().getRect())]
         for _start in range(3):                     # it must not grow a little with every start
@@ -360,7 +361,7 @@ class WindowTest(unittest.TestCase):
             self.spin()
             steps.append(("shown", win.geometry().getRect(), win.normalGeometry().getRect()))
             win.background.save_window()
-        self.assertEqual((win.width(), win.height()), (1000, 640), steps)
+        self.assertEqual((win.width(), win.height()), size, steps)
         self.s.remember_window = False
         third = self.new_window()
         third.background.restore_window()
