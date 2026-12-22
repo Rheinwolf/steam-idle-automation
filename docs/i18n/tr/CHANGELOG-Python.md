@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.2.9] – 2026-12-23
+
+### Düzeltildi – Pencere kendi monitöründe kalıyor
+- **Simge durumundayken yapılan güncellemeden sonra:** küçük bir pencere sonradan ana monitörde açılabiliyordu. Artık önce yerine konuyor, sonra simge durumuna küçültülüyor.
+- **Taşınan veya gizlenen:** Win + Shift + ok tuşuyla başka bir monitöre taşınan, ekranı kaplayan pencere bir sonraki sefer orada açılır; saatin yanına gizlenen pencere de son yerini korur.
+- **Testler:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor

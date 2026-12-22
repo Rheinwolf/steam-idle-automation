@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster blijft op zijn monitor
+- **Na een update terwijl het geminimaliseerd was:** een klein venster kon daarna op de hoofdmonitor openen. Het wordt nu eerst op zijn plek gezet en dan geminimaliseerd.
+- **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld

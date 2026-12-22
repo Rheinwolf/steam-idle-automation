@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | Otomatik güncellemeler artık Free Packages'ı beklemiyor; o da sonra kaldığı yerden devam ediyor | ✅ |
 | 4.2.4 | Free Packages, Steam oturumu kayıtlı değilken de güncellemeden sonra devam ediyor | ✅ |
 | 4.2.5 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
+| 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
 
 ## Topluluk
 

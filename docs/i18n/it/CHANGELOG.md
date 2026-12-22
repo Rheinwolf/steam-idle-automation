@@ -9,6 +9,11 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.9] – 2026-12-23
+
+### Corretto – La finestra torna com'era
+- **Dopo un aggiornamento con la finestra ridotta a icona:** se la finestra era ridotta a icona quando si installava un aggiornamento, tornava piccola invece che ingrandita. Ora il programma ricorda com'era prima di essere ridotta a icona.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corretto – Il tempo di gioco viene contato una sola volta

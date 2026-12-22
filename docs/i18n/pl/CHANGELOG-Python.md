@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.2.9] – 2026-12-23
+
+### Naprawiono – Okno zostaje na swoim monitorze
+- **Po aktualizacji przy zminimalizowanym oknie:** małe okno mogło potem otworzyć się na głównym monitorze. Teraz najpierw trafia na swoje miejsce, a dopiero potem jest minimalizowane.
+- **Przeniesione lub ukryte:** zmaksymalizowane okno przeniesione na inny monitor skrótem Win + Shift + strzałka następnym razem otworzy się tam, a okno ukryte obok zegara zachowuje ostatnie miejsce.
+- **Testy:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Naprawiono – Czas gry jest liczony tylko raz

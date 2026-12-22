@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.2.9] – 2026-12-23
+
+### Corrigé – La fenêtre reste sur son écran
+- **Après une mise à jour, fenêtre réduite :** une petite fenêtre pouvait ensuite s'ouvrir sur l'écran principal. Elle est maintenant mise à sa place avant d'être réduite.
+- **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
+- **Tests :** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois

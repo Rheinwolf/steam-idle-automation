@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.9] – 2026-12-23
+
+### 修正 – 視窗恢復原來的樣子
+- **最小化時更新之後：** 如果安裝更新時視窗處於最小化狀態，它恢復後會變小，而不是最大化。現在程式會記住視窗最小化之前的樣子。
+
 ## [4.2.5] – 2026-12-22
 
 ### 修正 – 遊戲時間只計算一次
