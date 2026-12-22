@@ -2913,7 +2913,8 @@ class _PreviewShellState extends State<PreviewShell>
   void _openFolder(String dirPath) {
     if (dirPath.isEmpty) return;
     final dir = Directory(dirPath);
-    if (!dir.existsSync()) {
+    if (!dir.existsSync() && !File(dirPath).existsSync()) {
+      // a file (e.g. a screenshot) opens in its own program
       try {
         dir.createSync(recursive: true);
       } catch (_) {}

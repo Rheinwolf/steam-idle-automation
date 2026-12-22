@@ -76,7 +76,7 @@ void main() {
     expect((out.done, out.size, out.problems.length), (3, 450, 0));
     expect(await shots(), isEmpty);
     final backup = (await MediaLibrary.listBackups(zips)).single;
-    expect((backup.files, backup.size, backup.games), (3, 450, ['220']));
+    expect((backup.files, backup.size, backup.games.join()), (3, 450, '220'));
     final back = await MediaLibrary.restore(backup.path, steam, zips, running: closed);
     expect((back.done, back.skipped), (3, 0));
     expect(files(), before);

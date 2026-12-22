@@ -123,13 +123,12 @@ class _MediaDialogState extends State<MediaDialog> {
     return ok;
   }
 
-  Future<void> _scan() => _work(() async {
-        if (_tab == 1) {
-          await _readWorkshop();
-        } else {
-          await _readShots();
-        }
-      });
+  bool get _missing => o.on('shots_autoscan') && (_tab == 0 ? _report == null : _tab == 1 && _items == null);
+
+  Future<void> _scan() async {
+    final ok = await _work(() => _tab == 1 ? _readWorkshop() : _readShots());
+    if (ok && mounted && _missing) unawaited(_scan()); // tab changed while reading
+  }
 
   Future<void> _readShots() async {
     final report = await MediaLibrary.scanShots(h.steam, account: o.on('shots_all_accounts') ? 0 : h.account);
@@ -678,8 +677,7 @@ class _MediaDialogState extends State<MediaDialog> {
                       _tab = i;
                       _status = '';
                     });
-                    final missing = i == 0 ? _report == null : i == 1 && _items == null;
-                    if (missing && o.on('shots_autoscan')) unawaited(_scan());
+                    if (_missing) unawaited(_scan());
                   }),
             if (_tab < 2) ...[
               SizedBox(
