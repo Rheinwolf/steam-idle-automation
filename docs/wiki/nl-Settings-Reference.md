@@ -18,6 +18,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
 | `update_auto_download` | aan | update op de achtergrond downloaden; ⟳ Update now zet hem in seconden over (3.6.8) |
+| `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | Naar updates zoeken elke (uren) / Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Taal van de wijzigingen ("" = Zelfde als het programma) / Wijzigingen: ook het andere programma en de telefoon-app tonen / Wijzigingen: ook de regels over nieuwe tests tonen (4.1.4) |
 | `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |

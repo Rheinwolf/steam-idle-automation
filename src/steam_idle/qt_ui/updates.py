@@ -6,17 +6,17 @@ import io
 import sys
 import webbrowser
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
-from PySide6.QtGui import QPalette
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
-                                PushButton, TextBrowser, themeColor)
+                                PushButton)
 
 from .. import __version__, self_update, update_tools as tools, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
+from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
 from .tool_dialogs import ToolDialog
 
@@ -26,21 +26,33 @@ ROUTE = "update"
 
 
 class UpdateDialog(ToolDialog):
-    def __init__(self, win, info: updater.ReleaseInfo) -> None:
-        super().__init__(win, "update_title", width=760, height=560)
+    """``info`` = the version to change to, ``building`` = a newer one without files yet; none of both: only the change log."""
+
+    def __init__(self, win, info: Optional[updater.ReleaseInfo] = None,
+                 building: Optional[updater.ReleaseInfo] = None, releases: Iterable[updater.ReleaseInfo] = ()) -> None:
+        super().__init__(win, "update_title" if info or building else "upd_log_btn", width=1180, height=860)
         t, self.info = self.t, info
-        text = BodyLabel(t("update_available", version=info.version, current=__version__, edition=updater.EDITION), self)
+        lines = []
+        if info is not None:
+            lines.append(t("update_available", version=info.version, current=__version__, edition=updater.EDITION))
+            if building is not None:
+                lines.append(t("upd_building_offer", newer=building.version, version=info.version))
+        elif building is not None:
+            auto = win.settings.check_updates
+            lines.append(t("upd_building", version=building.version) + " "
+                         + (t("upd_building_auto", minutes=win.settings.update_pending_minutes) if auto
+                            else t("upd_building_manual")))
+        else:
+            lines.append(t("update_current", version=__version__, edition=updater.EDITION))
+        text = BodyLabel("\n".join(lines), self)
         text.setWordWrap(True)
         self.viewLayout.addWidget(text)
-        self.notes = TextBrowser(self)
-        self.notes.setOpenExternalLinks(True)
-        colors = self.notes.palette()
-        colors.setColor(QPalette.ColorRole.Link, themeColor())      # plain blue is unreadable on dark
-        self.notes.setPalette(colors)
-        self.notes.setMarkdown(info.notes or t("update_no_notes"))
-        self.viewLayout.addWidget(self.notes, 1)
+        self.log = ChangelogView(win, (info or building).version if info or building else __version__, releases, self)
+        self.viewLayout.addWidget(self.log, 1)
         self.viewLayout.addWidget(self.status)
         self.now_btn: Optional[PushButton] = None
+        if info is None:
+            return
         self.swap, self.setup = tools.swap_file(info), tools.setup_file(info)
         self.cancelButton.setText(plain(t("update_later_btn")))
         self.button("update_open_page_btn", lambda: webbrowser.open(info.page_url))
@@ -83,6 +95,7 @@ class Updates(QObject):
         super().__init__(win)
         self.win, self.t = win, win.t
         self.found: Optional[updater.ReleaseInfo] = None
+        self.seen = updater.Look()              # the last answer of GitHub
         self.ready: Optional[Path] = None       # the loaded file for ``found``
         self.checking = self.busy = False
         self.text = ""                          # what is happening right now
@@ -106,16 +119,25 @@ class Updates(QObject):
         if self.checking:
             return
         self.checking = True
-        in_background(self, updater.check_for_update, lambda info: self._checked(info, manual))
+        in_background(self, lambda: tools.look(self.win.settings), lambda seen: self._checked(seen, manual))
 
-    def _checked(self, info: Any, manual: bool) -> None:
+    def _checked(self, seen: Any, manual: bool) -> None:
         self.checking = False
-        self._again.start(tools.CHECK_EVERY * 1000)
-        if isinstance(info, Exception):
-            dlog_info("update", f"update check failed: {info}")
+        failed = isinstance(seen, Exception)
+        self._again.start(tools.next_look_seconds(self.win.settings, None if failed else seen) * 1000)
+        if failed:
+            dlog_info("update", f"update check failed: {seen}")
             if manual:
-                tell(self.win, self.t("update_failed", error=str(info)), error=True, title=self.t("update_title"))
+                tell(self.win, self.t("update_failed", error=str(seen)), error=True, title=self.t("update_title"))
             return
+        self.seen, info = seen, seen.offer
+        if seen.building is not None:
+            dlog_info("update", f"v{seen.building.version} is out, its files are not there yet - "
+                                f"offering {info.version if info else 'nothing'}, looking again soon")
+            if info is None:
+                if manual:
+                    UpdateDialog(self.win, None, seen.building, seen.releases).exec()
+                return
         if info is None:
             dlog_info("update", f"up to date (v{__version__})")
             if manual:
@@ -125,10 +147,6 @@ class Updates(QObject):
         if self.found is not None and self.found.version == info.version and (self.ready or self.busy):
             if manual:
                 self.open()
-            return
-        if not manual and tools.still_uploading(info):
-            dlog_info("update", f"v{info.version} is out, its update file is not there yet - looking again later")
-            self._again.start(tools.CHECK_PENDING * 1000)
             return
         known = self.found is not None and self.found.version == info.version
         self.found, self.ready = info, None
@@ -144,7 +162,11 @@ class Updates(QObject):
 
     def open(self) -> None:
         if self.found is not None:
-            UpdateDialog(self.win, self.found).exec()
+            UpdateDialog(self.win, self.found, self.seen.building, self.seen.releases).exec()
+
+    def show_log(self) -> None:
+        """The change log without an update; versions that are out already are in it."""
+        UpdateDialog(self.win, self.seen.offer, self.seen.building, self.seen.releases).exec()
 
     # -- load -----------------------------------------------------------------------------------
     def load(self, info: updater.ReleaseInfo, then: Optional[Callable[[], None]] = None) -> None:

@@ -22,6 +22,7 @@ import sys
 import tempfile
 import urllib.request
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional
 from urllib.parse import urlsplit
@@ -29,7 +30,7 @@ from urllib.parse import urlsplit
 from . import __version__
 
 REPO = "Rheinwolf/steam-idle-automation"
-LATEST_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
+RELEASES_API_URL = f"https://api.github.com/repos/{REPO}/releases?per_page=20"
 RELEASES_URL = f"https://github.com/{REPO}/releases/latest"
 
 EDITION = "Python/Tkinter"
@@ -44,6 +45,41 @@ _VERSION_RE = re.compile(r"(?<!\d)(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?")
 TRUSTED_HOSTS = ("github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")
 _SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$")
 _DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
+
+# v4.1.4: what to do while the files of the newest version are still being built
+PREVIOUS, WAIT, EARLY = "previous", "wait", "early"
+UNFINISHED = (PREVIOUS, WAIT, EARLY)
+BUILD_HOURS = 6                 # a version without its files after this time is broken, not "being built"
+OPTIONS = {
+    "update_unfinished": PREVIOUS,      # take the newest finished one | wait | take it as soon as our file is there
+    "update_check_hours": 6,            # look again this often while the program runs
+    "update_pending_minutes": 15,       # ... and this often while a new version is being built
+    "update_log_language": "",          # change log: "" = language of the program
+    "update_log_others": False,         # change log: also the other program and the phone app
+    "update_log_tests": False,          # change log: also the lines about new tests
+}
+LIMITS = {"update_check_hours": (1, 168), "update_pending_minutes": (5, 240)}
+
+
+def options_from(settings: object) -> dict:
+    """The options of a Settings object or a dict, every one with a valid value."""
+    get = settings.get if isinstance(settings, dict) else lambda key, default: getattr(settings, key, default)
+    out: dict = {}
+    for key, default in OPTIONS.items():
+        raw = get(key, default)
+        if isinstance(default, bool):
+            out[key] = raw if isinstance(raw, bool) else default
+        elif key == "update_unfinished":
+            out[key] = raw if raw in UNFINISHED else default
+        elif key == "update_log_language":
+            out[key] = raw if isinstance(raw, str) and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", raw) else ""
+        else:
+            low, high = LIMITS[key]
+            try:
+                out[key] = max(low, min(int(float(raw)), high))
+            except (TypeError, ValueError, OverflowError):
+                out[key] = default
+    return out
 
 
 class UpdateVerifyError(ValueError):
@@ -87,6 +123,8 @@ class ReleaseInfo:
     notes: str = ""
     assets: dict[str, str] = field(default_factory=dict)  # file name → download URL
     digests: dict[str, str] = field(default_factory=dict)  # file name → SHA-256 (hex) from GitHub
+    unfinished: bool = False    # v4.1.4: a "pre-release" on GitHub, its files are still being built
+    published: str = ""         # 2026-12-22T04:42:05Z
 
     def asset_for(self, kind: str, arm64: Optional[bool] = None) -> Optional[tuple[str, str]]:
         """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"``, ``"Portable"`` or ``"Update"``.
@@ -219,27 +257,65 @@ def parse_release(data: dict) -> ReleaseInfo:
         notes=release_notes(str(data.get("body") or "")),
         assets=assets,
         digests=digests,
+        unfinished=bool(data.get("prerelease")),
+        published=str(data.get("published_at") or ""),
     )
 
 
-def fetch_latest(timeout: float = 10.0,
-                 opener: Callable[..., object] = urllib.request.urlopen) -> ReleaseInfo:
-    """Asks GitHub for the newest release (raises ``OSError``/``ValueError`` on failure)."""
-    req = urllib.request.Request(LATEST_URL, headers={
+@dataclass
+class Look:
+    """What a look at GitHub found (v4.1.4)."""
+    offer: Optional[ReleaseInfo] = None         # the version to change to, its file for this copy is there
+    building: Optional[ReleaseInfo] = None      # an even newer one whose files are still being built
+    releases: list[ReleaseInfo] = field(default_factory=list)   # newest first
+
+    @property
+    def newest(self) -> Optional[ReleaseInfo]:
+        return self.offer or self.building
+
+
+def fetch_releases(timeout: float = 15.0,
+                   opener: Callable[..., object] = urllib.request.urlopen) -> list[ReleaseInfo]:
+    """The last releases, highest version first (raises ``OSError``/``ValueError`` on failure)."""
+    req = urllib.request.Request(RELEASES_API_URL, headers={
         "Accept": "application/vnd.github+json",
         "User-Agent": f"SteamIdleAutomation-Python/{__version__}",
     })
     with opener(req, timeout=timeout) as resp:  # type: ignore[attr-defined]
         data = json.loads(resp.read().decode("utf-8"))
-    if not isinstance(data, dict):
+    if not isinstance(data, list):
         raise ValueError("unexpected answer from GitHub")
-    return parse_release(data)
+    found = [parse_release(d) for d in data if isinstance(d, dict) and not d.get("draft")]
+    return sorted((r for r in found if r.version != "0.0.0"), key=lambda r: parse_version(r.version), reverse=True)
 
 
-def check_for_update(current: str = __version__, **kwargs) -> Optional[ReleaseInfo]:
-    """Returns the newer release, or ``None`` when this edition is up to date."""
-    info = fetch_latest(**kwargs)
-    return info if is_newer(info.version, current) else None
+def _just_out(release: ReleaseInfo, now: Optional[datetime]) -> bool:
+    try:
+        out = datetime.fromisoformat(release.published.replace("Z", "+00:00"))
+        return (now or datetime.now(timezone.utc)) - out < timedelta(hours=BUILD_HOURS)
+    except (ValueError, TypeError):
+        return True
+
+
+def choose(releases: list[ReleaseInfo], current: str, has_file: Callable[[ReleaseInfo], bool],
+           unfinished: str = PREVIOUS, now: Optional[datetime] = None) -> Look:
+    """The newest finished version, and the one that is still being built.
+
+    A release is on GitHub 10 to 30 minutes before its files are. Until v4.1.3 the program only
+    knew the newest one and could offer nothing but the download page during that time.
+    """
+    newer = [r for r in releases if is_newer(r.version, current)]
+    offer = next((r for r in newer if has_file(r) and (not r.unfinished or unfinished == EARLY)), None)
+    building = newer[0] if newer and newer[0] is not offer and _just_out(newer[0], now) else None
+    if unfinished == WAIT and building is not None:
+        offer = None
+    return Look(offer, building, releases)
+
+
+def look(has_file: Callable[[ReleaseInfo], bool], unfinished: str = PREVIOUS,
+         current: str = __version__, **kwargs) -> Look:
+    """Ask GitHub and choose (see :func:`choose`)."""
+    return choose(fetch_releases(**kwargs), current, has_file, unfinished)
 
 
 def is_installed_copy(executable_dir: Optional[Path] = None) -> bool:

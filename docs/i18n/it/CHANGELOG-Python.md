@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.1.4] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Corretto – Finestre piccole

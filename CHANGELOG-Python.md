@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.1.4] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
+
 ## [4.1.3] – 2026-12-22
 
 ### Fixed – Small windows

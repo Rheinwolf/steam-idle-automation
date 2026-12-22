@@ -18,6 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |
 | `update_auto_download` | चालू | मिला अपडेट बैकग्राउंड में डाउनलोड करें; ⟳ Update now उसे कुछ सेकंड में लगाता है (3.6.8) |
+| `update_unfinished` | `previous` | जब सबसे नया संस्करण अभी बन रहा हो: `previous` = सबसे नया तैयार संस्करण लें (अनुशंसित), `wait` = सबसे नए संस्करण का इंतज़ार करें, `early` = इस PC की फ़ाइल आते ही लें (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | अपडेट कितने घंटे में खोजें / संस्करण बनते समय कितने मिनट में दोबारा देखें (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | बदलाव सूची की भाषा ("" = प्रोग्राम जैसी) / बदलाव सूची: दूसरा प्रोग्राम और फ़ोन ऐप भी दिखाएँ / बदलाव सूची: नए टेस्ट वाली पंक्तियाँ भी दिखाएँ (4.1.4) |
 | `autostart` | बंद | PC के साथ शुरू करें (हर संस्करण के लिए एक साइन-इन प्रविष्टि) |
 | `autostart_resume` | चालू | रीस्टार्ट के बाद चल रहे मोड जारी रखें |
 | `autostart_minimized` | चालू | PC के साथ शुरू होने पर मिनिमाइज़ करके शुरू करें |

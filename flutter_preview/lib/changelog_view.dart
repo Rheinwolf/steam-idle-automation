@@ -1,0 +1,305 @@
+import 'package:flutter/material.dart';
+
+import 'core/changelog.dart';
+import 'core/l10n.dart';
+import 'core/update_texts.dart';
+import 'core/updater.dart';
+import 'theme.dart';
+import 'unlock_pacing_card.dart' show paceT;
+
+/// Text of the update window; named placeholders: `updateT('upd_log_new', {'count': 3})`.
+String updateT(String key, [Map<String, Object?> args = const {}]) {
+  var s = tr(kUpdateDe[key] ?? key);
+  args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+  return s;
+}
+
+/// v4.1.4: the change log in a window: versions on the left, their text on the right.
+class ChangeLogView extends StatefulWidget {
+  const ChangeLogView({
+    super.key,
+    required this.palette,
+    required this.installed,
+    required this.upto,
+    required this.load,
+    this.releases = const [],
+  });
+
+  final AppPalette palette;
+  final String installed;
+
+  /// The version that is offered; everything above [installed] counts as new.
+  final String upto;
+  final Future<ChangeLog> Function() load;
+  final List<UpdateInfo> releases;
+
+  @override
+  State<ChangeLogView> createState() => _ChangeLogViewState();
+}
+
+class _ChangeLogViewState extends State<ChangeLogView> {
+  ChangeLog? _log;
+  String _words = '';
+  String _picked = '';
+  final _scroll = ScrollController();
+
+  static const _allNew = 'new';
+
+  @override
+  void initState() {
+    super.initState();
+    widget.load().catchError((Object _) {
+      return ChangeLog(
+          entries: ChangeLogs.withReleases(const [], widget.releases, widget.upto), english: true, offline: true);
+    }).then((log) {
+      if (mounted) setState(() => _log = log);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(String what) {
+    setState(() => _picked = what);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  bool _isNew(LogEntry e) => AppUpdater.isNewer(e.version, widget.installed);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.palette;
+    final log = _log;
+    final muted = TextStyle(color: p.muted, fontSize: 12.5);
+    if (log == null) return Center(child: Text(updateT('upd_log_loading'), style: muted));
+    final found = [for (final e in log.entries) if (ChangeLogs.matches(e, _words.trim())) e];
+    final fresh = found.where(_isNew).toList();
+    final rows = <(String, String)>[
+      if (fresh.length > 1) (_allNew, updateT('upd_log_new', {'count': fresh.length})),
+      for (final e in found)
+        (
+          e.version,
+          'v${e.version}${_isNew(e) ? '  ·  ${updateT('upd_log_is_new')}' : e.version == widget.installed ? '  ·  ${updateT('upd_log_installed')}' : ''}'
+        ),
+    ];
+    final picked = rows.any((r) => r.$1 == _picked) ? _picked : (rows.isEmpty ? '' : rows.first.$1);
+    final shown = picked == _allNew ? fresh : found.where((e) => e.version == picked);
+    final lines = ChangeLogs.lines(ChangeLogs.markdown(shown, updateT('upd_log_nothing')));
+    final note = log.offline ? 'upd_log_offline' : (log.english ? 'upd_log_english' : '');
+
+    final list = Column(children: [
+      TextField(
+        key: const ValueKey('changelog_search'),
+        onChanged: (v) => setState(() => _words = v),
+        style: TextStyle(color: p.text, fontSize: 12.5),
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: updateT('upd_log_search'),
+          hintStyle: muted,
+          prefixIcon: Icon(Icons.search_rounded, size: 17, color: p.muted),
+        ),
+      ),
+      const SizedBox(height: 6),
+      Expanded(
+        child: ListView.builder(
+          key: const ValueKey('changelog_versions'),
+          itemCount: rows.length,
+          itemBuilder: (_, i) {
+            final on = rows[i].$1 == picked;
+            return InkWell(
+              key: ValueKey('changelog_${rows[i].$1}'),
+              borderRadius: BorderRadius.circular(6),
+              onTap: () => _pick(rows[i].$1),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: on ? p.accent.withValues(alpha: 0.16) : null,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(rows[i].$2,
+                    style: TextStyle(
+                        color: on ? p.accent : p.text, fontSize: 12.5, fontWeight: on ? FontWeight.w700 : FontWeight.w400)),
+              ),
+            );
+          },
+        ),
+      ),
+    ]);
+    final text = Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: p.cardBorder),
+        borderRadius: BorderRadius.circular(p.cardRadius),
+      ),
+      child: rows.isEmpty
+          ? Center(
+              child: Text(log.entries.isEmpty ? tr('Keine Änderungen für diese Version angegeben.') : updateT('upd_log_empty'),
+                  style: muted))
+          : SelectionArea(
+              child: ListView.builder(
+                key: const ValueKey('changelog_text'),
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
+                itemCount: lines.length,
+                itemBuilder: (_, i) => _line(p, lines[i]),
+              ),
+            ),
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(
+        child: LayoutBuilder(builder: (_, box) {
+          return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SizedBox(width: box.maxWidth < 620 ? box.maxWidth * 0.36 : 230, child: list),
+            const SizedBox(width: 12),
+            Expanded(child: text),
+          ]);
+        }),
+      ),
+      if (note.isNotEmpty)
+        Padding(padding: const EdgeInsets.only(top: 6), child: Text(updateT(note), style: muted.copyWith(fontSize: 11.5))),
+    ]);
+  }
+
+  Widget _line(AppPalette p, (String, List<(String, String)>) line) {
+    final (kind, spans) = line;
+    final (double size, double above) = switch (kind) {
+      'h2' => (18, 14),
+      'h3' => (14.5, 10),
+      'h4' => (13.5, 10),
+      'li' => (12.5, 4),
+      _ => (12.5, 6),
+    };
+    final heading = kind.startsWith('h');
+    final body = Text.rich(
+      TextSpan(children: [
+        for (final (text, style) in spans)
+          TextSpan(
+            text: text,
+            style: switch (style) {
+              'b' => const TextStyle(fontWeight: FontWeight.w700),
+              'i' => const TextStyle(fontStyle: FontStyle.italic),
+              'code' => TextStyle(
+                  fontFamily: 'Consolas', fontFamilyFallback: const ['DejaVu Sans Mono', 'monospace'], color: p.accentSecondary),
+              _ => null,
+            },
+          ),
+      ]),
+      style: TextStyle(
+        color: kind == 'h2' ? p.accent : p.text,
+        fontSize: size,
+        height: 1.45,
+        fontWeight: heading ? FontWeight.w700 : FontWeight.w400,
+      ),
+    );
+    return Padding(
+      padding: EdgeInsetsDirectional.only(top: above, start: kind == 'li' ? 8 : 0),
+      child: kind != 'li'
+          ? body
+          : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('•  ', style: TextStyle(color: p.accent, fontSize: size, height: 1.45)),
+              Expanded(child: body),
+            ]),
+    );
+  }
+}
+
+/// v4.1.4: the options for updates and the change log ("Advanced").
+class UpdateOptionsBox extends StatefulWidget {
+  const UpdateOptionsBox({super.key, required this.palette, required this.options, required this.onChanged});
+
+  final AppPalette palette;
+  final Map<String, Object> options;
+  final ValueChanged<Map<String, Object>> onChanged;
+
+  @override
+  State<UpdateOptionsBox> createState() => _UpdateOptionsBoxState();
+}
+
+class _UpdateOptionsBoxState extends State<UpdateOptionsBox> {
+  bool _open = false;
+
+  void _set(String key, Object value) => widget.onChanged(AppUpdater.normalize({...widget.options, key: value}));
+
+  Widget _choice(String key, Map<String, String> items) {
+    final p = widget.palette;
+    final value = '${widget.options[key]}';
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: DropdownButtonFormField<String>(
+        key: ValueKey('$key $value'),
+        initialValue: items.containsKey(value) ? value : items.keys.first,
+        isExpanded: true,
+        dropdownColor: p.surface,
+        style: TextStyle(color: p.text, fontSize: 12.5),
+        decoration: InputDecoration(isDense: true, labelText: updateT(key)),
+        items: [
+          for (final MapEntry(key: v, value: text) in items.entries)
+            DropdownMenuItem(value: v, child: Text(text, overflow: TextOverflow.ellipsis)),
+        ],
+        onChanged: (v) => _set(key, v ?? items.keys.first),
+      ),
+    );
+  }
+
+  Widget _number(String key) {
+    final p = widget.palette;
+    final (low, high) = kUpdateLimits[key]!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(children: [
+        SizedBox(
+          width: 84,
+          child: TextFormField(
+            key: ValueKey(key),
+            initialValue: '${widget.options[key]}',
+            keyboardType: TextInputType.number,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            decoration: InputDecoration(isDense: true, helperText: '$low–$high', helperStyle: TextStyle(color: p.muted, fontSize: 10)),
+            onChanged: (v) {
+              final n = int.tryParse(v.trim());
+              if (n != null && n >= low && n <= high) _set(key, n);
+            },
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(child: Text(updateT(key), style: TextStyle(color: p.text, fontSize: 12))),
+      ]),
+    );
+  }
+
+  Widget _switch(String key) {
+    final p = widget.palette;
+    return SwitchListTile(
+      key: ValueKey(key),
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      activeThumbColor: p.accent,
+      value: widget.options[key] == true,
+      onChanged: (v) => _set(key, v),
+      title: Text(updateT(key), style: TextStyle(color: p.text, fontSize: 12.5)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.palette;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      TextButton.icon(
+        key: const ValueKey('updates_advanced'),
+        onPressed: () => setState(() => _open = !_open),
+        icon: Icon(_open ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: p.accent, size: 18),
+        label: Text(paceT('pace_advanced'), style: TextStyle(color: p.accent, fontSize: 12)),
+      ),
+      if (_open) ...[
+        _choice('update_unfinished', {for (final c in kUnfinishedChoices) c: updateT('update_unfinished_$c')}),
+        _number('update_check_hours'),
+        _number('update_pending_minutes'),
+        _choice('update_log_language', {'': updateT('update_log_language_app'), ...L10n.languageNames}),
+        _switch('update_log_others'),
+        _switch('update_log_tests'),
+      ],
+    ]);
+  }
+}

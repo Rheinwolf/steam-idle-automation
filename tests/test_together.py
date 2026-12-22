@@ -112,6 +112,7 @@ class FailedGamesTests(unittest.TestCase):
     def test_a_real_error_stays_an_error(self) -> None:
         for self.answer in (steam_state.OK, RuntimeError("no answer")):
             self.engine._seen_history = {}
+            self.go.clear()
             self.ask()
             self.run_.enqueue_games.assert_not_called()
             self.assertFalse(self.engine._steam_down)

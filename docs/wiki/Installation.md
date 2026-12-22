@@ -47,6 +47,8 @@ Each program checks for a newer release on start (can be turned off: `check_upda
 
 **Since 3.9.3 – also when installed for all users (Program Files):** Windows asks once whether the program may make changes; after *Yes* the update runs the same way, without a Setup and with the games running on. A copy with its data right next to the program and a copy run from source keep using the Setup or the download page.
 
+**4.1.4 – Update window with the whole change log:** No more empty update: a new release is on GitHub 10 to 30 minutes before its Windows files are. During that time the program could only offer the download page. It now takes the newest finished version instead, says that an even newer one is being built, and looks again by itself. Big window with every version: all versions since yours are listed first, older ones below them, with a search. It also opens without an update (Settings, "Change log"). In your language: the text comes from the translated change logs on GitHub, with English where a translation is missing. It is kept in the cache folder and stays readable offline.
+
 ## Uninstall
 
 Windows: *Settings → Apps → Steam Idle Automation (…) → Uninstall*. Your settings and progress in `Documents/Steam Idle Automation` stay; delete that folder by hand if you want everything gone.

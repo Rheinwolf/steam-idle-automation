@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, slot_share, stats_editor
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect, pictures, price_target, slot_share, stats_editor, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -265,6 +265,7 @@ _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
            *_pairs("cli_start_", ("both", "resume", "none")))
+_LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 _LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 
 GROUPS: tuple[Group, ...] = (
@@ -510,8 +511,16 @@ GROUPS: tuple[Group, ...] = (
         Section("check_updates", (
             switch("check_updates"),
             switch("update_auto_download"),
-            Part("update_check", ("check_updates_now_btn",)),
+            choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
+            Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
         )),
+        Section("check_updates", (
+            number("update_check_hours", *updater.LIMITS["update_check_hours"]),
+            number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
+            choice("update_log_language", _LOG_LANGUAGES),
+            switch("update_log_others"),
+            switch("update_log_tests"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
@@ -719,7 +728,7 @@ def search_words(t: Tr, group: Group, item: Any) -> str:
     keys: list[str] = []
     if isinstance(item, Field):
         keys = [item.text, *([item.hint] if item.hint else [])]
-        keys += [k for _v, k in item.choices if item.key != "language"]
+        keys += [k for _v, k in item.choices if item.key not in ("language", "update_log_language")]
         extra = item.key
     elif isinstance(item, Part):
         keys, extra = list(item.words), item.name

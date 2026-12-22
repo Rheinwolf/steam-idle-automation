@@ -9,6 +9,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Nieuw – Updatevenster met het hele wijzigingslogboek
+- **Geen lege update meer:** een nieuwe release staat 10 tot 30 minuten eerder op GitHub dan de Windows-bestanden. In die tijd kon het programma alleen de downloadpagina aanbieden. Nu neemt het de nieuwste voltooide versie, meldt dat er een nog nieuwere wordt gebouwd en kijkt vanzelf opnieuw.
+- **Groot venster met alle versies:** eerst alle versies sinds die van jou, daaronder de oudere, met een zoekveld. Het opent ook zonder update (Instellingen, ‘Wijzigingen’).
+- **In jouw taal:** de tekst komt uit de vertaalde logboeken op GitHub, in het Engels waar een vertaling ontbreekt. Hij blijft in de cachemap en is offline leesbaar.
+- **Instelbaar:** de voltooide versie nemen, op de nieuwste wachten of die nemen zodra het bestand er is, hoe vaak er gekeken wordt, de taal van het logboek en of het andere programma en nieuwe tests getoond worden (`update_*` in `config.json`).
+- **Releases verschijnen pas als ze klaar zijn:** een nieuwe release staat op GitHub als pre-release tot alle Windows-bestanden erbij zitten. Ook oudere versies van het programma zien hem daardoor niet meer te vroeg.
+
 ## [4.1.3] – 2026-12-22
 
 ### Opgelost – Functies die elkaar in de weg zaten

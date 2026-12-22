@@ -24,7 +24,10 @@ class AppUpdater {
   AppUpdater._();
 
   static const String repo = 'Rheinwolf/steam-idle-automation';
-  static const String latestApiUrl = 'https://api.github.com/repos/$repo/releases/latest';
+  static const String releasesApiUrl = 'https://api.github.com/repos/$repo/releases?per_page=20';
+
+  /// A version without its files after this time is broken, not "being built".
+  static const int buildHours = 6;
   static const String releasesPage = 'https://github.com/$repo/releases/latest';
   static const String edition = 'Flutter/Dart';
   static const String editionTag = 'Flutter-Dart';
@@ -68,13 +71,15 @@ class AppUpdater {
     return [int.parse(m.group(1)!), int.parse(m.group(2)!), int.parse(m.group(3) ?? '0')];
   }
 
-  static bool isNewer(String latest, String current) {
-    final a = parseVersion(latest), b = parseVersion(current);
+  static int compare(String one, String other) {
+    final a = parseVersion(one), b = parseVersion(other);
     for (var i = 0; i < 3; i++) {
-      if (a[i] != b[i]) return a[i] > b[i];
+      if (a[i] != b[i]) return a[i] - b[i];
     }
-    return false;
+    return 0;
   }
+
+  static bool isNewer(String latest, String current) => compare(latest, current) > 0;
 
   /// Cuts this edition's `## …Flutter…` section out of the release notes.
   /// Without such a heading the whole text is returned (older releases).
@@ -152,15 +157,17 @@ class AppUpdater {
       notes: releaseNotes((data['body'] ?? '').toString()),
       assets: assets,
       digests: digests,
+      unfinished: data['prerelease'] == true,
+      published: (data['published_at'] ?? '').toString(),
     );
   }
 
-  /// Asks GitHub for the newest release. Throws on network/HTTP errors.
-  static Future<UpdateInfo> fetchLatest({required String currentVersion, HttpClient? client}) async {
+  /// The last releases, highest version first. Throws on network/HTTP errors.
+  static Future<List<UpdateInfo>> fetchReleases({required String currentVersion, HttpClient? client}) async {
     final http = client ?? HttpClient();
     http.connectionTimeout = const Duration(seconds: 10);
     try {
-      final req = await http.getUrl(Uri.parse(latestApiUrl));
+      final req = await http.getUrl(Uri.parse(releasesApiUrl));
       req.headers.set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
       req.headers.set(HttpHeaders.userAgentHeader, 'SteamIdleAutomation-Flutter/$currentVersion');
       final resp = await req.close().timeout(const Duration(seconds: 15));
@@ -168,18 +175,70 @@ class AppUpdater {
       if (resp.statusCode != 200) {
         throw HttpException('GitHub HTTP ${resp.statusCode}');
       }
-      final data = jsonDecode(text);
-      if (data is! Map<String, dynamic>) throw const FormatException('unexpected answer from GitHub');
-      return parseRelease(data);
+      return parseReleases(jsonDecode(text));
     } finally {
       if (client == null) http.close(force: true);
     }
   }
 
-  /// The newer release, or `null` when this edition is up to date.
-  static Future<UpdateInfo?> checkForUpdate(String currentVersion, {HttpClient? client}) async {
-    final info = await fetchLatest(currentVersion: currentVersion, client: client);
-    return isNewer(info.version, currentVersion) ? info : null;
+  static List<UpdateInfo> parseReleases(Object? data) {
+    if (data is! List) throw const FormatException('unexpected answer from GitHub');
+    return [
+      for (final d in data)
+        if (d is Map<String, dynamic> && d['draft'] != true) parseRelease(d),
+    ].where((r) => r.version != '0.0.0').toList()
+      ..sort((a, b) => compare(b.version, a.version));
+  }
+
+  static bool _justOut(UpdateInfo release, DateTime now) {
+    final out = DateTime.tryParse(release.published);
+    return out == null || now.difference(out) < const Duration(hours: buildHours);
+  }
+
+  /// The newest finished version, and the one that is still being built (v4.1.4).
+  ///
+  /// A release is on GitHub 10 to 30 minutes before its files are. Until v4.1.3 the program only
+  /// knew the newest one and could offer nothing but the download page during that time.
+  /// Same rules as `choose` in `src/steam_idle/updater.py`.
+  static UpdateLook choose(List<UpdateInfo> releases, String current, bool Function(UpdateInfo) hasFile,
+      {String unfinished = 'previous', DateTime? now}) {
+    final newer = [for (final r in releases) if (isNewer(r.version, current)) r];
+    var offer = newer.where((r) => hasFile(r) && (!r.unfinished || unfinished == 'early')).firstOrNull;
+    final building = newer.isNotEmpty && !identical(newer.first, offer) && _justOut(newer.first, now ?? DateTime.now())
+        ? newer.first
+        : null;
+    if (unfinished == 'wait' && building != null) offer = null;
+    return UpdateLook(offer: offer, building: building, releases: releases);
+  }
+
+  /// Asks GitHub and chooses (see [choose]).
+  static Future<UpdateLook> look(String currentVersion, bool Function(UpdateInfo) hasFile,
+          {String unfinished = 'previous', HttpClient? client}) async =>
+      choose(await fetchReleases(currentVersion: currentVersion, client: client), currentVersion, hasFile, unfinished: unfinished);
+
+  /// Is there something for this copy yet? [canSwap]: it can install the `…-Update.zip` itself.
+  static bool hasFile(UpdateInfo info, {required bool canSwap, String? system}) {
+    final os = system ?? Platform.operatingSystem;
+    if (os == 'windows' && canSwap) return info.assetFor('Update') != null;
+    return info.assets.keys.any((n) => n.toLowerCase().contains('-$os-'));
+  }
+
+  /// The options with a valid value each (`update_*` keys of config.json, shared with the Python app).
+  static Map<String, Object> normalize(Map<String, dynamic> raw) => {
+        for (final MapEntry(:key, :value) in kUpdateDefaults.entries)
+          key: switch (value) {
+            bool() => raw[key] is bool ? raw[key] as bool : value,
+            int() => _number(raw[key], value, kUpdateLimits[key]!),
+            _ => key == 'update_log_language'
+                ? (_languageRe.hasMatch('${raw[key]}') ? '${raw[key]}' : value)
+                : (kUnfinishedChoices.contains(raw[key]) ? raw[key] as String : value),
+          },
+      };
+  static final RegExp _languageRe = RegExp(r'^[a-z]{2}(-[A-Z]{2})?$');
+
+  static int _number(Object? raw, int fallback, (int, int) limits) {
+    final n = num.tryParse('$raw');
+    return n == null || !n.isFinite ? fallback : n.toInt().clamp(limits.$1, limits.$2);
   }
 
   /// True when this copy was installed with the Setup (the Inno uninstaller
@@ -261,9 +320,46 @@ class _DigestSink implements Sink<crypto.Digest> {
   void close() {}
 }
 
+/// v4.1.4: what happens while a version is being built, and what the change log shows.
+const Map<String, Object> kUpdateDefaults = {
+  'update_unfinished': 'previous', // take the newest finished one | wait | early: as soon as our file is there
+  'update_check_hours': 6,
+  'update_pending_minutes': 15,
+  'update_log_language': '', // '' = language of the program
+  'update_log_others': false,
+  'update_log_tests': false,
+};
+const kUnfinishedChoices = ['previous', 'wait', 'early'];
+const Map<String, (int, int)> kUpdateLimits = {'update_check_hours': (1, 168), 'update_pending_minutes': (5, 240)};
+
+/// The answer of GitHub: what this copy can take now and what is still being built.
+class UpdateLook {
+  const UpdateLook({this.offer, this.building, this.releases = const []});
+  final UpdateInfo? offer;
+  final UpdateInfo? building;
+  final List<UpdateInfo> releases;
+
+  /// Look again soon while a version is being built, else every few hours.
+  static Duration next(Map<String, Object> options, UpdateLook? seen) => seen?.building != null
+      ? Duration(minutes: options['update_pending_minutes'] as int)
+      : Duration(hours: options['update_check_hours'] as int);
+}
+
 class UpdateInfo {
   const UpdateInfo(
-      {required this.version, required this.pageUrl, this.notes = '', this.assets = const {}, this.digests = const {}});
+      {required this.version,
+      required this.pageUrl,
+      this.notes = '',
+      this.assets = const {},
+      this.digests = const {},
+      this.unfinished = false,
+      this.published = ''});
+
+  /// A "pre-release" on GitHub: its files are still being built.
+  final bool unfinished;
+
+  /// 2026-12-22T04:42:05Z
+  final String published;
 
   final String version;
   final String pageUrl;

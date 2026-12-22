@@ -12,8 +12,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import (autostart, config as cfg, engine_lifecycle, handoff, other_device, update_tools, updater,  # noqa: E402
-                        window_memory)
+from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device,  # noqa: E402
+                        update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
 
@@ -22,6 +22,7 @@ try:
     import qfluentwidgets  # noqa: F401
     HAVE_QT = True
     from PySide6.QtCore import QRect
+    from PySide6.QtWidgets import QLabel
 except ImportError:
     HAVE_QT = False
 
@@ -417,7 +418,7 @@ class WindowTest(unittest.TestCase):
         u, info, file = self.win.updates, self.info(), self.dir / "x-Update.zip"
         file.write_bytes(b"zip")
         launched = []
-        with mock.patch.object(updater, "check_for_update", lambda: info), \
+        with mock.patch.object(update_tools, "look", lambda _s: updater.Look(info)), \
                 mock.patch.object(update_tools, "swap_file", lambda _i: ("x-Update.zip", "https://x")), \
                 mock.patch.object(updater, "download", lambda *_a, **_k: file), \
                 mock.patch.object(update_tools, "install", lambda *_a: Path("new.exe")), \
@@ -452,20 +453,54 @@ class WindowTest(unittest.TestCase):
 
     def test_check_by_hand_always_answers(self):
         u = self.win.updates
-        with mock.patch.object(updater, "check_for_update", lambda: None):
+        with mock.patch.object(update_tools, "look", lambda _s: updater.Look()):
             u.check()
             self.assertEqual(self.said, [])
             u.check(manual=True)
         self.assertIn("newest", self.said[-1])
-        with mock.patch.object(updater, "check_for_update", side_effect=OSError("offline")):
+        with mock.patch.object(update_tools, "look", side_effect=OSError("offline")):
             u.check(manual=True)
         self.assertIn("offline", self.said[-1])
 
     def test_dialog_without_a_fitting_file_offers_the_page(self):
-        dialog = self.up.UpdateDialog(self.win, self.info())
-        self.addCleanup(dialog.done, 0)
+        with mock.patch.object(changelog, "read", side_effect=OSError("offline")):
+            dialog = self.up.UpdateDialog(self.win, self.info(), releases=[self.info()])
+            self.addCleanup(dialog.done, 0)
+            self.spin()
         self.assertIsNone(dialog.now_btn)
-        self.assertIn("New", dialog.notes.toPlainText())
+        self.assertIn("New", dialog.log.text.toPlainText())     # the release text, as nothing else could be loaded
+
+    def test_version_without_files_is_explained(self):
+        u, shown = self.win.updates, []
+        seen = updater.Look(None, self.info(), [self.info()])
+        with mock.patch.object(update_tools, "look", lambda _s: seen), \
+                mock.patch.object(changelog, "read", lambda *_a: changelog.Log()), \
+                mock.patch.object(self.up.UpdateDialog, "exec", lambda dialog: shown.append(dialog)):
+            u.check()
+            self.assertEqual(shown, [])         # by itself it only looks again soon
+            self.assertEqual(u._again.interval(), 15 * 60 * 1000)
+            u.check(manual=True)
+            self.spin()
+        self.addCleanup(shown[0].done, 0)
+        self.assertIsNone(shown[0].now_btn)
+        self.assertIsNone(u.found)
+        self.assertTrue(any("still being built" in label.text() for label in shown[0].findChildren(QLabel)))
+
+    def test_change_log_shows_all_new_versions_and_finds_older_ones(self):
+        log = changelog.Log([changelog.Entry(v, "2026-12-22", (("shared", f"- Text {v}"),))
+                             for v in ("9.9.9", "9.9.8", __version__, "1.0.0")])
+        with mock.patch.object(changelog, "read", lambda *_a: log):
+            dialog = self.up.UpdateDialog(self.win, self.info())
+            self.addCleanup(dialog.done, 0)
+            self.spin()
+        view = dialog.log
+        self.assertEqual(view.list.count(), 5)
+        self.assertIn("Text 9.9.8", view.text.toPlainText())
+        self.assertNotIn("Text 1.0.0", view.text.toPlainText())
+        view.search.setText("1.0.0")
+        self.assertIn("Text 1.0.0", view.text.toPlainText())
+        view.search.setText("nowhere")
+        self.assertEqual(view.text.toPlainText(), self.win.t("upd_log_empty"))
 
 
 if __name__ == "__main__":

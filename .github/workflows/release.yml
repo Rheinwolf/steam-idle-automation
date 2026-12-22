@@ -130,19 +130,11 @@ jobs:
             echo "Release $tag already exists – uploading the ZIP again."
             gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb --clobber
           else
-            gh release create "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
+            # v4.1.4: "pre-release" until the Windows files are attached (job "publish"). The programs only
+            # ask for the latest finished release, so nobody is offered an update without a file.
+            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
-
-      # Several releases may be built at the same time (v3.9.4): the highest version stays "Latest".
-      - name: Keep "Latest" on the highest version
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          newest="$(bash packaging/newest_release.sh)"
-          echo "newest: $newest"
-          gh release edit "$newest" --latest
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -159,7 +151,7 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" .
           docker push "$image:${{ steps.v.outputs.version }}"
-          if [ "$(bash packaging/newest_release.sh)" = "v${{ steps.v.outputs.version }}" ]; then
+          if [ "$(bash packaging/newest_release.sh "v${{ steps.v.outputs.version }}")" = "v${{ steps.v.outputs.version }}" ]; then
             docker push "$image:latest"
           fi
 
@@ -204,7 +196,7 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           tags="$(cat VERSION)-server"
           # releases may be built at the same time: "server" stays on the highest version
-          if [ "$(bash packaging/newest_release.sh)" = "v$(cat VERSION)" ]; then tags="$tags server"; fi
+          if [ "$(bash packaging/newest_release.sh "v$(cat VERSION)")" = "v$(cat VERSION)" ]; then tags="$tags server"; fi
           for tag in $tags; do
             docker tag steam-idle-server "$image:$tag"
             docker push "$image:$tag"
@@ -694,6 +686,34 @@ jobs:
           v="${{ needs.release.outputs.version }}"
           gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Windows-Setup.exe" --clobber
 
+  publish:
+    # v4.1.4: the release becomes a finished one as soon as every Windows file is attached. If one of these
+    # jobs fails it stays a pre-release: run the failed jobs again and this one follows.
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      # Several releases may be built at the same time (v3.9.4): the highest version stays "Latest".
+      - name: Finished release, and "Latest" on the highest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.release.outputs.version }}
+        run: |
+          gh release edit "$TAG" --prerelease=false
+          newest="$(bash packaging/newest_release.sh "$TAG")"
+          echo "newest: $newest"
+          gh release edit "$newest" --latest
+
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release
@@ -986,7 +1006,7 @@ jobs:
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
