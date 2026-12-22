@@ -215,12 +215,15 @@ class GamePage {
 }
 
 class RemoteEvent {
-  const RemoteEvent({required this.seq, this.time = 0, this.kind = '', this.appid = 0, this.name = '', this.mode = '', this.count = 0});
+  const RemoteEvent({required this.seq, this.time = 0, this.kind = '', this.appid = 0, this.name = '', this.mode = '', this.text = '', this.count = 0});
   final int seq, time, appid, count;
   final String kind, name, mode;
+
+  /// A ready-made message of the PC program (kind `notice`), in the PC program's language.
+  final String text;
   factory RemoteEvent.fromJson(Map<String, dynamic> j) => RemoteEvent(
         seq: _i(j['seq']), time: _i(j['time']), kind: _s(j['kind']), appid: _i(j['appid']),
-        name: _s(j['name']), mode: _s(j['mode']), count: _i(j['count']),
+        name: _s(j['name']), mode: _s(j['mode']), text: _s(j['text']), count: _i(j['count']),
       );
 }
 

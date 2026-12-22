@@ -81,6 +81,7 @@ enum Background {
         }
         let k = e.kind
         let m = String(k.split(separator: "_").first ?? "")
+        if k == "notice" { return e.text.isEmpty ? nil : e.text }  // worded by the PC program
         if k == "game_finished" { return prefs.notifyGameFinished ? t("n_game_finished", e.name.isEmpty ? "\(e.appid)" : e.name) : nil }
         if k == "free_claimed" { return prefs.notifyFreeClaimed ? t("n_free_claimed", e.count) : nil }
         if k.hasSuffix("_finished") { return prefs.notifyModuleFinished ? t("n_finished", module(m)) : nil }

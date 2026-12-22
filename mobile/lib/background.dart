@@ -132,6 +132,7 @@ class Background {
     String module(String m) => switch (m) { 'achievements' => t('sec_achievements'), 'free' => t('sec_free'), _ => t('sec_playtime') };
     final k = e.kind;
     final m = k.split('_').first;
+    if (k == 'notice') return e.text.isEmpty ? null : e.text; // worded by the PC program
     if (k == 'game_finished') return t('n_game_finished', [e.name.isNotEmpty ? e.name : '${e.appid}']);
     if (k == 'free_claimed') return t('n_free_claimed', [e.count]);
     if (k.endsWith('_finished')) return t('n_finished', [module(m)]);

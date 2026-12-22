@@ -391,6 +391,15 @@ class OdProber {
     return out;
   }
 
+  /// The community token for other helpers; `null` = signed out.
+  Future<String?> communityToken(String sessionId, String loginSecure) async {
+    try {
+      return await _communityToken(sessionId, loginSecure);
+    } on _Denied {
+      return null;
+    }
+  }
+
   /// A fresh web token from the community site, for logins whose own token the API refuses.
   Future<String> _communityToken(String sessionId, String loginSecure) async {
     Object? data;

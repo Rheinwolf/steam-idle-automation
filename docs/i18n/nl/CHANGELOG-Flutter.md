@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.6.2] – 2026-12-22
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +12 (`flutter_preview/test/event_helper_test.dart`)
+
 ## [1.6.1] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

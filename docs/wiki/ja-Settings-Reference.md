@@ -34,6 +34,11 @@
 | `account_parts` | `lists, free, targets, library` | アカウントごとに分けるもの: `lists` = 完了したゲーム, `free` = Free Packages の履歴, `targets` = プレイ時間と実績の設定, `library` = 除外とライブラリのフィルター |
 | `account_start_steam` / `account_silent` / `account_go_online` | オン / オン / オン | その後 Steam を再起動する / Steam を最小化して起動する / アカウントの Steam オフラインモードを解除する |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | オフ / 60 / 120 / 10 | Steam が終了しない場合は強制終了する（クラウドセーブが不完全になる可能性があります） / Steam の終了を待つ秒数 / サインインを待つ秒数 / 残すバックアップの数（0 = すべて） |
+| `event_mode` | `remind` (`off`, `auto`) | Steam イベント – アプリに許可すること: `off` = 何もしない, `remind` = お知らせのみ（Steam 側は何も変えません）, `auto` = 自動でキューを巡回し、無料アイテムを受け取る |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam イベント – 対象のキュー: `new` = あなたへの新着, `soon` = 近日登場, `releases` = すべての新作 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |

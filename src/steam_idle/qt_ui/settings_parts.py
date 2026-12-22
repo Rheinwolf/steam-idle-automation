@@ -29,6 +29,7 @@ from .part_ai import Ai, AiRules
 from .part_base import Part
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
+from .part_events import SteamEvents
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -606,5 +607,5 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "update_check": UpdateCheck, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents,
 }

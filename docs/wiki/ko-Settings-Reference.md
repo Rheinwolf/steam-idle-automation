@@ -34,6 +34,11 @@
 | `account_parts` | `lists, free, targets, library` | 계정마다 따로 보관: `lists` = 완료한 게임, `free` = Free Packages 기록, `targets` = 플레이 시간 및 도전 과제 설정, `library` = 제외 목록과 라이브러리 필터 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 켜짐 / 켜짐 / 켜짐 | 이후 Steam 다시 시작 / Steam을 최소화하여 시작 / 계정의 Steam 오프라인 모드 끄기 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 꺼짐 / 60 / 120 / 10 | Steam이 닫히지 않으면 강제 종료(클라우드 저장이 불완전할 수 있음) / Steam이 닫힐 때까지 기다리는 시간(초) / 로그인을 기다리는 시간(초) / 보관할 백업 수(0 = 모두) |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 이벤트 – 앱이 할 수 있는 일: `off` = 아무것도 안 함, `remind` = 알림만 (Steam에서 아무것도 바꾸지 않음), `auto` = 스스로 대기열을 둘러보고 무료 아이템 받기 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 이벤트 – 어떤 대기열: `new` = 나를 위한 신제품, `soon` = 출시 예정, `releases` = 모든 신제품 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 이벤트 – 확인 간격(시간) [1–48] / 이 시각 이전에는 하지 않음(0–23시) [0–23] / 하루 최대 대기열 수 [1–10] / 게임당 멈춤 시간(초) [1–60] / 며칠 전에 미리 알릴지(0 = 시작할 때만) [0–14] / 종료 며칠 전에 경고할지(0 = 안 함) [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 이벤트 – 알림 받을 내용: `sale` = 대규모 할인 시작, `open` = 오늘 아직 받지 않은 아이템, `ending` = 받지 않은 아이템이 있는 할인의 종료, `awards` = Steam 어워드, `nextfest` = 무료 데모가 있는 Next Fest, `fest` = 테마 축제 |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |

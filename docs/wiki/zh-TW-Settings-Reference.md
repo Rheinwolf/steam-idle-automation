@@ -34,6 +34,11 @@
 | `account_parts` | `lists, free, targets, library` | 每個帳戶分開儲存: `lists` = 已完成的遊戲, `free` = Free Packages 歷史, `targets` = 遊戲時數和成就設定, `library` = 排除項目和收藏庫篩選 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 開 / 開 / 開 | 之後重新啟動 Steam / 最小化啟動 Steam / 為該帳戶關閉 Steam 離線模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 關 / 60 / 120 / 10 | Steam 無法關閉時強制結束（雲端存檔可能不完整） / 等待 Steam 關閉的秒數 / 等待登入的秒數 / 保留的備份數（0 = 全部） |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活動 – 允許應用程式做什麼: `off` = 什麼都不做, `remind` = 僅提醒（不更改 Steam 上的任何內容）, `auto` = 自動瀏覽佇列並領取免費物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活動 – 哪個佇列: `new` = 為您推薦的新品, `soon` = 即將推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活動 – 兩次檢查之間的小時數 [1–48] / 不早於這個鐘點（0–23） [0–23] / 每天最多佇列數 [1–10] / 每款遊戲的停頓秒數 [1–60] / 提前多少天預告（0 = 僅開始時） [0–14] / 結束前多少天提醒（0 = 從不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活動 – 提醒內容: `sale` = 大型特賣開始, `open` = 今天尚未領取的物品, `ending` = 特賣即將結束且仍有物品未領, `awards` = Steam 大獎, `nextfest` = 提供免費試玩的 Next Fest, `fest` = 主題遊戲節 |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |

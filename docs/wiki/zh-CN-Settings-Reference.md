@@ -34,6 +34,11 @@
 | `account_parts` | `lists, free, targets, library` | 每个账户分开保存: `lists` = 已完成的游戏, `free` = Free Packages 历史, `targets` = 游戏时长和成就设置, `library` = 排除项和库筛选 |
 | `account_start_steam` / `account_silent` / `account_go_online` | 开 / 开 / 开 | 之后重新启动 Steam / 最小化启动 Steam / 为该账户关闭 Steam 离线模式 |
 | `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | 关 / 60 / 120 / 10 | Steam 无法关闭时强制结束（云存档可能不完整） / 等待 Steam 关闭的秒数 / 等待登录的秒数 / 保留的备份数（0 = 全部） |
+| `event_mode` | `remind` (`off`, `auto`) | Steam 活动 – 允许应用做什么: `off` = 什么都不做, `remind` = 仅提醒（不更改 Steam 上的任何内容）, `auto` = 自动浏览队列并领取免费物品 |
+| `event_queue_type` | `new` (`soon`, `releases`) | Steam 活动 – 哪个队列: `new` = 为您推荐的新品, `soon` = 即将推出, `releases` = 所有新品 |
+| `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |
+| `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活动 – 两次检查之间的小时数 [1–48] / 不早于这个钟点（0–23） [0–23] / 每天最多队列数 [1–10] / 每个游戏的停顿秒数 [1–60] / 提前多少天预告（0 = 仅开始时） [0–14] / 结束前多少天提醒（0 = 从不） [0–14] |
+| `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活动 – 提醒内容: `sale` = 大型特卖开始, `open` = 今天尚未领取的物品, `ending` = 特卖即将结束且仍有物品未领, `awards` = Steam 大奖, `nextfest` = 提供免费试玩的 Next Fest, `fest` = 主题游戏节 |
 
 ## 库
 | 键 | 默认值 | 含义 |

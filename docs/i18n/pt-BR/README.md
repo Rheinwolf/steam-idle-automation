@@ -277,6 +277,7 @@ steam-idle serve playtime
 | 1.5.9 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
 | 1.6.0 | Um Setup animado para Linux: os dois programas, x86_64 e ARM64 em um único arquivo | ✅ |
 | 1.6.1 | Cartas colecionáveis, inventário e mercado da comunidade em uma só janela: preços, valor em gemas, cartas que faltam, venda só depois do seu sim | ✅ |
+| 1.6.2 | Ajudante para eventos do Steam: o que a promoção dá de graça, o que falta, datas e lembretes; lista de descoberta se você quiser | ✅ |
 
 ## Comunidade
 

@@ -277,6 +277,7 @@ steam-idle serve playtime
 | 1.5.9 | Zonder wachtwoord wisselen tussen je eigen Steam-accounts; elk account met eigen lijsten en instellingen | ✅ |
 | 1.6.0 | Eén geanimeerde Setup voor Linux: beide programma's, x86_64 en ARM64 in één bestand | ✅ |
 | 1.6.1 | Ruilkaarten, inventaris en communitymarkt in één venster: prijzen, waarde in edelstenen, ontbrekende kaarten, verkopen alleen na jouw ja | ✅ |
+| 1.6.2 | Hulp voor Steam-evenementen: wat de uitverkoop gratis geeft, wat nog openstaat, data en herinneringen; ontdekkingslijst op verzoek | ✅ |
 
 ## Community
 

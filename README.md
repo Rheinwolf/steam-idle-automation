@@ -289,6 +289,7 @@ steam-idle serve playtime
 | 1.5.9 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
 | 1.6.0 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
 | 1.6.1 | Trading cards, inventory and Community Market in one window: prices, gem values, missing cards, selling only after your yes | ✅ |
+| 1.6.2 | Steam event helper: what the sale gives for free, what is still open, dates and reminders; discovery queue on request | ✅ |
 
 ## For developers
 

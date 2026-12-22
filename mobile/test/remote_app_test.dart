@@ -110,6 +110,8 @@ void main() {
       expect(Background.text(const RemoteEvent(seq: 1, kind: 'game_finished', name: 'Portal')), 'Portal reached its goal');
       expect(Background.text(const RemoteEvent(seq: 1, kind: 'achievements_finished')), 'Achievements finished – nothing left to do');
       expect(Background.text(const RemoteEvent(seq: 1, kind: 'playtime_started')), isNull);
+      expect(Background.text(RemoteEvent.fromJson(const {'seq': 1, 'kind': 'notice', 'title': 'x', 'text': 'Winter Sale'})), 'Winter Sale');
+      expect(Background.text(const RemoteEvent(seq: 1, kind: 'notice')), isNull);
     });
   });
 
