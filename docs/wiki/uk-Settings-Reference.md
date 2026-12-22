@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | цільовий час, 0 = без цілі |
 | `hours_per_game` | 12 | верхня межа за прохід, 0 = немає |
 | `max_parallel` | 30 | ігор одночасно (1–32) |
+| `slot_share` | вимк. | Використовувати вільні місця досягнень для часу гри |
+| `slot_share_total` | 32 | Місця для обох режимів разом (1–32) |
+| `slot_share_pick` | `most_left` | Яка гра поступається місцем: `most_left` = Найдалі від цілі / `least_left` = Найближче до цілі / `newest` = Запущена останньою / `longest_run` = Працює найдовше |
+| `slot_share_same_game` | увімк. | Якщо гра, що чекає, сама зараз запущена, вона використовує своє місце |
+| `slot_share_resume` | `first` | Призупинені ігри продовжуються: `first` = першими, раніше за всі інші / `queue` = у звичайному порядку |
+| `slot_share_batch` | 1 | Поступатися місцем, коли чекає стільки ігор |
+| `slot_share_wait_minutes` | 60 | … або після стількох хвилин очікування (0 = ніколи) |
+| `slot_share_keep_minutes` | 5 | Не призупиняти ігри, що закінчаться за (хвилин) |
+| `slot_share_min_run_minutes` | 0 | Кожна гра працює щонайменше (хвилин) |
+| `slot_share_return_seconds` | 30 | Повернути місце через (секунд) |
+| `slot_share_slow_minutes` | 30 | Відкриття вважається повільним від (хвилин на гру) |
+| `slot_share_slow_max` | 0 | Повільних відкриттів одночасно (0 = без окремої межі) |
 | `playtime_order` | `least_left` | порядок |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / порожньо | ціль «ціна за годину» |

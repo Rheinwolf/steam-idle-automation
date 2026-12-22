@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.6.6] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
+
 ## [1.6.5] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

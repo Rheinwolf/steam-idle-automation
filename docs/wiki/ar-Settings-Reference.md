@@ -63,6 +63,18 @@
 | `skip_above_hours` | 100 | وقت اللعب المستهدف، 0 = بلا هدف |
 | `hours_per_game` | 12 | الحد الأعلى لكل تشغيل، 0 = بلا حد |
 | `max_parallel` | 30 | ألعاب في آن واحد (1–32) |
+| `slot_share` | معطّل | استخدام أماكن الإنجازات الفارغة لوقت اللعب |
+| `slot_share_total` | 32 | الأماكن للوضعين معًا (1–32) |
+| `slot_share_pick` | `most_left` | أي لعبة تفسح المكان: `most_left` = الأبعد عن هدفها / `least_left` = الأقرب إلى هدفها / `newest` = آخر لعبة بدأت / `longest_run` = الأطول تشغيلًا |
+| `slot_share_same_game` | مفعّل | إذا كانت اللعبة المنتظرة قيد التشغيل فإنها تستخدم مكانها |
+| `slot_share_resume` | `first` | متابعة الألعاب المتوقفة: `first` = أولًا قبل كل الألعاب الأخرى / `queue` = بالترتيب العادي |
+| `slot_share_batch` | 1 | إفساح المكان عند انتظار هذا العدد من الألعاب |
+| `slot_share_wait_minutes` | 60 | … أو بعد هذا العدد من دقائق الانتظار (0 = أبدًا) |
+| `slot_share_keep_minutes` | 5 | عدم إيقاف الألعاب التي تنتهي خلال (دقائق) |
+| `slot_share_min_run_minutes` | 0 | تشغيل كل لعبة على الأقل (دقائق) |
+| `slot_share_return_seconds` | 30 | إعادة المكان بعد (ثوانٍ) |
+| `slot_share_slow_minutes` | 30 | يُعد الفتح بطيئًا بدءًا من (دقائق لكل لعبة) |
+| `slot_share_slow_max` | 0 | عمليات الفتح البطيئة معًا (0 = بلا حد خاص) |
 | `playtime_order` | `least_left` | الترتيب |
 | `target_mode` | `hours` | ‏`hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |

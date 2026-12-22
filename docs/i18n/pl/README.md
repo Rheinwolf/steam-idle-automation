@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 1.6.3 | Zarządzanie zrzutami (kopia, przywracanie, eksport, dodawanie) i plikami Warsztatu, także resztkami po odinstalowanych grach | ✅ |
 | 1.6.4 | Cel „tak długo, jak trwa ukończenie gry” (IGDB lub własne czasy) z kolumną w bibliotece | ✅ |
 | 1.6.5 | Najszybsze 100 % w bibliotece, szukanie poradnika do każdego osiągnięcia, wykres twoich odblokowań | ✅ |
+| 1.6.6 | Wykorzystuj wolne miejsca osiągnięć na czas gry | ✅ |
 
 ## Społeczność
 

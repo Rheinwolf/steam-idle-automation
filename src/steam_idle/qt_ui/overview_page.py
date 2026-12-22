@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import beat_times, config as cfg, game_cheats
+from .. import beat_times, config as cfg, game_cheats, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
@@ -125,7 +125,7 @@ class OverviewPage(QWidget):
         self.slots = SpinBox(self)
         self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
         self.slots.setFixedWidth(130)
-        self.slots.valueChanged.connect(lambda v: self.win.set_option(SLOT_KEYS[self.mode], int(v)))
+        self.slots.valueChanged.connect(lambda v: self.win.set_option(self._slots_key(), int(v)))
         run.addWidget(self.slots_label)
         run.addWidget(self.slots)
         run.addStretch(1)
@@ -452,6 +452,10 @@ class OverviewPage(QWidget):
         self._sync_mode_boxes()
         self.apply_search()
 
+    def _slots_key(self) -> str:
+        """With shared places the number of all places counts, not the fixed one for playtime."""
+        return slot_share.slots_key(self.win.settings) if self.mode == PLAYTIME else SLOT_KEYS[self.mode]
+
     def _sync_mode_boxes(self) -> None:
         """Order list and number of games at once belong to the shown mode."""
         s, t = self.win.settings, self.win.t
@@ -464,7 +468,7 @@ class OverviewPage(QWidget):
             self.order.addItems([t(prefix + o) for o in orders])
         value = getattr(s, key)
         self.order.setCurrentIndex(orders.index(value) if value in orders else 0)
-        self.slots.setValue(getattr(s, SLOT_KEYS[self.mode]))
+        self.slots.setValue(getattr(s, self._slots_key()))
         for w in (self.order, self.slots):
             w.blockSignals(False)
         self.slots_label.setText(t("achievements_max_parallel") + ":")

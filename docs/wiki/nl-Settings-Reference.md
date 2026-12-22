@@ -63,6 +63,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `skip_above_hours` | 100 | doel-speeltijd, 0 = geen doel |
 | `hours_per_game` | 12 | bovengrens per run, 0 = geen |
 | `max_parallel` | 30 | tegelijk (1–32) |
+| `slot_share` | uit | Vrije achievement-plekken voor speeltijd gebruiken |
+| `slot_share_total` | 32 | Plekken voor beide modi samen (1–32) |
+| `slot_share_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
+| `slot_share_same_game` | aan | Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek |
+| `slot_share_resume` | `first` | Gepauzeerde spellen gaan verder: `first` = als eerste, vóór alle andere / `queue` = in de normale volgorde |
+| `slot_share_batch` | 1 | Plaatsmaken zodra zoveel spellen wachten |
+| `slot_share_wait_minutes` | 60 | … of na zoveel minuten wachten (0 = nooit) |
+| `slot_share_keep_minutes` | 5 | Spellen niet pauzeren die klaar zijn binnen (minuten) |
+| `slot_share_min_run_minutes` | 0 | Elk spel minstens laten draaien (minuten) |
+| `slot_share_return_seconds` | 30 | Plek teruggeven na (seconden) |
+| `slot_share_slow_minutes` | 30 | Ontgrendelen geldt als traag vanaf (minuten per spel) |
+| `slot_share_slow_max` | 0 | Trage ontgrendelingen tegelijk (0 = geen eigen limiet) |
 | `playtime_order` | `least_left` | volgorde |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leeg | doel prijs per uur |

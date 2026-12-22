@@ -281,6 +281,7 @@ steam-idle serve playtime
 | 1.6.3 | Gérer les captures d'écran (sauvegarder, restaurer, exporter, ajouter) et les fichiers du Workshop, restes de jeux désinstallés compris | ✅ |
 | 1.6.4 | Objectif « aussi longtemps qu'il faut pour finir le jeu » (IGDB ou temps personnels) avec colonne dans la bibliothèque | ✅ |
 | 1.6.5 | 100 % les plus rapides de la bibliothèque, recherche de guide pour chaque succès, graphique de tes déblocages | ✅ |
+| 1.6.6 | Utiliser les places de succès libres pour le temps de jeu | ✅ |
 
 ## Communauté
 

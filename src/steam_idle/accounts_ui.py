@@ -359,6 +359,7 @@ class AccountsMixin:
                 v[key].set(value)
         self._restore_target_form(self._target_signature())
         self._pace_reload()
+        self._share_reload()
         if "name_filter" in v:      # last: its trace reads the other filters
             v["name_filter"].set(name_filter)
         price_target.clear()

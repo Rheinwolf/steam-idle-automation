@@ -63,6 +63,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `skip_above_hours` | 100 | docelowy czas gry, 0 = brak celu |
 | `hours_per_game` | 12 | limit na sesję, 0 = brak |
 | `max_parallel` | 30 | jednocześnie (1–32) |
+| `slot_share` | wył. | Wykorzystuj wolne miejsca osiągnięć na czas gry |
+| `slot_share_total` | 32 | Miejsca dla obu trybów razem (1–32) |
+| `slot_share_pick` | `most_left` | Która gra zwalnia miejsce: `most_left` = Najdalej od celu / `least_left` = Najbliżej celu / `newest` = Uruchomiona ostatnio / `longest_run` = Działa najdłużej |
+| `slot_share_same_game` | wł. | Jeśli czekająca gra sama właśnie działa, używa własnego miejsca |
+| `slot_share_resume` | `first` | Wstrzymane gry są wznawiane: `first` = jako pierwsze, przed wszystkimi innymi / `queue` = w zwykłej kolejności |
+| `slot_share_batch` | 1 | Zwolnij miejsce, gdy czeka tyle gier |
+| `slot_share_wait_minutes` | 60 | … lub po tylu minutach czekania (0 = nigdy) |
+| `slot_share_keep_minutes` | 5 | Nie wstrzymuj gier, które skończą się w ciągu (minut) |
+| `slot_share_min_run_minutes` | 0 | Każda gra działa co najmniej (minut) |
+| `slot_share_return_seconds` | 30 | Oddaj miejsce po (sekundach) |
+| `slot_share_slow_minutes` | 30 | Odblokowywanie uznaje się za wolne od (minut na grę) |
+| `slot_share_slow_max` | 0 | Wolne odblokowania naraz (0 = bez osobnego limitu) |
 | `playtime_order` | `least_left` | kolejność |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |

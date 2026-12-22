@@ -63,6 +63,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `skip_above_hours` | 100 | ore obiettivo, 0 = nessun obiettivo |
 | `hours_per_game` | 12 | limite per sessione, 0 = nessuno |
 | `max_parallel` | 30 | giochi contemporanei (1–32) |
+| `slot_share` | no | Usa i posti achievement liberi per il tempo di gioco |
+| `slot_share_total` | 32 | Posti per entrambe le modalità insieme (1–32) |
+| `slot_share_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
+| `slot_share_same_game` | sì | Se il gioco in attesa è già in esecuzione, usa il proprio posto |
+| `slot_share_resume` | `first` | I giochi in pausa riprendono: `first` = per primi, prima di tutti gli altri / `queue` = nell'ordine normale |
+| `slot_share_batch` | 1 | Fai posto quando attendono tanti giochi |
+| `slot_share_wait_minutes` | 60 | … o dopo tanti minuti di attesa (0 = mai) |
+| `slot_share_keep_minutes` | 5 | Non mettere in pausa i giochi che finiscono entro (minuti) |
+| `slot_share_min_run_minutes` | 0 | Lascia in esecuzione ogni gioco almeno (minuti) |
+| `slot_share_return_seconds` | 30 | Restituisci il posto dopo (secondi) |
+| `slot_share_slow_minutes` | 30 | Lo sblocco è considerato lento da (minuti per gioco) |
+| `slot_share_slow_max` | 0 | Sblocchi lenti contemporanei (0 = nessun limite proprio) |
 | `playtime_order` | `least_left` | ordine |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vuoto | obiettivo prezzo all'ora |

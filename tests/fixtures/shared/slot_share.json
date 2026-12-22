@@ -1,0 +1,866 @@
+{
+ "defaults": {
+  "slot_share": false,
+  "slot_share_total": 32,
+  "slot_share_pick": "most_left",
+  "slot_share_same_game": true,
+  "slot_share_resume": "first",
+  "slot_share_batch": 1,
+  "slot_share_wait_minutes": 60.0,
+  "slot_share_keep_minutes": 5.0,
+  "slot_share_min_run_minutes": 0.0,
+  "slot_share_return_seconds": 30.0,
+  "slot_share_slow_minutes": 30.0,
+  "slot_share_slow_max": 0
+ },
+ "normalized": [
+  [
+   {},
+   {
+    "slot_share": false,
+    "slot_share_total": 32,
+    "slot_share_pick": "most_left",
+    "slot_share_same_game": true,
+    "slot_share_resume": "first",
+    "slot_share_batch": 1,
+    "slot_share_wait_minutes": 60.0,
+    "slot_share_keep_minutes": 5.0,
+    "slot_share_min_run_minutes": 0.0,
+    "slot_share_return_seconds": 30.0,
+    "slot_share_slow_minutes": 30.0,
+    "slot_share_slow_max": 0
+   }
+  ],
+  [
+   {
+    "slot_share": true,
+    "slot_share_total": 99,
+    "slot_share_pick": "x",
+    "slot_share_batch": 0,
+    "slot_share_keep_minutes": "7.5",
+    "slot_share_slow_max": null,
+    "slot_share_resume": "queue"
+   },
+   {
+    "slot_share": true,
+    "slot_share_total": 32,
+    "slot_share_pick": "most_left",
+    "slot_share_same_game": true,
+    "slot_share_resume": "queue",
+    "slot_share_batch": 1,
+    "slot_share_wait_minutes": 60.0,
+    "slot_share_keep_minutes": 7.5,
+    "slot_share_min_run_minutes": 0.0,
+    "slot_share_return_seconds": 30.0,
+    "slot_share_slow_minutes": 30.0,
+    "slot_share_slow_max": 0
+   }
+  ],
+  [
+   {
+    "slot_share": "yes",
+    "slot_share_total": 0
+   },
+   {
+    "slot_share": false,
+    "slot_share_total": 1,
+    "slot_share_pick": "most_left",
+    "slot_share_same_game": true,
+    "slot_share_resume": "first",
+    "slot_share_batch": 1,
+    "slot_share_wait_minutes": 60.0,
+    "slot_share_keep_minutes": 5.0,
+    "slot_share_min_run_minutes": 0.0,
+    "slot_share_return_seconds": 30.0,
+    "slot_share_slow_minutes": 30.0,
+    "slot_share_slow_max": 0
+   }
+  ]
+ ],
+ "limits": [
+  [
+   32,
+   0,
+   0,
+   32
+  ],
+  [
+   32,
+   0,
+   2,
+   30
+  ],
+  [
+   30,
+   2,
+   1,
+   27
+  ],
+  [
+   4,
+   3,
+   5,
+   0
+  ]
+ ],
+ "picks": [
+  {
+   "options": {},
+   "count": 1,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    13
+   ]
+  },
+  {
+   "options": {},
+   "count": 2,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    13,
+    14
+   ]
+  },
+  {
+   "options": {},
+   "count": 9,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    13,
+    14,
+    10,
+    11
+   ]
+  },
+  {
+   "options": {
+    "slot_share_pick": "least_left"
+   },
+   "count": 1,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    11
+   ]
+  },
+  {
+   "options": {
+    "slot_share_pick": "newest"
+   },
+   "count": 2,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    13,
+    14
+   ]
+  },
+  {
+   "options": {
+    "slot_share_pick": "longest_run"
+   },
+   "count": 1,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    10
+   ]
+  },
+  {
+   "options": {
+    "slot_share_keep_minutes": 0,
+    "slot_share_pick": "least_left"
+   },
+   "count": 1,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    12
+   ]
+  },
+  {
+   "options": {
+    "slot_share_min_run_minutes": 60
+   },
+   "count": 3,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    10
+   ]
+  },
+  {
+   "options": {},
+   "count": 1,
+   "wanted": [
+    12
+   ],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    12
+   ]
+  },
+  {
+   "options": {},
+   "count": 0,
+   "wanted": [
+    12
+   ],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    12
+   ]
+  },
+  {
+   "options": {
+    "slot_share_same_game": false
+   },
+   "count": 1,
+   "wanted": [
+    12
+   ],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": [
+    13
+   ]
+  },
+  {
+   "options": {},
+   "count": 0,
+   "wanted": [],
+   "games": [
+    [
+     10,
+     36000,
+     7200,
+     false
+    ],
+    [
+     11,
+     600,
+     3000,
+     false
+    ],
+    [
+     12,
+     120,
+     9000,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ],
+    [
+     14,
+     36000,
+     100,
+     false
+    ]
+   ],
+   "pick": []
+  }
+ ],
+ "loans": [
+  {
+   "name": "borrow at once, give back after the delay",
+   "options": {},
+   "limit": 2,
+   "steps": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     5,
+     2
+    ],
+    [
+     3,
+     2,
+     3,
+     2
+    ],
+    [
+     60,
+     2,
+     0,
+     2
+    ],
+    [
+     70,
+     1,
+     0,
+     2
+    ],
+    [
+     99,
+     1,
+     0,
+     2
+    ],
+    [
+     101,
+     1,
+     0,
+     1
+    ],
+    [
+     110,
+     0,
+     0,
+     1
+    ],
+    [
+     141,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "new games during the delay keep the place",
+   "options": {},
+   "limit": 1,
+   "steps": [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     5,
+     1,
+     0,
+     1
+    ],
+    [
+     10,
+     0,
+     0,
+     1
+    ],
+    [
+     30,
+     0,
+     1,
+     1
+    ],
+    [
+     35,
+     1,
+     0,
+     1
+    ],
+    [
+     40,
+     0,
+     0,
+     1
+    ],
+    [
+     69,
+     0,
+     0,
+     1
+    ],
+    [
+     71,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "wait for a full batch",
+   "options": {
+    "slot_share_batch": 3
+   },
+   "limit": 2,
+   "steps": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     100,
+     0,
+     2,
+     0
+    ],
+    [
+     200,
+     0,
+     3,
+     2
+    ],
+    [
+     210,
+     2,
+     1,
+     2
+    ],
+    [
+     300,
+     1,
+     0,
+     2
+    ],
+    [
+     331,
+     0,
+     0,
+     0
+    ],
+    [
+     400,
+     0,
+     0,
+     0
+    ],
+    [
+     431,
+     0,
+     0,
+     0
+    ],
+    [
+     440,
+     0,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "a small batch gets its turn after the waiting time",
+   "options": {
+    "slot_share_batch": 10,
+    "slot_share_wait_minutes": 5
+   },
+   "limit": 4,
+   "steps": [
+    [
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     299,
+     0,
+     2,
+     0
+    ],
+    [
+     300,
+     0,
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "without a waiting time only the full batch counts",
+   "options": {
+    "slot_share_batch": 10,
+    "slot_share_wait_minutes": 0
+   },
+   "limit": 4,
+   "steps": [
+    [
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     99999,
+     0,
+     9,
+     0
+    ],
+    [
+     100000,
+     0,
+     10,
+     4
+    ]
+   ]
+  },
+  {
+   "name": "more running than allowed is counted too",
+   "options": {},
+   "limit": 1,
+   "steps": [
+    [
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     1,
+     3,
+     0,
+     3
+    ]
+   ]
+  }
+ ]
+}

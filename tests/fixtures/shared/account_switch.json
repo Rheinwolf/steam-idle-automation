@@ -106,7 +106,19 @@
    "beat_min_hours",
    "beat_max_hours",
    "beat_min_reports",
-   "beat_missing"
+   "beat_missing",
+   "slot_share",
+   "slot_share_total",
+   "slot_share_pick",
+   "slot_share_same_game",
+   "slot_share_resume",
+   "slot_share_batch",
+   "slot_share_wait_minutes",
+   "slot_share_keep_minutes",
+   "slot_share_min_run_minutes",
+   "slot_share_return_seconds",
+   "slot_share_slow_minutes",
+   "slot_share_slow_max"
   ],
   "library": [
    "excluded",

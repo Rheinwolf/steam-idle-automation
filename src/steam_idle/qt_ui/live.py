@@ -18,7 +18,7 @@ from typing import Any, Callable, Iterable, Optional
 from PySide6.QtCore import QObject, Signal
 
 from .. import (beat_times, card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, safe_store,
-               steam_state)
+               slot_share, steam_state)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
 from ..engine_accounts import AccountsMixin
@@ -533,7 +533,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
 
     # -- picture for the window ---------------------------------------------------
     def _run_state(self, mode: str, snap) -> RunState:
-        slots = self.settings.max_parallel if mode == PLAYTIME else self.settings.achievements_max_parallel
+        slots = slot_share.playtime_slots(self.settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
             kept = self._handed_over(mode)
@@ -554,10 +554,10 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
                                 if s.auto_refresh_minutes > 0 else None)
         ach = mode == ACHIEVEMENTS
         fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
-            else (estimate_playtime_eta, self.done, s.max_parallel)
+            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(s))
         others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
         est = fn(self._wanted_games(self.games), done, s, snap, snap is not None, self.eta_stats,
-                 effective_parallel=min(limit, max(1, STEAM_PARALLEL_LIMIT - others)), inflow=self._inflow())
+                 effective_parallel=min(limit, max(1, slot_share.pool_size(s) - others)), inflow=self._inflow())
         return mode_text(self.t, est, ach)
 
     def _total(self, snap_p, snap_a) -> EtaText:
@@ -574,7 +574,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
         pt = playtime_load(self._wanted_games(games or []), self.done, s, snap_p, True, self.eta_stats) \
             if snap_p is not None else None
         self._total_text = total_text(self.t, self.eta_stats, free_load(est), ach, pt,
-                                      max(1, STEAM_PARALLEL_LIMIT - others), any(running),
+                                      max(1, slot_share.pool_size(s) - others), any(running),
                                       est.confidence if est is not None else None)
         self._total_for, self._total_until = running, now + 10.0
         return self._total_text

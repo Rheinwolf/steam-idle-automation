@@ -63,6 +63,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `skip_above_hours` | 100 | target playtime, 0 = no target |
 | `hours_per_game` | 12 | upper limit per run, 0 = none |
 | `max_parallel` | 30 | games at once (1–32) |
+| `slot_share` | off | Use free achievement places for playtime |
+| `slot_share_total` | 32 | Places for both modes together (1–32) |
+| `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
+| `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
+| `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
+| `slot_share_batch` | 1 | Make room once this many games wait |
+| `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
+| `slot_share_keep_minutes` | 5 | Do not pause games that finish within (minutes) |
+| `slot_share_min_run_minutes` | 0 | Let every game run at least (minutes) |
+| `slot_share_return_seconds` | 30 | Give the place back after (seconds) |
+| `slot_share_slow_minutes` | 30 | Unlocking counts as slow from (minutes per game) |
+| `slot_share_slow_max` | 0 | Slow unlocks at the same time (0 = no extra limit) |
 | `playtime_order` | `least_left` | order |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |

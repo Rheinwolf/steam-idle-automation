@@ -27,7 +27,7 @@ from typing import Any, Callable, Optional
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
                control, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, safe_store,
-               schedule, steam_state)
+               schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
@@ -550,12 +550,12 @@ class Engine:
             if not sel.todo:
                 self.log(t("standby_started_playtime"))
             elif is_endless_mode(s):
-                self.log(t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
+                self.log(t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
             elif s.skip_above_hours > 0:
                 key = "started_target_unlimited" if s.hours_per_game <= 0 else "started_target"
-                self.log(t(key, todo=len(sel.todo), parallel=s.max_parallel, target=f"{s.skip_above_hours:g}"))
+                self.log(t(key, todo=len(sel.todo), parallel=slot_share.playtime_slots(s), target=f"{s.skip_above_hours:g}"))
             else:
-                self.log(t("started", todo=len(sel.todo), parallel=s.max_parallel, hours=f"{s.hours_per_game:g}"))
+                self.log(t("started", todo=len(sel.todo), parallel=slot_share.playtime_slots(s), hours=f"{s.hours_per_game:g}"))
             extra: dict = {"allow_achievements": False, "mode": MODE_IDLE}
             done = self.done
         else:
@@ -880,7 +880,7 @@ class Engine:
             "playtime": {
                 "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
-                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": s.max_parallel,
+                "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": slot_share.playtime_slots(s),
                 "standby": bool(snap_p and snap_p.waiting_for_games)},
             "achievements": {
                 "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
@@ -944,8 +944,9 @@ class Engine:
                 value = max(1, min(int(body.get("value")), cfg.STEAM_PARALLEL_LIMIT))  # type: ignore[arg-type]
             except (TypeError, ValueError):
                 return {"ok": False, "error": "value"}
-            self.options.overrides.pop("max_parallel", None)
-            self._store(max_parallel=value)
+            key = slot_share.slots_key(self.settings)
+            self.options.overrides.pop(key, None)
+            self._store(**{key: value})
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action == "game_toggle":
             return self._toggle(body)

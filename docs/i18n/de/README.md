@@ -286,6 +286,7 @@ steam-idle serve playtime
 | 1.6.3 | Screenshots verwalten (sichern, zurückholen, exportieren, hinzufügen) und Workshop-Dateien samt Resten deinstallierter Spiele | ✅ |
 | 1.6.4 | Idle-Ziel „so lange, wie man zum Durchspielen braucht“ (IGDB oder eigene Zeiten) mit Spalte in der Bibliothek | ✅ |
 | 1.6.5 | Schnellste 100 % in der Bibliothek, Anleitungssuche für jedes Achievement, Diagramm deiner Freischaltungen | ✅ |
+| 1.6.6 | Freie Achievement-Plätze für Spielzeit nutzen | ✅ |
 
 ## Community
 

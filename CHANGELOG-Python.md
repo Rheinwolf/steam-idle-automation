@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.6.6] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +20 (`tests/test_slot_share.py`)
+
 ## [1.6.5] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).
