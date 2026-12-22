@@ -2420,4 +2420,7 @@ const Map<String, String> nlTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Je ontgrendeltempo is traag: een geleende plek blijft per spel ongeveer {time} bezet (voorbeeld: 40 achievements).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} pauzeert om plaats te maken voor achievements en gaat daarna verder.',
+  'wird übernommen': 'wordt overgenomen',
+  '↻ {0} laufen – wird übernommen': '↻ {0} draaien – wordt overgenomen',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} game(s) draaien door en worden nu overgenomen van de vorige versie …',
 };

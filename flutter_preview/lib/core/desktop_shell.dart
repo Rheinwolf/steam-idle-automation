@@ -41,6 +41,38 @@ abstract class DesktopShellHost {
   Future<void> startAchievementsAsked();
 }
 
+/// The real window. window_manager multiplies by the scaling of the monitor the window is on
+/// right now; undone here, so every number is a real pixel on Windows.
+class _RealWindow implements WindowPort {
+  static double get ratio => Platform.isWindows ? windowManager.getDevicePixelRatio() : 1;
+
+  static List<int> _list(Rect b, double r) =>
+      [(b.left * r).round(), (b.top * r).round(), (b.width * r).round(), (b.height * r).round()];
+
+  @override
+  Future<List<int>> bounds() async {
+    final r = ratio; // the same one window_manager sends along
+    return _list(await windowManager.getBounds(), r);
+  }
+
+  @override
+  Future<void> setBounds(List<int> v) {
+    final r = ratio;
+    // + 0.01: window_manager cuts the decimals off
+    double d(int px) => (px + (px < 0 ? -0.01 : 0.01)) / r;
+    return windowManager.setBounds(Rect.fromLTWH(d(v[0]), d(v[1]), d(v[2]), d(v[3])));
+  }
+
+  @override
+  Future<bool> isMaximized() => windowManager.isMaximized();
+  @override
+  Future<void> maximize() => windowManager.maximize();
+  @override
+  Future<void> unmaximize() => windowManager.unmaximize();
+  @override
+  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 120));
+}
+
 class DesktopShell with WindowListener, TrayListener {
   DesktopShell(this.host);
 
@@ -50,7 +82,9 @@ class DesktopShell with WindowListener, TrayListener {
   bool inTray = false;
   bool _fullscreen = false;
   bool _quitting = false;
-  Rect? _normal;
+  List<int>? _normal; // [x, y, w, h] of the window when neither maximized nor fullscreen
+  bool _restoring = false;
+  final WindowPort _window = _RealWindow();
   Timer? _timer;
   String _lastTip = '';
 
@@ -99,29 +133,41 @@ class DesktopShell with WindowListener, TrayListener {
     final primary = await screenRetriever.getPrimaryDisplay();
     return [
       for (final d in displays)
-        MonitorBox(
-          (d.visiblePosition?.dx ?? 0).round(),
-          (d.visiblePosition?.dy ?? 0).round(),
-          (d.visibleSize ?? d.size).width.round(),
-          (d.visibleSize ?? d.size).height.round(),
-          primary: d.id == primary.id,
-          name: (d.name ?? d.id).toString(),
-        )
+        _box(d, primary: Platform.isWindows ? d.name == primary.name : d.id == primary.id)
     ];
+  }
+
+  MonitorBox _box(Display d, {required bool primary}) {
+    final s = Platform.isWindows ? (d.scaleFactor ?? 1).toDouble() : 1.0;
+    int px(double v) => (v * s).round();
+    return MonitorBox(
+      px(d.visiblePosition?.dx ?? 0),
+      px(d.visiblePosition?.dy ?? 0),
+      px((d.visibleSize ?? d.size).width),
+      px((d.visibleSize ?? d.size).height),
+      primary: primary,
+      name: (d.name ?? d.id).toString(),
+      scale: s,
+    );
   }
 
   Future<void> _restore() async {
     try {
-      final saved = WindowState.fromJson(await SafeStore.readJson(_file));
-      if (saved == null) return;
-      final (r, mon, how) = restoreRect(saved, await _monitors(), minW: 900, minH: 600);
-      await windowManager.setBounds(Rect.fromLTWH(r[0].toDouble(), r[1].toDouble(), r[2].toDouble(), r[3].toDouble()));
-      _normal = Rect.fromLTWH(r[0].toDouble(), r[1].toDouble(), r[2].toDouble(), r[3].toDouble());
-      DebugLogger.instance.info('window', 'restored ${saved.state} at ${r.join(',')} on ${mon.name} ($how)');
-      if (saved.state == 'zoomed') await windowManager.maximize();
+      final file = WindowState.fromJson(await SafeStore.readJson(_file));
+      if (file == null) return;
+      final monitors = await _monitors();
+      final saved = Platform.isWindows ? file.toPixels(monitors) : file;
+      final (r, mon, how) = restoreRect(saved, monitors, minW: 900, minH: 600);
+      _restoring = true;
+      final ok = await placeWindow(_window, r, mon, monitors, maximized: saved.state == 'zoomed');
+      _normal = r;
+      DebugLogger.instance.info(
+          'window', 'restored ${saved.state} at ${r.join(',')} on ${mon.name} ($how${ok ? '' : ', not where it should be'})');
       if (saved.state == 'fullscreen') await _setFullscreen(true);
     } catch (e) {
       DebugLogger.instance.warn('window', 'could not restore the window position: $e');
+    } finally {
+      _restoring = false;
     }
   }
 
@@ -132,26 +178,30 @@ class DesktopShell with WindowListener, TrayListener {
   }
 
   Future<void> _trackNormal() async {
-    if (!_ready || inTray) return;
+    if (!_ready || inTray || _restoring) return;
     try {
       if (await _stateName() != 'normal' || await windowManager.isMinimized()) return;
-      final b = await windowManager.getBounds();
-      if (b.width >= 200 && b.height >= 150) _normal = b;
+      final b = await _window.bounds();
+      if (b[2] >= 200 && b[3] >= 150) _normal = b;
     } catch (_) {}
   }
 
   Future<void> saveWindow() async {
     if (!_ready || !host.rememberWindow || inTray) return;
     try {
-      final b = _normal ?? await windowManager.getBounds();
       final monitors = await _monitors();
-      final m = monitorOf(b.left.round(), b.top.round(), b.width.round(), b.height.round(), monitors);
+      final state = await _stateName();
+      final now = await _window.bounds();
+      final minimized = await windowManager.isMinimized(); // parked far outside every monitor
+      final b = state == 'normal' || minimized ? (_normal ?? now) : followMonitor(_normal ?? now, now, monitors);
+      final m = monitorOf(b[0], b[1], b[2], b[3], monitors);
       final st = WindowState(
-        x: b.left.round(),
-        y: b.top.round(),
-        w: b.width.round(),
-        h: b.height.round(),
-        state: await _stateName(),
+        x: b[0],
+        y: b[1],
+        w: b[2],
+        h: b[3],
+        state: state,
+        pixels: Platform.isWindows,
         monitor: m?.name ?? '',
         monitorRect: m == null ? const [] : [m.x, m.y, m.w, m.h],
       );

@@ -2420,4 +2420,7 @@ const Map<String, String> koTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32자리가 모두 사용 중입니다. 직접 시작한 게임은 플레이 시간이 기록되지 않습니다. 수를 줄이거나 직접 플레이할 때 일시 정지를 켜세요.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': '해제 속도가 느립니다. 빌려준 자리는 게임당 약 {time} 동안 사용됩니다(예: 도전 과제 40개).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name}: 도전 과제에 자리를 내주려고 일시 정지했으며 이후 계속됩니다.',
+  'wird übernommen': '이어받는 중',
+  '↻ {0} laufen – wird übernommen': '↻ {0}개 실행 중 – 이어받는 중',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '게임 {0}개가 계속 실행 중이며 이전 버전에서 이어받고 있습니다…',
 };

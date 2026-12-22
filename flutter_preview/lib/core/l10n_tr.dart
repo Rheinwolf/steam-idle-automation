@@ -2420,4 +2420,7 @@ const Map<String, String> trTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': '32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Açma temposu yavaş: ödünç verilen yer oyun başına yaklaşık {time} dolu kalır (örnek: 40 başarım).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} başarımlara yer açmak için duraklatıldı, sonra devam edecek.',
+  'wird übernommen': 'devralınıyor',
+  '↻ {0} laufen – wird übernommen': '↻ {0} çalışıyor – devralınıyor',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} oyun çalışmaya devam ediyor ve önceki sürümden devralınıyor …',
 };

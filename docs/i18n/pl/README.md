@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 1.6.4 | Cel „tak długo, jak trwa ukończenie gry” (IGDB lub własne czasy) z kolumną w bibliotece | ✅ |
 | 1.6.5 | Najszybsze 100 % w bibliotece, szukanie poradnika do każdego osiągnięcia, wykres twoich odblokowań | ✅ |
 | 1.6.6 | Wykorzystuj wolne miejsca osiągnięć na czas gry | ✅ |
+| 1.6.7 | Program Flutter: gotowy do użycia zaraz po aktualizacji, działające gry pozostają widoczne, okno na właściwym monitorze | ✅ |
 
 ## Społeczność
 

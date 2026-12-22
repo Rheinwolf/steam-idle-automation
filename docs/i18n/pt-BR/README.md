@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 1.6.4 | Objetivo “tempo necessário para zerar o jogo” (IGDB ou tempos próprios) com coluna na biblioteca | ✅ |
 | 1.6.5 | 100 % mais rápidos da biblioteca, busca de guia para cada conquista, gráfico dos seus desbloqueios | ✅ |
 | 1.6.6 | Usar vagas de conquistas livres para tempo de jogo | ✅ |
+| 1.6.7 | Programa Flutter: utilizável logo após uma atualização, jogos em execução sempre visíveis, janela no monitor certo | ✅ |
 
 ## Comunidade
 

@@ -2420,4 +2420,7 @@ const Map<String, String> ptBrTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Seu ritmo de desbloqueio é lento: uma vaga emprestada fica ocupada cerca de {time} por jogo (exemplo: 40 conquistas).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} pausa para dar vaga às conquistas e continua depois.',
+  'wird übernommen': 'assumindo',
+  '↻ {0} laufen – wird übernommen': '↻ {0} rodando – assumindo',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': '{0} jogo(s) continuam rodando e estão sendo assumidos da versão anterior …',
 };

@@ -2420,4 +2420,7 @@ const Map<String, String> ruTexts = {
   'Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.': 'Все 32 места заняты: игра, которую вы запустите сами, не засчитает время. Уменьшите число или включите паузу, когда вы играете.',
   'Dein Freischalt-Tempo ist langsam: Ein geliehener Platz bleibt pro Spiel etwa {time} belegt (Beispiel: 40 Achievements).': 'Темп открытия медленный: одолженное место занято примерно {time} на игру (пример: 40 достижений).',
   '⇄ {name} pausiert, macht Platz für Achievements und läuft danach weiter.': '⇄ {name} приостановлена, чтобы уступить место достижениям, и продолжит потом.',
+  'wird übernommen': 'передача',
+  '↻ {0} laufen – wird übernommen': '↻ Работает: {0} – передача',
+  '{0} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …': 'Игры продолжают работать и передаются из предыдущей версии: {0} …',
 };

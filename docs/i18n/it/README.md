@@ -282,6 +282,7 @@ steam-idle serve playtime
 | 1.6.4 | Obiettivo «quanto serve per finire il gioco» (IGDB o tempi propri) con colonna nella libreria | ✅ |
 | 1.6.5 | 100 % più rapidi della libreria, ricerca di una guida per ogni achievement, grafico dei tuoi sblocchi | ✅ |
 | 1.6.6 | Usa i posti achievement liberi per il tempo di gioco | ✅ |
+| 1.6.7 | Programma Flutter: utilizzabile subito dopo un aggiornamento, giochi in esecuzione sempre visibili, finestra sul monitor giusto | ✅ |
 
 ## Comunità
 

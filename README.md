@@ -294,6 +294,7 @@ steam-idle serve playtime
 | 1.6.4 | Idle target “as long as people need to finish the game” (IGDB or your own times) with a library column | ✅ |
 | 1.6.5 | Quickest 100 % in your library, guide search for every achievement, chart of your unlocks over time | ✅ |
 | 1.6.6 | Use free achievement places for playtime | ✅ |
+| 1.6.7 | Flutter program: usable right after an update, running games stay visible, window opens on the right monitor | ✅ |
 
 ## For developers
 
