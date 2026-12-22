@@ -896,7 +896,7 @@ class StorePictures {
   Map<String, Object> _used = const {};
   DateTime _next = DateTime(0), _moveNext = DateTime(0), _playNext = DateTime(0), _lookNext = DateTime(0), _wishAt = DateTime(0);
   String _why = '';
-  bool _moving = false, _closed = false, _plays = false, _there = false;
+  bool _moving = false, _held = false, _closed = false, _plays = false, _there = false;
   List<int> _wishes = const [];
 
   static String _in(String folder) => '$folder${Platform.pathSeparator}$kStorePictureFile';
@@ -993,7 +993,7 @@ class StorePictures {
   Future<String> _gate(Map<String, Object> o) async {
     if (o['spic_on'] != true) return PicState.off;
     if (o['spic_paused'] == true) return PicState.paused;
-    if (_moving) return PicState.moving;
+    if (_moving || _held) return PicState.moving;
     if (o['spic_scope'] == 'store' && src.catalog() == null) {
       if (!src.catalogOn()) return PicState.catalogOff;
       src.needCatalog();
@@ -1014,6 +1014,12 @@ class StorePictures {
     return '';
   }
 
+  /// v4.2.6: the file is being copied to another folder; load nothing meanwhile.
+  Future<void> hold(bool on) async {
+    _held = on;
+    if (on) await _end();
+  }
+
   bool _ticking = false;
 
   /// Once a second or so: start, stop or leave alone.
@@ -1022,7 +1028,7 @@ class StorePictures {
     _ticking = true;
     try {
       final o = src.options();
-      if (!_moving && !DateTime.now().isBefore(_moveNext)) await _follow();
+      if (!_moving && !_held && !DateTime.now().isBefore(_moveNext)) await _follow();
       final why = await _gate(o);
       if (_closed) return;
       if (why.isNotEmpty) {

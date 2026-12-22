@@ -118,10 +118,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(options['spic_per_second'], 200, reason: 'kept within the limits');
-    await tester.enterText(find.byKey(const ValueKey('spic_folder')), 'not/a/full/path');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-    expect((options['spic_folder'], said.length), ('', 1));
+    expect(find.byKey(const ValueKey('spic_folder')), findsNothing, reason: 'v4.2.6: moved by the card "folders"');
     expect(tester.takeException(), isNull);
   });
 

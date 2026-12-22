@@ -40,6 +40,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `welcome_show` | `first` | Welcome screen: Show the welcome screen: `first` = Only the first time, `always` = At every start, `never` = Never (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | on / on / on / on | Welcome screen: Animations / Opening with the logo / Introduction with four pages / Large words over the pictures (Python, 4.2.7) |
+| `welcome_style` | `wall` | Welcome screen: Background: `wall` = Moving wall of your games, `single` = One large picture at a time, `colors` = Colours only (Python, 4.2.7) |
+| `welcome_pick` | `played` | Welcome screen: Which games: `played` = Most played first, `random` = Random mix (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Welcome screen: Number of pictures / Darken the pictures (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Welcome screen: Speed of the animations (%) / Seconds per word / Pictures per second, at most (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welcome screen: Continue by itself after … seconds (0 = wait for the button) / Never show these games (AppIDs) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |
@@ -155,6 +162,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_count_steam` | on | count like the Steam profile (3.5.2) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (3.6.2) |
 | `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (3.6.2) |
+| `log_dir` | empty | own folder for the log files; empty = data folder (4.2.6) |
+| `move_compare` | `content` | how a moved copy is compared: `content` or `size` (4.2.6) |
+| `move_originals` | `delete` | originals after a move: `delete` or `keep` (4.2.6) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

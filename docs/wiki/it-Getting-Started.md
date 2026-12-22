@@ -9,6 +9,8 @@
 
 Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo pulito e il prossimo avvio riprende da dove eri rimasto.
 
+> 👋 Al primo avvio si apre una schermata di benvenuto: scegli lì lingua, finestra, design e account, guarda la breve introduzione o saltala. La ritrovi in *Impostazioni → Schermata di benvenuto*.
+
 ## Le schede
 
 | Scheda | Cosa contiene |

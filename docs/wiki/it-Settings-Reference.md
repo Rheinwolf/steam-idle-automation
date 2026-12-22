@@ -40,6 +40,13 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
+| `welcome_show` | `first` | Schermata di benvenuto: Mostra la schermata di benvenuto: `first` = Solo la prima volta, `always` = A ogni avvio, `never` = Mai (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | sì / sì / sì / sì | Schermata di benvenuto: Animazioni / Apertura con il logo / Introduzione in quattro pagine / Parole grandi sopra le immagini (Python, 4.2.7) |
+| `welcome_style` | `wall` | Schermata di benvenuto: Sfondo: `wall` = Parete in movimento dei tuoi giochi, `single` = Una grande immagine alla volta, `colors` = Solo colori (Python, 4.2.7) |
+| `welcome_pick` | `played` | Schermata di benvenuto: Quali giochi: `played` = Prima i più giocati, `random` = Misto casuale (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Schermata di benvenuto: Numero di immagini / Scurisci le immagini (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Schermata di benvenuto: Velocità delle animazioni (%) / Secondi per parola / Immagini al secondo, al massimo (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Schermata di benvenuto: Continua da solo dopo … secondi (0 = attendi il pulsante) / Non mostrare mai questi giochi (AppID) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |
@@ -155,6 +162,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (3.6.2) |
+| `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (4.2.6) |
+| `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (4.2.6) |
+| `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (4.2.6) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

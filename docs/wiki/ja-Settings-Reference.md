@@ -40,6 +40,13 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `welcome_show` | `first` | ウェルカム画面: ウェルカム画面を表示: `first` = 初回のみ, `always` = 起動のたびに, `never` = 表示しない (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | オン / オン / オン / オン | ウェルカム画面: アニメーション / ロゴのオープニング / 4ページの紹介 / 画像の上の大きな言葉 (Python, 4.2.7) |
+| `welcome_style` | `wall` | ウェルカム画面: 背景: `wall` = 自分のゲームが動く壁, `single` = 大きな画像を1枚ずつ, `colors` = 色のみ (Python, 4.2.7) |
+| `welcome_pick` | `played` | ウェルカム画面: 表示するゲーム: `played` = よく遊んだ順, `random` = ランダム (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | ウェルカム画面: 画像の数 / 画像を暗くする（%） (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | ウェルカム画面: アニメーションの速さ（%） / 1語あたりの秒数 / 1秒あたりのコマ数（上限） (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | ウェルカム画面: …秒後に自動で進む（0＝ボタンを待つ） / 表示しないゲーム（AppID） (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
@@ -155,6 +162,9 @@
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |
 | `cache_dir` | 空 | 全キャッシュ用の専用フォルダー。空 = `<データフォルダー>\cache` (3.6.2) |
+| `log_dir` | 空 | ログファイル用のフォルダー。空 = データフォルダー (4.2.6) |
+| `move_compare` | `content` | 移動したコピーの比較方法：`content`（内容）または `size`（サイズ） (4.2.6) |
+| `move_originals` | `delete` | 移動後の元ファイル：`delete`（削除）または `keep`（残す） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

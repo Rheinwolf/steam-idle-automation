@@ -10,6 +10,27 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Testler:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
 
+## [4.2.7] – 2026-12-22
+
+### Eklendi – Animasyonlu tanıtımı olan karşılama ekranı
+- **Güzel bir ilk dakika:** açılışta önce logo görünür, sonra kendi kütüphanenin kapakları geçer. Solda dili, pencereyi, tasarımı ve Steam hesabını seçersin; her şey hemen yeni renklerle görünür.
+- **Dört sayfalık tanıtım:** dört küçük animasyonlu sahne programın ne yaptığını gösterir: oyunları çalıştırmak, başarımları açmak, ücretsiz oyunları toplamak, arkana yaslanmak. Tek tıkla geçilir.
+- **Yalnızca bir kez ve asla ayak bağı değil:** programı ilk kez kendin başlattığında açılır, otomatik başlatmada ve güncellemeden sonra açılmaz. *Ayarlar → Karşılama ekranı* onu yeniden gösterir ve 14 seçeneği vardır.
+- **Bilgisayarı yormaz:** resimler yalnızca bilgisayarındaki Steam klasöründen gelir, hiçbir şey indirilmez. Her şey ekran kartı olmadan çizilir, yani oyun katmanları uyumaya devam eder.
+- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+
+## [4.2.6] – 2026-12-22
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
+## [4.2.5] – 2026-12-22
+
+### Düzeltildi – Oynama süresi bir kez sayılıyor
+- **Durdurma veya duraklatmadan sonra:** bir oturum artık Steam'in zaten güncellediği saatlere eklenmiyor. Önceden bu oyunlar bitmiş sayılıyor ve program yeniden başlatılana kadar sonraki başlatmada atlanıyordu.
+- **Testler:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

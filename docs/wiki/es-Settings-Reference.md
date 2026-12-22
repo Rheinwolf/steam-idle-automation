@@ -40,6 +40,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
+| `welcome_show` | `first` | Pantalla de bienvenida: Mostrar la pantalla de bienvenida: `first` = Solo la primera vez, `always` = En cada inicio, `never` = Nunca (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | sí / sí / sí / sí | Pantalla de bienvenida: Animaciones / Apertura con el logotipo / Introducción de cuatro páginas / Palabras grandes sobre las imágenes (Python, 4.2.7) |
+| `welcome_style` | `wall` | Pantalla de bienvenida: Fondo: `wall` = Muro en movimiento con tus juegos, `single` = Una imagen grande cada vez, `colors` = Solo colores (Python, 4.2.7) |
+| `welcome_pick` | `played` | Pantalla de bienvenida: Qué juegos: `played` = Primero los más jugados, `random` = Mezcla al azar (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Pantalla de bienvenida: Número de imágenes / Oscurecer las imágenes (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Pantalla de bienvenida: Velocidad de las animaciones (%) / Segundos por palabra / Imágenes por segundo, como máximo (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Pantalla de bienvenida: Continuar solo tras … segundos (0 = esperar al botón) / No mostrar nunca estos juegos (AppID) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sí | Python: Sensación del deslizamiento: `direct` = Empieza al instante, termina suave (recomendado), `soft` = Empieza y termina suave / Mantener listas las filas dibujadas (desplazamiento más fluido, recomendado) (4.1.5) |
 | `row_numbers` | sí | Python: Numerar las filas de las listas de juegos (solo orientación al desplazarse, no ordena nada) (4.1.9) |
 | `test_appid` | 480 | juego del botón de prueba |
@@ -155,6 +162,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
+| `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |
+| `move_compare` | `content` | cómo se compara una copia movida: `content` (contenido) o `size` (tamaño) (4.2.6) |
+| `move_originals` | `delete` | originales tras mover: `delete` (borrar) o `keep` (conservar) (4.2.6) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

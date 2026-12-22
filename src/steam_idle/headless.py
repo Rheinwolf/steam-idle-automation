@@ -38,7 +38,7 @@ from .library import (Game, LibraryError, apply_achievement_progress, detect_loc
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
-                        is_endless_mode, select_achievement_games, select_games)
+                        is_endless_mode, note_hours, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
 
 PLAYTIME = "playtime"
@@ -95,7 +95,7 @@ class Engine:
         self.steam = steam_state.UNKNOWN
         self.loading = False
         self._seed = random.randrange(1, 2**31)
-        self._session_seconds: dict[int, float] = {}
+        self._session_hours: dict[int, float] = {}  # reached by runs that ended
         self._session_unlocked: dict[int, int] = {}
         self._next_account = 0.0
         self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
@@ -191,6 +191,7 @@ class Engine:
     def run(self) -> int:
         cfg.ensure_data_dir()
         cfg.set_cache_dir(self.settings.cache_dir)
+        cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
         log = get_logger()
         self._sync_secrets()
@@ -298,7 +299,7 @@ class Engine:
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games = None
         family.set_current(family.UNKNOWN, None)
-        self._session_seconds, self._session_unlocked, self._session_totals = {}, {}, {}
+        self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -495,11 +496,10 @@ class Engine:
     def _merge(self, fresh: list[Game]) -> list[Game]:
         """Steam's fresh numbers never fall behind what was idled here (Steam reports late)."""
         old = {g.appid: g for g in self.games or []}
-        seconds, unlocked, totals = self._session_seconds, self._session_unlocked, self._session_totals
-        self._session_seconds, self._session_unlocked, self._session_totals = {}, {}, {}
+        reached, unlocked, totals = self._session_hours, self._session_unlocked, self._session_totals
+        self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         if PLAYTIME in self.runners:
-            for appid, sec in self.runners[PLAYTIME].flush_completed_deltas()[0].items():
-                seconds[appid] = seconds.get(appid, 0.0) + sec
+            note_hours(reached, self.runners[PLAYTIME].flush_completed_deltas()[0])
         if ACHIEVEMENTS in self.runners:
             for appid, n in self.runners[ACHIEVEMENTS].flush_completed_deltas()[1].items():
                 unlocked[appid] = unlocked.get(appid, 0) + n
@@ -512,7 +512,7 @@ class Engine:
                 total = totals.get(g.appid, was.achievements_total if was else None)
             minutes, count = g.playtime_minutes, g.achievements_unlocked
             if was is not None:
-                minutes = max(minutes, was.playtime_minutes + round(seconds.get(g.appid, 0.0) / 60))
+                minutes = max(minutes, was.playtime_minutes, round(reached.get(g.appid, 0.0) * 60))
                 count = max(count, was.achievements_unlocked + unlocked.get(g.appid, 0))
             if total is not None and total >= 0:
                 count = min(count, total)
@@ -667,8 +667,7 @@ class Engine:
             stopped = runner._stop.is_set()
             snap = runner.snapshot()
             if mode == PLAYTIME:
-                for appid, sec in snap.completed.items():
-                    self._session_seconds[appid] = self._session_seconds.get(appid, 0.0) + sec
+                note_hours(self._session_hours, snap.completed)
                 self.log(self.t("stopped_playtime" if stopped else "finished_playtime"))
             else:
                 self.log(self.t("ach_summary", count=runner.unlocked))
@@ -903,7 +902,7 @@ class Engine:
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
         games = self._wanted_games(self.games or [])
-        return (build_view(games, self.settings, self.done, snap_p, self._session_seconds, pt is not None,
+        return (build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
                            random_seed=self._seed),
                 build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
                                        ach is not None, self._session_totals, random_seed=self._seed),

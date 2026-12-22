@@ -10,6 +10,27 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
 
+## [4.2.7] – 2026-12-22
+
+### Dodano – Ekran powitalny z animowanym wprowadzeniem
+- **Ładna pierwsza minuta:** po otwarciu najpierw pojawia się logo, potem przesuwają się okładki z Twojej własnej biblioteki. Po lewej wybierasz język, okno, wygląd i konto Steam, a wszystko od razu widać w nowych kolorach.
+- **Wprowadzenie na czterech stronach:** cztery małe animowane sceny pokazują, co robi program: gry działają, osiągnięcia się odblokowują, darmowe gry wpadają, a Ty odpoczywasz. Jedno kliknięcie je pomija.
+- **Tylko raz i nigdy nie przeszkadza:** otwiera się, gdy pierwszy raz sam uruchamiasz program, nie przy autostarcie i nie po aktualizacji. *Ustawienia → Ekran powitalny* pokazuje go ponownie i ma 14 opcji.
+- **Lekki dla komputera:** obrazki pochodzą tylko z folderu Steam na Twoim komputerze, nic nie jest pobierane. Wszystko jest rysowane bez karty graficznej, więc nakładki gier dalej śpią.
+- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+
+## [4.2.6] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
+## [4.2.5] – 2026-12-22
+
+### Naprawiono – Czas gry jest liczony tylko raz
+- **Po zatrzymaniu lub pauzie:** sesja nie jest już dodawana do godzin, które Steam zdążył zaktualizować. Wcześniej takie gry uchodziły za ukończone i były pomijane przy następnym starcie, aż do ponownego uruchomienia programu.
+- **Testy:** +7 (`tests/test_live_hours.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -15,19 +15,19 @@ from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, LineEdit, MessageBoxBase,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, LineEdit, MessageBoxBase,
                                 PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
                                 TitleLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
                 remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
-                update_auto, update_permission, __version__)
+                update_auto, update_permission, __version__, welcome)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
-from .common import TextDialog, ask, in_background, mnemonic_safe, open_path, plain, tell
+from .common import TextDialog, ask, in_background, mnemonic_safe, plain, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
@@ -36,6 +36,7 @@ from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
 from .part_family import SteamFamily
+from .part_folders import FoldersPart
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -199,48 +200,6 @@ class PaceFriend(Part):
                 self.say(self.state, self.t("pace_ok", name=res[1], n=res[2]))
 
         in_background(self, lambda: up.check_friend(key, text), done)
-
-
-class DataFolder(Part):
-    def build(self) -> None:
-        self.mode = ComboBox(self)
-        self.mode.addItems([plain(self.t("storage_" + m)) for m in cfg.STORAGE_MODES])
-        self.mode.currentIndexChanged.connect(self._chosen)
-        self.row(self.mode, self.button("storage_open", self._open, FIF.FOLDER),
-                 title=plain(self.t("storage_mode")).rstrip(":"))
-        self.path = self.note()
-        self.sync()
-
-    def _open(self) -> None:
-        try:
-            open_path(cfg.DATA_DIR)
-        except OSError as exc:
-            tell(self.win, str(exc), error=True)
-
-    def _chosen(self, i: int) -> None:
-        if i >= 0:
-            mode, custom = cfg.STORAGE_MODES[i], ""
-            if mode == cfg.STORAGE_CUSTOM:
-                custom = self.pick_folder("storage_mode", str(cfg.DATA_DIR))
-            if mode != cfg.STORAGE_CUSTOM or custom:
-                self.choose(mode, custom)
-        self.sync()
-
-    def choose(self, mode: str, custom: str) -> None:
-        if (mode, custom) == cfg.load_storage_choice():
-            return
-        if self.win.live.busy():
-            tell(self.win, self.t("busy"), error=True)
-            return
-        self.win.flush()   # a change that waits for its save belongs into the old folder's file
-        self.win.live.call(lambda: self.win.live.engine.move_data(mode, custom), self, lambda _r: self.sync())
-
-    def sync(self) -> None:
-        mode = cfg.load_storage_choice()[0]
-        self.mode.blockSignals(True)
-        self.mode.setCurrentIndex(cfg.STORAGE_MODES.index(mode) if mode in cfg.STORAGE_MODES else 0)
-        self.mode.blockSignals(False)
-        self.say(self.path, str(cfg.DATA_DIR))
 
 
 class DoneLists(Part):
@@ -721,12 +680,18 @@ class Security(Part):
         self.page.sync()
 
 
+class Welcome(Part):
+    def build(self) -> None:
+        self.row(self.button("wel_replay", welcome.replay, FIF.PLAY))
+
+
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
-    "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
+    "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
+    "welcome": Welcome,
 }

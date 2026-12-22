@@ -9,6 +9,8 @@
 
 Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beendet, und der nächste Start macht dort weiter, wo du aufgehört hast.
 
+> 👋 Beim ersten Start öffnet sich ein Willkommensbildschirm: Wähle dort Sprache, Fenster, Design und Konto, sieh dir die kurze Einführung an oder überspring sie. Du findest ihn wieder unter *Einstellungen → Willkommensbildschirm*.
+
 ## Die Reiter
 
 | Reiter | Was dort ist |

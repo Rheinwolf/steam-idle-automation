@@ -40,6 +40,13 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `welcome_show` | `first` | 欢迎界面: 显示欢迎界面: `first` = 仅第一次, `always` = 每次启动, `never` = 从不 (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | 开 / 开 / 开 / 开 | 欢迎界面: 动画 / 带标志的开场 / 四页介绍 / 图片上的大字 (Python, 4.2.7) |
+| `welcome_style` | `wall` | 欢迎界面: 背景: `wall` = 由你的游戏组成的动态墙, `single` = 每次一张大图, `colors` = 仅颜色 (Python, 4.2.7) |
+| `welcome_pick` | `played` | 欢迎界面: 哪些游戏: `played` = 玩得最多的优先, `random` = 随机混合 (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | 欢迎界面: 图片数量 / 图片变暗（%） (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | 欢迎界面: 动画速度（%） / 每个词的秒数 / 每秒帧数上限 (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 欢迎界面: … 秒后自动继续（0 = 等待按钮） / 从不显示这些游戏（AppID） (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 开 | Python: 滑动手感: `direct` = 立即开始，柔和停下（推荐）, `soft` = 柔和开始，柔和停下 / 保留已绘制的行（滚动更流畅，推荐） (4.1.5) |
 | `row_numbers` | 开 | Python: 为游戏列表的行编号（仅供滚动时参考，不影响排序） (4.1.9) |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
@@ -155,6 +162,9 @@
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (3.6.2) |
+| `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (4.2.6) |
+| `move_compare` | `content` | 移动后的副本如何比较：`content`（内容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移动后的原文件：`delete`（删除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages

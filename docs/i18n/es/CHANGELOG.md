@@ -17,6 +17,18 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Gratis, pero aún no disponible:** esos paquetes se recuerdan y se añaden en cuanto salen. Lo que pasó con el programa cerrado se recupera en el siguiente inicio.
 - **Tú decides:** ocho opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
 
+## [4.2.6] – 2026-12-22
+
+### Nuevo – Un solo lugar para todas las carpetas
+- **Cada carpeta en su propio lugar:** ajustes y progreso, cachés, imágenes de la tienda, copias de partidas, capturas y registros están en una sola vista. Cada una puede tener su propio lugar, o todas van a una sola carpeta. *Predeterminado* devuelve cada una en cualquier momento.
+- **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
+- **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
+
+## [4.2.5] – 2026-12-22
+
+### Corregido – El tiempo de juego se cuenta una sola vez
+- **Tras una actualización:** los juegos que siguen en marcha durante una actualización vuelven a mostrar las horas correctas. Antes, el tiempo ya jugado podía contarse dos veces, y un juego mostraba 29,5 horas aunque solo tenía 22. Los juegos siempre terminaron a su hora; solo fallaba lo que se mostraba. En la aplicación Flutter solo afectaba a juegos iniciados con 0 horas.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corregido – Free Packages tras una actualización

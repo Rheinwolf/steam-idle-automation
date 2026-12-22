@@ -17,6 +17,18 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Gratis, ma non ancora uscito:** questi pacchetti vengono ricordati e aggiunti appena escono. Ciò che è successo a programma chiuso viene recuperato al prossimo avvio.
 - **Decidi tu:** otto opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
 
+## [4.2.6] – 2026-12-22
+
+### Novità – Un unico posto per tutte le cartelle
+- **Ogni cartella al suo posto:** impostazioni e progressi, cache, immagini del negozio, copie dei salvataggi, screenshot e registri stanno in un'unica panoramica. Ognuna può avere un posto tutto suo, oppure tutto va in una sola cartella. *Predefinito* riporta indietro ciascuna in qualsiasi momento.
+- **Copiare, confrontare e solo dopo eliminare:** scegli i nuovi posti e conferma. Il programma copia ogni file, confronta la copia con l'originale e solo dopo elimina l'originale. Se qualcosa va storto, tutto resta dov'era. Per impostazioni e cache il programma si riavvia una volta; i giochi in corso continuano.
+- **Pronto per una reinstallazione:** se la cartella scelta contiene già impostazioni o cache del programma, chiede se usarle o metterle da parte. Così le cache su un'altra unità si possono riutilizzare dopo aver reinstallato Windows.
+
+## [4.2.5] – 2026-12-22
+
+### Corretto – Il tempo di gioco viene contato una sola volta
+- **Dopo un aggiornamento:** i giochi che restano in esecuzione durante un aggiornamento mostrano di nuovo le ore giuste. Prima il tempo già giocato poteva essere contato due volte: un gioco mostrava 29,5 ore anche se ne aveva solo 22. I giochi sono sempre terminati al momento giusto, era sbagliata solo la visualizzazione. Nell'app Flutter riguardava solo i giochi avviati a 0 ore.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corretto – Free Packages dopo un aggiornamento

@@ -237,6 +237,7 @@ LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
 SERVER_STARTS = ("playtime", "achievements", "both", "resume", "none")   # v3.9.8 "steam-idle serve"
+_custom_log_dir = ""
 CLOSE_ACTIONS = ("ask", "tray", "quit")
 # v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
 PROFILE_SCAN_SCOPES = ("library", "catalog")
@@ -307,6 +308,16 @@ def set_cache_dir(custom: str = "") -> Path:
     CACHE_DIR = resolve_cache_dir(_custom_cache_dir)
     FREE_CACHE_FILE = CACHE_DIR / "free_cache.json"
     return CACHE_DIR
+
+
+def set_log_dir(custom: str = "") -> Path:
+    """v4.2.6: write ``steam_idle.log`` to ``custom`` (``""`` = the data folder). Returns the folder."""
+    global LOG_FILE, _custom_log_dir
+    checked = check_cache_dir(custom or "")
+    _custom_log_dir = str(checked) if checked is not None else ""
+    folder = checked if checked is not None else DATA_DIR
+    LOG_FILE = folder / "steam_idle.log"
+    return folder
 
 
 def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
@@ -385,7 +396,7 @@ def set_data_dir(path: Path) -> Path:
     FREE_WATCH_FILE = DATA_DIR / "free_watch.json"
     ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
     LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
-    LOG_FILE = DATA_DIR / "steam_idle.log"
+    set_log_dir(_custom_log_dir)
     WINDOW_FILE = DATA_DIR / "window_python.json"
     set_cache_dir(_custom_cache_dir)
     return DATA_DIR
@@ -554,6 +565,9 @@ class Settings:
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
+    log_dir: str = ""                        # v4.2.6: own folder for steam_idle.log ("" = data folder)
+    move_compare: str = "content"            # v4.2.6: moving folders compares: content (SHA-256) | size
+    move_originals: str = "delete"           # v4.2.6: originals after the comparison: delete | keep
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
@@ -998,6 +1012,22 @@ class Settings:
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
+    # v4.2.7 welcome screen (welcome.DEFAULTS explains every key)
+    welcome_show: str = "first"
+    welcome_seen: int = 0
+    welcome_animation: bool = True
+    welcome_intro: bool = True
+    welcome_tour: bool = True
+    welcome_words: bool = True
+    welcome_style: str = "wall"
+    welcome_pick: str = "played"
+    welcome_pictures: int = 40
+    welcome_speed: int = 100
+    welcome_dim: int = 25
+    welcome_word_seconds: float = 2.4
+    welcome_fps: int = 60
+    welcome_auto_seconds: int = 0
+    welcome_skip_games: list[int] = field(default_factory=list)
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
@@ -1054,7 +1084,7 @@ class Settings:
 
 
 # AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
-ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "welcome_skip_games")
 
 
 def parse_excluded(text: str) -> list[int]:
@@ -1226,6 +1256,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
+    from . import welcome
+    for key, value in welcome.options_from(settings).items():
+        setattr(settings, key, value)
     from . import event_helper
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
@@ -1264,6 +1297,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.ach_count_steam = bool(settings.ach_count_steam)
     settings.catalog_cache = bool(settings.catalog_cache)
     settings.cache_dir = str(settings.cache_dir or "").strip()
+    settings.log_dir = str(settings.log_dir or "").strip()
+    settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
+    settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
     from . import cache_manager
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)

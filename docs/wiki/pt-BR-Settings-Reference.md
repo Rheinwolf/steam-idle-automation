@@ -40,6 +40,13 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom das listas e da janela inteira em por cento, menu com os nomes |
+| `welcome_show` | `first` | Tela de boas-vindas: Mostrar a tela de boas-vindas: `first` = Só na primeira vez, `always` = A cada início, `never` = Nunca (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | sim / sim / sim / sim | Tela de boas-vindas: Animações / Abertura com o logotipo / Introdução com quatro páginas / Palavras grandes sobre as imagens (Python, 4.2.7) |
+| `welcome_style` | `wall` | Tela de boas-vindas: Fundo: `wall` = Parede em movimento com seus jogos, `single` = Uma imagem grande por vez, `colors` = Só cores (Python, 4.2.7) |
+| `welcome_pick` | `played` | Tela de boas-vindas: Quais jogos: `played` = Mais jogados primeiro, `random` = Mistura aleatória (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Tela de boas-vindas: Número de imagens / Escurecer as imagens (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Tela de boas-vindas: Velocidade das animações (%) / Segundos por palavra / Imagens por segundo, no máximo (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Tela de boas-vindas: Continuar sozinho após … segundos (0 = esperar o botão) / Nunca mostrar estes jogos (AppIDs) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
 | `row_numbers` | sim | Python: Numerar as linhas das listas de jogos (só orientação ao rolar, não ordena nada) (4.1.9) |
 | `test_appid` | 480 | jogo do botão de teste |
@@ -155,6 +162,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |
 | `cache_dir` | vazio | pasta própria para todos os caches; vazio = `<pasta de dados>\cache` (3.6.2) |
+| `log_dir` | vazio | pasta própria para os registros; vazio = pasta de dados (4.2.6) |
+| `move_compare` | `content` | como uma cópia movida é comparada: `content` (conteúdo) ou `size` (tamanho) (4.2.6) |
+| `move_originals` | `delete` | originais depois de mover: `delete` (apagar) ou `keep` (manter) (4.2.6) |
 | `achievements_order` | `progress` | ordem |
 
 ## Free Packages

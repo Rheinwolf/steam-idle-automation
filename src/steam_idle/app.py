@@ -34,7 +34,6 @@ from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
 from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
                      PT_ORDER_MODES,
                      PT_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT, normalize_playtime_order,
-                     STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_ERROR, LVL_INFO, LVL_WARN,
@@ -76,7 +75,7 @@ from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, ach
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
-                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
+                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, note_hours, run_seconds,
                         select_achievement_games, select_games)
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
@@ -94,10 +93,12 @@ from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
+from .welcome_ui import WelcomeMixin
+from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, welcome, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -395,12 +396,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+         "folders_group", "cache_group", "store_pictures_group", "welcome_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
-        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "welcome_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "welcome_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -439,7 +440,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, WelcomeMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -458,13 +459,14 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         # Extra windows and message boxes open over the main window, on its monitor.
         dialog_place.install(root)
         migrated = cfg.ensure_data_dir()
-        self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
+        self.storage_mode = cfg.load_storage_choice()[0]
         try:    # v4.0.2: finish an account switch that a crash interrupted
             account_switch.ProfileStore(cfg.DATA_DIR).recover()
         except (OSError, ValueError) as exc:
             dlog_error("accounts", f"interrupted account switch could not be finished: {exc}")
         self.settings = load_settings()
         # v3.6.2: caches in a folder of their own; old ones in the data folder move there once
+        cfg.set_log_dir(self.settings.log_dir)
         cfg.set_cache_dir(self.settings.cache_dir)
         moved_caches = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
         # v3.7.4: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
@@ -502,6 +504,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._fl_init()   # v4.2.8: new free packages from Steam's list of changes
         self._events_init()
         self._spic_init()
+        self._folders_init()
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=self._community_opener,
@@ -521,7 +524,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
         self._pipeline_owns_ach = False
-        self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
+        self.session_hours: dict[int, float] = {}  # hours reached by runs that ended since the library was loaded
         self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
         self.session_ach_totals: dict[int, int] = {}
         self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
@@ -1330,22 +1333,13 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self.vars["steam_path"] = tk.StringVar(value=s.steam_path)
         field(source, 1, "steam_path", ttk.Entry(source, textvariable=self.vars["steam_path"]), t("hint_steam_path"))
 
-        self._storage_labels = {mode: t("storage_" + mode) for mode in STORAGE_MODES}
-        storage_row = ttk.Frame(source)
-        self.vars["storage_mode"] = tk.StringVar(value=self._storage_labels.get(self.storage_mode, self._storage_labels[STORAGE_DOCUMENTS]))
-        storage_combo = ttk.Combobox(storage_row, values=list(self._storage_labels.values()), width=28,
-                                     textvariable=self.vars["storage_mode"], state="readonly")
-        storage_combo.pack(side="left")
-        storage_combo.bind("<<ComboboxSelected>>", lambda *_: self._update_storage_preview())
-        self.btn_browse = ttk.Button(storage_row, text=t("storage_browse"), command=self.on_browse_data_dir)
-        self.btn_browse.pack(side="left", padx=(6, 0))
-        ttk.Button(storage_row, text=t("storage_open"), command=self.on_open_data_dir).pack(side="left", padx=(6, 0))
-        self.vars["storage_preview"] = tk.StringVar(value=str(cfg.DATA_DIR))
+        storage_row = ttk.Frame(source)        # v4.2.6: moving is done in the group "Folders"
+        ttk.Button(storage_row, text=t("fold_manage"), command=self._folders_show).pack(side="left")
+        ttk.Button(storage_row, text=t("storage_open"), command=lambda: self._fold_open("data")).pack(side="left", padx=(6, 0))
         field(source, 2, "storage_mode", storage_row)
         storage_row.grid_configure(columnspan=2)    # no hint beside it: the buttons may use that room
-        ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
+        ttk.Label(source, text=str(cfg.DATA_DIR), style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
-        self._update_storage_preview()
         # v3.8.9: the cache folder moved to the group "Cache & Steam catalog"
         self._steam_library_labels = {mode: t("steam_library_" + mode) for mode in ("steamclient", "game")}
         self.vars["steam_library"] = tk.StringVar(
@@ -1638,8 +1632,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._build_pace_group(inner)
         self._build_share_group(inner)
         self._build_family_group(inner)
+        self._build_folders_group(inner)
         self._build_cache_group(inner)
         self._build_store_pictures_group(inner)
+        self._build_welcome_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
@@ -1814,7 +1810,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         ).pack(side="left", padx=(10, 0))
 
         ttk.Button(bar1, text=t("log_open_folder"), style="Compact.TButton",
-                   command=self.on_open_data_dir).pack(side="right", padx=(5, 0))
+                   command=lambda: self._fold_open("logs")).pack(side="right", padx=(5, 0))
         ttk.Button(bar1, text=t("log_open_file"), style="CompactAccent.TButton",
                    command=self.on_open_log_file).pack(side="right")
         button_rows.wrap(bar1)
@@ -2398,7 +2394,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             return
 
         view = build_view(self.games, self.settings, self.done, snap if active else None,
-                          self.session_seconds, active, random_seed=self._pt_random_seed)
+                          self.session_hours, active, random_seed=self._pt_random_seed)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -4055,7 +4051,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         pt_active = self.playtime_scheduler is not None
         ach_active = self.ach_scheduler is not None
         pt_view = build_view(self.games or [], self.settings, self.done,
-                             self.playtime_snapshot if pt_active else None, self.session_seconds, pt_active,
+                             self.playtime_snapshot if pt_active else None, self.session_hours, pt_active,
                              random_seed=self._pt_random_seed)
         ach_view = build_achievement_view(self.games or [], self.settings, self.ach_done,
                                           self.ach_snapshot if ach_active else None, self.session_unlocked,
@@ -4524,8 +4520,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             finished_all = not sched._stop.is_set()
             snap = sched.snapshot()
             self.playtime_snapshot = snap
-            for appid, seconds in snap.completed.items():
-                self.session_seconds[appid] = self.session_seconds.get(appid, 0.0) + seconds
+            note_hours(self.session_hours, snap.completed)
             self.playtime_scheduler = None
             self._update_controls()
             message = self.t("finished_playtime") if finished_all else self.t("stopped_playtime")
@@ -4676,131 +4671,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             text += " " + self.t("pacing_preview_natural")
         self.vars["pacing_preview"].set(text)
 
-    def _selected_storage_mode(self) -> str:
-        chosen = self.vars["storage_mode"].get()
-        return next((m for m, label in self._storage_labels.items() if label == chosen), STORAGE_DOCUMENTS)
-
-    def _update_storage_preview(self) -> None:
-        mode = self._selected_storage_mode()
-        preview = cfg.resolve_data_dir(mode=mode, custom_dir=self.custom_data_dir)
-        self.vars["storage_preview"].set(str(preview))
-
-    def on_browse_data_dir(self) -> None:
-        initial = self.custom_data_dir or str(cfg.DATA_DIR)
-        chosen = filedialog.askdirectory(parent=self.root, initialdir=initial, title=self.t("storage_mode"))
-        if chosen:
-            self.custom_data_dir = chosen
-            self.vars["storage_mode"].set(self._storage_labels[STORAGE_CUSTOM])
-            self._update_storage_preview()
-
-    def on_open_data_dir(self) -> None:
-        target = cfg.resolve_data_dir(mode=self._selected_storage_mode(), custom_dir=self.custom_data_dir)
-        target.mkdir(parents=True, exist_ok=True)
-        try:
-            if sys.platform == "win32":
-                os.startfile(str(target))  # type: ignore[attr-defined]
-            elif sys.platform == "darwin":
-                subprocess.Popen(["open", str(target)])
-            else:
-                subprocess.Popen(["xdg-open", str(target)])
-        except OSError:
-            pass
-
-    def on_browse_cache_dir(self) -> None:
-        chosen = filedialog.askdirectory(parent=self.root, initialdir=str(cfg.CACHE_DIR), title=self.t("cache_dir"))
-        if chosen:
-            self._set_cache_dir(chosen)
-
-    def on_open_cache_dir(self) -> None:
-        target = cfg.check_cache_dir(str(cfg.CACHE_DIR))
-        if target is None:
-            return
-        try:
-            target.mkdir(parents=True, exist_ok=True)
-            if sys.platform == "win32":
-                os.startfile(str(target))  # type: ignore[attr-defined]
-            elif sys.platform == "darwin":
-                subprocess.Popen(["open", str(target)])
-            else:
-                subprocess.Popen(["xdg-open", str(target)])
-        except OSError:
-            pass
-
-    def _set_cache_dir(self, custom: str) -> None:
-        """v3.6.2: move every cache file to the new folder and read them from there from now on."""
-        custom = (custom or "").strip()
-        if custom and cfg.check_cache_dir(custom) is None:
-            # system folders, relative paths and the like: keep the folder we have
-            self._append(self.t("cache_dir_refused", path=custom))
-            messagebox.showwarning(self.t("cache_dir"), self.t("cache_dir_refused", path=custom), parent=self.root)
-            return
-        if cfg.resolve_cache_dir(custom) == cfg.CACHE_DIR and custom == self.settings.cache_dir:
-            return
-        old = cfg.CACHE_DIR
-        if self._catalog_loader is not None:
-            self._catalog_loader[0].join()   # it reads the file that is about to move
-            self._catalog_loader = None
-        # running scans keep their objects but must not write to the old folder any more
-        self._catalog_gen += 1
-        if self._catalog is not None:
-            self._catalog.detach()
-        self._catalog = None
-        self._profile_scan_gen += 1
-        if self._profile_cache is not None:
-            self._profile_cache.detach()
-        self._profile_cache = None
-        try:
-            save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)   # newest state first, then move
-        except OSError:
-            pass
-        cfg.set_cache_dir(custom)
-        moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
-        self.settings.cache_dir = custom
-        self._save_settings(self.settings)
-        if "cache_dir" in self.vars:
-            self.vars["cache_dir"].set(str(cfg.CACHE_DIR))
-        self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
-        self._appdetails_cache = None
-        self._profile_cache = profile_features.ProfileFeaturesCache(cfg.CACHE_DIR / "profile_features_cache.json")
-        self._profile_statuses = self._profile_cache.statuses()
-        self._append(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
-        if self.settings.catalog_cache:
-            self._ensure_catalog()
-        if not self._profile_scan_running:
-            self._start_profile_scan()
-        if not self._catalog_running:
-            self._maybe_start_catalog()
-        self._refresh_profile_status()
-
-    def _apply_storage_choice(self) -> None:
-        new_mode = self._selected_storage_mode()
-        new_custom = self.custom_data_dir if new_mode == STORAGE_CUSTOM else ""
-        if new_mode == STORAGE_CUSTOM and not new_custom:
-            new_mode = STORAGE_DOCUMENTS
-            self.vars["storage_mode"].set(self._storage_labels[STORAGE_DOCUMENTS])
-        new_dir = cfg.resolve_data_dir(mode=new_mode, custom_dir=new_custom)
-        old_dir = cfg.DATA_DIR
-        changed = (new_mode != self.storage_mode or new_custom != self.custom_data_dir or new_dir != old_dir)
-        if not changed:
-            return
-        cfg.migrate_data_files(new_dir, [old_dir], overwrite=False)
-        cfg.save_storage_choice(new_mode, new_custom)
-        old_cache = cfg.CACHE_DIR
-        cfg.set_data_dir(new_dir)
-        cfg.move_cache_files(cfg.CACHE_DIR, [old_cache, old_dir])   # v3.6.2: caches come along
-        self.storage_mode, self.custom_data_dir = new_mode, new_custom
-        header_extra = [f"Settings: {format_settings_summary(self.settings)}"] if self.settings.debug_log_level == LOG_ALL else []
-        self._dlog.set_path(cfg.LOG_FILE, header_lines=header_extra)
-        self._update_log_file_info()
-        self.done = load_done()
-        self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
-        self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
-        self._invalidate_owned_cache()
-        with self._eta_lock:
-            self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
-        self._update_storage_preview()
-        self._append(self.t("storage_changed", path=str(new_dir)))
-
     _TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
                     "price_max_hours", "price_country",
                     *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
@@ -4892,7 +4762,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 problems.append(key)
                 return getattr(s, key)
 
-        self._apply_storage_choice()
         s.api_key = self.vars["api_key"].get().strip()
         s.steam_id = self.vars["steam_id"].get().strip()
         s.hours_per_game = number("hours_per_game", float)
@@ -4929,6 +4798,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._share_apply()
         self._family_apply()
         self._spic_apply()
+        self._welcome_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -5054,14 +4924,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         so progress never double-counts and never flickers backwards if Steam Web API lags.
         """
         old_by_id = {g.appid: g for g in (self.games or [])}
-        comp_sec: dict[int, float] = dict(self.session_seconds)
+        reached: dict[int, float] = dict(self.session_hours)
         comp_unl: dict[int, int] = dict(self.session_unlocked)
         known_tot: dict[int, int] = dict(self.session_ach_totals)
 
         if self.playtime_scheduler is not None:
-            p_sec, _ = self.playtime_scheduler.flush_completed_deltas()
-            for aid, secs in p_sec.items():
-                comp_sec[aid] = comp_sec.get(aid, 0.0) + secs
+            note_hours(reached, self.playtime_scheduler.flush_completed_deltas()[0])
         if self.ach_scheduler is not None:
             _, a_unl = self.ach_scheduler.flush_completed_deltas()
             for aid, cnt in a_unl.items():
@@ -5078,8 +4946,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             old = old_by_id.get(g.appid)
             play_min = g.playtime_minutes
             if old is not None:
-                prev_min = old.playtime_minutes + int(round(comp_sec.get(g.appid, 0.0) / 60.0))
-                play_min = max(play_min, prev_min)
+                play_min = max(play_min, old.playtime_minutes, int(round(reached.get(g.appid, 0.0) * 60)))
             ach_tot = g.achievements_total
             ach_unl = g.achievements_unlocked
             if ach_tot is None:
@@ -5113,7 +4980,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             old = old_by_id.get(aid)
             play_min = rt.playtime_minutes
             if old is not None:
-                play_min = max(play_min, old.playtime_minutes + int(round(comp_sec.get(aid, 0.0) / 60.0)))
+                play_min = max(play_min, old.playtime_minutes, int(round(reached.get(aid, 0.0) * 60)))
             ach_tot = known_tot.get(aid, rt.achievements_total)
             if ach_tot is None and old is not None:
                 ach_tot = old.achievements_total
@@ -5135,7 +5002,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         if added_rt:
             merged.sort(key=lambda g: g.name.lower())
 
-        self.session_seconds = {}
+        self.session_hours = {}
         self.session_unlocked = {}
         self.session_ach_totals = {}
         return merged
@@ -6155,10 +6022,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         ttk.Label(cache_row, text=t("cache_dir")).pack(side="left")
         self.vars["cache_dir"] = tk.StringVar(value=str(cfg.CACHE_DIR))
         ttk.Entry(cache_row, textvariable=self.vars["cache_dir"], width=44, state="readonly").pack(side="left", padx=(8, 0))
-        ttk.Button(cache_row, text=t("storage_browse"), command=self.on_browse_cache_dir).pack(side="left", padx=(6, 0))
-        ttk.Button(cache_row, text=t("cache_dir_default_btn"), command=lambda: self._set_cache_dir("")
-                   ).pack(side="left", padx=(6, 0))
-        ttk.Button(cache_row, text=t("storage_open"), command=self.on_open_cache_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("fold_manage"), command=self._folders_show).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("storage_open"), command=lambda: self._fold_open("cache")).pack(side="left", padx=(6, 0))
         put(cache_row)
         hint(t("cache_dir_hint"))
         st_row = ttk.Frame(grp)
@@ -14085,6 +13950,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._share_apply()
         self._family_apply()
         self._spic_apply()
+        self._welcome_apply()
         self._accounts_apply()
         self._events_apply()
         self._cli_apply()
@@ -14170,7 +14036,9 @@ def main() -> None:
             except tk.TclError:
                 pass
     apply_theme(root)
+    finish_move(root, App)
     App(root)
+    root.after_idle(welcome.window_ready)
     root.mainloop()
 
 

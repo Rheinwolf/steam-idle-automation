@@ -9,6 +9,8 @@
 
 Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende start gaat verder waar je gebleven was.
 
+> 👋 Bij de eerste start opent een welkomstscherm: kies daar taal, venster, ontwerp en account, bekijk de korte introductie of sla die over. Je vindt het terug onder *Instellingen → Welkomstscherm*.
+
 ## De tabbladen
 
 | Tabblad | Wat er staat |

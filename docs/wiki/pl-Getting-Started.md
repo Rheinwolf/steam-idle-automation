@@ -9,6 +9,8 @@
 
 Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto, a następny start zacznie tam, gdzie skończyłeś.
 
+> 👋 Przy pierwszym uruchomieniu otwiera się ekran powitalny: wybierz tam język, okno, wygląd i konto, obejrzyj krótkie wprowadzenie albo je pomiń. Znajdziesz go ponownie w *Ustawienia → Ekran powitalny*.
+
 ## Zakładki
 
 | Zakładka | Co tam jest |

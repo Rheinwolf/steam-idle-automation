@@ -40,6 +40,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `welcome_show` | `first` | Karşılama ekranı: Karşılama ekranını göster: `first` = Yalnızca ilk seferde, `always` = Her başlatmada, `never` = Asla (Python, 4.2.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | açık / açık / açık / açık | Karşılama ekranı: Animasyonlar / Logolu açılış / Dört sayfalık tanıtım / Resimlerin üzerinde büyük kelimeler (Python, 4.2.7) |
+| `welcome_style` | `wall` | Karşılama ekranı: Arka plan: `wall` = Oyunlarından oluşan hareketli duvar, `single` = Her seferinde tek büyük resim, `colors` = Yalnızca renkler (Python, 4.2.7) |
+| `welcome_pick` | `played` | Karşılama ekranı: Hangi oyunlar: `played` = Önce en çok oynananlar, `random` = Rastgele karışık (Python, 4.2.7) |
+| `welcome_pictures` / `welcome_dim` | 40 / 25 | Karşılama ekranı: Resim sayısı / Resimleri karart (%) (Python, 4.2.7) |
+| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Karşılama ekranı: Animasyon hızı (%) / Kelime başına saniye / Saniyedeki kare sayısı, en fazla (Python, 4.2.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Karşılama ekranı: … saniye sonra kendiliğinden devam et (0 = düğmeyi bekle) / Bu oyunları asla gösterme (AppID) (Python, 4.2.7) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |
 | `row_numbers` | açık | Python: Oyun listelerinin satırlarını numaralandır (yalnızca kaydırırken yol gösterir, sıralama yapmaz) (4.1.9) |
 | `test_appid` | 480 | test düğmesi için oyun |
@@ -155,6 +162,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (3.6.2) |
+| `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (4.2.6) |
+| `move_compare` | `content` | taşınan kopya nasıl karşılaştırılır: `content` (içerik) veya `size` (boyut) (4.2.6) |
+| `move_originals` | `delete` | taşımadan sonra asıllar: `delete` (sil) veya `keep` (sakla) (4.2.6) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages
