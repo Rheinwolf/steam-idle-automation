@@ -93,7 +93,7 @@ from .family_ui import FamilyMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -670,7 +670,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
 
         self.status = tk.StringVar(value=t("idle"))
-        ttk.Label(self.root, textvariable=self.status, style="Status.TLabel", anchor="w").pack(fill="x")
+        ttk.Label(self.root, textvariable=self.status, style="Status.TLabel", anchor="w").pack(
+            side="bottom", fill="x", before=self.tabs)     # before: tall pages pushed the line out of the window
 
     def _build_dashboard(self, tab: ttk.Frame) -> None:
         t = self.t
@@ -701,7 +702,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 6))
         self.btn["stop"].state(["disabled"])
-        self.lib_actions.pack(side="left")
+        self.lib_actions.pack(side="left", fill="x", expand=True)
+        button_rows.wrap(self.lib_actions)
 
         # Left action bar for Free Packages sub-view (independent Start / Stop + Live ALL Streamer)
         self.free_actions = ttk.Frame(top_bar)
@@ -721,6 +723,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.btn_free_import = ttk.Button(self.free_actions, text=t("free_import_btn"), style="Compact.TButton",
                                           command=self.on_free_import_dialog)
         self.btn_free_import.pack(side="left")
+        button_rows.wrap(self.free_actions)
 
         # v3.5.0: one total ETA for all three modes together (visible in every view)
         total = ttk.Frame(tab, style="Card.TFrame", padding=(12, 5))
@@ -790,6 +793,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.vars["name_filter"].trace_add("write", lambda *_: self._filters_changed())
         self.btn["reload"] = ttk.Button(filters, text=t("reload"), command=self.on_reload)
         self.btn["reload"].pack(side="right", padx=(0, 10))
+        button_rows.wrap(filters)
 
         # Achievements-only ordering bar (shown directly above table in 🏆 Achievements view)
         self._ach_order_labels = {code: t("ach_order_" + code) for code in ACH_ORDER_MODES}
@@ -888,10 +892,10 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self._beat_columns()
         if self.view_mode == "playtime":
             self.pt_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
-        ttk.Label(lib, text=t("col_filter_hint"), style="Muted.TLabel",
-                  wraplength=960, justify="left").pack(fill="x", pady=(6, 0))
-        ttk.Label(lib, text=t("steam_installed_hint"), style="Muted.TLabel",
-                  wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
+        # Before the table in the packing order: a low window shortens the table, not these lines.
+        for key, gap in (("steam_installed_hint", 8), ("col_filter_hint", 6)):
+            ttk.Label(lib, text=t(key), style="Muted.TLabel", wraplength=960, justify="left").pack(
+                side="bottom", fill="x", pady=(gap, 0), before=self.lib_vtable.frame)
 
         # Body panel 2: Free Packages (compact overview + search/filter + live table)
         self.free_panel = ttk.Frame(tab)
@@ -963,6 +967,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.btn_free_login_top = ttk.Button(prog_hdr, text=t("free_mini_login_btn"), style="CompactAccent.TButton",
                                              command=self.on_steam_mini_login)
         self.btn_free_login_top.pack(side="right", padx=(6, 0))
+        button_rows.wrap(prog_hdr)
 
         prog_box = ttk.Frame(panel)
         prog_box.grid(row=2, column=0, sticky="we", pady=(0, 6))
@@ -981,6 +986,15 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
 
         # Compact Search & Filter options (Session + Pipeline settings live in Settings tab)
         flt_grp = ttk.Labelframe(panel, text=t("free_group_filter"), padding=(8, 4))
+        self._free_filter_box = flt_grp
+        self._free_filter_hidden: Optional[list] = None    # the rows folded away, None = open
+        self._free_filter_by_hand = False
+        fold = ttk.Label(flt_grp, text="▾ " + t("free_group_filter"), style="Section.TLabel", cursor="hand2")
+        fold.bind("<Button-1>", lambda _e: self._fold_free_filter(self._free_filter_hidden is None, by_hand=True))
+        flt_grp.configure(labelwidget=fold)
+        self._free_filter_title = fold
+        # In a low window the filter would leave no room for the list: it folds up to one line there.
+        panel.bind("<Configure>", lambda e: self._auto_fold_free_filter(e.height) if e.widget is panel else None, add="+")
         flt_grp.grid(row=3, column=0, sticky="we", pady=(0, 6))
         flt_grp.columnconfigure(1, weight=1)
 
@@ -1010,7 +1024,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(types_row, text=t(label_key), variable=self.vars[attr],
                             command=self._update_free_filter_summary).pack(side="left", padx=(0, 8))
-        types_row.grid(row=1, column=1, sticky="w", pady=1)
+        types_row.grid(row=1, column=1, sticky="we", pady=1)
+        button_rows.wrap(types_row)
 
         feat_row = ttk.Frame(flt_grp)
         ttk.Label(flt_grp, text=t("free_features")).grid(row=2, column=0, sticky="w", padx=(0, 8), pady=1)
@@ -1025,7 +1040,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.vars["free_use_store_search"] = tk.BooleanVar(value=True)
         ttk.Checkbutton(feat_row, text=t("free_use_store_search"), variable=self.vars["free_use_store_search"],
                         command=self._update_free_filter_summary).pack(side="left")
-        feat_row.grid(row=2, column=1, sticky="w", pady=1)
+        feat_row.grid(row=2, column=1, sticky="we", pady=1)
+        button_rows.wrap(feat_row)
 
         search_row = ttk.Frame(flt_grp)
         ttk.Label(flt_grp, text=t("free_search_term")).grid(row=3, column=0, sticky="w", padx=(0, 8), pady=1)
@@ -1044,7 +1060,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                                   values=list(self._free_store_sort_map.values()), width=20, state="readonly")
         sort_combo.pack(side="left")
         sort_combo.bind("<<ComboboxSelected>>", lambda *_: self._invalidate_free_queue())
-        search_row.grid(row=3, column=1, sticky="w", pady=1)
+        search_row.grid(row=3, column=1, sticky="we", pady=1)
+        button_rows.wrap(search_row)
 
         check_row = ttk.Frame(flt_grp)
         ttk.Label(flt_grp, text=t("free_checks")).grid(row=5, column=0, sticky="w", padx=(0, 8), pady=1)
@@ -1058,7 +1075,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(check_row, text=t(label_key), variable=self.vars[attr],
                             command=self._on_free_checks_changed).pack(side="left", padx=(0, 10))
-        check_row.grid(row=5, column=1, sticky="w", pady=1)
+        check_row.grid(row=5, column=1, sticky="we", pady=1)
+        button_rows.wrap(check_row)
 
         # Watcher mode (#13): look for new limited-time giveaways every few hours
         watch_row = ttk.Frame(flt_grp)
@@ -1077,13 +1095,15 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                    command=lambda: self._run_free_watch(manual=True)).pack(side="left", padx=(0, 10))
         self.vars["free_watch_status"] = tk.StringVar(value="")
         ttk.Label(watch_row, textvariable=self.vars["free_watch_status"], style="Muted.TLabel").pack(side="left")
-        watch_row.grid(row=6, column=1, sticky="w", pady=1)
+        watch_row.grid(row=6, column=1, sticky="we", pady=1)
+        button_rows.wrap(watch_row)
         self._update_free_watch_status()
         self._ff_build(flt_grp, 7)   # v3.9.4: rating, tags, languages, playtests, pause while playing
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
-        ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
-                  wraplength=880, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
+        self._free_filter_line = ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"],
+                                           style="Muted.TLabel", wraplength=880, justify="left")
+        self._free_filter_line.grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
         self._update_free_filter_summary()
 
         # Status tabs (All / Open / Added / Skipped) + list order – same choices as the Flutter app
@@ -1113,6 +1133,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         view_combo.pack(side="right")
         view_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_free_view_sort_changed())
         ttk.Label(view_row, text=t("free_view_sort_label")).pack(side="right", padx=(0, 5))
+        button_rows.wrap(view_row)
         self._update_free_tab_buttons({tab: 0 for tab in STATUS_TABS})
 
         # Detailed 7-column virtualized live overview table (renders ALL loaded packages at 60 FPS)
@@ -1142,6 +1163,30 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.free_vtable.tag_configure("muted", foreground=MUTED)
         self.free_vtable.frame.grid(row=5, column=0, sticky="nsew")
         self.free_table = self.free_vtable.tree
+
+    def _fold_free_filter(self, fold: bool, by_hand: bool = False) -> None:
+        """Fold the filter of the Free Packages view up to its summary line, or open it again."""
+        self._free_filter_by_hand = self._free_filter_by_hand or by_hand
+        if fold == (self._free_filter_hidden is not None):
+            return
+        if fold:
+            self._free_filter_hidden = [w for w in self._free_filter_box.grid_slaves() if w is not self._free_filter_line]
+            for w in self._free_filter_hidden:
+                w.grid_remove()
+        else:
+            for w in self._free_filter_hidden or []:
+                w.grid()
+            self._free_filter_hidden = None
+        self._free_filter_title.configure(text=("▸ " if fold else "▾ ") + self.t("free_group_filter"))
+
+    def _auto_fold_free_filter(self, height: int) -> None:
+        """Folded in a low window, open in a tall one – until the user clicks the title."""
+        if self._free_filter_by_hand or height < 50:
+            return
+        limit = 640 * max(1.0, float(getattr(self, "_ui_scale", 1.0)))
+        fold = height < limit
+        if fold != (self._free_filter_hidden is not None):
+            self.root.after_idle(lambda: self._fold_free_filter(fold))
 
     def _build_settings(self, tab: ttk.Frame) -> None:
         t, s = self.t, self.settings
@@ -1282,6 +1327,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Button(storage_row, text=t("storage_open"), command=self.on_open_data_dir).pack(side="left", padx=(6, 0))
         self.vars["storage_preview"] = tk.StringVar(value=str(cfg.DATA_DIR))
         field(source, 2, "storage_mode", storage_row)
+        storage_row.grid_configure(columnspan=2)    # no hint beside it: the buttons may use that room
         ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._update_storage_preview()
@@ -1426,7 +1472,6 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.5: what the window's X does + notification area + window memory
         close_row = ttk.Frame(extras)
-        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="right", padx=(12, 0))
         ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
         self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
         close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
@@ -1439,6 +1484,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
         ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="left", padx=(12, 0))
         close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
                   style="Muted.TLabel", wraplength=820, justify="left"
@@ -1500,7 +1546,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Label(save_sess_row, textvariable=self.free_session_status, style="Hint.TLabel"
                   ).pack(side="right", padx=(10, 0))
         save_sess_row.grid(row=4, column=0, columnspan=3, sticky="we", pady=(3, 0))
-        ttk.Label(sess_grp, text=t("free_cookie_note"), style="Muted.TLabel"
+        ttk.Label(sess_grp, text=t("free_cookie_note"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(0, 2))
         self.vars["free_sessionid"].trace_add("write", lambda *_: self._refresh_free_session_badge())
         self.vars["free_steam_login_secure"].trace_add("write", lambda *_: self._refresh_free_session_badge())
@@ -1742,6 +1788,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                    command=self.on_open_data_dir).pack(side="right", padx=(5, 0))
         ttk.Button(bar1, text=t("log_open_file"), style="CompactAccent.TButton",
                    command=self.on_open_log_file).pack(side="right")
+        button_rows.wrap(bar1)
 
         bar2 = ttk.Frame(tab)
         bar2.pack(fill="x", pady=(0, 6))
@@ -1814,7 +1861,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         if mode == "free":
             self.lib_actions.pack_forget()
             self.library_panel.pack_forget()
-            self.free_actions.pack(side="left")
+            self.free_actions.pack(side="left", fill="x", expand=True)
             self.free_panel.pack(fill="both", expand=True)
             self._update_controls()
             self._refresh_skipped_card_count()
@@ -1823,7 +1870,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             return
         self.free_actions.pack_forget()
         self.free_panel.pack_forget()
-        self.lib_actions.pack(side="left")
+        self.lib_actions.pack(side="left", fill="x", expand=True)
         self.library_panel.pack(fill="both", expand=True)
         if mode == "achievements":
             self.btn["start"].configure(text=t("start_ach"))
@@ -5261,10 +5308,13 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
              t("hint_price_country"))
         self.vars["itad_key"] = tk.StringVar(value=s.itad_key)
         key_row = ttk.Frame(box)
-        ttk.Entry(key_row, textvariable=self.vars["itad_key"], show="•", width=40).pack(side="left")
+        # the button first: in a narrow window the field gives way, not the button
         ttk.Button(key_row, text=t("itad_get_key"),
-                   command=lambda: webbrowser.open("https://isthereanydeal.com/apps/my/")).pack(side="left", padx=(8, 0))
+                   command=lambda: webbrowser.open("https://isthereanydeal.com/apps/my/")).pack(side="right", padx=(8, 0))
+        ttk.Entry(key_row, textvariable=self.vars["itad_key"], show="•", width=40).pack(
+            side="left", fill="x", expand=True)
         line(5, "itad_key", key_row, t("hint_itad_key"))
+        key_row.grid_configure(sticky="we")
         buttons = ttk.Frame(box)
         buttons.grid(row=6, column=0, columnspan=3, sticky="w", pady=(6, 2))
         ttk.Button(buttons, text=t("price_import_csv"), command=self._import_own_prices).pack(side="left")
@@ -5293,10 +5343,16 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
     def _refresh_price_targets(self, games: Optional[list[Game]], force: bool = False) -> None:
         """Load prices in the background and compute each game's target (price mode only)."""
         s = self.settings
+        self._target_gen = gen = getattr(self, "_target_gen", 0) + 1
+
+        def ready(targets: dict, msg: str) -> None:
+            if gen == self._target_gen:   # v4.1.3: else the target was changed meanwhile, a newer answer follows
+                self._targets_ready(targets, msg)
+
         if games and beat_times.is_beat(s.target_mode):
             if "price_status" in self.vars:
                 self.vars["price_status"].set("")
-            self._beat_load(games, force=force, then=lambda r, msg: self._targets_ready(r.targets, msg))
+            self._beat_load(games, force=force, then=lambda r, msg: ready(r.targets, msg))
             return
         if games and s.beat_column:
             self._beat_load(games, force=force and not price_target.uses_prices(s.target_mode))
@@ -5308,6 +5364,9 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             if "price_status" in self.vars:
                 self.vars["price_status"].set("")
             self._apply_retarget()
+            waiting, self._start_after_prices = getattr(self, "_start_after_prices", None), None
+            if waiting is not None and self.playtime_scheduler is None:
+                self._start_run(*waiting)   # the start waited for prices that are no longer needed
             return
         appids = [g.appid for g in games if g.kind not in (KIND_FREE, KIND_FAMILY)]
         free_ids = {g.appid for g in games if g.kind in (KIND_FREE, KIND_FAMILY)}
@@ -5331,9 +5390,9 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 msg = self.t("price_loaded", priced=priced, total=len(targets), own=len(own))
                 if no_low:
                     msg += " " + self.t("price_no_itad_key")
-                if "price_status" in self.vars:
+                if "price_status" in self.vars and gen == self._target_gen:
                     self.vars["price_status"].set(msg)
-                self._targets_ready(targets, msg)
+                ready(targets, msg)
 
             self.events.put(("call", apply))
 
@@ -5385,7 +5444,9 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
                 value, sub = tk.StringVar(value="–"), tk.StringVar(value="")
                 ttk.Label(card, textvariable=value, style="CardValue.TLabel").pack(anchor="w")
-                ttk.Label(card, textvariable=sub, style="CardSub.TLabel").pack(anchor="w")
+                sub_label = ttk.Label(card, textvariable=sub, style="CardSub.TLabel", wraplength=200)
+                sub_label.pack(anchor="w", fill="x")
+                sub_label.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(80, e.width - 2)))
                 self.stats_cards[key] = (value, sub)
 
         bottom = ttk.Frame(tab)
@@ -7246,6 +7307,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         b_reload = ttk.Button(buttons, text=t("achv_reload"), command=load)
         b_reload.pack(side="left")
         ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        button_rows.wrap(buttons)
         load()
         if opts["stats_editor_enabled"]:
             stats_tab = ttk.Frame(book)
@@ -7996,9 +8058,12 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                                         bd=0, highlightthickness=0, padx=10, pady=8)
         if self._free_imported_subids:
             box.insert("1.0", ", ".join(str(x) for x in self._free_imported_subids))
-        box.pack(fill="both", expand=True, padx=12, pady=(0, 8))
+        # Buttons and count first: the text field is 24 lines high and pushed them out of the window.
+        btns = ttk.Frame(win, padding=(12, 0, 12, 12))
+        btns.pack(side="bottom", fill="x")
         info_var = tk.StringVar(value="")
-        ttk.Label(win, textvariable=info_var, style="Hint.TLabel", padding=(12, 0, 12, 6)).pack(anchor="w")
+        ttk.Label(win, textvariable=info_var, style="Hint.TLabel", padding=(12, 0, 12, 6)).pack(side="bottom", anchor="w")
+        box.pack(fill="both", expand=True, padx=12, pady=(0, 8))
 
         steam = find_steam_folder(self.settings.steam_path)
         owned_subs = read_owned_package_ids(steam)
@@ -8010,9 +8075,6 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
 
         box.bind("<KeyRelease>", update_count)
         update_count()
-
-        btns = ttk.Frame(win, padding=(12, 0, 12, 12))
-        btns.pack(fill="x")
 
         def apply_list():
             self._free_imported_subids = parse_subid_import(box.get("1.0", "end"))
@@ -8028,6 +8090,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Button(btns, text=t("free_import_clear"), command=clear_list).pack(side="left", padx=(8, 0))
         ttk.Button(btns, text=t("free_import_open_steamdb"),
                    command=lambda: webbrowser.open("https://steamdb.info/freepackages/")).pack(side="right")
+        button_rows.wrap(btns)
 
     def on_steam_mini_login(self) -> None:
         """Launch the built-in chromeless Steam Mini-Browser and capture session cookies automatically."""
@@ -9217,7 +9280,8 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             return card_farming.fetch_card_games(session, steamid)
 
         def start(game: "card_farming.CardGame"):
-            if not self.slot_pool.try_acquire(game.appid, "cards"):
+            if not self.slot_pool.wait_acquire(game.appid, "cards", slot_share.ask_seconds(self.settings),
+                                               lambda: farmer.stopping or farmer.paused):
                 return None
             try:
                 return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir,
@@ -9252,7 +9316,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 return
             self.events.put(("call", self._card_ui_refresh))
 
-        self.card_farmer = card_farming.CardFarmer(
+        farmer = self.card_farmer = card_farming.CardFarmer(
             fetch, start, release, on_event, max_parallel=s.cards_parallel,
             check_minutes=s.cards_check_minutes, excluded=s.excluded, order=s.cards_order,
             warmup_hours=s.cards_warmup_hours, warmup_parallel=s.cards_warmup_parallel,
@@ -9419,6 +9483,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         btn_stop.pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("lic_reload"), command=load).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        button_rows.wrap(buttons)
         win.protocol("WM_DELETE_WINDOW", close)
         self._card_ui_hook = lambda: fill() if win.winfo_exists() else None
         load()
@@ -9555,6 +9620,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Button(buttons, text=t("storage_uninstall_btn"), command=uninstall).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("storage_open_btn"), command=open_folder).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        button_rows.wrap(buttons)
         load()
 
     def _open_path(self, path: Path) -> None:
@@ -9611,6 +9677,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         sort_cb.pack(side="left", padx=(6, 0))
         adv_btn = ttk.Button(bar, text=t("lud_advanced") + " ▸", style="Compact.TButton")
         adv_btn.pack(side="right")
+        button_rows.wrap(bar)
 
         # "Advanced" fold-out – everything saved in config.json
         adv = ttk.Frame(tab)
@@ -9671,6 +9738,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Button(btns, text=t("lud_places_btn"),
                    command=lambda: self._savetab_action("places")).pack(side="left", padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_file"), command=self._savetab_open_file).pack(side="left", padx=(6, 0))
+        button_rows.wrap(btns)
         self.savetab_status = tk.StringVar(value=t("svt_status_idle"))
         ttk.Label(tab, textvariable=self.savetab_status, style="Hint.TLabel", wraplength=960,
                   justify="left").pack(fill="x", pady=(6, 0))
@@ -10007,7 +10075,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         opts.pack(fill="x", pady=(0, 6))
         ttk.Label(opts, text=t("save_dir")).pack(side="left")
         v_dir = tk.StringVar(value=str(self._savegame_dir()))
-        ttk.Entry(opts, textvariable=v_dir, width=60).pack(side="left", padx=(6, 0), fill="x", expand=True)
+        ttk.Entry(opts, textvariable=v_dir, width=24).pack(side="left", padx=(6, 0), fill="x", expand=True)
         ttk.Label(opts, text=t("save_keep")).pack(side="left", padx=(10, 0))
         v_keep = tk.StringVar(value=str(self.settings.savegame_keep))
         ttk.Spinbox(opts, from_=0, to=999, textvariable=v_keep, width=5).pack(side="left", padx=(6, 0))
@@ -10360,17 +10428,20 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             import webbrowser
             webbrowser.open(url)
         ttk.Button(lud_row2, text=t("lud_update_btn"), command=lud_refresh).pack(side="right", padx=(0, 6))
+        button_rows.wrap(lud_row2)
         ttk.Button(lud_btns, text=t("lud_force_btn"), command=lambda: lud_refresh(True)).pack(side="left")
         ttk.Button(lud_btns, text=t("lud_import_btn"), command=lud_import).pack(side="left", padx=(6, 0))
         ttk.Button(lud_btns, text=t("lud_project_btn"),
                    command=lambda: open_link(ludusavi.PROJECT_URL)).pack(side="left", padx=(6, 0))
         ttk.Button(lud_btns, text=t("lud_source_btn"),
                    command=lambda: open_link(ludusavi.DATA_SOURCE_URL)).pack(side="left", padx=(6, 0))
+        button_rows.wrap(lud_btns)
 
         def close() -> None:
             apply_options()
             win.destroy()
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        button_rows.wrap(buttons)
         win.protocol("WM_DELETE_WINDOW", close)
         load()
 
@@ -10901,6 +10972,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
             apply_options()
             win.destroy()
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        button_rows.wrap(buttons)
         win.protocol("WM_DELETE_WINDOW", close)
         load_files()
         if file is not None and save is None:
@@ -11082,6 +11154,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         btn_check.pack(side="left")
         ttk.Button(buttons, text=t("wish_open_store"), command=open_store).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        button_rows.wrap(buttons)
         tree.bind("<Double-1>", open_store)
         win.protocol("WM_DELETE_WINDOW", close)
 
@@ -11203,6 +11276,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         btn_stop.pack(side="left", padx=(6, 0))
         btn_stop.state(["disabled"])
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        button_rows.wrap(buttons)
         text.bind("<KeyRelease>", refresh_found)
         text.bind("<<Paste>>", lambda e: win.after(50, refresh_found))
         win.protocol("WM_DELETE_WINDOW", close)
@@ -11354,6 +11428,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
         ttk.Button(buttons, text=t("lic_remove"), command=remove_selected).pack(side="left")
         ttk.Button(buttons, text=t("lic_reload"), command=load).pack(side="left", padx=(6, 0))
         ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        button_rows.wrap(buttons)
         load()
 
     # -- Watcher mode for giveaways (#13) -------------------------------------
@@ -13336,6 +13411,7 @@ class App(UpdateOptionsMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, F
                 status.set(t("update_portable_hint"))
         ttk.Button(bar, text=t("update_open_page_btn"),
                    command=lambda: webbrowser.open(info.page_url)).pack(side="left", padx=(8, 0))
+        button_rows.wrap(bar)
 
     def _running_game_count(self) -> int:
         total = 0

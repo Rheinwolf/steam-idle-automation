@@ -14,6 +14,14 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### 수정 – 작은 창
+- **새 창:** 창이 좁으면 버튼 줄이 둘째 줄로 이어지고, 필터 패널이 접히며, 게임 이름이 세 글자로 줄지 않고 읽을 수 있게 유지됩니다.
+- **기존 창:** 화면 밖으로 밀려났던 아래쪽 상태 줄과 SteamDB 가져오기 버튼이 다시 보입니다. 버튼 줄이 둘째 줄로 이어지고, 낮은 창에서는 *Free Packages* 필터가 한 줄로 접힙니다(제목을 클릭하면 열립니다).
+- **명령줄과 서버:** 라이브러리를 불러오는 중에 바꾼 가족 및 목표 설정도 반영됩니다.
+- **테스트:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

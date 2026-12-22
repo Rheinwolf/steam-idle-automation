@@ -2532,4 +2532,13 @@ const Map<String, String> ukTexts = {
   'Wie das Programm': 'Як у програмі',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Список змін: показувати також іншу програму й застосунок для телефону',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Список змін: показувати також рядки про нові тести',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': 'Видно: {0}',
+  'Gaming • Glow & Glas': 'Геймінг • сяйво та скло',
+  'Verspielt • XP & Badges': 'Грайливий • XP і значки',
+  'Clean • Ruhig & Modern': 'Чистий • спокійний і сучасний',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Локальна бібліотека Steam (ігор: {0})',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + локально (ігор: {0})',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Пульт працює на порту {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Не вдалося запустити пульт: {0}',
 };

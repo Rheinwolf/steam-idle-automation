@@ -2532,4 +2532,13 @@ const Map<String, String> zhTwTexts = {
   'Wie das Programm': '與程式相同',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': '更新日誌：同時顯示另一個程式和手機應用程式',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': '更新日誌：同時顯示新測試的項目',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '顯示 {0} 個',
+  'Gaming • Glow & Glas': '遊戲風 • 光暈與玻璃',
+  'Verspielt • XP & Badges': '趣味 • 經驗值與徽章',
+  'Clean • Ruhig & Modern': '簡潔 • 沉靜現代',
+  'Lokale Steam-Bibliothek ({0} Spiele)': '本機 Steam 收藏庫（{0} 款遊戲）',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + 本機（{0} 款遊戲）',
+  'Fernbedienung aktiv auf Port {0} ({1})': '遙控已在連接埠 {0} 上啟用（{1}）',
+  'Fernbedienung konnte nicht starten: {0}': '無法啟動遙控：{0}',
 };

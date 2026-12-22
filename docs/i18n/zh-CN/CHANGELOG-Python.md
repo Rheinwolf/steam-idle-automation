@@ -14,6 +14,14 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### 修复 – 小窗口
+- **新窗口：** 窗口较窄时，按钮行会延续到第二行，筛选面板会收起，游戏名称保持可读，不再缩成三个字母。
+- **经典窗口：** 底部状态行和 SteamDB 导入的按钮曾被挤出画面，现在重新可见。按钮行会延续到第二行，窗口较矮时 *Free Packages* 的筛选会收成一行（点击标题即可展开）。
+- **命令行和服务器：** 加载库时更改的家庭和目标设置也会生效。
+- **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

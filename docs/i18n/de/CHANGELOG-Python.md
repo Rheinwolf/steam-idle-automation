@@ -14,6 +14,14 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
+## [4.1.3] – 2026-12-22
+
+### Behoben – Kleine Fenster
+- **Neues Fenster:** In einem schmalen Fenster gehen Knopfreihen in einer zweiten Zeile weiter, die Filterleiste klappt ein, und Spielnamen bleiben lesbar, statt auf drei Buchstaben zu schrumpfen.
+- **Klassisches Fenster:** Die Statuszeile unten und die Knöpfe des SteamDB-Imports waren aus dem Bild geschoben und sind wieder zu sehen. Knopfreihen gehen in einer zweiten Zeile weiter, und die Filter der *Free Packages* klappen in einem niedrigen Fenster auf eine Zeile zusammen (ein Klick auf den Titel öffnet sie).
+- **Kommandozeile und Server:** Geänderte Familien- und Ziel-Einstellungen werden auch bemerkt, während die Bibliothek lädt.
+- **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
+
 ## [4.1.2] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

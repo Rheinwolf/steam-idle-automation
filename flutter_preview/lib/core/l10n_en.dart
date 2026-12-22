@@ -2552,4 +2552,13 @@ const Map<String, String> enTexts = {
   'Wie das Programm': 'Same as the program',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Change log: also show the other program and the phone app',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Change log: also show the lines about new tests',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visible',
+  'Gaming • Glow & Glas': 'Gaming • glow & glass',
+  'Verspielt • XP & Badges': 'Playful • XP & badges',
+  'Clean • Ruhig & Modern': 'Clean • calm & modern',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Local Steam library ({0} games)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + local ({0} games)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Remote active on port {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'The remote could not start: {0}',
 };

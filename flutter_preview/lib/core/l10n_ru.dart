@@ -2532,4 +2532,13 @@ const Map<String, String> ruTexts = {
   'Wie das Programm': 'Как в программе',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Список изменений: показывать также другую программу и приложение для телефона',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Список изменений: показывать также строки о новых тестах',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': 'Видно: {0}',
+  'Gaming • Glow & Glas': 'Гейминг • свечение и стекло',
+  'Verspielt • XP & Badges': 'Игривый • XP и значки',
+  'Clean • Ruhig & Modern': 'Чистый • спокойный и современный',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Локальная библиотека Steam (игр: {0})',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + локально (игр: {0})',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Пульт работает на порту {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Не удалось запустить пульт: {0}',
 };

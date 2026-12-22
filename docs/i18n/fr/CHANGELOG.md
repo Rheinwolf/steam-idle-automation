@@ -26,6 +26,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Réglable :** prendre la version terminée, attendre la plus récente ou la prendre dès que son fichier est là, la fréquence de vérification, la langue du journal, et l’affichage de l’autre programme et des nouveaux tests (`update_*` dans `config.json`).
 - **Les versions apparaissent une fois terminées :** une nouvelle version est marquée comme préversion sur GitHub jusqu’à ce que tous les fichiers Windows soient joints. Les anciennes versions du programme ne la voient donc plus trop tôt non plus.
 
+## [4.1.3] – 2026-12-22
+
+### Corrigé – Des fonctions qui se gênaient
+- **Les cartes à échanger retrouvent leur place :** avec les *places partagées*, le temps de jeu gardait toutes les places et le lancement des cartes attendait sans fin. Désormais, un jeu du temps de jeu lui cède sa place.
+- **Désactiver les *places partagées* agit aussitôt :** les jeux en trop s'arrêtent. Avant, jusqu'à 32 continuaient alors que la limite normale était plus basse.
+- **Objectif modifié pendant le chargement de la bibliothèque :** le programme redemande les données pour le nouvel objectif. Avant, les jeux pouvaient tourner avec l'ancien objectif ou sans objectif.
+
 ## [4.1.2] – 2026-12-22
 
 ### Nouveau – Jeux de la famille Steam

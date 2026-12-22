@@ -1,4 +1,6 @@
 
+import 'core/l10n.dart';
+
 enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, logs, settings }
 
 enum GameRunState { running, queued, done, excluded }
@@ -53,7 +55,7 @@ class PreviewGame {
   }
 
   String get achLabel {
-    if (achTotal < 0) return 'offen (?)';
+    if (achTotal < 0) return '${tr('Offen')} (?)';
     if (achTotal == 0) return '—';
     if (achProtected > 0 && achUnlocked < achTotal) return '$achUnlocked / $achTotal  (🔒 $achProtected)';
     return '$achUnlocked / $achTotal';

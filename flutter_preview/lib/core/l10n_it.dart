@@ -2532,4 +2532,13 @@ const Map<String, String> itTexts = {
   'Wie das Programm': 'Come il programma',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Registro: mostra anche l\'altro programma e l\'app per telefono',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Registro: mostra anche le righe sui nuovi test',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visibili',
+  'Gaming • Glow & Glas': 'Gaming • bagliore e vetro',
+  'Verspielt • XP & Badges': 'Giocoso • XP e medaglie',
+  'Clean • Ruhig & Modern': 'Pulito • calmo e moderno',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Libreria Steam locale ({0} giochi)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + locale ({0} giochi)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Telecomando attivo sulla porta {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Impossibile avviare il telecomando: {0}',
 };

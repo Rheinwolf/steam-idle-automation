@@ -26,6 +26,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Einstellbar:** fertige Version nehmen, auf die neueste warten oder sie nehmen, sobald ihre Datei da ist, wie oft nachgesehen wird, die Sprache des Protokolls und ob das andere Programm und neue Tests gezeigt werden (`update_*` in `config.json`).
 - **Releases erscheinen erst, wenn sie fertig sind:** Ein neues Release ist auf GitHub als Vorabversion markiert, bis alle Windows-Dateien dranhängen. Auch ältere Versionen des Programms sehen es deshalb nicht mehr zu früh.
 
+## [4.1.3] – 2026-12-22
+
+### Behoben – Funktionen, die sich in die Quere kamen
+- **Sammelkarten bekommen wieder ihren Platz:** Mit *Geteilte Plätze* behielt die Spielzeit alle Plätze, und der Karten-Lauf wartete ewig. Jetzt macht ein Spielzeit-Spiel Platz.
+- ***Geteilte Plätze* ausschalten wirkt sofort:** Die überzähligen Spielzeit-Spiele hören auf. Vorher liefen bis zu 32 weiter, obwohl die normale Grenze niedriger war.
+- **Ziel geändert, während die Bibliothek lädt:** Das Programm fragt jetzt für das neue Ziel noch einmal nach. Vorher konnten die Spiele mit dem alten Ziel oder ganz ohne laufen.
+
 ## [4.1.2] – 2026-12-22
 
 ### Neu – Spiele aus der Steam-Familie

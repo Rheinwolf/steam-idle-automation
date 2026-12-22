@@ -2532,4 +2532,13 @@ const Map<String, String> hiTexts = {
   'Wie das Programm': 'प्रोग्राम जैसी',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'बदलाव सूची: दूसरा प्रोग्राम और फ़ोन ऐप भी दिखाएँ',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'बदलाव सूची: नए टेस्ट वाली पंक्तियाँ भी दिखाएँ',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} दिख रहे हैं',
+  'Gaming • Glow & Glas': 'गेमिंग • चमक और काँच',
+  'Verspielt • XP & Badges': 'मज़ेदार • XP और बैज',
+  'Clean • Ruhig & Modern': 'साफ़ • शांत और आधुनिक',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'स्थानीय Steam लाइब्रेरी ({0} गेम)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + स्थानीय ({0} गेम)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'रिमोट पोर्ट {0} पर चालू है ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'रिमोट शुरू नहीं हो सका: {0}',
 };

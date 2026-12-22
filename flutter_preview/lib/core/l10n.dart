@@ -216,10 +216,15 @@ class L10n {
     return enTexts[de] ?? de;
   }
 
+  // The template with the most fixed text goes first, so that
+  // "Lokale Bibliothek ({0} Spiele)" wins over the general "{0} ({1} Spiele)".
   static final List<(RegExp, String)> _patterns = [
-    for (final e in enTexts.entries)
-      if (e.key.contains('{0}')) (_toRegExp(e.key), e.key),
+    for (final k in enTexts.keys.where((k) => k.contains('{0}')).toList()
+      ..sort((a, b) => _fixedLength(b).compareTo(_fixedLength(a))))
+      (_toRegExp(k), k),
   ];
+
+  static int _fixedLength(String template) => template.replaceAll(RegExp(r'\{\d+\}'), '').length;
 
   static RegExp _toRegExp(String template) {
     final parts = template.split(RegExp(r'\{\d+\}'));

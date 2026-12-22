@@ -26,6 +26,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Ayarlanabilir:** tamamlanmış sürümü almak, en yenisini beklemek veya dosyası gelir gelmez almak, ne sıklıkla bakılacağı, günlüğün dili ve diğer programla yeni testlerin gösterilip gösterilmeyeceği (`config.json` içinde `update_*`).
 - **Sürümler hazır olunca görünür:** yeni bir sürüm, tüm Windows dosyaları eklenene kadar GitHub'da ön sürüm olarak işaretlenir. Böylece programın eski sürümleri de onu artık çok erken görmez.
 
+## [4.1.3] – 2026-12-22
+
+### Düzeltildi – Birbirinin önüne geçen işlevler
+- **Takas kartları yine yerini alıyor:** *ortak yerler* açıkken oyun süresi tüm yerleri tutuyor, kart çalışması sonsuza dek bekliyordu. Artık bir oyun süresi oyunu yer açıyor.
+- ***Ortak yerleri* kapatmak hemen etkili:** fazla oyunlar durur. Önceden normal sınır daha düşük olsa da 32'ye kadar oyun çalışmaya devam ediyordu.
+- **Kütüphane yüklenirken değiştirilen hedef:** program yeni hedef için yeniden soruyor. Önceden oyunlar eski hedefle ya da hedefsiz çalışabiliyordu.
+
 ## [4.1.2] – 2026-12-22
 
 ### Yeni – Steam ailesinden oyunlar

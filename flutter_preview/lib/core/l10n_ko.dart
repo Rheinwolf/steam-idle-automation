@@ -2532,4 +2532,13 @@ const Map<String, String> koTexts = {
   'Wie das Programm': '프로그램과 동일',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': '변경 기록: 다른 프로그램과 휴대폰 앱도 표시',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': '변경 기록: 새 테스트에 관한 줄도 표시',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0}개 표시',
+  'Gaming • Glow & Glas': '게이밍 • 글로우와 유리',
+  'Verspielt • XP & Badges': '발랄함 • XP와 배지',
+  'Clean • Ruhig & Modern': '깔끔함 • 차분하고 현대적',
+  'Lokale Steam-Bibliothek ({0} Spiele)': '로컬 Steam 라이브러리(게임 {0}개)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + 로컬(게임 {0}개)',
+  'Fernbedienung aktiv auf Port {0} ({1})': '리모컨이 포트 {0}에서 실행 중({1})',
+  'Fernbedienung konnte nicht starten: {0}': '리모컨을 시작할 수 없습니다: {0}',
 };

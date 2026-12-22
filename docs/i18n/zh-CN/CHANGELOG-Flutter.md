@@ -14,6 +14,14 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### 修复 – 残留的德语文本和小窗口
+- **全部使用你的语言：** 部分筛选、数字卡片、主题说明和日志行在其他 16 种语言中仍是德语。
+- **小窗口中的商店搜索：** 列表保持自己的空间，不再超出边缘。
+- **打开链接和文件夹：** 如果系统没有相应的程序，日志中会有一行提示，而不是报错。
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

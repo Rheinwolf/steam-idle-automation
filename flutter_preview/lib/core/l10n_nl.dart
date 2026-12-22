@@ -2532,4 +2532,13 @@ const Map<String, String> nlTexts = {
   'Wie das Programm': 'Zelfde als het programma',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Wijzigingen: ook het andere programma en de telefoon-app tonen',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Wijzigingen: ook de regels over nieuwe tests tonen',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} zichtbaar',
+  'Gaming • Glow & Glas': 'Gaming • gloed en glas',
+  'Verspielt • XP & Badges': 'Speels • XP en badges',
+  'Clean • Ruhig & Modern': 'Strak • rustig en modern',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Lokale Steam-bibliotheek ({0} spellen)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + lokaal ({0} spellen)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Afstandsbediening actief op poort {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'De afstandsbediening kon niet starten: {0}',
 };

@@ -19,7 +19,7 @@ from .. import config as cfg
 from ..debug_log import (LOG_ALL, LOG_LEVELS, LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep,
                          clamp_rotate_mb, dlog_info, format_file_size, format_settings_summary, get_logger,
                          normalize_log_level)
-from .common import open_path, plain
+from .common import flow_row, open_path, plain, show_path
 
 MAX_LINES = 4000
 SEVERITY_COLORS = {"WARN": ("#e0b341", "#8a6100"), "ERROR": ("#ff7b72", "#c0362c"),
@@ -46,33 +46,33 @@ class LogPage(QWidget):
         open_file = PrimaryPushButton(FIF.DOCUMENT, plain(t("log_open_file")), self)
         open_file.clicked.connect(self._open_file)
         open_dir = PushButton(FIF.FOLDER, plain(t("log_open_folder")), self)
-        open_dir.clicked.connect(lambda: open_path(cfg.DATA_DIR))
+        open_dir.clicked.connect(lambda: show_path(win, cfg.DATA_DIR))
         top.addWidget(open_file)
         top.addWidget(open_dir)
         root.addLayout(top)
 
-        row = QHBoxLayout()
+        line = QHBoxLayout()
+        row = flow_row()
         row.addWidget(BodyLabel(t("debug_log_level"), self))
         self.level = ComboBox(self)
         self.level.addItems([t("debug_level_" + lvl) for lvl in LOG_LEVELS])
         self.level.setCurrentIndex(list(LOG_LEVELS).index(normalize_log_level(s.debug_log_level)))
         self.level.currentIndexChanged.connect(self._level_changed)
         row.addWidget(self.level)
-        row.addSpacing(12)
         self.show_debug = CheckBox(t("log_show_debug"), self)
         self.show_debug.stateChanged.connect(lambda _v: self.render_lines())
         row.addWidget(self.show_debug)
-        row.addStretch(1)
+        line.addLayout(row, 1)
         self.search = SearchLineEdit(self)
         self.search.setPlaceholderText(t("qt_log_search"))
         self.search.setFixedWidth(260)
         self._search_timer = QTimer(self, singleShot=True, interval=150)
         self._search_timer.timeout.connect(self.render_lines)
         self.search.textChanged.connect(lambda _t: self._search_timer.start())
-        row.addWidget(self.search)
-        root.addLayout(row)
+        line.addWidget(self.search, 0, Qt.AlignmentFlag.AlignTop)
+        root.addLayout(line)
 
-        row = QHBoxLayout()
+        row = flow_row()
         self.split_on = CheckBox(t("log_split_on"), self)
         self.split_on.setChecked(s.log_rotate_mb > 0)
         self.split_mb = SpinBox(self)
@@ -82,12 +82,9 @@ class LogPage(QWidget):
         self.keep = SpinBox(self)
         self.keep.setRange(0, LOG_ROTATE_KEEP_MAX)
         self.keep.setValue(clamp_rotate_keep(s.log_keep_files))
-        row.addWidget(self.split_on)
-        row.addWidget(self.split_mb)
-        row.addSpacing(12)
-        row.addWidget(BodyLabel(t("log_keep_files"), self))
-        row.addWidget(self.keep)
-        row.addWidget(CaptionLabel(t("log_keep_files_unit"), self), 1)
+        for piece in (self.split_on, self.split_mb, BodyLabel(t("log_keep_files"), self), self.keep,
+                      CaptionLabel(t("log_keep_files_unit"), self)):
+            row.addWidget(piece)
         root.addLayout(row)
         self.split_on.stateChanged.connect(lambda _v: self._limits_changed())
         self.split_mb.valueChanged.connect(lambda _v: self._limits_changed())

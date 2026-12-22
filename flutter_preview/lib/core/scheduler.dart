@@ -31,6 +31,26 @@ class SteamSlotPool {
   void release(int appid) {
     _active.remove(appid);
   }
+
+  final Set<int> _asked = {}; // v4.1.3: games of trading cards that wait for a place
+
+  /// Places somebody waits for in [waitForRoom] (Playtime makes room for them).
+  int get asked => _asked.length;
+
+  /// v4.1.3: with shared places Playtime fills the whole pool. It sees that somebody asks, pauses one
+  /// game and leaves its place alone. Ends as soon as [appid] could start, or after [timeout].
+  Future<void> waitForRoom(int appid, Duration timeout, {bool Function()? cancelled}) async {
+    if (freeSlots > 0 || isRunning(appid)) return;
+    final watch = Stopwatch()..start();
+    _asked.add(appid);
+    try {
+      while (freeSlots == 0 && watch.elapsed < timeout && !(cancelled?.call() ?? false)) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+    } finally {
+      _asked.remove(appid);
+    }
+  }
 }
 
 class ActiveWorkerJob {

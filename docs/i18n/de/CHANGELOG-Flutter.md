@@ -14,6 +14,14 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.1.3] – 2026-12-22
+
+### Behoben – Deutsche Reste und kleine Fenster
+- **Alles in deiner Sprache:** Einige Filter, Zahlenkacheln, Design-Beschreibungen und Protokollzeilen waren in den anderen 16 Sprachen noch deutsch.
+- **Store-Suche in einem kleinen Fenster:** Die Liste behält ihren Platz, statt über den Rand zu laufen.
+- **Links und Ordner öffnen:** Hat das System kein Programm dafür, steht das im Protokoll, statt dass ein Fehler auftritt.
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
+
 ## [4.1.2] – 2026-12-22
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

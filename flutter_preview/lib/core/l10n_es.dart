@@ -2532,4 +2532,13 @@ const Map<String, String> esTexts = {
   'Wie das Programm': 'Igual que el programa',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Registro: mostrar también el otro programa y la app del móvil',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Registro: mostrar también las líneas sobre pruebas nuevas',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': '{0} visibles',
+  'Gaming • Glow & Glas': 'Gaming • brillo y cristal',
+  'Verspielt • XP & Badges': 'Divertido • XP e insignias',
+  'Clean • Ruhig & Modern': 'Limpio • tranquilo y moderno',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Biblioteca local de Steam ({0} juegos)',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + local ({0} juegos)',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Control remoto activo en el puerto {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'No se pudo iniciar el control remoto: {0}',
 };

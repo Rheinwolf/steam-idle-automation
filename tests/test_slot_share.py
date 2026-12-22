@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -235,6 +236,41 @@ class TogetherTests(unittest.TestCase):
         pt = self.runner(MODE_IDLE, [idle_game(i, 10) for i in range(1, 7)])
         self.step(pt)
         self.assertEqual((len(pt.jobs), pt.parallel_limit), (3, 3))
+
+    def test_cards_get_a_place_while_playtime_fills_all_of_them(self) -> None:
+        """v4.1.3: with 32 of 32 places in use trading cards never got a turn."""
+        self.pool, self.s.slot_share_total = SteamSlotPool(4), 4
+        pt = self.runner(MODE_IDLE, [idle_game(i, 10) for i in range(1, 9)])
+        self.assertTrue(pt.settings.slot_share)
+        self.step(pt)
+        self.assertFalse(self.pool.wait_acquire(9001, "cards", 0))              # not shared: a plain no
+        self.assertFalse(self.pool.wait_acquire(1, "cards", 5))                 # runs as playtime already
+        self.assertFalse(self.pool.wait_acquire(9001, "cards", 5, lambda: True))
+        got: list = []
+        asker = threading.Thread(target=lambda: got.append(self.pool.wait_acquire(9001, "cards", 10)))
+        asker.start()
+        end = time.monotonic() + 8
+        while asker.is_alive() and time.monotonic() < end:
+            self.step(pt, times=1)
+            time.sleep(0.02)
+        asker.join(1)
+        self.step(pt)
+        self.assertEqual((got, self.pool.asked, len(pt.jobs)), ([True], 0, 3))
+        self.pool.release(9001)
+        self.step(pt)
+        self.assertEqual(len(pt.jobs), 4)
+
+    def test_switching_it_off_stops_the_surplus(self) -> None:
+        """v4.1.3: otherwise Achievements waited until the extra playtime games were done."""
+        pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 7)])
+        self.step(pt)
+        self.assertEqual(len(pt.jobs), 4)
+        self.s.slot_share = False
+        self.step(pt)
+        self.assertEqual((len(pt.jobs), len(pt.pending), pt.finished), (2, 4, 0))
+        self.s.max_parallel = 1                             # a lower number alone still lets running games finish
+        self.step(pt)
+        self.assertEqual(len(pt.jobs), 2)
 
     def test_resume_in_the_normal_order(self) -> None:
         self.s.slot_share_resume, self.s.achievements_max_parallel = "queue", 1

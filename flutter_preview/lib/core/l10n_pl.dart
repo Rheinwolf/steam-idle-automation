@@ -2532,4 +2532,13 @@ const Map<String, String> plTexts = {
   'Wie das Programm': 'Jak program',
   'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen': 'Lista zmian: pokazuj też drugi program i aplikację na telefon',
   'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen': 'Lista zmian: pokazuj też wiersze o nowych testach',
+  // v4.1.3: texts found while testing everything together
+  '{0} sichtbar': 'Widoczne: {0}',
+  'Gaming • Glow & Glas': 'Gaming • blask i szkło',
+  'Verspielt • XP & Badges': 'Zabawny • XP i odznaki',
+  'Clean • Ruhig & Modern': 'Czysty • spokojny i nowoczesny',
+  'Lokale Steam-Bibliothek ({0} Spiele)': 'Lokalna biblioteka Steam (gry: {0})',
+  'Steam Web API + Lokal ({0} Spiele)': 'Steam Web API + lokalnie (gry: {0})',
+  'Fernbedienung aktiv auf Port {0} ({1})': 'Pilot aktywny na porcie {0} ({1})',
+  'Fernbedienung konnte nicht starten: {0}': 'Nie udało się uruchomić pilota: {0}',
 };
