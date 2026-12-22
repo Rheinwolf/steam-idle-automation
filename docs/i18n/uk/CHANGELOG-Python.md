@@ -7,7 +7,7 @@
 ## [4.0.7] – 2026-12-22
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **Тести:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
 ## [4.0.2] – 2026-12-21
 

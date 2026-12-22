@@ -106,6 +106,13 @@ class ParseTest(BeatCase):
         path.write_text("{broken")
         self.assertEqual(bt.load_own(path), {})
 
+    def test_damaged_own_file_comes_back_from_its_backup(self):
+        path = self.dir / "new" / bt.OWN_FILE_NAME  # the folder is made on saving
+        bt.save_own(path, {10: 1.5})
+        bt.save_own(path, {10: 2.5})
+        path.write_text("{broken")
+        self.assertEqual(bt.load_own(path), {10: 1.5})
+
 
 class IgdbTest(BeatCase):
     links = [{"id": 1, "game": 100, "uid": "10"}, {"id": 2, "game": 101, "uid": "10"}, {"id": 3, "game": 200, "uid": "20"}]

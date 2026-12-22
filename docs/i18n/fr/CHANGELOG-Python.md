@@ -7,7 +7,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ## [4.0.7] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **Tests :** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
 ## [4.0.2] – 2026-12-21
 

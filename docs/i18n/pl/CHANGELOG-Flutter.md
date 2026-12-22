@@ -7,7 +7,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [4.0.7] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +7 (`flutter_preview/test/beat_times_test.dart`)
+- **Testy:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
 ## [4.0.2] – 2026-12-21
 

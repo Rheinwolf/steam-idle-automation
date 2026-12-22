@@ -7,7 +7,7 @@
 ## [4.0.7] – 2026-12-22
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +19 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
+- **테스트:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
 ## [4.0.2] – 2026-12-21
 

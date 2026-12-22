@@ -7,7 +7,7 @@
 ## [4.0.7] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +7 (`flutter_preview/test/beat_times_test.dart`)
+- **Testler:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
 ## [4.0.2] – 2026-12-21
 

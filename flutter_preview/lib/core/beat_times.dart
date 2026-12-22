@@ -234,7 +234,8 @@ class BeatTimes {
   static Future<Map<int, double>> loadOwn(String dataDir) async {
     final out = <int, double>{};
     try {
-      final raw = jsonDecode(await File('$dataDir${Platform.pathSeparator}$ownFile').readAsString());
+      // a damaged file falls back to its .bak copy, like in the Python app
+      final raw = await SafeStore.readJson('$dataDir${Platform.pathSeparator}$ownFile', expect: (v) => v is Map);
       final apps = raw is Map ? raw['apps'] : null;
       if (apps is Map) {
         apps.forEach((k, v) {

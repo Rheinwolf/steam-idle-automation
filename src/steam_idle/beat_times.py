@@ -227,11 +227,8 @@ def save_cache(path: Path, times: Mapping[int, BeatTime]) -> None:
 
 
 def load_own(path: Path) -> dict[int, float]:
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    apps = raw.get("apps") if isinstance(raw, dict) else None
+    """The user's own times; a damaged file falls back to its ``.bak`` copy like the other lists."""
+    apps = safe_store.read_json(path, {}, expect=dict).get("apps")
     out = {}
     for key, value in (apps.items() if isinstance(apps, dict) else ()):
         hours = _hours(value)
@@ -241,7 +238,6 @@ def load_own(path: Path) -> dict[int, float]:
 
 
 def save_own(path: Path, own: Mapping[int, float]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     safe_store.atomic_write_json(path, {"version": 1, "apps": {str(a): round(h, 2) for a, h in sorted(own.items())
                                                                if h > 0}}, indent=1)
 

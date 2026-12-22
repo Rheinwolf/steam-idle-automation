@@ -7,7 +7,7 @@
 ## [4.0.7] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +7 (`flutter_preview/test/beat_times_test.dart`)
+- **テスト:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
 ## [4.0.2] – 2026-12-21
 

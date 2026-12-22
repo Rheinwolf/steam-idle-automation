@@ -7,7 +7,7 @@
 ## [4.0.7] – 2026-12-22
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +7 (`flutter_preview/test/beat_times_test.dart`)
+- **Тести:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
 ## [4.0.2] – 2026-12-21
 
