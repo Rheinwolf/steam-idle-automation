@@ -47,6 +47,8 @@ Ogni programma cerca una nuova release all'avvio (disattivabile: `check_updates`
 
 **Dalla 3.9.3 – anche se installato per tutti gli utenti (Programmi):** Windows chiede una volta se il programma può apportare modifiche; dopo *Sì* l'aggiornamento funziona allo stesso modo, senza Setup e con i giochi in corso. Una copia con i dati accanto al programma e una copia avviata dal codice sorgente usano ancora il Setup o la pagina di download.
 
+**4.1.4 – Finestra di aggiornamento con tutto il registro delle modifiche:** Niente più aggiornamenti vuoti: una nuova versione è su GitHub da 10 a 30 minuti prima dei suoi file per Windows. In quel tempo il programma poteva offrire solo la pagina di download. Ora prende l’ultima versione completa, avvisa che ne è in preparazione una più recente e ricontrolla da solo. Finestra grande con tutte le versioni: prima tutte le versioni dalla tua in poi, sotto quelle più vecchie, con ricerca. Si apre anche senza aggiornamento (Impostazioni, «Registro delle modifiche»). Nella tua lingua: il testo viene dai registri tradotti su GitHub, in inglese dove manca una traduzione. Resta nella cartella della cache e si legge anche offline.
+
 ## Disinstallare
 
 Windows: *Impostazioni → App → Steam Idle Automation (…) → Disinstalla*. Impostazioni e progressi in `Documenti/Steam Idle Automation` restano; cancella la cartella a mano se vuoi eliminare tutto.

@@ -16,6 +16,7 @@
 | `steam_cache.db` (3.7.4) | 快取資料夾中的一個 SQLite 檔案包含所有快取（目錄、個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）；上面的 JSON 快取會被接手一次，然後刪除。*設定 → 快取管理*：重新整理、刪除、匯出為 JSON、僅記憶體 |
 | `cover_cache/` (4.1.1) | 遊戲圖片 (Steam, SteamGridDB) |
 | `family.json` (4.1.2) | Steam 家庭：成員、分享的遊戲、最近遊玩時間 |
+| `changelog_cache.json` (4.1.4) | 更新日誌, 從 GitHub 載入 |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |

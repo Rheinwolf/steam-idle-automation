@@ -16,6 +16,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
 | `cover_cache/` (4.1.1) | Game pictures (Steam, SteamGridDB) |
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
+| `changelog_cache.json` (4.1.4) | Change log, loaded from GitHub |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |

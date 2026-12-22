@@ -9,6 +9,15 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.4] – 2026-12-22
+
+### Nouveau – Fenêtre de mise à jour avec tout le journal des modifications
+- **Plus de mise à jour vide :** une nouvelle version est sur GitHub 10 à 30 minutes avant ses fichiers Windows. Pendant ce temps, le programme ne pouvait proposer que la page de téléchargement. Il prend maintenant la dernière version terminée, indique qu’une plus récente est en préparation et revérifie tout seul.
+- **Grande fenêtre avec toutes les versions :** d’abord toutes les versions depuis la vôtre, puis les plus anciennes, avec une recherche. Elle s’ouvre aussi sans mise à jour (Paramètres, « Journal des modifications »).
+- **Dans votre langue :** le texte vient des journaux traduits sur GitHub, en anglais là où une traduction manque. Il est gardé dans le dossier de cache et reste lisible hors ligne.
+- **Réglable :** prendre la version terminée, attendre la plus récente ou la prendre dès que son fichier est là, la fréquence de vérification, la langue du journal, et l’affichage de l’autre programme et des nouveaux tests (`update_*` dans `config.json`).
+- **Les versions apparaissent une fois terminées :** une nouvelle version est marquée comme préversion sur GitHub jusqu’à ce que tous les fichiers Windows soient joints. Les anciennes versions du programme ne la voient donc plus trop tôt non plus.
+
 ## [4.1.2] – 2026-12-22
 
 ### Nouveau – Jeux de la famille Steam

@@ -18,6 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | 起動時に新しいリリースを確認 |
 | `update_auto_download` | オン | 更新をバックグラウンドでダウンロード。⟳ Update now で数秒で入れ替え (3.6.8) |
+| `update_unfinished` | `previous` | 最新バージョンがまだ作成中のとき: `previous` = 完成済みの最新バージョンを使う（推奨）, `wait` = 最新バージョンを待つ, `early` = このPC用のファイルができ次第使う (4.1.4) |
+| `update_check_hours` / `update_pending_minutes` | 6 / 15 | 更新を確認する間隔（時間） / 作成中のバージョンを再確認する間隔（分） (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 変更履歴の言語 ("" = プログラムと同じ) / 変更履歴：もう一方のプログラムとスマホアプリも表示 / 変更履歴：新しいテストに関する行も表示 (4.1.4) |
 | `autostart` | オフ | PC と一緒に起動（エディションごとにサインイン項目を 1 つ） |
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |

@@ -151,5 +151,35 @@ class LoadTests(unittest.TestCase):
         self.assertIn("/docs/i18n/fr/", self.asked[0])
 
 
+class ClassicWindowTest(unittest.TestCase):
+    def test_versions_search_and_text(self):
+        import queue
+        import tkinter as tk
+        from steam_idle import __version__, changelog_ui
+        from steam_idle.i18n import Translator
+        try:
+            root = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(str(exc))
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        log = cl.Log([cl.Entry(v, "2026-12-22", (("shared", f"- **Text** {v}"),))
+                      for v in ("9.9.9", "9.9.8", __version__, "1.0.0")], offline=True)
+        jobs = queue.Queue()
+        with mock.patch.object(cl, "read", lambda *_a: log):
+            view = changelog_ui.ChangelogFrame(root, Translator("en"), Settings(), "9.9.9", (), jobs.put,
+                                               dict.fromkeys(("field", "text", "accent", "panel"), "#808080"))
+            jobs.get(timeout=10)()
+        text = lambda: view.text.get("1.0", "end")  # noqa: E731
+        self.assertEqual(view.list.size(), 5)
+        self.assertIn("• Text 9.9.8", text())
+        self.assertNotIn("1.0.0", text())
+        self.assertIn("could not be loaded completely", view.note.cget("text"))
+        view.search.set("1.0.0")
+        self.assertIn("• Text 1.0.0", text())
+        view.search.set("nowhere")
+        self.assertIn("Nothing found", text())
+
+
 if __name__ == "__main__":
     unittest.main()

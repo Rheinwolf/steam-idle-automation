@@ -9,6 +9,7 @@ import 'package:steam_idle_preview/core/changelog.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/updater.dart';
+import 'package:steam_idle_preview/main.dart' show SteamIdlePreviewApp;
 import 'package:steam_idle_preview/theme.dart';
 
 final _shared = jsonDecode(File('../tests/fixtures/shared/changelog.json').readAsStringSync()) as Map<String, dynamic>;
@@ -194,5 +195,25 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('update_log_others')));
     await tester.pumpAndSettle();
     expect(options, {...kUpdateDefaults, 'update_check_hours': 12, 'update_log_others': true});
+  });
+
+  testWidgets('the settings open the big window without an update', (tester) async {
+    L10n.setLanguage('en');
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SteamIdlePreviewApp(autoLoadRealLibrary: false));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Themes & Settings').first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.ensureVisible(find.byKey(const ValueKey('open_changelog')));
+    await tester.tap(find.byKey(const ValueKey('open_changelog')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.getSize(find.byType(ChangeLogView)).width, greaterThan(900));
+    expect(find.byKey(const ValueKey('update_self')), findsNothing);
+    await tester.tap(find.text('Close').last);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(ChangeLogView), findsNothing);
+    await tester.pumpWidget(const SizedBox());
   });
 }
