@@ -205,14 +205,7 @@ class PriceTarget {
         apps.forEach((k, v) {
           final id = int.tryParse('$k');
           if (id == null || v is! Map) return;
-          out[id] = StorePrice(
-            finalCents: _int(v['final']),
-            regularCents: _int(v['regular']),
-            free: v['free'] == true,
-            lowestCents: _int(v['lowest']),
-            currency: '${v['currency'] ?? 'EUR'}',
-            fetched: v['t'] is num ? (v['t'] as num).toDouble() : 0,
-          );
+          out[id] = _entryFrom(v);
         });
       }
     } catch (_) {}
@@ -223,19 +216,49 @@ class PriceTarget {
     final keys = cache.keys.toList()..sort();
     return const JsonEncoder.withIndent(' ').convert({
       'version': 1,
-      'apps': {
-        for (final k in keys)
-          '$k': {
-            'final': cache[k]!.finalCents,
-            'regular': cache[k]!.regularCents,
-            'free': cache[k]!.free,
-            'lowest': cache[k]!.lowestCents,
-            'currency': cache[k]!.currency,
-            't': (cache[k]!.fetched * 10).roundToDouble() / 10,
-          },
-      },
+      'apps': {for (final k in keys) '$k': _entryJson(cache[k]!)},
     });
   }
+
+  static Map<String, Object?> _entryJson(StorePrice p) => {
+        'final': p.finalCents,
+        'regular': p.regularCents,
+        'free': p.free,
+        'lowest': p.lowestCents,
+        'currency': p.currency,
+        't': (p.fetched * 10).roundToDouble() / 10,
+      };
+
+  static StorePrice _entryFrom(Map v) => StorePrice(
+        finalCents: _int(v['final']),
+        regularCents: _int(v['regular']),
+        free: v['free'] == true,
+        lowestCents: _int(v['lowest']),
+        currency: '${v['currency'] ?? 'EUR'}',
+        fetched: v['t'] is num ? (v['t'] as num).toDouble() : 0,
+      );
+
+  /// v4.1.0: the stored prices of [appids] only. The file can hold every paid app on Steam;
+  /// reading all of it for a few hundred own games stopped the window.
+  static Map<int, StorePrice> loadCache(String dataDir, Iterable<int> appids) {
+    final rows = CacheStore.loadEntries(CacheDir.file(dataDir, cacheFile), 'apps', [for (final a in appids.toSet()) '$a']);
+    return {
+      for (final e in (rows ?? const <String, dynamic>{}).entries)
+        if (int.tryParse(e.key) != null && e.value is Map) int.parse(e.key): _entryFrom(e.value as Map),
+    };
+  }
+
+  /// v4.1.0: every stored price, read in the background.
+  static Future<Map<int, StorePrice>> loadWholeCache(String dataDir) => _loadWhole(CacheDir.file(dataDir, cacheFile));
+
+  static Future<Map<int, StorePrice>> _loadWhole(String path) => CacheStore.inBackground(() {
+        final apps = CacheStore.load(path)?['apps'];
+        return <int, StorePrice>{
+          if (apps is Map)
+            for (final e in apps.entries)
+              if (int.tryParse('${e.key}') != null && e.value is Map) int.parse('${e.key}'): _entryFrom(e.value as Map),
+        };
+      });
 
   static Map<int, double> decodeOwn(String? text) {
     final out = <int, double>{};
@@ -386,7 +409,7 @@ class PriceTarget {
     return out;
   }
 
-  /// Loads the cache, fetches missing or old entries, saves and returns all prices.
+  /// Loads the stored prices of [appids], fetches missing or old ones, saves and returns them.
   static Future<Map<int, StorePrice>> refreshPrices(Iterable<int> appids, String dataDir,
       {required String source,
       String country = 'DE',
@@ -397,16 +420,10 @@ class PriceTarget {
       double maxAge = cacheMaxAge}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
     final file = File(CacheDir.file(dataDir, cacheFile));
-    Map<int, StorePrice> cache;
-    try {
-      final stored = CacheStore.load(file.path); // v3.7.4: steam_cache.db
-      cache = stored == null ? {} : decodeCache(jsonEncode(stored));
-    } catch (_) {
-      cache = {};
-    }
     final wanted = appids.toSet().toList()..sort();
+    final cache = loadCache(dataDir, wanted);
+    final written = <int>{};
     final stale = [for (final a in wanted) if (!cache.containsKey(a) || t - cache[a]!.fetched > maxAge) a];
-    var changed = false;
     final src = normalizeSource(source);
     if (stale.isNotEmpty && src != sourceOwn) {
       final fresh = await fetchStorePrices(stale, country: country, fetch: fetch, log: log);
@@ -414,8 +431,8 @@ class PriceTarget {
         p.lowestCents ??= cache[a]?.lowestCents;
         if (now != null) p.fetched = t;
         cache[a] = p;
+        written.add(a);
       });
-      changed = fresh.isNotEmpty;
     }
     if (src == sourceLowest && itadKey.trim().isNotEmpty) {
       final staleSet = stale.toSet();
@@ -425,11 +442,16 @@ class PriceTarget {
       ];
       final lows = await fetchLowestPrices(need, itadKey, country: country, fetch: fetch, log: log);
       lows.forEach((a, c) => cache[a]!.lowestCents = c);
-      changed = changed || lows.isNotEmpty;
+      written.addAll(lows.keys);
     }
-    if (changed) {
+    if (written.isNotEmpty) {
       try {
-        CacheStore.save(file.path, jsonDecode(encodeCache(cache)) as Map);
+        final rows = {for (final a in written) '$a': _entryJson(cache[a]!)};
+        if (!CacheStore.saveEntries(file.path, 'apps', rows, top: const {'version': 1})) {
+          // still a small document (or none yet): add to what is there and write it whole
+          final old = CacheStore.load(file.path)?['apps'];
+          CacheStore.save(file.path, {'version': 1, 'apps': {if (old is Map) ...old, ...rows}});
+        }
       } catch (e) {
         log?.call('[price] cache not saved: $e');
       }

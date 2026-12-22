@@ -378,11 +378,19 @@ class FreePackagesService {
 
     return filtered;
   }
-  static Future<FreeCacheLoadResult> loadCachedPackages(
+  /// v4.1.0: read in the background, tens of thousands of entries stopped the window.
+  static Future<FreeCacheLoadResult> loadCachedPackages(String dataDir, Set<int> ownedAppIds) =>
+      _loadCachedInBackground(dataDir, CacheDir.file(dataDir, 'free_cache.json'), ownedAppIds);
+
+  static Future<FreeCacheLoadResult> _loadCachedInBackground(String dataDir, String cachePath, Set<int> owned) =>
+      CacheStore.inBackground(() => _loadCachedPackages(dataDir, cachePath, owned));
+
+  static Future<FreeCacheLoadResult> _loadCachedPackages(
     String dataDir,
+    String cachePath,
     Set<int> ownedAppIds,
   ) async {
-    final cacheFile = File(CacheDir.file(dataDir, 'free_cache.json'));
+    final cacheFile = File(cachePath);
     final claimedFile = File('$dataDir${Platform.pathSeparator}claimed_free.json');
 
     final claimedAppIds = <int>{};
@@ -1403,7 +1411,14 @@ class FreePackagesService {
     bool onlyMissing = false, // v3.6.2: catalog counts never overwrite what the scan found
   }) async {
     if (dataDir.isEmpty || counts.isEmpty) return;
-    final file = File(CacheDir.file(dataDir, 'free_cache.json'));
+    await _saveCountsInBackground(CacheDir.file(dataDir, 'free_cache.json'), counts, onlyMissing);
+  }
+
+  static Future<void> _saveCountsInBackground(String path, Map<int, int> counts, bool onlyMissing) =>
+      CacheStore.inBackground(() => _saveCounts(path, counts, onlyMissing));
+
+  static void _saveCounts(String path, Map<int, int> counts, bool onlyMissing) {
+    final file = File(path);
     try {
       final root = <String, dynamic>{'items': <String, dynamic>{}, 'achievements': <String, dynamic>{}};
       final decoded = CacheStore.load(file.path); // v3.7.4: steam_cache.db

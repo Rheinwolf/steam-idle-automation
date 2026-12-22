@@ -306,6 +306,18 @@ class HandoffData {
   final List<String> modes;
 
   List<HandoffJob> jobsFor(String mode) => jobs.where((j) => j.mode == mode).toList();
+
+  /// v4.1.0: games still running per mode ("playtime" / "achievements"), shown as "being
+  /// taken over" until the library is loaded. The workers call playtime "idle".
+  Map<String, int> takeoverCounts({bool Function(int pid, String created) alive = Handoff.sameProcess}) {
+    final out = <String, int>{};
+    for (final j in jobs) {
+      final mode = j.mode == 'achievements' ? 'achievements' : 'playtime';
+      if ((mode == 'playtime' && j.seconds <= 0) || !alive(j.pid, j.created)) continue;
+      out[mode] = (out[mode] ?? 0) + 1;
+    }
+    return out;
+  }
 }
 
 typedef _OpenNative = Pointer<Void> Function(Uint32 access, Int32 inherit, Uint32 pid);
