@@ -68,6 +68,13 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
 - **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
 
+## 🖼️ Les images de toute la boutique Steam à l'avance (4.1.7)
+- **Toute la boutique sur votre disque :** une option des paramètres charge les images de toutes les pages de la boutique Steam dans un seul fichier. La recherche de la boutique et les Free Packages affichent alors leurs images immédiatement, même sans internet. Désactivé par défaut.
+- **La taille est connue avant de commencer :** le programme charge quelques vraies images et indique la place et le temps nécessaires pour le reste. Mesuré en décembre 2026 pour toute la boutique : environ 12 Go en taille normale, 3 Go en petit, 25 Go en grand, plusieurs heures en arrière-plan.
+- **À vous de choisir :** toute la boutique, seulement votre bibliothèque ou seulement votre liste de souhaits ; jeux, DLC, démos et plus ; taille des images, dossier, limite en Go, vitesse et horaires (`spic_*`). Pause pendant que vous jouez vous-même.
+- **Arrêter et reprendre :** mettez en pause à tout moment, après un redémarrage le chargement reprend où il s'était arrêté. Les deux programmes partagent le fichier et ne chargent jamais deux fois la même image. Une question est toujours posée avant de supprimer.
+- **Plus de mémoire pour les images :** 256 Mo au lieu de 64, jusqu'à 8 Go (`qt_pic_memory_mb`). La fenêtre Python classique n'affiche pas d'images, mais peut les charger pour les autres.
+
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

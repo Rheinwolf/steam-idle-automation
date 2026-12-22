@@ -68,6 +68,13 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Workshop:** elk gedownload item met naam, grootte en toestand: actueel, nieuwere versie wacht, ontbreekt, uit de Workshop verwijderd. Resten van spellen die niet meer geïnstalleerd zijn gaan na een vraag naar de prullenbak.
 - **Opties:** `shots_*` en `workshop_*` in `config.json`. Tot nu toe alleen getest met verzonnen Steam-mappen, niet met een echte.
 
+## 🖼️ Afbeeldingen van de hele Steam-winkel vooraf (4.1.7)
+- **De hele winkel op je schijf:** een optie in de instellingen laadt de afbeeldingen van alle pagina's in de Steam-winkel in één bestand. Zoeken in de winkel en Free Packages tonen hun afbeeldingen dan meteen, ook zonder internet. Standaard uit.
+- **Je kent de grootte voordat je begint:** het programma laadt een paar echte afbeeldingen en zegt hoeveel ruimte en tijd de rest nodig heeft. Gemeten in december 2026 voor de hele winkel: ongeveer 12 GB in normale grootte, 3 GB klein, 25 GB groot, enkele uren op de achtergrond.
+- **Jij kiest:** de hele winkel, alleen je bibliotheek of alleen je verlanglijst; games, DLC's, demo's en meer; grootte, map, limiet in GB, snelheid en tijdstip (`spic_*`). Het pauzeert terwijl je zelf speelt.
+- **Stoppen en verdergaan:** pauzeer wanneer je wilt, na een herstart gaat het verder waar het gebleven was. Beide programma's delen het bestand en laden nooit twee keer dezelfde afbeelding. Voor het verwijderen wordt altijd gevraagd.
+- **Meer geheugen voor afbeeldingen:** 256 MB in plaats van 64, tot 8 GB (`qt_pic_memory_mb`). Het klassieke Python-venster toont zelf geen afbeeldingen, maar kan ze voor de andere laden.
+
 ## 🔎 Store zoeken (3.9.2)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

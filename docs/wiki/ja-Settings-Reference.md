@@ -66,7 +66,19 @@
 | `pic_sgdb_style` | `any` | SteamGridDB画像のスタイル: `any` = 評価の高い順、スタイル不問, `alternate` = 別のアートワーク, `blurred` = ぼかした背景, `white_logo` = 白いロゴ, `material` = フラットでシンプル, `no_logo` = ロゴなし |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | オフ / オフ | ジョーク画像を許可 / 成人向けと表示された画像を許可 |
 | `pic_retry_days` | 14 | 見つからない画像を再検索するまでの日数, 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | オン / オン / 64 | Python: 起動後に保存済みの画像をすべてメモリに読み込む（推奨） / ライブラリ全体の足りない画像をバックグラウンドでSteamから取得する（推奨） / 画像用メモリ（MB、推奨64）, 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | オン / オン / 256 | Python: 起動後に保存済みの画像をすべてメモリに読み込む（推奨） / ライブラリ全体の足りない画像をバックグラウンドでSteamから取得する（推奨） / 画像用メモリ（MB、推奨256）, 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | オン | ストア検索とFree Packagesにも画像を表示 (4.1.7) |
+| `spic_on` / `spic_paused` | オフ / オフ | Steamストア全体の画像 / 自分で一時停止中 (4.1.7) |
+| `spic_scope` | `store` | 対象の画像: `store` = ストア全体（ライブラリとウィッシュリストが先）, `library` = 自分のライブラリのみ, `wishlist` = 自分のウィッシュリストのみ (4.1.7) |
+| `spic_size` | `normal` | 画像サイズ: `small` = 小、231 x 87（1枚約12 KB）, `normal` = 標準、460 x 215（1枚約42 KB、推奨）, `large` = 大、920 x 430（1枚約95 KB） (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | オン / オン / オン / オン / オン / オン | ゲームの画像 / DLCの画像 / 体験版の画像 / ソフトウェアの画像 / その他すべて（サウンドトラック、動画、Mod、ハードウェア） / 未発売のものも含める (4.1.7) |
+| `spic_min_reviews` | 0 | レビュー数がこの値以上のゲームのみ（0＝すべて） (4.1.7) |
+| `spic_folder` | "" | この画像の保存場所 (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | この画像に使う容量の上限（GB、0＝無制限） / ドライブに必ず残す空き容量（GB） (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 同時に読み込む画像数（推奨6） / 1秒あたりの画像数の上限（推奨20、Steamのサーバーにやさしい） / 速度制限（Mbit/s、0＝なし） (4.1.7) |
+| `spic_when` | `always` | 読み込むタイミング: `always` = 常にバックグラウンドで（推奨）, `idle` = アプリがほかに何もしていないときだけ, `window` = 決まった時間帯だけ (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 開始（時、0～23） / 終了（時、0～23） (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | オン / 90 | 自分がプレイ中は一時停止（推奨） / 変更された画像を確認する間隔（日、0＝しない） (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | オン / オン / オン / オン / オン | Steam ファミリー（借りているゲーム） (4.1.2) – Steam ファミリーを読み取る / ファミリー（借用） / 一度も遊んでいない借用可能なゲームも一覧に表示 / ライブラリに「所有者」列を表示 / 誰がいつ何を遊んだかを読み取る |
 | `family_idle` / `family_achievements` | オフ / オフ | 借りたゲームを放置する（プレイ時間） / 借りたゲームの実績を解除する |
 | `family_quiet_days` | 14 | 他の人が過去 … 日以内に遊んだゲームには触れない（0＝オフ） [0–365] |

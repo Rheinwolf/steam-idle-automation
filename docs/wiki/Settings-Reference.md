@@ -66,7 +66,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pic_sgdb_style` | `any` | Style of SteamGridDB pictures: `any` = Best rated, any style, `alternate` = Other artwork, `blurred` = Blurred background, `white_logo` = White logo, `material` = Flat and simple, `no_logo` = Without logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | off / off | Allow joke pictures / Allow pictures marked as adult |
 | `pic_retry_days` | 14 | Search again for missing pictures after (days), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | on / on / 64 | Python: Read all saved pictures into memory after the start (recommended) / Quietly fetch missing pictures of the whole library from Steam (recommended) / Memory for pictures (MB, 64 recommended), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | on / on / 256 | Python: Read all saved pictures into memory after the start (recommended) / Quietly fetch missing pictures of the whole library from Steam (recommended) / Memory for pictures (MB, 256 recommended), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | on | Show pictures in the Store search and Free Packages, too (4.1.7) |
+| `spic_on` / `spic_paused` | off / off | Pictures of the whole Steam store / Paused by you (4.1.7) |
+| `spic_scope` | `store` | Which pictures: `store` = The whole store (library and wishlist first), `library` = Only my library, `wishlist` = Only my wishlist (4.1.7) |
+| `spic_size` | `normal` | Picture size: `small` = Small, 231 x 87 (about 12 KB each), `normal` = Normal, 460 x 215 (about 42 KB each, recommended), `large` = Large, 920 x 430 (about 95 KB each) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | on / on / on / on / on / on | Pictures of games / Pictures of DLC / Pictures of demos / Pictures of software / Everything else (soundtracks, videos, mods, hardware) / Also what is not released yet (4.1.7) |
+| `spic_min_reviews` | 0 | Only games with at least this many reviews (0 = all) (4.1.7) |
+| `spic_folder` | "" | Where these pictures are kept (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Room for these pictures at most (GB, 0 = no limit) / Always leave this much free on the drive (GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Pictures at the same time (6 recommended) / Pictures per second at most (20 recommended, spares Steam's servers) / Speed limit (Mbit/s, 0 = none) (4.1.7) |
+| `spic_when` | `always` | When to load: `always` = Always, in the background (recommended), `idle` = Only when the app does nothing else, `window` = Only at certain hours (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | From (hour, 0–23) / Until (hour, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | on / 90 | Pause while I am playing (recommended) / Look for changed pictures after (days, 0 = never) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | on / on / on / on / on | Steam family (borrowed games) (4.1.2) – Read the Steam family / Family (borrowed) / Also list borrowable games I never played / Show the "Owner" column in the library / Read who played which game and when |
 | `family_idle` / `family_achievements` | off / off | Idle borrowed games (playtime) / Unlock achievements in borrowed games |
 | `family_quiet_days` | 14 | Leave a game alone if others played it in the last … days (0 = off) [0–365] |

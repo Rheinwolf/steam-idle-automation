@@ -68,6 +68,13 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
 - **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
 
+## 🖼️ Imagens de toda a loja Steam com antecedência (4.1.7)
+- **A loja inteira no seu disco:** uma opção nas configurações carrega as imagens de todas as páginas da loja Steam em um único arquivo. A busca da loja e os Free Packages mostram então as imagens na hora, mesmo sem internet. Desligado de fábrica.
+- **Você sabe o tamanho antes de começar:** o programa carrega algumas imagens reais e diz quanto espaço e tempo o resto precisa. Medido em dezembro de 2026 para a loja inteira: cerca de 12 GB em tamanho normal, 3 GB pequeno, 25 GB grande, várias horas em segundo plano.
+- **Você escolhe:** a loja inteira, só a sua biblioteca ou só a sua lista de desejos; jogos, DLCs, demos e mais; tamanho da imagem, pasta, limite em GB, velocidade e horário (`spic_*`). Faz uma pausa enquanto você joga.
+- **Parar e continuar:** pause quando quiser, depois de reiniciar continua de onde parou. Os dois programas compartilham o arquivo e nunca carregam a mesma imagem duas vezes. Antes de apagar, sempre pergunta.
+- **Mais memória para imagens:** 256 MB em vez de 64, até 8 GB (`qt_pic_memory_mb`). A janela clássica do Python não mostra imagens, mas pode carregá-las para as outras.
+
 ## 🔎 Busca na loja (3.9.2)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
 

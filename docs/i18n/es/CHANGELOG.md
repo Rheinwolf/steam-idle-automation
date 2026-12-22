@@ -9,6 +9,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.1.7] – 2026-12-22
+
+### Nuevo – Las imágenes de toda la tienda de Steam por adelantado
+- **Toda la tienda en tu disco:** una opción de los ajustes carga las imágenes de todas las páginas de la tienda de Steam en un solo archivo. La búsqueda de la tienda y Free Packages muestran entonces sus imágenes al instante, incluso sin internet. Desactivado de fábrica.
+- **Conoces el tamaño antes de empezar:** el programa carga unas cuantas imágenes reales y dice cuánto espacio y tiempo necesita el resto. Medido en diciembre de 2026 para toda la tienda: unos 12 GB en tamaño normal, 3 GB en pequeño, 25 GB en grande, varias horas en segundo plano.
+- **Tú eliges:** toda la tienda, solo tu biblioteca o solo tu lista de deseados; juegos, DLC, demos y más; tamaño de imagen, carpeta, límite en GB, velocidad y horario (`spic_*`). Hace una pausa mientras juegas tú.
+- **Parar y seguir:** pausa cuando quieras, tras un reinicio continúa donde se quedó. Los dos programas comparten el archivo y nunca cargan dos veces la misma imagen. Antes de borrar siempre se pregunta.
+- **Más memoria para imágenes:** 256 MB en lugar de 64, hasta 8 GB (`qt_pic_memory_mb`). La ventana clásica de Python no muestra imágenes, pero puede cargarlas para las demás.
+
 ## [4.1.6] – 2026-12-22
 
 ### Nuevo – El Setup actualiza mientras los juegos están en marcha

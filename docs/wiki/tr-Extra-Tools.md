@@ -68,6 +68,13 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
 - **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
 
+## 🖼️ Tüm Steam mağazasının resimleri önceden (4.1.7)
+- **Bütün mağaza diskinizde:** ayarlardaki bir seçenek, tüm Steam mağaza sayfalarının resimlerini tek bir dosyaya yükler. Mağaza araması ve Free Packages resimlerini böylece hemen, internet olmadan da gösterir. Varsayılan olarak kapalıdır.
+- **Boyutu başlamadan önce bilirsiniz:** program birkaç gerçek resim yükler ve geri kalanın ne kadar yer ve zaman istediğini söyler. Aralık 2026'da tüm mağaza için ölçüldü: normal boyutta yaklaşık 12 GB, küçükte 3 GB, büyükte 25 GB, arka planda birkaç saat.
+- **Siz seçersiniz:** tüm mağaza, yalnızca kütüphaneniz veya yalnızca istek listeniz; oyunlar, DLC'ler, demolar ve daha fazlası; resim boyutu, klasör, GB sınırı, hız ve saat (`spic_*`). Siz oynarken ara verir.
+- **Durdurun ve sürdürün:** istediğiniz an duraklatın, yeniden başlatınca kaldığı yerden devam eder. İki program aynı dosyayı kullanır ve hiçbir resmi iki kez yüklemez. Silmeden önce her zaman sorulur.
+- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`). Klasik Python penceresi resim göstermez, ama diğerleri için yükleyebilir.
+
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

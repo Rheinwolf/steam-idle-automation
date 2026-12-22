@@ -66,7 +66,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `pic_sgdb_style` | `any` | Stile delle immagini SteamGridDB: `any` = Più votate, qualsiasi stile, `alternate` = Altra grafica, `blurred` = Sfondo sfocato, `white_logo` = Logo bianco, `material` = Piatto e semplice, `no_logo` = Senza logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | disattivato / disattivato | Consenti immagini scherzose / Consenti immagini contrassegnate per adulti |
 | `pic_retry_days` | 14 | Cerca di nuovo le immagini mancanti dopo (giorni), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | sì / sì / 64 | Python: Carica in memoria tutte le immagini salvate dopo l'avvio (consigliato) / Scarica in background da Steam le immagini mancanti di tutta la libreria (consigliato) / Memoria per le immagini (MB, 64 consigliato), 16–1024 (4.1.5) |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | sì / sì / 256 | Python: Carica in memoria tutte le immagini salvate dopo l'avvio (consigliato) / Scarica in background da Steam le immagini mancanti di tutta la libreria (consigliato) / Memoria per le immagini (MB, 256 consigliato), 8–8192 (4.1.5, 4.1.7) |
+| `pic_store_lists` | sì | Mostra le immagini anche nella ricerca nel negozio e nei Free Packages (4.1.7) |
+| `spic_on` / `spic_paused` | disattivato / disattivato | Immagini di tutto il negozio di Steam / Sospeso da te (4.1.7) |
+| `spic_scope` | `store` | Quali immagini: `store` = Tutto il negozio (prima libreria e lista dei desideri), `library` = Solo la mia libreria, `wishlist` = Solo la mia lista dei desideri (4.1.7) |
+| `spic_size` | `normal` | Dimensione delle immagini: `small` = Piccola, 231 x 87 (circa 12 KB l'una), `normal` = Normale, 460 x 215 (circa 42 KB l'una, consigliato), `large` = Grande, 920 x 430 (circa 95 KB l'una) (4.1.7) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | sì / sì / sì / sì / sì / sì | Immagini dei giochi / Immagini dei DLC / Immagini delle demo / Immagini dei software / Tutto il resto (colonne sonore, video, mod, hardware) / Anche ciò che non è ancora uscito (4.1.7) |
+| `spic_min_reviews` | 0 | Solo giochi con almeno queste recensioni (0 = tutti) (4.1.7) |
+| `spic_folder` | "" | Dove si trovano queste immagini (4.1.7) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Spazio massimo per queste immagini (GB, 0 = nessun limite) / Lascia sempre libero sull'unità (GB) (4.1.7) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Immagini contemporaneamente (6 consigliato) / Immagini al secondo al massimo (20 consigliato, non affatica i server di Steam) / Limite di velocità (Mbit/s, 0 = nessuno) (4.1.7) |
+| `spic_when` | `always` | Quando caricare: `always` = Sempre, in background (consigliato), `idle` = Solo quando l'app non fa altro, `window` = Solo in certe ore (4.1.7) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | Dalle (ora, 0–23) / Alle (ora, 0–23) (4.1.7) |
+| `spic_pause_playing` / `spic_refresh_days` | sì / 90 | In pausa mentre gioco (consigliato) / Cerca immagini cambiate dopo (giorni, 0 = mai) (4.1.7) |
 | `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | sì / sì / sì / sì / sì | Famiglia di Steam (giochi in prestito) (4.1.2) – Leggi la famiglia di Steam / Famiglia (in prestito) / Elenca anche i giochi prestabili a cui non ho mai giocato / Mostra la colonna "Proprietario" nella libreria / Leggi chi ha giocato a cosa e quando |
 | `family_idle` / `family_achievements` | no / no | Tieni attivi i giochi in prestito (tempo di gioco) / Sblocca gli achievement nei giochi in prestito |
 | `family_quiet_days` | 14 | Lascia stare un gioco se altri ci hanno giocato negli ultimi … giorni (0 = off) [0–365] |
