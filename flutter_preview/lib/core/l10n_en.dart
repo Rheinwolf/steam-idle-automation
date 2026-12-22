@@ -2030,7 +2030,6 @@ const Map<String, String> enTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'No Web API key is stored for this account yet. The library comes from the Steam client.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'The other app switched to {name}. The lists were loaded again.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': 'Inventory & market',
   'Inventar, Abzeichen und Markt': 'Inventory, badges and market',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Your Steam items with market price, gem value and badge progress. Reading changes nothing. Nothing is sold until you allow it under Options and confirm the exact list. Steam then asks for every listing again in its own mobile app. Everything stays on this computer.',

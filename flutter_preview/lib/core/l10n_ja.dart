@@ -2010,7 +2010,6 @@ const Map<String, String> jaTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'このアカウントの Web API キーはまだ保存されていません。ライブラリは Steam クライアントから取得します。',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'もう一方のアプリが {name} に切り替えました。リストを再読み込みしました。',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': 'インベントリとマーケット',
   'Inventar, Abzeichen und Markt': 'インベントリ・バッジ・マーケット',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Steamアイテムの市場価格、ジェム換算値、バッジの進み具合を表示します。見るだけでは何も変わりません。オプションで許可し、正確な一覧を確認するまで何も販売されません。その後、Steamが出品ごとに公式モバイルアプリで再確認します。データはすべてこのPCに残ります。',

@@ -3,7 +3,6 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kMarketDe = {
-  'mk_comma': ',',
   'mk_open': 'Inventar & Markt',
   'mk_title': 'Inventar, Abzeichen und Markt',
   'mk_hint': 'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.',

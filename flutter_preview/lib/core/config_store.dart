@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'card_farming.dart';
+import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -119,6 +121,10 @@ class AppConfig {
     this.freeWatchClaim = true,
     this.cardsParallel = 4,
     this.cardsCheckMinutes = 20,
+    this.cardsOrder = 'fewest_drops',
+    this.cardsWarmupHours = 0,
+    this.cardsWarmupParallel = 20,
+    this.marketOptions = kMarketDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -356,6 +362,10 @@ class AppConfig {
   /// Card farming (#15): games idled at the same time / badges page check interval.
   final int cardsParallel;
   final int cardsCheckMinutes;
+  final String cardsOrder; // v4.0.4
+  final double cardsWarmupHours;
+  final int cardsWarmupParallel;
+  final Map<String, Object> marketOptions;
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -808,6 +818,10 @@ class ConfigStore {
             freeWatchClaim: raw['free_watch_claim'] != false,
             cardsParallel: _toInt(raw['cards_parallel'], 4).clamp(1, 32),
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
+            cardsOrder: CardFarming.normalizeOrder(raw['cards_order']),
+            cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
+            cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
+            marketOptions: marketOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,

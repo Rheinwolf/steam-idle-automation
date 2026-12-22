@@ -2010,7 +2010,6 @@ const Map<String, String> trTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'Bu hesap için henüz Web API anahtarı kayıtlı değil. Kütüphane Steam istemcisinden geliyor.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'Diğer uygulama {name} hesabına geçti. Listeler yeniden yüklendi.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': ',',
   'Inventar & Markt': 'Envanter ve pazar',
   'Inventar, Abzeichen und Markt': 'Envanter, rozetler ve pazar',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Pazar fiyatı, mücevher değeri ve rozet ilerlemesiyle Steam eşyaların. Bakmak hiçbir şeyi değiştirmez. Seçenekler\'de izin verip tam listeyi onaylamadan hiçbir şey satılmaz. Ardından Steam her ilanı kendi mobil uygulamasında bir kez daha sorar. Her şey bu bilgisayarda kalır.',

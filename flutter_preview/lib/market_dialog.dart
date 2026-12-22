@@ -1,0 +1,526 @@
+import 'package:flutter/material.dart';
+
+import 'accounts_card.dart' show accT;
+import 'core/l10n.dart';
+import 'core/market.dart';
+import 'core/market_desk.dart';
+import 'core/unlock_pacing.dart';
+import 'theme.dart';
+import 'unlock_pacing_card.dart' show paceT;
+
+const _tabs = ['items', 'badges', 'listings', 'options'];
+
+/// Inventory, badges and market (v4.0.4). What may be sent is decided in [MarketDesk].
+class MarketDialog extends StatefulWidget {
+  const MarketDialog({
+    super.key,
+    required this.palette,
+    required this.desk,
+    required this.options,
+    required this.onOption,
+    required this.openUrl,
+  });
+
+  final AppPalette palette;
+  final MarketDesk desk;
+  final Map<String, Object> Function() options;
+  final void Function(String key, Object value) onOption;
+  final void Function(String url) openUrl;
+
+  @override
+  State<MarketDialog> createState() => _MarketDialogState();
+}
+
+class _MarketDialogState extends State<MarketDialog> {
+  String _tab = 'items';
+  String _search = '';
+  bool _advanced = false;
+  final Set<String> _items = {};
+  final Set<String> _listings = {};
+  String? _badge;
+  String _hint = ''; // why a button did nothing
+
+  MarketDesk get desk => widget.desk;
+  AppPalette get p => widget.palette;
+
+  @override
+  void initState() {
+    super.initState();
+    desk.changed = _refresh;
+    if (desk.items.isEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => desk.load());
+  }
+
+  @override
+  void dispose() {
+    desk.changed = () {};
+    desk.stop();
+    super.dispose();
+  }
+
+  void _refresh() {
+    if (!mounted) return;
+    setState(() {});
+    if (desk.busy.isNotEmpty) return;
+    final plan = desk.takePlan();
+    if (plan != null) _confirmSale(plan);
+  }
+
+  void _setTab(String name) {
+    setState(() {
+      _tab = name;
+      _hint = '';
+    });
+    if (name == 'badges' && desk.badges.isEmpty) desk.loadBadges();
+    if (name == 'listings' && desk.listings.isEmpty) desk.loadListings();
+  }
+
+  List<MarketItem> get _chosen => [for (final i in desk.items) if (_items.contains(i.key)) i];
+
+  bool _tell(String key) {
+    setState(() => _hint = marketT(key));
+    return false;
+  }
+
+  bool _switchedOn(String key, String text) {
+    if (widget.options()[key] == true) return true;
+    setState(() => _tab = 'options');
+    return _tell(text);
+  }
+
+  bool _picked(Iterable<Object> rows) => rows.isNotEmpty || _tell('mk_select_first');
+
+  void _browse(Iterable<String> names) {
+    for (final n in names.where((n) => n.isNotEmpty).toSet().take(5)) {
+      widget.openUrl(marketUrl(n));
+    }
+  }
+
+  // -- sending -----------------------------------------------------------------------------------
+  void _send(bool Function() work) {
+    try {
+      work();
+    } on MarketNotAllowed catch (e) {
+      if (e.why == 'busy') {
+        setState(() => _hint = accT('acc_busy'));
+      } else {
+        _tell(switch (e.why) {
+          'wallet' => 'mk_no_wallet',
+          'market_destroy_enabled' => 'mk_destroy_off',
+          _ => 'mk_sell_off',
+        });
+      }
+    }
+  }
+
+  /// The exact list before anything is sent. Without [yes] there is nothing to say yes to.
+  Future<bool> _ask(String title, String head, {String rows = '', String? yes}) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        title: Text(title, style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 620,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(head, style: TextStyle(color: p.text, fontSize: 13, height: 1.35)),
+            if (rows.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 320),
+                child: SingleChildScrollView(
+                    child: SelectableText(rows, style: TextStyle(color: p.muted, fontSize: 12, height: 1.45))),
+              ),
+            ],
+          ]),
+        ),
+        actions: [
+          TextButton(
+              key: const ValueKey('mk_no'),
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(tr('Schließen'))),
+          if (yes != null)
+            TextButton(
+                key: const ValueKey('mk_yes'),
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: Text(yes, style: TextStyle(color: p.success))),
+        ],
+      ),
+    );
+    return ok == true && mounted;
+  }
+
+  void _sell() {
+    if (_switchedOn('market_sell_enabled', 'mk_sell_off') && _picked(_chosen)) {
+      desk.prepare(_chosen); // _refresh shows the finished plan
+    }
+  }
+
+  Future<void> _confirmSale(MarketPlan plan) async {
+    final (head, rows) = desk.preview(plan);
+    final any = plan.lines.isNotEmpty;
+    if (await _ask(marketT('mk_plan_title'), head, rows: rows, yes: any ? marketT('mk_plan_yes') : null)) {
+      _send(() => desk.sell(plan, confirmed: true));
+    }
+  }
+
+  Future<void> _grind() async {
+    if (!_switchedOn('market_destroy_enabled', 'mk_destroy_off') || !_picked(_chosen)) return;
+    final plan = desk.gemPlan(_chosen);
+    if (plan.isEmpty) {
+      _tell('mk_plan_empty');
+      return;
+    }
+    final head = marketT('mk_ask_grind', {
+      'n': plan.fold<int>(0, (s, x) => s + x.$2.length),
+      'gems': plan.fold<int>(0, (s, x) => s + x.$2.length * x.$3),
+    });
+    final rows = [for (final (i, a, g) in plan) '${a.length} × ${i.name} (${i.game}): $g'].join('\n');
+    if (await _ask(marketT('mk_gems'), head, rows: rows, yes: marketT('mk_grind'))) {
+      _send(() => desk.toGems(plan, confirmed: true));
+    }
+  }
+
+  MarketBadge? get _chosenBadge => desk.badges.where((b) => b.key == _badge).firstOrNull;
+
+  Future<void> _craft() async {
+    final b = _chosenBadge;
+    if (!_switchedOn('market_destroy_enabled', 'mk_destroy_off') || !_picked([if (b != null && b.ready) b])) return;
+    if (await _ask(marketT('mk_title'), marketT('mk_ask_craft', {'name': b!.name}), yes: marketT('mk_craft'))) {
+      _send(() => desk.craft(b, confirmed: true));
+    }
+  }
+
+  Future<void> _cancel() async {
+    final rows = [for (final x in desk.listings) if (_listings.contains(x.id)) x];
+    if (!_picked(rows)) return;
+    if (await _ask(marketT('mk_title'), marketT('mk_ask_cancel', {'n': rows.length}), yes: marketT('mk_cancel'))) {
+      _send(() => desk.cancel(rows, confirmed: true));
+    }
+  }
+
+  // -- pages -------------------------------------------------------------------------------------
+  Widget _buttons(List<(String, VoidCallback)> buttons) => ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: 92), // small window: the rest scrolls
+      child: SingleChildScrollView(child: _buttonRows(buttons)));
+
+  Widget _buttonRows(List<(String, VoidCallback)> buttons) => Wrap(spacing: 6, runSpacing: 4, children: [
+        for (final (key, fn) in buttons)
+          OutlinedButton(
+            key: ValueKey(key),
+            onPressed: desk.busy.isNotEmpty && key != 'mk_open_market' ? null : fn,
+            child: Text(marketT(key), style: const TextStyle(fontSize: 12)),
+          ),
+      ]);
+
+  Widget _row({
+    required String id,
+    required String title,
+    required String subtitle,
+    required String side,
+    Color? sideColor,
+    required bool chosen,
+    required VoidCallback onTap,
+  }) =>
+      ListTile(
+        key: ValueKey('mk_row_$id'),
+        dense: true,
+        visualDensity: VisualDensity.compact,
+        selected: chosen,
+        selectedTileColor: p.accent.withValues(alpha: 0.14),
+        leading: Icon(chosen ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+            size: 18, color: chosen ? p.accent : p.muted),
+        title: Text(title, style: TextStyle(color: p.text, fontSize: 12.5)),
+        subtitle: Text(subtitle, style: TextStyle(color: p.muted, fontSize: 11)),
+        trailing: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 250),
+          child: Text(side,
+              textAlign: TextAlign.end, style: TextStyle(color: sideColor ?? p.text, fontSize: 11.5, height: 1.35)),
+        ),
+        onTap: onTap,
+      );
+
+  bool _shown(String a, String b) => _search.isEmpty || '$a $b'.toLowerCase().contains(_search);
+
+  Widget _itemsPage() {
+    final rows = [for (final i in desk.items) if (_shown(i.name, i.game)) i];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(
+        child: ListView.builder(
+          itemCount: rows.length,
+          itemBuilder: (_, n) {
+            final i = rows[n];
+            final gems = desk.gemsOf(i);
+            final better = desk.betterText(i);
+            return _row(
+              id: i.key,
+              title: '${i.count} × ${i.name}',
+              subtitle: [i.game, marketT('mk_kind_${i.kind}'), if (i.note.isNotEmpty) i.note].join(' · '),
+              side: [
+                if (i.marketable) '${desk.money(desk.priceOf(i)?.lowest)} → ${desk.money(desk.netOf(i))}',
+                [if (gems != null) '${marketT('mk_col_gems')}: $gems', if (better.isNotEmpty) i.marketable ? '${marketT('mk_col_better')}: $better' : better].join(' · '),
+              ].where((x) => x.isNotEmpty).join('\n'),
+              sideColor: i.marketable ? null : p.muted,
+              chosen: _items.contains(i.key),
+              onTap: () => setState(() => _items.remove(i.key) || _items.add(i.key)),
+            );
+          },
+        ),
+      ),
+      Text('${marketT('mk_col_price')} → ${marketT('mk_col_net')}', style: TextStyle(color: p.muted, fontSize: 11)),
+      const SizedBox(height: 6),
+      _buttons([
+        ('mk_load', desk.load),
+        ('mk_prices', () => desk.loadPrices(_chosen.isEmpty ? desk.items : _chosen)),
+        ('mk_gems', () => desk.loadGems(_chosen.isEmpty ? desk.items : _chosen)),
+        ('mk_suggest', () => setState(() => _items
+          ..clear()
+          ..addAll(desk.suggested().map((i) => i.key)))),
+        ('mk_sell', _sell),
+        ('mk_grind', _grind),
+        ('mk_open_market', () => _browse(_chosen.map((i) => i.hashName))),
+      ]),
+    ]);
+  }
+
+  Widget _badgesPage() {
+    final rows = [for (final b in desk.badges) if (_shown(b.name, '')) b];
+    final badge = _chosenBadge;
+    final cards = badge == null ? const <MarketSetCard>[] : (desk.sets[badge.key] ?? const <MarketSetCard>[]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(
+        child: ListView.builder(
+          itemCount: rows.length,
+          itemBuilder: (_, n) {
+            final b = rows[n];
+            return _row(
+              id: b.key,
+              title: b.name,
+              subtitle: '${marketT('mk_kind_${b.foil ? 'foil' : 'card'}')} · ${marketT('mk_col_level')} ${b.level}'
+                  ' · ${marketT('mk_col_set')} ${b.have} / ${b.total}',
+              side: desk.badgeState(b),
+              sideColor: b.ready ? p.success : (b.missing == 1 ? p.warning : p.muted),
+              chosen: b.key == _badge,
+              onTap: () => setState(() => _badge = b.key),
+            );
+          },
+        ),
+      ),
+      if (cards.isNotEmpty)
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 150),
+          child: SingleChildScrollView(
+            child: Wrap(spacing: 6, runSpacing: 4, children: [
+              for (final c in cards)
+                ActionChip(
+                  key: ValueKey('mk_card_${c.name}'),
+                  label: Text(
+                      c.owned > 0 ? '${c.owned} × ${c.name}' : '${c.name}: ${desk.money(desk.cardOffer(badge!, c).$2)}',
+                      style: TextStyle(color: c.owned > 0 ? p.muted : p.text, fontSize: 11.5)),
+                  onPressed: () => _browse([desk.cardOffer(badge!, c).$1]),
+                ),
+            ]),
+          ),
+        ),
+      const SizedBox(height: 6),
+      _buttons([
+        ('mk_load', desk.loadBadges),
+        ('mk_set', () {
+          if (_picked([?badge])) desk.loadSet(badge!);
+        }),
+        ('mk_craft', _craft),
+      ]),
+    ]);
+  }
+
+  Widget _listingsPage() {
+    final rows = [for (final x in desk.listings) if (_shown(x.name, x.game)) x];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(
+        child: ListView.builder(
+          itemCount: rows.length,
+          itemBuilder: (_, n) {
+            final x = rows[n];
+            final offer = desk.listingOffer(x);
+            return _row(
+              id: x.id,
+              title: x.name,
+              subtitle: '${x.game} · ${marketT(x.waiting ? 'mk_state_waiting' : 'mk_state_listed')}',
+              side: '${marketT('mk_col_ask')}: ${desk.money(x.price)}'
+                  '${offer == null ? '' : '\n${marketT('mk_col_price')}: ${desk.money(offer)}'}',
+              sideColor: offer == null ? null : (x.price > offer ? p.danger : p.success),
+              chosen: _listings.contains(x.id),
+              onTap: () => setState(() => _listings.remove(x.id) || _listings.add(x.id)),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 6),
+      _buttons([
+        ('mk_load', desk.loadListings),
+        ('mk_prices', desk.loadListingPrices),
+        ('mk_cancel', _cancel),
+        ('mk_open_market', () => _browse([for (final x in desk.listings) if (_listings.contains(x.id)) x.hashName])),
+      ]),
+    ]);
+  }
+
+  void _put(String key, Object value) {
+    widget.onOption(key, marketOptions({...widget.options(), key: value})[key]!);
+    setState(() {});
+  }
+
+  String _numberText(num v) => UnlockPacing.formatNumber(v).replaceAll('.', L10n.decimalSeparator);
+
+  String _label(String key) {
+    final label = marketT('mk_opt_${key.substring(7)}');
+    final value = kMarketDefaults[key]!;
+    if (key == 'market_strategy') return paceT('pace_rec', {'label': label, 'value': marketT('mk_strategy_$value')});
+    if (value is! num || key == 'market_currency') return label;
+    return paceT('pace_rec', {'label': label, 'value': _numberText(value)});
+  }
+
+  Widget _option(String key, String kind) {
+    final value = widget.options()[key]!;
+    final style = TextStyle(color: p.text, fontSize: 12.5);
+    final label = Text(_label(key), style: style);
+    if (kind == 'check') {
+      return CheckboxListTile(
+        key: ValueKey(key),
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
+        title: label,
+        value: value == true,
+        onChanged: (v) => _put(key, v == true),
+      );
+    }
+    if (kind == 'kinds') {
+      final on = '$value'.split(',').toSet();
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        label,
+        const SizedBox(height: 4),
+        Wrap(spacing: 6, runSpacing: 4, children: [
+          for (final k in kMarketKinds)
+            FilterChip(
+              key: ValueKey('mk_kind_$k'),
+              label: Text(marketT('mk_kind_$k'), style: const TextStyle(fontSize: 11.5)),
+              selected: on.contains(k),
+              onSelected: (v) => _put(key, (v ? {...on, k} : on.difference({k})).join(',')),
+            ),
+        ]),
+      ]);
+    }
+    if (kind == 'choice' || kind == 'currency') {
+      final choices = <Object, String>{
+        if (kind == 'choice')
+          for (final s in kMarketStrategies) s: marketT('mk_strategy_$s')
+        else
+          for (final e in kMarketCurrencies.entries.toList()..sort((a, b) => a.value.compareTo(b.value))) e.key: e.value,
+      };
+      return DropdownButtonFormField<Object>(
+        key: ValueKey(key),
+        initialValue: value,
+        isExpanded: true,
+        dropdownColor: p.surface,
+        style: style,
+        decoration: InputDecoration(isDense: true, labelText: _label(key)),
+        items: [
+          for (final e in choices.entries)
+            DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis)),
+        ],
+        onChanged: (v) => _put(key, v ?? kMarketDefaults[key]!),
+      );
+    }
+    final field = TextFormField(
+      key: ValueKey(key),
+      initialValue: value is num ? _numberText(value) : '$value',
+      style: style,
+      decoration: const InputDecoration(isDense: true),
+      onChanged: (v) {
+        if (kind == 'text') return _put(key, v);
+        final n = double.tryParse(v.trim().replaceAll(',', '.'));
+        if (n != null) _put(key, n);
+      },
+    );
+    return Row(children: [
+      SizedBox(width: kind == 'text' ? 220 : 90, child: field),
+      const SizedBox(width: 10),
+      Expanded(child: label),
+    ]);
+  }
+
+  Widget _optionsPage() => ListView(children: [
+        for (final (key, kind) in kMarketBasicOptions)
+          Padding(padding: const EdgeInsets.only(bottom: 8), child: _option(key, kind)),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const ValueKey('mk_advanced'),
+            onPressed: () => setState(() => _advanced = !_advanced),
+            icon: Icon(_advanced ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
+            label: Text(paceT('pace_advanced')),
+          ),
+        ),
+        if (_advanced)
+          for (final (key, kind) in kMarketMoreOptions)
+            Padding(padding: const EdgeInsets.only(bottom: 8), child: _option(key, kind)),
+      ]);
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        backgroundColor: p.surface,
+        title: Text(marketT('mk_title'), style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 980,
+          height: 600,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (MediaQuery.sizeOf(context).height >= 640) ...[
+              Text(marketT('mk_hint'), style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+            ],
+            Wrap(spacing: 6, runSpacing: 4, children: [
+              for (final t in _tabs)
+                ChoiceChip(
+                  key: ValueKey('mk_tab_$t'),
+                  label: Text(marketT('mk_tab_$t'), style: const TextStyle(fontSize: 12)),
+                  selected: _tab == t,
+                  onSelected: (_) => _setTab(t),
+                ),
+            ]),
+            if (_tab != 'options')
+              TextField(
+                key: const ValueKey('mk_search'),
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: InputDecoration(isDense: true, prefixIcon: Icon(Icons.search, size: 18, color: p.muted)),
+                onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
+              ),
+            const SizedBox(height: 6),
+            Expanded(
+              child: Material(
+                type: MaterialType.transparency,
+                child: switch (_tab) {
+                  'badges' => _badgesPage(),
+                  'listings' => _listingsPage(),
+                  'options' => _optionsPage(),
+                  _ => _itemsPage(),
+                },
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(_hint.isEmpty ? desk.status : _hint,
+                key: const ValueKey('mk_status'),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    color: _hint.isNotEmpty || desk.problem ? p.danger : p.muted, fontSize: 11.5, height: 1.35)),
+          ]),
+        ),
+        actions: [
+          TextButton(
+              key: const ValueKey('mk_stop'),
+              onPressed: desk.busy.isEmpty ? null : desk.stop,
+              child: Text(marketT('mk_stop'))),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Schließen'))),
+        ],
+      );
+}

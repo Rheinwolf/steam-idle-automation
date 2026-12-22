@@ -2010,7 +2010,6 @@ const Map<String, String> plTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'Dla tego konta nie zapisano jeszcze klucza Web API. Biblioteka pochodzi z klienta Steam.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'Druga aplikacja przełączyła się na {name}. Listy wczytano ponownie.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': ',',
   'Inventar & Markt': 'Ekwipunek i rynek',
   'Inventar, Abzeichen und Markt': 'Ekwipunek, odznaki i rynek',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Twoje przedmioty Steam z ceną rynkową, wartością w klejnotach i postępem odznak. Przeglądanie niczego nie zmienia. Nic nie zostanie sprzedane, dopóki nie zezwolisz na to w Opcjach i nie potwierdzisz dokładnej listy. Potem Steam pyta o każdą ofertę jeszcze raz we własnej aplikacji mobilnej. Wszystko zostaje na tym komputerze.',

@@ -2010,7 +2010,6 @@ const Map<String, String> arTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'لا يوجد مفتاح Web API محفوظ لهذا الحساب بعد. تأتي المكتبة من عميل Steam.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'بدّل التطبيق الآخر إلى {name}. أُعيد تحميل القوائم.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': 'المخزون والسوق',
   'Inventar, Abzeichen und Markt': 'المخزون والشارات والسوق',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'عناصر Steam لديك مع سعر السوق وقيمتها بالجواهر وتقدّم الشارات. المشاهدة لا تغيّر شيئًا. لا يُباع شيء حتى تسمح بذلك في «الخيارات» وتؤكد القائمة الدقيقة. بعدها يسألك Steam مرة أخرى عن كل عرض في تطبيقه للهاتف. كل شيء يبقى على هذا الحاسوب.',

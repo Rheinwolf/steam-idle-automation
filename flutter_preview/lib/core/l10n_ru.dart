@@ -2010,7 +2010,6 @@ const Map<String, String> ruTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'Для этого аккаунта ещё не сохранён ключ Web API. Библиотека берётся из клиента Steam.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'Другое приложение перешло на {name}. Списки загружены заново.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': ',',
   'Inventar & Markt': 'Инвентарь и рынок',
   'Inventar, Abzeichen und Markt': 'Инвентарь, значки и рынок',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Ваши предметы Steam с рыночной ценой, стоимостью в самоцветах и прогрессом значков. Просмотр ничего не меняет. Ничего не продаётся, пока вы не разрешите это в разделе «Параметры» и не подтвердите точный список. Затем Steam ещё раз спросит о каждом лоте в своём мобильном приложении. Всё остаётся на этом компьютере.',

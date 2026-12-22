@@ -2010,7 +2010,6 @@ const Map<String, String> hiTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'इस खाते के लिए अभी कोई Web API कुंजी सहेजी नहीं है। लाइब्रेरी Steam क्लाइंट से आती है।',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'दूसरे ऐप ने {name} पर बदल दिया। सूचियाँ फिर से लोड की गईं।',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': 'इन्वेंटरी और बाज़ार',
   'Inventar, Abzeichen und Markt': 'इन्वेंटरी, बैज और बाज़ार',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'आपके Steam आइटम, बाज़ार मूल्य, रत्न मूल्य और बैज की प्रगति के साथ। देखने से कुछ नहीं बदलता। जब तक आप विकल्पों में अनुमति न दें और सटीक सूची की पुष्टि न करें, कुछ नहीं बिकता। उसके बाद Steam हर लिस्टिंग के लिए अपने मोबाइल ऐप में फिर पूछता है। सब कुछ इसी कंप्यूटर पर रहता है।',

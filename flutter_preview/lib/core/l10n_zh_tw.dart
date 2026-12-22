@@ -2010,7 +2010,6 @@ const Map<String, String> zhTwTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': '此帳戶還沒有儲存 Web API 金鑰。收藏庫來自 Steam 用戶端。',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': '另一個應用程式已切換到 {name}。清單已重新載入。',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': '物品庫與市集',
   'Inventar, Abzeichen und Markt': '物品庫、徽章與市集',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': '顯示你的 Steam 物品的市集價格、寶石價值和徽章進度。檢視不會變更任何內容。只有你在「選項」中允許並確認準確清單後才會出售。之後 Steam 還會在官方手機應用程式中逐一確認每個上架。所有資料都留在這台電腦上。',

@@ -47,6 +47,8 @@ import 'core/refund_guard.dart';
 import 'collections_dialog.dart';
 import 'core/collection_rules.dart';
 import 'core/collections_tidy.dart';
+import 'core/market.dart';
+import 'core/market_desk.dart';
 import 'core/ludusavi.dart';
 import 'core/save_browser.dart';
 import 'core/save_editor.dart';
@@ -70,6 +72,7 @@ import 'core/wishlist.dart';
 import 'free_filter_box.dart';
 import 'models.dart';
 import 'remote_qr.dart';
+import 'market_dialog.dart';
 import 'theme.dart';
 import 'core/cache_dir.dart';
 import 'core/cache_manager.dart';
@@ -429,6 +432,11 @@ class _PreviewShellState extends State<PreviewShell>
   CardFarmer? _cardFarmer;
   int _cardsParallel = 4;
   int _cardsCheckMinutes = 20;
+  String _cardsOrder = 'fewest_drops'; // v4.0.4
+  double _cardsWarmupHours = 0;
+  int _cardsWarmupParallel = 20;
+  Map<String, Object> _marketOpts = Map.of(kMarketDefaults);
+  MarketDesk? _marketDesk;
   List<CardGame> _cardGames = const [];
   VoidCallback? _cardDialogRefresh;
   bool _pauseWhenPlaying = true;
@@ -4310,6 +4318,10 @@ class _PreviewShellState extends State<PreviewShell>
       maxParallel: _cardsParallel,
       checkMinutes: _cardsCheckMinutes,
       excluded: cfg.excluded,
+      order: _cardsOrder,
+      warmupHours: _cardsWarmupHours,
+      warmupParallel: _cardsWarmupParallel,
+      seed: math.Random().nextInt(1 << 32),
     );
     setState(() => _cardFarmer = farmer);
     _addLog(tr('Karten-Farmen gestartet ({0} Spiel(e) gleichzeitig, Prüfung alle {1} Min.).',
@@ -4331,6 +4343,8 @@ class _PreviewShellState extends State<PreviewShell>
     var started = false;
     final parCtrl = TextEditingController(text: '$_cardsParallel');
     final minCtrl = TextEditingController(text: '$_cardsCheckMinutes');
+    final warmCtrl = TextEditingController(text: UnlockPacing.formatNumber(_cardsWarmupHours));
+    final sideCtrl = TextEditingController(text: '$_cardsWarmupParallel');
 
     await showDialog<void>(
       context: context,
@@ -4368,7 +4382,8 @@ class _PreviewShellState extends State<PreviewShell>
           Future.microtask(load);
         }
         final farmer = _cardFarmer;
-        final rows = CardFarming.withDrops(_cardGames, excluded: cfg.excluded);
+        final rows = CardFarming.withDrops(_cardGames,
+            excluded: cfg.excluded, order: farmer?.order ?? _cardsOrder, seed: farmer?.seed ?? 0);
         final drops = rows.fold<int>(0, (a, g) => a + g.drops);
         final runningIds = farmer?.running.keys.toSet() ?? const <int>{};
         final line = busy
@@ -4412,7 +4427,44 @@ class _PreviewShellState extends State<PreviewShell>
                     decoration: InputDecoration(isDense: true, labelText: tr('Prüfen alle (Minuten)')),
                   ),
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    key: const ValueKey('cards_order'),
+                    initialValue: _cardsOrder,
+                    isExpanded: true,
+                    dropdownColor: p.surface,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, labelText: marketT('cards_order')),
+                    items: [
+                      for (final o in CardFarming.orders)
+                        DropdownMenuItem(
+                            value: o, child: Text(marketT('cards_order_$o'), overflow: TextOverflow.ellipsis)),
+                    ],
+                    onChanged: (v) => setD(() {
+                      _cardsOrder = CardFarming.normalizeOrder(v);
+                      farmer?.order = _cardsOrder; // counts from the next look at the badges page
+                      _saveUiPref({'cards_order': _cardsOrder});
+                    }),
+                  ),
+                ),
               ]),
+              const SizedBox(height: 8),
+              for (final (key, ctrl) in [('cards_warmup_hours', warmCtrl), ('cards_warmup_parallel', sideCtrl)])
+                Row(children: [
+                  SizedBox(
+                    width: 70,
+                    child: TextField(
+                      key: ValueKey(key),
+                      controller: ctrl,
+                      enabled: farmer == null,
+                      style: TextStyle(color: p.text, fontSize: 12),
+                      decoration: const InputDecoration(isDense: true),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(marketT(key), style: TextStyle(color: p.text, fontSize: 12))),
+                ]),
               const SizedBox(height: 8),
               Expanded(
                 child: ListView.builder(
@@ -4449,7 +4501,13 @@ class _PreviewShellState extends State<PreviewShell>
                         _cardsCheckMinutes = CardFarming.normalizeCheckMinutes(minCtrl.text);
                         parCtrl.text = '$_cardsParallel';
                         minCtrl.text = '$_cardsCheckMinutes';
-                        _saveUiPref({'cards_parallel': _cardsParallel, 'cards_check_minutes': _cardsCheckMinutes});
+                        _cardsWarmupHours = (double.tryParse(warmCtrl.text.trim().replaceAll(',', '.')) ?? _cardsWarmupHours)
+                            .clamp(0, CardFarming.warmupMaxHours)
+                            .toDouble();
+                        _cardsWarmupParallel = (int.tryParse(sideCtrl.text.trim()) ?? _cardsWarmupParallel).clamp(1, 32);
+                        warmCtrl.text = UnlockPacing.formatNumber(_cardsWarmupHours);
+                        sideCtrl.text = '$_cardsWarmupParallel';
+                        _saveUiPref(_cardsPatch());
                         await _startCardFarming();
                         if (ctx.mounted) setD(() {});
                       },
@@ -4474,6 +4532,53 @@ class _PreviewShellState extends State<PreviewShell>
     _cardDialogRefresh = null;
     parCtrl.dispose();
     minCtrl.dispose();
+    warmCtrl.dispose();
+    sideCtrl.dispose();
+  }
+
+  Map<String, Object> _cardsPatch() => {
+        'cards_parallel': _cardsParallel,
+        'cards_check_minutes': _cardsCheckMinutes,
+        'cards_order': _cardsOrder,
+        'cards_warmup_hours': _cardsWarmupHours,
+        'cards_warmup_parallel': _cardsWarmupParallel,
+      };
+
+  /// v4.0.4: inventory, badges and Community Market with the login of Free Packages.
+  Future<void> _openMarket() async {
+    final steamId = _cardSteamId;
+    final cfg = _userConfig;
+    if (!_usingRealSteam || !cfg.hasFreeSession || steamId == null) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    if (_accBlocked()) return;
+    var desk = _marketDesk;
+    if (desk == null ||
+        desk.client.steamId != steamId ||
+        desk.client.sessionId != cfg.freeSessionId ||
+        desk.client.loginSecure != cfg.freeSteamLoginSecure) {
+      desk = _marketDesk = MarketDesk(
+        () => _marketOpts,
+        MarketClient(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
+        pricesPath: CacheDir.file(_cacheDataDir, kMarketPricesFile),
+        logPath: '${cfg.dataDirPath}${Platform.pathSeparator}$kMarketLogFile',
+        allowed: () => !_accBusy,
+      );
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (_) => MarketDialog(
+        palette: AppPalette.of(widget.preset),
+        desk: desk!,
+        options: () => _marketOpts,
+        onOption: (key, value) {
+          _marketOpts = {..._marketOpts, key: value};
+          _saveUiPref({key: value});
+        },
+        openUrl: _openWebUrl,
+      ),
+    );
   }
 
   Future<void> _openLicenseCleanup() async {
@@ -7507,6 +7612,10 @@ class _PreviewShellState extends State<PreviewShell>
           _wishCountry = userState.config.wishlistCountry;
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
+          _cardsOrder = userState.config.cardsOrder;
+          _cardsWarmupHours = userState.config.cardsWarmupHours;
+          _cardsWarmupParallel = userState.config.cardsWarmupParallel;
+          _marketOpts = Map.of(userState.config.marketOptions);
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _odOpts = userState.config.otherDevice;
@@ -9947,6 +10056,12 @@ class _PreviewShellState extends State<PreviewShell>
                         label: Text(_cardFarmer != null ? tr('Sammelkarten (läuft)') : tr('Sammelkarten'),
                             style: TextStyle(color: _cardFarmer != null ? p.success : p.muted, fontSize: 12)),
                       ),
+                    ),
+                    TextButton.icon(
+                      key: const ValueKey('market_open'),
+                      onPressed: () => unawaited(_openMarket()),
+                      icon: Icon(Icons.storefront_outlined, size: 16, color: p.muted),
+                      label: Text(marketT('mk_open'), style: TextStyle(color: p.muted, fontSize: 12)),
                     ),
                     _ptSortDropdown(p),
                     if (_ptOrder == 'random')
@@ -12915,8 +13030,8 @@ class _PreviewShellState extends State<PreviewShell>
       'collections_prefix': _collPrefix,
       'collections_auto_rules': _collAutoRules,
       'collections_min_size': _collMinSize,
-      'cards_parallel': _cardsParallel,
-      'cards_check_minutes': _cardsCheckMinutes,
+      ..._cardsPatch(),
+      ..._marketOpts,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,

@@ -2010,7 +2010,6 @@ const Map<String, String> ptBrTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'Ainda não há uma chave Web API salva para esta conta. A biblioteca vem do cliente Steam.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'O outro app trocou para {name}. As listas foram recarregadas.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': ',',
   'Inventar & Markt': 'Inventário e mercado',
   'Inventar, Abzeichen und Markt': 'Inventário, insígnias e mercado',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Seus itens do Steam com preço de mercado, valor em gemas e progresso das insígnias. Consultar não muda nada. Nada é vendido até você permitir em Opções e confirmar a lista exata. Depois, o Steam pede confirmação de cada anúncio no próprio aplicativo móvel. Tudo fica neste computador.',

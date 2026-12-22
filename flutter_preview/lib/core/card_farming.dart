@@ -27,11 +27,11 @@ class CardFarming {
   static const int minCheckMinutes = 5;
   static const int maxCheckMinutes = 120;
 
-  static final RegExp _rowSplit = RegExp(r'<div class="badge_row[ "]');
-  static final RegExp _appidRe = RegExp(r'''/gamecards/(\d+)/?(\?[^"']*)?["']''');
+  static final RegExp rowSplit = RegExp(r'<div class="badge_row[ "]');
+  static final RegExp appidRe = RegExp(r'''/gamecards/(\d+)/?(\?[^"']*)?["']''');
   static final RegExp _dropsRe = RegExp(r'(\d[\d,.]*)\s+card drops?\s+remaining', caseSensitive: false);
   static final RegExp _noDropsRe = RegExp(r'No card drops remaining', caseSensitive: false);
-  static final RegExp _titleRe = RegExp(r'<div class="badge_title">\s*([\s\S]*?)(?:&nbsp;|<span|</div>)');
+  static final RegExp titleRe = RegExp(r'<div class="badge_title">\s*([\s\S]*?)(?:&nbsp;|<span|</div>)');
   static final RegExp _hoursRe = RegExp(r'([\d,.]+)\s+hrs? on record', caseSensitive: false);
   static final RegExp _pageRe = RegExp(r'class="pagelink"[^>]*>\s*(\d+)\s*<');
   static final RegExp _loginRe = RegExp(r'g_steamID\s*=\s*false|/login/home|id="loginForm"', caseSensitive: false);
@@ -59,9 +59,9 @@ class CardFarming {
   static List<CardGame> parsePage(String page) {
     final out = <CardGame>[];
     final seen = <int>{};
-    final chunks = page.split(_rowSplit);
+    final chunks = page.split(rowSplit);
     for (final chunk in chunks.skip(1)) {
-      final am = _appidRe.firstMatch(chunk);
+      final am = appidRe.firstMatch(chunk);
       if (am == null || (am.group(2) ?? '').contains('border=1')) continue;
       final appid = int.parse(am.group(1)!);
       if (seen.contains(appid)) continue;
@@ -74,7 +74,7 @@ class CardFarming {
       } else {
         continue;
       }
-      final tm = _titleRe.firstMatch(chunk);
+      final tm = titleRe.firstMatch(chunk);
       final name = tm == null ? '' : unescape(tm.group(1)!.replaceAll(_tagRe, '')).trim();
       final hm = _hoursRe.firstMatch(chunk);
       out.add(CardGame(

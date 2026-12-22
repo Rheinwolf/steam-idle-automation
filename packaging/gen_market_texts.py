@@ -26,7 +26,7 @@ def main() -> None:
     lines = ["// GENERATED from src/steam_idle/i18n_market.py (German) by packaging/gen_market_texts.py.",
              "// The texts are the keys of the l10n tables; named placeholders ({n}) are filled by marketT().",
              "// ignore_for_file: lines_longer_than_80_chars", "", "const Map<String, String> kMarketDe = {"]
-    lines += [f"  {quote(k)}: {quote(german[k])}," for k in KEYS] + ["};", ""]
+    lines += [f"  {quote(k)}: {quote(german[k])}," for k in KEYS if k != "mk_comma"] + ["};", ""]
     (LIB / "market_texts.dart").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     for lang, texts in TEXTS.items():
         if lang == "de":
@@ -35,7 +35,7 @@ def main() -> None:
         table = path.read_text(encoding="utf-8")
         table = re.sub(re.escape(NOTE) + r".*?(?=^};)", "", table, flags=re.S | re.M)
         added: dict[str, str] = {}
-        for key in KEYS:
+        for key in KEYS[1:]:      # not mk_comma: Flutter has its own number format
             source = quote(german[key])
             if f"  {source}:" not in table:
                 added.setdefault(source, quote(texts[key]))

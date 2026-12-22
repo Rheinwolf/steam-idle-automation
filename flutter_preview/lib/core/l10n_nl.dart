@@ -2010,7 +2010,6 @@ const Map<String, String> nlTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': 'Voor dit account is nog geen Web API-sleutel opgeslagen. De bibliotheek komt uit de Steam-client.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': 'De andere app is gewisseld naar {name}. De lijsten zijn opnieuw geladen.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': ',',
   'Inventar & Markt': 'Inventaris & markt',
   'Inventar, Abzeichen und Markt': 'Inventaris, badges en markt',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Je Steam-voorwerpen met marktprijs, waarde in edelstenen en badgevoortgang. Bekijken verandert niets. Er wordt niets verkocht tot je het onder Opties toestaat en de exacte lijst bevestigt. Daarna vraagt Steam elke aanbieding nog eens in de eigen mobiele app. Alles blijft op deze computer.',

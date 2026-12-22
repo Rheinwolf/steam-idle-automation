@@ -2010,7 +2010,6 @@ const Map<String, String> koTexts = {
   'Für dieses Konto ist noch kein Web-API-Key gespeichert. Die Bibliothek kommt aus dem Steam-Client.': '이 계정에는 아직 저장된 Web API 키가 없습니다. 라이브러리는 Steam 클라이언트에서 가져옵니다.',
   'Die andere App hat zu {name} gewechselt. Die Listen wurden neu geladen.': '다른 앱이 {name} 계정으로 전환했습니다. 목록을 다시 불러왔습니다.',
   // v4.0.4 inventory & market (packaging/gen_market_texts.py)
-  ',': '.',
   'Inventar & Markt': '보관함 및 장터',
   'Inventar, Abzeichen und Markt': '보관함, 배지 및 장터',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Steam 아이템의 장터 가격, 보석 가치, 배지 진행도를 보여 줍니다. 보기만 해서는 아무것도 바뀌지 않습니다. 옵션에서 허용하고 정확한 목록을 확인하기 전에는 아무것도 판매되지 않습니다. 그 뒤 Steam이 공식 모바일 앱에서 등록마다 다시 확인합니다. 모든 데이터는 이 컴퓨터에 남습니다.',
