@@ -9,6 +9,11 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.5] – 2026-12-22
+
+### Corregido – El tiempo de juego se cuenta una sola vez
+- **Tras una actualización:** los juegos que siguen en marcha durante una actualización vuelven a mostrar las horas correctas. Antes, el tiempo ya jugado podía contarse dos veces, y un juego mostraba 29,5 horas aunque solo tenía 22. Los juegos siempre terminaron a su hora; solo fallaba lo que se mostraba. En la aplicación Flutter solo afectaba a juegos iniciados con 0 horas.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corregido – Free Packages tras una actualización

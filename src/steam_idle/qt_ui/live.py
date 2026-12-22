@@ -597,7 +597,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             view = build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
                                           ach is not None, self._session_totals, random_seed=self._seed)
         else:
-            view = build_view(games, self.settings, self.done, snap_p, self._session_seconds, pt is not None,
+            view = build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
                               random_seed=self._seed)
         names: tuple[str, ...] = ()
         if self._detector.paused:
