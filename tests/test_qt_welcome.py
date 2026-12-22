@@ -168,7 +168,10 @@ class WelcomeWindowTest(unittest.TestCase):
                         self.assertGreaterEqual(b.width(), b.fontMetrics().horizontalAdvance(b.text()) + 12,
                                                 f"{lang}: {b.text()}")
                 area = win.panel.stack.currentWidget()
-                self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(), (lang, page))
+                needs = {f"{type(w).__name__} {w.objectName()}": w.minimumSizeHint().width()
+                         for w in area.widget().findChildren(QWidget) if w.isVisible()}
+                self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(),
+                                     (lang, page, needs))
 
     def test_calm_mode_needs_no_timer(self):
         win = self.window(welcome_animation=False)
