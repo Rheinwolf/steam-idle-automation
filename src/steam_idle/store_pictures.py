@@ -137,13 +137,27 @@ def in_hours(start: int, end: int, hour: int) -> bool:
     return start == end or (start <= hour < end if start < end else hour >= start or hour < end)
 
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base.rstrip(os.sep) + os.sep):
+        raise ValueError(f"not a file name: {name!r}")
+    return full
+
+
+def _real(folder: Path) -> Path:
+    return Path(os.path.dirname(_inside(folder, FILE_NAME)))
+
+
 def folder_for(opts: Mapping[str, Any]) -> Path:
     checked = cfg.check_cache_dir(opts["spic_folder"]) if opts["spic_folder"] else None
-    return checked if checked is not None else Path(cfg.CACHE_DIR)
+    return _real(checked if checked is not None else Path(cfg.CACHE_DIR))
 
 
 def free_bytes(folder: Path) -> int:
     """Room on the drive; the folder itself need not exist yet. -1 = unknown."""
+    folder = _real(folder)
     for place in (folder, *folder.parents):
         try:
             return shutil.disk_usage(place).free
@@ -248,7 +262,7 @@ class Archive:
     """The database file. Every method may be called from any thread."""
 
     def __init__(self, path: Path, clock: Callable[[], float] = time.time) -> None:
-        self.path, self._clock = Path(path), clock
+        self.path, self._clock = Path(_inside(Path(path).parent, Path(path).name)), clock
         self._lock = threading.RLock()
         self._con: Optional[sqlite3.Connection] = None       # writes
         self._eye: Optional[sqlite3.Connection] = None       # reads, never waits for a write
@@ -718,7 +732,8 @@ class StorePictures:
     def _place(self) -> Path:
         """The folder used last (``spic_place``) as long as its file has not moved to the chosen one."""
         want, last = folder_for(self.options), str(getattr(self.src.settings, "spic_place", "") or "")
-        old = cfg.check_cache_dir(last) if last else None
+        checked = cfg.check_cache_dir(last) if last else None
+        old = _real(checked) if checked is not None else None
         if old is not None and old != want and (old / FILE_NAME).is_file() and not (want / FILE_NAME).exists():
             return old
         return want
