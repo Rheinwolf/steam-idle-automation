@@ -11,6 +11,9 @@ No. Only *one* installed game is useful, because its `steam_api64.dll` is borrow
 **Can I play normally in the meantime?**
 Yes. Since 0.7.2 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends. Since 1.5.2 also while you play on another device, e.g. a Steam Deck.
 
+**Can I use several Steam accounts?**
+Yes, since 1.5.9: *Settings → Steam accounts* switches between accounts Steam already remembers, without a password. Only one account is signed in at a time, so only one idles at a time.
+
 **Why 30 games and not more?**
 Steam allows 32 at once per account. 30 leaves room for you.
 

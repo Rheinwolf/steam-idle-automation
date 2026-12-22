@@ -11,6 +11,9 @@ Nein. Nur *ein* installiertes Spiel ist nützlich, weil dessen `steam_api64.dll`
 **Kann ich nebenbei normal spielen?**
 Ja. Seit 0.7.2 pausiert das Idlen, während du selbst spielst. Freunde sehen das geidlete Spiel evtl. als „spielt gerade“. Seit 1.5.2 auch, wenn du auf einem anderen Gerät spielst, z. B. auf dem Steam Deck.
 
+**Kann ich mehrere Steam-Konten benutzen?**
+Ja, seit 1.5.9: *Einstellungen → Steam-Konten* wechselt ohne Passwort zwischen Konten, die sich Steam schon gemerkt hat. Angemeldet ist immer nur ein Konto, also idlet auch immer nur eines.
+
 **Warum 30 Spiele und nicht mehr?**
 Steam erlaubt 32 gleichzeitig pro Konto. 30 lässt dir Luft.
 

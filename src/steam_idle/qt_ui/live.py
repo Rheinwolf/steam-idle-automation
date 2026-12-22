@@ -21,6 +21,7 @@ from .. import (card_farming, config as cfg, mcp_setup, other_device, price_targ
                steam_state)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
+from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
@@ -82,7 +83,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
+class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -96,6 +97,7 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self._active_since: Optional[float] = None
+        self._accounts_init()
         self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
         self._lifecycle_init()
         self._catalog_init()
@@ -153,11 +155,17 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     def _shutdown(self) -> None:
         self._control_stop()
+        self._accounts_shutdown()
         self.free.close(wait=5.0)
         self._catalog_shutdown()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
+        if self.account_busy:       # everything ends, nothing begins
+            self._reap()
+            self._reap_cards()
+            self._accounts_tick()
+            return
         super()._tick(now)
         self._lifecycle_tick(now)
         self._reap_cards()
@@ -217,6 +225,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
         return super().remote_list(list_name, flt, query, offset, limit)
 
     def remote_action(self, action: str, body: dict) -> dict:
+        if self.account_busy:
+            return {"ok": False, "error": self.t("acc_busy")}
         if action == "free_start" and not self.stop_event.is_set():
             why = self.free.start_claiming()
             if why in ("", "busy"):
@@ -238,6 +248,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     # -- library ----------------------------------------------------------------
     def _load_library(self, then=None, *, silent=False, achievements=None) -> None:
+        if self.account_busy:
+            return
         was = self.loading
         super()._load_library(then, silent=silent, achievements=achievements)
         if not was:
@@ -379,6 +391,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
     def start_single(self, mode: str, appid: int) -> str:
         """"Idle this game now" / "unlock this game now". Returns the text for the user."""
         t = self.t
+        if self.account_busy:
+            return t("acc_busy")
         game = next((g for g in self.games or [] if g.appid == appid), None)
         if game is None:
             return t("library_missing")
@@ -425,6 +439,8 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
 
     def start_test(self) -> str:
         """The two-minute test with the AppID from the settings."""
+        if self.account_busy:
+            return self.t("acc_busy")
         appid = self.settings.test_appid
         library = self._library_file()
         if PLAYTIME in self.runners:
@@ -551,6 +567,7 @@ class Live(QObject):
     tags = Signal(object)             # Steam's tag names have arrived
     catalog = Signal(object)          # engine_catalog.CatalogStatus
     ludusavi = Signal(object)         # ludusavi.FetchResult
+    account = Signal(object)          # engine_accounts.AccountNews
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -566,7 +583,7 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
-                 "catalog": self.catalog, "ludusavi": self.ludusavi,
+                 "catalog": self.catalog, "ludusavi": self.ludusavi, "account": self.account,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -587,7 +604,7 @@ class Live(QObject):
             self._thread.join(timeout=wait)
 
     def busy(self) -> bool:
-        return self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
+        return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""

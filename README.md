@@ -286,6 +286,7 @@ steam-idle serve playtime
 | 1.5.6 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
 | 1.5.7 | Savegames in plain words, cheat menu for 20 games, mods from their own GitHub repository (offline games only) | ✅ |
 | 1.5.8 | New Python window (Qt) with designs, running light and smooth scrolling; the classic window stays available | ✅ |
+| 1.5.9 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
 
 ## For developers
 

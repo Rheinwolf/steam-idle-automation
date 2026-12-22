@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import other_device, play_detect, price_target, stats_editor
+from .. import account_switch, other_device, play_detect, price_target, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -238,6 +238,25 @@ GROUPS: tuple[Group, ...] = (
             Field("free_sessionid", SECRET, clean=str.strip),
             Field("free_steam_login_secure", SECRET, clean=str.strip),
             Part("cookie_help", ("free_cookie_help_btn",)),
+        ), advanced=True),
+    )),
+    Group("accounts", "acc_title", "SYNC", (
+        Section(items=(
+            Part("accounts", ("acc_switch", "acc_lists_only", "acc_refresh", "acc_col_name")),
+            choice("account_after", _pairs("acc_after_", account_switch.AFTER_MODES), "acc_after", "acc_after_hint"),
+        ), hint="acc_hint"),
+        Section(items=(
+            Field("account_parts", MULTI, "acc_parts", choices=_pairs("acc_part_", account_switch.PARTS)),
+            switch("account_confirm", "acc_opt_confirm"),
+            switch("account_start_steam", "acc_opt_start_steam"),
+            switch("account_silent", "acc_opt_silent", needs=on("account_start_steam")),
+            switch("account_go_online", "acc_opt_go_online"),
+            switch("account_show_login", "acc_opt_show_login"),
+            switch("account_allow_unsaved", "acc_opt_allow_unsaved"),
+            switch("account_force_close", "acc_opt_force_close"),
+            *(number(key, low, high, 1 if key == "account_backup_keep" else 5, key.replace("account_", "acc_"))
+              for key, (_default, low, high) in account_switch.LIMITS.items()),
+            Part("account_backups", ("acc_open_backups",)),
         ), advanced=True),
     )),
     Group("run", "group_run", "PLAY", (
