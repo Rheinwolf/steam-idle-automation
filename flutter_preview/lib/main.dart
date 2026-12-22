@@ -79,7 +79,9 @@ import 'core/catalog.dart';
 import 'cheat_dialog.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
+import 'slot_share_card.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
@@ -259,8 +261,8 @@ class _PreviewShellState extends State<PreviewShell>
       }
     }
     final ach = (useAch && _games.isNotEmpty) ? _eta.achievementsLoad(_games, c, _achSlots, inflow: inflow) : null;
-    final pt = (usePt && _games.isNotEmpty) ? _eta.playtimeLoad(_games, c, _playtimeSlots) : null;
-    final pool = math.max(1, 32 - _slotPool.activeForOwner('cards'));
+    final pt = (usePt && _games.isNotEmpty) ? _eta.playtimeLoad(_games, c, _ptSlotsMax) : null;
+    final pool = math.max(1, SlotShare.poolSize(_shareOpts) - _slotPool.activeForOwner('cards'));
     final est = _eta.estimateTotal(free, ach, pt, pool: pool, running: running, preview: !running);
     _totalEtaCache = est;
     _totalEtaAt = now;
@@ -297,6 +299,13 @@ class _PreviewShellState extends State<PreviewShell>
   // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
   Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
   Map<String, Object> _paceOpts = Map.of(kPaceDefaults);
+
+  // v4.0.9: shared places (slot_share.dart)
+  Map<String, Object> _shareOpts = Map.of(kShareDefaults);
+  final ShareLoan _shareLoan = ShareLoan();
+  Set<int> _shareWanted = {}; // achievement games that start next
+  final Set<int> _shareStopping = {}; // playtime games that are just making room
+  final Set<int> _shareLent = {}; // ... and wait to go on
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
@@ -939,7 +948,7 @@ class _PreviewShellState extends State<PreviewShell>
     final open = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).length;
     final done = _games.where((g) => g.state == GameRunState.done).length;
     final avg = _games.isEmpty ? 0.0 : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
-    final ptEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots,
+    final ptEta = _eta.estimatePlaytime(_games, _userConfig, _ptSlotsMax,
         running: _playtimeRunning, inflow: _freeInflow());
     final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots, running: _achRunning, inflow: _freeInflow());
     final achGames = _games.where((g) => g.achTotal > 0);
@@ -959,7 +968,7 @@ class _PreviewShellState extends State<PreviewShell>
       'playtime': {
         'running': _playtimeRunning,
         'standby': _playtimeStandby,
-        'slots': _playtimeSlots,
+        'slots': _ptSlotsMax,
         'active': running,
         'open': open,
         'done': done,
@@ -1089,9 +1098,13 @@ class _PreviewShellState extends State<PreviewShell>
       case 'set_playtime_slots':
         final v = int.tryParse('${body['value']}');
         if (v == null) return {'ok': false, 'error': 'value'};
-        setState(() => _playtimeSlots = v.clamp(1, 32));
-        _saveUiPref({'max_parallel': _playtimeSlots});
-        return {'ok': true, 'message': tr('Spielzeit parallel: {0}', [_playtimeSlots])};
+        if (SlotShare.isOn(_shareOpts)) {
+          _shareChanged(SlotShare.normalize({..._shareOpts, 'slot_share_total': v}));
+        } else {
+          setState(() => _playtimeSlots = v.clamp(1, 32));
+          _saveUiPref({'max_parallel': _playtimeSlots});
+        }
+        return {'ok': true, 'message': tr('Spielzeit parallel: {0}', [_ptSlotsMax])};
       case 'game_toggle':
         final id = int.tryParse('${body['appid']}');
         final matches = _games.where((g) => g.appid == id).toList();
@@ -3712,7 +3725,13 @@ class _PreviewShellState extends State<PreviewShell>
   bool get _ptPaused => _modePaused('playtime');
   bool get _achPaused => _modePaused('achievements');
   bool get _cardsPaused => _modePaused('cards');
-  int get _ptSlotsNow => _schedPtCap > 0 ? math.min(_playtimeSlots, _schedPtCap) : _playtimeSlots;
+  /// The most games Playtime may ever use, and the number right now.
+  int get _ptSlotsMax => SlotShare.playtimeSlots(_shareOpts, _playtimeSlots);
+  int get _ptSlotsNow {
+    final base = SlotShare.isOn(_shareOpts) ? _sharePlaytimePlaces : _playtimeSlots;
+    return _schedPtCap > 0 ? math.min(base, _schedPtCap) : base;
+  }
+
   int get _achSlotsNow => _schedAchCap > 0 ? math.min(_achSlots, _schedAchCap) : _achSlots;
 
   String _schedModeName(String mode) => switch (mode) {
@@ -7565,6 +7584,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achCountSteam = userState.config.achCountSteam;
           _editorOpts = Map.of(userState.config.editorOptions);
           _paceOpts = Map.of(userState.config.paceOptions);
+          _shareOpts = Map.of(userState.config.shareOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -7835,6 +7855,7 @@ class _PreviewShellState extends State<PreviewShell>
         }
       }
     });
+    if (status != 'running') _shareStopping.remove(appid);
     // A finished/failed worker frees a slot: refill it right away (the
     // playtime loop also re-checks every few seconds).
     if (owner == 'idle' && status != 'running' && _playtimeRunning) {
@@ -7972,6 +7993,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ptPaused) return;
     _playtimePumpBusy = true;
     try {
+      await _shareGive();
       final room = _ptSlotsNow - _workerMgr.activeCountForOwner('idle');
       final todo = RunControl.nextPlaytimeGames(
         _games,
@@ -7980,6 +8002,8 @@ class _PreviewShellState extends State<PreviewShell>
         cfg: _userConfig,
         order: _ptOrder,
         seed: _ptRandomSeed,
+        skip: _shareWanted,
+        first: _shareOpts['slot_share_resume'] == 'first' ? _shareLent : const {},
       );
       var started = 0;
       var atTarget = 0;
@@ -8000,6 +8024,7 @@ class _PreviewShellState extends State<PreviewShell>
           owner: 'idle',
         );
         if (ok) {
+          _shareLent.remove(g.appid);
           _ptRunSeconds[g.appid] = runSeconds;
           _ptStartMinutes[g.appid] = g.playtimeMinutes;
           _ptStartedAt[g.appid] = DateTime.now();
@@ -8244,26 +8269,128 @@ class _PreviewShellState extends State<PreviewShell>
     unawaited(_runRealAchLoop());
   }
 
+  // -- Shared places (v4.0.9) --------------------------------------------------
+  void _shareChanged(Map<String, Object> next) {
+    setState(() => _shareOpts = next);
+    _saveUiPref(next);
+    if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  /// Places Playtime may use right now (0 while Achievements needs all of them).
+  int get _sharePlaytimePlaces {
+    final ach = _slotPool.activeForOwner('achievements');
+    final others = _slotPool.activeCount - ach - _slotPool.activeForOwner('idle');
+    return SlotShare.playtimeLimit(SlotShare.total(_shareOpts), others, math.max(ach, _shareLoan.borrowed));
+  }
+
+  void _shareEnd() {
+    _shareLoan.reset();
+    _shareWanted = {};
+  }
+
+  double _achRunSeconds(PreviewGame g) {
+    final open = g.achTotal > 0 ? math.max(1, g.achTotal - g.achUnlocked) : 20;
+    final pace = _userConfig.paceOptions;
+    if (UnlockPacing.isActive(pace)) {
+      return UnlockPacing.estimateSeconds(open, g.achTotal, pace, _userConfig.achievementsMax);
+    }
+    final most = _userConfig.achievementsMax;
+    return (most > 0 ? math.min(open, most) : open) * _userConfig.achievementsDelaySeconds;
+  }
+
+  /// Achievements with shared places: says how many places it needs and returns the games that may
+  /// start now, out of the [open] ones.
+  List<PreviewGame> _shareAsk(List<PreviewGame> open) {
+    final o = _shareOpts;
+    final activeIds = _workerMgr.runningAppIdsForOwner('achievements');
+    final active = activeIds.length;
+    final limit = _achSlotsNow;
+    final need = math.max(limit, o['slot_share_batch']! as int);
+    final slowMax = o['slot_share_slow_max']! as int;
+    bool slow(PreviewGame g) => SlotShare.isSlow(_achRunSeconds(g), o);
+    var slowRoom = slowMax > 0
+        ? math.max(0, slowMax - _games.where((g) => activeIds.contains(g.appid) && slow(g)).length)
+        : -1;
+    final waiting = <PreviewGame>[];
+    for (final g in open) {
+      if (waiting.length >= need) break;
+      final owner = _slotPool.ownerOf(g.appid);
+      if (owner != null && !(owner == 'idle' && o['slot_share_same_game'] == true)) continue;
+      if (slowRoom >= 0 && slow(g)) {
+        if (slowRoom == 0) continue;
+        slowRoom--;
+      }
+      waiting.add(g);
+    }
+    _shareLoan.update(DateTime.now().millisecondsSinceEpoch / 1000, active, waiting.length, limit, o);
+    final next = waiting.take(math.max(0, limit - active)).toList();
+    _shareWanted = _shareLoan.open ? next.map((g) => g.appid).toSet() : {};
+    // A place Playtime is just letting go stays reserved for that very game.
+    return next
+        .where((g) => !_slotPool.isRunning(g.appid))
+        .take(math.max(0, SlotShare.total(o) - _slotPool.activeCount))
+        .toList();
+  }
+
+  /// Playtime: pauses games until Achievements has the places it needs.
+  Future<void> _shareGive() async {
+    if (!SlotShare.isOn(_shareOpts) || !_playtimeRunning || _ptPaused || _disposed) return;
+    final now = DateTime.now();
+    final active = [
+      for (final id in _workerMgr.runningAppIdsForOwner('idle'))
+        if (!_shareStopping.contains(id)) id
+    ];
+    final picked = SlotShare.pickToPause([
+      for (final id in active)
+        () {
+          final total = _ptRunSeconds[id] ?? 0;
+          final ran = now.difference(_ptStartedAt[id] ?? now).inMilliseconds / 1000;
+          return ShareRunning(id, math.max(0, total - ran), ran, endless: total <= 0);
+        }()
+    ], active.length - _sharePlaytimePlaces, _shareOpts, _shareWanted);
+    if (picked.isEmpty) return;
+    _shareStopping.addAll(picked);
+    _shareLent.addAll(picked);
+    for (final id in picked) {
+      final name = _games.where((g) => g.appid == id).map((g) => g.name).firstOrNull ?? 'App $id';
+      _addLog(shareT('share_log_paused', {'name': name}), tag: 'sched');
+      await _workerMgr.stopGame(id);
+    }
+  }
+
   Future<void> _runRealAchLoop() async {
+    try {
+      await _runAchRounds();
+    } finally {
+      _shareEnd(); // Playtime gets its places back
+    }
+  }
+
+  Future<void> _runAchRounds() async {
     while (_achRunning && !_disposed) {
       final activeAch = _workerMgr.activeCountForOwner('achievements');
       final room = _achPaused ? 0 : _achSlotsNow - activeAch;
       if (_achPaused) {
+        _shareEnd();
         await Future<void>.delayed(const Duration(seconds: 2));
         continue;
       }
-      if (room > 0) {
-        final candidates = _sortedAchievementGames()
+      final shared = SlotShare.isOn(_shareOpts);
+      if (!shared) _shareEnd();
+      if (room > 0 || shared) {
+        // every place busy: nothing can start, so the (long) list need not be sorted
+        final open = (room > 0 ? _sortedAchievementGames() : const <PreviewGame>[])
             .where((g) =>
                 g.hasOpenAchievements &&
                 !g.achCheckedProtected &&
                 !_achFailedIds.contains(g.appid) &&
                 !RefundGuard.isHeld(g.appid) &&
                 g.state != GameRunState.excluded &&
-                !_slotPool.isRunning(g.appid))
-            .take(room)
+                (shared || !_slotPool.isRunning(g.appid)))
             .toList();
-        if (candidates.isEmpty && activeAch == 0) {
+        final candidates = shared ? _shareAsk(open) : open.take(room).toList();
+        if (shared) await _shareGive();
+        if (open.isEmpty && activeAch == 0) {
           if (_watchForNewGames) {
             if (mounted && !_achStandby) {
               setState(() => _achStandby = true);
@@ -9447,11 +9574,12 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  Color _poolColor(AppPalette p, int slots) => slots > 32 ? p.danger : (slots == 32 ? p.warning : p.success);
+
   Widget _buildSidebar(AppPalette p) {
-    final totalSlots = _playtimeSlots + _achSlots;
-    final poolColor = totalSlots > 32
-        ? p.danger
-        : (totalSlots == 32 ? p.warning : p.success);
+    final shared = SlotShare.isOn(_shareOpts);
+    final totalSlots = shared ? _ptSlotsMax : _playtimeSlots + _achSlots;
+    final poolColor = shared ? p.accent : _poolColor(p, totalSlots);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 260),
@@ -9622,15 +9750,17 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  totalSlots > 32
+                  shared
+                      ? shareT('share_note', {'total': totalSlots, 'ach': math.min(_achSlots, totalSlots)})
+                      : totalSlots > 32
                       ? tr('⛔ Über 32er-Steam-Limit!')
                       : (totalSlots == 32
                           ? tr('⚠ Voll: Echte Spiele ohne Zeit!')
                           : tr('{0} Idle + {1} Ach ({2} frei)', [_playtimeSlots, _achSlots, 32 - totalSlots])),
                   style: TextStyle(
-                    color: totalSlots >= 32 ? poolColor : p.muted,
+                    color: !shared && totalSlots >= 32 ? poolColor : p.muted,
                     fontSize: 10.5,
-                    fontWeight: totalSlots >= 32 ? FontWeight.w700 : FontWeight.w400,
+                    fontWeight: !shared && totalSlots >= 32 ? FontWeight.w700 : FontWeight.w400,
                   ),
                 ),
               ],
@@ -9908,7 +10038,7 @@ class _PreviewShellState extends State<PreviewShell>
         ? 0.0
         : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
 
-    final playtimeEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots,
+    final playtimeEta = _eta.estimatePlaytime(_games, _userConfig, _ptSlotsMax,
         running: _playtimeRunning, inflow: _freeInflow());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -12884,6 +13014,7 @@ class _PreviewShellState extends State<PreviewShell>
       'ach_count_steam': _achCountSteam,
       ...StatsEditor.normalizeOptions(_editorOpts),
       ...UnlockPacing.normalize(_paceOpts),
+      ...SlotShare.normalize(_shareOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -14925,10 +15056,9 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildSettingsView(AppPalette p) {
-    final totalSlots = _playtimeSlots + _achSlots;
-    final poolColor = totalSlots > 32
-        ? p.danger
-        : (totalSlots == 32 ? p.warning : p.success);
+    final shared = SlotShare.isOn(_shareOpts);
+    final totalSlots = shared ? _ptSlotsMax : _playtimeSlots + _achSlots;
+    final poolColor = shared ? p.accent : _poolColor(p, totalSlots);
     final dataDir = _dataDir;
 
     // Align keeps the page at the top: the tab switcher centres children that are shorter
@@ -15422,7 +15552,9 @@ class _PreviewShellState extends State<PreviewShell>
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    totalSlots > 32
+                    shared
+                        ? shareT('share_note', {'total': totalSlots, 'ach': math.min(_achSlots, totalSlots)})
+                        : totalSlots > 32
                         ? tr('⛔ Über Steam-Limit ({0}/32)! Bitte auf max. 32 gesamt aufteilen.', [totalSlots])
                         : (totalSlots == 32
                             ? tr('⚠ Steam-Pool voll (32/32): Weitere echte Spiele speichern keine Spielzeit!')
@@ -15433,16 +15565,18 @@ class _PreviewShellState extends State<PreviewShell>
               ],
             ),
             const SizedBox(height: 8),
-            Text(tr('Spielzeit parallel: {0}', [_playtimeSlots]), style: TextStyle(color: p.muted, fontSize: 12)),
-            Slider(
-              value: _playtimeSlots.toDouble(),
-              min: 1,
-              max: 32,
-              divisions: 31,
-              activeColor: p.accent,
-              onChanged: (v) => setState(() => _playtimeSlots = v.round()),
-              onChangeEnd: (v) => _saveUiPref({'max_parallel': v.round()}),
-            ),
+            if (!shared) ...[
+              Text(tr('Spielzeit parallel: {0}', [_playtimeSlots]), style: TextStyle(color: p.muted, fontSize: 12)),
+              Slider(
+                value: _playtimeSlots.toDouble(),
+                min: 1,
+                max: 32,
+                divisions: 31,
+                activeColor: p.accent,
+                onChanged: (v) => setState(() => _playtimeSlots = v.round()),
+                onChangeEnd: (v) => _saveUiPref({'max_parallel': v.round()}),
+              ),
+            ],
             Text(tr('Achievements parallel: {0}', [_achSlots]), style: TextStyle(color: p.muted, fontSize: 12)),
             Slider(
               value: _achSlots.toDouble(),
@@ -15863,6 +15997,20 @@ class _PreviewShellState extends State<PreviewShell>
               generation: _accGen,
             ),
           ]),
+          // Card 14 (v4.0.9): shared places
+          _settingsCard(p, '⇄ ${shareT('share_title')}', [
+            SlotShareCard(
+              key: ValueKey('share_card_$_accGen'),
+              palette: p,
+              options: _shareOpts,
+              onChanged: _shareChanged,
+              note: (o) => shareNote(o,
+                  achSlots: _achSlots,
+                  pauseWhenPlaying: _pauseWhenPlaying,
+                  pace: _paceOpts,
+                  maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0),
+            ),
+          ]),
           ]),
         ],
       ),
@@ -15907,10 +16055,10 @@ class _PreviewShellState extends State<PreviewShell>
         _ptOrder,
         seed: _ptRandomSeed,
       );
-      final eta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
+      final eta = _eta.estimatePlaytime(_games, _userConfig, _ptSlotsMax);
       final done = _games.where((g) => g.state == GameRunState.done).length;
       final excluded = _games.where((g) => g.state == GameRunState.excluded).length;
-      summary = tr('{0} Spiele offen • geschätzte Gesamtdauer: {1} bei {2} parallel • {3} fertig • {4} ausgeschlossen', [todo.length, eta.endless ? tr('∞ (Endlos-Modus)') : RunControl.formatDuration(eta.seconds), _playtimeSlots, done, excluded]);
+      summary = tr('{0} Spiele offen • geschätzte Gesamtdauer: {1} bei {2} parallel • {3} fertig • {4} ausgeschlossen', [todo.length, eta.endless ? tr('∞ (Endlos-Modus)') : RunControl.formatDuration(eta.seconds), _ptSlotsMax, done, excluded]);
     }
     showDialog<void>(
       context: context,

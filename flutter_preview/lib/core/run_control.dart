@@ -83,7 +83,7 @@ class RunControl {
 
   /// Queued games that may start right now, at most [room]. With [cfg] the
   /// queue follows the chosen order (default: least time left to the target
-  /// first); without it the list order is kept.
+  /// first); without it the list order is kept. [skip] stays queued, [first] goes in front (v4.0.9).
   static List<PreviewGame> nextPlaytimeGames(
     List<PreviewGame> games,
     int room,
@@ -91,17 +91,25 @@ class RunControl {
     AppConfig? cfg,
     String order = 'least_left',
     int seed = 0,
+    Set<int> skip = const {},
+    Set<int> first = const {},
   }) {
     if (room <= 0) return const [];
     final queued = games
         .where((g) =>
             g.state == GameRunState.queued &&
             !isRunning(g.appid) &&
+            !skip.contains(g.appid) &&
             !RefundGuard.isHeld(g.appid) &&
             (cfg == null || !PriceTarget.lacksPrice(g.appid, cfg)))
         .toList();
     if (cfg != null) {
       queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
+    }
+    if (first.isNotEmpty) {
+      return [...queued.where((g) => first.contains(g.appid)), ...queued.where((g) => !first.contains(g.appid))]
+          .take(room)
+          .toList();
     }
     return queued.take(room).toList();
   }
