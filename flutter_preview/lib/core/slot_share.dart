@@ -80,7 +80,7 @@ class SlotShare {
 
   /// Places left for Playtime; [others] = trading cards and tests.
   static int playtimeLimit(int total, int others, int borrowed) =>
-      math.max(0, total - math.max(0, others) - math.max(0, borrowed));
+      math.max(0, total - math.max<int>(0, others) - math.max<int>(0, borrowed));
 
   /// AppIDs of the playtime games that make room. A game Achievements waits for gives up its own
   /// place in any case ([wanted]); the others follow the chosen order unless they are protected.

@@ -274,6 +274,7 @@ steam-idle serve playtime
 | 3.9.9 | Flutter programında da yapay zekâ asistanları; her sürümde gerçek Claude eklentisi; lambalı bağlantı penceresi | ✅ |
 | 4.0.0 | Anlaşılır oyun kayıtları, 20 oyun için hile menüsü, kendi GitHub deposundan modlar (yalnızca çevrimdışı oyunlar) | ✅ |
 | 4.0.2 | Kendi Steam hesapların arasında parolasız geçiş; her hesabın kendi listeleri ve ayarları var | ✅ |
+| 4.0.9 | Boş başarım yerlerini oyun süresi için kullan | ✅ |
 
 ## Topluluk
 

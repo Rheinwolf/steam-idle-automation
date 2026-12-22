@@ -274,6 +274,7 @@ steam-idle serve playtime
 | 3.9.9 | Assistants IA aussi dans le programme Flutter ; vrai plugin Claude dans chaque version ; fenêtre de connexion avec voyants | ✅ |
 | 4.0.0 | Sauvegardes en clair, menu de triche pour 20 jeux, mods depuis leur propre dépôt GitHub (jeux hors ligne uniquement) | ✅ |
 | 4.0.2 | Changer entre ses propres comptes Steam sans mot de passe ; chaque compte avec ses listes et réglages | ✅ |
+| 4.0.9 | Utiliser les places de succès libres pour le temps de jeu | ✅ |
 
 ## Communauté
 

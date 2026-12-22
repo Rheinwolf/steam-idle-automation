@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.9] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +20 (`tests/test_slot_share.py`)
+
 ## [4.0.2] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

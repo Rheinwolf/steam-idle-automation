@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from steam_idle import scheduler as sch, slot_share as ss  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
+from steam_idle.i18n import Translator  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler, SteamSlotPool  # noqa: E402
 
@@ -266,6 +267,60 @@ class TogetherTests(unittest.TestCase):
             ach.stop(wait=5)
             pt.stop(wait=5)
         self.assertEqual(self.pool.counts()[0], 0)
+
+
+class WindowTests(unittest.TestCase):
+    def test_other_limits_follow_the_option(self) -> None:
+        s = Settings(max_parallel=20, slot_share_total=31)
+        self.assertEqual((ss.slots_key(s), ss.playtime_slots(s), ss.pool_size(s)), ("max_parallel", 20, 32))
+        s.slot_share = True
+        self.assertEqual((ss.slots_key(s), ss.playtime_slots(s), ss.pool_size(s)), ("slot_share_total", 31, 31))
+
+    def test_note(self) -> None:
+        t = Translator("en")
+        self.assertEqual(ss.note(t, Settings()), ("", False))
+        text, warn = ss.note(t, Settings(slot_share=True, achievements_max_parallel=2, ach_pace_mode="global",
+                                         pause_when_playing=False))
+        self.assertTrue(warn)                               # all 32 places and no pause while you play
+        self.assertEqual(len(text.splitlines()), 3)
+        self.assertNotIn("{", text)
+        self.assertFalse(ss.note(t, Settings(slot_share=True, slot_share_total=31, pause_when_playing=False))[1])
+
+    def test_fields_of_the_new_window(self) -> None:
+        from steam_idle.qt_ui import settings_fields as sf
+        fields = {f.key: f for page in sf.GROUPS for sec in page.sections for f in sec.items if isinstance(f, sf.Field)}
+        self.assertLessEqual(set(ss.DEFAULTS), set(fields))
+        self.assertTrue(fields["max_parallel"].when(Settings()))
+        self.assertFalse(fields["max_parallel"].when(Settings(slot_share=True)))
+
+    def test_group_of_the_classic_window(self) -> None:
+        try:
+            import tkinter as tk
+            root = tk.Tk()
+        except Exception:
+            self.skipTest("no display")
+        from tkinter import ttk
+        from steam_idle.slot_share_ui import SlotShareMixin
+        try:
+            ui = type("Ui", (SlotShareMixin,), {})()
+            ui.t, ui.settings, ui.vars, ui._settings_groups = Translator("en"), Settings(), {}, {}
+            ui._build_share_group(ttk.Frame(root))
+            self.assertEqual(ui.vars["share_note"].get(), "")
+            ui.vars["slot_share"].set(True)
+            ui.vars["slot_share_total"].set("31")
+            ui.vars["slot_share_pick"].set(ui.t("share_pick_newest"))
+            ui.vars["slot_share_keep_minutes"].set("2,5")
+            ui.vars["slot_share_batch"].set("oops")
+            self.assertIn("31", ui.vars["share_note"].get())
+            ui._share_apply()
+            s = ui.settings
+            self.assertEqual((s.slot_share, s.slot_share_total, s.slot_share_pick, s.slot_share_keep_minutes,
+                              s.slot_share_batch), (True, 31, "newest", 2.5, 1))
+            ui.settings = Settings()
+            ui._share_reload()
+            self.assertFalse(ui.vars["slot_share"].get())
+        finally:
+            root.destroy()
 
 
 if __name__ == "__main__":

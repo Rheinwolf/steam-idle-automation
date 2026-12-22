@@ -9,6 +9,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.9] – 2026-12-22
+
+### Dodano – Wykorzystuj wolne miejsca osiągnięć na czas gry
+- **Wspólne miejsca (czas gry + osiągnięcia):** Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, wstrzymywanych jest tyle gier, ile trzeba, osiągnięcia są odblokowywane, a miejsce wraca. Oba tryby muszą działać.
+- **Domyślnie wyłączone, wszystko można ustawić:** liczba miejsc, która gra ustępuje (domyślnie najdalsza od celu), od ilu czekających gier, ochrona gier prawie ukończonych, po jakim czasie miejsce wraca oraz osobny limit dla powolnego odblokowywania. Kilka gier z osiągnięciami naraz pożycza tyle samo miejsc. Wstrzymane gry ruszają pierwsze (`slot_share*` w `config.json`).
+
 ## [4.0.2] – 2026-12-21
 
 ### Dodano – Przełączanie między własnymi kontami Steam bez hasła

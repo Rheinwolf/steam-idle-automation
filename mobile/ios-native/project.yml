@@ -9,8 +9,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "4.0.2"
-    CURRENT_PROJECT_VERSION: "40002"
+    MARKETING_VERSION: "4.0.9"
+    CURRENT_PROJECT_VERSION: "40009"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
     CODE_SIGNING_ALLOWED: "NO"

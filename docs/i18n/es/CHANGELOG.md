@@ -9,6 +9,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.9] – 2026-12-22
+
+### Añadido – Usar las plazas de logros libres para tiempo de juego
+- **Plazas compartidas (tiempo de juego + logros):** El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, se pausan los juegos necesarios, se desbloquean los logros y la plaza se devuelve. Ambos modos deben estar en marcha.
+- **Desactivado por defecto, todo ajustable:** número de plazas, qué juego deja sitio (por defecto el más lejos de su objetivo), a partir de cuántos juegos en espera, protección para juegos casi terminados, cuándo se devuelve la plaza y un límite propio para desbloqueos lentos. Varios juegos de logros a la vez toman prestadas otras tantas plazas. Los juegos en pausa continúan primero (`slot_share*` en `config.json`).
+
 ## [4.0.2] – 2026-12-21
 
 ### Añadido – Cambiar entre tus cuentas de Steam sin contraseña

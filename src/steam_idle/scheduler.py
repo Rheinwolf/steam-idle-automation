@@ -859,9 +859,10 @@ class Scheduler:
     def parallel_limit(self) -> int:
         base = self.settings.achievements_max_parallel if self.mode == MODE_ACHIEVEMENTS else self.settings.max_parallel
         cap = getattr(self, "schedule_cap", 0)
-        share = self._share()
-        if share is not None and self.mode == MODE_IDLE:
-            base = max(1, self._playtime_places(share))
+        if self.mode == MODE_IDLE and getattr(self.settings, "slot_share", False):
+            share = self._share()
+            if share is not None:
+                base = max(1, self._playtime_places(share))
         return max(1, min(base, cap)) if cap and cap > 0 else base
 
     # -- shared places (v4.0.9, slot_share.py) -------------------------------

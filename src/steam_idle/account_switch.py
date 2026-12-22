@@ -65,11 +65,11 @@ EMPTY = {"done.json": [], "achievements_done.json": [], "claimed_free.json": {},
 # Always switched: they identify the account. Sharing them would claim or look up things for the wrong one.
 LOGIN_KEYS = ("api_key", "free_sessionid", "free_steam_login_secure")
 PART_KEYS = {
-    PART_TARGETS: (*slot_share.DEFAULTS, "hours_per_game", "max_parallel", "skip_above_hours", "playtime_order", "target_mode",
+    PART_TARGETS: ("hours_per_game", "max_parallel", "skip_above_hours", "playtime_order", "target_mode",
                    "price_source", "price_goal", "price_max_hours", "unlock_achievements",
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
-                   *unlock_pacing.DEFAULTS),
+                   *unlock_pacing.DEFAULTS, *slot_share.DEFAULTS),
     PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
                    "include_apps", "include_extra", "collections_auto_rules"),
 }

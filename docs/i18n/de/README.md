@@ -279,6 +279,7 @@ steam-idle serve playtime
 | 3.9.9 | KI-Assistenten auch im Flutter-Programm; echtes Claude-Plugin in jedem Release; Verbinden-Fenster mit Lampen | ✅ |
 | 4.0.0 | Spielstände im Klartext, Cheat-Menü für 20 Spiele, Mods aus dem eigenen GitHub-Repository (nur Offline-Spiele) | ✅ |
 | 4.0.2 | Zwischen eigenen Steam-Konten ohne Passwort wechseln; jedes Konto mit eigenen Listen und Einstellungen | ✅ |
+| 4.0.9 | Freie Achievement-Plätze für Spielzeit nutzen | ✅ |
 
 ## Community
 
