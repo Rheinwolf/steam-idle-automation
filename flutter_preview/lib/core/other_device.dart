@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'play_detect.dart';
+import 'safe_store.dart';
 
 /// Pause while you play on another device (v3.9.5, idea 5 of the checklist).
 ///
@@ -19,6 +20,7 @@ const List<String> kOdSources = ['profile', 'devices'];
 const List<String> kOdModes = ['playtime', 'achievements', 'cards'];
 const List<String> kOdActions = ['pause', 'notify'];
 const Duration kOdOwnGrace = Duration(seconds: 300); // the Steam profile lags behind a stopped game
+const String kOdOwnFile = 'own_games.json'; // shared with the Python app
 const int kOdCheckMin = 30, kOdCheckMax = 1800, kOdCheckDefault = 60;
 const int kOdMaxDevices = 10;
 
@@ -245,22 +247,56 @@ Future<(int, String)> odHttpGet(Uri uri, String cookies) async {
 
 /// Asks both sources once; never throws.
 class OdProber {
-  OdProber({OdGet? get, Future<Set<int>> Function()? local, String? host, DateTime Function()? clock})
+  /// [ownFile]: where the own games are noted for the next start. Right after an update the Steam
+  /// profile still shows a game of the previous version; it must not count as another device (v4.1.5).
+  OdProber({OdGet? get, Future<Set<int>> Function()? local, String? host, DateTime Function()? clock, String Function()? ownFile})
       : _get = get ?? odHttpGet,
         _local = local ?? PlayDetect.runningAppIds,
         _host = host ?? odHostName(),
-        _clock = clock ?? DateTime.now;
+        _clock = clock ?? DateTime.now,
+        _ownFile = ownFile;
 
   final OdGet _get;
   final Future<Set<int>> Function() _local;
   final String _host;
   final DateTime Function() _clock;
+  final String Function()? _ownFile;
   final Map<int, DateTime> _own = {};
 
-  void _remember(Iterable<int> appids) {
+  void remember(Iterable<int> appids) {
     final now = _clock();
     for (final a in appids) {
       _own[a] = now;
+    }
+  }
+
+  void _dropOld() {
+    final now = _clock();
+    _own.removeWhere((_, seen) => now.isBefore(seen) || now.difference(seen) > kOdOwnGrace);
+  }
+
+  /// Adds what the previous program noted and writes the list for the next one. Never throws.
+  Future<void> syncOwn() async {
+    final file = _ownFile;
+    if (file == null) {
+      _dropOld();
+      return;
+    }
+    try {
+      final path = file();
+      final raw = await SafeStore.readJson(path, fallback: const <String, dynamic>{}, expect: (v) => v is Map);
+      for (final e in (raw as Map).entries) {
+        final appid = int.tryParse('${e.key}');
+        final at = e.value;
+        if (appid == null || at is! num || !at.isFinite) continue;
+        final seen = DateTime.fromMillisecondsSinceEpoch((at * 1000).round());
+        final known = _own[appid];
+        if (known == null || seen.isAfter(known)) _own[appid] = seen;
+      }
+      _dropOld();
+      await SafeStore.atomicWriteJson(path, {for (final e in _own.entries) '${e.key}': e.value.millisecondsSinceEpoch / 1000});
+    } catch (_) {
+      _dropOld(); // not readable or writable: as before, only this run is remembered
     }
   }
 
@@ -274,7 +310,7 @@ class OdProber {
     Iterable<int> ignored = const [],
   }) async {
     final res = OdResult();
-    _remember(ours);
+    remember(ours);
     final skip = {...PlayDetect.defaultIgnored, ...ignored};
     final key = apiKey.trim();
     final sid = steamId.trim();
@@ -310,10 +346,9 @@ class OdProber {
 
     // Read this PC last: a game started here a second ago must not look like another device.
     try {
-      _remember(await _local());
+      remember(await _local());
     } catch (_) {}
-    final now = _clock();
-    _own.removeWhere((_, seen) => now.difference(seen) > kOdOwnGrace);
+    await syncOwn();
     final own = _own.keys.toSet();
 
     // The profile does not say where a non-Steam game runs; only the device list does.

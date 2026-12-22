@@ -22,14 +22,16 @@ import base64
 import json
 import os
 import socket
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import play_detect
+from . import play_detect, safe_store
 from .debug_log import dlog_debug
 
 SUMMARY_URL = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/"
@@ -40,6 +42,7 @@ SOURCES = ("profile", "devices")
 MODES = ("playtime", "achievements", "cards")
 ACTIONS = ("pause", "notify")
 OWN_GRACE_SECONDS = 300.0  # the Steam profile lags behind a stopped game
+OWN_FILE_NAME = "own_games.json"   # shared with the Flutter app
 CHECK_MIN, CHECK_MAX, CHECK_DEFAULT = 30, 1800, 60
 MAX_DEVICES = 10
 TIMEOUT = 15.0
@@ -210,21 +213,50 @@ def host_name() -> str:
 
 
 class OwnMemory:
-    """AppIDs this tool or this PC ran within the last ``OWN_GRACE_SECONDS``."""
+    """AppIDs this tool or this PC ran within the last ``OWN_GRACE_SECONDS``.
 
-    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
-        self.clock = clock
+    With ``path`` the list survives a restart (v4.1.5): right after an update or a change of the window
+    the Steam profile still shows a game the previous program ran. Without this note the new program
+    took it for a game on another device and stopped everything.
+    """
+
+    def __init__(self, clock: Optional[Callable[[], float]] = None, path: Optional[Callable[[], Path]] = None) -> None:
+        self.clock = clock or (time.time if path else time.monotonic)
+        self._path = path
         self._seen: dict[int, float] = {}
+        self._lock = threading.Lock()
 
     def add(self, appids: Iterable[int]) -> None:
         now = self.clock()
-        for appid in appids:
-            self._seen[appid] = now
+        with self._lock:
+            self._seen.update((appid, now) for appid in appids)
 
     def current(self) -> set[int]:
-        now = self.clock()
-        self._seen = {a: t for a, t in self._seen.items() if now - t <= OWN_GRACE_SECONDS}
-        return set(self._seen)
+        stored, now = self._stored(), self.clock()
+        with self._lock:
+            for appid, at in stored.items():
+                self._seen[appid] = max(at, self._seen.get(appid, at))
+            self._seen = {a: t for a, t in self._seen.items() if 0 <= now - t <= OWN_GRACE_SECONDS}
+            return set(self._seen)
+
+    def _stored(self) -> dict[int, float]:
+        if self._path is None:
+            return {}
+        raw = safe_store.read_json(self._path(), {}, expect=dict, recover=False)
+        return {int(a): float(t) for a, t in raw.items()
+                if a.isdigit() and isinstance(t, (int, float)) and not isinstance(t, bool)}
+
+    def save(self) -> None:
+        """For the next start; what the other program noted meanwhile stays."""
+        if self._path is None:
+            return
+        self.current()
+        with self._lock:
+            data = {str(a): round(t, 1) for a, t in sorted(self._seen.items())}
+        try:
+            safe_store.atomic_write_json(self._path(), data, keep_backup=False)
+        except (OSError, safe_store.StoreError) as exc:
+            dlog_debug("app", f"other device: own games could not be noted ({exc.__class__.__name__})")
 
 
 class Prober:
@@ -271,6 +303,7 @@ class Prober:
             self.memory.add(self.local())
         except Exception:  # noqa: BLE001 - registry trouble: nothing to report
             pass
+        self.memory.save()
         own = self.memory.current()
 
         if profile_game is not None:

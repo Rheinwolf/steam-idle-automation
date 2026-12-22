@@ -500,7 +500,9 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._events_init()
         self._other_watch = other_device.Watcher()
-        self._other_prober = other_device.Prober(community=self._community_opener)
+        self._other_prober = other_device.Prober(
+            community=self._community_opener,
+            memory=other_device.OwnMemory(path=lambda: cfg.DATA_DIR / other_device.OWN_FILE_NAME))
         self._other_next_check = 0.0
         self._other_busy = False
         self._other_blind = ""          # last "cannot detect" reason written into the log
@@ -8545,7 +8547,13 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
             return set()
         return set(s.other_device_modes)
 
+    def _own_appids(self) -> set[int]:
+        """Games this window runs, and those of the previous one that still wait for their run (v4.1.5)."""
+        data = getattr(self, "_handoff", None)
+        return set(self.slot_pool.active_appids()) | ({j.appid for j in data.jobs} if data is not None else set())
+
     def _check_other_device(self, now: float) -> None:
+        self._other_prober.memory.add(self._own_appids())     # also those that end before the next question
         active = bool(self._idle_runners()) or self.card_farmer is not None
         if not self.settings.other_device_enabled or play_detect.env_disabled() or not active:
             self._other_next_check = 0.0  # look right away when the next run starts
@@ -8566,7 +8574,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         s = self.settings
         self._other_busy = True
         opts = other_device.options_from(s)
-        ours = set(self.slot_pool.active_appids())
+        ours = self._own_appids()
         ignored = set(s.pause_ignore)
         key, sid = s.api_key, s.steam_id.strip()
         session, secure = s.free_sessionid, s.free_steam_login_secure
@@ -13120,6 +13128,7 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]
         self._handoff = data
+        self._other_prober.memory.add(j.appid for j in data.jobs)
         dlog_info("update", f"after update: {len(claimed)}/{len(data.jobs)} worker(s) claimed, modes={data.modes}")
         if claimed:
             self._append(self.t("update_games_kept", count=len(claimed)))
@@ -13477,6 +13486,8 @@ class App(AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, Coll
                 setattr(self, attr, None)
             except Exception as exc:  # noqa: BLE001 - then this run just stops like on any close
                 dlog_warn("update", f"{mode_name}: hand-over failed: {exc}")
+        self._other_prober.memory.add(r.appid for r in records)
+        self._other_prober.memory.save()     # Steam still shows them when the next program looks
         try:
             handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), handoff.Handoff(
                 edition="python", old_pid=os.getpid(), created=time.time(), version_from=__version__,

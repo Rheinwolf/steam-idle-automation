@@ -437,7 +437,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, ExtrasMixin, Engine)
                     or detect_local_steam_id(find_steam_folder(s.steam_path)))
         return self._other_prober.probe(other_device.options_from(s), api_key=s.api_key, steam_id=steam_id,
                                         sessionid=s.free_sessionid, login_secure=s.free_steam_login_secure,
-                                        ours=set(self.slot_pool.active_appids()), ignored=set(s.pause_ignore))
+                                        ours=self._own_appids(), ignored=set(s.pause_ignore))
 
     def set_demo(self, count: int) -> None:
         count = max(0, min(int(count or 0), 200_000))
