@@ -16,7 +16,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Numbers on the far left:** the *Playtime* and *Achievements* lists now count their rows, as Free Packages already did: plain numbers that show which place of the list you are looking at while scrolling. They start at 1 again after every new order, tab or search.
 - **Only a guide:** the numbers sort nothing; the order still comes from the menu. A click on “#” changes nothing, and the search box above it in Free Packages, which was of no use, is gone.
 - **Can be switched off:** new option in the settings of both windows, saved as `row_numbers` in `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

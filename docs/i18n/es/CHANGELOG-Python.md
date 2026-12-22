@@ -16,7 +16,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Números a la izquierda del todo:** las listas *Tiempo de juego* y *Logros* ahora cuentan sus filas, como ya hacía Free Packages: números sencillos que muestran en qué lugar de la lista estás al desplazarte. Vuelven a empezar en 1 tras cada nuevo orden, pestaña o búsqueda.
 - **Solo orientación:** los números no ordenan nada; el orden sigue viniendo del menú. Un clic en «#» no cambia nada, y el campo de búsqueda inútil que había encima en Free Packages ha desaparecido.
 - **Se puede desactivar:** nueva opción en los ajustes de ambas ventanas, guardada como `row_numbers` en `config.json`.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 

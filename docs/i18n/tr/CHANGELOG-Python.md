@@ -16,7 +16,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **En solda numaralar:** *Oynama süresi* ve *Başarımlar* listeleri artık Free Packages'ın zaten yaptığı gibi satırlarını sayıyor: kaydırırken listenin neresinde olduğunu gösteren sade sayılar. Her yeni sıralama, sekme veya aramadan sonra sayım yeniden 1'den başlar.
 - **Yalnızca yol gösterir:** numaralar hiçbir şeyi sıralamaz; sıra yine menüden gelir. “#” üzerine tıklamak hiçbir şeyi değiştirmez ve Free Packages'ta üstündeki işe yaramayan arama kutusu kaldırıldı.
 - **Kapatılabilir:** her iki pencerenin ayarlarında yeni seçenek, `config.json` içinde `row_numbers` olarak kaydedilir.
-- **Tests:** +8 (`tests/test_row_numbers.py`)
+- **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
 ## [4.1.8] – 2026-12-22
 
