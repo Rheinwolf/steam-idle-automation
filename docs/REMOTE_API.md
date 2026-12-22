@@ -107,6 +107,7 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 | `playtime_standby` / `achievements_standby` | – (waiting for new games) |
 | `game_finished` | `appid`, `name`, `mode` |
 | `free_claimed` | `count` (new), `total` (this run) |
+| `notice` (4.0.5) | `title`, `text`: a ready-made message in the language of the PC program (Steam events) |
 
 This feed is what a native app turns into push notifications.
 

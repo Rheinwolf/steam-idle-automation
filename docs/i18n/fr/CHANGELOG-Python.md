@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.5] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
+
 ## [4.0.4] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

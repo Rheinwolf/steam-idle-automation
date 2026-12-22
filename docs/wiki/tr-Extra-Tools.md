@@ -54,6 +54,13 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
 - Hesap ekleme: Steam'de “Hesap değiştir”i seçin (“Oturumu kapat” değil), bir kez giriş yapın ve “Beni hatırla”yı işaretleyin.
 
+## 🎪 Steam etkinlikleri (4.0.5)
+- **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
+- **Önce sadece hatırlatma:** varsayılan olarak program yalnızca haber verir, bu bilgisayarda ve telefonda, ve her mesaj bir kez gelir. İzin verirsen her gün keşif listeni gezer, ama yalnızca indirim bunun karşılığında bir şey verdiği sürece ve her oyundan sonra ara vererek. Varsa günün ücretsiz çıkartmasını da alır.
+- **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
+- **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
+- Telefonda 4.0.5 sürümü gerekir ve mesaj bilgisayardaki programın dilinde görünür. Yardımcı iki programın pencerelerinde çalışır, sunucu modunda çalışmaz.
+
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

@@ -54,6 +54,13 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
 - Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.
 
+## 🎪 Eventi di Steam (4.0.5)
+- **Cosa c'è e cosa manca:** *Impostazioni → Eventi di Steam* mostra i saldi di Steam in corso, quanti dei loro oggetti gratuiti hai già, cosa è stato fatto oggi e le date dei prossimi saldi, dei festival e del Next Fest.
+- **Prima solo un promemoria:** di norma il programma ti avvisa soltanto, su questo PC e sul telefono, e ogni messaggio arriva una volta sola. Se lo permetti, scorre ogni giorno il tuo elenco delle scoperte, ma solo finché i saldi danno qualcosa in cambio e con una pausa dopo ogni gioco. Prende anche l'adesivo gratuito del giorno, se c'è.
+- **Mai soldi, punti o voti:** non si compra nulla, non si spendono punti e il tuo voto agli Steam Awards resta tuo. I giochi dell'elenco risultano poi già visti. Se Steam cambia qualcosa, il programma lo dice e si ferma invece di indovinare.
+- **Molte opzioni** in *Avanzate*: quale elenco, quanti al giorno, pausa, ora, quali messaggi, quanti giorni prima (`event_*` in `config.json`). I due programmi condividono i progressi, nulla viene fatto due volte. Verificato con uno Steam simulato; i passaggi con accesso non sono ancora stati eseguiti su un account reale.
+- Il telefono ha bisogno dell'app 4.0.5 e mostra il messaggio nella lingua del programma sul PC. L'assistente funziona nelle finestre di entrambi i programmi, non in modalità server.
+
 ## 🔎 Ricerca nello Store (3.9.2)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).
 

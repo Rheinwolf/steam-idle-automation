@@ -54,6 +54,13 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
 - Konto hinzufügen: in Steam „Account wechseln“ wählen (nicht „Abmelden“), einmal anmelden und „Angemeldet bleiben“ ankreuzen.
 
+## 🎪 Steam-Events (4.0.5)
+- **Was läuft und was noch offen ist:** *Einstellungen → Steam-Events* zeigt den aktuellen Steam-Sale, wie viele seiner Gratis-Gegenstände du schon hast, was heute erledigt wurde und die Termine der nächsten Sales, Festivals und des Next Fest.
+- **Erst einmal nur erinnern:** Standardmäßig sagt das Programm nur Bescheid, auf diesem PC und auf dem Handy, und jede Meldung kommt einmal. Wenn du es erlaubst, geht es täglich deine Entdeckungsliste durch, aber nur solange der Sale dafür etwas gibt und mit einer Pause nach jedem Spiel. Den Gratis-Sticker des Tages nimmt es mit, falls der Sale einen hat.
+- **Nie Geld, Punkte oder Stimmen:** Es wird nichts gekauft, es werden keine Punkte ausgegeben, und deine Stimme bei den Steam Awards bleibt deine. Spiele aus der Liste gelten danach als angesehen. Ändert Steam etwas, sagt das Programm das und hört auf, statt zu raten.
+- **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
+- Das Handy braucht die App ab Version 4.0.5 und zeigt die Meldung in der Sprache des PC-Programms. Der Helfer läuft in den Fenstern beider Programme, nicht im Server-Modus.
+
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

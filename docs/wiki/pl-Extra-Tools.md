@@ -54,6 +54,13 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
 - Dodawanie konta: w Steam wybierz „Zmień konto” (nie „Wyloguj”), zaloguj się raz i zaznacz „Zapamiętaj mnie”.
 
+## 🎪 Wydarzenia Steam (4.0.5)
+- **Co trwa i co zostało:** *Ustawienia → Wydarzenia Steam* pokazuje bieżącą wyprzedaż Steam, ile jej darmowych przedmiotów już masz, co zrobiono dzisiaj oraz terminy kolejnych wyprzedaży, festiwali i Next Fest.
+- **Najpierw tylko przypomnienie:** domyślnie program tylko daje znać, na tym komputerze i na telefonie, a każda wiadomość przychodzi raz. Jeśli pozwolisz, codziennie przegląda twoją kolejkę odkryć, ale tylko dopóki wyprzedaż coś za to daje i z przerwą po każdej grze. Zabiera też darmową naklejkę dnia, jeśli jest.
+- **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
+- **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
+- Telefon potrzebuje aplikacji 4.0.5 i pokazuje wiadomość w języku programu na PC. Pomocnik działa w oknach obu programów, nie w trybie serwera.
+
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

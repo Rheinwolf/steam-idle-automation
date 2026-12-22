@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.5] – 2026-12-22
+
+### Toegevoegd – Hulp voor Steam-evenementen
+- **Wat loopt er en wat staat nog open:** *Instellingen → Steam-evenementen* toont de huidige Steam-uitverkoop, hoeveel van de gratis items je al hebt, wat er vandaag is gedaan en de data van de volgende uitverkopen, festivals en Next Fest.
+- **Eerst alleen een herinnering:** standaard laat het programma het je alleen weten, op deze pc en op de telefoon, en elk bericht komt één keer. Als je het toestaat, loopt het elke dag je ontdekkingslijst door, maar alleen zolang de uitverkoop er iets voor geeft en met een pauze na elk spel. Ook de gratis sticker van de dag neemt het mee, als die er is.
+- **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
+- **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
+
 ## [4.0.4] – 2026-12-22
 
 ### Toegevoegd – Ruilkaarten, inventaris en communitymarkt in één venster

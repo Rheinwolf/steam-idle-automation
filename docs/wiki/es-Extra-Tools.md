@@ -54,6 +54,13 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
 - Añadir una cuenta: en Steam elige «Cambiar de cuenta» (no «Cerrar sesión»), inicia sesión una vez y marca «Recordarme».
 
+## 🎪 Eventos de Steam (4.0.5)
+- **Qué hay y qué falta:** *Ajustes → Eventos de Steam* muestra las rebajas actuales de Steam, cuántos de sus objetos gratuitos ya tienes, lo que se hizo hoy y las fechas de las próximas rebajas, festivales y del Next Fest.
+- **Primero, solo un aviso:** por defecto el programa solo te avisa, en este PC y en el móvil, y cada mensaje llega una vez. Si lo permites, recorre cada día tu lista de descubrimientos, pero solo mientras las rebajas den algo por ello y con una pausa después de cada juego. También recoge la pegatina gratis del día si la hay.
+- **Nunca dinero, puntos ni votos:** no se compra nada, no se gastan puntos y tu voto en los Steam Awards sigue siendo tuyo. Los juegos de la lista cuentan después como vistos. Si Steam cambia algo, el programa lo dice y se detiene en lugar de adivinar.
+- **Muchas opciones** en *Avanzado*: qué lista, cuántas al día, pausa, hora, qué avisos, cuántos días antes (`event_*` en `config.json`). Los dos programas comparten el progreso, nada se hace dos veces. Comprobado con un Steam simulado; los pasos con inicio de sesión aún no se han ejecutado en una cuenta real.
+- El móvil necesita la app 4.0.5 y muestra el mensaje en el idioma del programa del PC. El ayudante funciona en las ventanas de ambos programas, no en el modo servidor.
+
 ## 🔎 Búsqueda en la tienda (3.9.2)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).
 

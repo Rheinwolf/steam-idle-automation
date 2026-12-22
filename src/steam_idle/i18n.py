@@ -3354,6 +3354,12 @@ from .i18n_accounts import TEXTS as _ACCOUNT_TEXTS  # noqa: E402
 for _lang, _texts in _ACCOUNT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.0.5: Steam events, also in their own file (all 17 languages)
+from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
+
+for _lang, _texts in _EVENT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",
