@@ -132,7 +132,7 @@ def sweep_old_portables() -> bool:
         if left:
             safe_store.atomic_write_json(file, sorted(left), keep_backup=False)
         else:
-            file.unlink(missing_ok=True)
+            os.unlink(safe_store.inside(cfg.DATA_DIR, file.name))
     except Exception:  # noqa: BLE001
         pass
     return bool(left)

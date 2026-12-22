@@ -5,6 +5,9 @@ import os
 import sys
 
 
+SMOKE_TEST = "--qt-smoke-test"
+
+
 def main(argv: list[str] | None = None) -> int:
     # Qt Widgets must paint in software (raster): never let a leftover environment
     # variable switch them to Direct3D/OpenGL – that would wake up GPU overlays.
@@ -22,6 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     from . import designs
     from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
 
+    if SMOKE_TEST in sys.argv:
+        _report_crashes()
     update_tools.wait_for_old_version(sys.argv[1:])
     imported = cfg.ensure_data_dir()
     settings = load_settings()
@@ -50,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])
-    if "--qt-smoke-test" in sys.argv:
+    if SMOKE_TEST in sys.argv:
         from PySide6.QtCore import QTimer
         from . import gpu_guard
 
@@ -64,7 +69,35 @@ def main(argv: list[str] | None = None) -> int:
     code = app.exec()
     win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
     win.updates.finish()     # the new version or its Setup, if that is why we end
+    cache_store.close_all()
+    if SMOKE_TEST in sys.argv:
+        print("QT-SMOKE closed", flush=True)
     return code
+
+
+def end_process(code: int) -> None:
+    """End at once, after ``main`` has saved and closed everything.
+
+    Python would first take itself apart while threads (a price lookup, a scan) may still hand
+    their answer to a Qt object that is just being deleted; now and then that crashes the program.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.flush()
+        except (AttributeError, OSError, ValueError):    # a windowed .exe has no console
+            pass
+    os._exit(code)
+
+
+def _report_crashes() -> None:
+    """Smoke test: say where a crash happened, also what Qt says just before it gives up."""
+    import faulthandler
+
+    from PySide6.QtCore import qInstallMessageHandler
+
+    if sys.stderr is not None:
+        faulthandler.enable()
+        qInstallMessageHandler(lambda _kind, _where, text: print(f"Qt: {text}", file=sys.stderr, flush=True))
 
 
 def _start_log(settings) -> None:
