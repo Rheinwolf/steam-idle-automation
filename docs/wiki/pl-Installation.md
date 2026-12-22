@@ -7,7 +7,7 @@ Otwórz [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) 
 | System | Plik | Co to jest |
 |---|---|---|
 | Windows – oba programy | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | jeden animowany instalator dla obu programów i obu architektur (x64/ARM64), zaznacz, co chcesz |
-| Linux – oba programy | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | jeden Setup dla obu programów: `sh <plik>`, wybierz Pythona, Fluttera lub oba; pokazuje nową instalację lub aktualizację |
+| Linux – oba programy | `…-Linux-Setup.run` | jeden Setup dla obu programów: `sh <plik>`, wybierz Pythona, Fluttera lub oba; pokazuje nową instalację lub aktualizację; animowany, sam wybiera x86_64 lub ARM64 |
 | macOS – oba programy | `…-macOS-Setup.dmg` | obie aplikacje w jednym obrazie dysku: przeciągnij wybraną(e) do *Aplikacji* |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | instalator / jeden plik bez instalacji |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | instalator / jeden plik bez instalacji |
@@ -26,7 +26,7 @@ Otwórz [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) 
 - **Setup Windows:** kliknij dwukrotnie, potwierdź pytanie Windows (UAC), klikaj *Dalej* aż do *Zakończ*. Nowszy Setup później po prostu aktualizuje program: pomija strony licencji i folderu i pokazuje tylko *Zachowaj skrót na pulpicie* (zaznaczone, gdy skrót jest teraz na pulpicie – odznacz, aby go usunąć). Jeśli program działa, Setup najpierw pyta i go zamyka (łagodnie, siłą po 6 sekundach).
 - **Instalator Windows (animowany):** `…-Windows-Setup.exe` pokazuje dla każdego programu, czy zostanie zainstalowany od nowa, czy zaktualizowany, najpierw zamyka uruchomiony program i kopiuje z listą plików na żywo. Jeśli animacja nie może się uruchomić (lub z `/VERYSILENT`), działa klasyczny kreator. Wszystkie inne pliki z tabeli – osobne instalatory, Portable, macOS, Linux – są w `…-All-Files.zip` na stronie wydania.
 - **Przejrzystsza strona wydania (3.9.4):** każda platforma ma jeden wiersz z polem Setup i polem Portable. Nowość: jeden plik `…-Portable.zip` na platformę z oboma programami. Pliki dla Maca i iPhone'a pojawiają się po wydaniu.
-- **Setup Linux (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run` (ARM64: `…-Linux-arm64-Setup.run`). Pokazuje dla każdego programu nową instalację lub aktualizację, pyta, który chcesz (okno lub menu tekstowe), najpierw zamyka działający program i instaluje w katalogu domowym (bez `sudo`). Bez pytań: `--yes --all` (lub `--python` / `--flutter`).
+- **Setup Linux (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Od 4.0.3 jeden plik dla x86_64 i ARM64 z tym samym animowanym oknem co w Windows. Bez pulpitu lub gdy okno nie może się otworzyć, pyta proste menu (`--classic` używa go zawsze). Pokazuje dla każdego programu nową instalację lub aktualizację, pyta, który chcesz (okno lub menu tekstowe), najpierw zamyka działający program i instaluje w katalogu domowym (bez `sudo`). Bez pytań: `--yes --all` (lub `--python` / `--flutter`).
 - **Portable Windows:** kliknij dwukrotnie plik `.exe`. SmartScreen może ostrzec („nieznany wydawca”) – *Więcej informacji → Uruchom mimo to*.
 - **macOS:** otwórz `.dmg`, przeciągnij aplikację do *Aplikacji*. Pierwsze uruchomienie: prawy klik → **Otwórz** (aplikacja nie jest podpisana przez Apple). Albo w Terminalu: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

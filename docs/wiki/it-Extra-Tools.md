@@ -5,6 +5,13 @@ Oltre all'idle, entrambi i programmi offrono una piccola cassetta degli attrezzi
 ## 🃏 Carte collezionabili (3.1.5)
 Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina delle medaglie ogni 20 minuti (`cards_check_minutes`). 4 giochi contemporanei per impostazione predefinita (`cards_parallel`). Richiede l'accesso Free Packages.
 
+4.0.4: **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
+
+## 🛒 Inventario e mercato (4.0.4)
+- **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
+- **Si vende solo dopo il tuo sì:** è disattivato finché non lo permetti. Poi vedi l'elenco esatto con i prezzi e lo confermi, e Steam chiede ancora una volta nella propria app per telefono. Restano una copia di ogni oggetto e tutte le carte foil, gli oggetti costosi vengono offerti solo uno alla volta, c'è un limite giornaliero e una vendita la cui risposta è andata persa non viene mai ripetuta.
+- **Regolabile:** regola del prezzo, prezzo minimo, pause, limiti e altro (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Provato con dati di esempio, non ancora con una vera vendita su Steam.
+
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

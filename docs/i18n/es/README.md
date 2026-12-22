@@ -19,7 +19,7 @@ Steam Idle Automation se ofrece como **dos programas independientes** que puedes
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro de cambios | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Un Setup por sistema:** Windows `…-Windows-Setup.exe` (animado, elige x64 o ARM64 solo), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (ábrelo con `sh <archivo>`) y macOS `…-macOS-Setup.dmg`; cada uno contiene ambos programas. Eliges qué programa(s) quieres, y los Setups de Windows y Linux muestran para cada uno si se instala de nuevo o se actualiza. Cada programa conserva su nombre, carpeta, acceso directo, desinstalador y comprobación de actualizaciones. Todos los archivos sueltos de la tabla de arriba (Setups, Portables, paquetes) están en `…-All-Files.zip` en la página de la versión.
+**🧩 Un Setup por sistema:** Windows `…-Windows-Setup.exe` (animado, elige x64 o ARM64 solo), Linux `…-Linux-Setup.run` (animado, elige x86_64 o ARM64 solo, ábrelo con `sh <archivo>`) y macOS `…-macOS-Setup.dmg`; cada uno contiene ambos programas. Eliges qué programa(s) quieres, y los Setups de Windows y Linux muestran para cada uno si se instala de nuevo o se actualiza. Cada programa conserva su nombre, carpeta, acceso directo, desinstalador y comprobación de actualizaciones. Todos los archivos sueltos de la tabla de arriba (Setups, Portables, paquetes) están en `…-All-Files.zip` en la página de la versión.
 
 **🎒 Portátil en Linux y Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (o `-arm64-`) es UN solo archivo: hazlo ejecutable (`chmod +x` o *Propiedades → Permitir ejecutar*) y haz doble clic, sin instalar nada. En Mac, descomprime `…-Python-Tkinter-macos-arm64-Portable.zip` y abre `SteamIdleAutomation.app` (la primera vez: clic derecho → **Abrir**, porque no está firmada por Apple).
 
@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | Partidas guardadas en texto claro, menú de trucos para 20 juegos, mods desde su propio repositorio de GitHub (solo juegos sin conexión) | ✅ |
 | 4.0.1 | Nueva ventana de Python (Qt) con diseños, luz giratoria y desplazamiento suave; la ventana clásica sigue disponible | ✅ |
 | 4.0.2 | Cambiar entre tus propias cuentas de Steam sin contraseña; cada cuenta con sus listas y ajustes | ✅ |
+| 4.0.3 | Un Setup animado para Linux: ambos programas, x86_64 y ARM64 en un solo archivo | ✅ |
+| 4.0.4 | Cromos, inventario y mercado de la comunidad en una sola ventana: precios, valor en gemas, cromos que faltan, venta solo tras tu sí | ✅ |
 | 4.0.5 | Ayudante para los eventos de Steam: qué regalan las rebajas, qué falta, fechas y avisos; lista de descubrimientos si lo pides | ✅ |
 
 ## Comunidad

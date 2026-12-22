@@ -9,6 +9,16 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
+## [4.0.4] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.0.3] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +4 (`tests/test_desktop_setups.py`)
+
 ## [4.0.2] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
@@ -27,7 +37,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 ## [4.0.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +26 (`tests/test_game_cheats.py`)
+- **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 

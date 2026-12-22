@@ -1,0 +1,57 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sia_setup/backend.dart';
+import 'package:sia_setup/backend_linux.dart';
+
+void main() {
+  test('status lines of setup.sh', () {
+    final a = parseStatusLine('python|4.0.2|/home/a/.local/share/steam-idle-automation|1|0|52428800|930')!;
+    expect(a.kind, AppKind.python);
+    expect(a.installedVersion, '4.0.2');
+    expect(a.running, isTrue);
+    expect(a.desktopShortcut, isFalse);
+    expect(a.expectedFiles, 930);
+    final b = parseStatusLine('flutter||/home/a/x|0|0|1|2')!;
+    expect(b.installed, isFalse);
+    expect(b.location, isNull);
+    expect(b.target, '/home/a/x');
+    expect(parseStatusLine('Steam Idle Automation'), isNull);
+    expect(parseStatusLine('other|1|/x|0|0|1|2'), isNull);
+  });
+
+  test('copied files and the system name', () {
+    expect(parseCopiedFile("'/tmp/a b/x' -> '/home/a b/x'"), '/home/a b/x');
+    expect(parseCopiedFile('Installed Steam Idle Automation'), isNull);
+    expect(shortLinuxPath('/home/a/app/data/icudtl.dat'), 'data/icudtl.dat');
+    expect(linuxName('NAME="Ubuntu"\nPRETTY_NAME="Ubuntu 24.04.3 LTS"\n'), 'Ubuntu 24.04.3 LTS');
+    expect(linuxName('ID=arch\n'), 'Linux');
+  });
+
+  test('one program is installed through setup.sh, with phases, files and exit code', () async {
+    final dir = Directory.systemTemp.createTempSync('sia');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    File('${dir.path}/setup.sh').writeAsStringSync('''
+[ "\$1 \$2 \$3" = "--engine flutter --desktop" ] || exit 9
+echo "@phase close"
+echo "@phase copy"
+echo "'a' -> '/x/data/one'"
+echo "'b' -> '/x/data/two'"
+echo "@phase register"
+exit \${SIA_RC:-0}
+''');
+    final backend = LinuxBackend(SetupInfo(version: '1.0.0', arch: 'x64', osName: 'L', german: false, payload: dir.path));
+    final app = AppState(kind: AppKind.flutter, expectedFiles: 2);
+    final events = await backend.install(app, desktopIcon: true).toList();
+    final phases = <Phase>[];
+    for (final e in events) {
+      if (phases.isEmpty || phases.last != e.phase) phases.add(e.phase);
+    }
+    expect(phases, [Phase.prepare, Phase.close, Phase.copy, Phase.register, Phase.done]);
+    expect(events.last.files, 2);
+    expect(events.map((e) => e.file), contains('data/two'));
+    final failed = await backend.install(app, desktopIcon: false).toList();
+    expect(failed.last.phase, Phase.failed);
+    expect(failed.last.exitCode, 9);
+  }, skip: Platform.isLinux ? false : 'needs bash');
+}

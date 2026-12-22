@@ -9,6 +9,16 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
+## [4.0.4] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +12 (`flutter_preview/test/market_test.dart`)
+
+## [4.0.3] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [4.0.2] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

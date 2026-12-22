@@ -7,7 +7,7 @@
 | 시스템 | 파일 | 설명 |
 |---|---|---|
 | Windows – 두 프로그램 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 두 프로그램과 두 아키텍처(x64/ARM64)를 위한 애니메이션 설치 프로그램 하나, 원하는 것을 체크 |
-| Linux – 두 프로그램 | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | 두 프로그램용 Setup 하나: `sh <파일>`, Python, Flutter 또는 둘 다 선택; 새로 설치/업데이트 표시 |
+| Linux – 두 프로그램 | `…-Linux-Setup.run` | 두 프로그램용 Setup 하나: `sh <파일>`, Python, Flutter 또는 둘 다 선택; 새로 설치/업데이트 표시; 애니메이션, x86_64/ARM64 자동 선택 |
 | macOS – 두 프로그램 | `…-macOS-Setup.dmg` | 두 앱을 디스크 이미지 하나에: 원하는 앱을 *응용 프로그램*으로 끌어 놓기 |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
@@ -26,7 +26,7 @@
 - **Windows 설치 프로그램:** 두 번 클릭하고 Windows 확인(UAC)을 승인한 뒤 *마침*까지 *다음*을 클릭합니다. 나중에 더 새로운 설치 프로그램을 실행하면 그대로 업데이트됩니다. 라이선스와 폴더 페이지는 건너뛰고 *바탕 화면 바로 가기 유지*만 표시합니다(지금 바로 가기가 바탕 화면에 있으면 체크됨 – 해제하면 삭제). 프로그램이 실행 중이면 설치 프로그램이 먼저 묻고 종료합니다(부드럽게, 6초 뒤에는 강제로).
 - **Windows 설치 프로그램(애니메이션):** `…-Windows-Setup.exe`는 프로그램마다 새로 설치인지 업데이트인지 보여 주고, 실행 중인 프로그램을 먼저 종료한 뒤 실시간 파일 목록과 함께 복사합니다. 애니메이션을 시작할 수 없으면(또는 `/VERYSILENT`) 기존 마법사가 실행됩니다. 표의 다른 모든 파일(개별 설치 프로그램, 포터블, macOS, Linux)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 - **더 깔끔한 릴리스 페이지 (3.9.4):** 플랫폼마다 한 줄에 Setup 칸과 Portable 칸이 있습니다. 두 프로그램이 모두 들어 있는 `…-Portable.zip`이 플랫폼마다 새로 생겼습니다. Mac 및 iPhone 파일은 릴리스 후에 추가됩니다.
-- **Linux Setup(.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run`(ARM64: `…-Linux-arm64-Setup.run`). 프로그램마다 새로 설치/업데이트를 보여 주고, 무엇을 설치할지 묻고(창 또는 텍스트 메뉴), 실행 중인 프로그램을 먼저 닫은 뒤 홈 폴더에 설치합니다(`sudo` 불필요). 질문 없이: `--yes --all`(또는 `--python` / `--flutter`).
+- **Linux Setup(.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. 4.0.3부터 x86_64와 ARM64가 한 파일이며 Windows와 같은 애니메이션 창이 열립니다. 데스크톱이 없거나 창을 열 수 없으면 간단한 메뉴가 묻습니다(`--classic`은 항상 이 메뉴 사용). 프로그램마다 새로 설치/업데이트를 보여 주고, 무엇을 설치할지 묻고(창 또는 텍스트 메뉴), 실행 중인 프로그램을 먼저 닫은 뒤 홈 폴더에 설치합니다(`sudo` 불필요). 질문 없이: `--yes --all`(또는 `--python` / `--flutter`).
 - **Windows Portable:** `.exe`를 더블클릭. SmartScreen이 경고할 수 있습니다("알 수 없는 게시자") – *추가 정보 → 실행*.
 - **macOS:** `.dmg`를 열고 앱을 *응용 프로그램*으로 드래그. 첫 실행: 오른쪽 클릭 → **열기**(Apple 서명이 없음). 또는 터미널에서: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

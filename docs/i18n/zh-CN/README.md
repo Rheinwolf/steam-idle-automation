@@ -19,7 +19,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 更新日志 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run`（用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`——每个都包含两个程序。你选择需要的程序，Windows 和 Linux 的安装程序会为每个程序显示是全新安装还是更新。每个程序仍保留各自的名称、文件夹、快捷方式、卸载程序和更新检查。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
+**🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-Setup.run`（带动画，自动选择 x86_64 或 ARM64，用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`——每个都包含两个程序。你选择需要的程序，Windows 和 Linux 的安装程序会为每个程序显示是全新安装还是更新。每个程序仍保留各自的名称、文件夹、快捷方式、卸载程序和更新检查。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 和 Mac 便携版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一个文件——设为可执行(`chmod +x`,或 *属性 → 允许执行*)后双击即可,无需安装。在 Mac 上解压 `…-Python-Tkinter-macos-arm64-Portable.zip` 并启动 `SteamIdleAutomation.app`(首次:右键 → **打开**,因为它没有 Apple 签名)。
 
@@ -275,6 +275,8 @@ steam-idle serve playtime
 | 4.0.0 | 明文存档、20 款游戏的作弊菜单、来自独立 GitHub 仓库的模组(仅限离线游戏) | ✅ |
 | 4.0.1 | 新的 Python 窗口 (Qt)，带有设计、环绕光和流畅滚动；经典窗口仍可使用 | ✅ |
 | 4.0.2 | 无需密码切换自己的 Steam 账户；每个账户都有自己的列表和设置 | ✅ |
+| 4.0.3 | Linux 只需一个带动画的安装程序：两个程序、x86_64 和 ARM64 都在一个文件里 | ✅ |
+| 4.0.4 | 集换式卡牌、库存和社区市场合并到一个窗口:价格、宝石价值、缺少的卡牌,只有你同意后才会出售 | ✅ |
 | 4.0.5 | Steam 活动助手：特卖免费送什么、还差什么、日期和提醒；可按需浏览探索队列 | ✅ |
 
 ## 社区
