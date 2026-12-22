@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.2.6] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.4] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

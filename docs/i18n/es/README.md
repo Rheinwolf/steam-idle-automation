@@ -297,6 +297,7 @@ steam-idle serve playtime
 | 4.2.2 | La ventana nueva está ordenada y es compacta: entradas de menú propias, ajustes centrados, zoom de las listas y de la ventana | ✅ |
 | 4.2.3 | Las actualizaciones automáticas ya no esperan a Free Packages, que después sigue donde estaba | ✅ |
 | 4.2.4 | Free Packages también continúa tras una actualización cuando la sesión de Steam no está guardada | ✅ |
+| 4.2.6 | Todas las carpetas en una vista: mover cada una a su propio lugar, copiada y comparada con seguridad | ✅ |
 
 ## Comunidad
 

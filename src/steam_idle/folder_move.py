@@ -1,4 +1,4 @@
-"""Move any folder of the program to another place without losing a file (v4.2.4).
+"""Move any folder of the program to another place without losing a file (v4.2.6).
 
 One table of places (:data:`PLACES`): settings and progress, cache database, store pictures,
 savegame backups, deleted screenshots, log. The rules are the same for all of them:

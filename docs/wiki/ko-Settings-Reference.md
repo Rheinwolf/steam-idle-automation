@@ -155,6 +155,9 @@
 | `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
 | `catalog_cache` | 꺼짐 | 라이브러리뿐 아니라 Steam의 모든 앱에 대한 결과를 캐시 (3.6.2) |
 | `cache_dir` | 비어 있음 | 모든 캐시용 전용 폴더. 비어 있음 = `<데이터 폴더>\cache` (3.6.2) |
+| `log_dir` | 비어 있음 | 로그 파일 전용 폴더; 비어 있음 = 데이터 폴더 (4.2.6) |
+| `move_compare` | `content` | 옮긴 복사본의 비교 방법: `content`(내용) 또는 `size`(크기) (4.2.6) |
+| `move_originals` | `delete` | 이동 후 원본: `delete`(삭제) 또는 `keep`(유지) (4.2.6) |
 | `achievements_order` | `progress` | 순서 |
 
 ## Free Packages

@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.6] – 2026-12-22
+
+### Nuevo – Un solo lugar para todas las carpetas
+- **Cada carpeta en su propio lugar:** ajustes y progreso, cachés, imágenes de la tienda, copias de partidas, capturas y registros están en una sola vista. Cada una puede tener su propio lugar, o todas van a una sola carpeta. *Predeterminado* devuelve cada una en cualquier momento.
+- **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
+- **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
+
 ## [4.2.4] – 2026-12-22
 
 ### Corregido – Free Packages tras una actualización
