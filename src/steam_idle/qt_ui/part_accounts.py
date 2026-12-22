@@ -164,7 +164,7 @@ class AccountBackups(Part):
     def open(self) -> None:
         try:
             folder = acc.inside(acc.ProfileStore(cfg.DATA_DIR).root, acc.BACKUP_DIR)
-            folder.mkdir(parents=True, exist_ok=True)  # nothing saved there yet
+            folder.mkdir(parents=True, exist_ok=True)
             open_path(folder)
         except OSError as exc:
             tell(self.win, str(exc), error=True)
