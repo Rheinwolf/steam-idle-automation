@@ -281,7 +281,10 @@ class SavesPageTest(unittest.TestCase):
         self.open_file(d, "raw.dat")
         self.assertEqual(d.doc.fmt, "hex")
         d.reject()
-        self.spin(0.4)                              # the dialog fades out
+        for _ in range(25):                         # the dialog fades out; slower on a busy machine
+            if d.closed:
+                break
+            self.spin(0.2)
         self.assertTrue(d.closed)
 
     def test_hex_search_and_patch(self):
