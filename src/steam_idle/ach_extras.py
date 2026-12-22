@@ -635,6 +635,13 @@ class Runner:
     def stop(self) -> None:
         self.stop_event.set()
 
+    def save(self) -> None:
+        """Before the cache is exported or moved."""
+        with self._lock:
+            cache = self._cache
+        if cache is not None:
+            cache.save()
+
     def start(self, games: Iterable[Game], sid: str, api_key: str, steam: Optional[Path], opts: Mapping) -> bool:
         """``False``: a scan is running already."""
         with self._lock:
@@ -658,3 +665,13 @@ class Runner:
 
         threading.Thread(target=work, name="ach-extras", daemon=True).start()
         return True
+
+
+def known_hours() -> dict[int, float]:
+    """How long games take to 100 %, if the app has looked that up; empty without such data."""
+    try:
+        from .beat_times import full_hours          # type: ignore[import-not-found]  # comes with v4.0.7
+        from .config import CACHE_DIR
+        return full_hours(CACHE_DIR)
+    except Exception:  # noqa: BLE001 - the ranking works without hours
+        return {}

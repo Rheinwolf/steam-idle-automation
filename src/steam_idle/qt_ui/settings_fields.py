@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import other_device, play_detect, price_target, stats_editor
+from .. import ach_extras as ax, other_device, play_detect, price_target, stats_editor
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -215,6 +215,11 @@ def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) 
     return number(key, low, high, step, label, digits=1 if isinstance(up.DEFAULTS[key], float) else 0, **kw)
 
 
+def _extra(key: str, label: str, step: float = 1) -> Field:
+    low, high = ax.LIMITS[key]
+    return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
+
+
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
@@ -308,6 +313,40 @@ GROUPS: tuple[Group, ...] = (
             _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
             _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
             _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+        ), advanced=True),
+        Section("xt_section_fast", (
+            choice("ach_fast_sort", _pairs("xt_sort_", ax.SORTS), "xt_sort"),
+            _extra("ach_fast_max_open", "xt_max_open"),
+            _extra("ach_fast_min_rate", "xt_min_rate", 0.5),
+            _extra("ach_fast_min_progress", "xt_min_progress", 5),
+            switch("ach_fast_only_started", "xt_only_started"),
+            switch("ach_fast_hide_excluded", "xt_hide_excluded"),
+            switch("ach_fast_hide_limited", "xt_hide_limited"),
+            switch("ach_fast_free_games", "xt_free_games"),
+        )),
+        Section("xt_section_guide", (
+            choice("ach_guide_site", tuple((v, "xt_site_" + v) for v in ax.GUIDE_SITES), "xt_guide_site"),
+            Field("ach_guide_custom", TEXT, "xt_guide_custom", hint="xt_guide_custom_hint", clean=str.strip,
+                  check=lambda x: not x.strip() or ax.custom_ok(x), when=lambda s: s.ach_guide_site == "custom"),
+            Field("ach_guide_words", TEXT, "xt_guide_words", clean=str.strip),
+            switch("ach_guide_quotes", "xt_guide_quotes"),
+            choice("ach_guide_order", _pairs("xt_order_", ax.GUIDE_ORDERS), "xt_guide_order",
+                   when=lambda s: s.ach_guide_site == "steam"),
+        )),
+        Section("xt_section_chart", (
+            choice("ach_chart_span", tuple((v, f"xt_span_{v}") for v in ax.SPANS), "xt_span"),
+            choice("ach_chart_group", _pairs("xt_group_", ax.GROUPS), "xt_group"),
+            choice("ach_chart_source", _pairs("xt_source_", ax.SOURCES), "xt_source"),
+            switch("ach_chart_log", "xt_log"),
+            switch("ach_chart_total", "xt_total"),
+        )),
+        Section("xt_section_fast", (
+            switch("ach_fast_relative", "xt_relative"),
+            _extra("ach_fast_overlap", "xt_overlap", 5),
+            _extra("ach_fast_rarity", "xt_rarity", 0.1),
+            _extra("ach_rates_days", "xt_rates_days"),
+            _extra("ach_scan_parallel", "xt_parallel"),
+            _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
     )),
     Group("library", "group_library", "LIBRARY", (

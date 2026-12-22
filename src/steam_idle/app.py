@@ -86,7 +86,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
+from . import ach_extras, ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -6912,6 +6912,16 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPa
                                                        if i not in set(tree.selection())])).pack(side="left", padx=6)
         ttk.Button(sel_bar, text=t("achv_select_none"), style="Compact.TButton",
                    command=lambda: tree.selection_set(())).pack(side="left")
+
+        def search_guide() -> None:
+            picked = next((r for r in state["rows"] if r.name in tree.selection()), None)
+            if picked is None:
+                messagebox.showinfo(t("title"), t("xt_guide_pick"), parent=win)
+                return
+            webbrowser.open(ach_extras.guide_url(appid, name, picked.display, ach_extras.options_from(self.settings)))
+
+        ttk.Button(sel_bar, text=t("xt_guide_btn"), style="Compact.TButton",
+                   command=search_guide).pack(side="left", padx=6)
         buttons = ttk.Frame(ach_tab, padding=12)
         buttons.pack(fill="x")
         state: dict = {"rows": [], "busy": False}
