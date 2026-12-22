@@ -99,7 +99,7 @@ class QtLiveTest(unittest.TestCase):
         keep = {k: v for k, v in os.environ.items() if not k.startswith(("XDG_", "Steam", "SIA_"))}
         env = {**keep, "HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config"), "LANG": "C.UTF-8",
                "FAKE_STEAM_STATE": str(home / "state"), "PYTHONPATH": str(ROOT / "src"),
-               "STEAM_IDLE_NO_PLAY_DETECT": "1"}
+               "STEAM_IDLE_NO_PLAY_DETECT": "1", "STEAM_IDLE_NO_STREAM": "1"}
         if not env.get("DISPLAY"):
             env["QT_QPA_PLATFORM"] = "offscreen"
         picture = [os.environ["SIA_QT_SHOT"]] if os.environ.get("SIA_QT_SHOT") else []

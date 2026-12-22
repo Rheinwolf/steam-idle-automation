@@ -676,6 +676,15 @@ class Settings:
     free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    # v4.2.8: new free packages from Steam's own list of changes, read without an account (free_live.py)
+    free_live: bool = True
+    free_live_minutes: int = 5             # look every N minutes
+    free_live_first: str = "all"           # in front of the queue: all | timed (limited giveaways) | off
+    free_live_claim: bool = False          # add finds at once, also while Free Packages is not running
+    free_live_tell: str = "all"            # announce: all | timed | off
+    free_live_unreleased: bool = True      # remember packages that are not out yet
+    free_live_recheck_hours: int = 6       # look at those again every N hours
+    free_live_keep_days: int = 30          # drop a find nobody added after N days
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
@@ -1111,6 +1120,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    from .free_live import normalize as _normalize_live
+    _normalize_live(settings)
     try:
         from . import wishlist as _wl
         settings.wishlist_check_hours = _wl.normalize_hours(settings.wishlist_check_hours)
