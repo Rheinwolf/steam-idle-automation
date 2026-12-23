@@ -47,6 +47,22 @@ void main() {
     expect(CacheStore.getMeta(dir.path, 'sqlite_check'), 'ok');
   });
 
+  test('v4.4.5: a big document leaves no second copy in memory, small changes still arrive', () {
+    final apps = {for (var i = 0; i <= CacheStore.keepRows; i++) '$i': {'name': 'App $i'}};
+    CacheStore.save(path, {'apps': apps});
+    expect(CacheStore.rememberedRows(path), 0);
+    CacheStore.closeAll();
+    expect((CacheStore.load(path)!['apps'] as Map).length, apps.length);
+    expect(CacheStore.rememberedRows(path), 0);
+    apps['7'] = {'name': 'New'};
+    expect(CacheStore.save(path, {'apps': apps}), 1); // compared with the file: one row changed
+    CacheStore.closeAll();
+    expect((CacheStore.load(path)!['apps'] as Map)['7'], {'name': 'New'});
+    final small = '${dir.path}${Platform.pathSeparator}free_cache.json';
+    CacheStore.save(small, {'a': 1});
+    expect(CacheStore.rememberedRows(small), 1);
+  });
+
   test('roundtrip, missing document', () {
     expect(CacheStore.load(path), isNull);
     expect(CacheStore.exists(path), isFalse);

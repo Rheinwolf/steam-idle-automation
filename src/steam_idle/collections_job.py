@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import catalog, collection_rules as cr, collections_tidy as ct, config as cfg, savegames
+from . import catalog, catalog_part, collection_rules as cr, collections_tidy as ct, config as cfg, savegames
 from .cleanup import installed_appids
 from .collection_extras import Extras
 from .collection_text import RuleText
@@ -118,7 +118,7 @@ class Tidier:
                     names.refresh(name_language)
                 except (OSError, ValueError):
                     pass                    # genres have a fallback name, other tags show as numbers
-            self.store = cr.load_store(ids, {**self.known, **self.cache}, should_stop=should_stop,
+            self.store = cr.load_store(ids, {**catalog_part.pick(self.known, ids), **self.cache}, should_stop=should_stop,
                                        on_progress=on_progress)
             self.cache.update(self.store)
 

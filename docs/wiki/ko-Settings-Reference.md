@@ -33,6 +33,10 @@
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
+| `start_order` | `staged` | `staged` = 창과 개요 먼저, 나머지는 하나씩, `together` = 모두 한꺼번에 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
+| `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
+| `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
@@ -50,6 +54,12 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
+| `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |
+| `review_humor` | 켜짐 | 연간 결산: 유머가 담긴 추천서 (Python, 4.4.1) |
+| `review_animate` | 켜짐 | 연간 결산: 페이지와 도장 움직임 (Python, 4.4.1) |
+| `review_remind` | 켜짐 | 연간 결산: 새해 무렵에 알림 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
@@ -142,6 +152,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `licence_check` / `licence_retry_days` | 켜짐 / 7 | 라이선스가 없는 게임 제외 / Steam에 다시 물을 때까지 (일) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
+| `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
+| `limit_watch_action` | `tell` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |
+| `limit_watch_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
+| `limit_watch_total` | 32 | 이 게임 수를 넘으면 가득 찬 것으로 봄 (1–32) |
+| `limit_watch_seconds` | 5 | 확인 간격 (초) |
+| `limit_watch_after_seconds` | 0 | 내 게임이 이만큼 실행된 뒤에만 (초) |
+| `limit_watch_repeat_minutes` | 0 | 다시 알림 간격 (분, 0 = 게임당 한 번) |
+| `limit_watch_desktop` | 켜짐 | 이 PC에 알림 |
+| `limit_watch_phone` | 켜짐 | 휴대폰 앱에 알림 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
@@ -353,6 +372,9 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = 메모리만, 시작할 때마다 새로 만듦 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 카탈로그를 RAM에 얼마나 둘지: `full` = 모두, `part` = 사용 중인 부분만, `auto` = 설치된 RAM에 따라 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: 이 GB 이상이면 모두 RAM에 보관 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 전체 데이터를 RAM에 두는 앱 수 (500–400000) |
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 프로필 확인 범위: `library` = 내 라이브러리만, `catalog` = 내 라이브러리 다음 Steam 카탈로그 나머지(권장). 답은 `cache_refresh` 와 관계없이 최소 7일 동안 유효 (3.8.9) |

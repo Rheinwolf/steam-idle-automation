@@ -9,6 +9,58 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.8] – 2026-12-23
+
+### Migliorato – App per iPhone con tutti i dettagli e un nuovo design
+- **Ogni scheda si apre:** Tempo di gioco, obiettivi, Free Packages, libreria, ore totali, allarme ed eventi Steam hanno ora ciascuno la propria pagina. Anche ogni gioco, con prezzo, durata, ProtonDB e i suoi obiettivi. Quelli segreti restano coperti finché non li tocchi. L'app Android ha le stesse pagine.
+- **Nuovo aspetto per iOS 27:** Le copertine si riempiono di colore dal basso fino all'obiettivo, i numeri grandi mostrano a colpo d'occhio che cosa succede, schede e pulsanti sono in Liquid Glass. Gli iPhone meno recenti, da iOS 17, hanno il vetro satinato.
+- **Anche fuori dall'app:** Attività in tempo reale sulla schermata di blocco e nella Dynamic Island, widget, comandi nel Centro di Controllo, Siri e Comandi Rapidi, vibrazione. Tutto si può disattivare o regolare nelle impostazioni.
+- **In tutta onestà:** Installati con Sideloadly, i widget mostreranno probabilmente solo un avviso invece dei numeri, perché al file non firmato manca il permesso di Apple per una cartella condivisa. Finora gli extra hanno girato solo nel simulatore di Apple, non su un vero iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Migliorato – Prima la finestra, poi il resto
+- Avvio più rapido del programma Python: prima finestra, panoramica e giochi in corso, il resto uno alla volta.
+
+## [4.4.6] – 2026-12-23
+
+### Novità – Accesso a Steam con il telefono
+- **Un tocco invece di andare al PC:** Quando l'accesso a Steam è scaduto, l'app del telefono mostra quale PC lo chiede. Un tocco apre l'app ufficiale di Steam, confermi lì e Free Packages riprende da dove si era fermato.
+- **La password resta a Steam:** Non passa mai da questo programma. Il link viaggia solo sulla connessione cifrata verso il telefono, mai tramite ntfy e mai nel registro. Conferma solo se hai appena toccato tu.
+- **Si rinnova da solo:** Il PC conserva l'accesso confermato cifrato con AES-256 e lo rinnova senza browser. Si può disattivare. Si regolano anche l'avviso al telefono, il tempo di attesa e il nome mostrato da Steam.
+- **In tutta onestà:** La richiesta del link a Steam è stata provata davvero. Tutto ciò che segue la conferma è stato provato finora solo con uno Steam simulato.
+
+## [4.4.5] – 2026-12-23
+
+### Migliorato – Meno memoria
+- **Le cache grandi stanno nella RAM una volta sola:** entrambi i programmi tenevano una seconda copia, come testo, dell'intero catalogo Steam e di tutti i prezzi. Non c'è più; al salvataggio si scrive solo ciò che è cambiato.
+
+## [4.4.4] – 2026-12-23
+
+### Aggiunto – Il cacciatore di classifica nella finestra classica
+- **Nella pagina delle statistiche della finestra classica:** Tempo di gioco totale, ritmo, conto alla rovescia al secondo, titolo e tutti gli obiettivi ora ci sono anche lì, con un proprio gruppo nelle impostazioni. In una finestra piccola la pagina scorre invece di schiacciare tutto.
+
+### Corretto
+- **Un solo tempo di gioco totale:** Il riquadro «Tempo di gioco totale» conta gli stessi giochi e le stesse ore del cacciatore di classifica, quindi entrambi mostrano sempre lo stesso numero.
+- **Una sola lingua nella riga di stato:** Il motivo per cui Steam non accetta altri pacchetti gratuiti era sempre in inglese. Ora tutta la riga è nella tua lingua, in tutte le 17.
+
+## [4.4.3] – 2026-12-23
+
+### Corretto – L'accesso a Steam non ferma più il programma
+- **Rinnovato in tempo:** fino a tre ore prima che l'accesso a Steam scada, il programma ne ottiene uno nuovo in background, senza interrompere Free Packages. Per questo, spunta una volta *Ricordami* quando accedi. La piccola finestra del browser ora viene chiusa correttamente, così l'accesso resta davvero salvato.
+- **Aspetta solo Free Packages:** se devi comunque accedere di nuovo, tempo di gioco e achievement continuano. Dopo l'accesso Free Packages riprende dallo stesso pacchetto. Nessun messaggio blocca più tutto il programma.
+
+## [4.4.2] – 2026-12-23
+
+### Novità – Avvii tu un 33º gioco
+- **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.
+- **Fare posto (facoltativo):** se vuoi, il gioco in idle più lontano dal suo obiettivo fa posto. Conserva le sue ore e riprende appena chiudi il tuo gioco. Quale gioco si ferma, da quanti giochi in poi, quanto presto e quanto spesso vieni avvisato: tutto regolabile.
+
+## [4.4.1] – 2026-12-23
+
+### Novità – Ogni sessione viene registrata
+- **Entrambi i programmi prendono nota:** quale gioco era in esecuzione e quando, e quando è stato riscattato un pacchetto gratuito, ora resta per sempre in un piccolo file all'anno nella cartella dei dati (`play_history_2026.json`). Rimane sul tuo computer.
+
 ## [4.4.0] – 2026-12-23
 
 ### Novità – Un solo pulsante ferma tutto

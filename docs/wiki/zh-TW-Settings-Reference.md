@@ -33,6 +33,10 @@
 | `autostart_resume` | 開 | 重新啟動後繼續先前執行的模式 |
 | `autostart_minimized` | 開 | 隨電腦啟動時最小化 |
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
+| `start_order` | `staged` | `staged` = 先視窗和總覽，其餘逐一載入，`together` = 全部同時載入 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：總覽顯示後等待的秒數 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：兩個部分之間的秒數 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：超過此秒數後沒有總覽也繼續 (10–600) |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
@@ -50,6 +54,12 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
+| `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
+| `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |
+| `review_humor` | 開 | 年度回顧: 帶點幽默的推薦信 (Python, 4.4.1) |
+| `review_animate` | 開 | 年度回顧: 頁面和印章有動畫 (Python, 4.4.1) |
+| `review_remind` | 開 | 年度回顧: 新年前後提醒 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
 | `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (4.1.9) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
@@ -142,6 +152,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
 | `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
+| `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
+| `limit_watch_action` | `tell` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
+| `limit_watch_pick` | `most_left` | 由哪個遊戲讓出位置: `most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
+| `limit_watch_total` | 32 | 超過此遊戲數即視為已滿（1–32） |
+| `limit_watch_seconds` | 5 | 檢查間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 僅當我的遊戲已執行（秒） |
+| `limit_watch_repeat_minutes` | 0 | 再次提醒間隔（分鐘，0 = 每個遊戲一次） |
+| `limit_watch_desktop` | 開 | 在此電腦上通知 |
+| `limit_watch_phone` | 開 | 在手機應用程式中通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
@@ -353,6 +372,9 @@
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 目錄有多少放在記憶體中：`full` = 全部，`part` = 僅使用中的部分，`auto` = 依安裝的記憶體 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`：記憶體達到此 GB 數時全部放入記憶體 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`：完整資料保留在記憶體中的應用程式數 (500–400000) |
 | `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
 | `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (3.8.9) |

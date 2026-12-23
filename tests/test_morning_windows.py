@@ -16,10 +16,8 @@ from steam_idle.library import Game
 try:
     import tkinter as tk
     from steam_idle.app import App, apply_theme
-    _root = tk.Tk()
-    _root.destroy()
     HAVE_TK = True
-except Exception:  # noqa: BLE001 - no Tk or no screen
+except Exception:  # noqa: BLE001 - no Tk
     HAVE_TK = False
 
 
@@ -71,14 +69,17 @@ class ServerTest(Base):
             self.assertIn(part, note["text"])
 
 
-@unittest.skipUnless(HAVE_TK, "no Tk screen")
+@unittest.skipUnless(HAVE_TK, "no Tk")
 class ClassicWindowTest(Base):
     def test_group(self):
         cfg.save_settings(Settings(language="de", steam_id="76561190000000001"))
         error = mock.patch("tkinter.messagebox.showerror")      # no Steam here: the library cannot load
         error.start()
         self.addCleanup(error.stop)
-        root = tk.Tk()
+        try:            # never at import: Tk 9.1 on a Mac can crash later when a window came and went unseen
+            root = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(f"no screen: {exc}")
         apply_theme(root)
         app = App(root)
         self.addCleanup(app._finish_destroy)

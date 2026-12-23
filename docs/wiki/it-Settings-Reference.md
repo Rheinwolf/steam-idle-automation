@@ -33,6 +33,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
 | `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
+| `start_order` | `staged` | `staged` = prima finestra e panoramica, il resto uno alla volta, `together` = tutto insieme (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: secondi di attesa dopo la panoramica (0–120) |
+| `start_pause_seconds` | `2` | `staged`: secondi tra due parti (0–60) |
+| `start_limit_seconds` | `90` | `staged`: continua senza la panoramica dopo questi secondi (10–600) |
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
@@ -50,6 +54,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
+| `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 4.4.1) |
+| `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 4.4.1) |
+| `review_humor` | sì | Riepilogo dell’anno: Referenze con una strizzata d’occhio (Python, 4.4.1) |
+| `review_animate` | sì | Riepilogo dell’anno: Pagine e timbro animati (Python, 4.4.1) |
+| `review_remind` | sì | Riepilogo dell’anno: Ricordalo intorno a Capodanno (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |
@@ -142,6 +152,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
 | `licence_check` / `licence_retry_days` | sì / 7 | Escludi i giochi senza licenza / Chiedi di nuovo a Steam dopo (giorni) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
+| `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
+| `limit_watch_action` | `tell` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
+| `limit_watch_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
+| `limit_watch_total` | 32 | Pieno oltre questo numero di giochi (1–32) |
+| `limit_watch_seconds` | 5 | Controlla ogni (secondi) |
+| `limit_watch_after_seconds` | 0 | Solo quando il mio gioco è attivo da (secondi) |
+| `limit_watch_repeat_minutes` | 0 | Ricorda ogni (minuti, 0 = una volta per gioco) |
+| `limit_watch_desktop` | sì | Notifica su questo PC |
+| `limit_watch_phone` | sì | Messaggio nell'app del telefono |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
@@ -353,6 +372,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | Chiave | Predefinito | Significato |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, ricostruita a ogni avvio (3.7.4) |
+| `catalog_memory` | `auto` | quanto del catalogo Steam sta nella RAM: `full` = tutto, `part` = solo la parte attiva, `auto` = in base alla RAM installata (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: tutto nella RAM a partire da questi GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: app i cui dati completi restano nella RAM (500–400000) |
 | `cache_refresh` | `{}` | regola di aggiornamento per cache: `auto`, `never` o ogni N `minutes`/`hours`/`days` quando completa; minimo 60 min (catalogo, controllo del profilo, Free Packages) o 15 min (3.7.4) |
 | `catalog_prices` | `false` | conservare il prezzo attuale e il minimo storico di ogni app a pagamento del catalogo, al massimo una volta al giorno (3.7.4) |
 | `profile_scan_scope` | `catalog` | quali giochi copre il controllo del profilo Steam: `library` = solo la tua libreria, `catalog` = la tua libreria, poi il resto del catalogo Steam (consigliato); le sue risposte restano valide almeno 7 giorni, qualunque cosa dica `cache_refresh` (3.8.9) |

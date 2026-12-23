@@ -10,6 +10,7 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 2. Log in as usual (Steam Guard included). The window closes by itself.
 3. The cookies are stored in `config.json`, encrypted with AES-256-GCM on every system (since 3.7.9; before, Windows kept them in the Credential Manager), never in plain text. *Remember me* renews them every 24 hours in the background.
 4. **Since 3.7.0** the login also survives updates and restarts: when the program starts without cookies, it reads them from the Mini-Browser in the background (it keeps its own Steam login). Closing the login window counts as *cancelled*.
+5. **Renewed in time:** up to three hours before the Steam sign-in runs out, the program fetches a fresh one in the background, without interrupting Free Packages. For this, tick *Remember me* once when you sign in. The small browser window is now closed properly, so the sign-in is really kept. **Only Free Packages waits:** if you do have to sign in again, playtime and achievements keep running. After the sign-in Free Packages goes on with the same package. No message holds the whole program up any more. (4.4.3)
 
 ## Search and filters
 

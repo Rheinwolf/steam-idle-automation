@@ -3340,6 +3340,12 @@ from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.2: your own game while Steam's places are full, also in its own file (all 17 languages)
+from .i18n_limit_watch import TEXTS as _LIMIT_WATCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIMIT_WATCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.2: the Steam family, also in its own file (all 17 languages)
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
@@ -3609,14 +3615,38 @@ from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
 for _lang, _texts in _TRIPWIRE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.0: stop everything, also in their own file (all 17 languages)
+from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+
+for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
 from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
 
 for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.0: stop everything, also in their own file (all 17 languages)
-from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
 
-for _lang, _texts in _STOP_ALL_TEXTS.items():
+for _lang, _texts in _CLAIM_REASON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MEMORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.7: the start in stages, also in its own file (all 17 languages)
+from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
+
+for _lang, _texts in _START_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

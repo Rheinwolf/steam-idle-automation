@@ -19,9 +19,10 @@ from .. import config as cfg
 from .. import price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
-from .common import apply_scrolling, list_text_percent, mnemonic_safe, plain, size_rows
+from .common import apply_scrolling, flow_row, list_text_percent, mnemonic_safe, plain, size_rows
 from .extras_view import UnlockHistory, open_quickest
 from .rank_view import RankCard
+from .review_dialog import open_review, reminder
 
 
 class NumberCard(SimpleCardWidget):
@@ -139,9 +140,11 @@ class StatsPage(ScrollArea):
         root.setContentsMargins(28, 20, 28, 20)
         root.setSpacing(12)
 
-        top = QHBoxLayout()
-        top.addWidget(TitleLabel(plain(t("tab_stats")), body))
-        top.addStretch(1)
+        root.addWidget(TitleLabel(plain(t("tab_stats")), body))
+        top = flow_row()
+        self.review_btn = PushButton(FIF.CALENDAR, mnemonic_safe(plain(t("rv_button"))), body)
+        self.review_btn.clicked.connect(lambda: open_review(self.win))
+        top.addWidget(self.review_btn)
         refresh = PushButton(FIF.SYNC, plain(t("stats_refresh")), body)
         refresh.clicked.connect(lambda: self.render_stats())
         self.price_btn = PushButton(FIF.TAG, plain(t("stats_load_prices")), body)
@@ -155,8 +158,12 @@ class StatsPage(ScrollArea):
         self.status = CaptionLabel(t("stats_empty"), body)
         self.status.setWordWrap(True)
         root.addWidget(self.status)
+        self.review_line = StrongBodyLabel("", body)
+        self.review_line.setWordWrap(True)
+        self.review_line.hide()
+        root.addWidget(self.review_line)
 
-        self.rank = RankCard(win, body)
+        self.rank = RankCard(win, body, on_total=self._show_total)
         root.addWidget(self.rank)
 
         grid = QGridLayout()
@@ -227,11 +234,20 @@ class StatsPage(ScrollArea):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         self.rank.setVisible(self.win.settings.rank_card)
+        line = reminder(self.win.t, self.win.settings)
+        self.review_line.setText(line)
+        self.review_line.setVisible(bool(line))
         self.render_stats()
 
     # -- numbers ----------------------------------------------------------------
+    def _show_total(self, total: float) -> None:
+        """One truth for "total playtime": the card below shows what the rank hunter counts."""
+        t = self.win.t
+        self.cards["st_hours"].set(*stats_dashboard.hours_card(total, t, decimal_comma(t.language)))
+
     def render_stats(self) -> None:
-        games = list(self.win.games())
+        engine = self.win.live.engine
+        games = engine.rank_games() + engine.demo       # with the hours of right now, like the rank hunter above
         if not games:
             self.status.setText(self.win.t("stats_empty"))
             return
@@ -247,6 +263,8 @@ class StatsPage(ScrollArea):
         st = self.last = stats_dashboard.compute(games, store, own, source)
         for key, (value, sub) in stats_dashboard.card_texts(st, t, german).items():
             self.cards[key].set(value, sub)
+        if self.win.settings.rank_card:
+            self.rank.recount()
         if store:
             status = t("stats_status", total=st.total, priced=st.priced, source=t("price_source_" + source))
             if source == price_target.SOURCE_LOWEST and not st.lowest_known:

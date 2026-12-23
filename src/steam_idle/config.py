@@ -194,7 +194,7 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
         except OSError:
             continue
         found_any = False
-        for name in DATA_FILES:
+        for name in (*DATA_FILES, *sorted(p.name for p in src.glob("play_history_*.json"))):
             src_file = src / name
             dst_file = target_dir / name
             if src_file.is_file() and (overwrite or not dst_file.is_file()):
@@ -548,6 +548,23 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
+    limit_watch: bool = True
+    limit_watch_action: str = "tell"
+    limit_watch_pick: str = "most_left"
+    limit_watch_total: int = 32
+    limit_watch_seconds: float = 5.0
+    limit_watch_after_seconds: float = 0.0
+    limit_watch_repeat_minutes: float = 0.0
+    limit_watch_desktop: bool = True
+    limit_watch_phone: bool = True
+    # v4.4.1 year in review (idle_review.DEFAULTS)
+    review_top: int = 8                      # games on the duty list, 3-12
+    review_ach_runs: bool = True             # runs that only unlock achievements count as well
+    review_names: bool = True                # names of games, also in saved pictures
+    review_humor: bool = True                # the reference letter with a wink
+    review_animate: bool = True              # pages turn, the stamp comes down
+    review_remind: bool = True               # a line on the statistics page around New Year
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -597,6 +614,9 @@ class Settings:
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_memory: str = "auto"             # v4.4.5: "full" = whole catalog in RAM · "part" = most of it stays in the file
+    catalog_memory_auto_gb: int = 24         # "auto": the whole catalog from this much built-in RAM on (2–1024)
+    catalog_memory_entries: int = 5000       # "part": full entries that stay in RAM (500–400000)
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
     profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
@@ -646,6 +666,10 @@ class Settings:
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
+    start_order: str = "staged"           # v4.4.7: "staged" = window and overview first, the rest after · "together"
+    start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
+    start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
+    start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
     tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
@@ -1410,16 +1434,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
-    from . import store_pictures
+    from . import idle_review, store_pictures
+    for key, value in idle_review.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in (*pictures.options_from(settings).items(), *store_pictures.options_from(settings).items()):
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, rank_hunter, stop_all
+    from . import family, licence, limit_watch, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
@@ -1428,10 +1454,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
-    from . import cache_manager
+    from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    settings.start_order = start_order.normalize_mode(settings.start_order)
+    for key in start_order.LIMITS:
+        setattr(settings, key, start_order.clamp(key, getattr(settings, key)))
+    settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)
+    settings.catalog_memory_auto_gb = catalog_part.clamp(
+        settings.catalog_memory_auto_gb, catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, catalog_part.DEFAULT_AUTO_GB)
+    settings.catalog_memory_entries = catalog_part.clamp(
+        settings.catalog_memory_entries, catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, catalog_part.DEFAULT_ENTRIES)
     scope = str(settings.profile_scan_scope or "").strip().lower()
     settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
     try:

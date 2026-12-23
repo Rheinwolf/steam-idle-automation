@@ -41,6 +41,13 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+## Tu lances toi-même un 33e jeu (4.4.2)
+
+- **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.
+- **Laisser la place (facultatif) :** si tu le souhaites, le jeu en idle le plus éloigné de son objectif laisse sa place. Il garde ses heures et reprend dès que tu fermes ton jeu. Quel jeu s'arrête, à partir de combien de jeux, dans quel délai et à quelle fréquence tu es prévenu : tout est réglable.
+- Steam compte au plus 32 jeux à la fois : ton propre jeu risque de ne pas recevoir de temps de jeu. Pendant un jeu en plein écran, Windows peut retenir les messages ; ils sont alors dans le centre de notifications.
+- « Mettre en pause quand je joue moi-même » est activé : tous les jeux en idle s'arrêtent alors de toute façon.
+
 ## Jeux de la famille Steam (4.1.2)
 
 - **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.
@@ -81,6 +88,7 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 
 - **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.
 - **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
+- **Sur la page des statistiques de la fenêtre classique (4.4.4):** Temps de jeu total, rythme, compte à rebours à la seconde, titre et tous les objectifs y sont aussi, avec leur propre groupe dans les paramètres. Dans une petite fenêtre, la page défile au lieu de tout écraser.
 
 ## Temps estimé (ETA)
 

@@ -215,6 +215,10 @@ void main() {
     }
 
     await tap('morning_preview');
+    // the preview reads real files, which can take longer on a busy Windows machine
+    for (var i = 0; i < 40 && find.textContaining('Playtime: +0 h').evaluate().isEmpty; i++) {
+      await settle();
+    }
     expect(find.textContaining('Playtime: +0 h'), findsOneWidget);
     await tap('morning_advanced');
     await tap('morning_part_joke');

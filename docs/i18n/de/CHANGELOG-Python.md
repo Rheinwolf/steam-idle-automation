@@ -4,6 +4,64 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.4.8] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Verbessert – Erst das Fenster, dann der Rest
+- **Das Fenster hängt nach dem Start nicht mehr:** Die unsichtbare Einstellungsseite wurde bei jedem Start komplett aufgebaut und blockierte das Fenster, solange die Bibliothek gelesen wurde. Das passiert jetzt erst, wenn du die Seite öffnest. Im Test mit einer 8-Sekunden-Bibliothek sank der längste Hänger von 8 Sekunden auf eine halbe (Linux).
+- **Schön der Reihe nach:** Laufende Spiele und die Übersicht kommen zuerst. Steam-Anmeldung, Steam-Katalog und Profil-Prüfung folgen einzeln danach. Die Bibliothek wartet auch nicht mehr bis zu 20 Sekunden auf den unsichtbaren Browser, der die Anmeldung erneuert. Unter „Allgemein“ (neues Fenster) oder „Extras“ (klassisches Fenster) kannst du *Alles auf einmal* wählen und die Pausen einstellen.
+- **Behoben – Ein Start kurz vor einem Update ging verloren:** Wer auf Start drückte, während die Bibliothek noch gelesen wurde und das Programm für ein Update neu startete, stand danach ohne Lauf da. Jetzt startet ihn die neue Version. Nach einem Update wird die Bibliothek außerdem nur noch einmal statt zweimal gelesen.
+- **Behoben – das geschlossene Fenster endet jetzt wirklich:** Auf einem PC blieb das Programm des klassischen Fensters nach dem Schließen unsichtbar zurück und hielt stundenlang 2 GB reserviert. Es endet jetzt direkt nach dem Speichern, so wie das neue Fenster.
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Verbessert – Ein Viertel des Speichers
+- **Viel weniger RAM:** Mit dem ganzen Steam-Katalog (317.000 Apps) brauchte das Fenster 1.393 MB, jetzt sind es 331 MB (gemessen unter Linux).
+- **Du entscheidest:** Unter „Cache & Steam-Katalog“ gibt es *Automatisch*, *Alles im RAM* und *Nur der aktive Teil* (210 MB im selben Test). *Automatisch* behält ab 24 GB eingebautem RAM alles; die Grenze und die Zahl der Apps, die bleiben, sind einstellbar. Mit *Nur der aktive Teil* dauert eine Store-Suche mit Filtern ein paar Sekunden.
+- **Leichtere Spiel-Prozesse:** Der kleine Prozess jedes Spiels lädt die Einstellungen nicht mehr mit. Bei 32 Spielen gleichzeitig läppert sich das.
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Behoben
+- **Neues Fenster und Server-Modus:** Wer den laufenden Server-Modus mit „Ja“ beenden wollte, bekam nur die Meldung, er sei beendet. Jetzt endet er wirklich.
+
+## [4.4.4] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Behoben – Qt
+- **Das neue Fenster (Qt) hängt viel seltener:** Arbeit im Hintergrund macht jetzt Platz, solange das Fenster zeichnet.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Neu – Jahresrückblick
+- **Die Personalakte deines PCs:** Der Knopf *Jahresrückblick* auf der Statistikseite öffnet eine Akte mit fünf Blättern: Stechkarte, Schichten, Einsätze, Ehrungen, Zeugnis. Jedes Blatt lässt sich als Bild speichern.
+- **Nur Belegtes:** Gezählt werden aufgezeichnete Läufe und die Freischaltzeiten von Steam. Geschätzt wird nichts, und es steht dabei, ab welchem Tag es Daten gibt. Beim ersten Start liest das Programm ältere Läufe aus seinem eigenen Protokoll. Bei mehreren Steam-Konten lässt es das weg, weil im Protokoll nicht steht, wem ein Lauf gehört.
+- **Sechs Optionen:** Zum Beispiel die Anzahl der Spiele auf der Liste, Spielnamen verbergen oder nüchterne Sätze statt Augenzwinkern.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

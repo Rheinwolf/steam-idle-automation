@@ -23,16 +23,47 @@ def total_hours(games, opts: Mapping) -> float:
     return sum(g.playtime_hours for g in games if rh.counts(g.kind, opts))
 
 
-def build_report(games: list[Game], s: Any, done: set[int], keeper: rh.Keeper) -> rh.Report:
-    """Also for the phone (v4.4.8). Reads files."""
+def live_games(games, session_hours: Mapping, snapshot: Any = None) -> list[Game]:
+    """The library with the hours of this minute. A run counts from its start, never on top of
+    Steam's number, which already contains part of it."""
+    reached = dict(session_hours)
+    if snapshot is not None:
+        now_at = {**snapshot.completed, **{j.appid: j.start_hours + j.elapsed / 3600
+                                           for j in snapshot.running if j.start_hours >= 0}}
+        for appid, hours in now_at.items():
+            reached[appid] = max(reached.get(appid, 0.0), hours)
+    return [dataclasses.replace(g, playtime_minutes=max(g.playtime_minutes, int(reached[g.appid] * 60)))
+            if g.appid in reached else g for g in list(games or [])]
+
+
+def running_games(games, snapshot: Any, opts: Mapping) -> int:
+    """How many games add to the total right now (hours per hour)."""
+    kinds = {g.appid: g.kind for g in list(games or [])}
+    return sum(1 for j in snapshot.running if rh.counts(kinds.get(j.appid, ""), opts))
+
+
+def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper) -> Optional[rh.Report]:
+    """Everything the card shows, from :func:`live_games`; ``None`` without a library.
+    Reads files: not for the thread of a window."""
+    if not games:
+        return None
     opts, steam_id = rh.options_from(s), account_id(s)
     total = total_hours(games, opts)
     recent = sum(g.recent_minutes for g in games if rh.counts(g.kind, opts)) / 60
     now = time.time()
     samples = [*keeper.samples(steam_id), (now, total)]
     the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-    limit, open_hours = rh.outlook(games, done, s, total)
+    limit, open_hours = rh.outlook(games, set(done), s, total)
     return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
+
+
+def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
+    """Remember the total of :func:`live_games` for the pace (at most once an hour). Not for a window's thread."""
+    opts = rh.options_from(s)
+    try:
+        keeper.note(account_id(s), total_hours(games, opts), opts["rank_history_days"])
+    except OSError as exc:
+        dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
 
 
 class RankMixin:
@@ -49,33 +80,17 @@ class RankMixin:
         self._rank_writing = False
 
     def rank_games(self) -> list[Game]:
-        """The library with the hours of this minute. A run counts from its start, never on top of
-        Steam's number, which already contains part of it."""
-        reached = dict(self._session_hours)
         run = self.runners.get("playtime")
-        if run is not None:
-            snap = run.snapshot()
-            now_at = {**snap.completed, **{j.appid: j.start_hours + j.elapsed / 3600
-                                           for j in snap.running if j.start_hours >= 0}}
-            for appid, hours in now_at.items():
-                reached[appid] = max(reached.get(appid, 0.0), hours)
-        return [dataclasses.replace(g, playtime_minutes=max(g.playtime_minutes, int(reached[g.appid] * 60)))
-                if g.appid in reached else g for g in list(self.games or [])]
+        return live_games(self.games, self._session_hours, run.snapshot() if run is not None else None)
 
     def rank_running(self) -> int:
-        """How many games add to the total right now (hours per hour)."""
-        run, opts = self.runners.get("playtime"), rh.options_from(self.settings)
+        run = self.runners.get("playtime")
         if run is None or run.is_paused:
             return 0
-        kinds = {g.appid: g.kind for g in list(self.games or [])}
-        return sum(1 for j in run.snapshot().running if rh.counts(kinds.get(j.appid, ""), opts))
+        return running_games(self.games, run.snapshot(), rh.options_from(self.settings))
 
     def rank_report(self) -> Optional[rh.Report]:
-        """Everything the window shows; ``None`` without a library. Reads files: not for the window's thread."""
-        games = self.rank_games()
-        if not games:
-            return None
-        return build_report(games, self.settings, set(self.done), self.rank)
+        return make_report(self.rank_games(), self.done, self.settings, self.rank)
 
     def ask_ladder(self) -> bool:
         s = self.settings
@@ -94,9 +109,8 @@ class RankMixin:
 
         def work() -> None:
             try:
-                steam_id = account_id(s)
-                self.rank.note(steam_id, total_hours(games, opts), opts["rank_history_days"])
-                if not self._holds("scans") and self.rank.is_due(steam_id, opts, s.ladder_key.strip()):
+                take_sample(self.rank, games, s)
+                if not self._holds("scans") and self.rank.is_due(account_id(s), opts, s.ladder_key.strip()):
                     self.ask_ladder()
             except OSError as exc:
                 dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")

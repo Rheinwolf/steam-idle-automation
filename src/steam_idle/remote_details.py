@@ -20,7 +20,7 @@ from typing import Any, Callable, Optional
 from . import ach_extras, beat_times, config as cfg, price_target, protondb, rank_hunter, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
-from .rank_engine import account_id, build_report
+from .rank_engine import account_id, make_report
 
 ICON_URL = "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appid}/{file}"
 SCHEDULED = ("playtime", "achievements", "cards", "free")
@@ -108,7 +108,7 @@ def _stats(snap: Snapshot) -> Optional[dict]:
 def _rank(snap: Snapshot) -> Optional[dict]:
     if not snap.games or snap.keeper is None:
         return None
-    rep = build_report(snap.games, snap.settings, snap.done, snap.keeper)
+    rep = make_report(snap.games, snap.done, snap.settings, snap.keeper)
     return {"total_hours": round(rep.total, 1), "title": rank_hunter.title_of(rep.total),
             "per_day": round(rep.pace.per_day, 1), "source": rep.pace.source, "reached": rep.reached,
             "limit": None if rep.limit is None else round(rep.limit, 1),

@@ -43,7 +43,8 @@ class PureTests(unittest.TestCase):
 
     def test_app_no_longer_scrolls_on_every_wheel_event(self) -> None:
         src = (Path(__file__).resolve().parents[1] / "src" / "steam_idle" / "app.py").read_text(encoding="utf-8")
-        self.assertIn("wheel_scope.owns_wheel(canvas, event)", src)
+        self.assertIn("wheel_scope.bind_page(canvas,", src)
+        self.assertNotIn("bind_all(\"<MouseWheel>", src)      # only through wheel_scope, which asks owns_wheel first
 
 
 class _Ev:

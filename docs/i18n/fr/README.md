@@ -314,6 +314,14 @@ steam-idle serve playtime
 | 4.3.8 | Chasseur de classement sur la page des statistiques : temps de jeu total, compte à rebours en direct jusqu'au prochain objectif, titre personnel | ✅ |
 | 4.3.9 | Chaque matin un rapport sur le téléphone : heures, nouveaux jeux gratuits, succès et erreurs depuis la veille | ✅ |
 | 4.4.0 | Un bouton arrête tout, un second ferme aussi vraiment le programme | ✅ |
+| 4.4.1 | Bilan de l'année : le dossier du personnel de votre PC avec heures, services et certificat de travail, uniquement à partir de données enregistrées | ✅ |
+| 4.4.2 | Avertissement quand tu lances toi-même un 33e jeu ; un jeu en idle peut laisser sa place | ✅ |
+| 4.4.3 | La connexion Steam se renouvelle à temps ; si elle expire, seul Free Packages attend | ✅ |
+| 4.4.4 | Chasseur de classement aussi dans la fenêtre classique, un seul temps de jeu total partout, la limite Steam expliquée dans ta langue | ✅ |
+| 4.4.5 | Beaucoup moins de mémoire : le catalogue Steam n'est plus qu'une fois en RAM, ou seulement sa partie active | ✅ |
+| 4.4.6 | Se connecter à Steam depuis le téléphone : un appui ouvre l'application Steam, Free Packages reprend | ✅ |
+| 4.4.7 | Démarrage plus rapide du programme Python : d'abord fenêtre, aperçu et jeux en cours, le reste un par un | ✅ |
+| 4.4.8 | Application iPhone : chaque carte et chaque jeu ouvre une page, design iOS 27, activité en direct, widgets, Siri ; mêmes pages sur Android | ✅ |
 
 ## Communauté
 

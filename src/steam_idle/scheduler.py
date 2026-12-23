@@ -36,7 +36,8 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing
+from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from .give_way import breathe
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -94,6 +95,7 @@ def game_target(appid: int, settings: Settings) -> float:
     In playthrough mode the target is the time people need to finish the game; what
     happens to games without such a time is the setting ``beat_missing``.
     """
+    breathe()       # every loop over the whole library comes by here
     fixed = max(0.0, float(settings.skip_above_hours or 0.0))
     if price_mode(settings):
         return price_target.target_for(appid) or 0.0
@@ -123,6 +125,7 @@ def lacks_price(game: Game, settings: Settings) -> bool:
 
 def passes_filter(game: Game, settings: Settings) -> bool:
     """Type checkboxes and the name search from the settings."""
+    breathe()
     allowed = {"game": settings.include_games, "free": settings.include_free,
                "app": settings.include_apps, "extra": settings.include_extra,
                "family": settings.include_family}
@@ -612,6 +615,7 @@ class Job:
         )
         self._reader = threading.Thread(target=self._read, args=(on_line,), daemon=True)
         self._reader.start()
+        play_history.watch(self, play_history.ACH if achievements_only else play_history.IDLE)
 
     def _read(self, on_line) -> None:
         assert self.process.stdout is not None
@@ -726,6 +730,7 @@ class AdoptedJob(Job):
         self._offset = 0
         self._reader = threading.Thread(target=self._follow, args=(on_line,), daemon=True)
         self._reader.start()
+        play_history.watch(self, play_history.ACH if record.mode == MODE_ACHIEVEMENTS else play_history.IDLE)
 
     def _drain(self, on_line) -> None:
         lines, self._offset = handoff.read_out_lines(self.stop_file, self._offset)
@@ -974,7 +979,8 @@ class Scheduler:
         ach = owners.get(MODE_ACHIEVEMENTS, 0)
         others = sum(n for owner, n in owners.items() if owner not in (MODE_IDLE, MODE_ACHIEVEMENTS))
         others += self.slot_pool.asked
-        return slot_share.playtime_limit(share["slot_share_total"], others, max(ach, self.slot_pool.borrowed))
+        total = min(share["slot_share_total"], self.slot_pool.max_slots)   # fewer while your own game needs one
+        return slot_share.playtime_limit(total, others, max(ach, self.slot_pool.borrowed))
 
     def _share_waiting(self, share: dict) -> list[int]:
         """The next achievement games that could start (only as many as matter; caller holds the lock)."""
@@ -1087,6 +1093,30 @@ class Scheduler:
         for job in extra:
             job.request_stop()
         return len(extra)
+
+    def make_room(self, pick: str) -> int:
+        """v4.4.2 (limit_watch): the pool has fewer places than games because the person plays a game
+        of their own. The surplus goes back to the front of the queue. Returns how many."""
+        if self.slot_pool is None or self._paused.is_set() or self._stop.is_set():
+            return 0
+        with self._lock:
+            active = [j for j in self.jobs if j.game.appid not in self._requeue]
+            leaving = len(self.jobs) - len(active)
+            count = self.slot_pool.counts()[0] - leaving - self.slot_pool.max_slots
+            if count <= 0 or not active:
+                return 0
+            opts = {**slot_share.DEFAULTS, "slot_share_pick": pick, "slot_share_keep_minutes": 0.0}
+            picked = set(slot_share.pick_to_pause(
+                [slot_share.Running(j.game.appid, j.remaining(), j.elapsed(), j.seconds <= 0) for j in active],
+                count, opts))
+            jobs = [j for j in active if j.game.appid in picked]
+            self._requeue |= picked
+        t = Translator(self.settings.language)
+        for job in jobs:
+            job.request_stop()
+            dlog_info("sched", f"[{job.game.appid}] {job.game.name}: paused to make room for a game of your own")
+            self.log(t("lw_log_room", name=job.game.name))
+        return len(jobs)
 
     def restart_games(self, appids: Iterable[int]) -> int:
         """Stop these running games and start them again, with the time they already ran (v4.3.7)."""

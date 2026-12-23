@@ -687,5 +687,6 @@ class UiThreadBridge:
 
     def remote_achievements(self, appid: int) -> Optional[dict]:
         return remote_details.achievements(self._snapshot(appid), appid)
+
     def remote_steam_login(self, encrypted: bool) -> dict:
         return self._call(lambda: self.inner.remote_steam_login(encrypted))

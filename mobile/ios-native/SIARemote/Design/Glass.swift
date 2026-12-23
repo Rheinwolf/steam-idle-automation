@@ -125,3 +125,10 @@ struct GlassGroup<Content: View>: View {
         }
     }
 }
+
+extension View {
+    /// Cards fade out under the title instead of being cut by a hard line (iOS 26 and later).
+    @ViewBuilder func siaSoftTop() -> some View {
+        if #available(iOS 26.0, *) { scrollEdgeEffectStyle(.soft, for: .top) } else { self }
+    }
+}

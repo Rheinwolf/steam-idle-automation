@@ -7,6 +7,7 @@ from typing import Iterable, Mapping, Optional
 
 from . import family, licence
 from .config import Settings
+from .give_way import breathe
 from .library import Game
 from .scheduler import (Snapshot, achievement_sort_key, game_target, lacks_price, note_hours, passes_filter,
                         playtime_sort_key)
@@ -165,7 +166,9 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             pending = {g.appid: i for i, g in enumerate(snapshot.pending)}
     excluded = set(settings.excluded)
     rows = []
-    for game in games:
+    for count, game in enumerate(games):
+        if count % 64 == 0:
+            breathe()
         target = game_target(game.appid, settings)
         job = running.get(game.appid)
         played = max(game.playtime_hours, session.get(game.appid, 0.0))
@@ -232,7 +235,9 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
 
     excluded = set(settings.excluded)
     rows: list[Row] = []
-    for game in games:
+    for count, game in enumerate(games):
+        if count % 64 == 0:
+            breathe()
         job = running.get(game.appid)
         total = game.achievements_total
         if total is None:
