@@ -172,3 +172,17 @@ ios_reset_design	Restaurar o visual recomendado
 ios_notify_kinds	Sobre o que avisar
 ios_preview	Pré-visualização
 ios_done	OK
+push_title	Push no celular
+push_hint	Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.
+push_enable	Enviar mensagens para o celular
+push_topic	Canal privado (mantenha em segredo como uma senha)
+push_copy	Copiar canal
+push_test	Enviar teste
+push_step1	1. Baixe o app gratuito ntfy.
+push_step2	2. Copie o canal, toque em + no ntfy e cole.
+push_step3	3. Envie um teste.
+push_get	Baixar o ntfy
+push_open	Abrir o canal no ntfy
+push_copied	Canal copiado
+push_plain	O canal é secreto e só aparece pela conexão criptografada. Ative a criptografia no PC ou leia-o lá.
+push_twice	As notificações próprias deste app para este PC foram desativadas para nada chegar em dobro.

@@ -227,6 +227,18 @@
 | `remote_port` | 8765 | 埠 |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
+| `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
+| `push_topic` | – | 私人頻道（像密碼一樣保密） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 伺服器 / 存取權杖（選用） |
+| `push_offline_minutes` / `push_offline_running` | 30 / 開 | 離線警報延遲（分鐘） / 僅在有工作執行時發出離線警報 |
+| `push_names` / `push_pc_name` | 開 / 關 | 寫出遊戲名稱 / 寫出這台電腦的名稱 |
+| `push_collect_minutes` | 5 | 彙整已完成的遊戲（分鐘，0 = 立即通知） |
+| `push_priority` | 3 | 重要程度（1 = 無聲音，5 = 緊急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 關 / 22 / 8 | 安靜時段：無聲送達 / 安靜開始（點） / 安靜結束（點） |
+| `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
+| `push_day_max` | 100 | 每天最多訊息數 |
+| `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

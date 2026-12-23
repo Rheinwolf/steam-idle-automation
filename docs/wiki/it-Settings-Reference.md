@@ -227,6 +227,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_port` | 8765 | porta |
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
+| `push_enabled` (4.3.1) | no | Invia messaggi al telefono |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `notice` = Eventi di Steam (saldi, adesivi, date), `offline` = Allarme: il PC non è più raggiungibile, `started` = È stato avviato qualcosa |
+| `push_topic` | – | Canale privato (tienilo segreto come una password) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Server ntfy / Token di accesso (facoltativo) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sì | Allarme offline dopo (minuti) / Allarme offline solo se qualcosa è in corso |
+| `push_names` / `push_pc_name` | sì / no | Indica i nomi dei giochi / Indica il nome di questo PC |
+| `push_collect_minutes` | 5 | Raggruppa i giochi finiti per (minuti, 0 = subito) |
+| `push_priority` | 3 | Importanza (1 = senza suono, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | no / 22 / 8 | Ore di silenzio: arrivano senza suono / Silenzio dalle (ora) / Silenzio fino alle (ora) |
+| `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
+| `push_day_max` | 100 | Numero massimo di messaggi al giorno |
+| `push_click` | sì | Toccando un messaggio si apre la nostra app |
 
 ## Assistenti IA (MCP)
 | Chiave | Predefinito | Significato |

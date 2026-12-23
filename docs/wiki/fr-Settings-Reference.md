@@ -227,6 +227,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_port` | 8765 | port |
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
+| `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
+| `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Serveur ntfy / Jeton d'accès (facultatif) |
+| `push_offline_minutes` / `push_offline_running` | 30 / activé | Alarme hors ligne après (minutes) / Alarme hors ligne seulement si quelque chose tourne |
+| `push_names` / `push_pc_name` | activé / désactivé | Mentionner le nom des jeux / Mentionner le nom de ce PC |
+| `push_collect_minutes` | 5 | Regrouper les jeux terminés pendant (minutes, 0 = tout de suite) |
+| `push_priority` | 3 | Importance (1 = sans son, 5 = urgent) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | désactivé / 22 / 8 | Heures calmes : arrivée sans son / Calme à partir de (heure) / Calme jusqu'à (heure) |
+| `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
+| `push_day_max` | 100 | Nombre maximal de messages par jour |
+| `push_click` | activé | Toucher un message ouvre notre application |
 
 ## Assistants IA (MCP)
 | Clé | Défaut | Signification |

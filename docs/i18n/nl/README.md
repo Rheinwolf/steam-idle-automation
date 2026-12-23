@@ -84,6 +84,7 @@ Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
 - **Koppelen:** zet op de pc *Instellingen → Telefoon-afstandsbediening* aan, tik in de app op *Pc toevoegen → QR-code scannen*.
+- **Pushberichten naar de telefoon (4.3.1):** een spel heeft zijn doel bereikt, alles is klaar, iets is gestopt, er zijn nieuwe gratis pakketten. Het bericht bereikt je nu ook onderweg, zonder dat de telefoon-app draait. Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
 
 ## 🤖 AI-assistenten (MCP) (nieuw in 3.5.3)
 
@@ -303,6 +304,7 @@ steam-idle serve playtime
 | 4.2.8 | Updates kunnen zich via push melden in plaats van gezocht te worden; het vaste zoektijdstip is weg | ✅ |
 | 4.2.9 | Na een update komt het venster gemaximaliseerd en op zijn monitor terug, ook als het geminimaliseerd was | ✅ |
 | 4.3.0 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
+| 4.3.1 | Pushberichten naar de telefoon, ook als de app dicht is, plus een alarm als de pc stilvalt | ✅ |
 
 ## Community
 

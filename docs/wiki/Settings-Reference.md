@@ -227,6 +227,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_port` | 8765 | port |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
+| `push_enabled` (4.3.1) | off | Send messages to the phone |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
+| `push_topic` | – | Private channel (keep it secret like a password) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy server / Access token (optional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / on | Offline alarm after (minutes) / Offline alarm only while something is running |
+| `push_names` / `push_pc_name` | on / off | Mention the names of games / Mention the name of this PC |
+| `push_collect_minutes` | 5 | Collect finished games for (minutes, 0 = tell at once) |
+| `push_priority` | 3 | Importance (1 = without a sound, 5 = urgent) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
+| `push_alarm_loud` | off | The offline alarm may ring even then |
+| `push_day_max` | 100 | Messages per day at most |
+| `push_click` | on | Tapping a message opens our phone app |
 
 ## AI assistants (MCP)
 | Key | Default | Meaning |

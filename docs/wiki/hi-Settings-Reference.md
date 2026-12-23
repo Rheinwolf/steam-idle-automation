@@ -227,6 +227,18 @@
 | `remote_port` | 8765 | पोर्ट |
 | `remote_tls` | चालू | एन्क्रिप्शन |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
+| `push_enabled` (4.3.1) | बंद | फ़ोन पर संदेश भेजें |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `notice` = Steam इवेंट (सेल, स्टिकर, तारीखें), `offline` = अलार्म: PC तक पहुँच नहीं, `started` = कुछ शुरू हुआ |
+| `push_topic` | – | निजी चैनल (पासवर्ड की तरह गुप्त रखें) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy सर्वर / एक्सेस टोकन (वैकल्पिक) |
+| `push_offline_minutes` / `push_offline_running` | 30 / चालू | ऑफ़लाइन अलार्म इतनी देर बाद (मिनट) / ऑफ़लाइन अलार्म केवल कुछ चलते समय |
+| `push_names` / `push_pc_name` | चालू / बंद | गेम के नाम बताएँ / इस PC का नाम बताएँ |
+| `push_collect_minutes` | 5 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) |
+| `push_priority` | 3 | महत्व (1 = बिना आवाज़, 5 = अत्यावश्यक) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
+| `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
+| `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 
 ## AI असिस्टेंट (MCP)
 | कुंजी | डिफ़ॉल्ट | अर्थ |

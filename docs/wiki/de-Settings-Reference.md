@@ -227,6 +227,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_port` | 8765 | Port |
 | `remote_tls` | an | Verschlüsselung |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | Zertifikat erneuern |
+| `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `notice` = Steam-Events (Sales, Sticker, Termine), `offline` = Alarm: Der PC ist nicht mehr erreichbar, `started` = Etwas wurde gestartet |
+| `push_topic` | – | Privater Kanal (geheim halten wie ein Passwort) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy-Server / Zugangstoken (freiwillig) |
+| `push_offline_minutes` / `push_offline_running` | 30 / an | Offline-Alarm nach (Minuten) / Offline-Alarm nur, solange etwas läuft |
+| `push_names` / `push_pc_name` | an / aus | Namen der Spiele nennen / Namen dieses PCs nennen |
+| `push_collect_minutes` | 5 | Fertige Spiele sammeln (Minuten, 0 = sofort melden) |
+| `push_priority` | 3 | Wichtigkeit (1 = ohne Ton, 5 = dringend) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | aus / 22 / 8 | Ruhezeit: kommt ohne Ton an / Ruhe ab (Uhr) / Ruhe bis (Uhr) |
+| `push_alarm_loud` | aus | Der Offline-Alarm darf auch dann klingeln |
+| `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
+| `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 
 ## KI-Assistenten (MCP)
 | Schlüssel | Standard | Bedeutung |

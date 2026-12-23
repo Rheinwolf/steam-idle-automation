@@ -227,6 +227,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_port` | 8765 | poort |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
+| `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
+| `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy-server / Toegangstoken (optioneel) |
+| `push_offline_minutes` / `push_offline_running` | 30 / aan | Offline-alarm na (minuten) / Offline-alarm alleen als er iets loopt |
+| `push_names` / `push_pc_name` | aan / uit | Namen van spellen noemen / Naam van deze pc noemen |
+| `push_collect_minutes` | 5 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) |
+| `push_priority` | 3 | Belang (1 = zonder geluid, 5 = dringend) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
+| `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
+| `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 
 ## AI-assistenten (MCP)
 | Sleutel | Standaard | Betekenis |

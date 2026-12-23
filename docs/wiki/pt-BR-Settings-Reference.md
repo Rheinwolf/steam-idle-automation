@@ -227,6 +227,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_port` | 8765 | porta |
 | `remote_tls` | sim | criptografia |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
+| `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos da Steam (promoções, figurinhas, datas), `offline` = Alarme: o PC não está mais acessível, `started` = Algo foi iniciado |
+| `push_topic` | – | Canal privado (mantenha em segredo como uma senha) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Servidor ntfy / Token de acesso (opcional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sim | Alarme de desconexão após (minutos) / Alarme de desconexão só enquanto algo estiver rodando |
+| `push_names` / `push_pc_name` | sim / não | Mencionar os nomes dos jogos / Mencionar o nome deste PC |
+| `push_collect_minutes` | 5 | Agrupar jogos concluídos por (minutos, 0 = na hora) |
+| `push_priority` | 3 | Importância (1 = sem som, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | não / 22 / 8 | Horário de silêncio: chegam sem som / Silêncio a partir de (hora) / Silêncio até (hora) |
+| `push_alarm_loud` | não | O alarme de desconexão pode tocar mesmo assim |
+| `push_day_max` | 100 | Máximo de mensagens por dia |
+| `push_click` | sim | Tocar numa mensagem abre o nosso app |
 
 ## Assistentes de IA (MCP)
 | Chave | Padrão | Significado |

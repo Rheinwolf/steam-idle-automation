@@ -84,6 +84,7 @@ Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner Q
 - **Android :** télécharge `SteamIdleAutomation-vX.Y.Z-Android.apk` depuis la version, ouvre-le et autorise une fois *Installer des applis inconnues*. Les mises à jour s'installent par-dessus l'ancienne version.
 - **iPhone :** télécharge `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` et installe-le avec [Sideloadly](https://sideloadly.io/) et ton propre identifiant Apple (gratuit). Apple laisse tourner ces apps 7 jours ; Sideloadly les renouvelle automatiquement tant qu'il tourne sur le PC.
 - **Appairer :** sur le PC active *Paramètres → Télécommande mobile*, dans l'app touche *Ajouter un PC → Scanner le code QR*.
+- **Messages push vers le téléphone (4.3.1):** un jeu a atteint son objectif, tout est terminé, quelque chose s'est arrêté, de nouveaux paquets gratuits ont été ajoutés. Le message vous parvient désormais aussi en déplacement, sans que l'application du téléphone tourne. Apple n'autorise pas le push pour les applications installées avec Sideloadly, c'est donc l'application gratuite *ntfy* (iPhone et Android) qui reçoit les messages. Activez, saisissez une fois le canal privé dans ntfy, envoyez un test.
 
 ## 🤖 Assistants IA (MCP) (nouveau dans 3.5.3)
 
@@ -303,6 +304,7 @@ steam-idle serve playtime
 | 4.2.8 | Les mises à jour peuvent s'annoncer par push au lieu d'être cherchées ; l'heure de recherche fixe a disparu | ✅ |
 | 4.2.9 | Après une mise à jour, la fenêtre revient agrandie et sur son écran, même si elle était réduite | ✅ |
 | 4.3.0 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
+| 4.3.1 | Messages push vers le téléphone, même application fermée, et une alarme quand le PC ne répond plus | ✅ |
 
 ## Communauté
 

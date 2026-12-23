@@ -227,6 +227,18 @@
 | `remote_port` | 8765 | 포트 |
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
+| `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
+| `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 서버 / 액세스 토큰(선택) |
+| `push_offline_minutes` / `push_offline_running` | 30 / 켜짐 | 오프라인 경보까지(분) / 무언가 실행 중일 때만 오프라인 경보 |
+| `push_names` / `push_pc_name` | 켜짐 / 꺼짐 | 게임 이름 표시 / 이 PC의 이름 표시 |
+| `push_collect_minutes` | 5 | 완료된 게임 모으기(분, 0 = 바로 알림) |
+| `push_priority` | 3 | 중요도(1 = 소리 없음, 5 = 긴급) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
+| `push_day_max` | 100 | 하루 최대 메시지 수 |
+| `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

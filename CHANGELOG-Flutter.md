@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.3.1] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
+
 ## [4.3.0] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
