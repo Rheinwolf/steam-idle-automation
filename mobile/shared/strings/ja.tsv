@@ -186,3 +186,18 @@ push_open	ntfy でチャンネルを開く
 push_copied	チャンネルをコピーしました
 push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
 push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。
+login_title	スマホで Steam にサインイン
+login_plain	スマホでのサインインは暗号化された接続でのみ使えます。PC でスマホリモコンの暗号化をオンにしてください。
+login_needed	「%1$s」が Steam からサインアウトされ、Free Packages が待機しています。
+login_none	「%1$s」は Steam にサインインしていません。
+login_open	Steam アプリで承認
+login_again	Steam アプリをもう一度開く
+login_renew	Steam のサインインを更新
+login_starting	PC が Steam に問い合わせています…
+login_wait	Steam アプリでの承認を待っています…
+login_check	Steam には端末「%1$s」と表示されます。今ここをご自身でタップした場合にだけ承認してください。
+login_scanned	Steam アプリで開きました。そこで承認してください。
+login_finishing	承認されました。PC がサインインしています…
+login_done	完了しました。「%1$s」は再び Steam にサインインしています。
+login_offline	PC は現在 Steam に接続できず、再試行を続けています。
+login_noapp	Steam アプリが開きませんでした。インストールしてサインインし、もう一度タップしてください。

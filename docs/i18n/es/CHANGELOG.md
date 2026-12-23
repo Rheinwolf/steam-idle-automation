@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Nuevo – Inicio de sesión en Steam con el móvil
+- **Un toque en vez de ir al PC:** Cuando caduca la sesión de Steam, la app del móvil muestra qué PC la pide. Un toque abre la app oficial de Steam, lo confirmas allí y Free Packages sigue donde se quedó.
+- **Tu contraseña se queda en Steam:** Nunca pasa por este programa. El enlace solo viaja por la conexión cifrada hasta el móvil, nunca por ntfy ni al registro. Confirma solo si acabas de tocar tú mismo.
+- **Se renueva sola:** El PC guarda la sesión confirmada cifrada con AES-256 y la renueva sin navegador. Se puede desactivar. También se ajustan el aviso al móvil, el tiempo de espera y el nombre que muestra Steam.
+- **Con sinceridad:** Pedir el enlace a Steam se probó de verdad. Todo lo posterior a la confirmación solo se ha probado con un Steam simulado.
+
 ## [4.4.5] – 2026-12-23
 
 ### Mejorado – Menos memoria

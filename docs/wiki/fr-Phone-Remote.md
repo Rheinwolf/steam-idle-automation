@@ -83,6 +83,15 @@ Un court message chaque matin : heures gagnées depuis le dernier rapport, nouve
 - **Peu de choses quittent votre maison :** ce qui passe par le serveur ntfy ne contient que des chiffres. Les noms de jeux n'y vont que si vous l'activez vous-même.
 - **C'est vous qui décidez :** heure et jours, contenu, nombre de noms, retard permis quand le PC était éteint, aucun message quand rien ne s'est passé. Un bouton affiche le rapport à tout moment.
 
+## Connexion à Steam avec le téléphone (4.4.6)
+
+Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone ouvre l'application officielle Steam, où vous confirmez. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.
+
+- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
+- **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
+- **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.
+
 ## Steam Deck (4.3.5)
 
 Un plugin pour [Decky Loader](https://decky.xyz/) affiche l'état de l'idle en mode Jeu. Le Deck ne fait que regarder et donner des ordres ; l'idle a toujours lieu sur le PC.

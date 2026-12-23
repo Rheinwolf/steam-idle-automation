@@ -323,6 +323,11 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `phone_login` (4.4.6) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
+| `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
+| `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |
+| `phone_login_minutes` | 5 | 承認を待つ時間（分） (1–30) |
+| `phone_login_name` | – | Steam に表示されるこの PC の名前（空欄 = 自動） |
 | `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
 | `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |

@@ -83,6 +83,15 @@ Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rappor
 - **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
 - **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
 
+## Bij Steam aanmelden met de telefoon (4.4.6)
+
+Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telefoonapp de officiële Steam-app en bevestig je daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
+
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
 ## Steam Deck (4.3.5)
 
 Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Spelmodus. De Deck kijkt alleen en geeft opdrachten; het idlen gebeurt nog steeds op de pc.

@@ -186,3 +186,18 @@ push_open	Otwórz kanał w ntfy
 push_copied	Kanał skopiowany
 push_plain	Kanał jest tajny i widoczny tylko przez szyfrowane połączenie. Włącz szyfrowanie na komputerze albo odczytaj go tam.
 push_twice	Własne powiadomienia tej aplikacji dla tego komputera zostały wyłączone, aby nic nie przychodziło podwójnie.
+login_title	Logowanie do Steam przez telefon
+login_plain	Logowanie przez telefon działa tylko przez szyfrowane połączenie. Włącz szyfrowanie pilota na komputerze.
+login_needed	„%1$s” jest wylogowany ze Steam, a Free Packages czeka.
+login_none	„%1$s” nie jest zalogowany do Steam.
+login_open	Potwierdź w aplikacji Steam
+login_again	Otwórz aplikację Steam ponownie
+login_renew	Odnów logowanie do Steam
+login_starting	Komputer pyta Steam…
+login_wait	Oczekiwanie na potwierdzenie w aplikacji Steam…
+login_check	Steam pokazuje urządzenie „%1$s”. Potwierdź tylko wtedy, jeśli to Twoje dotknięcie sprzed chwili.
+login_scanned	Otwarto w aplikacji Steam. Teraz potwierdź tam.
+login_finishing	Potwierdzono. Komputer się loguje…
+login_done	Gotowe, „%1$s” znów jest zalogowany do Steam.
+login_offline	Komputer nie może teraz połączyć się ze Steam i próbuje dalej.
+login_noapp	Aplikacja Steam się nie otworzyła. Zainstaluj ją, zaloguj się w niej i dotknij ponownie.

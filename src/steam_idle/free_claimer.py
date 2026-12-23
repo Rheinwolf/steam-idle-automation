@@ -563,6 +563,7 @@ class ClaimRun:
         self.log(text)
         e._set(badge=t("free_session_expired_badge"), waits_for_login=True)
         e.notice(text, True)
+        e._login_needed()
 
         def current() -> tuple[str, str]:
             return self.s.free_sessionid, self.s.free_steam_login_secure

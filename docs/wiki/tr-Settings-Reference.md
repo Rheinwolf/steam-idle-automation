@@ -323,6 +323,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `phone_login` (4.4.6) | açık | Telefonla Steam girişi: Telefonla girişe izin ver |
+| `phone_login_keep` | açık | Bu girişi şifreli sakla ve kendiliğinden yenile |
+| `phone_login_notify` | açık | Giriş gerektiğinde telefona haber ver |
+| `phone_login_minutes` | 5 | Onayı bekle (dakika) (1–30) |
+| `phone_login_name` | – | Steam'in bu bilgisayar için gösterdiği ad (boş = otomatik) |
 | `morning_enabled` (4.3.9) | açık | Günaydın raporu: Raporu gönder |
 | `morning_hour` / `morning_minute` | 8 / 0 | Saat (0–23) / Dakika (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Şu günlerde |

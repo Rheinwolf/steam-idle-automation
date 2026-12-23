@@ -323,6 +323,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
+| `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
+| `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
+| `phone_login_minutes` | 5 | Op de bevestiging wachten (minuten) (1–30) |
+| `phone_login_name` | – | Naam die Steam voor deze pc toont (leeg = automatisch) |
 | `morning_enabled` (4.3.9) | aan | Goedemorgenrapport: Rapport versturen |
 | `morning_hour` / `morning_minute` | 8 / 0 | Uur (0–23) / Minuut (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Op deze dagen |

@@ -141,6 +141,9 @@ class Api {
   /// State and channel of the push messages (PC v4.3.1+).
   Future<PushInfo> push() async => PushInfo.fromJson(await _call('GET', 'push'));
 
+  /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+  Future<LoginInfo> steamLogin() async => LoginInfo.fromJson(await _call('GET', 'steam_login'));
+
   Future<EventPage> events(int since) async => EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}'));
 
   /// Runs a command. Returns the PC's (translated) message; a refusal throws [ServerError].

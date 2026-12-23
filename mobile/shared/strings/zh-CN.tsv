@@ -186,3 +186,18 @@ push_open	在 ntfy 中打开频道
 push_copied	频道已复制
 push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
 push_twice	为避免重复，本应用针对这台电脑的通知已关闭。
+login_title	用手机登录 Steam
+login_plain	手机登录只能通过加密连接进行。请在电脑上开启手机遥控的加密。
+login_needed	“%1$s”已退出 Steam，Free Packages 正在等待。
+login_none	“%1$s”未登录 Steam。
+login_open	在 Steam 应用中确认
+login_again	再次打开 Steam 应用
+login_renew	更新 Steam 登录
+login_starting	电脑正在向 Steam 请求…
+login_wait	正在等待你在 Steam 应用中确认…
+login_check	Steam 会显示设备“%1$s”。仅当刚才是你本人点按时才确认。
+login_scanned	已在 Steam 应用中打开，请在那里确认。
+login_finishing	已确认。电脑正在登录…
+login_done	完成，“%1$s”已重新登录 Steam。
+login_offline	电脑目前无法连接 Steam，正在继续尝试。
+login_noapp	Steam 应用未打开。请安装并在其中登录，然后再点一次。

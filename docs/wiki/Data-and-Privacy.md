@@ -29,6 +29,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `free_live.json` (4.2.7) | live finds and free packages that are not out yet (Steam's list of changes) |
 | `phone_push.json` (4.3.1) | push messages still waiting, today's count and the time of the offline alarm |
 | `morning_report.json` (4.3.9) | Picture of your library for the good-morning report, and the last report |
+| `steam_login_profile/phone_login.json` (4.4.6) | Steam sign-in with the phone: Keep this sign-in encrypted and renew it by itself |
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |

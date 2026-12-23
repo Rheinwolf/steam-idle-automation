@@ -323,6 +323,11 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
+| `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
+| `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |
+| `phone_login_minutes` | 5 | 승인 대기 시간(분) (1–30) |
+| `phone_login_name` | – | Steam에 표시되는 이 PC의 이름(비우면 자동) |
 | `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |

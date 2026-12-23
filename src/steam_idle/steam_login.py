@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import community_login
+from . import community_login, qr_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
@@ -607,6 +607,8 @@ def capture_steam_login(
                             if final_sid and final_sid != "pending":
                                 dlog_info("login", f"Mini-Browser login verified for account={info!r} (headless={headless})")
                                 community = _community_cookie(ws_url, login_sec, stop)
+                                if not headless:
+                                    qr_login.drop_other_token(profile_dir, login_sec)
                                 remembered = login_is_remembered(_cdp_fetch_cookies(ws_url, timeout=3.0) or cookies)
                                 dlog_info("login", f"sign-in kept for quiet renewal: {'yes' if remembered else 'no'}")
                                 return LoginCaptureResult(
@@ -663,6 +665,14 @@ def refresh_steam_cookies_headless(
         if _refresh_lock.acquire(timeout=0.2):
             break
     try:
+        kept = qr_login.renew_saved(profile_dir, ignore_expired_token)      # v4.4.6: approved on the phone once
+        if kept is not None and kept.ok:
+            if kept.community_secure:
+                community_login.remember(kept.community_secure)
+            return LoginCaptureResult(ok=True, sessionid=kept.sessionid, steam_login_secure=kept.steam_login_secure,
+                                      account_name=kept.account_name, community_secure=kept.community_secure)
+        if kept is not None and not any((profile_dir / name).exists() for name in ("Local State", "Default")):
+            return LoginCaptureResult(ok=False, reason=kept.reason)     # the Mini-Browser was never used here
         return capture_steam_login(
             profile_dir,
             headless=True,

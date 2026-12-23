@@ -331,6 +331,7 @@ steam-idle serve playtime
 | 4.4.3 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
 | 4.4.4 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
 | 4.4.5 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
+| 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
 
 ## For developers
 

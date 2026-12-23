@@ -959,6 +959,12 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
+    phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
+    phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
+    phone_login_notify: bool = True        # tell the phone when Free Packages needs a sign-in
+    phone_login_minutes: int = 5           # wait for the approval, 1-30
+    phone_login_name: str = ""             # name of this PC in the Steam app ("" = program + computer name)
     # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
     tripwire: bool = True
     tripwire_stall: bool = True            # Steam counts no time for a running game

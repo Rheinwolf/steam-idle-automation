@@ -323,6 +323,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `phone_login` (4.4.6) | wł. | Logowanie do Steam przez telefon: Zezwalaj na logowanie przez telefon |
+| `phone_login_keep` | wł. | Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
+| `phone_login_notify` | wł. | Powiadom telefon, gdy potrzebne jest logowanie |
+| `phone_login_minutes` | 5 | Czekaj na potwierdzenie (minuty) (1–30) |
+| `phone_login_name` | – | Nazwa tego komputera pokazywana przez Steam (puste = automatycznie) |
 | `morning_enabled` (4.3.9) | wł. | Poranny raport: Wysyłaj raport |
 | `morning_hour` / `morning_minute` | 8 / 0 | Godzina (0–23) / Minuta (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | W te dni |

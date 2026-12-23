@@ -323,6 +323,11 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
+| `phone_login` (4.4.6) | 開 | 用手機登入 Steam： 允許用手機登入 |
+| `phone_login_keep` | 開 | 加密保存此登入並自動續期 |
+| `phone_login_notify` | 開 | 需要登入時通知手機 |
+| `phone_login_minutes` | 5 | 等待確認（分鐘） (1–30) |
+| `phone_login_name` | – | Steam 中顯示的本機名稱（留空 = 自動） |
 | `morning_enabled` (4.3.9) | 開 | 早安報告: 傳送報告 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 小時（0–23） / 分鐘（0–59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 傳送日期 |

@@ -323,6 +323,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `phone_login` (4.4.6) | sì | Accesso a Steam con il telefono: Consenti l'accesso con il telefono |
+| `phone_login_keep` | sì | Conserva questo accesso cifrato e rinnovalo da solo |
+| `phone_login_notify` | sì | Avvisa il telefono quando serve un accesso |
+| `phone_login_minutes` | 5 | Attesa della conferma (minuti) (1–30) |
+| `phone_login_name` | – | Nome che Steam mostra per questo PC (vuoto = automatico) |
 | `morning_enabled` (4.3.9) | sì | Rapporto del buongiorno: Invia il rapporto |
 | `morning_hour` / `morning_minute` | 8 / 0 | Ora (0–23) / Minuto (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | In questi giorni |

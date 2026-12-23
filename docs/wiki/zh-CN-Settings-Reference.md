@@ -323,6 +323,11 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
+| `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
+| `phone_login_notify` | 开 | 需要登录时通知手机 |
+| `phone_login_minutes` | 5 | 等待确认（分钟） (1–30) |
+| `phone_login_name` | – | Steam 中显示的本机名称（留空 = 自动） |
 | `morning_enabled` (4.3.9) | 开 | 早安报告: 发送报告 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 小时（0–23） / 分钟（0–59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 发送日期 |

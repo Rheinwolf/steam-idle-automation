@@ -323,6 +323,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
+| `phone_login` (4.4.6) | activé | Connexion à Steam avec le téléphone: Autoriser la connexion avec le téléphone |
+| `phone_login_keep` | activé | Conserver cette connexion chiffrée et la renouveler automatiquement |
+| `phone_login_notify` | activé | Prévenir le téléphone quand une connexion est nécessaire |
+| `phone_login_minutes` | 5 | Attendre la confirmation (minutes) (1–30) |
+| `phone_login_name` | – | Nom affiché par Steam pour ce PC (vide = automatique) |
 | `morning_enabled` (4.3.9) | activé | Rapport du matin: Envoyer le rapport |
 | `morning_hour` / `morning_minute` | 8 / 0 | Heure (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Ces jours-là |

@@ -3591,6 +3591,12 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
+from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
+
+for _lang, _texts in _PHONE_LOGIN_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
 from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
 

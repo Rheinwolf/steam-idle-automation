@@ -117,6 +117,21 @@ struct PushInfo: Equatable {
     }
 }
 
+/// Answer of `GET /api/v1/steam_login` (PC v4.4.6+). `url` is nil until Steam has answered and when the line is not encrypted.
+struct LoginInfo: Equatable {
+    var login = "", state = "idle", device = "", text = ""
+    var url: URL? = nil
+    var busy: Bool { !["idle", "done", "failed"].contains(state) }
+
+    init() {}
+    init(_ j: JSON) {
+        login = J.s(j["login"]); state = J.s(j["state"], "idle"); device = J.s(j["device"]); text = J.s(j["text"])
+        let link = J.s(j["url"])
+        // only ever Steam's own sign-in
+        if link.range(of: #"\Ahttps://s\.team/q/[0-9]{1,4}/[0-9]{1,20}\z"#, options: .regularExpression) != nil { url = URL(string: link) }
+    }
+}
+
 struct Library { var total = 0; var loading = false; var source = "" }
 
 struct Playtime {
@@ -138,6 +153,8 @@ struct Free {
     var waiting = 0, claimed = 0, skipped = 0, total = 0, claimedSession = 0
     var pauseReason = ""
     var pauseUntil: Int? = nil
+    /// v4.4.6: "" (older PC), off, ok, none, needed or running.
+    var login = ""
 }
 
 /// One row of a list: a playtime/achievements game or a free package.
@@ -184,7 +201,7 @@ struct Status {
         free = Free(running: J.b(fr["running"]), available: J.b(fr["available"], true), waiting: J.i(fr["waiting"]),
                     claimed: J.i(fr["claimed"]), skipped: J.i(fr["skipped"]), total: J.i(fr["total"]),
                     claimedSession: J.i(fr["claimed_session"]), pauseReason: J.s(fr["pause_reason"]),
-                    pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue)
+                    pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue, login: J.s(fr["login"]))
         active = J.ml(j["active"]).map(Game.init)
     }
 }

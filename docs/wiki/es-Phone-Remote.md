@@ -83,6 +83,15 @@ Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos ju
 - **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
 - **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
 
+## Inicio de sesión en Steam con el móvil (4.4.6)
+
+Cuando Free Packages necesita un nuevo inicio de sesión, un toque en la app del móvil abre la app oficial de Steam y allí lo confirmas. Ninguna contraseña pasa por este programa. Requiere el control remoto cifrado.
+
+- **Un toque en vez de ir al PC:** Cuando caduca la sesión de Steam, la app del móvil muestra qué PC la pide. Un toque abre la app oficial de Steam, lo confirmas allí y Free Packages sigue donde se quedó.
+- **Tu contraseña se queda en Steam:** Nunca pasa por este programa. El enlace solo viaja por la conexión cifrada hasta el móvil, nunca por ntfy ni al registro. Confirma solo si acabas de tocar tú mismo.
+- **Se renueva sola:** El PC guarda la sesión confirmada cifrada con AES-256 y la renueva sin navegador. Se puede desactivar. También se ajustan el aviso al móvil, el tiempo de espera y el nombre que muestra Steam.
+- **Con sinceridad:** Pedir el enlace a Steam se probó de verdad. Todo lo posterior a la confirmación solo se ha probado con un Steam simulado.
+
 ## Steam Deck (4.3.5)
 
 Un plugin para [Decky Loader](https://decky.xyz/) muestra el estado del idle en el modo Juego. La Deck solo mira y da órdenes; el idle sigue ocurriendo en el PC.

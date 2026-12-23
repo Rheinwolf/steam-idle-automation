@@ -323,6 +323,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_alarm_loud` | no | La alarma de desconexión puede sonar incluso entonces |
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
+| `phone_login` (4.4.6) | sí | Inicio de sesión en Steam con el móvil: Permitir iniciar sesión con el móvil |
+| `phone_login_keep` | sí | Guardar este inicio de sesión cifrado y renovarlo solo |
+| `phone_login_notify` | sí | Avisar al móvil cuando haga falta iniciar sesión |
+| `phone_login_minutes` | 5 | Esperar la confirmación (minutos) (1–30) |
+| `phone_login_name` | – | Nombre que Steam muestra para este PC (vacío = automático) |
 | `morning_enabled` (4.3.9) | sí | Informe de buenos días: Enviar el informe |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hora (0–23) / Minuto (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | En estos días |

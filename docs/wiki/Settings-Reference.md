@@ -323,6 +323,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
+| `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
+| `phone_login_notify` | on | Tell the phone when a sign-in is needed |
+| `phone_login_minutes` | 5 | Wait for the approval (minutes) (1–30) |
+| `phone_login_name` | – | Name Steam shows for this PC (empty = automatic) |
 | `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | On these days |

@@ -118,6 +118,9 @@ final class API: @unchecked Sendable {
     /// State and channel of the push messages (PC v4.3.1+).
     func push() async throws -> PushInfo { PushInfo(try await call("GET", "push")) }
 
+    /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+    func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
+
     func events(since: Int) async throws -> EventPage {
         let j = try await call("GET", "events?since=\(max(0, since))")
         return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init))
