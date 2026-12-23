@@ -66,6 +66,12 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
 - Steam counts at most 32 games at once, so your own game may get no playtime. Windows can hold messages back while a full-screen game runs; you then find them in the notification center.
 - “Pause while I play a game myself” is on: all idle games pause then anyway.
 
+### It stays at 32 games when you start one yourself (4.6.0)
+
+- **Room by itself:** if you start a game while all 32 places are taken, the idle game furthest from its target now steps aside by itself, usually within a few seconds. Your game and the idle games together make 32 again, and the list shows it. When you close your game, the idle game carries on with its hours. If “Pause while I play a game myself” is on, all idle games pause as before.
+- **Your settings move along:** until now the program only told you, unless you had changed that. On the first start every installation is switched to making room, once. If you prefer only the message, choose *Only tell me* in the settings; that choice then stays.
+- **No 33 after an update:** after a restart for an update, Playtime gave the place of an achievement game that was still running to another game, so 33 ran for a while. Games that carry on through an update now keep their places.
+
 ## Games from the Steam family (4.1.2)
 
 - **See whose game it is:** games your Steam family lends you now appear in the library with their owner. A table shows who owns, shares and borrows how much, and which of your games the family cannot play and why.

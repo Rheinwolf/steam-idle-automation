@@ -66,6 +66,12 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 - Steam aynı anda en fazla 32 oyun sayar, bu yüzden kendi oyunun oyun süresi almayabilir. Tam ekran oyunlarda Windows iletileri bekletebilir; onları bildirim merkezinde bulursun.
 - “Ben oynarken duraklat” açık: o zaman bekleyen tüm oyunlar zaten duraklar.
 
+### Kendin bir oyun başlatınca da 32 oyun kalır (4.6.0)
+
+- **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
+- **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
+- **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+
 ## Steam ailesinden oyunlar (4.1.2)
 
 - **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.

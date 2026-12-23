@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 4.5.7 | Une seule réserve d'images pour toutes les fenêtres ; jeux, liste de souhaits, inventaire et prix visibles dès le démarrage ; tous les caches dans un tableau | ✅ |
 | 4.5.8 | Connecter un ancien dossier de données après un nouveau Windows : reconnu et fusionné, rien n'est écrasé | ✅ |
 | 4.5.9 | Télécommande sur téléphone en déplacement sans VPN : via une boîte aux lettres dans votre propre compte Cloudflare gratuit ; Tailscale reste possible, avec une aide pas à pas | ✅ |
+| 4.6.0 | Les jeux en idle laissent leur place d'eux-mêmes quand tu lances un jeu, on reste à 32 ; plus de 33 jeux après une mise à jour | ✅ |
 
 ## Communauté
 

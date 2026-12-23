@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.0] – 2026-12-23
+
+### Opgelost – Het blijven 32 spellen als je er zelf een start
+- **Vanzelf plaats:** start je een spel terwijl alle 32 plaatsen bezet zijn, dan maakt het idle-spel dat het verst van zijn doel is nu vanzelf plaats, meestal binnen een paar seconden. Jouw spel en de idle-spellen zijn samen weer 32, en de lijst laat het zien. Sluit je je spel, dan gaat het idle-spel verder met zijn uren. Staat 'Pauzeren als ik zelf een game speel' aan, dan pauzeren zoals voorheen alle idle-spellen.
+- **Je instelling gaat mee:** tot nu toe meldde het programma het alleen, tenzij je dat had veranderd. Bij de eerste start gaat elke installatie één keer over op plaats maken. Wil je alleen de melding, kies dan *Alleen melden* in de instellingen; die keuze blijft daarna staan.
+- **Geen 33 na een update:** na de herstart voor een update gaf speeltijd de plaats van een nog lopend achievement-spel aan een ander spel, zodat er een tijdje 33 liepen. Spellen die tijdens een update doorlopen, houden nu hun plaats.
+
 ## [4.5.9] – 2026-12-23
 
 ### Toegevoegd – Telefoonbediening onderweg, zonder VPN
