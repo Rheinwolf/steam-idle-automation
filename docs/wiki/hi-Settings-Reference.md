@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | `update_mode` = `off`: फिर भी नए वर्ज़न खोजें और सिर्फ़ मुझे बताएँ |
 | `update_mode` | `load` | स्वचालित अपडेट: `off` = बंद, `load` = केवल डाउनलोड करें और अपडेट तैयार होने पर बताएँ (अनुशंसित), `auto` = अपने आप इंस्टॉल करें, चल रहे गेम चलते रहें (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | प्रोग्राम शुरू होने पर अपडेट खोजें / चलते समय अपडेट खोजें: `every` = तय अंतराल पर बार-बार (अनुशंसित), `clock` = तय समय पर (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | प्रोग्राम शुरू होने पर अपडेट खोजें / चलते समय अपडेट खोजें: `every` = तय अंतराल पर बार-बार (अनुशंसित), `push` = नया संस्करण आते ही (पुश) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | कितनी देर में खोजें (1–999) / इकाई: `minutes` = मिनट, `hours` = घंटे, `days` = दिन, `weeks` = हफ़्ते, `months` = महीने (30 दिन) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | दिन: `any` = हर दिन, `mon` = सोमवार, `tue` = मंगलवार, `wed` = बुधवार, `thu` = गुरुवार, `fri` = शुक्रवार, `sat` = शनिवार, `sun` = रविवार / घंटा (0 से 23) / मिनट (0 से 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | पुश: सुरक्षा के लिए फिर भी इतने समय में खोजें (घंटे) / पुश: संदेश के बाद यादृच्छिक प्रतीक्षा, अधिकतम (सेकंड) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | सही समय: `unused` = जब मैं कुछ देर से यह प्रोग्राम इस्तेमाल नहीं कर रहा हूँ (अनुशंसित), `away` = जब PC पर कोई न हो (न माउस, न कीबोर्ड), `no_games` = जब यहाँ कोई गेम न चल रहा हो, `start` = केवल प्रोग्राम शुरू होने के तुरंत बाद, `now` = डाउनलोड होते ही तुरंत / इतनी देर बिना इस्तेमाल के रुकें (मिनट) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | केवल दिन के तय घंटों में इंस्टॉल करें / से (घंटा, 0 से 23) / तक (घंटा, 0 से 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | इतने पहले बताएँ (सेकंड, 0 = बिल्कुल नहीं) / “बाद में” का मतलब: इतने घंटे बाद फिर / बाद में बताएँ कि क्या इंस्टॉल हुआ (4.2.0) |

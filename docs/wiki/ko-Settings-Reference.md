@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |
 | `update_mode` | `load` | 자동 업데이트: `off` = 끄기, `load` = 내려받기만 하고 준비되면 알림(권장), `auto` = 자동으로 설치하고 실행 중인 게임은 계속 유지 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `clock` = 정해진 시각에 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `push` = 새 버전이 나오는 즉시(푸시) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 확인 간격 (1–999) / 단위: `minutes` = 분, `hours` = 시간, `days` = 일, `weeks` = 주, `months` = 개월(30일) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 요일: `any` = 매일, `mon` = 월요일, `tue` = 화요일, `wed` = 수요일, `thu` = 목요일, `fri` = 금요일, `sat` = 토요일, `sun` = 일요일 / 시(0~23) / 분(0~59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 푸시: 만일을 위해 그래도 확인하는 간격(시간) / 푸시: 메시지를 받은 뒤 무작위로 기다리는 최대 시간(초) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |

@@ -14,6 +14,12 @@
 
 - **टेस्ट:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
+## [4.2.8] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.2.7] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

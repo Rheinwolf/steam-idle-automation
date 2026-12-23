@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | `update_mode` = `off`: それでも新しいバージョンを探し、知らせるだけにする |
 | `update_mode` | `load` | 自動アップデート: `off` = オフ, `load` = ダウンロードだけして、準備ができたら知らせる（推奨）, `auto` = 自動でインストールし、実行中のゲームはそのまま続ける (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 起動時に更新を確認する / 実行中に更新を確認する: `every` = 一定の間隔で繰り返す（推奨）, `clock` = 決まった時刻に (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 起動時に更新を確認する / 実行中に更新を確認する: `every` = 一定の間隔で繰り返す（推奨）, `push` = 新しいバージョンが出たらすぐ（プッシュ） (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 確認の間隔 (1–999) / 単位: `minutes` = 分, `hours` = 時間, `days` = 日, `weeks` = 週, `months` = か月（30日） (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 曜日: `any` = 毎日, `mon` = 月曜日, `tue` = 火曜日, `wed` = 水曜日, `thu` = 木曜日, `fri` = 金曜日, `sat` = 土曜日, `sun` = 日曜日 / 時（0〜23） / 分（0〜59） (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | プッシュ：念のため確認する間隔（時間） / プッシュ：通知後にランダムに待つ時間の上限（秒） (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | インストールのタイミング: `unused` = このプログラムをしばらく使っていないとき（推奨）, `away` = PC の前に誰もいないとき（マウスもキーボードも操作なし）, `no_games` = ここでゲームが動いていないとき, `start` = プログラムの起動直後だけ, `now` = ダウンロードが終わったらすぐ / 使われていない状態を待つ時間（分） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 決まった時間帯だけインストールする / 開始（時、0〜23） / 終了（時、0〜23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 事前に知らせる時間（秒、0 = 知らせない） / 「後で」を押したら再開するまで（時間） / インストール後に内容を知らせる (4.2.0) |

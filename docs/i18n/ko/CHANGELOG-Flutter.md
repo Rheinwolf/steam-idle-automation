@@ -14,6 +14,12 @@
 
 - **테스트:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
+## [4.2.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.2.7] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

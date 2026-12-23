@@ -17,6 +17,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Movida u oculta:** una ventana maximizada que se movió a otro monitor con Win + Mayús + flecha se abre allí la próxima vez, y una ventana oculta junto al reloj conserva su último sitio.
 - **Pruebas:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
