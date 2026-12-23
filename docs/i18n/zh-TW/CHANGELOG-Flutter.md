@@ -10,6 +10,12 @@
 
 - **Tests:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
+## [4.3.2] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

@@ -1,13 +1,14 @@
-"""Inventory, badges and market (v4.0.4) in the classic window. What may be sent is decided in :mod:`market_desk`."""
+"""Inventory, badges, boosters and market (v4.0.4, v4.3.2) in the classic window. What may be sent is decided in :mod:`market_desk`."""
 from __future__ import annotations
 
 import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
-from typing import Any, Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional, Union
 
 from . import market as mk, market_desk as md, trade_stock as ts
 
+TABS = ("items", "badges", "boosters", "listings", "options")
 LINKS = ("mk_open_market", "mk_trade_open", "mk_trade_matcher")       # only open the browser, always possible
 GREEN, AMBER, RED, GREY = "#4caf50", "#e0a030", "#e5605a", "#8a8a8a"
 
@@ -49,13 +50,17 @@ class MarketWindow:
             ("mk_col_kind", 90, lambda i: t("mk_kind_" + i.kind), None),
             ("mk_col_count", 60, lambda i: str(i.count), lambda i: i.count),
             ("mk_col_price", 150, lambda i: desk.money(self._offer(i)), lambda i: self._offer(i) or -1),
+            ("mk_col_order", 130, lambda i: desk.money(desk.highest_order(i.hash_name)),
+             lambda i: desk.highest_order(i.hash_name) or -1),
             ("mk_col_net", 110, lambda i: desk.money(desk.net_of(i)), lambda i: desk.net_of(i) or -1),
             ("mk_col_gems", 80, lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)),
              lambda i: desk.gems_of(i) or -1),
             ("mk_col_better", 130, desk.better_text, None), ("mk_col_note", 150, lambda i: i.note, None)), (
             ("mk_load", desk.load), ("mk_prices", lambda: desk.load_prices(self.chosen("items") or desk.items)),
+            ("mk_orders", lambda: desk.load_orders(self.chosen("items") or desk.items)),
             ("mk_gems", lambda: desk.load_gems(self.chosen("items") or desk.items)), ("mk_suggest", self.suggest),
-            ("mk_sell", self.sell), ("mk_grind", self.grind),
+            ("mk_sell", self.sell), ("mk_sell_order", self.sell_order), ("mk_unpack", self.unpack),
+            ("mk_grind", self.grind),
             ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen("items")))))
         self.badges = self._list("badges", (
             ("mk_col_game", 300, lambda b: b.name, None),
@@ -72,13 +77,29 @@ class MarketWindow:
         self.cards_text = tk.StringVar()
         ttk.Label(self.pages["badges"], textvariable=self.cards_text, justify="left", wraplength=1100).pack(
             side="bottom", anchor="w", pady=(4, 0))
+        def least(value: Optional[int]) -> int:
+            return -10 ** 9 if value is None else value
+
+        self.boosters = self._list("boosters", (
+            ("mk_col_game", 320, lambda b: b.name, None), ("mk_col_cost", 120, lambda b: str(b.gems), lambda b: b.gems),
+            ("mk_col_worth", 130, lambda b: desk.money(desk.gem_money(b.gems)),
+             lambda b: least(desk.gem_money(b.gems))),
+            ("mk_col_net", 110, lambda b: desk.money(desk.booster_net(b)), lambda b: least(desk.booster_net(b))),
+            ("mk_col_profit", 110, lambda b: desk.money(desk.booster_profit(b)),
+             lambda b: least(desk.booster_profit(b))),
+            ("mk_col_state", 230, desk.booster_state, None)), (
+            ("mk_load", desk.load_boosters),
+            ("mk_prices", lambda: desk.load_booster_prices(self.chosen("boosters") or desk.boosters)),
+            ("mk_create", self.create),
+            ("mk_open_market", lambda: self._browse(b.hash_name for b in self.chosen("boosters")))))
         self.listings = self._list("listings", (
             ("mk_col_name", 280, lambda x: x.name, None), ("mk_col_game", 230, lambda x: x.game, None),
             ("mk_col_ask", 110, lambda x: desk.money(x.price), lambda x: x.price),
             ("mk_col_price", 130, lambda x: desk.money(desk.listing_offer(x)), lambda x: desk.listing_offer(x) or -1),
             ("mk_col_net", 100, lambda x: desk.money(x.net), lambda x: x.net),
-            ("mk_col_state", 190, lambda x: t("mk_state_waiting" if x.waiting else "mk_state_listed"), None)), (
-            ("mk_load", desk.load_listings), ("mk_prices", desk.load_listing_prices), ("mk_cancel", self.cancel),
+            ("mk_col_state", 190, desk.listing_state, None)), (
+            ("mk_load", desk.load_listings), ("mk_prices", desk.load_listing_prices), ("mk_reprice", self.reprice),
+            ("mk_cancel", self.cancel),
             ("mk_open_market", lambda: self._browse(x.hash_name for x in self.chosen("listings")))))
         self._options_tab()
         nb.bind("<<NotebookTabChanged>>", self._tab)
@@ -201,9 +222,11 @@ class MarketWindow:
         return price.lowest if price is not None else None
 
     def _tab(self, _event: Any = None) -> None:
-        name = ("items", "badges", "listings", "options")[self.tabs.index("current")]
+        name = TABS[self.tabs.index("current")]
         if name == "badges" and not self.desk.badges:
             self.desk.load_badges()
+        elif name == "boosters" and not self.desk.boosters:
+            self.desk.load_boosters()
         elif name == "listings" and not self.desk.listings:
             self.desk.load_listings()
 
@@ -217,7 +240,10 @@ class MarketWindow:
             return "good" if row.ready else "near" if row.missing == 1 else ""
         if isinstance(row, mk.Listing):
             offer = self.desk.listing_offer(row)
-            return "near" if row.waiting else "" if offer is None else "dear" if row.price > offer else "good"
+            return "near" if not row.active else "" if offer is None else "dear" if row.price > offer else "good"
+        if isinstance(row, mk.Booster):
+            profit = self.desk.booster_profit(row)
+            return "off" if not row.ready else "" if profit is None else "good" if profit > 0 else "dear"
         return "" if row.marketable else "off"
 
     def _fill(self, name: str, rows: Iterable[Any], key: Callable[[Any], str]) -> None:
@@ -243,6 +269,7 @@ class MarketWindow:
         self._fill("items", desk.items, lambda i: i.key)
         self._fill("badges", desk.shown_badges(), lambda b: b.key)
         self._show_trade(bool(self.app.settings.market_trade_bot))
+        self._fill("boosters", desk.boosters, lambda b: str(b.appid))
         self._fill("listings", desk.listings, lambda x: x.listing_id)
         if self.set_badge is not None:
             self.cards_text.set("   ·   ".join(
@@ -305,7 +332,7 @@ class MarketWindow:
     def _may(self, option: str, off: str, rows: list[Any]) -> bool:
         if option and not getattr(self.app.settings, option):
             self._tell(off)
-            self.tabs.select(3)
+            self.tabs.select(TABS.index("options"))
             return False
         if not rows:
             self._tell("mk_select_first")
@@ -349,10 +376,44 @@ class MarketWindow:
         if self._may("market_sell_enabled", "mk_sell_off", rows):
             self.desk.prepare(rows)         # refresh() shows the finished plan
 
-    def confirm_sale(self, plan: mk.Plan) -> None:
+    def sell_order(self) -> None:
+        rows = self.chosen("items")
+        if self._may("market_sell_enabled", "mk_sell_off", rows):
+            self.desk.prepare_orders(rows)
+
+    def reprice(self) -> None:
+        rows = self.chosen("listings")
+        if self._may("market_sell_enabled", "mk_sell_off", rows):
+            self.desk.prepare_reprice(rows)
+
+    def confirm_sale(self, plan: Union[mk.Plan, mk.PricePlan]) -> None:
         head, rows = self.desk.preview(plan)
-        if self.ask_list(self.t("mk_plan_title"), head, rows, self.t("mk_plan_yes") if plan.lines else ""):
-            self._send(lambda: self.desk.sell(plan, confirmed=True))
+        title, yes = ("mk_price_title", "mk_price_yes") if isinstance(plan, mk.PricePlan) else (
+            "mk_plan_title", "mk_plan_yes")
+        if self.ask_list(self.t(title), head, rows, self.t(yes) if plan.lines else ""):
+            self._send(lambda: self.desk.reprice(plan, confirmed=True) if isinstance(plan, mk.PricePlan) else
+                       self.desk.sell(plan, confirmed=True))
+
+    def unpack(self) -> None:
+        rows = self.chosen("items")
+        if not self._may("market_destroy_enabled", "mk_destroy_off", rows):
+            return
+        plan = self.desk.unpack_plan(rows)
+        if not plan:
+            self._tell("mk_plan_empty")
+            return
+        text = "\n".join(f"{len(assets)} × {item.name} ({item.game})" for item, assets in plan)
+        head = self.t("mk_ask_unpack", n=sum(len(assets) for _item, assets in plan))
+        if self.ask_list(self.t("mk_title"), head, text, self.t("mk_unpack")):
+            self._send(lambda: self.desk.unpack(plan, confirmed=True))
+
+    def create(self) -> None:
+        rows = self.chosen("boosters")
+        if not self._may("market_destroy_enabled", "mk_destroy_off", rows):
+            return
+        take, head, text = self.desk.booster_preview(rows)
+        if self.ask_list(self.t("mk_title"), head, text, self.t("mk_create") if take else "") and take:
+            self._send(lambda: self.desk.create_boosters(take, confirmed=True))
 
     def grind(self) -> None:
         rows = self.chosen("items")

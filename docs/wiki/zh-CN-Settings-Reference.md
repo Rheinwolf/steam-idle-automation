@@ -202,7 +202,18 @@
 | `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (4.0.4) |
 | `market_price_hours` | 12 | 价格有效时间（小时） (4.0.4) |
 | `market_currency` | 3 | 钱包未知时使用的货币 (4.0.4) |
-| `market_destroy_enabled` | off | 允许宝石和徽章操作（无法撤销） (4.0.4) |
+| `market_destroy_enabled` | off | 允许宝石、徽章和补充包操作（无法撤销） (4.0.4) |
+| `market_orders_with_prices` | off | “获取价格”时也查询最高求购价 (4.3.2) |
+| `market_order_min_percent` | 70 | 仅当求购价达到最低售价的此比例时才卖（%，0 = 始终） (4.3.2) |
+| `market_order_levels` | 1 | 使用多少档求购价格 (4.3.2) |
+| `market_reprice_raise` | on | 新价格也可以更高 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 降价幅度绝不超过（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | 忽略更小的价格变动（分） (4.3.2) |
+| `market_reprice_min_days` | 0 | 仅限上架至少这么多天的物品 (4.3.2) |
+| `market_booster_keep` | 0 | 每款游戏保留不打开的补充包 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 保留的宝石 (4.3.2) |
+| `market_booster_untradable` | off | 也使用会产生不可交易补充包的宝石 (4.3.2) |
+| `market_booster_max` | 10 | 单次最多制作的补充包（0 = 不限） (4.3.2) |
 | `market_trade_bot` | on | 显示交换机器人处的缺失卡牌（SteamCardExchange） (4.3.4) |
 | `market_trade_filter` | all | 徽章列表显示: `all` 所有徽章, `some` 仅机器人有卡牌的徽章, `complete` 仅机器人有全部缺失卡牌的徽章 (4.3.4) |
 | `market_trade_max_missing` | 0 | 使用此筛选时：最多缺失卡牌数（0 = 不限） (4.3.4) |

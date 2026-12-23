@@ -202,7 +202,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (4.0.4) |
 | `market_price_hours` | 12 | Używaj ceny przez (godziny) (4.0.4) |
 | `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (4.0.4) |
-| `market_destroy_enabled` | off | Zezwól na klejnoty i odznaki (nieodwracalne) (4.0.4) |
+| `market_destroy_enabled` | off | Zezwól na klejnoty, odznaki i zestawy kart (nieodwracalne) (4.0.4) |
+| `market_orders_with_prices` | off | „Pobierz ceny” pyta też o najwyższe zlecenie kupna (4.3.2) |
+| `market_order_min_percent` | 70 | Sprzedawaj zleceniu kupna dopiero od tej części najtańszej oferty (%, 0 = zawsze) (4.3.2) |
+| `market_order_levels` | 1 | Ile poziomów cen zleceń kupna wykorzystać (4.3.2) |
+| `market_reprice_raise` | on | Nowe ceny mogą być też wyższe (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nigdy nie obniżaj ceny o więcej niż (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Pomijaj mniejsze zmiany ceny (grosze) (4.3.2) |
+| `market_reprice_min_days` | 0 | Tylko oferty mające co najmniej tyle dni (4.3.2) |
+| `market_booster_keep` | 0 | Zestawy każdej gry, które zostają zamknięte (4.3.2) |
+| `market_booster_gems_keep` | 0 | Klejnoty, które mają zostać (4.3.2) |
+| `market_booster_untradable` | off | Używaj też klejnotów dających niewymienny zestaw (4.3.2) |
+| `market_booster_max` | 10 | Najwięcej zestawów tworzonych naraz (0 = bez limitu) (4.3.2) |
 | `market_trade_bot` | on | Pokazuj brakujące karty u bota wymiany (SteamCardExchange) (4.3.4) |
 | `market_trade_filter` | all | Lista odznak pokazuje: `all` wszystkie odznaki, `some` tylko z kartami u bota, `complete` tylko gdy bot ma wszystkie brakujące karty (4.3.4) |
 | `market_trade_max_missing` | 0 | Z tym filtrem: najwięcej brakujących kart (0 = dowolnie) (4.3.4) |

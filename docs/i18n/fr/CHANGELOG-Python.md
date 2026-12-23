@@ -10,6 +10,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
+## [4.3.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -10,6 +10,12 @@
 
 - **テスト:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
+## [4.3.2] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

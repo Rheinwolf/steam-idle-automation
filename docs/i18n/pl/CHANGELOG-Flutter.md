@@ -10,6 +10,12 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
+## [4.3.2] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

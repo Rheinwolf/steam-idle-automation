@@ -202,7 +202,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `market_backoff_minutes` | 5 | Espera após “solicitações demais” (minutos) (4.0.4) |
 | `market_price_hours` | 12 | Usar um preço por (horas) (4.0.4) |
 | `market_currency` | 3 | Moeda enquanto a carteira é desconhecida (4.0.4) |
-| `market_destroy_enabled` | off | Permitir gemas e insígnias (irreversível) (4.0.4) |
+| `market_destroy_enabled` | off | Permitir gemas, insígnias e pacotes (irreversível) (4.0.4) |
+| `market_orders_with_prices` | off | “Obter preços” também busca a maior ordem de compra (4.3.2) |
+| `market_order_min_percent` | 70 | Vender para uma ordem de compra só a partir desta parte da oferta mais barata (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quantos níveis de preço das ordens de compra usar (4.3.2) |
+| `market_reprice_raise` | on | Novos preços também podem ser maiores (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nunca baixar um preço em mais de (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignorar mudanças de preço menores (centavos) (4.3.2) |
+| `market_reprice_min_days` | 0 | Somente anúncios com pelo menos estes dias (4.3.2) |
+| `market_booster_keep` | 0 | Pacotes de cada jogo que ficam fechados (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemas a guardar (4.3.2) |
+| `market_booster_untradable` | off | Usar também gemas que geram um pacote não trocável (4.3.2) |
+| `market_booster_max` | 10 | Máximo de pacotes criados de uma vez (0 = sem limite) (4.3.2) |
 | `market_trade_bot` | on | Mostrar as cartas que faltam no bot de troca (SteamCardExchange) (4.3.4) |
 | `market_trade_filter` | all | A lista de insígnias mostra: `all` todas as insígnias, `some` só com cartas no bot, `complete` só se o bot tiver todas as cartas que faltam (4.3.4) |
 | `market_trade_max_missing` | 0 | Com este filtro: máximo de cartas que faltam (0 = qualquer) (4.3.4) |

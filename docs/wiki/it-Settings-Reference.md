@@ -202,7 +202,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (4.0.4) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (4.0.4) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (4.0.4) |
-| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (4.0.4) |
+| `market_destroy_enabled` | off | Consenti gemme, medaglie e pacchetti (non annullabile) (4.0.4) |
+| `market_orders_with_prices` | off | «Ottieni prezzi» chiede anche l’ordine d’acquisto più alto (4.3.2) |
+| `market_order_min_percent` | 70 | Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quanti livelli di prezzo degli ordini d’acquisto usare (4.3.2) |
+| `market_reprice_raise` | on | I nuovi prezzi possono anche salire (4.3.2) |
+| `market_reprice_max_drop` | 50 | Non abbassare mai un prezzo di più di (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignora variazioni di prezzo più piccole (centesimi) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo inserzioni vecchie almeno questi giorni (4.3.2) |
+| `market_booster_keep` | 0 | Pacchetti di ogni gioco che restano chiusi (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
+| `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
+| `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
 | `market_trade_bot` | on | Mostra le carte mancanti presso il bot di scambio (SteamCardExchange) (4.3.4) |
 | `market_trade_filter` | all | L'elenco delle medaglie mostra: `all` tutte le medaglie, `some` solo con carte presso il bot, `complete` solo se il bot ha tutte le carte mancanti (4.3.4) |
 | `market_trade_max_missing` | 0 | Con questo filtro: carte mancanti al massimo (0 = qualsiasi) (4.3.4) |

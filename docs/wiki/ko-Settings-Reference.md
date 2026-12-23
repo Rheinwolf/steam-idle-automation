@@ -202,7 +202,18 @@
 | `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
 | `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
 | `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
-| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_destroy_enabled` | off | 보석, 배지, 부스터 팩 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_orders_with_prices` | off | “가격 가져오기”에서 최고 구매 주문도 조회 (4.3.2) |
+| `market_order_min_percent` | 70 | 최저가의 이 비율 이상인 구매 주문에만 판매 (%, 0 = 항상) (4.3.2) |
+| `market_order_levels` | 1 | 사용할 구매 주문 가격 단계 수 (4.3.2) |
+| `market_reprice_raise` | on | 새 가격은 더 높아질 수도 있음 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 가격을 이보다 많이 내리지 않음 (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | 더 작은 가격 변경은 건너뜀 (1/100 단위) (4.3.2) |
+| `market_reprice_min_days` | 0 | 최소 이 일수가 지난 등록만 (4.3.2) |
+| `market_booster_keep` | 0 | 게임별로 열지 않고 남길 부스터 팩 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 남겨 둘 보석 (4.3.2) |
+| `market_booster_untradable` | off | 교환 불가 팩이 되는 보석도 사용 (4.3.2) |
+| `market_booster_max` | 10 | 한 번에 만들 최대 부스터 팩 (0 = 제한 없음) (4.3.2) |
 | `market_trade_bot` | on | 교환 봇에 있는 부족한 카드 표시 (SteamCardExchange) (4.3.4) |
 | `market_trade_filter` | all | 배지 목록에 표시: `all` 모든 배지, `some` 교환 봇에 카드가 있는 배지만, `complete` 부족한 카드가 모두 봇에 있는 배지만 (4.3.4) |
 | `market_trade_max_missing` | 0 | 이 필터에서 부족한 카드 최대 수 (0 = 상관없음) (4.3.4) |

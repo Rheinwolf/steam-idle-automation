@@ -62,7 +62,11 @@ class MarketWindowTest(unittest.TestCase):
         self.win.show_set()
         self.wait()
         self.assertIn("✗ Blue & Green", self.win.cards_text.get())
-        self.win.tabs.select(2)
+        self.win.tabs.select(2)          # boosters
+        self.app.root.update()
+        self.wait()
+        self.assertEqual(len(self.win.boosters.get_children()), 3)
+        self.win.tabs.select(3)
         self.app.root.update()
         self.wait()
         self.assertEqual(len(self.win.listings.get_children()), 2)
@@ -109,6 +113,25 @@ class MarketWindowTest(unittest.TestCase):
                 self.wait()
                 self.wait()
             self.assertEqual(sum(x[0] == "sell" for x in self.client.sent), sold)
+
+    def test_new_price_and_boosters_only_after_yes(self):
+        self.s.market_sell_enabled = self.s.market_destroy_enabled = True
+        self.s.market_min_price = 0.01
+        for load in (self.desk.load_listings, self.desk.load_boosters):
+            load()
+            self.wait()
+        self.desk.listings = [mk.replace(x, price=10, net=8) for x in self.desk.listings]
+        self.win.refresh()
+        self.win.listings.selection_set("11")
+        self.win.boosters.selection_set("620")
+        for answer, sent in ((False, []), (True, ["reprice", "create"])):
+            with mock.patch.object(self.win, "ask_list", lambda *_a, a=answer: a):
+                self.win.reprice()
+                self.wait()
+                self.wait()
+                self.win.create()
+                self.wait()
+            self.assertEqual([x[0] for x in self.client.sent if x[0] != "price"], sent)
 
     def test_options_are_cleaned(self):
         self.assertEqual(set(self.win.controls), set(mk.DEFAULTS))
