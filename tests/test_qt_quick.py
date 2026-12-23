@@ -93,7 +93,9 @@ class LiveRowsTest(WindowCase):
         """More green than red and blue in the background of the row, away from text and bar."""
         table = self.page.table
         box = table.visualRect(table.model().index(row, 1))
-        c = table.viewport().grab().toImage().pixelColor(box.right() - 3, box.top() + 4)
+        shot = table.viewport().grab().toImage()
+        ratio = shot.devicePixelRatio()          # 1.5 on a screen set to 150 %
+        c = shot.pixelColor(int((box.right() - 3) * ratio), int((box.top() + 4) * ratio))
         return c.green() > c.red() + 4 and c.green() > c.blue() + 4
 
     def check(self):
