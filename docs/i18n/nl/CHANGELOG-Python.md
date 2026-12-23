@@ -14,7 +14,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-- **Tests:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
 ## [4.2.9] – 2026-12-23
 

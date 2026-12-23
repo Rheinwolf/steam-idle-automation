@@ -14,7 +14,7 @@
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-- **टेस्ट:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+- **टेस्ट:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
 ## [4.2.9] – 2026-12-23
 

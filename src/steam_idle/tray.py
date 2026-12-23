@@ -16,6 +16,7 @@ On macOS and Linux :func:`is_supported` is False and the app falls back to minim
 from __future__ import annotations
 
 import ctypes
+import itertools
 import os
 import sys
 import threading
@@ -192,7 +193,7 @@ class TrayIcon:
     menu entry is picked. Both must only hand the work over to the GUI thread.
     """
 
-    _CLASS = "SteamIdleAutomationTray"
+    _numbers = itertools.count(1)
 
     def __init__(self, tooltip: str, icon_path: Optional[Path],
                  on_click: Callable[[str, int, int], None],
@@ -203,6 +204,8 @@ class TrayIcon:
         self._on_action = on_action
         self._menu: list[MenuItem] = []
         self._lock = threading.Lock()
+        # One window class per icon: a shared one would send the messages of a second icon to the first.
+        self._CLASS = f"SteamIdleAutomationTray{next(self._numbers)}"
         self._thread: Optional[threading.Thread] = None
         self._ready = threading.Event()
         self._hwnd = None

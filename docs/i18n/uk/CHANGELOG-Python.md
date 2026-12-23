@@ -14,7 +14,7 @@
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 
-- **Тести:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+- **Тести:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
 ## [4.2.9] – 2026-12-23
 

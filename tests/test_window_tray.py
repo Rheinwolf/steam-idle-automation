@@ -115,18 +115,30 @@ class TrayTests(unittest.TestCase):
         icon.set_menu([tray.MenuItem("Open", "open", default=True)])
         icon.start()          # may fail on a desktop-less CI session, but must not hang or raise
         icon.set_tooltip("still here")
-        if icon.running:
-            nid = icon._nid(0)
-            self.assertTrue(icon._shell32.Shell_NotifyIconW(tray.NIM_DELETE, ctypes.byref(nid)))    # as if lost
-            icon.check()
-            deadline = time.monotonic() + 5
-            while time.monotonic() < deadline and not icon._shell32.Shell_NotifyIconW(
-                    tray.NIM_MODIFY, ctypes.byref(icon._nid(tray.NIF_TIP))):
-                time.sleep(0.05)
-            self.assertTrue(icon._shell32.Shell_NotifyIconW(tray.NIM_MODIFY, ctypes.byref(icon._nid(tray.NIF_TIP))))
         icon.stop()
         self.assertFalse(icon.running)
 
+    @unittest.skipUnless(sys.platform == "win32", "Windows only")
+    def test_windows_puts_a_lost_icon_back_next_to_another_one(self) -> None:  # pragma: no cover - Windows CI
+        icons = [tray.TrayIcon(f"Steam Idle Automation test {n}", None, lambda *a: None, lambda a: None)
+                 for n in (1, 2)]
+        for icon in icons:
+            self.addCleanup(icon.stop)
+            icon.start()
+        for icon in icons:
+            if not icon.running:
+                continue      # no taskbar in this session
+
+            def known(icon=icon) -> bool:
+                return bool(icon._shell32.Shell_NotifyIconW(tray.NIM_MODIFY, ctypes.byref(icon._nid(tray.NIF_TIP))))
+
+            self.assertTrue(icon._shell32.Shell_NotifyIconW(tray.NIM_DELETE, ctypes.byref(icon._nid(0))))
+            self.assertFalse(known())
+            icon.check()
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline and not known():
+                time.sleep(0.05)
+            self.assertTrue(known())
 
     def test_a_lost_icon_comes_back_and_a_present_one_is_not_doubled(self) -> None:
         shell = FakeShell()
