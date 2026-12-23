@@ -126,6 +126,25 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
+| `rank_card` | オン | 統計ページにランキングハンターを表示 (4.3.8) |
+| `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標のリスト. セミコロンで区切ります。50k も使えます。名前を付けるとライバルになります: Friend = 40k。ライバルはどちらの方式でも有効です。 |
+| `rank_step_hours` | 2000 | … 時間ごとに目標を置く |
+| `rank_step_rows` | 5 | 表示する数 |
+| `rank_clock` | `seconds` | カウントダウン: `seconds` = 秒まで / `minutes` = 分まで / `days` = 日数で |
+| `rank_titles` | オン | 自分の称号を表示 |
+| `rank_pace` | `auto` | ペース: `auto` = 自動 / `measured` = アプリの計測 / `two_weeks` = Steam の過去2週間 / `plan` = 最良の場合(全枠を24時間) |
+| `rank_window_days` | 7 | 過去 … 日間で計測 |
+| `rank_min_hours` | 12 | … 時間後に計測を信頼 |
+| `rank_history_days` | 0 | 計測履歴を … 日間保存. 0 = ずっと。履歴は1時間に1つ、後に1日に1つの数値です。 |
+| `rank_count_free` | オン | 無料ゲームを数える |
+| `rank_count_apps` | オン | ソフトウェアを数える |
+| `rank_count_family` | オフ | ファミリーから借りたゲームを数える |
+| `rank_ladder` | オフ | Steam Ladder に自分の順位を問い合わせる. Steam ID とキーだけを steamladder.com に送ります。上の機能はすべて、これなしでも使えます。 |
+| `ladder_key` | 空 | Steam Ladder のキー. steamladder.com のアカウントで取得します。暗号化して保存されます。 |
+| `rank_ladder_area` | `country` | ライバルの範囲: `country` = 自分の国 / `world` = 全世界 |
+| `rank_ladder_hours` | 24 | … 時間後に再度問い合わせる. 0 = ボタンのみ。Steam Ladder 自体は約8時間ごとに更新されます。 |
+| `rank_ladder_rows` | 5 | 表示するライバルの数 |
 
 ## 実績
 | キー | 初期値 | 意味 |
@@ -155,6 +174,9 @@
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |
 | `cache_dir` | 空 | 全キャッシュ用の専用フォルダー。空 = `<データフォルダー>\cache` (3.6.2) |
+| `log_dir` | 空 | ログファイル用のフォルダー。空 = データフォルダー (4.2.6) |
+| `move_compare` | `content` | 移動したコピーの比較方法：`content`（内容）または `size`（サイズ） (4.2.6) |
+| `move_originals` | `delete` | 移動後の元ファイル：`delete`（削除）または `keep`（残す） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

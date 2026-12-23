@@ -126,6 +126,25 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
+| `rank_card` | 开 | 在统计页面显示排名猎人 (4.3.8) |
+| `rank_goal_mode` | `list` | 目标: `list` = 来自列表 / `step` = 每隔若干小时 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目标列表. 用分号分隔,也可以写 50k。加上名字就成了对手:Friend = 40k。对手在两种方式中都有效。 |
+| `rank_step_hours` | 2000 | 每 … 小时一个目标 |
+| `rank_step_rows` | 5 | 显示几个 |
+| `rank_clock` | `seconds` | 倒计时: `seconds` = 精确到秒 / `minutes` = 精确到分钟 / `days` = 按天 |
+| `rank_titles` | 开 | 显示我的称号 |
+| `rank_pace` | `auto` | 速度: `auto` = 自动 / `measured` = 由应用测量 / `two_weeks` = Steam 的最近两周 / `plan` = 最佳情况(所有位置全天运行) |
+| `rank_window_days` | 7 | 测量最近 … 天 |
+| `rank_min_hours` | 12 | … 小时后信任测量 |
+| `rank_history_days` | 0 | 测量历史保留 … 天. 0 = 永久。历史是每小时一个数字,之后每天一个。 |
+| `rank_count_free` | 开 | 计入免费游戏 |
+| `rank_count_apps` | 开 | 计入软件 |
+| `rank_count_family` | 关 | 计入从家庭借来的游戏 |
+| `rank_ladder` | 关 | 向 Steam Ladder 询问我的名次. 只把你的 Steam ID 和密钥发送给 steamladder.com。以上所有功能不用它也能工作。 |
+| `ladder_key` | 空 | Steam Ladder 密钥. 来自你在 steamladder.com 的账户。加密保存。 |
+| `rank_ladder_area` | `country` | 对手来自: `country` = 我的国家 / `world` = 全世界 |
+| `rank_ladder_hours` | 24 | … 小时后再次询问. 0 = 仅用按钮。Steam Ladder 自身大约每 8 小时更新一次。 |
+| `rank_ladder_rows` | 5 | 显示几个对手 |
 
 ## 成就
 | 键 | 默认值 | 含义 |
@@ -155,6 +174,9 @@
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (3.6.2) |
+| `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (4.2.6) |
+| `move_compare` | `content` | 移动后的副本如何比较：`content`（内容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移动后的原文件：`delete`（删除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages

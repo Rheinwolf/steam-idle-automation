@@ -4,6 +4,18 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.3.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +24 (`tests/test_rank_hunter.py`)
+
+## [4.2.6] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigido – O tempo de jogo é contado uma só vez

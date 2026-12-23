@@ -24,6 +24,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (4.0.7) | twoje własne czasy ukończenia |
+| `rank_hunter.json` (4.3.8) | zmierzony łączny czas gry i ostatnia odpowiedź Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
@@ -47,14 +48,14 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 ## Co trafia dokąd
 
-- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB i GitHubem (sprawdzanie aktualizacji).
+- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB/Steam Ladder i GitHubem (sprawdzanie aktualizacji).
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 
 ## Sekrety
 
 - **Hasło do Steam:** nigdy niepotrzebne, nigdy niezapisywane.
-- **Wszystkie inne sekrety** (klucz API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal/SteamGridDB, zapamiętane logowanie do Steam): w `config.json`, zaszyfrowane AES-256-GCM (`sia1:…`). Klucz główny leży w sejfie systemu (Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie) albo, bez sejfu, w pliku klucza czytelnym tylko dla ciebie (`master_key.json`). Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
+- **Wszystkie inne sekrety** (klucz API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal/SteamGridDB/Steam Ladder, zapamiętane logowanie do Steam): w `config.json`, zaszyfrowane AES-256-GCM (`sia1:…`). Klucz główny leży w sejfie systemu (Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie) albo, bez sejfu, w pliku klucza czytelnym tylko dla ciebie (`master_key.json`). Dziennik automatycznie ukrywa klucze, ciasteczka i kody.
 - **Nowy PC lub konto (3.7.9):** *Ustawienia → Szyfrowanie i przeprowadzka → Utwórz paczkę przeprowadzki*, wybierz hasło, skopiuj folder danych i paczkę, a potem na nowym PC *Importuj paczkę przeprowadzki*.
 - Nie udostępniaj `config.json` ani zrzutów ekranu ustawień.
 

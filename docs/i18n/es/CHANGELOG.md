@@ -9,6 +9,20 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.8] – 2026-12-23
+
+### Nuevo – Cazador de puestos
+- **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
+- **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
+- **Puesto en el país y en el mundo (opcional):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual.
+
+## [4.2.6] – 2026-12-22
+
+### Nuevo – Un solo lugar para todas las carpetas
+- **Cada carpeta en su propio lugar:** ajustes y progreso, cachés, imágenes de la tienda, copias de partidas, capturas y registros están en una sola vista. Cada una puede tener su propio lugar, o todas van a una sola carpeta. *Predeterminado* devuelve cada una en cualquier momento.
+- **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
+- **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corregido – El tiempo de juego se cuenta una sola vez

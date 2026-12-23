@@ -24,6 +24,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
 | `own_prices.json` | tus precios propios (objetivo precio por hora) |
 | `own_times.json` (4.0.7) | tus propios tiempos para terminar un juego |
+| `rank_hunter.json` (4.3.8) | tiempo de juego total medido y la última respuesta de Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memoria del vigilante y de la alarma de ofertas |
 | `keys_redeemed.json` | claves activadas, **enmascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado del mando móvil |
@@ -47,14 +48,14 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Qué va adónde
 
-- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB y GitHub (búsqueda de actualizaciones).
+- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/Steam Ladder y GitHub (búsqueda de actualizaciones).
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.
 
 ## Secretos
 
 - **Contraseña de Steam:** nunca hace falta, nunca se guarda.
-- **Todos los demás secretos** (clave API, emparejamiento del móvil, clave de IA, clave de IsThereAnyDeal/SteamGridDB, inicio de sesión de Steam recordado): en `config.json`, cifrados con AES-256-GCM (`sia1:…`). La clave maestra está en la bóveda del sistema (Windows DPAPI, llavero de macOS, Secret Service de Linux) o, sin ella, en un archivo de clave que solo tú puedes leer (`master_key.json`). El registro oculta claves, cookies y códigos automáticamente.
+- **Todos los demás secretos** (clave API, emparejamiento del móvil, clave de IA, clave de IsThereAnyDeal/SteamGridDB/Steam Ladder, inicio de sesión de Steam recordado): en `config.json`, cifrados con AES-256-GCM (`sia1:…`). La clave maestra está en la bóveda del sistema (Windows DPAPI, llavero de macOS, Secret Service de Linux) o, sin ella, en un archivo de clave que solo tú puedes leer (`master_key.json`). El registro oculta claves, cookies y códigos automáticamente.
 - **PC o cuenta nuevos (3.7.9):** *Ajustes → Cifrado y traslado → Crear paquete de traslado*, elige una contraseña, copia la carpeta de datos y el paquete, y luego *Importar paquete de traslado* en el nuevo PC.
 - No compartas `config.json` ni capturas de los ajustes.
 

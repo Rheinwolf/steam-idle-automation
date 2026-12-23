@@ -126,6 +126,25 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |
+| `rank_card` | مفعّل | إظهار صياد الترتيب في صفحة الإحصاءات (4.3.8) |
+| `rank_goal_mode` | `list` | الأهداف: `list` = من قائمة / `step` = كل عدد من الساعات |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | قائمة الأهداف. مفصولة بفاصلة منقوطة، ويمكن كتابة 50k. مع اسم يصبح منافسًا: Friend = 40k. المنافسون يُحتسبون في الوضعين. |
+| `rank_step_hours` | 2000 | هدف كل … ساعة |
+| `rank_step_rows` | 5 | كم هدفًا يظهر |
+| `rank_clock` | `seconds` | العد التنازلي: `seconds` = حتى الثانية / `minutes` = حتى الدقيقة / `days` = بالأيام |
+| `rank_titles` | مفعّل | إظهار لقبي |
+| `rank_pace` | `auto` | الوتيرة: `auto` = تلقائي / `measured` = قياس التطبيق / `two_weeks` = آخر أسبوعين حسب Steam / `plan` = أفضل حالة (كل الأماكن على مدار الساعة) |
+| `rank_window_days` | 7 | القياس على آخر … يومًا |
+| `rank_min_hours` | 12 | الوثوق بالقياس بعد … ساعة |
+| `rank_history_days` | 0 | الاحتفاظ بالسجل المقاس … يومًا. 0 = إلى الأبد. السجل رقم واحد كل ساعة، ثم رقم واحد كل يوم. |
+| `rank_count_free` | مفعّل | احتساب الألعاب المجانية |
+| `rank_count_apps` | مفعّل | احتساب البرامج |
+| `rank_count_family` | معطّل | احتساب ألعاب العائلة المستعارة |
+| `rank_ladder` | معطّل | سؤال Steam Ladder عن مركزي. يرسل معرّف Steam ومفتاحك إلى steamladder.com ولا شيء غير ذلك. كل ما سبق يعمل بدونه. |
+| `ladder_key` | فارغ | مفتاح Steam Ladder. يأتي من حسابك على steamladder.com. يُحفظ مشفّرًا. |
+| `rank_ladder_area` | `country` | إظهار المنافسين من: `country` = بلدي / `world` = العالم كله |
+| `rank_ladder_hours` | 24 | السؤال مجددًا بعد … ساعة. 0 = بالزر فقط. يحدّث Steam Ladder نفسه كل 8 ساعات تقريبًا. |
+| `rank_ladder_rows` | 5 | كم منافسًا يظهر |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |
@@ -155,6 +174,9 @@
 | `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (3.5.2) |
 | `catalog_cache` | معطّل | تخزين النتائج مؤقتًا لكل تطبيق على Steam، لا لمكتبتك فقط (3.6.2) |
 | `cache_dir` | فارغ | مجلد خاص لكل الذاكرات المؤقتة؛ فارغ = `<مجلد البيانات>\cache` (3.6.2) |
+| `log_dir` | فارغ | مجلد خاص بملفات السجل؛ فارغ = مجلد البيانات (4.2.6) |
+| `move_compare` | `content` | طريقة مقارنة النسخة المنقولة: `content` (المحتوى) أو `size` (الحجم) (4.2.6) |
+| `move_originals` | `delete` | الأصول بعد النقل: `delete` (حذف) أو `keep` (إبقاء) (4.2.6) |
 | `achievements_order` | `progress` | الترتيب |
 
 ## Free Packages

@@ -126,6 +126,25 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
+| `rank_card` | açık | Sıralama avcısını istatistik sayfasında göster (4.3.8) |
+| `rank_goal_mode` | `list` | Hedefler: `list` = listeden / `step` = belirli saatte bir |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Hedef listesi. Noktalı virgülle ayrılır, 50k da olur. Ad verirsen rakip olur: Arkadaş = 40k. Rakipler iki kipte de sayılır. |
+| `rank_step_hours` | 2000 | Her … saatte bir hedef |
+| `rank_step_rows` | 5 | Kaç tanesi gösterilsin |
+| `rank_clock` | `seconds` | Geri sayım: `seconds` = saniyesine kadar / `minutes` = dakikasına kadar / `days` = gün olarak |
+| `rank_titles` | açık | Unvanımı göster |
+| `rank_pace` | `auto` | Tempo: `auto` = otomatik / `measured` = uygulamanın ölçtüğü / `two_weeks` = Steam'e göre son iki hafta / `plan` = en iyi durum (tüm yerler gece gündüz) |
+| `rank_window_days` | 7 | Son … günü ölç |
+| `rank_min_hours` | 12 | Ölçüme … saat sonra güven |
+| `rank_history_days` | 0 | Ölçülen geçmişi … gün sakla. 0 = sonsuza dek. Geçmiş saatte bir sayıdır, sonra günde bir. |
+| `rank_count_free` | açık | Ücretsiz oyunları say |
+| `rank_count_apps` | açık | Programları say |
+| `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
+| `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. |
+| `ladder_key` | boş | Steam Ladder anahtarı. steamladder.com hesabından gelir. Şifrelenmiş olarak saklanır. |
+| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
+| `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
+| `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |
@@ -155,6 +174,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (3.6.2) |
+| `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (4.2.6) |
+| `move_compare` | `content` | taşınan kopya nasıl karşılaştırılır: `content` (içerik) veya `size` (boyut) (4.2.6) |
+| `move_originals` | `delete` | taşımadan sonra asıllar: `delete` (sil) veya `keep` (sakla) (4.2.6) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

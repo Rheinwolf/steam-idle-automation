@@ -275,6 +275,57 @@ class SettingsPageTest(unittest.TestCase):
             self.pump(1, lambda: not part._reading)
             cache_store.close_all()
 
+    def test_folders(self):
+        """v4.2.6: every folder in one group; backups move at once, the rest with a restart."""
+        from steam_idle import config as cfg, folder_desk, folder_move as fm, window_choice
+        from steam_idle.qt_ui import part_cache as pc, part_folders as pf
+        for lang in LANGS:
+            text = folder_desk.taken_text(Translator(lang), mock.Mock(taken=lambda: [fm.DATA, fm.CACHE]))
+            self.assertEqual(len(pc.three_answers(text)), 3, lang)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = os.path.realpath(tmp)          # Windows may name it "RUNNER~1", the page shows the full name
+            old, new = Path(tmp) / "old", Path(tmp) / "new"
+            (old / "620").mkdir(parents=True)
+            (old / "620" / "save.zip").write_bytes(b"1234")
+            new.mkdir()
+            self.s.savegame_dir = str(old)
+            self.page.open("cache")
+            self.page.pages["cache"].parts()["cache_place"].layout()
+            self.page.open("folders")
+            part = self.page.pages["folders"].parts()["folders"]
+            part.desk._save = self.saved.append
+            self.assertEqual(set(part.rows), set(fm.PLACES))
+            self.assertFalse(part.apply.isEnabled())
+            with mock.patch.object(part, "pick_folder", return_value=str(new)):
+                part.browse(fm.SAVES)
+            self.assertTrue(part.apply.isEnabled())
+            self.assertIn(str(new), part.rows[fm.SAVES][2].text())
+            with mock.patch.object(pf, "ask", return_value=False):
+                part.confirm()
+            self.assertTrue((old / "620" / "save.zip").is_file())       # asked, not confirmed: nothing happens
+            with mock.patch.object(pf, "ask", return_value=True) as question:
+                part.confirm()
+            self.assertIn(str(new), question.call_args.args[1])
+            self.pump(5, lambda: not part.desk.busy)
+            now = Path(self.s.savegame_dir)
+            self.assertTrue(now.is_relative_to(new))
+            self.assertEqual((now / "620" / "save.zip").read_bytes(), b"1234")
+            self.assertFalse((old / "620" / "save.zip").exists())
+            self.assertTrue(self.saved)
+            self.assertEqual(part.desk.targets, {})
+
+            part._do(part.desk.choose, fm.CACHE, new / "c")
+            plan = part.desk.plan()
+            self.assertTrue(plan.restart)
+            with mock.patch.object(self.win.updates, "restart") as restart:
+                part._done(folder_desk.RESTART)
+                restart.assert_called_once_with(window_choice.restart_command())
+            with mock.patch.object(self.win.live, "tied_up", return_value=True), \
+                    mock.patch.object(pf, "tell") as tell, mock.patch.object(part.desk, "start") as start:
+                part.confirm()
+                self.assertEqual(tell.call_args.args[1], self.win.t("fold_busy"))
+                start.assert_not_called()
+
     def test_catalog_block(self):
         from steam_idle import cache_store, config as cfg
         from steam_idle.qt_ui import part_catalog as pcat

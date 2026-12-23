@@ -24,6 +24,7 @@
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `own_times.json` (4.0.7) | 你自己填写的通关时间 |
+| `rank_hunter.json` (4.3.8) | 测得的总游戏时间和 Steam Ladder 的最后一次回复 |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
@@ -47,14 +48,14 @@
 
 ## 数据流向
 
-- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB 和 GitHub（检查更新）。
+- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB/Steam Ladder 和 GitHub（检查更新）。
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
 
 ## 机密信息
 
 - **Steam 密码：** 从不需要，从不保存。
-- **其他所有机密**（API 密钥、手机配对、AI 密钥、IsThereAnyDeal/SteamGridDB 密钥、记住的 Steam 登录）：保存在 `config.json` 中，用 AES-256-GCM 加密（`sia1:…`）。主密钥位于系统保险库（Windows DPAPI、macOS 钥匙串、Linux Secret Service），没有保险库时位于只有你可读的密钥文件（`master_key.json`）。日志会自动隐藏密钥、Cookie 和代码。
+- **其他所有机密**（API 密钥、手机配对、AI 密钥、IsThereAnyDeal/SteamGridDB/Steam Ladder 密钥、记住的 Steam 登录）：保存在 `config.json` 中，用 AES-256-GCM 加密（`sia1:…`）。主密钥位于系统保险库（Windows DPAPI、macOS 钥匙串、Linux Secret Service），没有保险库时位于只有你可读的密钥文件（`master_key.json`）。日志会自动隐藏密钥、Cookie 和代码。
 - **新电脑或新账户（3.7.9）：** *设置 → 加密与迁移 → 创建迁移包*，选择密码，复制数据文件夹和迁移包，然后在新电脑上 *导入迁移包*。
 - 不要分享 `config.json` 或设置的截图。
 

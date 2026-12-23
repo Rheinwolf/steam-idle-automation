@@ -126,6 +126,25 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
+| `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
+| `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標清單. 用分號分隔,也可以寫 50k。加上名字就成了對手:Friend = 40k。對手在兩種方式中都有效。 |
+| `rank_step_hours` | 2000 | 每 … 小時一個目標 |
+| `rank_step_rows` | 5 | 顯示幾個 |
+| `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
+| `rank_titles` | 開 | 顯示我的稱號 |
+| `rank_pace` | `auto` | 速度: `auto` = 自動 / `measured` = 由應用程式測量 / `two_weeks` = Steam 的最近兩週 / `plan` = 最佳情況(所有位置全天執行) |
+| `rank_window_days` | 7 | 測量最近 … 天 |
+| `rank_min_hours` | 12 | … 小時後信任測量 |
+| `rank_history_days` | 0 | 測量歷史保留 … 天. 0 = 永久。歷史是每小時一個數字,之後每天一個。 |
+| `rank_count_free` | 開 | 計入免費遊戲 |
+| `rank_count_apps` | 開 | 計入軟體 |
+| `rank_count_family` | 關 | 計入從家庭借來的遊戲 |
+| `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 |
+| `ladder_key` | 空白 | Steam Ladder 金鑰. 來自你在 steamladder.com 的帳號。加密儲存。 |
+| `rank_ladder_area` | `country` | 對手來自: `country` = 我的國家 / `world` = 全世界 |
+| `rank_ladder_hours` | 24 | … 小時後再次詢問. 0 = 僅用按鈕。Steam Ladder 自身大約每 8 小時更新一次。 |
+| `rank_ladder_rows` | 5 | 顯示幾個對手 |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |
@@ -155,6 +174,9 @@
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
 | `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (3.6.2) |
+| `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (4.2.6) |
+| `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

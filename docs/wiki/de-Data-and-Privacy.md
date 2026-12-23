@@ -24,6 +24,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
 | `own_prices.json` | deine eigenen Preise (Ziel Preis pro Stunde) |
 | `own_times.json` (4.0.7) | deine eigenen Durchspielzeiten |
+| `rank_hunter.json` (4.3.8) | gemessene Gesamtspielzeit und die letzte Antwort von Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | Gedächtnis von Wächter und Schnäppchen-Alarm |
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
@@ -47,14 +48,14 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 
 ## Was geht wohin
 
-- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB und GitHub (Update-Prüfung).
+- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB/Steam Ladder und GitHub (Update-Prüfung).
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
 
 ## Geheimnisse
 
 - **Steam-Passwort:** nie gebraucht, nie gespeichert.
-- **Alle anderen Geheimnisse** (API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal/SteamGridDB-Schlüssel, gemerkte Steam-Anmeldung): in `config.json`, mit AES-256-GCM verschlüsselt (`sia1:…`). Der Hauptschlüssel liegt im Tresor des Systems (Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service) oder, ohne Tresor, in einer nur für dich lesbaren Schlüsseldatei (`master_key.json`). Das Log versteckt Keys, Cookies und Codes automatisch.
+- **Alle anderen Geheimnisse** (API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal/SteamGridDB/Steam Ladder-Schlüssel, gemerkte Steam-Anmeldung): in `config.json`, mit AES-256-GCM verschlüsselt (`sia1:…`). Der Hauptschlüssel liegt im Tresor des Systems (Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service) oder, ohne Tresor, in einer nur für dich lesbaren Schlüsseldatei (`master_key.json`). Das Log versteckt Keys, Cookies und Codes automatisch.
 - **Neuer PC oder neues Konto (3.7.9):** *Einstellungen → Verschlüsselung & Umzug → Umzugspaket erstellen*, Passwort wählen, Datenordner und Paket kopieren, dann auf dem neuen PC *Umzugspaket importieren*.
 - Teile `config.json` oder Screenshots der Einstellungen nicht.
 

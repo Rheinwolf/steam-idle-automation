@@ -24,6 +24,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (4.0.7) | i tuoi tempi per finire un gioco |
+| `rank_hunter.json` (4.3.8) | tempo di gioco totale misurato e ultima risposta di Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
@@ -47,14 +48,14 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 
 ## Cosa va dove
 
-- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB e GitHub (controllo aggiornamenti).
+- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB/Steam Ladder e GitHub (controllo aggiornamenti).
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 
 ## Segreti
 
 - **Password di Steam:** mai necessaria, mai salvata.
-- **Tutti gli altri segreti** (chiave API, abbinamento del telefono, chiave IA, chiave IsThereAnyDeal/SteamGridDB, accesso Steam memorizzato): in `config.json`, cifrati con AES-256-GCM (`sia1:…`). La chiave principale sta nella cassaforte del sistema (Windows DPAPI, portachiavi di macOS, Secret Service di Linux) oppure, senza, in un file di chiave leggibile solo da te (`master_key.json`). Il registro nasconde automaticamente chiavi, cookie e codici.
+- **Tutti gli altri segreti** (chiave API, abbinamento del telefono, chiave IA, chiave IsThereAnyDeal/SteamGridDB/Steam Ladder, accesso Steam memorizzato): in `config.json`, cifrati con AES-256-GCM (`sia1:…`). La chiave principale sta nella cassaforte del sistema (Windows DPAPI, portachiavi di macOS, Secret Service di Linux) oppure, senza, in un file di chiave leggibile solo da te (`master_key.json`). Il registro nasconde automaticamente chiavi, cookie e codici.
 - **Nuovo PC o account (3.7.9):** *Impostazioni → Cifratura e trasloco → Crea pacchetto di trasloco*, scegli una password, copia la cartella dei dati e il pacchetto, poi *Importa pacchetto di trasloco* sul nuovo PC.
 - Non condividere `config.json` né screenshot delle impostazioni.
 

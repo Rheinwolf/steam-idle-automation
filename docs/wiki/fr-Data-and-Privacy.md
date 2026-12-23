@@ -24,6 +24,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `first_seen.json` | première apparition d'un jeu (protection remboursement) |
 | `own_prices.json` | vos propres prix (cible prix par heure) |
 | `own_times.json` (4.0.7) | vos propres temps de jeu pour finir un jeu |
+| `rank_hunter.json` (4.3.8) | temps de jeu total mesuré et dernière réponse de Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | mémoire du veilleur et de l'alerte promo |
 | `keys_redeemed.json` | clés activées, **masquées** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
@@ -47,14 +48,14 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 
 ## Ce qui va où
 
-- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB et GitHub (vérification des mises à jour).
+- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB/Steam Ladder et GitHub (vérification des mises à jour).
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 
 ## Secrets
 
 - **Mot de passe Steam :** jamais nécessaire, jamais stocké.
-- **Tous les autres secrets** (clé API, appairage du téléphone, clé IA, clé IsThereAnyDeal/SteamGridDB, connexion Steam mémorisée) : dans `config.json`, chiffrés en AES-256-GCM (`sia1:…`). La clé maîtresse est dans le coffre du système (Windows DPAPI, trousseau macOS, Secret Service Linux) ou, à défaut, dans un fichier de clé lisible par vous seul (`master_key.json`). Le journal masque automatiquement clés, cookies et codes.
+- **Tous les autres secrets** (clé API, appairage du téléphone, clé IA, clé IsThereAnyDeal/SteamGridDB/Steam Ladder, connexion Steam mémorisée) : dans `config.json`, chiffrés en AES-256-GCM (`sia1:…`). La clé maîtresse est dans le coffre du système (Windows DPAPI, trousseau macOS, Secret Service Linux) ou, à défaut, dans un fichier de clé lisible par vous seul (`master_key.json`). Le journal masque automatiquement clés, cookies et codes.
 - **Nouveau PC ou compte (3.7.9) :** *Paramètres → Chiffrement & transfert → Créer un paquet de transfert*, choisissez un mot de passe, copiez le dossier de données et le paquet, puis *Importer un paquet de transfert* sur le nouveau PC.
 - Ne partagez ni `config.json` ni des captures d'écran des paramètres.
 

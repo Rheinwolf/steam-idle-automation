@@ -9,6 +9,20 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.8] – 2026-12-23
+
+### Novo – Caçador de ranking
+- **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
+- **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
+- **Posição no país e no mundo (opcional):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito.
+
+## [4.2.6] – 2026-12-22
+
+### Novo – Um só lugar para todas as pastas
+- **Cada pasta em seu próprio lugar:** configurações e progresso, caches, imagens da loja, cópias de jogos salvos, capturas de tela e registros ficam em uma única visão geral. Cada uma pode ter seu próprio lugar, ou tudo vai para uma só pasta. *Padrão* traz cada uma de volta a qualquer momento.
+- **Copiar, comparar e só então apagar:** escolha os novos lugares e confirme. O programa copia cada arquivo, compara a cópia com o original e só depois apaga o original. Se algo der errado, tudo fica onde estava. Para configurações e caches o programa reinicia uma vez; os jogos em execução continuam.
+- **Pronto para uma reinstalação:** se a pasta escolhida já tiver configurações ou caches do programa, ele pergunta se deve usá-los ou deixá-los de lado. Assim, caches em outra unidade podem ser usados de novo depois de reinstalar o Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigido – O tempo de jogo é contado uma só vez

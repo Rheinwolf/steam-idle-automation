@@ -4,6 +4,18 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.3.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_rank_hunter.py`)
+
+## [4.2.6] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Fixed – Playtime is counted once

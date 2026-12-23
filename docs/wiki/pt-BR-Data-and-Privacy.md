@@ -24,6 +24,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
+| `rank_hunter.json` (4.3.8) | tempo de jogo total medido e a última resposta do Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
@@ -47,14 +48,14 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 
 ## O que vai para onde
 
-- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB e GitHub (verificação de atualizações).
+- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/Steam Ladder e GitHub (verificação de atualizações).
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
 
 ## Segredos
 
 - **Senha da Steam:** nunca necessária, nunca salva.
-- **Todos os outros segredos** (chave de API, pareamento do celular, chave de IA, chave do IsThereAnyDeal/SteamGridDB, login da Steam lembrado): no `config.json`, criptografados com AES-256-GCM (`sia1:…`). A chave mestra fica no cofre do sistema (Windows DPAPI, chaveiro do macOS, Secret Service do Linux) ou, sem cofre, em um arquivo de chave que só você consegue ler (`master_key.json`). O log oculta chaves, cookies e códigos automaticamente.
+- **Todos os outros segredos** (chave de API, pareamento do celular, chave de IA, chave do IsThereAnyDeal/SteamGridDB/Steam Ladder, login da Steam lembrado): no `config.json`, criptografados com AES-256-GCM (`sia1:…`). A chave mestra fica no cofre do sistema (Windows DPAPI, chaveiro do macOS, Secret Service do Linux) ou, sem cofre, em um arquivo de chave que só você consegue ler (`master_key.json`). O log oculta chaves, cookies e códigos automaticamente.
 - **Novo PC ou conta (3.7.9):** *Configurações → Criptografia e mudança → Criar pacote de mudança*, escolha uma senha, copie a pasta de dados e o pacote e depois use *Importar pacote de mudança* no novo PC.
 - Não compartilhe o `config.json` nem capturas de tela das configurações.
 

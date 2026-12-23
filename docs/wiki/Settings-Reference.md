@@ -126,6 +126,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
+| `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
+| `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | List of goals. Separated by semicolons, 50k is fine. A name makes it a rival: Friend = 40k. Rivals count in both modes. |
+| `rank_step_hours` | 2000 | A goal every … hours |
+| `rank_step_rows` | 5 | How many of them to show |
+| `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
+| `rank_titles` | on | Show my rank title |
+| `rank_pace` | `auto` | Pace: `auto` = automatic / `measured` = measured by the app / `two_weeks` = Steam's last two weeks / `plan` = best case (all slots around the clock) |
+| `rank_window_days` | 7 | Measure over the last … days |
+| `rank_min_hours` | 12 | Trust the measurement after … hours |
+| `rank_history_days` | 0 | Keep the measured history for … days. 0 = forever. The history is one number an hour, later one a day. |
+| `rank_count_free` | on | Count free games |
+| `rank_count_apps` | on | Count programs |
+| `rank_count_family` | off | Count borrowed family games |
+| `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. |
+| `ladder_key` | empty | Steam Ladder key. Comes from your account on steamladder.com. It is stored encrypted. |
+| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `world` = the whole world |
+| `rank_ladder_hours` | 24 | Ask again after … hours. 0 = only with the button. Steam Ladder itself updates about every 8 hours. |
+| `rank_ladder_rows` | 5 | How many rivals to show |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -155,6 +174,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_count_steam` | on | count like the Steam profile (3.5.2) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (3.6.2) |
 | `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (3.6.2) |
+| `log_dir` | empty | own folder for the log files; empty = data folder (4.2.6) |
+| `move_compare` | `content` | how a moved copy is compared: `content` or `size` (4.2.6) |
+| `move_originals` | `delete` | originals after a move: `delete` or `keep` (4.2.6) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

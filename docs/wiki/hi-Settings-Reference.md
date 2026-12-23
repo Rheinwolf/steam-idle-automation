@@ -126,6 +126,25 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
+| `rank_card` | चालू | आँकड़ों के पेज पर रैंक शिकारी दिखाएँ (4.3.8) |
+| `rank_goal_mode` | `list` | लक्ष्य: `list` = सूची से / `step` = हर कुछ घंटों पर |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | लक्ष्यों की सूची. सेमीकोलन से अलग करें, 50k भी चलेगा। नाम देने पर वह प्रतिद्वंद्वी बनता है: Friend = 40k। प्रतिद्वंद्वी दोनों तरीकों में गिने जाते हैं। |
+| `rank_step_hours` | 2000 | हर … घंटे पर एक लक्ष्य |
+| `rank_step_rows` | 5 | कितने दिखाएँ |
+| `rank_clock` | `seconds` | उलटी गिनती: `seconds` = सेकंड तक / `minutes` = मिनट तक / `days` = दिनों में |
+| `rank_titles` | चालू | मेरी उपाधि दिखाएँ |
+| `rank_pace` | `auto` | रफ़्तार: `auto` = अपने आप / `measured` = ऐप का माप / `two_weeks` = Steam के पिछले दो हफ़्ते / `plan` = सबसे अच्छी स्थिति (सभी जगहें चौबीसों घंटे) |
+| `rank_window_days` | 7 | पिछले … दिनों का माप लें |
+| `rank_min_hours` | 12 | … घंटे बाद माप पर भरोसा करें |
+| `rank_history_days` | 0 | मापा गया इतिहास … दिन रखें. 0 = हमेशा। इतिहास हर घंटे एक संख्या है, बाद में हर दिन एक। |
+| `rank_count_free` | चालू | मुफ़्त गेम गिनें |
+| `rank_count_apps` | चालू | सॉफ़्टवेयर गिनें |
+| `rank_count_family` | बंद | परिवार से उधार लिए गेम गिनें |
+| `rank_ladder` | बंद | मेरा स्थान Steam Ladder से पूछें. केवल आपकी Steam ID और कुंजी steamladder.com को भेजता है। ऊपर का सब कुछ इसके बिना भी चलता है। |
+| `ladder_key` | खाली | Steam Ladder कुंजी. steamladder.com पर आपके खाते से मिलती है। यह एन्क्रिप्ट करके सहेजी जाती है। |
+| `rank_ladder_area` | `country` | प्रतिद्वंद्वी दिखाएँ: `country` = मेरे देश से / `world` = पूरी दुनिया से |
+| `rank_ladder_hours` | 24 | … घंटे बाद फिर पूछें. 0 = केवल बटन से। Steam Ladder खुद लगभग हर 8 घंटे में अपडेट होता है। |
+| `rank_ladder_rows` | 5 | कितने प्रतिद्वंद्वी दिखाएँ |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -155,6 +174,9 @@
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |
 | `cache_dir` | खाली | सभी कैश के लिए अलग फ़ोल्डर; खाली = `<डेटा फ़ोल्डर>\cache` (3.6.2) |
+| `log_dir` | खाली | लॉग फ़ाइलों का अलग फ़ोल्डर; खाली = डेटा फ़ोल्डर (4.2.6) |
+| `move_compare` | `content` | ले जाई गई कॉपी की तुलना: `content` (सामग्री) या `size` (आकार) (4.2.6) |
+| `move_originals` | `delete` | ले जाने के बाद मूल फ़ाइलें: `delete` (हटाएँ) या `keep` (रखें) (4.2.6) |
 | `achievements_order` | `progress` | क्रम |
 
 ## Free Packages

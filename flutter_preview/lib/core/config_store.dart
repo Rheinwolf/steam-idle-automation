@@ -214,6 +214,9 @@ class AppConfig {
     this.debugShowInWindow = false,
     this.logRotateMb = 10,
     this.logKeepFiles = 3,
+    this.logDir = '', // v4.2.6: '' = data folder
+    this.moveCompare = 'content',
+    this.moveOriginals = 'delete',
     // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
     this.uiOsdSafe = false,
@@ -528,6 +531,11 @@ class AppConfig {
 
   /// Old log parts kept after a split (0 = keep all of them).
   final int logKeepFiles;
+  final String logDir, moveCompare, moveOriginals;
+
+  /// steam_idle.log, in the data folder or in the folder chosen for it.
+  String get logFilePath =>
+      '${CacheDir.check(logDir, dataDirPath) ?? dataDirPath}${Platform.pathSeparator}steam_idle.log';
 
   final String uiTheme;
   final bool uiOsdSafe;
@@ -988,6 +996,9 @@ class ConfigStore {
             debugShowInWindow: raw['debug_show_in_window'] == true,
             logRotateMb: _toInt(raw['log_rotate_mb'], 10).clamp(0, 10000),
             logKeepFiles: _toInt(raw['log_keep_files'], 3).clamp(0, 999),
+            logDir: '${raw['log_dir'] ?? ''}'.trim(),
+            moveCompare: _choice(raw['move_compare'], const ['content', 'size'], 'content'),
+            moveOriginals: _choice(raw['move_originals'], const ['delete', 'keep'], 'delete'),
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,
             uiOsdSidebarPad: _toDouble(raw['ui_osd_sidebar_pad'], 240.0).clamp(100.0, 380.0),

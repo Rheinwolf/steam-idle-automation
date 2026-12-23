@@ -9,6 +9,20 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.8] – 2026-12-23
+
+### Nieuw – Ranglijstjager
+- **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
+- **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
+- **Plaats in het land en de wereld (optioneel):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo.
+
+## [4.2.6] – 2026-12-22
+
+### Nieuw – Eén plek voor alle mappen
+- **Elke map op zijn eigen plek:** instellingen en voortgang, caches, winkelafbeeldingen, back-ups van savegames, screenshots en logbestanden staan in één overzicht. Elk kan een eigen plek hebben, of alles gaat in één map. *Standaard* haalt elk ervan op elk moment terug.
+- **Kopiëren, vergelijken en pas dan wissen:** kies de nieuwe plekken en bevestig. Het programma kopieert elk bestand, vergelijkt de kopie met het origineel en wist het origineel pas daarna. Gaat er iets mis, dan blijft alles waar het was. Voor instellingen en caches start het programma één keer opnieuw; lopende games gaan door.
+- **Klaar voor een nieuwe installatie:** staan er in de gekozen map al instellingen of caches van het programma, dan vraagt het of het die moet gebruiken of opzij moet leggen. Zo zijn caches op een andere schijf na een nieuwe installatie van Windows weer te gebruiken.
+
 ## [4.2.5] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld

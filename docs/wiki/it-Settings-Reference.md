@@ -126,6 +126,25 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
+| `rank_card` | sì | Mostra il cacciatore di classifica nella pagina delle statistiche (4.3.8) |
+| `rank_goal_mode` | `list` | Traguardi: `list` = da un elenco / `step` = ogni tot ore |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Elenco dei traguardi. Separati da punto e virgola, va bene anche 50k. Con un nome diventa un rivale: Amico = 40k. I rivali contano in entrambi i modi. |
+| `rank_step_hours` | 2000 | Un traguardo ogni … ore |
+| `rank_step_rows` | 5 | Quanti mostrarne |
+| `rank_clock` | `seconds` | Conto alla rovescia: `seconds` = al secondo / `minutes` = al minuto / `days` = in giorni |
+| `rank_titles` | sì | Mostra il mio titolo |
+| `rank_pace` | `auto` | Ritmo: `auto` = automatico / `measured` = misurato dall'app / `two_weeks` = ultime due settimane secondo Steam / `plan` = caso migliore (tutti i posti giorno e notte) |
+| `rank_window_days` | 7 | Misura sugli ultimi … giorni |
+| `rank_min_hours` | 12 | Fidati della misura dopo … ore |
+| `rank_history_days` | 0 | Conserva la cronologia misurata per … giorni. 0 = per sempre. La cronologia è un numero all'ora, poi uno al giorno. |
+| `rank_count_free` | sì | Conta i giochi gratuiti |
+| `rank_count_apps` | sì | Conta i programmi |
+| `rank_count_family` | no | Conta i giochi presi in prestito dalla famiglia |
+| `rank_ladder` | no | Chiedi il mio posto a Steam Ladder. Invia il tuo ID Steam e la tua chiave a steamladder.com, nient'altro. Tutto il resto qui sopra funziona anche senza. |
+| `ladder_key` | vuoto | Chiave di Steam Ladder. Viene dal tuo account su steamladder.com. Viene salvata cifrata. |
+| `rank_ladder_area` | `country` | Mostra i rivali: `country` = del mio paese / `world` = di tutto il mondo |
+| `rank_ladder_hours` | 24 | Chiedi di nuovo dopo … ore. 0 = solo con il pulsante. Steam Ladder si aggiorna circa ogni 8 ore. |
+| `rank_ladder_rows` | 5 | Quanti rivali mostrare |
 
 ## Obiettivi
 | Chiave | Predefinito | Significato |
@@ -155,6 +174,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (3.6.2) |
+| `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (4.2.6) |
+| `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (4.2.6) |
+| `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (4.2.6) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

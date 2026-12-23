@@ -24,6 +24,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `own_times.json` (4.0.7) | your own playthrough times |
+| `rank_hunter.json` (4.3.8) | measured total playtime and the last answer of Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
@@ -47,14 +48,14 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 ## What goes where
 
-- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB and GitHub (update check).
+- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/Steam Ladder and GitHub (update check).
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
 
 ## Secrets
 
 - **Steam password:** never needed, never stored.
-- **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal/SteamGridDB key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
+- **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal/SteamGridDB/Steam Ladder key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
 - **New PC or account (3.7.9):** *Settings → Encryption & transfer → Create transfer package*, choose a password, copy the data folder and the package, then *Import transfer package* on the new PC.
 - Don't share `config.json` or screenshots of the settings.
 
