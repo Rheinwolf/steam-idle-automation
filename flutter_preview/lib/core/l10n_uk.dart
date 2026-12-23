@@ -3174,4 +3174,7 @@ const Map<String, String> ukTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Одна фонова гра зараз поступається місцем.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Фонові ігри призупинено, доки ви її не закриєте.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} призупиняється, поступається місцем вашій грі й потім продовжує.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Скопійовано й перевірено. Видалення старих файлів: {done} з {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Список змін',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'що змінилося в кожній версії цієї програми, вашою мовою. Завантажується з GitHub у фоні, щойно виходить нова версія; показується одразу, навіть без інтернету.',
 };

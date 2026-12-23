@@ -23,6 +23,7 @@ class ChangeLogView extends StatefulWidget {
     required this.installed,
     required this.upto,
     required this.load,
+    this.stored,
     this.releases = const [],
   });
 
@@ -32,6 +33,9 @@ class ChangeLogView extends StatefulWidget {
   /// The version that is offered; everything above [installed] counts as new.
   final String upto;
   final Future<ChangeLog> Function() load;
+
+  /// v4.5.6: what the cache holds; shown until [load] has the newest.
+  final Future<ChangeLog?> Function()? stored;
   final List<UpdateInfo> releases;
 
   @override
@@ -49,6 +53,9 @@ class _ChangeLogViewState extends State<ChangeLogView> {
   @override
   void initState() {
     super.initState();
+    widget.stored?.call().then((log) {
+      if (mounted && log != null && _log == null) setState(() => _log = log);
+    }, onError: (Object _) {}); // then it is loaded
     widget.load().catchError((Object _) {
       return ChangeLog(
           entries: ChangeLogs.withReleases(const [], widget.releases, widget.upto), english: true, offline: true);

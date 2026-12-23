@@ -3174,4 +3174,7 @@ const Map<String, String> arTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'لعبة خاملة تفسح المكان الآن.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'يتوقف التشغيل الخامل مؤقتًا حتى تغلقها.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} تتوقف مؤقتًا وتفسح المكان للعبتك ثم تستمر.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'تم النسخ والمقارنة. حذف الملفات القديمة: {done} من {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'سجل التغييرات',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'ما تغيّر في كل إصدار من هذا البرنامج، بلغتك. يُحمَّل من GitHub في الخلفية فور صدور إصدار جديد؛ ويظهر فورًا وحتى بدون إنترنت.',
 };

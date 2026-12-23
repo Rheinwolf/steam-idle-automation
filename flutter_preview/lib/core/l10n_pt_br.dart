@@ -3174,4 +3174,7 @@ const Map<String, String> ptBrTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Um jogo em idle está cedendo a vaga.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'O idle pausa agora até você fechá-lo.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} pausa, cede a vaga ao seu jogo e continua depois.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copiado e comparado. Excluindo os arquivos antigos: {done} de {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Registro de alterações',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'o que mudou em cada versão deste programa, no seu idioma. Carregado do GitHub em segundo plano assim que há uma nova versão; aparece na hora e também sem internet.',
 };

@@ -3194,4 +3194,7 @@ const Map<String, String> enTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'An idle game is making room.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Idling pauses now until you close it.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} pauses, makes room for your own game and continues afterwards.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copied and compared. Deleting the old files: {done} of {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Change log',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'what changed in every version of this program, in your language. Loaded from GitHub in the background as soon as there is a new version; shown at once and also without the internet.',
 };

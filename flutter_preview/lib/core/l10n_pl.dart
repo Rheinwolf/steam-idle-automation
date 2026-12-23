@@ -3174,4 +3174,7 @@ const Map<String, String> plTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Jedna gra w idle zwalnia teraz miejsce.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Idlowanie zatrzymuje się, dopóki jej nie zamkniesz.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} wstrzymuje się, zwalnia miejsce dla twojej gry i potem działa dalej.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Skopiowano i porównano. Usuwanie starych plików: {done} z {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Lista zmian',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'co zmieniło się w każdej wersji tego programu, w Twoim języku. Pobierana w tle z GitHuba, gdy tylko pojawi się nowa wersja; widoczna od razu, także bez internetu.',
 };

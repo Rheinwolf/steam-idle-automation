@@ -3174,4 +3174,7 @@ const Map<String, String> koTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': '방치 중인 게임 하나가 자리를 내줍니다.',
   'Das Idlen pausiert jetzt, bis du es schließt.': '이 게임을 닫을 때까지 방치를 일시 정지합니다.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} 일시 정지, 직접 하는 게임에 자리를 내주고 나중에 계속합니다.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '복사 및 비교 완료. 이전 파일 삭제 중: {done} / {total}개({percent} %)',
+  'Changelog (alle Versionen)': '변경 기록',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '이 프로그램의 모든 버전에서 바뀐 내용을 사용 중인 언어로 보여 줍니다. 새 버전이 나오면 백그라운드에서 GitHub에서 불러오며, 인터넷 없이도 바로 표시됩니다.',
 };

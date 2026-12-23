@@ -13,7 +13,8 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle import config as cfg, folder_move as fm, handoff  # noqa: E402
+from steam_idle import config as cfg, folder_desk as fd, folder_move as fm, handoff  # noqa: E402
+from steam_idle.i18n import Translator  # noqa: E402
 
 SPIC = "store_pictures.db"
 
@@ -97,6 +98,30 @@ class DataFolder(Case):
         self.assertEqual(cfg.load_storage_choice(self.pointer), ("custom", str(self.new)))
         self.assertEqual((result.files, result.left, result.both), (len(before), [], []))
         self.assertIsNone(fm.resume())                              # done once, not again
+
+    def test_the_bar_moves_all_the_time(self):
+        """v4.5.6: it stood at 0 % while thousands of old files were deleted."""
+        for n in range(30):
+            self.write(self.old / f"cache/cover_cache/{n + 1000}.jpg", "small")
+        self.write(self.old / "cache/steam_cache.db", "x" * (3 * fm.CHUNK))
+        (self.old / "steam_login_profile/Default/never a file/in here").mkdir(parents=True)
+        for compare in fm.COMPARE:
+            with self.subTest(compare=compare):
+                seen = []
+                mover = fm.Mover([fm.Step(fm.CACHE, self.old / "cache", self.top / compare)], compare=compare,
+                                 originals="keep", report=lambda p: seen.append(p.share))
+                mover.copy()
+                self.assertEqual((seen, seen[-1]), (sorted(seen), 1.0))
+                self.assertGreater(len(set(seen)), 32)            # small files count, the comparison too
+        self.start({fm.DATA: str(self.new)})
+        seen = []
+        result = fm.resume(report=lambda p: seen.append((p.phase, p.share, fd.progress_text(Translator("en"), p))))
+        self.assertIsNone(result.error)
+        gone = [(share, text) for phase, share, text in seen if phase == "delete"]
+        self.assertEqual([s for s, _t in gone], sorted(s for s, _t in gone))
+        self.assertEqual((gone[-1][0], len(set(gone))), (1.0, len(gone)))
+        self.assertTrue(all("Deleting the old files" in text for _s, text in gone))
+        self.assertFalse(self.old.exists())                       # not even the empty folders of the browser
 
     def test_standard_brings_it_back(self):
         before = self.tree(self.old)

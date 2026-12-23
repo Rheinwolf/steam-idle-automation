@@ -3174,4 +3174,7 @@ const Map<String, String> itTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Un gioco in idle fa posto ora.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'L\'idle va in pausa finché non lo chiudi.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} va in pausa, fa posto al tuo gioco e poi riprende.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copiato e confrontato. Eliminazione dei vecchi file: {done} di {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Registro delle modifiche',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'cosa è cambiato in ogni versione di questo programma, nella tua lingua. Caricato da GitHub in background appena c\'è una nuova versione; appare subito, anche senza internet.',
 };

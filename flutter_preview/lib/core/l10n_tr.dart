@@ -3174,4 +3174,7 @@ const Map<String, String> trTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Bekleyen bir oyun şimdi yer açıyor.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Sen kapatana kadar bekletme duraklıyor.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} duraklıyor, kendi oyununa yer açıyor ve sonra devam ediyor.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Kopyalandı ve karşılaştırıldı. Eski dosyalar siliniyor: {done} / {total} (%{percent})',
+  'Changelog (alle Versionen)': 'Değişiklik günlüğü',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'bu programın her sürümünde nelerin değiştiği, kendi dilinizde. Yeni bir sürüm çıkar çıkmaz arka planda GitHub\'dan yüklenir; hemen ve internet olmadan da görünür.',
 };

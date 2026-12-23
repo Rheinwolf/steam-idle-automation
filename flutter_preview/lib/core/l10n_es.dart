@@ -3174,4 +3174,7 @@ const Map<String, String> esTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Un juego en idle deja sitio ahora.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'El idle se pausa hasta que lo cierres.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} se pausa, deja sitio a tu juego y sigue después.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copiado y comparado. Borrando los archivos antiguos: {done} de {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Registro de cambios',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'lo que cambió en cada versión de este programa, en tu idioma. Se carga desde GitHub en segundo plano en cuanto hay una versión nueva; aparece al instante y también sin internet.',
 };

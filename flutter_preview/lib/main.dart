@@ -92,6 +92,7 @@ import 'core/update_permission.dart';
 import 'core/update_watch.dart';
 import 'core/updater.dart';
 import 'core/changelog.dart';
+import 'core/update_texts.dart' show kUpdateDe;
 import 'changelog_view.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
@@ -1706,6 +1707,10 @@ class _PreviewShellState extends State<PreviewShell>
     final same = identical(seen, _updateSeen);
     unawaited(_updateWatch?.looked(_updateOpts, failed: seen == null, building: seen?.building != null, full: !same));
     setState(() => _updateChecking = false);
+    if (seen != null) {
+      unawaited(ChangeLogs.keep(_updateOpts, (seen.offer ?? seen.building)?.version ?? kAppVersion, L10n.language,
+          CacheDir.file(_dataDir, ChangeLogs.cacheFile)));
+    }
     if (same) return; // the newest number is still the one we know
     if (seen == null) {
       DebugLogger.instance.info('update', 'update check failed: $error');
@@ -2366,6 +2371,9 @@ class _PreviewShellState extends State<PreviewShell>
                   installed: kAppVersion,
                   upto: upto,
                   releases: seen.releases,
+                  stored: () => ChangeLogs.stored(
+                      options, upto, L10n.language, CacheDir.file(_dataDir, ChangeLogs.cacheFile),
+                      releases: seen.releases),
                   load: () => ChangeLogs.read(options, upto, L10n.language, CacheDir.file(_dataDir, ChangeLogs.cacheFile),
                       releases: seen.releases),
                 ),
@@ -14107,6 +14115,7 @@ class _PreviewShellState extends State<PreviewShell>
         'steam_tags': 'Tag-Namen (Store-Suche)',
         'workshop_details': 'Workshop-Namen und -Versionen',
         'ach_extras_cache': 'Freischaltzeiten und weltweite Quoten',
+        'changelog_cache': 'Changelog (alle Versionen)',
       }[doc] ??
       doc);
 
@@ -14870,6 +14879,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
   String _cacheDesc(String doc) => tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
+        'changelog_cache': kUpdateDe['cache_desc_changelog_cache']!,
         for (final doc in const ['protondb_cache', 'steam_tags', 'workshop_details']) doc: kFactsDe['cache_desc_$doc']!,
         'steam_catalog':
             'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',

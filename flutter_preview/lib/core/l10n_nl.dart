@@ -3174,4 +3174,7 @@ const Map<String, String> nlTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Een idle-spel maakt nu plaats.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Het idlen pauzeert nu tot je het sluit.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} pauzeert, maakt plaats voor je eigen spel en gaat daarna verder.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Gekopieerd en vergeleken. Oude bestanden verwijderen: {done} van {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Wijzigingenlogboek',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'wat er in elke versie van dit programma is veranderd, in je eigen taal. Wordt op de achtergrond van GitHub geladen zodra er een nieuwe versie is; verschijnt meteen en ook zonder internet.',
 };

@@ -3174,4 +3174,7 @@ const Map<String, String> zhTwTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': '一個掛機遊戲正在讓出位置。',
   'Das Idlen pausiert jetzt, bis du es schließt.': '掛機現已暫停，直到您關閉它。',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} 暫停，為您自己的遊戲讓出位置，之後繼續。',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '已複製並比較。正在刪除舊檔案：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '更新日誌',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '本程式每個版本的更改內容，使用你的語言。一有新版本就在背景從 GitHub 載入；立即顯示，沒有網路也可以。',
 };

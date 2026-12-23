@@ -3174,4 +3174,7 @@ const Map<String, String> ruTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'Одна фоновая игра сейчас уступает место.',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'Фоновые игры приостановлены, пока вы её не закроете.',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} приостанавливается, уступает место вашей игре и затем продолжает.',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Скопировано и проверено. Удаление старых файлов: {done} из {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Список изменений',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'что изменилось в каждой версии этой программы, на вашем языке. Загружается с GitHub в фоне, как только выходит новая версия; показывается сразу, даже без интернета.',
 };

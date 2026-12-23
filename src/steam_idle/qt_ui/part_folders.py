@@ -12,8 +12,9 @@ from PySide6.QtWidgets import QApplication, QLabel, QProgressBar, QVBoxLayout, Q
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, FluentIcon as FIF, MessageBox, ProgressBar, PushButton, StrongBodyLabel
 
-from .. import config as cfg, folder_desk as fd, folder_move as fm, update_auto, window_choice
+from .. import config as cfg, folder_desk as fd, folder_move as fm, update_auto, window_choice, window_memory
 from ..cache_manager import describe_bytes
+from .background import monitors, window_file
 from .common import ask, mnemonic_safe, plain, show_path, tell
 from .part_base import Part
 from .part_cache import three_answers
@@ -188,6 +189,7 @@ def finish_move(app: QApplication) -> Optional[fm.Result]:
     """Before the window is built: finish a move of the settings or caches, with a word of comfort if it takes long."""
     latest: list[fm.Progress] = [fm.Progress()]
     out: list[Any] = []
+    saved = window_memory.load(window_file())       # the file with the place of the window moves along
 
     def report(p: fm.Progress) -> None:
         latest[0] = p
@@ -209,6 +211,14 @@ def finish_move(app: QApplication) -> Optional[fm.Result]:
         for w in (QLabel(t("fold_wait"), box), bar, line):
             lay.addWidget(w)
         box.setFixedWidth(520)
+        box.adjustSize()
+        screens = monitors()
+        if screens:
+            over = window_memory.last_place(saved, screens)
+            x, y, w, h = over
+            size = box.size()
+            box.move(*window_memory.keep_inside(x + (w - size.width()) // 2, y + (h - size.height()) // 2,
+                                                size.width(), size.height(), over, screens))
         box.show()
         while worker.is_alive():
             bar.setValue(round(1000 * latest[0].share))

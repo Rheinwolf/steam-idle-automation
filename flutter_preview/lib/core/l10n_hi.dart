@@ -3174,4 +3174,7 @@ const Map<String, String> hiTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': 'एक आइडल गेम अब जगह दे रहा है।',
   'Das Idlen pausiert jetzt, bis du es schließt.': 'जब तक आप इसे बंद नहीं करते, आइडलिंग रुकी रहेगी।',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} रुकता है, आपके गेम को जगह देता है और बाद में जारी रहता है।',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'कॉपी और तुलना पूरी। पुरानी फ़ाइलें हटाई जा रही हैं: {total} में से {done} ({percent} %)',
+  'Changelog (alle Versionen)': 'बदलाव सूची',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'इस प्रोग्राम के हर संस्करण में क्या बदला, आपकी भाषा में। नया संस्करण आते ही पृष्ठभूमि में GitHub से लोड होता है; तुरंत और बिना इंटरनेट के भी दिखता है।',
 };

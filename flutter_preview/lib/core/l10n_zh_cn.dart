@@ -3174,4 +3174,7 @@ const Map<String, String> zhCnTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': '一个挂机游戏正在让出位置。',
   'Das Idlen pausiert jetzt, bis du es schließt.': '挂机现已暂停，直到您关闭它。',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} 暂停，为您自己的游戏让出位置，之后继续。',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '已复制并比较。正在删除旧文件：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '更新日志',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '本程序每个版本的更改内容，使用你的语言。一有新版本就在后台从 GitHub 加载；立即显示，没有网络也可以。',
 };

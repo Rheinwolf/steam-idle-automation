@@ -152,7 +152,7 @@ class Desk:
 
 # -- words -----------------------------------------------------------------------------------------
 def progress_text(t: Any, p: fm.Progress) -> str:
-    return t("fold_copying", done=p.files, total=p.total_files, percent=round(100 * p.share)) + "\n" + p.name
+    return t("fold_deleting" if p.phase == "delete" else "fold_copying", done=p.files, total=p.total_files, percent=round(100 * p.share)) + "\n" + p.name
 
 
 def question_text(t: Any, plan: fm.Plan, sizes: dict[str, tuple[int, int]], chosen: Any = ()) -> str:

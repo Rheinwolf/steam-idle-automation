@@ -3174,4 +3174,7 @@ const Map<String, String> jaTexts = {
   'Ein Idle-Spiel macht jetzt Platz.': '放置中のゲームが枠を譲ります。',
   'Das Idlen pausiert jetzt, bis du es schließt.': '閉じるまで放置を一時停止します。',
   '⇄ {name} pausiert, macht Platz für dein eigenes Spiel und läuft danach weiter.': '⇄ {name} を一時停止し、自分のゲームに枠を譲ります。終了後に再開します。',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'コピーと比較が完了。古いファイルを削除中：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '変更履歴',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'このプログラムの各バージョンの変更点（使用中の言語）。新しいバージョンが出るとバックグラウンドで GitHub から読み込み、すぐに、オフラインでも表示されます。',
 };
