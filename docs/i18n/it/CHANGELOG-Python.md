@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.4.1] – 2026-12-23
+
+### Novità – Riepilogo dell'anno
+- **Il fascicolo personale del tuo PC:** il pulsante *Riepilogo dell’anno* nella pagina delle statistiche apre un fascicolo di cinque pagine: Cartellino, Turni, Incarichi, Encomi, Referenze. Ogni pagina può essere salvata come immagine.
+- **Solo ciò che è provato:** conta le sessioni registrate e gli orari di sblocco di Steam, non stima nulla e dice da quale giorno ci sono dati. Al primo avvio legge le sessioni più vecchie dal registro del programma. Con più account Steam non lo fa, perché il registro non dice di chi era una sessione.
+- **Sei opzioni:** per esempio il numero di giochi nell'elenco, nascondere i nomi dei giochi o frasi sobrie invece della strizzata d'occhio.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

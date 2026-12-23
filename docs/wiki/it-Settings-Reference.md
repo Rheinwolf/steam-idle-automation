@@ -50,6 +50,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
+| `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 4.4.1) |
+| `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 4.4.1) |
+| `review_humor` | sì | Riepilogo dell’anno: Referenze con una strizzata d’occhio (Python, 4.4.1) |
+| `review_animate` | sì | Riepilogo dell’anno: Pagine e timbro animati (Python, 4.4.1) |
+| `review_remind` | sì | Riepilogo dell’anno: Ricordalo intorno a Capodanno (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |

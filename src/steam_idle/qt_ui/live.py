@@ -18,7 +18,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, price_target, remote_details, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, price_target, remote_details, remote_server, safe_store, play_history,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -129,6 +129,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._report_repairs()
         self._sync_secrets()
         self._sync_servers()
+        play_history.start_for(self.settings)
         self.free.start()
         next_tick = 0.0
         try:

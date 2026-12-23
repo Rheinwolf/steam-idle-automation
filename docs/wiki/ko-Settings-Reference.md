@@ -50,6 +50,12 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
+| `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |
+| `review_humor` | 켜짐 | 연간 결산: 유머가 담긴 추천서 (Python, 4.4.1) |
+| `review_animate` | 켜짐 | 연간 결산: 페이지와 도장 움직임 (Python, 4.4.1) |
+| `review_remind` | 켜짐 | 연간 결산: 새해 무렵에 알림 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |

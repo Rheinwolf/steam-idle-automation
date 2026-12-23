@@ -50,6 +50,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom das listas e da janela inteira em por cento, menu com os nomes |
+| `review_top` | 8 | Retrospectiva do ano: Jogos na lista de tarefas (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sim | Retrospectiva do ano: Contar sessões que só desbloqueiam conquistas (Python, 4.4.1) |
+| `review_names` | sim | Retrospectiva do ano: Mostrar os nomes dos jogos (também nas imagens salvas) (Python, 4.4.1) |
+| `review_humor` | sim | Retrospectiva do ano: Carta com uma piscadela (Python, 4.4.1) |
+| `review_animate` | sim | Retrospectiva do ano: Páginas e carimbo com movimento (Python, 4.4.1) |
+| `review_remind` | sim | Retrospectiva do ano: Lembrar perto do Ano-Novo (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
 | `row_numbers` | sim | Python: Numerar as linhas das listas de jogos (só orientação ao rolar, não ordena nada) (4.1.9) |
 | `test_appid` | 480 | jogo do botão de teste |

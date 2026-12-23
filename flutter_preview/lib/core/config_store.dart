@@ -745,7 +745,11 @@ class ConfigStore {
     if (!await source.exists()) return copied;
     if (target.absolute.path == source.absolute.path) return copied;
     await target.create(recursive: true);
-    for (final name in dataFiles) {
+    final runs = [
+      for (final e in source.listSync())
+        if (e is File && RegExp(r'play_history_\d{4}\.json$').hasMatch(e.path)) e.uri.pathSegments.last,
+    ];
+    for (final name in [...dataFiles, ...runs]) {
       final src = File('$sourceDir$sep$name');
       final dst = File('$targetDir$sep$name');
       if (!await src.exists()) continue;
