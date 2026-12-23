@@ -28,6 +28,38 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **One total playtime:** The “Total playtime” tile counts the same games and hours as the rank hunter, so both always show the same number.
 - **One language in the status line:** Why Steam takes no more free packages was always written in English. Now the whole line is in your language, in all 17.
 
+## [4.4.3] – 2026-12-23
+
+### Fixed – The Steam sign-in no longer stops the program
+- **Renewed in time:** up to three hours before the Steam sign-in runs out, the program fetches a fresh one in the background, without interrupting Free Packages. For this, tick *Remember me* once when you sign in. The small browser window is now closed properly, so the sign-in is really kept.
+- **Only Free Packages waits:** if you do have to sign in again, playtime and achievements keep running. After the sign-in Free Packages goes on with the same package. No message holds the whole program up any more.
+
+## [4.4.2] – 2026-12-23
+
+### Added – You start a 33rd game yourself
+- **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.
+- **Make room (optional):** if you like, the idle game furthest from its target steps aside. It keeps its hours and goes on as soon as you close your game. Which game goes, from how many games on, how soon and how often you are told: all adjustable.
+
+## [4.4.1] – 2026-12-23
+
+### Added – A record of every run
+- **Both programs write it down:** which game ran when, and when a free package was claimed, is now kept for good in one small file per year in the data folder (`play_history_2026.json`). It stays on your computer.
+
+## [4.4.0] – 2026-12-23
+
+### Added – One button stops everything
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
+
+## [4.3.9] – 2026-12-23
+
+### Added – Good-morning report
+- **Every morning on your phone:** how many hours came in since the last report and for which games, new free games, achievements, errors and what is running right now. The report arrives in the phone app, and also through ntfy if push messages are switched on.
+- **Nothing is counted twice:** the program remembers a picture of your library and compares it the next morning. Stops, pauses and updates in between change nothing.
+- **Little leaves your home:** what passes through the ntfy server contains only numbers. Names of games go there only if you switch that on yourself.
+- **You decide:** time and days, what is in it, how many names, how late it may still come when the PC was off, no message when nothing has happened. A button shows the report at any time.
+
 ## [4.3.8] – 2026-12-23
 
 ### Added – Rank hunter

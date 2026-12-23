@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'core/debug_log.dart';
 import 'core/event_texts.dart';
 import 'core/l10n.dart';
+import 'core/problems.dart';
 import 'core/safe_store.dart';
 import 'core/tripwire.dart';
 import 'core/tripwire_texts.dart';
@@ -183,6 +184,11 @@ class TripwireDesk extends ChangeNotifier {
     String name(int id) => names[id] ?? 'App $id';
     final texts = <String>[];
     for (final f in found) {
+      if (f.kind != 'ok') {
+        for (final id in f.appids) {
+          Problems.note(Problems.check, name(id)); // v4.3.9: counted in the good-morning report
+        }
+      }
       if (f.kind == 'ok' && o['tripwire_recovered'] != true) continue;
       final parts = [
         for (final (i, id) in f.appids.indexed)

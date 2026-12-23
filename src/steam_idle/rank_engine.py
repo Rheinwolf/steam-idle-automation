@@ -110,7 +110,7 @@ class RankMixin:
         def work() -> None:
             try:
                 take_sample(self.rank, games, s)
-                if self.rank.is_due(account_id(s), opts, s.ladder_key.strip()):
+                if not self._holds("scans") and self.rank.is_due(account_id(s), opts, s.ladder_key.strip()):
                     self.ask_ladder()
             except OSError as exc:
                 dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")

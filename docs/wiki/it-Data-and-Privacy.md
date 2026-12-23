@@ -28,6 +28,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
 | `free_live.json` (4.2.7) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `phone_push.json` (4.3.1) | messaggi push in attesa, conteggio di oggi e ora dell'allarme offline |
+| `morning_report.json` (4.3.9) | Immagine della tua libreria per il rapporto del buongiorno e l'ultimo rapporto |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
 | `steam_idle.log` (+ parti) | file di log |

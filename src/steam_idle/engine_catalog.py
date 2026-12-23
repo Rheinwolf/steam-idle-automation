@@ -133,6 +133,8 @@ class CatalogMixin:
         first, self._cache_next = not self._cache_next, now + cm.TICK_SECONDS
         if first:
             return
+        if self._holds("scans"):
+            return
         rules = self.settings.cache_refresh
         if rules:
             refreshed = {}
@@ -212,7 +214,7 @@ class CatalogMixin:
 
     def _maybe_start_catalog(self) -> None:
         """On: bring the catalog up to date once a day, or finish an interrupted run."""
-        if not self.settings.catalog_cache or self._cat_running:
+        if not self.settings.catalog_cache or self._cat_running or self._holds("scans"):
             return
         if self.catalog is None:
             self._with_catalog(self._maybe_start_catalog)
@@ -225,6 +227,7 @@ class CatalogMixin:
         """By hand. Returns "" or what is missing. ``rebuild`` starts from zero, profile check included."""
         if not self._web_login():
             return self.t("catalog_need_key")
+        self.by_hand("scans")
         if rebuild:
             self._forget("steam_catalog")
             self._forget("profile_features_cache")
@@ -335,6 +338,7 @@ class CatalogMixin:
 
     def restart_profile_scan(self) -> None:
         """Forget every answer and check all games again."""
+        self.by_hand("scans")
         self._forget("profile_features_cache")
         removed = pf.delete_cache(cfg.CACHE_DIR / PROFILE_FILE)
         dlog_info("profile", f"profile cache deleted by user ({removed} file(s))")
@@ -345,7 +349,7 @@ class CatalogMixin:
     def start_profile_scan(self) -> None:
         """Find out which games the Steam profile counts: own library first, then the catalog."""
         s = self.settings
-        if not s.ach_count_steam or not self.games or self._prof_running:
+        if not s.ach_count_steam or not self.games or self._prof_running or self._holds("scans"):
             return
         cache, totals = self._open_profile(), dict(self._own_totals())
         if not totals:
@@ -401,7 +405,7 @@ class CatalogMixin:
     def _maybe_start_prices(self) -> None:
         """Prices for every paid app of the catalog: slowly, and once a day at most."""
         s, cat = self.settings, self.catalog
-        if not s.catalog_prices or self._prices_running or self._cat_running or cat is None or not cat.complete:
+        if self._holds("scans") or not s.catalog_prices or self._prices_running or self._cat_running or cat is None or not cat.complete:
             return
         last = self._refreshed_at("catalog_prices")
         if last and time.time() - last < price_target.CACHE_MAX_AGE:
@@ -469,6 +473,8 @@ class CatalogMixin:
     def refresh_cache(self, doc: str, manual: bool = True) -> str:
         """Refresh one cache the way that fits it; nothing is deleted. Returns "" or why not."""
         action, s = cm.ACTION.get(doc), self.settings
+        if manual:
+            self.by_hand("scans")
         self._mark_refreshed(doc)
         if action == cm.ACTION_CATALOG:
             if manual:

@@ -34,6 +34,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Optional
 
+from . import give_way
 from .readable_json import natural_key
 
 DB_NAME = "steam_cache.db"
@@ -218,6 +219,7 @@ def _breathe(count: int) -> None:
     """Every GENTLE_ROWS rows: let the other threads (the window!) work for a moment."""
     if count % GENTLE_ROWS == 0:
         time.sleep(0.001)
+        give_way.breathe()
 
 
 def _sorted_keys(entries: dict) -> list:

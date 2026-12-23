@@ -41,10 +41,25 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
+| `stop_all_buttons` | `both` | Pulsanti nella finestra (4.4.0): `both` = Entrambi (consigliato) / `stop` = Solo «Ferma tutto» / `quit` = Solo «Ferma tutto ed esci» / `none` = Nessuno (restano nel menu accanto all'orologio) |
+| `stop_all_hold` | `manual` | Avvii automatici dopo: `manual` = Fermi finché non avvio qualcosa (consigliato) / `minutes` = Fermi per un tempo fisso / `none` = Subito permessi (una pianificazione può riavviare) |
+| `stop_all_hold_minutes` | 60 | Minuti di pausa |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Cosa ferma «Ferma tutto»: `playtime` = Tempo di gioco / `achievements` = Achievement / `free` = Free Packages / `cards` = Carte collezionabili / `tools` = Mercato, codici e pulizia licenze / `events` = Assistente eventi / `pictures` = Caricamento immagini del negozio / `scans` = Ricerche (catalogo, lista gratis, prezzi, desideri) |
+| `stop_all_ask` | `never` | Chiedi prima di fermare: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_ask` | `never` | Chiedi prima di fermare e uscire: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_wait_seconds` | 15 | Secondi concessi ai giochi per chiudersi bene |
+| `stop_quit_resume` | on | Il prossimo avvio automatico riprende ciò che era in corso |
+| `stop_quit_server` | on | Chiudi anche una modalità server in background |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
+| `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 4.4.1) |
+| `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 4.4.1) |
+| `review_humor` | sì | Riepilogo dell’anno: Referenze con una strizzata d’occhio (Python, 4.4.1) |
+| `review_animate` | sì | Riepilogo dell’anno: Pagine e timbro animati (Python, 4.4.1) |
+| `review_remind` | sì | Riepilogo dell’anno: Ricordalo intorno a Capodanno (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |
@@ -137,6 +152,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
 | `licence_check` / `licence_retry_days` | sì / 7 | Escludi i giochi senza licenza / Chiedi di nuovo a Steam dopo (giorni) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
+| `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
+| `limit_watch_action` | `tell` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
+| `limit_watch_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
+| `limit_watch_total` | 32 | Pieno oltre questo numero di giochi (1–32) |
+| `limit_watch_seconds` | 5 | Controlla ogni (secondi) |
+| `limit_watch_after_seconds` | 0 | Solo quando il mio gioco è attivo da (secondi) |
+| `limit_watch_repeat_minutes` | 0 | Ricorda ogni (minuti, 0 = una volta per gioco) |
+| `limit_watch_desktop` | sì | Notifica su questo PC |
+| `limit_watch_phone` | sì | Messaggio nell'app del telefono |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
@@ -303,6 +327,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `morning_enabled` (4.3.9) | sì | Rapporto del buongiorno: Invia il rapporto |
+| `morning_hour` / `morning_minute` | 8 / 0 | Ora (0–23) / Minuto (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | In questi giorni |
+| `morning_late_hours` | 6 | PC spento: invialo ancora fino a queste ore dopo (0 = solo puntuale) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Cosa contiene: `hours` = Ore giocate, `games` = Giochi con più ore, `free` = Nuovi giochi gratis, `ach` = Nuovi achievement, `errors` = Errori, `now` = Cosa è in esecuzione adesso, `total` = Tempo di gioco totale, `joke` = Una battuta finale |
+| `morning_top` | 3 | Numero massimo di nomi per riga |
+| `morning_skip_empty` | no | Non inviare nulla se non è successo nulla |
+| `morning_phone` / `morning_desktop` | sì / no | Messaggio sul telefono / Messaggio su questo PC |
+| `morning_push_names` | no | Invia anche i nomi dei giochi tramite il server push esterno (ntfy) |
 
 ## Assistenti IA (MCP)
 | Chiave | Predefinito | Significato |

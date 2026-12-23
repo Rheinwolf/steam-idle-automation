@@ -41,10 +41,25 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
+| `stop_all_buttons` | `both` | Przyciski w oknie (4.4.0): `both` = Oba (zalecane) / `stop` = Tylko „Zatrzymaj wszystko” / `quit` = Tylko „Zatrzymaj wszystko i zakończ” / `none` = Żadne (zostają w menu obok zegara) |
+| `stop_all_hold` | `manual` | Automatyczne starty potem: `manual` = Wstrzymane, aż coś uruchomię (zalecane) / `minutes` = Wstrzymane na określony czas / `none` = Od razu dozwolone (harmonogram może znów ruszyć) |
+| `stop_all_hold_minutes` | 60 | Minuty przerwy |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Co zatrzymuje „Zatrzymaj wszystko”: `playtime` = Czas gry / `achievements` = Osiągnięcia / `free` = Free Packages / `cards` = Karty kolekcjonerskie / `tools` = Rynek, klucze i porządkowanie licencji / `events` = Pomocnik wydarzeń / `pictures` = Wczytywanie obrazów sklepu / `scans` = Wyszukiwania (katalog, lista darmowych, ceny, lista życzeń) |
+| `stop_all_ask` | `never` | Pytaj przed zatrzymaniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_ask` | `never` | Pytaj przed zatrzymaniem i zakończeniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_wait_seconds` | 15 | Sekundy na poprawne zamknięcie gier |
+| `stop_quit_resume` | wł. | Następny autostart wznowi to, co działało |
+| `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
+| `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | wł. | Podsumowanie roku: Licz sesje, które tylko odblokowują osiągnięcia (Python, 4.4.1) |
+| `review_names` | wł. | Podsumowanie roku: Pokazuj nazwy gier (także na zapisanych obrazach) (Python, 4.4.1) |
+| `review_humor` | wł. | Podsumowanie roku: Świadectwo z przymrużeniem oka (Python, 4.4.1) |
+| `review_animate` | wł. | Podsumowanie roku: Ruchome strony i pieczątka (Python, 4.4.1) |
+| `review_remind` | wł. | Podsumowanie roku: Przypominaj w okolicach Nowego Roku (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (4.1.5) |
 | `row_numbers` | wł. | Python: Numeruj wiersze list gier (tylko orientacja przy przewijaniu, niczego nie sortuje) (4.1.9) |
 | `test_appid` | 480 | gra dla przycisku testu |
@@ -137,6 +152,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `licence_check` / `licence_retry_days` | wł. / 7 | Pomijaj gry bez licencji / Zapytaj Steam ponownie po (dniach) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
+| `limit_watch` | wł. | Powiadom, gdy sam uruchamiam grę, a wszystkie miejsca Steam są zajęte (4.4.2) |
+| `limit_watch_action` | `tell` | Co się wtedy dzieje: `tell` = Tylko powiadom / `room` = Powiadom, a gra w idle zwolni miejsce |
+| `limit_watch_pick` | `most_left` | Która gra zwalnia miejsce: `most_left` = Najdalej od celu / `least_left` = Najbliżej celu / `newest` = Uruchomiona ostatnio / `longest_run` = Działa najdłużej |
+| `limit_watch_total` | 32 | Pełne powyżej tylu gier (1–32) |
+| `limit_watch_seconds` | 5 | Sprawdzaj co (sekundy) |
+| `limit_watch_after_seconds` | 0 | Dopiero gdy moja gra działa tyle (sekundy) |
+| `limit_watch_repeat_minutes` | 0 | Przypominaj co (minuty, 0 = raz na grę) |
+| `limit_watch_desktop` | wł. | Powiadomienie na tym komputerze |
+| `limit_watch_phone` | wł. | Komunikat w aplikacji na telefonie |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
@@ -303,6 +327,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `morning_enabled` (4.3.9) | wł. | Poranny raport: Wysyłaj raport |
+| `morning_hour` / `morning_minute` | 8 / 0 | Godzina (0–23) / Minuta (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | W te dni |
+| `morning_late_hours` | 6 | PC był wyłączony: wyślij jeszcze do tylu godzin później (0 = tylko punktualnie) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Co zawiera: `hours` = Rozegrane godziny, `games` = Gry z największą liczbą godzin, `free` = Nowe darmowe gry, `ach` = Nowe osiągnięcia, `errors` = Błędy, `now` = Co teraz działa, `total` = Łączny czas gry, `joke` = Puenta na koniec |
+| `morning_top` | 3 | Najwięcej nazw w wierszu |
+| `morning_skip_empty` | wył. | Nie wysyłaj nic, gdy nic się nie wydarzyło |
+| `morning_phone` / `morning_desktop` | wł. / wył. | Wiadomość na telefon / Wiadomość na tym PC |
+| `morning_push_names` | wył. | Wysyłaj także nazwy gier przez obcy serwer push (ntfy) |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |

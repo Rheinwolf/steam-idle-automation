@@ -28,6 +28,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
 | `phone_push.json` (4.3.1) | mensagens push pendentes, contagem de hoje e horário do alarme offline |
+| `morning_report.json` (4.3.9) | Imagem da sua biblioteca para o relatório de bom dia e o último relatório |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
 | `steam_idle.log` (+ partes) | arquivo de log |

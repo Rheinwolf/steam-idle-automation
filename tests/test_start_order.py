@@ -200,6 +200,25 @@ class WindowTests(unittest.TestCase):
         self.assertTrue(self.pump(lambda: app._run_playtime.called))
         self.assertEqual(app._start_wishes, {})
 
+    def test_stop_everything_calls_the_wish_off(self):
+        app = self.app
+        app.on_start()
+        app._stop_all(ask=False)
+        self.assertEqual(app._start_wishes, {})                     # the next version does not start it either
+        self.release.set()
+        self.assertTrue(self.pump(lambda: not app.loading))
+        self.pump(lambda: False, 0.3)
+        app._run_playtime.assert_not_called()
+
+    def test_background_loops_wait_until_the_news_are_drawn(self):
+        from steam_idle import give_way
+        self.addCleanup(give_way.window_rests)
+        seen = []
+        self.app.events.put(("call", lambda: seen.append(give_way._working)))
+        self.assertTrue(self.pump(lambda: seen))
+        self.assertEqual(seen, [True])
+        self.assertTrue(self.pump(lambda: not give_way._working))
+
     def test_a_closing_window_starts_nothing(self):
         app = self.app
         app.on_start()

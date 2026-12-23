@@ -28,6 +28,38 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Un único tiempo de juego total:** El recuadro «Tiempo de juego total» cuenta los mismos juegos y horas que el cazador de clasificaciones, así que ambos muestran siempre el mismo número.
 - **Un solo idioma en la línea de estado:** El motivo por el que Steam no acepta más paquetes gratuitos aparecía siempre en inglés. Ahora toda la línea está en tu idioma, en los 17.
 
+## [4.4.3] – 2026-12-23
+
+### Corregido – La sesión de Steam ya no detiene el programa
+- **Renovada a tiempo:** hasta tres horas antes de que caduque la sesión de Steam, el programa obtiene una nueva en segundo plano, sin interrumpir Free Packages. Para ello, marca una vez *Recordarme* al iniciar sesión. La pequeña ventana del navegador ahora se cierra correctamente, así que la sesión se conserva de verdad.
+- **Solo espera Free Packages:** si aun así tienes que iniciar sesión de nuevo, el tiempo de juego y los logros siguen. Después, Free Packages continúa con el mismo paquete. Ningún mensaje detiene ya todo el programa.
+
+## [4.4.2] – 2026-12-23
+
+### Nuevo – Inicias tú mismo un juego número 33
+- **Inicias tú mismo un juego número 33:** Steam cuenta como máximo 32 juegos a la vez. Si el idle los ocupa todos e inicias uno más, ahora te avisan una notificación de Windows, la app del móvil y el registro, porque tu propio juego podría no sumar tiempo.
+- **Dejar sitio (opcional):** si quieres, el juego en idle más alejado de su objetivo deja sitio. Conserva sus horas y sigue en cuanto cierras tu juego. Qué juego se va, a partir de cuántos juegos, con qué rapidez y con qué frecuencia se te avisa: todo se puede ajustar.
+
+## [4.4.1] – 2026-12-23
+
+### Nuevo – Cada sesión queda registrada
+- **Ambos programas toman nota:** qué juego funcionó y cuándo, y cuándo se obtuvo un paquete gratuito, ahora se guarda para siempre en un pequeño archivo por año en la carpeta de datos (`play_history_2026.json`). Se queda en tu ordenador.
+
+## [4.4.0] – 2026-12-23
+
+### Nuevo – Un solo botón lo detiene todo
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
+## [4.3.9] – 2026-12-23
+
+### Nuevo – Informe de buenos días
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nuevo – Cazador de puestos

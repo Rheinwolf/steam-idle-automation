@@ -17,6 +17,7 @@ from typing import Callable, Iterable, Mapping, Optional
 
 from . import config as cfg, licence
 from .debug_log import dlog_debug, dlog_info, dlog_warn
+from .give_way import breathe
 
 API_URL = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/"
 TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
@@ -822,6 +823,7 @@ def _skip_bvdf(buf: bytes, pos: int) -> int:
 
 def _read_bvdf_skipping(buf: bytes, pos: int, skip_keys: set[str]) -> tuple[dict, int]:
     """Parse binary VDF while skipping heavy subtrees such as localized ``display`` blocks."""
+    breathe()
     out: dict = {}
     length = len(buf)
     while pos < length:

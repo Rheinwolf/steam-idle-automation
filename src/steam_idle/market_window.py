@@ -474,4 +474,5 @@ def open_market(app: Any) -> Optional[MarketWindow]:
         messagebox.showwarning(app.t("title"), app.t("free_need_cookies"))
         return None
     app._market_win = MarketWindow(app, desk)
+    app._stop_tools["market"] = (desk.stop, lambda: bool(desk.busy))     # v4.4.0
     return app._market_win

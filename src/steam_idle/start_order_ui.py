@@ -94,6 +94,7 @@ class StartOrderMixin:
             if mode in self._start_wishes and not self._leaving():
                 (self._start_run if mode == "playtime" else self._start_achievements)(games, dll)
 
+        go = self._unless_stopped(mode, go)     # "Stop everything" meanwhile: this start is off
         achievements = mode == "achievements"
         fresh = self.games is not None and not self.loading and time.monotonic() - self._library_at < FRESH_SECONDS
         if not (fresh_is_enough and fresh):
