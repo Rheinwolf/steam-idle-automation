@@ -1,0 +1,146 @@
+import AppIntents
+import SwiftUI
+
+// What Siri, the Shortcuts app, Spotlight and the Action Button can do. None of this needs a paid Apple account.
+
+struct StartPart: AppIntent {
+    static let title = LocalizedStringResource("in_start", defaultValue: "Start")
+    static let description = IntentDescription(LocalizedStringResource("in_start_text", defaultValue: "Starts playtime, achievements or free packages on the PC."))
+    static var parameterSummary: some ParameterSummary { Summary("in_start_sum \(\.$part)") }
+    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area"), default: .playtime) var part: Part
+
+    init() {}
+    init(_ part: Part) { self.part = part }
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        // Unlocking achievements cannot be undone, so the phone asks just like the PC does.
+        if part == .achievements { try await requestConfirmation(result: .result(dialog: "\(t("ach_confirm_text"))")) }
+        let answer = try await Remote.turn(part, on: true)
+        return .result(dialog: "\(answer.isEmpty ? t("sent") : answer)")
+    }
+}
+
+struct StopPart: AppIntent {
+    static let title = LocalizedStringResource("in_stop", defaultValue: "Stop")
+    static let description = IntentDescription(LocalizedStringResource("in_stop_text", defaultValue: "Stops playtime, achievements or free packages on the PC."))
+    static var parameterSummary: some ParameterSummary { Summary("in_stop_sum \(\.$part)") }
+    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area"), default: .playtime) var part: Part
+
+    init() {}
+    init(_ part: Part) { self.part = part }
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let answer = try await Remote.turn(part, on: false)
+        return .result(dialog: "\(answer.isEmpty ? t("sent") : answer)")
+    }
+}
+
+struct AskStatus: AppIntent {
+    static let title = LocalizedStringResource("in_status", defaultValue: "How far is my PC?")
+    static let description = IntentDescription(LocalizedStringResource("in_status_text", defaultValue: "Tells how much is done, what is running and how long it still takes."))
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
+        let (pc, s) = try await Remote.status()
+        let g = Glance(s, pc: pc.name)
+        let text = GlanceText.sentence(g)
+        return .result(value: text, dialog: "\(text)", view: GlanceSnippet(glance: g))
+    }
+}
+
+struct SetSlots: AppIntent {
+    static let title = LocalizedStringResource("in_slots", defaultValue: "Set number of games at once")
+    static let description = IntentDescription(LocalizedStringResource("in_slots_text", defaultValue: "Changes how many games collect playtime at the same time."))
+    @Parameter(title: LocalizedStringResource("in_number", defaultValue: "Number"), default: 32, inclusiveRange: (1, 32)) var number: Int
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let answer = try await Remote.send("set_playtime_slots", ["value": number])
+        return .result(dialog: "\(answer.isEmpty ? t("sent") : answer)")
+    }
+}
+
+/// A game of the library, so a Shortcut can name one.
+struct GameEntity: AppEntity {
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("in_game", defaultValue: "Game"))
+    static let defaultQuery = GameSearch()
+    var id: Int
+    var name: String
+    var percent: Int
+    var displayRepresentation: DisplayRepresentation {
+        DisplayRepresentation(title: "\(name)", subtitle: "\(percent) %", image: SteamArt.small(id).first.map { .init(url: $0) })
+    }
+    init(_ g: Game) { id = g.appid; name = g.name; percent = Int((min(1, max(0, g.progress)) * 100).rounded()) }
+}
+
+struct GameSearch: EntityStringQuery {
+    func entities(matching string: String) async throws -> [GameEntity] { try await Remote.games(string).map(GameEntity.init) }
+    func suggestedEntities() async throws -> [GameEntity] { try await Remote.games("").map(GameEntity.init) }
+    func entities(for identifiers: [Int]) async throws -> [GameEntity] {
+        var out: [GameEntity] = []
+        for id in identifiers {
+            if let hit = try await Remote.games("\(id)").first(where: { $0.appid == id }) { out.append(GameEntity(hit)) }
+        }
+        return out
+    }
+}
+
+struct OpenGame: OpenIntent {
+    static let title = LocalizedStringResource("in_open_game", defaultValue: "Open game")
+    static let description = IntentDescription(LocalizedStringResource("in_open_game_text", defaultValue: "Opens the page of a game in the app."))
+    @Parameter(title: LocalizedStringResource("in_game", defaultValue: "Game")) var target: GameEntity
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        AppModel.running?.follow(Route.game(appid: target.id, name: target.name).url)
+        return .result()
+    }
+}
+
+struct Phrases: AppShortcutsProvider {
+    static let shortcutTileColor: ShortcutTileColor = .navy
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: AskStatus(), phrases: ["How far is \(.applicationName)", "Status of \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_status", defaultValue: "How far is my PC?"), systemImageName: "gauge.with.dots.needle.67percent")
+        AppShortcut(intent: StartPart(.playtime), phrases: ["Start playtime with \(.applicationName)", "Start \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_start_playtime", defaultValue: "Start playtime"), systemImageName: "play.fill")
+        AppShortcut(intent: StopPart(.playtime), phrases: ["Stop playtime with \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_stop_playtime", defaultValue: "Stop playtime"), systemImageName: "pause.fill")
+        AppShortcut(intent: StopEverything(), phrases: ["Stop everything with \(.applicationName)", "Stop \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_stop_all", defaultValue: "Stop everything"), systemImageName: "stop.fill")
+        AppShortcut(intent: OpenGame(), phrases: ["Open a game in \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_open_game", defaultValue: "Open game"), systemImageName: "gamecontroller.fill")
+    }
+}
+
+enum GlanceText {
+    static func sentence(_ g: Glance) -> String {
+        let percent = Int((g.progress * 100).rounded())
+        var parts = [t("lv_sentence", g.pc, percent, g.done, g.total)]
+        if g.playtime, !g.eta.isEmpty, g.eta != "–" { parts.append(t("lv_left", g.eta)) }
+        if !g.running { parts.append(t("lv_nothing")) }
+        return parts.joined(separator: " ")
+    }
+}
+
+/// The little card Siri shows under its answer.
+struct GlanceSnippet: View {
+    var glance: Glance
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(Int((glance.progress * 100).rounded())) %").font(.figure(40))
+                Spacer()
+                Text(glance.eta).font(.headline).foregroundStyle(.secondary)
+            }
+            ProgressView(value: glance.progress).tint(Sia.accent(Store.shared.loadPrefs().accent))
+            ForEach(glance.games.prefix(3)) { g in
+                HStack {
+                    Text(g.name).lineLimit(1)
+                    Spacer()
+                    Text("\(Int(g.progress * 100)) %").monospacedDigit().foregroundStyle(.secondary)
+                }
+                .font(.subheadline)
+            }
+        }
+        .padding()
+    }
+}

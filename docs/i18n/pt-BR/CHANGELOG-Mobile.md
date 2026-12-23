@@ -4,6 +4,12 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [2.0.5] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [1.8.8] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

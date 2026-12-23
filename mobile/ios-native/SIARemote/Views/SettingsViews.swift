@@ -133,6 +133,7 @@ struct AppSettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var advanced = false
+    @State private var liveMore = false
 
     var body: some View {
         let r = AppPrefs.recommended
@@ -163,6 +164,7 @@ struct AppSettingsView: View {
 
                 Section {
                     DisclosureGroup(t("ios_advanced"), isExpanded: $advanced) {
+                        slider(t("ios_haptic_strength"), \.hapticStrength, 0.3...1, 0.1, r.hapticStrength, "%.1f")
                         toggle(t("ios_interactive"), \.interactiveGlass)
                         toggle(t("ios_morph"), \.morphing)
                         slider(t("ios_radius"), \.cornerRadius, 8...32, 1, r.cornerRadius, "%.0f pt")
@@ -182,6 +184,19 @@ struct AppSettingsView: View {
                     }
                 }
                 .listRowBackground(RowBackground())
+
+                Section {
+                    toggle(t("lv_on"), \.liveActivity)
+                    DisclosureGroup(t("ios_advanced"), isExpanded: $liveMore) {
+                        toggle(t("sec_playtime"), \.livePlaytime)
+                        toggle(t("sec_achievements"), \.liveAchievements)
+                        toggle(t("sec_free"), \.liveFree)
+                        toggle(t("lv_button"), \.liveButton)
+                        toggle(t("lv_clock"), \.liveClock)
+                    }
+                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
+                .listRowBackground(RowBackground())
+                .onChange(of: model.prefs.liveActivity) { LiveKeeper.reset() }
 
                 Section(t("ios_notify_kinds")) {
                     toggle(t("n_game_finished", "…"), \.notifyGameFinished)

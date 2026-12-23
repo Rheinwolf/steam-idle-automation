@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -252,6 +252,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def remote_status(self) -> dict:
         return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
                 "steam_events": self.steam_events.status()}
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        snap = super().remote_snapshot(appid)
+        snap.blocks["steam_events"] = self.steam_events.status()
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free":

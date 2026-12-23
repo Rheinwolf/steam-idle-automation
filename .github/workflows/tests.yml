@@ -189,7 +189,7 @@ jobs:
       - name: Texts are generated from mobile/shared/strings
         run: |
           python3 packaging/gen_mobile_strings.py
-          git diff --exit-code -- mobile/lib/l10n/strings.g.dart
+          git diff --exit-code -- mobile/lib/l10n/strings.g.dart mobile/ios-native/Localized
 
       - name: Analyze & test against the real remote server
         working-directory: mobile

@@ -68,6 +68,8 @@
 	<string>The camera scans the QR code your PC shows to pair it with this phone.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>The app talks to the Steam Idle Automation program on your PC in your home network.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 2.0.2 | Viel weniger Arbeitsspeicher: Der Steam-Katalog liegt nur noch einmal im RAM, auf Wunsch nur sein aktiver Teil | ✅ |
 | 2.0.3 | Bei Steam übers Handy anmelden: Ein Tipp öffnet die Steam-App, Free Packages macht weiter | ✅ |
 | 2.0.4 | Schnellerer Start des Python-Programms: erst Fenster, Übersicht und laufende Spiele, der Rest nacheinander | ✅ |
+| 2.0.5 | iPhone-App: Jede Karte und jedes Spiel öffnet eine Seite, iOS-27-Design, Live-Aktivität, Widgets, Siri; dieselben Seiten auf Android | ✅ |
 
 ## Community
 

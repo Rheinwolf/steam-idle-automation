@@ -201,3 +201,133 @@ login_finishing	승인되었습니다. PC가 로그인하는 중…
 login_done	완료되었습니다. ‘%1$s’이(가) 다시 Steam에 로그인되었습니다.
 login_offline	PC가 지금 Steam에 연결할 수 없어 계속 시도합니다.
 login_noapp	Steam 앱이 열리지 않았습니다. 설치하고 로그인한 뒤 다시 누르세요.
+d_store	상점 페이지
+d_old_pc	PC가 아직 버전 %1$s입니다. 업데이트하면 여기에서 모든 세부 정보를 볼 수 있습니다.
+d_done_of	%2$d개 중 %1$d개 완료
+d_of_n	/ %1$s
+d_games	게임
+d_games_n	게임 %1$d개
+d_hours	총 시간
+d_tripwire	감시선
+d_events	Steam 이벤트
+d_wait_own	대기 중: 직접 플레이하고 있습니다
+d_wait_device	대기 중: 계정이 다른 기기에서 플레이하고 있습니다
+d_wait_schedule	일정을 기다리는 중
+d_wait_steam	Steam을 기다리는 중
+d_tw_ok	Steam이 정확히 집계합니다(게임 %1$d개 확인)
+d_tw_bad	Steam 집계가 예상보다 적습니다
+d_tw_no_key	PC에 Steam Web API 키가 필요합니다
+d_tw_error	지난 점검에 Steam이 응답하지 않았습니다
+d_tw_wait	첫 점검이 아직 진행 중입니다
+d_tw_off	꺼짐
+d_tw_idle	게임이 실행되면 점검합니다
+d_tw_hint	PC가 자체 시계와 Steam이 알려 주는 플레이 시간을 비교합니다. 둘이 어긋나면 여기에 표시됩니다.
+d_ev_items	아이템 %2$d개 중 %1$d개 획득
+d_ev_none	지금은 이벤트가 없습니다
+d_ev_dates	날짜
+d_rate	시간당 플레이 시간 %1$d시간
+d_schedule	일정
+d_sched_on	허용 종료
+d_sched_off	일시 중지 종료
+d_stats	통계
+d_perfect	완전히 끝낸 게임
+d_started	시작함
+d_ach_avg	평균
+d_played_sub	플레이함 %1$s, 실행한 적 없음 %2$s
+d_buckets	플레이 시간별 게임
+d_buckets_unit	플레이한 시간
+d_nonstop	쉬지 않고 플레이하면
+d_days_n	%1$s일
+d_two_weeks	최근 2주
+d_avg	게임당 평균
+d_value	라이브러리 가치
+d_regular	정가
+d_now	오늘 가격
+d_lowest	역대 최저가
+d_shame	플레이한 적 없음
+d_per_hour	시간당 가격
+d_at_goal	가격 목표를 달성한 게임
+d_top	가장 많이 플레이함
+d_closest	가격 목표에 근접
+d_worst	시간당 가장 비싼 게임
+d_more	더 보기
+d_less	접기
+d_per_day	하루 약 %1$s시간
+d_goals	다음 목표
+d_checked	마지막 점검
+d_goal	목표
+d_left	남음
+d_price	가격
+d_paid	지불한 금액
+d_zero_at	가격 목표 달성 시간
+d_length	클리어 시간
+d_beat_main	메인 스토리
+d_beat_extra	스토리와 추가 콘텐츠
+d_beat_full	전부
+d_own	직접 정한 값
+d_proton_native	네이티브로 실행
+d_proton_platinum	플래티넘
+d_proton_gold	골드
+d_proton_silver	실버
+d_proton_bronze	브론즈
+d_proton_borked	작동 안 함
+d_reports	플레이어 보고 %1$d건
+d_kind_free	무료 게임
+d_kind_app	프로그램
+d_kind_family	가족에게서 공유됨
+d_protected	%1$d개는 Steam이 보호하여 해제할 수 없습니다
+d_ach_all	전체
+d_ach_got	달성
+d_ach_open	미달성
+d_ach_hidden	숨겨진 도전 과제
+d_ach_none	여기에는 도전 과제가 없습니다
+d_tap_reveal	탭하여 보기
+lv_title	잠금 화면과 Dynamic Island
+lv_on	PC가 작동하는 동안 실시간 현황 표시
+lv_button	중지 버튼
+lv_clock	다음 게임의 실시간 시계
+lv_hint	앱을 열면 시작되고 최대 8시간 동안 유지됩니다. 시계는 스스로 흘러갑니다. 다른 숫자는 iOS가 앱의 확인을 허용할 때, 보통 한 시간에 몇 번 바뀝니다.
+lv_sentence	%1$s: %2$d퍼센트, 게임 %4$d개 중 %3$d개를 끝냈습니다.
+lv_left	약 %1$s 남았습니다.
+lv_nothing	지금은 실행 중인 것이 없습니다.
+lv_old	%1$s 기준
+ios_haptic_strength	진동 세기
+w_title	진행 상황
+w_text	PC의 진행 상황과 실행 중인 게임.
+w_choice	표시할 내용
+w_covers	표지 표시
+w_open_once	앱을 한 번 열면 위젯이 채워집니다.
+w_no_group	이 iPhone에서는 홈 화면 위젯이 비어 있습니다. 이 앱은 공유 폴더 없이 서명되었습니다. 실시간 현황, Siri, 제어 센터는 그대로 작동합니다.
+w_group_ok	위젯이 준비되었습니다. 홈 화면의 빈 곳을 길게 누르고 이 앱을 찾으세요.
+in_part	영역
+in_on	켬
+in_no_pc	아직 연결된 PC가 없습니다. 먼저 앱을 열고 연결하세요.
+in_stop_all	모두 중지
+in_stop_all_text	PC에서 플레이 시간, 도전 과제, 무료 패키지를 중지합니다.
+in_switch_playtime	플레이 시간 켜기 또는 끄기
+in_switch_free	무료 패키지 켜기 또는 끄기
+in_start_text	PC에서 플레이 시간, 도전 과제 또는 무료 패키지를 시작합니다.
+in_start_sum	%1$s 시작
+in_stop_text	PC에서 플레이 시간, 도전 과제 또는 무료 패키지를 중지합니다.
+in_stop_sum	%1$s 중지
+in_status	내 PC는 얼마나 진행됐나요?
+in_status_text	얼마나 끝났는지, 무엇이 실행 중인지, 얼마나 남았는지 알려 줍니다.
+in_slots	동시에 실행할 게임 수 설정
+in_slots_text	동시에 플레이 시간을 쌓는 게임 수를 바꿉니다.
+in_number	개수
+in_game	게임
+in_open_game	게임 열기
+in_open_game_text	앱에서 게임 페이지를 엽니다.
+in_start_playtime	플레이 시간 시작
+in_stop_playtime	플레이 시간 중지
+say_status	%1$s 얼마나 진행됐어
+say_status2	%1$s 상태
+say_start	%1$s에서 플레이 시간 시작
+say_start2	%1$s 시작
+say_stop	%1$s에서 플레이 시간 중지
+say_stop_all	%1$s에서 모두 중지
+say_stop_all2	%1$s 중지
+say_game	%1$s에서 게임 열기
+lv_stop	모두 중지
+in_start	시작
+in_stop	중지

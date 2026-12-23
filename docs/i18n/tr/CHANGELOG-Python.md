@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.0.5] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
 ## [2.0.4] – 2026-12-23
 
 ### İyileştirildi – Önce pencere, sonra gerisi

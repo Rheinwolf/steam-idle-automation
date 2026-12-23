@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.0.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
 ## [2.0.4] – 2026-12-23
 
 ### Improved – Window first, everything else after
