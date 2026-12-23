@@ -193,9 +193,13 @@ class QuickTest(WindowCase):
             self.pump(0.05)
             self.assertEqual(len(rounds), 1)
         self.assertGreater(self.win.restyler.waiting, 0)
-        self.pump(20, lambda: not self.win.restyler.waiting)
-        self.assertEqual(self.win.restyler.waiting, 0)
-        self.assertFalse([w for w in self.win.free.findChildren(type(self.win.free)) if w.property("dirty-qss")])
+        from PySide6.QtWidgets import QWidget
+
+        def behind():       # only this window: those of earlier tests may still be waiting to be deleted
+            return [w for w in self.win.findChildren(QWidget) if w.property("dirty-qss")]
+        self.assertTrue(behind())
+        self.pump(20, lambda: not behind())
+        self.assertEqual(behind(), [])
 
     def test_no_style_sheet_above_all_pages(self):
         """One there makes Qt style every widget of the program again, 1.5 s in one go."""
