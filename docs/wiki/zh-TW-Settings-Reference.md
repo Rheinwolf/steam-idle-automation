@@ -229,6 +229,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `collections_auto_rules` | [] | 收藏夾的自訂自動規則（1.5.3） |
 | `collections_min_size` | 2 | 內建規則的最小收藏夾（1.5.3） |
+| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (1.9.0) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (1.9.0) |
+| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (1.9.0) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

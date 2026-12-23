@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [1.9.0] – 2026-12-23
+
+### Düzeltildi – Önbellek listesi
+- Önbellek listesinde etiket adlarına veya Atölye adlarına tıklamak, boşluk yerine yeniden önbelleğin ne işe yaradığını gösterir.
+- **Testler:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [1.8.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

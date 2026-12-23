@@ -306,6 +306,7 @@ steam-idle serve playtime
 | 1.8.7 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
 | 1.8.8 | Pushberichten naar de telefoon, ook als de app dicht is, plus een alarm als de pc stilvalt | ✅ |
 | 1.8.9 | Kaartenmarkt: hoogste kooporder, nieuwe prijzen voor eigen aanbiedingen, boosterpakketten maken en openen, community-aanmelding hersteld | ✅ |
+| 1.9.0 | Uitspeeltijd, Steam Deck en ProtonDB in de winkelzoekfunctie en de collectieregels, sjablonen “Gemeesterd” en “Gestopt” | ✅ |
 
 ## Community
 

@@ -229,6 +229,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (1.5.3) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (1.5.3) |
+| `store_search_facts_limit` | 200 | स्टोर खोज में “पूरा करने का समय और ProtonDB लोड करें” के एक क्लिक पर पूछे जाने वाले गेम (1.9.0) |
+| `proton_cache_days` | 30 | किसी गेम के लिए ProtonDB से दोबारा पूछने तक के दिन (1.9.0) |
+| `proton_pause_ms` | 300 | ProtonDB से दो सवालों के बीच का विराम, मिलीसेकंड में (1.9.0) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट

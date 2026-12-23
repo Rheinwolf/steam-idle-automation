@@ -29,6 +29,7 @@ from typing import Any, Callable, Iterable, Optional
 from . import catalog as cat
 from .collections_tidy import Collection, own_id
 from .library import KIND_FREE, Game
+from .protondb import TIERS, Rating
 
 # condition fields -> their type
 NUMBER, CHOICE, TEXT, FLAG = "number", "choice", "text", "flag"
@@ -36,16 +37,22 @@ FIELDS: dict[str, str] = {
     "kind": CHOICE, "genre": CHOICE, "tag": CHOICE, "cat": CHOICE, "platform": CHOICE, "deck": CHOICE,
     "reviews": NUMBER, "votes": NUMBER,
     "ach_pct": NUMBER, "ach_total": NUMBER, "ach_left": NUMBER,
-    "hours": NUMBER, "year": NUMBER, "price": NUMBER,
+    "hours": NUMBER, "last_days": NUMBER, "beat": NUMBER, "beat_pct": NUMBER, "year": NUMBER, "price": NUMBER,
+    "proton": CHOICE, "proton_total": NUMBER,
     "installed": FLAG, "free_license": FLAG, "f2p": FLAG, "cards": FLAG, "vr": FLAG,
     "name": TEXT, "dev": TEXT, "pub": TEXT, "mine": TEXT,
 }
 OPS: dict[str, tuple[str, ...]] = {
-    NUMBER: (">=", "<=", "="), CHOICE: ("is", "not"), TEXT: ("has", "hasnot"), FLAG: ("yes", "no"),
+    # "<|" = less than, or the game has no such number at all (no achievements, never played, no reviews …)
+    NUMBER: (">=", "<=", "=", "<|"), CHOICE: ("is", "not"), TEXT: ("has", "hasnot"), FLAG: ("yes", "no"),
 }
 STORE_FIELDS = frozenset({"kind", "genre", "tag", "cat", "platform", "deck", "reviews", "votes", "year", "price",
                           "f2p", "cards", "vr", "dev", "pub"})
 ACH_FIELDS = frozenset({"ach_pct", "ach_total", "ach_left"})
+BEAT, PROTON = "beat", "proton"          # facts that somebody else than Steam knows, one question per game
+EXTRA_FIELDS = {"beat": BEAT, "beat_pct": BEAT, "proton": PROTON, "proton_total": PROTON}
+EXTRA_SPLITS = {"beat": BEAT, "proton": PROTON}
+EXTRA_BY = {"beat_short": BEAT, "beat_long": BEAT}
 ID_FIELDS = frozenset({"genre", "tag", "cat"})          # their values are Steam's numbers, not words
 KIND_VALUES = ("game", "demo", "dlc", "software", "music", "mod", "video", "tool", "no_store")
 PLATFORM_VALUES = ("windows", "mac", "linux")
@@ -53,9 +60,10 @@ DECK_VALUES = ("verified", "playable", "unsupported", "unknown")
 # Steam's genres are tags too; these are the ones the store calls "genre"
 GENRES = {19: "Action", 21: "Adventure", 597: "Casual", 492: "Indie", 128: "Massively Multiplayer", 699: "Racing",
           122: "RPG", 599: "Simulation", 701: "Sports", 9: "Strategy", 113: "Free to Play", 493: "Early Access"}
-SPLITS = ("", "genre", "tag", "reviews", "ach", "hours", "kind", "year", "decade", "deck", "dev")
+SPLITS = ("", "genre", "tag", "reviews", "ach", "hours", "kind", "year", "decade", "deck", "dev", "beat", "proton")
 STORE_SPLITS = frozenset({"genre", "tag", "reviews", "kind", "year", "decade", "deck", "dev"})
-BY = ("name", "reviews", "votes", "hours_most", "hours_least", "ach_pct", "newest", "oldest")
+BY = ("name", "reviews", "votes", "hours_most", "hours_least", "ach_pct", "newest", "oldest", "beat_short",
+      "beat_long", "played_new", "played_old")
 STORE_BY = frozenset({"reviews", "votes", "newest", "oldest"})
 MAX_RULES = 200
 MAX_CONDS = 30
@@ -65,6 +73,10 @@ TEMPLATES: dict[str, dict] = {
     "demos": {"conds": [{"f": "kind", "op": "is", "v": ["demo"]}]},
     "ach100": {"conds": [{"f": "ach_pct", "op": ">=", "v": 100}]},
     "ach80": {"conds": [{"f": "ach_pct", "op": ">=", "v": 80}, {"f": "ach_left", "op": ">=", "v": 1}]},
+    "mastered": {"conds": [{"f": "ach_pct", "op": ">=", "v": 85}]},
+    "beaten": {"conds": [{"f": "beat_pct", "op": ">=", "v": 100}]},
+    "abandoned": {"conds": [{"f": "last_days", "op": ">=", "v": 365}, {"f": "hours", "op": ">=", "v": 0.1},
+                            {"f": "ach_pct", "op": "<|", "v": 85}, {"f": "kind", "op": "is", "v": ["game"]}]},
     "genres": {"split": "genre", "min": 2, "conds": [{"f": "kind", "op": "is", "v": ["game"]}]},
     "levels": {"split": "reviews", "conds": [{"f": "kind", "op": "is", "v": ["game"]}]},
     "gems": {"conds": [{"f": "reviews", "op": ">=", "v": 90}, {"f": "votes", "op": ">=", "v": 500},
@@ -72,6 +84,9 @@ TEMPLATES: dict[str, dict] = {
     "bad": {"conds": [{"f": "reviews", "op": "<=", "v": 40}]},
     "coop": {"conds": [{"f": "cat", "op": "is", "v": [9, 38, 39, 48]}]},
     "deck": {"conds": [{"f": "deck", "op": "is", "v": ["verified"]}]},
+    "deck_short": {"conds": [{"f": "deck", "op": "is", "v": ["verified"]}, {"f": "beat", "op": "<=", "v": 10},
+                             {"f": "kind", "op": "is", "v": ["game"]}]},
+    "proton": {"split": "proton", "conds": [{"f": "kind", "op": "is", "v": ["game"]}]},
     "extras": {"split": "kind", "conds": [{"f": "kind", "op": "is",
                                            "v": ["software", "music", "video", "tool", "mod", "dlc"]}]},
     "unsorted": {"conds": [{"f": "mine", "op": "hasnot", "v": ""}]},
@@ -118,7 +133,8 @@ def normalize_cond(raw: Any) -> Optional[dict]:
         if name in ID_FIELDS:
             value = _appids(list(items))
         else:
-            allowed = {"kind": KIND_VALUES, "platform": PLATFORM_VALUES, "deck": DECK_VALUES}[name]
+            allowed = {"kind": KIND_VALUES, "platform": PLATFORM_VALUES, "deck": DECK_VALUES,
+                       "proton": TIERS}[name]
             value = [v for v in allowed if v in items]
         if not value:
             return None
@@ -191,6 +207,14 @@ class Facts:
     mine: dict[str, set[int]] = field(default_factory=dict)   # the user's own collections: name -> AppIDs
     label: Callable[[str], str] = lambda key: key             # "lvl_mixed", "kind_demo" … -> shown text
     tag_name: Callable[[int], str] = lambda tid: f"#{tid}"
+    beat: dict[int, Optional[float]] = field(default_factory=dict)   # playthrough hours; None = nobody knows them
+    proton: dict[int, Rating] = field(default_factory=dict)
+    played: dict[int, int] = field(default_factory=dict)      # last started (Unix time)
+    now: float = field(default_factory=time.time)
+
+    def lacks(self, kind: str, appid: int) -> bool:
+        """Never asked for (that is not the same as "has none")."""
+        return appid not in (self.beat if kind == BEAT else self.proton)
 
     def known(self, appid: int) -> Optional[cat.CatalogApp]:
         app = self.store.get(appid)
@@ -284,9 +308,20 @@ def _year(app: Optional[cat.CatalogApp]) -> Optional[int]:
     return datetime.fromtimestamp(app.released, tz=timezone.utc).year
 
 
-def _number_of(name: str, g: Game, app: Optional[cat.CatalogApp]) -> Optional[float]:
+def _number_of(name: str, g: Game, app: Optional[cat.CatalogApp], facts: Facts) -> Optional[float]:
     if name == "hours":
         return g.playtime_minutes / 60
+    if name == "beat":
+        return facts.beat.get(g.appid)
+    if name == "beat_pct":
+        hours = facts.beat.get(g.appid)
+        return 100 * g.playtime_minutes / 60 / hours if hours else None
+    if name == "last_days":
+        when = facts.played.get(g.appid)
+        return None if when is None else max(0, int((facts.now - when) // 86400))
+    if name == "proton_total":
+        rating = facts.proton.get(g.appid)
+        return None if rating is None else rating.reports
     if name == "ach_pct":
         return ach_percent(g)
     if name == "ach_total":
@@ -304,6 +339,15 @@ def _number_of(name: str, g: Game, app: Optional[cat.CatalogApp]) -> Optional[fl
     if app.free:                                     # price
         return 0
     return app.price / 100 if app.price >= 0 else None
+
+
+def _has_none(name: str, g: Game, facts: Facts) -> bool:
+    """No number: is that certain, or is it only not known yet? (Store facts are known at this point.)"""
+    if name in EXTRA_FIELDS:
+        return not facts.lacks(EXTRA_FIELDS[name], g.appid)
+    if name in ACH_FIELDS:
+        return g.achievements_total == 0 or not g.has_stats
+    return name in STORE_FIELDS or (name == "last_days" and g.playtime_minutes <= 0)
 
 
 def _choices_of(name: str, app: cat.CatalogApp) -> set:
@@ -326,12 +370,17 @@ def matches(cond: dict, g: Game, facts: Facts) -> bool:
     if name in STORE_FIELDS and app is None:
         return False
     if typ == NUMBER:
-        num = _number_of(name, g, app)
+        num = _number_of(name, g, app, facts)
         if num is None:
-            return False
+            return op == "<|" and _has_none(name, g, facts)
         if op == ">=":
             return num >= value
+        if op == "<|":
+            return num < value
         return num <= value if op == "<=" else num == value
+    if name == "proton":
+        rating = facts.proton.get(g.appid)
+        return rating is not None and (rating.tier in value) == (op == "is")
     if typ == CHOICE:
         assert app is not None
         return bool(_choices_of(name, app) & set(value)) == (op == "is")
@@ -363,6 +412,46 @@ def rule_matches(rule: dict, g: Game, facts: Facts) -> bool:
     return check(matches(c, g, facts) for c in rule["conds"])
 
 
+def open_facts(rules: Iterable[dict], games: Iterable[Game], facts: Facts,
+               lacks: Optional[Callable[[str, int], bool]] = None) -> dict[str, list[int]]:
+    """Playthrough times and ProtonDB ratings that decide something but are not here: kind -> AppIDs.
+
+    ProtonDB answers one game at a time. So a game that already fails another condition is not
+    asked for. Needs the store facts first. ``lacks`` replaces :meth:`Facts.lacks`.
+    """
+    lacks = lacks or facts.lacks
+    pool = list({g.appid: g for g in games}.values())
+    found: dict[str, set[int]] = {BEAT: set(), PROTON: set()}
+    for rule in rules:
+        if not rule["on"]:
+            continue
+        later = {EXTRA_SPLITS.get(rule["split"]), EXTRA_BY.get(rule["by"]) if rule["limit"] else None} - {None}
+        if not later and not any(c["f"] in EXTRA_FIELDS for c in rule["conds"]):
+            continue
+        for g in pool:
+            if g.appid in rule["skip"]:
+                continue
+            wants: set[str] = set()
+            if g.appid not in rule["add"] and rule["conds"]:
+                sure = []
+                for c in rule["conds"]:
+                    kind = EXTRA_FIELDS.get(c["f"])
+                    if kind and lacks(kind, g.appid):
+                        wants.add(kind)
+                    else:
+                        sure.append(matches(c, g, facts))
+                if rule["match"] == "any":
+                    if any(sure):
+                        wants.clear()
+                    elif not wants:
+                        continue
+                elif not all(sure):
+                    continue
+            for kind in (*wants, *(k for k in later if k and lacks(k, g.appid))):
+                found[kind].add(g.appid)
+    return {kind: sorted(ids) for kind, ids in found.items()}
+
+
 def split_keys(split: str, g: Game, facts: Facts) -> list[str]:
     """The names of the part collections a game goes into (a game can have several genres)."""
     app = facts.known(g.appid)
@@ -374,6 +463,14 @@ def split_keys(split: str, g: Game, facts: Facts) -> list[str]:
         if pct is None:
             return []
         return [facts.label("ach_" + ("100" if pct >= 100 else "50" if pct >= 50 else "1" if pct > 0 else "0"))]
+    if split == "proton":
+        rating = facts.proton.get(g.appid)
+        return [facts.label("proton_" + rating.tier)] if rating else []
+    if split == "beat":
+        hours = facts.beat.get(g.appid)
+        if not hours:
+            return []
+        return [facts.label("beat_" + ("5" if hours < 5 else "15" if hours < 15 else "40" if hours <= 40 else "more"))]
     if app is None:
         return []
     if split == "genre":
@@ -405,6 +502,12 @@ def _order(by: str, g: Game, facts: Facts) -> tuple:
     elif by == "ach_pct":
         pct = ach_percent(g)
         num = None if pct is None else -pct
+    elif by in ("beat_short", "beat_long"):
+        hours = facts.beat.get(g.appid)
+        num = None if not hours else hours if by == "beat_short" else -hours
+    elif by in ("played_new", "played_old"):
+        when = facts.played.get(g.appid)
+        num = None if when is None else when if by == "played_old" else -when
     elif app is None:
         num = None
     elif by == "reviews":

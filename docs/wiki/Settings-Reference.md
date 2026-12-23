@@ -229,6 +229,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
 | `collections_auto_rules` | [] | own auto rules for collections (1.5.3) |
 | `collections_min_size` | 2 | smallest collection of the built-in rules (1.5.3) |
+| `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (1.9.0) |
+| `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (1.9.0) |
+| `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (1.9.0) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

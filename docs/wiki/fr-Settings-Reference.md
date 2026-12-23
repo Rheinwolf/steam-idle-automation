@@ -229,6 +229,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ranger les collections |
 | `collections_auto_rules` | [] | règles automatiques personnelles pour les collections (1.5.3) |
 | `collections_min_size` | 2 | plus petite collection des règles intégrées (1.5.3) |
+| `store_search_facts_limit` | 200 | jeux interrogés par clic sur « Charger les durées et ProtonDB » dans la recherche du magasin (1.9.0) |
+| `proton_cache_days` | 30 | jours avant de réinterroger ProtonDB pour un jeu (1.9.0) |
+| `proton_pause_ms` | 300 | pause entre deux questions à ProtonDB en millisecondes (1.9.0) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

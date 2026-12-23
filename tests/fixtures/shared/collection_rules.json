@@ -209,6 +209,38 @@
   "492": "Indie",
   "1695": "Open World"
  },
+ "now": 1800000000,
+ "played": {
+  "1": 1799136000,
+  "3": 1765440000,
+  "6": 1768464000,
+  "7": 1768550395
+ },
+ "beat": {
+  "1": 10,
+  "3": 4.5,
+  "4": null,
+  "7": 60.5,
+  "5": 15
+ },
+ "proton": {
+  "1": {
+   "tier": "platinum",
+   "n": 200
+  },
+  "3": {
+   "tier": "gold",
+   "n": 12
+  },
+  "4": {
+   "tier": "none",
+   "n": 0
+  },
+  "7": {
+   "tier": "borked",
+   "n": 30
+  }
+ },
  "cases": [
   {
    "what": "all demos",
@@ -1363,6 +1395,481 @@
     "K – kind_no_store": [
      8
     ]
+   }
+  },
+  {
+   "what": "playthrough time under 10 hours",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "beat",
+       "op": "<=",
+       "v": 10
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "under, or known to have none; never asked for does not count",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "beat",
+       "op": "<|",
+       "v": 10
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "what": "finished: playtime reaches the playthrough time",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "beat_pct",
+       "op": ">=",
+       "v": 100
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1
+    ]
+   }
+  },
+  {
+   "what": "not played for a year",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "last_days",
+       "op": ">=",
+       "v": 365
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "what": "never played counts as none, played without a date does not",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "last_days",
+       "op": "<|",
+       "v": 365
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "what": "no achievements at all fits 'under, or none'",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "ach_pct",
+       "op": "<|",
+       "v": 85
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     3,
+     4,
+     5,
+     8
+    ]
+   }
+  },
+  {
+   "what": "no reviews fits 'under, or none', no store data does not",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "reviews",
+       "op": "<|",
+       "v": 90
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     3,
+     5,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "what": "ProtonDB rating",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "proton",
+       "op": "is",
+       "v": [
+        "platinum",
+        "gold"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "ProtonDB negated needs an answer",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "proton",
+       "op": "not",
+       "v": [
+        "platinum"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "what": "ProtonDB reports",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "proton_total",
+       "op": ">=",
+       "v": 30
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "one collection per ProtonDB rating",
+   "rules": [
+    {
+     "name": "R",
+     "split": "proton",
+     "conds": []
+    }
+   ],
+   "want": {
+    "R – proton_platinum": [
+     1
+    ],
+    "R – proton_gold": [
+     3
+    ],
+    "R – proton_none": [
+     4
+    ],
+    "R – proton_borked": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "one collection per playthrough time",
+   "rules": [
+    {
+     "name": "R",
+     "split": "beat",
+     "conds": []
+    }
+   ],
+   "want": {
+    "R – beat_5": [
+     3
+    ],
+    "R – beat_15": [
+     1
+    ],
+    "R – beat_40": [
+     5
+    ],
+    "R – beat_more": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "shortest playthrough first",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "beat_short"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "longest playthrough first",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "beat_long"
+    }
+   ],
+   "want": {
+    "R": [
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "what": "played most recently",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "played_new"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "not played for the longest time",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "played_old"
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     6
+    ]
+   }
+  }
+ ],
+ "open": [
+  {
+   "what": "only games that pass everything else are asked for",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "demo",
+        "music"
+       ]
+      },
+      {
+       "f": "beat",
+       "op": "<=",
+       "v": 10
+      }
+     ]
+    }
+   ],
+   "want": {
+    "beat": [
+     2
+    ],
+    "proton": []
+   }
+  },
+  {
+   "what": "any: a game that already fits is not asked for",
+   "rules": [
+    {
+     "name": "R",
+     "match": "any",
+     "conds": [
+      {
+       "f": "genre",
+       "op": "is",
+       "v": [
+        19
+       ]
+      },
+      {
+       "f": "proton",
+       "op": "is",
+       "v": [
+        "gold"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "beat": [],
+    "proton": [
+     5,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "what": "the split needs the rating of every game that fits",
+   "rules": [
+    {
+     "name": "R",
+     "split": "proton",
+     "conds": [
+      {
+       "f": "installed",
+       "op": "yes",
+       "v": null
+      }
+     ]
+    }
+   ],
+   "want": {
+    "beat": [],
+    "proton": [
+     6
+    ]
+   }
+  },
+  {
+   "what": "the order needs the times only with a limit",
+   "rules": [
+    {
+     "name": "R",
+     "by": "beat_short",
+     "conds": []
+    },
+    {
+     "name": "S",
+     "by": "beat_short",
+     "limit": 3,
+     "skip": [
+      2,
+      6
+     ],
+     "conds": []
+    }
+   ],
+   "want": {
+    "beat": [
+     8
+    ],
+    "proton": []
+   }
+  },
+  {
+   "what": "a rule that is off asks for nothing",
+   "rules": [
+    {
+     "name": "R",
+     "on": false,
+     "conds": [
+      {
+       "f": "proton",
+       "op": "is",
+       "v": [
+        "gold"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "beat": [],
+    "proton": []
    }
   }
  ]

@@ -11,6 +11,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import catalog, collection_rules as cr, collections_tidy as ct, config as cfg, savegames
 from .cleanup import installed_appids
+from .collection_extras import Extras
 from .collection_text import RuleText
 from .library import Game, detect_local_steam_id, find_steam_folder
 
@@ -94,6 +95,7 @@ class Tidier:
         self.store: dict[int, catalog.CatalogApp] = {}
         self.store_loaded = False
         self.existing = ct.read_collections(self.folder)
+        self.extras = Extras(settings, self.games, self.folder)
 
     # -- facts -----------------------------------------------------------------------------------
     def needs(self, rules: Optional[list[dict]] = None) -> tuple[bool, bool]:
@@ -125,19 +127,25 @@ class Tidier:
         if not any((self.main_tags or {}).values()):
             self.main_tags = None
         self.store_loaded = False
+        self.extras.again()
 
     def facts(self) -> cr.Facts:
         mine: dict[str, set[int]] = {}
         for c in self.existing:
             if not c.own:
                 mine.setdefault(c.name, set()).update(c.added)
-        return cr.Facts(store=self.store, installed=self.installed, mine=mine, label=self.text.label,
-                        tag_name=self.text.tag)
+        return self.extras.add_to(cr.Facts(store=self.store, installed=self.installed, mine=mine,
+                                           label=self.text.label, tag_name=self.text.tag))
 
-    def count(self, rule: dict) -> tuple[int, int]:
-        """How many games and collections one rule gives right now."""
-        found = cr.build_auto(self.games, [rule], self.facts())
-        return len({a for c in found for a in c.added}), len(found)
+    def count(self, rule: dict) -> tuple[int, int, int]:
+        """How many games and collections one rule gives right now, and how many games it cannot decide yet."""
+        facts = self.facts()
+        found = cr.build_auto(self.games, [rule], facts)
+        return len({a for c in found for a in c.added}), len(found), self.extras.waiting(rule, facts)
+
+    def todo(self) -> dict[str, list[int]]:
+        """Playthrough times and ProtonDB ratings the rules still wait for."""
+        return self.extras.todo(self.s.collections_auto_rules, self.facts())
 
     # -- preview ---------------------------------------------------------------------------------
     def review(self) -> Review:
@@ -162,8 +170,11 @@ class Tidier:
         if not self.tag_names().tags and any(r["on"] and r["split"] == "tag" for r in auto):
             missing = len(self.games)                   # the collections would be called "#19", "#122" …
         locked = t("cr_missing", n=missing) if missing else ""
+        hints, open_text = self.extras.notes(t, auto, self.facts()) if not missing else ([], "")
+        locked = locked or open_text
         if locked:
             lines.append(locked)
+        lines += hints
         if cr.needs_achievements(auto) and cr.missing_achievements(self.games):
             lines.append(t("cr_ach_missing", n=cr.missing_achievements(self.games)))
         moves = [ct.change(old.get(c.cid), c) for c in plan.write] + [ct.change(old[cid], None) for cid in plan.delete]

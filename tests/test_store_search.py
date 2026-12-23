@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import catalog, store_search as ss  # noqa: E402
+from steam_idle import catalog, protondb, store_search as ss  # noqa: E402
 from steam_idle.catalog import CatalogApp, SteamCatalog  # noqa: E402
 
 NOW = float(int(time.time()))   # the cache stores whole seconds
@@ -460,6 +460,18 @@ class StoreSearchTabTest(unittest.TestCase):
                         pump(lambda: [h.appid for h in app._ss_hits] == [30, 10])
                         self.assertEqual([h.appid for h in app._ss_hits], [30, 10])
                         self.assertIn("price<=1", app._ss_text.get())
+
+                        # ProtonDB for the hits: the button loads, the search runs again with the ratings
+                        app._ss_text.set("proton:gold trophäen>=5000")
+                        app._ss_run()
+                        pump(lambda: not app._ss_hits)
+                        self.assertIn(app.t("ss_facts_open", n="1"), app._ss_status.get())
+                        with mock.patch.object(protondb, "fetch",
+                                               lambda *a, **k: protondb.Rating("platinum", 3, time.time())):
+                            app._ss_load_facts()
+                            pump(lambda: [h.appid for h in app._ss_hits] == [10])
+                        self.assertEqual([h.appid for h in app._ss_hits], [10])
+                        self.assertIn("Platinum", str(app._ss_format(0, app._ss_hits[0])))
 
                         app._ss_adv_open.set(True)
                         app._ss_toggle_advanced()

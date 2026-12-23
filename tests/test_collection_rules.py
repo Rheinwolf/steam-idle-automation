@@ -14,7 +14,9 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 from steam_idle import catalog as cat  # noqa: E402
 from steam_idle import collection_rules as cr  # noqa: E402
 from steam_idle import collections_tidy as ct  # noqa: E402
+from steam_idle import protondb  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
+from steam_idle.protondb import Rating  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "shared" / "collection_rules.json"
 
@@ -38,7 +40,10 @@ def fixture_world():
     store = {int(k): cat._app_from_json(v) for k, v in data["store"].items()}
     tags = {int(k): v for k, v in data["tags"].items()}
     facts = cr.Facts(store=store, installed=set(data["installed"]),
-                     mine={k: set(v) for k, v in data["mine"].items()}, tag_name=lambda t: tags.get(t, f"#{t}"))
+                     mine={k: set(v) for k, v in data["mine"].items()}, tag_name=lambda t: tags.get(t, f"#{t}"),
+                     beat={int(k): v for k, v in data["beat"].items()},
+                     proton={int(k): Rating(v["tier"], v["n"]) for k, v in data["proton"].items()},
+                     played={int(k): v for k, v in data["played"].items()}, now=data["now"])
     return data, games, facts
 
 
@@ -52,6 +57,18 @@ class SharedFixtureTests(unittest.TestCase):
             with self.subTest(case=case["what"]):
                 got = cr.build_auto(games, cr.normalize_auto_rules(case["rules"]), facts, prefix="S · ")
                 self.assertEqual({c.name: c.added for c in got}, {"S · " + k: v for k, v in case["want"].items()})
+
+    def test_what_has_to_be_asked_for(self):
+        data, games, facts = fixture_world()
+        for case in data["open"]:
+            with self.subTest(case=case["what"]):
+                self.assertEqual(cr.open_facts(cr.normalize_auto_rules(case["rules"]), games, facts), case["want"])
+
+    def test_mastered_and_abandoned(self):
+        _data, games, facts = fixture_world()
+        got = cr.build_auto(games, [cr.template("mastered", "M"), cr.template("abandoned", "A"),
+                                    cr.template("beaten", "F")], facts)
+        self.assertEqual({c.name: c.added for c in got}, {"M": [1, 7], "A": [3], "F": [1]})
 
     def test_every_field_split_and_order_is_covered(self):
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -181,7 +198,7 @@ class WindowTests(unittest.TestCase):
         def refresh(tags, lang, *a, **k):
             tags.tags, tags.language, tags.fetched_at = {19: "Aktion"}, lang, time.time()
 
-        warned, asked, errors = [], [], []
+        warned, asked, errors, asked_proton = [], [], [], []
         orig_data_dir, dlog = cfg.DATA_DIR, get_logger()
         orig_level, orig_path = dlog.level, dlog.path
         real_sleep = time.sleep
@@ -217,6 +234,8 @@ class WindowTests(unittest.TestCase):
                             mock.patch.object(cr.load_store, "__kwdefaults__",
                                               {**cr.load_store.__kwdefaults__, "sleep": lambda s: None}), \
                             mock.patch("steam_idle.store_search.TagNames.refresh", refresh), \
+                            mock.patch.object(protondb, "fetch", lambda appid, *a, **k: asked_proton.append(appid)
+                                              or protondb.Rating("gold", 3, time.time())), \
                             mock.patch.object(app_mod.messagebox, "askyesno",
                                               lambda *a, **k: asked.append(a[1]) or True), \
                             mock.patch.object(app_mod.messagebox, "showinfo", lambda *a, **k: None), \
@@ -299,6 +318,13 @@ class WindowTests(unittest.TestCase):
                         self.assertEqual(len(app.settings.collections_auto_rules), count)
                         names = [sia["tree"].item(i, "values")[0] for i in sia["tree"].get_children()]
                         self.assertIn("SIA · genres – Aktion", names)
+                        end = time.monotonic() + 10
+                        while "SIA · proton – Gold" not in names and time.monotonic() < end:
+                            root.update()                    # ProtonDB is asked beside the preview
+                            real_sleep(0.02)
+                            names = [sia["tree"].item(i, "values")[0] for i in sia["tree"].get_children()]
+                        self.assertIn("SIA · proton – Gold", names)
+                        self.assertEqual(sorted(asked_proton), [10, 13])     # games only, each one once
                         self.assertEqual([e for e in errors if e.startswith(app.t("coll_err", err=""))], [])
                         win.destroy()
                 finally:

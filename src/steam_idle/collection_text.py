@@ -4,19 +4,20 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from . import collection_rules as cr
+from .protondb import TIERS
 
 # condition field -> text; the rest is "cr_f_<field>"
 FIELD_TEXT = {"kind": "ss_col_kind", "tag": "ss_col_tags", "platform": "ss_col_platforms", "deck": "ss_sort_deck",
               "reviews": "ss_sort_reviews", "votes": "ss_sort_votes", "price": "ss_sort_price", "f2p": "ss_f2p_short",
               "cards": "ss_col_cards", "name": "ss_sort_name", "dev": "ss_sort_dev", "pub": "ss_sort_pub",
-              "installed": "coll_installed", "free_license": "coll_kind_free"}
+              "installed": "coll_installed", "free_license": "coll_kind_free", "proton": "ss_sort_proton"}
 SPLIT_TEXT = {"": "cr_split_none", "genre": "cr_f_genre", "reviews": "cr_tpl_levels", "kind": "ss_col_kind",
-              "year": "cr_f_year", "dev": "ss_sort_dev", "deck": "ss_sort_deck"}
-OP_TEXT = {"is": "cr_op_is", "not": "cr_op_not", "has": "cr_op_has", "hasnot": "cr_op_hasnot",
+              "year": "cr_f_year", "dev": "ss_sort_dev", "deck": "ss_sort_deck", "beat": "cr_f_beat", "proton": "ss_sort_proton"}
+OP_TEXT = {"<|": "cr_op_less_none", "is": "cr_op_is", "not": "cr_op_not", "has": "cr_op_has", "hasnot": "cr_op_hasnot",
            "yes": "cr_op_yes", "no": "cr_op_no"}
 OP_SIGN = {">=": "≥", "<=": "≤", "=": "="}
 CHOICES: dict[str, tuple] = {"kind": cr.KIND_VALUES, "platform": cr.PLATFORM_VALUES, "deck": cr.DECK_VALUES,
-                             "genre": tuple(cr.GENRES)}      # values picked from a list instead of typed
+                             "proton": TIERS, "genre": tuple(cr.GENRES)}      # values picked from a list instead of typed
 
 
 class RuleText:
@@ -44,12 +45,16 @@ class RuleText:
             return self.t(f"ss_plat_{value}")
         if name == "deck":
             return self.t(f"cr_deck_{value}")
+        if name == "proton":
+            return self.t(f"proton_{value}")
         return self.tags().cat_name(value) if name == "cat" else self.tag(value)
 
     def label(self, key: str) -> str:
         """Names of the part collections (see ``cr.split_keys``)."""
         if key.startswith("pt_"):
             return self.t(f"coll_{key}")
+        if key.startswith("proton_"):
+            return self.t(key)
         if key == "kind_no_store":
             return self.t("ss_row_kind_no_store")
         if key.startswith("kind_") and key != "kind_other":

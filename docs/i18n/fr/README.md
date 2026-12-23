@@ -306,6 +306,7 @@ steam-idle serve playtime
 | 1.8.7 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
 | 1.8.8 | Messages push vers le téléphone, même application fermée, et une alarme quand le PC ne répond plus | ✅ |
 | 1.8.9 | Marché des cartes : meilleur ordre d'achat, nouveaux prix pour ses annonces, création et ouverture de boosters, connexion à la communauté réparée | ✅ |
+| 1.9.0 | Durée de jeu, Steam Deck et ProtonDB dans la recherche du magasin et les règles de collections, modèles « Maîtrisés » et « Abandonnés » | ✅ |
 
 ## Communauté
 

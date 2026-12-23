@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [1.9.0] – 2026-12-23
+
+### Corrigido – Lista de caches
+- Um clique nos nomes de tags ou da Oficina na lista de caches volta a mostrar para que serve o cache, em vez de nada.
+- **Testes:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [1.8.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

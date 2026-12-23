@@ -291,6 +291,44 @@ class SteamVdfReader {
     return out;
   }
 
+  /// AppID -> when it was last started (Unix time), from Steam's `localconfig.vdf`.
+  /// Steam writes 0 or 86400 for "never"; those games are left out.
+  static Future<Map<int, int>> readLastPlayed(File file) async {
+    final out = <int, int>{};
+    try {
+      final text = utf8.decode(await file.readAsBytes(), allowMalformed: true);
+      for (final (id, block) in _localAppBlocks(text)) {
+        final when = int.tryParse(_lastPlayed.firstMatch(block)?.group(1) ?? '') ?? 0;
+        if (when > 86400 && when > (out[id] ?? 0)) out[id] = when;
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  static final _lastPlayed = RegExp(r'"LastPlayed"\s+"(\d+)"', caseSensitive: false);
+  static final _vdfToken = RegExp(r'"([^"\\]*(?:\\.[^"\\]*)*)"|\{|\}');
+
+  /// (AppID, its block) for every game in the "apps" sections.
+  static Iterable<(int, String)> _localAppBlocks(String text) sync* {
+    for (final start in RegExp(r'"apps"\s*\{', caseSensitive: false).allMatches(text)) {
+      var depth = 0, from = 0;
+      int? id;
+      for (final tok in _vdfToken.allMatches(text, start.end)) {
+        if (tok[0] == '{') {
+          if (depth++ == 0) from = tok.end;
+        } else if (tok[0] == '}') {
+          if (depth == 0) break; // the end of "apps"
+          if (--depth == 0 && id != null) {
+            yield (id, text.substring(from, tok.start));
+            id = null;
+          }
+        } else if (depth == 0) {
+          id = int.tryParse(tok[1]!);
+        }
+      }
+    }
+  }
+
   static List<String> _readStringTable(Uint8List bytes, ByteData bd, int offset) {
     final count = bd.getUint32(offset, Endian.little);
     var pos = offset + 4;

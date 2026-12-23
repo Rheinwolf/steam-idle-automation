@@ -306,6 +306,7 @@ steam-idle serve playtime
 | 1.8.7 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
 | 1.8.8 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
 | 1.8.9 | Kart pazarı: en yüksek alım emri, kendi ilanların için yeni fiyatlar, deste paketi yapma ve açma, topluluk girişi onarıldı | ✅ |
+| 1.9.0 | Mağaza aramasında ve koleksiyon kurallarında bitirme süresi, Steam Deck ve ProtonDB, “Ustalaşılan” ve “Yarım bırakılan” şablonları | ✅ |
 
 ## Topluluk
 
