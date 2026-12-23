@@ -257,5 +257,21 @@ class QtStopTests(unittest.TestCase):
         self.assertTrue(self.pump(5, lambda: self.engine.hold.active))
 
 
+@unittest.skipUnless(HAVE_QT, "needs PySide6")
+class EndServerModeTest(unittest.TestCase):
+    def test_yes_ends_the_running_server_mode(self) -> None:
+        """v4.4.5: the name was missing in window.py, so the window only claimed that it had ended."""
+        from steam_idle import control
+        from steam_idle.qt_ui import window
+        client = mock.Mock(kind=control.KIND_SERVER)
+        win = mock.Mock(t=Translator("en"))
+        win.isMinimized.return_value = False
+        with mock.patch.object(window, "ask", return_value=True), \
+                mock.patch.object(window, "in_background", lambda _o, work, done: done(work())), \
+                mock.patch.object(control, "find_running", return_value=None):
+            window.MainWindow._other_program(win, client)
+        client.call.assert_called_once_with("quit")
+
+
 if __name__ == "__main__":
     unittest.main()

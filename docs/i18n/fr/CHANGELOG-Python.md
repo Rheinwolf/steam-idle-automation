@@ -16,7 +16,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Beaucoup moins de RAM :** avec tout le catalogue Steam (317 000 apps), la fenêtre prenait 1 393 Mo, maintenant 331 Mo (mesuré sous Linux).
 - **À toi de choisir :** sous « Cache et catalogue Steam », il y a *Automatique*, *Tout en RAM* et *Seulement la partie active* (210 Mo dans le même test). *Automatique* garde tout à partir de 24 Go de RAM installée ; la limite et le nombre d'apps gardées sont réglables. Avec *Seulement la partie active*, une recherche filtrée dans le magasin prend quelques secondes.
 - **Processus de jeu plus légers :** le petit processus de chaque jeu ne charge plus les réglages. Avec 32 jeux à la fois, cela compte.
-- **Tests :** +17 (`tests/test_catalog_memory.py`)
+- **Tests :** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corrigé
+- **Nouvelle fenêtre et mode serveur :** répondre « Oui » pour arrêter un mode serveur en cours affichait seulement qu'il était arrêté. Il s'arrête maintenant vraiment.
 
 ## [4.4.4] – 2026-12-23
 

@@ -16,7 +16,10 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Viel weniger RAM:** Mit dem ganzen Steam-Katalog (317.000 Apps) brauchte das Fenster 1.393 MB, jetzt sind es 331 MB (gemessen unter Linux).
 - **Du entscheidest:** Unter „Cache & Steam-Katalog“ gibt es *Automatisch*, *Alles im RAM* und *Nur der aktive Teil* (210 MB im selben Test). *Automatisch* behält ab 24 GB eingebautem RAM alles; die Grenze und die Zahl der Apps, die bleiben, sind einstellbar. Mit *Nur der aktive Teil* dauert eine Store-Suche mit Filtern ein paar Sekunden.
 - **Leichtere Spiel-Prozesse:** Der kleine Prozess jedes Spiels lädt die Einstellungen nicht mehr mit. Bei 32 Spielen gleichzeitig läppert sich das.
-- **Tests:** +17 (`tests/test_catalog_memory.py`)
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Behoben
+- **Neues Fenster und Server-Modus:** Wer den laufenden Server-Modus mit „Ja“ beenden wollte, bekam nur die Meldung, er sei beendet. Jetzt endet er wirklich.
 
 ## [4.4.4] – 2026-12-23
 
