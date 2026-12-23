@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.1] – 2026-12-23
+
+### 新增 – 記錄每一次執行
+- **兩個程式都會記錄:** 哪款遊戲何時執行、何時領取了免費套件，現在會永久保存：資料夾中每年一個小檔案（`play_history_2026.json`）。檔案只留在你的電腦上。
+
 ## [4.4.0] – 2026-12-23
 
 ### 新增 – 一個按鈕全部停止

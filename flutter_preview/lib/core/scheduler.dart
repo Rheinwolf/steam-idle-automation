@@ -114,6 +114,7 @@ class NativeWorkerManager {
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
+  Iterable<ActiveWorkerJob> get jobs => _jobs.values;
   bool get hasRunning => _jobs.isNotEmpty;
   int get count => _jobs.length;
   bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);

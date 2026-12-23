@@ -50,6 +50,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
+| `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sí | Resumen del año: Contar las sesiones que solo desbloquean logros (Python, 4.4.1) |
+| `review_names` | sí | Resumen del año: Mostrar los nombres de los juegos (también en las imágenes guardadas) (Python, 4.4.1) |
+| `review_humor` | sí | Resumen del año: Carta con un guiño (Python, 4.4.1) |
+| `review_animate` | sí | Resumen del año: Páginas y sello con movimiento (Python, 4.4.1) |
+| `review_remind` | sí | Resumen del año: Recordarlo en torno a Año Nuevo (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sí | Python: Sensación del deslizamiento: `direct` = Empieza al instante, termina suave (recomendado), `soft` = Empieza y termina suave / Mantener listas las filas dibujadas (desplazamiento más fluido, recomendado) (4.1.5) |
 | `row_numbers` | sí | Python: Numerar las filas de las listas de juegos (solo orientación al desplazarse, no ordena nada) (4.1.9) |
 | `test_appid` | 480 | juego del botón de prueba |

@@ -38,6 +38,7 @@ import 'core/safe_store.dart';
 import 'core/steam_paths.dart';
 import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
+import 'core/play_history.dart';
 import 'core/license_cleanup.dart';
 import 'core/key_redeem.dart';
 import 'core/l10n.dart';
@@ -134,7 +135,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.4.0';
+const String kAppVersion = '4.4.1';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -284,6 +285,22 @@ class _PreviewShellState extends State<PreviewShell>
       _etaLastSave = now;
       unawaited(_eta.save(_userConfig.dataDirPath));
     }
+  }
+
+  late final PlayHistory _history = PlayHistory(folder: () => _userConfig.dataDirPath);
+  DateTime? _historyWho;
+
+  /// v4.4.1: keeps for good which game ran when (the year in review counts it).
+  void _historyTick() {
+    if (!_usingRealSteam || _userConfig.dataDirPath.isEmpty) return;
+    PlayHistory.instance = _history;
+    final now = DateTime.now();
+    if (_historyWho == null || now.difference(_historyWho!) > const Duration(minutes: 1)) {
+      _historyWho = now;
+      unawaited(_accLoad().then<void>((found) => _history.account = found.$2, onError: (Object _) {}));
+    }
+    if (_history.account.isEmpty) return;
+    _history.look(_workerMgr.jobs, (appid) => _games.where((g) => g.appid == appid).firstOrNull?.name);
   }
 
   TotalEta? _totalEtaCache;
@@ -1935,6 +1952,8 @@ class _PreviewShellState extends State<PreviewShell>
       modes.addAll(waiting.modes);
       jobs.addAll(waiting.jobs);
     }
+    _historyTick();
+    await _history.flush();
     for (final j in _workerMgr.detachForHandoff()) {
       final g = _games.where((x) => x.appid == j.appid).firstOrNull;
       jobs.add(j.withInfo(name: g?.name, playtimeMinutes: _ptStartMinutes[j.appid] ?? g?.playtimeMinutes));
@@ -2352,7 +2371,9 @@ class _PreviewShellState extends State<PreviewShell>
                           DebugLogger.instance.info('update', 'starting installer $path');
                           // v3.9.3: first let go of the games, then start the Setup and end at once;
                           // /SIAUPDATE: the Setup waits for this window instead of asking to close it.
+                          _historyTick();
                           await _workerMgr.stopAll();
+                          await _history.flush();
                           await _phonePush.close(update: true);
                           await Process.start(path, const ['/SIAUPDATE'], mode: ProcessStartMode.detached);
                           exit(0);
@@ -3273,7 +3294,9 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> beforeQuit() async {
     await _storePictures.close();
     if (_closingForUpdate) return; // the workers were handed over to the new version
+    _historyTick();
     await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
+    await _history.flush();
   }
 
   @override
@@ -3433,6 +3456,8 @@ class _PreviewShellState extends State<PreviewShell>
   /// during a run (same as the Python app).
   @override
   Future<AppExitResponse> didRequestAppExit() async {
+    _historyTick();
+    await _history.flush();
     if (_closingForUpdate) {
       await _storePictures.close();
       return AppExitResponse.exit;
@@ -3452,6 +3477,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (!ok) return AppExitResponse.cancel;
     await _storePictures.close();
     await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
+    await _history.flush();
     return AppExitResponse.exit;
   }
 
@@ -4507,7 +4533,9 @@ class _PreviewShellState extends State<PreviewShell>
       if (Handoff.sameProcess(j.pid, j.created)) Handoff.killPid(j.pid);
     }
     if (!DesktopShell.supported) return; // a test: there is no window to close
+    _historyTick();
     try {
+      await _history.flush().timeout(const Duration(seconds: 3));
       await _eta.save(_userConfig.dataDirPath).timeout(const Duration(seconds: 3));
       if (_usingRealSteam) await ConfigStore.savePatch(const {}).timeout(const Duration(seconds: 5)); // behind every open write
       await _remote?.stop().timeout(const Duration(seconds: 2));
@@ -10681,6 +10709,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   void _onSimTick() {
     _etaTick();
+    _historyTick();
     if (!_playtimeRunning && !_achRunning && !_freeRunning) return;
     _tickCount++;
     setState(() {

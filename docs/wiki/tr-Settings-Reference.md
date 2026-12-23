@@ -50,6 +50,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
+| `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |
+| `review_humor` | açık | Yılın özeti: Esprili referans mektubu (Python, 4.4.1) |
+| `review_animate` | açık | Yılın özeti: Sayfalar ve damga hareketli (Python, 4.4.1) |
+| `review_remind` | açık | Yılın özeti: Yılbaşı civarında hatırlat (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |
 | `row_numbers` | açık | Python: Oyun listelerinin satırlarını numaralandır (yalnızca kaydırırken yol gösterir, sıralama yapmaz) (4.1.9) |
 | `test_appid` | 480 | test düğmesi için oyun |

@@ -50,6 +50,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
+| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
+| `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
+| `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
+| `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |

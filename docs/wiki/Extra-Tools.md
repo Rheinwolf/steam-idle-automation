@@ -91,6 +91,12 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Stop and go on:** pause at any time, after a restart it continues where it stopped. Both programs share the file and never load the same picture twice. Deleting always asks first.
 - **More memory for pictures:** 256 MB instead of 64, up to 8 GB (`qt_pic_memory_mb`). The classic Python window shows no pictures itself, but can load them for the others.
 
+## 🗃️ Year in review (4.4.1)
+- **Your PC's personnel file:** the *Year in review* button on the statistics page opens a file with five pages: Time card, Shifts, Duties, Awards, Reference. Every page can be saved as a picture.
+- **Only what is proven:** it counts recorded runs and the unlock times from Steam, estimates nothing and says from which day on there are data. On the first start it reads older runs from the program's own log. With several Steam accounts it leaves that out, because the log does not say whose run it was.
+- **Both programs write it down:** which game ran when, and when a free package was claimed, is now kept for good in one small file per year in the data folder (`play_history_2026.json`). It stays on your computer.
+- **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
+
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

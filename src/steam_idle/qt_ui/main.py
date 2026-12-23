@@ -9,12 +9,16 @@ SMOKE_TEST = "--qt-smoke-test"
 ZOOM_MARK = "SIA_WINDOW_ZOOM"
 
 
-def main(argv: list[str] | None = None) -> int:
+def software_only() -> None:
     # Qt Widgets must paint in software (raster): never let a leftover environment
     # variable switch them to Direct3D/OpenGL – that would wake up GPU overlays.
     for var in ("QT_WIDGETS_RHI", "QT_WIDGETS_RHI_BACKEND", "QT_QUICK_BACKEND"):
         os.environ.pop(var, None)
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
+
+
+def main(argv: list[str] | None = None) -> int:
+    software_only()
 
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QIcon

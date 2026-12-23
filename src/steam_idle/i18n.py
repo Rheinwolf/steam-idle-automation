@@ -3614,3 +3614,9 @@ from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
 
 for _lang, _texts in _STOP_ALL_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

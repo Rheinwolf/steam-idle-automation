@@ -9,6 +9,11 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.1] – 2026-12-23
+
+### नया – हर रन दर्ज होता है
+- **दोनों प्रोग्राम लिखते हैं:** कौन-सा गेम कब चला और मुफ़्त पैकेज कब लिया गया, यह अब हमेशा के लिए रहता है: डेटा फ़ोल्डर में हर साल की एक छोटी फ़ाइल (`play_history_2026.json`)। यह आपके कंप्यूटर पर ही रहती है।
+
 ## [4.4.0] – 2026-12-23
 
 ### नया – एक बटन सब कुछ रोक देता है
