@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 1.8.6 | Na een update komt het venster gemaximaliseerd en op zijn monitor terug, ook als het geminimaliseerd was | ✅ |
 | 1.8.7 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
 | 1.8.8 | Pushberichten naar de telefoon, ook als de app dicht is, plus een alarm als de pc stilvalt | ✅ |
+| 1.8.9 | Kaartenmarkt: hoogste kooporder, nieuwe prijzen voor eigen aanbiedingen, boosterpakketten maken en openen, community-aanmelding hersteld | ✅ |
 
 ## Community
 

@@ -299,35 +299,58 @@
  "badges": "<div><div class=\"badge_row is_link\"><a class=\"badge_row_overlay\" href=\"https://steamcommunity.com/id/x/gamecards/440/\"></a><div class=\"badge_title_stats\">No card drops remaining</div><div class=\"badge_title\">\n Team &amp; Game &nbsp;<span class=\"badge_view_details\">View details</span></div><div>Level 2, 100 XP</div><div class=\"badge_progress_info\">6 of 7 cards collected</div></div><div class=\"badge_row is_link\"><a class=\"badge_row_overlay\" href=\"https://steamcommunity.com/id/x/gamecards/620/?border=1\"></a><div class=\"badge_title_stats\">3 card drops remaining</div><div class=\"badge_title\">\n Portal &nbsp;<span class=\"badge_view_details\">View details</span></div><a class=\"badge_craft_button\">Ready</a><div>Level 0, 100 XP</div><div class=\"badge_progress_info\">5 of 5 cards collected</div></div></div>",
  "cards": "<div class=\"badge_card_set_card owned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\"><div class=\"badge_card_set_text_qty\">(2)</div>Red Spy</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div><div class=\"badge_card_set_card unowned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\">Blue &amp; Green</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div><div class=\"badge_card_set_card owned\"><img src=\"x\"><div class=\"badge_card_set_text badge_card_set_title ellipsis\"><div class=\"badge_card_set_text_qty\">(1)</div>Heavy/Light</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div>",
  "listings": {
-  "success": true,
-  "total_count": 2,
-  "listings": [
-   {
-    "listingid": "11",
-    "time_created": 1700000000,
-    "price": 4,
-    "fee": 2,
-    "asset": {
-     "name": "Red Spy",
-     "market_hash_name": "440-Red Spy",
-     "type": "Team Game Trading Card"
+  "pendingconfirmation": {
+   "eResult": 1,
+   "cTotal": 1,
+   "rgItems": [
+    {
+     "listing": {
+      "listingid": "12",
+      "price": 100,
+      "steam_fee": 5,
+      "publisher_fee": 10,
+      "currencyid": 2003,
+      "time_created": 1700000001
+     },
+     "description": {
+      "appid": 753,
+      "name": "Night Sky",
+      "market_hash_name": "620-Night Sky",
+      "type": "Portal Profile Background"
+     }
     }
-   }
-  ],
-  "listings_to_confirm": [
-   {
-    "listingid": "12",
-    "time_created": 1700000001,
-    "price": 100,
-    "fee": 15,
-    "asset": {
-     "name": "Night Sky",
-     "market_hash_name": "620-Night Sky",
-     "type": "Portal Profile Background"
+   ]
+  },
+  "active": {
+   "eResult": 1,
+   "cTotal": 1,
+   "rgItems": [
+    {
+     "listing": {
+      "listingid": "11",
+      "price": 4,
+      "steam_fee": 1,
+      "publisher_fee": 1,
+      "currencyid": 2003,
+      "time_created": 1700000000,
+      "original_price_per_unit": 4,
+      "steam_fee_per_unit": 1,
+      "publisher_fee_per_unit": 1
+     },
+     "description": {
+      "appid": 753,
+      "name": "Red Spy",
+      "market_hash_name": "440-Red Spy",
+      "type": "Team Game Trading Card"
+     }
     }
-   }
-  ],
-  "listings_on_hold": []
+   ]
+  },
+  "onhold": {
+   "eResult": 1,
+   "cTotal": 0,
+   "rgItems": []
+  }
  },
  "wallet": {
   "page": "var g_rgWalletInfo = {\"wallet_currency\":3,\"wallet_fee\":\"1\",\"wallet_fee_minimum\":\"1\",\"wallet_fee_percent\":\"0.05\",\"wallet_publisher_fee_percent_default\":\"0.10\",\"wallet_currency_increment\":\"1\"};",
@@ -637,6 +660,142 @@
      "excluded"
     ]
    ]
+  },
+  {
+   "name": "to the highest order only",
+   "options": {
+    "market_keep_copies": 0
+   },
+   "items": [
+    "440-Red Spy"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "orders": {
+    "440-Red Spy": [
+     [
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       9
+      ]
+     ],
+     6
+    ]
+   },
+   "lines": [
+    [
+     "440-Red Spy",
+     [
+      "1"
+     ],
+     5,
+     3
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "two steps of orders",
+   "options": {
+    "market_keep_copies": 0,
+    "market_order_levels": 2,
+    "market_min_price": 0.01,
+    "market_order_min_percent": 0
+   },
+   "items": [
+    "440-Red Spy"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "orders": {
+    "440-Red Spy": [
+     [
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       9
+      ]
+     ],
+     6
+    ]
+   },
+   "lines": [
+    [
+     "440-Red Spy",
+     [
+      "1"
+     ],
+     5,
+     3
+    ],
+    [
+     "440-Red Spy",
+     [
+      "2",
+      "3"
+     ],
+     4,
+     2
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "nobody buys, too low, protected",
+   "options": {
+    "market_keep_copies": 0,
+    "market_keep_foil": true
+   },
+   "items": [
+    "440-Red Spy",
+    "620-Night Sky",
+    "440-Red Spy (Foil)"
+   ],
+   "sold": [
+    0,
+    0
+   ],
+   "orders": {
+    "440-Red Spy": [
+     [],
+     6
+    ],
+    "620-Night Sky": [
+     [
+      [
+       100,
+       3
+      ]
+     ],
+     300
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "440-Red Spy",
+     "no_order"
+    ],
+    [
+     "620-Night Sky",
+     "order_low"
+    ],
+    [
+     "440-Red Spy (Foil)",
+     "foil"
+    ]
+   ]
   }
  ],
  "parsed": {
@@ -778,7 +937,10 @@
     115,
     100,
     true,
-    "620-Night Sky"
+    "620-Night Sky",
+    false,
+    3,
+    10
    ],
    [
     "11",
@@ -787,7 +949,10 @@
     6,
     4,
     false,
-    "440-Red Spy"
+    "440-Red Spy",
+    false,
+    3,
+    1
    ]
   ]
  },
@@ -814,5 +979,735 @@
     "market_min_price": 0.5
    }
   }
- ]
+ ],
+ "order_book": [
+  {
+   "name": "levels",
+   "in": {
+    "success": true,
+    "data": {
+     "eCurrency": 3,
+     "amtMaxBuyOrder": 40,
+     "amtMinSellOrder": 45,
+     "cBuyOrders": 9,
+     "cSellOrders": 3,
+     "rgCompactBuyOrders": [
+      38,
+      2,
+      40,
+      1,
+      30,
+      6
+     ]
+    }
+   },
+   "levels": [
+    [
+     40,
+     1
+    ],
+    [
+     38,
+     2
+    ],
+    [
+     30,
+     6
+    ]
+   ],
+   "count": 9,
+   "lowest": 45
+  },
+  {
+   "name": "only the top",
+   "in": {
+    "success": true,
+    "data": {
+     "eCurrency": 3,
+     "amtMaxBuyOrder": 7
+    }
+   },
+   "levels": [
+    [
+     7,
+     1
+    ]
+   ],
+   "count": 0,
+   "lowest": null
+  },
+  {
+   "name": "nobody",
+   "in": {
+    "success": false
+   },
+   "levels": [],
+   "count": 0,
+   "lowest": null
+  },
+  {
+   "name": "other currency",
+   "in": {
+    "success": true,
+    "data": {
+     "eCurrency": 1,
+     "amtMaxBuyOrder": 7
+    }
+   },
+   "error": "currency"
+  }
+ ],
+ "reprices": [
+  {
+   "name": "down to the cheapest offer",
+   "now": 1700864000,
+   "options": {},
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     100,
+     null
+    ]
+   },
+   "lines": [
+    [
+     "1",
+     100,
+     88
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "up again",
+   "now": 1700864000,
+   "options": {},
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     230,
+     null
+    ]
+   },
+   "lines": [
+    [
+     "1",
+     230,
+     200
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "up is off",
+   "now": 1700864000,
+   "options": {
+    "market_reprice_raise": false
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     230,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "raise"
+    ]
+   ]
+  },
+  {
+   "name": "too far down",
+   "now": 1700864000,
+   "options": {},
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     50,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "drop"
+    ]
+   ]
+  },
+  {
+   "name": "further down is allowed",
+   "now": 1700864000,
+   "options": {
+    "market_reprice_max_drop": 90
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     50,
+     null
+    ]
+   },
+   "lines": [
+    [
+     "1",
+     50,
+     44
+    ]
+   ],
+   "skipped": []
+  },
+  {
+   "name": "never undercuts itself",
+   "now": 1700864000,
+   "options": {
+    "market_strategy": "undercut",
+    "market_undercut": 5
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     115,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "cheapest"
+    ]
+   ]
+  },
+  {
+   "name": "a small change stays away",
+   "now": 1700864000,
+   "options": {
+    "market_reprice_min_change": 20
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     100,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "same"
+    ]
+   ]
+  },
+  {
+   "name": "too young",
+   "now": 1700864000,
+   "options": {
+    "market_reprice_min_days": 11
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     100,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "young"
+    ]
+   ]
+  },
+  {
+   "name": "no price",
+   "now": 1700864000,
+   "options": {},
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {},
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "no_price"
+    ]
+   ]
+  },
+  {
+   "name": "waiting, held, foreign",
+   "now": 1700864000,
+   "options": {},
+   "listings": [
+    [
+     "2",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     true,
+     false,
+     3,
+     10
+    ],
+    [
+     "3",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     false,
+     true,
+     3,
+     10
+    ],
+    [
+     "4",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     false,
+     false,
+     1,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "2",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     true,
+     false,
+     3,
+     10
+    ],
+    [
+     "3",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     false,
+     true,
+     3,
+     10
+    ],
+    [
+     "4",
+     "440-Red Spy",
+     115,
+     100,
+     0,
+     false,
+     false,
+     1,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     100,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "2",
+     "waiting"
+    ],
+    [
+     "3",
+     "waiting"
+    ],
+    [
+     "4",
+     "currency"
+    ]
+   ]
+  },
+  {
+   "name": "lowest price holds",
+   "now": 1700864000,
+   "options": {
+    "market_min_price": 1.5
+   },
+   "listings": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "every": [
+    [
+     "1",
+     "440-Red Spy",
+     115,
+     100,
+     1700000000,
+     false,
+     false,
+     3,
+     10
+    ]
+   ],
+   "prices": {
+    "440-Red Spy": [
+     100,
+     null
+    ]
+   },
+   "lines": [],
+   "skipped": [
+    [
+     "1",
+     "too_cheap"
+    ]
+   ]
+  }
+ ],
+ "boosters": {
+  "page": "<html><script>CBoosterCreatorPage.Init(\n\t[{\"appid\":620,\"name\":\"Portal [2]\",\"series\":1,\"price\":\"750\"},{\"appid\":440,\"name\":\"A \\\"B\\\" / C\",\"series\":2,\"price\":\"400\",\"unavailable\":true,\"available_at_time\":\"24 Dec @ 1:00pm\"},{\"appid\":570,\"name\":\"Dota\",\"series\":1,\"price\":\"1000\"}],\n\tparseFloat( \"1900\" ),\n\tparseFloat( \"1800\" ),\n\tparseFloat( \"100\" )\n);</script></html>",
+  "purse": [
+   1900,
+   1800,
+   100
+  ],
+  "parsed": [
+   [
+    440,
+    "A \"B\" / C",
+    2,
+    400,
+    false,
+    "24 Dec @ 1:00pm",
+    "440-A \"B\" - C Booster Pack"
+   ],
+   [
+    570,
+    "Dota",
+    1,
+    1000,
+    true,
+    "",
+    "570-Dota Booster Pack"
+   ],
+   [
+    620,
+    "Portal [2]",
+    1,
+    750,
+    true,
+    "",
+    "620-Portal [2] Booster Pack"
+   ]
+  ],
+  "plans": [
+   {
+    "options": {},
+    "take": [
+     570,
+     620
+    ],
+    "skipped": [
+     [
+      440,
+      "later"
+     ]
+    ]
+   },
+   {
+    "options": {
+     "market_booster_gems_keep": 100
+    },
+    "take": [
+     570
+    ],
+    "skipped": [
+     [
+      440,
+      "later"
+     ],
+     [
+      620,
+      "gems"
+     ]
+    ]
+   },
+   {
+    "options": {
+     "market_booster_gems_keep": 100,
+     "market_booster_untradable": true
+    },
+    "take": [
+     570,
+     620
+    ],
+    "skipped": [
+     [
+      440,
+      "later"
+     ]
+    ]
+   },
+   {
+    "options": {
+     "market_booster_max": 1
+    },
+    "take": [
+     570
+    ],
+    "skipped": [
+     [
+      440,
+      "later"
+     ],
+     [
+      620,
+      "many"
+     ]
+    ]
+   }
+  ]
+ }
 }

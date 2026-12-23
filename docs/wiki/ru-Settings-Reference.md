@@ -208,7 +208,18 @@
 | `market_backoff_minutes` | 5 | Ожидание после «слишком много запросов» (минуты) (1.6.1) |
 | `market_price_hours` | 12 | Использовать цену в течение (часов) (1.6.1) |
 | `market_currency` | 3 | Валюта, пока кошелёк неизвестен (1.6.1) |
-| `market_destroy_enabled` | off | Разрешить самоцветы и значки (необратимо) (1.6.1) |
+| `market_destroy_enabled` | off | Разрешить самоцветы, значки и наборы карточек (необратимо) (1.6.1) |
+| `market_orders_with_prices` | off | «Получить цены» также запрашивает лучший запрос на покупку (1.8.9) |
+| `market_order_min_percent` | 70 | Продавать по запросу только от этой доли самого дешёвого предложения (%, 0 = всегда) (1.8.9) |
+| `market_order_levels` | 1 | Сколько ценовых уровней запросов использовать (1.8.9) |
+| `market_reprice_raise` | on | Новые цены могут быть и выше (1.8.9) |
+| `market_reprice_max_drop` | 50 | Никогда не снижать цену больше чем на (%) (1.8.9) |
+| `market_reprice_min_change` | 1 | Пропускать меньшие изменения цены (копейки) (1.8.9) |
+| `market_reprice_min_days` | 0 | Только лоты старше стольких дней (1.8.9) |
+| `market_booster_keep` | 0 | Наборы каждой игры, которые остаются закрытыми (1.8.9) |
+| `market_booster_gems_keep` | 0 | Сколько самоцветов оставить (1.8.9) |
+| `market_booster_untradable` | off | Использовать и самоцветы, дающие необмениваемый набор (1.8.9) |
+| `market_booster_max` | 10 | Не больше наборов за один раз (0 = без ограничений) (1.8.9) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

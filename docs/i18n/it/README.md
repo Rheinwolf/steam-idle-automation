@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 1.8.6 | Dopo un aggiornamento la finestra torna ingrandita e sul suo monitor, anche se era ridotta a icona | ✅ |
 | 1.8.7 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 | 1.8.8 | Messaggi push sul telefono, anche con l'app chiusa, e un allarme quando il PC non dà più segni di vita | ✅ |
+| 1.8.9 | Mercato delle carte: ordine d'acquisto più alto, nuovi prezzi per le proprie offerte, creare e aprire pacchetti di carte, accesso alla comunità riparato | ✅ |
 
 ## Comunità
 

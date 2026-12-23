@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'community_login.dart';
+
 /// Trading card farming (#15 of the comparison checklist).
 ///
 /// Same rules as the Python app's `card_farming.py`: read the owner's badges page
@@ -147,7 +149,8 @@ class CardFarming {
   /// Every game with a card counter; `null` when Steam Community sees no login.
   static Future<List<CardGame>?> fetch(String sessionId, String loginSecure, int steamId,
       {Future<(int, String, String)> Function(Uri uri, String cookies)? get}) async {
-    final cookies = 'sessionid=$sessionId; steamLoginSecure=$loginSecure';
+    final secure = await CommunityLogin.secureFor(loginSecure);
+    final cookies = 'sessionid=$sessionId; steamLoginSecure=$secure';
     final out = <CardGame>[];
     final seen = <int>{};
     var pages = 1;

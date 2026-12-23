@@ -208,7 +208,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (1.6.1) |
 | `market_price_hours` | 12 | Używaj ceny przez (godziny) (1.6.1) |
 | `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (1.6.1) |
-| `market_destroy_enabled` | off | Zezwól na klejnoty i odznaki (nieodwracalne) (1.6.1) |
+| `market_destroy_enabled` | off | Zezwól na klejnoty, odznaki i zestawy kart (nieodwracalne) (1.6.1) |
+| `market_orders_with_prices` | off | „Pobierz ceny” pyta też o najwyższe zlecenie kupna (1.8.9) |
+| `market_order_min_percent` | 70 | Sprzedawaj zleceniu kupna dopiero od tej części najtańszej oferty (%, 0 = zawsze) (1.8.9) |
+| `market_order_levels` | 1 | Ile poziomów cen zleceń kupna wykorzystać (1.8.9) |
+| `market_reprice_raise` | on | Nowe ceny mogą być też wyższe (1.8.9) |
+| `market_reprice_max_drop` | 50 | Nigdy nie obniżaj ceny o więcej niż (%) (1.8.9) |
+| `market_reprice_min_change` | 1 | Pomijaj mniejsze zmiany ceny (grosze) (1.8.9) |
+| `market_reprice_min_days` | 0 | Tylko oferty mające co najmniej tyle dni (1.8.9) |
+| `market_booster_keep` | 0 | Zestawy każdej gry, które zostają zamknięte (1.8.9) |
+| `market_booster_gems_keep` | 0 | Klejnoty, które mają zostać (1.8.9) |
+| `market_booster_untradable` | off | Używaj też klejnotów dających niewymienny zestaw (1.8.9) |
+| `market_booster_max` | 10 | Najwięcej zestawów tworzonych naraz (0 = bez limitu) (1.8.9) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

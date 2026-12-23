@@ -208,7 +208,18 @@
 | `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (1.6.1) |
 | `market_price_hours` | 12 | 價格有效時間（小時） (1.6.1) |
 | `market_currency` | 3 | 錢包未知時使用的貨幣 (1.6.1) |
-| `market_destroy_enabled` | off | 允許寶石和徽章操作（無法復原） (1.6.1) |
+| `market_destroy_enabled` | off | 允許寶石、徽章和補充包操作（無法復原） (1.6.1) |
+| `market_orders_with_prices` | off | 「取得價格」時也查詢最高求購價 (1.8.9) |
+| `market_order_min_percent` | 70 | 僅當求購價達到最低售價的此比例時才賣（%，0 = 一律） (1.8.9) |
+| `market_order_levels` | 1 | 使用多少檔求購價格 (1.8.9) |
+| `market_reprice_raise` | on | 新價格也可以更高 (1.8.9) |
+| `market_reprice_max_drop` | 50 | 降價幅度絕不超過（%） (1.8.9) |
+| `market_reprice_min_change` | 1 | 忽略更小的價格變動（分） (1.8.9) |
+| `market_reprice_min_days` | 0 | 僅限上架至少這麼多天的物品 (1.8.9) |
+| `market_booster_keep` | 0 | 每款遊戲保留不開啟的補充包 (1.8.9) |
+| `market_booster_gems_keep` | 0 | 保留的寶石 (1.8.9) |
+| `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (1.8.9) |
+| `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (1.8.9) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

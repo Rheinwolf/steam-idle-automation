@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [1.8.9] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [1.8.8] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

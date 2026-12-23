@@ -208,7 +208,18 @@
 | `market_backoff_minutes` | 5 | Очікування після «забагато запитів» (хвилини) (1.6.1) |
 | `market_price_hours` | 12 | Використовувати ціну протягом (годин) (1.6.1) |
 | `market_currency` | 3 | Валюта, поки гаманець невідомий (1.6.1) |
-| `market_destroy_enabled` | off | Дозволити самоцвіти та значки (незворотно) (1.6.1) |
+| `market_destroy_enabled` | off | Дозволити самоцвіти, значки та набори карток (незворотно) (1.6.1) |
+| `market_orders_with_prices` | off | «Отримати ціни» також запитує найвищий запит на купівлю (1.8.9) |
+| `market_order_min_percent` | 70 | Продавати за запитом лише від цієї частки найдешевшої пропозиції (%, 0 = завжди) (1.8.9) |
+| `market_order_levels` | 1 | Скільки цінових рівнів запитів використовувати (1.8.9) |
+| `market_reprice_raise` | on | Нові ціни можуть бути й вищими (1.8.9) |
+| `market_reprice_max_drop` | 50 | Ніколи не знижувати ціну більше ніж на (%) (1.8.9) |
+| `market_reprice_min_change` | 1 | Пропускати менші зміни ціни (копійки) (1.8.9) |
+| `market_reprice_min_days` | 0 | Лише лоти, старші за стільки днів (1.8.9) |
+| `market_booster_keep` | 0 | Набори кожної гри, що лишаються закритими (1.8.9) |
+| `market_booster_gems_keep` | 0 | Скільки самоцвітів залишити (1.8.9) |
+| `market_booster_untradable` | off | Використовувати й самоцвіти, що дають необмінюваний набір (1.8.9) |
+| `market_booster_max` | 10 | Не більше наборів за один раз (0 = без обмежень) (1.8.9) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

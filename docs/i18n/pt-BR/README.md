@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 1.8.6 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
 | 1.8.7 | O ícone ao lado do relógio fica lá enquanto o programa estiver aberto | ✅ |
 | 1.8.8 | Mensagens push no celular, mesmo com o app fechado, e um alarme quando o PC para de responder | ✅ |
+| 1.8.9 | Mercado de cartas: maior ordem de compra, preços novos para as próprias ofertas, criar e abrir pacotes de cartas, login da comunidade reparado | ✅ |
 
 ## Comunidade
 

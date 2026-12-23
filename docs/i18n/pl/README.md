@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 1.8.6 | Po aktualizacji okno wraca zmaksymalizowane i na swoim monitorze, nawet jeśli było zminimalizowane | ✅ |
 | 1.8.7 | Ikona obok zegara jest widoczna, dopóki program działa | ✅ |
 | 1.8.8 | Powiadomienia push na telefon, także przy zamkniętej aplikacji, oraz alarm, gdy komputer zamilknie | ✅ |
+| 1.8.9 | Rynek kart: najwyższe zlecenie kupna, nowe ceny własnych ofert, tworzenie i otwieranie zestawów kart, naprawione logowanie do społeczności | ✅ |
 
 ## Społeczność
 

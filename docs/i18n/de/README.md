@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 1.8.6 | Nach einem Update kommt das Fenster maximiert und auf seinem Monitor zurück, auch wenn es minimiert war | ✅ |
 | 1.8.7 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
 | 1.8.8 | Push-Meldungen aufs Handy, auch bei geschlossener Handy-App, dazu ein Alarm, wenn der PC verstummt | ✅ |
+| 1.8.9 | Karten-Markt: höchstes Kaufgebot, neue Preise für eigene Angebote, Booster-Packs herstellen und öffnen, Community-Anmeldung repariert | ✅ |
 
 ## Community
 

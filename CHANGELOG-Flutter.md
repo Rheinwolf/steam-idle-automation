@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.8.9] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [1.8.8] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

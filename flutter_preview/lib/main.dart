@@ -54,6 +54,7 @@ import 'core/licence_texts.dart';
 import 'core/refund_guard.dart';
 import 'collections_dialog.dart';
 import 'core/collection_rules.dart';
+import 'core/community_login.dart';
 import 'core/collections_tidy.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
@@ -118,7 +119,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '1.8.8';
+const String kAppVersion = '1.8.9';
 
 Future<void> main(List<String> args) async {
   // v1.5.0: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -783,6 +784,7 @@ class _PreviewShellState extends State<PreviewShell>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _tellFolderMove()); // v1.8.3
     WidgetsBinding.instance.addObserver(this);
+    CommunityLogin.profileDir = () => '$_dataDir${Platform.pathSeparator}steam_login_profile';
     // A failed save is never silent: toast + log (at most one toast per minute).
     ConfigStore.onSaveError = (file, error) {
       if (!mounted) return;

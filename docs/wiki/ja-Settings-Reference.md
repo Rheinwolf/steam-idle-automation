@@ -208,7 +208,18 @@
 | `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (1.6.1) |
 | `market_price_hours` | 12 | 価格を使う時間（時間） (1.6.1) |
 | `market_currency` | 3 | ウォレットが不明なときの通貨 (1.6.1) |
-| `market_destroy_enabled` | off | ジェムとバッジを許可（元に戻せません） (1.6.1) |
+| `market_destroy_enabled` | off | ジェム、バッジ、ブースターパックを許可（元に戻せません） (1.6.1) |
+| `market_orders_with_prices` | off | 「価格を取得」で最高の買い注文も調べる (1.8.9) |
+| `market_order_min_percent` | 70 | 最安の出品に対してこの割合以上の買い注文にだけ売る（%、0 = 常に） (1.8.9) |
+| `market_order_levels` | 1 | 使用する買い注文の価格段階の数 (1.8.9) |
+| `market_reprice_raise` | on | 新しい価格は高くなってもよい (1.8.9) |
+| `market_reprice_max_drop` | 50 | 価格を次より大きく下げない（%） (1.8.9) |
+| `market_reprice_min_change` | 1 | これより小さい価格変更は見送る（1/100 単位） (1.8.9) |
+| `market_reprice_min_days` | 0 | この日数以上経った出品だけ (1.8.9) |
+| `market_booster_keep` | 0 | ゲームごとに開けずに残すパック (1.8.9) |
+| `market_booster_gems_keep` | 0 | 残しておくジェム (1.8.9) |
+| `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (1.8.9) |
+| `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (1.8.9) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
