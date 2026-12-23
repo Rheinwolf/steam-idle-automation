@@ -229,6 +229,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | Sammlungen aufräumen |
 | `collections_auto_rules` | [] | eigene Auto-Regeln für Sammlungen (3.9.6) |
 | `collections_min_size` | 2 | kleinste Sammlung der eingebauten Regeln (3.9.6) |
+| `store_search_facts_limit` | 200 | Spiele, die ein Klick auf „Durchspielzeiten und ProtonDB laden“ in der Store-Suche abfragt (4.3.3) |
+| `proton_cache_days` | 30 | Tage, bis ProtonDB erneut nach einem Spiel gefragt wird (4.3.3) |
+| `proton_pause_ms` | 300 | Pause zwischen zwei Fragen an ProtonDB in Millisekunden (4.3.3) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

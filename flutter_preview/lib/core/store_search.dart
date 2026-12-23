@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'cache_store.dart';
 import 'catalog.dart';
+import 'game_facts.dart';
+import 'protondb.dart';
 
 /// v3.9.2: Store search over the cached Steam catalog – same words, filters, presets and
 /// sorting as `store_search.py` in the Python app.
@@ -14,15 +16,22 @@ const String kSsTagsFile = 'steam_tags.json';
 const int kSsTagsTtlSec = 7 * 24 * 3600;
 const List<String> kSsTri = ['any', 'only', 'hide'];
 const List<String> kSsDeck = ['any', 'playable', 'verified'];
+/// ProtonDB: this rating or better.
+const List<String> kSsProton = ['any', 'native', 'platinum', 'gold', 'silver', 'bronze'];
 const List<String> kSsSorts = [
   'relevance', 'appid', 'name', 'kind', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews',
-  'votes', 'released', 'deck', 'dev', 'pub',
+  'votes', 'released', 'deck', 'beat', 'proton', 'dev', 'pub',
 ];
 const List<String> kSsColumns = [
   'appid', 'name', 'kind', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes',
-  'released', 'platforms', 'deck', 'cards', 'tags', 'dev', 'pub', 'owned',
+  'released', 'platforms', 'deck', 'beat', 'proton', 'cards', 'tags', 'dev', 'pub', 'owned',
 ];
 const List<String> kSsDefaultColumns = [
+  'appid', 'name', 'kind', 'ach', 'price', 'discount', 'ppa', 'reviews', 'released', 'deck', 'beat', 'proton',
+  'tags', 'owned',
+];
+/// Until v4.3.2; who never chose columns gets the new ones once.
+const List<String> kSsOldDefaultColumns = [
   'appid', 'name', 'kind', 'ach', 'price', 'discount', 'ppa', 'reviews', 'released', 'tags', 'owned',
 ];
 /// The kinds of the form (the table also shows 'no_store' and 'unknown').
@@ -49,6 +58,9 @@ const Map<String, String> _aliases = {
   'pub': 'pub', 'publisher': 'pub', 'verlag': 'pub', 'herausgeber': 'pub',
   'os': 'os', 'platform': 'os', 'plattform': 'os', 'system': 'os',
   'deck': 'deck', 'steamdeck': 'deck',
+  'beat': 'beat', 'playthrough': 'beat', 'length': 'beat', 'durchspielzeit': 'beat', 'durchspielen': 'beat',
+  'spiellänge': 'beat', 'spiellaenge': 'beat', 'hltb': 'beat',
+  'proton': 'proton', 'protondb': 'proton',
   'cards': 'cards', 'karten': 'cards', 'sammelkarten': 'cards',
   'owned': 'owned', 'besitz': 'owned', 'bibliothek': 'owned', 'library': 'owned', 'mine': 'owned',
   'free': 'free', 'gratis': 'free', 'kostenlos': 'free',
@@ -66,6 +78,11 @@ const Map<String, String> _kindWords = {
   'series': 'series', 'serie': 'series', 'episode': 'episode',
   'hardware': 'hardware', 'music': 'music', 'soundtrack': 'music', 'soundtracks': 'music', 'musik': 'music',
   'beta': 'beta', 'guide': 'guide', 'advertising': 'advertising',
+};
+const Map<String, String> _protonWords = {
+  'native': 'native', 'nativ': 'native', 'platinum': 'platinum', 'platin': 'platinum', 'gold': 'gold',
+  'silver': 'silver', 'silber': 'silver', 'bronze': 'bronze', 'borked': 'borked', 'kaputt': 'borked',
+  'pending': 'pending', 'none': 'none', 'keine': 'none', 'unknown': 'unknown', 'unbekannt': 'unknown',
 };
 const Set<String> _yes = {'yes', 'ja', 'y', 'j', '1', 'true', 'on', 'an', 'only', 'nur'};
 const Set<String> _no = {'no', 'nein', 'n', '0', 'false', 'off', 'aus', 'hide', 'nicht'};
@@ -242,6 +259,9 @@ class SsQuery {
     this.vr = 'any',
     List<String>? platforms,
     this.deck = 'any',
+    this.beatMin,
+    this.beatMax,
+    this.proton = 'any',
     List<int>? tagsAll,
     List<int>? tagsNone,
     List<int>? catsAll,
@@ -267,6 +287,8 @@ class SsQuery {
   String free, f2p, soon, owned, cards, vr;
   List<String> platforms;
   String deck;
+  double? beatMin, beatMax; // playthrough time in hours
+  String proton; // ProtonDB: this rating or better
   List<int> tagsAll, tagsNone, catsAll;
   String dev, pub;
   bool needsDetails;
@@ -280,6 +302,7 @@ class SsQuery {
     'price_max': priceMax, 'discount_min': discountMin, 'ppa_max': ppaMax, 'reviews_min': reviewsMin,
     'votes_min': votesMin, 'year_from': yearFrom, 'year_to': yearTo, 'free': free, 'f2p': f2p,
     'soon': soon, 'owned': owned, 'cards': cards, 'vr': vr, 'platforms': platforms, 'deck': deck,
+    'beat_min': beatMin, 'beat_max': beatMax, 'proton': proton,
     'tags_all': tagsAll, 'tags_none': tagsNone, 'cats_all': catsAll, 'dev': dev, 'pub': pub,
     'needs_details': needsDetails, 'sort': sort, 'desc': desc, 'limit': limit,
   };
@@ -320,6 +343,9 @@ class SsQuery {
           if (const ['windows', 'mac', 'linux'].contains(p)) '$p',
     ];
     q.deck = kSsDeck.contains(raw['deck']) ? raw['deck'] as String : 'any';
+    q.beatMin = d(raw['beat_min']);
+    q.beatMax = d(raw['beat_max']);
+    q.proton = kSsProton.contains(raw['proton']) ? raw['proton'] as String : 'any';
     q.tagsAll = ids(raw['tags_all']);
     q.tagsNone = ids(raw['tags_none']);
     q.catsAll = ids(raw['cats_all']);
@@ -345,6 +371,8 @@ const Map<String, (String, String, bool)> kSsPresets = {
   'top_rated_cheap': ('type:game reviews>=95 votes>=1000 price<=5 owned:no', 'reviews', true),
   'cards_cheap': ('cards:yes price<=2 owned:no soon:no', 'price', false),
   'deck_verified': ('type:game deck:verified reviews>=85 owned:no', 'votes', true),
+  'deck_short': ('type:game deck:verified beat<=10 reviews>=80', 'reviews', true),
+  'proton_platinum': ('type:game proton:platinum reviews>=85 owned:no', 'votes', true),
   'coming_soon': ('soon:yes type:game', 'votes', true),
   'owned_most_ach': ('owned:yes ach>=1', 'ach', true),
 };
@@ -360,10 +388,12 @@ SsQuery ssPresetQuery(String key, {SsQuery? base, double? cheapMax}) {
 String _g(double v) => v == v.roundToDouble() ? '${v.toInt()}' : '$v';
 
 class SsHit {
-  SsHit(this.appid, this.app, this.owned);
+  SsHit(this.appid, this.app, this.owned, {this.beat, this.proton});
   final int appid;
   final CatalogApp app;
   final bool owned;
+  final double? beat; // playthrough time in hours, null = unknown
+  final ProtonRating? proton; // null = never asked for
 
   /// Cents per achievement (null = no price or no achievements).
   double? get ppa {
@@ -374,16 +404,34 @@ class SsHit {
 }
 
 class SsResult {
-  SsResult(this.hits, this.total, this.searched, this.seconds, this.warnings, this.missingDetails);
+  SsResult(this.hits, this.total, this.searched, this.seconds, this.warnings, this.missingDetails,
+      [this.openFacts = const {}]);
   final List<SsHit> hits;
   final int total; // matches before the limit
   final int searched; // apps in the catalog
   final double seconds;
   final List<String> warnings; // words of the search line that were not understood
   final int missingDetails; // apps whose search fields are not there yet
+  final Map<String, List<int>> openFacts; // fact kind -> AppIDs that match otherwise, but were never asked for
+
+  /// Apps that fit as far as anybody here knows.
+  int get openCount => {for (final ids in openFacts.values) ...ids}.length;
 }
 
 typedef SsPred = bool Function(int appid, CatalogApp app, bool owned);
+
+/// Conditions that need more than the catalog -> [kFactBeat] or [kFactProton].
+final Expando<String> _factOf = Expando('fact');
+
+SsPred _needs(String kind, SsPred pred) {
+  _factOf[pred] = kind;
+  return pred;
+}
+
+SsPred _protonAtLeast(String tier, GameFacts facts) {
+  final low = kProtonRank[tier]!;
+  return _needs(kFactProton, (i, a, o) => (facts.proton[i]?.rank ?? 0) >= low);
+}
 
 double? ssNum(String text) {
   var t = text.trim().replaceAll('€', '').replaceAll('%', '').replaceAll('ct', '').trim();
@@ -428,8 +476,10 @@ double? _dateValue(String text) {
   return d.millisecondsSinceEpoch / 1000;
 }
 
-double? _numeric(String field, CatalogApp a, int appid) {
+double? _numeric(String field, CatalogApp a, int appid, [GameFacts facts = const GameFacts()]) {
   switch (field) {
+    case 'beat':
+      return facts.beat[appid];
     case 'ach':
       return a.achievements?.toDouble();
     case 'price':
@@ -470,7 +520,8 @@ SsPred? _boolPred(String key, bool yes) {
 }
 
 /// The search line -> (conditions, name words, words not understood). See the Python app.
-(List<SsPred>, List<String>, List<String>) ssParseText(String text, [SsTagNames? tags]) {
+(List<SsPred>, List<String>, List<String>) ssParseText(String text,
+    [SsTagNames? tags, GameFacts facts = const GameFacts()]) {
   final names = tags ?? SsTagNames(null);
   final preds = <SsPred>[];
   final words = <String>[];
@@ -504,21 +555,27 @@ SsPred? _boolPred(String key, bool yes) {
       bad.add(m[0]!);
       continue;
     }
-    final pred = _wordPred(fld, op!, value, names);
+    final pred = _wordPred(fld, op!, value, names, facts);
     if (pred == null) {
       bad.add(m[0]!);
       continue;
     }
-    preds.add(neg.isNotEmpty ? (i, a, o) => !pred(i, a, o) : pred);
+    if (neg.isEmpty) {
+      preds.add(pred);
+    } else {
+      bool turned(int i, CatalogApp a, bool o) => !pred(i, a, o);
+      final kind = _factOf[pred];
+      preds.add(kind == null ? turned : _needs(kind, turned));
+    }
   }
   return (preds, words, bad);
 }
 
-SsPred? _wordPred(String fld0, String op, String value0, SsTagNames tags) {
+SsPred? _wordPred(String fld0, String op, String value0, SsTagNames tags, GameFacts facts) {
   var fld = fld0;
   var value = value0;
   var low = value.toLowerCase();
-  const numeric = {'ach', 'price', 'orig', 'discount', 'reviews', 'votes', 'year', 'ppa', 'appid', 'date'};
+  const numeric = {'ach', 'price', 'orig', 'discount', 'reviews', 'votes', 'year', 'ppa', 'appid', 'date', 'beat'};
   if (numeric.contains(fld)) {
     if ((fld == 'price' || fld == 'orig') && const {'free', 'gratis', '0'}.contains(low)) {
       low = '0';
@@ -540,14 +597,22 @@ SsPred? _wordPred(String fld0, String op, String value0, SsTagNames tags) {
       lo = double.parse(loText);
     }
     final f = fld, x = lo, y = hi;
-    return (i, a, o) {
-      final v = _numeric(f, a, i);
+    bool pred(int i, CatalogApp a, bool o) {
+      final v = _numeric(f, a, i, facts);
       return v != null && _compare(cmpOp, v, x, y);
-    };
+    }
+
+    return f == 'beat' ? _needs(kFactBeat, pred) : pred;
   }
   switch (fld) {
     case 'name':
       return (i, a, o) => a.name.toLowerCase().contains(low);
+    case 'proton':
+      final tier = _protonWords[low];
+      if (tier == null) return null;
+      if (tier == 'unknown') return (i, a, o) => !facts.proton.containsKey(i);
+      if ((kProtonRank[tier] ?? 0) > kProtonRank['borked']!) return _protonAtLeast(tier, facts);
+      return _needs(kFactProton, (i, a, o) => facts.proton[i]?.tier == tier);
     case 'type':
       final kinds = {
         for (final k in low.split(','))
@@ -590,7 +655,7 @@ SsPred? _wordPred(String fld0, String op, String value0, SsTagNames tags) {
 }
 
 /// The filters of the search form as conditions (the search line comes on top).
-List<SsPred> _formPreds(SsQuery q) {
+List<SsPred> _formPreds(SsQuery q, GameFacts facts) {
   final preds = <SsPred>[];
   if (q.kinds.isNotEmpty) {
     final kinds = q.kinds.toSet();
@@ -618,6 +683,14 @@ List<SsPred> _formPreds(SsQuery q) {
   rng('reviews', q.reviewsMin?.toDouble(), null);
   rng('votes', q.votesMin?.toDouble(), null);
   rng('year', q.yearFrom?.toDouble(), q.yearTo?.toDouble());
+  final low = q.beatMin ?? 0, high = q.beatMax;
+  if (q.beatMin != null || high != null) {
+    preds.add(_needs(kFactBeat, (i, a, o) {
+      final v = facts.beat[i];
+      return v != null && v >= low && (high == null || v <= high);
+    }));
+  }
+  if (q.proton != 'any') preds.add(_protonAtLeast(q.proton, facts));
   final tri = {'free': q.free, 'f2p': q.f2p, 'soon': q.soon, 'owned': q.owned, 'cards': q.cards, 'vr': q.vr};
   tri.forEach((key, mode) {
     if (mode == 'only' || mode == 'hide') {
@@ -674,6 +747,11 @@ Object? _sortValue(String key, SsHit h) {
       return a.released == 0 ? null : a.released;
     case 'deck':
       return a.deck == 0 ? null : a.deck;
+    case 'beat':
+      return h.beat;
+    case 'proton':
+      final rank = h.proton?.rank;
+      return rank == null ? null : rank * 100000000 + h.proton!.reports; // (rating, reports)
     case 'dev':
       return a.dev.isEmpty ? null : a.dev.toLowerCase();
     case 'pub':
@@ -712,13 +790,17 @@ Future<SsResult> ssSearch(
   SsQuery query, {
   Set<int> owned = const {},
   SsTagNames? tags,
+  GameFacts facts = const GameFacts(),
   bool Function()? shouldStop,
   int yieldEvery = 20000,
 }) async {
   final watch = Stopwatch()..start();
-  final preds = _formPreds(query);
-  final (linePreds, words, bad) = ssParseText(query.text, tags);
-  preds.addAll(linePreds);
+  final (linePreds, words, bad) = ssParseText(query.text, tags, facts);
+  final all = [..._formPreds(query, facts), ...linePreds];
+  final preds = [for (final p in all) if (_factOf[p] == null) p];
+  final factPreds = [for (final p in all) if (_factOf[p] != null) p];
+  final asked = {for (final p in factPreds) _factOf[p]!};
+  final unasked = <String, List<(int, int)>>{};
   final numberWords = [for (final w in words) if (int.tryParse(w) != null && !w.startsWith('-')) w];
   final nameWords = [for (final w in words) if (!numberWords.contains(w)) w];
   final hits = <SsHit>[];
@@ -737,8 +819,12 @@ Future<SsResult> ssSearch(
       if (!nameWords.every(name.contains)) continue;
     }
     final isOwned = owned.contains(appid);
-    if (preds.every((p) => p(appid, app, isOwned))) {
-      hits.add(SsHit(appid, app, isOwned));
+    if (!preds.every((p) => p(appid, app, isOwned))) continue;
+    for (final kind in asked) {
+      if (!facts.knows(kind, appid)) (unasked[kind] ??= []).add((-app.rvCount, appid));
+    }
+    if (factPreds.every((p) => p(appid, app, isOwned))) {
+      hits.add(SsHit(appid, app, isOwned, beat: facts.beat[appid], proton: facts.proton[appid]));
       if (app.kind != null && app.kind! >= 0 && app.dv < kCatDetailsVersion) missing++;
     }
   }
@@ -767,7 +853,31 @@ Future<SsResult> ssSearch(
   }
   final total = sorted.length;
   final shown = query.limit > 0 && sorted.length > query.limit ? sorted.sublist(0, query.limit) : sorted;
-  return SsResult(shown, total, items.length, watch.elapsedMicroseconds / 1e6, bad, missing);
+  return SsResult(shown, total, items.length, watch.elapsedMicroseconds / 1e6, bad, missing, {
+    for (final e in unasked.entries)
+      e.key: [
+        for (final (_, id) in e.value..sort((x, y) => x.$1 != y.$1 ? x.$1.compareTo(y.$1) : x.$2.compareTo(y.$2))) id,
+      ],
+  });
+}
+
+/// "12,5 h", '' = unknown.
+String ssFmtBeat(double? hours, {bool comma = true}) {
+  if (hours == null || hours <= 0) return '';
+  final text = '${hours.toStringAsFixed(hours >= 100 ? 0 : 1)} h';
+  return comma ? text.replaceAll('.', ',') : text;
+}
+
+/// (playthrough times, ProtonDB ratings) worth asking for, at most [limit] games each.
+///
+/// When the search filters by such a fact: the games that match everything else, the most popular
+/// first. Otherwise the hits in the order of the list. [beat]: is there a key for IGDB?
+(List<int>, List<int>) ssToLoad(SsResult result, GameFacts facts, int limit, bool beat) {
+  List<int> pick(String kind) => (result.openFacts[kind] ?? [for (final h in result.hits) h.appid])
+      .where((a) => !facts.current(kind, a))
+      .take(limit)
+      .toList();
+  return (beat ? pick(kFactBeat) : const [], pick(kFactProton));
 }
 
 String ssFmtPrice(double? cents, {bool comma = true}) {
@@ -823,7 +933,7 @@ String ssCsv(Iterable<SsHit> hits, {SsTagNames? tags, int tagCount = 5}) {
   out.write('${[
     'appid', 'name', 'type', 'achievements', 'price_eur', 'original_eur', 'discount_pct',
     'eur_per_achievement', 'reviews_pct', 'reviews', 'released', 'platforms', 'steam_deck',
-    'trading_cards', 'tags', 'developer', 'publisher', 'owned', 'store_url',
+    'playthrough_hours', 'protondb', 'protondb_reports', 'trading_cards', 'tags', 'developer', 'publisher', 'owned', 'store_url',
   ].join(';')}\r\n');
   for (final h in hits) {
     final a = h.app;
@@ -836,6 +946,7 @@ String ssCsv(Iterable<SsHit> hits, {SsTagNames? tags, int tagCount = 5}) {
       ppa == null ? '' : (ppa / 100).toStringAsFixed(4),
       a.rvPct < 0 ? '' : a.rvPct, a.rvCount == 0 ? '' : a.rvCount, ssFmtDate(a.released),
       ssPlatformsText(a.platforms), const {3: 'verified', 2: 'playable', 1: 'unsupported'}[a.deck] ?? '',
+      h.beat?.toStringAsFixed(1) ?? '', h.proton?.tier ?? '', h.proton?.reports ?? '',
       a.cards ? 'yes' : '', a.tags.take(tagCount).map(names.tagName).join(', '), a.dev, a.pub,
       h.owned ? 'yes' : '', 'https://store.steampowered.com/app/${h.appid}/',
     ].map(cell).join(';')}\r\n');
@@ -850,6 +961,7 @@ class SsOptions {
     List<Map<String, Object?>>? presets,
     List<String>? columns,
     this.limit = 5000,
+    this.factsLimit = 200,
     this.live = true,
     this.delayMs = 400,
     this.doubleAction = 'store',
@@ -865,6 +977,7 @@ class SsOptions {
   List<Map<String, Object?>> presets; // {"name": …, "query": {…}}
   List<String> columns;
   int limit, delayMs, tagCount;
+  int factsLimit; // playthrough times / ProtonDB ratings fetched per click at most
   bool live, markOwned;
   String doubleAction, tagLanguage;
   double cheapMax;
@@ -895,9 +1008,11 @@ class SsOptions {
     if (cols is List) {
       final c = <String>[for (final x in cols) if (kSsColumns.contains(x)) '$x'];
       if (!c.contains('name')) c.insert(0, 'name');
-      o.columns = c.toSet().toList();
+      final untouched = raw['store_search_columns_rev'] != 1 && c.join(' ') == kSsOldDefaultColumns.join(' ');
+      o.columns = untouched ? List.of(kSsDefaultColumns) : c.toSet().toList();
     }
     o.limit = clamp('store_search_limit', 5000, 0, 1000000);
+    o.factsLimit = clamp('store_search_facts_limit', 200, 10, 5000);
     o.delayMs = clamp('store_search_delay_ms', 400, 0, 5000);
     o.tagCount = clamp('store_search_tag_count', 3, 0, 20);
     o.live = raw['store_search_live'] is bool ? raw['store_search_live'] as bool : true;
@@ -916,6 +1031,8 @@ class SsOptions {
     'store_search_query': query,
     'store_search_presets': presets,
     'store_search_columns': columns,
+    'store_search_columns_rev': 1, // v4.3.3: checked for the new default columns
+    'store_search_facts_limit': factsLimit,
     'store_search_limit': limit,
     'store_search_live': live,
     'store_search_delay_ms': delayMs,

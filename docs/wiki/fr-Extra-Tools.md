@@ -48,8 +48,9 @@ Crée des collections Steam supplémentaires selon les règles cochées : genre,
 
 ### Des collections qui se remplissent selon des règles (3.9.6)
 - **« Toutes les démos », « tous les jeux à 100 % de succès », « tout ce qui est noté 90 % ou plus » :** dans *🏷 Ranger les collections*, chaque règle remplit une collection Steam – ou une par genre, tag principal, évaluation, type, année de sortie ou développeur.
-- **Modèles et éditeur de règles :** 11 règles prêtes sous *Depuis un modèle*, ou les tiennes à partir de 23 conditions (type, genre, tags, évaluation, succès, temps de jeu, prix, Steam Deck, propres collections …), reliées par « toutes » ou « au moins une ». Taille minimale, « seulement les 20 meilleurs » et exceptions se trouvent sous *Avancé* ; le nombre de jeux concernés s'affiche en direct.
+- **Modèles et éditeur de règles :** 16 règles prêtes sous *Depuis un modèle*, ou les tiennes à partir de 28 conditions (type, genre, tags, évaluation, succès, temps de jeu, prix, Steam Deck, propres collections …), reliées par « toutes » ou « au moins une ». Taille minimale, « seulement les 20 meilleurs » et exceptions se trouvent sous *Avancé* ; le nombre de jeux concernés s'affiche en direct.
 - **Rien sans aperçu ni sauvegarde :** l'aperçu nomme chaque jeu qui entre (＋) ou sort (−), seules les collections modifiées sont écrites et la sauvegarde est d'abord comparée à l'original. Tant que des données du Store manquent, l'écriture est verrouillée. Tes propres collections ne sont jamais touchées.
+- **Dans les règles de collections (4.3.3):** la durée pour finir, la part déjà jouée, les jours depuis la dernière partie et ProtonDB sont de nouvelles conditions : « vérifié sur Steam Deck et moins de 10 heures » tient en une règle. Parmi les nouveaux modèles : *Maîtrisés* (100 % des succès et plus de temps joué qu'il n'en faut pour finir) et *Abandonnés* (commencé, pas fini et laissé de côté depuis des mois). ProtonDB est interrogé un jeu à la fois, et seulement pour les jeux qui remplissent toutes les autres conditions. Les réponses sont conservées. Tant qu'une note manque, l'écriture des collections reste bloquée pour qu'aucun jeu n'en sorte par erreur. Les durées viennent d'IGDB avec ta propre clé gratuite ou de tes propres saisies.
 
 ## 🧹 Restes de Steam
 Supprime les dossiers `shadercache` vides et les clés de registre orphelines de jeux désinstallés (activé par défaut, `cleanup_steam_leftovers`). Boutons *Nettoyer les restes Steam* et *Redémarrer Steam*.
@@ -84,6 +85,8 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
+
+**Dans la recherche du magasin (4.3.3):** deux nouvelles colonnes, la durée pour finir un jeu et *ProtonDB* (la qualité d'un jeu sous Linux et sur Steam Deck). Elles se trient, se filtrent dans le formulaire et s'écrivent dans la ligne de recherche, par exemple `deck:verified beat<=10` ou `proton:gold`. Le bouton *Charger les durées et ProtonDB* interroge les jeux de la recherche en cours.
 
 ## 🔎 Recherche dans chaque colonne (3.0.2)
 Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).

@@ -48,8 +48,9 @@ Cria coleções extras na Steam por regras que você marca: gênero, faixas de t
 
 ### Coleções que se enchem sozinhas por regras (3.9.6)
 - **“Todas as demos”, “todos com 100 % das conquistas”, “tudo com 90 % ou mais de aprovação”:** em *🏷 Organizar coleções*, cada regra mantém uma coleção da Steam cheia – ou uma por gênero, tag principal, avaliação, tipo, ano de lançamento ou desenvolvedora.
-- **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
+- **Modelos e editor de regras:** 16 regras prontas em *De um modelo* ou as suas próprias com 28 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
 - **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
+- **Nas regras de coleções (4.3.3):** o tempo para zerar, a parte já jogada, os dias desde a última partida e ProtonDB são novas condições, então “verificado no Steam Deck e menos de 10 horas” é uma única regra. Entre os novos modelos estão *Dominados* (100 % das conquistas e mais tempo jogado do que leva para zerar) e *Abandonados* (começado, não terminado e parado há meses). o ProtonDB é consultado um jogo por vez e só para jogos que cumprem todas as outras condições. As respostas ficam salvas. Enquanto faltar uma nota, a gravação das coleções fica bloqueada, para que nenhum jogo saia por engano. Os tempos vêm do IGDB com a sua própria chave gratuita ou dos tempos que você digitou.
 
 ## 🧹 Sobras da Steam
 Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinstalados (ligado por padrão, `cleanup_steam_leftovers`). Botões *Limpar sobras da Steam* e *Reiniciar Steam*.
@@ -84,6 +85,8 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 
 ## 🔎 Busca na loja (3.9.2)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
+
+**Na busca da loja (4.3.3):** duas novas colunas, o tempo para zerar um jogo e *ProtonDB* (quão bem um jogo roda no Linux e no Steam Deck). Ambas podem ser ordenadas, filtradas no formulário e digitadas na linha de busca, por exemplo `deck:verified beat<=10` ou `proton:gold`. O botão *Carregar tempos e ProtonDB* consulta os jogos da busca atual.
 
 ## 🔎 Busca em cada coluna (3.0.2)
 Toda tabela tem uma busca por coluna: texto, `!palavra` (sem), `>20`, `<5`, `5..10`, `a | b` (ou).

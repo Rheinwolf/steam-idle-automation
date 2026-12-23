@@ -48,8 +48,9 @@ Builds extra Steam collections by rules you tick: genre, playtime groups, instal
 
 ### Collections that fill themselves by rules (3.9.6)
 - **“All demos”, “all with 100 % achievements”, “everything rated 90 % or better”:** in *🏷 Tidy collections* each rule keeps one Steam collection filled – or one per genre, main tag, rating, type, release year or developer.
-- **Templates and rule editor:** 11 ready-made rules under *From template*, or your own from 23 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
+- **Templates and rule editor:** 16 ready-made rules under *From template*, or your own from 28 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
 - **Nothing without preview and backup:** the preview names every game that comes in (＋) or goes out (−), only changed collections are written, and the backup is compared with the original first. While store data is missing, writing is locked. Your own collections are never touched.
+- **In the collection rules (4.3.3):** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months). ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
 
 ## 🧹 Steam leftovers
 Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
@@ -84,6 +85,8 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
+
+**In the store search (4.3.3):** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
 
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).

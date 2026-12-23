@@ -392,8 +392,12 @@ class Result:
 
 def refresh(appids: Iterable[int], cache_dir: Path, data_dir: Path, settings: Any, *, force: bool = False,
             opener: Callable[..., Any] = urllib.request.urlopen, now: Optional[float] = None,
-            log: Optional[Callable[[str], None]] = None, pause: Callable[[float], None] = time.sleep) -> Result:
-    """Cached and own times, plus what IGDB has to be asked for. Never raises for a failed question."""
+            log: Optional[Callable[[str], None]] = None, pause: Callable[[float], None] = time.sleep,
+            show: bool = True) -> Result:
+    """Cached and own times, plus what IGDB has to be asked for. Never raises for a failed question.
+
+    ``show=False``: these are not the games of the library, so its column stays as it is.
+    """
     opts = options_from(settings)
     now = time.time() if now is None else now
     path = Path(cache_dir) / CACHE_FILE_NAME
@@ -405,7 +409,7 @@ def refresh(appids: Iterable[int], cache_dir: Path, data_dir: Path, settings: An
     def store(batch: dict[int, BeatTime]) -> None:
         times.update(batch)
         try:
-            save_cache(path, times)
+            save_cache(path, {**load_cache(path), **batch})     # another window may have saved meanwhile
         except OSError as exc:
             if log:
                 log(f"[beat] cache not saved: {exc}")
@@ -418,7 +422,9 @@ def refresh(appids: Iterable[int], cache_dir: Path, data_dir: Path, settings: An
             error = exc.code
             if log and exc.code != ERR_NO_KEY:
                 log(f"[beat] IGDB: {exc}")
-    if opts["beat_column"]:
+    if not show:
+        pass
+    elif opts["beat_column"]:
         set_shown({a: base_hours(a, times, own, opts) for a in ids}, times)
     else:
         set_shown({})

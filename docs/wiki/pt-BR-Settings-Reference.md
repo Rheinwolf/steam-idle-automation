@@ -229,6 +229,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | organizar coleções |
 | `collections_auto_rules` | [] | regras automáticas próprias para coleções (3.9.6) |
 | `collections_min_size` | 2 | menor coleção das regras embutidas (3.9.6) |
+| `store_search_facts_limit` | 200 | jogos consultados por clique em “Carregar tempos e ProtonDB” na busca da loja (4.3.3) |
+| `proton_cache_days` | 30 | dias até perguntar de novo ao ProtonDB sobre um jogo (4.3.3) |
+| `proton_pause_ms` | 300 | pausa entre duas perguntas ao ProtonDB em milissegundos (4.3.3) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

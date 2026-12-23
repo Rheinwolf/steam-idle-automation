@@ -229,6 +229,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
 | `collections_auto_rules` | [] | власні автоправила для колекцій (3.9.6) |
 | `collections_min_size` | 2 | найменша колекція вбудованих правил (3.9.6) |
+| `store_search_facts_limit` | 200 | скільки ігор запитує одне клацання по «Завантажити час проходження і ProtonDB» у пошуку в крамниці (4.3.3) |
+| `proton_cache_days` | 30 | через скільки днів знову питати ProtonDB про гру (4.3.3) |
+| `proton_pause_ms` | 300 | пауза між двома запитами до ProtonDB у мілісекундах (4.3.3) |
 | `cleanup_steam_leftovers` | увімк. | залишки Steam |
 
 ## Пульт з телефона

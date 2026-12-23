@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.3.3] – 2026-12-23
+
+### Corrigé – Liste des caches
+- Un clic sur les noms de tags ou les noms du Workshop dans la liste des caches montre de nouveau à quoi sert le cache, au lieu de rien.
+- **Tests :** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.3.2] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

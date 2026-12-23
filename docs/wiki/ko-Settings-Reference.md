@@ -229,6 +229,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
 | `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
 | `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
+| `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

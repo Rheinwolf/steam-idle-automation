@@ -229,6 +229,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
 | `collections_auto_rules` | [] | własne reguły automatyczne dla kolekcji (3.9.6) |
 | `collections_min_size` | 2 | najmniejsza kolekcja reguł wbudowanych (3.9.6) |
+| `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
+| `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
+| `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

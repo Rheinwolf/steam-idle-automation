@@ -48,8 +48,9 @@ Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czas
 
 ### Kolekcje, które same się wypełniają według reguł (3.9.6)
 - **„Wszystkie dema”, „wszystkie ze 100 % osiągnięć”, „wszystko z oceną od 90 %”:** w *🏷 Uporządkuj kolekcje* każda reguła utrzymuje jedną kolekcję Steam – albo po jednej na gatunek, główny tag, ocenę, rodzaj, rok wydania lub twórcę.
-- **Szablony i edytor reguł:** 11 gotowych reguł w *Z szablonu* albo własne z 23 warunków (rodzaj, gatunek, tagi, ocena, osiągnięcia, czas gry, cena, Steam Deck, własne kolekcje …), łączonych przez „wszystkie” lub „co najmniej jeden”. Najmniejszy rozmiar, „tylko 20 najlepszych” i wyjątki są w *Zaawansowane*; liczba pasujących gier widoczna jest na żywo.
+- **Szablony i edytor reguł:** 16 gotowych reguł w *Z szablonu* albo własne z 28 warunków (rodzaj, gatunek, tagi, ocena, osiągnięcia, czas gry, cena, Steam Deck, własne kolekcje …), łączonych przez „wszystkie” lub „co najmniej jeden”. Najmniejszy rozmiar, „tylko 20 najlepszych” i wyjątki są w *Zaawansowane*; liczba pasujących gier widoczna jest na żywo.
 - **Nic bez podglądu i kopii zapasowej:** podgląd wymienia każdą grę, która dochodzi (＋) lub odpada (−), zapisywane są tylko zmienione kolekcje, a kopia jest najpierw porównywana z oryginałem. Dopóki brakuje danych ze sklepu, zapis jest zablokowany. Twoje własne kolekcje nigdy nie są ruszane.
+- **W regułach kolekcji (4.3.3):** czas ukończenia, rozegrana jego część, dni od ostatniej gry i ProtonDB to nowe warunki, więc „zweryfikowane na Steam Decku i poniżej 10 godzin” to jedna reguła. Nowe szablony to między innymi *Opanowane* (100 % osiągnięć i więcej godzin, niż trwa ukończenie) oraz *Porzucone* (zaczęte, nieukończone i nieruszane od miesięcy). ProtonDB jest pytane o jedną grę naraz i tylko o gry spełniające wszystkie pozostałe warunki. Odpowiedzi są zapisywane. Dopóki brakuje oceny, zapis kolekcji jest zablokowany, żeby żadna gra nie wypadła przez pomyłkę. Czasy ukończenia pochodzą z IGDB z twoim własnym darmowym kluczem albo z czasów wpisanych ręcznie.
 
 ## 🧹 Resztki Steam
 Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych gier (domyślnie włączone, `cleanup_steam_leftovers`). Przyciski *Wyczyść resztki Steam* i *Uruchom ponownie Steam*.
@@ -84,6 +85,8 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
+
+**W wyszukiwarce sklepu (4.3.3):** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
 
 ## 🔎 Szukanie w każdej kolumnie (3.0.2)
 Każda tabela ma pole wyszukiwania w każdej kolumnie: tekst, `!słowo` (bez), `>20`, `<5`, `5..10`, `a | b` (lub).

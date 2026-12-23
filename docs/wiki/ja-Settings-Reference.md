@@ -229,6 +229,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
 | `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
 | `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |
+| `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
+| `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

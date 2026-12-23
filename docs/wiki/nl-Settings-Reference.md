@@ -229,6 +229,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `collections_auto_rules` | [] | eigen automatische regels voor collecties (3.9.6) |
 | `collections_min_size` | 2 | kleinste collectie van de ingebouwde regels (3.9.6) |
+| `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
+| `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
+| `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

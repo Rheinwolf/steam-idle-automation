@@ -49,7 +49,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 
 ## Was geht wohin
 
-- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB und GitHub (Update-Prüfung).
+- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB und GitHub (Update-Prüfung).
 - Wenn du für Updates Push wählst (4.2.8), auch mit ntfy.sh: Der Dienst sieht deine IP-Adresse und die Version des Programms. Mehr bekommt er vom Programm nicht.
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.

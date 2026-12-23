@@ -49,7 +49,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Qué va adónde
 
-- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB y GitHub (búsqueda de actualizaciones).
+- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB y GitHub (búsqueda de actualizaciones).
 - Si eliges push para las actualizaciones (4.2.8), también con ntfy.sh: ve tu dirección IP y la versión del programa. No recibe nada más del programa.
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.

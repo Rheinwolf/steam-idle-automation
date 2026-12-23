@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.3] – 2026-12-23
+
+### 新增 – 用破關時間、Steam Deck 和 ProtonDB 篩選
+- **商店搜尋：** 新增兩欄：破關時間和 *ProtonDB*（遊戲在 Linux 和 Steam Deck 上的執行情況）。兩欄都可以排序、在表單中篩選，也可以寫進搜尋列，例如 `deck:verified beat<=10` 或 `proton:gold`。按鈕 *載入破關時間和 ProtonDB* 會查詢目前搜尋中的遊戲。
+- **收藏規則：** 破關時間、已玩比例、距上次遊玩的天數和 ProtonDB 成為新條件，因此「Steam Deck 已驗證且少於 10 小時」只需一條規則。新範本包括 *已精通*（成就 100 % 且遊玩時間超過破關所需）和 *已棄坑*（開始過、沒完成、幾個月沒碰）。
+- **體諒其他網站：** 對 ProtonDB 一次只查詢一款遊戲，而且只查詢符合其他所有條件的遊戲。答案會保存。只要還缺評級，寫入收藏就保持鎖定，不會誤刪任何遊戲。破關時間來自使用你自己免費金鑰的 IGDB，或你自己填寫的時間。
+
 ## [4.3.2] – 2026-12-23
 
 ### 新增 – 卡片與市集的更多功能

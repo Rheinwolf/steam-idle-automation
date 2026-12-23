@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.3] – 2026-12-23
+
+### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
+- **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+- **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
+- **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
+
 ## [4.3.2] – 2026-12-23
 
 ### Yeni – Kartlar ve pazar için daha fazlası

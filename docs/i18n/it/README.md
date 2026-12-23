@@ -306,6 +306,7 @@ steam-idle serve playtime
 | 4.3.0 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 | 4.3.1 | Messaggi push sul telefono, anche con l'app chiusa, e un allarme quando il PC non dà più segni di vita | ✅ |
 | 4.3.2 | Mercato delle carte: ordine d'acquisto più alto, nuovi prezzi per le proprie offerte, creare e aprire pacchetti di carte, accesso alla comunità riparato | ✅ |
+| 4.3.3 | Durata, Steam Deck e ProtonDB nella ricerca del negozio e nelle regole delle raccolte, modelli “Padroneggiati” e “Abbandonati” | ✅ |
 
 ## Comunità
 

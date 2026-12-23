@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.3.3] – 2026-12-23
+
+### Fixed – Cache list
+- A click on *Tag names* or *Workshop names and versions* in the cache list shows what the cache is for again, instead of nothing.
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.3.2] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

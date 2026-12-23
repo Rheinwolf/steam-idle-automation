@@ -3,6 +3,7 @@ import importlib.util
 import os
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -10,7 +11,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import (achievement_view as av, beat_times, cache_store, catalog as cat, collection_rules as cr, collections_tidy as ct,
-                        config as cfg, price_target, stats_editor as se, storage)
+                        config as cfg, price_target, protondb, stats_editor as se, storage)
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
@@ -82,6 +83,12 @@ class QtToolsTest(unittest.TestCase):
         end = time.monotonic() + seconds
         while time.monotonic() < end:
             self.app.processEvents()
+
+    def until(self, reached, seconds=5):
+        end = time.monotonic() + seconds
+        while not reached() and time.monotonic() < end:
+            self.spin()
+        self.assertTrue(reached())
 
     def open(self, dialog):
         self.addCleanup(lambda: dialog.closed or dialog.done(0))
@@ -290,6 +297,7 @@ class QtToolsTest(unittest.TestCase):
                   mock.patch("steam_idle.collections_job.installed_appids", lambda _s: {10}),
                   mock.patch.object(self.cd, "steam_is_running", lambda: self.running),
                   mock.patch.object(cat, "fetch_store_items", fetch),
+                  mock.patch.object(protondb, "fetch", lambda *_a, **_k: protondb.Rating("gold", 3, time.time())),
                   mock.patch.object(cr.load_store, "__kwdefaults__",
                                     {**cr.load_store.__kwdefaults__, "sleep": lambda _s: None}),
                   mock.patch("steam_idle.store_search.TagNames.refresh", refresh)):
@@ -388,6 +396,32 @@ class QtToolsTest(unittest.TestCase):
         again = self.cd.RuleEditor(self.win, d.job.text, editor.result_rule, d.count)
         self.addCleanup(lambda: again.closed or again.done(0))
         self.assertEqual(again.read("My demos")[0], editor.result_rule)     # opening and saving changes nothing
+
+    def test_collections_ask_protondb_beside_the_preview(self):
+        from steam_idle import game_facts as gf
+        from steam_idle.qt_ui import common
+        d = self.collections()
+        self.online = True
+        gate, asked = threading.Event(), []
+
+        def fetch(_beat, proton, cache_dir, *_a, on_progress, **_kw):
+            asked.append(list(proton))
+            on_progress(1, len(proton))
+            gate.wait(5)
+            protondb.save_cache(cache_dir / protondb.CACHE_FILE_NAME, {a: protondb.Rating("gold", 5, time.time()) for a in proton})
+            return gf.load(cache_dir, cache_dir, self.s), {}
+
+        # the test's in_background runs at once; this one has to run beside the window
+        with mock.patch.object(gf, "fetch", fetch), mock.patch.object(self.cd, "in_background", common.in_background):
+            d.add_rule(cr.normalize_rule({"name": "Gold", "conds": [{"f": "proton", "op": "is", "v": ["gold"]},
+                                                                    {"f": "kind", "op": "is", "v": ["demo"]}]}))
+            self.until(lambda: asked and "1 / 2" in d.status.text())
+            self.assertFalse(d.write_btn.isEnabled())
+            self.assertTrue(d.retry_btn.isHidden())
+            gate.set()
+            self.until(lambda: d.write_btn.isEnabled())
+        self.assertEqual(asked, [[11, 12]])                 # the demos, nobody else
+        self.assertEqual([r.after.added for r in d.preview_table.model.rows() if r.after], [[11, 12]])
 
     def test_no_collections(self):
         with mock.patch("steam_idle.collections_job.find_steam_folder", lambda *_a: None):

@@ -4,6 +4,12 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.3.3] – 2026-12-23
+
+### 修正 – 快取清單
+- 在快取清單中點擊標籤名稱或工作坊名稱時，會重新顯示該快取的用途，而不是一片空白。
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.3.2] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

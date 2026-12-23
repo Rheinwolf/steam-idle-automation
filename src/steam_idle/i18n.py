@@ -3570,3 +3570,9 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
+from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
+
+for _lang, _texts in _GAME_FACTS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
