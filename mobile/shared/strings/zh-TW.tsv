@@ -201,3 +201,133 @@ login_finishing	已確認。電腦正在登入…
 login_done	完成，「%1$s」已重新登入 Steam。
 login_offline	電腦目前無法連線到 Steam，正在繼續嘗試。
 login_noapp	Steam 應用程式未開啟。請安裝並在其中登入，然後再點一次。
+d_store	商店頁面
+d_old_pc	你的電腦仍在使用版本 %1$s。更新後即可在這裡看到所有詳細資料。
+d_done_of	已完成 %1$d / %2$d
+d_of_n	/ %1$s
+d_games	遊戲
+d_games_n	%1$d 款遊戲
+d_hours	總時數
+d_tripwire	時數檢查
+d_events	Steam 活動
+d_wait_own	等待中：你正在自己玩
+d_wait_device	等待中：你的帳號正在其他裝置上玩
+d_wait_schedule	等待排程
+d_wait_steam	等待 Steam
+d_tw_ok	Steam 計時正確（已檢查 %1$d 款遊戲）
+d_tw_bad	Steam 的計時少於預期
+d_tw_no_key	電腦上需要 Steam Web API 金鑰
+d_tw_error	Steam 沒有回應上次檢查
+d_tw_wait	首次檢查仍在進行
+d_tw_off	已關閉
+d_tw_idle	有遊戲執行時開始檢查
+d_tw_hint	電腦會把自己的時鐘與 Steam 回報的遊戲時數做比較。如果兩者出現落差，你會在這裡看到。
+d_ev_items	已收集 %1$d / %2$d 件物品
+d_ev_none	目前沒有活動
+d_ev_dates	日期
+d_rate	每小時累積 %1$d 小時遊戲時數
+d_schedule	排程
+d_sched_on	允許至
+d_sched_off	暫停至
+d_stats	統計
+d_perfect	全部完成的遊戲
+d_started	已開始
+d_ach_avg	平均
+d_played_sub	玩過 %1$s，從未啟動 %2$s
+d_buckets	依遊戲時數分布
+d_buckets_unit	已玩時數
+d_nonstop	連續不停地玩
+d_days_n	%1$s 天
+d_two_weeks	最近兩週
+d_avg	每款遊戲平均
+d_value	遊戲庫價值
+d_regular	原價
+d_now	今日價格
+d_lowest	歷史最低價
+d_shame	從未玩過
+d_per_hour	每小時價格
+d_at_goal	達到價格目標的遊戲
+d_top	玩最多
+d_closest	接近價格目標
+d_worst	每小時最貴
+d_more	顯示更多
+d_less	收合
+d_per_day	每天約 %1$s 小時
+d_goals	下一個目標
+d_checked	上次檢查
+d_goal	目標
+d_left	剩餘
+d_price	價格
+d_paid	你支付了
+d_zero_at	達到價格目標所需時數
+d_length	破關時間
+d_beat_main	主線劇情
+d_beat_extra	劇情與支線
+d_beat_full	全部內容
+d_own	你自己的數值
+d_proton_native	原生執行
+d_proton_platinum	白金
+d_proton_gold	黃金
+d_proton_silver	白銀
+d_proton_bronze	青銅
+d_proton_borked	無法執行
+d_reports	%1$d 份玩家回報
+d_kind_free	免費遊戲
+d_kind_app	程式
+d_kind_family	來自你的家庭
+d_protected	%1$d 個受 Steam 保護，無法解鎖
+d_ach_all	全部
+d_ach_got	已獲得
+d_ach_open	未獲得
+d_ach_hidden	隱藏成就
+d_ach_none	這裡沒有成就
+d_tap_reveal	點一下即可顯示
+lv_title	鎖定畫面與動態島
+lv_on	電腦執行時顯示即時動態
+lv_button	停止按鈕
+lv_clock	下一款遊戲的即時計時
+lv_hint	打開 App 時開始，最長保留八小時。計時會自己走；其他數字在 iOS 允許 App 檢查時更新，通常每小時幾次。
+lv_sentence	%1$s 已完成百分之 %2$d，%4$d 款遊戲中有 %3$d 款已完成。
+lv_left	大約還需要 %1$s。
+lv_nothing	目前沒有任何工作在執行。
+lv_old	截至 %1$s
+ios_haptic_strength	震動強度
+w_title	進度
+w_text	你的電腦進展如何，以及正在執行哪些遊戲。
+w_choice	顯示內容
+w_covers	顯示封面
+w_open_once	打開一次 App 即可填入小工具。
+w_no_group	這台 iPhone 的主畫面小工具會保持空白：這份 App 簽署時沒有共用資料夾。即時動態、Siri 和控制中心仍可使用。
+w_group_ok	小工具已就緒：按住主畫面的空白處並尋找此 App。
+in_part	項目
+in_on	開啟
+in_no_pc	尚未配對電腦。請先打開 App 並配對。
+in_stop_all	全部停止
+in_stop_all_text	停止電腦上的遊戲時數、成就和免費套件。
+in_switch_playtime	開啟或關閉遊戲時數
+in_switch_free	開啟或關閉免費套件
+in_start_text	開始電腦上的遊戲時數、成就或免費套件。
+in_start_sum	開始%1$s
+in_stop_text	停止電腦上的遊戲時數、成就或免費套件。
+in_stop_sum	停止%1$s
+in_status	我的電腦進展如何？
+in_status_text	告訴你完成了多少、正在執行什麼以及還需要多久。
+in_slots	設定同時執行的遊戲數量
+in_slots_text	變更同時累積時數的遊戲數量。
+in_number	數量
+in_game	遊戲
+in_open_game	打開遊戲
+in_open_game_text	在 App 中打開某款遊戲的頁面。
+in_start_playtime	開始遊戲時數
+in_stop_playtime	停止遊戲時數
+say_status	%1$s進展如何
+say_status2	%1$s的狀態
+say_start	用%1$s開始遊戲時數
+say_start2	啟動%1$s
+say_stop	用%1$s停止遊戲時數
+say_stop_all	用%1$s全部停止
+say_stop_all2	停止%1$s
+say_game	在%1$s中打開遊戲
+lv_stop	全部停止
+in_start	開始
+in_stop	停止

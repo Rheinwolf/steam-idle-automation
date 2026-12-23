@@ -30,6 +30,11 @@ for lang in $langs; do
     sleep 9
     xcrun simctl io "$udid" screenshot "$out/$lang-${page//\//-}.png"
   done
+  # another app in front: now the Live Activity sits in the Dynamic Island
+  xcrun simctl launch "$udid" com.apple.Preferences || true
+  sleep 4
+  xcrun simctl io "$udid" screenshot "$out/$lang-island.png"
+  xcrun simctl terminate "$udid" com.apple.Preferences || true
 done
 xcrun simctl shutdown "$udid" || true
 ls -l "$out"

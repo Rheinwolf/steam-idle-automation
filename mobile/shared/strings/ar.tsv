@@ -201,3 +201,133 @@ login_finishing	تم التأكيد. الحاسوب يسجّل الدخول…
 login_done	تم، الحاسوب «%1$s» مسجّل في Steam من جديد.
 login_offline	لا يستطيع الحاسوب الوصول إلى Steam الآن ويواصل المحاولة.
 login_noapp	لم يفتح تطبيق Steam. ثبّته وسجّل الدخول فيه ثم المس مجددًا.
+d_store	صفحة المتجر
+d_old_pc	لا يزال حاسوبك على الإصدار %1$s. حدّثه لترى كل التفاصيل هنا.
+d_done_of	اكتمل %1$d من %2$d
+d_of_n	من %1$s
+d_games	ألعاب
+d_games_n	عدد الألعاب: %1$d
+d_hours	إجمالي الساعات
+d_tripwire	فحص وقت اللعب
+d_events	فعاليات Steam
+d_wait_own	بالانتظار: أنت تلعب الآن
+d_wait_device	بالانتظار: حسابك يلعب على جهاز آخر
+d_wait_schedule	بانتظار الجدول الزمني
+d_wait_steam	بانتظار Steam
+d_tw_ok	يحسب Steam بشكل صحيح (الألعاب المفحوصة: %1$d)
+d_tw_bad	يحسب Steam أقل من المتوقع
+d_tw_no_key	يحتاج إلى مفتاح Steam Web API على الحاسوب
+d_tw_error	لم يرد Steam على آخر فحص
+d_tw_wait	الفحص الأول ما زال جاريًا
+d_tw_off	متوقف
+d_tw_idle	يفحص فور تشغيل الألعاب
+d_tw_hint	يقارن الحاسوب ساعته بوقت اللعب الذي يعلنه Steam. إذا اختلفا فسترى ذلك هنا.
+d_ev_items	جُمع %1$d من %2$d عنصرًا
+d_ev_none	لا توجد فعالية الآن
+d_ev_dates	المواعيد
+d_rate	ساعات اللعب في كل ساعة: %1$d
+d_schedule	الجدول الزمني
+d_sched_on	مسموح حتى
+d_sched_off	متوقف مؤقتًا حتى
+d_stats	الإحصاءات
+d_perfect	ألعاب مكتملة بالكامل
+d_started	بدأت
+d_ach_avg	المتوسط
+d_played_sub	لُعبت: %1$s، لم تُشغّل قط: %2$s
+d_buckets	الألعاب حسب وقت اللعب
+d_buckets_unit	الساعات الملعوبة
+d_nonstop	لعب بلا توقف
+d_days_n	عدد الأيام: %1$s
+d_two_weeks	آخر أسبوعين
+d_avg	المتوسط لكل لعبة
+d_value	قيمة المكتبة
+d_regular	السعر العادي
+d_now	سعر اليوم
+d_lowest	أدنى سعر
+d_shame	لم تُلعب قط
+d_per_hour	السعر لكل ساعة
+d_at_goal	ألعاب بلغت هدف السعر
+d_top	الأكثر لعبًا
+d_closest	قريبة من هدف السعر
+d_worst	أغلى الساعات
+d_more	عرض المزيد
+d_less	عرض أقل
+d_per_day	نحو %1$s ساعة يوميًا
+d_goals	الأهداف التالية
+d_checked	آخر فحص
+d_goal	الهدف
+d_left	المتبقي
+d_price	السعر
+d_paid	دفعت
+d_zero_at	يتحقق هدف السعر عند
+d_length	مدة الإنهاء
+d_beat_main	القصة الرئيسية
+d_beat_extra	القصة والإضافات
+d_beat_full	كل شيء
+d_own	قيمتك الخاصة
+d_proton_native	يعمل أصليًا
+d_proton_platinum	بلاتيني
+d_proton_gold	ذهبي
+d_proton_silver	فضي
+d_proton_bronze	برونزي
+d_proton_borked	لا يعمل
+d_reports	تقارير اللاعبين: %1$d
+d_kind_free	لعبة مجانية
+d_kind_app	برنامج
+d_kind_family	من عائلتك
+d_protected	محمية من Steam ولا يمكن فتحها: %1$d
+d_ach_all	الكل
+d_ach_got	المحققة
+d_ach_open	المتبقية
+d_ach_hidden	إنجاز مخفي
+d_ach_none	لا توجد إنجازات هنا
+d_tap_reveal	اضغط للكشف
+lv_title	شاشة القفل وDynamic Island
+lv_on	عرض نشاط مباشر أثناء عمل الحاسوب
+lv_button	زر الإيقاف
+lv_clock	ساعة جارية للعبة التالية
+lv_hint	يبدأ عندما تفتح التطبيق ويبقى حتى ثماني ساعات. تسير الساعة وحدها، أما الأرقام الأخرى فتتحدث عندما يسمح iOS للتطبيق بالفحص، عادة بضع مرات في الساعة.
+lv_sentence	%1$s عند %2$d بالمئة، اكتملت %3$d من %4$d لعبة.
+lv_left	المتبقي نحو %1$s.
+lv_nothing	لا شيء يعمل الآن.
+lv_old	حتى %1$s
+ios_haptic_strength	قوة الاهتزاز
+w_title	التقدم
+w_text	مدى تقدم حاسوبك والألعاب التي تعمل.
+w_choice	ما الذي يُعرض
+w_covers	عرض الأغلفة
+w_open_once	افتح التطبيق مرة واحدة لملء الأداة.
+w_no_group	تبقى أدوات الشاشة الرئيسية فارغة على هذا الـiPhone: وُقّعت هذه النسخة من التطبيق بلا مجلد مشترك. يعمل النشاط المباشر وSiri ومركز التحكم رغم ذلك.
+w_group_ok	الأدوات جاهزة: اضغط مطولًا على مكان فارغ في الشاشة الرئيسية وابحث عن هذا التطبيق.
+in_part	القسم
+in_on	تشغيل
+in_no_pc	لم يُقرن أي حاسوب بعد. افتح التطبيق واقرن واحدًا أولًا.
+in_stop_all	إيقاف الكل
+in_stop_all_text	يوقف وقت اللعب والإنجازات والحزم المجانية على الحاسوب.
+in_switch_playtime	تشغيل وقت اللعب أو إيقافه
+in_switch_free	تشغيل الحزم المجانية أو إيقافها
+in_start_text	يبدأ وقت اللعب أو الإنجازات أو الحزم المجانية على الحاسوب.
+in_start_sum	تشغيل %1$s
+in_stop_text	يوقف وقت اللعب أو الإنجازات أو الحزم المجانية على الحاسوب.
+in_stop_sum	إيقاف %1$s
+in_status	إلى أين وصل حاسوبي؟
+in_status_text	يخبرك بما اكتمل وما يعمل وكم بقي من الوقت.
+in_slots	تحديد عدد الألعاب في الوقت نفسه
+in_slots_text	يغيّر عدد الألعاب التي تجمع وقت اللعب في الوقت نفسه.
+in_number	العدد
+in_game	لعبة
+in_open_game	فتح لعبة
+in_open_game_text	يفتح صفحة لعبة في التطبيق.
+in_start_playtime	بدء وقت اللعب
+in_stop_playtime	إيقاف وقت اللعب
+say_status	إلى أين وصل %1$s
+say_status2	حالة %1$s
+say_start	ابدأ وقت اللعب في %1$s
+say_start2	شغّل %1$s
+say_stop	أوقف وقت اللعب في %1$s
+say_stop_all	أوقف كل شيء في %1$s
+say_stop_all2	أوقف %1$s
+say_game	افتح لعبة في %1$s
+lv_stop	إيقاف الكل
+in_start	تشغيل
+in_stop	إيقاف
