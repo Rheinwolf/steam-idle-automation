@@ -33,6 +33,10 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `autostart_resume` | sí | tras un reinicio, continuar los modos que estaban en marcha |
 | `autostart_minimized` | sí | iniciar minimizado al arrancar con el PC |
 | `autostart_delay` | 60 | segundos de espera tras iniciar sesión antes de continuar (0–900); también espera a Steam |
+| `start_order` | `staged` | `staged` = primero ventana y resumen, el resto uno a uno, `together` = todo a la vez (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: segundos de espera cuando ya está el resumen (0–120) |
+| `start_pause_seconds` | `2` | `staged`: segundos entre dos partes (0–60) |
+| `start_limit_seconds` | `90` | `staged`: seguir sin el resumen tras estos segundos (10–600) |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |
@@ -323,6 +327,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_alarm_loud` | no | La alarma de desconexión puede sonar incluso entonces |
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
+| `phone_login` (4.4.6) | sí | Inicio de sesión en Steam con el móvil: Permitir iniciar sesión con el móvil |
+| `phone_login_keep` | sí | Guardar este inicio de sesión cifrado y renovarlo solo |
+| `phone_login_notify` | sí | Avisar al móvil cuando haga falta iniciar sesión |
+| `phone_login_minutes` | 5 | Esperar la confirmación (minutos) (1–30) |
+| `phone_login_name` | – | Nombre que Steam muestra para este PC (vacío = automático) |
 | `morning_enabled` (4.3.9) | sí | Informe de buenos días: Enviar el informe |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hora (0–23) / Minuto (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | En estos días |
@@ -363,6 +372,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | Clave | Defecto | Significado |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, se reconstruye tras cada inicio (3.7.4) |
+| `catalog_memory` | `auto` | cuánto del catálogo de Steam está en la RAM: `full` = todo, `part` = solo la parte activa, `auto` = según la RAM instalada (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: todo en la RAM a partir de estos GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps cuyos datos completos siguen en la RAM (500–400000) |
 | `cache_refresh` | `{}` | regla de actualización por caché: `auto`, `never` o cada N `minutes`/`hours`/`days` al estar completa; mínimo 60 min (catálogo, comprobación del perfil, Free Packages) o 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar el precio actual y el mínimo histórico de cada app de pago del catálogo, como mucho una vez al día (3.7.4) |
 | `profile_scan_scope` | `catalog` | qué juegos cubre la comprobación del perfil de Steam: `library` = solo tu biblioteca, `catalog` = tu biblioteca y luego el resto del catálogo de Steam (recomendado); sus respuestas siguen válidas al menos 7 días, diga lo que diga `cache_refresh` (3.8.9) |

@@ -33,6 +33,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
+| `start_order` | `staged` | `staged` = eerst venster en overzicht, de rest één voor één, `together` = alles tegelijk (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
+| `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
@@ -323,6 +327,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
+| `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
+| `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
+| `phone_login_minutes` | 5 | Op de bevestiging wachten (minuten) (1–30) |
+| `phone_login_name` | – | Naam die Steam voor deze pc toont (leeg = automatisch) |
 | `morning_enabled` (4.3.9) | aan | Goedemorgenrapport: Rapport versturen |
 | `morning_hour` / `morning_minute` | 8 / 0 | Uur (0–23) / Minuut (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Op deze dagen |
@@ -363,6 +372,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
+| `catalog_memory` | `auto` | hoeveel van de Steam-catalogus in het RAM staat: `full` = alles, `part` = alleen het actieve deel, `auto` = afhankelijk van het RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: alles in het RAM vanaf dit aantal GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps waarvan alle gegevens in het RAM blijven (500–400000) |
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
 | `profile_scan_scope` | `catalog` | welke games de Steam-profielcontrole dekt: `library` = alleen je bibliotheek, `catalog` = eerst je bibliotheek, dan de rest van de Steam-catalogus (aanbevolen); de antwoorden blijven minstens 7 dagen vers, wat `cache_refresh` ook zegt (3.8.9) |

@@ -60,6 +60,19 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Instellingen → Uiterlijk** kiest de stijl (automatisch, Liquid Glass, matglas, effen kaarten), helder of normaal glas, accentkleur, achtergrond (noorderlicht, verloop, spelafbeelding, effen), donker/licht en trillen. **Geavanceerd** klapt hoekradius, ruimte, samensmelten, tabbalk en statusbalk (iOS 26), afbeeldingen, ring of balk, verversen, loggrootte en *vragen voor stoppen* open. Aanbevolen waarden zijn gemarkeerd.
 - Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP).
 
+## iPhone-app met alle details en een nieuw ontwerp (4.4.8)
+
+- **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
+- **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
+- **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
+- **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
+
+## iPhone-app: naam, demo en AltStore (4.4.9)
+
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
 ## Push naar de telefoon (4.3.1)
 
 Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
@@ -82,6 +95,15 @@ Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rappor
 - **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
 - **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
 - **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
+## Bij Steam aanmelden met de telefoon (4.4.6)
+
+Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telefoonapp de officiële Steam-app en bevestig je daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
+
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
 
 ## Steam Deck (4.3.5)
 

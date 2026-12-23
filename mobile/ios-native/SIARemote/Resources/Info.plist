@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Steam Idle Remote</string>
+	<string>Idle Remote</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -37,7 +37,7 @@
 		<string>hi</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Steam Idle Remote</string>
+	<string>Idle Remote</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -59,6 +59,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>MKSellsDigitalGoods</key>
+	<false/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
@@ -68,6 +70,8 @@
 	<string>The camera scans the QR code your PC shows to pair it with this phone.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>The app talks to the Steam Idle Automation program on your PC in your home network.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

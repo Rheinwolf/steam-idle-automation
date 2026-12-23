@@ -317,6 +317,12 @@ steam-idle serve playtime
 | 4.4.1 | Yılın özeti: saatler, vardiyalar ve referans mektubuyla bilgisayarının personel dosyası, yalnızca kaydedilen verilerden | ✅ |
 | 4.4.2 | 33. oyunu kendin başlattığında bildirim; bekleyen bir oyun yer açabilir | ✅ |
 | 4.4.3 | Steam girişi zamanında yenilenir; süresi dolarsa yalnızca Free Packages bekler | ✅ |
+| 4.4.4 | Sıralama avcısı klasik pencerede de var, her yerde aynı toplam süre, Steam sınırı kendi dilinde açıklanıyor | ✅ |
+| 4.4.5 | Çok daha az bellek: Steam kataloğu RAM'de yalnızca bir kez, isterseniz yalnızca etkin kısmı durur | ✅ |
+| 4.4.6 | Telefondan Steam girişi: tek dokunuş Steam uygulamasını açar, Free Packages devam eder | ✅ |
+| 4.4.7 | Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla | ✅ |
+| 4.4.8 | iPhone uygulaması: her kart ve her oyun bir sayfa açar, iOS 27 tasarımı, canlı etkinlik, araç takımları, Siri; aynı sayfalar Android'de | ✅ |
+| 4.4.9 | iPhone uygulamasının adı artık *Idle Remote*, PC'siz demo, TestFlight ve AltStore PAL için hazırlandı | ✅ |
 
 ## Topluluk
 

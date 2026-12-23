@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import cache_store
+from . import cache_store, catalog_part
 from .debug_log import dlog_debug
 
 FILE_NAME = "steam_catalog.json"
@@ -97,8 +97,8 @@ class CatalogError(Exception):
     """Steam could not be asked (network error, invalid key …)."""
 
 
-@dataclass
-class CatalogApp:
+@dataclass(slots=True)   # 300,000 of them stay in memory (v4.4.5)
+class CatalogApp(catalog_part.Facts):
     name: str = ""
     modified: int = 0
     achievements: Optional[int] = None   # None = not asked yet, 0 = no achievements
@@ -132,16 +132,13 @@ class CatalogApp:
 
     @property
     def kind_name(self) -> str:
-        if self.kind is None:
-            return "unknown"
-        if self.kind == KIND_NO_STORE:
-            return "no_store"
-        return KINDS.get(self.kind, "other")
+        return kind_name(self.kind)
 
-    @property
-    def free_now(self) -> bool:
-        """Costs nothing right now: free to play or a purchase option at 0 (a -100 % giveaway)."""
-        return self.kind is not None and self.kind >= 0 and (self.free or (self.package > 0 and self.price == 0))
+
+def kind_name(kind: Optional[int]) -> str:
+    if kind is None:
+        return "unknown"
+    return "no_store" if kind == KIND_NO_STORE else KINDS.get(kind, "other")
 
 
 def _app_to_json(e: CatalogApp) -> dict:
@@ -204,6 +201,22 @@ def _ints(raw: Any) -> tuple:
     return tuple(out)
 
 
+# the values of an entry that many apps have in common (a price, a set of languages, a publisher)
+_SHARED_FIELDS = ("modified", "price", "orig", "package", "parent", "released", "rv_count", "details_at",
+                  "tags", "cats", "langs", "audio", "dev", "pub")
+
+
+def _share(entry: CatalogApp, pool: dict) -> CatalogApp:
+    """v4.4.5: equal values lie in memory once, not once per app (saves about 200 MB for all of Steam)."""
+    for name in _SHARED_FIELDS:
+        value = getattr(entry, name)
+        if type(value) is tuple:
+            value = tuple([pool.setdefault(v, v) for v in value])
+        # 1 == 1.0: a time must not come back as a whole number from another field
+        setattr(entry, name, pool.setdefault((value,) if type(value) is float else value, value))
+    return entry
+
+
 def _app_from_json(val: dict) -> CatalogApp:
     ach = val.get("ach")
     kind = val.get("kind")
@@ -253,47 +266,81 @@ class SteamCatalog:
         self.complete = False         # the app list was read to the end at least once
         self.resume_appid = 0         # where an interrupted app-list run goes on
         self._dirty = False
-        if path is not None:
-            raw = cache_store.load(path, {}, gentle=gentle) or {}
-            try:
-                self.synced_at = float(raw.get("synced_at") or 0.0)
-                self.complete = bool(raw.get("complete", False))
-                self.resume_appid = int(raw.get("resume_appid") or 0)
-                for count, (key, val) in enumerate((raw.get("apps") or {}).items(), 1):
-                    if gentle and count % cache_store.GENTLE_ROWS == 0:
-                        time.sleep(0.001)
-                    if not isinstance(val, dict):
-                        continue
-                    self.apps[int(key)] = _app_from_json(val)
-            except (ValueError, TypeError, AttributeError):
-                self.apps, self.synced_at, self.complete, self.resume_appid = {}, 0.0, False, 0
+        self._touched: set[int] = set()   # v4.4.5: entries changed since the last save
+        self._read_as: Optional[tuple] = None     # how much of it lies in memory; None: nothing was read
+        if path is None:
+            return
+        self._read_as = catalog_part.current()
+        part = None if catalog_part.keeps_everything() else catalog_part.DiskApps(path, _app_from_json)
+        pool: dict = {}   # equal values lie in memory once
+
+        def make(val: Any) -> Any:
+            if not isinstance(val, dict):
+                return None
+            entry = _app_from_json(val)
+            if part is None:
+                return _share(entry, pool)
+            core = catalog_part.Core(entry)
+            for name in ("price", "package", "rv_count", "achievements"):
+                value = getattr(core, name)
+                setattr(core, name, pool.setdefault(value, value))
+            core.details_at = pool.setdefault((core.details_at,), core.details_at)
+            return core
+
+        try:
+            raw, apps = cache_store.load_map(path, "apps", make, key_of=int, gentle=gentle)
+            self.synced_at = float(raw.get("synced_at") or 0.0)
+            self.complete = bool(raw.get("complete", False))
+            self.resume_appid = int(raw.get("resume_appid") or 0)
+            apps = {appid: apps[appid] for appid in sorted(apps)}
+        except (ValueError, TypeError, AttributeError):
+            apps, self.synced_at, self.complete, self.resume_appid = {}, 0.0, False, 0
+        if part is None:
+            self.apps = apps
+        else:
+            part.core = apps
+            self.apps = part
+
+    @property
+    def core(self) -> dict:
+        """Every app with the values that are always in memory (:class:`catalog_part.Core`): for
+        counting and sorting out. The names of paid apps can be missing here."""
+        return self.apps.core if isinstance(self.apps, catalog_part.DiskApps) else self.apps
+
+    def fits_memory(self) -> bool:
+        """Lies in memory the way the settings want it now."""
+        return self._read_as is None or self._read_as == catalog_part.current()
+
+    def each(self, words: tuple = ()) -> Any:
+        """``(appid, entry)`` of every app; the update thread may add apps meanwhile."""
+        return self.apps.each(words) if isinstance(self.apps, catalog_part.DiskApps) else list(self.apps.items())
 
     # -- reading ---------------------------------------------------------------------------
     def achievement_totals(self) -> dict[int, int]:
         """Every app on Steam that has achievements -> how many."""
-        return {a: e.achievements for a, e in self.apps.items() if e.achievements}
+        return {a: e.achievements for a, e in list(self.core.items()) if e.achievements}
 
     def known_counts(self) -> dict[int, int]:
         """Every app whose achievement count is known (also 0) – for the Free Packages cache."""
-        return {a: e.achievements for a, e in list(self.apps.items()) if e.achievements is not None}
+        return {a: e.achievements for a, e in list(self.core.items()) if e.achievements is not None}
 
     def needs_counts(self) -> list[int]:
         """Apps whose achievement count is still unknown – except those the store says have none."""
-        return sorted(a for a, e in self.apps.items() if e.achievements is None and e.store_ach is not False)
+        return sorted(a for a, e in list(self.core.items()) if e.achievements is None and e.store_ach is not False)
 
     def needs_details(self, now: Optional[float] = None) -> list[int]:
         """Apps whose store details are missing (first) or older than a day (after them, oldest first)."""
         stamp = time.time() if now is None else now
         # v3.8.8: free apps whose release state is unknown (details from before v3.8.8) count
         # as never asked – Free Packages leaves them out until it is known.
-        never = sorted(a for a, e in self.apps.items()
+        never = sorted(a for a, e in list(self.core.items())
                        if not e.details_at or (e.free_now and e.coming_soon is None))
         # v3.9.2 / v3.9.4: store apps answered by an older version lack some fields
-        upgrade = sorted(a for a, e in self.apps.items()
+        upgrade = sorted(a for a, e in list(self.core.items())
                          if e.details_at and e.kind is not None and e.kind >= 0 and e.dv < DETAILS_VERSION
                          and not (e.free_now and e.coming_soon is None)
                          and stamp - e.details_at <= DETAILS_TTL_SECONDS)
-        old = sorted((e.details_at, a) for a, e in self.apps.items()
+        old = sorted((e.details_at, a) for a, e in list(self.core.items())
                      if e.details_at and stamp - e.details_at > DETAILS_TTL_SECONDS
                      and not (e.free_now and e.coming_soon is None))
         return never + upgrade + [a for _, a in old]
@@ -306,7 +353,7 @@ class SteamCatalog:
         was in. Store apps without achievements are left out.
         """
         out: dict[int, int] = {}
-        for a, e in list(self.apps.items()):   # the update thread may add demos meanwhile
+        for a, e in list(self.core.items()):   # the update thread may add demos meanwhile
             if e.store_ach is False:
                 continue
             if e.achievements:
@@ -348,25 +395,40 @@ class SteamCatalog:
         if entry is not None and entry.modified == modified and entry.name == name:
             return False
         if entry is None:
-            self.apps[appid] = CatalogApp(name, modified, None)
+            entry = self.apps[appid] = CatalogApp(name, modified, None)
         elif entry.modified != modified:
             entry.name, entry.modified = name, modified        # changed: count and look again
             entry.achievements, entry.details_at = None, 0.0
         else:
             entry.name = name
-        self._dirty = True
+        self._touch(appid, entry)
         return True
+
+    def _touch(self, appid: int, entry: Optional[CatalogApp] = None) -> None:
+        """The entry was changed: the next save writes it."""
+        if isinstance(self.apps, catalog_part.DiskApps):
+            self.apps.pin(appid, self.apps[appid] if entry is None else entry)
+        self._touched.add(appid)
+        self._dirty = True
 
     def set_count(self, appid: int, count: int) -> None:
         entry = self.apps.setdefault(appid, CatalogApp())
         entry.achievements = max(0, int(count))
-        self._dirty = True
+        self._touch(appid, entry)
 
     def set_details(self, appid: int, item: dict, now: float) -> list[int]:
         """Store one GetItems answer. Returns the demo AppIDs it names (to add them to the catalog)."""
         entry = self.apps.setdefault(appid, CatalogApp())
+        before = {name: getattr(entry, name) for name in _SHARED_FIELDS}
+        demos = self._take_details(entry, item, now)
+        for name, old in before.items():   # unchanged: keep the shared value, not a copy of it (v4.4.5)
+            if getattr(entry, name) == old:
+                setattr(entry, name, old)
+        self._touch(appid, entry)
+        return demos
+
+    def _take_details(self, entry: CatalogApp, item: dict, now: float) -> list[int]:
         entry.details_at = now
-        self._dirty = True
         if int(item.get("success") or 0) != 1:
             entry.kind = KIND_NO_STORE
             entry.coming_soon = None
@@ -488,7 +550,7 @@ class SteamCatalog:
         if appid <= 0 or appid in self.apps:
             return False
         self.apps[appid] = CatalogApp()
-        self._dirty = True
+        self._touch(appid)
         return True
 
     def take_live(self, items: dict[int, dict], now: float) -> tuple[list[int], bool]:
@@ -497,7 +559,8 @@ class SteamCatalog:
         Returns the entries to write with :meth:`save_apps`, and whether the list of free apps is another one now.
         """
         def free() -> set[int]:
-            return {a for a in items if a in self.apps and self.apps[a].free_now and self.apps[a].coming_soon is False}
+            core = self.core
+            return {a for a in items if a in core and core[a].free_now and core[a].coming_soon is False}
 
         dirty, before, taken = self._dirty, free(), []
         for appid, item in items.items():
@@ -506,7 +569,9 @@ class SteamCatalog:
                 continue                    # tools, servers, depots: nothing the Store knows
             demos = self.set_details(appid, item, now)
             if there and item.get("name"):
-                self.apps[appid].name = str(item["name"])
+                entry = self.apps[appid]
+                entry.name = str(item["name"])
+                self._touch(appid, entry)
             taken += [appid, *(d for d in demos if self.add_found(d))]
         self._dirty = dirty
         return taken, free() != before
@@ -527,22 +592,32 @@ class SteamCatalog:
         """Never write this object to disk again ("rebuild" while an update still runs)."""
         self.path = None
         self._dirty = False
+        self._touched.clear()
 
     def save(self, force: bool = False) -> None:
+        """Write what changed since the last save; ``force`` compares and writes the whole catalog.
+
+        v4.4.5: before, every save wrote all 300,000 entries as text into RAM first.
+        """
         if (not self._dirty and not force) or self.path is None:
             return
-        data = {
+        head = {
             "version": CATALOG_VERSION,
             "synced_at": round(self.synced_at, 1),
             "complete": self.complete,
             "resume_appid": self.resume_appid,
-            "apps": {str(a): _app_to_json(e) for a, e in self.apps.items()},
         }
+        touched, self._touched = self._touched, set()
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            cache_store.save(self.path, data)   # v3.7.4: only the changed rows of steam_cache.db
-            self._dirty = False
+            rows = {a: _app_to_json(self.apps[a]) for a in touched if a in self.apps}
+            if force or not cache_store.save_entries(self.path, "apps", rows, head):
+                cache_store.save(self.path, {**head, "apps": {str(a): _app_to_json(e) for a, e in self.apps.items()}})
+            self._dirty = bool(self._touched)
+            if isinstance(self.apps, catalog_part.DiskApps):
+                self.apps.saved(touched - self._touched)
         except OSError as exc:
+            self._touched |= touched   # the next save tries again
             dlog_debug("catalog", f"save failed: {exc}")
 
 
@@ -676,10 +751,12 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
                 catalog.complete = True
                 catalog.synced_at = started
                 catalog.resume_appid = 0
-                catalog.save(force=True)
+                catalog._dirty = True   # the time of this run, even when nothing changed
+                catalog.save()
                 break
             if not catalog.complete:
                 catalog.resume_appid = last
+                catalog._dirty = True
             catalog.save()
             report()
     except CatalogError as exc:
@@ -829,8 +906,9 @@ def free_candidates(catalog: SteamCatalog, kinds: set[int], *, only_achievements
     stamp = time.time() if now is None else now
     needle = (term or "").strip().lower()
     out: list[tuple[int, int, str]] = []
-    for appid in sorted(catalog.apps):
-        e = catalog.apps[appid]
+    core = catalog.core
+    for appid in sorted(core):
+        e = core[appid]
         if e.kind not in kinds or not e.free_now or not e.details_at or stamp - e.details_at > max_age:
             continue
         if e.coming_soon is not False:
@@ -866,8 +944,8 @@ def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogSta
     """Numbers for the catalog statistics window."""
     mine = owned or set()
     st = CatalogStats(apps=len(catalog.apps), by_kind={}, synced_at=catalog.synced_at)
-    for appid, e in list(catalog.apps.items()):
-        name = e.kind_name
+    for appid, e in list(catalog.core.items()):
+        name = kind_name(e.kind)
         st.by_kind[name] = st.by_kind.get(name, 0) + 1
         if e.details_at:
             st.with_details += 1

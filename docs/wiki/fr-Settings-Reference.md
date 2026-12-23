@@ -33,6 +33,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
 | `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
+| `start_order` | `staged` | `staged` = d'abord fenêtre et aperçu, le reste un par un, `together` = tout en même temps (4.4.7) |
+| `start_wait_seconds` | `3` | `staged` : secondes d'attente une fois l'aperçu affiché (0–120) |
+| `start_pause_seconds` | `2` | `staged` : secondes entre deux parties (0–60) |
+| `start_limit_seconds` | `90` | `staged` : continuer sans l'aperçu après ce nombre de secondes (10–600) |
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |
@@ -323,6 +327,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
+| `phone_login` (4.4.6) | activé | Connexion à Steam avec le téléphone: Autoriser la connexion avec le téléphone |
+| `phone_login_keep` | activé | Conserver cette connexion chiffrée et la renouveler automatiquement |
+| `phone_login_notify` | activé | Prévenir le téléphone quand une connexion est nécessaire |
+| `phone_login_minutes` | 5 | Attendre la confirmation (minutes) (1–30) |
+| `phone_login_name` | – | Nom affiché par Steam pour ce PC (vide = automatique) |
 | `morning_enabled` (4.3.9) | activé | Rapport du matin: Envoyer le rapport |
 | `morning_hour` / `morning_minute` | 8 / 0 | Heure (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Ces jours-là |
@@ -363,6 +372,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | Clé | Défaut | Signification |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = mémoire uniquement, reconstruit à chaque démarrage (3.7.4) |
+| `catalog_memory` | `auto` | part du catalogue Steam gardée en RAM : `full` = tout, `part` = seulement la partie active, `auto` = selon la RAM installée (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto` : tout en RAM à partir de ce nombre de Go (2–1024) |
+| `catalog_memory_entries` | `5000` | `part` : apps dont toutes les données restent en RAM (500–400000) |
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
 | `profile_scan_scope` | `catalog` | jeux couverts par la vérification du profil Steam : `library` = seulement ta bibliothèque, `catalog` = ta bibliothèque, puis le reste du catalogue Steam (recommandé) ; ses réponses restent fraîches au moins 7 jours, quoi que dise `cache_refresh` (3.8.9) |

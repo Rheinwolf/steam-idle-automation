@@ -614,6 +614,9 @@ class Settings:
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_memory: str = "auto"             # v4.4.5: "full" = whole catalog in RAM · "part" = most of it stays in the file
+    catalog_memory_auto_gb: int = 24         # "auto": the whole catalog from this much built-in RAM on (2–1024)
+    catalog_memory_entries: int = 5000       # "part": full entries that stay in RAM (500–400000)
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
     profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
@@ -663,6 +666,10 @@ class Settings:
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
+    start_order: str = "staged"           # v4.4.7: "staged" = window and overview first, the rest after · "together"
+    start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
+    start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
+    start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
     tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
@@ -956,6 +963,12 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
+    phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
+    phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
+    phone_login_notify: bool = True        # tell the phone when Free Packages needs a sign-in
+    phone_login_minutes: int = 5           # wait for the approval, 1-30
+    phone_login_name: str = ""             # name of this PC in the Steam app ("" = program + computer name)
     # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
     tripwire: bool = True
     tripwire_stall: bool = True            # Steam counts no time for a running game
@@ -1441,10 +1454,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
-    from . import cache_manager
+    from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    settings.start_order = start_order.normalize_mode(settings.start_order)
+    for key in start_order.LIMITS:
+        setattr(settings, key, start_order.clamp(key, getattr(settings, key)))
+    settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)
+    settings.catalog_memory_auto_gb = catalog_part.clamp(
+        settings.catalog_memory_auto_gb, catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, catalog_part.DEFAULT_AUTO_GB)
+    settings.catalog_memory_entries = catalog_part.clamp(
+        settings.catalog_memory_entries, catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, catalog_part.DEFAULT_ENTRIES)
     scope = str(settings.profile_scan_scope or "").strip().lower()
     settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
     try:

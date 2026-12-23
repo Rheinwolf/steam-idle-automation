@@ -9,6 +9,48 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.9] – 2026-12-23
+
+### Melhorado – App para iPhone: nome, demo e AltStore
+- **Novo nome no iPhone:** o app agora se chama *Idle Remote*. Não é um produto oficial da Valve. O programa de PC e o app Android mantêm seus nomes, e seus PCs pareados continuam.
+- **Testar sem PC:** a demo, na tela inicial ou em *Sobre*, abre todas as páginas com um PC e jogos inventados. Um aviso diz isso, nada vai para a Steam, e um segundo conta como um minuto.
+- **TestFlight e AltStore PAL estão preparados, mas ainda não abertos.** É preciso uma conta paga da Apple e a verificação de cada versão pela Apple. Até lá, instale com o Sideloadly como antes. O AltStore PAL só existe na UE, no Japão e no Brasil.
+
+## [4.4.8] – 2026-12-23
+
+### Melhorado – App do iPhone com todos os detalhes e novo design
+- **Cada cartão se abre:** Tempo de jogo, conquistas, Free Packages, biblioteca, horas totais, alarme e eventos da Steam agora têm cada um a sua página. Cada jogo também, com preço, duração, ProtonDB e suas conquistas. As secretas ficam cobertas até você tocar nelas. O app Android tem as mesmas páginas.
+- **Novo visual para o iOS 27:** As capas se enchem de cor de baixo para cima até a meta, números grandes mostram de relance o que está acontecendo, e cartões e botões são de Liquid Glass. iPhones mais antigos, a partir do iOS 17, recebem vidro fosco.
+- **Também fora do app:** Atividade ao vivo na tela bloqueada e na Dynamic Island, widgets, botões na Central de Controle, Siri e Atalhos, e vibração. Tudo pode ser desligado ou ajustado nas configurações.
+- **Com sinceridade:** Instalados com o Sideloadly, os widgets provavelmente mostrarão só um aviso em vez de números, porque falta ao arquivo sem assinatura a permissão da Apple para uma pasta compartilhada. Até agora os extras só rodaram no simulador da Apple, não em um iPhone real.
+
+## [4.4.7] – 2026-12-23
+
+### Melhorado – Primeiro a janela, depois o resto
+- Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um.
+
+## [4.4.6] – 2026-12-23
+
+### Novo – Login na Steam pelo celular
+- **Um toque em vez de ir até o PC:** Quando o login na Steam expira, o app do celular mostra qual PC está pedindo. Um toque abre o app oficial da Steam, você confirma lá e o Free Packages continua de onde parou.
+- **Sua senha fica com a Steam:** Ela nunca passa por este programa. O link só trafega pela conexão criptografada até o celular, nunca pelo ntfy nem para o registro. Confirme apenas se você mesmo acabou de tocar.
+- **Renova-se sozinho:** O PC guarda o login confirmado criptografado com AES-256 e o renova sem navegador. Dá para desativar. Também se ajustam o aviso ao celular, o tempo de espera e o nome que a Steam mostra.
+- **Com sinceridade:** Pedir o link à Steam foi testado de verdade. Tudo depois da confirmação só foi testado até agora com uma Steam simulada.
+
+## [4.4.5] – 2026-12-23
+
+### Melhorado – Menos memória
+- **Os caches grandes ficam só uma vez na RAM:** os dois programas guardavam uma segunda cópia, em texto, de todo o catálogo da Steam e de todos os preços. Ela sumiu; ao salvar, só o que mudou é gravado.
+
+## [4.4.4] – 2026-12-23
+
+### Adicionado – O caçador de ranking na janela clássica
+- **Na página de estatísticas da janela clássica:** Tempo de jogo total, ritmo, contagem regressiva em segundos, título e todas as metas agora também estão lá, com um grupo próprio nas configurações. Em uma janela pequena, a página rola em vez de espremer tudo.
+
+### Corrigido
+- **Um único tempo de jogo total:** O bloco “Tempo de jogo total” conta os mesmos jogos e horas que o caçador de ranking, então os dois mostram sempre o mesmo número.
+- **Um só idioma na linha de status:** O motivo de o Steam não aceitar mais pacotes gratuitos aparecia sempre em inglês. Agora a linha inteira está no seu idioma, em todos os 17.
+
 ## [4.4.3] – 2026-12-23
 
 ### Corrigido – O login da Steam não para mais o programa

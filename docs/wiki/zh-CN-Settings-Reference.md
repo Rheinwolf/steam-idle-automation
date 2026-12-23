@@ -33,6 +33,10 @@
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |
 | `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
+| `start_order` | `staged` | `staged` = 先窗口和概览，其余逐个加载，`together` = 全部同时加载 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概览显示后等待的秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：两部分之间的秒数 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：超过此秒数后没有概览也继续 (10–600) |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
@@ -323,6 +327,11 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
+| `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
+| `phone_login_notify` | 开 | 需要登录时通知手机 |
+| `phone_login_minutes` | 5 | 等待确认（分钟） (1–30) |
+| `phone_login_name` | – | Steam 中显示的本机名称（留空 = 自动） |
 | `morning_enabled` (4.3.9) | 开 | 早安报告: 发送报告 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 小时（0–23） / 分钟（0–59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 发送日期 |
@@ -363,6 +372,9 @@
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 仅内存，每次启动重新构建 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 目录有多少放在内存中：`full` = 全部，`part` = 仅活动部分，`auto` = 按已安装的内存 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`：内存达到此 GB 数时全部放入内存 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`：完整数据保留在内存中的应用数 (500–400000) |
 | `cache_refresh` | `{}` | 每个缓存的刷新规则：`auto`、`never` 或完成后每 N `minutes`/`hours`/`days`；下限 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟 (3.7.4) |
 | `catalog_prices` | `false` | 保存目录中每个付费应用的当前价格和史低价格，每天最多一次 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 个人资料检查覆盖哪些游戏: `library` = 仅你的库，`catalog` = 先你的库，再 Steam 目录其余部分（推荐）；无论 `cache_refresh` 如何，答案至少 7 天内保持新鲜 (3.8.9) |

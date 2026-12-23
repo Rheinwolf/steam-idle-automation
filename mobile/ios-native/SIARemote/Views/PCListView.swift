@@ -79,6 +79,9 @@ struct PCListView: View {
             Text(t("pcs_empty")).multilineTextAlignment(.center).foregroundStyle(.secondary)
             Button { pairing = true } label: { Label(t("add_pc"), systemImage: "qrcode.viewfinder").padding(.horizontal, 8) }
                 .siaProminentButton(d, tint: d.accent).controlSize(.large)
+            Button { Task { await model.openDemo() } } label: { Label(t("ios_demo_start"), systemImage: "play.rectangle") }
+                .siaButton(d)
+            Text(t("ios_not_valve")).font(.caption2).multilineTextAlignment(.center).foregroundStyle(.secondary)
         }
         .padding(28)
         .siaCard(d)

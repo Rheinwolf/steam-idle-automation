@@ -55,6 +55,20 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Pairing.prettyFingerprint("abcdef0123456789", groups: 2), "ABCD EF01")
     }
 
+    func testSteamLogin() {
+        let good = "https://s.team/q/1/12345678901234567890"
+        let p = LoginInfo(["login": "running", "state": "code", "url": good, "device": "PC", "new": 1])
+        XCTAssertEqual(p.url?.absoluteString, good)
+        XCTAssertTrue(p.busy)
+        for bad in ["http://s.team/q/1/2", "https://s.team.evil.example/q/1/2", "https://s.team/q/1/2\n", "https://s.team/q/1/2?x=1", "steam://q/1/2", ""] {
+            XCTAssertNil(LoginInfo(["url": bad]).url, bad)
+        }
+        XCTAssertEqual(LoginInfo([:]), LoginInfo())
+        XCTAssertFalse(LoginInfo(["state": "failed"]).busy)
+        XCTAssertEqual(Status(["free": ["login": "needed"]]).free.login, "needed")
+        XCTAssertEqual(Status([:]).free.login, "")
+    }
+
     func testPushInfoAndCapability() {
         XCTAssertFalse(Ping([:]).canPush)
         XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)
@@ -131,5 +145,108 @@ final class CoreTests: XCTestCase {
         XCTAssertNotNil(Background.text(RemoteEvent(["kind": "game_finished", "name": "TF2"])))
         XCTAssertEqual(Background.text(RemoteEvent(["kind": "notice", "text": "Winter Sale"])), "Winter Sale")
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
+    }
+
+    // v4.4.9: the demo answers every request of the app, without a network
+    func testDemoAnswersEveryPage() async throws {
+        let api = API(pc: Demo.pc())
+        let ping = try await api.ping()
+        XCTAssertTrue(ping.canDetails); XCTAssertFalse(ping.canPush)
+        let status = try await api.status()
+        XCTAssertTrue(status.playtime.running)
+        XCTAssertEqual(status.active.count, status.playtime.active)
+        for list in GameList.allCases {
+            let page = try await api.games(list, filter: "all", query: "", offset: 0)
+            XCTAssertEqual(page.items.count, page.total); XCTAssertGreaterThan(page.total, 5)
+            for g in page.items { XCTAssertTrue(Demo.isDemo(g.appid)); XCTAssertNil(g.headerURL); XCTAssertNil(g.capsuleURL) }
+            let past = try await api.games(list, filter: "all", query: "potato", offset: 99)
+            XCTAssertEqual(past.total, 1); XCTAssertTrue(past.items.isEmpty)
+        }
+        let details = try await api.details()
+        XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
+        XCTAssertEqual(details.rank?.steps.count, 3)
+        let first = try XCTUnwrap(status.active.first)
+        let game = try await api.game(first.appid)
+        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price)
+        let ach = try await api.achievements(first.appid)
+        XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
+        let events = try await api.events(since: 0)
+        XCTAssertTrue(events.events.isEmpty)
+        _ = try await api.log()
+    }
+
+    func testDemoObeysAndAsksBeforeUnlocking() async throws {
+        let api = API(pc: Demo.pc())
+        do { try await api.action("achievements_start"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
+        try await api.action("playtime_stop")
+        var s = try await api.status()
+        XCTAssertFalse(s.playtime.running); XCTAssertTrue(s.active.isEmpty)
+        try await api.action("playtime_start")
+        try await api.action("set_playtime_slots", ["value": 2])
+        s = try await api.status()
+        XCTAssertEqual(s.active.count, 2)
+        try await api.action("set_playtime_slots", ["value": 4])
+    }
+
+    func testOnlyTheDemoAddressIsTheDemo() {
+        XCTAssertTrue(Demo.handles(Demo.pc().baseURL))
+        XCTAssertFalse(Demo.handles("https://192.168.1.5:8765"))
+        XCTAssertFalse(Demo.handles("http://demo.invalid.example.com:1"))
+        XCTAssertFalse(Demo.isDemo(440))
+    }
+
+    func testAppSaysWhoseProductItIs() {
+        for lang in L10n.languages {
+            L10n.setUp(preferred: [lang])
+            XCTAssertTrue(t("ios_not_valve").contains("Valve"), lang)
+            XCTAssertLessThanOrEqual(t("ios_app_name").count, 30, lang)  // Apple's limit for names
+        }
+        L10n.setUp(preferred: ["en"])
+    }
+
+    // MARK: - v4.4.8
+
+    func testRoutes() {
+        XCTAssertEqual(Route(url: URL(string: "steamidle://game/440")!), .game(appid: 440, name: ""))
+        XCTAssertEqual(Route(url: URL(string: "steamidle://rank")!), .rank)
+        XCTAssertNil(Route(url: URL(string: "steamidle://game/none")!))
+        XCTAssertNil(Route(url: URL(string: "https://game/440")!))
+        XCTAssertEqual(Route.playtime.url.absoluteString, "steamidle://playtime")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "game_finished", "appid": 440])), "steamidle://game/440")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "free_claimed"])), "steamidle://free")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "notice"])), "")
+    }
+
+    func testGlanceCountsDownToTheNextGoal() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        func game(_ id: Int, _ hours: Double, _ goal: Double) -> JSON {
+            ["appid": id, "name": "G\(id)", "mode": "playtime", "hours": hours, "target_hours": goal, "progress": hours / goal]
+        }
+        var status = Status(["playtime": ["running": true, "progress": 0.5], "active": [game(1, 1, 10), game(2, 8, 10), game(3, 12, 10)]])
+        let g = Glance(status, pc: "PC", now: now)
+        XCTAssertEqual(g.next?.appid, 2)
+        XCTAssertEqual(g.next?.until, now.addingTimeInterval(2 * 3600))
+        XCTAssertEqual(g.next?.from, now.addingTimeInterval(-8 * 3600))
+        XCTAssertNil(g.games.first { $0.appid == 3 }?.until) // already past its goal
+        status.playtime.paused = "own_play"
+        XCTAssertNil(Glance(status, pc: "PC", now: now).next?.until) // the clock must not run while the PC waits
+        XCTAssertFalse(g.differs(from: Glance(Status(["playtime": ["running": true, "progress": 0.5], "active": [game(2, 8.001, 10), game(1, 1, 10), game(3, 12, 10)]]), pc: "PC", now: now + 9)))
+        XCTAssertTrue(g.differs(from: Glance()))
+    }
+
+    @MainActor func testLiveActivityFollowsTheSwitches() {
+        var g = Glance(); g.free = true
+        var p = AppPrefs()
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+        p.liveFree = true
+        XCTAssertTrue(LiveKeeper.wanted(g, p))
+        p.liveActivity = false
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+    }
+
+    func testGroupNameFromTheProfile() {
+        let plist = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>Entitlements</key><dict><key>com.apple.security.application-groups</key><array><string>group.x.steamidle.AB12</string></array></dict></dict></plist>"
+        XCTAssertEqual(SharedBox.groups(inProfile: Data([1, 2, 255]) + Data(plist.utf8) + Data([0, 9])), ["group.x.steamidle.AB12"])
+        XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
     }
 }

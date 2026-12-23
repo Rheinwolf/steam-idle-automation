@@ -9,6 +9,48 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.9] – 2026-12-23
+
+### Verbeterd – iPhone-app: naam, demo en AltStore
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
+## [4.4.8] – 2026-12-23
+
+### Verbeterd – iPhone-app met alle details en een nieuw ontwerp
+- **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
+- **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
+- **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
+- **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Verbeterd – Eerst het venster, dan de rest
+- Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één.
+
+## [4.4.6] – 2026-12-23
+
+### Nieuw – Bij Steam aanmelden met de telefoon
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Minder geheugen
+- **Grote caches staan nog maar één keer in het RAM:** beide programma's hielden een tweede kopie, als tekst, van de hele Steam-catalogus en alle prijzen vast. Die is weg; bij het opslaan wordt alleen geschreven wat veranderd is.
+
+## [4.4.4] – 2026-12-23
+
+### Toegevoegd – De ranglijstjager in het klassieke venster
+- **Op de statistiekpagina van het klassieke venster:** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
+
+### Opgelost
+- **Eén totale speeltijd:** De tegel “Totale speeltijd” telt dezelfde games en uren als de ranglijstjager, dus beide tonen altijd hetzelfde getal.
+- **Eén taal in de statusregel:** Waarom Steam geen gratis pakketten meer aanneemt, stond er altijd in het Engels. Nu is de hele regel in jouw taal, in alle 17.
+
 ## [4.4.3] – 2026-12-23
 
 ### Opgelost – De Steam-aanmelding legt het programma niet meer stil

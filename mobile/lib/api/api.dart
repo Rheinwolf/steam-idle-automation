@@ -138,8 +138,16 @@ class Api {
     return (j['lines'] is List ? j['lines'] as List : const []).map((e) => '$e').toList();
   }
 
+  /// Statistics, rank and schedules, one game, its achievements (PC v4.4.8+).
+  Future<Map<String, dynamic>> details() => _call('GET', 'details');
+  Future<Map<String, dynamic>> game(int appid) => _call('GET', 'game?appid=$appid');
+  Future<Map<String, dynamic>> achievements(int appid) => _call('GET', 'achievements?appid=$appid');
+
   /// State and channel of the push messages (PC v4.3.1+).
   Future<PushInfo> push() async => PushInfo.fromJson(await _call('GET', 'push'));
+
+  /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+  Future<LoginInfo> steamLogin() async => LoginInfo.fromJson(await _call('GET', 'steam_login'));
 
   Future<EventPage> events(int since) async => EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}'));
 

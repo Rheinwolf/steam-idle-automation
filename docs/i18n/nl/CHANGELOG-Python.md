@@ -4,6 +4,50 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.4.9] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Verbeterd – Eerst het venster, dan de rest
+- **Het venster blijft na de start niet meer hangen:** de onzichtbare instellingenpagina werd bij elke start opgebouwd en blokkeerde het venster zolang de bibliotheek werd gelezen. Dat gebeurt nu pas als je de pagina opent. In een test met een bibliotheek van 8 seconden daalde de langste blokkade van 8 seconden naar een halve seconde (Linux).
+- **Na elkaar:** lopende spellen en het overzicht komen eerst. De Steam-aanmelding, de Steam-catalogus en de profielcontrole volgen één voor één. De bibliotheek wacht ook niet meer tot 20 seconden op de onzichtbare browser die de aanmelding vernieuwt. Bij de algemene instellingen kun je *Alles tegelijk* kiezen en de pauzes instellen.
+- **Opgelost – een start vlak voor een update ging verloren:** wie op Start drukte terwijl de bibliotheek nog werd gelezen en het programma voor een update herstartte, had daarna geen run. Nu start de nieuwe versie die. Na een update wordt de bibliotheek één keer gelezen in plaats van twee keer.
+- **Opgelost – het gesloten venster stopt nu echt:** op één pc bleef het programma van het klassieke venster na het sluiten onzichtbaar achter en hield het urenlang 2 GB gereserveerd. Het stopt nu direct na het opslaan, net als het nieuwe venster.
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Een kwart van het geheugen
+- **Veel minder RAM:** met de hele Steam-catalogus (317.000 apps) gebruikte het venster 1.393 MB, nu 331 MB (gemeten op Linux).
+- **Jij kiest:** onder ‘Cache en Steam-catalogus’ staan *Automatisch*, *Alles in het RAM* en *Alleen het actieve deel* (210 MB in dezelfde test). *Automatisch* houdt alles vast vanaf 24 GB ingebouwd RAM; de grens en het aantal apps dat blijft zijn instelbaar. Met *Alleen het actieve deel* duurt zoeken met filters in de winkel een paar seconden.
+- **Lichtere spelprocessen:** het kleine proces van elk spel laadt de instellingen niet meer. Bij 32 spellen tegelijk telt dat op.
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Opgelost
+- **Nieuw venster en servermodus:** wie een lopende servermodus met “Ja” wilde beëindigen, kreeg alleen de melding dat die beëindigd was. Nu stopt hij echt.
+
+## [4.4.4] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.4.3] – 2026-12-23
 
 ### Opgelost – Qt

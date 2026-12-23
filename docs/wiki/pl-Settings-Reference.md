@@ -33,6 +33,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
 | `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
+| `start_order` | `staged` | `staged` = najpierw okno i przegląd, reszta po kolei, `together` = wszystko naraz (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: sekundy czekania po wyświetleniu przeglądu (0–120) |
+| `start_pause_seconds` | `2` | `staged`: sekundy między dwiema częściami (0–60) |
+| `start_limit_seconds` | `90` | `staged`: po tylu sekundach kontynuuj bez przeglądu (10–600) |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
@@ -323,6 +327,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `phone_login` (4.4.6) | wł. | Logowanie do Steam przez telefon: Zezwalaj na logowanie przez telefon |
+| `phone_login_keep` | wł. | Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
+| `phone_login_notify` | wł. | Powiadom telefon, gdy potrzebne jest logowanie |
+| `phone_login_minutes` | 5 | Czekaj na potwierdzenie (minuty) (1–30) |
+| `phone_login_name` | – | Nazwa tego komputera pokazywana przez Steam (puste = automatycznie) |
 | `morning_enabled` (4.3.9) | wł. | Poranny raport: Wysyłaj raport |
 | `morning_hour` / `morning_minute` | 8 / 0 | Godzina (0–23) / Minuta (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | W te dni |
@@ -363,6 +372,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = tylko RAM, odbudowywane po każdym starcie (3.7.4) |
+| `catalog_memory` | `auto` | ile katalogu Steam leży w RAM: `full` = wszystko, `part` = tylko aktywna część, `auto` = zależnie od ilości RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: wszystko w RAM od tylu GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: aplikacje, których pełne dane zostają w RAM (500–400000) |
 | `cache_refresh` | `{}` | reguła odświeżania dla każdej pamięci: `auto`, `never` lub co N `minutes`/`hours`/`days` po skompletowaniu; dolna granica 60 min (katalog, sprawdzanie profilu, Free Packages) lub 15 min (3.7.4) |
 | `catalog_prices` | `false` | zapisywanie aktualnej i historycznie najniższej ceny każdej płatnej aplikacji z katalogu, najwyżej raz dziennie (3.7.4) |
 | `profile_scan_scope` | `catalog` | które gry obejmuje sprawdzanie profilu Steam: `library` = tylko twoja biblioteka, `catalog` = najpierw biblioteka, potem reszta katalogu Steam (zalecane); odpowiedzi są aktualne co najmniej 7 dni, niezależnie od `cache_refresh` (3.8.9) |

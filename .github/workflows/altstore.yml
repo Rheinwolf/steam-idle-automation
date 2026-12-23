@@ -1,0 +1,82 @@
+name: iPhone app for AltStore
+run-name: "AltStore: ${{ inputs.step }} (v${{ inputs.version }})"
+
+# v4.4.9: started by hand by the owner of the Apple account, never by another workflow (guide: docs/APPLE.md).
+#   1. "submit to Apple" hands one version, already uploaded by mac-files.yml, to Apple for notarization.
+#   2. After Apple's mail, "publish" puts the finished package and the AltStore source on the website.
+# Without the variable APPLE_TEAM_ID nothing happens.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without v, e.g. 4.4.9"
+        required: true
+      step:
+        description: "What to do"
+        type: choice
+        default: look
+        options: [look, submit to Apple, publish]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: altstore
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  apple:
+    name: Ask Apple
+    if: ${{ vars.APPLE_TEAM_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: apple
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Talk to App Store Connect
+        env:
+          STEP: ${{ inputs.step }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_DEVELOPER_NAME: ${{ vars.APPLE_DEVELOPER_NAME }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q "cryptography>=44"
+          py="$RUNNER_TEMP/venv/bin/python"
+          case "$STEP" in
+            look) "$py" packaging/apple_connect.py look ;;
+            "submit to Apple") "$py" packaging/apple_connect.py submit "$VERSION" ;;
+            publish) "$py" packaging/apple_connect.py site "$VERSION" ;;
+          esac
+
+      - name: Pack the website
+        if: ${{ inputs.step == 'publish' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  website:
+    name: Put it on the website
+    needs: apple
+    if: ${{ inputs.step == 'publish' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -33,6 +33,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |
 | `autostart_minimized` | an | beim Start mit dem PC minimiert starten |
 | `autostart_delay` | 60 | Sekunden Wartezeit nach der Anmeldung vor dem Fortsetzen (0–900); wartet auch auf Steam |
+| `start_order` | `staged` | `staged` = erst Fenster und Übersicht, der Rest nacheinander, `together` = alles auf einmal (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: Sekunden Wartezeit, wenn die Übersicht steht (0–120) |
+| `start_pause_seconds` | `2` | `staged`: Sekunden Pause zwischen zwei Teilen (0–60) |
+| `start_limit_seconds` | `90` | `staged`: nach so vielen Sekunden auch ohne Übersicht weiter (10–600) |
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |
@@ -323,6 +327,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_alarm_loud` | aus | Der Offline-Alarm darf auch dann klingeln |
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
+| `phone_login` (4.4.6) | an | Steam-Anmeldung übers Handy: Anmelden übers Handy erlauben |
+| `phone_login_keep` | an | Diese Anmeldung verschlüsselt merken und selbst erneuern |
+| `phone_login_notify` | an | Dem Handy Bescheid geben, wenn eine Anmeldung nötig ist |
+| `phone_login_minutes` | 5 | Auf die Bestätigung warten (Minuten) (1–30) |
+| `phone_login_name` | – | Name, den Steam für diesen PC zeigt (leer = automatisch) |
 | `morning_enabled` (4.3.9) | an | Guten-Morgen-Bericht: Bericht schicken |
 | `morning_hour` / `morning_minute` | 8 / 0 | Stunde (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | An diesen Tagen |
@@ -363,6 +372,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = nur Arbeitsspeicher, nach jedem Start neu aufgebaut (3.7.4) |
+| `catalog_memory` | `auto` | wie viel vom Steam-Katalog im RAM liegt: `full` = alles, `part` = nur der aktive Teil, `auto` = je nach eingebautem RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: ab so vielen GB liegt alles im RAM (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: Apps, deren volle Daten im RAM bleiben (500–400000) |
 | `cache_refresh` | `{}` | Aktualisierungs-Regel pro Cache: `auto`, `never` oder alle N `minutes`/`hours`/`days`, sobald fertig; Untergrenze 60 Min. (Katalog, Profil-Prüfung, Free Packages) bzw. 15 Min. (3.7.4) |
 | `catalog_prices` | `false` | aktuellen und historisch tiefsten Preis jeder kostenpflichtigen App im Katalog speichern, höchstens einmal am Tag (3.7.4) |
 | `profile_scan_scope` | `catalog` | welche Spiele die Steam-Profil-Prüfung abdeckt: `library` = nur deine Bibliothek, `catalog` = erst deine Bibliothek, dann der Rest des Steam-Katalogs (empfohlen); ihre Antworten bleiben mindestens 7 Tage frisch, egal was `cache_refresh` sagt (3.8.9) |

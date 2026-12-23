@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
-from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
+from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -648,6 +648,12 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("sto_title", (
+            choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+        )),
+        Section(items=tuple(
+            number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
+                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
         Section("stopall_btn", (
             choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
             choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
@@ -830,6 +836,17 @@ GROUPS: tuple[Group, ...] = (
             Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
+    Group("phone_login", "pl_title", "VPN", (
+        Section(items=(
+            switch("phone_login", "pl_enable"),
+            switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
+            switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
+        ), hint="pl_hint"),
+        Section(items=(
+            number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),
+            Field("phone_login_name", TEXT, "pl_name", clean=phone_login.clean_name, needs=on("phone_login")),
+        ), advanced=True),
+    )),
     Group("ai", "ai_group", "ROBOT", (
         Section(items=(
             switch("ai_enabled", "ai_enable"),
@@ -904,8 +921,16 @@ GROUPS: tuple[Group, ...] = (
         Section("cache_sec_catalog", (
             switch("catalog_cache"),
             Part("catalog", ("catalog_title", "catalog_update_btn", "catalog_rebuild_btn")),
+            choice("catalog_memory", _pairs("cmem_", catalog_part.MODES), "cmem_title", "cmem_hint"),
+            Note(catalog_part.now_text),
             switch("catalog_prices", hint="catalog_prices_hint"),
         )),
+        Section(items=(
+            number("catalog_memory_auto_gb", catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, 2, "cmem_auto_gb",
+                   needs=lambda s: s.catalog_memory == catalog_part.AUTO),
+            number("catalog_memory_entries", catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, 500, "cmem_entries",
+                   needs=lambda s: s.catalog_memory != catalog_part.FULL),
+        ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
                    needs=on("ach_count_steam")),
@@ -931,7 +956,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 
 

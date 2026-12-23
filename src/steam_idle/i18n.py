@@ -3591,6 +3591,12 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
+from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
+
+for _lang, _texts in _PHONE_LOGIN_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
 from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
 
@@ -3625,4 +3631,22 @@ for _lang, _texts in _REVIEW_TEXTS.items():
 from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
 
 for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
+
+for _lang, _texts in _CLAIM_REASON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MEMORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.7: the start in stages, also in its own file (all 17 languages)
+from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
+
+for _lang, _texts in _START_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

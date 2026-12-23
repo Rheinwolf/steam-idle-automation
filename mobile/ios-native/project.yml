@@ -9,8 +9,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "4.4.3"
-    CURRENT_PROJECT_VERSION: "4.4.3"
+    MARKETING_VERSION: "4.4.9"
+    CURRENT_PROJECT_VERSION: "4.4.9"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
     CODE_SIGNING_ALLOWED: "NO"
@@ -26,6 +26,8 @@ targets:
           - "Resources/AppIcon.icon"
           - "Resources/AppIcon.icon/**"
           - "Resources/Info.plist"
+      - path: Shared
+      - path: Localized
       # iOS 26 Liquid Glass icon (Icon Composer format): light, dark, clear and tinted from one file.
       # Older iOS versions use AppIcon.appiconset in Assets.xcassets (light, dark, tinted).
       - path: SIARemote/Resources/AppIcon.icon
@@ -45,6 +47,34 @@ targets:
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: "YES"
+        # only used where the app is really signed (TestFlight); the .ipa for Sideloadly stays unsigned
+        CODE_SIGN_ENTITLEMENTS: Entitlements/SIARemote.entitlements
+    dependencies:
+      - target: SIAWidgets
+  # Live Activity, widgets and the switches in Control Center
+  SIAWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes: ["Info.plist"]
+      - path: Shared
+      - path: Localized
+      - path: SIARemote/Design/Theme.swift
+      - path: SIARemote/Core
+        excludes: ["AppModel.swift", "Background.swift"]
+      - path: ../shared/strings
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rheinwolf.steamidle.remote.widgets
+        PRODUCT_NAME: SIAWidgets
+        INFOPLIST_FILE: Widgets/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SKIP_INSTALL: "YES"
+        CODE_SIGN_ENTITLEMENTS: Entitlements/SIAWidgets.entitlements
   SIARemoteTests:
     type: bundle.unit-test
     platform: iOS

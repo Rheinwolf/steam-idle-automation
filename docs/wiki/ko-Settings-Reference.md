@@ -33,6 +33,10 @@
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
+| `start_order` | `staged` | `staged` = 창과 개요 먼저, 나머지는 하나씩, `together` = 모두 한꺼번에 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
+| `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
+| `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
@@ -323,6 +327,11 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
+| `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
+| `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |
+| `phone_login_minutes` | 5 | 승인 대기 시간(분) (1–30) |
+| `phone_login_name` | – | Steam에 표시되는 이 PC의 이름(비우면 자동) |
 | `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |
@@ -363,6 +372,9 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = 메모리만, 시작할 때마다 새로 만듦 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 카탈로그를 RAM에 얼마나 둘지: `full` = 모두, `part` = 사용 중인 부분만, `auto` = 설치된 RAM에 따라 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: 이 GB 이상이면 모두 RAM에 보관 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 전체 데이터를 RAM에 두는 앱 수 (500–400000) |
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 프로필 확인 범위: `library` = 내 라이브러리만, `catalog` = 내 라이브러리 다음 Steam 카탈로그 나머지(권장). 답은 `cache_refresh` 와 관계없이 최소 7일 동안 유효 (3.8.9) |

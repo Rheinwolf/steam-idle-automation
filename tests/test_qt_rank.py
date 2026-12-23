@@ -82,6 +82,15 @@ class QtRankTest(unittest.TestCase):
         self.assertEqual(self.card.ladder.text(), TEXTS["de"]["rk_ladder_off"])
         self.assertEqual(self.card._rows[1][0].text(), "20.000 h")
 
+    def test_tile_below_shows_the_same_total(self):
+        self.engine.games = [*self.engine.games, Game(2, "Lent", playtime_minutes=700 * 60, kind="family")]
+        self.card.refresh()
+        self.win.stats.render_stats()
+        self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "10.656 h")
+        self.settings.rank_count_family = True
+        self.card.refresh()
+        self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.356 h")
+
     def test_countdown_ticks_only_while_something_runs(self):
         before = self.card.clock.parts
         self.card._count(30)

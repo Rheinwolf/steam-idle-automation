@@ -33,6 +33,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_resume` | açık | yeniden başlatmadan sonra çalışan modlara devam et |
 | `autostart_minimized` | açık | bilgisayarla başlarken simge durumunda başlat |
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
+| `start_order` | `staged` | `staged` = önce pencere ve genel bakış, gerisi sırayla, `together` = hepsi birden (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: genel bakış geldikten sonra beklenecek saniye (0–120) |
+| `start_pause_seconds` | `2` | `staged`: iki bölüm arasındaki saniye (0–60) |
+| `start_limit_seconds` | `90` | `staged`: bu kadar saniye sonra genel bakış olmadan devam et (10–600) |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
@@ -323,6 +327,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `phone_login` (4.4.6) | açık | Telefonla Steam girişi: Telefonla girişe izin ver |
+| `phone_login_keep` | açık | Bu girişi şifreli sakla ve kendiliğinden yenile |
+| `phone_login_notify` | açık | Giriş gerektiğinde telefona haber ver |
+| `phone_login_minutes` | 5 | Onayı bekle (dakika) (1–30) |
+| `phone_login_name` | – | Steam'in bu bilgisayar için gösterdiği ad (boş = otomatik) |
 | `morning_enabled` (4.3.9) | açık | Günaydın raporu: Raporu gönder |
 | `morning_hour` / `morning_minute` | 8 / 0 | Saat (0–23) / Dakika (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Şu günlerde |
@@ -363,6 +372,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (3.7.4) |
+| `catalog_memory` | `auto` | Steam kataloğunun ne kadarı RAM'de durur: `full` = her şey, `part` = yalnızca etkin kısım, `auto` = takılı RAM'e göre (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: bu kadar GB'tan itibaren her şey RAM'de (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: tüm verileri RAM'de kalan uygulamalar (500–400000) |
 | `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (3.7.4) |
 | `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam profil kontrolünün kapsadığı oyunlar: `library` = yalnızca kütüphanen, `catalog` = önce kütüphanen, sonra Steam kataloğunun geri kalanı (önerilen); yanıtlar `cache_refresh` ne derse desin en az 7 gün taze kalır (3.8.9) |
