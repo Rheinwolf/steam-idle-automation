@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 2.0.5 | iPhone uygulaması: her kart ve her oyun bir sayfa açar, iOS 27 tasarımı, canlı etkinlik, araç takımları, Siri; aynı sayfalar Android'de | ✅ |
 | 2.0.6 | iPhone uygulamasının adı artık *Idle Remote*, PC'siz demo, TestFlight ve AltStore PAL için hazırlandı | ✅ |
 | 2.0.7 | Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir | ✅ |
+| 2.0.8 | Sen durdurana kadar çalışan, en fazla 32 favori oyunluk listeler ve yalnızca ücretli oyunlar için bir mod | ✅ |
 
 ## Topluluk
 

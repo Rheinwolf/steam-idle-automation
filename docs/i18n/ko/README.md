@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 2.0.5 | iPhone 앱: 모든 카드와 게임이 페이지를 열고, iOS 27 디자인, 실시간 현황, 위젯, Siri. Android에도 같은 페이지 | ✅ |
 | 2.0.6 | iPhone 앱 이름이 이제 *Idle Remote*, PC 없는 데모, TestFlight와 AltStore PAL 준비 | ✅ |
 | 2.0.7 | Python 프로그램의 부드러운 새 창: 디자인, 페이지, 목록이 바로 반응하고 실행 중인 게임은 초록색으로 표시 | ✅ |
+| 2.0.8 | 멈출 때까지 실행되는 최대 32개 게임의 플레이리스트와 유료 게임만 모드 | ✅ |
 
 ## 커뮤니티
 

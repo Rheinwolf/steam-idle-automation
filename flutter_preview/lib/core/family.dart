@@ -10,6 +10,7 @@ import 'family_texts.dart';
 import 'licence.dart';
 import 'licence_texts.dart';
 import 'other_device.dart';
+import 'playlists.dart' show kPlaylistHold, playlistT;
 import 'price_target.dart';
 import 'run_control.dart';
 import 'safe_store.dart';
@@ -563,15 +564,21 @@ class Family {
   }
 
   // -- texts -------------------------------------------------------------------------------
-  static String holdText(String hold) => hold == Licence.noLicence ? licT('fam_hold_no_licence') : famT('fam_hold_$hold');
+  static String holdText(String hold) => switch (hold) {
+        Licence.noLicence => licT('fam_hold_no_licence'),
+        kPlaylistHold => playlistT('pl_state_out'),
+        _ => famT('fam_hold_$hold'),
+      };
 
   /// Short tag of a game that stays out of the run.
   static String holdTag(String hold) =>
-      hold == Licence.noLicence ? licT('fam_hold_no_licence') : '👪 ${famT('st_kind_family')}';
+      hold == Licence.noLicence || hold == kPlaylistHold ? holdText(hold) : '👪 ${famT('st_kind_family')}';
 
   /// Everything known about a game that stays out: missing licence, or the rule with the owner.
   static String holdTip(PreviewGame g, String hold) => hold == Licence.noLicence
       ? Licence.tip(g)
+      : hold == kPlaylistHold
+      ? holdText(hold)
       : [holdText(hold), tip(g.appid)].where((s) => s.isNotEmpty).join('\n');
 
   /// The "Owner" column: only borrowed games have somebody else's name there.

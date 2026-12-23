@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_details, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -366,6 +366,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_")) for k in keys):
             self._family_rules(True)
             self._retarget()
+        if keys & set(playlists.KEYS):
+            self._playlist_changed()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
         if any(k.startswith("other_device_") for k in keys):
@@ -504,7 +506,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             msg = t("single_ach_queued_front" if ach else "single_playtime_queued_front", name=game.name)
         else:
             extra: dict = ({"mode": MODE_ACHIEVEMENTS, "done_file": file} if ach else {"allow_achievements": False})
-            self._run(mode, Scheduler([game], self.settings, done, log=self._show, on_change=lambda *_a: None,
+            self._run(mode, Scheduler([game], self.settings if ach else self.run_settings, done, log=self._show, on_change=lambda *_a: None,
                                       dll=library, on_cleanup=self._cleanup(), slot_pool=self.slot_pool,
                                       on_job_done=self._job_done, **extra))
             msg = t("single_ach_started" if ach else "single_playtime_started", name=game.name)
@@ -570,7 +572,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     # -- picture for the window ---------------------------------------------------
     def _run_state(self, mode: str, snap) -> RunState:
-        slots = slot_share.playtime_slots(self.settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
+        slots = slot_share.playtime_slots(self.run_settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
             kept = self._handed_over(mode)
@@ -591,9 +593,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
                                 if s.auto_refresh_minutes > 0 else None)
         ach = mode == ACHIEVEMENTS
         fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
-            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(s))
+            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(self.run_settings))
         others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
-        est = fn(self._wanted_games(self.games), done, s, snap, snap is not None, self.eta_stats,
+        est = fn(self._wanted_games(self.games), done, s if ach else self.run_settings, snap, snap is not None, self.eta_stats,
                  effective_parallel=min(limit, max(1, slot_share.pool_size(s) - others)), inflow=self._inflow())
         return mode_text(self.t, est, ach)
 
@@ -608,7 +610,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         est = self.free._last_eta if self.free.claiming or not any(running) else None
         ach = achievements_load(self._wanted_games(games or []), self.ach_done, s, snap_a, True, self.eta_stats,
                                 inflow=self._inflow()) if snap_a is not None else None
-        pt = playtime_load(self._wanted_games(games or []), self.done, s, snap_p, True, self.eta_stats) \
+        pt = playtime_load(self._wanted_games(games or []), self.done, self.run_settings, snap_p, True, self.eta_stats) \
             if snap_p is not None else None
         self._total_text = total_text(self.t, self.eta_stats, free_load(est), ach, pt,
                                       max(1, slot_share.pool_size(s) - others), any(running),

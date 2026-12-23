@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.0.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +6 (`test/playlists_test.dart`)
+
 ## [2.0.7] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

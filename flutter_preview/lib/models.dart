@@ -16,6 +16,7 @@ class PreviewGame {
     this.state = GameRunState.queued,
     this.isFree = false,
     this.isFamily = false,
+    this.isExtra = false,
     this.recentMinutes = 0,
     this.justAddedRealtime = false,
     this.achCheckedProtected = false,
@@ -38,6 +39,12 @@ class PreviewGame {
   /// v1.9.5: played in the last two weeks, as Steam says.
   final double recentMinutes;
   String ptHold = '';
+
+  /// v2.0.8: the filters of the settings hide it, it is only here because a playlist names it.
+  bool onlyPlaylist = false;
+
+  /// v2.0.8: only known from an installed manifest or added by hand, not from the owned games (may be a tool).
+  bool isExtra;
   String achHold = '';
 
   /// Waiting for a playtime place, or in one.

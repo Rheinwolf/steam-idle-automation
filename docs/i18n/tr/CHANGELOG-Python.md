@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.0.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [2.0.7] – 2026-12-23
 
 ### İyileştirildi – Yeni pencere akıcı çalışıyor

@@ -6,7 +6,7 @@ import threading
 import time
 from typing import Any, Mapping, Optional
 
-from . import config as cfg, rank_hunter as rh, slot_share
+from . import config as cfg, playlists, rank_hunter as rh, slot_share
 from .debug_log import dlog_warn
 from .library import Game, detect_local_steam_id, find_steam_folder
 
@@ -53,7 +53,7 @@ def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper
     now = time.time()
     samples = [*keeper.samples(steam_id), (now, total)]
     the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-    limit, open_hours = rh.outlook(games, set(done), s, total)
+    limit, open_hours = rh.outlook(games, set(done), playlists.view(s), total)
     return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
 
 
