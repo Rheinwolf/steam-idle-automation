@@ -15,6 +15,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
 - **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
 
+## [4.2.6] – 2026-12-22
+
+### Yeni – Tüm klasörler için tek yer
+- **Her klasör kendi yerinde:** ayarlar ve ilerleme, önbellekler, mağaza resimleri, kayıt yedekleri, ekran görüntüleri ve günlükler tek bir genel bakışta durur. Her birinin kendi yeri olabilir ya da hepsi tek klasöre gider. *Varsayılan* her birini istediğiniz an geri getirir.
+- **Kopyala, karşılaştır, ancak ondan sonra sil:** yeni yerleri seçip onaylayın. Program her dosyayı kopyalar, kopyayı asılla karşılaştırır ve aslı ancak ondan sonra siler. Bir sorun çıkarsa her şey olduğu yerde kalır. Ayarlar ve önbellekler için program bir kez yeniden başlar; çalışan oyunlar devam eder.
+- **Yeni kuruluma hazır:** seçilen klasörde programın ayarları veya önbellekleri zaten varsa bunları kullanmayı mı yoksa kenara ayırmayı mı istediğinizi sorar. Böylece başka bir sürücüdeki önbellekler Windows yeniden kurulduktan sonra da kullanılabilir.
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor

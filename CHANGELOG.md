@@ -15,6 +15,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Icon next to the clock:** it is now there as long as the program runs. Until now it only showed up while the window was hidden or when the X or the minimize button was set to hide it there. You can switch this off in the settings (`tray_always`).
 - **Finds its way back:** if the taskbar is not ready after signing in, or restarts, the program puts the icon back by itself. If Windows hides it behind the ^ arrow, a new button opens the right Windows page, because only you can change that.
 
+## [4.2.6] – 2026-12-22
+
+### Added – One place for all folders
+- **Every folder at its own place:** settings and progress, caches, store pictures, savegame backups, screenshots and log files stand in one overview. Each can have a place of its own, or all of them go into one folder. *Default* brings each one back at any time.
+- **Copy, compare, only then delete:** choose the new places and confirm. The program copies every file, compares the copy with the original and deletes the original only after that. If anything goes wrong, everything stays where it was. For settings and caches the program restarts once; running games keep going.
+- **Ready for a new installation:** if the chosen folder already holds settings or caches of the program, it asks whether to use them or to set them aside. Caches on another drive can so be used again after Windows was installed anew.
+
 ## [4.2.5] – 2026-12-22
 
 ### Fixed – Playtime is counted once

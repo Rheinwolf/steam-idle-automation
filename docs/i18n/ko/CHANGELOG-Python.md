@@ -10,6 +10,12 @@
 
 - **테스트:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
+## [4.2.6] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### 수정 – 플레이 시간을 한 번만 계산

@@ -15,6 +15,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Icono junto al reloj:** ahora está siempre mientras el programa esté abierto. Hasta ahora solo aparecía con la ventana oculta o si la X o el botón Minimizar debían ocultarla ahí. Se puede desactivar en los ajustes (`tray_always`).
 - **Vuelve solo:** si la barra de tareas aún no está lista al iniciar sesión, o se reinicia, el programa vuelve a poner el icono. Si Windows lo oculta tras la flecha ^, un botón nuevo abre la página correcta de Windows, porque solo tú puedes cambiarlo.
 
+## [4.2.6] – 2026-12-22
+
+### Nuevo – Un solo lugar para todas las carpetas
+- **Cada carpeta en su propio lugar:** ajustes y progreso, cachés, imágenes de la tienda, copias de partidas, capturas y registros están en una sola vista. Cada una puede tener su propio lugar, o todas van a una sola carpeta. *Predeterminado* devuelve cada una en cualquier momento.
+- **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
+- **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corregido – El tiempo de juego se cuenta una sola vez

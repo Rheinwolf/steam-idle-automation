@@ -15,6 +15,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Ikona obok zegara:** jest teraz widoczna, dopóki program działa. Dotąd pojawiała się tylko przy ukrytym oknie albo gdy X lub przycisk Minimalizuj miał je tam chować. Można to wyłączyć w ustawieniach (`tray_always`).
 - **Wraca sama:** gdy pasek zadań po zalogowaniu nie jest jeszcze gotowy albo uruchamia się ponownie, program sam przywraca ikonę. Jeśli Windows chowa ją za strzałką ^, nowy przycisk otwiera właściwą stronę Windows, bo tylko ty możesz to zmienić.
 
+## [4.2.6] – 2026-12-22
+
+### Nowość – Jedno miejsce dla wszystkich folderów
+- **Każdy folder na swoim miejscu:** ustawienia i postęp, pamięci podręczne, obrazy sklepu, kopie zapisów gier, zrzuty ekranu i dzienniki są w jednym przeglądzie. Każda kategoria może mieć własne miejsce albo wszystko trafia do jednego folderu. *Domyślne* przywraca każdą z nich w dowolnej chwili.
+- **Kopiuj, porównaj, dopiero potem usuń:** wybierz nowe miejsca i potwierdź. Program kopiuje każdy plik, porównuje kopię z oryginałem i dopiero potem usuwa oryginał. Jeśli coś pójdzie nie tak, wszystko zostaje na swoim miejscu. Dla ustawień i pamięci podręcznych program raz uruchamia się ponownie; działające gry działają dalej.
+- **Gotowe na nową instalację:** jeśli w wybranym folderze są już ustawienia lub pamięci podręczne programu, pyta, czy ich użyć, czy odłożyć je na bok. Dzięki temu dane na innym dysku można nadal wykorzystać po ponownej instalacji Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Naprawiono – Czas gry jest liczony tylko raz

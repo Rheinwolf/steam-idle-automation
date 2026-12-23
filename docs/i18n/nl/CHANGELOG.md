@@ -15,6 +15,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Pictogram naast de klok:** het staat er nu zolang het programma draait. Tot nu toe verscheen het alleen als het venster verborgen was of als de X of de minimaliseerknop het daar moest verbergen. Uit te zetten in de instellingen (`tray_always`).
 - **Komt vanzelf terug:** is de taakbalk na het aanmelden nog niet klaar of start die opnieuw, dan zet het programma het pictogram terug. Verbergt Windows het achter het pijltje ^, dan opent een nieuwe knop de juiste Windows-pagina, want alleen jij mag dat wijzigen.
 
+## [4.2.6] – 2026-12-22
+
+### Nieuw – Eén plek voor alle mappen
+- **Elke map op zijn eigen plek:** instellingen en voortgang, caches, winkelafbeeldingen, back-ups van savegames, screenshots en logbestanden staan in één overzicht. Elk kan een eigen plek hebben, of alles gaat in één map. *Standaard* haalt elk ervan op elk moment terug.
+- **Kopiëren, vergelijken en pas dan wissen:** kies de nieuwe plekken en bevestig. Het programma kopieert elk bestand, vergelijkt de kopie met het origineel en wist het origineel pas daarna. Gaat er iets mis, dan blijft alles waar het was. Voor instellingen en caches start het programma één keer opnieuw; lopende games gaan door.
+- **Klaar voor een nieuwe installatie:** staan er in de gekozen map al instellingen of caches van het programma, dan vraagt het of het die moet gebruiken of opzij moet leggen. Zo zijn caches op een andere schijf na een nieuwe installatie van Windows weer te gebruiken.
+
 ## [4.2.5] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld

@@ -10,6 +10,12 @@
 
 - **الاختبارات:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
+## [4.2.6] – 2026-12-22
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### إصلاح – يُحسب وقت اللعب مرة واحدة فقط

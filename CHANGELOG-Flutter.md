@@ -8,6 +8,12 @@ Both programs share one version number and come in the same release. A version t
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
+## [4.2.6] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

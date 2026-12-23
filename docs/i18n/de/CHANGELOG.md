@@ -15,6 +15,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Symbol neben der Uhr:** Es ist jetzt da, solange das Programm läuft. Bisher erschien es nur bei verstecktem Fenster oder wenn X oder Minimieren-Knopf das Fenster dorthin verstecken sollten. In den Einstellungen abschaltbar (`tray_always`).
 - **Findet zurück:** Ist die Taskleiste nach dem Anmelden noch nicht bereit oder startet sie neu, setzt das Programm das Symbol selbst wieder ein. Versteckt Windows es hinter dem ^-Pfeil, öffnet ein neuer Knopf die passende Windows-Seite, denn das darfst nur du ändern.
 
+## [4.2.6] – 2026-12-22
+
+### Neu – Eine zentrale Stelle für alle Ordner
+- **Jeder Ordner an seinem eigenen Ort:** Einstellungen und Fortschritt, Caches, Store-Bilder, Spielstand-Sicherungen, Screenshots und Protokolle stehen in einer Übersicht. Jede Kategorie kann ihren eigenen Ort haben, oder alles kommt in einen Ordner. *Standard* holt jede einzelne jederzeit zurück.
+- **Kopieren, vergleichen, erst dann löschen:** Neue Orte wählen und bestätigen. Das Programm kopiert jede Datei, vergleicht die Kopie mit dem Original und löscht das Original erst danach. Geht etwas schief, bleibt alles, wo es war. Für Einstellungen und Caches startet das Programm einmal neu; laufende Spiele laufen weiter.
+- **Bereit für eine Neuinstallation:** Liegen im gewählten Ordner schon Einstellungen oder Caches des Programms, fragt es, ob es sie übernehmen oder beiseitelegen soll. So lassen sich Caches auf einem anderen Laufwerk nach einer Neuinstallation von Windows weiter nutzen.
+
 ## [4.2.5] – 2026-12-22
 
 ### Behoben – Spielzeit wird nur einmal gezählt

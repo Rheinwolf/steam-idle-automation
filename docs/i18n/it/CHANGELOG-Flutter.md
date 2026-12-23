@@ -8,6 +8,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [4.2.6] – 2026-12-22
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

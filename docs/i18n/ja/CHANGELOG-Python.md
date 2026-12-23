@@ -10,6 +10,12 @@
 
 - **テスト:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
+## [4.2.6] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### 修正 – プレイ時間を一度だけ数える
