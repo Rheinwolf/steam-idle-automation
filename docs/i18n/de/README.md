@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 4.3.6 | Inventar als großer Reiter: filtern, schützen und alles verkaufen, was du nie nutzt | ✅ |
 | 4.3.7 | Stolperdraht: Die App merkt selbst, wenn Steam keine Spielzeit zählt oder andere Stunden zeigt | ✅ |
 | 4.3.8 | Ranglisten-Jäger auf der Statistikseite: Gesamtspielzeit, laufender Countdown zum nächsten Ziel, eigener Rang-Titel | ✅ |
+| 4.3.9 | Jeden Morgen ein Bericht aufs Handy: Stunden, neue Gratis-Spiele, Achievements und Fehler seit gestern | ✅ |
 
 ## Community
 

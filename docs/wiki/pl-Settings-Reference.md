@@ -299,6 +299,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `morning_enabled` (4.3.9) | wł. | Poranny raport: Wysyłaj raport |
+| `morning_hour` / `morning_minute` | 8 / 0 | Godzina (0–23) / Minuta (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | W te dni |
+| `morning_late_hours` | 6 | PC był wyłączony: wyślij jeszcze do tylu godzin później (0 = tylko punktualnie) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Co zawiera: `hours` = Rozegrane godziny, `games` = Gry z największą liczbą godzin, `free` = Nowe darmowe gry, `ach` = Nowe osiągnięcia, `errors` = Błędy, `now` = Co teraz działa, `total` = Łączny czas gry, `joke` = Puenta na koniec |
+| `morning_top` | 3 | Najwięcej nazw w wierszu |
+| `morning_skip_empty` | wył. | Nie wysyłaj nic, gdy nic się nie wydarzyło |
+| `morning_phone` / `morning_desktop` | wł. / wył. | Wiadomość na telefon / Wiadomość na tym PC |
+| `morning_push_names` | wył. | Wysyłaj także nazwy gier przez obcy serwer push (ntfy) |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |

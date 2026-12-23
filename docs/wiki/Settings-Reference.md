@@ -299,6 +299,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
+| `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | On these days |
+| `morning_late_hours` | 6 | PC was off: still send it up to this many hours later (0 = only on time) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | What is in it: `hours` = Hours played, `games` = Games with the most hours, `free` = New free games, `ach` = New achievements, `errors` = Errors, `now` = What is running right now, `total` = Total playtime, `joke` = A closing remark |
+| `morning_top` | 3 | Names per line at most |
+| `morning_skip_empty` | off | Send nothing when nothing has happened |
+| `morning_phone` / `morning_desktop` | on / off | Message on the phone / Message on this PC |
+| `morning_push_names` | off | Also send game names through the foreign push server (ntfy) |
 
 ## AI assistants (MCP)
 | Key | Default | Meaning |

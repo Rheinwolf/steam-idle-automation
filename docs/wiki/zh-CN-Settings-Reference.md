@@ -299,6 +299,15 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `morning_enabled` (4.3.9) | 开 | 早安报告: 发送报告 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 小时（0–23） / 分钟（0–59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 发送日期 |
+| `morning_late_hours` | 6 | 电脑当时关机：最多延后多少小时仍然发送（0 = 仅准时） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 报告内容: `hours` = 游玩时长, `games` = 时长最多的游戏, `free` = 新的免费游戏, `ach` = 新的成就, `errors` = 错误, `now` = 当前正在运行的内容, `total` = 总游玩时长, `joke` = 结尾一句话 |
+| `morning_top` | 3 | 每行最多显示的名称数 |
+| `morning_skip_empty` | 关 | 没有任何变化时不发送 |
+| `morning_phone` / `morning_desktop` | 开 / 关 | 发送到手机 / 在此电脑上显示 |
+| `morning_push_names` | 关 | 也通过外部推送服务器 (ntfy) 发送游戏名称 |
 
 ## AI 助手（MCP）
 | 键 | 默认值 | 含义 |

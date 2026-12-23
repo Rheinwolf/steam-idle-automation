@@ -299,6 +299,15 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_alarm_loud` | não | O alarme de desconexão pode tocar mesmo assim |
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
+| `morning_enabled` (4.3.9) | sim | Relatório de bom dia: Enviar o relatório |
+| `morning_hour` / `morning_minute` | 8 / 0 | Hora (0–23) / Minuto (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | Nestes dias |
+| `morning_late_hours` | 6 | PC desligado: ainda enviar até tantas horas depois (0 = só no horário) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | O que ele contém: `hours` = Horas jogadas, `games` = Jogos com mais horas, `free` = Novos jogos grátis, `ach` = Novas conquistas, `errors` = Erros, `now` = O que está rodando agora, `total` = Tempo de jogo total, `joke` = Uma frase no final |
+| `morning_top` | 3 | Máximo de nomes por linha |
+| `morning_skip_empty` | não | Não enviar nada se nada aconteceu |
+| `morning_phone` / `morning_desktop` | sim / não | Mensagem no celular / Mensagem neste PC |
+| `morning_push_names` | não | Enviar também os nomes dos jogos pelo servidor push externo (ntfy) |
 
 ## Assistentes de IA (MCP)
 | Chave | Padrão | Significado |

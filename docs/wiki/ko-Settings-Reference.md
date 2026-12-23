@@ -299,6 +299,15 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |
+| `morning_late_hours` | 6 | PC가 꺼져 있었다면 몇 시간 뒤까지 보낼지 (0 = 정시에만) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 보고서 내용: `hours` = 플레이 시간, `games` = 시간이 가장 많이 늘어난 게임, `free` = 새 무료 게임, `ach` = 새 도전 과제, `errors` = 오류, `now` = 지금 실행 중인 항목, `total` = 총 플레이 시간, `joke` = 마무리 한마디 |
+| `morning_top` | 3 | 한 줄에 표시할 최대 이름 수 |
+| `morning_skip_empty` | 꺼짐 | 아무 일도 없었으면 보내지 않기 |
+| `morning_phone` / `morning_desktop` | 켜짐 / 꺼짐 | 휴대폰으로 알림 / 이 PC에서 알림 |
+| `morning_push_names` | 꺼짐 | 외부 푸시 서버(ntfy)로도 게임 이름 보내기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

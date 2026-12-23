@@ -943,6 +943,18 @@ class Settings:
     tripwire_ignore: list[int] = field(default_factory=list)
     tripwire_desktop: bool = True
     tripwire_phone: bool = True
+    # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
+    morning_enabled: bool = True
+    morning_hour: int = 8                  # 0-23
+    morning_minute: int = 0                # 0-59
+    morning_days: list[int] = field(default_factory=lambda: list(range(7)))     # 0 = Monday
+    morning_late_hours: int = 6            # the PC was off: still send it this many hours later, 0-23
+    morning_parts: list[str] = field(default_factory=lambda: ["hours", "games", "free", "ach", "errors", "now", "total", "joke"])
+    morning_top: int = 3                   # names per line, 1-10
+    morning_skip_empty: bool = False       # no message when nothing has happened
+    morning_phone: bool = True             # message on the phone
+    morning_push_names: bool = False       # game names in what passes through the ntfy server
+    morning_desktop: bool = False          # message on the PC
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1355,6 +1367,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     from . import tripwire
     for key, value in tripwire.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import morning_report
+    for key, value in morning_report.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

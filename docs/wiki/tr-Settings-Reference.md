@@ -299,6 +299,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `morning_enabled` (4.3.9) | açık | Günaydın raporu: Raporu gönder |
+| `morning_hour` / `morning_minute` | 8 / 0 | Saat (0–23) / Dakika (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | Şu günlerde |
+| `morning_late_hours` | 6 | Bilgisayar kapalıydı: en fazla bu kadar saat sonra yine de gönder (0 = yalnızca zamanında) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | İçinde ne var: `hours` = Oynanan saatler, `games` = En çok saat alan oyunlar, `free` = Yeni ücretsiz oyunlar, `ach` = Yeni başarımlar, `errors` = Hatalar, `now` = Şu anda ne çalışıyor, `total` = Toplam oynama süresi, `joke` = Sonda bir espri |
+| `morning_top` | 3 | Satır başına en fazla ad |
+| `morning_skip_empty` | kapalı | Hiçbir şey olmadıysa gönderme |
+| `morning_phone` / `morning_desktop` | açık / kapalı | Telefona mesaj / Bu bilgisayarda mesaj |
+| `morning_push_names` | kapalı | Oyun adlarını da yabancı push sunucusu (ntfy) üzerinden gönder |
 
 ## Yapay zekâ asistanları (MCP)
 | Anahtar | Varsayılan | Anlamı |

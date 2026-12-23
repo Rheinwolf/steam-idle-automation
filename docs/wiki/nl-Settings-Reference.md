@@ -299,6 +299,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `morning_enabled` (4.3.9) | aan | Goedemorgenrapport: Rapport versturen |
+| `morning_hour` / `morning_minute` | 8 / 0 | Uur (0–23) / Minuut (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | Op deze dagen |
+| `morning_late_hours` | 6 | Pc was uit: nog tot zoveel uur later versturen (0 = alleen op tijd) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Wat erin staat: `hours` = Gespeelde uren, `games` = Games met de meeste uren, `free` = Nieuwe gratis games, `ach` = Nieuwe prestaties, `errors` = Fouten, `now` = Wat er nu draait, `total` = Totale speeltijd, `joke` = Een uitsmijter |
+| `morning_top` | 3 | Maximaal aantal namen per regel |
+| `morning_skip_empty` | uit | Niets versturen als er niets is gebeurd |
+| `morning_phone` / `morning_desktop` | aan / uit | Bericht op de telefoon / Bericht op deze pc |
+| `morning_push_names` | uit | Ook namen van games via de vreemde pushserver (ntfy) sturen |
 
 ## AI-assistenten (MCP)
 | Sleutel | Standaard | Betekenis |

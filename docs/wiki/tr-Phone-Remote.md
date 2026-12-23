@@ -74,6 +74,15 @@ Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri üc
 - **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
 - ntfy.sh, internet adresi ve gün başına sınırlı sayıda iletiye izin verir. VPN arkasında bunu yabancılarla paylaşırsınız. Ücretsiz bir ntfy hesabı ve anahtarıyla kendi hakkınız olur.
 
+## Günaydın raporu (4.3.9)
+
+Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar. Yabancı bir push sunucusundan geçenler, orada oyun adlarına izin vermediğin sürece yalnızca sayı içerir.
+
+- **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
+- **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
+- **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
+- **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
 ## Steam Deck (4.3.5)
 
 [Decky Loader](https://decky.xyz/) için bir eklenti, idle durumunu Oyun Modunda gösterir. Deck yalnızca bakar ve komut verir; idle hâlâ bilgisayarda çalışır.
