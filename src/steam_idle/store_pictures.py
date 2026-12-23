@@ -580,11 +580,16 @@ class Archive:
 
 
 # -- the single files from before v4.5.7 ----------------------------------------------------------------------
+def _old_folder(folder: Path) -> str:
+    """The old folder itself, reached through a checked file path."""
+    return os.path.dirname(_inside(folder, NOTES_FILE))
+
+
 def _old_files(folder: Path) -> tuple[list[str], list[str]]:
     """Pictures (``620.jpg``) and unfinished downloads of the app in the old folder; nothing else is touched."""
     try:
-        names = [e.name for e in os.scandir(folder) if e.is_file(follow_symlinks=False)]
-    except OSError:
+        names = [e.name for e in os.scandir(_old_folder(folder)) if e.is_file(follow_symlinks=False)]
+    except (OSError, ValueError):
         return [], []
     return ([n for n in names if OLD_PICTURE.fullmatch(n)], [n for n in names if OLD_PART.fullmatch(n)])
 
@@ -1004,7 +1009,11 @@ class StorePictures:
         if self._taking is not None or self._moving or self._leaving or str(folder) == self._taken \
                 or time.monotonic() < self._take_next:
             return
-        if not folder.is_dir():
+        try:
+            there = os.path.isdir(_old_folder(folder))
+        except ValueError:                       # its notes are a link to somewhere else: not our folder
+            there = False
+        if not there:
             self._taken = str(folder)
             return
         archive = self.archive

@@ -1,6 +1,7 @@
 """The archive with the pictures of the whole Steam store (v4.1.7). No network."""
 import io
 import json
+import os
 import re
 import sqlite3
 import tempfile
@@ -608,6 +609,20 @@ class OneStockTest(Base):
         self.assertEqual(len(list(self.old.glob("*.jpg"))), 120 - sp.OLD_BATCH)
         self.assertEqual(sp.take_over(archive, self.old), 120 - sp.OLD_BATCH)
         self.assertEqual((archive.totals()[0], self.old.exists()), (120, False))
+
+    @unittest.skipIf(os.name == "nt", "links need special rights on Windows")
+    def test_a_folder_whose_notes_lead_elsewhere_is_left_alone(self):
+        self.s.spic_on = False
+        self.fill(1)
+        other = self.dir.parent / (self.dir.name + "-other.json")
+        other.write_text("{}", encoding="utf-8")
+        self.addCleanup(other.unlink)
+        (self.old / sp.NOTES_FILE).unlink(missing_ok=True)
+        (self.old / sp.NOTES_FILE).symlink_to(other)
+        o = self.make()
+        o._take_over()
+        self.assertIsNone(o._taking)
+        self.assertTrue((self.old / "1.jpg").exists() and other.exists())
 
     def test_delete_takes_the_old_files_too(self):
         self.s.spic_on = False
