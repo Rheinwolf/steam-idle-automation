@@ -19,11 +19,19 @@ QT_HERE = not window_choice.problem(window_choice.QT)
 class HandOverTest(unittest.TestCase):
     def test_games_arrive_and_the_file_is_gone(self):
         path = review_open.write_games([Game(10, "Ä Game", achievements_unlocked=3, achievements_total=9), Game(20, "B")])
-        games = review_open.read_games(path)
+        games = review_open.read_games(path.name)
         self.assertEqual([(g.appid, g.name, g.achievements_unlocked, g.achievements_total) for g in games],
                          [(10, "Ä Game", 3, 9), (20, "B", 0, None)])
         self.assertFalse(path.exists())
-        self.assertEqual(review_open.read_games(path), [])
+        self.assertEqual(review_open.read_games(path.name), [])
+
+    def test_never_opens_or_deletes_another_file(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tempfile, "tempdir", tmp):
+            other = Path(tmp) / "other.json"
+            other.write_text("[]", encoding="utf-8")
+            for name in ("other.json", str(other), "../sia-review-x.json", "sia-review-x/../other.json"):
+                self.assertEqual(review_open.read_games(name), [])
+            self.assertTrue(other.exists())
 
     def test_ends_with_the_program(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(60)"]
@@ -46,8 +54,9 @@ class WindowTest(unittest.TestCase):
             home = Path(tmp)
             env = {**os.environ, "HOME": tmp, "USERPROFILE": tmp, "APPDATA": tmp, "LOCALAPPDATA": tmp,
                    "XDG_CONFIG_HOME": str(home / "xdg"), "QT_QPA_PLATFORM": "offscreen", "SIA_REVIEW_TEST": "1",
+                   "TMPDIR": tmp, "TEMP": tmp, "TMP": tmp,
                    "PYTHONPATH": str(Path(review_open.__file__).resolve().parent.parent)}
-            games = home / "games.json"
+            games = home / "sia-review-test.json"
             games.write_text(json.dumps([[10, "A", 1, 2]]), encoding="utf-8")
             done = subprocess.run(review_open.command(games), env=env, capture_output=True, text=True, timeout=100)
             self.assertEqual(done.returncode, 0, done.stderr)

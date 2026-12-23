@@ -5,7 +5,6 @@ import contextlib
 import io
 import os
 import sys
-from pathlib import Path
 from types import SimpleNamespace
 
 from PySide6.QtCore import Qt, QTimer
@@ -75,7 +74,7 @@ def main(argv: list[str]) -> int:
     from .main import _find_icon, set_window_zoom, software_only
     from .window import THEMES, apply_font_scale
     software_only()
-    games = review_open.read_games(Path(argv[0])) if argv else []
+    games = review_open.read_games(argv[0]) if argv else []
     settings = cfg.load_settings()
     cfg.set_cache_dir(settings.cache_dir)
     cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)

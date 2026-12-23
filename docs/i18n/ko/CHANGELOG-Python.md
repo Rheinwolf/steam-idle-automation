@@ -10,7 +10,7 @@
 - **내 PC의 인사 기록:** 통계 페이지의 *연간 결산* 버튼을 누르면 다섯 장짜리 기록이 열립니다: 출근 카드, 근무표, 업무, 표창, 추천서. 모든 장을 그림으로 저장할 수 있습니다.
 - **증명된 것만:** 기록된 실행과 Steam의 도전 과제 달성 시각만 세고, 아무것도 추정하지 않으며, 언제부터 데이터가 있는지 알려 줍니다. 처음 시작할 때 프로그램 자체 로그에서 더 오래된 실행을 읽습니다. Steam 계정이 여러 개이면 로그에 누구의 실행인지 적혀 있지 않으므로 건너뜁니다.
 - **여섯 가지 옵션:** 예를 들어 목록의 게임 수, 게임 이름 숨기기, 농담 대신 담백한 문장.
-- **Tests:** +36 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
 
 ## [4.2.6] – 2026-12-22
 

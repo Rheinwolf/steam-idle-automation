@@ -9,16 +9,18 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import config as cfg, play_history
+from . import config as cfg, play_history, safe_store
 from .library import Game
 
 FLAG = "--review"
+_NAME = re.compile(r"sia-review-\w+\.json")
 
 _open: Optional[subprocess.Popen] = None
 _list: Optional[Path] = None
@@ -26,7 +28,7 @@ _list: Optional[Path] = None
 
 def command(games_file: Path) -> list[str]:
     start = [sys.executable] if cfg.is_frozen() else [sys.executable, "-m", "steam_idle.entry"]
-    return [*start, FLAG, str(games_file)]
+    return [*start, FLAG, games_file.name]
 
 
 def write_games(games: Iterable[Game]) -> Path:
@@ -37,17 +39,21 @@ def write_games(games: Iterable[Game]) -> Path:
     return Path(name)
 
 
-def read_games(path: Path) -> list[Game]:
-    """Read once, then the file is gone."""
+def read_games(name: str) -> list[Game]:
+    """Read once, then the file is gone. Only a list of :func:`write_games` is opened, never another file."""
+    if not _NAME.fullmatch(name):
+        return []
     try:
-        rows = json.loads(path.read_text(encoding="utf-8"))
+        path = safe_store.inside(Path(tempfile.gettempdir()), name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                rows = json.load(f)
+        finally:
+            os.unlink(path)
         return [Game(int(a), str(n), achievements_unlocked=int(u), achievements_total=None if t is None else int(t))
                 for a, n, u, t in rows]
     except (OSError, ValueError, TypeError):
         return []                       # the runs carry the names of their games themselves
-    finally:
-        with contextlib.suppress(OSError):
-            path.unlink()
 
 
 def show(games: Iterable[Game]) -> None:
