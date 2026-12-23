@@ -132,6 +132,7 @@ class SteamLibraryService {
         byId[aid] = PreviewGame(
           appid: aid,
           name: 'Extra App $aid',
+          isExtra: true,
           playtimeMinutes: 0,
           targetMinutes: PriceTarget.targetMinutesFor(aid, cfg),
           achUnlocked: 0,
@@ -300,6 +301,7 @@ class SteamLibraryService {
           out.add(PreviewGame(
             appid: appid,
             name: name,
+            isExtra: true,
             playtimeMinutes: 0,
             targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
             achUnlocked: 0,

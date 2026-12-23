@@ -234,6 +234,7 @@ class RunControl {
         continue;
       }
       old.isFamily = f.isFamily;
+      old.isExtra = f.isExtra;
       old.onlyPlaylist = f.onlyPlaylist;
       // Steam is the source of truth for playtime and achievements.
       if (f.playtimeMinutes > old.playtimeMinutes) old.playtimeMinutes = f.playtimeMinutes;

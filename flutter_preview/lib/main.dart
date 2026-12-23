@@ -2583,6 +2583,7 @@ class _PreviewShellState extends State<PreviewShell>
           if (isPaidGame(
               free: g.isFree,
               family: g.isFamily,
+              extra: g.isExtra,
               store: store[g.appid],
               own: own[g.appid] ?? 0,
               unsold: _pl.paid['unsold'] == true))

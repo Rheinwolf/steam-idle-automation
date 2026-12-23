@@ -127,12 +127,14 @@ List<int> movePlaylistGames(List<int> games, Set<int> marked, int step) {
 }
 
 /// A free licence and borrowed games cost nothing, whatever the store says today; a price entered by
-/// hand always counts. [unsold] also takes games Steam sells no more: they have no price today.
-bool isPaidGame({required bool free, required bool family, StorePrice? store, double own = 0, bool unsold = false}) {
+/// hand always counts. [unsold] also takes games Steam sells no more: they have no price today. Titles
+/// that are not among the owned games ([extra], often tools) need a real price.
+bool isPaidGame(
+    {required bool free, required bool family, bool extra = false, StorePrice? store, double own = 0, bool unsold = false}) {
   if (own > 0) return true;
   if (free || family || store == null || store.free) return false;
   final regular = store.regularCents ?? 0;
-  return (regular != 0 ? regular : store.finalCents ?? 0) > 0 || unsold;
+  return (regular != 0 ? regular : store.finalCents ?? 0) > 0 || (unsold && !extra);
 }
 
 /// The three settings and what follows from them.
