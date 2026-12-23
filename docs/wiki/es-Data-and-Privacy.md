@@ -24,7 +24,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
 | `own_prices.json` | tus precios propios (objetivo precio por hora) |
 | `own_times.json` (4.0.7) | tus propios tiempos para terminar un juego |
-| `rank_hunter.json` (4.3.8) | tiempo de juego total medido |
+| `rank_hunter.json` (4.3.8) | tiempo de juego total medido y la última respuesta de Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memoria del vigilante y de la alarma de ofertas |
 | `free_live.json` (4.2.7) | hallazgos en directo y paquetes gratuitos que aún no han salido (lista de cambios de Steam) |
 | `phone_push.json` (4.3.1) | mensajes push pendientes, contador de hoy y hora de la alarma de desconexión |
@@ -53,7 +53,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Qué va adónde
 
-- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB y GitHub (búsqueda de actualizaciones).
+- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder y GitHub (búsqueda de actualizaciones).
 - Si eliges push para las actualizaciones (4.2.8), también con ntfy.sh: ve tu dirección IP y la versión del programa. No recibe nada más del programa.
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.

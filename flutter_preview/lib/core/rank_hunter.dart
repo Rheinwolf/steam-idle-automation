@@ -10,12 +10,11 @@ import 'safe_store.dart';
 /// Same rules and same file as `src/steam_idle/rank_hunter.py`; both apps are checked against
 /// `tests/fixtures/shared/rank_hunter.json`. No Flutter import in here.
 const String kRankFile = 'rank_hunter.json';
-/// Off until the conditions of the API are known (they stand behind the login of the site): no field in the
-/// settings, no request, whatever config.json says. Same switch as `LADDER_READY` of the Python app; only
-/// tests turn it on.
-bool rankLadderReady = false;
 
 const String kLadderUrl = 'https://steamladder.com/api/v1';
+
+/// A condition of their API: a link to it on every page that shows its numbers.
+const String kLadderSite = 'https://steamladder.com/';
 const String kLadderKeyPage = 'https://steamladder.com/user/settings/api';
 
 const Map<String, Object> kRankDefaults = {
@@ -65,6 +64,7 @@ const double _sampleSeconds = 3600;
 const double _fineDays = 8; // older samples are thinned out to one a day
 const double _speedDays = 20 / 24; // two answers have to be this far apart to tell a speed
 const double _retrySeconds = 3600;
+const double _pauseSeconds = 15; // between two looks with the button
 
 double _nowSeconds() => DateTime.now().millisecondsSinceEpoch / 1000;
 
@@ -84,7 +84,6 @@ Map<String, Object> normalizeRank(Map<String, dynamic> values) {
       out[key] = (n == null || !n.isFinite ? fallback as int : n.toInt()).clamp(low, high);
     }
   });
-  if (!rankLadderReady) out['rank_ladder'] = false;
   return out;
 }
 
@@ -397,7 +396,7 @@ class RankKeeper {
   final String Function() _path;
   bool busy = false;
   String error = '';
-  double _retryAt = 0;
+  double _retryAt = 0, _askAt = 0; // the next look on its own, and with the button
 
   Future<Map<String, dynamic>> _read() async {
     final data = await SafeStore.readJson(_path(), fallback: const <String, dynamic>{}, expect: (v) => v is Map);
@@ -450,10 +449,13 @@ class RankKeeper {
     return last == null || at - last.at >= hours * 3600;
   }
 
+  bool get canAsk => !busy && _nowSeconds() >= _askAt;
+
   /// [error] says how it went.
   Future<void> fetch(String steamId, String area, String key, {LadderGet get = _get}) async {
-    if (busy) return;
+    if (!canAsk) return;
     busy = true;
+    _askAt = _nowSeconds() + _pauseSeconds;
     try {
       final last = (await load(steamId)).$2;
       await saveLadder(steamId, await fetchLadder(key, steamId, area, last: last, get: get));
@@ -461,6 +463,7 @@ class RankKeeper {
     } catch (e) {
       error = e is LadderError ? e.code : 'network';
       _retryAt = _nowSeconds() + _retrySeconds;
+      if (error == 'throttled') _askAt = _retryAt;
     } finally {
       busy = false;
     }

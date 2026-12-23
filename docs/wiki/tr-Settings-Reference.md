@@ -192,6 +192,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_count_free` | açık | Ücretsiz oyunları say |
 | `rank_count_apps` | açık | Programları say |
 | `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
+| `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder anahtarı. steamladder.com hesabından gelir. Şifrelenmiş olarak saklanır. |
+| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
+| `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
+| `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |

@@ -328,6 +328,7 @@ steam-idle serve playtime
 | 4.5.2 | Pc-verlichting (RGB): toetsenbord, muis en ventilatoren tonen het rondlopende licht van het venster | ✅ |
 | 4.5.3 | Speeltijdlijst met de tabbladen Alle, Open, Klaar en Overgeslagen, altijd live | ✅ |
 | 4.5.4 | Winkelzoeker voor goedkope gamepakketten met de prijs per nieuwe game; aangevinkte games gaan samen in het Steam-winkelwagentje | ✅ |
+| 4.5.5 | Steam Ladder in de ranglijstjager: je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt | ✅ |
 
 ## Community
 

@@ -192,6 +192,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_count_free` | wł. | Licz darmowe gry |
 | `rank_count_apps` | wł. | Licz programy |
 | `rank_count_family` | wył. | Licz pożyczone gry rodzinne |
+| `rank_ladder` | wył. | Pytaj Steam Ladder o moje miejsce. Wysyła twój identyfikator Steam i klucz do steamladder.com, nic więcej. Wszystko powyżej działa też bez tego. (4.5.5) |
+| `ladder_key` | `""` | Klucz Steam Ladder. Pochodzi z twojego konta na steamladder.com. Jest zapisywany w postaci zaszyfrowanej. |
+| `rank_ladder_area` | `country` | Pokaż rywali: `country` = z mojego kraju / `world` = z całego świata |
+| `rank_ladder_hours` | 24 | Pytaj ponownie po … godzinach. 0 = tylko przyciskiem. Sam Steam Ladder odświeża się mniej więcej co 8 godzin. |
+| `rank_ladder_rows` | 5 | Ilu rywali pokazać |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |

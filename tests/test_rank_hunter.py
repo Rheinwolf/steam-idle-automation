@@ -35,33 +35,6 @@ def shared_ladder():
     return rh.parse_ladder(*shared_answers(), "country", c["at"], last)
 
 
-def setUpModule():
-    rh.LADDER_READY = True      # the rules stay tested although the program does not offer it yet
-
-
-def tearDownModule():
-    rh.LADDER_READY = False
-
-
-class LadderNotReadyTest(unittest.TestCase):
-    def setUp(self):
-        rh.LADDER_READY = False
-        self.addCleanup(setattr, rh, "LADDER_READY", True)
-
-    def test_config_cannot_switch_it_on(self):
-        self.assertFalse(rh.normalize_options({"rank_ladder": True})["rank_ladder"])
-        engine = SimpleNamespace(settings=Settings(steam_id=SID, rank_ladder=True, ladder_key=KEY), rank=mock.Mock())
-        self.assertFalse(rank_engine.RankMixin.ask_ladder(engine))
-        engine.rank.fetch.assert_not_called()
-
-    def test_settings_do_not_mention_it(self):
-        from steam_idle.qt_ui import settings_fields
-        group = next(g for g in settings_fields.GROUPS if g.key == "rank")
-        names = repr(group)
-        self.assertIn("rank_goals", names)
-        self.assertNotIn("ladder", names)
-
-
 class SharedRulesTest(unittest.TestCase):
     def test_options(self):
         self.assertEqual(SHARED["defaults"], rh.DEFAULTS)
@@ -175,6 +148,11 @@ class KeeperTest(unittest.TestCase):
         self.assertEqual(asked, [(f"/profile/{SID}/", KEY), ("/ladder/playtime/de/", KEY)])
         self.assertEqual(self.keeper.error, "")
         self.assertEqual(self.keeper.ladder(SID).country, 8685)
+        self.assertFalse(self.keeper.fetch(SID, "country", KEY, get))       # the button cannot hammer
+        self.assertEqual(len(asked), 2)
+        self.assertLessEqual(2 * 3600 / rh.PAUSE_SECONDS, 1000)             # their limit an hour
+        with mock.patch.object(rh.time, "time", return_value=time.time() + rh.PAUSE_SECONDS + 1):
+            self.assertTrue(self.keeper.can_ask())
 
     def test_failures_wait_before_asking_again(self):
         def get(_path, _key):
@@ -182,6 +160,8 @@ class KeeperTest(unittest.TestCase):
         self.keeper.fetch(SID, "world", KEY, get)
         self.wait()
         self.assertEqual(self.keeper.error, "throttled")
+        with mock.patch.object(rh.time, "time", return_value=time.time() + rh.RETRY_SECONDS - 60):
+            self.assertFalse(self.keeper.can_ask())
         self.assertFalse(self.keeper.is_due(SID, rh.normalize_options({"rank_ladder": True}), KEY))
         for key, sid, code in (("a\nb" * 9, SID, "key"), ("", SID, "key"), (KEY, "../x", "unknown")):
             with self.assertRaises(rh.LadderError) as e:

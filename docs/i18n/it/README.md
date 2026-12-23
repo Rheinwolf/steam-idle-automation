@@ -328,6 +328,7 @@ steam-idle serve playtime
 | 4.5.2 | Illuminazione del PC (RGB): tastiera, mouse e ventole mostrano la luce rotante della finestra | ✅ |
 | 4.5.3 | Elenco del tempo di gioco con le schede Tutti, Mancanti, Completati e Saltati, sempre in diretta | ✅ |
 | 4.5.4 | Ricerca di pacchetti di giochi economici con il prezzo per gioco nuovo; i giochi segnati vanno insieme nel carrello di Steam | ✅ |
+| 4.5.5 | Steam Ladder nel cacciatore di classifica: la tua posizione nel mondo, nella regione e nel paese, e chi supererai dopo | ✅ |
 
 ## Comunità
 

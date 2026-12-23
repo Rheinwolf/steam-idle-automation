@@ -192,6 +192,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_count_free` | on | Count free games |
 | `rank_count_apps` | on | Count programs |
 | `rank_count_family` | off | Count borrowed family games |
+| `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder key. Comes from your account on steamladder.com. It is stored encrypted. |
+| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `world` = the whole world |
+| `rank_ladder_hours` | 24 | Ask again after … hours. 0 = only with the button. Steam Ladder itself updates about every 8 hours. |
+| `rank_ladder_rows` | 5 | How many rivals to show |
 
 ## Achievements
 | Key | Default | Meaning |

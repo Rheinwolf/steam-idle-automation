@@ -715,6 +715,8 @@ class MainWindow(FluentWindow):
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
+        if attr in ("rank_ladder", "ladder_key"):
+            self.live.engine._rank_next = 0.0       # do not let anybody wait ten minutes for the first answer
         if attr == "stop_all_buttons":
             self.stopper.sync()
         if attr in ("close_action", "minimize_to_tray", "tray_always"):

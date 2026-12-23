@@ -83,7 +83,7 @@ class ClassicTest(unittest.TestCase):
         app.games = [Game(10, "A", 600)]            # without games the rank hunter (v4.4.4) stays hidden
         app._render_stats()
         self.pump(0.5)
-        for b in (w for w in self.widgets(app.stats_tab) if w.winfo_class() == "TButton"):
+        for b in (w for w in self.widgets(app.stats_tab) if w.winfo_class() == "TButton" and w.winfo_manager()):
             self.assertTrue(b.winfo_viewable(), b.cget("text"))
             self.assertGreaterEqual(b.winfo_width() + 2, b.winfo_reqwidth(), b.cget("text"))
         self.assertTrue(any("2026" in str(w.cget("text")) for w in self.widgets(app.stats_tab)

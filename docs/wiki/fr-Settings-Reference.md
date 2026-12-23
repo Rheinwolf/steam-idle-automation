@@ -192,6 +192,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_count_free` | activé | Compter les jeux gratuits |
 | `rank_count_apps` | activé | Compter les logiciels |
 | `rank_count_family` | désactivé | Compter les jeux empruntés à la famille |
+| `rank_ladder` | désactivé | Demander ma place à Steam Ladder. Envoie votre identifiant Steam et votre clé à steamladder.com, rien d'autre. Tout ce qui précède marche sans. (4.5.5) |
+| `ladder_key` | `""` | Clé Steam Ladder. Vient de votre compte sur steamladder.com. Elle est enregistrée chiffrée. |
+| `rank_ladder_area` | `country` | Afficher les rivaux: `country` = de mon pays / `world` = du monde entier |
+| `rank_ladder_hours` | 24 | Redemander après … heures. 0 = seulement avec le bouton. Steam Ladder se met à jour toutes les 8 heures environ. |
+| `rank_ladder_rows` | 5 | Combien de rivaux afficher |
 
 ## Succès
 | Clé | Défaut | Signification |

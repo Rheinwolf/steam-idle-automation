@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.5] – 2026-12-23
+
+### 新增 – 你在 Steam Ladder 上的排名
+- **國內與世界排名(選用):** 使用你自己的 Steam Ladder 金鑰,還能看到你在世界、地區和國家的排名,以及接下來會在什麼時候超過誰。沒有金鑰,其他功能照常使用。所有視窗都有,包括經典視窗。金鑰來自你在 steamladder.com 的帳戶,加密儲存,不會傳送到其他任何地方。程式自動每天查詢一次(可調整),更頻繁只能透過按鈕,數字旁邊有 steamladder.com 的連結。
+
 ## [4.5.4] – 2026-12-23
 
 ### 新增 – 尋找便宜的遊戲包並放入 Steam 購物車

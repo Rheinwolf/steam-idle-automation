@@ -192,6 +192,11 @@
 | `rank_count_free` | مفعّل | احتساب الألعاب المجانية |
 | `rank_count_apps` | مفعّل | احتساب البرامج |
 | `rank_count_family` | معطّل | احتساب ألعاب العائلة المستعارة |
+| `rank_ladder` | معطّل | سؤال Steam Ladder عن مركزي. يرسل معرّف Steam ومفتاحك إلى steamladder.com ولا شيء غير ذلك. كل ما سبق يعمل بدونه. (4.5.5) |
+| `ladder_key` | `""` | مفتاح Steam Ladder. يأتي من حسابك على steamladder.com. يُحفظ مشفّرًا. |
+| `rank_ladder_area` | `country` | إظهار المنافسين من: `country` = بلدي / `world` = العالم كله |
+| `rank_ladder_hours` | 24 | السؤال مجددًا بعد … ساعة. 0 = بالزر فقط. يحدّث Steam Ladder نفسه كل 8 ساعات تقريبًا. |
+| `rank_ladder_rows` | 5 | كم منافسًا يظهر |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |

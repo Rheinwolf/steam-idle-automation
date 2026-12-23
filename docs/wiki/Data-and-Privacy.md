@@ -24,7 +24,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `own_times.json` (4.0.7) | your own playthrough times |
-| `rank_hunter.json` (4.3.8) | measured total playtime |
+| `rank_hunter.json` (4.3.8) | measured total playtime and the last answer of Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
 | `free_live.json` (4.2.7) | live finds and free packages that are not out yet (Steam's list of changes) |
 | `phone_push.json` (4.3.1) | push messages still waiting, today's count and the time of the offline alarm |
@@ -53,7 +53,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 ## What goes where
 
-- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB and GitHub (update check).
+- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder and GitHub (update check).
 - If you choose push for updates (4.2.8), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.

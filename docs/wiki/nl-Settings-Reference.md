@@ -192,6 +192,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_count_free` | aan | Gratis spellen meetellen |
 | `rank_count_apps` | aan | Programma's meetellen |
 | `rank_count_family` | uit | Geleende gezinsspellen meetellen |
+| `rank_ladder` | uit | Steam Ladder naar mijn plaats vragen. Stuurt je Steam-ID en je sleutel naar steamladder.com, verder niets. Alles hierboven werkt ook zonder. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder-sleutel. Komt uit je account op steamladder.com. Hij wordt versleuteld opgeslagen. |
+| `rank_ladder_area` | `country` | Rivalen tonen uit: `country` = mijn land / `world` = de hele wereld |
+| `rank_ladder_hours` | 24 | Opnieuw vragen na … uur. 0 = alleen met de knop. Steam Ladder zelf werkt ongeveer elke 8 uur bij. |
+| `rank_ladder_rows` | 5 | Hoeveel rivalen tonen |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |

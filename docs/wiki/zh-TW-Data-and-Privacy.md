@@ -24,7 +24,7 @@
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
 | `own_prices.json` | 你自己的價格（每小時價格目標） |
 | `own_times.json` (4.0.7) | 你自己填寫的破關時間 |
-| `rank_hunter.json` (4.3.8) | 測得的總遊戲時間 |
+| `rank_hunter.json` (4.3.8) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `free_live.json` (4.2.7) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `phone_push.json` (4.3.1) | 待傳送的推播訊息、今日計數和離線警報的時間 |
@@ -53,7 +53,7 @@
 
 ## 資料流向
 
-- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB 和 GitHub（檢查更新）。
+- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder 和 GitHub（檢查更新）。
 - 如果你為更新選擇推播（4.2.8），還會與 ntfy.sh 通訊：它會看到你的 IP 位址和程式版本。程式不會向它傳送其他任何內容。
 - 沒有遙測，沒有我們這邊的賬戶，沒有云端。
 - 手機遙控：手機 ↔ 電腦直連，加密。
