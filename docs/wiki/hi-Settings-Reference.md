@@ -155,6 +155,9 @@
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |
 | `cache_dir` | खाली | सभी कैश के लिए अलग फ़ोल्डर; खाली = `<डेटा फ़ोल्डर>\cache` (3.6.2) |
+| `log_dir` | खाली | लॉग फ़ाइलों का अलग फ़ोल्डर; खाली = डेटा फ़ोल्डर (4.2.6) |
+| `move_compare` | `content` | ले जाई गई कॉपी की तुलना: `content` (सामग्री) या `size` (आकार) (4.2.6) |
+| `move_originals` | `delete` | ले जाने के बाद मूल फ़ाइलें: `delete` (हटाएँ) या `keep` (रखें) (4.2.6) |
 | `achievements_order` | `progress` | क्रम |
 
 ## Free Packages
@@ -174,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / बंद / चालू | Steam भाषा संख्याएँ; `any` या `all`, केवल पूरी आवाज़ के साथ, बिना जानकारी वाले टाइटल रखें |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | चालू / 0 | आपके खेलते समय लेना रोकें; गेम बंद होने के बाद अतिरिक्त मिनट |
 | `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
+| `free_live` / `free_live_minutes` | चालू / 5 | Steam की बदलाव सूची पढ़ना; दो बार देखने के बीच के मिनट (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | क्या सबसे आगे आए / किसकी सूचना मिले: `all`, `timed` (केवल अंतिम तारीख वाले), `off` |
+| `free_live_claim` | बंद | Free Packages न चल रहा हो तब भी खोजें तुरंत जोड़ना |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | चालू / 6 / 30 | जो पैकेज जारी नहीं हुए उन्हें याद रखना; हर … घंटे में दोबारा देखना; … दिन बाद खोज को भूल जाना |
+| `free_live_catalog` | चालू | बदले हुए गेम Steam कैटलॉग में लिखना (`catalog_cache` ज़रूरी) |
 | `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
 ## टूल

@@ -14,6 +14,22 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 ### Corregido – La ventana vuelve como estaba
 - **Tras una actualización con la ventana minimizada:** si la ventana estaba minimizada cuando se instalaba una actualización, volvía pequeña en lugar de maximizada. Ahora el programa recuerda cómo estaba antes de minimizarla.
 
+## [4.2.7] – 2026-12-23
+
+### Nuevo – Paquetes gratuitos nuevos en directo desde Steam
+- **Minutos en lugar de la próxima búsqueda:** Steam lleva una lista pública de todo lo que cambia en su tienda. El programa la lee ahora cada cinco minutos, y un paquete gratuito nuevo pasa al principio de la cola en Free Packages, antes que los miles que ya esperan. Hasta ahora solo aparecía al volver a buscar en toda la lista.
+- **Sin iniciar sesión:** la lista se lee de forma anónima, sin tu cuenta, tu nombre ni tu contraseña. Solo para obtener los paquetes hace falta tu sesión de Steam, como antes.
+- **Gratis, pero aún no disponible:** esos paquetes se recuerdan y se añaden en cuanto salen. Lo que pasó con el programa cerrado se recupera en el siguiente inicio.
+- **El catálogo de Steam también se mantiene al día:** la misma lista nombra cada juego, DLC y demo que acaba de cambiar. Con el catálogo de Steam activado, el programa los consulta en la tienda y escribe las respuestas directamente en la caché: precio, descuento, fecha de lanzamiento, reseñas, títulos nuevos. La actualización normal del catálogo sigue funcionando para lo que la lista de Steam ya no cubre.
+- **Tú decides:** nueve opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
+
+## [4.2.6] – 2026-12-22
+
+### Nuevo – Un solo lugar para todas las carpetas
+- **Cada carpeta en su propio lugar:** ajustes y progreso, cachés, imágenes de la tienda, copias de partidas, capturas y registros están en una sola vista. Cada una puede tener su propio lugar, o todas van a una sola carpeta. *Predeterminado* devuelve cada una en cualquier momento.
+- **Copiar, comparar y solo entonces borrar:** elige los nuevos lugares y confirma. El programa copia cada archivo, compara la copia con el original y solo después borra el original. Si algo falla, todo se queda donde estaba. Para los ajustes y las cachés el programa se reinicia una vez; los juegos en marcha siguen.
+- **Listo para una reinstalación:** si la carpeta elegida ya contiene ajustes o cachés del programa, pregunta si debe usarlos o apartarlos. Así las cachés de otra unidad se pueden seguir usando tras reinstalar Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corregido – El tiempo de juego se cuenta una sola vez

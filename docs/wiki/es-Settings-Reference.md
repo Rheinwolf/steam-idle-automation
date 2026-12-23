@@ -155,6 +155,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
+| `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |
+| `move_compare` | `content` | cómo se compara una copia movida: `content` (contenido) o `size` (tamaño) (4.2.6) |
+| `move_originals` | `delete` | originales tras mover: `delete` (borrar) o `keep` (conservar) (4.2.6) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages
@@ -174,6 +177,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sí | números de idioma de Steam; `any` o `all`, solo con voces completas, conservar títulos sin datos |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sí / 0 | pausar el canje mientras juegas; minutos extra tras cerrar el juego |
 | `free_watch_hours` / `free_watch_claim` | 0 / sí | vigilante |
+| `free_live` / `free_live_minutes` | sí / 5 | leer la lista de cambios de Steam; minutos entre dos lecturas (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | qué pasa al principio / de qué se avisa: `all`, `timed` (solo con fecha de fin), `off` |
+| `free_live_claim` | no | añadir los hallazgos al momento, aunque Free Packages no esté en marcha |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sí / 6 / 30 | recordar los paquetes que aún no han salido; revisarlos cada … horas; olvidar un hallazgo tras … días |
+| `free_live_catalog` | sí | escribir los juegos modificados en el catálogo de Steam (necesita `catalog_cache`) |
 | `pipeline_loop` | sí | bucle continuo: siguientes paquetes tras la espera (los demás pasos de la pipeline se eliminaron en 3.4.8) |
 
 ## Herramientas

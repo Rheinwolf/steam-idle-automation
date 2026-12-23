@@ -155,6 +155,9 @@
 | `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
 | `catalog_cache` | 꺼짐 | 라이브러리뿐 아니라 Steam의 모든 앱에 대한 결과를 캐시 (3.6.2) |
 | `cache_dir` | 비어 있음 | 모든 캐시용 전용 폴더. 비어 있음 = `<데이터 폴더>\cache` (3.6.2) |
+| `log_dir` | 비어 있음 | 로그 파일 전용 폴더; 비어 있음 = 데이터 폴더 (4.2.6) |
+| `move_compare` | `content` | 옮긴 복사본의 비교 방법: `content`(내용) 또는 `size`(크기) (4.2.6) |
+| `move_originals` | `delete` | 이동 후 원본: `delete`(삭제) 또는 `keep`(유지) (4.2.6) |
 | `achievements_order` | `progress` | 순서 |
 
 ## Free Packages
@@ -174,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 꺼짐 / 켜짐 | Steam 언어 번호, `any` 또는 `all`, 전체 음성만, 정보 없는 타이틀 유지 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 켜짐 / 0 | 플레이하는 동안 받기 일시 정지, 게임을 닫은 뒤 추가로 기다릴 분 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 켜짐 | 감시자 |
+| `free_live` / `free_live_minutes` | 켜짐 / 5 | Steam 변경 목록 읽기; 확인 간격(분, 1~1440) |
+| `free_live_first` / `free_live_tell` | all / all | 맨 앞에 넣을 것 / 알릴 것: `all`, `timed`(종료일이 있는 것만), `off` |
+| `free_live_claim` | 꺼짐 | Free Packages가 실행 중이 아니어도 바로 추가 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 켜짐 / 6 / 30 | 아직 출시되지 않은 패키지 기억; …시간마다 다시 확인; …일 뒤 잊기 |
+| `free_live_catalog` | 켜짐 | 변경된 게임을 Steam 카탈로그에 기록(`catalog_cache` 필요) |
 | `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 
 ## 도구

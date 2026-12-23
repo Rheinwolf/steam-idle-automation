@@ -14,6 +14,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 ### Düzeltildi – Pencere eski hâliyle geri geliyor
 - **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor.
 
+## [4.2.7] – 2026-12-23
+
+### Yeni – Yeni ücretsiz paketler Steam'den canlı
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
+
+## [4.2.6] – 2026-12-22
+
+### Yeni – Tüm klasörler için tek yer
+- **Her klasör kendi yerinde:** ayarlar ve ilerleme, önbellekler, mağaza resimleri, kayıt yedekleri, ekran görüntüleri ve günlükler tek bir genel bakışta durur. Her birinin kendi yeri olabilir ya da hepsi tek klasöre gider. *Varsayılan* her birini istediğiniz an geri getirir.
+- **Kopyala, karşılaştır, ancak ondan sonra sil:** yeni yerleri seçip onaylayın. Program her dosyayı kopyalar, kopyayı asılla karşılaştırır ve aslı ancak ondan sonra siler. Bir sorun çıkarsa her şey olduğu yerde kalır. Ayarlar ve önbellekler için program bir kez yeniden başlar; çalışan oyunlar devam eder.
+- **Yeni kuruluma hazır:** seçilen klasörde programın ayarları veya önbellekleri zaten varsa bunları kullanmayı mı yoksa kenara ayırmayı mı istediğinizi sorar. Böylece başka bir sürücüdeki önbellekler Windows yeniden kurulduktan sonra da kullanılabilir.
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor

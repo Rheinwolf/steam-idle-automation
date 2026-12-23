@@ -27,7 +27,7 @@ from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
 from ..engine_pictures import PicturesMixin
-from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load, load_eta_stats,
+from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load,
                    playtime_load)
 from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
 from ..event_desk import EventDesk
@@ -107,7 +107,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
-            catalog_source=lambda: self.catalog)
+            catalog_source=lambda: self.catalog,
+            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)))
         self._extras_init()
         self._pictures_init()
         self.steam_events = EventDesk(
@@ -408,34 +409,6 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             done.clear()
             cfg.save_done(done, file)
         self.log(self.t("reset_done"))
-
-    def move_data(self, mode: str, custom: str) -> None:
-        """Another data folder: files and caches move along. Only while nothing is running."""
-        old, old_cache = cfg.DATA_DIR, cfg.CACHE_DIR
-        new = cfg.resolve_data_dir(mode=mode, custom_dir=custom)
-        self._caches_moving()
-        cfg.migrate_data_files(new, [old], overwrite=False)
-        cfg.save_storage_choice(mode, custom)
-        cfg.set_data_dir(new)
-        cfg.move_cache_files(cfg.CACHE_DIR, [old_cache, old])
-        get_logger().set_path(cfg.LOG_FILE)
-        for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
-            fresh = cfg.load_done(file)
-            done.clear()
-            done.update(fresh)
-        self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
-        self._caches_moved()
-        self.log(self.t("storage_changed", path=str(new)))
-
-    def move_cache(self, custom: str) -> None:
-        old = cfg.CACHE_DIR
-        self._caches_moving()
-        cfg.set_cache_dir(custom)
-        moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
-        self.settings.cache_dir = custom
-        cfg.save_settings(self.settings)
-        self._caches_moved()
-        self.log(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
 
     def probe_other(self) -> other_device.Result:
         """The "test now" button; runs on a thread of the window."""

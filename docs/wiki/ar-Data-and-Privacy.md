@@ -25,6 +25,7 @@
 | `own_prices.json` | أسعارك الخاصة (هدف سعر الساعة) |
 | `own_times.json` (4.0.7) | أوقات الإنهاء الخاصة بك |
 | `free_watch.json` و`wishlist_alerts.json` | ذاكرة المراقب وتنبيه التخفيضات |
+| `free_live.json` (4.2.7) | ما عُثر عليه مباشرة والحزم المجانية التي لم تصدر بعد (قائمة تغييرات Steam) |
 | `keys_redeemed.json` | المفاتيح المفعّلة، **مُقنّعة** |
 | `remote_tls_cert.pem` و`remote_tls_key.pem` و`remote_tls.json` | شهادة التحكم من الهاتف |
 | `steam_idle.log` (+ أجزاء) | ملف السجل |

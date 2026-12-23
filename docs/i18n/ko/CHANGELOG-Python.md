@@ -11,6 +11,18 @@
 - **옮기거나 숨긴 창:** Win + Shift + 화살표 키로 다른 모니터로 옮긴 최대화된 창은 다음에 그곳에서 열리고, 시계 옆에 숨긴 창도 마지막 위치를 유지합니다.
 - **테스트:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
+## [4.2.6] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### 수정 – 플레이 시간을 한 번만 계산

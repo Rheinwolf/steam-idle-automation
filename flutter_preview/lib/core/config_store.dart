@@ -10,6 +10,7 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'free_live.dart';
 import 'beat_times.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
@@ -167,6 +168,7 @@ class AppConfig {
     this.cheats = const {},
     this.storeSearch = const {},
     this.freeFilter = const {},
+    this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.collectionsAutoRules = const [],
@@ -211,6 +213,9 @@ class AppConfig {
     this.debugShowInWindow = false,
     this.logRotateMb = 10,
     this.logKeepFiles = 3,
+    this.logDir = '', // v4.2.6: '' = data folder
+    this.moveCompare = 'content',
+    this.moveOriginals = 'delete',
     // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
     this.uiOsdSafe = false,
@@ -464,6 +469,8 @@ class AppConfig {
   final Map<String, dynamic> storeSearch;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
+  /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
+  final Map<String, Object> freeLive;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -521,6 +528,11 @@ class AppConfig {
 
   /// Old log parts kept after a split (0 = keep all of them).
   final int logKeepFiles;
+  final String logDir, moveCompare, moveOriginals;
+
+  /// steam_idle.log, in the data folder or in the folder chosen for it.
+  String get logFilePath =>
+      '${CacheDir.check(logDir, dataDirPath) ?? dataDirPath}${Platform.pathSeparator}steam_idle.log';
 
   final String uiTheme;
   final bool uiOsdSafe;
@@ -928,6 +940,7 @@ class ConfigStore {
                 if (key.startsWith('store_search_')) key: value
             },
             freeFilter: ffNormalize(raw),
+            freeLive: liveNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],
@@ -978,6 +991,9 @@ class ConfigStore {
             debugShowInWindow: raw['debug_show_in_window'] == true,
             logRotateMb: _toInt(raw['log_rotate_mb'], 10).clamp(0, 10000),
             logKeepFiles: _toInt(raw['log_keep_files'], 3).clamp(0, 999),
+            logDir: '${raw['log_dir'] ?? ''}'.trim(),
+            moveCompare: _choice(raw['move_compare'], const ['content', 'size'], 'content'),
+            moveOriginals: _choice(raw['move_originals'], const ['delete', 'keep'], 'delete'),
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,
             uiOsdSidebarPad: _toDouble(raw['ui_osd_sidebar_pad'], 240.0).clamp(100.0, 380.0),

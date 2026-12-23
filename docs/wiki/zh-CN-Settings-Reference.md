@@ -155,6 +155,9 @@
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (3.6.2) |
+| `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (4.2.6) |
+| `move_compare` | `content` | 移动后的副本如何比较：`content`（内容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移动后的原文件：`delete`（删除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages
@@ -174,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 关 / 开 | Steam 语言编号；`any` 或 `all`、仅完整配音、保留没有信息的条目 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 开 / 0 | 你玩游戏时暂停领取；关闭游戏后额外等待的分钟数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 开 | 监视器 |
+| `free_live` / `free_live_minutes` | 开 / 5 | 读取 Steam 的变更列表；两次查看之间的分钟数（1–1440） |
+| `free_live_first` / `free_live_tell` | all / all | 哪些排到最前 / 哪些要通知：`all`、`timed`（仅有截止日期的）、`off` |
+| `free_live_claim` | 关 | 即使 Free Packages 未运行，也立即添加新发现 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 开 / 6 / 30 | 记住尚未发行的包；每 … 小时重新查看；… 天后忘记 |
+| `free_live_catalog` | 开 | 把已变更的游戏写入 Steam 目录（需要 `catalog_cache`） |
 | `pipeline_loop` | 开 | 连续循环:冷却后领取下一批(其余流水线步骤已在 3.4.8 中移除) |
 
 ## 工具

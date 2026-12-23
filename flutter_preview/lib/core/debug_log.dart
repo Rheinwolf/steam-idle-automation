@@ -122,6 +122,12 @@ class DebugLogger {
     } catch (_) {}
   }
 
+  /// v4.2.6: the log lies in another folder now; the same session goes on there.
+  void moveTo(String path) {
+    _file = File(path);
+    _rotateChecked = false;
+  }
+
   void setLevel(String newLevel) {
     final prev = _level;
     _level = normalizeLevel(newLevel);
