@@ -36,6 +36,7 @@ from ..freepackages import FreeItem
 from ..headless import ACHIEVEMENTS, LOAD_KEYS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
+from ..phone_login import PhoneLogin
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
@@ -102,13 +103,18 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
         self._lifecycle_init()
         self._catalog_init()
+        self.phone_login = PhoneLogin(
+            lambda: self.settings, lambda: self.t, lambda sid, secure, _user: self._emit("free_login", (sid, secure)),
+            folder=lambda: cfg.LOGIN_PROFILE_DIR, log=self.log, post=self.post, tell=self._phone_note,
+            waiting=lambda: self.free.status.waits_for_login, blocked=lambda: self.account_busy)
         self.free = FreeEngine(
             settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog,
-            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)))
+            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
+            login_needed=lambda: self.post(self.phone_login.needed))
         self._extras_init()
         self._pictures_init()
         self.steam_events = EventDesk(
@@ -162,6 +168,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
 
     def _shutdown(self) -> None:
         self._control_stop()
+        self.phone_login.stop()
         self.steam_events.stop(wait=5.0)
         self._accounts_shutdown()
         self.free.close(wait=5.0)
@@ -172,6 +179,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
     def _tick(self, now: float) -> None:
         if self.account_busy:       # everything ends, nothing begins
             self.steam_events.stop()
+            self.phone_login.stop()
             self._reap()
             self._reap_cards()
             self._accounts_tick()
@@ -229,7 +237,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
 
     def remote_status(self) -> dict:
-        return {**super().remote_status(), "free": self.free.remote_status(),
+        return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
                 "steam_events": self.steam_events.status()}
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -237,9 +245,15 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             return remote_server.page(self.free.remote_rows(flt, query), offset, limit)
         return super().remote_list(list_name, flt, query, offset, limit)
 
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        return self.phone_login.answer(encrypted)
+
     def remote_action(self, action: str, body: dict) -> dict:
         if self.account_busy:
             return {"ok": False, "error": self.t("acc_busy")}
+        signed = self.phone_login.action(action, body.get("encrypted") is True)
+        if signed is not None:
+            return signed
         if action == "free_start" and not self.stop_event.is_set():
             why = self.free.start_claiming()
             if why in ("", "busy"):
@@ -300,6 +314,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("phone_login") for k in keys):
+            self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
         if any(k.startswith("schedule_") for k in keys):

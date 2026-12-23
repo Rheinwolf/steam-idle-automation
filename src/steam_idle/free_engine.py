@@ -98,11 +98,12 @@ class FreeEngine(ClaimMixin):
                  new_login: Callable[[str, str], None] = lambda _sid, _secure: None,
                  eta_stats: Callable[[], EtaStats] = EtaStats,
                  catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
-                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None) -> None:
+                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
+                 login_needed: Callable[[], None] = lambda: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
-        self._hand_over, self._new_login = claimed, new_login
+        self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
         self._eta_stats, self._catalog = eta_stats, catalog_source
         self.closed = threading.Event()
         self.held = False                         # the Steam account is changing: nothing may start
