@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | Automatyczne aktualizacje nie czekają już na Free Packages, które potem działa dalej od miejsca, w którym było | ✅ |
 | 4.2.4 | Free Packages działa po aktualizacji dalej także wtedy, gdy logowanie do Steam nie jest zapisane | ✅ |
 | 4.2.5 | Czas gry jest liczony tylko raz: właściwe godziny po aktualizacji, zatrzymaniu i pauzie | ✅ |
+| 4.2.6 | Wszystkie foldery w jednym przeglądzie: każdy na własne miejsce, bezpiecznie skopiowany i porównany | ✅ |
 | 4.3.7 | Czujka: aplikacja sama zauważa, gdy Steam nie dolicza czasu gry lub pokazuje inne godziny | ✅ |
 
 ## Społeczność

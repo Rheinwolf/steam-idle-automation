@@ -10,6 +10,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +27 (`flutter_preview/test/tripwire_test.dart`)
 
+## [4.2.6] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

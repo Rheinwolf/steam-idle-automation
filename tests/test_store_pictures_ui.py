@@ -149,11 +149,8 @@ class QtTest(unittest.TestCase):
 
     def test_folder(self):
         part = self.part()
-        with mock.patch.object(self.psp, "tell") as tell:
-            part._move("relative/folder")
-            self.assertTrue(tell.called)
-        self.assertEqual(self.s.spic_folder, "")
-        part._move(str(self.dir / "big"))
+        self.s.spic_folder = str(self.dir / "big")          # v4.2.6: chosen in the overview of all folders
+        part.sync()
         self.assertEqual(part.path.text(), str(self.dir / "big"))
 
     def test_lists_show_the_archive_without_the_net(self):

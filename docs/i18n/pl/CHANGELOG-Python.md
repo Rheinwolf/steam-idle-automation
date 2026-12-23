@@ -8,7 +8,13 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-- **Testy:** +16 (`tests/test_tripwire.py`)
+- **Testy:** +17 (`tests/test_tripwire.py`)
+
+## [4.2.6] – 2026-12-22
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.5] – 2026-12-22
 

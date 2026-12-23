@@ -16,6 +16,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
 - **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
 
+## [4.2.6] – 2026-12-22
+
+### Nowość – Jedno miejsce dla wszystkich folderów
+- **Każdy folder na swoim miejscu:** ustawienia i postęp, pamięci podręczne, obrazy sklepu, kopie zapisów gier, zrzuty ekranu i dzienniki są w jednym przeglądzie. Każda kategoria może mieć własne miejsce albo wszystko trafia do jednego folderu. *Domyślne* przywraca każdą z nich w dowolnej chwili.
+- **Kopiuj, porównaj, dopiero potem usuń:** wybierz nowe miejsca i potwierdź. Program kopiuje każdy plik, porównuje kopię z oryginałem i dopiero potem usuwa oryginał. Jeśli coś pójdzie nie tak, wszystko zostaje na swoim miejscu. Dla ustawień i pamięci podręcznych program raz uruchamia się ponownie; działające gry działają dalej.
+- **Gotowe na nową instalację:** jeśli w wybranym folderze są już ustawienia lub pamięci podręczne programu, pyta, czy ich użyć, czy odłożyć je na bok. Dzięki temu dane na innym dysku można nadal wykorzystać po ponownej instalacji Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Naprawiono – Czas gry jest liczony tylko raz

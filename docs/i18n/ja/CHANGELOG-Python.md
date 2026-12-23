@@ -8,7 +8,13 @@
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
-- **テスト:** +16 (`tests/test_tripwire.py`)
+- **テスト:** +17 (`tests/test_tripwire.py`)
+
+## [4.2.6] – 2026-12-22
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.5] – 2026-12-22
 

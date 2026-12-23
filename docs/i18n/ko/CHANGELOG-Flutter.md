@@ -10,6 +10,12 @@
 
 - **테스트:** +27 (`flutter_preview/test/tripwire_test.dart`)
 
+## [4.2.6] – 2026-12-22
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

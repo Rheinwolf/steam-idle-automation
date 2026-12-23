@@ -15,7 +15,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 
-from steam_idle import config as cfg, i18n_tripwire, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
+from steam_idle import config as cfg, folder_move, i18n_tripwire, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
 from steam_idle.library import Game, LibraryError  # noqa: E402
 from tripwire_scenarios import play  # noqa: E402
@@ -160,6 +160,9 @@ class DeskTests(Folder):
         self.blocked, self.running = False, []
         self.minutes(desk, 60)
         self.assertEqual((self.asked, desk.state), (0, "idle"))
+
+    def test_memory_moves_along_with_the_folder(self) -> None:
+        self.assertTrue(folder_move._DATA_FILE.fullmatch(td.STATE_FILE))
 
     def test_a_sleeping_pc_is_no_alarm(self) -> None:
         desk = self.desk()

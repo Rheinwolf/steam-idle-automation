@@ -8,7 +8,13 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Pruebas:** +16 (`tests/test_tripwire.py`)
+- **Pruebas:** +17 (`tests/test_tripwire.py`)
+
+## [4.2.6] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
 ## [4.2.5] – 2026-12-22
 
