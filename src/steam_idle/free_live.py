@@ -254,10 +254,15 @@ class News:
     changed: int = 0
     number: int = 0
     top: int = 0
+    packages: set[int] = field(default_factory=set)            # v4.6.2: every changed or new package ...
+    details: dict[int, dict] = field(default_factory=dict)     # ... and what Steam tells everybody about them
+    lost: bool = False                                         # too long ago: there were more changes than these
 
 
 def read_news(stream: Any, state: LiveState, now: float, keep_on: Callable[[], bool]) -> News:
     offers: dict[int, Offer] = {}
+    named: set[int] = set()
+    details: dict[int, dict] = {}
     changed = 0
     newest = stream.changes(state.number or 1)
     answer: Changes = newest
@@ -270,11 +275,16 @@ def read_news(stream: Any, state: LiveState, now: float, keep_on: Callable[[], b
 
     def take(packages: list[dict[str, Any]]) -> None:
         for package in packages:
+            number = _int(package.get("packageid"), 0, 0, 2**31)
+            if number:
+                named.add(number)
+                details[number] = package
             offer = offer_from(package, now)
             if offer is not None:
                 offers[offer.subid] = offer
 
     if not answer.packages_lost:
+        named.update(answer.packages)
         changed = len(answer.packages)
         for packages, _exist in stream.packages(answer.packages, keep_on):
             take(packages)
@@ -290,7 +300,8 @@ def read_news(stream: Any, state: LiveState, now: float, keep_on: Callable[[], b
             if empty >= PROBE_GAP:
                 break
     apps = None if newest.apps_lost or not state.number else set(newest.apps)
-    return News(offers, set(answer.packages) - set(offers), apps, changed, newest.number, top)
+    return News(offers, set(answer.packages) - set(offers), apps, changed, newest.number, top,
+                named, details, newest.packages_lost or not state.number)
 
 
 def finds_first(rows: list, front: dict[str, int], key: Callable[[Any], str]) -> list:
@@ -311,11 +322,12 @@ class LiveFinder:
                  count: Callable[[list[int]], dict[int, int]] = lambda _ids: {},
                  catalog_on: Callable[[], bool] = lambda: False,
                  take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
+                 take_packages: Callable[[set[int], dict[int, dict], bool], None] = lambda _ids, _details, _lost: None,
                  rests: Callable[[], bool] = lambda: False,
                  open_stream: Callable[[], Any] = SteamStream.open, clock: Callable[[], float] = time.time) -> None:
         self._path, self._options, self._on_change, self._on_look = path, options, on_change, on_look
         self._fetch, self._count, self._open, self._clock = fetch_items or self._store_items, count, open_stream, clock
-        self._catalog_on, self._take_apps = catalog_on, take_apps
+        self._catalog_on, self._take_apps, self._take_packages = catalog_on, take_apps, take_packages
         self.rests = rests                        # v4.4.0: no look by itself after "Stop everything"
         self._apps_due: set[int] = set()          # changed apps the catalog does not have yet
         self._apps_known: dict[int, dict] = {}    # Store answers this look needed anyway
@@ -452,6 +464,7 @@ class LiveFinder:
             news = read_news(stream, state, now, lambda: not self.stop.is_set())
         if self.stop.is_set():
             return Look()
+        self._take_packages(news.packages, news.details, news.lost)     # v4.6.2: the package catalog
         look, offers = Look(changed=news.changed, free=len(news.offers)), news.offers
         waiting = {s: o for s, o in state.waiting.items() if s not in news.gone}
         finds = {s: replace(f, ends=offers[s].ends) if s in offers else f

@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -934,6 +934,19 @@ GROUPS: tuple[Group, ...] = (
                    needs=lambda s: s.catalog_memory == catalog_part.AUTO),
             number("catalog_memory_entries", catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, 500, "cmem_entries",
                    needs=lambda s: s.catalog_memory != catalog_part.FULL),
+        ), advanced=True),
+        Section("pk_title", (
+            switch("pkgs_on"),
+            Part("packages", ("pk_start", "pk_update", "pk_full", "pk_pause", "pk_delete")),
+            choice("pkgs_scope", _pairs("pkgs_scope_", steam_packages.SCOPES)),
+            switch("pkgs_stream"),
+        ), "pk_hint"),
+        Section("pk_title", (
+            number("pkgs_minutes", *steam_packages.LIMITS["pkgs_minutes"][1:], needs=on("pkgs_stream")),
+            number("pkgs_full_days", *steam_packages.LIMITS["pkgs_full_days"][1:]),
+            number("pkgs_recent", *steam_packages.LIMITS["pkgs_recent"][1:], 10_000),
+            number("pkgs_pause_ms", *steam_packages.LIMITS["pkgs_pause_ms"][1:], 50),
+            switch("pkgs_single"),
         ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",

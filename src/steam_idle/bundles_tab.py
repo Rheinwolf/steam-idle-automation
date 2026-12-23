@@ -13,7 +13,7 @@ from dataclasses import replace
 from tkinter import messagebox, ttk
 from typing import Any, Callable, Optional
 
-from . import bundles, bundles_view as view, button_rows, cart
+from . import bundles, bundles_view as view, button_rows, cart, engine_packages, steam_packages
 from . import config as cfg
 from . import store_search as ss
 from .i18n import steam_language
@@ -270,10 +270,10 @@ class BundlesTabMixin:
         if self._bd_reading:
             return
         self._bd_reading = True
-        path = cfg.CACHE_DIR / bundles.CACHE_FILE
+        folder, settings = cfg.CACHE_DIR, replace(self.settings)
 
         def work() -> None:
-            shelf = bundles.load(path)
+            shelf = steam_packages.shelf(folder, settings)
 
             def done() -> None:
                 self._bd_reading = False
@@ -283,14 +283,27 @@ class BundlesTabMixin:
             self.events.put(("call", done))
         threading.Thread(target=work, name="packs-read", daemon=True).start()
 
+    def _bd_follow(self) -> None:
+        """Once a second (v4.6.2): the package catalog has news for the list on show."""
+        shelf = getattr(self, "_bd_shelf", None)
+        if shelf is None or not self._store_packs.winfo_viewable():
+            return
+        if not shelf.current and self._bd_stop is None:
+            self._bd_on_shown()
+        elif self.settings.pkgs_on:
+            self._bd_state()
+
     def _bd_auto(self) -> None:
         s = self.settings
-        if s.bundles_auto and not self._bd_failed and self._bd_shelf.due(s.bundles_cache_hours):
+        if s.bundles_auto and not s.pkgs_on and not self._bd_failed and self._bd_shelf.due(s.bundles_cache_hours):
             self._bd_load()
 
     def _bd_load_clicked(self) -> None:
         if self._bd_stop is not None:
             self._bd_stop[0] = True
+        elif self.settings.pkgs_on:                 # v4.6.2: the package catalog provides the list
+            self._pkgs_pause() if self.packages.status.state == steam_packages.RUNNING else self._pkgs_start()
+            self._bd_state()
         elif self._bd_shelf is not None:
             self._bd_load(force=not self._bd_shelf.walk)
 
@@ -372,9 +385,12 @@ class BundlesTabMixin:
             parts.append(getattr(self, "_bd_progress", "") or t("ss_searching"))
         elif self._bd_failed:
             parts.append(t("bd_failed", error=self._bd_failed))
+        button = "xt_stop" if self._bd_stop is not None else "bd_refresh" if shelf is not None and shelf.fetched else "bd_load"
+        if self.settings.pkgs_on and self._bd_stop is None and self.packages is not None:
+            parts.append(engine_packages.pack_state(t, self.packages.status))
+            button = engine_packages.pack_button(self.packages.status)
         self._bd_status.set(" · ".join(parts))
-        self._bd_load_btn.configure(text=t("xt_stop" if self._bd_stop is not None else
-                                           "bd_refresh" if shelf is not None and shelf.fetched else "bd_load"))
+        self._bd_load_btn.configure(text=t(button))
 
     # -- rows --------------------------------------------------------------------------------
     def _bd_format(self, _index: int, h: bundles.Hit) -> tuple:
