@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 4.5.7 | Un solo archivio di immagini per tutte le finestre; giochi, lista dei desideri, inventario e prezzi visibili subito all'avvio; tutte le cache in una tabella | ✅ |
 | 4.5.8 | Collegare una vecchia cartella dei dati dopo un nuovo Windows: riconosciuta e unita, niente viene sovrascritto | ✅ |
 | 4.5.9 | Telecomando fuori casa senza VPN: tramite una cassetta postale nel tuo account Cloudflare gratuito; Tailscale resta come opzione con guida passo passo | ✅ |
+| 4.6.0 | I giochi in idle fanno posto da soli quando avvii un gioco e restano 32; niente 33 giochi dopo un aggiornamento | ✅ |
 | 4.6.1 | Gli achievement sono contati una sola volta durante una sessione; tempo di gioco e riga di stato seguono la vista aperta; la finestra classica si ridisegna senza scatti | ✅ |
 
 ## Comunità

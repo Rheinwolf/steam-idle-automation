@@ -937,7 +937,7 @@ class ConfigStore {
             protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
-            limitOptions: normalizeLimitWatch(raw),
+            limitOptions: limitWatchFrom(raw),
             tripwire: normalizeTripwire(raw),
             stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),

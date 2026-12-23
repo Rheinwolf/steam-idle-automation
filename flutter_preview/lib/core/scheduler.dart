@@ -30,6 +30,9 @@ class SteamSlotPool {
     return true;
   }
 
+  /// v4.6.0: a game that runs already has its place, even in a full pool.
+  void hold(int appid, String owner) => _active.putIfAbsent(appid, () => owner);
+
   void release(int appid) {
     _active.remove(appid);
   }
@@ -366,7 +369,7 @@ class NativeWorkerManager {
       return false;
     }
     Handoff.claimWorker(rec.stopFile, pid);
-    pool.tryAcquire(rec.appid, rec.mode);
+    pool.hold(rec.appid, rec.mode);
     final job = ActiveWorkerJob(
       appid: rec.appid,
       owner: rec.mode,

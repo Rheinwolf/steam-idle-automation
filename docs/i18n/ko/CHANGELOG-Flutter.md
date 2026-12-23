@@ -10,6 +10,12 @@
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
+## [4.6.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
+
 ## [4.5.9] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

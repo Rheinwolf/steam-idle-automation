@@ -217,6 +217,7 @@ class SteamSlotPool:
         self.borrowed = 0
         self.wanted: frozenset[int] = frozenset()  # the games that start next
         self._asked: dict[int, str] = {}  # v4.1.3: games of trading cards that wait for a place
+        self._watched: dict[int, Callable[[], bool]] = {}  # v4.6.0: held games no runner follows yet -> alive?
 
     def ask(self, borrowed: int, wanted: Iterable[int] = ()) -> None:
         self.borrowed, self.wanted = max(0, int(borrowed)), frozenset(wanted)
@@ -234,6 +235,30 @@ class SteamSlotPool:
             self._active[appid] = owner
             dlog_debug("pool", f"acquire OK appid={appid} owner={owner} ({len(self._active)}/{self.max_slots})")
             return True
+
+    def hold(self, appid: int, owner: str, alive: Optional[Callable[[], bool]] = None) -> None:
+        """v4.6.0: this game runs already (left by the previous version), so it has its place even in
+        a full pool. While no runner follows it, ``alive`` tells :meth:`sweep` whether it still runs."""
+        with self._lock:
+            self._active.setdefault(appid, owner)
+            if alive is None:
+                self._watched.pop(appid, None)
+            else:
+                self._watched[appid] = alive
+
+    def let_go(self, appid: int) -> None:
+        """A held game that no runner took over has ended. Leaves a place somebody else has since alone."""
+        with self._lock:
+            if self._watched.pop(appid, None) is not None:
+                self._active.pop(appid, None)
+
+    def sweep(self) -> None:
+        """Free the places of held games that ended before a runner took them over."""
+        with self._lock:
+            watched = list(self._watched.items())
+        for appid, alive in watched:
+            if not alive():
+                self.let_go(appid)
 
     @property
     def asked(self) -> int:
@@ -266,6 +291,7 @@ class SteamSlotPool:
     def release(self, appid: int) -> None:
         with self._lock:
             prev = self._active.pop(appid, None)
+            self._watched.pop(appid, None)
             if prev is not None:
                 dlog_debug("pool", f"release appid={appid} owner={prev} ({len(self._active)}/{self.max_slots})")
 
@@ -936,10 +962,12 @@ class Scheduler:
                     else:
                         self.pending.insert(0, fresh)
                     handoff.remove_worker_files(rec.stop_file)
+                    if self.slot_pool is not None:
+                        self.slot_pool.let_go(rec.appid)
                     continue
                 handoff.claim_worker(rec.stop_file, me)
                 if self.slot_pool is not None:
-                    self.slot_pool.try_acquire(rec.appid, self.mode)
+                    self.slot_pool.hold(rec.appid, self.mode)
                 self.jobs.append(AdoptedJob(game, rec, self._on_line))
                 adopted.append(game)
                 dlog_info("update", f"[{rec.appid}] {game.name}: worker pid={rec.pid} taken over "
@@ -1138,6 +1166,8 @@ class Scheduler:
             job.request_stop()
             dlog_info("sched", f"[{job.game.appid}] {job.game.name}: paused to make room for a game of your own")
             self.log(t("lw_log_room", name=job.game.name))
+        self._wake.set()    # the lists show it as soon as the game has closed
+        self._notify()
         return len(jobs)
 
     def restart_games(self, appids: Iterable[int]) -> int:

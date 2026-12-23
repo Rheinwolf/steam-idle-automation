@@ -13542,6 +13542,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]
         self._handoff = data
+        handoff.hold_places(self.slot_pool, claimed)
         self._other_prober.memory.add(j.appid for j in data.jobs)
         dlog_info("update", f"after update: {len(claimed)}/{len(data.jobs)} worker(s) claimed, modes={data.modes}")
         if claimed:

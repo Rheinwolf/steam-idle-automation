@@ -15397,6 +15397,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
       ...normalizeLimitWatch(_limitOpts),
+      kLimitRoomKey: true,
       ..._tripwire.options,
       ...normalizeRank(_rankOpts),
       ...normalizeStopAll(_stopOpts),

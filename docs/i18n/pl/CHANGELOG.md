@@ -16,6 +16,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Liczby, które do siebie pasują:** gra działająca w Osiągnięciach zyskuje teraz godziny także na liście czasu gry. Spóźniona odpowiedź Steam nie cofa już liczb. Po ręcznym zablokowaniu lub odblokowaniu lista od razu pokazuje właściwą liczbę. Wiersz na dole należy do otwartego widoku.
 - **Mniej zacięć w klasycznym oknie:** praca w tle ustępuje, gdy okno raz na sekundę rysuje się od nowa, a lista, której nikt nie widzi, nie jest rysowana. Zmierzono na komputerze testowym z 3955 grami i zajętym tłem: około 0,05 zamiast 0,4 do 1,2 sekundy na jedno rysowanie.
 
+## [4.6.0] – 2026-12-23
+
+### Naprawiono – Zostają 32 gry, gdy sam uruchomisz jedną
+- **Miejsce zwalnia się samo:** gdy uruchomisz grę, a wszystkie 32 miejsca są zajęte, gra w idle najdalsza od celu sama ustępuje miejsca, zwykle w kilka sekund. Twoja gra i gry w idle to razem znowu 32, a lista to pokazuje. Gdy zamkniesz swoją grę, gra w idle działa dalej ze swoimi godzinami. Jeśli „Wstrzymaj, gdy sam gram” jest włączone, jak dotąd zatrzymują się wszystkie gry w idle.
+- **Twoje ustawienia też się zmienią:** dotąd program tylko powiadamiał, chyba że to zmieniono. Przy pierwszym uruchomieniu każda instalacja jednorazowo przechodzi na zwalnianie miejsca. Jeśli wolisz tylko komunikat, wybierz w ustawieniach *Tylko powiadom*; ten wybór już zostanie.
+- **Bez 33 gier po aktualizacji:** po ponownym uruchomieniu z powodu aktualizacji czas gry oddawał innej grze miejsce wciąż działającej gry z osiągnięciami i przez chwilę działały 33. Gry, które działają dalej podczas aktualizacji, zachowują teraz swoje miejsca.
+
 ## [4.5.9] – 2026-12-23
 
 ### Dodano – Pilot w telefonie poza domem, bez VPN

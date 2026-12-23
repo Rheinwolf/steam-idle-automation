@@ -10,6 +10,12 @@
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
+## [4.6.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
 ## [4.5.9] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

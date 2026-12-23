@@ -16,6 +16,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Zahlen, die zusammenpassen:** Ein Spiel, das unter Achievements läuft, bekommt seine Stunden jetzt auch in der Spielzeit-Liste. Eine verspätete Antwort von Steam nimmt keine Zahlen mehr zurück. Nach dem Sperren oder Freischalten von Hand zeigt die Liste sofort die richtige Zahl. Die Zeile ganz unten gehört zu der Ansicht, die du offen hast.
 - **Weniger Ruckeln im klassischen Fenster:** Der Hintergrund macht jetzt Platz, während das Fenster einmal pro Sekunde neu zeichnet, und eine Liste, die niemand sieht, wird nicht gezeichnet. Gemessen auf einem Testrechner mit 3.955 Spielen und viel Arbeit im Hintergrund: etwa 0,05 statt 0,4 bis 1,2 Sekunden pro Neuzeichnen.
 
+## [4.6.0] – 2026-12-23
+
+### Behoben – Es bleibt bei 32 Spielen, wenn du selbst eins startest
+- **Platz ganz von selbst:** Startest du ein Spiel, während alle 32 Plätze belegt sind, macht das am weitesten vom Ziel entfernte Idle-Spiel jetzt von selbst Platz, meist nach wenigen Sekunden. Dein Spiel und die Idle-Spiele sind zusammen wieder 32, und die Liste zeigt es. Schließt du dein Spiel, läuft das Idle-Spiel mit seinen Stunden weiter. Ist „Pausieren, während ich selbst spiele“ an, pausieren wie bisher alle Idle-Spiele.
+- **Deine Einstellung zieht mit um:** Bisher hat das Programm nur Bescheid gesagt, außer du hattest es umgestellt. Beim ersten Start wird jede Installation einmal auf Platz machen umgestellt. Willst du nur die Meldung, wähle in den Einstellungen *Nur melden*; diese Wahl bleibt dann.
+- **Keine 33 nach einem Update:** Nach dem Neustart für ein Update vergab Spielzeit den Platz eines noch laufenden Achievement-Spiels an ein anderes Spiel, eine Zeit lang liefen 33. Spiele, die ein Update überdauern, behalten jetzt ihren Platz.
+
 ## [4.5.9] – 2026-12-23
 
 ### Neu – Handy-Fernbedienung unterwegs, ohne VPN

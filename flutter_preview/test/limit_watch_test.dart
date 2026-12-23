@@ -27,6 +27,23 @@ void main() {
     expect(const AppConfig().limitOptions, kLimitDefaults);
   });
 
+  test('making room is the default for old files too, once (v4.6.0)', () {
+    for (final c in shared['files'] as List) {
+      expect(limitWatchFrom((c[0] as Map).cast<String, dynamic>())['limit_watch_action'], c[1], reason: '${c[0]}');
+    }
+  });
+
+  test('a game that runs already has its place in a full pool', () {
+    final pool = SteamSlotPool(maxSlots: 2)
+      ..tryAcquire(1, 'idle')
+      ..tryAcquire(2, 'idle')
+      ..hold(3, 'achievements')
+      ..hold(1, 'achievements');
+    expect((pool.activeCount, pool.ownerOf(3), pool.ownerOf(1), pool.freeSlots), (3, 'achievements', 'idle', 0));
+    pool.release(3);
+    expect((pool.activeCount, pool.isRunning(3)), (2, false));
+  });
+
   test('looks match the Python app', () {
     for (final c in shared['looks'] as List) {
       final watch = LimitWatch();

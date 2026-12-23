@@ -9,7 +9,7 @@ import 'slot_share.dart';
 /// `tests/fixtures/shared/limit_watch.json`.
 const Map<String, Object> kLimitDefaults = {
   'limit_watch': true,
-  'limit_watch_action': 'tell', // only tell, or idle games make room as well
+  'limit_watch_action': 'room', // only tell, or idle games make room as well
   'limit_watch_pick': 'most_left', // which idle game makes room (as in slot_share)
   'limit_watch_total': kSteamLimit, // more games than this at once = full
   'limit_watch_seconds': 5.0, // look this often
@@ -50,6 +50,14 @@ Map<String, Object> normalizeLimitWatch(Map<String, dynamic> raw) {
   });
   return out;
 }
+
+/// config.json: the move to "room" (v4.6.0) is done.
+const String kLimitRoomKey = 'limit_watch_room_default';
+
+/// The options in a `config.json`. v4.6.0: making room is the default now, also for the file of an
+/// older version. It wrote "tell" for everybody, chosen or not. Happens once; a later choice stays.
+Map<String, Object> limitWatchFrom(Map<String, dynamic> raw) =>
+    normalizeLimitWatch({...raw, if (raw[kLimitRoomKey] != true) 'limit_watch_action': 'room'});
 
 /// Remembers the person's own games from look to look.
 class LimitWatch {

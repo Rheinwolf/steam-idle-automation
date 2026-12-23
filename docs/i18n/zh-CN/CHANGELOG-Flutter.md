@@ -10,6 +10,12 @@
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
+## [4.6.0] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
+
 ## [4.5.9] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

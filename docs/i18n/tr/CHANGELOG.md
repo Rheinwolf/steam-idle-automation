@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Birbirine uyan sayılar:** Başarımlar altında çalışan bir oyunun saatleri artık oyun süresi listesinde de artar. Steam’in geç gelen yanıtı sayıları geri almaz. Elle kilitledikten veya açtıktan sonra liste doğru sayıyı hemen gösterir. En alttaki satır açık olan görünüme aittir.
 - **Klasik pencerede daha az takılma:** Pencere saniyede bir yeniden çizilirken arka plan artık kenara çekilir ve kimsenin görmediği bir liste çizilmez. 3.955 oyunlu ve arka planı yoğun bir test bilgisayarında ölçüldü: çizim başına 0,4–1,2 saniye yerine yaklaşık 0,05 saniye.
 
+## [4.6.0] – 2026-12-23
+
+### Düzeltildi – Kendin bir oyun başlatınca da 32 oyun kalır
+- **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
+- **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
+- **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+
 ## [4.5.9] – 2026-12-23
 
 ### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan
