@@ -4,6 +4,20 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.4.2] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nowość – Podsumowanie roku
+- **Akta osobowe Twojego komputera:** przycisk *Podsumowanie roku* na stronie statystyk otwiera teczkę z pięcioma kartami: Karta pracy, Zmiany, Zadania, Pochwały, Opinia. Każdą kartę można zapisać jako obrazek.
+- **Tylko to, co potwierdzone:** liczy zapisane sesje i czasy odblokowania ze Steam, niczego nie szacuje i podaje, od którego dnia są dane. Przy pierwszym uruchomieniu odczytuje starsze sesje z własnego dziennika programu. Przy kilku kontach Steam pomija to, bo dziennik nie mówi, czyja była sesja.
+- **Sześć opcji:** na przykład liczba gier na liście, ukrywanie nazw gier albo rzeczowe zdania zamiast przymrużenia oka.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

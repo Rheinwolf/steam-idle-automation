@@ -41,6 +41,13 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+## Tu lances toi-même un 33e jeu (4.4.2)
+
+- **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.
+- **Laisser la place (facultatif) :** si tu le souhaites, le jeu en idle le plus éloigné de son objectif laisse sa place. Il garde ses heures et reprend dès que tu fermes ton jeu. Quel jeu s'arrête, à partir de combien de jeux, dans quel délai et à quelle fréquence tu es prévenu : tout est réglable.
+- Steam compte au plus 32 jeux à la fois : ton propre jeu risque de ne pas recevoir de temps de jeu. Pendant un jeu en plein écran, Windows peut retenir les messages ; ils sont alors dans le centre de notifications.
+- « Mettre en pause quand je joue moi-même » est activé : tous les jeux en idle s'arrêtent alors de toute façon.
+
 ## Jeux de la famille Steam (4.1.2)
 
 - **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.

@@ -101,7 +101,7 @@ def ach_game(appid: int, open_count: int = 5) -> Game:
     return Game(appid, f"ach{appid}", achievements_unlocked=0, achievements_total=open_count, has_stats=True)
 
 
-class TogetherTests(unittest.TestCase):
+class PlacesCase(unittest.TestCase):
     """Both runners on one pool, stepped by hand (no threads, no Steam)."""
 
     def setUp(self) -> None:
@@ -131,6 +131,8 @@ class TogetherTests(unittest.TestCase):
     def ids(runner) -> set:
         return {j.game.appid for j in runner.jobs}
 
+
+class TogetherTests(PlacesCase):
     def test_borrow_and_give_back(self) -> None:
         pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 7)])   # 6 has the most time left
         ach = self.runner(MODE_ACHIEVEMENTS, [])

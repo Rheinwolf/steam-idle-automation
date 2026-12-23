@@ -13,7 +13,8 @@ import 'unlock_pacing.dart';
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
-  final int maxSlots;
+  /// v4.4.2: fewer while the person plays a game of their own (see limit_watch.dart).
+  int maxSlots;
   final Map<int, String> _active = {};
 
   int get activeCount => _active.length;
@@ -114,6 +115,7 @@ class NativeWorkerManager {
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
+  Iterable<ActiveWorkerJob> get jobs => _jobs.values;
   bool get hasRunning => _jobs.isNotEmpty;
   int get count => _jobs.length;
   bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);

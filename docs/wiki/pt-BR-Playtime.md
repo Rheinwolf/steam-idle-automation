@@ -41,6 +41,13 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - Se o jogo em espera já está em execução, ele usa a própria vaga.
 - Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
 
+## Você mesmo inicia um 33º jogo (4.4.2)
+
+- **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.
+- **Ceder a vaga (opcional):** se você quiser, o jogo em idle mais distante da meta cede a vaga. Ele mantém as horas e continua assim que você fechar o seu jogo. Qual jogo sai, a partir de quantos jogos, em quanto tempo e com que frequência você é avisado: tudo ajustável.
+- O Steam conta no máximo 32 jogos ao mesmo tempo, então o seu próprio jogo pode não receber tempo de jogo. Em jogos de tela cheia o Windows pode reter as mensagens; elas ficam na central de notificações.
+- “Pausar enquanto eu mesmo jogo” está ativado: nesse caso todos os jogos em idle pausam de qualquer forma.
+
 ## Jogos da família Steam (4.1.2)
 
 - **Ver de quem é um jogo:** os jogos que a sua família Steam empresta agora aparecem na biblioteca com o dono. Uma tabela mostra quanto cada um possui, compartilha e pega emprestado, e quais jogos seus a família não pode jogar e por quê.

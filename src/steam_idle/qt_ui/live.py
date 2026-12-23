@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -122,6 +122,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._report_repairs()
         self._sync_secrets()
         self._sync_servers()
+        play_history.start_for(self.settings)
         self.free.start()
         next_tick = 0.0
         try:
@@ -633,6 +634,7 @@ class Live(QObject):
     tripwire = Signal(object)         # the tripwire has checked
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
+    desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -643,9 +645,9 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login", "event_note"):
+            if kind in ("run", "free_notice", "free_login", "event_note", "desktop_note"):
                 {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
-                 "event_note": self.event_note}[kind].emit(*data)
+                 "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,

@@ -9,6 +9,17 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.2] – 2026-12-23
+
+### Yeni – 33. oyunu kendin başlatıyorsun
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Her çalışma kaydedilir
+- **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
+
 ## [4.4.0] – 2026-12-23
 
 ### Yeni – Tek düğme her şeyi durdurur

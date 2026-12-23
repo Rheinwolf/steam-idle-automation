@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
 from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -157,6 +157,10 @@ def share_note(t: Tr, s: Settings) -> str:
     return slot_share.note(t, s)[0]
 
 
+def limit_note(t: Tr, s: Settings) -> str:
+    return t("lw_pause_note") if s.limit_watch and s.pause_when_playing else ""
+
+
 def share_warn(s: Settings) -> bool:
     return slot_share.note(lambda key, **_kw: key, s)[1]
 
@@ -278,6 +282,11 @@ def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) 
 def _extra(key: str, label: str, step: float = 1) -> Field:
     low, high = ax.LIMITS[key]
     return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
+
+
+def _limit(key: str, label: str, step: float = 1) -> Field:
+    return number(key, *limit_watch.LIMITS[key], step, label, needs=on("limit_watch"),
+                  digits=0 if isinstance(limit_watch.DEFAULTS[key], int) else 1)
 
 
 def _rank(key: str, step: float = 1, **kw) -> Field:
@@ -408,6 +417,9 @@ GROUPS: tuple[Group, ...] = (
             choice("playtime_order", _PT_ORDER, "achievements_order"),
             switch("watch_for_new_games"),
             switch("pause_when_playing"),
+            switch("limit_watch", "lw_on", hint="lw_on_hint"),
+            choice("limit_watch_action", _pairs("lw_action_", limit_watch.ACTIONS), "lw_action", needs=on("limit_watch")),
+            Note(limit_note),
         )),
         Section("share_title", (
             switch("slot_share", "share_on"),
@@ -456,6 +468,16 @@ GROUPS: tuple[Group, ...] = (
             _share("slot_share_slow_max", "share_slow_max"),
             _share("slot_share_slow_minutes", "share_slow_minutes", 5),
         ), title="share_title", advanced=True),
+        Section(items=(
+            choice("limit_watch_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick",
+                   needs=lambda s: s.limit_watch and s.limit_watch_action == limit_watch.ACTION_ROOM),
+            _limit("limit_watch_total", "lw_total"),
+            _limit("limit_watch_after_seconds", "lw_after", 5),
+            _limit("limit_watch_repeat_minutes", "lw_repeat", 5),
+            _limit("limit_watch_seconds", "lw_seconds"),
+            switch("limit_watch_desktop", "lw_desktop", needs=on("limit_watch")),
+            switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
+        ), title="lw_title", advanced=True),
         Section(items=(
             Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
             Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
@@ -645,6 +667,18 @@ GROUPS: tuple[Group, ...] = (
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
         ), "steam_installed_hint", advanced=True),
         Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
+    )),
+    Group("review", "rv_button", "CALENDAR", (
+        Section(items=(
+            number("review_top", *idle_review.TOP_LIMITS, label="rv_set_top"),
+            switch("review_names", "rv_set_names"),
+            switch("review_humor", "rv_set_humor"),
+            switch("review_remind", "rv_set_remind"),
+        ), hint="rv_set_hint"),
+        Section(items=(
+            switch("review_ach_runs", "rv_set_ach"),
+            switch("review_animate", "rv_set_animate"),
+        ), advanced=True),
     )),
     Group("updates", "set_updates", "UPDATE", (
         Section(items=(
@@ -895,7 +929,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
-    ("set_area_library", ("library", "folders", "cache", "editor")),
+    ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "ai", "cli")),
 )

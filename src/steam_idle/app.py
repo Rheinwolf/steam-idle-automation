@@ -94,6 +94,7 @@ from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
+from .limit_watch_ui import LimitWatchMixin
 from .stop_all_ui import StopAllMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
@@ -101,7 +102,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, login_pause, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -444,7 +445,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -492,6 +493,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             storage_mode=self.storage_mode,
         )
         self._dlog.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
+        play_history.start_for(self.settings)
         self.t = Translator(self.settings.language)
         purchase_result.set_message_language(self.t.language)
         self.done = load_done()
@@ -503,6 +505,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._card_win: Optional[tk.Toplevel] = None
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
+        self._limit_init()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
@@ -1338,6 +1341,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self._build_price_box(run, 10)
         self._build_beat_box(run, 11)
+        self._build_limit_box(run, 12)
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -3094,6 +3098,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._free_eta_last_tick = now
         else:
             self._free_eta_last_tick = None
+        self._limit_tick(now)
         self._check_own_play(now)
         self._check_other_device(now)
         if not self._account_busy:
@@ -4859,6 +4864,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
         self._stop_apply()
         self._family_apply()
         self._spic_apply()
@@ -5418,6 +5424,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                    command=self._load_stats_prices).pack(side="right")
         ttk.Button(top, text=t("stats_refresh"), style="Compact.TButton",
                    command=self._render_stats).pack(side="right", padx=(0, 6))
+        ttk.Button(top, text="⚙", width=3, style="Compact.TButton",
+                   command=self._review_options).pack(side="right", padx=(0, 6))
+        self.review_btn = ttk.Button(top, text="🗃 " + t("rv_button"), style="Compact.TButton",
+                                     command=self._open_review)
+        self.review_btn.pack(side="right", padx=(0, 2))
+        button_rows.wrap(top)
+        remind = idle_review.reminder_year(self.settings)
+        if remind is not None:
+            ttk.Label(tab, text="🗃 " + t("rv_remind_line", year=remind), style="Hint.TLabel", wraplength=960,
+                      justify="left").pack(fill="x", pady=(6, 0))
         self.stats_status = tk.StringVar(value=t("stats_empty"))
         ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960,
                   justify="left").pack(fill="x", pady=(6, 8))
@@ -5473,6 +5489,46 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.stats_close_tree = make_tree(nb, value_cols)
         nb.add(self.stats_worst_tree._frame, text=t("st_worst"))  # type: ignore[attr-defined]
         nb.add(self.stats_close_tree._frame, text=t("st_closest"))  # type: ignore[attr-defined]
+
+    def _open_review(self) -> None:
+        """v4.4.1: the personnel file is drawn with Qt, so it opens as a window of its own."""
+        why = window_choice.problem(window_choice.QT)
+        if not why:
+            try:
+                review_open.show(self.games or [])
+                return
+            except OSError as exc:
+                why = str(exc)
+        messagebox.showwarning(self.t("title"), why)
+
+    def _review_options(self) -> None:
+        t, s = self.t, self.settings
+        menu = tk.Menu(self.root, tearoff=0, bg=CARD, fg=TEXT, activebackground="#2e5c8a",
+                       activeforeground="#ffffff", selectcolor=TEXT, relief="flat", bd=1)
+        now = idle_review.options_from(s)
+
+        def put(key: str, value: object) -> None:
+            setattr(s, key, value)
+            self._save_settings(s)
+
+        self._review_vars = []          # Tk forgets a variable that nobody holds
+        for key, text in (("review_ach_runs", "ach"), ("review_names", "names"), ("review_humor", "humor"),
+                          ("review_animate", "animate"), ("review_remind", "remind")):
+            var = tk.BooleanVar(value=now[key])
+            self._review_vars.append(var)
+            menu.add_checkbutton(label=t("rv_set_" + text), variable=var,
+                                 command=lambda k=key, v=var: put(k, bool(v.get())))
+        count = tk.IntVar(value=now["review_top"])
+        self._review_vars.append(count)
+        more = tk.Menu(menu, tearoff=0, bg=CARD, fg=TEXT, activebackground="#2e5c8a",
+                       activeforeground="#ffffff", selectcolor=TEXT)
+        for n in range(idle_review.TOP_LIMITS[0], idle_review.TOP_LIMITS[1] + 1):
+            more.add_radiobutton(label=str(n), value=n, variable=count, command=lambda v=n: put("review_top", v))
+        menu.add_cascade(label=t("rv_set_top"), menu=more)
+        try:
+            menu.tk_popup(self.review_btn.winfo_rootx(), self.review_btn.winfo_rooty() + self.review_btn.winfo_height())
+        finally:
+            menu.grab_release()
 
     def _on_tab_changed(self) -> None:
         try:
@@ -8528,8 +8584,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
         self._play_next_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             self._set_own_play_pause(True, playing)
         elif action == "resume":
             self._set_own_play_pause(False, set())
@@ -13762,6 +13820,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
                 except OSError:
                     pass
+            review_open.close()
+            play_history.stop()
             self._read_form_silently()
             self._save_window_state()
             if getattr(self, "_tray_panel", None) is not None:
@@ -14159,6 +14219,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
         self._stop_apply()
         self._family_apply()
         self._spic_apply()

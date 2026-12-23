@@ -3340,6 +3340,12 @@ from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.2: your own game while Steam's places are full, also in its own file (all 17 languages)
+from .i18n_limit_watch import TEXTS as _LIMIT_WATCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIMIT_WATCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.2: the Steam family, also in its own file (all 17 languages)
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
@@ -3607,6 +3613,12 @@ for _lang, _texts in _TRIPWIRE_TEXTS.items():
 from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
 
 for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
