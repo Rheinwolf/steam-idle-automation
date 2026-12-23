@@ -1077,7 +1077,7 @@ class Engine(RankMixin):
                 "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games), "paused": self._pause_reason(ACHIEVEMENTS)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
-                     "claimed_session": 0, "pause_reason": "", "pause_until": None},
+                     "claimed_session": 0, "pause_reason": "", "pause_until": None, "login": "off"},
             "active": active,
             "tripwire": self.tripwire.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,

@@ -12,6 +12,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Behoben – Ein Start kurz vor einem Update ging verloren:** Wer auf Start drückte, während die Bibliothek noch gelesen wurde und das Programm für ein Update neu startete, stand danach ohne Lauf da. Jetzt startet ihn die neue Version. Nach einem Update wird die Bibliothek außerdem nur noch einmal statt zweimal gelesen.
 - **Tests:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Verbessert – Ein Viertel des Speichers

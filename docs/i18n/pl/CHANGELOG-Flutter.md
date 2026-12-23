@@ -8,6 +8,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
+## [4.4.6] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
 ## [4.4.5] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

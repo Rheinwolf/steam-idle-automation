@@ -12,6 +12,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Corrigé – un démarrage juste avant une mise à jour était perdu :** si tu appuyais sur Démarrer et que le programme redémarrait pour une mise à jour pendant la lecture de la bibliothèque, la nouvelle version n'en savait rien. Maintenant, elle lance les jeux. Après une mise à jour, la bibliothèque est lue une fois au lieu de deux.
 - **Tests :** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Amélioré – Un quart de la mémoire

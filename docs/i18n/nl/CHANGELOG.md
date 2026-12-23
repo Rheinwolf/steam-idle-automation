@@ -14,6 +14,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 ### Verbeterd – Eerst het venster, dan de rest
 - Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één.
 
+## [4.4.6] – 2026-12-23
+
+### Nieuw – Bij Steam aanmelden met de telefoon
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
 ## [4.4.5] – 2026-12-23
 
 ### Verbeterd – Minder geheugen

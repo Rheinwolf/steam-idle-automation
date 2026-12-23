@@ -12,6 +12,12 @@
 - **Düzeltildi – güncellemeden hemen önceki başlatma kayboluyordu:** Başlat'a bastıktan sonra kitaplık hâlâ okunurken program güncelleme için yeniden başlarsa yeni sürümün bundan haberi olmuyordu. Artık oyunları yeni sürüm başlatıyor. Güncellemeden sonra kitaplık iki yerine bir kez okunuyor.
 - **Testler:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### İyileştirildi – Belleğin dörtte biri

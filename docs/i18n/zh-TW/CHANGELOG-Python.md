@@ -12,6 +12,12 @@
 - **已修正 – 更新前一刻的啟動會遺失：** 如果按下開始後，遊戲庫仍在讀取時程式因更新而重新啟動，新版本並不知道這件事。現在由新版本啟動遊戲。更新後遊戲庫也只讀取一次，而不是兩次。
 - **Tests:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### 改進 – 記憶體降到四分之一

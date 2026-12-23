@@ -12,6 +12,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Corretto – un avvio subito prima di un aggiornamento andava perso:** se premevi Avvia e il programma ripartiva per un aggiornamento mentre leggeva ancora la libreria, la nuova versione non ne sapeva nulla. Ora avvia lei i giochi. Dopo un aggiornamento la libreria viene letta una volta invece di due.
 - **Test:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Migliorato – Un quarto della memoria

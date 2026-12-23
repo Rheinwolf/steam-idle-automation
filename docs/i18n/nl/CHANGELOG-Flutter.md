@@ -8,6 +8,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
+## [4.4.6] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
 ## [4.4.5] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

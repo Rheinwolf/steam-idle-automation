@@ -186,3 +186,18 @@ push_open	Kanalı ntfy'de aç
 push_copied	Kanal kopyalandı
 push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
 push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
+login_title	Telefonla Steam girişi
+login_plain	Telefonla giriş yalnızca şifreli bağlantıda çalışır. Bilgisayarda telefon kumandasının şifrelemesini açın.
+login_needed	“%1$s” Steam oturumunu kapatmış durumda, Free Packages bekliyor.
+login_none	“%1$s” Steam'e giriş yapmamış.
+login_open	Steam uygulamasında onayla
+login_again	Steam uygulamasını yeniden aç
+login_renew	Steam girişini yenile
+login_starting	Bilgisayar Steam'e soruyor…
+login_wait	Steam uygulamasındaki onayınız bekleniyor…
+login_check	Steam “%1$s” cihazını gösterir. Yalnızca buraya az önce kendiniz dokunduysanız onaylayın.
+login_scanned	Steam uygulamasında açıldı. Şimdi orada onaylayın.
+login_finishing	Onaylandı. Bilgisayar giriş yapıyor…
+login_done	Tamam, “%1$s” yeniden Steam'e giriş yaptı.
+login_offline	Bilgisayar şu anda Steam'e ulaşamıyor ve denemeye devam ediyor.
+login_noapp	Steam uygulaması açılmadı. Yükleyin, orada giriş yapın ve yeniden dokunun.

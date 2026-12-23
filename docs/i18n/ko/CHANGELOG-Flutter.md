@@ -8,6 +8,12 @@
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
+## [4.4.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
 ## [4.4.5] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

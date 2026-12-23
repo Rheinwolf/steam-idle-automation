@@ -14,6 +14,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Melhorado – Primeiro a janela, depois o resto
 - Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um.
 
+## [4.4.6] – 2026-12-23
+
+### Novo – Login na Steam pelo celular
+- **Um toque em vez de ir até o PC:** Quando o login na Steam expira, o app do celular mostra qual PC está pedindo. Um toque abre o app oficial da Steam, você confirma lá e o Free Packages continua de onde parou.
+- **Sua senha fica com a Steam:** Ela nunca passa por este programa. O link só trafega pela conexão criptografada até o celular, nunca pelo ntfy nem para o registro. Confirme apenas se você mesmo acabou de tocar.
+- **Renova-se sozinho:** O PC guarda o login confirmado criptografado com AES-256 e o renova sem navegador. Dá para desativar. Também se ajustam o aviso ao celular, o tempo de espera e o nome que a Steam mostra.
+- **Com sinceridade:** Pedir o link à Steam foi testado de verdade. Tudo depois da confirmação só foi testado até agora com uma Steam simulada.
+
 ## [4.4.5] – 2026-12-23
 
 ### Melhorado – Menos memória

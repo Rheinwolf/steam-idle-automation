@@ -12,6 +12,12 @@
 - **已修复 – 更新前一刻的启动会丢失：** 如果点击开始后，游戏库仍在读取时程序因更新而重启，新版本并不知道这件事。现在由新版本启动游戏。更新后游戏库也只读取一次，而不是两次。
 - **Tests:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### 改进 – 内存降到四分之一

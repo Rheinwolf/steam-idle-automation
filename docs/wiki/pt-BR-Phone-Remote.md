@@ -83,6 +83,15 @@ Uma mensagem curta toda manhã: horas somadas desde o último relatório, novos 
 - **Pouca coisa sai da sua casa:** o que passa pelo servidor ntfy contém só números. Nomes de jogos só vão para lá se você mesmo ativar isso.
 - **Você decide:** hora e dias, conteúdo, quantos nomes, com quanto atraso ainda pode chegar se o PC estava desligado, nenhuma mensagem se nada aconteceu. Um botão mostra o relatório a qualquer momento.
 
+## Login na Steam pelo celular (4.4.6)
+
+Quando o Free Packages precisa de um novo login, um toque no app do celular abre o app oficial da Steam e você confirma lá. Nenhuma senha passa por este programa. Precisa do controle remoto criptografado.
+
+- **Um toque em vez de ir até o PC:** Quando o login na Steam expira, o app do celular mostra qual PC está pedindo. Um toque abre o app oficial da Steam, você confirma lá e o Free Packages continua de onde parou.
+- **Sua senha fica com a Steam:** Ela nunca passa por este programa. O link só trafega pela conexão criptografada até o celular, nunca pelo ntfy nem para o registro. Confirme apenas se você mesmo acabou de tocar.
+- **Renova-se sozinho:** O PC guarda o login confirmado criptografado com AES-256 e o renova sem navegador. Dá para desativar. Também se ajustam o aviso ao celular, o tempo de espera e o nome que a Steam mostra.
+- **Com sinceridade:** Pedir o link à Steam foi testado de verdade. Tudo depois da confirmação só foi testado até agora com uma Steam simulada.
+
 ## Steam Deck (4.3.5)
 
 Um plugin para o [Decky Loader](https://decky.xyz/) mostra o status do idle no Modo de Jogo. O Deck só observa e dá comandos; o idle continua acontecendo no PC.

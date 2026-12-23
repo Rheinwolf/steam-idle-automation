@@ -8,6 +8,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [4.4.6] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
 ## [4.4.5] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

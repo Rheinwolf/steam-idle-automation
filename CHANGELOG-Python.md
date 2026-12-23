@@ -12,6 +12,12 @@ Both programs share one version number and come in the same release. A version t
 - **Fixed – a start just before an update got lost:** if you pressed Start and the program restarted for an update while the library was still being read, the new version did not know about it. Now it starts the run. After an update the library is read once instead of twice.
 - **Tests:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Improved – A quarter of the memory

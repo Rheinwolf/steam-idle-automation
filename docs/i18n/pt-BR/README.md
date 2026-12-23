@@ -319,6 +319,7 @@ steam-idle serve playtime
 | 4.4.3 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
 | 4.4.4 | Caçador de ranking também na janela clássica, um único tempo de jogo total em todo lugar, o limite do Steam explicado no seu idioma | ✅ |
 | 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
+| 4.4.6 | Entrar na Steam pelo celular: um toque abre o app da Steam e o Free Packages continua | ✅ |
 | 4.4.7 | Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um | ✅ |
 
 ## Comunidade

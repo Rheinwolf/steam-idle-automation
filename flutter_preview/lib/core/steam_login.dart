@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'community_login.dart';
 import 'debug_log.dart';
+import 'phone_login.dart' show plT;
+import 'qr_login.dart';
 
 class SteamLoginResult {
   const SteamLoginResult({
@@ -101,7 +103,7 @@ class SteamMiniBrowserLogin {
   }) async {
     windowOpen = true; // a silent renewal that is running gives way
     try {
-      return await _alone(() => _captureWithCdp(
+      final res = await _alone(() => _captureWithCdp(
             profileDir: profileDir,
             headless: false,
             oldSteamLoginSecure: oldSteamLoginSecure,
@@ -109,6 +111,8 @@ class SteamMiniBrowserLogin {
             isCancelled: isCancelled,
             timeout: timeout,
           ));
+      if (res.ok) await QrLogin.dropOther(profileDir, res.steamLoginSecure);
+      return res;
     } finally {
       windowOpen = false;
     }
@@ -139,6 +143,18 @@ class SteamMiniBrowserLogin {
   }) async {
     if (!await Directory(profileDir).exists()) {
       return const SteamLoginResult(ok: false, message: 'Kein gespeichertes Login-Profil vorhanden.');
+    }
+    // v4.4.6: a sign-in approved on the phone renews itself without any browser
+    final kept = await QrLogin.renew(profileDir, oldSteamLoginSecure);
+    if (kept != null) {
+      if (kept.community.isNotEmpty) CommunityLogin.remember(kept.community);
+      if (kept.ok) {
+        return SteamLoginResult(
+            ok: true, sessionId: kept.sessionId, steamLoginSecure: kept.store, communitySecure: kept.community);
+      }
+      final browserUsed = [for (final name in const ['Local State', 'Default'])
+        FileSystemEntity.typeSync('$profileDir${Platform.pathSeparator}$name') != FileSystemEntityType.notFound];
+      if (!browserUsed.contains(true)) return SteamLoginResult(ok: false, message: plT('pl_err_network'));
     }
     return _alone(() => _captureWithCdp(
           profileDir: profileDir,

@@ -55,6 +55,20 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Pairing.prettyFingerprint("abcdef0123456789", groups: 2), "ABCD EF01")
     }
 
+    func testSteamLogin() {
+        let good = "https://s.team/q/1/12345678901234567890"
+        let p = LoginInfo(["login": "running", "state": "code", "url": good, "device": "PC", "new": 1])
+        XCTAssertEqual(p.url?.absoluteString, good)
+        XCTAssertTrue(p.busy)
+        for bad in ["http://s.team/q/1/2", "https://s.team.evil.example/q/1/2", "https://s.team/q/1/2\n", "https://s.team/q/1/2?x=1", "steam://q/1/2", ""] {
+            XCTAssertNil(LoginInfo(["url": bad]).url, bad)
+        }
+        XCTAssertEqual(LoginInfo([:]), LoginInfo())
+        XCTAssertFalse(LoginInfo(["state": "failed"]).busy)
+        XCTAssertEqual(Status(["free": ["login": "needed"]]).free.login, "needed")
+        XCTAssertEqual(Status([:]).free.login, "")
+    }
+
     func testPushInfoAndCapability() {
         XCTAssertFalse(Ping([:]).canPush)
         XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)

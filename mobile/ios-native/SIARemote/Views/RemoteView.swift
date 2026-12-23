@@ -155,6 +155,7 @@ struct OverviewView: View {
                           systemImage: "hourglass").font(.footnote).foregroundStyle(Sia.warn)
                 }
                 if !fr.available { Label(t("free_no_session"), systemImage: "person.crop.circle.badge.exclamationmark").font(.footnote).foregroundStyle(Sia.warn) }
+                SteamLoginView().id(model.openId)
                 StartStop(running: fr.running, canStart: model.can("free_start") && fr.available, canStop: model.can("free_stop"),
                           what: t("sec_free"),
                           onStart: { Task { await model.action("free_start") } },

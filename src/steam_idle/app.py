@@ -82,6 +82,7 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
+from .phone_login_ui import PhoneLoginMixin
 from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
 from .rank_ui import RankUiMixin
@@ -406,12 +407,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -450,7 +451,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -517,6 +518,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._push_init()
+        self._phone_login_init()
         self._tripwire_init()
         self._morning_init()
         self._stop_init()
@@ -1660,6 +1662,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_accounts_group(inner)
         self._build_events_group(inner)
         self._build_push_group(inner)
+        self._build_phone_login_group(inner)
         self._build_tripwire_group(inner)
         self._build_rank_group(inner)
         self._build_morning_group(inner)
@@ -4181,7 +4184,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                      "waiting": counts["waiting"], "claimed": counts["claimed"], "skipped": counts["skipped"],
                      "total": len(entries), "claimed_session": self._free_session_claimed,
                      "pause_reason": self.t("free_login_paused") if self._free_login_wait else "",
-                     "pause_until": None},
+                     "pause_until": None, "login": self.phone_login.state()},
             "steam_events": self._event_desk.status(),
             "tripwire": self._tripwire.status(),
             "active": active,
@@ -4260,6 +4263,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         pushed = self.phone_push.action(action) if self.phone_push is not None else None
         if pushed is not None:
             return pushed
+        signed = self.phone_login.action(action, body.get("encrypted") is True) if self.phone_login is not None else None
+        if signed is not None:
+            return signed
         if action == "playtime_start":
             if self.playtime_scheduler is None:
                 dll = self._dll()
@@ -4877,6 +4883,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._phone_login_apply()
         self._tripwire_apply()
         self._rank_apply()
         self._morning_apply()
@@ -12711,6 +12718,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self.free_session_status.set(badge)
                 self._refresh_free_session_badge(badge)
                 self._tray_say(t("title"), text)
+                self.phone_login.needed()
 
             def show() -> None:
                 self.free_card_vars["free_card_phase"].set(t("free_login_phase"))
@@ -13805,6 +13813,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if self.phone_login is not None:
+            self.phone_login.stop()
         if self._event_desk is not None:
             self._event_desk.stop()
         if getattr(self, "card_farmer", None) is not None:
@@ -14252,6 +14262,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._phone_login_apply()
         self._tripwire_apply()
         self._rank_apply()
         self._morning_apply()

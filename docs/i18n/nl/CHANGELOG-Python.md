@@ -12,6 +12,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Opgelost – een start vlak voor een update ging verloren:** wie op Start drukte terwijl de bibliotheek nog werd gelezen en het programma voor een update herstartte, had daarna geen run. Nu start de nieuwe versie die. Na een update wordt de bibliotheek één keer gelezen in plaats van twee keer.
 - **Tests:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Verbeterd – Een kwart van het geheugen

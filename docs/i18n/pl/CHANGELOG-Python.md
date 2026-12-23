@@ -12,6 +12,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Naprawiono – start tuż przed aktualizacją przepadał:** jeśli po naciśnięciu Start program uruchomił się ponownie z powodu aktualizacji, gdy biblioteka była jeszcze czytana, nowa wersja o tym nie wiedziała. Teraz to ona uruchamia gry. Po aktualizacji biblioteka jest czytana raz zamiast dwa razy.
 - **Testy:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
 
+## [4.4.6] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Ulepszone – Jedna czwarta pamięci
