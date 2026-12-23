@@ -129,7 +129,52 @@ def modes(iv, threads, check):
         print(f"  switch {m:13} blocks {b:6.0f} ms, then worst {c:6.0f} ms", flush=True)
     os._exit(0)
 
-if sys.argv[1] == "gil": gil()
+def gate(kind, iv, n):
+    """kind old|new; n busy threads that build the list of 3,654 games again and again."""
+    new = kind.startswith("new"); gated = kind != "newbusy"
+    from PySide6.QtWidgets import QApplication
+    app = QApplication([])
+    from steam_idle import give_way, progress
+    from steam_idle.config import Settings
+    from steam_idle.i18n import Translator
+    from steam_idle.library import Game
+    from steam_idle.qt_ui import window as qw
+    s = Settings(); s.language = "de"; s.qt_demo_rows = 0; s.qt_glow = "window"; s.qt_glow_fps = 30; s.qt_design = "midnight"
+    w = qw.MainWindow(s, Translator("de")); w._save = lambda: None
+    en = w.live.engine; en._shutdown = lambda: None
+    games = [Game(appid=i*10, name=f"Spiel {i%977} Nummer {i}", playtime_minutes=(i*37) % 900, has_stats=True, kind="game",
+                  achievements_unlocked=i % 30, achievements_total=30 + i % 40) for i in range(1, 3655)]
+    en._load_library = lambda *a, **k: (setattr(en, "games", games), en._emit("library", games))
+    w.resize(2560, 1400); w.show()
+    def on():
+        if new: give_way.window_works()
+    def off():
+        if new: give_way.window_rests()
+    def pump(sec):
+        end = time.perf_counter() + sec; worst = 0
+        while time.perf_counter() < end:
+            a = time.perf_counter(); on(); app.processEvents(); off(); worst = max(worst, time.perf_counter() - a); time.sleep(.002)
+        return worst * 1000
+    pump(4)
+    if new: give_way.RESTING_S = iv
+    else: sys.setswitchinterval(iv)
+    stop, count = threading.Event(), [0] * max(1, n)
+    def views(stop, count, i):
+        st = Settings()
+        while not stop.is_set(): progress.build_view(games, st, set(), None); count[i] += 1
+    for i in range(n): threading.Thread(target=views if gated else busy, args=(stop, count, i), daemon=True).start()
+    c0 = sum(count); t0 = time.perf_counter(); worst = pump(3)
+    print(f"== {kind} interval {iv*1000} ms, {n} threads: background {(sum(count)-c0)/(time.perf_counter()-t0):.1f}/s, window worst {worst:.0f} ms", flush=True)
+    def go(name, act):
+        a = time.perf_counter(); on(); act(); b = (time.perf_counter() - a) * 1000; off(); c = pump(.5)
+        print(f"  {name:22} blocks {b:6.0f} ms, then worst {c:6.0f} ms", flush=True)
+    for m in ("achievements", "playtime") * 2: go("mode " + m, lambda: w.show_mode(m))
+    for p in (w.free, w.stats, w.settings_page): go(p.objectName(), lambda: w.switchTo(p))
+    for k in ("run", "library"): go("set " + k, lambda: w.settings_page.open(k))
+    os._exit(0)
+
+if sys.argv[1] == "gate": gate(sys.argv[2], float(sys.argv[3]), int(sys.argv[4]))
+elif sys.argv[1] == "gil": gil()
 elif sys.argv[1] == "modules": modules()
 elif sys.argv[1] == "modes": modes(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
 else: window(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4])

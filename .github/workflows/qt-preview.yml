@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [gil, modules, modes, pages]
+        part: [old, new]
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -48,8 +48,7 @@ jobs:
         run: |
           python -m pip install -q "cryptography>=44" qrcodegen==1.8.0 -r requirements-qt.txt
           case "${{ matrix.part }}" in
-            gil) python bench_tmp.py gil;;
-            modules) python bench_tmp.py modules;;
-            modes) for a in "0.0001 0 check" "0.0001 1 check" "0.0001 1 nocheck" "0.005 1 check" "0.005 1 nocheck" "0.001 1 nocheck"; do timeout 60 python bench_tmp.py modes $a || echo TIMEOUT; done;;
-            pages) for a in "0.0001 1 off" "0.005 1 off" "0.0001 1 window" "0.005 1 window"; do timeout 90 python bench_tmp.py window $a || echo TIMEOUT; done;;
+            old) L="old:0.0001:0 old:0.0001:1 old:0.0001:3 newbusy:0.005:1";;
+            new) L="new:0.005:0 new:0.005:1 new:0.005:3 new:0.001:3 newbusy:0.005:3";;
           esac
+          for a in $L; do timeout 75 python bench_tmp.py gate ${a//:/ } || echo TIMEOUT; done
