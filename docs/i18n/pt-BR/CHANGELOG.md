@@ -16,14 +16,15 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Números que combinam:** um jogo que roda em Conquistas agora ganha suas horas também na lista de tempo de jogo. Uma resposta atrasada da Steam não faz mais os números voltarem. Depois de bloquear ou desbloquear à mão, a lista mostra na hora o número certo. A linha de baixo pertence à visão aberta.
 - **Menos travadas na janela clássica:** o trabalho em segundo plano dá passagem enquanto a janela se redesenha uma vez por segundo, e uma lista que ninguém vê não é desenhada. Medido em um computador de teste com 3.955 jogos e muito trabalho em segundo plano: cerca de 0,05 em vez de 0,4 a 1,2 segundo por redesenho.
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 ### Corrigido – Continuam 32 jogos quando você mesmo inicia um
 - **A vaga se abre sozinha:** se você iniciar um jogo com as 32 vagas ocupadas, o jogo em idle mais distante da meta agora cede a vaga sozinho, normalmente em poucos segundos. O seu jogo e os jogos em idle voltam a somar 32, e a lista mostra isso. Quando você fecha o seu jogo, o jogo em idle continua com as horas dele. Se “Pausar enquanto eu mesmo jogo” estiver ativado, todos os jogos em idle pausam como antes.
 - **Suas configurações acompanham:** até agora o programa só avisava, a menos que você tivesse mudado isso. No primeiro início, cada instalação passa uma única vez a ceder a vaga. Se preferir só o aviso, escolha *Apenas avisar* nas configurações; essa escolha então fica.
 - **Sem 33 depois de uma atualização:** ao reiniciar para uma atualização, o tempo de jogo dava a outro jogo a vaga de um jogo de conquistas que ainda rodava, e por um tempo rodavam 33. Jogos que continuam durante uma atualização agora mantêm a vaga.
+- **Novas versões aparecem mais cedo:** uma versão entra na página de lançamentos logo depois de ser integrada, com um aviso de que os programas ainda estão sendo gerados. Como antes, ela só é oferecida como atualização quando os arquivos estão prontos.
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Adicionado – Controle pelo celular fora de casa, sem VPN
 - **Seu PC ao alcance de qualquer lugar:** o celular e o PC se encontram em uma pequena caixa postal na sua própria conta gratuita da Cloudflare. Configure uma vez com poucos cliques nas configurações, grupo do controle pelo celular. Os apps aprendem o caminho sozinhos na próxima vez que você os abrir em casa, sem novo QR code. Em casa eles continuam falando direto com o PC.

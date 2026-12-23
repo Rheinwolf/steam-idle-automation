@@ -1,6 +1,8 @@
 """Writes the text of a GitHub release (v3.9.4, before: a shell step in release.yml).
 
     python3 packaging/release_notes.py <version> <owner/name>
+    python3 packaging/release_notes.py --building <version> <owner/name>
+    python3 packaging/release_notes.py --finished < text
     python3 packaging/release_notes.py --links <version> <owner/name> < release.json
 
 On top a table: the platform on the left, on the right one box for the Setup and
@@ -11,6 +13,9 @@ changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
+
+A version is on the release page before its files are (v4.6.0, announce_release.sh):
+``--building`` puts a note about that on top, ``--finished`` takes it away again.
 """
 
 from __future__ import annotations
@@ -68,6 +73,16 @@ DOWNLOADS = (
 LATER = ("macOS-Setup.dmg", "macOS-Portable.zip", "iOS-unsigned.ipa")
 LATER_BOX = "<kbd>⏳ {label} (later)</kbd><!-- {name} -->"
 _LATER_RE = re.compile(r"<kbd>⏳ ([^<]*) \(later\)</kbd><!-- (\S+) -->")
+
+BUILDING = ("<!-- building -->\n> [!NOTE]\n> ⏳ **The programs are still being built.** The downloads appear here one after the "
+            "other; until then their links lead nowhere. When this note is gone, the version is finished and the "
+            "programs offer it as an update by themselves.\n<!-- /building -->\n\n")
+_BUILDING_RE = re.compile(r"<!-- building -->.*?<!-- /building -->\s*", re.S)
+
+
+def finished(body: str) -> str:
+    """The same text without the note that the programs are still being built."""
+    return _BUILDING_RE.sub("", body.replace("\r\n", "\n"))
 
 
 def section(log: str, version: str) -> str:
@@ -133,5 +148,9 @@ if __name__ == "__main__":
         release = json.loads(sys.stdin.buffer.read())
         names = {asset["name"] for asset in release["assets"] if asset.get("state", "uploaded") == "uploaded"}
         print(add_links(release["body"] or "", sys.argv[2], sys.argv[3], names), end="")
+    elif sys.argv[1] == "--building":
+        print(BUILDING + build(sys.argv[2], sys.argv[3]), end="")
+    elif sys.argv[1] == "--finished":
+        print(finished(sys.stdin.buffer.read().decode("utf-8")), end="")
     else:
         print(build(sys.argv[1], sys.argv[2]), end="")

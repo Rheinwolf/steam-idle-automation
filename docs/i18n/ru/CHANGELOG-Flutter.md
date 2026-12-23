@@ -10,13 +10,13 @@
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
 

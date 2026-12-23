@@ -16,14 +16,15 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Des chiffres cohérents :** un jeu lancé dans Succès gagne maintenant ses heures aussi dans la liste du temps de jeu. Une réponse tardive de Steam ne fait plus reculer les chiffres. Après un verrouillage ou un déblocage à la main, la liste affiche aussitôt le bon nombre. La ligne du bas correspond à la vue ouverte.
 - **Moins de saccades dans la fenêtre classique :** l’arrière-plan cède la place pendant que la fenêtre se redessine une fois par seconde, et une liste que personne ne voit n’est pas dessinée. Mesuré sur une machine de test avec 3 955 jeux et un arrière-plan chargé : environ 0,05 au lieu de 0,4 à 1,2 seconde par affichage.
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 ### Corrigé – On reste à 32 jeux quand tu en lances un toi-même
 - **La place se libère toute seule :** si tu lances un jeu alors que les 32 places sont prises, le jeu en idle le plus éloigné de son objectif laisse désormais sa place de lui-même, en général en quelques secondes. Ton jeu et les jeux en idle font de nouveau 32 ensemble, et la liste le montre. Quand tu fermes ton jeu, le jeu en idle reprend avec ses heures. Si « Mettre en pause quand je joue moi-même » est activé, tous les jeux en idle s'arrêtent comme avant.
 - **Tes réglages suivent :** jusqu'ici, le programme se contentait de t'avertir, sauf si tu l'avais changé. Au premier démarrage, chaque installation passe une seule fois à la libération d'une place. Si tu préfères seulement le message, choisis *Seulement m'avertir* dans les réglages ; ce choix reste ensuite.
 - **Plus de 33 après une mise à jour :** après le redémarrage d'une mise à jour, le temps de jeu donnait à un autre jeu la place d'un jeu à succès encore en cours, et 33 jeux tournaient un moment. Les jeux qui continuent pendant une mise à jour gardent maintenant leur place.
+- **Les nouvelles versions apparaissent plus tôt :** une version figure sur la page des versions peu après sa fusion, avec une note indiquant que ses programmes sont encore en cours de création. Comme avant, elle n'est proposée comme mise à jour qu'une fois ses fichiers disponibles.
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Ajouté – Télécommande sur téléphone en déplacement, sans VPN
 - **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
