@@ -463,7 +463,7 @@ def find_root(chosen: Any) -> Optional[Path]:
 def _find_place(text: str, place: str, root: Path) -> Optional[Path]:
     """A folder the old settings name. An external drive often has another letter now."""
     from .folder_move import files_of
-    was = Path(text).expanduser()
+    was = Path(os.path.expanduser(text))
     tries = [was]
     if root.anchor and was.anchor and was.anchor != root.anchor:
         tries.append(Path(root.anchor).joinpath(*was.parts[1:]))
