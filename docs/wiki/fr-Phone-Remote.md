@@ -74,6 +74,24 @@ Arrive même quand l'application du téléphone est fermée ou que vous êtes en
 - **À vous de choisir :** désactivé par défaut, car les messages passent par le serveur ntfy. Ce qui est signalé, les heures calmes, le regroupement, l'importance, une limite par jour, votre propre serveur et d'autres points sont réglables, aussi en mode serveur sans fenêtre.
 - ntfy.sh limite le nombre de messages par adresse Internet et par jour. Derrière un VPN, vous le partagez avec des inconnus. Un compte ntfy gratuit et son jeton vous donnent votre propre quota.
 
+## Rapport du matin (4.3.9)
+
+Un court message chaque matin : heures gagnées depuis le dernier rapport, nouveaux jeux gratuits, succès et erreurs. Ce qui passe par un serveur push externe ne contient que des chiffres, sauf si vous y autorisez les noms de jeux.
+
+- **Chaque matin sur votre téléphone :** combien d'heures se sont ajoutées depuis le dernier rapport et pour quels jeux, les nouveaux jeux gratuits, les succès, les erreurs et ce qui tourne en ce moment. Le rapport arrive dans l'application mobile, et aussi par ntfy si les messages push sont activés.
+- **Rien n'est compté deux fois :** le programme garde une image de votre bibliothèque et la compare le lendemain matin. Les arrêts, pauses et mises à jour entre-temps n'y changent rien.
+- **Peu de choses quittent votre maison :** ce qui passe par le serveur ntfy ne contient que des chiffres. Les noms de jeux n'y vont que si vous l'activez vous-même.
+- **C'est vous qui décidez :** heure et jours, contenu, nombre de noms, retard permis quand le PC était éteint, aucun message quand rien ne s'est passé. Un bouton affiche le rapport à tout moment.
+
+## Connexion à Steam avec le téléphone (4.4.6)
+
+Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone ouvre l'application officielle Steam, où vous confirmez. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.
+
+- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
+- **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
+- **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.
+
 ## Steam Deck (4.3.5)
 
 Un plugin pour [Decky Loader](https://decky.xyz/) affiche l'état de l'idle en mode Jeu. Le Deck ne fait que regarder et donner des ordres ; l'idle a toujours lieu sur le PC.

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, phone_push, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect
 from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -378,6 +378,24 @@ GROUPS: tuple[Group, ...] = (
               for key in ("event_days_before", "event_last_days")),
             switch("event_desktop", "ev_desktop"),
             switch("event_phone", "ev_phone"),
+        ), advanced=True),
+    )),
+    Group("morning", "mr_title", "MAIL", (
+        Section(items=(
+            switch("morning_enabled", "mr_enabled"),
+            *(number(key, *morning_report.LIMITS[key][1:], label=key.replace("morning_", "mr_"), needs=on("morning_enabled"))
+              for key in ("morning_hour", "morning_minute")),
+            Part("morning", ("mr_preview",)),
+        ), hint="mr_hint"),
+        Section(items=(
+            Field("morning_parts", MULTI, "mr_parts", choices=_pairs("mr_part_", morning_report.PARTS)),
+            number("morning_top", *morning_report.LIMITS["morning_top"][1:], label="mr_top"),
+            Field("morning_days", MULTI, "mr_days", choices=tuple((d, f"mr_day_{d}") for d in morning_report.DAYS)),
+            number("morning_late_hours", *morning_report.LIMITS["morning_late_hours"][1:], label="mr_late_hours"),
+            switch("morning_skip_empty", "mr_skip_empty"),
+            switch("morning_phone", "mr_phone"),
+            switch("morning_push_names", "mr_push_names", needs=on("morning_phone")),
+            switch("morning_desktop", "mr_desktop"),
         ), advanced=True),
     )),
     Group("run", "view_playtime", "PLAY", (
@@ -873,7 +891,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),

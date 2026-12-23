@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/login_pause.dart';
 import 'package:steam_idle_preview/core/steam_login.dart';
@@ -70,5 +72,24 @@ void main() {
     ]), isFalse);
     expect(SteamMiniBrowserLogin.isRemembered(const []), isFalse);
     expect(SteamMiniBrowserLogin.refreshUrl, startsWith('https://login.steampowered.com/jwt/refresh?redir=https%3A'));
+  });
+
+  test('renews some hours before the end, and not all the time', () {
+    final now = DateTime(2026, 12, 23, 12);
+    String cookie(Duration left) {
+      final body = base64Url.encode(utf8.encode(jsonEncode({'exp': now.add(left).millisecondsSinceEpoch ~/ 1000})));
+      return '76561197960265729%7C%7Cx.${body.replaceAll('=', '')}.y';
+    }
+
+    final renewal = EarlyRenewal();
+    expect(renewal.due(cookie(const Duration(hours: 10)), now: now), isFalse);
+    expect(renewal.due('no token', now: now), isFalse);
+    final soon = cookie(const Duration(hours: 2));
+    expect(renewal.due(soon, now: now), isTrue);
+    expect(renewal.due(soon, now: now.add(const Duration(minutes: 10))), isFalse);
+    expect(renewal.due(soon, now: now.add(const Duration(minutes: 31))), isTrue);
+    final over = cookie(const Duration(hours: -1));
+    expect(renewal.due(over, now: now), isTrue);
+    expect(renewal.due(over, now: now.add(const Duration(hours: 1))), isFalse);
   });
 }

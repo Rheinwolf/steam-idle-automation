@@ -107,7 +107,7 @@ class CaptureTest(unittest.TestCase):
             found.append({"domain": "steamcommunity.com", "name": "steamLoginSecure", "value": community})
         return found
 
-    def run_it(self, jars, stop=None):
+    def run_it(self, jars, stop=None, wait=2.2):
         pages, logged = [], []
 
         def command(_ws, method, params=None, timeout=0):
@@ -116,7 +116,7 @@ class CaptureTest(unittest.TestCase):
         with mock.patch.object(steam_login, "_cdp_fetch_cookies", side_effect=lambda *_a, **_k: jars.pop(0) if
                                len(jars) > 1 else jars[0]), \
                 mock.patch.object(steam_login, "_cdp_command", side_effect=command), \
-                mock.patch.object(steam_login, "COMMUNITY_WAIT_SECONDS", 2.2), \
+                mock.patch.object(steam_login, "COMMUNITY_WAIT_SECONDS", wait), \
                 mock.patch.object(steam_login, "dlog_info", side_effect=lambda *a: logged.append(a)):
             got = steam_login._community_cookie("ws://x", STORE, stop or threading.Event())
         self.assertNotIn(COMMUNITY, str(logged))
@@ -127,7 +127,8 @@ class CaptureTest(unittest.TestCase):
         self.assertEqual(cl.secure_for(STORE, lambda: self.fail("nothing to fetch")), COMMUNITY)
 
     def test_the_community_page_is_opened_for_it(self):
-        got, pages = self.run_it([self.jar()] * 7 + [self.jar(COMMUNITY)])
+        # The eighth look comes after 2.1 s of pauses alone; slow Macs need longer. It ends as soon as the cookie is there.
+        got, pages = self.run_it([self.jar()] * 7 + [self.jar(COMMUNITY)], wait=20)
         self.assertEqual(got, COMMUNITY)
         self.assertEqual(pages, [("Target.createTarget", steam_login.COMMUNITY_LOGIN_URL)])
 

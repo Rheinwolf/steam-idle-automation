@@ -267,6 +267,7 @@ class FreeEngine(ClaimMixin):
         self._check_play(now)
         self._tick_claimer(now)
         self._maybe_watch(now)
+        self._renew_login_early()
         if not self.held:
             self.live.tick()
 

@@ -25,6 +25,7 @@ import 'account_switch.dart';
 import 'event_helper.dart';
 import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
+import 'morning_report.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -171,6 +172,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.morning,
     this.push = const {},
     this.phoneLogin = const {},
     this.media,
@@ -473,6 +475,9 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
+  final MrOptions? morning;
 
   /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
@@ -958,6 +963,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
             phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
