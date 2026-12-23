@@ -172,3 +172,17 @@ ios_reset_design	Rétablir l'apparence recommandée
 ios_notify_kinds	Quoi notifier
 ios_preview	Aperçu
 ios_done	OK
+push_title	Push vers le téléphone
+push_hint	Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.
+push_enable	Envoyer des messages au téléphone
+push_topic	Canal privé (à garder secret comme un mot de passe)
+push_copy	Copier le canal
+push_test	Envoyer un test
+push_step1	1. Installez l'application gratuite ntfy.
+push_step2	2. Copiez le canal, touchez + dans ntfy et collez-le.
+push_step3	3. Envoyez un test.
+push_get	Obtenir ntfy
+push_open	Ouvrir le canal dans ntfy
+push_copied	Canal copié
+push_plain	Le canal est secret et n'est affiché que par la connexion chiffrée. Activez le chiffrement sur le PC ou lisez-le là-bas.
+push_twice	Les notifications de cette application pour ce PC ont été désactivées pour éviter les doublons.

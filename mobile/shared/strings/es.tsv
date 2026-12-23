@@ -172,3 +172,17 @@ ios_reset_design	Restablecer el diseño recomendado
 ios_notify_kinds	De qué avisar
 ios_preview	Vista previa
 ios_done	Listo
+push_title	Push al móvil
+push_hint	Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.
+push_enable	Enviar mensajes al móvil
+push_topic	Canal privado (mantenlo en secreto como una contraseña)
+push_copy	Copiar canal
+push_test	Enviar prueba
+push_step1	1. Consigue la app gratuita ntfy.
+push_step2	2. Copia el canal, toca + en ntfy y pégalo.
+push_step3	3. Envía una prueba.
+push_get	Conseguir ntfy
+push_open	Abrir el canal en ntfy
+push_copied	Canal copiado
+push_plain	El canal es secreto y solo se muestra por la conexión cifrada. Activa el cifrado en el PC o léelo allí.
+push_twice	Las notificaciones propias de esta app para este PC se han desactivado para que nada llegue dos veces.

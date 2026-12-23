@@ -172,3 +172,17 @@ ios_reset_design	Uiterlijk terugzetten naar aanbevolen
 ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
+push_title	Push naar de telefoon
+push_hint	Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
+push_enable	Berichten naar de telefoon sturen
+push_topic	Privékanaal (houd het geheim, net als een wachtwoord)
+push_copy	Kanaal kopiëren
+push_test	Test sturen
+push_step1	1. Haal de gratis app ntfy op.
+push_step2	2. Kopieer het kanaal, tik in ntfy op + en plak het.
+push_step3	3. Stuur een test.
+push_get	ntfy ophalen
+push_open	Kanaal openen in ntfy
+push_copied	Kanaal gekopieerd
+push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
+push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
