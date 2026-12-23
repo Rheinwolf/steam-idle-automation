@@ -319,6 +319,7 @@ steam-idle serve playtime
 | 4.4.3 | La sesión de Steam se renueva a tiempo; si caduca, solo espera Free Packages | ✅ |
 | 4.4.4 | Cazador de clasificaciones también en la ventana clásica, un único tiempo de juego total, el límite de Steam explicado en tu idioma | ✅ |
 | 4.4.5 | Mucha menos memoria: el catálogo de Steam está solo una vez en la RAM, o solo su parte activa si quieres | ✅ |
+| 4.5.4 | Lista de tiempo de juego con las pestañas Todos, Pendientes, Hechos y Omitidos, siempre en directo | ✅ |
 
 ## Comunidad
 

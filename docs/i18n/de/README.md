@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 4.4.3 | Steam-Anmeldung erneuert sich rechtzeitig selbst; läuft sie doch ab, wartet nur Free Packages | ✅ |
 | 4.4.4 | Ranglisten-Jäger auch im klassischen Fenster, überall dieselbe Gesamtspielzeit, das Steam-Limit in deiner Sprache erklärt | ✅ |
 | 4.4.5 | Viel weniger Arbeitsspeicher: Der Steam-Katalog liegt nur noch einmal im RAM, auf Wunsch nur sein aktiver Teil | ✅ |
+| 4.5.4 | Spielzeit-Liste mit den Reitern Alle, Offen, Fertig und Übersprungen, immer live | ✅ |
 
 ## Community
 

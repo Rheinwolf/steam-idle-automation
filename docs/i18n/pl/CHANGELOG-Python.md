@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.5.4] – 2026-12-23
+
+### Nowość – Filtrowanie listy czasu gry
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages. W oknie klasycznym i nowym.
+- **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Ulepszone – Jedna czwarta pamięci

@@ -70,7 +70,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, TEXTS, Translator, decimal_comma, steam_language
 from .library import (KIND_FAMILY, KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo)
-from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
+from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, achievement_tab_of, checked_appids,
                        count_achievement_tabs, filter_achievement_tab, without_protected,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
@@ -461,6 +461,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         # Every fresh library load re-reads the protected counts; keep the user's retry in force.
         self.__dict__["_games_list"] = without_protected(value, self._ach_protected_retry)
     _ach_status_tab: str = ACH_TAB_ALL  # set in __init__; class default keeps light-weight test doubles working
+    _pt_status_tab: str = ACH_TAB_ALL
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -879,9 +880,19 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             value=self._pt_order_labels.get(cur_pt_order, self._pt_order_labels[PT_ORDER_LEAST_LEFT])
         )
         self.pt_order_bar = ttk.Frame(lib)
-        ttk.Label(self.pt_order_bar, text=t("playtime_order") + ":", style="Muted.TLabel").pack(side="left")
+        # v4.5.4: the same status tabs as in the Achievements view
+        self._pt_tab_buttons: dict[str, ttk.Button] = {}
+        for pt_tab in PT_TABS:
+            btn = ttk.Button(self.pt_order_bar, text=t(f"ach_tab_{pt_tab}", n="0"), style="Compact.TButton",
+                             command=lambda tb=pt_tab: self._set_pt_status_tab(tb))
+            btn.pack(side="left", padx=(0, 5))
+            self._pt_tab_buttons[pt_tab] = btn
+        order_part = ttk.Frame(self.pt_order_bar)
+        order_part.pack(side="left", padx=(10, 0))
+        button_rows.wrap(self.pt_order_bar)
+        ttk.Label(order_part, text=t("playtime_order") + ":", style="Muted.TLabel").pack(side="left")
         self.pt_order_combo = ttk.Combobox(
-            self.pt_order_bar,
+            order_part,
             values=list(self._pt_order_labels.values()),
             width=40,
             textvariable=self.vars["playtime_order"],
@@ -890,12 +901,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.pt_order_combo.pack(side="left", padx=(6, 8))
         self.pt_order_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_pt_order_changed())
         self.btn_pt_reshuffle = ttk.Button(
-            self.pt_order_bar,
+            order_part,
             text=t("ach_order_reshuffle"),
             style="Compact.TButton",
             command=self.on_reshuffle_playtime,
         )
-        self.pt_order_hint_lbl = ttk.Label(self.pt_order_bar, text=t("hint_pt_order"), style="Muted.TLabel")
+        self.pt_order_hint_lbl = ttk.Label(order_part, text=t("hint_pt_order"), style="Muted.TLabel")
         self._update_pt_order_controls()
 
         self.lib_vtable: VirtualTable = VirtualTable(
@@ -2415,8 +2426,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
                                 total=view.counted, all=len(view.rows)))
+        self._update_pt_tab_buttons(count_achievement_tabs(view.rows))
         rows = []
-        for row in view.rows:
+        for row in filter_achievement_tab(view.rows, self._pt_status_tab):
             state = self._row_state(row)
             if row.state == ROW_RUNNING and row.detail:
                 state = t(self.STATE_KEYS.get(row.detail, "state_running"))
@@ -7110,16 +7122,27 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         except Exception:
             pass
 
+    def _set_pt_status_tab(self, tab: str) -> None:
+        """Playtime status tab: show All, Open, Done or Skipped titles."""
+        self._pt_status_tab = tab if tab in PT_TABS else ACH_TAB_ALL
+        dlog_debug("ui", f"Playtime tab -> {self._pt_status_tab}")
+        self._render()
+        self.lib_vtable.scroll_to(0)
+
+    def _label_tabs(self, buttons: dict[str, ttk.Button], chosen: str, counts: dict[str, int]) -> None:
+        for tab, btn in buttons.items():
+            label = self.t(f"ach_tab_{tab}", n=f"{counts.get(tab, 0):,}")
+            btn.configure(text=f"● {label}" if tab == chosen else label,
+                          style="CompactAccent.TButton" if tab == chosen else "Compact.TButton")
+
+    def _update_pt_tab_buttons(self, counts: dict[str, int]) -> None:
+        self._label_tabs(getattr(self, "_pt_tab_buttons", {}), self._pt_status_tab, counts)
+
     def _update_ach_tab_buttons(self, counts: dict[str, int]) -> None:
         buttons = getattr(self, "_ach_tab_buttons", None)
         if not buttons:
             return
-        for tab, btn in buttons.items():
-            label = self.t(f"ach_tab_{tab}", n=f"{counts.get(tab, 0):,}")
-            if tab == self._ach_status_tab:
-                label = f"● {label}"
-            btn.configure(text=label, style="CompactAccent.TButton" if tab == self._ach_status_tab
-                          else "Compact.TButton")
+        self._label_tabs(buttons, self._ach_status_tab, counts)
         retry_btn = getattr(self, "btn_ach_retry_protected", None)
         if retry_btn is not None:
             self._ach_checked_count = counts.get("checked", 0)

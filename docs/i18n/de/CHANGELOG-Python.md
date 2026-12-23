@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.5.4] – 2026-12-23
+
+### Neu – Spielzeit-Liste filtern
+- **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages. Im klassischen und im neuen Fenster.
+- **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Verbessert – Ein Viertel des Speichers

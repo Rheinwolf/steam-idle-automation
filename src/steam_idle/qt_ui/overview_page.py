@@ -21,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from .. import beat_times, config as cfg, family, game_cheats, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
-from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, LibraryView, Row,
+from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
 from . import gpu_guard, scrolling
 from .achievements_dialog import ask_own_price, ask_text
@@ -192,11 +192,12 @@ class OverviewPage(QWidget):
         flt.addWidget(self.zoom_bar)
         root.addLayout(flt)
 
-        # the status tabs of the achievements view
+        # the status tabs; each view keeps its own choice
         bar = QHBoxLayout()
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((tab, t("ach_tab_" + tab, n=0)) for tab in ACH_TABS), self.set_tab)
         self.tabs.setCurrentItem(ACH_TAB_ALL)
+        self._tab_of = {PLAYTIME: ACH_TAB_ALL, ACHIEVEMENTS: ACH_TAB_ALL}
         bar.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
@@ -433,10 +434,10 @@ class OverviewPage(QWidget):
             if snap.loading:
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)
+        counts = count_achievement_tabs(self.model.all_rows())
+        for tab, n in counts.items():
+            self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
         if achievements:
-            counts = count_achievement_tabs(self.model.all_rows())
-            for tab, n in counts.items():
-                self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
             self.retry_btn.setText(t("ach_retry_menu_all", n=number(counts[ACH_TAB_CHECKED])))
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
         self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
@@ -559,7 +560,10 @@ class OverviewPage(QWidget):
             w.blockSignals(False)
         self.slots_label.setText(t("achievements_max_parallel") + ":")
         self.shuffle_btn.setVisible(value == random_order)
-        self.tabs.setVisible(self.mode == ACHIEVEMENTS)
+        for tab in ACH_TABS:
+            self.tabs.widget(tab).setVisible(self.mode == ACHIEVEMENTS or tab in PT_TABS)
+        self.model.tab = self._tab_of[self.mode]     # the rows follow in _show()
+        self.tabs.setCurrentItem(self.model.tab)
         self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
         self.test_btn.setVisible(self.mode == PLAYTIME)
         self.retry_btn.setVisible(False)
@@ -579,6 +583,7 @@ class OverviewPage(QWidget):
 
     def set_tab(self, tab: str) -> None:
         self._stand_still()
+        self._tab_of[self.mode] = tab
         self.model.set_filter(tab=tab)
         self.table.verticalScrollBar().setValue(0)
         self._update_numbers()

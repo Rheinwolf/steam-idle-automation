@@ -48,6 +48,8 @@ ACH_TAB_DONE = "done"
 ACH_TAB_CHECKED = "checked"
 ACH_TAB_SKIPPED = "skipped"
 ACH_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_CHECKED, ACH_TAB_SKIPPED)
+# The Playtime table has the same tabs, only nothing to check there (v4.5.4).
+PT_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_SKIPPED)
 _ACH_TAB_OF_STATE = {
     ROW_RUNNING: ACH_TAB_OPEN,
     ROW_WAITING: ACH_TAB_OPEN,
@@ -61,12 +63,12 @@ _ACH_TAB_OF_STATE = {
 
 
 def achievement_tab_of(state: str) -> str:
-    """The status tab a row of the Achievements table belongs to."""
+    """The status tab a row of the Playtime or Achievements table belongs to."""
     return _ACH_TAB_OF_STATE.get(state, ACH_TAB_OPEN)
 
 
 def count_achievement_tabs(rows: Iterable["Row"]) -> dict[str, int]:
-    """Number of rows per Achievements status tab (``all`` counts every row)."""
+    """Number of rows per status tab (``all`` counts every row)."""
     counts = {tab: 0 for tab in ACH_TABS}
     for row in rows:
         counts[ACH_TAB_ALL] += 1
@@ -96,7 +98,7 @@ def without_protected(games: Optional[list[Game]], appids: Iterable[int]) -> Opt
 
 
 def filter_achievement_tab(rows: list["Row"], tab: str) -> list["Row"]:
-    """Only the rows of one Achievements status tab, in their current order."""
+    """Only the rows of one status tab, in their current order."""
     if tab not in ACH_TABS or tab == ACH_TAB_ALL:
         return list(rows)
     return [r for r in rows if achievement_tab_of(r.state) == tab]

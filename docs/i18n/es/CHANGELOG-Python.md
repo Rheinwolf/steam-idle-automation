@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.5.4] – 2026-12-23
+
+### Nuevo – Filtrar la lista de tiempo de juego
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva.
+- **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Mejorado – Una cuarta parte de la memoria

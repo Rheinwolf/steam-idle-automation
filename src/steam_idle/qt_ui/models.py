@@ -76,7 +76,7 @@ class LibraryModel(QAbstractTableModel):
             return False
         if self.needle and self.needle not in r.name.casefold() and self.needle != str(r.appid):
             return False
-        if self.achievements and self.tab != ACH_TAB_ALL and achievement_tab_of(r.state) != self.tab:
+        if self.tab != ACH_TAB_ALL and achievement_tab_of(r.state) != self.tab:
             return False
         return all(column_filter.cell_matches(q, self.text(r, c)) for c, q in self.queries.items())
 
