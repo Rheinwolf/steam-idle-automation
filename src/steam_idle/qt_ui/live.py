@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -39,6 +39,7 @@ from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
 from ..phone_login import PhoneLogin
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
+from ..rgb_sync import RgbSync
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
 from .rows import demo_games
@@ -123,6 +124,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             login_needed=lambda: self.post(self.phone_login.needed))
         self._extras_init()
         self._pictures_init()
+        self.rgb = RgbSync(
+            lambda: self.settings, lambda: self.t, log=self._show, changed=lambda: self._emit("rgb", None),
+            games=lambda: bool(self.slot_pool.active_appids()), blocked=lambda: self.account_busy)
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
@@ -136,6 +140,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._sync_servers()
         play_history.start_for(self.settings)
         self.free.start()
+        self.rgb.options_changed()
         next_tick = 0.0
         try:
             while not self.stop_event.is_set():
@@ -176,6 +181,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._show(f"{exc.__class__.__name__}: {exc}")
 
     def _shutdown(self) -> None:
+        self.rgb.close()
         self._stop_first()
         self._control_stop()
         self.phone_login.stop()
@@ -252,6 +258,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def remote_status(self) -> dict:
         return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
                 "steam_events": self.steam_events.status()}
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        snap = super().remote_snapshot(appid)
+        snap.blocks["steam_events"] = self.steam_events.status()
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free":
@@ -348,6 +359,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
+        if any(k.startswith("rgb_") for k in keys):
+            self.rgb.options_changed()
         if any(k.startswith("morning_") for k in keys):
             self.morning.options_changed()
         if any(k.startswith("schedule_") for k in keys):
@@ -361,6 +374,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_")) for k in keys):
             self._family_rules(True)
             self._retarget()
+        if keys & set(playlists.KEYS):
+            self._playlist_changed()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
         if any(k.startswith("other_device_") for k in keys):
@@ -499,7 +514,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             msg = t("single_ach_queued_front" if ach else "single_playtime_queued_front", name=game.name)
         else:
             extra: dict = ({"mode": MODE_ACHIEVEMENTS, "done_file": file} if ach else {"allow_achievements": False})
-            self._run(mode, Scheduler([game], self.settings, done, log=self._show, on_change=lambda *_a: None,
+            self._run(mode, Scheduler([game], self.settings if ach else self.run_settings, done, log=self._show, on_change=lambda *_a: None,
                                       dll=library, on_cleanup=self._cleanup(), slot_pool=self.slot_pool,
                                       on_job_done=self._job_done, **extra))
             msg = t("single_ach_started" if ach else "single_playtime_started", name=game.name)
@@ -565,7 +580,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     # -- picture for the window ---------------------------------------------------
     def _run_state(self, mode: str, snap) -> RunState:
-        slots = slot_share.playtime_slots(self.settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
+        slots = slot_share.playtime_slots(self.run_settings) if mode == PLAYTIME else self.settings.achievements_max_parallel
         runner = self.runners.get(mode)
         if snap is None or runner is None:
             kept = self._handed_over(mode)
@@ -586,9 +601,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
                                 if s.auto_refresh_minutes > 0 else None)
         ach = mode == ACHIEVEMENTS
         fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
-            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(s))
+            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(self.run_settings))
         others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
-        est = fn(self._wanted_games(self.games), done, s, snap, snap is not None, self.eta_stats,
+        est = fn(self._wanted_games(self.games), done, s if ach else self.run_settings, snap, snap is not None, self.eta_stats,
                  effective_parallel=min(limit, max(1, slot_share.pool_size(s) - others)), inflow=self._inflow())
         return mode_text(self.t, est, ach)
 
@@ -603,7 +618,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         est = self.free._last_eta if self.free.claiming or not any(running) else None
         ach = achievements_load(self._wanted_games(games or []), self.ach_done, s, snap_a, True, self.eta_stats,
                                 inflow=self._inflow()) if snap_a is not None else None
-        pt = playtime_load(self._wanted_games(games or []), self.done, s, snap_p, True, self.eta_stats) \
+        pt = playtime_load(self._wanted_games(games or []), self.done, self.run_settings, snap_p, True, self.eta_stats) \
             if snap_p is not None else None
         self._total_text = total_text(self.t, self.eta_stats, free_load(est), ach, pt,
                                       max(1, slot_share.pool_size(s) - others), any(running),
@@ -660,6 +675,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
+    rgb = Signal(object)              # the PC lighting has another state
     login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
@@ -682,7 +698,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
-                 "tripwire": self.tripwire, "morning": self.morning,
+                 "tripwire": self.tripwire, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone

@@ -9,13 +9,40 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.5] – 2026-12-23
+## [4.5.4] – 2026-12-23
 
 ### Novità – Trovare pacchetti di giochi economici e riempire il carrello di Steam
 - **Pacchetti accanto a Giochi nella ricerca del negozio:** tutti i bundle e i pacchetti di Steam (circa 49.500) con il numero di giochi, quanti sono nuovi per te e il prezzo per gioco nuovo. Con ricerche già pronte come *I più economici per gioco* o *Tutto fino a 1 €*, filtri e ordinamento. Il primo caricamento dura circa dieci minuti, poi l'elenco è subito pronto.
 - **Segnare e raccogliere:** spunta giochi e pacchetti in entrambi gli elenchi, per esempio tutti quelli da 49 centesimi, e *Metti nel carrello* li mette insieme nel tuo carrello di Steam. Prima vedi l'elenco con i prezzi di oggi. Ciò che possiedi, che è già nel carrello o in un pacchetto segnato resta fuori.
 - **Il programma non paga mai:** riempie solo il carrello. L'acquisto lo completi tu sulla pagina di Steam.
 - **Nota onesta:** il caricamento di pacchetti e prezzi è stato provato con il vero Steam. Riempire il carrello di un account connesso finora è stato provato solo con uno Steam simulato.
+
+## [4.5.1] – 2026-12-23
+
+### Novità – Playlist e solo giochi a pagamento
+- **Playlist:** metti fino a 32 giochi preferiti in una lista con un nome, premi un pulsante e girano finché non li fermi. Quante liste vuoi; con un clic destro su un gioco lo aggiungi a una.
+- **Solo giochi a pagamento:** il tempo di gioco prende allora solo i giochi che hanno un prezzo, su Steam o inserito da te. I giochi gratuiti, i titoli senza prezzo e quelli in prestito dalla famiglia restano fuori.
+- **Decidi tu:** invece di girare finché non la fermi, una lista può anche arrivare a un numero di ore per gioco. Ordine, giochi contemporanei e lista di esclusione si regolano per ogni lista. Puoi cambiare mentre i giochi girano.
+
+## [4.5.0] – 2026-12-23
+
+### Migliorato – La nuova finestra è fluida
+- Nuova finestra fluida del programma Python: temi, pagine ed elenchi rispondono subito, i giochi in corso sono verdi.
+
+## [4.4.9] – 2026-12-23
+
+### Migliorato – App per iPhone: nome, demo e AltStore
+- **Nuovo nome sull'iPhone:** l'app ora si chiama *Idle Remote*. Non è un prodotto ufficiale di Valve. Il programma per PC e l'app Android mantengono il nome e i tuoi PC associati restano.
+- **Provarla senza PC:** la demo, nella schermata iniziale o in *Informazioni*, apre tutte le pagine con un PC e giochi inventati. Un banner lo dice, nulla va a Steam e un secondo vale un minuto.
+- **TestFlight e AltStore PAL sono pronti, ma non ancora aperti.** Servono un account Apple a pagamento e il controllo di ogni versione da parte di Apple. Fino ad allora installa con Sideloadly come prima. AltStore PAL esiste solo nell'UE, in Giappone e in Brasile.
+
+## [4.4.8] – 2026-12-23
+
+### Migliorato – App per iPhone con tutti i dettagli e un nuovo design
+- **Ogni scheda si apre:** Tempo di gioco, obiettivi, Free Packages, libreria, ore totali, allarme ed eventi Steam hanno ora ciascuno la propria pagina. Anche ogni gioco, con prezzo, durata, ProtonDB e i suoi obiettivi. Quelli segreti restano coperti finché non li tocchi. L'app Android ha le stesse pagine.
+- **Nuovo aspetto per iOS 27:** Le copertine si riempiono di colore dal basso fino all'obiettivo, i numeri grandi mostrano a colpo d'occhio che cosa succede, schede e pulsanti sono in Liquid Glass. Gli iPhone meno recenti, da iOS 17, hanno il vetro satinato.
+- **Anche fuori dall'app:** Attività in tempo reale sulla schermata di blocco e nella Dynamic Island, widget, comandi nel Centro di Controllo, Siri e Comandi Rapidi, vibrazione. Tutto si può disattivare o regolare nelle impostazioni.
+- **In tutta onestà:** Installati con Sideloadly, i widget mostreranno probabilmente solo un avviso invece dei numeri, perché al file non firmato manca il permesso di Apple per una cartella condivisa. Finora gli extra hanno girato solo nel simulatore di Apple, non su un vero iPhone.
 
 ## [4.4.7] – 2026-12-23
 

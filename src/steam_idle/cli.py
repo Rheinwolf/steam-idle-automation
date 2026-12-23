@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from . import __version__, config as cfg, folder_desk
+from . import __version__, config as cfg, folder_desk, playlists
 from .secret_box import SECRET_KEYS
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE, EXIT_NOT_RUNNING, EXIT_STEAM, EXIT_BUSY = 0, 1, 2, 3, 4, 5
@@ -437,7 +437,24 @@ def _serve_overrides(args) -> dict:
     found = {k: v for k, v in values.items() if v is not None}
     if args.exit_when_done:
         found["watch_for_new_games"] = False
+    if args.playlist is not None:
+        found["playlist_active"] = _playlist_id(args.playlist)
     return found
+
+
+def _playlist_id(wanted: str) -> str:
+    """``--playlist``: the name of a list, "paid" or "library"; an unknown name ends the command."""
+    key, lists = wanted.strip().casefold(), cfg.load_settings().playlists
+    for p in lists:
+        if key in (p["name"].casefold(), p["id"].casefold()):
+            return p["id"]
+    if key in ("paid", playlists.PAID):
+        return playlists.PAID
+    if key in ("", "library"):
+        return ""
+    names = ", ".join(p["name"] for p in lists) or "none"
+    err(f"No playlist is called {wanted!r}. Known: {names}; also: paid, library.")
+    raise SystemExit(EXIT_USAGE)
 
 
 def self_command() -> list[str]:
@@ -613,6 +630,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--hours", type=_positive, help="hours per game and run, 0 = no limit")
     p.add_argument("--target", type=_positive, help="idle each game up to this playtime in hours, 0 = no target")
     p.add_argument("--only", type=_appids, metavar="APPIDS", help="only these games, e.g. 440,570")
+    p.add_argument("--playlist", metavar="NAME",
+                   help='what Playtime takes: the name of a playlist, "paid" or "library"')
     p.add_argument("--duration", type=_positive, metavar="HOURS", help="end the server after so many hours")
     p.add_argument("--exit-when-done", action="store_true", help="end when nothing is left to do")
     p.add_argument("--wait-steam", type=_positive, metavar="MINUTES", help="wait so long for Steam, 0 = forever")

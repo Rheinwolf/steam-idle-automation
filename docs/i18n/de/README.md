@@ -326,7 +326,13 @@ steam-idle serve playtime
 | 4.4.5 | Viel weniger Arbeitsspeicher: Der Steam-Katalog liegt nur noch einmal im RAM, auf Wunsch nur sein aktiver Teil | ✅ |
 | 4.4.6 | Bei Steam übers Handy anmelden: Ein Tipp öffnet die Steam-App, Free Packages macht weiter | ✅ |
 | 4.4.7 | Schnellerer Start des Python-Programms: erst Fenster, Übersicht und laufende Spiele, der Rest nacheinander | ✅ |
-| 4.5.5 | Store-Suche nach günstigen Spielepaketen mit Preis pro neuem Spiel, markierte Spiele kommen zusammen in den Steam-Warenkorb | ✅ |
+| 4.4.8 | iPhone-App: Jede Karte und jedes Spiel öffnet eine Seite, iOS-27-Design, Live-Aktivität, Widgets, Siri; dieselben Seiten auf Android | ✅ |
+| 4.4.9 | iPhone-App heißt jetzt *Idle Remote*, Demo ohne PC, vorbereitet für TestFlight und AltStore PAL | ✅ |
+| 4.5.0 | Flüssiges neues Fenster des Python-Programms: Designs, Seiten und Listen reagieren sofort, laufende Spiele sind grün | ✅ |
+| 4.5.1 | Playlists mit bis zu 32 Lieblingsspielen, die laufen, bis du sie stoppst, und ein Modus nur für bezahlte Spiele | ✅ |
+| 4.5.2 | PC-Beleuchtung (RGB): Tastatur, Maus und Lüfter zeigen den farbigen Umlauf des Fensters | ✅ |
+| 4.5.3 | Spielzeit-Liste mit den Reitern Alle, Offen, Fertig und Übersprungen, immer live | ✅ |
+| 4.5.4 | Store-Suche nach günstigen Spielepaketen mit Preis pro neuem Spiel, markierte Spiele kommen zusammen in den Steam-Warenkorb | ✅ |
 
 ## Community
 
@@ -340,4 +346,4 @@ Dieses Projekt ist nur für die Nutzung mit **deinem eigenen** Steam-Konto gedac
 
 [MIT](../../../LICENSE) – der Lizenztext ist nur auf Englisch rechtsverbindlich.
 
-Das fertige Python-Programm enthält außerdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird deshalb zu den Bedingungen der GPLv3 weitergegeben. Der Quellcode in diesem Repository bleibt MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Das fertige Python-Programm enthält außerdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird deshalb zu den Bedingungen der GPLv3 weitergegeben. Der Quellcode in diesem Repository bleibt MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -186,6 +186,18 @@ push_open	Ouvrir le canal dans ntfy
 push_copied	Canal copié
 push_plain	Le canal est secret et n'est affiché que par la connexion chiffrée. Activez le chiffrement sur le PC ou lisez-le là-bas.
 push_twice	Les notifications de cette application pour ce PC ont été désactivées pour éviter les doublons.
+ios_app_name	Idle Remote – pour Steam
+ios_not_valve	Ce n'est pas un produit officiel de Valve. Steam est une marque de Valve Corporation.
+ios_what_title	Ce que fait cette app
+ios_what_text	C'est la télécommande du programme gratuit Steam Idle Automation sur votre propre PC. Le programme fait compter du temps de jeu par Steam sans que personne ne joue, peut débloquer des succès et récupérer des jeux gratuits. Cette app montre ce qu'il fait et le lance ou l'arrête.
+ios_terms_text	Les règles de Steam n'autorisent pas ce type d'automatisation. Steam peut restreindre votre compte. Vous l'utilisez à vos risques.
+ios_demo_start	Essayer la démo
+ios_demo_hint	Montre toutes les pages avec un PC fictif et des jeux inventés. Rien n'est envoyé à Steam ni à un vrai PC, et une seconde compte pour une minute.
+ios_demo_banner	Démo · données fictives
+ios_demo_pc	PC de démo
+ios_demo_done	Fait (seulement dans la démo)
+ios_privacy	Politique de confidentialité
+ios_source	Code source sur GitHub
 login_title	Connexion à Steam avec le téléphone
 login_plain	La connexion avec le téléphone ne fonctionne que par la liaison chiffrée. Activez le chiffrement de la télécommande sur le PC.
 login_needed	« %1$s » est déconnecté de Steam et Free Packages attend.
@@ -201,3 +213,133 @@ login_finishing	Confirmé. Le PC se connecte…
 login_done	Terminé, « %1$s » est de nouveau connecté à Steam.
 login_offline	Le PC n'arrive pas à joindre Steam et continue d'essayer.
 login_noapp	L'application Steam ne s'est pas ouverte. Installez-la, connectez-vous-y et réessayez.
+d_store	Page du magasin
+d_old_pc	Ton PC utilise encore la version %1$s. Mets-le à jour pour voir tous les détails ici.
+d_done_of	%1$d sur %2$d terminés
+d_of_n	sur %1$s
+d_games	jeux
+d_games_n	%1$d jeux
+d_hours	Heures au total
+d_tripwire	Fil d'alerte
+d_events	Événements Steam
+d_wait_own	En attente : tu joues toi-même
+d_wait_device	En attente : ton compte joue sur un autre appareil
+d_wait_schedule	Attend l’horaire prévu
+d_wait_steam	Attend Steam
+d_tw_ok	Steam compte correctement (%1$d jeux vérifiés)
+d_tw_bad	Steam compte moins que prévu
+d_tw_no_key	Nécessite une clé Steam Web API sur le PC
+d_tw_error	Steam n’a pas répondu à la dernière vérification
+d_tw_wait	La première vérification est en cours
+d_tw_off	Désactivé
+d_tw_idle	Vérifie dès que des jeux tournent
+d_tw_hint	Le PC compare sa propre horloge au temps de jeu indiqué par Steam. Si les deux s’écartent, tu le vois ici.
+d_ev_items	%1$d objets sur %2$d obtenus
+d_ev_none	Aucun événement en ce moment
+d_ev_dates	Dates
+d_rate	%1$d heures de jeu par heure
+d_schedule	Horaire
+d_sched_on	Autorisé jusqu’à
+d_sched_off	En pause jusqu’à
+d_stats	Statistiques
+d_perfect	Jeux terminés à 100 %%
+d_started	Commencés
+d_ach_avg	Moyenne
+d_played_sub	%1$s joués, %2$s jamais lancés
+d_buckets	Jeux par temps de jeu
+d_buckets_unit	Heures jouées
+d_nonstop	Joué sans pause
+d_days_n	%1$s jours
+d_two_weeks	Deux dernières semaines
+d_avg	Moyenne par jeu
+d_value	Valeur de la bibliothèque
+d_regular	Prix normal
+d_now	Prix du jour
+d_lowest	Prix le plus bas
+d_shame	Jamais joués
+d_per_hour	Prix par heure
+d_at_goal	Jeux à ton objectif de prix
+d_top	Les plus joués
+d_closest	Proches de l’objectif de prix
+d_worst	Heures les plus chères
+d_more	Afficher plus
+d_less	Afficher moins
+d_per_day	environ %1$s heures par jour
+d_goals	Prochains objectifs
+d_checked	Dernière vérification
+d_goal	Objectif
+d_left	Reste
+d_price	Prix
+d_paid	Tu as payé
+d_zero_at	Objectif de prix atteint à
+d_length	Durée de vie
+d_beat_main	Histoire principale
+d_beat_extra	Histoire et extras
+d_beat_full	Tout
+d_own	Ta propre valeur
+d_proton_native	Fonctionne nativement
+d_proton_platinum	Platine
+d_proton_gold	Or
+d_proton_silver	Argent
+d_proton_bronze	Bronze
+d_proton_borked	Ne fonctionne pas
+d_reports	%1$d rapports de joueurs
+d_kind_free	Jeu gratuit
+d_kind_app	Programme
+d_kind_family	De ta famille
+d_protected	%1$d sont protégés par Steam et ne peuvent pas être débloqués
+d_ach_all	Tous
+d_ach_got	Débloqués
+d_ach_open	À faire
+d_ach_hidden	Succès caché
+d_ach_none	Aucun succès ici
+d_tap_reveal	Touche pour révéler
+lv_title	Écran verrouillé et Dynamic Island
+lv_on	Afficher une activité en direct tant que le PC travaille
+lv_button	Bouton d’arrêt
+lv_clock	Horloge du prochain jeu
+lv_hint	Elle démarre quand tu ouvres l’app et reste jusqu’à huit heures. L’horloge avance seule ; les autres chiffres suivent quand iOS laisse l’app vérifier, en général quelques fois par heure.
+lv_sentence	%1$s en est à %2$d pour cent, %3$d jeux sur %4$d sont terminés.
+lv_left	Encore environ %1$s.
+lv_nothing	Rien ne tourne en ce moment.
+lv_old	À %1$s
+ios_haptic_strength	Force de la vibration
+w_title	Progression
+w_text	Où en est ton PC et quels jeux tournent.
+w_choice	Contenu affiché
+w_covers	Afficher les jaquettes
+w_open_once	Ouvre l’app une fois pour remplir le widget.
+w_no_group	Les widgets de l’écran d’accueil restent vides sur cet iPhone : cette copie de l’app a été signée sans dossier partagé. L’activité en direct, Siri et le centre de contrôle fonctionnent quand même.
+w_group_ok	Les widgets sont prêts : garde le doigt sur une zone libre de l’écran d’accueil et cherche cette app.
+in_part	Domaine
+in_on	Activé
+in_no_pc	Aucun PC n’est encore associé. Ouvre l’app et associes-en un.
+in_stop_all	Tout arrêter
+in_stop_all_text	Arrête le temps de jeu, les succès et les paquets gratuits sur le PC.
+in_switch_playtime	Activer ou couper le temps de jeu
+in_switch_free	Activer ou couper les paquets gratuits
+in_start_text	Démarre le temps de jeu, les succès ou les paquets gratuits sur le PC.
+in_start_sum	Démarrer %1$s
+in_stop_text	Arrête le temps de jeu, les succès ou les paquets gratuits sur le PC.
+in_stop_sum	Arrêter %1$s
+in_status	Où en est mon PC ?
+in_status_text	Dit ce qui est fait, ce qui tourne et combien de temps il reste.
+in_slots	Régler le nombre de jeux en même temps
+in_slots_text	Change le nombre de jeux qui cumulent du temps en même temps.
+in_number	Nombre
+in_game	Jeu
+in_open_game	Ouvrir un jeu
+in_open_game_text	Ouvre la page d’un jeu dans l’app.
+in_start_playtime	Démarrer le temps de jeu
+in_stop_playtime	Arrêter le temps de jeu
+say_status	Où en est %1$s
+say_status2	État de %1$s
+say_start	Démarre le temps de jeu avec %1$s
+say_start2	Démarre %1$s
+say_stop	Arrête le temps de jeu avec %1$s
+say_stop_all	Arrête tout avec %1$s
+say_stop_all2	Arrête %1$s
+say_game	Ouvre un jeu dans %1$s
+lv_stop	Tout arrêter
+in_start	Démarrer
+in_stop	Arrêter

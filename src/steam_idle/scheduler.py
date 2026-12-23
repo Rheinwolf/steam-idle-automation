@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import family, handoff, licence, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -284,8 +284,10 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
                  *, random_seed: Optional[int] = None) -> Selection:
     selection = Selection()
     excluded = set(settings.excluded)
+    only = playlists.pool(settings)
+    ranks = playlists.ranks(settings)
     for game in games:
-        if not passes_filter(game, settings):
+        if (only is not None and game.appid not in only) or not passes_filter(game, settings):
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in done and not playtime_decides(settings):
             selection.skipped[SKIP_DONE].append(game)
@@ -306,7 +308,7 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     # Default: games closest to the target first, so they are finished soonest
     # (least played first in endless mode). The user can pick another order.
     selection.todo.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
-                                                        random_seed=random_seed))
+                                                        random_seed=random_seed, ranks=ranks))
     return selection
 
 
@@ -317,7 +319,7 @@ def playtime_decides(settings: Settings) -> bool:
     Steam still reports less than the target. It would show as "open" in the table but
     be skipped silently at the start. With a target, only ``at_target`` counts.
     """
-    return settings.skip_above_hours > 0 or own_targets(settings)
+    return playlists.ignores_done(settings) or settings.skip_above_hours > 0 or own_targets(settings)
 
 
 def at_target(game: Game, settings: Settings) -> bool:
@@ -327,13 +329,17 @@ def at_target(game: Game, settings: Settings) -> bool:
 
 
 def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Settings,
-                      order: Optional[str] = None, *, random_seed: Optional[int] = None) -> tuple:
+                      order: Optional[str] = None, *, random_seed: Optional[int] = None,
+                      ranks: Optional[Mapping[int, int]] = None) -> tuple:
     """Return one sort key for both the Playtime queue and the overview table.
 
     ``least_left`` (default) puts the games with the least time left to the target
     first, ``most_left`` the opposite. Without a target (endless mode or only
     ``hours_per_game``) "time left" means "least played first".
+    ``ranks`` (AppID -> place) is the order of a playlist and beats all of them.
     """
+    if ranks is not None:
+        return (ranks.get(appid, len(ranks)), name.lower(), appid)
     mode = normalize_playtime_order(settings.playtime_order if order is None else order)
     low = name.lower()
     if mode == PT_ORDER_NAME_ASC:
@@ -1214,8 +1220,9 @@ class Scheduler:
         """Sort waiting Playtime games by the chosen order (caller holds the lock)."""
         if self.fixed_seconds is not None:
             return
+        ranks = playlists.ranks(self.settings)
         self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, self.settings,
-                                                          random_seed=self.playtime_seed))
+                                                          random_seed=self.playtime_seed, ranks=ranks))
 
     def retarget(self, games: Iterable[Game]) -> tuple[int, int]:
         """Apply a target change (mode, hours, price goal) to a running Playtime run.
@@ -1226,13 +1233,17 @@ class Scheduler:
         out. Running games whose run time changes are stopped and put back at the
         front of the queue with the time they ran credited; they restart at once with
         the new time left, or count as finished when they already reached the new
-        target. Returns ``(restarted, waiting)``.
+        target. Running games that a playlist chosen meanwhile does not contain just leave
+        the run, unless they were started by hand. Returns ``(restarted, waiting)``.
         """
-        if self.mode != MODE_IDLE or self.fixed_seconds is not None:
+        if self.mode != MODE_IDLE or self.fixed_seconds is not None or playlists.waits_for_prices(self.settings):
             return 0, len(self.pending)
         by_id = {g.appid: g for g in games}
         restart: list[Job] = []
+        only = playlists.pool(self.settings)
         with self._lock:
+            leaving = [j for j in self.jobs
+                       if only is not None and j.game.appid not in only and j.game.appid not in self._by_hand]
             running_ids = {j.game.appid for j in self.jobs}
             candidates = [g for g in by_id.values() if g.appid not in running_ids]
             for g in self.pending:  # keep extra AppIDs and other titles queued outside the library
@@ -1241,10 +1252,13 @@ class Scheduler:
             sel = select_games(candidates, self.done, self.settings, random_seed=self.playtime_seed)
             chosen = {g.appid for g in sel.todo}
             self.pending = [g for g in self.pending if g.appid in self._by_hand and g.appid not in chosen
-                            and family.held(g.appid)] + sel.todo
+                            and (family.held(g.appid) or (only is not None and g.appid not in only))] + sel.todo
             self._seen_appids.update(g.appid for g in self.pending)
+            gone = {j.game.appid for j in leaving}
+            self._requeue -= gone
+            self._seen_appids -= gone
             for job in self.jobs:
-                if job.state == "starting":
+                if job.state == "starting" or job.game.appid in gone:
                     continue
                 credited = replace(job.game, playtime_minutes=job.game.playtime_minutes + int(job.elapsed() // 60))
                 new_seconds = run_seconds(job.game, self.settings)
@@ -1253,12 +1267,12 @@ class Scheduler:
                         or lacks_price(credited, self.settings):
                     restart.append(job)
             self._requeue.update(j.game.appid for j in restart)
-            self.total = self.finished + len(self.jobs) + len(self.pending)
+            self.total = self.finished + len(self.jobs) - len(leaving) + len(self.pending)
             self._sort_playtime_pending()
-        for job in restart:
+        for job in (*restart, *leaving):
             job.request_stop()
         dlog_info("sched", f"Retarget mode={getattr(self.settings, 'target_mode', 'hours')} "
-                           f"restart={len(restart)} waiting={len(self.pending)}")
+                           f"restart={len(restart)} leaving={len(leaving)} waiting={len(self.pending)}")
         self._wake.set()
         self._notify()
         return len(restart), len(self.pending)
@@ -1452,7 +1466,7 @@ class Scheduler:
                         # a live target change made this game finished (or no longer wanted)
                         self.history.append((game.name, "finished", "target"))
                         self.finished += 1
-                        if self.remember and at_target(game, self.settings):
+                        if self.remember and at_target(game, self.settings) and not playlists.ignores_done(self.settings):
                             self.done.add(game.appid)
                         if self.on_cleanup is not None:
                             self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
@@ -1484,7 +1498,7 @@ class Scheduler:
                     elif self.mode == MODE_ACHIEVEMENTS:
                         complete = job.achievements_remaining in (None, 0)
                     else:
-                        complete = reaches_target(job.game, self.settings)
+                        complete = reaches_target(job.game, self.settings) and not playlists.ignores_done(self.settings)
                     if self.remember and complete:
                         self.done.add(job.game.appid)
                         try:

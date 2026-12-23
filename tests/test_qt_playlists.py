@@ -1,0 +1,133 @@
+"""v4.5.1: playlists and "paid games only" in the Qt window, with real worker processes."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import test_qt_stop_all as window  # noqa: E402 - its real window with a stand-in for Steam
+
+from steam_idle import playlists as pl, price_target, steam_state  # noqa: E402
+from steam_idle.library import Game  # noqa: E402
+
+
+@unittest.skipUnless(window.HAVE_QT and window.CC and sys.platform != "win32", "needs PySide6 and a C compiler")
+class QtPlaylistTests(unittest.TestCase):
+    setUpClass = classmethod(window.QtStopTests.setUpClass.__func__)
+    tearDownClass = classmethod(window.QtStopTests.tearDownClass.__func__)
+    pump, on_engine, _close = window.QtStopTests.pump, window.QtStopTests.on_engine, window.QtStopTests._close
+
+    def setUp(self) -> None:
+        library = [Game(480, "Space", 540), Game(570, "Free one", 5400, "free"), Game(730, "Shooter", 30000, "free"),
+                   Game(620, "Portal", 1200), Game(400, "Gone from the store", 180)]
+        store = {480: price_target.StorePrice(999, 999), 620: price_target.StorePrice(999, 1999), 400: price_target.StorePrice()}
+        for name, value in (("steam_idle.headless.fetch_library", lambda *a, **k: list(library)),
+                            ("steam_idle.headless.price_target.refresh_prices", lambda *a, **k: store)):
+            p = mock.patch(name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.addCleanup(pl.set_paid, None)
+        window.QtStopTests.setUp(self)
+        self.s.excluded, self.s.watch_for_new_games = [730], False
+        self.s.hours_per_game = self.s.skip_above_hours = 0.0
+        self.engine._library_file, self.engine.steam = (lambda: self.dll), list(steam_state.READY)[0]
+        self.win.live.load(False, silent=True)
+        self.assertTrue(self.pump(10, lambda: self.engine.games is not None and not self.engine.loading))
+
+    def running(self) -> set[int]:
+        run = self.engine.runners.get("playtime")
+        return {j.appid for j in run.snapshot().running} if run is not None else set()
+
+    def wait_for(self, want: set[int]) -> None:
+        self.assertTrue(self.pump(30, lambda: self.running() == want), (self.running(), want))
+
+    def make(self, *games: int) -> str:
+        from steam_idle.qt_ui import playlists_dialog as pd
+        with mock.patch.object(pd, "ask_name", lambda _w, _s: "Favourites"):
+            return pd.create(self.win, games)
+
+    def test_one_button_starts_the_list_until_stopped(self) -> None:
+        from steam_idle.qt_ui import playlists_dialog as pd
+        ident = self.make(620, 730, 570)
+        page = pd.open_playlists(self.win)
+        page.shown = ident
+        page.refresh()
+        self.assertEqual([r.state for r in page.mine.model.rows()], ["ok", "excluded", "ok"])
+        page.start_btn.click()
+        self.wait_for({620, 570})
+        self.assertEqual({j.seconds for j in self.engine.runners["playtime"].jobs}, {0})
+        self.assertIn("Favourites", self.win.overview.what.currentText())
+        self.assertEqual((self.win.overview.slots.value(), self.win.overview.slots.isEnabled()), (32, False))
+        self.assertTrue(self.pump(10, lambda: page.mine.model.rows()[0].state == "running"))
+        page.mine.select(lambda r: r.appid == 570)
+        page._remove()                                  # changes count at once
+        page.query.setText("space")
+        self.pump(0.3)
+        self.assertEqual([g.appid for g in page.found.model.rows()], [480])
+        page.found.activated.emit(page.found.model.rows()[0])
+        self.wait_for({620, 480})
+        self.win.stopper.items["stop"].clicked.emit(True)       # the big button ends a playlist as well
+        self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
+        self.assertEqual(self.engine.done, set())
+        page.close()
+
+    def test_paid_games_only_and_back(self) -> None:
+        box = self.win.overview.what
+        box.setCurrentIndex(box.findData(pl.PAID))
+        self.win.flush()
+        self.win.overview.toggle_run("playtime")
+        self.wait_for({480, 620})
+        self.assertTrue(self.win.overview.slots.isEnabled())
+        box.setCurrentIndex(0)
+        self.win.flush()
+        self.wait_for({480, 620, 400, 570})
+        self.win.live.stop_mode("playtime")
+        self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
+
+    def test_deleting_the_running_list_stops_it(self) -> None:
+        from steam_idle.qt_ui import playlists_dialog as pd
+        ident = self.make(480)
+        page = pd.open_playlists(self.win)
+        page.shown = ident
+        page.refresh()
+        page._start()
+        self.wait_for({480})
+        asked = []
+        with mock.patch.object(pd, "ask", lambda _w, text, _t="": not asked.append(text)):
+            page._delete()
+        self.win.flush()
+        self.assertIn("running right now", asked[0])
+        self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
+        self.assertEqual((self.s.playlists, self.s.playlist_active), ([], ""))
+        page.close()
+
+    def test_options_and_menu(self) -> None:
+        from steam_idle.qt_ui import playlists_dialog as pd
+        ident = self.make()
+        page = pd.open_playlists(self.win)
+        page.shown = ident
+        page.refresh()
+        page.goal.setCurrentIndex(pl.GOALS.index("each"))
+        page.hours.setValue(2.5)
+        page.order.setCurrentIndex(1)
+        p = self.s.playlists[0]
+        self.assertEqual((p["goal"], p["hours"], p["order"], p["games"]), ("each", 2.5, "app", []))
+        page._fill()
+        self.assertEqual(self.s.playlists[0]["games"], [570, 620, 480, 400])        # most played, nothing excluded
+        page.mine.select(lambda r: r.appid == 480)
+        page._move(-1)
+        page._move(-1)
+        self.assertEqual(self.s.playlists[0]["games"], [480, 570, 620, 400])
+        menu = pd.menu(self.win, self.win, 480)
+        self.assertEqual([a.text() for a in menu.actions()][0], "Favourites (4)")
+        menu.actions()[0].trigger()
+        self.assertEqual(self.s.playlists[0]["games"], [570, 620, 400])
+        page.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

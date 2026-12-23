@@ -4,11 +4,54 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [4.5.5] – 2026-12-23
+## [4.5.4] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Nowość – Filtrowanie listy czasu gry
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages. W oknie klasycznym i nowym.
+- **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Nowość – Podświetlenie komputera w kolorach okna
+- **Klawiatura, mysz, wentylatory i pamięć biorą udział:** pokazują te same ruchome kolory co krążące światło okna, w tym samym rytmie. Powolna kometa płynie od diody do diody, zamiast przeskakiwać.
+- **Dwie drogi, nic do instalowania:** przez OpenRGB, jeśli już go używasz (włącz tam „SDK Server”), w przeciwnym razie przez dynamiczne oświetlenie Windows, które działa tylko, gdy okno jest na wierzchu.
+- **Poprzednie podświetlenie wraca:** po wyłączeniu opcji, po zamknięciu programu, a po awarii przy następnym uruchomieniu. Kolory nigdy nie są zapisywane w pamięci urządzeń.
+- **Domyślnie wyłączone, z wieloma opcjami:** efekt, kolory, kierunek, tempo, jasność, jedno światło przez wszystkie urządzenia albo całe okrążenie na każdym, tylko gdy działają gry, i pole wyboru dla każdego urządzenia. W obu oknach.
+- Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Ulepszono – Nowe okno działa płynnie
+- **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.
+- **Biegnące światło:** wolna kometa sunie teraz równomiernie, zamiast poruszać się skokami.
+- **Listy:** wszystkie uruchomione gry są zielone. Kliknięcie w puste miejsce usuwa zaznaczenie, a zaznaczenie zostaje przy swojej grze, gdy lista się skraca lub wydłuża. Enter otwiera zaznaczoną grę, menu gry informuje o brakującej licencji, a skopiowanie AppID jest potwierdzane.
+- **Testy:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
 
 ## [4.4.7] – 2026-12-23
 

@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import beat_times, cleanup, family, safe_store, slot_share, unlock_pacing
+from . import beat_times, cleanup, family, playlists, safe_store, slot_share, unlock_pacing
 from .debug_log import dlog_info, dlog_warn
 
 STEAMID64_BASE = 76561197960265728
@@ -70,7 +70,7 @@ PART_KEYS = {
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
                    *unlock_pacing.DEFAULTS, *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")),
-                   *slot_share.DEFAULTS),
+                   *slot_share.DEFAULTS, *playlists.KEYS),
     PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
                    "include_apps", "include_extra", "collections_auto_rules", *family.DEFAULTS),
 }

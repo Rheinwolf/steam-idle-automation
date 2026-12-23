@@ -9,6 +9,7 @@ struct SIARemoteApp: App {
     init() {
         L10n.setUp()
         Background.register()
+        LiveKeeper.hook()
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
     }
 
@@ -17,6 +18,10 @@ struct SIARemoteApp: App {
             RootView()
                 .environment(model)
                 .onAppear { model.start() }
+                .onOpenURL { model.follow($0) }
+                #if DEBUG
+                .task { await Rehearsal.run(model) }
+                #endif
         }
         .onChange(of: phase) { _, p in
             if p == .background && model.pcs.contains(where: { $0.notify }) { Background.schedule() }
@@ -31,19 +36,35 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound])
     }
+
+    /// A tap on a notification opens the page it is about.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let link = (response.notification.request.content.userInfo["route"] as? String).flatMap(URL.init(string:))
+        Task { @MainActor in
+            if let link { AppModel.running?.follow(link) }
+            completionHandler()
+        }
+    }
 }
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
         let p = model.prefs
         let design = Design(p)
+        let demo = model.openId == Demo.id
         ZStack(alignment: .bottom) {
             Backdrop(style: p.background, speed: p.backgroundSpeed, accent: design.accent,
-                     art: model.status?.active.first?.headerURL)
+                     art: !p.showCovers ? nil : model.status?.active.first?.headerURL)
             if model.openId != nil {
-                RemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                RemoteView()
+                    .safeAreaInset(edge: .top, spacing: 0) { if demo && width != .regular { DemoBanner() } }
+                    // on an iPad the tabs sit in the middle of the top, so the banner moves next to the share button
+                    .overlay(alignment: .topTrailing) { if demo && width == .regular { DemoBanner().padding(.top, 8).padding(.trailing, 76) } }
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 PCListView().transition(.move(edge: .leading).combined(with: .opacity))
             }
@@ -57,3 +78,23 @@ struct RootView: View {
         .preferredColorScheme(p.scheme == "light" ? .light : (p.scheme == "system" ? nil : .dark))
     }
 }
+
+#if DEBUG
+/// Only in test builds: `SIA_DEMO=1` opens the demo, `SIA_PAIR=<link of the PC>` pairs at start and `SIA_ROUTE=steamidle://game/440` opens a page,
+/// so the simulator can take pictures of every page without a finger (packaging/ios_screenshots.sh).
+@MainActor
+enum Rehearsal {
+    static func run(_ model: AppModel) async {
+        let env = ProcessInfo.processInfo.environment
+        if env["SIA_DEMO"] != nil { await model.openDemo() }
+        if let link = env["SIA_PAIR"], model.openId == nil {
+            _ = await model.pair(Pairing.parse(link))
+            if model.openId == nil, let pc = model.pcs.first { await model.open(pc.id) }
+        }
+        if let route = env["SIA_ROUTE"].flatMap(URL.init(string:)) {
+            try? await Task.sleep(for: .seconds(1.5))
+            model.follow(route)
+        }
+    }
+}
+#endif

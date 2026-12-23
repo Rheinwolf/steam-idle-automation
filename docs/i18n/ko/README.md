@@ -321,7 +321,13 @@ steam-idle serve playtime
 | 4.4.5 | 메모리 대폭 절약: Steam 카탈로그가 RAM에 한 번만, 원하면 사용 중인 부분만 남습니다 | ✅ |
 | 4.4.6 | 휴대폰에서 Steam 로그인: 한 번 누르면 Steam 앱이 열리고 Free Packages가 계속됩니다 | ✅ |
 | 4.4.7 | Python 프로그램의 더 빠른 시작: 창, 개요, 실행 중인 게임 먼저, 나머지는 하나씩 | ✅ |
-| 4.5.5 | 새 게임당 가격으로 저렴한 게임 패키지를 검색하고, 표시한 게임을 한꺼번에 Steam 장바구니에 담기 | ✅ |
+| 4.4.8 | iPhone 앱: 모든 카드와 게임이 페이지를 열고, iOS 27 디자인, 실시간 현황, 위젯, Siri. Android에도 같은 페이지 | ✅ |
+| 4.4.9 | iPhone 앱 이름이 이제 *Idle Remote*, PC 없는 데모, TestFlight와 AltStore PAL 준비 | ✅ |
+| 4.5.0 | Python 프로그램의 부드러운 새 창: 디자인, 페이지, 목록이 바로 반응하고 실행 중인 게임은 초록색으로 표시 | ✅ |
+| 4.5.1 | 멈출 때까지 실행되는 최대 32개 게임의 플레이리스트와 유료 게임만 모드 | ✅ |
+| 4.5.2 | PC 조명(RGB): 키보드, 마우스, 팬이 창의 회전 조명을 보여 줌 | ✅ |
+| 4.5.3 | 플레이 시간 목록에 전체, 남음, 완료, 건너뜀 탭 추가, 항상 실시간 | ✅ |
+| 4.5.4 | 새 게임당 가격으로 저렴한 게임 패키지를 검색하고, 표시한 게임을 한꺼번에 Steam 장바구니에 담기 | ✅ |
 
 ## 커뮤니티
 
@@ -335,4 +341,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -15,6 +15,9 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 - gier, które wciąż można **zwrócić** (ochrona zwrotu, patrz niżej),
 - gier pominiętych prawym kliknięciem.
 
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages. W oknie klasycznym i nowym. (4.5.3)
+- **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
+
 ## Cel i limity
 
 | Ustawienie | Znaczenie |
@@ -40,6 +43,21 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Domyślnie wyłączone, wszystko można ustawić:** liczba miejsc, która gra ustępuje (domyślnie najdalsza od celu), od ilu czekających gier, ochrona gier prawie ukończonych, po jakim czasie miejsce wraca oraz osobny limit dla powolnego odblokowywania. Kilka gier z osiągnięciami naraz pożycza tyle samo miejsc. Wstrzymane gry ruszają pierwsze (`slot_share*` w `config.json`).
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
+
+## Playlisty i tylko płatne gry (4.5.1)
+
+Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działają, dopóki ich nie zatrzymasz. Steam nie liczy więcej niż 32 gier naraz.
+
+- **Playlisty:** włóż do 32 ulubionych gier na listę z własną nazwą, naciśnij jeden przycisk, a będą działać, dopóki ich nie zatrzymasz. List może być dowolnie wiele; kliknięcie gry prawym przyciskiem dodaje ją do jednej z nich.
+- **Tylko płatne gry:** czas gry obejmuje wtedy tylko gry, które mają cenę, na Steam lub wpisaną przez ciebie. Darmowe gry, tytuły bez ceny i gry pożyczone od rodziny zostają na zewnątrz.
+- **Ty decydujesz:** zamiast działać do zatrzymania, lista może też dojść do określonej liczby godzin na grę. Kolejność, liczbę gier naraz i listę wykluczeń ustawiasz osobno dla każdej listy. Możesz przełączać także wtedy, gdy gry działają.
+- **Co działa:** *Cała biblioteka* / *Tylko płatne gry* / *Playlisty* → *Edytuj playlisty …* → *Uruchom teraz*
+- **Jak długo:**
+  - aż zatrzymasz
+  - aż każda gra będzie mieć X h
+  - X h na grę, potem koniec
+  - cel z ustawień
+- **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
 
 ## Sam uruchamiasz 33. grę (4.4.2)
 

@@ -52,6 +52,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stop_quit_server` | on | Chiudi anche una modalità server in background |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizza l'illuminazione del PC con l'app. Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub. |
+| `rgb_source` | `auto` | Connessione: `auto` = Automatico: OpenRGB, altrimenti Windows, `openrgb` = Solo OpenRGB, `windows` = Solo l'illuminazione dinamica di Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Indirizzo del server OpenRGB / Porta del server OpenRGB |
+| `rgb_effect` | `app` | Effetto: `app` = Come nella finestra, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colori: `app` = Come nella finestra, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Come si distribuisce la luce: `device` = Ogni dispositivo mostra un giro completo, `chain` = Una luce attraversa tutti i dispositivi, `same` = Tutte le lampade dello stesso colore |
+| `rgb_when` | `always` | Quando il PC si illumina: `always` = Sempre, `window` = Solo quando questa finestra è in primo piano, `games` = Solo mentre sono in corso dei giochi |
+| `rgb_brightness` | 100 | Luminosità (percento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Secondi per giro (0 = come nella finestra) / Immagini al secondo (30 consigliato) |
+| `rgb_reverse` / `rgb_restore` | no / sì | Gira al contrario / Ripristina poi l'illuminazione precedente |
+| `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
 | `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `slot_share_total` | 32 | Posti per entrambe le modalità insieme (1–32) |
 | `slot_share_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
 | `slot_share_same_game` | sì | Se il gioco in attesa è già in esecuzione, usa il proprio posto |
+| `playlist_active` | `""` | Cosa gira (4.5.1): `""` = Tutta la libreria / `@paid` = Solo giochi a pagamento / `id` = Playlist |
+| `playlists` | `[]` | Playlist: `name`, `games` (≤ 32), `goal` = `endless` (finché non lo fermi) / `total` (finché ogni gioco ha X h) / `each` (X h per gioco, poi stop) / `app` (obiettivo delle impostazioni), `hours`, `parallel` (Giochi insieme (0 = automatico)), `order` = `list` (come in questa lista) / `app` (come scelto sopra la libreria), `excluded` (Avvia anche i giochi della lista di esclusione) |
+| `playlist_paid` | `goal: app` | Solo giochi a pagamento: `goal`, `hours`, `parallel`, `unsold` (Anche giochi che Steam non vende più (prezzo ignoto)) |
 | `slot_share_resume` | `first` | I giochi in pausa riprendono: `first` = per primi, prima di tutti gli altri / `queue` = nell'ordine normale |
 | `slot_share_batch` | 1 | Fai posto quando attendono tanti giochi |
 | `slot_share_wait_minutes` | 60 | … o dopo tanti minuti di attesa (0 = mai) |
@@ -306,19 +320,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (4.3.3) |
 | `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (4.3.3) |
 | `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (4.3.3) |
-| `bundles_auto` | sì | Ricarica da solo quando l'elenco è troppo vecchio (4.5.5) |
-| `bundles_cache_hours` | 24 | Troppo vecchio dopo (ore) (4.5.5) |
-| `bundles_full_days` | 14 | Ripassa tutti i numeri dopo (giorni) (4.5.5) |
-| `bundles_pause_ms` | 500 | Pausa tra due domande (ms) (4.5.5) |
-| `bundles_limit` | 5000 | Righe mostrate al massimo (0 = tutte, consigliato 5000) (4.5.5) |
-| `bundles_double` | store | Doppio clic (4.5.5) |
-| `cart_max_items` | 50 | Al massimo per clic (4.5.5) |
-| `cart_batch` | 10 | Inviati insieme (4.5.5) |
-| `cart_pause_ms` | 1000 | Pausa tra due invii (ms) (4.5.5) |
-| `cart_confirm` | sì | Mostra prima l'elenco con i prezzi di oggi (4.5.5) |
-| `cart_warn_total` | 50 | Chiedi ancora oltre (€, 0 = mai) (4.5.5) |
-| `cart_unmark` | sì | Poi togli i segni (4.5.5) |
-| `cart_open` | browser | Dopo (4.5.5) |
+| `bundles_auto` | sì | Ricarica da solo quando l'elenco è troppo vecchio (4.5.4) |
+| `bundles_cache_hours` | 24 | Troppo vecchio dopo (ore) (4.5.4) |
+| `bundles_full_days` | 14 | Ripassa tutti i numeri dopo (giorni) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pausa tra due domande (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Righe mostrate al massimo (0 = tutte, consigliato 5000) (4.5.4) |
+| `bundles_double` | store | Doppio clic (4.5.4) |
+| `cart_max_items` | 50 | Al massimo per clic (4.5.4) |
+| `cart_batch` | 10 | Inviati insieme (4.5.4) |
+| `cart_pause_ms` | 1000 | Pausa tra due invii (ms) (4.5.4) |
+| `cart_confirm` | sì | Mostra prima l'elenco con i prezzi di oggi (4.5.4) |
+| `cart_warn_total` | 50 | Chiedi ancora oltre (€, 0 = mai) (4.5.4) |
+| `cart_unmark` | sì | Poi togli i segni (4.5.4) |
+| `cart_open` | browser | Dopo (4.5.4) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono
