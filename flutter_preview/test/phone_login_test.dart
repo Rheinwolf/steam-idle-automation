@@ -215,7 +215,10 @@ void main() {
       expect(desk.answer(true)['url'], url1);
       steam.complete(fine);
       await pumpEventQueue();
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      // the login is written to disk: a slow computer needs longer, a fast one does not wait
+      for (var i = 0; i < 200 && desk.answer(true)['state'] != 'done'; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
       expect((desk.answer(true)['state'], desk.answer(true)['url'], cookies.$1), ('done', '', 'sid'));
       expect(await QrLogin.load('${dir.path}/p'), token());
       expect(log.join(), isNot(contains('s.team')));

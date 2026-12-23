@@ -404,6 +404,10 @@ class MainWindow(FluentWindow):
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
         self.glow.configure(settings)
+        rgb = self.live.engine.rgb           # the PC lighting follows the light in the window
+        rgb.phase = lambda: self.glow.phase if self.glow.running else None
+        QApplication.instance().applicationStateChanged.connect(
+            lambda state: setattr(rgb, "front", state == Qt.ApplicationState.ApplicationActive))
         self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
         self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))

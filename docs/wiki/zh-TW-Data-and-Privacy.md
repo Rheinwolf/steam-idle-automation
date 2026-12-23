@@ -29,6 +29,7 @@
 | `free_live.json` (1.8.4) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `phone_push.json` (1.8.8) | 待傳送的推播訊息、今日計數和離線警報的時間 |
 | `morning_report.json` (1.9.6) | 用於早安報告的遊戲庫快照，以及上一份報告 |
+| `rgb_restore.json` (2.0.9) | 原來的電腦燈光，以便恢復；僅在程式控制燈光期間存在 |
 | `steam_login_profile/phone_login.json` (2.0.3) | 用手機登入 Steam： 加密保存此登入並自動續期 |
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |

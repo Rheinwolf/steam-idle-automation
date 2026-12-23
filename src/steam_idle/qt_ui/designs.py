@@ -69,8 +69,9 @@ def rgb(color: str) -> RGB:
     return int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16)
 
 
-def glow_palette(settings) -> list[RGB]:
-    kind = settings.qt_glow_colors
+def glow_palette(settings, kind: str | None = None) -> list[RGB]:
+    """Colours of the running light; ``kind`` = another choice than the one in the settings."""
+    kind = kind or settings.qt_glow_colors
     if kind == "rainbow":
         out = []
         for i in range(8):

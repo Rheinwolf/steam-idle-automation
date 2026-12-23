@@ -29,6 +29,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `free_live.json` (1.8.4) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `phone_push.json` (1.8.8) | messaggi push in attesa, conteggio di oggi e ora dell'allarme offline |
 | `morning_report.json` (1.9.6) | Immagine della tua libreria per il rapporto del buongiorno e l'ultimo rapporto |
+| `rgb_restore.json` (2.0.9) | La precedente illuminazione del PC, per poterla ripristinare; presente solo finché il programma la controlla |
 | `steam_login_profile/phone_login.json` (2.0.3) | Accesso a Steam con il telefono: Conserva questo accesso cifrato e rinnovalo da solo |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |

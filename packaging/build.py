@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import importlib.util
 import os
 import platform
 import plistlib
@@ -121,6 +122,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         cmd.append("--windowed")
     if sys.platform == "win32":
         cmd += ["--add-data", f"{ICON_ICO}{os.pathsep}assets"]
+        if importlib.util.find_spec("winrt") is not None:   # PC lighting (rgb_windows.py), with its licence text
+            cmd += ["--copy-metadata", "winrt-runtime"]
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
         cmd += ["--icon", str(ICON_ICO)]
     elif sys.platform == "darwin":
