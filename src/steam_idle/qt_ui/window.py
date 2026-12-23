@@ -33,6 +33,7 @@ from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
 from .media_page import MediaPage
 from .overview_page import OverviewPage
+from .restyle import Restyler
 from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
@@ -335,6 +336,7 @@ class MainWindow(FluentWindow):
         self.setMinimumSize(min(900, room.width()), min(600, room.height()))
         self._wheel = 0.0            # part of a notch of Ctrl + wheel
         self._save_timer = QTimer(self, singleShot=True, interval=500)
+        self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
         self.live = Live(settings, self)
@@ -640,12 +642,12 @@ class MainWindow(FluentWindow):
             update_tools.set_mode(self.settings, value)
             self._changed.add("update_auto_download")
         if attr in ("qt_theme", "qt_design"):
-            setTheme(THEMES.get(designs.mode(self.settings), Theme.AUTO))
+            self.restyler.set(theme=THEMES.get(designs.mode(self.settings), Theme.AUTO))
             self.apply_mica()
         elif attr in ("qt_bg1", "qt_bg2"):
             self.apply_mica()
         elif attr == "qt_accent":
-            setThemeColor(QColor(value))
+            self.restyler.set(color=value)
         elif attr == "qt_mica":
             self.apply_mica()
         elif attr == "qt_font_scale":
