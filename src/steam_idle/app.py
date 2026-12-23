@@ -98,7 +98,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -670,12 +670,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
         self.tabs.add(self.store_search_tab, text=t("ss_tab"))
+        self.inventory_frame = ttk.Frame(self.tabs, padding=14)     # v4.3.6
+        self.tabs.add(self.inventory_frame, text=t("mk_tab_items"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
         self._build_store_search(self.store_search_tab)
+        self.inventory_page = inventory_tab.InventoryTab(self, self.inventory_frame)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -5423,6 +5426,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                     self._savetab_scan()
             elif self.tabs.select() == str(self.store_search_tab):
                 self._ss_on_tab_shown()
+            elif self.tabs.select() == str(self.inventory_frame):
+                self.inventory_page.shown()
             elif self._settings_tab_open():
                 self._refresh_profile_status()
                 self._refresh_cache_overview(live=True)

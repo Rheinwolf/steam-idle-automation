@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (4.3.4) |
 | `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (4.3.4) |
 | `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (4.3.4) |
+| `inventory_filter` | {} | 篩選 (4.3.6) |
+| `inventory_protect` | [] | 保護 / 取消保護 (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「全部出售」包括 (4.3.6) |
+| `inventory_keep_copies` | 0 | 每種物品保留的數量 (4.3.6) |
+| `inventory_keep_foil` | off | 永不出售閃亮卡片 (4.3.6) |
+| `inventory_min_price` | 0.03 | 買家支付的最低價格 (4.3.6) |
+| `inventory_review_above` | 2.0 | 高於此價格只能逐件出售（0 = 關閉） (4.3.6) |
+| `inventory_daily_items` | 0 | 每天最多件數（0 = 不限） (4.3.6) |
+| `inventory_daily_value` | 0.0 | 每天最多金額（0 = 不限） (4.3.6) |
+| `inventory_fresh_hours` | 6 | 出售前重新查詢早於以下時間的價格（小時） (4.3.6) |
+| `inventory_autoload` | on | 開啟此頁面時載入物品庫 (4.3.6) |
+| `inventory_autoprice` | off | 載入後立即查詢價格 (4.3.6) |
+| `inventory_skip_games` | "" | 不載入這些遊戲的物品庫（AppID） (4.3.6) |
+| `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (4.3.6) |
+| `inventory_double` | market | 按兩下 (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

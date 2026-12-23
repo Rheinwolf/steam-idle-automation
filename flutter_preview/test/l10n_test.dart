@@ -99,6 +99,9 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ss_options')));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const ValueKey('ss_sort')), findsOneWidget);
+      // v4.3.6: the inventory without a login
+      await tester.tap(find.byIcon(Icons.inventory_2_rounded).first);
+      await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(find.text(tr('Spielzeit')).first);
       await tester.pump(const Duration(milliseconds: 300));
       for (final tab in ['Achievements', 'Free Packages', 'Statistik', 'Themes & Settings', 'Spielzeit']) {

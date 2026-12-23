@@ -20,6 +20,13 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 - **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
 
+### Inventory as a page of its own (4.3.6)
+- **Everything in one list:** the new *Inventory* page in the main window shows all your Steam inventories together: cards, backgrounds, emoticons, booster packs and the items of your games. Each with its value after Steam's fees, as a list or summed up by game, with filters for game, kind, state and price.
+- **Clear it all out:** *Sell everything shown* offers whatever your filter leaves. Before that you see every item, the number of pieces and what you get after the fees; without your yes nothing is sold. Depending on the account Steam then wants each listing confirmed in its phone app. The program tells you so, but cannot do it for you.
+- **Favourites stay safe:** *Protect / unprotect* keeps an item from being sold, turned into gems or opened. *Never sell items of this game* leaves out a whole game. Items above a price you set (default 2) are only offered one at a time.
+- **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
 ## 💖 Wishlist and deal alarm (3.1.9)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 

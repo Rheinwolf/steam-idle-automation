@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | 배지를 불러올 때마다 교환 봇도 확인 (4.3.4) |
 | `market_trade_details` | on | “없는 카드”에서 봇의 게임 페이지도 읽기 (4.3.4) |
 | `market_trade_hours` | 6 | 봇 재고 사용 시간 (시간) (4.3.4) |
+| `inventory_filter` | {} | 필터 (4.3.6) |
+| `inventory_protect` | [] | 보호 / 보호 해제 (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “모두 판매”에 포함 (4.3.6) |
+| `inventory_keep_copies` | 0 | 아이템마다 보관할 개수 (4.3.6) |
+| `inventory_keep_foil` | off | 은박 카드는 절대 판매 안 함 (4.3.6) |
+| `inventory_min_price` | 0.03 | 구매자가 내는 최저 가격 (4.3.6) |
+| `inventory_review_above` | 2.0 | 이 가격을 넘으면 하나씩만 (0 = 끔) (4.3.6) |
+| `inventory_daily_items` | 0 | 하루 최대 개수 (0 = 제한 없음) (4.3.6) |
+| `inventory_daily_value` | 0.0 | 하루 최대 금액 (0 = 제한 없음) (4.3.6) |
+| `inventory_fresh_hours` | 6 | 판매 전 이보다 오래된 가격 다시 조회 (시간) (4.3.6) |
+| `inventory_autoload` | on | 이 페이지를 열 때 보관함 불러오기 (4.3.6) |
+| `inventory_autoprice` | off | 불러온 직후 가격 조회 (4.3.6) |
+| `inventory_skip_games` | "" | 이 게임들의 보관함은 불러오지 않기 (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | 보관함 사이 대기 시간 (초) (4.3.6) |
+| `inventory_double` | market | 두 번 클릭 (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 열 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

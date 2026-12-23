@@ -20,6 +20,13 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 - **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
 
+### Ekwipunek ma własną stronę (4.3.6)
+- **Wszystko na jednej liście:** nowa strona *Ekwipunek* w głównym oknie pokazuje razem wszystkie twoje ekwipunki Steam: karty, tła, emotikony, pakiety kart i przedmioty z gier. Z wartością po opłatach Steam, jako lista albo zsumowane według gier, z filtrami gry, rodzaju, stanu i ceny.
+- **Wyprzedaj wszystko:** *Sprzedaj wszystko, co widać* wystawia to, co zostawi filtr. Najpierw widzisz każdy przedmiot, liczbę sztuk i kwotę po opłatach; bez twojej zgody nic się nie sprzeda. Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji na telefon. Program o tym mówi, ale nie może zrobić tego za ciebie.
+- **Ulubione zostają:** *Chroń / zdejmij ochronę* chroni przedmiot przed sprzedażą, zamianą w klejnoty i otwarciem. *Nigdy nie sprzedawaj przedmiotów z tej gry* pomija całą grę. Rzeczy droższe niż ustawiony przez ciebie próg (domyślnie 2) są wystawiane tylko pojedynczo.
+- **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

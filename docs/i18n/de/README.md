@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 4.3.3 | Durchspielzeit, Steam Deck und ProtonDB in der Store-Suche und den Sammlungs-Regeln, Vorlagen „Gemeistert“ und „Abgebrochen“ | ✅ |
 | 4.3.4 | Abzeichen zeigen, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat, mit Link (es werden keine Tauschangebote verschickt) | ✅ |
 | 4.3.5 | Steam Deck: Ein Decky-Plugin zeigt den Idle-Status im Spielmodus und startet oder stoppt den PC | ✅ |
+| 4.3.6 | Inventar als großer Reiter: filtern, schützen und alles verkaufen, was du nie nutzt | ✅ |
 
 ## Community
 

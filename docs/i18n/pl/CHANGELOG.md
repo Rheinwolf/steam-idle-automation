@@ -9,6 +9,15 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.6] – 2026-12-23
+
+### Nowość – Ekwipunek ma własną stronę
+- **Wszystko na jednej liście:** nowa strona *Ekwipunek* w głównym oknie pokazuje razem wszystkie twoje ekwipunki Steam: karty, tła, emotikony, pakiety kart i przedmioty z gier. Z wartością po opłatach Steam, jako lista albo zsumowane według gier, z filtrami gry, rodzaju, stanu i ceny.
+- **Wyprzedaj wszystko:** *Sprzedaj wszystko, co widać* wystawia to, co zostawi filtr. Najpierw widzisz każdy przedmiot, liczbę sztuk i kwotę po opłatach; bez twojej zgody nic się nie sprzeda. Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji na telefon. Program o tym mówi, ale nie może zrobić tego za ciebie.
+- **Ulubione zostają:** *Chroń / zdejmij ochronę* chroni przedmiot przed sprzedażą, zamianą w klejnoty i otwarciem. *Nigdy nie sprzedawaj przedmiotów z tej gry* pomija całą grę. Rzeczy droższe niż ustawiony przez ciebie próg (domyślnie 2) są wystawiane tylko pojedynczo.
+- **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
 ## [4.3.5] – 2026-12-23
 
 ### Nowość – Stan idle na Steam Decku

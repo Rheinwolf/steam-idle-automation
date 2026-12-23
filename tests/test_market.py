@@ -230,7 +230,7 @@ class FakeClient:
         self.sent.append(("create", booster.appid))
         return mk.GemPurse(purse.total - booster.gems, purse.tradable - booster.gems, purse.untradable)
 
-    def sell(self, asset, net):
+    def sell(self, asset, net, app=753, context=6):
         if asset in self.fail:
             raise self.fail.pop(asset)
         self.sent.append(("sell", asset, net))

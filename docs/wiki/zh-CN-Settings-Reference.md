@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | 每次载入徽章时也查询交换机器人 (4.3.4) |
 | `market_trade_details` | on | “缺少的卡牌”同时读取机器人的游戏页面 (4.3.4) |
 | `market_trade_hours` | 6 | 机器人库存有效时间（小时） (4.3.4) |
+| `inventory_filter` | {} | 筛选 (4.3.6) |
+| `inventory_protect` | [] | 保护 / 取消保护 (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “全部出售”包括 (4.3.6) |
+| `inventory_keep_copies` | 0 | 每种物品保留的数量 (4.3.6) |
+| `inventory_keep_foil` | off | 从不出售闪亮卡牌 (4.3.6) |
+| `inventory_min_price` | 0.03 | 买家支付的最低价格 (4.3.6) |
+| `inventory_review_above` | 2.0 | 高于此价格只能逐件出售（0 = 关闭） (4.3.6) |
+| `inventory_daily_items` | 0 | 每天最多件数（0 = 不限） (4.3.6) |
+| `inventory_daily_value` | 0.0 | 每天最多金额（0 = 不限） (4.3.6) |
+| `inventory_fresh_hours` | 6 | 出售前重新查询早于以下时长的价格（小时） (4.3.6) |
+| `inventory_autoload` | on | 打开此页面时加载库存 (4.3.6) |
+| `inventory_autoprice` | off | 加载后立即查询价格 (4.3.6) |
+| `inventory_skip_games` | "" | 不加载这些游戏的库存（AppID） (4.3.6) |
+| `inventory_load_pause` | 3.0 | 两个库存之间的间隔（秒） (4.3.6) |
+| `inventory_double` | market | 双击 (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

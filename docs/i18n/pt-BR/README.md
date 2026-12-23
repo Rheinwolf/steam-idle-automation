@@ -309,6 +309,7 @@ steam-idle serve playtime
 | 4.3.3 | Duração, Steam Deck e ProtonDB na busca da loja e nas regras de coleções, modelos “Dominados” e “Abandonados” | ✅ |
 | 4.3.4 | As insígnias mostram quais cartas que faltam o bot do SteamCardExchange tem em estoque, com link (nenhuma proposta de troca é enviada) | ✅ |
 | 4.3.5 | Steam Deck: um plugin do Decky mostra o status do idle no Modo de Jogo e inicia ou para o PC | ✅ |
+| 4.3.6 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
 
 ## Comunidade
 

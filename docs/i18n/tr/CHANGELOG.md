@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.6] – 2026-12-23
+
+### Yeni – Envanterin artık kendi sayfası var
+- **Hepsi tek listede:** ana penceredeki yeni *Envanter* sayfası bütün Steam envanterlerini bir arada gösterir: kartlar, arka planlar, ifadeler, kart paketleri ve oyunlarının eşyaları. Steam kesintilerinden sonraki değeriyle, liste olarak ya da oyuna göre toplanmış; oyun, tür, durum ve fiyat filtreleriyle.
+- **Hepsini elden çıkar:** *Gösterilen her şeyi sat* filtrenden geriye kalanları satışa koyar. Önce her eşyayı, adedi ve kesintilerden sonra eline geçeni görürsün; sen evet demeden hiçbir şey satılmaz. Hesaba göre Steam sonra her ilanın telefon uygulamasında onaylanmasını ister. Program bunu söyler ama senin yerine yapamaz.
+- **Sevdiklerin kalır:** *Koru / korumayı kaldır* bir eşyanın satılmasını, mücevhere çevrilmesini ya da açılmasını önler. *Bu oyunun eşyalarını asla satma* bir oyunu tümüyle dışarıda bırakır. Belirlediğin fiyatın (varsayılan 2) üstündekiler yalnızca tek tek satışa konur.
+- **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
 ## [4.3.5] – 2026-12-23
 
 ### Yeni – Steam Deck'te idle durumu

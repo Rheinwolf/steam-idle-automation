@@ -227,6 +227,22 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_trade_auto` | off | Rozetler her yüklendiğinde takas botuna sor (4.3.4) |
 | `market_trade_details` | on | “Eksik kartlar” botun oyun sayfasını da okur (4.3.4) |
 | `market_trade_hours` | 6 | Botun stokunu kullanma süresi (saat) (4.3.4) |
+| `inventory_filter` | {} | Filtre (4.3.6) |
+| `inventory_protect` | [] | Koru / korumayı kaldır (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Her şeyi sat” şunları içerir (4.3.6) |
+| `inventory_keep_copies` | 0 | Her eşyadan kalacak kopya (4.3.6) |
+| `inventory_keep_foil` | off | Parlak kartları asla satma (4.3.6) |
+| `inventory_min_price` | 0.03 | Alıcının ödeyeceği en düşük fiyat (4.3.6) |
+| `inventory_review_above` | 2.0 | Bu fiyatın üstünde yalnızca tek tek (0 = kapalı) (4.3.6) |
+| `inventory_daily_items` | 0 | Günde en fazla adet (0 = sınırsız) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Günde en fazla tutar (0 = sınırsız) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Satıştan önce şundan eski fiyatları yeniden sor (saat) (4.3.6) |
+| `inventory_autoload` | on | Bu sayfa açılınca envanteri yükle (4.3.6) |
+| `inventory_autoprice` | off | Yüklemeden hemen sonra fiyatları al (4.3.6) |
+| `inventory_skip_games` | "" | Bu oyunların envanterlerini yükleme (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | İki envanter arasındaki bekleme (saniye) (4.3.6) |
+| `inventory_double` | market | Çift tıklama (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Sütunlar (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

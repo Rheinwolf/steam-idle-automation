@@ -18,6 +18,7 @@ from .debug_log import dlog_info, dlog_warn
 
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
 SELL_ORDER_HOURS = 0.1      # buy orders move faster
+SKIP_PROTECTED = "protected"
 
 
 # the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
@@ -91,6 +92,23 @@ class MarketDesk:
     @property
     def options(self) -> dict[str, Any]:
         return mk.options_from(self._options())
+
+    @property
+    def sell_options(self) -> dict[str, Any]:
+        """The rules of a sale; the inventory page has its own (see :mod:`inventory`)."""
+        return self.options
+
+    @property
+    def protected(self) -> set[str]:
+        """Items (``market_key``) the person never wants to lose, whatever else is allowed (v4.3.6)."""
+        source = self._options()
+        keys = source.get("inventory_protect") if isinstance(source, dict) else getattr(source, "inventory_protect", ())
+        return {str(k) for k in keys or ()}
+
+    @property
+    def fresh_hours(self) -> float:
+        """Before a sale prices older than this are asked for again."""
+        return SELL_PRICE_HOURS
 
     @property
     def currency(self) -> int:
@@ -176,7 +194,7 @@ class MarketDesk:
         return text if self.wallet.known else text + " " + self.t("mk_no_wallet")
 
     def price_of(self, item: mk.Item) -> Optional[mk.Price]:
-        return self.book.get(item.hash_name, self.currency, self.options["market_price_hours"])
+        return self.book.get(item.market_key, self.currency, self.options["market_price_hours"])
 
     def net_of(self, item: mk.Item) -> Optional[int]:
         """What one piece brings by the chosen rule, after the fees."""
@@ -214,7 +232,7 @@ class MarketDesk:
         return len(wanted)
 
     def load_prices(self, items: Iterable[mk.Item]) -> bool:
-        names = [i.hash_name for i in items if i.marketable]
+        names = [i.market_key for i in items if i.marketable]
 
         def work() -> str:
             self._ask_prices(names)
@@ -247,7 +265,7 @@ class MarketDesk:
                 self.book.save()
 
     def load_orders(self, items: Iterable[mk.Item]) -> bool:
-        names = [i.hash_name for i in items if i.marketable]
+        names = [i.market_key for i in items if i.marketable]
 
         def work() -> str:
             self._ask_orders(names)
@@ -513,16 +531,20 @@ class MarketDesk:
     def plan(self, items: Iterable[mk.Item], to_orders: bool = False) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
         chosen = list(items)
-        prices = {i.hash_name: p for i in chosen if (p := self.price_of(i)) is not None}
-        orders = {i.hash_name: o for i in chosen if (o := self.orders_of(i.hash_name, SELL_ORDER_HOURS)) is not None}
-        return mk.make_plan(chosen, prices, self.wallet, self.options, sold, value, orders if to_orders else None)
+        prices = {i.market_key: p for i in chosen if (p := self.price_of(i)) is not None}
+        orders = {i.market_key: o for i in chosen if (o := self.orders_of(i.market_key, SELL_ORDER_HOURS)) is not None}
+        guard = self.protected
+        plan = mk.make_plan([i for i in chosen if i.market_key not in guard], prices, self.wallet, self.sell_options,
+                            sold, value, orders if to_orders else None)
+        plan.skipped += [(i, SKIP_PROTECTED) for i in chosen if i.market_key in guard]
+        return plan
 
     def prepare(self, items: Iterable[mk.Item]) -> bool:
         """Fresh prices for the chosen items, then :attr:`ready` holds the plan to show."""
         chosen = list(items)
 
         def work() -> str:
-            self._ask_prices([i.hash_name for i in chosen if i.marketable], hours=SELL_PRICE_HOURS)
+            self._ask_prices([i.market_key for i in chosen if i.marketable], hours=self.fresh_hours)
             self.ready = self.plan(chosen)
             return self.summary()
         return self.run("prepare", work)
@@ -532,7 +554,7 @@ class MarketDesk:
         chosen = list(items)
 
         def work() -> str:
-            self._ask_orders([i.hash_name for i in chosen if i.marketable], hours=SELL_ORDER_HOURS)
+            self._ask_orders([i.market_key for i in chosen if i.marketable], hours=SELL_ORDER_HOURS)
             self.ready = self.plan(chosen, to_orders=True)
             return self.summary()
         return self.run("prepare", work)
@@ -575,7 +597,8 @@ class MarketDesk:
             def send(job: tuple[mk.Line, str]) -> None:
                 nonlocal confirm
                 line, asset = job
-                confirm += bool(self._patient(lambda: self.client.sell(asset, line.net)).confirm)
+                confirm += bool(self._patient(lambda: self.client.sell(asset, line.net, line.item.app,
+                                                                       line.item.context)).confirm)
                 self.log.add(self.client.steamid, line, plan.currency)
                 dlog_info("market", f"listed {line.item.hash_name} for {line.price} (net {line.net})")
                 self._gone(line.item, asset)
@@ -670,11 +693,11 @@ class MarketDesk:
 
     def gem_plan(self, items: Iterable[mk.Item]) -> list[tuple[mk.Item, tuple[str, ...], int]]:
         """Item, pieces and gems per piece – with the same protection as a sale."""
-        opts, out = self.options, []
+        opts, out = self.sell_options, []
         for item in items:
             gems, spare = self.gems_of(item), min(item.count, len(item.assets)) - opts["market_keep_copies"]
             if gems and spare > 0 and not item.stacked and item.game_appid not in mk.app_ids(opts["market_exclude"]) \
-                    and not (item.is_foil and opts["market_keep_foil"]):
+                    and not (item.is_foil and opts["market_keep_foil"]) and item.market_key not in self.protected:
                 out.append((item, item.assets[:spare], gems))
         return out
 
@@ -707,9 +730,10 @@ class MarketDesk:
     # -- booster packs -----------------------------------------------------------------------------
     def unpack_plan(self, items: Iterable[mk.Item]) -> list[tuple[mk.Item, tuple[str, ...]]]:
         """The chosen booster packs without the copies that stay closed."""
-        keep = self.options["market_booster_keep"]
+        keep, guard = self.options["market_booster_keep"], self.protected
         return [(i, i.assets[:spare]) for i in items
-                if i.kind == "booster" and not i.stacked and (spare := min(i.count, len(i.assets)) - keep) > 0]
+                if i.kind == "booster" and not i.stacked and i.market_key not in guard
+                 and (spare := min(i.count, len(i.assets)) - keep) > 0]
 
     def unpack(self, plan: list[tuple[mk.Item, tuple[str, ...]]], confirmed: bool = False) -> bool:
         self._permit("market_destroy_enabled", confirmed)
@@ -726,7 +750,9 @@ class MarketDesk:
             text = self.t("mk_unpacked", n=good, total=len(queue), cards=", ".join(cards) or "–")
             if good:
                 try:        # the new cards belong into the list
-                    self.items = self.client.inventory(pause=lambda: self.pause(2))
+                    found = self.client.inventory(pause=lambda: self.pause(2))
+                    found += [i for i in self.items if i.app != mk.STEAM_APP]
+                    self.items = sorted(found, key=lambda i: (i.game.lower(), i.name.lower(), i.key))
                 except (mk.MarketError, Stopped):
                     pass
             return f"{text} {lost or trouble}".strip()
@@ -768,12 +794,13 @@ class MarketDesk:
 
 
 def open_desk(settings: Callable[[], Any], t: Callable[..., str], *, changed: Callable[[], None],
-              allowed: Callable[[], bool]) -> Optional[MarketDesk]:
+              allowed: Callable[[], bool], kind: type[MarketDesk] = MarketDesk,
+              client: type[mk.MarketClient] = mk.MarketClient) -> Optional[MarketDesk]:
     """A desk for the account of the web login, ``None`` without one."""
     s = settings()
     session = cf.CommunitySession(s.free_sessionid, s.free_steam_login_secure)
     steamid = cf.steamid_from_login_secure(s.free_steam_login_secure)
     if not session.is_configured or steamid is None:
         return None
-    return MarketDesk(settings, mk.MarketClient(session, steamid), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
+    return kind(settings, client(session, steamid), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
                       log=cfg.DATA_DIR / mk.LOG_FILE, changed=changed, allowed=allowed)

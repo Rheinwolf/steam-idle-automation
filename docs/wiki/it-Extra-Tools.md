@@ -20,6 +20,13 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
 - **«Accesso non effettuato» anche se lo è:** Steam rilascia un accesso proprio per le pagine della comunità. Ora il programma se lo procura da solo tramite la sua finestra di accesso; prima inviava quello del negozio, che lì Steam rifiuta. La raccolta di carte e il conteggio degli oggetti dei saldi nell'aiuto per gli eventi avevano la stessa causa. Se il programma non ha ancora una finestra di accesso salvata, accedi ancora una volta.
 
+### L'inventario ha una pagina tutta sua (4.3.6)
+- **Tutto in un elenco:** la nuova pagina *Inventario* della finestra principale riunisce tutti i tuoi inventari di Steam: carte, sfondi, emoticon, pacchetti di carte e gli oggetti dei tuoi giochi. Con il valore al netto delle commissioni di Steam, come elenco o sommato per gioco, e con filtri per gioco, tipo, stato e prezzo.
+- **Fare piazza pulita:** *Vendi tutto ciò che è mostrato* mette in vendita ciò che il filtro lascia. Prima vedi ogni oggetto, il numero di pezzi e quanto ricevi al netto delle commissioni; senza il tuo sì non si vende nulla. A seconda dell'account, Steam chiede poi di confermare ogni offerta nella sua app per telefono. Il programma te lo dice, ma non può farlo al posto tuo.
+- **I preferiti restano:** *Proteggi / sblocca* impedisce che un oggetto venga venduto, trasformato in gemme o aperto. *Non vendere mai oggetti di questo gioco* esclude un gioco intero. Ciò che supera un prezzo scelto da te (2 come impostazione iniziale) viene offerto solo uno alla volta.
+- **Regole proprie:** prezzo minimo, copie che restano, tipi, limiti giornalieri, pause, colonne e doppio clic si impostano direttamente nella pagina. La finestra del mercato mantiene le proprie regole, più prudenti. L'elenco si può salvare come file CSV.
+- **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
+
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

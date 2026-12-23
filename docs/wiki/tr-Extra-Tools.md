@@ -20,6 +20,13 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 - **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
 
+### Envanterin artık kendi sayfası var (4.3.6)
+- **Hepsi tek listede:** ana penceredeki yeni *Envanter* sayfası bütün Steam envanterlerini bir arada gösterir: kartlar, arka planlar, ifadeler, kart paketleri ve oyunlarının eşyaları. Steam kesintilerinden sonraki değeriyle, liste olarak ya da oyuna göre toplanmış; oyun, tür, durum ve fiyat filtreleriyle.
+- **Hepsini elden çıkar:** *Gösterilen her şeyi sat* filtrenden geriye kalanları satışa koyar. Önce her eşyayı, adedi ve kesintilerden sonra eline geçeni görürsün; sen evet demeden hiçbir şey satılmaz. Hesaba göre Steam sonra her ilanın telefon uygulamasında onaylanmasını ister. Program bunu söyler ama senin yerine yapamaz.
+- **Sevdiklerin kalır:** *Koru / korumayı kaldır* bir eşyanın satılmasını, mücevhere çevrilmesini ya da açılmasını önler. *Bu oyunun eşyalarını asla satma* bir oyunu tümüyle dışarıda bırakır. Belirlediğin fiyatın (varsayılan 2) üstündekiler yalnızca tek tek satışa konur.
+- **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

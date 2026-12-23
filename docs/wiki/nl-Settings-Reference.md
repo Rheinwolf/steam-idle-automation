@@ -227,6 +227,22 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_trade_auto` | off | De ruilbot vragen telkens als de badges worden geladen (4.3.4) |
 | `market_trade_details` | on | “Ontbrekende kaarten” leest ook de pagina van het spel bij de ruilbot (4.3.4) |
 | `market_trade_hours` | 6 | De voorraad van de ruilbot gebruiken gedurende (uren) (4.3.4) |
+| `inventory_filter` | {} | Filter (4.3.6) |
+| `inventory_protect` | [] | Beschermen / vrijgeven (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Alles verkopen” omvat (4.3.6) |
+| `inventory_keep_copies` | 0 | Exemplaren van elk voorwerp die blijven (4.3.6) |
+| `inventory_keep_foil` | off | Glimmende kaarten nooit verkopen (4.3.6) |
+| `inventory_min_price` | 0.03 | Laagste prijs die de koper betaalt (4.3.6) |
+| `inventory_review_above` | 2.0 | Boven deze prijs alleen één voor één (0 = uit) (4.3.6) |
+| `inventory_daily_items` | 0 | Hoogstens stuks per dag (0 = geen limiet) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Hoogstens bedrag per dag (0 = geen limiet) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Vóór een verkoop prijzen opnieuw ophalen die ouder zijn dan (uren) (4.3.6) |
+| `inventory_autoload` | on | Inventaris laden wanneer deze pagina wordt geopend (4.3.6) |
+| `inventory_autoprice` | off | Prijzen meteen na het laden ophalen (4.3.6) |
+| `inventory_skip_games` | "" | Inventarissen van deze games niet laden (AppID's) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pauze tussen twee inventarissen (seconden) (4.3.6) |
+| `inventory_double` | market | Dubbelklik (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Kolommen (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
