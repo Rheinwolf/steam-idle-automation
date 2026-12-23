@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 4.4.1 | Bilan de l'année : le dossier du personnel de votre PC avec heures, services et certificat de travail, uniquement à partir de données enregistrées | ✅ |
 | 4.4.2 | Avertissement quand tu lances toi-même un 33e jeu ; un jeu en idle peut laisser sa place | ✅ |
 | 4.4.3 | La connexion Steam se renouvelle à temps ; si elle expire, seul Free Packages attend | ✅ |
+| 4.4.4 | Chasseur de classement aussi dans la fenêtre classique, un seul temps de jeu total partout, la limite Steam expliquée dans ta langue | ✅ |
 
 ## Communauté
 

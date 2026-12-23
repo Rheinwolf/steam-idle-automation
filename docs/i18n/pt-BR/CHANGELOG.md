@@ -9,6 +9,15 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Adicionado – O caçador de ranking na janela clássica
+- **Na página de estatísticas da janela clássica:** Tempo de jogo total, ritmo, contagem regressiva em segundos, título e todas as metas agora também estão lá, com um grupo próprio nas configurações. Em uma janela pequena, a página rola em vez de espremer tudo.
+
+### Corrigido
+- **Um único tempo de jogo total:** O bloco “Tempo de jogo total” conta os mesmos jogos e horas que o caçador de ranking, então os dois mostram sempre o mesmo número.
+- **Um só idioma na linha de status:** O motivo de o Steam não aceitar mais pacotes gratuitos aparecia sempre em inglês. Agora a linha inteira está no seu idioma, em todos os 17.
+
 ## [4.4.3] – 2026-12-23
 
 ### Corrigido – O login da Steam não para mais o programa

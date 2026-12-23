@@ -88,6 +88,7 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 
 - **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
 - **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
+- **Na página de estatísticas da janela clássica (4.4.4):** Tempo de jogo total, ritmo, contagem regressiva em segundos, título e todas as metas agora também estão lá, com um grupo próprio nas configurações. Em uma janela pequena, a página rola em vez de espremer tudo.
 
 ## Tempo estimado (ETA)
 

@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 4.4.1 | Yılın özeti: saatler, vardiyalar ve referans mektubuyla bilgisayarının personel dosyası, yalnızca kaydedilen verilerden | ✅ |
 | 4.4.2 | 33. oyunu kendin başlattığında bildirim; bekleyen bir oyun yer açabilir | ✅ |
 | 4.4.3 | Steam girişi zamanında yenilenir; süresi dolarsa yalnızca Free Packages bekler | ✅ |
+| 4.4.4 | Sıralama avcısı klasik pencerede de var, her yerde aynı toplam süre, Steam sınırı kendi dilinde açıklanıyor | ✅ |
 
 ## Topluluk
 

@@ -9,6 +9,15 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Added – The rank hunter in the classic window
+- **On the statistics page of the classic window:** Total playtime, pace, live countdown to the second, rank title and all goals are now there too, with their own group in the settings. In a small window the page scrolls instead of squeezing everything.
+
+### Fixed
+- **One total playtime:** The “Total playtime” tile counts the same games and hours as the rank hunter, so both always show the same number.
+- **One language in the status line:** Why Steam takes no more free packages was always written in English. Now the whole line is in your language, in all 17.
+
 ## [4.4.3] – 2026-12-23
 
 ### Fixed – The Steam sign-in no longer stops the program

@@ -88,6 +88,7 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 
 - **Tempo di gioco totale con conto alla rovescia in diretta:** la pagina delle statistiche somma offline le ore di tutta la tua libreria e conta al secondo quanto manca al prossimo obiettivo: 10.000, 20.000, 50.000 … oppure uno ogni 2.000 ore, come preferisci. Il conto alla rovescia avanza solo mentre i giochi sono in esecuzione.
 - **Il tuo ritmo reale:** il programma misura quante ore al giorno si accumulano davvero invece di supporre 32 giochi giorno e notte. Se il tuo obiettivo di tempo di gioco viene raggiunto prima della prossima tappa, te lo dice. C'è anche un titolo, da “Nuovo arrivato” a “Signore degli orologi”.
+- **Nella pagina delle statistiche della finestra classica (4.4.4):** Tempo di gioco totale, ritmo, conto alla rovescia al secondo, titolo e tutti gli obiettivi ora ci sono anche lì, con un proprio gruppo nelle impostazioni. In una finestra piccola la pagina scorre invece di schiacciare tutto.
 
 ## Tempo stimato (ETA)
 

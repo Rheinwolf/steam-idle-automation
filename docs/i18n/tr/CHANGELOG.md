@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Eklendi – Sıralama avcısı klasik pencerede
+- **Klasik pencerenin istatistik sayfasında:** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
+
+### Düzeltildi
+- **Tek bir toplam süre:** Toplam oynama süresi kutusu, sıralama avcısıyla aynı oyunları ve saatleri sayar; ikisi her zaman aynı sayıyı gösterir.
+- **Durum satırında tek dil:** Steam'in neden başka ücretsiz paket kabul etmediği hep İngilizce yazıyordu. Artık satırın tamamı senin dilinde, 17 dilin hepsinde.
+
 ## [4.4.3] – 2026-12-23
 
 ### Düzeltildi – Steam girişi artık programı durdurmuyor

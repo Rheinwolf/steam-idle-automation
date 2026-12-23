@@ -80,6 +80,9 @@ class ClassicTest(unittest.TestCase):
 
     def test_button_reminder_and_options(self):
         app = self.app
+        app.games = [Game(10, "A", 600)]            # without games the rank hunter (v4.4.4) stays hidden
+        app._render_stats()
+        self.pump(0.5)
         for b in (w for w in self.widgets(app.stats_tab) if w.winfo_class() == "TButton"):
             self.assertTrue(b.winfo_viewable(), b.cget("text"))
             self.assertGreaterEqual(b.winfo_width() + 2, b.winfo_reqwidth(), b.cget("text"))
