@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Nieuw – Playlists en alleen betaalde games
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+
 ## [4.4.0] – 2026-12-23
 
 ### Nieuw – Eén knop stopt alles

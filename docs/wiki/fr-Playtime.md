@@ -41,6 +41,21 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+## Playlists et jeux payants uniquement (4.5.1)
+
+Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils tournent jusqu'à ce que vous les arrêtiez. Steam ne compte pas plus de 32 jeux à la fois.
+
+- **Playlists :** mets jusqu'à 32 jeux préférés dans une liste à ton nom, appuie sur un bouton, et ils tournent jusqu'à ce que tu les arrêtes. Autant de listes que tu veux ; un clic droit sur un jeu l'y ajoute.
+- **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
+- **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
+- **Ce qui tourne :** *Toute la bibliothèque* / *Jeux payants uniquement* / *Playlists* → *Modifier les playlists …* → *Lancer maintenant*
+- **Combien de temps :**
+  - jusqu'à votre arrêt
+  - jusqu'à X h par jeu au total
+  - X h par jeu, puis arrêt
+  - objectif des paramètres
+- **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
+
 ## Jeux de la famille Steam (4.1.2)
 
 - **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.

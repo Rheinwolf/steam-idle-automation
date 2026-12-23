@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.5.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

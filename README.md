@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 | 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
+| 4.5.1 | Playlists of up to 32 favourite games that run until you stop them, and a mode for paid games only | ✅ |
 
 ## For developers
 

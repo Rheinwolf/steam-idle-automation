@@ -41,6 +41,21 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - Si el juego en espera ya está en marcha, usa su propia plaza.
 - Las 32 plazas están ocupadas: un juego que inicies tú no contará tiempo. Baja el número o activa la pausa mientras juegas.
 
+## Listas de juegos y solo juegos de pago (4.5.1)
+
+Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan hasta que los detengas. Steam no cuenta más de 32 juegos a la vez.
+
+- **Listas de juegos:** mete hasta 32 juegos favoritos en una lista con nombre, pulsa un botón y funcionan hasta que los detengas. Tantas listas como quieras; con un clic derecho en un juego lo añades a una.
+- **Solo juegos de pago:** el tiempo de juego usa entonces solo los juegos que tienen precio, en Steam o puesto por ti. Los juegos gratis, los títulos sin precio y los prestados por la familia quedan fuera.
+- **Tú decides:** en vez de funcionar hasta que la detengas, una lista también puede llegar a un número de horas por juego. El orden, los juegos a la vez y la lista de exclusión se ajustan en cada lista. Puedes cambiar mientras hay juegos en marcha.
+- **Qué se ejecuta:** *Toda la biblioteca* / *Solo juegos de pago* / *Listas de juegos* → *Editar listas …* → *Iniciar esto ahora*
+- **Cuánto tiempo:**
+  - hasta que lo detengas
+  - hasta que cada juego tenga X h
+  - X h por juego y parar
+  - objetivo de los ajustes
+- **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
+
 ## Juegos de la familia de Steam (4.1.2)
 
 - **Ver de quién es un juego:** los juegos que te presta tu familia de Steam aparecen ahora en la biblioteca con su propietario. Una tabla muestra cuánto posee, comparte y toma prestado cada uno, y qué juegos tuyos no puede jugar la familia y por qué.

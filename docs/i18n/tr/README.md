@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 4.3.8 | İstatistik sayfasında sıralama avcısı: toplam oynama süresi, sonraki hedefe canlı geri sayım, kendi unvanın | ✅ |
 | 4.3.9 | Her sabah telefona bir rapor: dünden beri saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar | ✅ |
 | 4.4.0 | Bir düğme her şeyi durdurur, ikincisi programı da gerçekten kapatır | ✅ |
+| 4.5.1 | Sen durdurana kadar çalışan, en fazla 32 favori oyunluk listeler ve yalnızca ücretli oyunlar için bir mod | ✅ |
 
 ## Topluluk
 
