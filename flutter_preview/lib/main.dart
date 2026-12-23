@@ -107,12 +107,14 @@ import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
+import 'core/tripwire.dart';
+import 'tripwire_card.dart';
 import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.5';
+const String kAppVersion = '4.3.7';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -549,6 +551,22 @@ class _PreviewShellState extends State<PreviewShell>
     phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
     blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
   );
+  // v4.3.7: notices missing or wrong playtime
+  late final TripwireDesk _tripwire = TripwireDesk(
+    folder: () => _dataDir,
+    ask: _tripwireAsk,
+    running: () {
+      final ids = _workerMgr.runningAppIdsForOwner('idle');
+      return [for (final g in _games) if (g.state == GameRunState.running && ids.contains(g.appid)) g.appid];
+    },
+    shown: () => {for (final g in _games) g.appid: (g.name, g.playtimeMinutes / 60)},
+    restart: _tripwireRestart,
+    refreshMinutes: () => int.tryParse(_autoRefreshCtrl.text.trim()) ?? _userConfig.autoRefreshMinutes,
+    log: (text) => _addLog('⏱ $text', tag: 'tripwire'),
+    desktop: (title, text) => _showToast('⏱ $text'),
+    phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
+    blocked: () => _accBusy || _disposed || !mounted,
+  );
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
   OdOptions _odOpts = const OdOptions();
@@ -785,7 +803,10 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
-      if (_usingRealSteam) unawaited(_events.tick());
+      if (_usingRealSteam) {
+        unawaited(_events.tick());
+        unawaited(_tripwire.tick());
+      }
     });
     unawaited(CheatDefinitions.load().then((d) {
       if (mounted) setState(() => _cheatDefs = d);
@@ -1127,6 +1148,7 @@ class _PreviewShellState extends State<PreviewShell>
       },
       'active': active,
       'steam_events': _events.status(),
+      'tripwire': _tripwire.status(),
     };
   }
 
@@ -2452,6 +2474,32 @@ class _PreviewShellState extends State<PreviewShell>
     if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
   }
 
+  /// Steam's own minutes; the numbers of the local client count as well, as in the library.
+  Future<TripAnswer> _tripwireAsk() async {
+    final key = _userConfig.apiKey.trim(), dir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    var sid = _userConfig.steamId.trim();
+    if (sid.isEmpty && dir != null) sid = await SteamVdfReader.detectSteamId64(dir) ?? '';
+    if (key.isEmpty || sid.isEmpty) throw const TripNoKey();
+    final minutes = await fetchTripMinutes(key, sid);
+    if (dir != null) {
+      (await SteamVdfReader.readLocalPlaytimes(dir, sid)).forEach((id, m) {
+        final web = minutes[id];
+        if (web != null && m > web) minutes[id] = m;
+      });
+    }
+    return (sid, minutes);
+  }
+
+  /// Stops these games; their time is credited and the playtime loop starts them again.
+  Future<int> _tripwireRestart(List<int> ids) async {
+    if (!_playtimeRunning) return 0;
+    for (final id in ids) {
+      await _workerMgr.stopGame(id);
+    }
+    unawaited(_pumpPlaytimeSlots());
+    return ids.length;
+  }
+
   Future<void> _askOwnPrice(PreviewGame g) async {
     final dir = _priceDataDir;
     final own = await PriceTarget.loadOwn(dir);
@@ -3290,6 +3338,7 @@ class _PreviewShellState extends State<PreviewShell>
     _desktop.dispose();
     _freeWatchTimer?.cancel();
     _events.dispose();
+    _tripwire.dispose();
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -8409,6 +8458,7 @@ class _PreviewShellState extends State<PreviewShell>
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
+          _tripwire.setOptions(userState.config.tripwire);
           _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
@@ -14155,6 +14205,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...UnlockPacing.normalize(_paceOpts),
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
+      ..._tripwire.options,
       ...normalizeFamily(_familyOpts),
       ...PictureFinder.normalize(_pictureOpts),
       ...normalizeStorePictures(_spicOpts),
@@ -17329,6 +17380,18 @@ class _PreviewShellState extends State<PreviewShell>
               busy: _liveRefreshBusy,
               onChanged: (o) => unawaited(_familyChanged(o)),
               onRefresh: () => unawaited(_familyChanged(_familyOpts, ask: true)),
+            ),
+          ]),
+          // Card 18 (v4.3.7): tripwire for the playtime
+          _settingsCard(p, '⏱ ${tripT('tw_title')}', [
+            TripwireCard(
+              key: ValueKey('tripwire_card_$_accGen'),
+              palette: p,
+              desk: _tripwire,
+              onOptions: (o) {
+                _tripwire.setOptions(o);
+                _saveUiPref(o);
+              },
             ),
           ]),
           ]),

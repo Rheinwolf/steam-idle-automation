@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.3.7] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +16 (`tests/test_tripwire.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor

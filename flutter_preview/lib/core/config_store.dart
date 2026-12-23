@@ -27,6 +27,7 @@ import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
 import 'slot_share.dart';
+import 'tripwire.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
@@ -105,6 +106,7 @@ class AppConfig {
     this.beatOptions = kBeatDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.tripwire = kTripDefaults,
     this.familyOptions = kFamilyDefaults,
     this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
@@ -331,6 +333,9 @@ class AppConfig {
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.3.7: the tripwire for the playtime (see tripwire.dart; same keys as Python).
+  final Map<String, Object> tripwire;
 
   /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
   final Map<String, Object> familyOptions;
@@ -852,6 +857,7 @@ class ConfigStore {
             beatOptions: BeatTimes.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            tripwire: normalizeTripwire(raw),
             familyOptions: normalizeFamily(raw),
             licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),

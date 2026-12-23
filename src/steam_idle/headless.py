@@ -40,6 +40,7 @@ from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view,
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
                         is_endless_mode, note_hours, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
+from .tripwire_desk import TripwireDesk
 
 PLAYTIME = "playtime"
 ACHIEVEMENTS = "achievements"
@@ -132,6 +133,12 @@ class Engine:
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
         self.control: Optional[control.ControlServer] = None
+        self.tripwire = TripwireDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._tripwire_running,
+            shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
+            restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
+            blocked=lambda: getattr(self, "account_busy", False))
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -149,6 +156,7 @@ class Engine:
         self._family_rules(False)
         self._retarget()
         self._next_schedule = 0.0
+        self.tripwire.options_changed()
         self._sync_servers()
 
     def _store(self, **values: Any) -> None:
@@ -222,6 +230,20 @@ class Engine:
     def post(self, fn: Callable[[], None]) -> None:
         self.events.put(fn)
 
+    def _tripwire_running(self) -> list[int]:
+        runner = self.runners.get(PLAYTIME)
+        if runner is None or runner.fixed_seconds is not None:      # the Test button is no real run
+            return []
+        return [j.appid for j in runner.snapshot().running if j.state == "running"]
+
+    def _tripwire_restart(self, appids: list[int]) -> int:
+        runner = self.runners.get(PLAYTIME)
+        return runner.restart_games(appids) if runner is not None else 0
+
+    def _phone_note(self, title: str, text: str) -> None:
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+
     def request_stop(self, *_args: Any) -> None:
         """Safe from a signal handler and from any thread."""
         self.stop_event.set()
@@ -250,6 +272,7 @@ class Engine:
         self._check_account(now)
         self._reap()
         self._check_errors(now)
+        self.tripwire.tick(now)
         self._check_schedule(now)
         self._check_own_play(now)
         self._check_other_device(now)
@@ -960,6 +983,7 @@ class Engine:
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},
             "active": active,
+            "tripwire": self.tripwire.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),

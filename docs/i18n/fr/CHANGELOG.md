@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.7] – 2026-12-23
+
+### Nouveau – L'application surveille son propre temps de jeu
+- **Elle le remarque seule :** toutes les 10 minutes, l'application demande à Steam ses propres heures. Elle prévient si rien ne s'ajoute pendant deux heures alors que des jeux tournent, si certains jeux sont oubliés ou si l'écart avec Steam dépasse 3 heures. Le message arrive dans le journal, sur le PC et sur le téléphone, puis la fin d'alerte.
+- **Presque pas de fausses alertes :** Steam répond souvent en retard. Seul le vrai temps de marche compte, il faut plusieurs contrôles suspects d'affilée, une pause, un PC en veille ou des réponses manquantes de Steam relancent l'attente, et l'application apprend le retard habituel de Steam.
+- **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». Si vous le souhaitez, l'application relance une fois un jeu muet. La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois

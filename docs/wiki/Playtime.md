@@ -59,6 +59,12 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Playing on another device** (3.9.5): Idling pauses when a game runs on your Steam Deck, laptop or second PC and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
 - **Right-click** a game: start only this one, skip, open the store page, copy the AppID, set an own price.
 
+## Tripwire: watch the playtime (4.3.7)
+
+- **Notices by itself:** every 10 minutes the app asks Steam for its own hours. It speaks up when nothing is added for two hours although games run, when single games are left out, or when the app and Steam are more than 3 hours apart. The message goes to the log, the PC and the phone, and an all-clear follows.
+- **Hardly any false alarms:** Steam often reports late. So only real running time counts, an alarm needs several checks in a row, a pause, a sleeping PC or missing answers from Steam start the waiting again, and the app learns how late Steam usually is.
+- **Your choice:** all limits are in the settings under “Tripwire”. If you like, the app starts a silent game again once. The Steam Web API key is needed; borrowed family games cannot be checked.
+
 ## Protection
 
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.

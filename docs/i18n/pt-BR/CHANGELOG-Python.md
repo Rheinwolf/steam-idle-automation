@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.3.7] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +16 (`tests/test_tripwire.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigido – O tempo de jogo é contado uma só vez

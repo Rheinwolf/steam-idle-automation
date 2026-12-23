@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.7] – 2026-12-23
+
+### Yeni – Uygulama kendi oyun süresini izliyor
+- **Kendisi fark eder:** uygulama her 10 dakikada bir Steam'e kendi saatlerini sorar. Oyunlar çalıştığı hâlde iki saat boyunca süre eklenmezse, tek tek oyunlar süre almazsa veya Steam ile fark 3 saati aşarsa haber verir. Mesaj günlüğe, bilgisayara ve telefona gelir, ardından her şeyin düzeldiği bildirilir.
+- **Neredeyse hiç yanlış alarm yok:** Steam çoğu zaman geç bildirir. Bu yüzden yalnızca gerçek çalışma süresi sayılır, uyarı için art arda birkaç şüpheli kontrol gerekir, duraklama, uyuyan bilgisayar veya Steam'den gelmeyen yanıtlar beklemeyi baştan başlatır ve uygulama Steam'in olağan gecikmesini öğrenir.
+- **Seçim sizin:** tüm sınırlar ayarlarda “Tuzak teli” altındadır. İsterseniz uygulama sessiz kalan bir oyunu bir kez yeniden başlatır. Steam Web API anahtarı gerekir; aileden ödünç alınan oyunlar kontrol edilemez.
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor
