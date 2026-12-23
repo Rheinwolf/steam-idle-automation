@@ -304,7 +304,9 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages läuft nach einem Update auch dann weiter, wenn die Steam-Anmeldung nicht gespeichert ist | ✅ |
 | 4.2.5 | Spielzeit wird nur einmal gezählt: richtige Stunden nach Update, Stopp und Pause | ✅ |
 | 4.2.6 | Alle Ordner in einer Übersicht: jeden an einen eigenen Ort verschieben, sicher kopiert und verglichen | ✅ |
-| 4.4.3 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
+| 4.2.7 | Neue Gratis-Pakete kommen live aus Steams Änderungsliste und stehen ganz vorn in der Schlange | ✅ |
+| 4.2.9 | Nach einem Update kommt das Fenster maximiert und auf seinem Monitor zurück, auch wenn es minimiert war | ✅ |
+| 4.3.0 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
 
 ## Community
 

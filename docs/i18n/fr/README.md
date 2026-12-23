@@ -299,7 +299,9 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages continue aussi après une mise à jour quand la connexion Steam n'est pas enregistrée | ✅ |
 | 4.2.5 | Le temps de jeu n'est compté qu'une fois : heures justes après une mise à jour, un arrêt ou une pause | ✅ |
 | 4.2.6 | Tous les dossiers dans une vue d'ensemble : chacun à son propre emplacement, copié et comparé en sécurité | ✅ |
-| 4.4.3 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
+| 4.2.7 | Les nouveaux paquets gratuits arrivent en direct de la liste des changements de Steam et passent en tête de la file | ✅ |
+| 4.2.9 | Après une mise à jour, la fenêtre revient agrandie et sur son écran, même si elle était réduite | ✅ |
+| 4.3.0 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
 
 ## Communauté
 

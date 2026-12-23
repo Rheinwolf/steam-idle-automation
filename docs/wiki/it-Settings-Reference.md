@@ -35,7 +35,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
-| `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.4.3) |
+| `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
@@ -178,6 +178,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sì | numeri di lingua Steam; `any` o `all`, solo con doppiaggio completo, tenere i titoli senza dati |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sì / 0 | pausa del riscatto mentre giochi; minuti extra dopo la chiusura del gioco |
 | `free_watch_hours` / `free_watch_claim` | 0 / sì | sentinella |
+| `free_live` / `free_live_minutes` | sì / 5 | leggere l'elenco delle modifiche di Steam; minuti tra due letture (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | che cosa passa in testa / che cosa viene segnalato: `all`, `timed` (solo con data di fine), `off` |
+| `free_live_claim` | no | aggiungere subito le scoperte, anche se Free Packages non è in funzione |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sì / 6 / 30 | ricordare i pacchetti non ancora usciti; ricontrollarli ogni … ore; dimenticare una scoperta dopo … giorni |
+| `free_live_catalog` | sì | scrivere i giochi modificati nel catalogo di Steam (richiede `catalog_cache`) |
 | `pipeline_loop` | sì | ciclo continuo: pacchetti successivi dopo l’attesa (gli altri passi della pipeline sono stati rimossi nella 3.4.8) |
 
 ## Strumenti

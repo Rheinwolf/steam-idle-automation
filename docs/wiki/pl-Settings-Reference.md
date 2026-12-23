@@ -35,7 +35,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
-| `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.4.3) |
+| `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
@@ -178,6 +178,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / wył. / wł. | numery języków Steam; `any` lub `all`, tylko z pełnym dubbingiem, zachowaj tytuły bez danych |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | wł. / 0 | pauza odbierania, gdy grasz; dodatkowe minuty po zamknięciu gry |
 | `free_watch_hours` / `free_watch_claim` | 0 / wł. | strażnik |
+| `free_live` / `free_live_minutes` | wł. / 5 | czytanie listy zmian Steam; minuty między odczytami (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | co trafia na początek / o czym powiadamiać: `all`, `timed` (tylko z datą końca), `off` |
+| `free_live_claim` | wył. | dodawanie znalezisk od razu, nawet gdy Free Packages nie działa |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | wł. / 6 / 30 | zapamiętywanie pakietów przed premierą; ponowne sprawdzanie co … godzin; zapomnienie znaleziska po … dniach |
+| `free_live_catalog` | wł. | zapisywanie zmienionych gier w katalogu Steam (wymaga `catalog_cache`) |
 | `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 
 ## Narzędzia

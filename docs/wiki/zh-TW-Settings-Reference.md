@@ -35,7 +35,7 @@
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
-| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.4.3) |
+| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
@@ -178,6 +178,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 關 / 開 | Steam 語言編號；`any` 或 `all`、僅完整語音、保留沒有資訊的項目 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 開 / 0 | 你玩遊戲時暫停領取；關閉遊戲後額外等待的分鐘數 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 開 | 監視器 |
+| `free_live` / `free_live_minutes` | 開 / 5 | 讀取 Steam 的變更清單；兩次查看之間的分鐘數（1–1440） |
+| `free_live_first` / `free_live_tell` | all / all | 哪些排到最前 / 哪些要通知：`all`、`timed`（僅有截止日期的）、`off` |
+| `free_live_claim` | 關 | 即使 Free Packages 未執行，也立即新增新發現 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 開 / 6 / 30 | 記住尚未發行的套件；每 … 小時重新查看；… 天後忘記 |
+| `free_live_catalog` | 開 | 把有變更的遊戲寫入 Steam 目錄（需要 `catalog_cache`） |
 | `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
 
 ## 工具

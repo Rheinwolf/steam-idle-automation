@@ -35,7 +35,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
-| `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.4.3) |
+| `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
@@ -178,6 +178,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / kapalı / açık | Steam dil numaraları; `any` veya `all`, yalnızca tam seslendirmeli, bilgisi olmayanları tut |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | açık / 0 | siz oynarken almayı duraklat; oyun kapandıktan sonraki ek dakikalar |
 | `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
+| `free_live` / `free_live_minutes` | açık / 5 | Steam'in değişiklik listesini okuma; iki bakış arasındaki dakika (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | neyin başa geçeceği / neyin bildirileceği: `all`, `timed` (yalnızca bitiş tarihi olanlar), `off` |
+| `free_live_claim` | kapalı | Free Packages çalışmıyorken bile bulguları hemen ekleme |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | açık / 6 / 30 | henüz çıkmamış paketleri hatırlama; onlara her … saatte bir yeniden bakma; bir bulguyu … gün sonra unutma |
+| `free_live_catalog` | açık | değişen oyunları Steam kataloğuna yaz (`catalog_cache` gerekir) |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
 ## Araçlar

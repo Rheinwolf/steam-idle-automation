@@ -25,6 +25,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (4.0.7) | i tuoi tempi per finire un gioco |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
+| `free_live.json` (4.2.7) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
 | `steam_idle.log` (+ parti) | file di log |

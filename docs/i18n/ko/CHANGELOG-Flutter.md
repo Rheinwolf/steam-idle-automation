@@ -4,9 +4,21 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
-## [4.4.3] – 2026-12-23
+## [4.3.0] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.2.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

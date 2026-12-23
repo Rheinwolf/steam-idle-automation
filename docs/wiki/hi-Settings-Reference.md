@@ -35,7 +35,7 @@
 | `autostart_delay` | 60 | साइन-इन के बाद जारी रखने से पहले प्रतीक्षा के सेकंड (0–900); Steam का भी इंतज़ार करता है |
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
-| `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.4.3) |
+| `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
@@ -178,6 +178,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / बंद / चालू | Steam भाषा संख्याएँ; `any` या `all`, केवल पूरी आवाज़ के साथ, बिना जानकारी वाले टाइटल रखें |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | चालू / 0 | आपके खेलते समय लेना रोकें; गेम बंद होने के बाद अतिरिक्त मिनट |
 | `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
+| `free_live` / `free_live_minutes` | चालू / 5 | Steam की बदलाव सूची पढ़ना; दो बार देखने के बीच के मिनट (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | क्या सबसे आगे आए / किसकी सूचना मिले: `all`, `timed` (केवल अंतिम तारीख वाले), `off` |
+| `free_live_claim` | बंद | Free Packages न चल रहा हो तब भी खोजें तुरंत जोड़ना |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | चालू / 6 / 30 | जो पैकेज जारी नहीं हुए उन्हें याद रखना; हर … घंटे में दोबारा देखना; … दिन बाद खोज को भूल जाना |
+| `free_live_catalog` | चालू | बदले हुए गेम Steam कैटलॉग में लिखना (`catalog_cache` ज़रूरी) |
 | `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
 ## टूल

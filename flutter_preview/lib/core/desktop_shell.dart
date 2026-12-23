@@ -86,6 +86,8 @@ class DesktopShell with WindowListener, TrayListener {
   bool _fullscreen = false;
   bool _quitting = false;
   List<int>? _normal; // [x, y, w, h] of the window when neither maximized nor fullscreen
+  String _shown = 'normal'; // normal | zoomed: how it stood when it was last not minimized
+  List<int>? _shownAt; // and where, to find its monitor
   bool _restoring = false;
   final WindowPort _window = _RealWindow();
   Timer? _timer;
@@ -168,6 +170,7 @@ class DesktopShell with WindowListener, TrayListener {
       _restoring = true;
       final ok = await placeWindow(_window, r, mon, monitors, maximized: saved.state == 'zoomed');
       _normal = r;
+      _shown = saved.state == 'zoomed' ? 'zoomed' : 'normal';
       DebugLogger.instance.info(
           'window', 'restored ${saved.state} at ${r.join(',')} on ${mon.name} ($how${ok ? '' : ', not where it should be'})');
       if (saved.state == 'fullscreen') await _setFullscreen(true);
@@ -181,14 +184,18 @@ class DesktopShell with WindowListener, TrayListener {
   Future<String> _stateName() async {
     if (_fullscreen || await windowManager.isFullScreen()) return 'fullscreen';
     if (await windowManager.isMaximized()) return 'zoomed';
-    return 'normal';
+    return stateToRemember('normal', minimized: await windowManager.isMinimized(), shown: _shown);
   }
 
   Future<void> _trackNormal() async {
     if (!_ready || inTray || _restoring) return;
     try {
-      if (await _stateName() != 'normal' || await windowManager.isMinimized()) return;
+      final state = await _stateName();
       final b = await _window.bounds();
+      if (await windowManager.isMinimized()) return; // asked last: it may just be on its way there
+      _shownAt = b;
+      if (state != 'fullscreen') _shown = state;
+      if (state != 'normal') return;
       if (b[2] >= 200 && b[3] >= 150) _normal = b;
     } catch (_) {}
   }
@@ -198,9 +205,9 @@ class DesktopShell with WindowListener, TrayListener {
     try {
       final monitors = await _monitors();
       final state = await _stateName();
-      final now = await _window.bounds();
-      final minimized = await windowManager.isMinimized(); // parked far outside every monitor
-      final b = state == 'normal' || minimized ? (_normal ?? now) : followMonitor(_normal ?? now, now, monitors);
+      var now = await _window.bounds();
+      if (await windowManager.isMinimized()) now = _shownAt ?? _normal ?? now; // parked far outside every monitor
+      final b = state == 'normal' ? (_normal ?? now) : followMonitor(_normal ?? now, now, monitors);
       final m = monitorOf(b[0], b[1], b[2], b[3], monitors);
       final st = WindowState(
         x: b[0],
@@ -235,6 +242,12 @@ class DesktopShell with WindowListener, TrayListener {
   void onWindowMoved() => unawaited(_trackNormal());
   @override
   void onWindowResized() => unawaited(_trackNormal());
+  @override
+  void onWindowMaximize() => unawaited(_trackNormal());
+  @override
+  void onWindowUnmaximize() => unawaited(_trackNormal());
+  @override
+  void onWindowFocus() => unawaited(_trackNormal());
   @override
   void onWindowLeaveFullScreen() => _fullscreen = false;
   @override

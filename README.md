@@ -311,7 +311,9 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
-| 4.4.3 | The icon next to the clock is there as long as the program runs | ✅ |
+| 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
+| 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
+| 4.3.0 | The icon next to the clock is there as long as the program runs | ✅ |
 
 ## For developers
 
