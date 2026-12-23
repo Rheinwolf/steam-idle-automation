@@ -4,6 +4,35 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.5.4] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Novità – Filtrare l'elenco del tempo di gioco
+- **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages. Nella finestra classica e in quella nuova.
+- **Sempre in diretta:** un gioco che raggiunge l'obiettivo passa da solo da *Mancanti* a *Completati*. L'ordine scelto resta, e tempo di gioco e obiettivi ricordano ciascuno la propria scheda.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Novità – L'illuminazione del PC nei colori della finestra
+- **Tastiera, mouse, ventole e memoria partecipano:** mostrano gli stessi colori in movimento della luce rotante della finestra, allo stesso ritmo. Una cometa lenta scivola da una lampada all'altra invece di saltare.
+- **Due strade, niente da installare:** tramite OpenRGB se lo usi già (attiva lì «SDK Server»), altrimenti tramite l'illuminazione dinamica di Windows, che funziona solo quando la finestra è in primo piano.
+- **Torna l'illuminazione precedente:** quando la disattivi, quando chiudi il programma e, dopo un arresto anomalo, all'avvio successivo. I colori non vengono mai scritti nella memoria dei dispositivi.
+- **Disattivata di serie, con molte opzioni:** effetto, colori, direzione, velocità, luminosità, una luce attraverso tutti i dispositivi o un giro completo su ognuno, solo mentre sono in corso dei giochi e una casella per ogni dispositivo. In entrambe le finestre.
+- Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### Migliorato – La nuova finestra è fluida

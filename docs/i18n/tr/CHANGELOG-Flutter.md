@@ -4,6 +4,18 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.5.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +10 (`flutter_preview/test/bundles_test.dart`)
+
+## [4.5.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +6 (`test/playlists_test.dart`)
+
 ## [4.5.0] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

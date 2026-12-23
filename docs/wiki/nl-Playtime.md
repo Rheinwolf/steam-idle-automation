@@ -15,6 +15,9 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 - games die nog **terugbetaald** kunnen worden (terugbetalingsbescherming, zie hieronder),
 - games die je met rechtsklik hebt overgeslagen.
 
+- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages. In het klassieke en het nieuwe venster. (4.5.3)
+- **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
+
 ## Doel en grenzen
 
 | Instelling | Betekenis |
@@ -40,6 +43,21 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Standaard uit, alles instelbaar:** aantal plekken, welk spel plaatsmaakt (standaard het verst van zijn doel), vanaf hoeveel wachtende spellen, bescherming voor bijna voltooide spellen, hoe snel de plek teruggaat en een eigen grens voor langzaam ontgrendelen. Meerdere achievement-spellen tegelijk lenen evenveel plekken. Gepauzeerde spellen gaan als eerste verder (`slot_share*` in `config.json`).
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
+
+## Playlists en alleen betaalde games (4.5.1)
+
+In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien tot je ze stopt. Steam telt niet meer dan 32 games tegelijk.
+
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+- **Wat draait:** *Hele bibliotheek* / *Alleen betaalde games* / *Playlists* → *Playlists bewerken …* → *Nu starten*
+- **Hoe lang:**
+  - tot je stopt
+  - tot elke game X u heeft
+  - X u per game, dan stoppen
+  - doel uit de instellingen
+- **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
 
 ## Je start zelf een 33e spel (4.4.2)
 

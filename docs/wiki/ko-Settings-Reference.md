@@ -52,6 +52,17 @@
 | `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
+| `rgb_sync` (4.5.2) | 꺼짐 | Python: PC 조명을 앱과 동기화. 실험 기능: 아직 실제 RGB 기기로 테스트하지 않았습니다. 작동하든 안 하든 GitHub 이슈로 알려 주세요. |
+| `rgb_source` | `auto` | 연결: `auto` = 자동: OpenRGB, 없으면 Windows, `openrgb` = OpenRGB만, `windows` = Windows 동적 조명만 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 서버 주소 / OpenRGB 서버 포트 |
+| `rgb_effect` | `app` | 효과: `app` = 창과 같게, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 색상: `app` = 창과 같게, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 빛이 퍼지는 방식: `device` = 기기마다 한 바퀴 전체 표시, `chain` = 빛 하나가 모든 기기를 지나감, `same` = 모든 램프를 같은 색으로 |
+| `rgb_when` | `always` | PC가 빛나는 때: `always` = 항상, `window` = 이 창이 맨 앞에 있을 때만, `games` = 게임이 실행 중일 때만 |
+| `rgb_brightness` | 100 | 밝기(퍼센트), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 한 바퀴 시간(초, 0 = 창과 같게) / 초당 화면 수(30 권장) |
+| `rgb_reverse` / `rgb_restore` | 꺼짐 / 켜짐 | 반대 방향으로 돌기 / 끝나면 이전 조명으로 되돌리기 |
+| `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@
 | `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
 | `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
 | `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
+| `playlist_active` | `""` | 실행 대상 (4.5.1): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `id` = 플레이리스트 |
+| `playlists` | `[]` | 플레이리스트: `name`, `games` (≤ 32), `goal` = `endless` (중지할 때까지) / `total` (각 게임이 X시간이 될 때까지) / `each` (게임당 X시간 후 중지) / `app` (설정의 목표), `hours`, `parallel` (동시 실행 수(0 = 자동)), `order` = `list` (이 목록 순서대로) / `app` (라이브러리 위에서 고른 순서), `excluded` (제외 목록의 게임도 실행) |
+| `playlist_paid` | `goal: app` | 유료 게임만: `goal`, `hours`, `parallel`, `unsold` (Steam에서 더 이상 팔지 않는 게임도 포함(가격 알 수 없음)) |
 | `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
 | `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
 | `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |
@@ -306,6 +320,19 @@
 | `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
 | `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
+| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 다시 불러오기 (4.5.4) |
+| `bundles_cache_hours` | 24 | 오래됨 기준(시간) (4.5.4) |
+| `bundles_full_days` | 14 | 모든 번호를 다시 훑는 간격(일) (4.5.4) |
+| `bundles_pause_ms` | 500 | 질문 사이 간격(ms) (4.5.4) |
+| `bundles_limit` | 5000 | 최대 표시 행 수(0 = 전부, 권장 5000) (4.5.4) |
+| `bundles_double` | store | 두 번 클릭 (4.5.4) |
+| `cart_max_items` | 50 | 클릭당 최대 (4.5.4) |
+| `cart_batch` | 10 | 함께 보내는 수 (4.5.4) |
+| `cart_pause_ms` | 1000 | 전송 사이 간격(ms) (4.5.4) |
+| `cart_confirm` | 켜짐 | 먼저 오늘 가격의 목록 보기 (4.5.4) |
+| `cart_warn_total` | 50 | 이 금액을 넘으면 한 번 더 묻기(€, 0 = 안 함) (4.5.4) |
+| `cart_unmark` | 켜짐 | 그 뒤 표시 지우기 (4.5.4) |
+| `cart_open` | browser | 그 뒤 (4.5.4) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

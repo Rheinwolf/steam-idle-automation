@@ -29,6 +29,7 @@
 | `free_live.json` (4.2.7) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (4.3.1) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
 | `morning_report.json` (4.3.9) | おはようレポート用のライブラリの記録と、前回のレポート |
+| `rgb_restore.json` (4.5.2) | 元に戻すための以前のPC照明。プログラムが制御している間だけ存在します |
 | `steam_login_profile/phone_login.json` (4.4.6) | スマホで Steam にサインイン： このサインインを暗号化して保存し、自動で更新する |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |

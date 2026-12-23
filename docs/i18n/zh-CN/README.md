@@ -324,6 +324,10 @@ steam-idle serve playtime
 | 4.4.8 | iPhone 应用：每张卡片和每款游戏都能打开页面，iOS 27 设计、实时活动、小组件、Siri；Android 上有同样的页面 | ✅ |
 | 4.4.9 | iPhone 应用现名 *Idle Remote*，无需电脑的演示，已为 TestFlight 和 AltStore PAL 做好准备 | ✅ |
 | 4.5.0 | Python 程序的新窗口更流畅：主题、页面和列表立即响应，正在运行的游戏显示为绿色 | ✅ |
+| 4.5.1 | 最多 32 个喜欢的游戏的播放列表，一直运行到您停止，以及仅付费游戏模式 | ✅ |
+| 4.5.2 | 电脑灯光（RGB）：键盘、鼠标和风扇显示窗口的环绕灯光 | ✅ |
+| 4.5.3 | 游戏时间列表新增“全部”“未完成”“已完成”“已跳过”选项卡，始终实时更新 | ✅ |
+| 4.5.4 | 按每个新游戏的价格搜索便宜的游戏包，勾选的游戏一起放入 Steam 购物车 | ✅ |
 
 ## 社区
 
@@ -337,4 +341,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。
 
-打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

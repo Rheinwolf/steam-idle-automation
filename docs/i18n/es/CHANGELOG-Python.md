@@ -4,6 +4,35 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.5.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Nuevo – Filtrar la lista de tiempo de juego
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva.
+- **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Nuevo – La iluminación del PC con los colores de la ventana
+- **Teclado, ratón, ventiladores y memoria participan:** muestran los mismos colores en movimiento que la luz giratoria de la ventana, al mismo ritmo. Un cometa lento se desliza de lámpara en lámpara en vez de saltar.
+- **Dos caminos, nada que instalar:** mediante OpenRGB si ya lo usas (activa allí «SDK Server»); si no, mediante la iluminación dinámica de Windows, que solo funciona mientras la ventana está delante.
+- **Vuelve la iluminación anterior:** al desactivarlo, al cerrar el programa y, tras un fallo, en el siguiente inicio. Los colores nunca se escriben en la memoria de los dispositivos.
+- **Desactivado de fábrica, con muchas opciones:** efecto, colores, dirección, velocidad, brillo, una luz por todos los dispositivos o una vuelta completa en cada uno, solo mientras hay juegos en marcha y una casilla por dispositivo. En ambas ventanas.
+- Experimental: aún no se ha probado con dispositivos RGB reales. Te funcione o no, cuéntanoslo en una incidencia de GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### Mejorado – La nueva ventana va fluida

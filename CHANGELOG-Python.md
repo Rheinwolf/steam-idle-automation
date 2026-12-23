@@ -4,6 +4,35 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.5.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Added – Filter the playtime list
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window.
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Added – PC lighting in the colours of the window
+- **Keyboard, mouse, fans and memory join in:** they show the same moving colours as the running light of the window, in step with it. A slow comet glides from lamp to lamp instead of jumping.
+- **Two ways, nothing to install:** through OpenRGB if you already use it (switch on “SDK Server” there), otherwise through Windows Dynamic Lighting, which only works while the window is in front.
+- **The old lighting comes back:** when you switch it off, when the program closes and, after a crash, at the next start. The colours are never written into the memory of the devices.
+- **Off by default, with many options:** effect, colours, direction, speed, brightness, one light through all devices or a full lap on each, only while games are running, and a tick for every device. In both windows.
+- Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### Improved – The new window runs smoothly

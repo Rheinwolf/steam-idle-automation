@@ -9,6 +9,21 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.4] – 2026-12-23
+
+### Nouveau – Trouver des packs de jeux pas chers et remplir le panier Steam
+- **Packs à côté de Jeux dans la recherche du magasin :** tous les bundles et packs de Steam (environ 49 500) avec leur nombre de jeux, combien sont nouveaux pour vous, et le prix par nouveau jeu. Avec des recherches toutes prêtes comme *Le moins cher par jeu* ou *Tout jusqu'à 1 €*, des filtres et le tri. Le premier chargement dure environ dix minutes, ensuite la liste est là tout de suite.
+- **Cocher et rassembler :** cochez des jeux et des packs dans les deux listes, par exemple tous ceux à 49 centimes, et *Mettre dans le panier* les met ensemble dans votre panier Steam. Avant cela, vous voyez la liste avec les prix du jour. Ce que vous possédez, ce qui est déjà dans le panier ou dans un pack coché est laissé de côté.
+- **Le programme ne paie jamais :** il remplit seulement le panier. Vous terminez l'achat vous-même sur la page de Steam.
+- **Note honnête :** le chargement des packs et des prix a été testé avec le vrai Steam. Le remplissage du panier d'un compte connecté n'a été testé jusqu'ici qu'avec un Steam simulé.
+
+## [4.5.1] – 2026-12-23
+
+### Nouveau – Playlists et jeux payants uniquement
+- **Playlists :** mets jusqu'à 32 jeux préférés dans une liste à ton nom, appuie sur un bouton, et ils tournent jusqu'à ce que tu les arrêtes. Autant de listes que tu veux ; un clic droit sur un jeu l'y ajoute.
+- **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
+- **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
+
 ## [4.5.0] – 2026-12-23
 
 ### Amélioré – La nouvelle fenêtre est fluide

@@ -15,6 +15,9 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 - jogos que ainda podem ser **reembolsados** (proteção de reembolso, veja abaixo),
 - jogos pulados com clique direito.
 
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages. Na janela clássica e na nova. (4.5.3)
+- **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
+
 ## Alvo e limites
 
 | Configuração | Significado |
@@ -40,6 +43,21 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - **Desativado por padrão, tudo ajustável:** número de vagas, qual jogo cede a vaga (por padrão o mais longe da meta), a partir de quantos jogos esperando, proteção para jogos quase prontos, quando a vaga volta e um limite próprio para desbloqueios lentos. Vários jogos de conquistas ao mesmo tempo pegam emprestadas tantas vagas quanto precisarem. Jogos pausados continuam primeiro (`slot_share*` em `config.json`).
 - Se o jogo em espera já está em execução, ele usa a própria vaga.
 - Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
+
+## Playlists e só jogos pagos (4.5.1)
+
+Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam até você parar. A Steam não conta mais de 32 jogos ao mesmo tempo.
+
+- **Playlists:** coloque até 32 jogos favoritos em uma lista com nome, aperte um botão e eles rodam até você parar. Quantas listas quiser; um clique direito em um jogo o adiciona a uma delas.
+- **Só jogos pagos:** o tempo de jogo usa então só os jogos que têm preço, no Steam ou informado por você. Jogos grátis, títulos sem preço e jogos emprestados da família ficam de fora.
+- **Você decide:** em vez de rodar até você parar, uma lista também pode ir até um número de horas por jogo. Ordem, jogos ao mesmo tempo e lista de exclusão são ajustados em cada lista. Dá para trocar enquanto os jogos rodam.
+- **O que roda:** *Biblioteca inteira* / *Só jogos pagos* / *Playlists* → *Editar playlists …* → *Iniciar agora*
+- **Por quanto tempo:**
+  - até você parar
+  - até cada jogo ter X h
+  - X h por jogo e parar
+  - meta das configurações
+- **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
 
 ## Você mesmo inicia um 33º jogo (4.4.2)
 

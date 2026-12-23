@@ -102,5 +102,10 @@ Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo 
 
 **Nella ricerca del negozio (4.3.3):** due nuove colonne, il tempo per finire un gioco e *ProtonDB* (quanto bene gira un gioco su Linux e Steam Deck). Si possono ordinare, filtrare nel modulo e scrivere nella riga di ricerca, per esempio `deck:verified beat<=10` o `proton:gold`. Il pulsante *Carica tempi e ProtonDB* interroga i giochi della ricerca attuale.
 
+- **Pacchetti accanto a Giochi nella ricerca del negozio:** tutti i bundle e i pacchetti di Steam (circa 49.500) con il numero di giochi, quanti sono nuovi per te e il prezzo per gioco nuovo. Con ricerche già pronte come *I più economici per gioco* o *Tutto fino a 1 €*, filtri e ordinamento. Il primo caricamento dura circa dieci minuti, poi l'elenco è subito pronto. (4.5.4)
+- **Segnare e raccogliere:** spunta giochi e pacchetti in entrambi gli elenchi, per esempio tutti quelli da 49 centesimi, e *Metti nel carrello* li mette insieme nel tuo carrello di Steam. Prima vedi l'elenco con i prezzi di oggi. Ciò che possiedi, che è già nel carrello o in un pacchetto segnato resta fuori.
+- **Il programma non paga mai:** riempie solo il carrello. L'acquisto lo completi tu sulla pagina di Steam.
+- **Nota onesta:** il caricamento di pacchetti e prezzi è stato provato con il vero Steam. Riempire il carrello di un account connesso finora è stato provato solo con uno Steam simulato.
+
 ## 🔎 Ricerca in ogni colonna (3.0.2)
 Ogni tabella ha un campo di ricerca per colonna: testo, `!parola` (senza), `>20`, `<5`, `5..10`, `a | b` (oppure).

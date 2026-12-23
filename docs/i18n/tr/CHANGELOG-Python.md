@@ -4,6 +4,35 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.5.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Yeni – Oynama süresi listesini süzme
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede.
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Yeni – PC aydınlatması pencerenin renklerinde
+- **Klavye, fare, fanlar ve bellek de katılıyor:** pencerenin dönen ışığıyla aynı hareketli renkleri aynı tempoda gösterirler. Yavaş bir kuyruklu yıldız atlamak yerine lambadan lambaya süzülür.
+- **İki yol, kurulacak bir şey yok:** zaten kullanıyorsan OpenRGB ile (orada “SDK Server”ı aç), yoksa yalnızca pencere öndeyken çalışan Windows dinamik aydınlatması ile.
+- **Eski aydınlatma geri gelir:** kapattığında, programdan çıktığında ve bir çökmeden sonra bir sonraki başlangıçta. Renkler asla cihazların belleğine yazılmaz.
+- **Varsayılan olarak kapalı, çok seçenekli:** efekt, renkler, yön, hız, parlaklık, tüm cihazlardan geçen tek ışık ya da her birinde tam tur, yalnızca oyunlar çalışırken ve her cihaz için bir onay kutusu. Her iki pencerede.
+- Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### İyileştirildi – Yeni pencere akıcı çalışıyor

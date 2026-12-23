@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (ach_extras, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
+from . import (ach_extras, bundles, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
                profile_features as pf, store_search as ss)
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
@@ -542,6 +542,8 @@ class CatalogMixin:
             self._ludusavi = None
         elif doc == "ach_extras_cache":
             self.extras.forget()
+        elif doc == "store_bundles":
+            bundles.forget()
         elif doc == "steam_tags":
             self.tags = ss.TagNames(None)
             self.tags.path = cfg.CACHE_DIR / ss.TAGS_FILE

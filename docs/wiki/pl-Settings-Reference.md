@@ -52,6 +52,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
+| `rgb_sync` (4.5.2) | wył. | Python: Synchronizuj podświetlenie komputera z aplikacją. Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie. |
+| `rgb_source` | `auto` | Połączenie: `auto` = Automatycznie: OpenRGB, w przeciwnym razie Windows, `openrgb` = Tylko OpenRGB, `windows` = Tylko dynamiczne oświetlenie Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres serwera OpenRGB / Port serwera OpenRGB |
+| `rgb_effect` | `app` | Efekt: `app` = Jak w oknie, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Kolory: `app` = Jak w oknie, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Jak rozkłada się światło: `device` = Każde urządzenie pokazuje całe okrążenie, `chain` = Jedno światło biegnie przez wszystkie urządzenia, `same` = Wszystkie diody w tym samym kolorze |
+| `rgb_when` | `always` | Kiedy komputer świeci: `always` = Zawsze, `window` = Tylko gdy to okno jest na wierzchu, `games` = Tylko gdy działają gry |
+| `rgb_brightness` | 100 | Jasność (procent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Sekundy na okrążenie (0 = jak w oknie) / Obrazy na sekundę (zalecane 30) |
+| `rgb_reverse` / `rgb_restore` | wył. / wł. | W przeciwnym kierunku / Potem przywróć poprzednie podświetlenie |
+| `rgb_skip` | [] | Urządzenia, które biorą udział: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
 | `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `slot_share_total` | 32 | Miejsca dla obu trybów razem (1–32) |
 | `slot_share_pick` | `most_left` | Która gra zwalnia miejsce: `most_left` = Najdalej od celu / `least_left` = Najbliżej celu / `newest` = Uruchomiona ostatnio / `longest_run` = Działa najdłużej |
 | `slot_share_same_game` | wł. | Jeśli czekająca gra sama właśnie działa, używa własnego miejsca |
+| `playlist_active` | `""` | Co działa (4.5.1): `""` = Cała biblioteka / `@paid` = Tylko płatne gry / `id` = Playlisty |
+| `playlists` | `[]` | Playlisty: `name`, `games` (≤ 32), `goal` = `endless` (aż zatrzymasz) / `total` (aż każda gra będzie mieć X h) / `each` (X h na grę, potem koniec) / `app` (cel z ustawień), `hours`, `parallel` (Gry jednocześnie (0 = automatycznie)), `order` = `list` (jak na tej liście) / `app` (jak wybrano nad biblioteką), `excluded` (Uruchamiaj też gry z listy wykluczeń) |
+| `playlist_paid` | `goal: app` | Tylko płatne gry: `goal`, `hours`, `parallel`, `unsold` (Także gry, których Steam już nie sprzedaje (cena nieznana)) |
 | `slot_share_resume` | `first` | Wstrzymane gry są wznawiane: `first` = jako pierwsze, przed wszystkimi innymi / `queue` = w zwykłej kolejności |
 | `slot_share_batch` | 1 | Zwolnij miejsce, gdy czeka tyle gier |
 | `slot_share_wait_minutes` | 60 | … lub po tylu minutach czekania (0 = nigdy) |
@@ -306,6 +320,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
 | `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
 | `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
+| `bundles_auto` | wł. | Wczytuj ponownie samo, gdy lista jest za stara (4.5.4) |
+| `bundles_cache_hours` | 24 | Za stara po (godzinach) (4.5.4) |
+| `bundles_full_days` | 14 | Przejdź wszystkie numery od nowa po (dniach) (4.5.4) |
+| `bundles_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Maksymalnie wierszy (0 = wszystkie, zalecane 5000) (4.5.4) |
+| `bundles_double` | store | Dwuklik (4.5.4) |
+| `cart_max_items` | 50 | Najwięcej na jedno kliknięcie (4.5.4) |
+| `cart_batch` | 10 | Wysyłane razem (4.5.4) |
+| `cart_pause_ms` | 1000 | Przerwa między porcjami (ms) (4.5.4) |
+| `cart_confirm` | wł. | Najpierw pokaż listę z dzisiejszymi cenami (4.5.4) |
+| `cart_warn_total` | 50 | Zapytaj jeszcze raz powyżej (€, 0 = nigdy) (4.5.4) |
+| `cart_unmark` | wł. | Potem usuń zaznaczenia (4.5.4) |
+| `cart_open` | browser | Potem (4.5.4) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

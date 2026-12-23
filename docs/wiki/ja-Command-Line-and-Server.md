@@ -59,6 +59,8 @@ steam-idle serve playtime
 
 その他はすべて設定から読み込まれます。1回だけのオプションは `steam-idle serve --help` で確認できます。Steamが閉じたりログアウトしたりすると、サーバーは一時停止し、その後自動で再開します。*Ctrl+C* または `steam-idle quit` できれいに終了します。
 
+`steam-idle serve playtime --playlist "Name"` 名前を指定してプレイリストを開始します。`paid` は有料ゲームのみ、`library` はライブラリ全体です。 (4.5.1)
+
 Linuxで自動起動するには、これを `~/.config/systemd/user/steam-idle.service` として保存し、`systemctl --user enable --now steam-idle` を実行します。
 
 ```ini

@@ -59,6 +59,8 @@ steam-idle serve playtime
 
 Geri kalan her şey ayarlardan gelir; `steam-idle serve --help` tek bir çalıştırma için seçenekleri listeler. Steam kapanırsa veya oturumu kapanırsa sunucu duraklar, sonra kendiliğinden devam eder. *Ctrl+C* veya `steam-idle quit` onu düzgünce bitirir.
 
+`steam-idle serve playtime --playlist "Name"` bir listeyi adıyla başlatır. `paid` yalnızca ücretli oyunları, `library` tüm kütüphaneyi alır. (4.5.1)
+
 Linux'ta kendiliğinden başlatma: bunu `~/.config/systemd/user/steam-idle.service` olarak kaydedin, sonra `systemctl --user enable --now steam-idle` çalıştırın.
 
 ```ini

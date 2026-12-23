@@ -52,6 +52,17 @@
 | `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
+| `rgb_sync` (4.5.2) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
+| `rgb_source` | `auto` | 接続: `auto` = 自動：OpenRGB、なければWindows, `openrgb` = OpenRGBのみ, `windows` = Windowsの動的ライティングのみ |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGBサーバーのアドレス / OpenRGBサーバーのポート |
+| `rgb_effect` | `app` | 効果: `app` = ウィンドウと同じ, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 色: `app` = ウィンドウと同じ, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 光の広がり方: `device` = 各機器が1周分を表示, `chain` = 1つの光がすべての機器を通り抜ける, `same` = すべてのランプを同じ色に |
+| `rgb_when` | `always` | PCが光るとき: `always` = 常に, `window` = このウィンドウが手前にある間だけ, `games` = ゲームの実行中だけ |
+| `rgb_brightness` | 100 | 明るさ（パーセント）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 1周の秒数（0 = ウィンドウと同じ） / 1秒あたりの画像数（推奨 30） |
+| `rgb_reverse` / `rgb_restore` | オフ / オン | 逆向きに回る / 終わったら元の照明に戻す |
+| `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
+| `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
@@ -306,6 +320,19 @@
 | `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
 | `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
+| `bundles_auto` | オン | リストが古くなったら自動で読み込み直す (4.5.4) |
+| `bundles_cache_hours` | 24 | 古いとみなすまで（時間） (4.5.4) |
+| `bundles_full_days` | 14 | 全番号を調べ直す間隔（日） (4.5.4) |
+| `bundles_pause_ms` | 500 | 問い合わせの間隔（ms） (4.5.4) |
+| `bundles_limit` | 5000 | 表示する最大行数（0 = すべて、推奨 5000） (4.5.4) |
+| `bundles_double` | store | ダブルクリック (4.5.4) |
+| `cart_max_items` | 50 | 1 クリックの上限 (4.5.4) |
+| `cart_batch` | 10 | まとめて送る件数 (4.5.4) |
+| `cart_pause_ms` | 1000 | 送信の間隔（ms） (4.5.4) |
+| `cart_confirm` | オン | 先に今日の価格のリストを表示する (4.5.4) |
+| `cart_warn_total` | 50 | この金額を超えたらもう一度確認（€、0 = しない） (4.5.4) |
+| `cart_unmark` | オン | そのあとマークを外す (4.5.4) |
+| `cart_open` | browser | そのあと (4.5.4) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

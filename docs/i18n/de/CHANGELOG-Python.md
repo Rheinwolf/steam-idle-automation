@@ -4,6 +4,35 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.5.4] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Neu – Spielzeit-Liste filtern
+- **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages. Im klassischen und im neuen Fenster.
+- **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Neu – PC-Beleuchtung in den Farben des Fensters
+- **Tastatur, Maus, Lüfter und Arbeitsspeicher machen mit:** Sie zeigen dieselben wandernden Farben wie der farbige Umlauf des Fensters, im selben Takt. Ein langsamer Komet gleitet von Lampe zu Lampe, statt zu springen.
+- **Zwei Wege, nichts zu installieren:** über OpenRGB, wenn du es schon nutzt (dort den „SDK Server“ einschalten), sonst über Windows Dynamic Lighting, das nur wirkt, solange das Fenster vorne ist.
+- **Die alte Beleuchtung kommt zurück:** beim Ausschalten, beim Beenden und nach einem Absturz beim nächsten Start. Die Farben werden nie in den Speicher der Geräte geschrieben.
+- **Ab Werk aus, mit vielen Optionen:** Effekt, Farben, Richtung, Tempo, Helligkeit, ein Licht durch alle Geräte oder eine ganze Runde auf jedem, nur solange Spiele laufen, und ein Haken für jedes Gerät. In beiden Fenstern.
+- Experimentell: noch nicht mit echten RGB-Geräten getestet. Ob es bei dir klappt oder nicht, schreib uns bitte ein GitHub-Issue.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### Verbessert – Das neue Fenster läuft flüssig

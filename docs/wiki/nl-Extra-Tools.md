@@ -102,5 +102,10 @@ Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte 
 
 **In de winkelzoekfunctie (4.3.3):** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
 
+- **Pakketten naast Games in de winkelzoeker:** elke bundel en elk pakket op Steam (ongeveer 49.500) met het aantal games, hoeveel daarvan nieuw voor je zijn en de prijs per nieuwe game. Met kant-en-klare zoekopdrachten zoals *Goedkoopst per spel* of *Alles tot 1 €*, filters en sortering. De eerste keer laden duurt ongeveer tien minuten, daarna is de lijst er meteen. (4.5.4)
+- **Aanvinken en verzamelen:** vink in beide lijsten games en pakketten aan, bijvoorbeeld alles van 49 cent, en *In de winkelwagen leggen* legt ze samen in je Steam-winkelwagentje. Eerst zie je de lijst met de prijzen van vandaag. Wat je al hebt, wat al in het wagentje ligt of in een aangevinkt pakket zit, blijft weg.
+- **Het programma betaalt nooit:** het vult alleen het wagentje. De aankoop rond je zelf af op de pagina van Steam.
+- **Eerlijke opmerking:** het laden van pakketten en prijzen is met het echte Steam getest. Het vullen van het wagentje met een aangemeld account is tot nu toe alleen met een nagebootst Steam getest.
+
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).

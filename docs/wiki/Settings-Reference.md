@@ -52,6 +52,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stop_quit_server` | on | Also end a server mode running in the background |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
+| `rgb_sync` (4.5.2) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
+| `rgb_source` | `auto` | Connection: `auto` = Automatic: OpenRGB, otherwise Windows, `openrgb` = Only OpenRGB, `windows` = Only Windows Dynamic Lighting |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Address of the OpenRGB server / Port of the OpenRGB server |
+| `rgb_effect` | `app` | Effect: `app` = Like in the window, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colours: `app` = Like in the window, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | How the light is spread: `device` = Every device shows a full lap, `chain` = One light runs through all devices, `same` = All lamps in the same colour |
+| `rgb_when` | `always` | When the PC lights up: `always` = Always, `window` = Only while this window is in front, `games` = Only while games are running |
+| `rgb_brightness` | 100 | Brightness (percent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconds per lap (0 = like in the window) / Pictures per second (30 recommended) |
+| `rgb_reverse` / `rgb_restore` | off / on | Run the other way round / Put the old lighting back afterwards |
+| `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
+| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
+| `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
@@ -306,6 +320,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
 | `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
 | `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
+| `bundles_auto` | on | Load again by itself when the list is too old (4.5.4) |
+| `bundles_cache_hours` | 24 | Too old after (hours) (4.5.4) |
+| `bundles_full_days` | 14 | Look through all numbers again after (days) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pause between questions (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Rows shown at most (0 = all, recommended 5000) (4.5.4) |
+| `bundles_double` | store | Double-click (4.5.4) |
+| `cart_max_items` | 50 | At most per click (4.5.4) |
+| `cart_batch` | 10 | Sent together (4.5.4) |
+| `cart_pause_ms` | 1000 | Pause between two parcels (ms) (4.5.4) |
+| `cart_confirm` | on | Show the list with today's prices first (4.5.4) |
+| `cart_warn_total` | 50 | Ask once more above (€, 0 = never) (4.5.4) |
+| `cart_unmark` | on | Remove the marks afterwards (4.5.4) |
+| `cart_open` | browser | Afterwards (4.5.4) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

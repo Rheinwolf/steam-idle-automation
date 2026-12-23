@@ -21,7 +21,6 @@ TRI_TEXTS = {k: f"ss_tri_{k}" for k in ss.TRI}
 DECK_TEXTS = {k: f"ss_deck_{k}" for k in ss.DECK}
 PROTON_TEXTS = {k: f"ss_proton_{k}" for k in ss.PROTON_MIN}
 WHOLE = ("ach_min", "ach_max", "discount_min", "reviews_min", "votes_min", "year_from", "year_to")
-OWN_FIELDS = frozenset(ss.Query().to_dict())
 
 
 def column_name(t, key: str) -> str:
@@ -36,12 +35,15 @@ def number_text(value: Any) -> str:
 class StorePanel(SidePanel):
     """Filters live in ``self.query``, display options in the settings."""
     OPEN_KEY = "qt_store_open"
+    QUERY: Any = ss.Query                # the kind of search, and the option that remembers it
+    QUERY_KEY = "store_search_query"
     filtered = Signal(bool)      # a filter changed; True = by typing
     looked = Signal(str)         # this display option changed
 
     def __init__(self, page: QWidget, win) -> None:
         super().__init__(page, win)
-        self.query = ss.Query.from_dict(win.settings.store_search_query)
+        self.query = self.QUERY.from_dict(getattr(win.settings, self.QUERY_KEY))
+        self.own = frozenset(self.QUERY().to_dict())
         self.edits: dict[str, LineEdit] = {}
         self.picks: dict[str, QLabel] = {}
         self._says: dict[str, list[Callable[[], str]]] = {}
@@ -52,12 +54,12 @@ class StorePanel(SidePanel):
 
     # -- where the values live ------------------------------------------------------------------------
     def value(self, key: str) -> Any:
-        return getattr(self.query, key) if key in OWN_FIELDS else super().value(key)
+        return getattr(self.query, key) if key in self.own else super().value(key)
 
     def change(self, key: str, value: Any, typed: bool = False) -> None:
         if self.value(key) == value:
             return
-        if key in OWN_FIELDS:
+        if key in self.own:
             setattr(self.query, key, value)
             self._hints()
             self.filtered.emit(typed)
@@ -65,7 +67,7 @@ class StorePanel(SidePanel):
             self.win.set_option(key, value)
             self.looked.emit(key)
 
-    def set_query(self, query: ss.Query) -> None:
+    def set_query(self, query: Any) -> None:
         self.query = query
         self.sync()
 
