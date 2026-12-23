@@ -41,6 +41,13 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
 
+## 33. oyunu kendin başlatıyorsun (4.4.2)
+
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+- Steam aynı anda en fazla 32 oyun sayar, bu yüzden kendi oyunun oyun süresi almayabilir. Tam ekran oyunlarda Windows iletileri bekletebilir; onları bildirim merkezinde bulursun.
+- “Ben oynarken duraklat” açık: o zaman bekleyen tüm oyunlar zaten duraklar.
+
 ## Steam ailesinden oyunlar (4.1.2)
 
 - **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.

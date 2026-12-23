@@ -9,6 +9,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.2] – 2026-12-23
+
+### Nieuw – Je start zelf een 33e spel
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+
 ## [4.4.1] – 2026-12-23
 
 ### Nieuw – Elke sessie wordt vastgelegd

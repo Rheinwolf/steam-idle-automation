@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 4.3.9 | Elke ochtend een rapport op je telefoon: uren, nieuwe gratis games, prestaties en fouten sinds gisteren | ✅ |
 | 4.4.0 | Eén knop stopt alles, een tweede sluit ook het programma echt af | ✅ |
 | 4.4.1 | Jaaroverzicht: het personeelsdossier van je pc met uren, diensten en getuigschrift, alleen uit vastgelegde gegevens | ✅ |
+| 4.4.2 | Melding als je zelf een 33e spel start; een idle-spel kan plaats maken | ✅ |
 
 ## Community
 

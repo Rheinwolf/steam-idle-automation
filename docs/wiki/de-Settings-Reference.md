@@ -148,6 +148,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `licence_check` / `licence_retry_days` | an / 7 | Spiele ohne Lizenz auslassen / Bei Steam erneut nachfragen nach (Tage) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
+| `limit_watch` | an | Melden, wenn ich selbst ein Spiel starte und alle Steam-Plätze belegt sind (4.4.2) |
+| `limit_watch_action` | `tell` | Was dann passiert: `tell` = Nur melden / `room` = Melden, und ein Idle-Spiel macht Platz |
+| `limit_watch_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
+| `limit_watch_total` | 32 | Gilt als voll ab mehr als so vielen Spielen (1–32) |
+| `limit_watch_seconds` | 5 | Nachsehen alle (Sekunden) |
+| `limit_watch_after_seconds` | 0 | Erst, wenn mein Spiel so lange läuft (Sekunden) |
+| `limit_watch_repeat_minutes` | 0 | Erneut erinnern alle (Minuten, 0 = einmal pro Spiel) |
+| `limit_watch_desktop` | an | Benachrichtigung an diesem PC |
+| `limit_watch_phone` | an | Meldung in der Handy-App |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | an / `pause` (`notify`) / `playtime, achievements, cards` | Spielen auf einem anderen Gerät |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |

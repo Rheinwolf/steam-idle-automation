@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 4.3.9 | Cada mañana un informe en el móvil: horas, nuevos juegos gratis, logros y errores desde ayer | ✅ |
 | 4.4.0 | Un botón lo detiene todo y otro además cierra el programa de verdad | ✅ |
 | 4.4.1 | Resumen del año: el expediente laboral de tu PC con horas, turnos y carta de recomendación, solo con datos registrados | ✅ |
+| 4.4.2 | Aviso cuando inicias tú mismo un juego número 33; un juego en idle puede dejar sitio | ✅ |
 
 ## Comunidad
 
