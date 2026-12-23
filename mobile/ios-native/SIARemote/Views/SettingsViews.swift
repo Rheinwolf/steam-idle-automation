@@ -124,10 +124,6 @@ struct RowBackground: View {
     }
 }
 
-enum AppInfo {
-    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
-}
-
 /// Settings of the app itself: start screen, shown PCs, design (basic + Advanced), behaviour, notifications.
 struct AppSettingsView: View {
     @Environment(AppModel.self) private var model

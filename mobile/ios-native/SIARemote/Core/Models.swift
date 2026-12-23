@@ -245,3 +245,8 @@ enum GameList: String, CaseIterable, Identifiable {
         switch self { case .playtime: return t("sec_playtime"); case .achievements: return t("sec_achievements"); case .free: return t("sec_free") }
     }
 }
+
+/// Used by the app and its widgets.
+enum AppInfo {
+    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
+}
