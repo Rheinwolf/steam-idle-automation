@@ -288,7 +288,7 @@ class Background(QObject):
         for mode in ("playtime", "achievements"):
             word = "stop" if on.get(mode) else "start"
             spec.append((t(f"tray_{word}_{mode}"), f"{mode}_{word}"))
-        return [*spec, ("", ""), (t("tray_quit"), "quit")]
+        return [*spec, ("", ""), (t("stopall_btn"), "stop_all"), (t("stopall_quit_btn"), "stop_all_quit")]
 
     def _fill_menu(self) -> None:
         spec = self.menu_spec()
@@ -330,6 +330,10 @@ class Background(QObject):
             self.toggle_panel()
         elif action == "quit":
             self.quit()
+        elif action == "stop_all":
+            self.win.stopper.stop()
+        elif action == "stop_all_quit":
+            self.win.stopper.quit()
         elif action == "achievements_start":
             # unlocking is never started blindly from a menu: show the window and ask like the button does
             self.show_window()

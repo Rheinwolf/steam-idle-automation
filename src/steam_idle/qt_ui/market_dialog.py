@@ -63,6 +63,7 @@ class MarketDialog(ToolDialog):
         self.viewLayout.addWidget(self.stack, 1)
         self.viewLayout.addWidget(self.status)
         self.stop_btn = self.button("mk_stop", self.desk.stop)
+        self.stoppable("market", self.desk.stop, lambda: bool(found.busy))
         self.set_tab("items")
         self.refresh()
         if not self.desk.items:

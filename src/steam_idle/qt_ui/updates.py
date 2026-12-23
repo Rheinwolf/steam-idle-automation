@@ -395,7 +395,7 @@ class Updates(QObject):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
         tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet,
-                                                    self.win.live.engine.free_left))
+                                                    self.win.live.engine.free_left, self.win.live.engine.stop_note()))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 

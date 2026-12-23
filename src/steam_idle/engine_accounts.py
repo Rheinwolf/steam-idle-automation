@@ -159,7 +159,8 @@ class AccountsMixin:
             modes = acc.ProfileStore(cfg.DATA_DIR).last_modes(a.steam_id)
         if after == acc.AFTER_NONE or out.code not in ("lists", acc.OK):
             modes = []                  # never start anything on an account nobody confirmed
-        self._load_library(lambda _games: self._account_resume(modes))
+        stops = self.stops              # v4.4.0: "Stop everything" while the library loads calls it off
+        self._load_library(lambda _games: self._account_resume(modes) if stops == self.stops else None)
 
     def _account_resume(self, modes: list[str]) -> None:
         self.resume(m for m in modes if m in GAMES)

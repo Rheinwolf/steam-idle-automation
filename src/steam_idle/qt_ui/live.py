@@ -27,6 +27,7 @@ from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
 from ..engine_pictures import PicturesMixin
+from ..engine_stop import StopMixin
 from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load, load_eta_stats,
                    playtime_load)
 from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
@@ -84,7 +85,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, ExtrasMixin, Engine):
+class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -114,6 +115,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._phone_note, blocked=lambda: self.account_busy)
+        self._stop_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
@@ -164,6 +166,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             self._remote.feed.emit("notice", title=title, text=text)
 
     def _shutdown(self) -> None:
+        self._stop_first()
         self._control_stop()
         self.steam_events.stop(wait=5.0)
         self._accounts_shutdown()
@@ -173,6 +176,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
+        self._stop_tick(now)
         if self.account_busy:       # everything ends, nothing begins
             self.steam_events.stop()
             self._reap()
@@ -183,7 +187,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         self._lifecycle_tick(now)
         self._reap_cards()
         self._extras_tick(now)
-        self.steam_events.tick(now)
+        if not self._holds("events"):
+            self.steam_events.tick(now)
         self._catalog_tick(now)
         self._pictures_tick(now)
         self.free.tick(now)
@@ -244,14 +249,26 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         if self.account_busy:
             return {"ok": False, "error": self.t("acc_busy")}
         if action == "free_start" and not self.stop_event.is_set():
-            why = self.free.start_claiming()
+            why = self.start_free()
             if why in ("", "busy"):
                 return {"ok": True, "message": self.t("remote_msg_free_started")}
             return {"ok": False, "error": self.t("free_need_cookies" if why == "login" else "free_need_source")}
+        if action == "stop_all":
+            self.stop_all()
+            return {"ok": True, "message": self.t("stopall_btn")}
         if action == "free_stop":
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def start_free(self) -> str:
+        """Started by hand. Returns "" or why not, see :meth:`FreeEngine.start_claiming`."""
+        self.by_hand("free")
+        return self.free.start_claiming()
+
+    def start_cards_by_hand(self) -> str:
+        self.by_hand("cards")
+        return self.start_cards()
 
     def _check_schedule(self, now: float) -> None:
         super()._check_schedule(now)
@@ -468,6 +485,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         library = None if runner is not None else self._library_file()
         if runner is None and library is None:
             return t("dll_missing")
+        self.by_hand(mode)
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         if appid in done:
             done.discard(appid)
@@ -515,6 +533,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             return self.t("dll_missing")
         name = next((g.name for g in self.games or [] if g.appid == appid),
                     "Spacewar" if appid == 480 else f"App {appid}")
+        self.by_hand(PLAYTIME)
         self._run(PLAYTIME, Scheduler([Game(appid, name)], self.settings, self.done, log=self._show,
                                       on_change=lambda *_a: None, dll=library, on_cleanup=self._cleanup(),
                                       slot_pool=self.slot_pool, allow_achievements=False, seconds=120,
@@ -637,6 +656,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     event_note = Signal(str, str)     # title, text for the tray bubble
+    stop_state = Signal(object)       # engine_stop.StopState
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -653,6 +673,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -683,7 +704,7 @@ class Live(QObject):
 
     def tied_up(self) -> bool:
         """Something runs that a new version could not carry on with: an account change, a test, cards."""
-        return self.engine.account_busy or any(
+        return self.engine.account_busy or self.engine.stop_quitting or any(
             r.is_alive() and (mode not in ("playtime", "achievements") or r.fixed_seconds is not None)
             for mode, r in list(self.engine.runners.items()))
 

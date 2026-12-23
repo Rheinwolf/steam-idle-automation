@@ -103,9 +103,9 @@ _ROWS = {
         "زران واضحان بدلًا من علامة X في النافذة: أحدهما يوقف كل العمل ويترك البرنامج مفتوحًا، والآخر يغلق البرنامج أيضًا بالكامل وليس بجانب الساعة فقط.",
         "विंडो के X की जगह दो साफ़ बटन: एक सारा काम रोकता है और प्रोग्राम खुला रखता है, दूसरा प्रोग्राम को भी पूरी तरह बंद करता है, सिर्फ़ घड़ी के पास नहीं छिपाता।"),
     "stopall_buttons": (
-        "Buttons at the top of the window", "Knöpfe oben im Fenster", "Boutons en haut de la fenêtre", "Botones en la parte superior", "Pulsanti in alto nella finestra", "Botões no topo da janela",
-        "Knoppen boven in het venster", "Przyciski u góry okna", "Кнопки вверху окна", "Кнопки вгорі вікна", "Pencerenin üstündeki düğmeler", "ウィンドウ上部のボタン", "窗口顶部的按钮",
-        "視窗頂部的按鈕", "창 위쪽의 버튼", "الأزرار أعلى النافذة", "विंडो के ऊपर के बटन"),
+        "Buttons in the window", "Knöpfe im Fenster", "Boutons dans la fenêtre", "Botones en la ventana", "Pulsanti nella finestra", "Botões na janela",
+        "Knoppen in het venster", "Przyciski w oknie", "Кнопки в окне", "Кнопки у вікні", "Penceredeki düğmeler", "ウィンドウ内のボタン", "窗口中的按钮",
+        "視窗中的按鈕", "창의 버튼", "الأزرار في النافذة", "विंडो के बटन"),
     "stopall_buttons_both": (
         "Both (recommended)", "Beide (empfohlen)", "Les deux (recommandé)", "Ambos (recomendado)", "Entrambi (consigliato)", "Ambos (recomendado)", "Beide (aanbevolen)", "Oba (zalecane)",
         "Обе (рекомендуется)", "Обидві (рекомендовано)", "İkisi de (önerilen)", "両方（推奨）", "两个都显示（推荐）", "兩個都顯示（建議）", "둘 다(권장)", "كلاهما (موصى به)", "दोनों (अनुशंसित)"),

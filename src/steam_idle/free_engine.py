@@ -118,6 +118,8 @@ class FreeEngine(ClaimMixin):
 
         self._status = FreeStatus(phase=self.t("free_phase_idle"), line=self.t("free_pipeline_hint"))
         self._scan_stop = threading.Event()
+        self._watch_stop = threading.Event()
+        self.rests: Callable[[], bool] = lambda: False      # v4.4.0: automatic starts rest after "Stop everything"
         self._owned_cache: Optional[tuple[float, set[int], set[int]]] = None
         self._history_cache: Optional[tuple[float, ClaimedHistory]] = None
         self._userdata: Optional[UserData] = None
@@ -185,6 +187,7 @@ class FreeEngine(ClaimMixin):
     def close(self, wait: float = 0.0) -> None:
         self.closed.set()
         self._scan_stop.set()
+        self._watch_stop.set()
         self.claim_stop.set()
         with self._paint:
             self._paint.notify_all()
@@ -761,7 +764,7 @@ class FreeEngine(ClaimMixin):
     # -- giveaway watcher ------------------------------------------------------------------------------------
     def _maybe_watch(self, now: float) -> None:
         s = self.settings
-        if s.free_watch_hours <= 0 or self._status.watching or self.claiming or now < self._watch_after \
+        if self.rests() or s.free_watch_hours <= 0 or self._status.watching or self.claiming or now < self._watch_after \
                 or not self.watch_state.is_due(s.free_watch_hours):
             return
         if s.free_watch_claim and self._playing_now():
@@ -783,8 +786,13 @@ class FreeEngine(ClaimMixin):
             if manual:
                 self.notice(self.t("busy_free"), True)
             return
+        self._watch_stop.clear()
         self._set(watching=True)
         self._spawn("free-watch", self._watch)
+
+    def stop_watching(self) -> None:
+        """A look that is already running ends before the next package."""
+        self._watch_stop.set()
 
     def _watch(self) -> None:
         t, session = self.t, self.session()
@@ -801,7 +809,7 @@ class FreeEngine(ClaimMixin):
                            names=names))
                 results.update((i.key, "found") for i in new)
             for item in new if claim else []:
-                if self.closed.is_set() or self.held:
+                if self.closed.is_set() or self.held or self._watch_stop.is_set():
                     break
                 if self.claiming:
                     self.log(t("free_watch_pipeline_took_over"))
@@ -810,7 +818,7 @@ class FreeEngine(ClaimMixin):
                 if stop_line:
                     self.log(stop_line)
                     break
-                self.closed.wait(max(0.5, float(self.settings.free_request_delay)))
+                self._watch_stop.wait(max(0.5, float(self.settings.free_request_delay)))
         except FreePackagesError as exc:
             self.tell(t("free_watch_error", error=str(exc)), True)
         except Exception as exc:  # noqa: BLE001 - the watcher simply tries again next time
