@@ -16,6 +16,37 @@
 
 - **Тести:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.3.1] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Виправлено – Вікно залишається на своєму моніторі
+- **Після оновлення у згорнутому вигляді:** маленьке вікно могло потім відкритися на головному моніторі. Тепер воно спершу стає на своє місце і лише потім згортається.
+- **Переміщене або приховане:** розгорнуте вікно, перенесене на інший монітор клавішами Win + Shift + стрілка, наступного разу відкриється там, а вікно, приховане біля годинника, зберігає останнє місце.
+- **Тести:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

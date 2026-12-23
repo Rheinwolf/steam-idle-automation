@@ -16,6 +16,37 @@
 
 - **الاختبارات:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.3.1] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### إصلاح – تبقى النافذة على شاشتها
+- **بعد تحديث والنافذة مصغّرة:** كان يمكن أن تُفتح النافذة الصغيرة بعد ذلك على الشاشة الرئيسية. توضع الآن في مكانها أولًا ثم تُصغَّر.
+- **منقولة أو مخفية:** النافذة المكبّرة التي نُقلت إلى شاشة أخرى بمفاتيح Win + Shift + سهم تُفتح هناك في المرة التالية، والنافذة المخفية بجانب الساعة تحتفظ بآخر مكان لها.
+- **الاختبارات:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

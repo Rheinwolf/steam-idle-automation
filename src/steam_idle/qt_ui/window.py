@@ -672,7 +672,7 @@ class MainWindow(FluentWindow):
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
-        if attr in ("close_action", "minimize_to_tray"):
+        if attr in ("close_action", "minimize_to_tray", "tray_always"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()

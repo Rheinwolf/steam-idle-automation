@@ -78,6 +78,7 @@ class PreviewFreePackage {
     this.itemType = 'game',
     this.hasTradingCards = false,
     this.playtestOf = 0,
+    this.live = false,
     this.state = FreePkgState.waiting,
     this.detail = 'Bereit zum Hinzufügen',
   });
@@ -92,6 +93,8 @@ class PreviewFreePackage {
   final bool hasTradingCards;
   /// v3.9.4: the playtest of this base game (then [appid] and [subid] are 0).
   final int playtestOf;
+  /// v4.2.7: found in Steam's list of changes (free_live.dart), not by the Store search.
+  final bool live;
   FreePkgState state;
   String detail;
 

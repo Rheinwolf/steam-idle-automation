@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, phone_push, play_detect
 from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -249,6 +249,10 @@ def _whole_store(s: Settings) -> bool:
 
 def _spic_hours(s: Settings) -> bool:
     return s.spic_when == "window"
+
+
+def _push_alarm(s: Settings) -> bool:
+    return s.push_enabled and "offline" in s.push_tell
 
 
 def on(key: str) -> Callable[[Settings], bool]:
@@ -536,6 +540,8 @@ GROUPS: tuple[Group, ...] = (
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
             switch("remember_window"),
+            switch("tray_always", hint="tray_always_hint"),
+            Part("tray_icon", ("tray_taskbar_btn",)),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),
@@ -555,13 +561,11 @@ GROUPS: tuple[Group, ...] = (
             switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
             switch("update_check_start", needs=_fits("update_check_start")),
-            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), hint="update_check_plan_hint",
+                   needs=_fits("update_check_plan")),
             number("update_check_every", *updater.LIMITS["update_check_every"], when=_fits("update_check_every")),
             choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
                    when=_fits("update_check_unit")),
-            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), when=_fits("update_check_day")),
-            number("update_check_hour", *updater.LIMITS["update_check_hour"], when=_fits("update_check_hour")),
-            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, when=_fits("update_check_minute")),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
@@ -579,6 +583,9 @@ GROUPS: tuple[Group, ...] = (
             switch("update_tell_after", needs=_fits("update_tell_after")),
         ), advanced=True),
         Section(items=(
+            number("update_push_rest_hours", *updater.LIMITS["update_push_rest_hours"], when=_fits("update_push_rest_hours")),
+            number("update_push_spread_seconds", *updater.LIMITS["update_push_spread_seconds"], step=5,
+                   when=_fits("update_push_spread_seconds")),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),
@@ -668,6 +675,34 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
             choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
+        ), advanced=True),
+    )),
+    Group("push", "pp_title", "MESSAGE", (
+        Section(items=(
+            switch("push_enabled", "pp_enable"),
+            Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
+            Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),
+        ), hint="pp_hint"),
+        Section(items=(
+            number("push_offline_minutes", *phone_push.LIMITS["push_offline_minutes"][1:], 10, "pp_offline_minutes",
+                   needs=_push_alarm),
+            switch("push_offline_running", "pp_offline_running", needs=_push_alarm),
+            number("push_collect_minutes", *phone_push.LIMITS["push_collect_minutes"][1:], 1, "pp_collect",
+                   needs=on("push_enabled")),
+            number("push_priority", *phone_push.LIMITS["push_priority"][1:], 1, "pp_priority", needs=on("push_enabled")),
+            switch("push_quiet", "pp_quiet", needs=on("push_enabled")),
+            *(number(key, 0, 23, 1, key.replace("push_", "pp_"), when=on("push_quiet"), needs=on("push_enabled"))
+              for key in ("push_quiet_from", "push_quiet_to")),
+            switch("push_alarm_loud", "pp_alarm_loud", when=on("push_quiet"), needs=_push_alarm),
+            switch("push_names", "pp_names", needs=on("push_enabled")),
+            switch("push_pc_name", "pp_pc_name", needs=on("push_enabled")),
+            number("push_day_max", *phone_push.LIMITS["push_day_max"][1:], 10, "pp_day_max", needs=on("push_enabled")),
+            switch("push_click", "pp_click", needs=on("push_enabled")),
+            Field("push_topic", TEXT, "pp_topic", clean=str.strip,
+                  check=lambda x: not x.strip() or phone_push.valid_topic(x)),
+            Field("push_server", TEXT, "pp_server", clean=phone_push.clean_server,
+                  check=lambda x: bool(phone_push.clean_server(x))),
+            Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
     Group("ai", "ai_group", "ROBOT", (
@@ -771,7 +806,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
     ("set_area_library", ("library", "folders", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
-    ("set_area_access", ("remote", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "ai", "cli")),
 )
 
 

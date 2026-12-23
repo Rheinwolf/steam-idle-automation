@@ -18,9 +18,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | `update_mode` = `off`: Mimo to szukaj nowych wersji i tylko powiadamiaj |
 | `update_mode` | `load` | Automatyczne aktualizacje: `off` = Wyłączone, `load` = Tylko pobieraj i powiadom, gdy aktualizacja będzie gotowa (zalecane), `auto` = Instaluj samodzielnie, uruchomione gry działają dalej (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Szukaj aktualizacji przy starcie programu / Podczas działania szukaj aktualizacji: `every` = Co pewien czas (zalecane), `clock` = O stałej godzinie (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Szukaj aktualizacji przy starcie programu / Podczas działania szukaj aktualizacji: `every` = Co pewien czas (zalecane), `push` = Gdy tylko pojawi się wersja (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Szukaj co (1–999) / Jednostka: `minutes` = minuty, `hours` = godziny, `days` = dni, `weeks` = tygodnie, `months` = miesiące (30 dni) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dzień: `any` = Codziennie, `mon` = poniedziałek, `tue` = wtorek, `wed` = środa, `thu` = czwartek, `fri` = piątek, `sat` = sobota, `sun` = niedziela / Godzina (0–23) / Minuta (0–59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: dla pewności i tak szukaj co (godziny) / Push: po wiadomości odczekaj losowo, najwyżej (sekundy) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Dobry moment: `unused` = Gdy przez chwilę nie używam tego programu (zalecane), `away` = Gdy nikogo nie ma przy komputerze (bez myszy i klawiatury), `no_games` = Gdy nie działa tu żadna gra, `start` = Tylko tuż po uruchomieniu programu, `now` = Od razu po pobraniu / Czekaj tyle bez używania (minuty) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instaluj tylko o określonych godzinach / Od (godzina, 0–23) / Do (godzina, 0–23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Uprzedź tyle wcześniej (sekundy, 0 = wcale) / „Później” oznacza: ponownie po (godziny) / Powiadom potem, co zainstalowano (4.2.0) |
@@ -35,6 +35,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
+| `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
@@ -177,6 +178,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / wył. / wł. | numery języków Steam; `any` lub `all`, tylko z pełnym dubbingiem, zachowaj tytuły bez danych |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | wł. / 0 | pauza odbierania, gdy grasz; dodatkowe minuty po zamknięciu gry |
 | `free_watch_hours` / `free_watch_claim` | 0 / wł. | strażnik |
+| `free_live` / `free_live_minutes` | wł. / 5 | czytanie listy zmian Steam; minuty między odczytami (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | co trafia na początek / o czym powiadamiać: `all`, `timed` (tylko z datą końca), `off` |
+| `free_live_claim` | wył. | dodawanie znalezisk od razu, nawet gdy Free Packages nie działa |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | wł. / 6 / 30 | zapamiętywanie pakietów przed premierą; ponowne sprawdzanie co … godzin; zapomnienie znaleziska po … dniach |
+| `free_live_catalog` | wł. | zapisywanie zmienionych gier w katalogu Steam (wymaga `catalog_cache`) |
 | `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 
 ## Narzędzia
@@ -248,6 +254,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_port` | 8765 | port |
 | `remote_tls` | wł. | szyfrowanie |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
+| `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `notice` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `offline` = Alarm: komputer jest nieosiągalny, `started` = Coś uruchomiono |
+| `push_topic` | – | Prywatny kanał (trzymaj w tajemnicy jak hasło) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Serwer ntfy / Token dostępu (opcjonalnie) |
+| `push_offline_minutes` / `push_offline_running` | 30 / wł. | Alarm offline po (minutach) / Alarm offline tylko, gdy coś działa |
+| `push_names` / `push_pc_name` | wł. / wył. | Podawaj nazwy gier / Podawaj nazwę tego komputera |
+| `push_collect_minutes` | 5 | Zbieraj ukończone gry przez (minuty, 0 = od razu) |
+| `push_priority` | 3 | Ważność (1 = bez dźwięku, 5 = pilne) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | wył. / 22 / 8 | Cisza nocna: przychodzą bez dźwięku / Cisza od (godzina) / Cisza do (godzina) |
+| `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
+| `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
+| `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |
