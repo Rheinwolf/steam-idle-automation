@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/game_facts.dart';
 import 'package:steam_idle_preview/core/protondb.dart';
@@ -17,7 +18,10 @@ void main() {
     dir = Directory.systemTemp.createTempSync('facts');
     asked = [];
   });
-  tearDown(() => dir.deleteSync(recursive: true));
+  tearDown(() {
+    CacheStore.closeAll(); // Windows does not delete an open database
+    dir.deleteSync(recursive: true);
+  });
 
   /// ProtonDB: AppID -> tier; an unknown one is a 404, '' is a failure.
   ProtonGet web(Map<int, String> tiers, {bool known = true}) => (url) async {

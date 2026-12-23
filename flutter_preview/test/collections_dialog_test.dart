@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/collections_dialog.dart';
 import 'package:steam_idle_preview/core/beat_times.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/collection_rules.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
@@ -40,6 +41,7 @@ void main() {
     proton = {};
   });
   tearDown(() {
+    CacheStore.closeAll(); // Windows does not delete an open database
     tmp.deleteSync(recursive: true);
     L10n.setLanguage('');
   });
