@@ -315,6 +315,11 @@ steam-idle serve playtime
 | 4.3.9 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
 | 4.4.0 | Um botão para tudo, um segundo também fecha o programa de verdade | ✅ |
 | 4.4.1 | Retrospectiva do ano: a ficha funcional do seu PC com horas, turnos e carta de referência, só com dados registrados | ✅ |
+| 4.4.2 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
+| 4.4.3 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
+| 4.4.4 | Caçador de ranking também na janela clássica, um único tempo de jogo total em todo lugar, o limite do Steam explicado no seu idioma | ✅ |
+| 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
+| 4.4.6 | Entrar na Steam pelo celular: um toque abre o app da Steam e o Free Packages continua | ✅ |
 
 ## Comunidade
 

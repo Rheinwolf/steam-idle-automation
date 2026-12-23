@@ -9,6 +9,40 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Neu – Steam-Anmeldung übers Handy
+- **Ein Tipp statt einem Gang zum PC:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp öffnet die offizielle Steam-App, du bestätigst dort, und Free Packages macht da weiter, wo es stehen geblieben ist.
+- **Dein Passwort bleibt bei Steam:** Es läuft nie durch dieses Programm. Der Link geht nur über die verschlüsselte Verbindung ans Handy, nie über ntfy und nie ins Protokoll. Bestätige nur, wenn du gerade selbst getippt hast.
+- **Erneuert sich selbst:** Der PC merkt sich die bestätigte Anmeldung verschlüsselt mit AES-256 und erneuert sie ohne Browser. Das lässt sich abschalten. Einstellbar sind auch die Meldung ans Handy, die Wartezeit und der Name, den Steam anzeigt.
+- **Ehrlich gesagt:** Den Link bei Steam zu holen wurde echt getestet. Alles nach der Bestätigung lief bisher nur gegen ein nachgebautes Steam.
+
+## [4.4.5] – 2026-12-23
+
+### Verbessert – Weniger Arbeitsspeicher
+- **Große Caches liegen nur noch einmal im RAM:** Beide Programme hielten den ganzen Steam-Katalog und alle Preise zusätzlich noch einmal als Text vor. Diese Kopie ist weg, und beim Speichern wird nur geschrieben, was sich geändert hat.
+
+## [4.4.4] – 2026-12-23
+
+### Neu – Der Ranglisten-Jäger im klassischen Fenster
+- **Auf der Statistikseite des klassischen Fensters:** Gesamtspielzeit, Tempo, Countdown auf die Sekunde, Rang-Titel und alle Etappen gibt es jetzt auch dort, mit eigener Gruppe in den Einstellungen. In kleinen Fenstern lässt sich die Seite scrollen, statt alles zu quetschen.
+
+### Behoben
+- **Eine einzige Gesamtspielzeit:** Die Kachel „Gesamtspielzeit“ zählt dieselben Spiele und Stunden wie der Ranglisten-Jäger, beide zeigen also immer dieselbe Zahl.
+- **Eine Sprache in der Statuszeile:** Warum Steam keine weiteren Gratis-Pakete annimmt, stand immer auf Englisch da. Jetzt ist die ganze Zeile in deiner Sprache, in allen 17.
+
+## [4.4.3] – 2026-12-23
+
+### Behoben – Die Steam-Anmeldung hält das Programm nicht mehr an
+- **Rechtzeitig erneuert:** Bis zu drei Stunden, bevor die Steam-Anmeldung abläuft, holt das Programm im Hintergrund eine frische, ohne Free Packages zu unterbrechen. Dafür beim Anmelden einmal *Angemeldet bleiben* anhaken. Das kleine Browserfenster wird jetzt sauber geschlossen, damit die Anmeldung wirklich erhalten bleibt.
+- **Nur Free Packages wartet:** Musst du dich doch neu anmelden, laufen Spielzeit und Achievements weiter. Nach der Anmeldung macht Free Packages beim selben Paket weiter. Keine Meldung hält mehr das ganze Programm an.
+
+## [4.4.2] – 2026-12-23
+
+### Neu – Du startest selbst ein 33. Spiel
+- **Du startest selbst ein 33. Spiel:** Steam zählt höchstens 32 Spiele gleichzeitig. Belegt das Idlen alle und du startest noch eins, sagen dir das jetzt eine Windows-Benachrichtigung, die Handy-App und das Protokoll, denn dein eigenes Spiel bekommt dann womöglich keine Spielzeit.
+- **Platz machen (optional):** Auf Wunsch macht das Idle-Spiel Platz, das am weitesten von seinem Ziel entfernt ist. Es behält seine Stunden und läuft weiter, sobald du dein Spiel schließt. Welches Spiel geht, ab wie vielen Spielen, wie schnell und wie oft du Bescheid bekommst: alles einstellbar.
+
 ## [4.4.1] – 2026-12-23
 
 ### Neu – Jeder Lauf wird festgehalten

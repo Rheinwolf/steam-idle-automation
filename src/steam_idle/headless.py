@@ -24,9 +24,9 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                config as cfg,
-               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
+               control, family, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -116,6 +116,11 @@ class Engine(RankMixin):
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
         self._next_play_check = 0.0
+        self._limit_desk = limit_watch.Desk(
+            settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
+            runners=lambda: [self.runners[m] for m in (PLAYTIME, ACHIEVEMENTS) if m in self.runners],
+            name=self._game_name, log=self.log, desktop=lambda *note: self._emit("desktop_note", note),
+            phone=self._phone_note)
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
@@ -218,6 +223,7 @@ class Engine(RankMixin):
         cfg.set_cache_dir(self.settings.cache_dir)
         cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
+        catalog_part.configure(self.settings)
         log = get_logger()
         self._sync_secrets()
         log.install_exception_hooks(None)
@@ -303,6 +309,7 @@ class Engine(RankMixin):
         self._check_errors(now)
         self.tripwire.tick(now)
         self._check_schedule(now)
+        self._limit_desk.tick(now, self._own_appids(), bool(self.runners))
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
@@ -761,6 +768,9 @@ class Engine(RankMixin):
         self.post(apply)
 
     # -- pauses: own play, other device, schedule, Steam gone ----------------------------------------------------
+    def _game_name(self, appid: int) -> str:
+        return next((g.name for g in self.games or [] if g.appid == appid), f"App {appid}")
+
     def _check_own_play(self, now: float) -> None:
         det = self._detector
         if not self.settings.pause_when_playing or play_detect.env_disabled() or not self.runners:
@@ -772,8 +782,10 @@ class Engine(RankMixin):
             return
         self._next_play_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             names = [g.name for g in self.games or [] if g.appid in playing] or [str(a) for a in sorted(playing)]
             self.log(f"Paused: you are playing {', '.join(names)}.")
         elif action == "resume":

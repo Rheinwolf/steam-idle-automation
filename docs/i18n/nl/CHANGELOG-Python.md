@@ -4,6 +4,38 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.4.6] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Een kwart van het geheugen
+- **Veel minder RAM:** met de hele Steam-catalogus (317.000 apps) gebruikte het venster 1.393 MB, nu 331 MB (gemeten op Linux).
+- **Jij kiest:** onder ‘Cache en Steam-catalogus’ staan *Automatisch*, *Alles in het RAM* en *Alleen het actieve deel* (210 MB in dezelfde test). *Automatisch* houdt alles vast vanaf 24 GB ingebouwd RAM; de grens en het aantal apps dat blijft zijn instelbaar. Met *Alleen het actieve deel* duurt zoeken met filters in de winkel een paar seconden.
+- **Lichtere spelprocessen:** het kleine proces van elk spel laadt de instellingen niet meer. Bij 32 spellen tegelijk telt dat op.
+- **Tests:** +17 (`tests/test_catalog_memory.py`)
+
+## [4.4.4] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Opgelost – Qt
+- **Het nieuwe venster (Qt) hangt veel minder vaak:** werk op de achtergrond gaat opzij zolang het venster tekent.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
 ## [4.4.1] – 2026-12-23
 
 ### Nieuw – Jaaroverzicht

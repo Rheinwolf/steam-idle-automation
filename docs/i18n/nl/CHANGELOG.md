@@ -9,6 +9,40 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Nieuw – Bij Steam aanmelden met de telefoon
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Minder geheugen
+- **Grote caches staan nog maar één keer in het RAM:** beide programma's hielden een tweede kopie, als tekst, van de hele Steam-catalogus en alle prijzen vast. Die is weg; bij het opslaan wordt alleen geschreven wat veranderd is.
+
+## [4.4.4] – 2026-12-23
+
+### Toegevoegd – De ranglijstjager in het klassieke venster
+- **Op de statistiekpagina van het klassieke venster:** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
+
+### Opgelost
+- **Eén totale speeltijd:** De tegel “Totale speeltijd” telt dezelfde games en uren als de ranglijstjager, dus beide tonen altijd hetzelfde getal.
+- **Eén taal in de statusregel:** Waarom Steam geen gratis pakketten meer aanneemt, stond er altijd in het Engels. Nu is de hele regel in jouw taal, in alle 17.
+
+## [4.4.3] – 2026-12-23
+
+### Opgelost – De Steam-aanmelding legt het programma niet meer stil
+- **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft.
+- **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen.
+
+## [4.4.2] – 2026-12-23
+
+### Nieuw – Je start zelf een 33e spel
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+
 ## [4.4.1] – 2026-12-23
 
 ### Nieuw – Elke sessie wordt vastgelegd

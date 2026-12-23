@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
 | `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
+| `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
+| `limit_watch_action` | `tell` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
+| `limit_watch_pick` | `most_left` | 由哪個遊戲讓出位置: `most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
+| `limit_watch_total` | 32 | 超過此遊戲數即視為已滿（1–32） |
+| `limit_watch_seconds` | 5 | 檢查間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 僅當我的遊戲已執行（秒） |
+| `limit_watch_repeat_minutes` | 0 | 再次提醒間隔（分鐘，0 = 每個遊戲一次） |
+| `limit_watch_desktop` | 開 | 在此電腦上通知 |
+| `limit_watch_phone` | 開 | 在手機應用程式中通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
@@ -359,6 +368,9 @@
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 目錄有多少放在記憶體中：`full` = 全部，`part` = 僅使用中的部分，`auto` = 依安裝的記憶體 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`：記憶體達到此 GB 數時全部放入記憶體 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`：完整資料保留在記憶體中的應用程式數 (500–400000) |
 | `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
 | `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (3.8.9) |

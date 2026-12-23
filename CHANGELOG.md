@@ -9,6 +9,40 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Added – Steam sign-in with the phone
+- **One tap instead of a walk to the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap opens the official Steam app, you approve there, and Free Packages goes on where it stopped.
+- **Your password stays with Steam:** it never passes through this program. The link travels only over the encrypted connection to your phone, never through ntfy and never into the log. Only approve when you have just tapped yourself.
+- **Renews itself:** the PC keeps the approved sign-in encrypted with AES-256 and renews it without a browser. You can switch that off, and also set the message to the phone, the waiting time and the name Steam shows.
+- **Honest note:** asking Steam for the link was tested for real. Everything after the approval has so far only been tested with a simulated Steam.
+
+## [4.4.5] – 2026-12-23
+
+### Improved – Less memory
+- **Big caches lie in RAM only once:** both programs kept a second copy of the whole Steam catalog and of all prices as text. It is gone; when saving, only what changed is written.
+
+## [4.4.4] – 2026-12-23
+
+### Added – The rank hunter in the classic window
+- **On the statistics page of the classic window:** Total playtime, pace, live countdown to the second, rank title and all goals are now there too, with their own group in the settings. In a small window the page scrolls instead of squeezing everything.
+
+### Fixed
+- **One total playtime:** The “Total playtime” tile counts the same games and hours as the rank hunter, so both always show the same number.
+- **One language in the status line:** Why Steam takes no more free packages was always written in English. Now the whole line is in your language, in all 17.
+
+## [4.4.3] – 2026-12-23
+
+### Fixed – The Steam sign-in no longer stops the program
+- **Renewed in time:** up to three hours before the Steam sign-in runs out, the program fetches a fresh one in the background, without interrupting Free Packages. For this, tick *Remember me* once when you sign in. The small browser window is now closed properly, so the sign-in is really kept.
+- **Only Free Packages waits:** if you do have to sign in again, playtime and achievements keep running. After the sign-in Free Packages goes on with the same package. No message holds the whole program up any more.
+
+## [4.4.2] – 2026-12-23
+
+### Added – You start a 33rd game yourself
+- **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.
+- **Make room (optional):** if you like, the idle game furthest from its target steps aside. It keeps its hours and goes on as soon as you close your game. Which game goes, from how many games on, how soon and how often you are told: all adjustable.
+
 ## [4.4.1] – 2026-12-23
 
 ### Added – A record of every run

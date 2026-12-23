@@ -5,7 +5,7 @@ import contextlib
 import datetime as _dt
 import io
 import time
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
@@ -15,20 +15,11 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, PushButton, SimpleCardWidget, StrongBodyLabel,
                                 SubtitleLabel, TitleLabel, ToolButton, getFont, isDarkTheme, themeColor)
 
-from .. import rank_hunter as rh, stats_dashboard
-from ..eta import format_eta_duration
-from ..i18n import decimal_comma
+from .. import rank_hunter as rh
+from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .common import in_background, mnemonic_safe, plain
 
-REFRESH_SECONDS = 60.0
-CLOCK_KEYS = ("rk_days", "rk_hours", "rk_minutes", "rk_seconds")
-CLOCK_PARTS = {"seconds": 4, "minutes": 3, "days": 1}
-FAR_DAYS = 365 * 500        # no calendar date beyond this, it would only be a joke
 GREY = ("#606060", "#a5a5a5")
-
-
-def live_total(report: rh.Report, running: int, seconds: float) -> float:
-    return report.total + running * max(0.0, seconds) / 3600
 
 
 class Clock(QWidget):
@@ -166,11 +157,12 @@ class Tile(QWidget):
 class RankCard(SimpleCardWidget):
     """The headline of the statistics page. Reads once a minute, counts every second."""
 
-    def __init__(self, win, parent=None) -> None:
+    def __init__(self, win, parent=None, on_total: Callable[[float], None] = lambda _total: None) -> None:
         super().__init__(parent)
         self.win, self.t = win, win.t
         t = self.t
-        self.german = decimal_comma(t.language)
+        self.words, self.on_total = Words(t), on_total
+        self.hours = self.words.hours
         self.locale_ = QLocale(t.language.replace("-", "_"))
         self.report: Optional[rh.Report] = None
         self._read_at = 0.0
@@ -249,16 +241,6 @@ class RankCard(SimpleCardWidget):
             label.setText(text)
         label.setVisible(bool(text))
 
-    def hours(self, value: float, digits: Optional[int] = None) -> str:
-        if digits is None:
-            return stats_dashboard.hours_text(value, self.german)
-        text = f"{value:,.{digits}f}"
-        return (text.translate(str.maketrans(",.", ".,")) if self.german else text) + " h"
-
-    def goal_name(self, goal: rh.Goal) -> str:
-        name = f"#{goal.place} {goal.name}" if goal.place else goal.name
-        return f"{name} ({self.hours(goal.hours)})" if name else self.hours(goal.hours)
-
     # -- reading ---------------------------------------------------------------------------
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
@@ -300,54 +282,40 @@ class RankCard(SimpleCardWidget):
         if self._asking and not asking or time.monotonic() - self._read_at >= REFRESH_SECONDS:
             self.refresh()
         self._asking = asking
+        self.recount()
+
+    def recount(self) -> None:
         if self.report is not None:
             self._count(time.monotonic() - self._read_at)
 
     def _count(self, seconds: float) -> None:
         r, total = self.report, live_total(self.report, self._running, seconds)
         self.total.setText(self.hours(total, 2 if self._running else 0))
+        self.on_total(total)
         step, shown = r.next, CLOCK_PARTS[self.win.settings.rank_clock]
         if step is None:
             return
         self.clock.set_seconds(r.seconds_to(step.goal, total), shown)
-        span = step.goal.hours - r.reached
-        share = max(0.0, min(1.0, (total - r.reached) / span)) if span > 0 else 1.0
-        percent = f"{int(share * 1000) / 10:.1f} %"
-        self.way.set(share, self.hours(r.reached), percent.replace(".", ",") if self.german else percent,
-                     self.hours(step.goal.hours))
+        self.way.set(*self.words.way(r, total))
         if total >= step.goal.hours:
             self.refresh()
 
     def show_report(self, r: rh.Report) -> None:
         self.report = r
-        t, s = self.t, self.win.settings
-        step = r.next
-        self.until.setText(t("rk_until", goal=self.goal_name(step.goal)) if step else t("rk_all_reached"))
-        self.clock.setVisible(step is not None)
-        self.way.setVisible(step is not None)
+        self.until.setText(self.words.until(r))
+        self.clock.setVisible(r.next is not None)
+        self.way.setVisible(r.next is not None)
         self._count(time.monotonic() - self._read_at)
-
-        source = t("rk_src_" + r.pace.source, span=format_eta_duration(t, r.pace.span_hours * 3600),
-                   n=round(r.pace.per_day / 24))
-        self._say(self.pace, " ".join((t("rk_now", n=self._running) if self._running else t("rk_still"),
-                                       t("rk_pace", hours=self.hours(r.pace.per_day), source=source))))
-        first = next((x for x in r.steps if x.beyond), None)
-        text = ""
-        if first is not None and r.limit is not None:
-            text = t("rk_limit", hours=self.hours(r.limit))
-            if r.target > 0:
-                text += " " + t("rk_limit_target", goal=self.goal_name(first.goal), target=self.hours(r.target))
+        self._say(self.pace, self.words.pace(r, self._running))
         self.limit.setTextColor("#9a6200", "#ffb84d")
-        self._say(self.limit, text)
-        self._show_places(r, s)
+        self._say(self.limit, self.words.limit(r))
+        self._show_places(r, self.win.settings)
         self._show_goals(r)
 
     def _show_places(self, r: rh.Report, s) -> None:
         t = self.t
-        n = rh.title_of(r.total)
         self.tiles["rank"].setVisible(s.rank_titles)
-        self.tiles["rank"].set(t(f"rk_title_{n}"), t("rk_next_rank", hours=self.hours(rh.TITLES[n + 1]))
-                               if n + 1 < len(rh.TITLES) else t("rk_top_rank"))
+        self.tiles["rank"].set(*self.words.rank(r.total))
         ladder = r.ladder
         for key in ("country", "region", "world"):
             place = getattr(ladder, key) if ladder else 0
@@ -371,19 +339,11 @@ class RankCard(SimpleCardWidget):
             text = ""
         self._say(self.ladder, text)
 
-    def _date(self, days: float) -> str:
-        if days > FAR_DAYS:
-            return "–"
-        return self.locale_.toString(QDate.currentDate().addDays(round(days)), QLocale.FormatType.ShortFormat)
+    def _date(self, days: int) -> str:
+        return self.locale_.toString(QDate.currentDate().addDays(days), QLocale.FormatType.ShortFormat)
 
     def _show_goals(self, r: rh.Report) -> None:
-        t = self.t
-        rows = [tuple(t("rk_col_" + key) for key in ("goal", "missing", "time", "date"))] if r.steps else []
-        for step in r.steps:
-            never = step.days is None
-            rows.append((("⚠ " if step.beyond else "") + self.goal_name(step.goal), self.hours(step.missing),
-                         t("rk_never") if never else format_eta_duration(t, step.days * 86400),
-                         "–" if never else self._date(step.days)))
+        rows = self.words.rows(r, self._date)
         while len(self._rows) < len(rows):
             line = [CaptionLabel("", self) for _ in range(4)]
             for col, label in enumerate(line):

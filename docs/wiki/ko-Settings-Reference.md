@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `licence_check` / `licence_retry_days` | 켜짐 / 7 | 라이선스가 없는 게임 제외 / Steam에 다시 물을 때까지 (일) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
+| `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
+| `limit_watch_action` | `tell` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |
+| `limit_watch_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
+| `limit_watch_total` | 32 | 이 게임 수를 넘으면 가득 찬 것으로 봄 (1–32) |
+| `limit_watch_seconds` | 5 | 확인 간격 (초) |
+| `limit_watch_after_seconds` | 0 | 내 게임이 이만큼 실행된 뒤에만 (초) |
+| `limit_watch_repeat_minutes` | 0 | 다시 알림 간격 (분, 0 = 게임당 한 번) |
+| `limit_watch_desktop` | 켜짐 | 이 PC에 알림 |
+| `limit_watch_phone` | 켜짐 | 휴대폰 앱에 알림 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
@@ -359,6 +368,9 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = 메모리만, 시작할 때마다 새로 만듦 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 카탈로그를 RAM에 얼마나 둘지: `full` = 모두, `part` = 사용 중인 부분만, `auto` = 설치된 RAM에 따라 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: 이 GB 이상이면 모두 RAM에 보관 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 전체 데이터를 RAM에 두는 앱 수 (500–400000) |
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 프로필 확인 범위: `library` = 내 라이브러리만, `catalog` = 내 라이브러리 다음 Steam 카탈로그 나머지(권장). 답은 `cache_refresh` 와 관계없이 최소 7일 동안 유효 (3.8.9) |

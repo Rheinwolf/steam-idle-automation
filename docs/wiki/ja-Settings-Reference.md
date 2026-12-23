@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
+| `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
+| `limit_watch_action` | `tell` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
+| `limit_watch_pick` | `most_left` | 枠を譲るゲーム: `most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
+| `limit_watch_total` | 32 | この本数を超えたら満員とみなす（1〜32） |
+| `limit_watch_seconds` | 5 | 確認の間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 自分のゲームがこの秒数動いてから |
+| `limit_watch_repeat_minutes` | 0 | 再通知の間隔（分、0 = ゲームごとに 1 回） |
+| `limit_watch_desktop` | オン | この PC に通知 |
+| `limit_watch_phone` | オン | スマホアプリに通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
@@ -359,6 +368,9 @@
 | キー | 初期値 | 意味 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`、`memory` = メモリのみ（起動のたびに作り直し）(3.7.4) |
+| `catalog_memory` | `auto` | Steam カタログをどれだけ RAM に置くか: `full` = すべて、`part` = 使用中の部分だけ、`auto` = 搭載 RAM に応じて (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: この GB 数以上ならすべて RAM に置く (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 全データを RAM に残すアプリの数 (500–400000) |
 | `cache_refresh` | `{}` | キャッシュごとの更新ルール: `auto`、`never`、または完成後に N `minutes`/`hours`/`days` ごと。下限 60 分（カタログ、プロフィール確認、Free Packages）または 15 分 (3.7.4) |
 | `catalog_prices` | `false` | カタログ内の全有料アプリの現在価格と過去最安値を保存、最大 1 日 1 回 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam プロフィールチェックの範囲: `library` = ライブラリのみ、`catalog` = ライブラリの後に Steam カタログの残り（推奨）。回答は `cache_refresh` に関係なく最低7日間有効 (3.8.9) |

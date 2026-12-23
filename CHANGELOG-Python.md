@@ -4,6 +4,38 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.4.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Improved – A quarter of the memory
+- **Much less RAM:** with the whole Steam catalog (317,000 apps) the window needed 1,393 MB, now 331 MB (measured on Linux).
+- **You choose:** under “Cache & Steam catalog” there are *Automatic*, *Everything in RAM* and *Only the active part* (210 MB in the same test). *Automatic* keeps everything from 24 GB of built-in RAM on; the limit and the number of apps that stay can be set. With *Only the active part* a store search with filters takes a few seconds.
+- **Lighter game processes:** the small process of each game no longer loads the settings. With 32 games at once that adds up.
+- **Tests:** +17 (`tests/test_catalog_memory.py`)
+
+## [4.4.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Fixed – Qt
+- **The new window (Qt) hangs far less often:** background work now steps aside while the window draws.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
 ## [4.4.1] – 2026-12-23
 
 ### Added – Year in review

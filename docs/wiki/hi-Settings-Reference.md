@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `licence_check` / `licence_retry_days` | चालू / 7 | बिना लाइसेंस वाले गेम छोड़ें / Steam से फिर पूछें (दिन बाद) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+| `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
+| `limit_watch_action` | `tell` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
+| `limit_watch_pick` | `most_left` | कौन सा गेम जगह देता है: `most_left` = लक्ष्य से सबसे दूर / `least_left` = लक्ष्य के सबसे पास / `newest` = सबसे बाद में शुरू हुआ / `longest_run` = सबसे लंबे समय से चल रहा |
+| `limit_watch_total` | 32 | इतने से ज़्यादा गेम पर भरा माना जाए (1–32) |
+| `limit_watch_seconds` | 5 | हर इतने सेकंड में जाँचें |
+| `limit_watch_after_seconds` | 0 | जब मेरा गेम इतने सेकंड चल चुका हो तभी |
+| `limit_watch_repeat_minutes` | 0 | हर इतने मिनट में याद दिलाएँ (0 = हर गेम पर एक बार) |
+| `limit_watch_desktop` | चालू | इस PC पर सूचना |
+| `limit_watch_phone` | चालू | फ़ोन ऐप में संदेश |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
@@ -359,6 +368,9 @@
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = सिर्फ़ मेमोरी, हर शुरुआत में दोबारा बनता है (3.7.4) |
+| `catalog_memory` | `auto` | Steam कैटलॉग का कितना हिस्सा RAM में रहता है: `full` = सब कुछ, `part` = केवल सक्रिय हिस्सा, `auto` = लगी हुई RAM के अनुसार (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: इतने GB से सब कुछ RAM में (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: जिन ऐप्स का पूरा डेटा RAM में रहता है (500–400000) |
 | `cache_refresh` | `{}` | हर कैश का रीफ़्रेश नियम: `auto`, `never` या पूरा होने के बाद हर N `minutes`/`hours`/`days`; न्यूनतम 60 मिनट (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages) या 15 मिनट (3.7.4) |
 | `catalog_prices` | `false` | कैटलॉग के हर सशुल्क ऐप की मौजूदा और ऐतिहासिक न्यूनतम कीमत सहेजना, दिन में अधिकतम एक बार (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam प्रोफ़ाइल जाँच किन गेम को कवर करती है: `library` = सिर्फ़ आपकी लाइब्रेरी, `catalog` = पहले आपकी लाइब्रेरी, फिर बाकी Steam कैटलॉग (अनुशंसित); `cache_refresh` चाहे जो कहे, जवाब कम से कम 7 दिन ताज़ा रहते हैं (3.8.9) |

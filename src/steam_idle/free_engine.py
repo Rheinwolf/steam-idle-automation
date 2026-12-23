@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, config as cfg, free_filter as ff, free_live, free_watch, play_detect, safe_store
+from . import cache_store, catalog, claim_reason, config as cfg, free_filter as ff, free_live, free_watch, play_detect, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -35,6 +35,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            load_claimed, load_free_cache, no_free_sub_detail, resolve_free_subid, rewalk_free_searches,
                            save_claimed, save_free_cache, scan_sort_for, sort_free_items, sort_view_entries,
                            stream_all_kinds)
+from .give_way import breathe
 from .library import Game, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo
 from .store_userdata import AppDetailsCache, UserData, list_filter_reason
 
@@ -449,6 +450,8 @@ class FreeEngine(ClaimMixin):
             if item.key in seen:
                 continue
             seen.add(item.key)
+            if len(seen) % 64 == 0:
+                breathe()
             code, detail = self._classify(item, states.get(item.key), owned_apps, owned_subs, hist)
             groups[place.get(code, "active")].append((item, code, detail))
         entries = groups["active"] + groups["open"] + groups["done"] + groups["owned"]
@@ -1024,7 +1027,7 @@ class FreeEngine(ClaimMixin):
             if q and q not in item.display_name.lower() and q not in str(item.appid or item.subid or ""):
                 continue
             rows.append({"appid": item.appid or 0, "subid": item.subid or 0, "name": item.display_name,
-                         "state": state, "detail": detail, "achievements": item.achievements or 0})
+                         "state": state, "detail": claim_reason.shown(detail, self.t), "achievements": item.achievements or 0})
         return rows
 
     # -- the caches behind the list ----------------------------------------------------------------------

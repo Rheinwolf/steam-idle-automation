@@ -4,6 +4,34 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.4.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
+## [4.4.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +1 (`test/cache_store_test.dart`)
+
+## [4.4.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [4.4.3] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +6 (`test/login_pause_test.dart`)
+
+## [4.4.2] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +6 (`test/limit_watch_test.dart`)
+
 ## [4.4.1] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

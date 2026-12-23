@@ -9,6 +9,40 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Nowość – Logowanie do Steam przez telefon
+- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
+- **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
+- **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
+
+## [4.4.5] – 2026-12-23
+
+### Ulepszone – Mniej pamięci
+- **Duże pamięci podręczne leżą w RAM tylko raz:** oba programy trzymały drugą kopię całego katalogu Steam i wszystkich cen jako tekst. Już jej nie ma, a przy zapisie trafia na dysk tylko to, co się zmieniło.
+
+## [4.4.4] – 2026-12-23
+
+### Dodano – Łowca rankingów w klasycznym oknie
+- **Na stronie statystyk klasycznego okna:** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
+
+### Naprawiono
+- **Jeden łączny czas gry:** Kafelek „Łączny czas gry” liczy te same gry i godziny co łowca rankingów, więc oba zawsze pokazują tę samą liczbę.
+- **Jeden język w wierszu stanu:** Powód, dla którego Steam nie przyjmuje kolejnych darmowych pakietów, był zawsze po angielsku. Teraz cały wiersz jest w twoim języku, we wszystkich 17.
+
+## [4.4.3] – 2026-12-23
+
+### Naprawiono – Logowanie do Steam nie zatrzymuje już programu
+- **Odnawiane na czas:** do trzech godzin przed wygaśnięciem logowania do Steam program pobiera w tle nowe, bez przerywania Free Packages. W tym celu zaznacz raz *Zapamiętaj mnie* przy logowaniu. Małe okno przeglądarki jest teraz poprawnie zamykane, więc logowanie naprawdę zostaje zachowane.
+- **Czeka tylko Free Packages:** jeśli mimo to musisz zalogować się ponownie, czas gry i osiągnięcia działają dalej. Po zalogowaniu Free Packages kontynuuje od tego samego pakietu. Żaden komunikat nie zatrzymuje już całego programu.
+
+## [4.4.2] – 2026-12-23
+
+### Nowość – Sam uruchamiasz 33. grę
+- **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
+- **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
+
 ## [4.4.1] – 2026-12-23
 
 ### Nowość – Każda sesja jest zapisywana

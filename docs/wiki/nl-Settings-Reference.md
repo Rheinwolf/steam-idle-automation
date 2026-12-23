@@ -148,6 +148,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
 | `licence_check` / `licence_retry_days` | aan / 7 | Spellen zonder licentie overslaan / Steam opnieuw vragen na (dagen) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
+| `limit_watch` | aan | Melden als ik zelf een spel start en alle Steam-plekken bezet zijn (4.4.2) |
+| `limit_watch_action` | `tell` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |
+| `limit_watch_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
+| `limit_watch_total` | 32 | Vol boven dit aantal spellen (1–32) |
+| `limit_watch_seconds` | 5 | Controleren om de (seconden) |
+| `limit_watch_after_seconds` | 0 | Pas als mijn spel zo lang loopt (seconden) |
+| `limit_watch_repeat_minutes` | 0 | Opnieuw herinneren om de (minuten, 0 = één keer per spel) |
+| `limit_watch_desktop` | aan | Melding op deze pc |
+| `limit_watch_phone` | aan | Melding in de telefoon-app |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
@@ -359,6 +368,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
+| `catalog_memory` | `auto` | hoeveel van de Steam-catalogus in het RAM staat: `full` = alles, `part` = alleen het actieve deel, `auto` = afhankelijk van het RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: alles in het RAM vanaf dit aantal GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps waarvan alle gegevens in het RAM blijven (500–400000) |
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
 | `profile_scan_scope` | `catalog` | welke games de Steam-profielcontrole dekt: `library` = alleen je bibliotheek, `catalog` = eerst je bibliotheek, dan de rest van de Steam-catalogus (aanbevolen); de antwoorden blijven minstens 7 dagen vers, wat `cache_refresh` ook zegt (3.8.9) |

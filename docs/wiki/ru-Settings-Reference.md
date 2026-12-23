@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | вкл / 14 / 2.0 | защита возврата |
 | `licence_check` / `licence_retry_days` | вкл / 7 | Пропускать игры без лицензии / Снова спросить Steam через (дней) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
+| `limit_watch` | вкл | Сообщать, когда я сам запускаю игру, а все места Steam заняты (4.4.2) |
+| `limit_watch_action` | `tell` | Что тогда происходит: `tell` = Только сообщить / `room` = Сообщить, и одна фоновая игра уступит место |
+| `limit_watch_pick` | `most_left` | Какая игра уступает место: `most_left` = Дальше всех от цели / `least_left` = Ближе всех к цели / `newest` = Запущена последней / `longest_run` = Работает дольше всех |
+| `limit_watch_total` | 32 | Заполнено, если игр больше (1–32) |
+| `limit_watch_seconds` | 5 | Проверять каждые (секунды) |
+| `limit_watch_after_seconds` | 0 | Только когда моя игра идёт уже (секунды) |
+| `limit_watch_repeat_minutes` | 0 | Напоминать каждые (минуты, 0 = один раз за игру) |
+| `limit_watch_desktop` | вкл | Уведомление на этом ПК |
+| `limit_watch_phone` | вкл | Сообщение в приложении на телефоне |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | вкл / `pause` (`notify`) / `playtime, achievements, cards` | Игра на другом устройстве |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд между проверками / Минут ожидания после окончания игры / Продолжить через столько минут без ответа (0 = ждать дальше) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | вкл / вкл / выкл / пусто | Спрашивать мои устройства в сети Steam (вход в Steam) / Спрашивать профиль Steam (ключ Web API) / Учитывать и игры не из Steam (только список устройств) / Устройства, которые не учитываются |
@@ -359,6 +368,9 @@
 | Ключ | По умолчанию | Значение |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = только память, заново после каждого запуска (3.7.4) |
+| `catalog_memory` | `auto` | какая часть каталога Steam лежит в RAM: `full` = всё, `part` = только активная часть, `auto` = по объёму RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: всё в RAM начиная с этого числа ГБ (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: приложения, полные данные которых остаются в RAM (500–400000) |
 | `cache_refresh` | `{}` | правило обновления для каждого кэша: `auto`, `never` или каждые N `minutes`/`hours`/`days`, когда готов; нижняя граница 60 мин (каталог, проверка профиля, Free Packages) или 15 мин (3.7.4) |
 | `catalog_prices` | `false` | хранить текущую и исторически минимальную цену каждого платного приложения каталога, не чаще раза в день (3.7.4) |
 | `profile_scan_scope` | `catalog` | какие игры охватывает проверка профиля Steam: `library` = только твоя библиотека, `catalog` = сначала библиотека, затем остальной каталог Steam (рекомендуется); ответы остаются свежими не меньше 7 дней, что бы ни говорил `cache_refresh` (3.8.9) |

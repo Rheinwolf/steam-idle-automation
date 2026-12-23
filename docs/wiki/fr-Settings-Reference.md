@@ -148,6 +148,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | activé / 14 / 2,0 | protection remboursement |
 | `licence_check` / `licence_retry_days` | activé / 7 | Laisser de côté les jeux sans licence / Redemander à Steam après (jours) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
+| `limit_watch` | activé | M'avertir quand je lance moi-même un jeu et que toutes les places Steam sont prises (4.4.2) |
+| `limit_watch_action` | `tell` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |
+| `limit_watch_pick` | `most_left` | Quel jeu laisse sa place: `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
+| `limit_watch_total` | 32 | Complet au-delà de ce nombre de jeux (1–32) |
+| `limit_watch_seconds` | 5 | Vérifier toutes les (secondes) |
+| `limit_watch_after_seconds` | 0 | Seulement quand mon jeu tourne depuis (secondes) |
+| `limit_watch_repeat_minutes` | 0 | Rappeler toutes les (minutes, 0 = une fois par jeu) |
+| `limit_watch_desktop` | activé | Notification sur ce PC |
+| `limit_watch_phone` | activé | Message dans l'application mobile |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
@@ -359,6 +368,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | Clé | Défaut | Signification |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = mémoire uniquement, reconstruit à chaque démarrage (3.7.4) |
+| `catalog_memory` | `auto` | part du catalogue Steam gardée en RAM : `full` = tout, `part` = seulement la partie active, `auto` = selon la RAM installée (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto` : tout en RAM à partir de ce nombre de Go (2–1024) |
+| `catalog_memory_entries` | `5000` | `part` : apps dont toutes les données restent en RAM (500–400000) |
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
 | `profile_scan_scope` | `catalog` | jeux couverts par la vérification du profil Steam : `library` = seulement ta bibliothèque, `catalog` = ta bibliothèque, puis le reste du catalogue Steam (recommandé) ; ses réponses restent fraîches au moins 7 jours, quoi que dise `cache_refresh` (3.8.9) |

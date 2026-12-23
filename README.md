@@ -327,6 +327,11 @@ steam-idle serve playtime
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 | 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
 | 4.4.1 | Year in review: your PC's personnel file with hours, shifts and a letter of reference, only from recorded data | ✅ |
+| 4.4.2 | Notice when you start a 33rd game yourself; an idle game can make room | ✅ |
+| 4.4.3 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
+| 4.4.4 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
+| 4.4.5 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
+| 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
 
 ## For developers
 

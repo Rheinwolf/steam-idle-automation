@@ -148,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
 | `licence_check` / `licence_retry_days` | увімк. / 7 | Пропускати ігри без ліцензії / Знову запитати Steam через (днів) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
+| `limit_watch` | увімк. | Повідомляти, коли я сам запускаю гру, а всі місця Steam зайняті (4.4.2) |
+| `limit_watch_action` | `tell` | Що тоді відбувається: `tell` = Лише повідомити / `room` = Повідомити, і одна фонова гра поступиться місцем |
+| `limit_watch_pick` | `most_left` | Яка гра поступається місцем: `most_left` = Найдалі від цілі / `least_left` = Найближче до цілі / `newest` = Запущена останньою / `longest_run` = Працює найдовше |
+| `limit_watch_total` | 32 | Заповнено, якщо ігор більше (1–32) |
+| `limit_watch_seconds` | 5 | Перевіряти кожні (секунди) |
+| `limit_watch_after_seconds` | 0 | Лише коли моя гра йде вже (секунди) |
+| `limit_watch_repeat_minutes` | 0 | Нагадувати кожні (хвилини, 0 = раз на гру) |
+| `limit_watch_desktop` | увімк. | Сповіщення на цьому ПК |
+| `limit_watch_phone` | увімк. | Повідомлення в застосунку на телефоні |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | увімк. / `pause` (`notify`) / `playtime, achievements, cards` | Гра на іншому пристрої |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд між перевірками / Хвилин очікування після завершення гри / Продовжити через стільки хвилин без відповіді (0 = чекати далі) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | увімк. / увімк. / вимк. / порожньо | Питати мої пристрої в мережі Steam (вхід у Steam) / Питати профіль Steam (ключ Web API) / Враховувати й ігри не зі Steam (лише список пристроїв) / Пристрої, які не враховуються |
@@ -359,6 +368,9 @@
 | Ключ | Типово | Значення |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = лише пам'ять, заново після кожного запуску (3.7.4) |
+| `catalog_memory` | `auto` | яка частина каталогу Steam лежить у RAM: `full` = усе, `part` = лише активна частина, `auto` = за обсягом RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: усе в RAM від такої кількості ГБ (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: застосунки, повні дані яких лишаються в RAM (500–400000) |
 | `cache_refresh` | `{}` | правило оновлення для кожного кешу: `auto`, `never` або кожні N `minutes`/`hours`/`days`, коли готовий; нижня межа 60 хв (каталог, перевірка профілю, Free Packages) або 15 хв (3.7.4) |
 | `catalog_prices` | `false` | зберігати поточну й історично найнижчу ціну кожного платного застосунку каталогу, не частіше разу на день (3.7.4) |
 | `profile_scan_scope` | `catalog` | які ігри охоплює перевірка профілю Steam: `library` = лише твоя бібліотека, `catalog` = спершу бібліотека, потім решта каталогу Steam (рекомендовано); відповіді лишаються свіжими щонайменше 7 днів, хай що каже `cache_refresh` (3.8.9) |
