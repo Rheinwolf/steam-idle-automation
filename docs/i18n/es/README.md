@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 1.9.8 | Resumen del año: el expediente laboral de tu PC con horas, turnos y carta de recomendación, solo con datos registrados | ✅ |
 | 1.9.9 | Aviso cuando inicias tú mismo un juego número 33; un juego en idle puede dejar sitio | ✅ |
 | 2.0.0 | La sesión de Steam se renueva a tiempo; si caduca, solo espera Free Packages | ✅ |
+| 2.0.1 | Cazador de clasificaciones también en la ventana clásica, un único tiempo de juego total, el límite de Steam explicado en tu idioma | ✅ |
 
 ## Comunidad
 

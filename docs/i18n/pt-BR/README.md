@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 1.9.8 | Retrospectiva do ano: a ficha funcional do seu PC com horas, turnos e carta de referência, só com dados registrados | ✅ |
 | 1.9.9 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
 | 2.0.0 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
+| 2.0.1 | Caçador de ranking também na janela clássica, um único tempo de jogo total em todo lugar, o limite do Steam explicado no seu idioma | ✅ |
 
 ## Comunidade
 

@@ -191,6 +191,11 @@ CARD_ROWS = (("st_games", "st_played", "st_hours", "st_avg"),
              ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
 
 
+def hours_card(total: float, t: Callable[..., str], german: bool) -> tuple[str, str]:
+    """The total playtime; the rank hunter keeps this card up to date while it is on the page."""
+    return hours_text(total, german), t("st_hours_sub", days=f"{total / 24:.0f}")
+
+
 def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tuple[str, str]]:
     """Value and small print of every card, shared by the classic and the Qt window."""
     def cash(v: float) -> str:
@@ -209,7 +214,7 @@ def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tupl
     return {
         "st_games": (str(st.total), kinds),
         "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
-        "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
+        "st_hours": hours_card(st.total_hours, t, german),
         "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
         "st_value": ((cash(st.value_chosen) if st.priced else "–"),
                      t("st_value_sub", regular=cash(st.value_regular), current=cash(st.value_current),

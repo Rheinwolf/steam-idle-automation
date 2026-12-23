@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.0.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [2.0.0] – 2026-12-23
 
 ### Corregido – Qt

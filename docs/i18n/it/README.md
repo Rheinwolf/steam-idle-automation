@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 1.9.8 | Riepilogo dell'anno: il fascicolo personale del tuo PC con ore, turni e lettera di referenze, solo da dati registrati | ✅ |
 | 1.9.9 | Avviso quando avvii tu un 33º gioco; un gioco in idle può fare posto | ✅ |
 | 2.0.0 | L'accesso a Steam si rinnova in tempo; se scade, aspetta solo Free Packages | ✅ |
+| 2.0.1 | Cacciatore di classifica anche nella finestra classica, un solo tempo di gioco totale ovunque, il limite di Steam spiegato nella tua lingua | ✅ |
 
 ## Comunità
 
