@@ -21,6 +21,7 @@ import 'debug_log.dart';
 import 'l10n.dart';
 import 'safe_store.dart';
 import 'window_memory.dart';
+import '../stop_all_view.dart' show stopT;
 
 /// What the main window has to provide.
 abstract class DesktopShellHost {
@@ -42,6 +43,11 @@ abstract class DesktopShellHost {
   String get trayNews;
   /// Achievements are never started blindly from the tray: ask like the button does.
   Future<void> startAchievementsAsked();
+  /// "Stop everything" / "Stop everything and quit" (v4.4.0).
+  Future<void> stopEverything();
+  Future<void> stopEverythingAndQuit();
+  /// Everything is shutting down already: the window goes without another question.
+  bool get shuttingDown;
 }
 
 /// The real window. window_manager multiplies by the scaling of the monitor the window is on
@@ -263,7 +269,7 @@ class DesktopShell with WindowListener, TrayListener {
   void onWindowClose() => unawaited(handleClose());
 
   Future<void> handleClose() async {
-    if (_quitting) return;
+    if (_quitting || host.shuttingDown) return;
     var action = host.closeAction;
     if (action == 'ask' && traySupported) {
       final picked = await host.askCloseAction();
@@ -280,7 +286,7 @@ class DesktopShell with WindowListener, TrayListener {
 
   Future<void> quit() async {
     if (_quitting) return;
-    if (inTray) await showWindow();
+    if (inTray && !host.shuttingDown) await showWindow();
     if (!await host.confirmQuit()) return;
     _quitting = true;
     await saveWindow();
@@ -392,7 +398,8 @@ class DesktopShell with WindowListener, TrayListener {
           key: ach['running'] == true ? 'achievements_stop' : 'achievements_start',
           label: ach['running'] == true ? tr('Achievements stoppen') : tr('Achievements starten …')),
       MenuItem.separator(),
-      MenuItem(key: 'quit', label: tr('Beenden')),
+      MenuItem(key: 'stop_all', label: stopT('stopall_btn')),
+      MenuItem(key: 'stop_all_quit', label: stopT('stopall_quit_btn')),
     ]);
     await trayManager.setContextMenu(menu);
     final tip = tooltip(status);
@@ -419,8 +426,10 @@ class DesktopShell with WindowListener, TrayListener {
     switch (key) {
       case 'open':
         await showWindow();
-      case 'quit':
-        await quit();
+      case 'stop_all':
+        await host.stopEverything();
+      case 'stop_all_quit':
+        await host.stopEverythingAndQuit();
       case 'achievements_start':
         await showWindow();
         await host.startAchievementsAsked();

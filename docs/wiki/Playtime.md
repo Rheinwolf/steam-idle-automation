@@ -71,6 +71,12 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Exclusion list:** anti-cheat games are never started.
 - Steam allows 32 games at once per account; the program never goes beyond that.
 
+## One button stops everything (4.4.0)
+
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
+
 ## 🏆 Rank hunter (4.3.8)
 
 - **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.

@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
 
         QTimer.singleShot(4000, report)
     code = app.exec()
-    win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
+    win.live.stop(wait=win.stopper.exit_wait)   # closes the running games cleanly and ends the log session
     cache_store.close_all()
     win.updates.finish()     # the new version or its Setup, if that is why we end
     if SMOKE_TEST in sys.argv:

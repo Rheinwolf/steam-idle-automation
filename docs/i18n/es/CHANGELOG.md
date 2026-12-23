@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Nuevo – Un solo botón lo detiene todo
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
 ## [4.3.9] – 2026-12-23
 
 ### Nuevo – Informe de buenos días

@@ -37,6 +37,15 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
 | `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
 | `remember_window` | ligado | reabrir no mesmo monitor, lugar e tamanho, maximizada/tela cheia como da última vez |
+| `stop_all_buttons` | `both` | Botões na janela (4.4.0): `both` = Ambos (recomendado) / `stop` = Só "Parar tudo" / `quit` = Só "Parar tudo e sair" / `none` = Nenhum (continuam no menu ao lado do relógio) |
+| `stop_all_hold` | `manual` | Inícios automáticos depois: `manual` = Suspensos até eu iniciar algo (recomendado) / `minutes` = Suspensos por um tempo fixo / `none` = Permitidos na hora (uma agenda pode reiniciar) |
+| `stop_all_hold_minutes` | 60 | Minutos de pausa |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | O que "Parar tudo" para: `playtime` = Tempo de jogo / `achievements` = Conquistas / `free` = Free Packages / `cards` = Cartas colecionáveis / `tools` = Mercado, chaves e limpeza de licenças / `events` = Assistente de eventos / `pictures` = Carregamento de imagens da loja / `scans` = Buscas (catálogo, lista grátis, preços, desejos) |
+| `stop_all_ask` | `never` | Perguntar antes de parar: `never` = Nunca, um clique basta (recomendado) / `running` = Só quando algo está em execução / `always` = Sempre |
+| `stop_quit_ask` | `never` | Perguntar antes de parar e sair: `never` = Nunca, um clique basta (recomendado) / `running` = Só quando algo está em execução / `always` = Sempre |
+| `stop_quit_wait_seconds` | 15 | Segundos para os jogos encerrarem corretamente |
+| `stop_quit_resume` | ligado | O próximo início automático continua o que estava em execução |
+| `stop_quit_server` | ligado | Encerrar também um modo servidor em segundo plano |
 | `ui_window` | `qt` | Python (4.0.1): qual janela abre, `qt` (nova, recomendada) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
