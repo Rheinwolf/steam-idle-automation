@@ -270,6 +270,12 @@ class WindowTest(QtCase):
         page.model.set_rows(self.rows)
         self.pump(0.3)
         look = lambda: table.viewport().grab().toImage()   # noqa: E731
+
+        def in_view():
+            rows = set(range(table.rowAt(0), table.rowAt(table.viewport().height() - 1) + 1))
+            self.assertGreater(len(rows), 2)
+            return rows
+
         drawn = []
         real = type(table)._draw
         with mock.patch.object(type(table), "_draw", lambda s, p, m, row, *a: (drawn.append(row), real(s, p, m, row, *a))):
@@ -288,12 +294,12 @@ class WindowTest(QtCase):
             drawn.clear()
             self.win.set_option("qt_row_height", 44)
             look()
-            self.assertGreater(len(drawn), 5)
+            self.assertLessEqual(in_view(), set(drawn))    # every row in view, however many fit
             drawn.clear()
             self.win.set_option("qt_theme", "dark" if self.win.settings.qt_theme != "dark" else "light")
             self.pump(0.4)
             look()
-            self.assertGreater(len(drawn), 5)
+            self.assertLessEqual(in_view(), set(drawn))    # every row in view, however many fit
             # Windows 11 has the see-through Mica window, everywhere else the page is one solid colour
             self.assertEqual(table.ground().alpha(), 0 if self.win.isMicaEffectEnabled() else 255)
             drawn.clear()

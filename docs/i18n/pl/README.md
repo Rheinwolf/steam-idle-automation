@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 2.0.7 | Płynne nowe okno programu Python: motywy, strony i listy reagują od razu, uruchomione gry są zielone | ✅ |
 | 2.0.8 | Playlisty do 32 ulubionych gier, które działają do zatrzymania, oraz tryb tylko dla płatnych gier | ✅ |
 | 2.0.9 | Podświetlenie komputera (RGB): klawiatura, mysz i wentylatory pokazują krążące światło okna | ✅ |
+| 2.1.0 | Lista czasu gry z kartami Wszystkie, Otwarte, Gotowe i Pominięte, zawsze na żywo | ✅ |
 
 ## Społeczność
 

@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 2.0.7 | Nuova finestra fluida del programma Python: temi, pagine ed elenchi rispondono subito, i giochi in corso sono verdi | ✅ |
 | 2.0.8 | Playlist con al massimo 32 giochi preferiti che girano finché non le fermi, e una modalità solo per giochi a pagamento | ✅ |
 | 2.0.9 | Illuminazione del PC (RGB): tastiera, mouse e ventole mostrano la luce rotante della finestra | ✅ |
+| 2.1.0 | Elenco del tempo di gioco con le schede Tutti, Mancanti, Completati e Saltati, sempre in diretta | ✅ |
 
 ## Comunità
 

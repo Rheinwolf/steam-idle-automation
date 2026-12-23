@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 2.0.7 | Nouvelle fenêtre fluide du programme Python : thèmes, pages et listes réagissent aussitôt, les jeux en cours sont en vert | ✅ |
 | 2.0.8 | Playlists de 32 jeux préférés au plus qui tournent jusqu'à l'arrêt, et un mode pour les jeux payants uniquement | ✅ |
 | 2.0.9 | Éclairage du PC (RGB) : clavier, souris et ventilateurs affichent la lumière tournante de la fenêtre | ✅ |
+| 2.1.0 | Liste du temps de jeu avec les onglets Tous, Restants, Terminés et Ignorés, toujours en direct | ✅ |
 
 ## Communauté
 
