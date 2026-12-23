@@ -20,6 +20,7 @@ const List<String> kRemoteCapabilities = [
   'action:game_toggle', 'otp', 'discover',
   'push', 'action:push_on', 'action:push_off', 'action:push_test',
   'game', 'achievements', 'details',
+  'steam_login', 'action:steam_login_start', 'action:steam_login_cancel',
 ];
 
 /// v3.6.5: the phone app broadcasts this on UDP (same port as the web server) to find
@@ -154,6 +155,9 @@ abstract class RemoteBridge {
 
   /// `GET /api/v1/push` (v4.3.1): state and channel of the push messages; the channel only when [encrypted].
   Map<String, dynamic> remotePush(bool encrypted);
+
+  /// `GET /api/v1/steam_login` (v4.4.6): the sign-in handed to the phone; its address only when [encrypted].
+  Map<String, dynamic> remoteSteamLogin(bool encrypted);
 }
 
 /// Pairing codes: 8 characters without look-alikes (no 0/O, 1/I/L).
@@ -488,6 +492,9 @@ class RemoteServer {
       final appid = int.tryParse(q['appid'] ?? '') ?? 0, details = bridge as RemoteDetails;
       final found = endpoint == 'game' ? await details.remoteGame(appid) : await details.remoteAchievements(appid);
       _json(res, found == null ? 404 : 200, found ?? {'error': 'unknown game'});
+    } else if (req.method == 'GET' && endpoint == 'steam_login') {
+      // Whoever has this address could offer their own login to the PC, so encrypted only.
+      _json(res, 200, bridge.remoteSteamLogin(encrypted));
     } else if (req.method == 'GET' && endpoint == 'events') {
       _json(res, 200, feed.since(math.max(0, int.tryParse(q['since'] ?? '') ?? 0)));
     } else if (req.method == 'GET' && endpoint == 'log') {
@@ -512,6 +519,7 @@ class RemoteServer {
         _json(res, 400, {'ok': false, 'error': 'missing action'});
         return;
       }
+      if (action.startsWith('steam_login')) body['encrypted'] = encrypted; // ours to say, not the phone's
       final r = await bridge.remoteAction(action, body);
       _json(res, r['ok'] == false ? 400 : 200, r);
     } else {

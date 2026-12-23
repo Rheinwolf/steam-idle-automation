@@ -64,6 +64,8 @@ class SteamLogin(QObject):
             elif res.ok:
                 self._take(res.sessionid, res.steam_login_secure)
                 self._say(t("free_mini_login_ok", user=res.account_name))
+                if not res.remembered:
+                    self.win.live.engine.log(t("free_login_not_kept"))
             else:
                 self._say(t("free_mini_login_cancelled") if res.cancelled
                           else t("free_mini_login_fail", reason=res.reason))

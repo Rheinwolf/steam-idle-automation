@@ -125,6 +125,8 @@ final class API: @unchecked Sendable {
         let j = try await call("GET", "achievements?appid=\(appid)")
         return AchievementList(items: J.ml(j["items"]).map(AchievementItem.init), error: J.s(j["error"]))
     }
+    /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+    func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
 
     func events(since: Int) async throws -> EventPage {
         let j = try await call("GET", "events?since=\(max(0, since))")

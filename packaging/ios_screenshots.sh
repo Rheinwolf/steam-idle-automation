@@ -16,7 +16,7 @@ grep -E 'warning:' build.log | grep SIARemote/ | sort -u | head -30 || true
 app="build/shots/Build/Products/Debug-iphonesimulator/SIARemote.app"
 id=io.github.rheinwolf.steamidle.remote
 
-python3 "$root/mobile/tool/fake_pc.py" --port 18765 > "$out/fake_pc.log" 2>&1 & pc=$!
+python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
 trap 'kill $pc 2>/dev/null || true' EXIT
 xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b

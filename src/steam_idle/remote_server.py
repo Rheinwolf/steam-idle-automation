@@ -39,6 +39,7 @@ CAPABILITIES = (
     "action:game_toggle", "otp", "discover",
     "push", "action:push_on", "action:push_off", "action:push_test",
     "game", "achievements", "details",
+    "steam_login", "action:steam_login_start", "action:steam_login_cancel",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
@@ -589,6 +590,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 appid = _int(q("appid"), 0)
                 found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
                 self._json(200 if found is not None else 404, found or {"error": "unknown game"})
+            elif method == "GET" and endpoint == "steam_login" and hasattr(bridge, "remote_steam_login"):
+                # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
+                self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
                 self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
             elif method == "GET" and endpoint == "log":
@@ -610,6 +614,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 if not action:
                     self._json(400, {"ok": False, "error": "missing action"})
                     return
+                if action.startswith("steam_login"):
+                    body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
                 res = bridge.remote_action(action, body)
                 self._json(400 if res.get("ok") is False else 200, res)
             else:
@@ -681,3 +687,5 @@ class UiThreadBridge:
 
     def remote_achievements(self, appid: int) -> Optional[dict]:
         return remote_details.achievements(self._snapshot(appid), appid)
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_steam_login(encrypted))

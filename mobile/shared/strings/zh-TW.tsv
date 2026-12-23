@@ -186,3 +186,18 @@ push_open	在 ntfy 中開啟頻道
 push_copied	頻道已複製
 push_plain	頻道是保密的，僅透過加密連線顯示。請在電腦上開啟加密，或在電腦上查看。
 push_twice	為避免重複，本應用程式針對這台電腦的通知已關閉。
+login_title	用手機登入 Steam
+login_plain	手機登入只能透過加密連線進行。請在電腦上開啟手機遙控的加密。
+login_needed	「%1$s」已登出 Steam，Free Packages 正在等待。
+login_none	「%1$s」未登入 Steam。
+login_open	在 Steam 應用程式中確認
+login_again	再次開啟 Steam 應用程式
+login_renew	更新 Steam 登入
+login_starting	電腦正在向 Steam 請求…
+login_wait	正在等待你在 Steam 應用程式中確認…
+login_check	Steam 會顯示裝置「%1$s」。僅當剛才是你本人點按時才確認。
+login_scanned	已在 Steam 應用程式中開啟，請在那裡確認。
+login_finishing	已確認。電腦正在登入…
+login_done	完成，「%1$s」已重新登入 Steam。
+login_offline	電腦目前無法連線到 Steam，正在繼續嘗試。
+login_noapp	Steam 應用程式未開啟。請安裝並在其中登入，然後再點一次。

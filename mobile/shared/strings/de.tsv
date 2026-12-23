@@ -267,3 +267,18 @@ d_ach_open	Offen
 d_ach_hidden	Verstecktes Achievement
 d_ach_none	Hier gibt es keine Achievements
 d_tap_reveal	Antippen zum Aufdecken
+login_title	Steam-Anmeldung übers Handy
+login_plain	Das Anmelden übers Handy geht nur über die verschlüsselte Verbindung. Schalte am PC die Verschlüsselung der Handy-Fernbedienung ein.
+login_needed	„%1$s“ ist bei Steam abgemeldet und Free Packages wartet.
+login_none	„%1$s“ ist nicht bei Steam angemeldet.
+login_open	In der Steam-App bestätigen
+login_again	Steam-App noch einmal öffnen
+login_renew	Steam-Anmeldung erneuern
+login_starting	Der PC fragt bei Steam nach …
+login_wait	Warte auf deine Bestätigung in der Steam-App …
+login_check	Steam zeigt das Gerät „%1$s“. Bestätige nur, wenn du gerade selbst hier getippt hast.
+login_scanned	In der Steam-App geöffnet. Jetzt dort bestätigen.
+login_finishing	Bestätigt. Der PC meldet sich an …
+login_done	Geschafft, „%1$s“ ist wieder bei Steam angemeldet.
+login_offline	Der PC erreicht Steam gerade nicht und versucht es weiter.
+login_noapp	Die Steam-App ging nicht auf. Installiere sie, melde dich dort an und tippe noch einmal.

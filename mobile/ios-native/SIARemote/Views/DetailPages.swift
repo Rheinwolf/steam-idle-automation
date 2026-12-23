@@ -206,7 +206,8 @@ private struct FreePage: View {
             StartStop(running: f.running, canStart: model.can("free_start") && f.available, canStop: model.can("free_stop"), what: t("sec_free"),
                       onStart: { Task { await model.action("free_start") } }, onStop: { Task { await model.action("free_stop") } })
             if !f.pauseReason.isEmpty { Label(f.pauseReason, systemImage: "hourglass").font(.footnote).foregroundStyle(Sia.warn) }
-            if !f.available { Label(t("free_no_session"), systemImage: "person.crop.circle.badge.exclamationmark").font(.footnote).foregroundStyle(Sia.warn) }
+            SteamLoginView().id(model.openId)
+            if !f.available && f.login.isEmpty { Label(t("free_no_session"), systemImage: "person.crop.circle.badge.exclamationmark").font(.footnote).foregroundStyle(Sia.warn) }
             DetailCard(title: t("tab_lists"), trailing: "\(t("k_session")): \(f.claimedSession)") {
                 CountLinks(items: [(t("k_waiting"), f.waiting, { openList(.free, "waiting") }), (t("k_claimed"), f.claimed, { openList(.free, "claimed") }),
                                    (t("f_skipped"), f.skipped, { openList(.free, "skipped") }), (t("f_all"), f.total, { openList(.free, "all") })])

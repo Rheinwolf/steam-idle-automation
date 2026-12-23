@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../version.dart';
 import 'push_section.dart';
 import 'settings_page.dart';
+import 'steam_login_section.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -230,6 +231,7 @@ class _Overview extends StatelessWidget {
           if (fr.pauseReason.isNotEmpty)
             Note(fr.pauseReason + (fr.pauseUntil != null ? ' · ${t('free_pause_until', [time(fr.pauseUntil!)])}' : ''), color: Sia.warn),
           if (!fr.available) Note(t('free_no_session'), color: Sia.warn),
+          SteamLoginSection(key: ValueKey(s.openId), s: s),
           StartStop(running: fr.running, canStart: can('free_start') && fr.available, canStop: can('free_stop'),
               onStart: () => s.action('free_start'), onStop: () => s.action('free_stop')),
         ]),

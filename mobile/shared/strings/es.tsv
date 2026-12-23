@@ -186,3 +186,18 @@ push_open	Abrir el canal en ntfy
 push_copied	Canal copiado
 push_plain	El canal es secreto y solo se muestra por la conexión cifrada. Activa el cifrado en el PC o léelo allí.
 push_twice	Las notificaciones propias de esta app para este PC se han desactivado para que nada llegue dos veces.
+login_title	Inicio de sesión en Steam con el móvil
+login_plain	El inicio de sesión con el móvil solo funciona por la conexión cifrada. Activa el cifrado del control remoto en el PC.
+login_needed	«%1$s» no tiene sesión en Steam y Free Packages está esperando.
+login_none	«%1$s» no tiene sesión en Steam.
+login_open	Confirmar en la app de Steam
+login_again	Abrir de nuevo la app de Steam
+login_renew	Renovar el inicio de sesión en Steam
+login_starting	El PC está consultando a Steam…
+login_wait	Esperando tu confirmación en la app de Steam…
+login_check	Steam muestra el dispositivo «%1$s». Confirma solo si acabas de tocar aquí tú mismo.
+login_scanned	Abierto en la app de Steam. Ahora confírmalo allí.
+login_finishing	Confirmado. El PC está iniciando sesión…
+login_done	Listo, «%1$s» vuelve a tener sesión en Steam.
+login_offline	El PC no logra contactar con Steam y sigue intentándolo.
+login_noapp	La app de Steam no se abrió. Instálala, inicia sesión en ella y vuelve a tocar.

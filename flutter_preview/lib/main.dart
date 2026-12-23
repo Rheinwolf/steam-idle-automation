@@ -64,6 +64,7 @@ import 'core/collections_tidy.dart';
 import 'core/inventory.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
+import 'core/login_pause.dart';
 import 'core/ludusavi.dart';
 import 'core/save_browser.dart';
 import 'core/save_editor.dart';
@@ -110,6 +111,7 @@ import 'cheat_dialog.dart';
 import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/phone_login.dart';
 import 'core/phone_push.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
@@ -119,6 +121,7 @@ import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'folders_card.dart';
+import 'phone_login_card.dart';
 import 'phone_push_card.dart';
 import 'picture_sources_card.dart';
 import 'rank_hunter_view.dart';
@@ -275,7 +278,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (last == null) return;
     final dt = (now.difference(last).inMilliseconds / 1000.0).clamp(0.0, 10.0);
     _eta.recordActivity(dt);
-    if (_freeRunning) _eta.recordFreeProgress(activeSec: dt);
+    if (_freeRunning && !_freeLoginWait) _eta.recordFreeProgress(activeSec: dt);
     if (now.difference(_etaLastSave).inSeconds >= 30) {
       _etaLastSave = now;
       unawaited(_eta.save(_userConfig.dataDirPath));
@@ -601,6 +604,21 @@ class _PreviewShellState extends State<PreviewShell>
     log: (text) => _addLog('📨 $text', tag: 'push'),
     folder: () => _dataDir,
   );
+  // v4.4.6: the Steam sign-in handed to the phone
+  late final PhoneLogin _phoneLogin = PhoneLogin(
+    folder: () => '$_dataDir${Platform.pathSeparator}steam_login_profile',
+    save: _saveUiPref,
+    take: (login) => _useSteamLogin(login.sessionId, login.store),
+    login: () => (_userConfig.freeSessionId, _userConfig.freeSteamLoginSecure),
+    steamId: () => _userConfig.steamId,
+    tell: (title, text) {
+      _remote?.feed.emit('notice', {'title': title, 'text': text});
+      _phonePush.send('notice', title, text);
+    },
+    log: (text) => _addLog('🔑 $text', tag: 'login'),
+    waiting: () => _freeLoginWait,
+    blocked: () => _accBusy || _disposed || !mounted,
+  );
   // v4.3.7: notices missing or wrong playtime
   late final TripwireDesk _tripwire = TripwireDesk(
     folder: () => _dataDir,
@@ -792,6 +810,7 @@ class _PreviewShellState extends State<PreviewShell>
   String? _selectedFreeKey;
   /// Why the Auto-Claim pipeline is currently waiting (shown above the list).
   String _freeClaimPauseReason = '';
+  bool _freeLoginWait = false; // v4.4.3: waits for a new Steam sign-in
   DateTime? _freeClaimPauseUntil;
   String _debugLevel = DebugLogger.levelImportant;
   String _logFileSize = '0 B';
@@ -1208,6 +1227,7 @@ class _PreviewShellState extends State<PreviewShell>
         'total': _freePackages.length,
         'claimed_session': _freeClaimedSession,
         'pause_reason': _freeClaimPauseReason,
+        'login': _phoneLogin.state(),
         'pause_until': _freeClaimPauseUntil == null ? null : _freeClaimPauseUntil!.millisecondsSinceEpoch ~/ 1000,
       },
       'active': active,
@@ -1282,6 +1302,8 @@ class _PreviewShellState extends State<PreviewShell>
     _addLog('${body['source'] == 'ai' ? 'KI-Assistent' : 'Fernbedienung'}: $action', tag: 'remote');
     final pushed = _phonePush.action(action);
     if (pushed != null) return pushed;
+    final signed = _phoneLogin.action(action, body['encrypted'] == true);
+    if (signed != null) return signed;
     switch (action) {
       case 'playtime_start':
         if (!_playtimeRunning) await _togglePlaytimeBatch();
@@ -1383,6 +1405,9 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Map<String, dynamic> remotePush(bool encrypted) => _phonePush.answer(encrypted);
+
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) => _phoneLogin.answer(encrypted);
 
   // -- AI assistants (v3.9.9) --------------------------------------------------
   late final AiController _ai = AiController(
@@ -3509,6 +3534,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer?.cancel();
     _live.close();
     _events.dispose();
+    _phoneLogin.stop();
     unawaited(_phonePush.close(update: _closingForUpdate).whenComplete(_phonePush.dispose));
     _tripwire.dispose();
     _cacheTimer?.cancel();
@@ -4278,6 +4304,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     var modes = _accRunning;
     setState(() => _accBusy = true);
+    _phoneLogin.stop();
     _workerMgr.blocked = true;
     AccOutcome out;
     try {
@@ -8694,6 +8721,7 @@ class _PreviewShellState extends State<PreviewShell>
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
           _phonePush.setOptions(userState.config.push);
+          _phoneLogin.setOptions(userState.config.phoneLogin);
           _tripwire.setOptions(userState.config.tripwire);
           _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
@@ -9389,6 +9417,32 @@ class _PreviewShellState extends State<PreviewShell>
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
 
+  /// A new Steam login goes into the settings; Free Packages that waits for it goes on by itself.
+  Future<void> _useSteamLogin(String sessionId, String secure) async {
+    await ConfigStore.savePatch({'free_sessionid': sessionId, 'free_steam_login_secure': secure});
+    final fresh = await ConfigStore.loadReadOnly();
+    if (mounted) {
+      setState(() {
+        _userConfig = fresh.config;
+        _freeSessionIdCtrl.text = fresh.config.freeSessionId;
+        _freeLoginSecureCtrl.text = fresh.config.freeSteamLoginSecure;
+      });
+    }
+    DebugLogger.instance.setSecrets([
+      _userConfig.apiKey,
+      _userConfig.freeSessionId,
+      _userConfig.freeSteamLoginSecure,
+      _userConfig.remoteToken,
+      _userConfig.remotePairSecret,
+      _userConfig.itadKey,
+      _userConfig.igdbClientSecret,
+      _userConfig.sgdbKey,
+      _phonePush.text('push_topic'),
+      _phonePush.text('push_token'),
+      _userConfig.ladderKey,
+    ]);
+  }
+
   Future<void> _runSteamMiniBrowserLogin() async {
     if (_loginActive || _accBlocked()) return;
     setState(() => _loginActive = true);
@@ -9410,28 +9464,11 @@ class _PreviewShellState extends State<PreviewShell>
     if (!mounted) return;
     setState(() => _loginActive = false);
     if (res.ok) {
-      await ConfigStore.savePatch({
-        'free_sessionid': res.sessionId,
-        'free_steam_login_secure': res.steamLoginSecure,
-      });
-      final fresh = await ConfigStore.loadReadOnly();
-      if (mounted) {
-        setState(() => _userConfig = fresh.config);
-      }
-      DebugLogger.instance.setSecrets([
-        _userConfig.apiKey,
-        _userConfig.freeSessionId,
-        _userConfig.freeSteamLoginSecure,
-        _userConfig.remoteToken,
-        _userConfig.remotePairSecret,
-        _userConfig.itadKey,
-        _userConfig.igdbClientSecret,
-        _userConfig.sgdbKey,
-        _phonePush.text('push_topic'),
-        _phonePush.text('push_token'),
-        _userConfig.ladderKey,
-      ]);
+      await _useSteamLogin(res.sessionId, res.steamLoginSecure);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
+      if (!res.remembered) {
+        _addLog(tr('ℹ Steam hat sich diese Anmeldung nicht gemerkt, sie kann sich also nicht selbst erneuern. Beim nächsten Anmelden „Angemeldet bleiben“ ankreuzen.'), tag: 'login');
+      }
     } else {
       _showToast('⚠ ${trDyn(res.message)}');
     }
@@ -10247,31 +10284,62 @@ class _PreviewShellState extends State<PreviewShell>
       _freeRenewTimes.add(nowDt);
       final profileDir =
           '$_dataDir${Platform.pathSeparator}steam_login_profile';
-      final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
-        profileDir: profileDir,
-        oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
-      );
-      if (renewed.ok) {
+      final dead = _userConfig.freeSteamLoginSecure;
+      Future<bool> renew() async {
+        final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
+          profileDir: profileDir,
+          oldSteamLoginSecure: dead,
+        );
+        if (!renewed.ok) return false;
         await ConfigStore.savePatch({
           'free_sessionid': renewed.sessionId,
           'free_steam_login_secure': renewed.steamLoginSecure,
         });
         final fresh = await ConfigStore.loadReadOnly();
         if (mounted) setState(() => _userConfig = fresh.config);
+        return true;
+      }
+
+      if (await renew()) {
         _showToast(tr('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!'));
         pkg.state = FreePkgState.waiting;
         return 'next';
       }
+      // v4.4.3: only Free Packages waits, and goes on by itself after the sign-in
+      final paused = tr(
+          '🔑 Die Steam-Anmeldung ist abgelaufen. Nur Free Packages macht Pause, Spielzeit und Achievements laufen weiter. Auf der Seite Free Packages auf „Steam-Login“ klicken, danach geht es von selbst weiter.');
       if (mounted) {
         setState(() {
-          _freeRunning = false;
-          _freeClaimPauseReason =
-              tr('🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.');
+          _freeLoginWait = true;
+          _freeClaimPauseReason = paused;
           _freeClaimPauseUntil = null;
+          pkg.state = FreePkgState.waiting;
         });
       }
-      _showToast(tr('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.'));
-      return 'stop';
+      DebugLogger.instance.warn('free', 'Free Packages wait for a new Steam sign-in');
+      _phoneLogin.needed();
+      _showToast(paused);
+      final back = await waitForLogin(
+        dead: dead,
+        running: () => _freeRunning && !_disposed,
+        current: () => _userConfig.freeSteamLoginSecure,
+        accept: () async => (await FreePackagesService.verifySession(
+          sessionId: _userConfig.freeSessionId,
+          steamLoginSecure: _userConfig.freeSteamLoginSecure,
+        ))
+            .$1,
+        renew: renew,
+        online: FreePackagesService.internetAvailable,
+      );
+      if (mounted) {
+        setState(() {
+          _freeLoginWait = false;
+          _freeClaimPauseReason = '';
+        });
+      }
+      if (!back) return 'stop';
+      _showToast(tr('🔑 Die Steam-Anmeldung klappt wieder, Free Packages macht weiter.'));
+      return 'next';
     }
 
     if (outcome == 'rate_limited') {
@@ -17733,6 +17801,8 @@ class _PreviewShellState extends State<PreviewShell>
               openUrl: _openWebUrl,
             ),
           ]),
+          // Card 21 (v4.4.6): Steam sign-in with the phone
+          _settingsCard(p, '🔑 ${plT('pl_title')}', [PhoneLoginCard(palette: p, login: _phoneLogin)]),
           // Card 20 (v4.3.7): tripwire for the playtime
           _settingsCard(p, '⏱ ${tripT('tw_title')}', [
             TripwireCard(

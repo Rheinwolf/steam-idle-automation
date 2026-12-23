@@ -37,12 +37,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import community_login
+from . import community_login, qr_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
 STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir="
-STEAM_REFRESH_URL = "https://store.steampowered.com/account/licenses/"
+# Steam's own way to a fresh cookie: whoever is still remembered there comes back signed in (v4.4.3).
+STEAM_REFRESH_URL = ("https://login.steampowered.com/jwt/refresh?redir="
+                     "https%3A%2F%2Fstore.steampowered.com%2Faccount%2Flicenses%2F")
+CLOSE_SECONDS = 10.0            # time for the browser to write the sign-in into its profile
 # Steam's sign-in page of the community: a browser that is signed in already gets that site's own cookie from it.
 COMMUNITY_LOGIN_URL = "https://steamcommunity.com/login/home/?goto=%2Fmy%2Fbadges"
 COMMUNITY_WAIT_SECONDS = 9.0
@@ -58,6 +61,7 @@ class LoginCaptureResult:
     reason: str = ""
     cancelled: bool = False
     community_secure: str = ""      # v4.3.2: steamcommunity.com has a cookie of its own
+    remembered: bool = True         # False: "Remember me" was not ticked, no quiet renewal possible
 
 
 def find_chromium_browser(extra_paths: Optional[Iterable[Path]] = None) -> Optional[Path]:
@@ -279,6 +283,35 @@ def _cdp_fetch_cookies(ws_url: str, timeout: float = 4.0) -> Optional[list[dict]
 def _cdp_browser_close(ws_url: str) -> None:
     """Gracefully ask Chromium/Edge to flush cookies and close the entire isolated instance."""
     _cdp_command(ws_url, "Browser.close", timeout=2.0)
+
+
+def login_is_remembered(cookies: Iterable[dict]) -> bool:
+    """Does Steam's long-lived sign-in outlast the browser? Only then can it be renewed quietly."""
+    return any(isinstance(c, dict) and str(c.get("name") or "").startswith("steamRefresh") and not c.get("session")
+               and str(c.get("domain") or "").lower().lstrip(".") == "login.steampowered.com" for c in cookies)
+
+
+def _close_browser(proc: subprocess.Popen, ws_url: Optional[str], port: int) -> None:
+    """Let the browser end by itself; only one that does not is ended.
+
+    Before v4.4.3 it was ended right after "please close". Then it often had no time to save its
+    cookies, the sign-in was lost and the quiet renewal never worked.
+    """
+    if ws_url:
+        dlog_debug("login", "Sending CDP Browser.close to flush cookies cleanly.")
+        launcher_gone = proc.poll() is not None     # Edge can hand over to a child process
+        _cdp_browser_close(ws_url)
+        until = time.monotonic() + CLOSE_SECONDS
+        while time.monotonic() < until:
+            if launcher_gone:
+                if _cdp_websocket_url(port, timeout=0.5) is None:
+                    time.sleep(1.5)                 # the port closes a little before the files do
+                    return
+            elif proc.poll() is not None:
+                return
+            time.sleep(0.1)
+        dlog_warn("login", "Mini-Browser did not close by itself; the sign-in may not be saved.")
+    _terminate_process(proc)
 
 
 def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
@@ -573,12 +606,18 @@ def capture_steam_login(
                             final_sid = sess.current_sessionid() or sid
                             if final_sid and final_sid != "pending":
                                 dlog_info("login", f"Mini-Browser login verified for account={info!r} (headless={headless})")
+                                community = _community_cookie(ws_url, login_sec, stop)
+                                if not headless:
+                                    qr_login.drop_other_token(profile_dir, login_sec)
+                                remembered = login_is_remembered(_cdp_fetch_cookies(ws_url, timeout=3.0) or cookies)
+                                dlog_info("login", f"sign-in kept for quiet renewal: {'yes' if remembered else 'no'}")
                                 return LoginCaptureResult(
                                     ok=True,
                                     sessionid=final_sid,
                                     steam_login_secure=login_sec,
                                     account_name=info,
-                                    community_secure=_community_cookie(ws_url, login_sec, stop),
+                                    community_secure=community,
+                                    remembered=remembered,
                                 )
                         last_failed_pair = pair
 
@@ -592,12 +631,11 @@ def capture_steam_login(
         dlog_warn("login", f"Mini-Browser login timed out after {timeout_seconds:.0f}s (headless={headless}).")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
-        if not headless:
-            window_open.clear()
-        if ws_url:
-            dlog_debug("login", "Sending CDP Browser.close to flush cookies cleanly.")
-            _cdp_browser_close(ws_url)
-        _terminate_process(proc)
+        try:
+            _close_browser(proc, ws_url, port)
+        finally:
+            if not headless:
+                window_open.clear()
         dlog_debug("login", f"Mini-Browser cleanup done pid={getattr(proc, 'pid', None)} rc={proc.poll()}")
 
 
@@ -620,11 +658,21 @@ def refresh_steam_cookies_headless(
     if not profile_dir.is_dir():
         return LoginCaptureResult(ok=False, reason="no_profile")
     while True:
+        if window_open.is_set():        # a second browser would close the sign-in window
+            return LoginCaptureResult(ok=False, reason="window_open")
         if stop_event is not None and stop_event.is_set():      # asked first: the lock may be free by now
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
         if _refresh_lock.acquire(timeout=0.2):
             break
     try:
+        kept = qr_login.renew_saved(profile_dir, ignore_expired_token)      # v4.4.6: approved on the phone once
+        if kept is not None and kept.ok:
+            if kept.community_secure:
+                community_login.remember(kept.community_secure)
+            return LoginCaptureResult(ok=True, sessionid=kept.sessionid, steam_login_secure=kept.steam_login_secure,
+                                      account_name=kept.account_name, community_secure=kept.community_secure)
+        if kept is not None and not any((profile_dir / name).exists() for name in ("Local State", "Default")):
+            return LoginCaptureResult(ok=False, reason=kept.reason)     # the Mini-Browser was never used here
         return capture_steam_login(
             profile_dir,
             headless=True,

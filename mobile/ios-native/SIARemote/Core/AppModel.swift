@@ -179,6 +179,23 @@ final class AppModel {
         }
     }
 
+    // MARK: - Steam sign-in handed to this phone (v4.4.6)
+
+    func steamLogin() async -> LoginInfo? {
+        guard let pc = current, let got = try? await api(pc).steamLogin(), openId == pc.id else { return nil }
+        return got
+    }
+
+    func steamLoginAction(_ name: String) async -> Bool {
+        guard let pc = current else { return false }
+        do {
+            _ = try await api(pc).action(name)
+            return true
+        } catch ApiError.server(_, let text) { show(text) } catch { show(t("err_offline")) }
+        Haptics.error(prefs)
+        return false
+    }
+
     func show(_ text: String) {
         toastTask?.cancel()
         withAnimation(.spring(duration: 0.35)) { toast = text }

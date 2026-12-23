@@ -211,6 +211,32 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  // ---- Steam sign-in handed to this phone (v4.4.6) ----
+  /// `null` = no answer.
+  Future<LoginInfo?> steamLogin() async {
+    final pc = current;
+    if (pc == null) return null;
+    try {
+      return await _api(pc).steamLogin();
+    } on ApiError {
+      return null;
+    }
+  }
+
+  Future<bool> steamLoginAction(String name) async {
+    final pc = current;
+    if (pc == null) return false;
+    try {
+      await _api(pc).action(name);
+      return true;
+    } on ServerError catch (e) {
+      messages.add('=${e.text}');
+    } on ApiError {
+      messages.add('err_offline');
+    }
+    return false;
+  }
+
   // ---- lists ----
   void setList(GameList l) {
     lists = ListState(list: l);

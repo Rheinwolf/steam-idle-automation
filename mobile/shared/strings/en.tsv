@@ -267,3 +267,18 @@ d_ach_open	Open
 d_ach_hidden	Hidden achievement
 d_ach_none	No achievements here
 d_tap_reveal	Tap to reveal
+login_title	Steam sign-in with the phone
+login_plain	Signing in with the phone only works over the encrypted connection. Turn on encryption for the phone remote on the PC.
+login_needed	“%1$s” is signed out of Steam and Free Packages is waiting.
+login_none	“%1$s” is not signed in to Steam.
+login_open	Approve in the Steam app
+login_again	Open the Steam app again
+login_renew	Renew the Steam sign-in
+login_starting	The PC is asking Steam …
+login_wait	Waiting for your approval in the Steam app …
+login_check	Steam shows the device “%1$s”. Only approve if you have just tapped here yourself.
+login_scanned	Opened in the Steam app. Now approve it there.
+login_finishing	Approved. The PC is signing in …
+login_done	Done, “%1$s” is signed in to Steam again.
+login_offline	The PC cannot reach Steam right now and keeps trying.
+login_noapp	The Steam app did not open. Install it, sign in there and tap again.
