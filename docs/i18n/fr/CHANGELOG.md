@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.9] – 2026-12-23
+
+### Nouveau – Rapport du matin
+- **Chaque matin sur votre téléphone :** combien d'heures se sont ajoutées depuis le dernier rapport et pour quels jeux, les nouveaux jeux gratuits, les succès, les erreurs et ce qui tourne en ce moment. Le rapport arrive dans l'application mobile, et aussi par ntfy si les messages push sont activés.
+- **Rien n'est compté deux fois :** le programme garde une image de votre bibliothèque et la compare le lendemain matin. Les arrêts, pauses et mises à jour entre-temps n'y changent rien.
+- **Peu de choses quittent votre maison :** ce qui passe par le serveur ntfy ne contient que des chiffres. Les noms de jeux n'y vont que si vous l'activez vous-même.
+- **C'est vous qui décidez :** heure et jours, contenu, nombre de noms, retard permis quand le PC était éteint, aucun message quand rien ne s'est passé. Un bouton affiche le rapport à tout moment.
+
 ## [4.3.1] – 2026-12-23
 
 ### Nouveau – Messages push vers le téléphone

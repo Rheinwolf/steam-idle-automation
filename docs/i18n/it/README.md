@@ -303,6 +303,7 @@ steam-idle serve playtime
 | 4.2.7 | I nuovi pacchetti gratuiti arrivano in diretta dall'elenco delle modifiche di Steam e passano in testa alla coda | ✅ |
 | 4.2.9 | Dopo un aggiornamento la finestra torna ingrandita e sul suo monitor, anche se era ridotta a icona | ✅ |
 | 4.3.1 | Messaggi push sul telefono, anche con l'app chiusa, e un allarme quando il PC non dà più segni di vita | ✅ |
+| 4.3.9 | Ogni mattina un rapporto sul telefono: ore, nuovi giochi gratis, achievement ed errori da ieri | ✅ |
 
 ## Comunità
 

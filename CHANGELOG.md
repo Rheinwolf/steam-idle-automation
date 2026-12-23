@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.9] – 2026-12-23
+
+### New – Good-morning report
+- **Every morning on your phone:** how many hours came in since the last report and for which games, new free games, achievements, errors and what is running right now. The report arrives in the phone app, and also through ntfy if push messages are switched on.
+- **Nothing is counted twice:** the program remembers a picture of your library and compares it the next morning. Stops, pauses and updates in between change nothing.
+- **Little leaves your home:** what passes through the ntfy server contains only numbers. Names of games go there only if you switch that on yourself.
+- **You decide:** time and days, what is in it, how many names, how late it may still come when the PC was off, no message when nothing has happened. A button shows the report at any time.
+
 ## [4.3.1] – 2026-12-23
 
 ### New – Push messages to the phone

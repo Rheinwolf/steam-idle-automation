@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.3.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
 ## [4.3.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

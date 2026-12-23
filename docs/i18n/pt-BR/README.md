@@ -303,6 +303,7 @@ steam-idle serve playtime
 | 4.2.7 | Novos pacotes grátis chegam ao vivo da lista de mudanças da Steam e vão para o começo da fila | ✅ |
 | 4.2.9 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
 | 4.3.1 | Mensagens push no celular, mesmo com o app fechado, e um alarme quando o PC para de responder | ✅ |
+| 4.3.9 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
 
 ## Comunidade
 

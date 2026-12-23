@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from steam_idle import morning_report as mr, problems
+from steam_idle import morning_report as mr, problems, safe_store
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.morning_desk import MorningDesk, account_of
@@ -211,6 +212,29 @@ class DeskTest(unittest.TestCase):
             self.assertGreaterEqual(len(text.splitlines()), len(opts["morning_parts"]) + 4)
         self.assertIn("+12,6 h", "\n".join(self.desk("de").lines(r)))
         self.assertIn("100.000 h", "\n".join(self.desk("de").lines(r)))
+
+
+class SharedNightTest(unittest.TestCase):
+    def test_same_words_as_the_flutter_app(self):
+        """The Flutter test reads the same file, so both programs tell the same night in the same words."""
+        path = Path(__file__).parent / "fixtures" / "shared" / "morning_report.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        box = tempfile.TemporaryDirectory()
+        self.addCleanup(box.cleanup)
+        file = Path(box.name) / mr.STATE_FILE
+        safe_store.atomic_write_json(file, {"accounts": {"1": {**data["page"], "since": START.timestamp()}}})
+        diary = mr.Diary(lambda: file, lambda: dt.datetime(2026, 12, 22, 12))
+        settings, now = Settings(**data["options"], steam_id="1"), data["now"]
+
+        def lines(lang: str, names: bool = True, library: bool = True) -> list[str]:
+            desk = MorningDesk(lambda: settings, lambda: Translator(lang), measure=lambda: None, log=print, diary=diary)
+            games = {int(k): mr.GameNow(*v) for k, v in data["games"].items()} if library else None
+            state = mr.Now(games, now["running"], now["unlocking"], now["waiting"], frozenset(now["claimed"]))
+            return desk.lines(diary.compare("1", state), names=names)
+
+        self.assertEqual({"de": lines("de"), "en": lines("en"), "fr": lines("fr"),
+                          "en_without_names": lines("en", names=False),
+                          "en_without_library": lines("en", library=False)}, data["expected"])
 
 
 if __name__ == "__main__":

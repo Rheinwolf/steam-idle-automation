@@ -74,6 +74,15 @@ Chega mesmo com o app do celular fechado ou quando você está fora de casa. O a
 - **Você decide:** desativado por padrão, porque as mensagens passam pelo servidor ntfy. Dá para ajustar o que é avisado, horas de silêncio, agrupamento, importância, limite diário, servidor próprio e mais, também no modo servidor sem janela.
 - O ntfy.sh limita as mensagens por endereço de internet e dia. Atrás de uma VPN, você divide esse limite com estranhos. Com uma conta ntfy gratuita e o token dela, você tem a sua própria cota.
 
+## Relatório de bom dia (4.3.9)
+
+Uma mensagem curta toda manhã: horas somadas desde o último relatório, novos jogos grátis, conquistas e erros. O que passa por um servidor push externo contém só números, a menos que você permita nomes de jogos ali.
+
+- **Toda manhã no seu celular:** quantas horas se somaram desde o último relatório e em quais jogos, novos jogos grátis, conquistas, erros e o que está rodando agora. O relatório chega no aplicativo do celular e também pelo ntfy, se as mensagens push estiverem ativadas.
+- **Nada é contado duas vezes:** o programa guarda uma imagem da sua biblioteca e compara na manhã seguinte. Paradas, pausas e atualizações no meio não mudam nada.
+- **Pouca coisa sai da sua casa:** o que passa pelo servidor ntfy contém só números. Nomes de jogos só vão para lá se você mesmo ativar isso.
+- **Você decide:** hora e dias, conteúdo, quantos nomes, com quanto atraso ainda pode chegar se o PC estava desligado, nenhuma mensagem se nada aconteceu. Um botão mostra o relatório a qualquer momento.
+
 ## Fora de casa
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.

@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
 | 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 | 4.3.1 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
+| 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 
 ## For developers
 
