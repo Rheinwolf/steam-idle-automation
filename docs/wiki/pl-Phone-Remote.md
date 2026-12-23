@@ -122,6 +122,21 @@ Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. D
 
 ## W drodze
 
+### Pilot w telefonie poza domem (bez VPN) (4.5.9)
+
+Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają się przy skrzynce na Twoim własnym, bezpłatnym koncie Cloudflare. Cloudflare przenosi tylko zapieczętowane listy: są zaszyfrowane, a klucz mają tylko ten komputer i Twoje sparowane telefony.
+
+1. Załóż bezpłatne konto w Cloudflare (lub użyj swojego).
+2. Otwórz stronę tokenu. Wszystko jest już wypełnione: „Continue to summary”, potem „Create Token” i skopiuj go.
+3. Wklej go tutaj i skonfiguruj. Program używa tokenu tylko raz i go nie zapisuje.
+4. Otwórz raz aplikację w telefonie w domu. Sama pozna drogę, bez nowego kodu QR.
+
+- **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
+- **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
+- **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Dotąd skrzynkę sprawdzono z oprogramowaniem Cloudflare na komputerze, jeszcze nie z prawdziwym kontem i telefonem w sieci komórkowej.
+
+### Druga droga: Tailscale (VPN)
+
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.
 
 **Proton VPN i podobne tu nie pomogą:** prowadzą telefon do internetu, a nie do Twoich urządzeń, a Android pozwala na jeden VPN naraz. Tailscale (darmowy do użytku prywatnego) łączy Twoje urządzenia bezpośrednio i szyfrowanie.

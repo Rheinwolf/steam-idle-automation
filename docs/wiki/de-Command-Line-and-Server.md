@@ -32,6 +32,7 @@ Stell dir das Fenster als Armaturenbrett eines Autos vor. Die Kommandozeile ist 
 | `steam-idle list` | listet die Spiele auf; auch `running`, `open`, `done`, `checked` |
 | `steam-idle log` | zeigt die neuesten Protokollzeilen |
 | `steam-idle remote on` | schaltet die Handy-Fernbedienung ein, zeigt Adresse, Code und QR-Code |
+| `steam-idle relay show` | Handy-Fernbedienung unterwegs: auch `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | listet Einstellungen auf oder ändert eine |
 | `steam-idle check` | prüft Steam, Anmeldung und Datenordner |
 | `steam-idle quit` | beendet den Server-Modus und schließt seine Spiele sauber |

@@ -58,6 +58,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Als je push kiest voor updates (4.2.8), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
+- Telefoonbediening onderweg (4.5.9, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
 
 ## Geheimen
 

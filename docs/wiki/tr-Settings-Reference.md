@@ -348,6 +348,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_port` | 8765 | port |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
+| `remote_relay` (4.5.9) | off | Dışarıdayken bu bilgisayara posta kutumdan ulaş |
+| `remote_relay_url` | – | Posta kutusunun adresi |
+| `remote_relay_access` / `remote_relay_key` | – | Posta kutusunun iki anahtarı, şifreli saklanır |
+| `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
+| `remote_relay_login` | on | Dışarıdayken de Steam girişi |
+| `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

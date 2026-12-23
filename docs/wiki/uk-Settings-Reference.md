@@ -348,6 +348,12 @@
 | `remote_port` | 8765 | порт |
 | `remote_tls` | увімк. | шифрування |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | оновлення сертифіката |
+| `remote_relay` (4.5.9) | off | Доступ до цього ПК поза домом через мою скриньку |
+| `remote_relay_url` | – | Адреса скриньки |
+| `remote_relay_access` / `remote_relay_key` | – | Два ключі поштової скриньки, зберігаються зашифрованими |
+| `remote_relay_actions` | on | Керувати й поза домом (вимк.: лише перегляд) |
+| `remote_relay_login` | on | Вхід у Steam і поза домом |
+| `remote_relay_log` | on | Показувати журнал і поза домом |
 | `push_enabled` (4.3.1) | вимк. | Надсилати повідомлення на телефон |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Про що повідомляти: `game` = Гра досягла мети, `finished` = Усе готово, `stopped` = Зупинено, хоча ще не все готово, `standby` = Очікування нових ігор, `free` = Додано нові безкоштовні пакети, `notice` = Події Steam (розпродажі, наліпки, дати), `offline` = Тривога: ПК більше не відповідає, `started` = Щось запущено |
 | `push_topic` | – | Особистий канал (тримайте в таємниці, як пароль) |

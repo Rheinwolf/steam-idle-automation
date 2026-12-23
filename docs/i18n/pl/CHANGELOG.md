@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.9] – 2026-12-23
+
+### Dodano – Pilot w telefonie poza domem, bez VPN
+- **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
+- **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
+- **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Dotąd skrzynkę sprawdzono z oprogramowaniem Cloudflare na komputerze, jeszcze nie z prawdziwym kontem i telefonem w sieci komórkowej.
+
 ## [4.5.8] – 2026-12-23
 
 ### Dodano – Podłączanie starego folderu danych, jak biblioteki Steam

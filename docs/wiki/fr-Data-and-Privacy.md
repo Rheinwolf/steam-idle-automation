@@ -58,6 +58,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Si vous choisissez le push pour les mises à jour (4.2.8), aussi à ntfy.sh : il voit votre adresse IP et la version du programme. Il ne reçoit rien d'autre du programme.
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
+- Télécommande en déplacement (4.5.9, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
 
 ## Secrets
 

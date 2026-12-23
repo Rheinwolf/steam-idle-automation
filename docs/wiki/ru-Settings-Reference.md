@@ -348,6 +348,12 @@
 | `remote_port` | 8765 | порт |
 | `remote_tls` | вкл | шифрование |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | обновление сертификата |
+| `remote_relay` (4.5.9) | off | Доступ к этому ПК вне дома через мой ящик |
+| `remote_relay_url` | – | Адрес ящика |
+| `remote_relay_access` / `remote_relay_key` | – | Два ключа почтового ящика, хранятся в зашифрованном виде |
+| `remote_relay_actions` | on | Управлять и вне дома (выкл.: только просмотр) |
+| `remote_relay_login` | on | Вход в Steam и вне дома |
+| `remote_relay_log` | on | Показывать журнал и вне дома |
 | `push_enabled` (4.3.1) | выкл | Отправлять сообщения на телефон |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | О чём сообщать: `game` = Игра достигла цели, `finished` = Всё готово, `stopped` = Остановлено, хотя ещё не всё готово, `standby` = Ожидание новых игр, `free` = Добавлены новые бесплатные пакеты, `notice` = События Steam (распродажи, стикеры, даты), `offline` = Тревога: ПК больше не отвечает, `started` = Что-то запущено |
 | `push_topic` | – | Личный канал (храните в секрете, как пароль) |

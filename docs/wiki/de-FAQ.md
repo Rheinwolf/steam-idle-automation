@@ -50,7 +50,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 | Fenster friert bei *Update suchen* ein (Python, 3.6.8–3.8.6) | Behoben in 3.8.7. 3.8.7 einmal mit dem Windows-Setup von der Release-Seite installieren (nicht über das Update-Fenster). |
 | Steam-Profil-Prüfung fängt immer wieder bei meiner Bibliothek an | Behoben in 3.8.9: Antworten bleiben mindestens 7 Tage frisch. *Themes & Einstellungen → Cache & Steam-Katalog* ③ zeigt beide Etappen. |
 | Cache „App-Details“ hat nur ein paar Dutzend Einträge | Normal: Er füllt sich nur bei Bedarf beim Einlösen von Free Packages, für Apps, die der Steam-Katalog nicht beantworten kann. |
-| Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: Tailscale. |
+| Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: *Handy-Fernbedienung unterwegs (ohne VPN)* / Tailscale. |
 | Browser warnt wegen Zertifikat | Normal (selbst erstelltes Zertifikat). Einmal fortfahren. |
 | Defender / SmartScreen / Virenscanner warnt („Trojaner“, „Wacatac“) | Ein Fehlalarm: das Programm ist nicht code-signiert und mit PyInstaller gepackt. Nur von der offiziellen Releases-Seite laden und die dort angezeigte SHA-256 vergleichen. Dann in der Windows-Sicherheit *Zulassen* und unter [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) melden (*Incorrectly detected*). |
 | macOS: „App ist beschädigt“ | `xattr -cr /Applications/SteamIdleAutomation.app` |

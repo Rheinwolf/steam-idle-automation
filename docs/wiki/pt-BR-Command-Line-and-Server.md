@@ -32,6 +32,7 @@ Pense na janela como o painel de um carro. A linha de comando é a chave com con
 | `steam-idle list` | lista os jogos; também `running`, `open`, `done`, `checked` |
 | `steam-idle log` | mostra as últimas linhas do registro |
 | `steam-idle remote on` | liga o controle pelo celular, mostra endereço, código e QR code |
+| `steam-idle relay show` | controle fora de casa: também `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lista as configurações ou altera uma |
 | `steam-idle check` | verifica Steam, login e pasta de dados |
 | `steam-idle quit` | encerra o modo servidor e fecha os jogos dele corretamente |

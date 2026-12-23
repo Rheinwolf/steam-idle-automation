@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.5.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +8 (`flutter_preview/test/remote_relay_test.dart`)
+
 ## [4.5.8] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

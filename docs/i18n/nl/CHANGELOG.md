@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.9] – 2026-12-23
+
+### Toegevoegd – Telefoonbediening onderweg, zonder VPN
+- **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
+- **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
+- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Tot nu toe is de postbus getest met de software van Cloudflare op een computer, nog niet met een echt account en een telefoon op mobiel internet.
+
 ## [4.5.8] – 2026-12-23
 
 ### Toegevoegd – Je oude gegevensmap verbinden, zoals een Steam-bibliotheek

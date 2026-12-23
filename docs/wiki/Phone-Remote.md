@@ -122,6 +122,21 @@ A plugin for [Decky Loader](https://decky.xyz/) shows the idle status in Game Mo
 
 ## On the road
 
+### Phone remote on the road (without a VPN) (4.5.9)
+
+Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Cloudflare account. Cloudflare only carries sealed letters: they are encrypted, and only this PC and your paired phones have the key.
+
+1. Create a free account at Cloudflare (or use the one you have).
+2. Open the token page. Everything is already filled in: "Continue to summary", then "Create Token", and copy it.
+3. Paste it here and set up. The program uses the token once and does not keep it.
+4. Open the phone app once at home. It learns the way by itself, without a new QR code.
+
+- **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
+- **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
+- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. So far the mailbox has been tested with Cloudflare's software on a computer, not yet with a real account and a phone on mobile data.
+
+### The other way: Tailscale (VPN)
+
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.
 
 **Proton VPN & co. don't help here:** they lead your phone to the internet, not to your own devices, and Android runs only one VPN at a time. Tailscale (free for private use) connects your own devices directly and encrypted.

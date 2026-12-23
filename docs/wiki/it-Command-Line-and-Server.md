@@ -32,6 +32,7 @@ Immagina la finestra come il cruscotto di un'auto. La riga di comando è il tele
 | `steam-idle list` | elenca i giochi; anche `running`, `open`, `done`, `checked` |
 | `steam-idle log` | mostra le ultime righe del registro |
 | `steam-idle remote on` | attiva il telecomando del telefono, mostra indirizzo, codice e codice QR |
+| `steam-idle relay show` | telecomando fuori casa: anche `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | elenca le impostazioni o ne cambia una |
 | `steam-idle check` | controlla Steam, l'accesso e la cartella dati |
 | `steam-idle quit` | termina la modalità server e chiude correttamente i suoi giochi |

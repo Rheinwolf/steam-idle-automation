@@ -32,6 +32,7 @@
 | `steam-idle list` | 列出遊戲；也可用 `running`、`open`、`done`、`checked` |
 | `steam-idle log` | 顯示最新的記錄 |
 | `steam-idle remote on` | 開啟手機遙控，顯示位址、代碼和 QR Code |
+| `steam-idle relay show` | 外出時的手機遙控：還有 `setup`、`test`、`on`、`off`、`remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出設定或變更一項 |
 | `steam-idle check` | 檢查 Steam、登入和資料資料夾 |
 | `steam-idle quit` | 結束伺服器模式並乾淨地關閉其遊戲 |

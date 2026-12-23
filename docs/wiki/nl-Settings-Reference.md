@@ -348,6 +348,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_port` | 8765 | poort |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
+| `remote_relay` (4.5.9) | off | Deze pc onderweg via mijn postbus bereiken |
+| `remote_relay_url` | – | Adres van de postbus |
+| `remote_relay_access` / `remote_relay_key` | – | De twee sleutels van de postbus, versleuteld opgeslagen |
+| `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
+| `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
+| `remote_relay_log` | on | Logboek ook onderweg tonen |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |

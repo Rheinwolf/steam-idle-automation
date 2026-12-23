@@ -32,6 +32,7 @@ Voyez la fenêtre comme le tableau de bord d'une voiture. La ligne de commande e
 | `steam-idle list` | liste les jeux ; aussi `running`, `open`, `done`, `checked` |
 | `steam-idle log` | montre les dernières lignes du journal |
 | `steam-idle remote on` | active la télécommande du téléphone, montre l'adresse, le code et le QR code |
+| `steam-idle relay show` | télécommande en déplacement : aussi `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | liste les réglages ou en modifie un |
 | `steam-idle check` | vérifie Steam, la connexion et le dossier de données |
 | `steam-idle quit` | termine le mode serveur et ferme proprement ses jeux |
