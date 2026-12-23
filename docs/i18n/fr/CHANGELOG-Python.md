@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.4.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +11 (`tests/test_limit_watch.py`)
+
 ## [4.4.1] – 2026-12-23
 
 ### Nouveau – Bilan de l'année

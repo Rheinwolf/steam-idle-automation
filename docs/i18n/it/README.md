@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 4.3.9 | Ogni mattina un rapporto sul telefono: ore, nuovi giochi gratis, achievement ed errori da ieri | ✅ |
 | 4.4.0 | Un pulsante ferma tutto, un secondo chiude anche davvero il programma | ✅ |
 | 4.4.1 | Riepilogo dell'anno: il fascicolo personale del tuo PC con ore, turni e lettera di referenze, solo da dati registrati | ✅ |
+| 4.4.2 | Avviso quando avvii tu un 33º gioco; un gioco in idle può fare posto | ✅ |
 
 ## Comunità
 
