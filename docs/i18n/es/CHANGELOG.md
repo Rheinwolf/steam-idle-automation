@@ -9,14 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 ### Corregido – Siguen siendo 32 juegos cuando inicias uno tú mismo
 - **Sitio sin hacer nada:** si inicias un juego con las 32 plazas ocupadas, el juego en idle más alejado de su objetivo deja sitio por sí solo, normalmente en unos segundos. Tu juego y los juegos en idle vuelven a sumar 32, y la lista lo muestra. Cuando cierras tu juego, el juego en idle sigue con sus horas. Si «Pausar mientras juego yo» está activado, se pausan todos los juegos en idle como hasta ahora.
 - **Tus ajustes también cambian:** hasta ahora el programa solo avisaba, salvo que lo hubieras cambiado. En el primer inicio, cada instalación pasa una sola vez a dejar sitio. Si prefieres solo el aviso, elige *Solo avisarme* en los ajustes; esa elección se mantiene.
 - **Sin 33 tras una actualización:** al reiniciar por una actualización, el tiempo de juego daba a otro juego la plaza de un juego de logros que seguía en marcha, y durante un rato corrían 33. Los juegos que siguen durante una actualización conservan ahora su plaza.
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Añadido – Control remoto desde el móvil fuera de casa, sin VPN
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.

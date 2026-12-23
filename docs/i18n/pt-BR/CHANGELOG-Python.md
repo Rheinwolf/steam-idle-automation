@@ -4,13 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 

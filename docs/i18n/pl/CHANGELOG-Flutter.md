@@ -4,13 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [4.6.0] – 2026-12-23
+## [4.6.0] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
