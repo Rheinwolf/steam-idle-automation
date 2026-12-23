@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.5] – 2026-12-23
+
+### Nuevo – Estado del idle en la Steam Deck
+- **Directamente en el modo Juego:** un plugin para Decky Loader muestra en el menú de acceso rápido (botón …) lo que hace el PC: tiempo de juego, logros, paquetes gratis, tiempo restante y juegos en marcha. Puede iniciarlos y detenerlos, y avisa cuando algo termina.
+- **Cifrado como la app móvil:** la misma comprobación del certificado del PC y los mismos códigos de un solo uso. Comparas la huella una vez y escribes el código de 8 caracteres.
+- **A tu manera:** lo que se muestra, los avisos, la frecuencia y el idioma se pueden ajustar, con valores recomendados.
+- **Aún sin probar en una Steam Deck real:** se probó con la parte real del programa del PC y una pantalla de Steam imitada. Avísanos de lo que no se vea bien en tu Deck.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nuevo – Un solo lugar para todas las carpetas

@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.5] – 2026-12-23
+
+### Yeni – Steam Deck'te idle durumu
+- **Doğrudan Oyun Modunda:** Decky Loader için bir eklenti, hızlı erişim menüsünde (… düğmesi) bilgisayarın ne yaptığını gösterir: oynama süresi, başarımlar, ücretsiz paketler, kalan süre ve çalışan oyunlar. Bunları başlatıp durdurabilir ve bir şey bittiğinde haber verir.
+- **Telefon uygulaması gibi şifreli:** bilgisayarın sertifikası aynı şekilde denetlenir, aynı tek kullanımlık kodlar kullanılır. Parmak izini bir kez karşılaştırıp 8 karakterlik kodu yazarsın.
+- **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir.
+- **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
+
 ## [4.2.6] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer

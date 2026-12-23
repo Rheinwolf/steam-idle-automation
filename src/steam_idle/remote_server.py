@@ -24,7 +24,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Callable, Optional, Protocol
+from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
 from . import remote_tls
@@ -141,6 +141,18 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
     total = len(rows)
     start = min(max(0, offset), total)
     return {"total": total, "offset": start, "items": rows[start:start + limit]}
+
+
+def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
+                 steam_down: bool = False) -> str:
+    """``paused`` of a mode in the status (v4.3.5): why its games wait, "" when they do not."""
+    if steam_down:
+        return "steam"
+    if own_play:
+        return "own_play"
+    if mode in other:
+        return "other_device"
+    return "schedule" if mode in schedule else ""
 
 
 def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:

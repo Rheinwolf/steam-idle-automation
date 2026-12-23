@@ -17,6 +17,7 @@ Kibar bir dublör gibi düşünün: saat işlesin diye oyunun koltuğunda oturur
 | ücretsiz oyun ve lisans almak | [Free Packages](tr-Free-Packages) |
 | kartlar, istek listesi, anahtarlar, kayıtlar, disk alanı … kullanmak | [Ek araçlar](tr-Extra-Tools) |
 | PC'yi telefondan kontrol etmek | [Telefon kumandası](tr-Phone-Remote) |
+| idle durumunu Steam Deck'imde görmek | [Steam Deck](tr-Phone-Remote#steam-deck-435) |
 | programı bir yapay zekâ uygulamasından sorgulamak veya yönetmek (Claude, ChatGPT …) | [Yapay zekâ asistanları (MCP)](tr-AI-Assistants) |
 | komut yazmak veya programı bir sunucuda penceresiz çalıştırmak | [Komut satırı ve sunucu modu](tr-Command-Line-and-Server) |
 | tek bir ayara bakmak | [Ayarlar başvurusu](tr-Settings-Reference) |

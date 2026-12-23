@@ -17,6 +17,7 @@ Steam Idle Automation 會遍歷**你自己的** Steam 收藏庫：累積遊戲�
 | 領取免費遊戲和許可 | [Free Packages](zh-TW-Free-Packages) |
 | 使用卡牌、願望單、金鑰、存檔、磁碟空間 … | [附加工具](zh-TW-Extra-Tools) |
 | 用手機控制電腦 | [手機遙控](zh-TW-Phone-Remote) |
+| 在 Steam Deck 上查看掛機狀態 | [Steam Deck](zh-TW-Phone-Remote#steam-deck-435) |
 | 從 AI 應用程式（Claude、ChatGPT …）詢問或控制程式 | [AI 助理（MCP）](zh-TW-AI-Assistants) |
 | 使用命令，或在伺服器上無視窗執行 | [命令列與伺服器模式](zh-TW-Command-Line-and-Server) |
 | 查某一個設定 | [設定參考](zh-TW-Settings-Reference) |

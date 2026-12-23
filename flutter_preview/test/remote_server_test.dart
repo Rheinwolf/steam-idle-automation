@@ -156,6 +156,16 @@ void main() {
     expect((feed.since(4)['events'] as List).first['kind'], 'free_stopped');
   });
 
+  test('the status says why a mode waits (v4.3.5)', () {
+    String reason(String mode, {bool own = false, Set<String> other = const {}, Set<String> plan = const {}}) =>
+        pauseReason(mode, ownPlay: own, other: other, schedule: plan);
+    expect(reason('playtime'), '');
+    expect(reason('playtime', other: {'playtime'}), 'other_device');
+    expect(reason('achievements', other: {'playtime'}), '');
+    expect(reason('playtime', plan: {'playtime'}), 'schedule');
+    expect(reason('playtime', own: true, other: {'playtime'}, plan: {'playtime'}), 'own_play');
+  });
+
   test('pairing codes', () {
     final t = RemoteToken.generate();
     expect(t.length, 8);

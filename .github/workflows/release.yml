@@ -113,6 +113,9 @@ jobs:
         # The newest plugin file goes into every release by itself, with its own link in the notes.
         run: python3 packaging/gen_mcp_files.py --mcpb
 
+      - name: Steam Deck plugin (Decky, v4.3.5)
+        run: python3 packaging/steam_deck.py .
+
       - name: Build release notes (packaging/release_notes.py)
         env:
           V: ${{ steps.v.outputs.version }}
@@ -128,11 +131,11 @@ jobs:
           tag="v${{ steps.v.outputs.version }}"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists – uploading the ZIP again."
-            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb --clobber
+            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
           else
             # v4.1.4: "pre-release" until the Windows files are attached (job "publish"). The programs only
             # ask for the latest finished release, so nobody is offered an update without a file.
-            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
+            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip \
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 

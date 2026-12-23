@@ -60,6 +60,21 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Réglages → Apparence** choisit le style (automatique, Liquid Glass, verre dépoli, cartes pleines), verre transparent ou normal, couleur d'accent, fond (aurore, dégradé, image de jeu, uni), sombre/clair et vibration. **Avancé** déplie arrondi, espacement, fusion, barre d'onglets et barre d'état (iOS 26), images, anneau ou barre, actualisation, taille du journal et *confirmer l'arrêt*. Les valeurs recommandées sont signalées.
 - L'icône suit l'écran d'accueil : claire, sombre, teintée et, sur iOS 26, verre transparent ou teinté. Les iPhone sous iOS 17 peuvent utiliser la version Flutter classique (`…-iOS-Flutter-classic.ipa` dans le ZIP All-Files).
 
+## Steam Deck (4.3.5)
+
+Un plugin pour [Decky Loader](https://decky.xyz/) affiche l'état de l'idle en mode Jeu. Le Deck ne fait que regarder et donner des ordres ; l'idle a toujours lieu sur le PC.
+
+1. **Obtenir Decky :** installez Decky Loader en mode Bureau, si ce n'est pas déjà fait.
+2. **Télécharger le plugin :** toujours en mode Bureau, téléchargez `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` depuis la version. Ne le décompressez pas.
+3. **Installer :** de retour en mode Jeu, bouton **…** → Decky (icône de prise) → engrenage. Activez le mode développeur dans les réglages généraux, puis *Developer → Install Plugin from ZIP File → Browse*.
+4. **Appairer :** activez la télécommande mobile sur le PC. Dans le plugin, choisissez *Chercher sur le réseau local* ou saisissez l'adresse, comparez l'empreinte avec celle du PC et saisissez le code de 8 caractères.
+
+- **Affiche :** temps de jeu, succès et paquets gratuits avec progression et temps restant, les jeux en cours et la raison d'une pause. Un point sur l'icône résume tout : vert = en marche, jaune = en attente, gris = arrêté, rouge = PC injoignable.
+- **Notifications :** objectif atteint, tout terminé, paquets ajoutés, arrêt ; le reste dans *Paramètres*, d'autres options sous *Avancé*.
+- **Sécurité :** même chiffrement, même vérification du certificat et mêmes codes à usage unique que l'application mobile. L'appairage est enregistré sur le Deck dans un fichier que seul l'utilisateur du Deck peut lire ; le fichier lui-même n'est pas chiffré. *Nouveau code* ou un nouveau mot de passe sur le PC bloque un Deck perdu.
+- **Mises à jour :** Decky ne met pas à jour seul les plugins installés depuis un ZIP. Installez le nouveau ZIP de la même façon ; l'appairage reste.
+- **En toute honnêteté :** testé jusqu'ici sans vrai Steam Deck. La navigation à la manette, le clavier à l'écran et la veille sont les endroits où une surprise est la plus probable.
+
 ## En déplacement
 
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.

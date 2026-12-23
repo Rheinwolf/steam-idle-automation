@@ -182,6 +182,28 @@ class HelperTests(unittest.TestCase):
             self.assertIsNone(qr.matrix("https://example.invalid"))
 
 
+class PauseReasonTests(unittest.TestCase):
+    """``paused`` in the status (v4.3.5): the Steam Deck says why the games wait."""
+
+    def reason(self, mode="playtime", **over):
+        return rs.pause_reason(mode, **{"own_play": False, "other": set(), "schedule": set(), **over})
+
+    def test_nothing_waits(self):
+        self.assertEqual(self.reason(), "")
+
+    def test_only_the_mode_that_waits(self):
+        self.assertEqual(self.reason(other={"playtime"}), "other_device")
+        self.assertEqual(self.reason("achievements", other={"playtime"}), "")
+        self.assertEqual(self.reason(schedule={"playtime"}), "schedule")
+        self.assertEqual(self.reason("achievements", schedule={"playtime"}), "")
+
+    def test_the_strongest_reason_wins(self):
+        every = {"own_play": True, "other": {"playtime"}, "schedule": {"playtime"}}
+        self.assertEqual(self.reason(**every, steam_down=True), "steam")
+        self.assertEqual(self.reason(**every), "own_play")
+        self.assertEqual(self.reason(other={"playtime"}, schedule={"playtime"}), "other_device")
+
+
 class EventFeedTests(unittest.TestCase):
     def test_runs_games_and_claims_become_events(self):
         feed = rs.EventFeed(maxlen=50)
@@ -262,6 +284,7 @@ class AppRemoteTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     self.assertEqual(st["library"]["total"], 2)
                     self.assertFalse(st["playtime"]["running"])
+                    self.assertEqual((st["playtime"]["paused"], st["achievements"]["paused"]), ("", ""))
                     self.assertEqual(st["playtime"]["slots"], app.settings.max_parallel)
 
                     status, page = ask("GET", "/api/v1/games?list=playtime&filter=done")

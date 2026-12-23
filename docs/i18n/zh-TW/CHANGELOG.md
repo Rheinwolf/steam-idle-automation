@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.5] – 2026-12-23
+
+### 新增 – 在 Steam Deck 上查看掛機狀態
+- **就在遊戲模式中：** Decky Loader 外掛在快速存取選單（… 按鈕）中顯示電腦正在做什麼：遊戲時數、成就、免費套件、剩餘時間和正在執行的遊戲。可以啟動和停止，完成時會通知你。
+- **與手機應用相同的加密：** 同樣檢查電腦的憑證，同樣使用一次性代碼。只需核對一次指紋，並輸入 8 位代碼。
+- **照你的方式：** 顯示內容、通知種類、檢查頻率和語言都可設定，並標有建議值。
+- **尚未在真正的 Steam Deck 上試用：** 已用電腦程式的真實部分和模擬的 Steam 畫面測試。如果在你的 Deck 上有問題，請告訴我們。
+
 ## [4.2.6] – 2026-12-22
 
 ### 新增 – 所有資料夾集中在一處

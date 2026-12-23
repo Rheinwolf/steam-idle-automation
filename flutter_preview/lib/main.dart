@@ -114,7 +114,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.6';
+const String kAppVersion = '4.3.5';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1095,6 +1095,7 @@ class _PreviewShellState extends State<PreviewShell>
       'playtime': {
         'running': _playtimeRunning || (_takeover['playtime'] ?? 0) > 0,
         'standby': _playtimeStandby,
+        'paused': _playtimeRunning ? _pauseReason('playtime') : '',
         'slots': _ptSlotsMax,
         'active': _takeover['playtime'] ?? running,
         'open': open,
@@ -1107,6 +1108,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements': {
         'running': _achRunning || (_takeover['achievements'] ?? 0) > 0,
         'standby': _achStandby,
+        'paused': _achRunning ? _pauseReason('achievements') : '',
         'slots': _achSlots,
         'active': _takeover['achievements'] ?? achIds.length,
         'open_games': _games.where((g) => RunControl.achievementTabOf(g) == 'open').length,
@@ -4443,6 +4445,9 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   // -- Idle schedules (v3.8.1) -------------------------------------------------
+  /// Why [mode] waits, for the remotes (v4.3.5): the same words as in the Python program; '' = it does not.
+  String _pauseReason(String mode) => pauseReason(mode,
+      ownPlay: _ownPlayPaused, other: _odPaused, schedule: _schedPaused);
   bool _modePaused(String mode) => _ownPlayPaused || _odPaused.contains(mode) || _schedPaused.contains(mode);
   bool get _ptPaused => _modePaused('playtime');
   bool get _achPaused => _modePaused('achievements');
