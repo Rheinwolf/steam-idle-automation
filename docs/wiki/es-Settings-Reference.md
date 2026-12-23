@@ -33,6 +33,10 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `autostart_resume` | sí | tras un reinicio, continuar los modos que estaban en marcha |
 | `autostart_minimized` | sí | iniciar minimizado al arrancar con el PC |
 | `autostart_delay` | 60 | segundos de espera tras iniciar sesión antes de continuar (0–900); también espera a Steam |
+| `start_order` | `staged` | `staged` = primero ventana y resumen, el resto uno a uno, `together` = todo a la vez (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: segundos de espera cuando ya está el resumen (0–120) |
+| `start_pause_seconds` | `2` | `staged`: segundos entre dos partes (0–60) |
+| `start_limit_seconds` | `90` | `staged`: seguir sin el resumen tras estos segundos (10–600) |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |

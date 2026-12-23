@@ -33,6 +33,10 @@
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
+| `start_order` | `staged` | `staged` = 창과 개요 먼저, 나머지는 하나씩, `together` = 모두 한꺼번에 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
+| `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
+| `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |

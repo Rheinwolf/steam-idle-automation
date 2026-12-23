@@ -33,6 +33,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |
 | `autostart_minimized` | an | beim Start mit dem PC minimiert starten |
 | `autostart_delay` | 60 | Sekunden Wartezeit nach der Anmeldung vor dem Fortsetzen (0–900); wartet auch auf Steam |
+| `start_order` | `staged` | `staged` = erst Fenster und Übersicht, der Rest nacheinander, `together` = alles auf einmal (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: Sekunden Wartezeit, wenn die Übersicht steht (0–120) |
+| `start_pause_seconds` | `2` | `staged`: Sekunden Pause zwischen zwei Teilen (0–60) |
+| `start_limit_seconds` | `90` | `staged`: nach so vielen Sekunden auch ohne Übersicht weiter (10–600) |
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |

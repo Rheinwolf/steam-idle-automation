@@ -3644,3 +3644,9 @@ from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
 
 for _lang, _texts in _MEMORY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.7: the start in stages, also in its own file (all 17 languages)
+from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
+
+for _lang, _texts in _START_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 4.4.4 | Chasseur de classement aussi dans la fenêtre classique, un seul temps de jeu total partout, la limite Steam expliquée dans ta langue | ✅ |
 | 4.4.5 | Beaucoup moins de mémoire : le catalogue Steam n'est plus qu'une fois en RAM, ou seulement sa partie active | ✅ |
 | 4.4.6 | Se connecter à Steam depuis le téléphone : un appui ouvre l'application Steam, Free Packages reprend | ✅ |
+| 4.4.7 | Démarrage plus rapide du programme Python : d'abord fenêtre, aperçu et jeux en cours, le reste un par un | ✅ |
 
 ## Communauté
 

@@ -33,6 +33,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
 | `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
+| `start_order` | `staged` | `staged` = prima finestra e panoramica, il resto uno alla volta, `together` = tutto insieme (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: secondi di attesa dopo la panoramica (0–120) |
+| `start_pause_seconds` | `2` | `staged`: secondi tra due parti (0–60) |
+| `start_limit_seconds` | `90` | `staged`: continua senza la panoramica dopo questi secondi (10–600) |
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |

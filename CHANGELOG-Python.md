@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.4.7] – 2026-12-23
+
+### Improved – Window first, everything else after
+- **The window no longer hangs after the start:** the hidden settings page used to be laid out at every start and blocked the window as long as the library was being read. That now happens when you open the page. In a test with an 8-second library the longest hang fell from 8 seconds to half a second (Linux).
+- **One after the other:** running games and the overview come first. The Steam sign-in, the Steam catalog and the profile check follow one by one. The library also no longer waits up to 20 seconds for the invisible browser that renews the sign-in. You can choose *Everything at once* and set the pauses under “General” (new window) or “Extras” (classic window).
+- **Fixed – a start just before an update got lost:** if you pressed Start and the program restarted for an update while the library was still being read, the new version did not know about it. Now it starts the run. After an update the library is read once instead of twice.
+- **Fixed – the closed window now really ends:** on one PC the classic window's program stayed behind invisibly after closing and kept 2 GB reserved for hours. It now ends right after saving, like the new window.
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
 ## [4.4.6] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
@@ -16,7 +25,10 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Much less RAM:** with the whole Steam catalog (317,000 apps) the window needed 1,393 MB, now 331 MB (measured on Linux).
 - **You choose:** under “Cache & Steam catalog” there are *Automatic*, *Everything in RAM* and *Only the active part* (210 MB in the same test). *Automatic* keeps everything from 24 GB of built-in RAM on; the limit and the number of apps that stay can be set. With *Only the active part* a store search with filters takes a few seconds.
 - **Lighter game processes:** the small process of each game no longer loads the settings. With 32 games at once that adds up.
-- **Tests:** +17 (`tests/test_catalog_memory.py`)
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Fixed
+- **New window and server mode:** answering “Yes” to end a running server mode did nothing but claim it had ended. Now it really ends.
 
 ## [4.4.4] – 2026-12-23
 
