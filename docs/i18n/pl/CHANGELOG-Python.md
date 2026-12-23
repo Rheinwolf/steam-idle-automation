@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.4.7] – 2026-12-23
+
+### Ulepszono – Najpierw okno, potem reszta
+- **Okno nie zawiesza się już po starcie:** niewidoczna strona ustawień była budowana przy każdym starcie i blokowała okno, dopóki czytana była biblioteka. Teraz dzieje się to dopiero po otwarciu strony. W teście z biblioteką czytaną 8 sekund najdłuższe zawieszenie spadło z 8 sekund do pół sekundy (Linux).
+- **Po kolei:** najpierw uruchomione gry i przegląd. Logowanie do Steam, katalog Steam i sprawdzanie profilu następują pojedynczo. Biblioteka nie czeka też już do 20 sekund na niewidoczną przeglądarkę, która odnawia logowanie. W ustawieniach ogólnych można wybrać *Wszystko naraz* i ustawić przerwy.
+- **Naprawiono – start tuż przed aktualizacją przepadał:** jeśli po naciśnięciu Start program uruchomił się ponownie z powodu aktualizacji, gdy biblioteka była jeszcze czytana, nowa wersja o tym nie wiedziała. Teraz to ona uruchamia gry. Po aktualizacji biblioteka jest czytana raz zamiast dwa razy.
+- **Naprawiono – zamknięte okno naprawdę się kończy:** na jednym komputerze program klasycznego okna po zamknięciu pozostawał niewidoczny i godzinami trzymał zarezerwowane 2 GB. Teraz kończy się zaraz po zapisaniu, tak jak nowe okno.
+- **Testy:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
 ## [4.4.6] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

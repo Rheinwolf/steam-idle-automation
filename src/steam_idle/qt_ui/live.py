@@ -21,6 +21,7 @@ from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
+from ..start_order import StartOrder, Step
 from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
@@ -98,6 +99,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._schedule_first = False   # like the classic window: a schedule may start a run right away
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
+        self.login_busy = False        # set by the window while it reads or asks for the sign-in
+        self._start_order = StartOrder(settings, (
+            Step("login", lambda: self._emit("login_wanted", None), lambda: self.login_busy),
+            Step("catalog", self._maybe_start_catalog),
+            Step("profile", self.start_profile_scan)))
         self._active_since: Optional[float] = None
         self._accounts_init()
         self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
@@ -189,6 +195,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._reap_cards()
             self._accounts_tick()
             return
+        self._start_order.tick(self.games is not None and not self.loading and not self._want)
         super()._tick(now)
         self._lifecycle_tick(now)
         self._reap_cards()
@@ -292,6 +299,10 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             super()._check_steam(now)
 
     # -- library ----------------------------------------------------------------
+    def _family_catch_up(self) -> None:
+        if not self._start_order.holds("login") and not self.login_busy:
+            super()._family_catch_up()
+
     def _load_library(self, then=None, *, silent=False, achievements=None) -> None:
         if self.account_busy:
             return
@@ -311,7 +322,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._beat_column()
         self.free.forget_owned()
         self.free._changed()
-        self._catalog_library()
+        if not self._start_order.holds("profile"):    # v4.4.7: right after the start the overview comes first
+            self._catalog_library()
         self.store_pictures.refresh()
 
     # -- settings ---------------------------------------------------------------
@@ -648,6 +660,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
+    login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
@@ -667,7 +680,7 @@ class Live(QObject):
                  "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
-                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
+                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "morning": self.morning,
                  "stop": self.stop_state,
