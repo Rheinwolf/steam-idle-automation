@@ -10,15 +10,14 @@ from __future__ import annotations
 
 import queue
 import random
-import sys
 import threading
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, price_target, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -154,6 +153,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
 
     def _safely(self, fn: Callable[[], None]) -> None:
         """One broken action must not take the running games down with it."""
+        give_way.breathe()
         try:
             fn()
         except Exception as exc:  # noqa: BLE001
@@ -642,8 +642,9 @@ class Live(QObject):
 
     def start(self) -> None:
         if self._thread is None:
-            # Python lets a busy thread run on for 5 ms before the window gets its turn, several times per frame.
-            sys.setswitchinterval(0.0001)
+            loop = QAbstractEventDispatcher.instance()
+            loop.awake.connect(give_way.window_works)
+            loop.aboutToBlock.connect(give_way.window_rests)
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
