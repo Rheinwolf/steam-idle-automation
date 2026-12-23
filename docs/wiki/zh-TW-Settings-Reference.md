@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推薦）；`game` = 除錯：某款遊戲的 `steam_api64.dll`，否則用 Steam 自己的。舊值 `auto` 會變為 `steamclient` |
 | `check_updates` | 開 | `update_mode` = `off`: 仍然檢查新版本，但只通知我 |
 | `update_mode` | `load` | 自動更新: `off` = 關閉, `load` = 僅下載，準備好後通知我（建議）, `auto` = 自動安裝，執行中的遊戲繼續執行 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 程式啟動時檢查更新 / 執行期間檢查更新: `every` = 按固定間隔反覆檢查（建議）, `clock` = 在固定時間 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 程式啟動時檢查更新 / 執行期間檢查更新: `every` = 按固定間隔反覆檢查（建議）, `push` = 新版本一發布就通知（推播） (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 檢查間隔 (1–999) / 單位: `minutes` = 分鐘, `hours` = 小時, `days` = 天, `weeks` = 週, `months` = 個月（30天） (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 日期: `any` = 每天, `mon` = 星期一, `tue` = 星期二, `wed` = 星期三, `thu` = 星期四, `fri` = 星期五, `sat` = 星期六, `sun` = 星期日 / 時（0–23） / 分（0–59） (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 推播：為保險起見仍每隔多久檢查（小時） / 推播：收到訊息後隨機等待，最多（秒） (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
+| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
@@ -177,6 +178,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 關 / 開 | Steam 語言編號；`any` 或 `all`、僅完整語音、保留沒有資訊的項目 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 開 / 0 | 你玩遊戲時暫停領取；關閉遊戲後額外等待的分鐘數 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 開 | 監視器 |
+| `free_live` / `free_live_minutes` | 開 / 5 | 讀取 Steam 的變更清單；兩次查看之間的分鐘數（1–1440） |
+| `free_live_first` / `free_live_tell` | all / all | 哪些排到最前 / 哪些要通知：`all`、`timed`（僅有截止日期的）、`off` |
+| `free_live_claim` | 關 | 即使 Free Packages 未執行，也立即新增新發現 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 開 / 6 / 30 | 記住尚未發行的套件；每 … 小時重新查看；… 天後忘記 |
+| `free_live_catalog` | 開 | 把有變更的遊戲寫入 Steam 目錄（需要 `catalog_cache`） |
 | `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
 
 ## 工具
@@ -230,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
 | `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
+| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (4.3.3) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (4.3.3) |
+| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (4.3.3) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -239,6 +248,18 @@
 | `remote_port` | 8765 | 埠 |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
+| `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
+| `push_topic` | – | 私人頻道（像密碼一樣保密） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 伺服器 / 存取權杖（選用） |
+| `push_offline_minutes` / `push_offline_running` | 30 / 開 | 離線警報延遲（分鐘） / 僅在有工作執行時發出離線警報 |
+| `push_names` / `push_pc_name` | 開 / 關 | 寫出遊戲名稱 / 寫出這台電腦的名稱 |
+| `push_collect_minutes` | 5 | 彙整已完成的遊戲（分鐘，0 = 立即通知） |
+| `push_priority` | 3 | 重要程度（1 = 無聲音，5 = 緊急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 關 / 22 / 8 | 安靜時段：無聲送達 / 安靜開始（點） / 安靜結束（點） |
+| `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
+| `push_day_max` | 100 | 每天最多訊息數 |
+| `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

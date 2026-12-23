@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | `update_mode` = `off`: البحث عن إصدارات جديدة مع ذلك وإخباري فقط |
 | `update_mode` | `load` | التحديثات التلقائية: `off` = متوقفة, `load` = التنزيل فقط وإخباري عندما يصبح التحديث جاهزًا (موصى به), `auto` = التثبيت تلقائيًا مع استمرار الألعاب قيد التشغيل (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `clock` = في وقت محدد (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `push` = فور صدور إصدار جديد (إشعار فوري) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | البحث كل (1–999) / الوحدة: `minutes` = دقائق, `hours` = ساعات, `days` = أيام, `weeks` = أسابيع, `months` = أشهر (30 يومًا) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | اليوم: `any` = كل يوم, `mon` = الاثنين, `tue` = الثلاثاء, `wed` = الأربعاء, `thu` = الخميس, `fri` = الجمعة, `sat` = السبت, `sun` = الأحد / الساعة (0 إلى 23) / الدقيقة (0 إلى 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | الإشعار الفوري: للاحتياط، البحث رغم ذلك كل (ساعات) / الإشعار الفوري: بعد الرسالة، انتظار وقت عشوائي لا يتجاوز (ثوانٍ) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | اللحظة المناسبة: `unused` = عندما لا أستخدم هذا البرنامج لفترة (موصى به), `away` = عندما لا يكون أحد أمام الحاسوب (لا فأرة ولا لوحة مفاتيح), `no_games` = عندما لا تعمل أي لعبة هنا, `start` = بعد بدء البرنامج مباشرة فقط, `now` = فور اكتمال التنزيل / الانتظار هذه المدة دون استخدام (بالدقائق) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | التثبيت في ساعات محددة من اليوم فقط / من (الساعة، 0 إلى 23) / إلى (الساعة، 0 إلى 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | الإشعار قبل هذه المدة (بالثواني، 0 = دون إشعار) / «لاحقًا» تعني: مجددًا بعد (ساعات) / إخباري بعد ذلك بما تم تثبيته (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | ثوانٍ للانتظار بعد تسجيل الدخول قبل المتابعة (0–900)؛ ينتظر Steam أيضًا |
 | `close_action` | اسأل | ما يفعله زر X في النافذة: `ask` (اسأل)، `tray` (يواصل العمل بجانب الساعة) أو `quit` (إنهاء) |
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
+| `tray_always` | مفعّل | إظهار الأيقونة بجانب الساعة دائمًا ما دام البرنامج يعمل (4.3.0) |
 | `remember_window` | تشغيل | الفتح على الشاشة نفسها وفي المكان والحجم نفسيهما، مكبّرة/ملء الشاشة كما في المرة السابقة |
 | `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
@@ -177,6 +178,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
+| `free_live` / `free_live_minutes` | مفعّل / 5 | قراءة قائمة تغييرات Steam؛ الدقائق بين نظرتين (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ما ينتقل إلى المقدمة / ما يُبلَّغ عنه: `all`، `timed` (فقط ما له تاريخ انتهاء)، `off` |
+| `free_live_claim` | معطّل | إضافة ما يُعثر عليه فورًا حتى لو كان Free Packages متوقفًا |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | مفعّل / 6 / 30 | تذكّر الحزم التي لم تصدر بعد؛ إعادة فحصها كل … ساعة؛ نسيان ما عُثر عليه بعد … يومًا |
+| `free_live_catalog` | مفعّل | كتابة الألعاب المتغيّرة في كتالوج Steam (يتطلب `catalog_cache`) |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
 ## الأدوات
@@ -230,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
+| `store_search_facts_limit` | 200 | عدد الألعاب المستعلم عنها بنقرة واحدة على «تحميل أوقات الإنهاء وProtonDB» في بحث المتجر (4.3.3) |
+| `proton_cache_days` | 30 | الأيام قبل سؤال ProtonDB مجددًا عن لعبة (4.3.3) |
+| `proton_pause_ms` | 300 | التوقف بين سؤالين لـ ProtonDB بالمللي ثانية (4.3.3) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف
@@ -239,6 +248,18 @@
 | `remote_port` | 8765 | المنفذ |
 | `remote_tls` | مفعّل | التشفير |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
+| `push_enabled` (4.3.1) | معطّل | إرسال الرسائل إلى الهاتف |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `notice` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `offline` = إنذار: لم يعد الوصول إلى الحاسوب ممكنًا, `started` = بدأ تشغيل شيء ما |
+| `push_topic` | – | قناة خاصة (أبقها سرية مثل كلمة المرور) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | خادم ntfy / رمز الوصول (اختياري) |
+| `push_offline_minutes` / `push_offline_running` | 30 / مفعّل | إنذار الانقطاع بعد (دقائق) / إنذار الانقطاع فقط أثناء عمل شيء ما |
+| `push_names` / `push_pc_name` | مفعّل / معطّل | ذكر أسماء الألعاب / ذكر اسم هذا الحاسوب |
+| `push_collect_minutes` | 5 | تجميع الألعاب المكتملة لمدة (دقائق، 0 = فورًا) |
+| `push_priority` | 3 | الأهمية (1 = بلا صوت، 5 = عاجل) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | معطّل / 22 / 8 | ساعات الهدوء: تصل بلا صوت / الهدوء من (الساعة) / الهدوء حتى (الساعة) |
+| `push_alarm_loud` | معطّل | يمكن لإنذار الانقطاع أن يرن حتى حينها |
+| `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
+| `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
 
 ## مساعدو الذكاء الاصطناعي (MCP)
 | المفتاح | الافتراضي | المعنى |

@@ -15,6 +15,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
 - **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
 
+## [4.3.3] – 2026-12-23
+
+### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
+- **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+- **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
+- **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
+
 ## [4.3.2] – 2026-12-23
 
 ### Yeni – Kartlar ve pazar için daha fazlası
@@ -25,6 +32,42 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 
 ### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
 - **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
+## [4.3.1] – 2026-12-23
+
+### Yeni – Telefona anlık bildirimler
+- **Telefon uygulaması kapalıyken bile ulaşır:** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır.
+- **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
+- **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar.
+- **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
+- **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+
+## [4.3.0] – 2026-12-23
+
+### Düzeltildi – Saatin yanındaki simge
+- **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
+- **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
+
+## [4.2.9] – 2026-12-23
+
+### Düzeltildi – Pencere eski hâliyle geri geliyor
+- **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor.
+
+## [4.2.8] – 2026-12-23
+
+### Yeni – Güncellemeler kendini bildirir (push)
+- **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır.
+- **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir.
+- **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
+
+## [4.2.7] – 2026-12-23
+
+### Yeni – Yeni ücretsiz paketler Steam'den canlı
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
 
 ## [4.2.6] – 2026-12-22
 

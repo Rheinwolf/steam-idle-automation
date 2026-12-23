@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -476,7 +476,7 @@ DEFAULT_EXCLUDED = {
 
 
 _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
-                         "tags", "owned")
+                         "deck", "beat", "proton", "tags", "owned")
 
 
 # AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
@@ -603,12 +603,11 @@ class Settings:
     update_log_tests: bool = False        # also the lines about new tests
     # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
     update_check_start: bool = True       # update_watch: look right after the start
-    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_check_day: str = "any"         # clock: any | mon ... sun
-    update_check_hour: int = 3
-    update_check_minute: int = 0
+    update_push_rest_hours: int = 24      # v4.2.8, push: look this often anyway
+    update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now
     update_quiet_minutes: int = 5         # unused/away: for this long
@@ -628,6 +627,7 @@ class Settings:
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
+    tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
     remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
     tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
     refund_guard: bool = True             # do not idle games that may still be refunded
@@ -695,6 +695,16 @@ class Settings:
     free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    # v4.2.7: new free packages from Steam's own list of changes, read without an account (free_live.py)
+    free_live: bool = True
+    free_live_minutes: int = 5             # look every N minutes
+    free_live_first: str = "all"           # in front of the queue: all | timed (limited giveaways) | off
+    free_live_claim: bool = False          # add finds at once, also while Free Packages is not running
+    free_live_tell: str = "all"            # announce: all | timed | off
+    free_live_unreleased: bool = True      # remember packages that are not out yet
+    free_live_recheck_hours: int = 6       # look at those again every N hours
+    free_live_keep_days: int = 30          # drop a find nobody added after N days
+    free_live_catalog: bool = True         # write changed games into the Steam catalog (needs catalog_cache)
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
@@ -736,6 +746,9 @@ class Settings:
     beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
     beat_column: bool = True               # show the times in the library
     beat_cache_days: int = 30              # ask IGDB again after this many days
+    # v4.3.3 ProtonDB ratings (protondb.DEFAULTS)
+    proton_cache_days: int = 30            # ask ProtonDB again after this many days
+    proton_pause_ms: int = 300             # pause between two questions
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
@@ -858,6 +871,25 @@ class Settings:
     event_last_days: int = 2               # warn this many days before the end, 0-14
     event_desktop: bool = True             # message on the PC
     event_phone: bool = True               # message on the phone
+    # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
+    push_enabled: bool = False             # off: nothing goes to the ntfy server
+    push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
+    push_topic: str = ""                   # secret channel name, made by itself (stored encrypted)
+    push_token: str = ""                   # access token of an ntfy account, optional (stored encrypted)
+    push_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "notice",
+                                                          "offline"])   # + started
+    push_offline_minutes: int = 30         # alarm when the PC is silent that long, 20-1440
+    push_offline_running: bool = True      # only while a run is active
+    push_names: bool = True                # name the games
+    push_pc_name: bool = False             # name this PC
+    push_collect_minutes: int = 5          # finished games in one message, 0-120
+    push_priority: int = 3                 # 1 (silent) - 5 (urgent); the alarm has at least 4
+    push_quiet: bool = False               # no sound between push_quiet_from and push_quiet_to (hours, 0-23)
+    push_quiet_from: int = 22
+    push_quiet_to: int = 8
+    push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
+    push_day_max: int = 100                # messages per day, 1-1000
+    push_click: bool = True                # a tap opens the phone app of this program
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -913,6 +945,8 @@ class Settings:
     store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
     store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
     store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_columns_rev: int = 0      # v4.3.3: 1 = the columns were checked for the new default ones
+    store_search_facts_limit: int = 200    # playthrough times / ProtonDB ratings fetched per click at most
     store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
     store_search_live: bool = True         # search while typing
     store_search_delay_ms: int = 400       # pause after the last key before searching
@@ -1150,6 +1184,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    from .free_live import normalize as _normalize_live
+    _normalize_live(settings)
     try:
         from . import wishlist as _wl
         settings.wishlist_check_hours = _wl.normalize_hours(settings.wishlist_check_hours)
@@ -1222,8 +1258,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
-        from . import beat_times as _bt
-        for key, value in _bt.options_from(settings).items():
+        from . import beat_times as _bt, protondb as _pdb
+        for key, value in {**_bt.options_from(settings), **_pdb.options_from(settings)}.items():
             setattr(settings, key, value)
         settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
         settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
@@ -1254,7 +1290,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper
+    from . import event_helper, phone_push
+    for key, value in phone_push.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
@@ -1345,6 +1383,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if settings.close_action not in CLOSE_ACTIONS:
         settings.close_action = "ask"
     settings.minimize_to_tray = settings.minimize_to_tray is True
+    settings.tray_always = settings.tray_always is not False
     settings.remember_window = settings.remember_window is not False
     settings.tray_hint_shown = settings.tray_hint_shown is True
     try:

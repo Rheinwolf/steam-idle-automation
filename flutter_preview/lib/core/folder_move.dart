@@ -61,8 +61,8 @@ class MoveError implements Exception {
 // -- which files are ours ------------------------------------------------------------------------------
 const String _side = r'(?:\.(?:bak|corrupt)[\w.-]*)?';
 final RegExp _dataFile = RegExp(
-    '^(?:(?:config|done|achievements_done|claimed_free|free_watch|eta_stats|first_seen|event_helper|own_games|own_prices|'
-    'own_times|keys_redeemed|licence|market_log|wishlist_alerts|resume|remote_tls|window_python|window_qt|window_flutter|'
+    '^(?:(?:config|done|achievements_done|claimed_free|free_watch|free_live|eta_stats|first_seen|event_helper|own_games|own_prices|'
+    'own_times|keys_redeemed|licence|market_log|wishlist_alerts|phone_push|resume|remote_tls|window_python|window_qt|window_flutter|'
     'update_auto_python|update_auto_flutter|update_watch_python|update_watch_flutter|update_handoff_python|'
     'update_handoff_flutter|update_leftovers_python|update_leftovers_flutter)\\.json$_side'
     r'|remote_tls_(?:cert|key)\.pem|(?:lib)?steam_api(?:64)?\.(?:dll|so|dylib))$',

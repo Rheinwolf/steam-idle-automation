@@ -16,6 +16,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import config as cfg, free_filter as ff, handoff, play_detect
 from .debug_log import dlog_debug, dlog_warn
+from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_PAID, SKIP_CAT_REJECTED, BatchClaimStats,
@@ -546,10 +547,11 @@ class ClaimRun:
         e, hist = self.e, self.history
         with e._lock:
             items = list(e.items)
-        left = []
-        for it in items:
-            if it.key in hist.skipped:
+        left, seen = [], set()
+        for it in e.live_items() + items:
+            if it.key in hist.skipped or it.key in seen:
                 continue
+            seen.add(it.key)
             if self.flt.skip_owned and (
                     it.playtest_of is not None and it.playtest_of in hist.playtests
                     or it.appid is not None and (it.appid in self.owned_apps or it.appid in hist.appids)
@@ -557,7 +559,7 @@ class ClaimRun:
                     or e.filtered_out(it) is not None):
                 continue
             left.append(it)
-        return sort_view_items(left, self.s.free_sort_by, e.seed)
+        return finds_first(sort_view_items(left, self.s.free_sort_by, e.seed), e.live.front(), lambda it: it.key)
 
     def next_item(self, tried: set[str]) -> Optional[FreeItem]:
         while not self.stop.is_set():

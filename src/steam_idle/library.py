@@ -606,6 +606,27 @@ _VDF_TOKEN = re.compile(r'"([^"\\]*(?:\\.[^"\\]*)*)"|\{|\}')
 _PLAYTIME_RE = re.compile(r'"Playtime"\s+"(\d+)"', re.I)
 
 
+_LAST_PLAYED_RE = re.compile(r'"LastPlayed"\s+"(\d+)"', re.I)
+
+
+def read_last_played(path: Path) -> dict[int, int]:
+    """AppID -> when it was last started (Unix time), from Steam's ``localconfig.vdf``.
+
+    Steam writes 0 or 86400 for "never"; those games are left out.
+    """
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    played: dict[int, int] = {}
+    for appid, block in _local_app_blocks(text):
+        found = _LAST_PLAYED_RE.search(block)
+        when = int(found.group(1)) if found else 0
+        if when > 86400:
+            played[appid] = max(played.get(appid, 0), when)
+    return played
+
+
 def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]:
     """Read per-AppID playtime (in minutes) from ``userdata/<account>/config/localconfig.vdf``."""
     if steam is None or not steam_id.strip().isdigit():
@@ -620,6 +641,14 @@ def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]
         return {}
 
     playtimes: dict[int, int] = {}
+    for appid, block in _local_app_blocks(text):
+        found = _PLAYTIME_RE.search(block)
+        playtimes[appid] = max(playtimes.get(appid, 0), int(found.group(1)) if found else 0)
+    return playtimes
+
+
+def _local_app_blocks(text: str) -> Iterable[tuple[int, str]]:
+    """(AppID, its block) for every game in the "apps" sections of ``localconfig.vdf``."""
     for match in re.finditer(r'"apps"\s*\{', text, re.I):
         i, depth = match.end(), 1
         while i < len(text) and depth > 0:
@@ -642,15 +671,11 @@ def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]
             elif s == "}":
                 d -= 1
                 if d == 0 and cur_id is not None and cur_start is not None:
-                    sub = block[cur_start:tok.start()]
-                    pm = _PLAYTIME_RE.search(sub)
-                    minutes = int(pm.group(1)) if pm else 0
-                    playtimes[cur_id] = max(playtimes.get(cur_id, 0), minutes)
+                    yield cur_id, block[cur_start:tok.start()]
                     cur_id = cur_start = None
             elif d == 0:
                 val = tok.group(1)
                 cur_id = int(val) if val.isdigit() else None
-    return playtimes
 
 
 def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list[Game], dict[int, int], dict[int, str]]:

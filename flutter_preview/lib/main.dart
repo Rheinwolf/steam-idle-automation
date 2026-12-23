@@ -22,6 +22,7 @@ import 'core/debug_log.dart';
 import 'core/desktop_shell.dart';
 import 'core/eta.dart';
 import 'core/free_filter.dart';
+import 'core/free_live.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
@@ -45,6 +46,10 @@ import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'beat_times_card.dart';
 import 'core/beat_times.dart';
+import 'core/collection_extras.dart';
+import 'core/game_facts.dart';
+import 'core/game_facts_texts.dart';
+import 'core/protondb.dart';
 import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
@@ -84,6 +89,7 @@ import 'changelog_view.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
 import 'free_filter_box.dart';
+import 'free_live_box.dart';
 import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
@@ -101,6 +107,7 @@ import 'cheat_dialog.dart';
 import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/phone_push.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
 import 'core/folder_move.dart';
@@ -108,6 +115,7 @@ import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'folders_card.dart';
+import 'phone_push_card.dart';
 import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
 import 'store_pictures_card.dart';
@@ -481,6 +489,19 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  // v4.2.7: new free packages from Steam's list of changes
+  Map<String, Object> _flOpts = liveNormalize(const {});
+  final Map<String, int> _flTries = {};
+  late final LiveFinder _live = LiveFinder(
+    dataDir: () => _userConfig.dataDirPath,
+    options: () => _flOpts,
+    onChange: _liveChanged,
+    onLook: _liveLook,
+    count: (ids) => FreePackagesService.fetchAchievementCounts(
+        appIds: ids, apiKey: _userConfig.apiKey, steamId: _userConfig.steamId, isCancelled: () => _disposed),
+    catalogOn: () => _catalogCache && _catalog != null,
+    takeApps: _liveApps,
+  );
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
   LudOptions _ludOpts = LudOptions(); // v3.8.2: Ludusavi savegame places
@@ -491,6 +512,10 @@ class _PreviewShellState extends State<PreviewShell>
   SsResult? _ssResult;
   SsTagNames? _ssTags;
   bool _ssBusy = false;
+  GameFacts _ssFacts = const GameFacts(); // v4.3.3: playthrough times and ProtonDB ratings of the last search
+  FactRun? _ssFactRun;
+  String _ssFactText = '';
+  Map<String, int> _protonOpts = kProtonDefaults;
   bool _ssTagsBusy = false;
   bool _ssAdvanced = false;
   bool _ssOptsOpen = false;
@@ -549,8 +574,18 @@ class _PreviewShellState extends State<PreviewShell>
     ),
     log: (text) => _addLog('🎪 $text', tag: 'events'),
     desktop: (title, text) => _showToast('🎪 $text'),
-    phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
+    phone: (title, text) {
+      _remote?.feed.emit('notice', {'title': title, 'text': text});
+      _phonePush.send('notice', title, text);
+    },
     blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
+  );
+  // v4.3.1: messages that reach the phone even when its app is closed
+  late final PhonePush _phonePush = PhonePush(
+    status: remoteStatus,
+    save: _saveUiPref,
+    log: (text) => _addLog('📨 $text', tag: 'push'),
+    folder: () => _dataDir,
   );
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
@@ -647,6 +682,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _desktopStarted = false;
   String _closeAction = 'ask';
   bool _minimizeToTray = false;
+  bool _trayAlways = true;
   bool _rememberWindow = true;
   int _autostartDelay = Autostart.defaultDelay;
   bool _updateChecking = false;
@@ -784,9 +820,16 @@ class _PreviewShellState extends State<PreviewShell>
       duration: const Duration(milliseconds: 2600),
     )..repeat(reverse: true);
 
-    _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
+    _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) {
+      _onSimTick();
+      if (_usingRealSteam && !_accBusy) _phonePush.tick();
+    });
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
+      if (_usingRealSteam && !_accBusy) {
+        _live.tick();
+        unawaited(_liveMerge());
+      }
       _maybeRunWishlistCheck();
       if (_usingRealSteam) unawaited(_events.tick());
     });
@@ -1197,6 +1240,8 @@ class _PreviewShellState extends State<PreviewShell>
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async {
     if (_disposed) return {'ok': false, 'error': 'closing'};
     _addLog('${body['source'] == 'ai' ? 'KI-Assistent' : 'Fernbedienung'}: $action', tag: 'remote');
+    final pushed = _phonePush.action(action);
+    if (pushed != null) return pushed;
     switch (action) {
       case 'playtime_start':
         if (!_playtimeRunning) await _togglePlaytimeBatch();
@@ -1246,6 +1291,9 @@ class _PreviewShellState extends State<PreviewShell>
     }
     return {'ok': false, 'error': 'unknown action'};
   }
+
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => _phonePush.answer(encrypted);
 
   // -- AI assistants (v3.9.9) --------------------------------------------------
   late final AiController _ai = AiController(
@@ -1497,7 +1545,9 @@ class _PreviewShellState extends State<PreviewShell>
     if (!mounted || _disposed || _closingForUpdate || watch == null || auto == null) return;
     auto.see(_windowFocused);
     final mode = _updateOpts['update_mode'], idle = !(_updateChecking || _updateDownloading || _swappingFiles);
-    if (idle && (mode != kUpdateOff || _checkUpdates) && watch.due(_updateOpts)) {
+    final looking = mode != kUpdateOff || _checkUpdates;
+    watch.listen(_updateOpts, looking: looking, current: kAppVersion);
+    if (idle && looking && watch.due(_updateOpts)) {
       unawaited(_checkForUpdates(manual: false));
       return;
     }
@@ -1754,6 +1804,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<Never> _endForRestart() async {
     _closingForUpdate = true;
+    await _phonePush.close(update: true);
     try {
       await _remote?.stop().timeout(const Duration(seconds: 2));
       await _ai.stop().timeout(const Duration(seconds: 2));
@@ -1836,6 +1887,7 @@ class _PreviewShellState extends State<PreviewShell>
       await _ai.stop().timeout(const Duration(seconds: 2));
     } catch (_) {}
     if (DesktopShell.supported) await _desktop.vanish();
+    await _phonePush.close(update: true);
     CacheStore.closeAll();
     await _setupLive.standBy(Handoff.appFile(_dataDir), minutes: _setupLiveWait);
     CacheStore.closeAll();
@@ -2197,6 +2249,7 @@ class _PreviewShellState extends State<PreviewShell>
                           // v3.9.3: first let go of the games, then start the Setup and end at once;
                           // /SIAUPDATE: the Setup waits for this window instead of asking to close it.
                           await _workerMgr.stopAll();
+                          await _phonePush.close(update: true);
                           await Process.start(path, const ['/SIAUPDATE'], mode: ProcessStartMode.detached);
                           exit(0);
                         } catch (e) {
@@ -2446,6 +2499,7 @@ class _PreviewShellState extends State<PreviewShell>
       _priceMaxCtrl.text = c.priceMaxHours.toStringAsFixed(0);
       _priceCountryCtrl.text = c.priceCountry;
       _beatOpts = Map.of(c.beatOptions);
+      _protonOpts = c.protonOptions;
       _beatFormGen++;
     });
   }
@@ -3048,6 +3102,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   bool get minimizeToTray => _minimizeToTray;
   @override
+  bool get trayAlways => _trayAlways;
+  @override
   bool get rememberWindow => _rememberWindow;
   @override
   String get dataDir => _dataDir;
@@ -3084,7 +3140,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> beforeQuit() async {
     await _storePictures.close();
     if (_closingForUpdate) return; // the workers were handed over to the new version
-    await _workerMgr.stopAll();
+    await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
   }
 
   @override
@@ -3194,6 +3250,26 @@ class _PreviewShellState extends State<PreviewShell>
               ),
               Flexible(child: Text(tr('Minimieren-Knopf versteckt auch neben der Uhr'), style: small)),
             ]),
+            if (Platform.isWindows) ...[
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Checkbox(
+                  key: const ValueKey('tray_always'),
+                  value: _trayAlways,
+                  onChanged: (v) {
+                    setState(() => _trayAlways = v ?? true);
+                    unawaited(ConfigStore.savePatch({'tray_always': _trayAlways}));
+                    unawaited(_desktop.syncTray());
+                  },
+                ),
+                Flexible(child: Text(tr('Symbol neben der Uhr immer zeigen, solange das Programm läuft'), style: small)),
+              ]),
+              OutlinedButton.icon(
+                key: const ValueKey('taskbar_settings'),
+                onPressed: () => unawaited(_openOutside('explorer.exe', const ['ms-settings:taskbar'])),
+                icon: const Icon(Icons.settings_outlined, size: 16),
+                label: Text(tr('Taskleisten-Einstellungen …')),
+              ),
+            ],
             Row(mainAxisSize: MainAxisSize.min, children: [
               Checkbox(
                 key: const ValueKey('remember_window'),
@@ -3211,6 +3287,11 @@ class _PreviewShellState extends State<PreviewShell>
           tr('Wie ein Laden, der nur das Rollgitter runterlässt: Mit „Neben der Uhr weiterlaufen“ versteckt das X nur das Fenster – das Idlen läuft weiter, und unten rechts im Infobereich der Taskleiste sitzt ein kleines Symbol (evtl. hinter dem ^-Pfeil). Klick darauf = Menü mit kleiner Übersicht, Fenster öffnen, Start/Stopp und Beenden. F11 schaltet Vollbild an/aus. Mit „Fensterposition merken“ öffnet sich die App auf demselben Monitor, an derselben Stelle und in derselben Größe, maximiert oder im Vollbild wie beim letzten Mal; fehlt der Monitor, erscheint sie stattdessen auf deinem Hauptmonitor.'),
           style: TextStyle(color: p.muted, fontSize: 11.5),
         ),
+        if (Platform.isWindows)
+          Text(
+            tr('Symbol hinter dem ^-Pfeil versteckt? Das darfst laut Windows nur du ändern: „Taskleisten-Einstellungen“ anklicken, dort „Weitere Taskleistensymbole“ aufklappen und Steam Idle Automation einschalten.'),
+            style: TextStyle(color: p.muted, fontSize: 11.5),
+          ),
       ],
     );
   }
@@ -3226,7 +3307,7 @@ class _PreviewShellState extends State<PreviewShell>
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) {
-      await _storePictures.close();
+      await Future.wait([_storePictures.close(), _phonePush.close()]);
       return AppExitResponse.exit;
     }
     final ok = await _confirm(
@@ -3237,7 +3318,7 @@ class _PreviewShellState extends State<PreviewShell>
     );
     if (!ok) return AppExitResponse.cancel;
     await _storePictures.close();
-    await _workerMgr.stopAll();
+    await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
     return AppExitResponse.exit;
   }
 
@@ -3305,12 +3386,15 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     _updateTimer?.cancel();
+    _updateWatch?.line.want(false);
     _updateNotice.dispose();
     _setupTimer?.cancel();
     _setupLive.close();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
+    _live.close();
     _events.dispose();
+    unawaited(_phonePush.close(update: _closingForUpdate).whenComplete(_phonePush.dispose));
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -3602,6 +3686,9 @@ class _PreviewShellState extends State<PreviewShell>
       if (secrets['free_steam_login_secure'] != null) _freeLoginSecureCtrl.text = secrets['free_steam_login_secure']!;
       if (cookies) _freeSaveCookies = true;
     });
+    if (secrets['push_topic'] != null || secrets['push_token'] != null) {
+      _phonePush.setOptions({..._phonePush.options, ...secrets});
+    }
     final files = TransferPack.restoreFiles(content, _dataDir);
     final ok = await ConfigStore.savePatch({...secrets, if (cookies) 'free_save_cookies': true});
     var msg = tr('{0} Geheimnisse importiert und mit dem Hauptschlüssel dieses PCs verschlüsselt.', [secrets.length]);
@@ -4138,6 +4225,7 @@ class _PreviewShellState extends State<PreviewShell>
       SafeStore.forget(SteamPaths.join([_dataDir, name]));
     }
     _accActive = await ProfileStore(_dataDir).active();
+    _flTries.clear();
     Family.reset(); // the other account may be in another family
     _byHand.clear();
     setState(() {
@@ -7097,6 +7185,8 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     final installed = await CollectionsTidy.installedAppIds(steamDir.path);
+    final played = await SteamVdfReader.readLastPlayed(
+        File([Directory(folder).parent.path, 'localconfig.vdf'].join(Platform.pathSeparator)));
     if (!mounted) return;
     await showDialog<void>(
       context: context,
@@ -7140,6 +7230,8 @@ class _PreviewShellState extends State<PreviewShell>
           toast: _showToast,
           log: (msg) => _addLog(msg, tag: 'collections'),
           steamRunning: Savegames.steamRunning,
+          facts: _factOptions,
+          played: played,
         ),
       ),
     );
@@ -8269,6 +8361,8 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.itadKey,
         userState.config.igdbClientSecret,
         userState.config.sgdbKey,
+        _phonePush.text('push_topic'),
+        _phonePush.text('push_token'),
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -8361,6 +8455,7 @@ class _PreviewShellState extends State<PreviewShell>
           _autostartDelay = userState.config.autostartDelay;
           _closeAction = userState.config.closeAction;
           _minimizeToTray = userState.config.minimizeToTray;
+          _trayAlways = userState.config.trayAlways;
           _rememberWindow = userState.config.rememberWindow;
           if (!_desktopStarted) {
             _desktopStarted = true;
@@ -8396,6 +8491,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _ffOpts = ffNormalize(userState.config.freeFilter);
+          _flOpts = userState.config.freeLive;
           _ff.setOptions(RefineOptions(_ffOpts));
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
@@ -8426,6 +8522,7 @@ class _PreviewShellState extends State<PreviewShell>
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
+          _phonePush.setOptions(userState.config.push);
           _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
@@ -8442,6 +8539,7 @@ class _PreviewShellState extends State<PreviewShell>
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
           }));
+          unawaited(_live.reread().then((_) => _liveMerge()));
           _refundGuard = userState.config.refundGuard;
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
@@ -8457,6 +8555,7 @@ class _PreviewShellState extends State<PreviewShell>
           _igdbIdCtrl.text = userState.config.igdbClientId;
           _igdbSecretCtrl.text = userState.config.igdbClientSecret;
           _beatOpts = Map.of(userState.config.beatOptions);
+          _protonOpts = userState.config.protonOptions;
           _beatFormGen++;
           _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
@@ -9109,6 +9208,8 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.itadKey,
       _userConfig.igdbClientSecret,
       _userConfig.sgdbKey,
+      _phonePush.text('push_topic'),
+      _phonePush.text('push_token'),
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
@@ -9151,6 +9252,8 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.itadKey,
         _userConfig.igdbClientSecret,
         _userConfig.sgdbKey,
+        _phonePush.text('push_topic'),
+        _phonePush.text('push_token'),
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -10473,13 +10576,14 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   List<PreviewFreePackage> _filteredFreePackages({String? overrideStatusFilter}) {
-    return FreePackagesService.filterAndSort(
+    final rows = FreePackagesService.filterAndSort(
       _freePackages,
       options: _currentFreeScanOptions(),
       statusFilter: overrideStatusFilter ?? _freeStatusFilter,
       searchQuery: _search,
       randomSeed: _freeRandomSeed,
     );
+    return findsFirst(rows, _live.front());
   }
 
   void _clearRowSelection() {
@@ -11948,7 +12052,7 @@ class _PreviewShellState extends State<PreviewShell>
                 'name': pkg.name,
                 'id': '${pkg.appid} ${pkg.subid}',
                 'ach': pkg.achievements > 0 ? '${pkg.achievements}' : '—',
-                'detail': trDyn(pkg.detail),
+                'detail': _freeDetail(pkg),
                 'status': _freeStatusText(pkg),
               }))
           .toList();
@@ -12468,6 +12572,15 @@ class _PreviewShellState extends State<PreviewShell>
                           onOpened: () => unawaited(_ssRefreshTags()),
                         ),
                         const SizedBox(height: 4),
+                        FreeLiveBox(
+                          palette: p,
+                          options: _flOpts,
+                          onChanged: _liveOptions,
+                          onLook: () => unawaited(_live.lookNow()),
+                          busy: _live.busy || !_usingRealSteam,
+                          status: liveStatus(_live),
+                        ),
+                        const SizedBox(height: 4),
                         _freeWatchRow(p),
                       ],
                     ),
@@ -12629,7 +12742,7 @@ class _PreviewShellState extends State<PreviewShell>
                                   Expanded(
                                     flex: 3,
                                     child: Text(
-                                      trDyn(pkg.detail),
+                                      _freeDetail(pkg),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(color: p.muted, fontSize: 11.5),
@@ -13269,6 +13382,7 @@ class _PreviewShellState extends State<PreviewShell>
         'appdetails_cache': 'Store-Details (Apps)',
         'prices_cache': 'Preise',
         'beat_times': 'Durchspielzeiten',
+        'protondb_cache': 'ProtonDB-Noten',
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
@@ -14035,6 +14149,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
   String _cacheDesc(String doc) => tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
+        for (final doc in const ['protondb_cache', 'steam_tags', 'workshop_details']) doc: kFactsDe['cache_desc_$doc']!,
         'steam_catalog':
             'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',
         'profile_features_cache':
@@ -14207,6 +14322,7 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_wishlist': _freeOnlyWishlist,
       'free_only_promos': _freeOnlyPromos,
       ..._ffOpts,
+      ..._flOpts,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
       'wishlist_check_hours': _wishHours,
@@ -15020,21 +15136,21 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Text of the Store search (same texts as the Python app); fills named placeholders.
   String ssT(String key, [Map<String, Object?> args = const {}]) {
-    var s = tr(kSsDe[key] ?? key);
+    var s = tr(kFactsDe[key] ?? kSsDe[key] ?? key);
     args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
     return s;
   }
 
   static const Map<String, double> _ssColWidth = {
     'appid': 76, 'kind': 96, 'ach': 64, 'price': 96, 'orig': 84, 'discount': 78, 'ppa': 88,
-    'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'cards': 52,
+    'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'beat': 130, 'proton': 138, 'cards': 52,
     'tags': 220, 'dev': 150, 'pub': 150, 'owned': 58,
   };
-  static const Set<String> _ssRight = {'appid', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes'};
+  static const Set<String> _ssRight = {'appid', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes', 'beat'};
   static const Map<String, String?> _ssColSort = {
     'appid': 'appid', 'name': 'name', 'kind': 'kind', 'ach': 'ach', 'price': 'price', 'orig': 'orig',
     'discount': 'discount', 'ppa': 'ppa', 'reviews': 'reviews', 'votes': 'votes', 'released': 'released',
-    'deck': 'deck', 'dev': 'dev', 'pub': 'pub', 'owned': 'owned', 'platforms': null, 'cards': null, 'tags': null,
+    'deck': 'deck', 'beat': 'beat', 'proton': 'proton', 'dev': 'dev', 'pub': 'pub', 'owned': 'owned', 'platforms': null, 'cards': null, 'tags': null,
   };
 
   SsTagNames _ssTagNames() => _ssTags ??= SsTagNames(CacheDir.file(_cacheDataDir, kSsTagsFile));
@@ -15090,10 +15206,14 @@ class _PreviewShellState extends State<PreviewShell>
       final cat = await _ensureCatalog();
       if (!mounted || gen != _ssGen) return;
       final owned = {for (final g in _games) if (!g.isFamily) g.appid};
-      final res = await ssSearch(cat, query, owned: owned, tags: _ssTagNames(), shouldStop: () => gen != _ssGen);
+      final facts = await GameFacts.load(_priceDataDir, _factOptions);
+      if (!mounted || gen != _ssGen) return;
+      final res = await ssSearch(cat, query,
+          owned: owned, tags: _ssTagNames(), facts: facts, shouldStop: () => gen != _ssGen);
       if (!mounted || gen != _ssGen) return;
       setState(() {
         _ssResult = res;
+        _ssFacts = facts;
         _ssBusy = false;
       });
     } catch (e) {
@@ -15101,6 +15221,54 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() => _ssBusy = false);
       _showToast(ssT('ss_failed', {'error': e}));
     }
+  }
+
+  FactOptions get _factOptions => FactOptions(
+      beat: BeatTimes.normalize(_beatOpts),
+      proton: _protonOpts,
+      clientId: _igdbIdCtrl.text.trim(),
+      secret: _igdbSecretCtrl.text.trim());
+
+  /// v4.3.3: ask IGDB and ProtonDB for the games of this search; a second click stops, what is there stays.
+  Future<void> _ssLoadFacts() async {
+    if (_ssFactRun != null) {
+      setState(() => _ssFactRun!.stop());
+      return;
+    }
+    final res = _ssResult;
+    if (res == null) return;
+    final options = _factOptions;
+    final (beat, proton) = ssToLoad(res, _ssFacts, _ssOpts.factsLimit, options.hasKey);
+    if (beat.isEmpty && proton.isEmpty) {
+      _showToast(ssT('ss_facts_nothing'));
+      return;
+    }
+    final run = _ssFactRun = FactRun({kFactBeat: beat, kFactProton: proton});
+    void moved(int done, int total) {
+      if (mounted) setState(() => _ssFactText = ssT('fx_loading', {'done': done, 'total': total}));
+    }
+
+    moved(0, proton.length);
+    var errors = <String, String>{};
+    try {
+      (_, errors) = await GameFacts.fetch(beat, proton, _priceDataDir, options,
+          shouldStop: () => run.stopped || !mounted, onProgress: moved);
+    } catch (e) {
+      errors = {'': '$e'};
+    }
+    if (!mounted) return;
+    setState(() {
+      _ssFactRun = null;
+      _ssFactText = '';
+    });
+    if (errors.isNotEmpty) {
+      const names = {kFactBeat: 'IGDB', kFactProton: 'ProtonDB'};
+      _showToast(ssT('ss_facts_failed',
+          {'error': [for (final e in errors.entries) '${names[e.key] ?? e.key} (${e.value})'.trim()].join(', ')}));
+    } else if (!run.stopped) {
+      _showToast(ssT('ss_facts_done', {'n': _fmtNum({...beat, ...proton}.length)}));
+    }
+    await _ssRun();
   }
 
   List<SsHit> get _ssShown {
@@ -15116,11 +15284,11 @@ class _PreviewShellState extends State<PreviewShell>
         _ssQuery.desc = !_ssQuery.desc;
       } else {
         _ssQuery.sort = key;
-        _ssQuery.desc = !const {'name', 'appid', 'kind', 'price', 'orig', 'ppa', 'dev', 'pub'}.contains(key);
+        _ssQuery.desc = !const {'name', 'appid', 'kind', 'price', 'orig', 'ppa', 'beat', 'dev', 'pub'}.contains(key);
       }
       if (res != null) {
         _ssResult = SsResult(ssSortHits(List.of(res.hits), _ssQuery.sort, _ssQuery.desc), res.total,
-            res.searched, res.seconds, res.warnings, res.missingDetails);
+            res.searched, res.seconds, res.warnings, res.missingDetails, res.openFacts);
       }
     });
     _ssSaveLater();
@@ -15244,6 +15412,7 @@ class _PreviewShellState extends State<PreviewShell>
     final choice = await _showCtxMenu(pos, [
       _ctxItem('store', Icons.storefront_rounded, ssT('ss_ctx_store')),
       _ctxItem('steamdb', Icons.dataset_rounded, ssT('ss_ctx_steamdb')),
+      _ctxItem('protondb', Icons.dataset_linked_rounded, ssT('ss_ctx_protondb')),
       _ctxItem('steam', Icons.sports_esports_rounded, ssT('ss_ctx_steam')),
       _ctxItem('ach', Icons.emoji_events_rounded, ssT('ss_ctx_achievements'),
           enabled: (h.app.achievements ?? 0) > 0 || h.app.storeAch == true),
@@ -15257,6 +15426,8 @@ class _PreviewShellState extends State<PreviewShell>
         _openSteamStore(h.appid);
       case 'steamdb':
         _openSteamUrl('https://steamdb.info/app/${h.appid}/');
+      case 'protondb':
+        _openSteamUrl(ProtonDb.pageUrl(h.appid));
       case 'steam':
         _openSteamUrl('steam://store/${h.appid}');
       case 'ach':
@@ -15319,6 +15490,10 @@ class _PreviewShellState extends State<PreviewShell>
         return ssPlatformsText(a.platforms);
       case 'deck':
         return const {3: '✔', 2: '◐', 1: '✖'}[a.deck] ?? '';
+      case 'beat':
+        return ssFmtBeat(h.beat, comma: comma);
+      case 'proton':
+        return h.proton == null ? '' : ssT('proton_${h.proton!.tier}');
       case 'cards':
         return a.cards ? '🃏' : '';
       case 'tags':
@@ -15490,6 +15665,10 @@ class _PreviewShellState extends State<PreviewShell>
             const SizedBox(width: 10),
             _ssDrop<String>(p, 'deck', ssT('ss_deck'), q.deck, {for (final k in kSsDeck) k: ssT('ss_deck_$k')},
                 (v) => q.deck = v),
+            _ssDrop<String>(p, 'proton', ssT('ss_proton'), q.proton, {for (final k in kSsProton) k: ssT('ss_proton_$k')},
+                (v) => q.proton = v),
+            _ssNumField(p, 'beat_min', ssT('ss_beat'), q.beatMin, (v) => q.beatMin = ssNum(v), width: 54),
+            _ssNumField(p, 'beat_max', '–', q.beatMax, (v) => q.beatMax = ssNum(v), width: 54),
           ],
         ),
         textRow('tags_all', ssT('ss_tags_all'), names(q.tagsAll, tags.tagName),
@@ -15595,6 +15774,16 @@ class _PreviewShellState extends State<PreviewShell>
                 final l = v.trim().toLowerCase();
                 o.tagLanguage = RegExp(r'^[a-z]{0,20}$').hasMatch(l) ? l : '';
               }, width: 110),
+              num('facts', ssT('ss_opt_facts_limit'), '${o.factsLimit}',
+                  (v) => o.factsLimit = (_ssInt(v) ?? 200).clamp(10, 5000), width: 64),
+              for (final (key, label) in const [
+                ('proton_cache_days', 'ss_opt_proton_days'),
+                ('proton_pause_ms', 'ss_opt_proton_pause'),
+              ])
+                num(key, ssT(label), '${_protonOpts[key]}', (v) {
+                  _protonOpts = ProtonDb.normalize({..._protonOpts, key: _ssInt(v)});
+                  _saveUiPref(_protonOpts);
+                }, width: 64),
               OutlinedButton(
                 onPressed: () => _ssRefreshTags(force: true),
                 child: Text(ssT('ss_tags_refresh')),
@@ -15751,7 +15940,12 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (res.missingDetails > 0) status.write(' · ${ssT('ss_status_missing', {'n': _fmtNum(res.missingDetails)})}');
       if (res.warnings.isNotEmpty) status.write(' · ${ssT('ss_status_unknown', {'words': res.warnings.join(' ')})}');
+      if (res.openFacts.isNotEmpty) {
+        status.write(' · ${ssT('ss_facts_open', {'n': _fmtNum(res.openCount)})}');
+        if (res.openFacts.containsKey(kFactBeat) && !_factOptions.hasKey) status.write(' · ${ssT('ss_facts_no_key')}');
+      }
     }
+    if (_ssFactText.isNotEmpty) status.write(' · $_ssFactText');
     final presetItems = <String, String>{
       for (final k in kSsPresets.keys) k: ssT('ss_preset_$k'),
       for (final x in _ssOpts.presets) 'own:${x['name']}': '⭐ ${x['name']}',
@@ -15859,6 +16053,16 @@ class _PreviewShellState extends State<PreviewShell>
                 icon: Icon(_ssOptsOpen ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
                 label: Text(ssT('ss_options')),
               ),
+              if (_catalogCache)
+                Tooltip(
+                  message: ssT('ss_facts_tip', {'n': _ssOpts.factsLimit}),
+                  child: TextButton.icon(
+                    key: const ValueKey('ss_facts'),
+                    onPressed: res == null || (_ssFactRun?.stopped ?? false) ? null : () => unawaited(_ssLoadFacts()),
+                    icon: Icon(_ssFactRun == null ? Icons.cloud_download_rounded : Icons.stop_rounded, size: 18),
+                    label: Text(_ssFactRun == null ? ssT('ss_facts_btn') : tr(kExtrasDe['xt_stop']!)),
+                  ),
+                ),
             ],
           ),
           Expanded(
@@ -17276,6 +17480,16 @@ class _PreviewShellState extends State<PreviewShell>
               say: _showToast,
             ),
           ]),
+          // Card 19 (v4.3.1): push messages to the phone
+          _settingsCard(p, '📨 ${ppT('pp_title')}', [
+            PhonePushCard(
+              palette: p,
+              push: _phonePush,
+              copy: (text) => unawaited(_copyToClipboard(text, 'ntfy')),
+              confirm: (message) => _confirm(title: ppT('pp_title'), message: message),
+              openUrl: _openWebUrl,
+            ),
+          ]),
           ]),
         ],
       ),
@@ -18232,8 +18446,111 @@ class _PreviewShellState extends State<PreviewShell>
     await _runFreeWatch();
   }
 
+  // -- Steam's list of changes (v4.2.7) --------------------------------------
+
+  /// The last column, with the mark of a live find in front.
+  String _freeDetail(PreviewFreePackage pkg) =>
+      pkg.live ? '📡 ${flT('fl_source')} · ${trDyn(pkg.detail)}' : trDyn(pkg.detail);
+
+  void _liveChanged() {
+    if (mounted && !_disposed) setState(() {});
+  }
+
+  /// Apps Steam has just changed, fresh from the Store -> the Steam catalog in the cache.
+  void _liveApps(Map<int, Map> items) {
+    final cat = _catalog;
+    if (cat == null || !_catalogCache || !mounted || _disposed) return;
+    final free = cat.takeLive(items, DateTime.now().millisecondsSinceEpoch / 1000.0);
+    cat.save(); // only the changed entries
+    if (free) _mergeCatalogFreeCandidates();
+  }
+
+  void _liveOptions(Map<String, Object> next) {
+    final patch = {
+      for (final e in next.entries)
+        if (e.value != _flOpts[e.key]) e.key: e.value
+    };
+    if (patch.isEmpty) return;
+    setState(() => _flOpts = next);
+    _saveUiPref(patch);
+    if (patch.containsKey('free_live')) {
+      _addLog(next['free_live'] == true ? flT('fl_on', {'n': next['free_live_minutes']}) : flT('fl_off'), tag: 'free');
+    }
+    _live.optionsChanged();
+  }
+
+  /// Finds are part of the list; a scan or a reload starts it anew, so they are put back here.
+  Future<void> _liveMerge() async {
+    if (!_usingRealSteam || _disposed || !mounted) return;
+    final finds = _live.finds();
+    final keys = {for (final f in finds) f.key};
+    final listed = {for (final x in _freePackages) x.key};
+    final missing = [
+      for (final f in finds)
+        if (!listed.contains(f.key)) f.package()
+    ];
+    bool over(PreviewFreePackage x) => x.live && x.state == FreePkgState.waiting && !keys.contains(x.key);
+    if (missing.isEmpty && !_freePackages.any(over)) return;
+    final dir = _userConfig.dataDirPath;
+    final claimed = await FreeWatch.loadClaimed(dir);
+    if (!mounted || _disposed || _accBusy || dir != _userConfig.dataDirPath) return;
+    final fresh = FreeWatch.selectNew(missing,
+        claimedAppIds: claimed.apps,
+        claimedSubIds: claimed.subs,
+        skippedKeys: claimed.skipped,
+        ownedAppIds: _ownedAppsForFree);
+    final now = {for (final x in _freePackages) x.key}; // the list may have changed meanwhile
+    fresh.removeWhere((x) => now.contains(x.key));
+    if (fresh.isEmpty && !_freePackages.any(over)) return;
+    setState(() => _freePackages = [...fresh, ..._freePackages.where((x) => !over(x))]);
+    _applyFreeListFilters();
+    if (_ff.options.active) unawaited(_ffLoadMissing());
+  }
+
+  /// The listener is back: report what is new, and add it when that is wanted without "Start".
+  Future<void> _liveLook(LiveLook look) async {
+    await _liveMerge();
+    if (!mounted || _disposed || !_usingRealSteam || _accBusy) return;
+    final front = {for (final (i, f) in _live.finds().indexed) f.key: i};
+    final open = [
+      for (final x in _filteredFreePackages(overrideStatusFilter: 'waiting'))
+        if (front.containsKey(x.key) && x.state == FreePkgState.waiting) x
+    ]..sort((a, b) => front[a.key]!.compareTo(front[b.key]!));
+    final fresh = {for (final f in look.fresh) f.key: f};
+    final names = [
+      for (final x in open)
+        if (fresh.containsKey(x.key)) x.name
+    ];
+    if (names.isNotEmpty) {
+      final text = flT('fl_found', {
+        'n': names.length,
+        'names': names.take(10).join(', ') + (names.length > 10 ? ' …' : ''),
+      });
+      _addLog(text, tag: 'free');
+      final timed = open.any((x) => (fresh[x.key]?.ends ?? 0) > 0);
+      final tell = _flOpts['free_live_tell'];
+      if (tell == 'all' || tell == 'timed' && timed) _showToast(text);
+    }
+    if (_flOpts['free_live_claim'] != true || _freeRunning || !_userConfig.hasFreeSession) return;
+    final todo = [
+      for (final x in open)
+        if ((_flTries[x.key] ?? 0) < 3) x
+    ];
+    if (todo.isEmpty) return;
+    final acts = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
+    final limit = _userConfig.freeWindowLimit;
+    if (limit > 0 && ClaimWindow.count(acts, _userConfig.freeWindowMinutes.toDouble()) >= limit) return;
+    if (_ffOpts['free_pause_when_playing'] == true &&
+        (await PlayDetector(ignored: _playIgnored).foreign(_ownWorkerApps)).isNotEmpty) {
+      return;
+    }
+    if (!mounted || _freeWatchBusy || _freeRunning || _accBusy) return;
+    await _runFreeWatch(found: todo);
+  }
+
   /// Asks Steam for current giveaways and claims the new ones (same rules as the Python app).
-  Future<void> _runFreeWatch({bool manual = false}) async {
+  /// [found]: add these finds of the live listener instead.
+  Future<void> _runFreeWatch({bool manual = false, List<PreviewFreePackage>? found}) async {
     if (_freeWatchBusy) return;
     if (_freeRunning && manual) {
       _showToast(tr('Free Packages läuft gerade – der Lauf übernimmt das.'));
@@ -18241,19 +18558,21 @@ class _PreviewShellState extends State<PreviewShell>
     }
     setState(() => _freeWatchBusy = true);
     final dataDir = _userConfig.dataDirPath;
-    final claim = _freeWatchClaim && _usingRealSteam && _userConfig.hasFreeSession;
+    final claim = (_freeWatchClaim || found != null) && _usingRealSteam && _userConfig.hasFreeSession;
     final results = <String, String>{};
     var items = <PreviewFreePackage>[];
     try {
-      items = await FreeWatch.findGiveaways();
+      items = found ?? await FreeWatch.findGiveaways();
       final claimed = await FreeWatch.loadClaimed(dataDir);
       final fresh = FreeWatch.selectNew(items,
           claimedAppIds: claimed.apps,
           claimedSubIds: claimed.subs,
           skippedKeys: claimed.skipped,
           ownedAppIds: _ownedAppsForFree);
-      _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
-          ['${items.length}', '${fresh.length}']), tag: 'free');
+      if (found == null) {
+        _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
+            ['${items.length}', '${fresh.length}']), tag: 'free');
+      }
       if (fresh.isNotEmpty && !claim) {
         final names = fresh.take(10).map((e) => e.name).join(', ');
         _addLog(
@@ -18299,8 +18618,14 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(tr('Wächter: Steam nicht erreichbar ({0}) – nächster Versuch bei der nächsten Prüfung.', ['$e']),
           tag: 'free', severity: 'warn');
     } finally {
-      _freeWatchState.remember(items, results);
-      await _freeWatchState.save(dataDir);
+      if (found == null) {
+        _freeWatchState.remember(items, results);
+        await _freeWatchState.save(dataDir);
+      } else {
+        for (final e in results.entries) {
+          if (e.value != 'ok' && e.value != 'rate_limited') _flTries[e.key] = (_flTries[e.key] ?? 0) + 1;
+        }
+      }
       if (mounted) setState(() => _freeWatchBusy = false);
     }
   }

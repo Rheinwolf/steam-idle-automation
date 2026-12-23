@@ -10,8 +10,11 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
+import 'protondb.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
@@ -56,6 +59,7 @@ class AppConfig {
     this.autostartDelay = 60,
     this.closeAction = 'ask',
     this.minimizeToTray = false,
+    this.trayAlways = true,
     this.rememberWindow = true,
     // Phone remote
     this.remoteEnabled = false,
@@ -103,6 +107,7 @@ class AppConfig {
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
+    this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.familyOptions = kFamilyDefaults,
@@ -157,6 +162,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.push = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -167,6 +173,7 @@ class AppConfig {
     this.cheats = const {},
     this.storeSearch = const {},
     this.freeFilter = const {},
+    this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.collectionsAutoRules = const [],
@@ -263,6 +270,9 @@ class AppConfig {
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
 
+  /// v4.3.0: the icon next to the clock is there as long as the program runs (`tray_always`).
+  final bool trayAlways;
+
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
   final bool rememberWindow;
 
@@ -329,6 +339,9 @@ class AppConfig {
 
   /// v4.0.7: playthrough time as target and column (`beat_*`).
   final Map<String, Object> beatOptions;
+
+  /// v4.3.3: ProtonDB ratings (`proton_*`, see protondb.dart).
+  final Map<String, int> protonOptions;
 
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
@@ -442,6 +455,10 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
+  final Map<String, dynamic> push;
+
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -467,6 +484,8 @@ class AppConfig {
   final Map<String, dynamic> storeSearch;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
+  /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
+  final Map<String, Object> freeLive;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -812,6 +831,7 @@ class ConfigStore {
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             closeAction: const ['ask', 'tray', 'quit'].contains(raw['close_action']) ? raw['close_action'] as String : 'ask',
             minimizeToTray: raw['minimize_to_tray'] == true,
+            trayAlways: raw['tray_always'] != false,
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
@@ -858,6 +878,7 @@ class ConfigStore {
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
+            protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             familyOptions: normalizeFamily(raw),
@@ -911,6 +932,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            push: pushOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
@@ -936,6 +958,7 @@ class ConfigStore {
                 if (key.startsWith('store_search_')) key: value
             },
             freeFilter: ffNormalize(raw),
+            freeLive: liveNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],

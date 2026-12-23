@@ -10,11 +10,48 @@
 
 - **테스트:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
+## [4.3.3] – 2026-12-23
+
+### 수정 – 캐시 목록
+- 캐시 목록에서 태그 이름이나 창작마당 이름을 클릭하면 빈칸 대신 캐시의 용도가 다시 표시됩니다.
+- **테스트:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.3.2] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
 - **테스트:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 수정 – 창이 원래 모니터에 남음
+- **최소화된 상태에서 업데이트한 뒤:** 작은 창이 나중에 주 모니터에서 열릴 수 있었습니다. 이제 먼저 제자리에 놓은 다음 최소화합니다.
+- **옮기거나 숨긴 창:** Win + Shift + 화살표 키로 다른 모니터로 옮긴 최대화된 창은 다음에 그곳에서 열리고, 시계 옆에 숨긴 창도 마지막 위치를 유지합니다.
+- **테스트:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 
