@@ -84,6 +84,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 - **Android：** 从发布页下载 `SteamIdleAutomation-vX.Y.Z-Android.apk`，打开并允许一次 *安装未知应用*。更新会直接覆盖旧版本安装。
 - **iPhone：** 下载 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免费）安装。Apple 允许此类应用运行 7 天；只要 Sideloadly 在电脑上运行，就会自动续期。
 - **配对：** 在电脑上打开 *设置 → 手机遥控*，在应用中点 *添加电脑 → 扫描二维码*。
+- **推送消息到手机 (4.3.1):** 游戏达到目标、全部完成、有任务停止、新增免费包。现在出门在外也能收到消息，手机应用无需运行。 Apple 不允许用 Sideloadly 安装的应用接收推送，因此由免费应用 *ntfy*（iPhone 和 Android）接收消息。开启后，在 ntfy 中输入一次私人频道，再发送测试即可。
 
 ## 🤖 AI 助手（MCP） （3.5.3 新增）
 
@@ -301,6 +302,7 @@ steam-idle serve playtime
 | 4.2.6 | 所有文件夹集中在一个概览中：各自移动到自己的位置，安全复制并比较 | ✅ |
 | 4.2.7 | 新的免费包从 Steam 的变更列表实时送达，并排到队列最前面 | ✅ |
 | 4.2.9 | 更新后，即使窗口曾被最小化，也会以最大化状态回到原来的显示器 | ✅ |
+| 4.3.1 | 手机应用关闭时也能收到推送消息，电脑失联时还会报警 | ✅ |
 
 ## 社区
 

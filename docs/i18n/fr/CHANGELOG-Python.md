@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.3.1] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### Corrigé – La fenêtre reste sur son écran

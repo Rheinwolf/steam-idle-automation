@@ -9,6 +9,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.1] – 2026-12-23
+
+### Nuevo – Mensajes push al teléfono
+- **Llega aunque la app del teléfono esté cerrada:** un juego alcanzó su objetivo, todo ha terminado, algo se detuvo, se añadieron paquetes gratuitos nuevos. El mensaje te llega ahora también fuera de casa, sin que la app esté en marcha.
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corregido – La ventana vuelve como estaba

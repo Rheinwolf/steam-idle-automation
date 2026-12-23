@@ -60,6 +60,20 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Settings → Design** chooses the look (automatic, Liquid Glass, frosted glass, solid cards), clear or regular glass, accent colour, background (aurora, gradient, game cover, plain), dark/light and vibration. **Advanced** folds out corner radius, spacing, morphing, tab bar and status bar (iOS 26), covers, ring or bar, refresh interval, log size, *ask before stopping*. Recommended values are marked.
 - The app icon follows the Home Screen: light, dark, tinted, and on iOS 26 clear or tinted glass. iPhones older than iOS 17 can use the classic Flutter build (`…-iOS-Flutter-classic.ipa` in the All-Files ZIP).
 
+## Push to the phone (4.3.1)
+
+Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
+
+1. Install the free app ntfy on the phone (App Store or Google Play).
+2. Tap + there and enter the channel name below.
+3. Send a test.
+
+- **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
+- **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives.
+- **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test.
+- **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+- ntfy.sh allows a limited number of messages per internet address and day. Behind a VPN you share them with strangers. With a free ntfy account and its token you have your own allowance.
+
 ## On the road
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.
