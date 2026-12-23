@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | `update_mode` = `off`: 仍然检查新版本，但只通知我 |
 | `update_mode` | `load` | 自动更新: `off` = 关闭, `load` = 仅下载，准备好后通知我（推荐）, `auto` = 自动安装，正在运行的游戏继续运行 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 程序启动时检查更新 / 运行期间检查更新: `every` = 按固定间隔反复检查（推荐）, `clock` = 在固定时间 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 程序启动时检查更新 / 运行期间检查更新: `every` = 按固定间隔反复检查（推荐）, `push` = 新版本一发布就通知（推送） (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 检查间隔 (1–999) / 单位: `minutes` = 分钟, `hours` = 小时, `days` = 天, `weeks` = 周, `months` = 个月（30天） (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 日期: `any` = 每天, `mon` = 星期一, `tue` = 星期二, `wed` = 星期三, `thu` = 星期四, `fri` = 星期五, `sat` = 星期六, `sun` = 星期日 / 时（0–23） / 分（0–59） (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 推送：为保险起见仍每隔多久检查（小时） / 推送：收到消息后随机等待，最多（秒） (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合适的时机: `unused` = 我有一段时间没使用本程序时（推荐）, `away` = 电脑前没有人时（无鼠标和键盘操作）, `no_games` = 此处没有游戏运行时, `start` = 仅在程序启动后不久, `now` = 下载完成后立即 / 闲置多久后安装（分钟） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 仅在一天中的特定时段安装 / 从（时，0–23） / 到（时，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / “稍后”表示：多久后再试（小时） / 安装后告诉我装了什么 (4.2.0) |

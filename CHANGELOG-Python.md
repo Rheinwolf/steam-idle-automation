@@ -23,6 +23,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Moved or hidden:** a maximized window that was moved to another monitor with Win + Shift + arrow key opens there next time, and a window hidden next to the clock keeps its latest place.
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

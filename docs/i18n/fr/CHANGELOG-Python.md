@@ -23,6 +23,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
 - **Tests :** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

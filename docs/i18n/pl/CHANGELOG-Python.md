@@ -23,6 +23,12 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Przeniesione lub ukryte:** zmaksymalizowane okno przeniesione na inny monitor skrótem Win + Shift + strzałka następnym razem otworzy się tam, a okno ukryte obok zegara zachowuje ostatnie miejsce.
 - **Testy:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

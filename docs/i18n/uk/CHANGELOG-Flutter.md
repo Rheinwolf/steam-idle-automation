@@ -20,6 +20,12 @@
 
 - **Тести:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
+## [4.2.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.2.7] – 2026-12-23
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

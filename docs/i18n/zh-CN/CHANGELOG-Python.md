@@ -23,6 +23,12 @@
 - **移动或隐藏：** 用 Win + Shift + 方向键移到另一台显示器的最大化窗口，下次会在那里打开；隐藏到时钟旁边的窗口也会保留最后的位置。
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

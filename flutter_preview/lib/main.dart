@@ -1535,7 +1535,9 @@ class _PreviewShellState extends State<PreviewShell>
     if (!mounted || _disposed || _closingForUpdate || watch == null || auto == null) return;
     auto.see(_windowFocused);
     final mode = _updateOpts['update_mode'], idle = !(_updateChecking || _updateDownloading || _swappingFiles);
-    if (idle && (mode != kUpdateOff || _checkUpdates) && watch.due(_updateOpts)) {
+    final looking = mode != kUpdateOff || _checkUpdates;
+    watch.listen(_updateOpts, looking: looking, current: kAppVersion);
+    if (idle && looking && watch.due(_updateOpts)) {
       unawaited(_checkForUpdates(manual: false));
       return;
     }
@@ -3373,6 +3375,7 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     _updateTimer?.cancel();
+    _updateWatch?.line.want(false);
     _updateNotice.dispose();
     _setupTimer?.cancel();
     _setupLive.close();
