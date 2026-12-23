@@ -1,13 +1,29 @@
 name: Qt window
-# Temporary: finds out why a deleted icon does not come back (reverted right after the run).
+
+# Runs every test of the Qt window (PySide6 + QFluentWidgets, Qt Widgets only) on real Windows
+# and Linux, builds the portable .exe and checks that no Direct3D/OpenGL/Vulkan rendering library
+# gets loaded (that is what MSI Afterburner / RivaTuner hook).
+# The .exe is uploaded as the artifact "qt-preview-windows-x64" (kept 7 days).
 on:
+  pull_request:
+    paths:
+      - "src/steam_idle/**"
+      - "packaging/build.py"
+      - "tests/test_qt_*.py"
+      - "requirements-qt.txt"
+      - ".github/workflows/qt-preview.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: qt-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   windows-x64:
     runs-on: windows-latest
-    timeout-minutes: 6
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -18,13 +34,85 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - shell: bash
-        env:
-          PYTHONPATH: src;tests
+
+      - name: Install PySide6, QFluentWidgets and PyInstaller (own bootloader)
+        shell: pwsh
         run: |
-          echo "=== new"; python -m unittest -v test_window_tray.TrayTests 2>&1 | tail -30
-          sed -i 's/SteamIdleAutomationTray{next(self._numbers)}/SteamIdleAutomationTray/' src/steam_idle/tray.py
-          echo "=== old (one shared class)"; python -m unittest -v test_window_tray.TrayTests 2>&1 | tail -30
+          python -m pip install --upgrade pip wheel "cryptography>=44" qrcodegen==1.8.0
+          python -m pip install -r requirements-qt.txt
+          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
+          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
+          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
+          python packaging/check_bootloader.py
+          python -c "import PySide6; print('PySide6', PySide6.__version__)"
+
+      - name: Screen of this computer and the window sizes it allows
+        shell: bash
+        run: |
+          python - <<'PY'
+          from PySide6.QtWidgets import QApplication, QWidget
+          app = QApplication([])
+          screen = app.primaryScreen()
+          print("screen", screen.size(), "free", screen.availableSize(), "scale", screen.devicePixelRatio(), screen.logicalDotsPerInch())
+          win = QWidget()
+          win.show()
+          for size in ((900, 600), (1300, 850), (900, 600), (2400, 700)):
+              win.resize(*size)
+              app.processEvents()
+              print(size, "->", win.size())
+          PY
+
+      - name: Qt tests on real Windows (incl. no GPU rendering DLL)
+        shell: bash
+        env:
+          PYTHONPATH: src;tests   # Windows separates with ";"
+        run: |
+          # one process per file: windows of earlier tests would stay in memory
+          bad=""
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n" || bad="$bad $n"; done
+          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
+
+      - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
+        run: python packaging/build.py --portable --smoke-test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qt-preview-windows-x64
+          path: dist/*-Portable.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PySide6 and what Qt needs from the system
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
+          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0
+
+      - name: Qt tests
+        env:
+          PYTHONPATH: src:tests
+        run: |
+          # one process per file, see above
+          bad=""
+          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n" || bad="$bad $n"; done
+          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
