@@ -9,6 +9,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -143,7 +144,31 @@ class DesktopShell with WindowListener, TrayListener {
   }
 
   // -- window memory ----------------------------------------------------------
-  Future<List<MonitorBox>> _monitors() async {
+  /// v4.5.6: the start window of a folder move comes up where the program was, not on the main monitor.
+  /// [saved] is read before the move: the file goes along with the data folder.
+  static Future<void> placeAtStart(WindowState? saved) async {
+    if (!supported || saved == null) return;
+    try {
+      await windowManager.ensureInitialized();
+      final monitors = await _monitors();
+      final own = Platform.isWindows ? saved.toPixels(monitors) : saved;
+      final (r, mon, _) = restoreRect(own, monitors, minW: 900, minH: 600);
+      await placeWindow(_RealWindow(), r, mon, monitors, maximized: own.state == 'zoomed');
+    } catch (e) {
+      DebugLogger.instance.warn('window', 'could not place the start window: $e');
+    }
+  }
+
+  static WindowState? savedIn(String dataDir) {
+    try {
+      return WindowState.fromJson(
+          jsonDecode(File('$dataDir${Platform.pathSeparator}window_flutter.json').readAsStringSync()));
+    } catch (_) {
+      return null; // never saved
+    }
+  }
+
+  static Future<List<MonitorBox>> _monitors() async {
     final displays = await screenRetriever.getAllDisplays();
     final primary = await screenRetriever.getPrimaryDisplay();
     return [
@@ -152,7 +177,7 @@ class DesktopShell with WindowListener, TrayListener {
     ];
   }
 
-  MonitorBox _box(Display d, {required bool primary}) {
+  static MonitorBox _box(Display d, {required bool primary}) {
     final s = Platform.isWindows ? (d.scaleFactor ?? 1).toDouble() : 1.0;
     int px(double v) => (v * s).round();
     return MonitorBox(

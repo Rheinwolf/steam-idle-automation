@@ -30,6 +30,7 @@ const Map<String, String> kFoldersDe = {
   'fold_ask_cloud': 'Achtung: {path} sieht nach einem Cloud-Ordner aus. Das Cloud-Programm würde ständig geänderte Dateien hochladen. Besser ist ein normaler Ordner.',
   'fold_taken': 'Am neuen Ort liegen schon Dateien dieser App: {places}\n\nJa = die Dateien dort benutzen, z. B. nach einer Neuinstallation (die jetzigen bleiben, wo sie sind)\nNein = die jetzigen Dateien benutzen (die dort kommen in einen Ordner „_replaced“)\nAbbrechen = nichts ändern',
   'fold_copying': 'Kopieren und vergleichen: {done} von {total} Dateien ({percent} %)',
+  'fold_deleting': 'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)',
   'fold_wait': 'Deine Ordner ziehen um, einen Moment bitte …',
   'fold_done': 'Umzug fertig: {files} Dateien ({size}) kopiert und verglichen.',
   'fold_done_adopt': 'Die Dateien am neuen Ort werden jetzt benutzt: {path}',

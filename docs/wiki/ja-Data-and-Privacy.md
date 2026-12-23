@@ -17,7 +17,7 @@
 | `cover_cache/` (4.1.1) | ゲーム画像 (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Steamストア全体の画像（オンにした場合のみ） |
 | `family.json` (4.1.2) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
-| `changelog_cache.json` (4.1.4) | 変更履歴, GitHub から読み込み |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 変更履歴, GitHub から読み込み |
 | `own_games.json` (4.1.5) | 直近数分間の自分のゲーム（次のプログラムが別の端末と間違えないように） |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |

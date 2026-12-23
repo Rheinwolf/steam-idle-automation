@@ -26,6 +26,8 @@ const Map<String, String> kUpdateDe = {
   'update_log_language_app': 'Wie das Programm',
   'update_log_others': 'Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen',
   'update_log_tests': 'Änderungsprotokoll: auch die Zeilen über neue Tests zeigen',
+  'cache_name_changelog_cache': 'Changelog (alle Versionen)',
+  'cache_desc_changelog_cache': 'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.',
   'update_mode': 'Automatische Updates',
   'update_mode_off': 'Aus',
   'update_mode_load': 'Nur laden und Bescheid sagen, wenn das Update bereitsteht (empfohlen)',

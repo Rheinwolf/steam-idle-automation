@@ -3302,4 +3302,7 @@ const Map<String, String> ukTexts = {
   'Spielepakete': 'Набори ігор',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'усі комплекти й набори крамниці Steam із ціною та кількістю ігор. Оновлення питає знову й нічого не видаляє.',
   'die ersten {n} werden gezeigt': 'показано перші {n}',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Скопійовано й перевірено. Видалення старих файлів: {done} з {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Список змін',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'що змінилося в кожній версії цієї програми, вашою мовою. Завантажується з GitHub у фоні, щойно виходить нова версія; показується одразу, навіть без інтернету.',
 };

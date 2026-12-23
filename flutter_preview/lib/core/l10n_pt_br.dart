@@ -3302,4 +3302,7 @@ const Map<String, String> ptBrTexts = {
   'Spielepakete': 'Pacotes de jogos',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'todos os bundles e pacotes da loja Steam com preço e número de jogos. Atualizar pergunta de novo e não apaga nada.',
   'die ersten {n} werden gezeigt': 'os primeiros {n} são mostrados',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copiado e comparado. Excluindo os arquivos antigos: {done} de {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Registro de alterações',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'o que mudou em cada versão deste programa, no seu idioma. Carregado do GitHub em segundo plano assim que há uma nova versão; aparece na hora e também sem internet.',
 };

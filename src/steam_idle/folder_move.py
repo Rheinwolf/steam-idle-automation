@@ -374,6 +374,9 @@ def _long(path: Any) -> str:
     return text
 
 
+PER_FILE = 64 * 1024     # what opening, naming and deleting one file weighs in the bar, next to its bytes
+
+
 @dataclass
 class Progress:
     files: int = 0
@@ -382,10 +385,12 @@ class Progress:
     total_size: int = 0
     name: str = ""
     phase: str = "copy"                      # copy | finish | delete
+    work: int = 0                            # v4.5.6: what the bar shows: bytes copied, bytes compared and files
+    total_work: int = 0
 
     @property
     def share(self) -> float:
-        return min(1.0, self.size / self.total_size) if self.total_size else 0.0
+        return min(1.0, self.work / self.total_work) if self.total_work else 0.0
 
 
 @dataclass
@@ -411,6 +416,7 @@ class Mover:
         self.originals = originals if originals in ORIGINALS else ORIGINALS[0]
         self.cancel = cancel or threading.Event()
         self.progress = Progress()
+        self._goal = 0                                        # the bar when the current file is done
         self._report = report or (lambda _p: None)
         self.done: dict[tuple[int, str], Signature] = {}      # compared: this state of the original is over there
         self.wrote: set[tuple[int, str]] = set()              # files at the new place that we made
@@ -426,8 +432,9 @@ class Mover:
     def _aside(self, i: int, rel: str) -> Path:
         return Path(safe_store.inside(self.steps[i].dst, os.path.join(f"{REPLACED} {self.stamp}", rel)))
 
-    def _watch(self, more: int = 0) -> None:
+    def _watch(self, more: int = 0, work: int = 0) -> None:
         self.progress.size += more
+        self.progress.work = min(self.progress.work + more + work, self._goal)
         self._report(self.progress)
         if self.cancel.is_set():
             raise MoveError(E_CANCEL)
@@ -437,7 +444,7 @@ class Mover:
         with open(_long(path), "rb") as fh:
             while block := fh.read(CHUNK):
                 digest.update(block)
-                self._watch()
+                self._watch(work=len(block))
         return digest.hexdigest()
 
     def _equal(self, a: Path, b: Path) -> bool:
@@ -553,12 +560,16 @@ class Mover:
             except OSError:
                 continue
             if self.done.get((i, rel)) != sig:
-                open_.append((i, rel))
+                open_.append((i, rel, sig[0]))
                 room[i] = room.get(i, 0) + sig[0]
         size = sum(room.values())
         self.progress = Progress(total_files=len(open_), total_size=size, phase="finish" if self.done else "copy")
+        passes = 2 if self.compare == "content" else 1        # every byte is written, then read again
+        self.progress.total_work = size * passes + len(open_) * PER_FILE
+        self._goal = 0
         self._space(room)
-        for i, rel in open_:
+        for i, rel, bytes_ in open_:
+            self._goal += bytes_ * passes + PER_FILE
             try:
                 self._copy(i, rel, final)
             except MoveError as exc:
@@ -571,6 +582,7 @@ class Mover:
                     raise MoveError(E_READ, self.steps[i].src / rel, str(exc)) from exc
                 dlog_info("folders", f"later: {rel}: {exc}")
             self.progress.files += 1
+            self.progress.work = self._goal                   # also when there was nothing to copy
             self._watch()
         changed = [(i, rel) for i, rel in self._all() if self._stale(i, rel)] if final else []
         if changed:                                           # written to while we were busy with the others
@@ -638,10 +650,11 @@ class Mover:
         left: list[str] = []
         if self.originals == "keep":
             return left
-        self.progress = Progress(total_files=len(self.done), phase="delete")
+        self.progress = Progress(total_files=len(self.done), phase="delete", total_work=len(self.done))
         for (i, rel), sig in sorted(self.done.items()):
             src, dst = self._paths(i, rel)
             self.progress.files += 1
+            self.progress.work += 1
             self.progress.name = rel
             self._report(self.progress)
             try:
@@ -656,6 +669,8 @@ class Mover:
                 left.append(str(src))
         for i, step in enumerate(self.steps):
             _prune([step.src / rel for j, rel in self.done if j == i], step.src)
+            if step.conflict != ADOPT and not _same(step.src, step.dst):
+                _drop_empty_trees(step)
         for i, step in enumerate(self.steps):                 # litter of the old program, then the empty folder
             ours = {os.path.basename(rel) for j, rel in self.done if j == i}
             for e in _names(step.src):
@@ -678,6 +693,24 @@ class Mover:
         return Result([(s.place, str(s.src), str(s.dst)) for s in self.steps], len(self.done), size, list(left),
                       [str(self.steps[i].src / rel) for i, rel in sorted(self.both)], replaced,
                       adopted=[s.place for s in self.steps if s.conflict == ADOPT])
+
+
+def _drop_empty_trees(step: Step) -> None:
+    """v4.5.6: a browser profile has folders that never held a file; they stayed behind as an empty skeleton."""
+    if step.place == DATA:
+        tops = [step.src / name for name in _DATA_DIRS]
+    elif step.place == SAVES:
+        tops = [step.src / e.name for e in _names(step.src) if _SAVE_DIR.fullmatch(e.name)]
+    else:
+        return
+    for top in tops:
+        if top.is_symlink():
+            continue
+        for here, _dirs, _files in os.walk(_long(top), topdown=False):
+            try:
+                os.rmdir(here)                                # only works when nothing is in it
+            except OSError:
+                pass
 
 
 def _prune(files: Iterable[Path], top: Path) -> None:

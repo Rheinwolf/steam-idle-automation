@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/changelog_view.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/changelog.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
@@ -98,7 +99,10 @@ void main() {
       missing = {};
       offline = false;
     });
-    tearDown(() => dir.deleteSync(recursive: true));
+    tearDown(() {
+      CacheStore.closeAll();
+      dir.deleteSync(recursive: true);
+    });
     String cache([String name = 'a']) => '${dir.path}${Platform.pathSeparator}$name.json';
     Future<(int, String)> fetch(String url) async {
       asked.add(url);
@@ -140,7 +144,22 @@ void main() {
       expect([for (final e in log.entries) e.version], isNot(contains('4.1.4')));
       final fresh = await ChangeLogs.read(kUpdateDefaults, '4.1.3', 'de', cache('b'), releases: releases, fetch: fetch);
       expect([for (final e in fresh.entries) e.version], ['4.1.3']);
-      expect(File(cache('b')).existsSync(), isFalse);
+      expect(CacheStore.exists(cache('b')), isFalse);
+    });
+
+    test('kept before anybody opens it, in the database of all caches', () async {
+      expect(await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()), isNull);
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      asked.clear();
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      final kept = (await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()))!;
+      expect(asked, isEmpty);
+      expect(kept.entries.first.version, '4.1.2');
+      expect(File(cache()).existsSync(), isFalse);
+      CacheStore.expire(cache()); // "Refresh" in the cache table
+      expect((await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()))!.entries, hasLength(kept.entries.length));
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      expect(asked, hasLength(4));
     });
 
     test('own language for the change log', () async {

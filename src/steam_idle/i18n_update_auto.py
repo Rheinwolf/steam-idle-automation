@@ -8,6 +8,28 @@ from __future__ import annotations
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 _ROWS = {
+    "cache_name_changelog_cache": (
+        "Change log", "Changelog (alle Versionen)", "Journal des modifications", "Registro de cambios", "Registro delle modifiche",
+        "Registro de alterações", "Wijzigingenlogboek", "Lista zmian", "Список изменений", "Список змін", "Değişiklik günlüğü",
+        "変更履歴", "更新日志", "更新日誌", "변경 기록", "سجل التغييرات", "बदलाव सूची"),
+    "cache_desc_changelog_cache": (
+        "what changed in every version of this program, in your language. Loaded from GitHub in the background as soon as there is a new version; shown at once and also without the internet.",
+        "was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.",
+        "ce qui a changé dans chaque version de ce programme, dans votre langue. Chargé depuis GitHub en arrière-plan dès qu'une nouvelle version existe ; affiché aussitôt, même sans internet.",
+        "lo que cambió en cada versión de este programa, en tu idioma. Se carga desde GitHub en segundo plano en cuanto hay una versión nueva; aparece al instante y también sin internet.",
+        "cosa è cambiato in ogni versione di questo programma, nella tua lingua. Caricato da GitHub in background appena c'è una nuova versione; appare subito, anche senza internet.",
+        "o que mudou em cada versão deste programa, no seu idioma. Carregado do GitHub em segundo plano assim que há uma nova versão; aparece na hora e também sem internet.",
+        "wat er in elke versie van dit programma is veranderd, in je eigen taal. Wordt op de achtergrond van GitHub geladen zodra er een nieuwe versie is; verschijnt meteen en ook zonder internet.",
+        "co zmieniło się w każdej wersji tego programu, w Twoim języku. Pobierana w tle z GitHuba, gdy tylko pojawi się nowa wersja; widoczna od razu, także bez internetu.",
+        "что изменилось в каждой версии этой программы, на вашем языке. Загружается с GitHub в фоне, как только выходит новая версия; показывается сразу, даже без интернета.",
+        "що змінилося в кожній версії цієї програми, вашою мовою. Завантажується з GitHub у фоні, щойно виходить нова версія; показується одразу, навіть без інтернету.",
+        "bu programın her sürümünde nelerin değiştiği, kendi dilinizde. Yeni bir sürüm çıkar çıkmaz arka planda GitHub'dan yüklenir; hemen ve internet olmadan da görünür.",
+        "このプログラムの各バージョンの変更点（使用中の言語）。新しいバージョンが出るとバックグラウンドで GitHub から読み込み、すぐに、オフラインでも表示されます。",
+        "本程序每个版本的更改内容，使用你的语言。一有新版本就在后台从 GitHub 加载；立即显示，没有网络也可以。",
+        "本程式每個版本的更改內容，使用你的語言。一有新版本就在背景從 GitHub 載入；立即顯示，沒有網路也可以。",
+        "이 프로그램의 모든 버전에서 바뀐 내용을 사용 중인 언어로 보여 줍니다. 새 버전이 나오면 백그라운드에서 GitHub에서 불러오며, 인터넷 없이도 바로 표시됩니다.",
+        "ما تغيّر في كل إصدار من هذا البرنامج، بلغتك. يُحمَّل من GitHub في الخلفية فور صدور إصدار جديد؛ ويظهر فورًا وحتى بدون إنترنت.",
+        "इस प्रोग्राम के हर संस्करण में क्या बदला, आपकी भाषा में। नया संस्करण आते ही पृष्ठभूमि में GitHub से लोड होता है; तुरंत और बिना इंटरनेट के भी दिखता है।"),
     "update_mode": (
         "Automatic updates", "Automatische Updates", "Mises à jour automatiques", "Actualizaciones automáticas",
         "Aggiornamenti automatici", "Atualizações automáticas", "Automatische updates", "Automatyczne aktualizacje",

@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler
+- **Çubuk ilerliyor:** klasörler taşınırken çubuk ve yüzde artık kopyalamayı, karşılaştırmayı ve eski dosyaların silinmesini izliyor. Önceden her şey yolunda olduğu hâlde son bölümde %0'da duruyorlardı. Eski yerde kalan boş klasörler de kayboluyor.
+- **Pencereler baktığınız yerde:** açılan her pencere artık ana monitörde değil, programın bulunduğu ya da yeniden başlatmadan önce bulunduğu yerde ortalanmış olarak çıkar. O monitör artık yoksa ana monitör kullanılır. Küçük iletileri Windows kendisi yerleştirir; aynı monitörde çıkarlar.
+- **Değişiklik günlüğü hep hazır:** program tüm günlüğü arka planda yükler ve `steam_cache.db` önbellek veritabanında tutar. İnternet olmadan da hemen açılır.
+
 ## [4.5.5] – 2026-12-23
 
 ### Eklendi – Steam Ladder'daki yerin
