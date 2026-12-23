@@ -52,6 +52,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stop_quit_server` | activado | Cerrar también un modo servidor en segundo plano |
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizar la iluminación del PC con la aplicación. Experimental: aún no se ha probado con dispositivos RGB reales. Te funcione o no, cuéntanoslo en una incidencia de GitHub. |
+| `rgb_source` | `auto` | Conexión: `auto` = Automático: OpenRGB y, si no, Windows, `openrgb` = Solo OpenRGB, `windows` = Solo la iluminación dinámica de Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Dirección del servidor OpenRGB / Puerto del servidor OpenRGB |
+| `rgb_effect` | `app` | Efecto: `app` = Como en la ventana, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colores: `app` = Como en la ventana, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Cómo se reparte la luz: `device` = Cada dispositivo muestra una vuelta completa, `chain` = Una luz recorre todos los dispositivos, `same` = Todas las lámparas del mismo color |
+| `rgb_when` | `always` | Cuándo se ilumina el PC: `always` = Siempre, `window` = Solo mientras esta ventana está delante, `games` = Solo mientras hay juegos en marcha |
+| `rgb_brightness` | 100 | Brillo (por ciento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Segundos por vuelta (0 = como en la ventana) / Imágenes por segundo (30 recomendado) |
+| `rgb_reverse` / `rgb_restore` | no / sí | Girar al revés / Restaurar después la iluminación anterior |
+| `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
 | `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `slot_share_total` | 32 | Plazas para ambos modos juntos (1–32) |
 | `slot_share_pick` | `most_left` | Qué juego deja sitio: `most_left` = El más alejado de su objetivo / `least_left` = El más cercano a su objetivo / `newest` = El último iniciado / `longest_run` = El que lleva más tiempo en marcha |
 | `slot_share_same_game` | sí | Si el juego en espera ya está en marcha, usa su propia plaza |
+| `playlist_active` | `""` | Qué se ejecuta (4.5.1): `""` = Toda la biblioteca / `@paid` = Solo juegos de pago / `id` = Listas de juegos |
+| `playlists` | `[]` | Listas de juegos: `name`, `games` (≤ 32), `goal` = `endless` (hasta que lo detengas) / `total` (hasta que cada juego tenga X h) / `each` (X h por juego y parar) / `app` (objetivo de los ajustes), `hours`, `parallel` (Juegos a la vez (0 = automático)), `order` = `list` (como en esta lista) / `app` (como se eligió sobre la biblioteca), `excluded` (Ejecutar también juegos de la lista de exclusión) |
+| `playlist_paid` | `goal: app` | Solo juegos de pago: `goal`, `hours`, `parallel`, `unsold` (También juegos que Steam ya no vende (precio desconocido)) |
 | `slot_share_resume` | `first` | Los juegos en pausa continúan: `first` = primero, antes que los demás / `queue` = en el orden normal |
 | `slot_share_batch` | 1 | Dejar sitio cuando esperen tantos juegos |
 | `slot_share_wait_minutes` | 60 | … o tras tantos minutos de espera (0 = nunca) |
@@ -178,6 +192,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rank_count_free` | sí | Contar los juegos gratuitos |
 | `rank_count_apps` | sí | Contar los programas |
 | `rank_count_family` | no | Contar los juegos prestados de la familia |
+| `rank_ladder` | no | Preguntar mi puesto a Steam Ladder. Envía tu ID de Steam y tu clave a steamladder.com, nada más. Todo lo anterior funciona sin ello. (4.5.5) |
+| `ladder_key` | `""` | Clave de Steam Ladder. Viene de tu cuenta en steamladder.com. Se guarda cifrada. |
+| `rank_ladder_area` | `country` | Mostrar rivales de: `country` = mi país / `world` = todo el mundo |
+| `rank_ladder_hours` | 24 | Volver a preguntar tras … horas. 0 = solo con el botón. Steam Ladder se actualiza cada 8 horas más o menos. |
+| `rank_ladder_rows` | 5 | Cuántos rivales mostrar |
 
 ## Logros
 | Clave | Defecto | Significado |
@@ -306,6 +325,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `store_search_facts_limit` | 200 | juegos consultados por clic en «Cargar tiempos y ProtonDB» en la búsqueda de la tienda (4.3.3) |
 | `proton_cache_days` | 30 | días hasta volver a preguntar a ProtonDB por un juego (4.3.3) |
 | `proton_pause_ms` | 300 | pausa entre dos preguntas a ProtonDB en milisegundos (4.3.3) |
+| `bundles_auto` | sí | Cargar de nuevo por sí solo cuando la lista sea antigua (4.5.4) |
+| `bundles_cache_hours` | 24 | Antigua tras (horas) (4.5.4) |
+| `bundles_full_days` | 14 | Recorrer todos los números de nuevo tras (días) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pausa entre dos preguntas (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Filas mostradas como máximo (0 = todas, recomendado 5000) (4.5.4) |
+| `bundles_double` | store | Doble clic (4.5.4) |
+| `cart_max_items` | 50 | Como máximo por clic (4.5.4) |
+| `cart_batch` | 10 | Enviados juntos (4.5.4) |
+| `cart_pause_ms` | 1000 | Pausa entre dos envíos (ms) (4.5.4) |
+| `cart_confirm` | sí | Mostrar antes la lista con los precios de hoy (4.5.4) |
+| `cart_warn_total` | 50 | Preguntar otra vez a partir de (€, 0 = nunca) (4.5.4) |
+| `cart_unmark` | sí | Quitar las marcas después (4.5.4) |
+| `cart_open` | browser | Después (4.5.4) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

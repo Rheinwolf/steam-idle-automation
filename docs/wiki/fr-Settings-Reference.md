@@ -52,6 +52,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stop_quit_server` | activé | Arrêter aussi un mode serveur en arrière-plan |
 | `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
+| `rgb_sync` (4.5.2) | désactivé | Python: Synchroniser l'éclairage du PC avec l'application. Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub. |
+| `rgb_source` | `auto` | Connexion: `auto` = Automatique : OpenRGB, sinon Windows, `openrgb` = Seulement OpenRGB, `windows` = Seulement l'éclairage dynamique de Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adresse du serveur OpenRGB / Port du serveur OpenRGB |
+| `rgb_effect` | `app` | Effet: `app` = Comme dans la fenêtre, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Couleurs: `app` = Comme dans la fenêtre, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Répartition de la lumière: `device` = Chaque appareil affiche un tour complet, `chain` = Une seule lumière traverse tous les appareils, `same` = Toutes les lampes de la même couleur |
+| `rgb_when` | `always` | Quand le PC s'illumine: `always` = Toujours, `window` = Seulement quand cette fenêtre est au premier plan, `games` = Seulement quand des jeux tournent |
+| `rgb_brightness` | 100 | Luminosité (pour cent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Secondes par tour (0 = comme dans la fenêtre) / Images par seconde (30 recommandé) |
+| `rgb_reverse` / `rgb_restore` | désactivé / activé | Tourner dans l'autre sens / Rétablir ensuite l'ancien éclairage |
+| `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
 | `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `slot_share_total` | 32 | Places pour les deux modes réunis (1–32) |
 | `slot_share_pick` | `most_left` | Quel jeu laisse sa place : `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
 | `slot_share_same_game` | activé | Si le jeu en attente tourne déjà, il utilise sa propre place |
+| `playlist_active` | `""` | Ce qui tourne (4.5.1): `""` = Toute la bibliothèque / `@paid` = Jeux payants uniquement / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (jusqu'à votre arrêt) / `total` (jusqu'à X h par jeu au total) / `each` (X h par jeu, puis arrêt) / `app` (objectif des paramètres), `hours`, `parallel` (Jeux en même temps (0 = automatique)), `order` = `list` (comme dans cette liste) / `app` (comme choisi au-dessus de la bibliothèque), `excluded` (Lancer aussi les jeux de la liste d'exclusion) |
+| `playlist_paid` | `goal: app` | Jeux payants uniquement: `goal`, `hours`, `parallel`, `unsold` (Aussi les jeux que Steam ne vend plus (prix inconnu)) |
 | `slot_share_resume` | `first` | Reprise des jeux en pause : `first` = en premier, avant tous les autres / `queue` = dans l'ordre normal |
 | `slot_share_batch` | 1 | Laisser la place dès que ce nombre de jeux attend |
 | `slot_share_wait_minutes` | 60 | … ou après ce nombre de minutes d'attente (0 = jamais) |
@@ -178,6 +192,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_count_free` | activé | Compter les jeux gratuits |
 | `rank_count_apps` | activé | Compter les logiciels |
 | `rank_count_family` | désactivé | Compter les jeux empruntés à la famille |
+| `rank_ladder` | désactivé | Demander ma place à Steam Ladder. Envoie votre identifiant Steam et votre clé à steamladder.com, rien d'autre. Tout ce qui précède marche sans. (4.5.5) |
+| `ladder_key` | `""` | Clé Steam Ladder. Vient de votre compte sur steamladder.com. Elle est enregistrée chiffrée. |
+| `rank_ladder_area` | `country` | Afficher les rivaux: `country` = de mon pays / `world` = du monde entier |
+| `rank_ladder_hours` | 24 | Redemander après … heures. 0 = seulement avec le bouton. Steam Ladder se met à jour toutes les 8 heures environ. |
+| `rank_ladder_rows` | 5 | Combien de rivaux afficher |
 
 ## Succès
 | Clé | Défaut | Signification |
@@ -306,6 +325,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `store_search_facts_limit` | 200 | jeux interrogés par clic sur « Charger les durées et ProtonDB » dans la recherche du magasin (4.3.3) |
 | `proton_cache_days` | 30 | jours avant de réinterroger ProtonDB pour un jeu (4.3.3) |
 | `proton_pause_ms` | 300 | pause entre deux questions à ProtonDB en millisecondes (4.3.3) |
+| `bundles_auto` | activé | Recharger tout seul quand la liste est trop vieille (4.5.4) |
+| `bundles_cache_hours` | 24 | Trop vieille après (heures) (4.5.4) |
+| `bundles_full_days` | 14 | Reparcourir tous les numéros après (jours) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pause entre deux questions (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Lignes affichées au plus (0 = toutes, recommandé 5000) (4.5.4) |
+| `bundles_double` | store | Double-clic (4.5.4) |
+| `cart_max_items` | 50 | Au plus par clic (4.5.4) |
+| `cart_batch` | 10 | Envoyés ensemble (4.5.4) |
+| `cart_pause_ms` | 1000 | Pause entre deux envois (ms) (4.5.4) |
+| `cart_confirm` | activé | Montrer d'abord la liste avec les prix du jour (4.5.4) |
+| `cart_warn_total` | 50 | Redemander au-delà de (€, 0 = jamais) (4.5.4) |
+| `cart_unmark` | activé | Retirer les marques ensuite (4.5.4) |
+| `cart_open` | browser | Ensuite (4.5.4) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

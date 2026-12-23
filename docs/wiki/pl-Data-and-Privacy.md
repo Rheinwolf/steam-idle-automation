@@ -17,18 +17,19 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `cover_cache/` (4.1.1) | Obrazki gier (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Obrazki całego sklepu Steam, tylko jeśli je włączysz |
 | `family.json` (4.1.2) | Rodzina Steam: członkowie, wspólne gry, ostatnio grane |
-| `changelog_cache.json` (4.1.4) | Lista zmian, pobrane z GitHuba |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Lista zmian, pobrane z GitHuba |
 | `own_games.json` (4.1.5) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
 | `window_python.json`, `window_flutter.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (4.0.7) | twoje własne czasy ukończenia |
-| `rank_hunter.json` (4.3.8) | zmierzony łączny czas gry |
+| `rank_hunter.json` (4.3.8) | zmierzony łączny czas gry i ostatnia odpowiedź Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
 | `free_live.json` (4.2.7) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (4.3.1) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |
 | `morning_report.json` (4.3.9) | Zdjęcie twojej biblioteki do porannego raportu i ostatni raport |
+| `rgb_restore.json` (4.5.2) | Poprzednie podświetlenie komputera, aby mogło wrócić; istnieje tylko, gdy program nim steruje |
 | `steam_login_profile/phone_login.json` (4.4.6) | Logowanie do Steam przez telefon: Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
@@ -52,7 +53,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 ## Co trafia dokąd
 
-- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB i GitHubem (sprawdzanie aktualizacji).
+- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder i GitHubem (sprawdzanie aktualizacji).
 - Jeśli wybierzesz push dla aktualizacji (4.2.8), także z ntfy.sh: widzi twój adres IP i wersję programu. Niczego więcej od programu nie dostaje.
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.

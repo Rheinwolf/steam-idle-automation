@@ -52,6 +52,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stop_quit_server` | açık | Arka plandaki sunucu modunu da kapat |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
+| `rgb_sync` (4.5.2) | kapalı | Python: PC aydınlatmasını uygulamayla eşitle. Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz. |
+| `rgb_source` | `auto` | Bağlantı: `auto` = Otomatik: OpenRGB, yoksa Windows, `openrgb` = Yalnızca OpenRGB, `windows` = Yalnızca Windows dinamik aydınlatması |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB sunucusunun adresi / OpenRGB sunucusunun bağlantı noktası |
+| `rgb_effect` | `app` | Efekt: `app` = Penceredeki gibi, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Renkler: `app` = Penceredeki gibi, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Işığın dağılımı: `device` = Her cihaz tam bir tur gösterir, `chain` = Tek bir ışık tüm cihazlardan geçer, `same` = Tüm lambalar aynı renkte |
+| `rgb_when` | `always` | PC ne zaman ışıldasın: `always` = Her zaman, `window` = Yalnızca bu pencere öndeyken, `games` = Yalnızca oyunlar çalışırken |
+| `rgb_brightness` | 100 | Parlaklık (yüzde), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Tur başına saniye (0 = penceredeki gibi) / Saniyedeki görüntü (30 önerilir) |
+| `rgb_reverse` / `rgb_restore` | kapalı / açık | Ters yönde dönsün / Sonra eski aydınlatmayı geri getir |
+| `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `slot_share_total` | 32 | İki mod için toplam yer (1–32) |
 | `slot_share_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
 | `slot_share_same_game` | açık | Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır |
+| `playlist_active` | `""` | Ne çalışsın (4.5.1): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `id` = Oynatma listeleri |
+| `playlists` | `[]` | Oynatma listeleri: `name`, `games` (≤ 32), `goal` = `endless` (siz durdurana kadar) / `total` (her oyun X saate ulaşana kadar) / `each` (oyun başına X saat, sonra dur) / `app` (ayarlardaki hedef), `hours`, `parallel` (Aynı anda oyun (0 = otomatik)), `order` = `list` (bu listedeki gibi) / `app` (kütüphanenin üstünde seçildiği gibi), `excluded` (Hariç tutulan oyunları da çalıştır) |
+| `playlist_paid` | `goal: app` | Yalnızca ücretli oyunlar: `goal`, `hours`, `parallel`, `unsold` (Steam'in artık satmadığı oyunlar da (fiyatı bilinmiyor)) |
 | `slot_share_resume` | `first` | Duraklatılan oyunların devamı: `first` = önce, diğerlerinden önce / `queue` = normal sırayla |
 | `slot_share_batch` | 1 | Bu kadar oyun beklediğinde yer aç |
 | `slot_share_wait_minutes` | 60 | … veya bu kadar dakika bekledikten sonra (0 = asla) |
@@ -178,6 +192,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_count_free` | açık | Ücretsiz oyunları say |
 | `rank_count_apps` | açık | Programları say |
 | `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
+| `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder anahtarı. steamladder.com hesabından gelir. Şifrelenmiş olarak saklanır. |
+| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
+| `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
+| `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |
@@ -306,6 +325,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (4.3.3) |
 | `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (4.3.3) |
+| `bundles_auto` | açık | Liste eskiyince kendiliğinden yeniden yükle (4.5.4) |
+| `bundles_cache_hours` | 24 | Şu kadar saat sonra eski (4.5.4) |
+| `bundles_full_days` | 14 | Tüm numaraları şu kadar gün sonra yeniden tara (4.5.4) |
+| `bundles_pause_ms` | 500 | İki soru arasındaki ara (ms) (4.5.4) |
+| `bundles_limit` | 5000 | En fazla gösterilen satır (0 = hepsi, önerilen 5000) (4.5.4) |
+| `bundles_double` | store | Çift tık (4.5.4) |
+| `cart_max_items` | 50 | Tıklama başına en fazla (4.5.4) |
+| `cart_batch` | 10 | Birlikte gönderilen (4.5.4) |
+| `cart_pause_ms` | 1000 | İki gönderim arasındaki ara (ms) (4.5.4) |
+| `cart_confirm` | açık | Önce bugünkü fiyatlarla listeyi göster (4.5.4) |
+| `cart_warn_total` | 50 | Şu tutarın üstünde bir kez daha sor (€, 0 = hiç) (4.5.4) |
+| `cart_unmark` | açık | Sonra işaretleri kaldır (4.5.4) |
+| `cart_open` | browser | Sonrasında (4.5.4) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

@@ -9,6 +9,45 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler
+- **Çubuk ilerliyor:** klasörler taşınırken çubuk ve yüzde artık kopyalamayı, karşılaştırmayı ve eski dosyaların silinmesini izliyor. Önceden her şey yolunda olduğu hâlde son bölümde %0'da duruyorlardı. Eski yerde kalan boş klasörler de kayboluyor.
+- **Pencereler baktığınız yerde:** açılan her pencere artık ana monitörde değil, programın bulunduğu ya da yeniden başlatmadan önce bulunduğu yerde ortalanmış olarak çıkar. O monitör artık yoksa ana monitör kullanılır. Küçük iletileri Windows kendisi yerleştirir; aynı monitörde çıkarlar.
+- **Değişiklik günlüğü hep hazır:** program tüm günlüğü arka planda yükler ve `steam_cache.db` önbellek veritabanında tutar. İnternet olmadan da hemen açılır.
+
+## [4.5.5] – 2026-12-23
+
+### Eklendi – Steam Ladder'daki yerin
+- **Ülkedeki ve dünyadaki yerin (isteğe bağlı):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
+
+## [4.5.4] – 2026-12-23
+
+### Yeni – Ucuz oyun paketleri bulma ve Steam sepetini doldurma
+- **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir.
+- **İşaretle ve topla:** iki listede de oyunları ve paketleri işaretle, örneğin 49 sentlik olanların hepsini; *Sepete koy* hepsini birlikte Steam sepetine koyar. Önce bugünkü fiyatlarla listeyi görürsün. Zaten sahip oldukların, sepette olanlar veya işaretli bir paketin içindekiler atlanır.
+- **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
+- **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
+
+## [4.5.1] – 2026-12-23
+
+### Yeni – Oynatma listeleri ve yalnızca ücretli oyunlar
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+
+## [4.5.0] – 2026-12-23
+
+### İyileştirildi – Yeni pencere akıcı çalışıyor
+- Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir.
+
+## [4.4.9] – 2026-12-23
+
+### İyileştirildi – iPhone uygulaması: ad, demo ve AltStore
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
 ## [4.4.8] – 2026-12-23
 
 ### İyileştirildi – Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması

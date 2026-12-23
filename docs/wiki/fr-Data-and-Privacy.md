@@ -17,18 +17,19 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `cover_cache/` (4.1.1) | Images des jeux (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Images de toute la boutique Steam, seulement si vous les avez activées |
 | `family.json` (4.1.2) | Famille Steam : membres, jeux partagés, dernières parties |
-| `changelog_cache.json` (4.1.4) | Journal des modifications, chargé depuis GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Journal des modifications, chargé depuis GitHub |
 | `own_games.json` (4.1.5) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json`, `window_flutter.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
 | `first_seen.json` | première apparition d'un jeu (protection remboursement) |
 | `own_prices.json` | vos propres prix (cible prix par heure) |
 | `own_times.json` (4.0.7) | vos propres temps de jeu pour finir un jeu |
-| `rank_hunter.json` (4.3.8) | temps de jeu total mesuré |
+| `rank_hunter.json` (4.3.8) | temps de jeu total mesuré et dernière réponse de Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | mémoire du veilleur et de l'alerte promo |
 | `free_live.json` (4.2.7) | trouvailles en direct et paquets gratuits pas encore sortis (liste des changements de Steam) |
 | `phone_push.json` (4.3.1) | messages push en attente, compteur du jour et heure de l'alarme hors ligne |
 | `morning_report.json` (4.3.9) | Image de votre bibliothèque pour le rapport du matin, et le dernier rapport |
+| `rgb_restore.json` (4.5.2) | L'ancien éclairage du PC, pour pouvoir le rétablir ; présent seulement tant que le programme le pilote |
 | `steam_login_profile/phone_login.json` (4.4.6) | Connexion à Steam avec le téléphone: Conserver cette connexion chiffrée et la renouveler automatiquement |
 | `keys_redeemed.json` | clés activées, **masquées** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
@@ -52,7 +53,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 
 ## Ce qui va où
 
-- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB et GitHub (vérification des mises à jour).
+- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder et GitHub (vérification des mises à jour).
 - Si vous choisissez le push pour les mises à jour (4.2.8), aussi à ntfy.sh : il voit votre adresse IP et la version du programme. Il ne reçoit rien d'autre du programme.
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.

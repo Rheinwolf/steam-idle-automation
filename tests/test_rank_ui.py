@@ -13,6 +13,7 @@ from steam_idle import claim_reason, config as cfg, i18n, i18n_claim_reason, pur
 from steam_idle import rank_engine, rank_ui, rank_words
 from steam_idle.freepackages import LOGIN_REDIRECT_LIMIT_DETAIL
 from steam_idle.library import Game
+from test_rank_hunter import KEY, SID, shared_ladder
 
 try:
     tk.Tk().destroy()
@@ -173,6 +174,60 @@ class WindowTest(unittest.TestCase):
         self.assertEqual(s.rank_goals, "Friend = 12k; 20k")      # the last list that can be read stays
         self.assertEqual(app.vars["rank_goals"].get(), "twelve")  # and nobody loses what they typed
         self.assertEqual(str(app._rank_goals_hint.cget("foreground")), rank_ui.WARN)
+
+    def test_ladder_settings_are_saved(self):
+        app, s = self.app, self.app.settings
+        self.assertTrue(app._rank_boxes["ladder_key"].instate(["disabled"]))
+        self.assertNotEqual(app._rank_boxes["ladder_key"].cget("show"), "")     # nobody reads it over the shoulder
+        app._rank_next = 1e9
+        app.vars["rank_ladder"].set(True)
+        app.vars["ladder_key"].set(f" {KEY} ")
+        app.vars["rank_ladder_area"].set(app._rank_picks["rank_ladder_area"]["world"])
+        app.vars["rank_ladder_hours"].set("0")
+        app.vars["rank_ladder_rows"].set("500")
+        app._rank_save()
+        self.assertEqual((s.rank_ladder, s.ladder_key, s.rank_ladder_area, s.rank_ladder_hours, s.rank_ladder_rows),
+                         (True, KEY, "world", 0, 100))
+        self.assertTrue(app._rank_boxes["ladder_key"].instate(["!disabled"]))
+        self.assertEqual(app._rank_next, 0.0)       # the first answer does not wait ten minutes
+
+    def test_ladder_on_the_card(self):
+        app, s = self.app, self.app.settings
+        s.steam_id = SID
+        panel = self.open_stats()
+        self.assertEqual(panel.ladder.cget("text"), app.t("rk_ladder_off"))
+        self.assertFalse(panel.ask.winfo_manager())
+        s.rank_ladder, s.ladder_key = True, KEY
+        app._rank.save_ladder(SID, shared_ladder())
+        app._rank_refresh()
+        self.pump(lambda: panel.places.winfo_ismapped())
+        self.assertEqual(panel.place_boxes["country"][2].cget("text").replace(",", "."), "#8.685")
+        self.assertIn("(DE)", panel.place_boxes["country"][1].cget("text"))
+        self.assertTrue(any("#3 Near" in row[0].cget("text") for row in panel._rows))
+        self.assertTrue(panel.ask.winfo_manager())
+        with mock.patch.object(rank_ui.webbrowser, "open") as opened:
+            panel.link.event_generate("<Button-1>")
+        opened.assert_called_once_with(rh.LADDER_SITE)      # a condition of their API
+
+    def test_ladder_button_and_error(self):
+        app, s = self.app, self.app.settings
+        s.steam_id, s.rank_ladder, s.ladder_key = SID, True, KEY
+        panel = self.open_stats()
+        with mock.patch.object(app._rank, "fetch", return_value=True) as fetch:
+            app._rank_ask()
+        fetch.assert_called_once_with(SID, "country", KEY)
+        app._rank.error, app._rank._ask_at = "throttled", time.time() + 60
+        app._rank_tick(time.monotonic())                    # the answer is there, the card reads again
+        self.pump(lambda: panel.ladder.cget("text") == app.t("rk_err_throttled"))
+        self.assertTrue(panel.ask.instate(["disabled"]))
+
+    def test_ladder_waits_while_everything_is_stopped(self):
+        with mock.patch.object(rank_engine, "look_at_ladder") as look, \
+                mock.patch.object(type(self.app), "_stop_holds", return_value=True):
+            self.app._rank_next = 0.0
+            self.app._rank_tick(time.monotonic() + 5)
+            self.pump(lambda: not self.app._rank_writing)
+            look.assert_not_called()
 
     def test_step_fields_are_grey_without_steps(self):
         self.assertTrue(self.app._rank_boxes["rank_step_hours"].instate(["disabled"]))

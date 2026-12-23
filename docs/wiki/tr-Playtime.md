@@ -15,6 +15,9 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 - hâlâ **iade edilebilecek** oyunlar (iade koruması, aşağıya bakın),
 - sağ tıkla atladığınız oyunlar.
 
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede. (4.5.3)
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+
 ## Hedef ve sınırlar
 
 | Ayar | Anlamı |
@@ -40,6 +43,21 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - **Varsayılan olarak kapalı, her şey ayarlanabilir:** yer sayısı, hangi oyunun yer açacağı (varsayılan: hedefinden en uzak olan), kaç bekleyen oyundan itibaren, bitmek üzere olan oyunların korunması, yerin ne zaman geri verileceği ve yavaş açmalar için ayrı bir sınır. Aynı anda birden çok başarım oyunu o kadar yer ödünç alır. Duraklatılan oyunlar önce devam eder (`config.json` içinde `slot_share*`).
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
+
+## Oynatma listeleri ve yalnızca ücretli oyunlar (4.5.1)
+
+Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve siz durdurana kadar çalışırlar. Steam aynı anda 32 oyundan fazlasını saymaz.
+
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+- **Ne çalışsın:** *Tüm kütüphane* / *Yalnızca ücretli oyunlar* / *Oynatma listeleri* → *Listeleri düzenle …* → *Şimdi başlat*
+- **Ne kadar süre:**
+  - siz durdurana kadar
+  - her oyun X saate ulaşana kadar
+  - oyun başına X saat, sonra dur
+  - ayarlardaki hedef
+- **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
 
 ## 33. oyunu kendin başlatıyorsun (4.4.2)
 
@@ -89,6 +107,7 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
 - **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
 - **Klasik pencerenin istatistik sayfasında (4.4.4):** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
+- **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 
 ## Tahmini süre (ETA)
 

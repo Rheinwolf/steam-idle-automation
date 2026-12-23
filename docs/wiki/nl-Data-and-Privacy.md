@@ -17,18 +17,19 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `cover_cache/` (4.1.1) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
-| `changelog_cache.json` (4.1.4) | Wijzigingen, geladen van GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |
 | `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
 | `own_times.json` (4.0.7) | je eigen uitspeeltijden |
-| `rank_hunter.json` (4.3.8) | gemeten totale speeltijd |
+| `rank_hunter.json` (4.3.8) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `free_live.json` (4.2.7) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (4.3.1) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `morning_report.json` (4.3.9) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |
+| `rgb_restore.json` (4.5.2) | De oude pc-verlichting, zodat die terug kan komen; alleen aanwezig zolang het programma haar bestuurt |
 | `steam_login_profile/phone_login.json` (4.4.6) | Bij Steam aanmelden met de telefoon: Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
@@ -52,7 +53,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 ## Wat gaat waarheen
 
-- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB en GitHub (updatecontrole).
+- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder en GitHub (updatecontrole).
 - Als je push kiest voor updates (4.2.8), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.

@@ -67,6 +67,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
 - **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
 
+## iPhone uygulaması: ad, demo ve AltStore (4.4.9)
+
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
 ## Telefona anlık bildirim (4.3.1)
 
 Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.

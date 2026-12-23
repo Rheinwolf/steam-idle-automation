@@ -15,6 +15,9 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 - les jeux encore **remboursables** (protection remboursement, voir plus bas),
 - les jeux ignorés par clic droit.
 
+- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle. (4.5.3)
+- **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
+
 ## Cible et limites
 
 | Réglage | Signification |
@@ -40,6 +43,21 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Désactivé par défaut, tout est réglable :** nombre de places, jeu qui laisse sa place (par défaut le plus éloigné de son objectif), nombre de jeux en attente nécessaire, protection des jeux presque terminés, délai de restitution et limite propre aux déblocages lents. Plusieurs jeux de succès simultanés empruntent autant de places. Les jeux en pause reprennent en premier (`slot_share*` dans `config.json`).
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
+
+## Playlists et jeux payants uniquement (4.5.1)
+
+Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils tournent jusqu'à ce que vous les arrêtiez. Steam ne compte pas plus de 32 jeux à la fois.
+
+- **Playlists :** mets jusqu'à 32 jeux préférés dans une liste à ton nom, appuie sur un bouton, et ils tournent jusqu'à ce que tu les arrêtes. Autant de listes que tu veux ; un clic droit sur un jeu l'y ajoute.
+- **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
+- **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
+- **Ce qui tourne :** *Toute la bibliothèque* / *Jeux payants uniquement* / *Playlists* → *Modifier les playlists …* → *Lancer maintenant*
+- **Combien de temps :**
+  - jusqu'à votre arrêt
+  - jusqu'à X h par jeu au total
+  - X h par jeu, puis arrêt
+  - objectif des paramètres
+- **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
 
 ## Tu lances toi-même un 33e jeu (4.4.2)
 
@@ -89,6 +107,7 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.
 - **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
 - **Sur la page des statistiques de la fenêtre classique (4.4.4):** Temps de jeu total, rythme, compte à rebours à la seconde, titre et tous les objectifs y sont aussi, avec leur propre groupe dans les paramètres. Dans une petite fenêtre, la page défile au lieu de tout écraser.
+- **Votre place sur Steam Ladder (4.5.5):** avec votre propre clé Steam Ladder, vous voyez aussi votre rang dans le monde, la région et le pays, et qui vous dépasserez ensuite et quand. Sans clé, tout le reste fonctionne de la même façon. Dans toutes les fenêtres, y compris la classique. La clé vient de votre compte sur steamladder.com, elle est enregistrée chiffrée et ne va nulle part ailleurs. De lui-même, le programme demande une fois par jour (réglable), plus souvent seulement avec le bouton, et un lien vers steamladder.com se trouve à côté des chiffres.
 
 ## Temps estimé (ETA)
 

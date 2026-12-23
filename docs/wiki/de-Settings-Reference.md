@@ -52,6 +52,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stop_quit_server` | an | Auch einen Server-Modus im Hintergrund beenden |
 | `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
+| `rgb_sync` (4.5.2) | aus | Python: PC-Beleuchtung mit der App synchronisieren. Experimentell: noch nicht mit echten RGB-Geräten getestet. Ob es bei dir klappt oder nicht, schreib uns bitte ein GitHub-Issue. |
+| `rgb_source` | `auto` | Verbindung: `auto` = Automatisch: OpenRGB, sonst Windows, `openrgb` = Nur OpenRGB, `windows` = Nur Windows Dynamic Lighting |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adresse des OpenRGB-Servers / Port des OpenRGB-Servers |
+| `rgb_effect` | `app` | Effekt: `app` = Wie im Fenster, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Farben: `app` = Wie im Fenster, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Wie sich das Licht verteilt: `device` = Jedes Gerät zeigt eine ganze Runde, `chain` = Ein Licht läuft durch alle Geräte, `same` = Alle Lampen in derselben Farbe |
+| `rgb_when` | `always` | Wann der PC leuchtet: `always` = Immer, `window` = Nur solange dieses Fenster vorne ist, `games` = Nur solange Spiele laufen |
+| `rgb_brightness` | 100 | Helligkeit (Prozent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Sekunden pro Runde (0 = wie im Fenster) / Bilder pro Sekunde (30 empfohlen) |
+| `rgb_reverse` / `rgb_restore` | aus / an | Andersherum laufen / Danach die alte Beleuchtung zurückholen |
+| `rgb_skip` | [] | Geräte, die mitmachen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
 | `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `slot_share_total` | 32 | Plätze für beide Modi zusammen (1–32) |
 | `slot_share_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
 | `slot_share_same_game` | an | Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz |
+| `playlist_active` | `""` | Was läuft (4.5.1): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (bis du stoppst) / `total` (bis jedes Spiel X h hat) / `each` (X h je Spiel, dann Schluss) / `app` (Ziel aus den Einstellungen), `hours`, `parallel` (Spiele gleichzeitig (0 = automatisch)), `order` = `list` (wie in dieser Liste) / `app` (wie über der Bibliothek gewählt), `excluded` (Auch Spiele von der Ausschlussliste laufen lassen) |
+| `playlist_paid` | `goal: app` | Nur bezahlte Spiele: `goal`, `hours`, `parallel`, `unsold` (Auch Spiele, die Steam nicht mehr verkauft (Preis unbekannt)) |
 | `slot_share_resume` | `first` | Pausierte Spiele laufen weiter: `first` = als Erstes, vor allen anderen / `queue` = in der normalen Reihenfolge |
 | `slot_share_batch` | 1 | Platz machen, sobald so viele Spiele warten |
 | `slot_share_wait_minutes` | 60 | … oder nach so vielen Minuten Wartezeit (0 = nie) |
@@ -178,6 +192,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_count_free` | an | Kostenlose Spiele mitzählen |
 | `rank_count_apps` | an | Programme mitzählen |
 | `rank_count_family` | aus | Geliehene Familienspiele mitzählen |
+| `rank_ladder` | aus | Steam Ladder nach meinem Platz fragen. Schickt deine Steam-ID und deinen Schlüssel an steamladder.com, sonst nichts. Alles oben funktioniert auch ohne. (4.5.5) |
+| `ladder_key` | `""` | Steam-Ladder-Schlüssel. Kommt aus deinem Konto auf steamladder.com. Er wird verschlüsselt gespeichert. |
+| `rank_ladder_area` | `country` | Rivalen zeigen aus: `country` = meinem Land / `world` = der ganzen Welt |
+| `rank_ladder_hours` | 24 | Neu fragen nach … Stunden. 0 = nur mit dem Knopf. Steam Ladder selbst aktualisiert etwa alle 8 Stunden. |
+| `rank_ladder_rows` | 5 | So viele Rivalen zeigen |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |
@@ -306,6 +325,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `store_search_facts_limit` | 200 | Spiele, die ein Klick auf „Durchspielzeiten und ProtonDB laden“ in der Store-Suche abfragt (4.3.3) |
 | `proton_cache_days` | 30 | Tage, bis ProtonDB erneut nach einem Spiel gefragt wird (4.3.3) |
 | `proton_pause_ms` | 300 | Pause zwischen zwei Fragen an ProtonDB in Millisekunden (4.3.3) |
+| `bundles_auto` | an | Von selbst neu laden, wenn die Liste zu alt ist (4.5.4) |
+| `bundles_cache_hours` | 24 | Zu alt nach (Stunden) (4.5.4) |
+| `bundles_full_days` | 14 | Alle Nummern neu durchgehen nach (Tagen) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Höchstens so viele Zeilen (0 = alle, empfohlen 5000) (4.5.4) |
+| `bundles_double` | store | Doppelklick (4.5.4) |
+| `cart_max_items` | 50 | Höchstens pro Klick (4.5.4) |
+| `cart_batch` | 10 | Zusammen geschickt (4.5.4) |
+| `cart_pause_ms` | 1000 | Pause zwischen zwei Portionen (ms) (4.5.4) |
+| `cart_confirm` | an | Vorher die Liste mit den heutigen Preisen zeigen (4.5.4) |
+| `cart_warn_total` | 50 | Noch einmal fragen ab (€, 0 = nie) (4.5.4) |
+| `cart_unmark` | an | Danach die Markierungen entfernen (4.5.4) |
+| `cart_open` | browser | Danach (4.5.4) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

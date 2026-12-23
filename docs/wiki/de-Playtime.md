@@ -15,6 +15,9 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 - Spiele, die noch **erstattet** werden könnten (Rückerstattungs-Schutz, siehe unten),
 - Spiele, die du per Rechtsklick übersprungen hast.
 
+- **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages. Im klassischen und im neuen Fenster. (4.5.3)
+- **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
+
 ## Ziel und Grenzen
 
 | Einstellung | Bedeutung |
@@ -40,6 +43,21 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Standardmäßig aus, alles einstellbar:** Zahl der Plätze, welches Spiel Platz macht (Standard: das am weitesten vom Ziel entfernte), ab wie vielen wartenden Spielen, Schutz für fast fertige Spiele, wie schnell der Platz zurückgeht und eine eigene Grenze für langsame Freischaltungen. Mehrere Achievement-Spiele gleichzeitig leihen sich entsprechend viele Plätze. Pausierte Spiele laufen zuerst weiter (`slot_share*` in `config.json`).
 - Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
 - Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
+
+## Playlists und nur bezahlte Spiele (4.5.1)
+
+In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und sie laufen, bis du sie stoppst. Mehr als 32 Spiele gleichzeitig zählt Steam nicht.
+
+- **Playlists:** Pack bis zu 32 Lieblingsspiele in eine Liste mit eigenem Namen, drück einen Knopf, und sie laufen, bis du sie stoppst. So viele Listen, wie du willst; ein Rechtsklick auf ein Spiel legt es in eine hinein.
+- **Nur bezahlte Spiele:** Die Spielzeit nimmt dann nur Spiele, die einen Preis haben, bei Steam oder von dir eingetragen. Gratis-Spiele, Titel ohne Preis und aus der Familie geliehene Spiele bleiben draußen.
+- **Du entscheidest:** Statt zu laufen, bis du stoppst, kann eine Liste auch bis zu einer Stundenzahl je Spiel gehen. Reihenfolge, Spiele gleichzeitig und Ausschlussliste sind je Liste einstellbar. Umschalten geht auch, während Spiele laufen.
+- **Was läuft:** *Ganze Bibliothek* / *Nur bezahlte Spiele* / *Playlists* → *Playlists bearbeiten …* → *Das jetzt starten*
+- **Wie lange:**
+  - bis du stoppst
+  - bis jedes Spiel X h hat
+  - X h je Spiel, dann Schluss
+  - Ziel aus den Einstellungen
+- **Auch Spiele von der Ausschlussliste laufen lassen:** Vorsicht: Auf dieser Liste stehen Online-Spiele mit Cheat-Schutz, zum Beispiel Counter-Strike 2. Sie bleiben draußen, solange du es nicht anders willst.
 
 ## Du startest selbst ein 33. Spiel (4.4.2)
 
@@ -89,6 +107,7 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
 - **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
 - **Auf der Statistikseite des klassischen Fensters (4.4.4):** Gesamtspielzeit, Tempo, Countdown auf die Sekunde, Rang-Titel und alle Etappen gibt es jetzt auch dort, mit eigener Gruppe in den Einstellungen. In kleinen Fenstern lässt sich die Seite scrollen, statt alles zu quetschen.
+- **Dein Platz bei Steam Ladder (4.5.5):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. In allen Fenstern, auch im klassischen. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
 
 ## Geschätzte Zeit (ETA)
 

@@ -52,6 +52,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stop_quit_server` | aan | Ook een servermodus op de achtergrond afsluiten |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
+| `rgb_sync` (4.5.2) | uit | Python: Pc-verlichting met de app synchroniseren. Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue. |
+| `rgb_source` | `auto` | Verbinding: `auto` = Automatisch: OpenRGB, anders Windows, `openrgb` = Alleen OpenRGB, `windows` = Alleen dynamische verlichting van Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres van de OpenRGB-server / Poort van de OpenRGB-server |
+| `rgb_effect` | `app` | Effect: `app` = Zoals in het venster, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Kleuren: `app` = Zoals in het venster, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Hoe het licht verdeeld wordt: `device` = Elk apparaat toont een hele ronde, `chain` = Eén licht loopt door alle apparaten, `same` = Alle lampjes in dezelfde kleur |
+| `rgb_when` | `always` | Wanneer de pc oplicht: `always` = Altijd, `window` = Alleen zolang dit venster vooraan staat, `games` = Alleen zolang er games draaien |
+| `rgb_brightness` | 100 | Helderheid (procent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconden per ronde (0 = zoals in het venster) / Beelden per seconde (30 aanbevolen) |
+| `rgb_reverse` / `rgb_restore` | uit / aan | Andersom lopen / Daarna de oude verlichting terugzetten |
+| `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `slot_share_total` | 32 | Plekken voor beide modi samen (1–32) |
 | `slot_share_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
 | `slot_share_same_game` | aan | Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek |
+| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (tot je stopt) / `total` (tot elke game X u heeft) / `each` (X u per game, dan stoppen) / `app` (doel uit de instellingen), `hours`, `parallel` (Games tegelijk (0 = automatisch)), `order` = `list` (zoals in deze lijst) / `app` (zoals boven de bibliotheek gekozen), `excluded` (Ook games van de uitsluitingslijst draaien) |
+| `playlist_paid` | `goal: app` | Alleen betaalde games: `goal`, `hours`, `parallel`, `unsold` (Ook games die Steam niet meer verkoopt (prijs onbekend)) |
 | `slot_share_resume` | `first` | Gepauzeerde spellen gaan verder: `first` = als eerste, vóór alle andere / `queue` = in de normale volgorde |
 | `slot_share_batch` | 1 | Plaatsmaken zodra zoveel spellen wachten |
 | `slot_share_wait_minutes` | 60 | … of na zoveel minuten wachten (0 = nooit) |
@@ -178,6 +192,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_count_free` | aan | Gratis spellen meetellen |
 | `rank_count_apps` | aan | Programma's meetellen |
 | `rank_count_family` | uit | Geleende gezinsspellen meetellen |
+| `rank_ladder` | uit | Steam Ladder naar mijn plaats vragen. Stuurt je Steam-ID en je sleutel naar steamladder.com, verder niets. Alles hierboven werkt ook zonder. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder-sleutel. Komt uit je account op steamladder.com. Hij wordt versleuteld opgeslagen. |
+| `rank_ladder_area` | `country` | Rivalen tonen uit: `country` = mijn land / `world` = de hele wereld |
+| `rank_ladder_hours` | 24 | Opnieuw vragen na … uur. 0 = alleen met de knop. Steam Ladder zelf werkt ongeveer elke 8 uur bij. |
+| `rank_ladder_rows` | 5 | Hoeveel rivalen tonen |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |
@@ -306,6 +325,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
 | `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
 | `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
+| `bundles_auto` | aan | Vanzelf opnieuw laden als de lijst te oud is (4.5.4) |
+| `bundles_cache_hours` | 24 | Te oud na (uren) (4.5.4) |
+| `bundles_full_days` | 14 | Alle nummers opnieuw doorlopen na (dagen) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pauze tussen twee vragen (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Hoogstens zoveel rijen (0 = alle, aanbevolen 5000) (4.5.4) |
+| `bundles_double` | store | Dubbelklik (4.5.4) |
+| `cart_max_items` | 50 | Hoogstens per klik (4.5.4) |
+| `cart_batch` | 10 | Samen verstuurd (4.5.4) |
+| `cart_pause_ms` | 1000 | Pauze tussen twee porties (ms) (4.5.4) |
+| `cart_confirm` | aan | Eerst de lijst met de prijzen van vandaag tonen (4.5.4) |
+| `cart_warn_total` | 50 | Nog eens vragen boven (€, 0 = nooit) (4.5.4) |
+| `cart_unmark` | aan | Daarna de markeringen verwijderen (4.5.4) |
+| `cart_open` | browser | Daarna (4.5.4) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

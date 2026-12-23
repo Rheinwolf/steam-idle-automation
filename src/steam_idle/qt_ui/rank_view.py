@@ -7,13 +7,13 @@ import io
 import time
 from typing import Any, Callable, Optional
 
-from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer
+from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer, QUrl
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, PushButton, SimpleCardWidget, StrongBodyLabel,
-                                SubtitleLabel, TitleLabel, ToolButton, getFont, isDarkTheme, themeColor)
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SimpleCardWidget,
+                                StrongBodyLabel, SubtitleLabel, TitleLabel, ToolButton, getFont, isDarkTheme, themeColor)
 
 from .. import rank_hunter as rh
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
@@ -217,6 +217,8 @@ class RankCard(SimpleCardWidget):
             tiles.addWidget(tile, 1)
         lay.addLayout(tiles)
         self.ladder = self._note(lay)
+        self.link = HyperlinkLabel(QUrl(rh.LADDER_SITE), "steamladder.com", self)    # a condition of their API
+        lay.addWidget(self.link, 0, Qt.AlignmentFlag.AlignLeft)
 
         self.goals = QGridLayout()
         self.goals.setHorizontalSpacing(18)
@@ -282,6 +284,7 @@ class RankCard(SimpleCardWidget):
         if self._asking and not asking or time.monotonic() - self._read_at >= REFRESH_SECONDS:
             self.refresh()
         self._asking = asking
+        self.ask_btn.setEnabled(self.win.live.engine.rank.can_ask())
         self.recount()
 
     def recount(self) -> None:
@@ -324,20 +327,10 @@ class RankCard(SimpleCardWidget):
         if ladder and ladder.code:
             self.tiles["country"].heading.setText(f"{t('rk_country')} ({ladder.code})")
         keeper = self.win.live.engine.rank
-        self.ask_btn.setEnabled(not keeper.busy)
+        self.ask_btn.setEnabled(keeper.can_ask())
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
-        if not s.rank_ladder:
-            text = t("rk_ladder_off") if rh.LADDER_READY else ""
-        elif not s.ladder_key.strip():
-            text = t("rk_ladder_no_key")
-        elif keeper.error:
-            text = t("rk_err_" + keeper.error)
-        elif ladder:
-            when = self.locale_.toString(_dt.datetime.fromtimestamp(ladder.at), QLocale.FormatType.ShortFormat)
-            text = t("rk_ladder_state", when=when, hours=self.hours(ladder.hours))
-        else:
-            text = ""
-        self._say(self.ladder, text)
+        self._say(self.ladder, self.words.ladder(s, keeper.error, ladder, lambda at: self.locale_.toString(
+            _dt.datetime.fromtimestamp(at), QLocale.FormatType.ShortFormat)))
 
     def _date(self, days: int) -> str:
         return self.locale_.toString(QDate.currentDate().addDays(days), QLocale.FormatType.ShortFormat)

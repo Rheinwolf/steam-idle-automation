@@ -17,18 +17,19 @@
 | `cover_cache/` (4.1.1) | صور الألعاب (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | صور متجر Steam كاملًا، فقط إذا فعّلتها |
 | `family.json` (4.1.2) | عائلة Steam: الأعضاء والألعاب المشتركة وآخر لعب |
-| `changelog_cache.json` (4.1.4) | سجل التغييرات, يُحمَّل من GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | سجل التغييرات, يُحمَّل من GitHub |
 | `own_games.json` (4.1.5) | ألعابك في الدقائق الأخيرة، كي لا يظنها البرنامج التالي جهازًا آخر |
 | `eta_stats.json` | ما تعلّمه تقدير الوقت |
 | `window_python.json`، `window_flutter.json` | أين كانت النافذة آخر مرة (الشاشة، الموضع، الحجم، مكبّرة/ملء الشاشة) |
 | `first_seen.json` | متى ظهرت اللعبة أول مرة (حماية الاسترداد) |
 | `own_prices.json` | أسعارك الخاصة (هدف سعر الساعة) |
 | `own_times.json` (4.0.7) | أوقات الإنهاء الخاصة بك |
-| `rank_hunter.json` (4.3.8) | إجمالي وقت اللعب المقاس |
+| `rank_hunter.json` (4.3.8) | إجمالي وقت اللعب المقاس وآخر رد من Steam Ladder |
 | `free_watch.json` و`wishlist_alerts.json` | ذاكرة المراقب وتنبيه التخفيضات |
 | `free_live.json` (4.2.7) | ما عُثر عليه مباشرة والحزم المجانية التي لم تصدر بعد (قائمة تغييرات Steam) |
 | `phone_push.json` (4.3.1) | الرسائل الفورية المنتظرة وعدد اليوم ووقت إنذار الانقطاع |
 | `morning_report.json` (4.3.9) | صورة لمكتبتك من أجل تقرير الصباح، والتقرير الأخير |
+| `rgb_restore.json` (4.5.2) | إضاءة الحاسوب السابقة كي يمكن استعادتها؛ توجد فقط ما دام البرنامج يتحكم بها |
 | `steam_login_profile/phone_login.json` (4.4.6) | تسجيل الدخول إلى Steam بالهاتف: حفظ تسجيل الدخول هذا مشفّرًا وتجديده تلقائيًا |
 | `keys_redeemed.json` | المفاتيح المفعّلة، **مُقنّعة** |
 | `remote_tls_cert.pem` و`remote_tls_key.pem` و`remote_tls.json` | شهادة التحكم من الهاتف |
@@ -52,7 +53,7 @@
 
 ## ما يذهب إلى أين
 
-- لا يتحدث البرنامج **إلا** مع Steam (المتجر، المجتمع، Web API) و– إن استخدمتهما – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB وGitHub (فحص التحديثات).
+- لا يتحدث البرنامج **إلا** مع Steam (المتجر، المجتمع، Web API) و– إن استخدمتهما – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder وGitHub (فحص التحديثات).
 - إذا اخترت الإشعار الفوري للتحديثات (4.2.8) فمع ntfy.sh أيضًا: ترى عنوان IP الخاص بك وإصدار البرنامج، ولا يصلها من البرنامج أي شيء آخر.
 - لا قياس عن بُعد، ولا حساب لدينا، ولا سحابة.
 - التحكم من الهاتف: الهاتف ↔ الحاسوب مباشرة، مشفّر.

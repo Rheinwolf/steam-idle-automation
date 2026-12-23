@@ -1,0 +1,202 @@
+import Foundation
+
+/// The demo: a PC that only exists inside the app. It answers the same questions as a real PC
+/// (docs/REMOTE_API.md) with invented games, so everybody – Apple's reviewers too – can try every
+/// screen without the PC program. It is openly offered on the start screen and in "About", and a
+/// banner says "Demo" the whole time. Nothing leaves the phone.
+final class Demo: @unchecked Sendable {
+    static let shared = Demo()
+    static let id = "demo"
+    /// ".invalid" can never be a real address (RFC 2606): even a mistake could not reach anybody.
+    static let host = "demo.invalid"
+
+    /// The invented games start here; real Steam AppIDs end far below. Steam is never asked for their pictures.
+    private static let firstId = 900_000_001
+    static func isDemo(_ appid: Int) -> Bool { appid >= firstId }
+
+    /// Name, hours, unlocked achievements and all achievements (-1 = the game has none).
+    private static let games: [(name: String, hours: Double, ach: Int, total: Int)] = [
+        ("Potato Farmer 2077", 11.2, 12, 40), ("Dungeons & Deadlines", 24.6, 31, 50), ("Goat Accountant", 3.4, 4, 25),
+        ("Submarine Barista", 17.9, 9, 30), ("Lost in Laundry", 8.0, 0, 12), ("Space Snail Racing", 1.5, 2, 60),
+        ("Medieval Tax Office", 26, 45, 45), ("Zen Traffic Jam", 26, 18, 20), ("Ghosts Need Naps", 0, 0, -1),
+        ("Castle of Cables", 5.7, 7, 35), ("The Last Spreadsheet", 13.1, 20, 100), ("Penguin Parking", 0.4, 1, 15),
+    ]
+
+    static func handles(_ baseURL: String) -> Bool { URL(string: baseURL)?.host == host }
+
+    static func pc() -> PC {
+        var pc = PC(id: id, host: host, port: 1, token: "DEMO", name: t("ios_demo_pc"))
+        pc.app = "python"; pc.version = AppInfo.version; pc.notify = false; pc.offlineAlarm = false
+        return pc
+    }
+
+    private struct Row { let appid: Int; let name: String; var hours: Double; let target: Double; var picked: Bool; let ach: Int; let achTotal: Int }
+
+    private let lock = NSLock()
+    private var playtimeOn = true, achievementsOn = false, freeOn = false
+    private var slots = 4
+    private var last = Date()
+    private var lines: [String] = []
+    private var rows: [Row] = Demo.games.enumerated().map { i, g in
+        Row(appid: Demo.firstId + i, name: g.name, hours: g.hours, target: 26, picked: true, ach: g.ach, achTotal: g.total)
+    }
+
+    /// Answers like the PC. An unknown address gets the same "not found" an older PC would send.
+    func answer(_ method: String, _ path: String, _ body: JSON?) throws -> JSON {
+        lock.lock(); defer { lock.unlock() }
+        advance()
+        let url = URLComponents(string: path)
+        func q(_ name: String) -> String { url?.queryItems?.first { $0.name == name }?.value ?? "" }
+        switch url?.path ?? "" {
+        case "ping":
+            return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
+                    "capabilities": ["details", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
+        case "status": return status()
+        case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
+        case "log": return ["ok": true, "lines": Array(lines.suffix(Int(q("n")) ?? 150).reversed())]
+        case "details": return details()
+        case "game": return try game(J.i(q("appid")))
+        case "achievements": return try achievements(J.i(q("appid")))
+        case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
+        case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
+        default: throw ApiError.server(code: 404, text: "not found")
+        }
+    }
+
+    /// The demo clock: one real second counts as one minute, so that something moves on the screen.
+    private func advance(now: Date = Date()) {
+        let hours = min(1, max(0, now.timeIntervalSince(last)) / 60)
+        last = now
+        guard playtimeOn else { return }
+        for i in running() { rows[i].hours = min(rows[i].target, rows[i].hours + hours) }
+    }
+
+    private func running() -> [Int] {
+        guard playtimeOn else { return [] }
+        return Array(rows.indices.filter { rows[$0].picked && rows[$0].hours < rows[$0].target }.prefix(slots))
+    }
+
+    private func json(_ i: Int, _ running: Set<Int>) -> JSON {
+        let r = rows[i]
+        let state = r.hours >= r.target ? "done" : (running.contains(i) ? "running" : "queued")
+        return ["appid": r.appid, "name": r.name, "mode": "playtime", "state": state, "hours": (r.hours * 10).rounded() / 10,
+                "target_hours": r.target, "progress": r.hours / r.target, "ach_unlocked": r.ach, "ach_total": r.achTotal]
+    }
+
+    private func status() -> JSON {
+        let run = running(), set = Set(run)
+        let done = rows.filter { $0.hours >= $0.target }.count
+        let left = rows.reduce(0) { $0 + $1.target - $1.hours } / Double(slots)
+        let withAch = rows.filter { $0.achTotal > 0 }
+        return ["ok": true, "api": 1, "app": "python", "version": AppInfo.version, "host": t("ios_demo_pc"), "time": Int(Date().timeIntervalSince1970),
+                "library": ["total": rows.count, "loading": false, "source": "Demo"],
+                "playtime": ["running": playtimeOn, "standby": false, "slots": slots, "active": run.count, "open": rows.count - done, "done": done,
+                             "total": rows.count, "progress": Double(done) / Double(rows.count), "eta": "\(Int(left.rounded(.up))) h", "eta_sub": ""] as JSON,
+                "achievements": ["running": achievementsOn, "standby": false, "slots": 4, "active": achievementsOn ? 2 : 0,
+                                 "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
+                                 "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
+                "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
+                "active": run.map { json($0, set) }]
+    }
+
+    private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
+        let run = Set(running())
+        var items: [JSON] = rows.indices.map { i in
+            var j = json(i, run)
+            if list == "achievements" {
+                j["mode"] = "achievements"
+                j["state"] = rows[i].achTotal < 0 ? "skipped" : (rows[i].ach >= rows[i].achTotal ? "done" : "open")
+            } else if list == "free" {
+                j = ["appid": rows[i].appid, "subid": rows[i].appid + 1000, "name": rows[i].name, "mode": "free",
+                     "state": ["waiting", "claimed", "claimed", "skipped"][i % 4], "detail": ""]
+            }
+            return j
+        }
+        if !filter.isEmpty && filter != "all" {
+            items = items.filter { filter == "open" ? ["open", "running", "queued"].contains(J.s($0["state"])) : J.s($0["state"]) == filter }
+        }
+        if !query.isEmpty { items = items.filter { J.s($0["name"]).localizedCaseInsensitiveContains(query) } }
+        let from = min(max(0, offset), items.count)
+        return ["ok": true, "total": items.count, "offset": from, "items": Array(items[from...].prefix(max(0, limit)))]
+    }
+
+    // MARK: - the detail pages (v4.4.8)
+
+    private func details() -> JSON {
+        let hours = rows.reduce(0) { $0 + $1.hours }, sorted = rows.sorted { $0.hours > $1.hours }
+        let limits: [(String, Double, Double?)] = [("never", 0, 0), ("lt1", 0, 1), ("h1_5", 1, 5), ("h5_20", 5, 20), ("h20_100", 20, 100), ("h100", 100, nil)]
+        let buckets: [JSON] = limits.map { key, from, to in
+            let n = rows.filter { r in
+                if key == "never" { return r.hours == 0 }
+                return r.hours > 0 && r.hours >= from && r.hours < (to ?? .infinity)
+            }.count
+            return ["key": key, "from": from, "to": to.map { $0 as Any } ?? NSNull(), "count": n]
+        }
+        let ranked: [JSON] = sorted.map { ["appid": $0.appid, "name": $0.name, "hours": $0.hours, "price": 9.99, "per_hour": 9.99 / max(1, $0.hours)] }
+        let ach = rows.filter { $0.achTotal > 0 }
+        let unlocked = ach.reduce(0) { $0 + $1.ach }, total = ach.reduce(0) { $0 + $1.achTotal }
+        let value = 9.99 * Double(rows.count)
+        let next = (hours / 100).rounded(.down) * 100 + 100
+        let steps: [JSON] = [next, next + 100, next + 400].map { goal in
+            ["hours": goal, "name": "", "place": 0, "missing": goal - hours, "days": (goal - hours) / 96, "beyond": false]
+        }
+        return ["ok": true,
+                "stats": ["games": rows.count, "played": rows.filter { $0.hours > 0 }.count, "unplayed": rows.filter { $0.hours == 0 }.count,
+                          "hours": hours, "avg_hours": hours / Double(rows.count), "median_hours": sorted[rows.count / 2].hours, "recent_hours": hours / 2,
+                          "buckets": buckets, "top": ranked, "closest": Array(ranked.prefix(5)), "worst": Array(ranked.suffix(5)),
+                          "achievements": ["games": ach.count, "unlocked": unlocked, "total": total, "perfect": ach.filter { $0.ach == $0.achTotal }.count,
+                                           "started": ach.filter { $0.ach > 0 }.count, "percent": 100 * Double(unlocked) / Double(total)] as JSON,
+                          "value": ["currency": "EUR", "priced": rows.count, "at_goal": 2, "regular": value * 2, "current": value, "lowest": value / 2,
+                                    "chosen": value, "unplayed": 9.99, "per_hour": value / max(1, hours)] as JSON] as JSON,
+                "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "steps": steps] as JSON,
+                "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON]
+    }
+
+    private func row(_ appid: Int) throws -> Int {
+        guard let i = rows.firstIndex(where: { $0.appid == appid }) else { throw ApiError.server(code: 404, text: "not found") }
+        return i
+    }
+
+    private func game(_ appid: Int) throws -> JSON {
+        let i = try row(appid), r = rows[i], set = Set(running())
+        var play = json(i, set), ach = json(i, set)
+        if set.contains(i) { play["run"] = ["elapsed": 5400, "remaining": Int((r.target - r.hours) * 3600), "unlocked_now": 0] as JSON }
+        ach["mode"] = "achievements"; ach["state"] = r.ach >= r.achTotal ? "done" : "open"; ach["protected"] = 0
+        var out: JSON = ["ok": true, "appid": appid, "name": r.name, "kind": "game", "hours": r.hours, "recent_hours": r.hours / 2, "playtime": play,
+                         "price": ["currency": "EUR", "free": false, "regular": 19.99, "current": 9.99, "lowest": 4.99, "chosen": 9.99,
+                                   "per_hour": 9.99 / max(1, r.hours), "target_hours": r.target] as JSON,
+                         "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON]
+        if r.achTotal > 0 { out["achievements"] = ach }
+        return out
+    }
+
+    private func achievements(_ appid: Int) throws -> JSON {
+        let r = rows[try row(appid)], now = Int(Date().timeIntervalSince1970)
+        let items: [JSON] = (0..<max(0, r.achTotal)).map { i in
+            let open = i >= r.ach
+            return ["name": "DEMO_\(i)", "display": "\(r.name) #\(i + 1)", "desc": "Demo", "hidden": false, "icon": "", "icon_locked": "",
+                    "unlocked": !open, "time": open ? 0 : now - (i + 1) * 86_400, "percent": max(1.5, 90 - Double(i) * 88 / Double(r.achTotal))]
+        }
+        return ["ok": true, "error": "", "items": items]
+    }
+
+    private func act(_ name: String, _ body: JSON) throws -> JSON {
+        switch name {
+        case "playtime_start", "playtime_stop": playtimeOn = name.hasSuffix("start")
+        case "achievements_start", "achievements_stop":
+            // the same rule as on a real PC: never without an explicit confirmation
+            if name.hasSuffix("start") && !J.b(body["confirm"]) { throw ApiError.server(code: 400, text: "confirm required") }
+            achievementsOn = name.hasSuffix("start")
+        case "free_start", "free_stop": freeOn = name.hasSuffix("start")
+        case "set_playtime_slots": slots = min(32, max(1, J.i(body["value"], slots)))
+        case "game_toggle":
+            for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked.toggle() }
+        case "library_reload": break
+        default: throw ApiError.server(code: 400, text: "unknown action")
+        }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "HH:mm:ss"
+        lines = Array((lines + ["[\(f.string(from: Date()))] DEMO \(name)"]).suffix(300))
+        return ["ok": true, "message": t("ios_demo_done")]
+    }
+}

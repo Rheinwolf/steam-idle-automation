@@ -4,6 +4,61 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.5.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Nouveau – Filtrer la liste du temps de jeu
+- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle.
+- **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Nouveau – L'éclairage du PC aux couleurs de la fenêtre
+- **Clavier, souris, ventilateurs et mémoire participent :** ils affichent les mêmes couleurs en mouvement que la lumière tournante de la fenêtre, au même rythme. Une comète lente glisse de lampe en lampe au lieu de sauter.
+- **Deux voies, rien à installer :** via OpenRGB si vous l'utilisez déjà (activez-y « SDK Server »), sinon via l'éclairage dynamique de Windows, qui n'agit que lorsque la fenêtre est au premier plan.
+- **L'ancien éclairage revient :** à la désactivation, à la fermeture du programme et, après un plantage, au démarrage suivant. Les couleurs ne sont jamais écrites dans la mémoire des appareils.
+- **Désactivé par défaut, avec de nombreuses options :** effet, couleurs, sens, vitesse, luminosité, une lumière à travers tous les appareils ou un tour complet sur chacun, seulement quand des jeux tournent, et une case par appareil. Dans les deux fenêtres.
+- Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Amélioré – La nouvelle fenêtre est fluide
+- **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
+- **Lumière tournante :** une comète lente glisse maintenant régulièrement au lieu d’avancer par à-coups.
+- **Listes :** tous les jeux en cours sont en vert. Un clic dans le vide annule la sélection, et celle-ci reste sur son jeu quand la liste raccourcit ou s’allonge. Entrée ouvre le jeu sélectionné, le menu du jeu signale une licence manquante, et la copie d’un AppID est confirmée.
+- **Tests :** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
 ## [4.4.8] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

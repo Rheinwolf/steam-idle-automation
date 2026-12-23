@@ -9,6 +9,45 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Corrigido – Progresso ao mover pastas e janelas no lugar certo
+- **A barra acompanha:** ao mover pastas, a barra e a porcentagem agora seguem a cópia, a comparação e a exclusão dos arquivos antigos. Antes ficavam em 0 % na última parte, embora tudo estivesse certo. As pastas vazias no lugar antigo também somem.
+- **Janelas onde você está olhando:** cada janela que se abre aparece centralizada onde o programa está, ou onde estava antes de reiniciar, e não mais no monitor principal. Se esse monitor não existir mais, é usado o principal. O próprio Windows posiciona suas pequenas mensagens; elas vêm para o mesmo monitor.
+- **Registro de alterações sempre disponível:** o programa carrega todo o registro em segundo plano e o guarda no banco de dados de cache `steam_cache.db`. Ele abre na hora, também sem internet.
+
+## [4.5.5] – 2026-12-23
+
+### Adicionado – Sua posição no Steam Ladder
+- **Posição no país e no mundo (opcional):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. Em todas as janelas, inclusive na clássica. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta uma vez por dia (ajustável), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
+
+## [4.5.4] – 2026-12-23
+
+### Novo – Encontrar pacotes de jogos baratos e encher o carrinho da Steam
+- **Pacotes ao lado de Jogos na busca da loja:** todos os bundles e pacotes da Steam (cerca de 49.500) com o número de jogos, quantos são novos para você e o preço por jogo novo. Com buscas prontas como *Mais baratos por jogo* ou *Tudo até 1 €*, filtros e ordenação. O primeiro carregamento leva cerca de dez minutos; depois a lista aparece na hora.
+- **Marcar e juntar:** marque jogos e pacotes nas duas listas, por exemplo todos os de 49 centavos, e *Pôr no carrinho* coloca tudo junto no seu carrinho da Steam. Antes você vê a lista com os preços de hoje. O que você já tem, o que já está no carrinho ou em um pacote marcado fica de fora.
+- **O programa nunca paga:** ele só enche o carrinho. A compra é você quem conclui na página da Steam.
+- **Nota honesta:** o carregamento de pacotes e preços foi testado com a Steam real. Encher o carrinho de uma conta conectada só foi testado até agora com uma Steam simulada.
+
+## [4.5.1] – 2026-12-23
+
+### Novo – Playlists e só jogos pagos
+- **Playlists:** coloque até 32 jogos favoritos em uma lista com nome, aperte um botão e eles rodam até você parar. Quantas listas quiser; um clique direito em um jogo o adiciona a uma delas.
+- **Só jogos pagos:** o tempo de jogo usa então só os jogos que têm preço, no Steam ou informado por você. Jogos grátis, títulos sem preço e jogos emprestados da família ficam de fora.
+- **Você decide:** em vez de rodar até você parar, uma lista também pode ir até um número de horas por jogo. Ordem, jogos ao mesmo tempo e lista de exclusão são ajustados em cada lista. Dá para trocar enquanto os jogos rodam.
+
+## [4.5.0] – 2026-12-23
+
+### Melhorado – A nova janela está fluida
+- Nova janela fluida do programa Python: temas, páginas e listas respondem na hora, jogos em execução ficam verdes.
+
+## [4.4.9] – 2026-12-23
+
+### Melhorado – App para iPhone: nome, demo e AltStore
+- **Novo nome no iPhone:** o app agora se chama *Idle Remote*. Não é um produto oficial da Valve. O programa de PC e o app Android mantêm seus nomes, e seus PCs pareados continuam.
+- **Testar sem PC:** a demo, na tela inicial ou em *Sobre*, abre todas as páginas com um PC e jogos inventados. Um aviso diz isso, nada vai para a Steam, e um segundo conta como um minuto.
+- **TestFlight e AltStore PAL estão preparados, mas ainda não abertos.** É preciso uma conta paga da Apple e a verificação de cada versão pela Apple. Até lá, instale com o Sideloadly como antes. O AltStore PAL só existe na UE, no Japão e no Brasil.
+
 ## [4.4.8] – 2026-12-23
 
 ### Melhorado – App do iPhone com todos os detalhes e novo design

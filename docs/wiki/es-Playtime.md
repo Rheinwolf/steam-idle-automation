@@ -15,6 +15,9 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 - los juegos que aún podrían **reembolsarse** (protección de reembolso, ver abajo),
 - los juegos omitidos con clic derecho.
 
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva. (4.5.3)
+- **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
+
 ## Objetivo y límites
 
 | Ajuste | Significado |
@@ -40,6 +43,21 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Desactivado por defecto, todo ajustable:** número de plazas, qué juego deja sitio (por defecto el más lejos de su objetivo), a partir de cuántos juegos en espera, protección para juegos casi terminados, cuándo se devuelve la plaza y un límite propio para desbloqueos lentos. Varios juegos de logros a la vez toman prestadas otras tantas plazas. Los juegos en pausa continúan primero (`slot_share*` en `config.json`).
 - Si el juego en espera ya está en marcha, usa su propia plaza.
 - Las 32 plazas están ocupadas: un juego que inicies tú no contará tiempo. Baja el número o activa la pausa mientras juegas.
+
+## Listas de juegos y solo juegos de pago (4.5.1)
+
+Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan hasta que los detengas. Steam no cuenta más de 32 juegos a la vez.
+
+- **Listas de juegos:** mete hasta 32 juegos favoritos en una lista con nombre, pulsa un botón y funcionan hasta que los detengas. Tantas listas como quieras; con un clic derecho en un juego lo añades a una.
+- **Solo juegos de pago:** el tiempo de juego usa entonces solo los juegos que tienen precio, en Steam o puesto por ti. Los juegos gratis, los títulos sin precio y los prestados por la familia quedan fuera.
+- **Tú decides:** en vez de funcionar hasta que la detengas, una lista también puede llegar a un número de horas por juego. El orden, los juegos a la vez y la lista de exclusión se ajustan en cada lista. Puedes cambiar mientras hay juegos en marcha.
+- **Qué se ejecuta:** *Toda la biblioteca* / *Solo juegos de pago* / *Listas de juegos* → *Editar listas …* → *Iniciar esto ahora*
+- **Cuánto tiempo:**
+  - hasta que lo detengas
+  - hasta que cada juego tenga X h
+  - X h por juego y parar
+  - objetivo de los ajustes
+- **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
 
 ## Inicias tú mismo un juego número 33 (4.4.2)
 
@@ -89,6 +107,7 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
 - **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
 - **En la página de estadísticas de la ventana clásica (4.4.4):** El tiempo de juego total, el ritmo, la cuenta atrás al segundo, el título y todas las metas están ahora también allí, con su propio grupo en los ajustes. En una ventana pequeña la página se desplaza en lugar de apretarlo todo.
+- **Tu puesto en Steam Ladder (4.5.5):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. En todas las ventanas, también en la clásica. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
 
 ## Tiempo estimado (ETA)
 

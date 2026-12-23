@@ -16,6 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
+from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
 APP_NAME = "Steam Idle Automation"
@@ -31,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -685,6 +686,10 @@ class Settings:
     stop_quit_wait_seconds: int = 15      # what games get to end cleanly before they are killed
     stop_quit_resume: bool = True         # the next autostart carries on with what ran
     stop_quit_server: bool = True         # also ends a server mode that runs on its own
+    # v4.5.1: playlists and "paid games only" (playlists.py explains every key)
+    playlists: list = field(default_factory=list)
+    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
+    playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -996,6 +1001,21 @@ class Settings:
     morning_phone: bool = True             # message on the phone
     morning_push_names: bool = False       # game names in what passes through the ntfy server
     morning_desktop: bool = False          # message on the PC
+    # v4.5.2: keyboard, mouse, fans … show the running light of the window (see rgb_sync.py)
+    rgb_sync: bool = False
+    rgb_source: str = "auto"               # auto · openrgb · windows (Dynamic Lighting)
+    rgb_host: str = "127.0.0.1"            # where the SDK server of OpenRGB runs
+    rgb_port: int = 6742
+    rgb_effect: str = "app"                # app (like the window) · loop · comet · pulse · static
+    rgb_colors: str = "app"                # app (like the window) · design · accent · rainbow
+    rgb_spread: str = "device"             # device = a full lap on each · chain = one lap across all · same = one colour
+    rgb_when: str = "always"               # always · window (only while it is in front) · games (only while one runs)
+    rgb_brightness: int = 100              # percent, 5-100
+    rgb_seconds: int = 0                   # seconds per lap, 0 = like the window
+    rgb_reverse: bool = False              # other way round
+    rgb_fps: int = 30                      # pictures per second, 5-60
+    rgb_restore: bool = True               # put the old lighting back afterwards
+    rgb_skip: list[str] = field(default_factory=list)      # names of devices that are left alone
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1061,6 +1081,21 @@ class Settings:
     store_search_mark_owned: bool = True   # owned apps in green
     store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
     store_search_tag_language: str = ""    # "" = the language of the app
+    # v4.5.4 cheap packs (bundles.py) and the Steam cart (cart.py)
+    bundles_query: dict = field(default_factory=dict)      # the last search
+    bundles_auto: bool = True              # load the list again when it is shown and too old
+    bundles_cache_hours: int = 24          # too old after this many hours
+    bundles_full_days: int = 14            # look through every bundle number again after this many days
+    bundles_pause_ms: int = 500            # pause between two questions to Steam
+    bundles_limit: int = 5000              # rows shown at most (0 = all)
+    bundles_double: str = "store"          # double-click: store | content | mark | steamdb
+    cart_max_items: int = 50               # into the cart with one click at most
+    cart_batch: int = 10                   # sent to Steam together
+    cart_pause_ms: int = 1000              # pause between two of these
+    cart_confirm: bool = True              # show the list with today's prices first
+    cart_warn_total: float = 50.0          # ask once more above this sum in euros (0 = never)
+    cart_unmark: bool = True               # take the marks off what lies in the cart
+    cart_open: str = "browser"             # afterwards: browser | steam | none
     save_editor_hex_width: int = 16        # bytes per hex row
     save_editor_endian: str = "little"     # little | big (hex number search)
     save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
@@ -1171,6 +1206,7 @@ class Settings:
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_packs_open: list[str] = field(default_factory=lambda: ["price", "mine"])    # Packs: its unfolded parts
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_saves_panel: bool = True             # Savegames: the options panel is open
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
@@ -1380,6 +1416,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
+        from . import bundles as _bd, cart as _cart
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings)}.items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         from . import free_filter as _ff
         for key, value in _ff.options_from(settings).items():
             setattr(settings, key, value)
@@ -1408,6 +1450,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     from . import tripwire
     for key, value in tripwire.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import rgb_sync
+    for key, value in rgb_sync.options_from(settings).items():
         setattr(settings, key, value)
     from . import morning_report
     for key, value in morning_report.options_from(settings).items():
@@ -1442,8 +1487,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, limit_watch, rank_hunter, stop_all
-    for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import family, licence, limit_watch, playlists, rank_hunter, stop_all
+    for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

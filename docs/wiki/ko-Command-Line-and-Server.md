@@ -59,6 +59,8 @@ steam-idle serve playtime
 
 나머지는 모두 설정에서 가져옵니다. 한 번만 쓰는 옵션은 `steam-idle serve --help`에 나옵니다. Steam이 닫히거나 로그아웃되면 서버는 일시 정지했다가 이후 저절로 계속합니다. *Ctrl+C* 또는 `steam-idle quit`으로 깔끔하게 끝냅니다.
 
+`steam-idle serve playtime --playlist "Name"` 이름으로 플레이리스트를 시작합니다. `paid`는 유료 게임만, `library`는 전체 라이브러리입니다. (4.5.1)
+
 Linux에서 자동 시작: 아래 내용을 `~/.config/systemd/user/steam-idle.service`로 저장한 뒤 `systemctl --user enable --now steam-idle`을 실행하세요.
 
 ```ini

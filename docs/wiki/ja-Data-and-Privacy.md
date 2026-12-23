@@ -17,18 +17,19 @@
 | `cover_cache/` (4.1.1) | ゲーム画像 (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Steamストア全体の画像（オンにした場合のみ） |
 | `family.json` (4.1.2) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
-| `changelog_cache.json` (4.1.4) | 変更履歴, GitHub から読み込み |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 変更履歴, GitHub から読み込み |
 | `own_games.json` (4.1.5) | 直近数分間の自分のゲーム（次のプログラムが別の端末と間違えないように） |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
-| `rank_hunter.json` (4.3.8) | 測定した総プレイ時間 |
+| `rank_hunter.json` (4.3.8) | 測定した総プレイ時間と Steam Ladder の最後の回答 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `free_live.json` (4.2.7) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (4.3.1) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
 | `morning_report.json` (4.3.9) | おはようレポート用のライブラリの記録と、前回のレポート |
+| `rgb_restore.json` (4.5.2) | 元に戻すための以前のPC照明。プログラムが制御している間だけ存在します |
 | `steam_login_profile/phone_login.json` (4.4.6) | スマホで Steam にサインイン： このサインインを暗号化して保存し、自動で更新する |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
@@ -52,7 +53,7 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder と GitHub（更新確認）**だけ**です。
 - アップデートでプッシュを選んだ場合（4.2.8）は ntfy.sh とも通信します。相手に見えるのは IP アドレスとプログラムのバージョンで、それ以外はプログラムから送られません。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。

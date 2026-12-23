@@ -17,18 +17,19 @@
 | `cover_cache/` (4.1.1) | 游戏图片 (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
-| `changelog_cache.json` (4.1.4) | 更新日志, 从 GitHub 加载 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |
 | `own_games.json` (4.1.5) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |
 | `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `own_times.json` (4.0.7) | 你自己填写的通关时间 |
-| `rank_hunter.json` (4.3.8) | 测得的总游戏时间 |
+| `rank_hunter.json` (4.3.8) | 测得的总游戏时间和 Steam Ladder 的最后一次回复 |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
 | `free_live.json` (4.2.7) | 实时发现和尚未发行的免费包（Steam 的变更列表） |
 | `phone_push.json` (4.3.1) | 待发送的推送消息、今日计数和离线警报的时间 |
 | `morning_report.json` (4.3.9) | 用于早安报告的游戏库快照，以及上一份报告 |
+| `rgb_restore.json` (4.5.2) | 原来的电脑灯光，以便恢复；仅在程序控制灯光期间存在 |
 | `steam_login_profile/phone_login.json` (4.4.6) | 用手机登录 Steam： 加密保存此登录并自动续期 |
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
@@ -52,7 +53,7 @@
 
 ## 数据流向
 
-- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB 和 GitHub（检查更新）。
+- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder 和 GitHub（检查更新）。
 - 如果你为更新选择推送（4.2.8），还会与 ntfy.sh 通信：它会看到你的 IP 地址和程序版本。程序不会向它发送其他任何内容。
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。

@@ -17,18 +17,19 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `cover_cache/` (4.1.1) | Imagens dos jogos (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Imagens de toda a loja Steam, só se você as ligou |
 | `family.json` (4.1.2) | Família Steam: membros, jogos compartilhados, últimas partidas |
-| `changelog_cache.json` (4.1.4) | Registro de alterações, carregado do GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Registro de alterações, carregado do GitHub |
 | `own_games.json` (4.1.5) | seus próprios jogos dos últimos minutos, para o próximo programa não achar que é outro dispositivo |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
 | `window_python.json`, `window_flutter.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
-| `rank_hunter.json` (4.3.8) | tempo de jogo total medido |
+| `rank_hunter.json` (4.3.8) | tempo de jogo total medido e a última resposta do Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
 | `phone_push.json` (4.3.1) | mensagens push pendentes, contagem de hoje e horário do alarme offline |
 | `morning_report.json` (4.3.9) | Imagem da sua biblioteca para o relatório de bom dia e o último relatório |
+| `rgb_restore.json` (4.5.2) | A iluminação antiga do PC, para poder restaurá-la; só existe enquanto o programa a controla |
 | `steam_login_profile/phone_login.json` (4.4.6) | Login na Steam pelo celular: Guardar este login criptografado e renová-lo sozinho |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
@@ -52,7 +53,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 
 ## O que vai para onde
 
-- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB e GitHub (verificação de atualizações).
+- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder e GitHub (verificação de atualizações).
 - Se você escolher push para as atualizações (4.2.8), também com o ntfy.sh: ele vê o seu endereço IP e a versão do programa. Não recebe mais nada do programa.
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.

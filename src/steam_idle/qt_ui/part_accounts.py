@@ -14,6 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TableWidget)
 
 from .. import account_switch as acc, config as cfg
+from .click_away import ClickAway
 from .common import ask, open_path, plain, tell
 from .part_base import Part
 
@@ -69,6 +70,7 @@ class Accounts(Part):
         self.owner = ""
         self._shown: Optional[list] = None
         self.table = TableWidget(self)
+        ClickAway(self.table)
         self.table.setColumnCount(len(self.COLUMNS))
         self.table.setHorizontalHeaderLabels([plain(t(c)) for c in self.COLUMNS])
         self.table.verticalHeader().hide()

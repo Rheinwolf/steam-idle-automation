@@ -6,7 +6,7 @@ import threading
 import time
 from typing import Any, Mapping, Optional
 
-from . import config as cfg, rank_hunter as rh, slot_share
+from . import config as cfg, playlists, rank_hunter as rh, slot_share
 from .debug_log import dlog_warn
 from .library import Game, detect_local_steam_id, find_steam_folder
 
@@ -53,7 +53,7 @@ def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper
     now = time.time()
     samples = [*keeper.samples(steam_id), (now, total)]
     the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-    limit, open_hours = rh.outlook(games, set(done), s, total)
+    limit, open_hours = rh.outlook(games, set(done), playlists.view(s), total)
     return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
 
 
@@ -64,6 +64,18 @@ def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
         keeper.note(account_id(s), total_hours(games, opts), opts["rank_history_days"])
     except OSError as exc:
         dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
+
+
+def ask_ladder(keeper: rh.Keeper, s: cfg.Settings) -> bool:
+    """Look at Steam Ladder now, on a thread of its own."""
+    steam_id, key = account_id(s), s.ladder_key.strip()
+    return bool(steam_id and key and s.rank_ladder) and keeper.fetch(steam_id, s.rank_ladder_area, key)
+
+
+def look_at_ladder(keeper: rh.Keeper, s: cfg.Settings) -> None:
+    """The look on its own, when the last answer is old enough. Not for a window's thread."""
+    if keeper.is_due(account_id(s), rh.options_from(s), s.ladder_key.strip()):
+        ask_ladder(keeper, s)
 
 
 class RankMixin:
@@ -93,11 +105,7 @@ class RankMixin:
         return make_report(self.rank_games(), self.done, self.settings, self.rank)
 
     def ask_ladder(self) -> bool:
-        s = self.settings
-        steam_id, key = account_id(s), s.ladder_key.strip()
-        if not rh.LADDER_READY or not steam_id or not key or not s.rank_ladder:
-            return False
-        return self.rank.fetch(steam_id, s.rank_ladder_area, key)
+        return ask_ladder(self.rank, self.settings)
 
     def _rank_tick(self, now: float) -> None:
         """Every ten minutes; the files are read and written on a thread."""
@@ -105,13 +113,12 @@ class RankMixin:
             return
         self._rank_next, self._rank_writing = now + LOOK_SECONDS, True
         s, games = self.settings, self.rank_games()
-        opts = rh.options_from(s)
 
         def work() -> None:
             try:
                 take_sample(self.rank, games, s)
-                if not self._holds("scans") and self.rank.is_due(account_id(s), opts, s.ladder_key.strip()):
-                    self.ask_ladder()
+                if not self._holds("scans"):
+                    look_at_ladder(self.rank, s)
             except OSError as exc:
                 dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
             finally:

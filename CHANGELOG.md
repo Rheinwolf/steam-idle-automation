@@ -9,6 +9,45 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Fixed – Progress while folders move, and pop-ups in the right place
+- **The bar runs along:** while folders move, bar and percentage now follow copying, comparing and deleting the old files. Before, they stood at 0 % during the last part although everything was fine. Empty folders left at the old place go too.
+- **Pop-ups where you are looking:** every window that opens appears centred where the program is, or was before a restart, no longer on the main monitor. If that monitor is gone, the main monitor is used. Windows itself places its small message boxes; they come to the same monitor.
+- **Change log always there:** the program loads the whole change log in the background and keeps it in the cache database `steam_cache.db`. It opens at once, also without internet.
+
+## [4.5.5] – 2026-12-23
+
+### Added – Your place on Steam Ladder
+- **Place in the country and the world (optional):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. In all windows, the classic one included. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
+
+## [4.5.4] – 2026-12-23
+
+### Added – Find cheap game packs and fill the Steam cart
+- **Packs next to Games in the store search:** every bundle and package on Steam (about 49,500) with its number of games, how many of them are new for you, and the price per new game. Ready-made searches such as *Cheapest per game* or *Everything up to 1 €*, filters and sorting included. The first load takes about ten minutes, after that the list is there at once.
+- **Mark and collect:** tick games and packs in both lists, for example all the 49-cent ones, and *Put into the cart* puts them into your Steam cart together. Before that you see the list with today's prices. What you own, what is already in the cart or in a marked pack is left out.
+- **The program never pays:** it only fills the cart. You complete the purchase yourself on Steam's page.
+- **Honest note:** loading packs and prices was tested with the real Steam. Filling the cart of a signed-in account has so far only been tested with a simulated Steam.
+
+## [4.5.1] – 2026-12-23
+
+### Added – Playlists and paid games only
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+
+## [4.5.0] – 2026-12-23
+
+### Improved – The new window runs smoothly
+- Smooth new window of the Python program: designs, pages and lists react at once, running games are green.
+
+## [4.4.9] – 2026-12-23
+
+### Improved – iPhone app: name, demo and AltStore
+- **New name on the iPhone:** the app is now called *Idle Remote*. It is not an official product of Valve. PC program and Android app keep their names, and your paired PCs stay.
+- **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
+- **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
+
 ## [4.4.8] – 2026-12-23
 
 ### Improved – iPhone app with every detail and a new design
