@@ -140,7 +140,11 @@ class StockBook:
     def __init__(self, path: Path) -> None:
         self.path = path
         self._lock = threading.Lock()
-        raw = cache_store.load(path, {}) or {}
+        self._read()
+
+    def _read(self) -> None:
+        self._seen = cache_store.generation(self.path)
+        raw = cache_store.load(self.path, {}) or {}
         self.time = float(raw.get("time") or 0)
         self.games: dict[int, BotGame] = {}
         for key, row in (raw.get("games") or {}).items():
@@ -150,10 +154,17 @@ class StockBook:
             int(key): (float(p.get("time") or 0), [BotCard(str(n), int(s), c) for n, s, c in p.get("cards") or []])
             for key, p in (raw.get("pages") or {}).items() if str(key).isdigit() and isinstance(p, dict)}
 
+    def _look_again(self) -> None:
+        """The cache overview refreshed or deleted it: what was in memory does not come back."""
+        if self._seen != cache_store.generation(self.path):
+            self._read()
+
     def fresh(self, hours: float, now: Optional[float] = None) -> bool:
+        self._look_again()
         return bool(self.games) and _young(self.time, hours, now)
 
     def cards(self, appid: int, hours: float, now: Optional[float] = None) -> Optional[list[BotCard]]:
+        self._look_again()
         when, cards = self.pages.get(appid, (0.0, []))
         return cards if cards and _young(when, hours, now) else None
 

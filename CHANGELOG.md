@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Fixed – Progress while folders move, and pop-ups in the right place
+- **The bar runs along:** while folders move, bar and percentage now follow copying, comparing and deleting the old files. Before, they stood at 0 % during the last part although everything was fine. Empty folders left at the old place go too.
+- **Pop-ups where you are looking:** every window that opens appears centred where the program is, or was before a restart, no longer on the main monitor. If that monitor is gone, the main monitor is used. Windows itself places its small message boxes; they come to the same monitor.
+- **Change log always there:** the program loads the whole change log in the background and keeps it in the cache database `steam_cache.db`. It opens at once, also without internet.
+
 ## [4.5.5] – 2026-12-23
 
 ### Added – Your place on Steam Ladder

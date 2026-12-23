@@ -17,7 +17,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `cover_cache/` (4.1.1) | Game pictures (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Pictures of the whole Steam store, only if you switched them on |
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
-| `changelog_cache.json` (4.1.4) | Change log, loaded from GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |

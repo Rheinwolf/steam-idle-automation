@@ -17,7 +17,7 @@
 | `cover_cache/` (4.1.1) | 게임 이미지 (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
-| `changelog_cache.json` (4.1.4) | 변경 기록, GitHub에서 불러옴 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
 | `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |

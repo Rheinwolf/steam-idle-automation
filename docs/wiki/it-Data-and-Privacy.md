@@ -17,7 +17,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `cover_cache/` (4.1.1) | Immagini dei giochi (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Immagini di tutto il negozio di Steam, solo se le hai attivate |
 | `family.json` (4.1.2) | Famiglia di Steam: membri, giochi condivisi, ultime partite |
-| `changelog_cache.json` (4.1.4) | Registro delle modifiche, caricato da GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Registro delle modifiche, caricato da GitHub |
 | `own_games.json` (4.1.5) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json`, `window_flutter.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |

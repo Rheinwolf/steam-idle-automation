@@ -16,6 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, PushButton, SearchLineEdit, SubtitleLabel)
 
 from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as lc, wishlist
+from ..cache_manager import age_text
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
@@ -373,6 +374,15 @@ class WishlistDialog(ToolDialog):
         last = win.last_wishlist
         if last is not None:
             self.show_result(last)
+        else:       # v4.5.7: the list of the last time, until "Check now" is pressed
+            in_background(self, win.live.engine.kept_wishlist, self._show_kept)
+
+    def _show_kept(self, res) -> None:
+        if res is None or isinstance(res, Exception) or self.closed or self.win.last_wishlist is not None \
+                or not self.check_btn.isEnabled():
+            return
+        self.show_result(res)
+        self.status.setText(self.t("kept_from", age=age_text(res.fetched)))
 
     def _color(self, item: wishlist.WishItem) -> str:
         return GREEN if wishlist.is_deal(item, self.s.wishlist_min_discount, self.s.wishlist_max_price) else ""

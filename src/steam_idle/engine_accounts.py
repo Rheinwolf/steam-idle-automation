@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
 
-from . import account_switch as acc, config as cfg, family, price_target, safe_store, steam_state
+from . import account_switch as acc, config as cfg, family, kept, price_target, safe_store, steam_state
 from .debug_log import LVL_WARN, dlog_warn
 from .engine_extras import CARDS, FREE
 from .library import find_steam_folder
@@ -196,7 +196,7 @@ class AccountsMixin:
             done.update(now)
         price_target.clear()
         family.set_current(family.UNKNOWN, None)
-        self.games = None
+        self.games, self.kept = None, kept.Library()
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self._new_games = {}
         self._feed_at = self._reload_at = 0.0

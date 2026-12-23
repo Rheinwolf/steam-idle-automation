@@ -239,11 +239,11 @@ class MarketWindow:
 
     def _tab(self, _event: Any = None) -> None:
         name = TABS[self.tabs.index("current")]
-        if name == "badges" and not self.desk.badges:
+        if name == "badges" and not self.desk.young("badges"):
             self.desk.load_badges()
-        elif name == "boosters" and not self.desk.boosters:
+        elif name == "boosters" and not self.desk.young("boosters"):
             self.desk.load_boosters()
-        elif name == "listings" and not self.desk.listings:
+        elif name == "listings" and not self.desk.young("listings"):
             self.desk.load_listings()
 
     def _sort_by(self, name: str, column: int) -> None:

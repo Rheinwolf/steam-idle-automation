@@ -15,12 +15,6 @@ from steam_idle.freepackages import LOGIN_REDIRECT_LIMIT_DETAIL
 from steam_idle.library import Game
 from test_rank_hunter import KEY, SID, shared_ladder
 
-try:
-    tk.Tk().destroy()
-    HAVE_TK = True
-except tk.TclError:
-    HAVE_TK = False
-
 
 def german(key, **kw):
     return i18n.Translator("de")(key, **kw)
@@ -72,7 +66,6 @@ class WordsTest(unittest.TestCase):
             self.assertEqual(words.rows(r, lambda _d: self.fail("no date"))[1][3], "–")
 
 
-@unittest.skipUnless(HAVE_TK, "needs a display")
 class WindowTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -91,7 +84,10 @@ class WindowTest(unittest.TestCase):
         self.save = mock.patch("steam_idle.app.save_settings").start()
         mock.patch.object(App, "_load_library", lambda *_a, **_k: None).start()
         self.addCleanup(mock.patch.stopall)
-        self.root = tk.Tk()
+        try:        # not when loading: Tk 9.1 on the Mac crashes after a window that was never shown
+            self.root = tk.Tk()
+        except tk.TclError:
+            self.skipTest("needs a display")
         self.addCleanup(self.root.destroy)
         self.app = App(self.root)
         self.app.settings.steam_id = "76561198000000001"

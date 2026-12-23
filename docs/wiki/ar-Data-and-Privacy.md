@@ -17,7 +17,7 @@
 | `cover_cache/` (4.1.1) | صور الألعاب (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | صور متجر Steam كاملًا، فقط إذا فعّلتها |
 | `family.json` (4.1.2) | عائلة Steam: الأعضاء والألعاب المشتركة وآخر لعب |
-| `changelog_cache.json` (4.1.4) | سجل التغييرات, يُحمَّل من GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | سجل التغييرات, يُحمَّل من GitHub |
 | `own_games.json` (4.1.5) | ألعابك في الدقائق الأخيرة، كي لا يظنها البرنامج التالي جهازًا آخر |
 | `eta_stats.json` | ما تعلّمه تقدير الوقت |
 | `window_python.json`، `window_flutter.json` | أين كانت النافذة آخر مرة (الشاشة، الموضع، الحجم، مكبّرة/ملء الشاشة) |

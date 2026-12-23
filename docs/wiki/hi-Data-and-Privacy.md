@@ -17,7 +17,7 @@
 | `cover_cache/` (4.1.1) | गेम की तस्वीरें (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | पूरे Steam स्टोर की तस्वीरें, केवल अगर आपने चालू किया हो |
 | `family.json` (4.1.2) | Steam परिवार: सदस्य, साझा गेम, आख़िरी बार खेला गया |
-| `changelog_cache.json` (4.1.4) | बदलाव सूची, GitHub से लोड |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | बदलाव सूची, GitHub से लोड |
 | `own_games.json` (4.1.5) | पिछले कुछ मिनटों के आपके अपने गेम, ताकि अगला प्रोग्राम उन्हें दूसरा डिवाइस न समझे |
 | `eta_stats.json` | समय अनुमान ने क्या सीखा |
 | `window_python.json`, `window_flutter.json` | पिछली बार विंडो कहाँ थी (मॉनिटर, स्थिति, आकार, मैक्सिमाइज़/फ़ुलस्क्रीन) |

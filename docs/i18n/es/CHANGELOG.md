@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Corregido – Progreso al mover carpetas y ventanas en su sitio
+- **La barra avanza:** al mover carpetas, la barra y el porcentaje siguen ahora la copia, la comparación y el borrado de los archivos antiguos. Antes se quedaban en 0 % en la última parte aunque todo iba bien. Las carpetas vacías del lugar antiguo también desaparecen.
+- **Ventanas donde estás mirando:** cada ventana que se abre aparece centrada donde está el programa, o donde estaba antes de un reinicio, y ya no en el monitor principal. Si ese monitor ya no está, se usa el principal. Windows coloca por sí mismo sus pequeños mensajes; aparecen en el mismo monitor.
+- **Registro de cambios siempre disponible:** el programa carga todo el registro en segundo plano y lo guarda en la base de datos de caché `steam_cache.db`. Se abre al instante, también sin internet.
+
 ## [4.5.5] – 2026-12-23
 
 ### Añadido – Tu puesto en Steam Ladder
