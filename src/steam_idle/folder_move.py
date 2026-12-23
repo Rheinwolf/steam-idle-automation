@@ -439,6 +439,7 @@ class Mover:
         self.logins: set[tuple[int, str]] = set()             # browser profiles that only we have
         self.prefer = ""                                      # whose settings count when merging
         self.lost: list[str] = []
+        self.blank: dict[tuple[int, str], Path] = {}          # stands for "no such file was there"
 
     # -- copying -----------------------------------------------------------------------------------
     def _paths(self, i: int, rel: str) -> tuple[Path, Path]:
@@ -575,6 +576,7 @@ class Mover:
             self._clear()
         except OSError as exc:                                # another program has it open
             raise MoveError(E_WRITE, exc.filename or self.steps[0].dst, str(exc)) from exc
+        self.logins |= {(i, folder_merge._login(rel)) for i, rel in self.wrote if folder_merge._login(rel)}
         self.merge = {(i, rel) for i, rel in self._all()
                       if self.steps[i].conflict == MERGE and folder_merge.claims(self, i, rel)}
         open_, room = [], {}
@@ -664,6 +666,10 @@ class Mover:
                 pass
         for i, rel in sorted(self.made):                      # merged files: the version from before counts again
             dst, away = self._paths(i, rel)[1], self.replaced.get((i, rel))
+            if (i, rel) in self.blank:
+                self.replaced.pop((i, rel), None)
+                away.unlink(missing_ok=True)
+                away = None
             try:
                 os.replace(_long(away), _long(dst)) if away is not None else os.unlink(_long(dst))
             except OSError:
@@ -677,9 +683,10 @@ class Mover:
                 pass
         for i, step in enumerate(self.steps):
             _prune([step.dst / rel for j, rel in (*self.wrote, *self.made, *self.replaced) if j == i], step.dst)
-            _prune([a for (j, _r), a in self.replaced.items() if j == i], step.dst)
+            _prune([a for (j, _r), a in (*self.replaced.items(), *self.blank.items()) if j == i], step.dst)
         self.wrote.clear()
         self.made.clear()
+        self.blank.clear()
         self.replaced.clear()
         self.done.clear()
 

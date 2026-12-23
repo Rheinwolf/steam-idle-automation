@@ -1499,6 +1499,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cache_dir = str(settings.cache_dir or "").strip()
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
+    settings.connect_settings = settings.connect_settings if settings.connect_settings in ("old", "new") else "old"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
     from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)

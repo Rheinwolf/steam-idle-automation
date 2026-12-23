@@ -9,7 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable, Optional
 
-from . import config as cfg, dialog_place, folder_desk as fd, folder_move as fm, window_choice
+from . import config as cfg, dialog_place, folder_desk as fd, folder_merge, folder_move as fm, window_choice
 from .cache_manager import describe_bytes
 
 
@@ -29,8 +29,10 @@ class FoldersMixin:
             return
         text = fd.result_text(self.t, result)
         self._append(text)
-        if result.error is not None or result.left:
+        if result.error is not None or result.left or result.lost:
             messagebox.showwarning(self.t("fold_title"), text, parent=self.root)
+        elif result.merged:
+            messagebox.showinfo(self.t("fold_title"), text, parent=self.root)
 
     # -- the form ------------------------------------------------------------------------------
     def _build_folders_group(self, inner: ttk.Frame) -> None:
@@ -71,6 +73,11 @@ class FoldersMixin:
         button(line, t("fold_all"), self._fold_all)
         button(line, t("fold_all_standard"), lambda: self._fold_do(self._desk.all_in_one, ""))
         line = ttk.Frame(grp)
+        line.pack(anchor="w", pady=(6, 0))
+        button(line, t("fold_connect"), self._fold_connect)
+        ttk.Label(grp, text=t("fold_connect_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(2, 6))
+        line = ttk.Frame(grp)
         line.pack(anchor="w", pady=(2, 2))
         self._fold_apply = ttk.Button(line, text=t("fold_apply"), style="Accent.TButton", command=self._fold_ask)
         self._fold_apply.pack(side="left", padx=(0, 6))
@@ -83,7 +90,8 @@ class FoldersMixin:
         toggle = ttk.Button(grp, text=t("pace_advanced") + " ▸", style="Compact.TButton")
         toggle.pack(anchor="w", pady=(4, 0))
         advanced = ttk.Frame(grp)
-        for key, values in (("move_compare", fm.COMPARE), ("move_originals", fm.ORIGINALS)):
+        for key, values in (("connect_settings", folder_merge.PREFER), ("move_compare", fm.COMPARE),
+                             ("move_originals", fm.ORIGINALS)):
             line = ttk.Frame(advanced)
             line.pack(anchor="w", pady=1)
             ttk.Label(line, text=t(key)).pack(side="left")
@@ -167,12 +175,40 @@ class FoldersMixin:
             messagebox.showinfo(title, t("fold_busy"), parent=self.root)
             return
         if plan.taken():
+            both = messagebox.askyesnocancel(title, fd.merge_question(t, plan), parent=self.root)
+            if both is None:
+                return
+            if both:
+                self._fold_join(lambda: self._desk.merge(plan))
+                return
             use = messagebox.askyesnocancel(title, fd.taken_text(t, plan), parent=self.root)
             if use is None:
                 return
             plan.answer(fm.ADOPT if use else fm.REPLACE)
         if not messagebox.askokcancel(title, self._desk.question(t, plan), parent=self.root):
             return
+        self._fold_start(plan)
+
+    def _fold_connect(self) -> None:
+        chosen = filedialog.askdirectory(parent=self.root, title=self.t("fold_connect").rstrip("…. "))
+        if chosen:
+            self._fold_join(lambda: self._desk.connect(chosen))
+
+    def _fold_join(self, look: Callable[[], tuple[fm.Plan, folder_merge.Found]]) -> None:
+        """Say what was found, then merge."""
+        t, title = self.t, self.t("fold_title")
+        try:
+            plan, found = look()
+        except fm.MoveError as exc:
+            messagebox.showwarning(title, fd.error_text(t, exc), parent=self.root)
+            return
+        if plan.restart and self._tied_up():
+            messagebox.showinfo(title, t("fold_busy"), parent=self.root)
+            return
+        if messagebox.askokcancel(title, fd.connect_text(t, plan, found), parent=self.root):
+            self._fold_start(plan)
+
+    def _fold_start(self, plan: fm.Plan) -> None:
         self._desk.start(plan, self._fold_done)
         self._fold_show()
         self._fold_bar.pack(anchor="w", fill="x", pady=2, before=self._fold_group.pack_slaves()[-1])

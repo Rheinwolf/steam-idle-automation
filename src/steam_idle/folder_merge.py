@@ -13,7 +13,8 @@ blindly:
 * databases are merged row by row inside a transaction,
 * notes about running programs (hand-over, "resume") of the old PC never count.
 
-Of every file that changes, the old version is kept in ``_before_merge <time>`` first.
+Of every list and setting that changes, the old version is kept in ``_before_merge <time>`` first. Databases
+only gain rows (or newer answers of Steam) and are not kept twice; store pictures can be many gigabytes.
 
 Every rule gives the same answer when it runs twice, so a crash half way does no harm: the next start
 simply does it again. The files are carried by :class:`folder_move.Mover`; it only comes here for the
@@ -656,6 +657,8 @@ class Merger:
         if data is not None:
             settings = self._settings(data)
             self._foreign_notes(data)
+            for rel in sorted(self.apart):          # also the lists that only their account has
+                self._account_list(data, rel)
         for (i, rel), size in zip(todo, sizes):
             self.m.progress.name = rel
             self.m._goal += size + fm.PER_FILE
@@ -716,8 +719,7 @@ class Merger:
         from . import folder_move as fm
         src, dst = self.m._paths(i, rel)
         name = _parts(rel)[-1]
-        if self.accounts[0] and step.place == fm.DATA and rel in self.apart:
-            self._account_list(i, rel, src, dst)
+        if step.place == fm.DATA and rel in self.apart:
             return
         newer = not os.path.isfile(dst) or os.stat(src).st_mtime >= os.stat(dst).st_mtime
         theirs, ours = read(dst), read(src)
@@ -730,18 +732,20 @@ class Merger:
             merged = merge_json(name, theirs, ours, newer)
         self._write(i, rel, merged)
 
-    def _account_list(self, i: int, rel: str, src: Path, dst: Path) -> None:
+    def _account_list(self, i: int, rel: str) -> None:
         """Their list goes to their account's drawer, ours joins what our drawer over there held."""
-        away = self.m._aside(i, rel)
+        (src, dst), away = self.m._paths(i, rel), self.m._aside(i, rel)
         if not os.path.isfile(dst) and not os.path.isfile(away):
             safe_store.atomic_write_json(dst, account_switch.EMPTY[rel], keep_backup=False)
             self.m.made.add((i, rel))
+            self.m.blank[(i, rel)] = away
         self._keep(i, rel)
         theirs = read(away)
         self._write(i, os.path.join(account_switch.ACCOUNTS_DIR, self.accounts[0], rel),
                     account_switch.EMPTY[rel] if theirs is None else theirs)
         mine = read(self.m._paths(i, os.path.join(account_switch.ACCOUNTS_DIR, self.accounts[1], rel))[1])
-        self._write(i, rel, merge_json(rel, mine, read(src), True))
+        both = merge_json(rel, mine, read(src), True)
+        self._write(i, rel, account_switch.EMPTY[rel] if both is None else both)
 
     # -- the settings --
     def _settings(self, i: int) -> dict:
