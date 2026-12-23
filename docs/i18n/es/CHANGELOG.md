@@ -9,6 +9,21 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Nuevo – Un solo botón lo detiene todo
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
+## [4.3.9] – 2026-12-23
+
+### Nuevo – Informe de buenos días
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nuevo – Cazador de puestos

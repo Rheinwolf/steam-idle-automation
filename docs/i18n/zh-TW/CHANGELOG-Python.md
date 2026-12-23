@@ -4,6 +4,18 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.4.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
 ## [4.3.8] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

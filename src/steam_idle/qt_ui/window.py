@@ -37,6 +37,7 @@ from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
+from .stop_buttons import StopButtons
 from .store_page import StorePage
 from .tables import ListTable
 from .updates import Updates
@@ -363,6 +364,7 @@ class MainWindow(FluentWindow):
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
         self._build_menu()
+        self.stopper = StopButtons(self)
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
@@ -503,7 +505,7 @@ class MainWindow(FluentWindow):
         if isinstance(client, Exception) or client is None or client.kind != control.KIND_SERVER:
             live.post(live.engine.allow_control)
         elif self.isVisible() and not self.isMinimized() and ask(self, self.t("cli_server_ask")):
-            in_background(self, lambda: _end_server(client), lambda _res: live.post(
+            in_background(self, lambda: end_server(client), lambda _res: live.post(
                 lambda: (live.engine.log(self.t("cli_server_ended")), live.engine.allow_control())))
         else:   # its control file stays: the command line keeps talking to the server
             live.post(lambda: live.engine.log(self.t("cli_server_runs")))
@@ -672,6 +674,8 @@ class MainWindow(FluentWindow):
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
+        if attr == "stop_all_buttons":
+            self.stopper.sync()
         if attr in ("close_action", "minimize_to_tray", "tray_always"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
@@ -719,6 +723,9 @@ class MainWindow(FluentWindow):
 
     def closeEvent(self, e) -> None:  # noqa: N802
         app = QApplication.instance()
+        if self.stopper.quitting and not self._leaving and not app.isSavingSession():
+            e.ignore()          # it closes by itself in a moment
+            return
         if not self._leaving and not app.isSavingSession():     # signing out of the system: no questions
             if self.background.closing() != "quit" or (
                     self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec()):
@@ -740,17 +747,6 @@ class MainWindow(FluentWindow):
             return
         self._leaving = True
         self.close()
-
-
-def _end_server(client) -> None:
-    import time
-    try:
-        client.call("quit")
-        until = time.monotonic() + 45
-        while control.find_running() is not None and time.monotonic() < until:
-            time.sleep(0.5)
-    except control.NotRunning:
-        pass
 
 
 def apply_font_scale(app: QApplication, percent) -> None:

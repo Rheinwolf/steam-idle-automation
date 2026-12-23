@@ -4,6 +4,18 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.4.0] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
+
+## [4.3.9] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +6 (`flutter_preview/test/morning_report_test.dart`)
+
 ## [4.3.8] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

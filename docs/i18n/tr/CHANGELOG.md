@@ -9,6 +9,21 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Yeni – Tek düğme her şeyi durdurur
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
+## [4.3.9] – 2026-12-23
+
+### Yeni – Günaydın raporu
+- **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
+- **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
+- **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
+- **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
 ## [4.3.8] – 2026-12-23
 
 ### Yeni – Sıralama avcısı

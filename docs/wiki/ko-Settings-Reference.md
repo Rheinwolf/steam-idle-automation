@@ -37,6 +37,15 @@
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
+| `stop_all_buttons` | `both` | 창의 버튼 (4.4.0): `both` = 둘 다(권장) / `stop` = "모두 중지"만 / `quit` = "모두 중지하고 종료"만 / `none` = 없음(시계 옆 메뉴에는 남음) |
+| `stop_all_hold` | `manual` | 이후 자동 시작: `manual` = 내가 시작할 때까지 쉬기(권장) / `minutes` = 정해진 시간 동안 쉬기 / `none` = 바로 허용(일정이 다시 시작할 수 있음) |
+| `stop_all_hold_minutes` | 60 | 쉬는 시간(분) |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | "모두 중지"가 멈추는 것: `playtime` = 플레이 시간 / `achievements` = 도전 과제 / `free` = Free Packages / `cards` = 트레이딩 카드 / `tools` = 장터, 키, 라이선스 정리 / `events` = 이벤트 도우미 / `pictures` = 상점 이미지 불러오기 / `scans` = 검색(카탈로그, 무료 목록, 가격, 찜 목록) |
+| `stop_all_ask` | `never` | 중지 전에 묻기: `never` = 묻지 않음, 한 번 클릭으로 충분(권장) / `running` = 무언가 실행 중일 때만 / `always` = 항상 |
+| `stop_quit_ask` | `never` | 중지하고 종료하기 전에 묻기: `never` = 묻지 않음, 한 번 클릭으로 충분(권장) / `running` = 무언가 실행 중일 때만 / `always` = 항상 |
+| `stop_quit_wait_seconds` | 15 | 게임이 정상 종료될 때까지 기다리는 초 |
+| `stop_quit_resume` | 켬 | 다음 자동 시작 때 실행 중이던 것을 이어서 하기 |
+| `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
@@ -299,6 +308,15 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |
+| `morning_late_hours` | 6 | PC가 꺼져 있었다면 몇 시간 뒤까지 보낼지 (0 = 정시에만) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 보고서 내용: `hours` = 플레이 시간, `games` = 시간이 가장 많이 늘어난 게임, `free` = 새 무료 게임, `ach` = 새 도전 과제, `errors` = 오류, `now` = 지금 실행 중인 항목, `total` = 총 플레이 시간, `joke` = 마무리 한마디 |
+| `morning_top` | 3 | 한 줄에 표시할 최대 이름 수 |
+| `morning_skip_empty` | 꺼짐 | 아무 일도 없었으면 보내지 않기 |
+| `morning_phone` / `morning_desktop` | 켜짐 / 꺼짐 | 휴대폰으로 알림 / 이 PC에서 알림 |
+| `morning_push_names` | 꺼짐 | 외부 푸시 서버(ntfy)로도 게임 이름 보내기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

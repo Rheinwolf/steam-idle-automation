@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, free_filter as ff, handoff, login_pause, play_detect
+from . import config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
@@ -129,7 +129,7 @@ class ClaimMixin:
     def _renew_login_early(self) -> None:
         """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
         s, old = self.settings, self.settings.free_steam_login_secure
-        if self.held or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
+        if self.held or self.rests() or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
             return
 
         def work() -> None:
@@ -554,6 +554,7 @@ class ClaimRun:
 
     def wait_for_login(self) -> bool:
         """Only Free Packages pauses; it goes on by itself with the next working login (v4.4.3)."""
+        problems.note(problems.LOGIN)
         if self.braked:
             return False            # Steam refuses something else, a new sign-in would not help
         e, t, text = self.e, self.t, self.t("free_login_paused")

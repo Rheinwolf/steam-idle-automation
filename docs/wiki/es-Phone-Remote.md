@@ -74,6 +74,15 @@ Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app grat
 - **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
 - ntfy.sh limita los mensajes por dirección de Internet y día. Detrás de una VPN los compartes con desconocidos. Con una cuenta gratuita de ntfy y su token tienes tu propio cupo.
 
+## Informe de buenos días (4.3.9)
+
+Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos juegos gratis, logros y errores. Lo que pasa por un servidor push ajeno solo contiene números, salvo que permitas allí los nombres de los juegos.
+
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
 ## Steam Deck (4.3.5)
 
 Un plugin para [Decky Loader](https://decky.xyz/) muestra el estado del idle en el modo Juego. La Deck solo mira y da órdenes; el idle sigue ocurriendo en el PC.

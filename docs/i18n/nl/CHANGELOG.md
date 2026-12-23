@@ -9,6 +9,21 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Nieuw – Eén knop stopt alles
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
+## [4.3.9] – 2026-12-23
+
+### Nieuw – Goedemorgenrapport
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nieuw – Ranglijstjager

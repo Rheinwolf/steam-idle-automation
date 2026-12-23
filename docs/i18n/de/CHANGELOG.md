@@ -9,6 +9,21 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Neu – Ein Knopf stoppt alles
+- **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
+- **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
+- **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
+
+## [4.3.9] – 2026-12-23
+
+### Neu – Guten-Morgen-Bericht
+- **Jeden Morgen aufs Handy:** wie viele Stunden seit dem letzten Bericht dazukamen und bei welchen Spielen, neue Gratis-Spiele, Achievements, Fehler und was gerade läuft. Der Bericht kommt in der Handy-App an und zusätzlich über ntfy, wenn Push-Nachrichten eingeschaltet sind.
+- **Nichts zählt doppelt:** Das Programm merkt sich ein Foto deiner Bibliothek und vergleicht am nächsten Morgen. Stopps, Pausen und Updates dazwischen ändern nichts.
+- **Wenig verlässt dein Zuhause:** Was über den ntfy-Server läuft, enthält nur Zahlen. Spielnamen gehen nur dorthin, wenn du das selbst einschaltest.
+- **Du bestimmst:** Uhrzeit und Tage, was drinsteht, wie viele Namen, wie spät er noch kommen darf, wenn der PC aus war, und keine Meldung, wenn nichts passiert ist. Ein Knopf zeigt den Bericht jederzeit.
+
 ## [4.3.8] – 2026-12-23
 
 ### Neu – Ranglisten-Jäger

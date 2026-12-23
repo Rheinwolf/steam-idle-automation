@@ -37,6 +37,15 @@
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
+| `stop_all_buttons` | `both` | 視窗中的按鈕 (4.4.0): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
+| `stop_all_hold` | `manual` | 之後的自動啟動: `manual` = 暫停，直到我手動啟動（建議） / `minutes` = 暫停固定時間 / `none` = 立即允許（排程可能再次啟動） |
+| `stop_all_hold_minutes` | 60 | 暫停分鐘數 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「全部停止」會停止哪些內容: `playtime` = 遊戲時間 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集換式卡牌 / `tools` = 市集、金鑰與授權清理 / `events` = 活動助手 / `pictures` = 載入商店圖片 / `scans` = 搜尋（目錄、免費清單、價格、願望清單） |
+| `stop_all_ask` | `never` | 停止前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_ask` | `never` | 停止並結束前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
+| `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
+| `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
@@ -299,6 +308,15 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
+| `morning_enabled` (4.3.9) | 開 | 早安報告: 傳送報告 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 小時（0–23） / 分鐘（0–59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 傳送日期 |
+| `morning_late_hours` | 6 | 電腦當時關機：最多延後多少小時仍然傳送（0 = 僅準時） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 報告內容: `hours` = 遊玩時數, `games` = 時數最多的遊戲, `free` = 新的免費遊戲, `ach` = 新的成就, `errors` = 錯誤, `now` = 目前正在執行的內容, `total` = 總遊玩時數, `joke` = 結尾一句話 |
+| `morning_top` | 3 | 每行最多顯示的名稱數 |
+| `morning_skip_empty` | 關 | 沒有任何變化時不傳送 |
+| `morning_phone` / `morning_desktop` | 開 / 關 | 傳送到手機 / 在這台電腦上顯示 |
+| `morning_push_names` | 關 | 也透過外部推播伺服器 (ntfy) 傳送遊戲名稱 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

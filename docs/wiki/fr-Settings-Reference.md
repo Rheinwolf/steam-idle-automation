@@ -37,6 +37,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |
 | `remember_window` | activé | rouvrir sur le même écran, au même endroit et à la même taille, agrandie/plein écran comme la dernière fois |
+| `stop_all_buttons` | `both` | Boutons dans la fenêtre (4.4.0): `both` = Les deux (recommandé) / `stop` = Seulement « Tout arrêter » / `quit` = Seulement « Tout arrêter et quitter » / `none` = Aucun (restent dans le menu près de l'horloge) |
+| `stop_all_hold` | `manual` | Démarrages automatiques ensuite: `manual` = Suspendus jusqu'à ce que je lance quelque chose (recommandé) / `minutes` = Suspendus pendant un temps fixe / `none` = Autorisés tout de suite (un planning peut relancer) |
+| `stop_all_hold_minutes` | 60 | Minutes de pause |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Ce que « Tout arrêter » arrête: `playtime` = Temps de jeu / `achievements` = Succès / `free` = Free Packages / `cards` = Cartes à échanger / `tools` = Marché, clés et nettoyage des licences / `events` = Assistant d'événements / `pictures` = Chargement des images du magasin / `scans` = Recherches (catalogue, liste gratuite, prix, liste de souhaits) |
+| `stop_all_ask` | `never` | Demander avant d'arrêter: `never` = Jamais, un clic suffit (recommandé) / `running` = Seulement si quelque chose est en cours / `always` = Toujours |
+| `stop_quit_ask` | `never` | Demander avant d'arrêter et de quitter: `never` = Jamais, un clic suffit (recommandé) / `running` = Seulement si quelque chose est en cours / `always` = Toujours |
+| `stop_quit_wait_seconds` | 15 | Secondes laissées aux jeux pour se fermer proprement |
+| `stop_quit_resume` | activé | Le prochain démarrage automatique reprend ce qui tournait |
+| `stop_quit_server` | activé | Arrêter aussi un mode serveur en arrière-plan |
 | `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
@@ -299,6 +308,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
+| `morning_enabled` (4.3.9) | activé | Rapport du matin: Envoyer le rapport |
+| `morning_hour` / `morning_minute` | 8 / 0 | Heure (0–23) / Minute (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | Ces jours-là |
+| `morning_late_hours` | 6 | PC éteint : envoyer encore jusqu'à ce nombre d'heures plus tard (0 = uniquement à l'heure) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Contenu: `hours` = Heures jouées, `games` = Jeux avec le plus d'heures, `free` = Nouveaux jeux gratuits, `ach` = Nouveaux succès, `errors` = Erreurs, `now` = Ce qui tourne en ce moment, `total` = Temps de jeu total, `joke` = Un mot de la fin |
+| `morning_top` | 3 | Nombre maximal de noms par ligne |
+| `morning_skip_empty` | désactivé | Ne rien envoyer s'il ne s'est rien passé |
+| `morning_phone` / `morning_desktop` | activé / désactivé | Message sur le téléphone / Message sur ce PC |
+| `morning_push_names` | désactivé | Envoyer aussi les noms des jeux par le serveur push externe (ntfy) |
 
 ## Assistants IA (MCP)
 | Clé | Défaut | Signification |

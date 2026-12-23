@@ -24,6 +24,7 @@ import 'account_switch.dart';
 import 'event_helper.dart';
 import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
+import 'morning_report.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -33,6 +34,7 @@ import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
 import 'rank_hunter.dart';
 import 'slot_share.dart';
+import 'stop_all.dart';
 import 'tripwire.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
@@ -115,6 +117,7 @@ class AppConfig {
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.tripwire = kTripDefaults,
+    this.stopOptions = kStopDefaults,
     this.familyOptions = kFamilyDefaults,
     this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
@@ -170,6 +173,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.morning,
     this.push = const {},
     this.media,
     this.steamLibrary = 'steamclient',
@@ -356,6 +360,9 @@ class AppConfig {
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
 
+  /// v4.4.0: "Stop everything" (`stop_all_*`, `stop_quit_*`, see stop_all.dart).
+  final Map<String, Object> stopOptions;
+
   /// v4.3.7: the tripwire for the playtime (see tripwire.dart; same keys as Python).
   final Map<String, Object> tripwire;
 
@@ -471,6 +478,9 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
+  final MrOptions? morning;
 
   /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
@@ -899,6 +909,7 @@ class ConfigStore {
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             tripwire: normalizeTripwire(raw),
+            stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),
             licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),
@@ -953,6 +964,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',

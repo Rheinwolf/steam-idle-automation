@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+from typing import Any, Callable
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
@@ -111,18 +112,23 @@ class FilterPanel(SidePanel):
         self._number(fold, "free_live_recheck_hours", "fl_recheck", free_live.RECHECK_HOURS_MAX, low=1)
         self._number(fold, "free_live_keep_days", "fl_keep", free_live.KEEP_DAYS_MAX, low=1)
         self._check(fold, "free_live_catalog", "fl_catalog")
-        self.live_btn = self._button(fold, "fl_now", lambda: self.free.live.look_now(), FIF.SEARCH)
+        self.live_btn = self._button(fold, "fl_now", lambda: self._by_hand(self.free.live.look_now), FIF.SEARCH)
 
         fold = self._fold("watch", name_of(t, "free_watch"))
         self._number(fold, "free_watch_hours", "free_watch_hours_off", free_watch.WATCH_HOURS_MAX)
         self._check(fold, "free_watch_claim", "free_watch_claim")
-        self.watch_btn = self._button(fold, "free_watch_now", lambda: self.free.watch_now(), FIF.SEARCH)
+        self.watch_btn = self._button(fold, "free_watch_now", lambda: self._by_hand(self.free.watch_now), FIF.SEARCH)
 
         fold = self._fold("play", name_of(t, "ff_pause"))
         self._check(fold, "free_pause_when_playing", "ff_pause_when")
         self._number(fold, "free_pause_resume_minutes", "ff_pause_resume", ff.MAX_RESUME_MINUTES)
 
     # -- values ----------------------------------------------------------------------------------------
+    def _by_hand(self, look: Callable[[], Any]) -> None:
+        """v4.4.0: a look asked for by hand ends the rest after "Stop everything"."""
+        self.win.live.post(lambda: self.win.live.engine.by_hand("free"))
+        look()
+
     def sync(self) -> None:
         super().sync()
         tags, s = self.win.live.engine.tags, self.s

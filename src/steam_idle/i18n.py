@@ -3430,6 +3430,14 @@ from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
 for _lang, _texts in _EVENT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.3.9: the good-morning report, also in its own file (all 17 languages)
+from .i18n_morning import TEXTS as _MORNING_TEXTS  # noqa: E402
+
+for _lang, _texts in _MORNING_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+    for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
+        TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
+
 # v4.0.6: screenshots and Workshop, also in their own file (all 17 languages)
 from .i18n_media import TEXTS as _MEDIA_TEXTS  # noqa: E402
 
@@ -3593,6 +3601,12 @@ for _lang, _texts in _TRADE_TEXTS.items():
 from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRIPWIRE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.0: stop everything, also in their own file (all 17 languages)
+from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+
+for _lang, _texts in _STOP_ALL_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)

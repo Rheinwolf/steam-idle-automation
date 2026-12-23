@@ -37,6 +37,15 @@
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `stop_all_buttons` | `both` | ウィンドウ内のボタン (4.4.0): `both` = 両方（推奨） / `stop` = 「すべて停止」のみ / `quit` = 「すべて停止して終了」のみ / `none` = なし（時計横のメニューには残ります） |
+| `stop_all_hold` | `manual` | その後の自動開始: `manual` = 自分で開始するまで休止（推奨） / `minutes` = 一定時間休止 / `none` = すぐに許可（スケジュールが再開することがあります） |
+| `stop_all_hold_minutes` | 60 | 休止する分数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「すべて停止」の対象: `playtime` = プレイ時間 / `achievements` = 実績 / `free` = Free Packages / `cards` = トレーディングカード / `tools` = マーケット、キー、ライセンス整理 / `events` = イベントヘルパー / `pictures` = ストア画像の読み込み / `scans` = 検索（カタログ、無料リスト、価格、ウィッシュリスト） |
+| `stop_all_ask` | `never` | 停止前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_ask` | `never` | 停止して終了する前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
+| `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
+| `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
@@ -299,6 +308,15 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
+| `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |
+| `morning_late_hours` | 6 | PCがオフだった場合、何時間後まで送るか（0 = 定刻のみ） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | レポートの内容: `hours` = プレイ時間, `games` = 時間が最も増えたゲーム, `free` = 新しい無料ゲーム, `ach` = 新しい実績, `errors` = エラー, `now` = 現在実行中のもの, `total` = 合計プレイ時間, `joke` = 最後のひとこと |
+| `morning_top` | 3 | 1行に表示する名前の最大数 |
+| `morning_skip_empty` | オフ | 何も起きなかったときは送らない |
+| `morning_phone` / `morning_desktop` | オン / オフ | スマホに通知 / このPCに通知 |
+| `morning_push_names` | オフ | 外部のプッシュサーバー（ntfy）にもゲーム名を送る |
 
 ## AIアシスタント（MCP）
 | キー | 初期値 | 意味 |

@@ -37,6 +37,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
+| `stop_all_buttons` | `both` | Przyciski w oknie (4.4.0): `both` = Oba (zalecane) / `stop` = Tylko „Zatrzymaj wszystko” / `quit` = Tylko „Zatrzymaj wszystko i zakończ” / `none` = Żadne (zostają w menu obok zegara) |
+| `stop_all_hold` | `manual` | Automatyczne starty potem: `manual` = Wstrzymane, aż coś uruchomię (zalecane) / `minutes` = Wstrzymane na określony czas / `none` = Od razu dozwolone (harmonogram może znów ruszyć) |
+| `stop_all_hold_minutes` | 60 | Minuty przerwy |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Co zatrzymuje „Zatrzymaj wszystko”: `playtime` = Czas gry / `achievements` = Osiągnięcia / `free` = Free Packages / `cards` = Karty kolekcjonerskie / `tools` = Rynek, klucze i porządkowanie licencji / `events` = Pomocnik wydarzeń / `pictures` = Wczytywanie obrazów sklepu / `scans` = Wyszukiwania (katalog, lista darmowych, ceny, lista życzeń) |
+| `stop_all_ask` | `never` | Pytaj przed zatrzymaniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_ask` | `never` | Pytaj przed zatrzymaniem i zakończeniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_wait_seconds` | 15 | Sekundy na poprawne zamknięcie gier |
+| `stop_quit_resume` | wł. | Następny autostart wznowi to, co działało |
+| `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
@@ -299,6 +308,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `morning_enabled` (4.3.9) | wł. | Poranny raport: Wysyłaj raport |
+| `morning_hour` / `morning_minute` | 8 / 0 | Godzina (0–23) / Minuta (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | W te dni |
+| `morning_late_hours` | 6 | PC był wyłączony: wyślij jeszcze do tylu godzin później (0 = tylko punktualnie) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Co zawiera: `hours` = Rozegrane godziny, `games` = Gry z największą liczbą godzin, `free` = Nowe darmowe gry, `ach` = Nowe osiągnięcia, `errors` = Błędy, `now` = Co teraz działa, `total` = Łączny czas gry, `joke` = Puenta na koniec |
+| `morning_top` | 3 | Najwięcej nazw w wierszu |
+| `morning_skip_empty` | wył. | Nie wysyłaj nic, gdy nic się nie wydarzyło |
+| `morning_phone` / `morning_desktop` | wł. / wył. | Wiadomość na telefon / Wiadomość na tym PC |
+| `morning_push_names` | wył. | Wysyłaj także nazwy gier przez obcy serwer push (ntfy) |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |

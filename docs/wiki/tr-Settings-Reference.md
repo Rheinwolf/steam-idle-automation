@@ -37,6 +37,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
+| `stop_all_buttons` | `both` | Penceredeki düğmeler (4.4.0): `both` = İkisi de (önerilen) / `stop` = Yalnızca "Her şeyi durdur" / `quit` = Yalnızca "Her şeyi durdur ve çık" / `none` = Hiçbiri (saatin yanındaki menüde kalır) |
+| `stop_all_hold` | `manual` | Sonrasında otomatik başlatmalar: `manual` = Ben bir şey başlatana kadar beklesin (önerilen) / `minutes` = Belirli bir süre beklesin / `none` = Hemen serbest (bir zamanlama yeniden başlatabilir) |
+| `stop_all_hold_minutes` | 60 | Bekleme dakikası |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | "Her şeyi durdur" neyi durdurur: `playtime` = Oyun süresi / `achievements` = Başarımlar / `free` = Free Packages / `cards` = Takas kartları / `tools` = Pazar, anahtarlar ve lisans temizliği / `events` = Etkinlik yardımcısı / `pictures` = Mağaza resimlerinin yüklenmesi / `scans` = Aramalar (katalog, ücretsiz liste, fiyatlar, istek listesi) |
+| `stop_all_ask` | `never` | Durdurmadan önce sor: `never` = Asla, tek tık yeter (önerilen) / `running` = Yalnızca bir şey çalışıyorsa / `always` = Her zaman |
+| `stop_quit_ask` | `never` | Durdurup çıkmadan önce sor: `never` = Asla, tek tık yeter (önerilen) / `running` = Yalnızca bir şey çalışıyorsa / `always` = Her zaman |
+| `stop_quit_wait_seconds` | 15 | Oyunların düzgün kapanması için saniye |
+| `stop_quit_resume` | açık | Sonraki otomatik başlatma çalışanlara devam eder |
+| `stop_quit_server` | açık | Arka plandaki sunucu modunu da kapat |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
@@ -299,6 +308,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `morning_enabled` (4.3.9) | açık | Günaydın raporu: Raporu gönder |
+| `morning_hour` / `morning_minute` | 8 / 0 | Saat (0–23) / Dakika (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | Şu günlerde |
+| `morning_late_hours` | 6 | Bilgisayar kapalıydı: en fazla bu kadar saat sonra yine de gönder (0 = yalnızca zamanında) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | İçinde ne var: `hours` = Oynanan saatler, `games` = En çok saat alan oyunlar, `free` = Yeni ücretsiz oyunlar, `ach` = Yeni başarımlar, `errors` = Hatalar, `now` = Şu anda ne çalışıyor, `total` = Toplam oynama süresi, `joke` = Sonda bir espri |
+| `morning_top` | 3 | Satır başına en fazla ad |
+| `morning_skip_empty` | kapalı | Hiçbir şey olmadıysa gönderme |
+| `morning_phone` / `morning_desktop` | açık / kapalı | Telefona mesaj / Bu bilgisayarda mesaj |
+| `morning_push_names` | kapalı | Oyun adlarını da yabancı push sunucusu (ntfy) üzerinden gönder |
 
 ## Yapay zekâ asistanları (MCP)
 | Anahtar | Varsayılan | Anlamı |

@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, licence, price_target, refund_guard, slot_share, unlock_pacing
+from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -807,6 +807,15 @@ class Scheduler:
         )
         self._thread.start()
 
+    def ask_stop(self) -> None:
+        """Only ask, wait for nobody; :meth:`stop` is still needed afterwards."""
+        self._stop.set()
+        self._wake.set()
+        with self._lock:
+            jobs = list(self.jobs)
+        for job in jobs:
+            job.request_stop()
+
     def stop(self, wait: float = 15.0) -> None:
         """Ask every worker to shut down cleanly; kill whatever is left after ``wait``."""
         dlog_info("sched", f"Scheduler stop requested mode={self.mode} active_jobs={len(self.jobs)} pending={len(self.pending)}")
@@ -1430,6 +1439,8 @@ class Scheduler:
                 self._requeue.discard(job.game.appid)
                 self._lent.discard(job.game.appid)
                 self.history.append((job.game.name, job.final_status or "error", detail))
+                if (job.final_status or "error") == "error":
+                    problems.note(problems.GAME, job.game.name)
                 if job.final_status == "finished":
                     self.finished += 1
                     if self.on_job_done is not None:
