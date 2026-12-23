@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Añadido – Conectar tu antigua carpeta de datos, como una biblioteca de Steam
+- **Windows nuevo, todo sigue ahí:** en los ajustes, grupo Carpetas, pulsa *Conectar una carpeta existente* y elige la carpeta que usabas antes, por ejemplo en un disco externo. El programa reconoce ajustes, listas, cachés e imágenes de la tienda, muestra lo que ha encontrado y usa esa carpeta desde entonces. También funciona al mudarte a una carpeta que ya contiene datos. En todas las ventanas, incluida la clásica.
+- **Fusionado, no sobrescrito:** lo que el programa recién instalado haya reunido se suma a los datos antiguos. Las listas se unen, el tiempo de juego nunca se cuenta dos veces, en precios y otras respuestas guardadas vale la más nueva, en imágenes la más grande. La versión antigua de cada lista cambiada queda en la carpeta `_before_merge …`, y si algo falla todo queda como antes. En *Avanzado* eliges qué ajustes cuentan.
+- **Conviene saber:** las claves y los inicios de sesión están cifrados con la clave del Windows antiguo. El programa te dice cuáles debes introducir de nuevo; un paquete de traslado (`.siapack`) de entonces los recupera. Si la carpeta pertenece a otra cuenta de Steam, sus listas se guardan para esa cuenta y nunca se mezclan con las tuyas.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corregido – Progreso al mover carpetas y ventanas en su sitio

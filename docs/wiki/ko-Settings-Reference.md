@@ -229,6 +229,7 @@
 | `log_dir` | 비어 있음 | 로그 파일 전용 폴더; 비어 있음 = 데이터 폴더 (4.2.6) |
 | `move_compare` | `content` | 옮긴 복사본의 비교 방법: `content`(내용) 또는 `size`(크기) (4.2.6) |
 | `move_originals` | `delete` | 이동 후 원본: `delete`(삭제) 또는 `keep`(유지) (4.2.6) |
+| `connect_settings` | `old` | 예전 폴더를 연결할 때 어느 쪽 설정을 쓸지: `old`(폴더의 설정) 또는 `new`(이 PC의 설정) (4.5.8) |
 | `achievements_order` | `progress` | 순서 |
 
 ## Free Packages

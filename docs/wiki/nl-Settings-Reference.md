@@ -229,6 +229,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `log_dir` | leeg | eigen map voor de logbestanden; leeg = gegevensmap (4.2.6) |
 | `move_compare` | `content` | hoe een verplaatste kopie wordt vergeleken: `content` (inhoud) of `size` (grootte) (4.2.6) |
 | `move_originals` | `delete` | originelen na het verplaatsen: `delete` (wissen) of `keep` (bewaren) (4.2.6) |
+| `connect_settings` | `old` | wiens instellingen gelden bij het verbinden van een oude map: `old` (die van de map) of `new` (die van deze pc) (4.5.8) |
 | `achievements_order` | `progress` | volgorde |
 
 ## Free Packages

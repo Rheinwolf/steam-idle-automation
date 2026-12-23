@@ -229,6 +229,7 @@
 | `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (4.2.6) |
 | `move_compare` | `content` | 移动后的副本如何比较：`content`（内容）或 `size`（大小） (4.2.6) |
 | `move_originals` | `delete` | 移动后的原文件：`delete`（删除）或 `keep`（保留） (4.2.6) |
+| `connect_settings` | `old` | 连接旧文件夹时以哪一方的设置为准：`old`（文件夹中的）或 `new`（这台电脑的） (4.5.8) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages

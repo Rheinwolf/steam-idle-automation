@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 4.5.4 | Winkelzoeker voor goedkope gamepakketten met de prijs per nieuwe game; aangevinkte games gaan samen in het Steam-winkelwagentje | ✅ |
 | 4.5.5 | Steam Ladder in de ranglijstjager: je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt | ✅ |
 | 4.5.6 | Mappen verplaatsen: de balk loopt steeds mee; vensters openen waar het programma is; volledige wijzigingen offline | ✅ |
+| 4.5.8 | Oude gegevensmap verbinden na een nieuwe Windows: herkend en samengevoegd, niets wordt overschreven | ✅ |
 
 ## Community
 

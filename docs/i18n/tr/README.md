@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 4.5.4 | Yeni oyun başına fiyatla ucuz oyun paketi araması; işaretli oyunlar birlikte Steam sepetine gider | ✅ |
 | 4.5.5 | Sıralama avcısında Steam Ladder: dünyadaki, bölgedeki ve ülkedeki yerin ve sırada kimi geçeceğin | ✅ |
 | 4.5.6 | Klasör taşıma: çubuk sürekli ilerler; pencereler programın olduğu yerde açılır; tüm değişiklik günlüğü çevrimdışı | ✅ |
+| 4.5.8 | Yeni Windows sonrası eski veri klasörünü bağlama: tanınır ve birleştirilir, hiçbir şeyin üzerine yazılmaz | ✅ |
 
 ## Topluluk
 

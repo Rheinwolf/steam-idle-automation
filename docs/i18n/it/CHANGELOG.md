@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Aggiunto – Collegare la vecchia cartella dei dati, come una libreria di Steam
+- **Windows nuovo, tutto ancora lì:** nelle impostazioni, gruppo Cartelle, premi *Collega una cartella esistente* e scegli la cartella usata prima, per esempio su un disco esterno. Il programma riconosce impostazioni, elenchi, cache e immagini del negozio, mostra che cosa ha trovato e da quel momento usa quella cartella. Funziona anche quando ti sposti in una cartella che contiene già dati. In tutte le finestre, compresa quella classica.
+- **Unito, non sovrascritto:** ciò che il programma appena installato ha raccolto si aggiunge ai vecchi dati. Gli elenchi vengono uniti, il tempo di gioco non conta mai due volte, per i prezzi e le altre risposte in cache vale la più recente, per le immagini la più grande. La vecchia versione di ogni elenco modificato resta nella cartella `_before_merge …`, e se qualcosa va storto tutto resta come prima. In *Avanzate* scegli quali impostazioni contano.
+- **Buono a sapersi:** chiavi e accessi sono cifrati con la chiave del vecchio Windows. Il programma ti dice quali inserire di nuovo; un pacchetto di trasferimento (`.siapack`) di allora li riporta. Se la cartella appartiene a un altro account Steam, i suoi elenchi vengono riposti per quell'account e mai mescolati con i tuoi.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corretto – Avanzamento dello spostamento cartelle e finestre al posto giusto

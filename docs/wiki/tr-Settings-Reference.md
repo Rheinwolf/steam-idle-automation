@@ -229,6 +229,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (4.2.6) |
 | `move_compare` | `content` | taşınan kopya nasıl karşılaştırılır: `content` (içerik) veya `size` (boyut) (4.2.6) |
 | `move_originals` | `delete` | taşımadan sonra asıllar: `delete` (sil) veya `keep` (sakla) (4.2.6) |
+| `connect_settings` | `old` | eski bir klasör bağlanırken kimin ayarları geçerli: `old` (klasörünki) veya `new` (bu PC'ninki) (4.5.8) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

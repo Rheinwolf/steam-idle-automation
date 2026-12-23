@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Eklendi – Eski veri klasörünü bir Steam kitaplığı gibi bağlama
+- **Yeni Windows, her şey yerinde:** ayarlarda Klasörler grubunda *Var olan klasörü bağla* düğmesine basın ve daha önce kullandığınız klasörü seçin, örneğin harici bir diskte. Program ayarları, listeleri, önbellekleri ve mağaza resimlerini tanır, ne bulduğunu gösterir ve o andan sonra bu klasörü kullanır. İçinde zaten veri olan bir klasöre taşınırken de çalışır. Klasik pencere dahil tüm pencerelerde.
+- **Üzerine yazılmaz, birleştirilir:** yeni kurulan programın o ana kadar topladıkları eski verilere eklenir. Listeler birleştirilir, oynama süresi asla iki kez sayılmaz, fiyatlarda ve önbellekteki diğer yanıtlarda yenisi, resimlerde büyüğü geçerlidir. Değişen her listenin eski hâli `_before_merge …` klasöründe kalır ve bir şey ters giderse her şey eskisi gibi olur. *Gelişmiş* bölümünde kimin ayarlarının geçerli olacağını seçersiniz.
+- **Bilmekte fayda var:** anahtarlar ve oturumlar eski Windows'un anahtarıyla şifrelenmiştir. Program hangilerini yeniden girmeniz gerektiğini söyler; o zamandan kalma bir taşıma paketi (`.siapack`) onları geri getirir. Klasör başka bir Steam hesabına aitse listeleri o hesap için saklanır ve sizinkilerle asla karışmaz.
+
 ## [4.5.6] – 2026-12-23
 
 ### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler

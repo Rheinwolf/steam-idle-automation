@@ -229,6 +229,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `log_dir` | vide | dossier propre aux journaux ; vide = dossier de données (4.2.6) |
 | `move_compare` | `content` | comparaison d'une copie déplacée : `content` (contenu) ou `size` (taille) (4.2.6) |
 | `move_originals` | `delete` | originaux après un déplacement : `delete` (supprimer) ou `keep` (garder) (4.2.6) |
+| `connect_settings` | `old` | quels paramètres comptent quand on connecte un ancien dossier : `old` (ceux du dossier) ou `new` (ceux de ce PC) (4.5.8) |
 | `achievements_order` | `progress` | ordre |
 
 ## Free Packages

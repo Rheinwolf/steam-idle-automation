@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Toegevoegd – Je oude gegevensmap verbinden, zoals een Steam-bibliotheek
+- **Nieuwe Windows, alles is er nog:** klik in de instellingen, groep Mappen, op *Bestaande map koppelen* en kies de map die je eerder gebruikte, bijvoorbeeld op een externe schijf. Het programma herkent instellingen, lijsten, caches en winkelafbeeldingen, laat zien wat het heeft gevonden en gebruikt die map vanaf dan. Dat werkt ook als je verhuist naar een map waar al gegevens in staan. In alle vensters, ook in het klassieke.
+- **Samengevoegd, niet overschreven:** wat het verse programma tot dan toe heeft verzameld, komt bij de oude gegevens. Lijsten worden verenigd, speeltijd telt nooit dubbel, bij prijzen en andere bewaarde antwoorden geldt de nieuwste, bij afbeeldingen de grootste. De oude versie van elke gewijzigde lijst blijft in de map `_before_merge …`, en als er iets misgaat, is alles zoals voorheen. Onder *Geavanceerd* kies je wiens instellingen gelden.
+- **Goed om te weten:** sleutels en aanmeldingen zijn versleuteld met de sleutel van de oude Windows. Het programma zegt welke je opnieuw moet invoeren; een verhuispakket (`.siapack`) van toen brengt ze terug. Hoort de map bij een ander Steam-account, dan worden die lijsten voor dat account bewaard en nooit met de jouwe gemengd.
+
 ## [4.5.6] – 2026-12-23
 
 ### Opgelost – Voortgang bij het verplaatsen van mappen, vensters op de juiste plek

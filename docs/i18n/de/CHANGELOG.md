@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Neu – Alten Datenordner verbinden, wie eine Steam-Bibliothek
+- **Neues Windows, alles noch da:** In den Einstellungen in der Gruppe Ordner auf *Vorhandenen Ordner verbinden* drücken und den bisherigen Ordner wählen, zum Beispiel auf einer externen Festplatte. Das Programm erkennt Einstellungen, Listen, Caches und Store-Bilder, zeigt, was es gefunden hat, und benutzt den Ordner ab dann. Das geht auch, wenn du in einen Ordner umziehst, in dem schon Daten liegen. In allen Fenstern, auch im klassischen.
+- **Zusammengeführt statt überschrieben:** Was das frische Programm bis dahin gesammelt hat, kommt zu den alten Daten dazu. Listen werden vereint, Spielzeit zählt nie doppelt, bei Preisen und anderen gemerkten Antworten gilt die neuere, bei Bildern das größere. Die alte Fassung jeder geänderten Liste bleibt im Ordner `_before_merge …`, und wenn etwas schiefgeht, ist alles wie vorher. Unter *Erweitert* wählst du, wessen Einstellungen zählen.
+- **Gut zu wissen:** Schlüssel und Anmeldungen sind mit dem Schlüssel des alten Windows verschlüsselt. Das Programm sagt dir, welche du neu eingeben musst; ein Umzugspaket (`.siapack`) von damals bringt sie zurück. Gehört der Ordner zu einem anderen Steam-Konto, werden dessen Listen für dieses Konto abgelegt und nie mit deinen vermischt.
+
 ## [4.5.6] – 2026-12-23
 
 ### Behoben – Fortschritt beim Ordner-Umzug, Pop-ups am richtigen Platz

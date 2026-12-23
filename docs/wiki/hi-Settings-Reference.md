@@ -229,6 +229,7 @@
 | `log_dir` | खाली | लॉग फ़ाइलों का अलग फ़ोल्डर; खाली = डेटा फ़ोल्डर (4.2.6) |
 | `move_compare` | `content` | ले जाई गई कॉपी की तुलना: `content` (सामग्री) या `size` (आकार) (4.2.6) |
 | `move_originals` | `delete` | ले जाने के बाद मूल फ़ाइलें: `delete` (हटाएँ) या `keep` (रखें) (4.2.6) |
+| `connect_settings` | `old` | पुराना फ़ोल्डर जोड़ते समय किसकी सेटिंग्स मानी जाएँ: `old` (फ़ोल्डर की) या `new` (इस PC की) (4.5.8) |
 | `achievements_order` | `progress` | क्रम |
 
 ## Free Packages

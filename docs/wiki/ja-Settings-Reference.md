@@ -229,6 +229,7 @@
 | `log_dir` | 空 | ログファイル用のフォルダー。空 = データフォルダー (4.2.6) |
 | `move_compare` | `content` | 移動したコピーの比較方法：`content`（内容）または `size`（サイズ） (4.2.6) |
 | `move_originals` | `delete` | 移動後の元ファイル：`delete`（削除）または `keep`（残す） (4.2.6) |
+| `connect_settings` | `old` | 以前のフォルダーを接続するとき、どちらの設定を使うか：`old`（フォルダーの設定）または `new`（この PC の設定） (4.5.8) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages
