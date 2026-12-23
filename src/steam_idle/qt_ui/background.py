@@ -25,6 +25,8 @@ from ..tray_info import mode_lines, panel_position, summary_line
 from .common import ask, mnemonic_safe, plain
 
 STATUS_MS = 3000
+STATUS_MS_OPEN = 10_000            # while the window itself shows everything
+RETRY_MS = 15_000
 PANEL_WIDTH = 380
 REOPEN_SECONDS = 0.3        # the click that closed the overview must not open it again
 STATE_COLORS = {"running": "#6ccb5f", "standby": "#f0b429", "off": "#8a8a8a"}
@@ -179,6 +181,8 @@ class Background(QObject):
         self._menu = QMenu(win)
         self._timer = QTimer(self, interval=STATUS_MS)
         self._timer.timeout.connect(self.ask_status)
+        self._retry = QTimer(self, interval=RETRY_MS)
+        self._retry.timeout.connect(self.sync)
         QShortcut(QKeySequence(Qt.Key.Key_F11), win, self.toggle_fullscreen)
         win.installEventFilter(self)
 
@@ -235,9 +239,13 @@ class Background(QObject):
         return QSystemTrayIcon.isSystemTrayAvailable()
 
     def sync(self) -> None:
-        """Show the icon while it is useful, remove it otherwise."""
+        """Show the icon while it is wanted, remove it otherwise."""
         s = self.win.settings
-        wanted = (s.close_action == "tray" or s.minimize_to_tray or self.hidden) and self.possible()
+        wanted = s.tray_always or s.close_action == "tray" or s.minimize_to_tray or self.hidden
+        if wanted and self.icon is None and not self.possible():
+            self._retry.start()         # right after signing in the taskbar may not be there yet
+            return
+        self._retry.stop()
         if wanted and self.icon is None:
             self.icon = QSystemTrayIcon(QGuiApplication.windowIcon(), self)
             self.icon.setToolTip(f"{plain(self.t('title'))} v{__version__}")
@@ -250,9 +258,11 @@ class Background(QObject):
             self.ask_status()
         elif not wanted and self.icon is not None:
             self.remove_icon()
+        self._timer.setInterval(STATUS_MS if self.hidden else STATUS_MS_OPEN)
 
     def remove_icon(self) -> None:
         self._timer.stop()
+        self._retry.stop()
         icon, self.icon = self.icon, None
         if icon is not None:
             icon.hide()

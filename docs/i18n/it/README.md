@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 1.8.4 | I nuovi pacchetti gratuiti arrivano in diretta dall'elenco delle modifiche di Steam e passano in testa alla coda | ✅ |
 | 1.8.5 | Gli aggiornamenti possono annunciarsi via push invece di essere cercati; l'orario fisso di ricerca non c'è più | ✅ |
 | 1.8.6 | Dopo un aggiornamento la finestra torna ingrandita e sul suo monitor, anche se era ridotta a icona | ✅ |
+| 1.8.7 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 
 ## Comunità
 

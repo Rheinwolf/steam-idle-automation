@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 1.8.4 | Nieuwe gratis pakketten komen live uit Steams lijst met wijzigingen en staan vooraan in de rij | ✅ |
 | 1.8.5 | Updates kunnen zich via push melden in plaats van gezocht te worden; het vaste zoektijdstip is weg | ✅ |
 | 1.8.6 | Na een update komt het venster gemaximaliseerd en op zijn monitor terug, ook als het geminimaliseerd was | ✅ |
+| 1.8.7 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
 
 ## Community
 

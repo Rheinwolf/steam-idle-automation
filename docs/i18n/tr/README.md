@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 1.8.4 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
 | 1.8.5 | Güncellemeler aranmak yerine push ile bildirilebilir; sabit arama saati kaldırıldı | ✅ |
 | 1.8.6 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
+| 1.8.7 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
 
 ## Topluluk
 

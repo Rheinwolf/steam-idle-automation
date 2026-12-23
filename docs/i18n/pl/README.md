@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 1.8.4 | Nowe darmowe pakiety przychodzą na żywo z listy zmian Steam i trafiają na początek kolejki | ✅ |
 | 1.8.5 | Aktualizacje mogą zgłaszać się przez push zamiast być wyszukiwane; stała godzina wyszukiwania zniknęła | ✅ |
 | 1.8.6 | Po aktualizacji okno wraca zmaksymalizowane i na swoim monitorze, nawet jeśli było zminimalizowane | ✅ |
+| 1.8.7 | Ikona obok zegara jest widoczna, dopóki program działa | ✅ |
 
 ## Społeczność
 

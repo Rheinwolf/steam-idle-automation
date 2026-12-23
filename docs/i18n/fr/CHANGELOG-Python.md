@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.8.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [1.8.6] – 2026-12-23
 
 ### Corrigé – La fenêtre reste sur son écran

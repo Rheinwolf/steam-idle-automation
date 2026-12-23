@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 1.8.4 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
 | 1.8.5 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
 | 1.8.6 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
+| 1.8.7 | The icon next to the clock is there as long as the program runs | ✅ |
 
 ## For developers
 

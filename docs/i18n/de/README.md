@@ -307,6 +307,7 @@ steam-idle serve playtime
 | 1.8.4 | Neue Gratis-Pakete kommen live aus Steams Änderungsliste und stehen ganz vorn in der Schlange | ✅ |
 | 1.8.5 | Updates können sich per Push melden, statt gesucht zu werden; die feste Such-Uhrzeit ist weg | ✅ |
 | 1.8.6 | Nach einem Update kommt das Fenster maximiert und auf seinem Monitor zurück, auch wenn es minimiert war | ✅ |
+| 1.8.7 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
 
 ## Community
 

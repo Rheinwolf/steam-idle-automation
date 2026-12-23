@@ -16,6 +16,8 @@ On macOS and Linux :func:`is_supported` is False and the app falls back to minim
 from __future__ import annotations
 
 import ctypes
+import itertools
+import os
 import sys
 import threading
 from dataclasses import dataclass
@@ -33,6 +35,7 @@ WM_LBUTTONDBLCLK = 0x0203
 WM_RBUTTONUP = 0x0205
 WM_CONTEXTMENU = 0x007B
 WM_TRAY = WM_USER + 20            # our own "something happened at the icon" message
+WM_CHECK = WM_USER + 21           # "is the icon still there?", see TrayIcon.check
 NIN_BALLOONUSERCLICK = WM_USER + 5
 
 NIM_ADD, NIM_MODIFY, NIM_DELETE = 0, 1, 2
@@ -47,6 +50,7 @@ IDI_APPLICATION = 32512
 TIP_MAX = 127                     # szTip holds 128 WCHARs including the terminator
 INFO_MAX = 255
 TITLE_MAX = 63
+TASKBAR_SETTINGS = "ms-settings:taskbar"     # documented address of that page in the Windows settings
 
 
 def is_supported() -> bool:
@@ -167,6 +171,20 @@ def _api():  # pragma: no cover - Windows only
     return user32, shell32, kernel32
 
 
+def open_taskbar_settings() -> None:
+    """Only the user can bring an icon out from behind the ^ arrow; this opens the page for it."""
+    os.startfile(TASKBAR_SETTINGS)  # type: ignore[attr-defined]
+
+
+def refresh_pause(cost: float, hidden: bool) -> float:
+    """Seconds until menu and tooltip are refreshed again. ``cost``: how long that held up the program.
+
+    A big library costs a tenth of a second, which would be felt in an open window. That window
+    shows the numbers itself, so there the icon has time.
+    """
+    return min(30.0, max(3.0, cost * 100)) if hidden else 30.0
+
+
 class TrayIcon:
     """The notification-area icon. Create, :meth:`start`, then :meth:`stop` on exit.
 
@@ -175,7 +193,7 @@ class TrayIcon:
     menu entry is picked. Both must only hand the work over to the GUI thread.
     """
 
-    _CLASS = "SteamIdleAutomationTray"
+    _numbers = itertools.count(1)
 
     def __init__(self, tooltip: str, icon_path: Optional[Path],
                  on_click: Callable[[str, int, int], None],
@@ -186,6 +204,8 @@ class TrayIcon:
         self._on_action = on_action
         self._menu: list[MenuItem] = []
         self._lock = threading.Lock()
+        # One window class per icon: a shared one would send the messages of a second icon to the first.
+        self._CLASS = f"SteamIdleAutomationTray{next(self._numbers)}"
         self._thread: Optional[threading.Thread] = None
         self._ready = threading.Event()
         self._hwnd = None
@@ -238,6 +258,11 @@ class TrayIcon:
             nid = self._nid(NIF_TIP | NIF_SHOWTIP)
             self._shell32.Shell_NotifyIconW(NIM_MODIFY, ctypes.byref(nid))
 
+    def check(self) -> None:
+        """Puts the icon back if Windows lost it. The tray thread does it: a busy Explorer must not hold up the window."""
+        if self._hwnd:
+            self._user32.PostMessageW(self._hwnd, WM_CHECK, 0, 0)
+
     def notify(self, title: str, text: str) -> bool:
         """Small speech bubble / toast next to the clock (no sound)."""
         if not self._added:
@@ -261,8 +286,9 @@ class TrayIcon:
         return nid
 
     def _add_icon(self) -> bool:
+        """Updates the icon, or adds it when Windows does not know it (any more)."""
         nid = self._nid(NIF_MESSAGE | NIF_ICON | NIF_TIP | NIF_SHOWTIP)
-        self._added = bool(self._shell32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(nid)))
+        self._added = any(self._shell32.Shell_NotifyIconW(how, ctypes.byref(nid)) for how in (NIM_MODIFY, NIM_ADD))
         if not self._added:
             self.error = f"Shell_NotifyIconW failed ({ctypes.get_last_error()})"
         return self._added
@@ -323,17 +349,16 @@ class TrayIcon:
                 elif event == NIN_BALLOONUSERCLICK:
                     self._on_click("balloon", *self._cursor())
                 return 0
-            if msg == self._taskbar_created and self._taskbar_created:
+            if msg == WM_CHECK or (msg == self._taskbar_created and self._taskbar_created):
                 self._add_icon()          # Explorer restarted: put the icon back
                 return 0
             if msg == WM_CLOSE:
                 self._user32.DestroyWindow(hwnd)
                 return 0
             if msg == WM_DESTROY:
-                if self._added:
-                    nid = self._nid(0)
-                    self._shell32.Shell_NotifyIconW(NIM_DELETE, ctypes.byref(nid))
-                    self._added = False
+                nid = self._nid(0)
+                self._shell32.Shell_NotifyIconW(NIM_DELETE, ctypes.byref(nid))
+                self._added = False
                 self._user32.PostQuitMessage(0)
                 return 0
         except Exception:  # noqa: BLE001 - never let an exception cross into Windows
