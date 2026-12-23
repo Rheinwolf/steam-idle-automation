@@ -7,7 +7,6 @@ import 'package:steam_idle_preview/core/l10n_en.dart';
 import 'package:steam_idle_preview/core/phone_push.dart';
 import 'package:steam_idle_preview/core/phone_push_texts.dart';
 import 'package:steam_idle_preview/core/secret_box.dart';
-import 'package:steam_idle_preview/models.dart';
 import 'package:steam_idle_preview/phone_push_card.dart';
 import 'package:steam_idle_preview/theme.dart';
 
