@@ -1,7 +1,7 @@
 
 import 'core/l10n.dart';
 
-enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, logs, settings }
+enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, inventory, logs, settings }
 
 enum GameRunState { running, queued, done, excluded }
 
@@ -16,6 +16,7 @@ class PreviewGame {
     this.state = GameRunState.queued,
     this.isFree = false,
     this.isFamily = false,
+    this.recentMinutes = 0,
     this.justAddedRealtime = false,
     this.achCheckedProtected = false,
     this.achProtected = 0,
@@ -33,6 +34,9 @@ class PreviewGame {
   /// v4.1.2: borrowed from the Steam family (family.dart), and why its rules keep it out of a run ("" = they don't).
   /// v4.1.8: also `no_licence`, for any game (licence.dart).
   bool isFamily;
+
+  /// v4.3.8: played in the last two weeks, as Steam says.
+  final double recentMinutes;
   String ptHold = '';
   String achHold = '';
 
@@ -78,6 +82,7 @@ class PreviewFreePackage {
     this.itemType = 'game',
     this.hasTradingCards = false,
     this.playtestOf = 0,
+    this.live = false,
     this.state = FreePkgState.waiting,
     this.detail = 'Bereit zum Hinzufügen',
   });
@@ -92,6 +97,8 @@ class PreviewFreePackage {
   final bool hasTradingCards;
   /// v3.9.4: the playtest of this base game (then [appid] and [subid] are 0).
   final int playtestOf;
+  /// v4.2.7: found in Steam's list of changes (free_live.dart), not by the Store search.
+  final bool live;
   FreePkgState state;
   String detail;
 

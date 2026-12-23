@@ -16,6 +16,7 @@ final class AppModel {
     var openId: String?
     var status: Status?
     var ping: Ping?
+    var push: PushInfo?
     var conn: Conn = .connecting
     var log: [String] = []
     private var fails = 0
@@ -72,7 +73,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        status = nil; ping = nil; log = []; conn = .connecting; fails = 0
+        status = nil; ping = nil; push = nil; log = []; conn = .connecting; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -128,6 +129,23 @@ final class AppModel {
         try? await Task.sleep(for: .milliseconds(600))
         await refresh()
         if !items.isEmpty { reloadList() }
+    }
+
+    // MARK: - push messages through ntfy (v4.3.1)
+
+    func loadPush() async {
+        guard let pc = current, let p = try? await api(pc).push(), openId == pc.id else { return }
+        push = p
+    }
+
+    func pushAction(_ name: String) async {
+        let id = openId
+        await action(name)
+        await loadPush()
+        if name == "push_on", let pc = current, pc.id == id, pc.notify, push?.enabled == true {
+            await setNotify(pc.id, false) // the same news would arrive twice
+            show(t("push_twice"))
+        }
     }
 
     func show(_ text: String) {

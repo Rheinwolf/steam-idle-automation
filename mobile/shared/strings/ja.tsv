@@ -172,3 +172,17 @@ ios_reset_design	デザインを推奨値に戻す
 ios_notify_kinds	通知する内容
 ios_preview	プレビュー
 ios_done	完了
+push_title	スマホへのプッシュ通知
+push_hint	スマホアプリを閉じていても外出中でも届きます。無料アプリ ntfy がメッセージを表示します。メッセージは ntfy のサーバーを通るため、サーバーは内容を読むことができ、この PC のインターネットアドレスも分かります。
+push_enable	スマホにメッセージを送る
+push_topic	専用チャンネル（パスワードと同じく秘密に）
+push_copy	チャンネルをコピー
+push_test	テストを送る
+push_step1	1. 無料アプリ ntfy を入手します。
+push_step2	2. チャンネルをコピーし、ntfy で + をタップして貼り付けます。
+push_step3	3. テストを送ります。
+push_get	ntfy を入手
+push_open	ntfy でチャンネルを開く
+push_copied	チャンネルをコピーしました
+push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
+push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。

@@ -71,6 +71,7 @@ class LifecycleMixin:
 
     def hand_over(self) -> tuple[list[handoff.HandoffJob], list[str]]:
         """Let go of the running games without stopping them, then end this engine."""
+        self._handing_over = True
         self.free_left = self.free.baton()
         jobs: list[handoff.HandoffJob] = []
         modes = [m for m in (*self._want, *self._resume) if m in MODES]

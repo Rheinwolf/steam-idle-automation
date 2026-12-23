@@ -1,0 +1,11 @@
+{
+  "name": "Steam Idle Automation",
+  "author": "Rheinwolf",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility", "remote", "playtime"],
+    "description": "Shows in Game Mode how far your PC is with idling Steam games, and starts or stops it.",
+    "image": "https://raw.githubusercontent.com/Rheinwolf/steam-idle-automation/main/assets/icon.png"
+  }
+}

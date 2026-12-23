@@ -8,7 +8,86 @@
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
-- **テスト:** +27 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+- **テスト:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +26 (`tests/test_rank_hunter.py`)
+
+## [4.3.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 修正 – キャッシュ一覧
+- キャッシュ一覧でタグ名やワークショップ名をクリックすると、何も出ない代わりに、キャッシュの用途が再び表示されます。
+- **テスト:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 修正 – ウィンドウが元のモニターに残る
+- **最小化中の更新のあと:** 小さいウィンドウがそのあとメインモニターで開くことがありました。先に元の位置へ置いてから最小化するようになりました。
+- **移動または非表示:** Win + Shift + 矢印キーで別のモニターへ移した最大化ウィンドウは、次回そこで開きます。時計の横に隠したウィンドウも最後の位置を保ちます。
+- **テスト:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

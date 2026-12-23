@@ -45,7 +45,9 @@ class AutoUpdateMixin:
         self._auto.see(front)
         idle = not (self._update_applying or self._update_downloading or getattr(self, "_update_checking", False))
         opts = update_tools.options(s)
-        if idle and update_auto.looks(s) and self._watch.due(opts):
+        looking = update_auto.looks(s)
+        self._watch.listen(opts, looking)
+        if idle and looking and self._watch.due(opts):
             self.on_check_updates(manual=False)
             return
         ready = self._update_ready

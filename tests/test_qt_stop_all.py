@@ -166,6 +166,36 @@ class QtStopTests(unittest.TestCase):
         self.pump(2.5)
         engine.steam_events.tick.assert_not_called()
 
+    def test_what_came_since_the_button_was_planned_listens_too(self) -> None:
+        engine, free = self.engine, self.engine.free
+        desk, look = SimpleNamespace(stop=mock.Mock(), busy="load"), mock.Mock()
+        self.win.inventory.desk = desk
+        self.addCleanup(setattr, self.win.inventory, "desk", None)
+        self.assertEqual(engine.stop_counts()["tools"], 1)
+        self.s.free_live, free.live.look_now, free.live.next_at = True, look, 0.0
+        self.on_engine(engine.stop_all)
+        desk.stop.assert_called_once()
+        desk.busy = ""
+        look.reset_mock()
+        with mock.patch("steam_idle.free_live.env_disabled", return_value=False):
+            self.on_engine(free.live.tick)
+            look.assert_not_called()
+            free.session = lambda: SimpleNamespace(is_configured=True)
+            free._watch_one = mock.Mock(return_value="")
+            item = SimpleNamespace(key="sub:1")
+            free.filtered_out, free._playing_now = lambda _i: None, lambda: False
+            free._add_finds([item])
+            free._watch_one.assert_not_called()
+            engine.runners["playtime"] = SimpleNamespace(restart_games=mock.Mock(return_value=1))
+            self.assertEqual(engine._tripwire_restart([480]), 0)
+            del engine.runners["playtime"]
+            self.on_engine(engine.stop_resume)
+            self.on_engine(free.live.tick)
+        look.assert_called()
+        with mock.patch.object(free, "_breathe"):
+            free._add_finds([item])
+        free._watch_one.assert_called_once()
+
     def test_remote_action_and_rest_in_the_next_version(self) -> None:
         engine = self.engine
         self.assertTrue(self.on_engine(lambda: engine.remote_action("stop_all", {}))["ok"])

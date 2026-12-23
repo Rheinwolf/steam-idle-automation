@@ -172,3 +172,17 @@ ios_reset_design	Tasarımı önerilene sıfırla
 ios_notify_kinds	Neler için bildirim
 ios_preview	Önizleme
 ios_done	Bitti
+push_title	Telefona anlık bildirim
+push_hint	Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
+push_enable	Telefona ileti gönder
+push_topic	Özel kanal (parola gibi gizli tutun)
+push_copy	Kanalı kopyala
+push_test	Deneme gönder
+push_step1	1. Ücretsiz ntfy uygulamasını edinin.
+push_step2	2. Kanalı kopyalayın, ntfy'de + simgesine dokunup yapıştırın.
+push_step3	3. Bir deneme gönderin.
+push_get	ntfy'yi edinin
+push_open	Kanalı ntfy'de aç
+push_copied	Kanal kopyalandı
+push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
+push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.

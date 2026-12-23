@@ -226,6 +226,7 @@ class SteamLibraryService {
           appid: appid,
           name: name.isEmpty ? 'App $appid' : name,
           playtimeMinutes: playtime,
+          recentMinutes: item['playtime_2weeks'] is num ? (item['playtime_2weeks'] as num).toDouble() : 0,
           targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
           achUnlocked: 0,
           achTotal: hasStats ? -1 : 0,

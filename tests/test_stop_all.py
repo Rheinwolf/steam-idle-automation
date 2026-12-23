@@ -199,6 +199,41 @@ class ClassicWindowTests(unittest.TestCase):
         self.app._check_schedule(time.monotonic(), force=True)
         self.assertEqual(started, ["playtime"])
 
+    def test_what_came_since_the_button_was_planned_listens_too(self) -> None:
+        from steam_idle import collection_extras
+        app, desk, look = self.app, SimpleNamespace(stop=mock.Mock(), busy="load"), mock.Mock(return_value=True)
+        app.inventory_page.desk = desk
+        self.assertEqual(app._stop_counts()["tools"], 1)
+        app.settings.free_live = True
+        app.settings.free_sessionid = app.settings.free_steam_login_secure = "x"
+        app._run_free_watch, app._ff_playing_now, app._fl.look_now = mock.Mock(), lambda: False, look
+        app._fl.next_at = 0.0
+        restarted = []
+        app._stop_all()
+        desk.stop.assert_called_once()
+        desk.busy = ""
+        with mock.patch("steam_idle.free_live.env_disabled", return_value=False):
+            app._fl.tick()
+            app._fl_claim([SimpleNamespace(key="sub:1")])
+            app.playtime_scheduler = SimpleNamespace(restart_games=lambda ids: restarted.append(ids) or 1)
+            self.assertEqual(app._tripwire._restart([480]), 0)
+            app.playtime_scheduler = None
+            look.assert_not_called()
+            app._run_free_watch.assert_not_called()
+            app._stop_resume()
+            app._fl.tick()
+        look.assert_called_once()
+        app._fl_claim([SimpleNamespace(key="sub:1")])
+        app._run_free_watch.assert_called_once()
+        self.assertEqual(restarted, [])
+        app.inventory_page.desk = None
+
+        run = collection_extras.Run({"proton": [1]})        # the preview must not ask again by itself
+        extras = SimpleNamespace(tried={"beat": set(), "proton": set()}, errors={}, s=app.settings)
+        run.halt()
+        collection_extras.Extras.done(extras, run)
+        self.assertEqual((run.stopped, extras.tried["proton"]), (True, {1}))
+
     def test_a_start_that_waits_for_the_library_is_called_off(self) -> None:
         waiting = []
         self.app._load_library = lambda then, **_kw: waiting.append(then)

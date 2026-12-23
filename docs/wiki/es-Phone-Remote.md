@@ -60,6 +60,44 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Ajustes → Diseño** elige el estilo (automático, Liquid Glass, vidrio esmerilado, tarjetas sólidas), vidrio transparente o normal, color de acento, fondo (aurora, degradado, portada, liso), oscuro/claro y vibración. **Avanzado** despliega radio, espacio, fusión, barra de pestañas y de estado (iOS 26), portadas, anillo o barra, actualización, tamaño del registro y *preguntar antes de detener*. Los valores recomendados están marcados.
 - El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files).
 
+## Push al móvil (4.3.1)
+
+Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.
+
+1. Instala la app gratuita ntfy en el móvil (App Store o Google Play).
+2. Toca + e introduce el nombre del canal de abajo.
+3. Envía una prueba.
+
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+- ntfy.sh limita los mensajes por dirección de Internet y día. Detrás de una VPN los compartes con desconocidos. Con una cuenta gratuita de ntfy y su token tienes tu propio cupo.
+
+## Informe de buenos días (4.3.9)
+
+Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos juegos gratis, logros y errores. Lo que pasa por un servidor push ajeno solo contiene números, salvo que permitas allí los nombres de los juegos.
+
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
+## Steam Deck (4.3.5)
+
+Un plugin para [Decky Loader](https://decky.xyz/) muestra el estado del idle en el modo Juego. La Deck solo mira y da órdenes; el idle sigue ocurriendo en el PC.
+
+1. **Conseguir Decky:** instala Decky Loader en el modo Escritorio, si aún no lo tienes.
+2. **Descargar el plugin:** todavía en el modo Escritorio, descarga `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` de la versión. No lo descomprimas.
+3. **Instalar:** de vuelta en el modo Juego, botón **…** → Decky (icono de enchufe) → engranaje. Activa el modo desarrollador en los ajustes generales y elige *Developer → Install Plugin from ZIP File → Browse*.
+4. **Emparejar:** activa el mando desde el móvil en el PC. En el plugin elige *Buscar en la red local* o escribe la dirección, compara la huella con la del PC y escribe el código de 8 caracteres.
+
+- **Muestra:** tiempo de juego, logros y paquetes gratis con progreso y tiempo restante, los juegos en marcha y por qué algo está en pausa. Un punto en el icono lo resume: verde = en marcha, amarillo = en espera, gris = apagado, rojo = PC inaccesible.
+- **Avisos:** objetivo alcanzado, todo terminado, paquetes añadidos, detenido; más en *Ajustes* y otras opciones en *Avanzado*.
+- **Seguridad:** el mismo cifrado, comprobación del certificado y códigos de un solo uso que la app móvil. El emparejamiento se guarda en la Deck en un archivo que solo puede leer el usuario de la Deck; el archivo en sí no está cifrado. *Nuevo código* o una nueva contraseña en el PC deja fuera a una Deck perdida.
+- **Actualizaciones:** Decky no actualiza solo los plugins instalados desde un ZIP. Instala el nuevo ZIP igual; el emparejamiento se conserva.
+- **Con sinceridad:** hasta ahora probado sin una Steam Deck real. El manejo con el mando, el teclado en pantalla y la suspensión son los puntos donde es más probable una sorpresa.
+
 ## Fuera de casa
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.

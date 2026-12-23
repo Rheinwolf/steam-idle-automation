@@ -3298,6 +3298,12 @@ from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.3.0: the icon next to the clock (all 17 languages)
+from .i18n_tray import TEXTS as _TRAY_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Qt interface preview texts (all 17 languages)
 from .i18n_qt import TEXTS as _QT_TEXTS  # noqa: E402
 
@@ -3382,6 +3388,12 @@ from .i18n_update_auto import TEXTS as _UPDATE_AUTO_TEXTS  # noqa: E402
 for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_LIVE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.6: a Setup that updates the running program, also in their own file (all 17 languages)
 from .i18n_setup_live import TEXTS as _SETUP_LIVE_TEXTS  # noqa: E402
 
@@ -3392,6 +3404,12 @@ for _lang, _texts in _SETUP_LIVE_TEXTS.items():
 from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.8: rank hunter, also in their own file (all 17 languages)
+from .i18n_rank_hunter import TEXTS as _RANK_TEXTS  # noqa: E402
+
+for _lang, _texts in _RANK_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v3.9.8: command line and server mode, also in their own file (all 17 languages)
@@ -3417,6 +3435,14 @@ from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
 
 for _lang, _texts in _EVENT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.9: the good-morning report, also in its own file (all 17 languages)
+from .i18n_morning import TEXTS as _MORNING_TEXTS  # noqa: E402
+
+for _lang, _texts in _MORNING_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+    for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
+        TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
 
 # v4.0.6: screenshots and Workshop, also in their own file (all 17 languages)
 from .i18n_media import TEXTS as _MEDIA_TEXTS  # noqa: E402
@@ -3547,10 +3573,40 @@ class Translator:
         text = TEXTS[self.language].get(key) or TEXTS["en"][key]
         return text.format(**values) if values else text
 
+# v4.3.6: the inventory tab, also in its own file
+from .i18n_inventory import TEXTS as _INVENTORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _INVENTORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.0.4: inventory and market, also in their own file (all 17 languages)
 from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.1: push messages to the phone, also in their own file (all 17 languages)
+from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
+
+for _lang, _texts in _PUSH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
+from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
+
+for _lang, _texts in _GAME_FACTS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
+from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRADE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.7: tripwire for the playtime, also in its own file (all 17 languages)
+from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRIPWIRE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.4.0: stop everything, also in their own file (all 17 languages)

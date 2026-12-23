@@ -29,6 +29,7 @@ abstract class DesktopShellHost {
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body);
   String get closeAction;
   bool get minimizeToTray;
+  bool get trayAlways;
   bool get rememberWindow;
   String get dataDir;
   /// Shows the "keep running or quit?" dialog. Returns 'tray', 'quit' or null (cancel).
@@ -91,10 +92,13 @@ class DesktopShell with WindowListener, TrayListener {
   bool _fullscreen = false;
   bool _quitting = false;
   List<int>? _normal; // [x, y, w, h] of the window when neither maximized nor fullscreen
+  String _shown = 'normal'; // normal | zoomed: how it stood when it was last not minimized
+  List<int>? _shownAt; // and where, to find its monitor
   bool _restoring = false;
   final WindowPort _window = _RealWindow();
   Timer? _timer;
   String _lastTip = '';
+  final Stopwatch _sinceRefresh = Stopwatch()..start();
   final Completer<void> _started = Completer<void>();
 
   /// Real desktop run (not a widget test, not a phone).
@@ -172,6 +176,7 @@ class DesktopShell with WindowListener, TrayListener {
       _restoring = true;
       final ok = await placeWindow(_window, r, mon, monitors, maximized: saved.state == 'zoomed');
       _normal = r;
+      _shown = saved.state == 'zoomed' ? 'zoomed' : 'normal';
       DebugLogger.instance.info(
           'window', 'restored ${saved.state} at ${r.join(',')} on ${mon.name} ($how${ok ? '' : ', not where it should be'})');
       if (saved.state == 'fullscreen') await _setFullscreen(true);
@@ -185,14 +190,18 @@ class DesktopShell with WindowListener, TrayListener {
   Future<String> _stateName() async {
     if (_fullscreen || await windowManager.isFullScreen()) return 'fullscreen';
     if (await windowManager.isMaximized()) return 'zoomed';
-    return 'normal';
+    return stateToRemember('normal', minimized: await windowManager.isMinimized(), shown: _shown);
   }
 
   Future<void> _trackNormal() async {
     if (!_ready || inTray || _restoring) return;
     try {
-      if (await _stateName() != 'normal' || await windowManager.isMinimized()) return;
+      final state = await _stateName();
       final b = await _window.bounds();
+      if (await windowManager.isMinimized()) return; // asked last: it may just be on its way there
+      _shownAt = b;
+      if (state != 'fullscreen') _shown = state;
+      if (state != 'normal') return;
       if (b[2] >= 200 && b[3] >= 150) _normal = b;
     } catch (_) {}
   }
@@ -202,9 +211,9 @@ class DesktopShell with WindowListener, TrayListener {
     try {
       final monitors = await _monitors();
       final state = await _stateName();
-      final now = await _window.bounds();
-      final minimized = await windowManager.isMinimized(); // parked far outside every monitor
-      final b = state == 'normal' || minimized ? (_normal ?? now) : followMonitor(_normal ?? now, now, monitors);
+      var now = await _window.bounds();
+      if (await windowManager.isMinimized()) now = _shownAt ?? _normal ?? now; // parked far outside every monitor
+      final b = state == 'normal' ? (_normal ?? now) : followMonitor(_normal ?? now, now, monitors);
       final m = monitorOf(b[0], b[1], b[2], b[3], monitors);
       final st = WindowState(
         x: b[0],
@@ -239,6 +248,12 @@ class DesktopShell with WindowListener, TrayListener {
   void onWindowMoved() => unawaited(_trackNormal());
   @override
   void onWindowResized() => unawaited(_trackNormal());
+  @override
+  void onWindowMaximize() => unawaited(_trackNormal());
+  @override
+  void onWindowUnmaximize() => unawaited(_trackNormal());
+  @override
+  void onWindowFocus() => unawaited(_trackNormal());
   @override
   void onWindowLeaveFullScreen() => _fullscreen = false;
   @override
@@ -298,7 +313,7 @@ class DesktopShell with WindowListener, TrayListener {
 
   // -- tray -------------------------------------------------------------------
   bool get _trayWanted =>
-      traySupported && (host.closeAction == 'tray' || host.minimizeToTray || inTray);
+      traySupported && (host.trayAlways || host.closeAction == 'tray' || host.minimizeToTray || inTray);
 
   Future<void> syncTray() async {
     if (!_ready) return;
@@ -308,13 +323,17 @@ class DesktopShell with WindowListener, TrayListener {
         trayManager.addListener(this);
         _trayShown = true;
         await _refreshTray();
-        _timer = Timer.periodic(const Duration(seconds: 3), (_) => unawaited(_refreshTray()));
+        _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+          // while the window itself shows everything, every 15 seconds is enough; a click refreshes anyway
+          if (inTray || _sinceRefresh.elapsed.inSeconds >= 15) unawaited(_refreshTray());
+        });
         DebugLogger.instance.info('tray', 'notification-area icon shown');
       } else if (!_trayWanted && _trayShown) {
         _timer?.cancel();
         trayManager.removeListener(this);
         await trayManager.destroy();
         _trayShown = false;
+        _lastTip = '';
       }
     } catch (e) {
       _trayShown = false;
@@ -355,6 +374,7 @@ class DesktopShell with WindowListener, TrayListener {
 
   Future<void> _refreshTray() async {
     if (!_trayShown) return;
+    _sinceRefresh.reset();
     Map<String, dynamic> status;
     try {
       status = host.remoteStatus();

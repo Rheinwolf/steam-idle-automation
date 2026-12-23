@@ -1,4 +1,4 @@
-"""Texts of "Inventory & market" (v4.0.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "Inventory & market" (v4.0.4, v4.3.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 ``KEYS`` names the lines of every language block, in the same order. The Flutter app uses the same
 wording: ``packaging/gen_market_texts.py`` writes its tables from here.
@@ -24,7 +24,15 @@ mk_opt_keep_copies mk_opt_keep_foil mk_opt_kinds mk_opt_exclude mk_opt_daily_ite
 mk_opt_price_pause mk_opt_sell_pause mk_opt_backoff_minutes mk_opt_price_hours mk_opt_currency mk_opt_destroy_enabled
 mk_strategy_lowest mk_strategy_undercut mk_strategy_median mk_strategy_higher
 cards_order cards_order_fewest_drops cards_order_most_drops cards_order_least_played cards_order_most_played
-cards_order_name cards_order_appid cards_order_random cards_warmup_hours cards_warmup_parallel mk_col_ask""".split()
+cards_order_name cards_order_appid cards_order_random cards_warmup_hours cards_warmup_parallel mk_col_ask
+mk_tab_boosters mk_col_order mk_col_cost mk_col_worth mk_col_profit mk_orders mk_sell_order mk_unpack mk_reprice
+mk_create mk_ordering mk_order_note mk_price_title mk_price_text mk_price_yes mk_price_empty mk_repricing
+mk_repriced mk_booster_summary mk_ask_create mk_creating mk_created mk_ask_unpack mk_unpacking mk_unpacked
+mk_state_hold mk_state_possible mk_state_later mk_state_gems mk_err_currency mk_err_cooldown mk_skip_no_order
+mk_skip_order_low mk_skip_waiting mk_skip_same mk_skip_cheapest mk_skip_drop mk_skip_raise mk_skip_young
+mk_skip_currency mk_skip_later mk_skip_gems mk_skip_many mk_opt_orders_with_prices mk_opt_order_min_percent
+mk_opt_order_levels mk_opt_reprice_raise mk_opt_reprice_max_drop mk_opt_reprice_min_change mk_opt_reprice_min_days
+mk_opt_booster_keep mk_opt_booster_gems_keep mk_opt_booster_untradable mk_opt_booster_max""".split()
 
 _BLOCKS = {
 "en": """
@@ -135,7 +143,7 @@ Pause between sales (seconds)
 Wait after “too many requests” (minutes)
 Use a price for (hours)
 Currency while the wallet is unknown
-Allow gems and badges (cannot be undone)
+Allow gems, badges and booster packs (cannot be undone)
 same as the cheapest offer
 just below the cheapest offer
 median of the recent sales
@@ -151,6 +159,60 @@ random
 Warm-up: first run games below this many hours together (0 = off):
 Games at the same time during the warm-up:
 Your price
+Booster packs
+Highest buy order
+Costs (gems)
+Gems are worth
+Profit
+Get buy orders
+Sell to buy orders …
+Open booster …
+New price …
+Make booster …
+Buy orders: {n} of {total}
+Every piece gets the price of the buy order it meets and is usually sold at once. If that order is gone by then, the piece stays on the market at this price. It is never sold for less.
+Change these prices?
+New prices for {n} listing(s). Your share changes from {old} to {new} in total.
+Change now
+Nothing to change with these rules.
+Price changed: {n} of {total} · {name}
+{n} of {total} prices changed.
+{n} games, {ready} can be made now. Gems: {gems}, of these tradable: {tradable}.
+Make {n} booster pack(s) for {gems} gems? This cannot be undone.
+Boosters made: {n} of {total} · {name}
+{n} of {total} booster packs made. Gems left: {gems}.
+Open {n} booster pack(s)? Each one turns into its cards. This cannot be undone.
+Boosters opened: {n} of {total} · {name}
+{n} of {total} booster packs opened. You got: {cards}
+on hold by Steam
+can be made
+available again: {when}
+not enough gems
+Steam answered in another currency than your wallet.
+This price was changed too often. Please wait:
+nobody wants to buy it right now
+buy order too low
+still waits for Steam
+price already fits
+you are already the cheapest
+would drop too far
+raising is switched off
+listed too recently
+other currency
+not possible yet
+not enough gems
+limit per run reached
+“Get prices” also asks for the highest buy order
+Sell to a buy order only from this share of the cheapest offer (%, 0 = always)
+How many price steps of buy orders are used
+New prices may also be higher
+Never lower a price by more than (%)
+Leave smaller price changes alone (cents)
+Only listings that are at least this many days old
+Booster packs of each game that stay closed
+Gems that are kept
+Also use gems that make an untradable pack
+Booster packs made in one go at most (0 = no limit)
 """,
 "de": """
 ,
@@ -260,7 +322,7 @@ Pause zwischen Verkäufen (Sekunden)
 Wartezeit nach „zu viele Anfragen“ (Minuten)
 Einen Preis verwenden für (Stunden)
 Währung, solange das Guthabenkonto unbekannt ist
-Edelsteine und Abzeichen erlauben (nicht umkehrbar)
+Edelsteine, Abzeichen und Booster erlauben (nicht umkehrbar)
 wie das günstigste Angebot
 knapp unter dem günstigsten Angebot
 Median der letzten Verkäufe
@@ -276,6 +338,60 @@ zufällig
 Aufwärmen: Spiele unter so vielen Stunden zuerst gemeinsam laufen lassen (0 = aus):
 Spiele gleichzeitig beim Aufwärmen:
 Dein Preis
+Booster-Packs
+Höchstes Kaufgebot
+Kostet (Edelsteine)
+Edelsteine sind wert
+Gewinn
+Kaufgebote holen
+An Kaufgebote verkaufen …
+Booster öffnen …
+Neuer Preis …
+Booster herstellen …
+Kaufgebote: {n} von {total}
+Jedes Stück bekommt den Preis des Kaufgebots, auf das es trifft, und ist meist sofort verkauft. Ist das Gebot bis dahin weg, bleibt das Stück zu diesem Preis auf dem Markt. Billiger wird es nie verkauft.
+Diese Preise ändern?
+Neue Preise für {n} Angebot(e). Dein Anteil ändert sich zusammen von {old} auf {new}.
+Jetzt ändern
+Nach diesen Regeln gibt es nichts zu ändern.
+Preis geändert: {n} von {total} · {name}
+{n} von {total} Preisen geändert.
+{n} Spiele, {ready} sind jetzt möglich. Edelsteine: {gems}, davon handelbar: {tradable}.
+{n} Booster-Pack(s) für {gems} Edelsteine herstellen? Das lässt sich nicht rückgängig machen.
+Booster hergestellt: {n} von {total} · {name}
+{n} von {total} Booster-Packs hergestellt. Edelsteine übrig: {gems}.
+{n} Booster-Pack(s) öffnen? Aus jedem werden seine Karten. Das lässt sich nicht rückgängig machen.
+Booster geöffnet: {n} von {total} · {name}
+{n} von {total} Booster-Packs geöffnet. Du hast bekommen: {cards}
+von Steam zurückgehalten
+herstellbar
+wieder möglich: {when}
+zu wenig Edelsteine
+Steam hat in einer anderen Währung geantwortet als deine Wallet.
+Dieser Preis wurde zu oft geändert. Bitte warten:
+im Moment will es niemand kaufen
+Kaufgebot zu niedrig
+wartet noch bei Steam
+Preis passt schon
+du bist schon am günstigsten
+würde zu stark sinken
+Erhöhen ist ausgeschaltet
+zu kurz auf dem Markt
+andere Währung
+noch nicht wieder möglich
+zu wenig Edelsteine
+Grenze pro Durchgang erreicht
+„Preise holen“ fragt auch das höchste Kaufgebot ab
+An ein Kaufgebot nur ab diesem Anteil des günstigsten Angebots verkaufen (%, 0 = immer)
+So viele Preisstufen der Kaufgebote nutzen
+Neue Preise dürfen auch höher sein
+Einen Preis nie um mehr senken als (%)
+Kleinere Preisänderungen auslassen (Cent)
+Nur Angebote, die mindestens so viele Tage alt sind
+Booster-Packs je Spiel, die geschlossen bleiben
+Edelsteine, die übrig bleiben sollen
+Auch Edelsteine nutzen, die ein nicht handelbares Pack ergeben
+Höchstens so viele Booster-Packs auf einmal herstellen (0 = keine Grenze)
 """,
 "fr": """
 ,
@@ -385,7 +501,7 @@ Pause entre les ventes (secondes)
 Attente après « trop de requêtes » (minutes)
 Utiliser un prix pendant (heures)
 Devise tant que le porte-monnaie est inconnu
-Autoriser gemmes et badges (irréversible)
+Autoriser gemmes, badges et boosters (irréversible)
 comme l'offre la moins chère
 juste sous l'offre la moins chère
 médiane des ventes récentes
@@ -401,6 +517,60 @@ aléatoire
 Échauffement : lancer d'abord ensemble les jeux sous ce nombre d'heures (0 = désactivé) :
 Jeux simultanés pendant l'échauffement :
 Ton prix
+Boosters
+Meilleure offre d’achat
+Coût (gemmes)
+Valeur des gemmes
+Bénéfice
+Obtenir les offres d’achat
+Vendre aux offres d’achat …
+Ouvrir le booster …
+Nouveau prix …
+Créer un booster …
+Offres d’achat : {n} sur {total}
+Chaque pièce reçoit le prix de l’offre d’achat correspondante et est en général vendue aussitôt. Si cette offre a disparu entre-temps, la pièce reste sur le marché à ce prix. Elle n’est jamais vendue moins cher.
+Modifier ces prix ?
+Nouveaux prix pour {n} annonce(s). Ta part totale passe de {old} à {new}.
+Modifier maintenant
+Rien à modifier avec ces règles.
+Prix modifié : {n} sur {total} · {name}
+{n} prix sur {total} modifiés.
+{n} jeux, {ready} possibles maintenant. Gemmes : {gems}, dont échangeables : {tradable}.
+Créer {n} booster(s) pour {gems} gemmes ? C’est irréversible.
+Boosters créés : {n} sur {total} · {name}
+{n} boosters sur {total} créés. Gemmes restantes : {gems}.
+Ouvrir {n} booster(s) ? Chacun est remplacé par ses cartes. C’est irréversible.
+Boosters ouverts : {n} sur {total} · {name}
+{n} boosters sur {total} ouverts. Tu as reçu : {cards}
+retenu par Steam
+peut être créé
+de nouveau possible : {when}
+pas assez de gemmes
+Steam a répondu dans une autre devise que celle de ton portefeuille.
+Ce prix a été modifié trop souvent. Patiente :
+personne ne veut l’acheter en ce moment
+offre d’achat trop basse
+encore en attente chez Steam
+le prix convient déjà
+tu es déjà le moins cher
+baisserait trop
+la hausse est désactivée
+en vente depuis trop peu de temps
+autre devise
+pas encore possible
+pas assez de gemmes
+limite par passage atteinte
+« Obtenir les prix » demande aussi la meilleure offre d’achat
+Vendre à une offre d’achat seulement à partir de cette part de l’offre la moins chère (%, 0 = toujours)
+Nombre de paliers de prix des offres d’achat utilisés
+Les nouveaux prix peuvent aussi être plus élevés
+Ne jamais baisser un prix de plus de (%)
+Ignorer les changements de prix plus petits (centimes)
+Seulement les annonces datant d’au moins (jours)
+Boosters de chaque jeu qui restent fermés
+Gemmes à conserver
+Utiliser aussi les gemmes qui donnent un booster non échangeable
+Boosters créés en une fois au maximum (0 = sans limite)
 """,
 "es": """
 ,
@@ -510,7 +680,7 @@ Pausa entre ventas (segundos)
 Espera tras «demasiadas solicitudes» (minutos)
 Usar un precio durante (horas)
 Moneda mientras no se conozca la cartera
-Permitir gemas e insignias (no se puede deshacer)
+Permitir gemas, insignias y sobres (no se puede deshacer)
 igual que la oferta más barata
 justo por debajo de la oferta más barata
 mediana de las ventas recientes
@@ -526,6 +696,60 @@ aleatorio
 Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado):
 Juegos a la vez durante el calentamiento:
 Tu precio
+Sobres de cromos
+Mejor orden de compra
+Coste (gemas)
+Valor de las gemas
+Beneficio
+Obtener órdenes de compra
+Vender a órdenes de compra …
+Abrir sobre …
+Nuevo precio …
+Crear sobre …
+Órdenes de compra: {n} de {total}
+Cada pieza recibe el precio de la orden de compra que le toca y normalmente se vende al instante. Si esa orden ya no existe, la pieza queda en el mercado a ese precio. Nunca se vende por menos.
+¿Cambiar estos precios?
+Nuevos precios para {n} anuncio(s). Tu parte total pasa de {old} a {new}.
+Cambiar ahora
+No hay nada que cambiar con estas reglas.
+Precio cambiado: {n} de {total} · {name}
+{n} de {total} precios cambiados.
+{n} juegos, {ready} se pueden crear ahora. Gemas: {gems}, de ellas intercambiables: {tradable}.
+¿Crear {n} sobre(s) por {gems} gemas? No se puede deshacer.
+Sobres creados: {n} de {total} · {name}
+{n} de {total} sobres creados. Gemas restantes: {gems}.
+¿Abrir {n} sobre(s)? Cada uno se convierte en sus cromos. No se puede deshacer.
+Sobres abiertos: {n} de {total} · {name}
+{n} de {total} sobres abiertos. Has recibido: {cards}
+retenido por Steam
+se puede crear
+disponible de nuevo: {when}
+faltan gemas
+Steam respondió en una moneda distinta a la de tu cartera.
+Este precio se ha cambiado demasiadas veces. Espera:
+ahora mismo nadie quiere comprarlo
+orden de compra demasiado baja
+aún en espera en Steam
+el precio ya es correcto
+ya eres el más barato
+bajaría demasiado
+subir está desactivado
+publicado hace muy poco
+otra moneda
+aún no es posible
+faltan gemas
+límite por pasada alcanzado
+«Obtener precios» también pide la mejor orden de compra
+Vender a una orden de compra solo desde esta parte de la oferta más barata (%, 0 = siempre)
+Cuántos niveles de precio de las órdenes de compra se usan
+Los precios nuevos también pueden ser más altos
+No bajar nunca un precio más de (%)
+Ignorar cambios de precio menores (céntimos)
+Solo anuncios con al menos estos días
+Sobres de cada juego que quedan cerrados
+Gemas que se conservan
+Usar también gemas que dan un sobre no intercambiable
+Máximo de sobres creados de una vez (0 = sin límite)
 """,
 "it": """
 ,
@@ -635,7 +859,7 @@ Pausa tra le vendite (secondi)
 Attesa dopo “troppe richieste” (minuti)
 Usa un prezzo per (ore)
 Valuta finché il portafoglio è sconosciuto
-Consenti gemme e medaglie (non annullabile)
+Consenti gemme, medaglie e pacchetti (non annullabile)
 come l'offerta più bassa
 appena sotto l'offerta più bassa
 mediana delle vendite recenti
@@ -651,6 +875,60 @@ casuale
 Riscaldamento: avvia prima insieme i giochi sotto queste ore (0 = disattivato):
 Giochi in contemporanea durante il riscaldamento:
 Il tuo prezzo
+Pacchetti di carte
+Ordine d’acquisto più alto
+Costo (gemme)
+Valore delle gemme
+Guadagno
+Ottieni ordini d’acquisto
+Vendi agli ordini d’acquisto …
+Apri pacchetto …
+Nuovo prezzo …
+Crea pacchetto …
+Ordini d’acquisto: {n} di {total}
+Ogni pezzo riceve il prezzo dell’ordine d’acquisto che incontra e di solito è venduto subito. Se nel frattempo l’ordine è sparito, il pezzo resta sul mercato a questo prezzo. Non viene mai venduto a meno.
+Cambiare questi prezzi?
+Nuovi prezzi per {n} inserzioni. La tua parte totale passa da {old} a {new}.
+Cambia ora
+Con queste regole non c’è nulla da cambiare.
+Prezzo cambiato: {n} di {total} · {name}
+{n} prezzi su {total} cambiati.
+{n} giochi, {ready} possibili adesso. Gemme: {gems}, di cui scambiabili: {tradable}.
+Creare {n} pacchetti per {gems} gemme? Non si può annullare.
+Pacchetti creati: {n} di {total} · {name}
+{n} pacchetti su {total} creati. Gemme rimaste: {gems}.
+Aprire {n} pacchetti? Ognuno diventa le sue carte. Non si può annullare.
+Pacchetti aperti: {n} di {total} · {name}
+{n} pacchetti su {total} aperti. Hai ricevuto: {cards}
+trattenuto da Steam
+si può creare
+di nuovo possibile: {when}
+gemme insufficienti
+Steam ha risposto in una valuta diversa da quella del tuo portafoglio.
+Questo prezzo è stato cambiato troppo spesso. Attendi:
+al momento nessuno vuole comprarlo
+ordine d’acquisto troppo basso
+ancora in attesa su Steam
+il prezzo va già bene
+sei già il più economico
+scenderebbe troppo
+l’aumento è disattivato
+in vendita da troppo poco
+altra valuta
+non ancora possibile
+gemme insufficienti
+limite per giro raggiunto
+«Ottieni prezzi» chiede anche l’ordine d’acquisto più alto
+Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre)
+Quanti livelli di prezzo degli ordini d’acquisto usare
+I nuovi prezzi possono anche salire
+Non abbassare mai un prezzo di più di (%)
+Ignora variazioni di prezzo più piccole (centesimi)
+Solo inserzioni vecchie almeno questi giorni
+Pacchetti di ogni gioco che restano chiusi
+Gemme da conservare
+Usa anche gemme che danno un pacchetto non scambiabile
+Pacchetti creati in una volta al massimo (0 = senza limite)
 """,
 "pt-BR": """
 ,
@@ -760,7 +1038,7 @@ Pausa entre vendas (segundos)
 Espera após “solicitações demais” (minutos)
 Usar um preço por (horas)
 Moeda enquanto a carteira é desconhecida
-Permitir gemas e insígnias (irreversível)
+Permitir gemas, insígnias e pacotes (irreversível)
 igual à oferta mais barata
 logo abaixo da oferta mais barata
 mediana das vendas recentes
@@ -776,6 +1054,60 @@ aleatória
 Aquecimento: rodar primeiro juntos os jogos abaixo destas horas (0 = desativado):
 Jogos ao mesmo tempo no aquecimento:
 Seu preço
+Pacotes de cartas
+Maior ordem de compra
+Custo (gemas)
+Valor das gemas
+Lucro
+Obter ordens de compra
+Vender para ordens de compra …
+Abrir pacote …
+Novo preço …
+Criar pacote …
+Ordens de compra: {n} de {total}
+Cada peça recebe o preço da ordem de compra que encontra e normalmente é vendida na hora. Se a ordem já tiver sumido, a peça fica no mercado por esse preço. Nunca é vendida por menos.
+Alterar estes preços?
+Novos preços para {n} anúncio(s). Sua parte total muda de {old} para {new}.
+Alterar agora
+Nada a alterar com estas regras.
+Preço alterado: {n} de {total} · {name}
+{n} de {total} preços alterados.
+{n} jogos, {ready} podem ser criados agora. Gemas: {gems}, das quais trocáveis: {tradable}.
+Criar {n} pacote(s) por {gems} gemas? Isso não pode ser desfeito.
+Pacotes criados: {n} de {total} · {name}
+{n} de {total} pacotes criados. Gemas restantes: {gems}.
+Abrir {n} pacote(s)? Cada um vira as suas cartas. Isso não pode ser desfeito.
+Pacotes abertos: {n} de {total} · {name}
+{n} de {total} pacotes abertos. Você recebeu: {cards}
+retido pelo Steam
+pode ser criado
+disponível de novo: {when}
+gemas insuficientes
+O Steam respondeu em uma moeda diferente da sua carteira.
+Este preço foi alterado vezes demais. Aguarde:
+ninguém quer comprar agora
+ordem de compra baixa demais
+ainda aguarda no Steam
+o preço já está certo
+você já é o mais barato
+cairia demais
+aumentar está desativado
+anunciado há pouco tempo
+outra moeda
+ainda não é possível
+gemas insuficientes
+limite por rodada atingido
+“Obter preços” também busca a maior ordem de compra
+Vender para uma ordem de compra só a partir desta parte da oferta mais barata (%, 0 = sempre)
+Quantos níveis de preço das ordens de compra usar
+Novos preços também podem ser maiores
+Nunca baixar um preço em mais de (%)
+Ignorar mudanças de preço menores (centavos)
+Somente anúncios com pelo menos estes dias
+Pacotes de cada jogo que ficam fechados
+Gemas a guardar
+Usar também gemas que geram um pacote não trocável
+Máximo de pacotes criados de uma vez (0 = sem limite)
 """,
 "nl": """
 ,
@@ -885,7 +1217,7 @@ Pauze tussen verkopen (seconden)
 Wachten na “te veel verzoeken” (minuten)
 Een prijs gebruiken gedurende (uren)
 Valuta zolang de portemonnee onbekend is
-Edelstenen en badges toestaan (onomkeerbaar)
+Edelstenen, badges en boosters toestaan (onomkeerbaar)
 gelijk aan het goedkoopste aanbod
 net onder het goedkoopste aanbod
 mediaan van de laatste verkopen
@@ -901,6 +1233,60 @@ willekeurig
 Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit):
 Spellen tegelijk tijdens het opwarmen:
 Jouw prijs
+Boosterpakketten
+Hoogste kooporder
+Kost (edelstenen)
+Edelstenen zijn waard
+Winst
+Kooporders ophalen
+Aan kooporders verkopen …
+Booster openen …
+Nieuwe prijs …
+Booster maken …
+Kooporders: {n} van {total}
+Elk stuk krijgt de prijs van de kooporder die het raakt en is meestal meteen verkocht. Is die order dan al weg, dan blijft het stuk voor deze prijs op de markt. Het wordt nooit voor minder verkocht.
+Deze prijzen wijzigen?
+Nieuwe prijzen voor {n} aanbieding(en). Jouw deel gaat samen van {old} naar {new}.
+Nu wijzigen
+Met deze regels valt er niets te wijzigen.
+Prijs gewijzigd: {n} van {total} · {name}
+{n} van {total} prijzen gewijzigd.
+{n} spellen, {ready} nu mogelijk. Edelstenen: {gems}, waarvan ruilbaar: {tradable}.
+{n} boosterpakket(ten) maken voor {gems} edelstenen? Dit kan niet ongedaan worden gemaakt.
+Boosters gemaakt: {n} van {total} · {name}
+{n} van {total} boosterpakketten gemaakt. Edelstenen over: {gems}.
+{n} boosterpakket(ten) openen? Elk verandert in zijn kaarten. Dit kan niet ongedaan worden gemaakt.
+Boosters geopend: {n} van {total} · {name}
+{n} van {total} boosterpakketten geopend. Je kreeg: {cards}
+vastgehouden door Steam
+kan gemaakt worden
+weer mogelijk: {when}
+te weinig edelstenen
+Steam antwoordde in een andere valuta dan je portemonnee.
+Deze prijs is te vaak gewijzigd. Even wachten:
+niemand wil het nu kopen
+kooporder te laag
+wacht nog bij Steam
+prijs klopt al
+je bent al de goedkoopste
+zou te ver dalen
+verhogen staat uit
+te kort op de markt
+andere valuta
+nog niet weer mogelijk
+te weinig edelstenen
+limiet per ronde bereikt
+“Prijzen ophalen” vraagt ook de hoogste kooporder op
+Alleen aan een kooporder verkopen vanaf dit deel van het goedkoopste aanbod (%, 0 = altijd)
+Zoveel prijsniveaus van kooporders gebruiken
+Nieuwe prijzen mogen ook hoger zijn
+Een prijs nooit meer verlagen dan (%)
+Kleinere prijswijzigingen overslaan (cent)
+Alleen aanbiedingen van minstens zoveel dagen oud
+Boosterpakketten per spel die dicht blijven
+Edelstenen die overblijven
+Ook edelstenen gebruiken die een niet-ruilbaar pakket geven
+Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet)
 """,
 "pl": """
 ,
@@ -1010,7 +1396,7 @@ Przerwa między sprzedażami (sekundy)
 Czekanie po „zbyt wiele zapytań” (minuty)
 Używaj ceny przez (godziny)
 Waluta, dopóki portfel jest nieznany
-Zezwól na klejnoty i odznaki (nieodwracalne)
+Zezwól na klejnoty, odznaki i zestawy kart (nieodwracalne)
 jak najtańsza oferta
 tuż poniżej najtańszej oferty
 mediana ostatnich sprzedaży
@@ -1026,6 +1412,60 @@ losowo
 Rozgrzewka: najpierw uruchom razem gry poniżej tylu godzin (0 = wyłączone):
 Gry jednocześnie podczas rozgrzewki:
 Twoja cena
+Zestawy kart
+Najwyższe zlecenie kupna
+Koszt (klejnoty)
+Wartość klejnotów
+Zysk
+Pobierz zlecenia kupna
+Sprzedaj zleceniom kupna …
+Otwórz zestaw …
+Nowa cena …
+Utwórz zestaw …
+Zlecenia kupna: {n} z {total}
+Każda sztuka dostaje cenę zlecenia kupna, na które trafia, i zwykle sprzedaje się od razu. Jeśli zlecenie już zniknęło, sztuka zostaje na rynku w tej cenie. Nigdy nie sprzeda się taniej.
+Zmienić te ceny?
+Nowe ceny dla ofert: {n}. Twoja część zmieni się łącznie z {old} na {new}.
+Zmień teraz
+Według tych reguł nie ma nic do zmiany.
+Cena zmieniona: {n} z {total} · {name}
+Zmieniono ceny: {n} z {total}.
+Gry: {n}, teraz możliwe: {ready}. Klejnoty: {gems}, w tym wymienne: {tradable}.
+Utworzyć zestawy ({n}) za {gems} klejnotów? Tego nie można cofnąć.
+Utworzone zestawy: {n} z {total} · {name}
+Utworzono zestawy: {n} z {total}. Pozostałe klejnoty: {gems}.
+Otworzyć zestawy ({n})? Każdy zamieni się w swoje karty. Tego nie można cofnąć.
+Otwarte zestawy: {n} z {total} · {name}
+Otwarto zestawy: {n} z {total}. Otrzymano: {cards}
+wstrzymane przez Steam
+można utworzyć
+znów możliwe: {when}
+za mało klejnotów
+Steam odpowiedział w innej walucie niż twój portfel.
+Ta cena była zmieniana zbyt często. Poczekaj:
+nikt nie chce tego teraz kupić
+zlecenie kupna zbyt niskie
+wciąż czeka w Steam
+cena już pasuje
+masz już najtańszą ofertę
+spadłaby za bardzo
+podwyższanie jest wyłączone
+wystawione zbyt niedawno
+inna waluta
+jeszcze niemożliwe
+za mało klejnotów
+osiągnięto limit na przebieg
+„Pobierz ceny” pyta też o najwyższe zlecenie kupna
+Sprzedawaj zleceniu kupna dopiero od tej części najtańszej oferty (%, 0 = zawsze)
+Ile poziomów cen zleceń kupna wykorzystać
+Nowe ceny mogą być też wyższe
+Nigdy nie obniżaj ceny o więcej niż (%)
+Pomijaj mniejsze zmiany ceny (grosze)
+Tylko oferty mające co najmniej tyle dni
+Zestawy każdej gry, które zostają zamknięte
+Klejnoty, które mają zostać
+Używaj też klejnotów dających niewymienny zestaw
+Najwięcej zestawów tworzonych naraz (0 = bez limitu)
 """,
 "ru": """
 ,
@@ -1135,7 +1575,7 @@ Steam не отдаёт инвентарь.
 Ожидание после «слишком много запросов» (минуты)
 Использовать цену в течение (часов)
 Валюта, пока кошелёк неизвестен
-Разрешить самоцветы и значки (необратимо)
+Разрешить самоцветы, значки и наборы карточек (необратимо)
 как самое дешёвое предложение
 чуть ниже самого дешёвого предложения
 медиана последних продаж
@@ -1151,6 +1591,60 @@ Steam не отдаёт инвентарь.
 Разогрев: сначала запускать вместе игры, где меньше этого числа часов (0 = выкл.):
 Игр одновременно во время разогрева:
 Ваша цена
+Наборы карточек
+Лучший запрос на покупку
+Стоимость (самоцветы)
+Цена самоцветов
+Прибыль
+Получить запросы на покупку
+Продать по запросам …
+Открыть набор …
+Новая цена …
+Создать набор …
+Запросы на покупку: {n} из {total}
+Каждый предмет получает цену подходящего запроса на покупку и обычно продаётся сразу. Если запрос к тому времени исчез, предмет остаётся на рынке по этой цене. Дешевле он не продаётся никогда.
+Изменить эти цены?
+Новые цены для лотов: {n}. Ваша доля в сумме изменится с {old} на {new}.
+Изменить сейчас
+По этим правилам менять нечего.
+Цена изменена: {n} из {total} · {name}
+Изменено цен: {n} из {total}.
+Игр: {n}, сейчас доступно: {ready}. Самоцветы: {gems}, из них можно обменивать: {tradable}.
+Создать наборы ({n}) за {gems} самоцветов? Это нельзя отменить.
+Создано наборов: {n} из {total} · {name}
+Создано наборов: {n} из {total}. Осталось самоцветов: {gems}.
+Открыть наборы ({n})? Каждый превратится в свои карточки. Это нельзя отменить.
+Открыто наборов: {n} из {total} · {name}
+Открыто наборов: {n} из {total}. Вы получили: {cards}
+удерживается Steam
+можно создать
+снова доступно: {when}
+не хватает самоцветов
+Steam ответил не в валюте вашего кошелька.
+Эту цену меняли слишком часто. Подождите:
+сейчас никто не хочет покупать
+запрос на покупку слишком низкий
+ещё ожидает в Steam
+цена уже подходит
+у вас уже самая низкая цена
+упала бы слишком сильно
+повышение выключено
+выставлено слишком недавно
+другая валюта
+пока недоступно
+не хватает самоцветов
+достигнут предел за один проход
+«Получить цены» также запрашивает лучший запрос на покупку
+Продавать по запросу только от этой доли самого дешёвого предложения (%, 0 = всегда)
+Сколько ценовых уровней запросов использовать
+Новые цены могут быть и выше
+Никогда не снижать цену больше чем на (%)
+Пропускать меньшие изменения цены (копейки)
+Только лоты старше стольких дней
+Наборы каждой игры, которые остаются закрытыми
+Сколько самоцветов оставить
+Использовать и самоцветы, дающие необмениваемый набор
+Не больше наборов за один раз (0 = без ограничений)
 """,
 "uk": """
 ,
@@ -1260,7 +1754,7 @@ Steam не віддає інвентар.
 Очікування після «забагато запитів» (хвилини)
 Використовувати ціну протягом (годин)
 Валюта, поки гаманець невідомий
-Дозволити самоцвіти та значки (незворотно)
+Дозволити самоцвіти, значки та набори карток (незворотно)
 як найдешевша пропозиція
 трохи нижче найдешевшої пропозиції
 медіана останніх продажів
@@ -1276,6 +1770,60 @@ Steam не віддає інвентар.
 Розігрів: спершу запускати разом ігри, де менше стільки годин (0 = вимк.):
 Ігор одночасно під час розігріву:
 Ваша ціна
+Набори карток
+Найвищий запит на купівлю
+Вартість (самоцвіти)
+Ціна самоцвітів
+Прибуток
+Отримати запити на купівлю
+Продати за запитами …
+Відкрити набір …
+Нова ціна …
+Створити набір …
+Запити на купівлю: {n} з {total}
+Кожен предмет отримує ціну відповідного запиту на купівлю і зазвичай продається одразу. Якщо запит до того часу зник, предмет лишається на ринку за цією ціною. Дешевше він не продається ніколи.
+Змінити ці ціни?
+Нові ціни для лотів: {n}. Ваша частка загалом зміниться з {old} на {new}.
+Змінити зараз
+За цими правилами міняти нічого.
+Ціну змінено: {n} з {total} · {name}
+Змінено цін: {n} з {total}.
+Ігор: {n}, зараз доступно: {ready}. Самоцвіти: {gems}, з них можна обмінювати: {tradable}.
+Створити набори ({n}) за {gems} самоцвітів? Це не можна скасувати.
+Створено наборів: {n} з {total} · {name}
+Створено наборів: {n} з {total}. Залишилося самоцвітів: {gems}.
+Відкрити набори ({n})? Кожен перетвориться на свої картки. Це не можна скасувати.
+Відкрито наборів: {n} з {total} · {name}
+Відкрито наборів: {n} з {total}. Ви отримали: {cards}
+утримує Steam
+можна створити
+знову доступно: {when}
+бракує самоцвітів
+Steam відповів не у валюті вашого гаманця.
+Цю ціну змінювали занадто часто. Зачекайте:
+зараз ніхто не хоче купувати
+запит на купівлю занизький
+ще очікує у Steam
+ціна вже підходить
+у вас уже найнижча ціна
+впала б занадто сильно
+підвищення вимкнено
+виставлено надто недавно
+інша валюта
+поки недоступно
+бракує самоцвітів
+досягнуто межі за один прохід
+«Отримати ціни» також запитує найвищий запит на купівлю
+Продавати за запитом лише від цієї частки найдешевшої пропозиції (%, 0 = завжди)
+Скільки цінових рівнів запитів використовувати
+Нові ціни можуть бути й вищими
+Ніколи не знижувати ціну більше ніж на (%)
+Пропускати менші зміни ціни (копійки)
+Лише лоти, старші за стільки днів
+Набори кожної гри, що лишаються закритими
+Скільки самоцвітів залишити
+Використовувати й самоцвіти, що дають необмінюваний набір
+Не більше наборів за один раз (0 = без обмежень)
 """,
 "tr": """
 ,
@@ -1385,7 +1933,7 @@ Satışlar arası bekleme (saniye)
 “Çok fazla istek” sonrası bekleme (dakika)
 Bir fiyatı kullanma süresi (saat)
 Cüzdan bilinmiyorken para birimi
-Mücevher ve rozetlere izin ver (geri alınamaz)
+Mücevher, rozet ve destelere izin ver (geri alınamaz)
 en ucuz teklifle aynı
 en ucuz teklifin hemen altı
 son satışların medyanı
@@ -1401,6 +1949,60 @@ rastgele
 Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı):
 Isınmada aynı anda çalışan oyun:
 Senin fiyatın
+Deste paketleri
+En yüksek alım emri
+Maliyet (mücevher)
+Mücevherlerin değeri
+Kâr
+Alım emirlerini al
+Alım emirlerine sat …
+Desteyi aç …
+Yeni fiyat …
+Deste oluştur …
+Alım emirleri: {n} / {total}
+Her parça, denk geldiği alım emrinin fiyatını alır ve genelde hemen satılır. Emir o zamana kadar kaybolduysa parça bu fiyatla pazarda kalır. Asla daha ucuza satılmaz.
+Bu fiyatlar değiştirilsin mi?
+{n} ilan için yeni fiyat. Toplam payın {old} yerine {new} olur.
+Şimdi değiştir
+Bu kurallarla değiştirilecek bir şey yok.
+Fiyat değişti: {n} / {total} · {name}
+{total} fiyattan {n} tanesi değişti.
+{n} oyun, {ready} tanesi şimdi oluşturulabilir. Mücevher: {gems}, takas edilebilir: {tradable}.
+{gems} mücevher karşılığında {n} deste oluşturulsun mu? Bu geri alınamaz.
+Oluşturulan deste: {n} / {total} · {name}
+{total} desteden {n} tanesi oluşturuldu. Kalan mücevher: {gems}.
+{n} deste açılsın mı? Her biri kendi kartlarına dönüşür. Bu geri alınamaz.
+Açılan deste: {n} / {total} · {name}
+{total} desteden {n} tanesi açıldı. Aldıkların: {cards}
+Steam tarafından bekletiliyor
+oluşturulabilir
+yeniden mümkün: {when}
+yeterli mücevher yok
+Steam, cüzdanından farklı bir para biriminde yanıt verdi.
+Bu fiyat çok sık değiştirildi. Lütfen bekle:
+şu anda kimse almak istemiyor
+alım emri çok düşük
+Steam'de hâlâ bekliyor
+fiyat zaten uygun
+zaten en ucuz sensin
+çok fazla düşerdi
+yükseltme kapalı
+çok kısa süredir pazarda
+başka para birimi
+henüz mümkün değil
+yeterli mücevher yok
+tek seferlik sınıra ulaşıldı
+“Fiyatları al” en yüksek alım emrini de sorar
+Alım emrine yalnızca en ucuz teklifin bu oranından itibaren sat (%, 0 = her zaman)
+Alım emirlerinin kaç fiyat basamağı kullanılsın
+Yeni fiyatlar daha yüksek de olabilir
+Bir fiyatı asla şundan fazla düşürme (%)
+Daha küçük fiyat değişikliklerini atla (kuruş)
+Yalnızca en az bu kadar günlük ilanlar
+Her oyundan kapalı kalacak desteler
+Saklanacak mücevher
+Takas edilemeyen deste veren mücevherleri de kullan
+Tek seferde en fazla deste (0 = sınırsız)
 """,
 "ja": """
 .
@@ -1510,7 +2112,7 @@ Steamに接続できません。
 「リクエストが多すぎます」後の待ち時間（分）
 価格を使う時間（時間）
 ウォレットが不明なときの通貨
-ジェムとバッジを許可（元に戻せません）
+ジェム、バッジ、ブースターパックを許可（元に戻せません）
 最安の出品と同じ
 最安の出品の少し下
 最近の販売の中央値
@@ -1526,6 +2128,60 @@ AppID順
 ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ）：
 ウォームアップ中の同時起動数：
 出品価格
+ブースターパック
+最高の買い注文
+費用（ジェム）
+ジェムの価値
+利益
+買い注文を取得
+買い注文に売却 …
+パックを開ける …
+新しい価格 …
+パックを作成 …
+買い注文: {n} / {total}
+各アイテムは対応する買い注文の価格になり、通常はすぐに売れます。その注文がすでに消えていた場合、アイテムはこの価格のままマーケットに残ります。これより安く売れることはありません。
+これらの価格を変更しますか？
+{n} 件の出品の新しい価格。受取額は合計で {old} から {new} に変わります。
+今すぐ変更
+このルールでは変更するものがありません。
+価格を変更: {n} / {total} · {name}
+{total} 件中 {n} 件の価格を変更しました。
+{n} 本のゲーム、今作成可能: {ready}。ジェム: {gems}（トレード可能: {tradable}）。
+{gems} ジェムでブースターパックを {n} 個作成しますか？元に戻せません。
+作成済みパック: {n} / {total} · {name}
+{total} 個中 {n} 個のパックを作成しました。残りのジェム: {gems}。
+ブースターパックを {n} 個開けますか？それぞれ中のカードに変わります。元に戻せません。
+開封済みパック: {n} / {total} · {name}
+{total} 個中 {n} 個のパックを開けました。入手: {cards}
+Steam が保留中
+作成可能
+次に可能: {when}
+ジェム不足
+Steam がウォレットとは別の通貨で応答しました。
+この価格は変更回数が多すぎます。お待ちください:
+今は買い手がいません
+買い注文が安すぎます
+Steam でまだ待機中
+価格はすでに適正
+すでに最安値です
+下がりすぎます
+値上げはオフです
+出品から日が浅い
+別の通貨
+まだ作成できません
+ジェム不足
+1 回の上限に達しました
+「価格を取得」で最高の買い注文も調べる
+最安の出品に対してこの割合以上の買い注文にだけ売る（%、0 = 常に）
+使用する買い注文の価格段階の数
+新しい価格は高くなってもよい
+価格を次より大きく下げない（%）
+これより小さい価格変更は見送る（1/100 単位）
+この日数以上経った出品だけ
+ゲームごとに開けずに残すパック
+残しておくジェム
+トレード不可のパックになるジェムも使う
+一度に作成するパックの上限（0 = 無制限）
 """,
 "zh-CN": """
 .
@@ -1635,7 +2291,7 @@ Steam 不提供该库存。
 “请求过多”后的等待时间（分钟）
 价格有效时间（小时）
 钱包未知时使用的货币
-允许宝石和徽章操作（无法撤销）
+允许宝石、徽章和补充包操作（无法撤销）
 与最低报价相同
 略低于最低报价
 近期成交的中位数
@@ -1651,6 +2307,60 @@ Steam 不提供该库存。
 预热：先一起运行低于此小时数的游戏（0 = 关闭）：
 预热时同时运行的游戏数：
 你的价格
+补充包
+最高求购价
+成本（宝石）
+宝石价值
+利润
+获取求购订单
+卖给求购订单 …
+打开补充包 …
+新价格 …
+制作补充包 …
+求购订单：{n} / {total}
+每件物品按其匹配的求购订单定价，通常会立即售出。如果届时订单已消失，物品会以此价格留在市场上。绝不会以更低价格售出。
+更改这些价格？
+{n} 个上架物品的新价格。您的总所得将从 {old} 变为 {new}。
+立即更改
+按这些规则没有可更改的内容。
+价格已更改：{n} / {total} · {name}
+已更改 {n} / {total} 个价格。
+{n} 款游戏，现在可制作 {ready} 款。宝石：{gems}，其中可交易：{tradable}。
+用 {gems} 宝石制作 {n} 个补充包？此操作无法撤销。
+已制作补充包：{n} / {total} · {name}
+已制作 {n} / {total} 个补充包。剩余宝石：{gems}。
+打开 {n} 个补充包？每个都会变成其中的卡牌。此操作无法撤销。
+已打开补充包：{n} / {total} · {name}
+已打开 {n} / {total} 个补充包。您获得：{cards}
+被 Steam 暂挂
+可以制作
+再次可用：{when}
+宝石不足
+Steam 返回的货币与您的钱包不同。
+此价格更改过于频繁。请等待：
+目前无人求购
+求购价过低
+仍在 Steam 等待中
+价格已合适
+您已是最低价
+降幅过大
+已关闭涨价
+上架时间太短
+其他货币
+暂时无法制作
+宝石不足
+已达单次上限
+“获取价格”时也查询最高求购价
+仅当求购价达到最低售价的此比例时才卖（%，0 = 始终）
+使用多少档求购价格
+新价格也可以更高
+降价幅度绝不超过（%）
+忽略更小的价格变动（分）
+仅限上架至少这么多天的物品
+每款游戏保留不打开的补充包
+保留的宝石
+也使用会产生不可交易补充包的宝石
+单次最多制作的补充包（0 = 不限）
 """,
 "zh-TW": """
 .
@@ -1760,7 +2470,7 @@ Steam 不提供該物品庫。
 「請求過多」後的等待時間（分鐘）
 價格有效時間（小時）
 錢包未知時使用的貨幣
-允許寶石和徽章操作（無法復原）
+允許寶石、徽章和補充包操作（無法復原）
 與最低報價相同
 略低於最低報價
 近期成交的中位數
@@ -1776,6 +2486,60 @@ Steam 不提供該物品庫。
 預熱：先一起執行低於此小時數的遊戲（0 = 關閉）：
 預熱時同時執行的遊戲數：
 你的價格
+補充包
+最高求購價
+成本（寶石）
+寶石價值
+利潤
+取得求購訂單
+賣給求購訂單 …
+開啟補充包 …
+新價格 …
+製作補充包 …
+求購訂單：{n} / {total}
+每件物品會依其對應的求購訂單定價，通常會立即售出。若屆時訂單已消失，物品會以此價格留在市集上。絕不會以更低價格售出。
+變更這些價格？
+{n} 個上架物品的新價格。您的總所得將從 {old} 變為 {new}。
+立即變更
+依這些規則沒有可變更的內容。
+價格已變更：{n} / {total} · {name}
+已變更 {n} / {total} 個價格。
+{n} 款遊戲，現在可製作 {ready} 款。寶石：{gems}，其中可交易：{tradable}。
+用 {gems} 寶石製作 {n} 個補充包？此操作無法復原。
+已製作補充包：{n} / {total} · {name}
+已製作 {n} / {total} 個補充包。剩餘寶石：{gems}。
+開啟 {n} 個補充包？每個都會變成其中的卡片。此操作無法復原。
+已開啟補充包：{n} / {total} · {name}
+已開啟 {n} / {total} 個補充包。您獲得：{cards}
+被 Steam 暫時保留
+可以製作
+再次可用：{when}
+寶石不足
+Steam 回傳的貨幣與您的錢包不同。
+此價格變更過於頻繁。請等待：
+目前無人求購
+求購價過低
+仍在 Steam 等待中
+價格已合適
+您已是最低價
+降幅過大
+已關閉漲價
+上架時間太短
+其他貨幣
+暫時無法製作
+寶石不足
+已達單次上限
+「取得價格」時也查詢最高求購價
+僅當求購價達到最低售價的此比例時才賣（%，0 = 一律）
+使用多少檔求購價格
+新價格也可以更高
+降價幅度絕不超過（%）
+忽略更小的價格變動（分）
+僅限上架至少這麼多天的物品
+每款遊戲保留不開啟的補充包
+保留的寶石
+也使用會產生不可交易補充包的寶石
+單次最多製作的補充包（0 = 不限）
 """,
 "ko": """
 .
@@ -1885,7 +2649,7 @@ Steam에 연결할 수 없습니다.
 ‘요청이 너무 많음’ 후 대기 시간 (분)
 가격 사용 시간 (시간)
 지갑을 모를 때의 통화
-보석과 배지 허용 (되돌릴 수 없음)
+보석, 배지, 부스터 팩 허용 (되돌릴 수 없음)
 최저 제안과 같게
 최저 제안보다 조금 낮게
 최근 판매의 중앙값
@@ -1901,6 +2665,60 @@ AppID순
 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔):
 예열 중 동시에 실행할 게임 수:
 내 가격
+부스터 팩
+최고 구매 주문
+비용 (보석)
+보석 가치
+이익
+구매 주문 가져오기
+구매 주문에 판매 …
+부스터 팩 열기 …
+새 가격 …
+부스터 팩 만들기 …
+구매 주문: {n} / {total}
+각 아이템은 맞는 구매 주문의 가격으로 등록되며 보통 바로 팔립니다. 그사이 주문이 사라졌다면 아이템은 이 가격으로 장터에 남습니다. 더 싸게 팔리는 일은 없습니다.
+이 가격들을 변경할까요?
+등록 {n}건의 새 가격입니다. 받을 금액 합계가 {old}에서 {new}(으)로 바뀝니다.
+지금 변경
+이 규칙으로는 변경할 것이 없습니다.
+가격 변경됨: {n} / {total} · {name}
+{total}개 중 {n}개의 가격을 변경했습니다.
+게임 {n}개, 지금 가능 {ready}개. 보석: {gems}, 교환 가능: {tradable}.
+보석 {gems}개로 부스터 팩 {n}개를 만들까요? 되돌릴 수 없습니다.
+만든 부스터 팩: {n} / {total} · {name}
+{total}개 중 {n}개의 부스터 팩을 만들었습니다. 남은 보석: {gems}.
+부스터 팩 {n}개를 열까요? 각각 안에 든 카드로 바뀝니다. 되돌릴 수 없습니다.
+연 부스터 팩: {n} / {total} · {name}
+{total}개 중 {n}개의 부스터 팩을 열었습니다. 받은 카드: {cards}
+Steam에서 보류 중
+만들 수 있음
+다시 가능: {when}
+보석 부족
+Steam이 지갑과 다른 통화로 응답했습니다.
+이 가격은 너무 자주 변경되었습니다. 기다려 주세요:
+지금은 사려는 사람이 없음
+구매 주문이 너무 낮음
+Steam에서 아직 대기 중
+가격이 이미 적절함
+이미 최저가임
+너무 많이 내려감
+인상이 꺼져 있음
+등록한 지 얼마 안 됨
+다른 통화
+아직 불가능
+보석 부족
+한 번의 한도에 도달
+“가격 가져오기”에서 최고 구매 주문도 조회
+최저가의 이 비율 이상인 구매 주문에만 판매 (%, 0 = 항상)
+사용할 구매 주문 가격 단계 수
+새 가격은 더 높아질 수도 있음
+가격을 이보다 많이 내리지 않음 (%)
+더 작은 가격 변경은 건너뜀 (1/100 단위)
+최소 이 일수가 지난 등록만
+게임별로 열지 않고 남길 부스터 팩
+남겨 둘 보석
+교환 불가 팩이 되는 보석도 사용
+한 번에 만들 최대 부스터 팩 (0 = 제한 없음)
 """,
 "ar": """
 .
@@ -2010,7 +2828,7 @@ AppID순
 الانتظار بعد «طلبات كثيرة جدًا» (دقائق)
 مدة استخدام السعر (ساعات)
 العملة ما دامت المحفظة غير معروفة
-السماح بالجواهر والشارات (لا يمكن التراجع)
+السماح بالجواهر والشارات وحزم البطاقات (لا يمكن التراجع)
 مثل أرخص عرض
 أقل قليلًا من أرخص عرض
 وسيط المبيعات الأخيرة
@@ -2026,6 +2844,60 @@ AppID순
 الإحماء: شغّل أولًا معًا الألعاب التي تقل عن هذا العدد من الساعات (0 = متوقف):
 الألعاب المتزامنة أثناء الإحماء:
 سعرك
+حزم البطاقات
+أعلى طلب شراء
+التكلفة (جواهر)
+قيمة الجواهر
+الربح
+جلب طلبات الشراء
+البيع لطلبات الشراء …
+فتح الحزمة …
+سعر جديد …
+إنشاء حزمة …
+طلبات الشراء: {n} من {total}
+تحصل كل قطعة على سعر طلب الشراء المطابق لها وتُباع عادة على الفور. إذا اختفى الطلب حتى ذلك الحين تبقى القطعة في السوق بهذا السعر. لا تُباع أبدًا بأقل منه.
+تغيير هذه الأسعار؟
+أسعار جديدة لعدد {n} من العروض. تتغير حصتك الإجمالية من {old} إلى {new}.
+تغيير الآن
+لا شيء لتغييره وفق هذه القواعد.
+تم تغيير السعر: {n} من {total} · {name}
+تم تغيير {n} من {total} من الأسعار.
+{n} لعبة، يمكن إنشاء {ready} الآن. الجواهر: {gems}، منها قابلة للتبادل: {tradable}.
+إنشاء {n} حزمة مقابل {gems} جوهرة؟ لا يمكن التراجع عن ذلك.
+حزم تم إنشاؤها: {n} من {total} · {name}
+تم إنشاء {n} من {total} حزمة. الجواهر المتبقية: {gems}.
+فتح {n} حزمة؟ تتحول كل واحدة إلى بطاقاتها. لا يمكن التراجع عن ذلك.
+حزم تم فتحها: {n} من {total} · {name}
+تم فتح {n} من {total} حزمة. حصلت على: {cards}
+محتجز لدى Steam
+يمكن إنشاؤها
+متاح مجددًا: {when}
+الجواهر غير كافية
+أجاب Steam بعملة مختلفة عن عملة محفظتك.
+تم تغيير هذا السعر كثيرًا. يرجى الانتظار:
+لا أحد يريد شراءه الآن
+طلب الشراء منخفض جدًا
+ما زال قيد الانتظار لدى Steam
+السعر مناسب بالفعل
+عرضك هو الأرخص بالفعل
+سينخفض كثيرًا
+رفع السعر معطّل
+معروض منذ وقت قصير
+عملة أخرى
+غير ممكن بعد
+الجواهر غير كافية
+تم بلوغ الحد لكل مرة
+«جلب الأسعار» يسأل أيضًا عن أعلى طلب شراء
+البيع لطلب شراء فقط ابتداءً من هذه النسبة من أرخص عرض (%، 0 = دائمًا)
+عدد مستويات أسعار طلبات الشراء المستخدمة
+يمكن أن تكون الأسعار الجديدة أعلى أيضًا
+عدم خفض السعر أبدًا بأكثر من (%)
+تجاهل تغييرات السعر الأصغر (سنت)
+فقط العروض التي مضى عليها هذا العدد من الأيام على الأقل
+حزم كل لعبة التي تبقى مغلقة
+الجواهر التي يُحتفظ بها
+استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا
+أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد)
 """,
 "hi": """
 .
@@ -2135,7 +3007,7 @@ Steam से कनेक्शन नहीं है।
 “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट)
 एक मूल्य का उपयोग (घंटे)
 वॉलेट अज्ञात होने पर मुद्रा
-रत्न और बैज की अनुमति दें (वापस नहीं होगा)
+रत्न, बैज और बूस्टर पैक की अनुमति दें (वापस नहीं होगा)
 सबसे सस्ते प्रस्ताव जितना
 सबसे सस्ते प्रस्ताव से थोड़ा कम
 हाल की बिक्री का माध्यक
@@ -2151,6 +3023,60 @@ AppID से
 वार्म-अप: पहले इतने घंटों से कम वाले गेम साथ चलाएँ (0 = बंद):
 वार्म-अप में एक साथ गेम:
 आपका मूल्य
+बूस्टर पैक
+सबसे ऊँचा खरीद ऑर्डर
+लागत (रत्न)
+रत्नों का मूल्य
+लाभ
+खरीद ऑर्डर लाएँ
+खरीद ऑर्डर को बेचें …
+बूस्टर खोलें …
+नया मूल्य …
+बूस्टर बनाएँ …
+खरीद ऑर्डर: {total} में से {n}
+हर वस्तु को उससे मिलने वाले खरीद ऑर्डर का मूल्य मिलता है और वह आमतौर पर तुरंत बिक जाती है। अगर तब तक ऑर्डर हट गया हो, तो वस्तु इसी मूल्य पर बाज़ार में रहती है। वह कभी इससे कम में नहीं बिकती।
+ये मूल्य बदलें?
+{n} लिस्टिंग के नए मूल्य। आपका कुल हिस्सा {old} से {new} हो जाएगा।
+अभी बदलें
+इन नियमों से बदलने को कुछ नहीं है।
+मूल्य बदला: {total} में से {n} · {name}
+{total} में से {n} मूल्य बदले गए।
+{n} गेम, {ready} अभी बन सकते हैं। रत्न: {gems}, जिनमें से व्यापार योग्य: {tradable}।
+{gems} रत्नों से {n} बूस्टर पैक बनाएँ? यह वापस नहीं होगा।
+बने बूस्टर: {total} में से {n} · {name}
+{total} में से {n} बूस्टर पैक बने। बचे रत्न: {gems}।
+{n} बूस्टर पैक खोलें? हर पैक अपने कार्डों में बदल जाता है। यह वापस नहीं होगा।
+खुले बूस्टर: {total} में से {n} · {name}
+{total} में से {n} बूस्टर पैक खुले। आपको मिला: {cards}
+Steam ने रोका है
+बनाया जा सकता है
+फिर संभव: {when}
+पर्याप्त रत्न नहीं
+Steam ने आपके वॉलेट से अलग मुद्रा में उत्तर दिया।
+यह मूल्य बहुत बार बदला गया। कृपया प्रतीक्षा करें:
+अभी कोई खरीदना नहीं चाहता
+खरीद ऑर्डर बहुत कम
+Steam पर अभी प्रतीक्षा में
+मूल्य पहले से सही
+आप पहले से सबसे सस्ते हैं
+बहुत अधिक गिर जाएगा
+बढ़ाना बंद है
+हाल ही में लिस्ट किया गया
+दूसरी मुद्रा
+अभी संभव नहीं
+पर्याप्त रत्न नहीं
+एक बार की सीमा पूरी
+“मूल्य लाएँ” सबसे ऊँचा खरीद ऑर्डर भी पूछे
+खरीद ऑर्डर को तभी बेचें जब वह सबसे सस्ते प्रस्ताव के इस हिस्से तक हो (%, 0 = हमेशा)
+खरीद ऑर्डर के कितने मूल्य स्तर उपयोग हों
+नए मूल्य अधिक भी हो सकते हैं
+मूल्य कभी इससे अधिक न घटाएँ (%)
+इससे छोटे मूल्य बदलाव छोड़ें (सेंट)
+केवल कम से कम इतने दिन पुरानी लिस्टिंग
+हर गेम के बूस्टर पैक जो बंद रहें
+बचाकर रखे जाने वाले रत्न
+वे रत्न भी उपयोग करें जिनसे गैर-व्यापार योग्य पैक बनता है
+एक बार में अधिकतम बूस्टर पैक (0 = कोई सीमा नहीं)
 """,
 }
 

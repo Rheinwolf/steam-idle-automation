@@ -1,9 +1,9 @@
-"""The Market window without a window (v4.0.4): what is loaded, what runs, what may be sent.
+"""The Market window without a window (v4.0.4, exchange bot v4.3.4): what is loaded, what runs, what may be sent.
 
 Both Python windows (Qt and the classic one) show a :class:`MarketDesk`. Slow work runs on one
 background thread at a time and can be stopped; ``changed`` is called from that thread after every
-step. Selling, turning into gems, crafting and taking listings back need ``confirmed=True``, which
-the windows only pass after the person has said yes to the exact list.
+step. Selling, new prices, turning into gems, crafting, booster packs and taking listings back need
+``confirmed=True``, which the windows only pass after the person has said yes to the exact list.
 """
 
 from __future__ import annotations
@@ -11,21 +11,33 @@ from __future__ import annotations
 import threading
 import time
 from pathlib import Path
-from typing import Any, Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional, Sequence, Union
 
-from . import card_farming as cf, config as cfg, market as mk
+from . import card_farming as cf, community_login, config as cfg, market as mk, trade_stock as ts
 from .debug_log import dlog_info, dlog_warn
 
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
+SELL_ORDER_HOURS = 0.1      # buy orders move faster
+SKIP_PROTECTED = "protected"
 
 
 # the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
 BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
-                 ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"))
+                 ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"),
+                 ("market_trade_bot", "check"), ("market_trade_filter", "trade_filter"))
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("market_review_above", "money"),
                 ("market_daily_value", "money"), ("market_kinds", "kinds"), ("market_exclude", "text"),
                 ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"), ("market_backoff_minutes", "int"),
-                ("market_price_hours", "int"), ("market_currency", "currency"), ("market_destroy_enabled", "check"))
+                ("market_price_hours", "int"), ("market_currency", "currency"), ("market_destroy_enabled", "check"),
+                ("market_orders_with_prices", "check"), ("market_order_min_percent", "int"),
+                ("market_order_levels", "int"), ("market_reprice_raise", "check"), ("market_reprice_max_drop", "int"),
+                ("market_reprice_min_change", "int"), ("market_reprice_min_days", "int"),
+                ("market_booster_keep", "int"), ("market_booster_gems_keep", "int"), ("market_booster_max", "int"),
+                ("market_booster_untradable", "check"),
+                ("market_trade_max_missing", "int"), ("market_trade_max_credits", "int"), ("market_trade_auto", "check"),
+                ("market_trade_details", "check"), ("market_trade_hours", "int"))
+# choices of one word: values and the beginning of their texts
+CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
 
 
 def option_label(t: Callable[..., str], key: str) -> str:
@@ -34,6 +46,8 @@ def option_label(t: Callable[..., str], key: str) -> str:
     value = mk.DEFAULTS[key]
     if key == "market_strategy":
         return t("pace_rec", label=label, value=t("mk_strategy_" + value))
+    if key == "market_trade_filter":
+        return t("pace_rec", label=label, value=t("mk_trade_filter_" + value))
     if isinstance(value, (bool, str)) or key == "market_currency":
         return label
     text = f"{value:g}"
@@ -51,16 +65,20 @@ class Stopped(Exception):
 class MarketDesk:
     def __init__(self, options: Callable[[], Any], client: mk.MarketClient, t: Callable[..., str], *,
                  prices: Path, log: Path, changed: Callable[[], None] = lambda: None,
-                 allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None) -> None:
+                 allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None,
+                 stock: Optional[Path] = None, trader: Optional[ts.TradeClient] = None) -> None:
         self._options, self.client, self.t, self.changed, self.allowed = options, client, t, changed, allowed
         self.book, self.log = mk.PriceBook(prices), mk.SalesLog(log)
+        self.stock, self.trader = ts.StockBook(stock or prices.with_name(ts.STOCK_FILE)), trader or ts.TradeClient()
         self.items: list[mk.Item] = []
         self.badges: list[mk.Badge] = []
         self.listings: list[mk.Listing] = []
         self.sets: dict[str, list[mk.SetCard]] = {}
         self.gems: dict[tuple[int, int, int], int] = {}
         self.wallet = mk.Wallet()
-        self.ready: Optional[mk.Plan] = None        # made by prepare(), waits for the preview
+        self.boosters: list[mk.Booster] = []
+        self.purse = mk.GemPurse()
+        self.ready: Union[mk.Plan, mk.PricePlan, None] = None   # made by a prepare…(), waits for the preview
         self.status = ""
         self.problem = False
         self.busy = ""              # name of the running work
@@ -74,6 +92,23 @@ class MarketDesk:
     @property
     def options(self) -> dict[str, Any]:
         return mk.options_from(self._options())
+
+    @property
+    def sell_options(self) -> dict[str, Any]:
+        """The rules of a sale; the inventory page has its own (see :mod:`inventory`)."""
+        return self.options
+
+    @property
+    def protected(self) -> set[str]:
+        """Items (``market_key``) the person never wants to lose, whatever else is allowed (v4.3.6)."""
+        source = self._options()
+        keys = source.get("inventory_protect") if isinstance(source, dict) else getattr(source, "inventory_protect", ())
+        return {str(k) for k in keys or ()}
+
+    @property
+    def fresh_hours(self) -> float:
+        """Before a sale prices older than this are asked for again."""
+        return SELL_PRICE_HOURS
 
     @property
     def currency(self) -> int:
@@ -135,6 +170,8 @@ class MarketDesk:
             try:
                 return ask()
             except mk.MarketError as exc:
+                if exc.code == "login":     # Steam ended this login: the next try fetches a new one
+                    community_login.forget()
                 if exc.code != "limit" or attempt == tries - 1:
                     raise
             minutes = self.options["market_backoff_minutes"] * (attempt + 1)
@@ -157,7 +194,7 @@ class MarketDesk:
         return text if self.wallet.known else text + " " + self.t("mk_no_wallet")
 
     def price_of(self, item: mk.Item) -> Optional[mk.Price]:
-        return self.book.get(item.hash_name, self.currency, self.options["market_price_hours"])
+        return self.book.get(item.market_key, self.currency, self.options["market_price_hours"])
 
     def net_of(self, item: mk.Item) -> Optional[int]:
         """What one piece brings by the chosen rule, after the fees."""
@@ -195,12 +232,45 @@ class MarketDesk:
         return len(wanted)
 
     def load_prices(self, items: Iterable[mk.Item]) -> bool:
-        names = [i.hash_name for i in items if i.marketable]
+        names = [i.market_key for i in items if i.marketable]
 
         def work() -> str:
             self._ask_prices(names)
+            if self.options["market_orders_with_prices"]:
+                self._ask_orders(names)
             return self.summary()
         return self.run("prices", work)
+
+    def orders_of(self, hash_name: str, hours: Optional[float] = None) -> Optional[mk.Orders]:
+        return self.book.orders(hash_name, self.currency, hours or self.options["market_price_hours"])
+
+    def highest_order(self, hash_name: str) -> Optional[int]:
+        """The most somebody offers to pay right now, ``None`` = not asked for or nobody."""
+        found = self.orders_of(hash_name)
+        return found.highest if found is not None else None
+
+    def _ask_orders(self, names: Iterable[str], hours: Optional[float] = None) -> None:
+        currency = self.currency
+        wanted = [n for n in dict.fromkeys(names) if self.orders_of(n, hours) is None]
+        self.done, self.total = 0, len(wanted)
+        try:
+            for number, name in enumerate(wanted):
+                if number:
+                    self.pause(self.options["market_price_pause"])
+                self.book.put_orders(name, currency, self._patient(lambda n=name: self.client.orders(n, currency)))
+                self.done = number + 1
+                self._say(self.t("mk_ordering", n=self.done, total=self.total))
+        finally:
+            if self.done:
+                self.book.save()
+
+    def load_orders(self, items: Iterable[mk.Item]) -> bool:
+        names = [i.market_key for i in items if i.marketable]
+
+        def work() -> str:
+            self._ask_orders(names)
+            return self.summary()
+        return self.run("orders", work)
 
     def load_gems(self, items: Iterable[mk.Item]) -> bool:
         kinds = {i.gem_type: i for i in items if i.gem_type[0]}
@@ -221,9 +291,101 @@ class MarketDesk:
     def load_badges(self) -> bool:
         def work() -> str:
             self._say(self.t("mk_loading"))
-            self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
-            return self.badge_summary()
+            self._read_badges()
+            opts = self.options
+            return self._trade_text() if opts["market_trade_bot"] and opts["market_trade_auto"] else self.badge_summary()
         return self.run("badges", work)
+
+    def _read_badges(self) -> None:
+        self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+
+    # -- the exchange bot (v4.3.4): only looked at -----------------------------------------------
+    def load_trade(self) -> bool:
+        """Which missing cards the bot of SteamCardExchange has. One request for all games."""
+        def work() -> str:
+            if not self.badges:
+                self._say(self.t("mk_loading"))
+                self._read_badges()
+            return self._trade_text(True)
+        return self.run("trade", work)
+
+    def _trade_text(self, tell: bool = False) -> str:
+        """Fetches the list when the old one is too old; the badges stay useful when that fails."""
+        if not self.stock.fresh(self.options["market_trade_hours"]):
+            self._say(self.t("mk_trade_loading"))
+            try:
+                self.stock.put(self.trader.stock())
+            except ts.TradeError as exc:
+                text = self.t("mk_trade_failed", error=exc)
+                if tell:
+                    raise RuntimeError(text) from exc
+                return f"{self.badge_summary()} {text}"
+        return self.trade_summary()
+
+    def bot_game(self, badge: mk.Badge) -> Optional[ts.BotGame]:
+        return self.stock.games.get(badge.appid)
+
+    def bot_card(self, badge: mk.Badge, card: mk.SetCard) -> Optional[ts.BotCard]:
+        """Stock of one card of an opened set, ``None`` while the page of the game was not read."""
+        cards = None if badge.foil else self.stock.cards(badge.appid, self.options["market_trade_hours"])
+        return ts.find_card(cards, card.name) if cards else None
+
+    def trade_range(self, badge: mk.Badge) -> tuple[int, int]:
+        """The certain and the possible number of missing cards in stock; equal once the set was opened."""
+        found = ts.available(badge, self.bot_game(badge))
+        cards = self.stock.cards(badge.appid, self.options["market_trade_hours"]) if found[1] else None
+        exact = ts.exact(self.sets[badge.key], cards) if cards and badge.key in self.sets else None
+        return found if exact is None else (exact, exact)
+
+    def trade_text(self, badge: mk.Badge) -> str:
+        if not self.stock.games:
+            return ""
+        if badge.foil or badge.ready or not badge.missing:
+            return "–"
+        low, high = self.trade_range(badge)
+        if not high:
+            return self.t("mk_trade_none")
+        if low == badge.missing:
+            return self.t("mk_trade_all", n=low)
+        return self.t("mk_trade_some" if low == high else "mk_trade_range", low=low, n=high, total=badge.missing)
+
+    def trade_rank(self, badge: mk.Badge) -> tuple[bool, float, int]:
+        """Sorts the column: complete sets first, then by the share that is there."""
+        low, high = self.trade_range(badge)
+        missing = badge.missing or 1
+        return not (high and low == badge.missing), -(low + high) / missing, badge.missing
+
+    def bot_card_text(self, badge: Optional[mk.Badge], card: mk.SetCard) -> str:
+        found = None if badge is None or card.owned else self.bot_card(badge, card)
+        if found is None:
+            return ""
+        if not found.stock:
+            return self.t("mk_trade_none")
+        return self.t("mk_trade_card", n=found.stock, credits="?" if found.price is None else found.price)
+
+    def shown_badges(self) -> list[mk.Badge]:
+        """The badge list with the chosen filter; without a list of the bot there is nothing to filter."""
+        opts = self.options
+        if not opts["market_trade_bot"] or not self.stock.games:
+            return self.badges
+        return [b for b in self.badges if ts.fits(b, self.bot_game(b), opts, self.trade_range(b))]
+
+    def trade_summary(self) -> str:
+        found = [(b, self.trade_range(b)) for b in self.badges]
+        return self.t("mk_trade_summary", some=sum(high > 0 for _b, (_low, high) in found),
+                      complete=sum(high > 0 and low == b.missing for b, (low, high) in found),
+                      time=time.strftime("%H:%M", time.localtime(self.stock.time)))
+
+    def _read_bot_page(self, badge: mk.Badge) -> None:
+        """The bot's cards of one game, only after the list said that there are some."""
+        opts, game = self.options, self.bot_game(badge)
+        if not (opts["market_trade_bot"] and opts["market_trade_details"]) or badge.foil or not game or not game.stocked \
+                or self.stock.cards(badge.appid, opts["market_trade_hours"]) is not None:
+            return
+        try:
+            self.stock.put_cards(badge.appid, self.trader.cards(badge.appid))
+        except ts.TradeError as exc:        # the prices are still worth showing
+            dlog_warn("market", f"exchange bot: {exc}")
 
     def badge_summary(self) -> str:
         return self.t("mk_badge_summary", n=len(self.badges), ready=sum(b.ready for b in self.badges),
@@ -235,6 +397,7 @@ class MarketDesk:
             self._say(self.t("mk_loading"))
             cards = self._patient(lambda: self.client.card_set(badge))
             self.sets[badge.key] = cards
+            self._read_bot_page(badge)
             missing = [c for c in cards if not c.owned]
             first = [mk.card_hash_names(badge.appid, c.name, badge.foil)[0] for c in missing]
             self._ask_prices(first)
@@ -289,9 +452,50 @@ class MarketDesk:
         price = self.book.get(listing.hash_name, self.currency, self.options["market_price_hours"])
         return price.lowest if price is not None else None
 
+    def load_boosters(self) -> bool:
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            self.boosters, self.purse = self._patient(self.client.booster_games)
+            self._ask_prices([mk.SACK_OF_GEMS])
+            return self.booster_summary()
+        return self.run("boosters", work)
+
+    def load_booster_prices(self, boosters: Iterable[mk.Booster]) -> bool:
+        names = [mk.SACK_OF_GEMS, *(b.hash_name for b in boosters)]
+
+        def work() -> str:
+            self._ask_prices(names)
+            return self.booster_summary()
+        return self.run("prices", work)
+
+    def booster_summary(self) -> str:
+        return self.t("mk_booster_summary", n=len(self.boosters), ready=sum(b.ready for b in self.boosters),
+                      gems=self.purse.total, tradable=self.purse.tradable)
+
+    def booster_net(self, booster: mk.Booster) -> Optional[int]:
+        """What the pack brings by the chosen price rule, after the fees."""
+        price = self.book.get(booster.hash_name, self.currency, self.options["market_price_hours"])
+        asked = mk.asking_price(price, self.options)
+        return mk.seller_gets(asked, self.wallet) if asked else None
+
+    def booster_profit(self, booster: mk.Booster) -> Optional[int]:
+        """The pack against selling its gems as a sack; ``None`` while a price is missing."""
+        net, cost = self.booster_net(booster), self.gem_money(booster.gems)
+        return None if net is None or cost is None else net - cost
+
     # -- words for the windows ---------------------------------------------------------------------
     def badge_state(self, badge: mk.Badge) -> str:
         return self.t("mk_state_ready") if badge.ready else self.t("mk_state_missing", n=badge.missing)
+
+    def listing_state(self, listing: mk.Listing) -> str:
+        return self.t("mk_state_waiting" if listing.waiting else "mk_state_hold" if listing.held else
+                      "mk_state_listed")
+
+    def booster_state(self, booster: mk.Booster) -> str:
+        if not booster.ready:
+            return self.t("mk_state_later", when=booster.when or "?")
+        mine = self.purse.total if self.options["market_booster_untradable"] else self.purse.tradable
+        return self.t("mk_state_gems" if booster.gems > mine else "mk_state_possible")
 
     def better_text(self, item: mk.Item) -> str:
         if not item.marketable:
@@ -299,11 +503,23 @@ class MarketDesk:
         found = self.better(item)
         return self.t("mk_better_" + found) if found else ""
 
-    def preview(self, plan: mk.Plan) -> tuple[str, str]:
-        """What the question before a sale says, and the exact list below it."""
+    def preview(self, plan: Union[mk.Plan, mk.PricePlan]) -> tuple[str, str]:
+        """What the question before a sale or a change says, and the exact list below it."""
         t = self.t
+        if isinstance(plan, mk.PricePlan):
+            old, new = sum(x.listing.net for x in plan.lines), sum(x.net for x in plan.lines)
+            head = t("mk_price_text", n=len(plan.lines), old=self.money(old), new=self.money(new)) \
+                if plan.lines else t("mk_price_empty")
+            rows = [f"{x.listing.name} ({x.listing.game}): {self.money(x.listing.price)} → {self.money(x.price)}"
+                    for x in plan.lines]
+            if plan.skipped:
+                rows += ["", t("mk_skipped", n=len(plan.skipped))]
+                rows += [f"– {x.name} ({x.game}): {t('mk_skip_' + why)}" for x, why in plan.skipped]
+            return head, "\n".join(rows).strip()
         head = t("mk_plan_text", pieces=plan.pieces, gross=self.money(plan.gross), net=self.money(plan.net)) \
             if plan.lines else t("mk_plan_empty")
+        if plan.to_orders and plan.lines:
+            head += " " + t("mk_order_note")
         rows = [f"{len(x.assets)} × {x.item.name} ({x.item.game}): {self.money(x.price)} → {self.money(x.net)}"
                 for x in plan.lines]
         if plan.skipped:
@@ -312,23 +528,50 @@ class MarketDesk:
         return head, "\n".join(rows).strip()
 
     # -- sending ---------------------------------------------------------------------------------
-    def plan(self, items: Iterable[mk.Item]) -> mk.Plan:
+    def plan(self, items: Iterable[mk.Item], to_orders: bool = False) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
         chosen = list(items)
-        prices = {i.hash_name: p for i in chosen if (p := self.price_of(i)) is not None}
-        return mk.make_plan(chosen, prices, self.wallet, self.options, sold, value)
+        prices = {i.market_key: p for i in chosen if (p := self.price_of(i)) is not None}
+        orders = {i.market_key: o for i in chosen if (o := self.orders_of(i.market_key, SELL_ORDER_HOURS)) is not None}
+        guard = self.protected
+        plan = mk.make_plan([i for i in chosen if i.market_key not in guard], prices, self.wallet, self.sell_options,
+                            sold, value, orders if to_orders else None)
+        plan.skipped += [(i, SKIP_PROTECTED) for i in chosen if i.market_key in guard]
+        return plan
 
     def prepare(self, items: Iterable[mk.Item]) -> bool:
         """Fresh prices for the chosen items, then :attr:`ready` holds the plan to show."""
         chosen = list(items)
 
         def work() -> str:
-            self._ask_prices([i.hash_name for i in chosen if i.marketable], hours=SELL_PRICE_HOURS)
+            self._ask_prices([i.market_key for i in chosen if i.marketable], hours=self.fresh_hours)
             self.ready = self.plan(chosen)
             return self.summary()
         return self.run("prepare", work)
 
-    def take_plan(self) -> Optional[mk.Plan]:
+    def prepare_orders(self, items: Iterable[mk.Item]) -> bool:
+        """The same for a sale to the buy orders, which are asked for right now."""
+        chosen = list(items)
+
+        def work() -> str:
+            self._ask_orders([i.market_key for i in chosen if i.marketable], hours=SELL_ORDER_HOURS)
+            self.ready = self.plan(chosen, to_orders=True)
+            return self.summary()
+        return self.run("prepare", work)
+
+    def prepare_reprice(self, listings: Iterable[mk.Listing]) -> bool:
+        """New prices for own listings by the price rule."""
+        chosen = list(listings)
+
+        def work() -> str:
+            self._ask_prices([x.hash_name for x in chosen if x.active and x.hash_name], hours=SELL_PRICE_HOURS)
+            prices = {x.hash_name: p for x in chosen
+                      if (p := self.book.get(x.hash_name, self.currency, SELL_PRICE_HOURS)) is not None}
+            self.ready = mk.make_price_plan(chosen, self.listings, prices, self.wallet, self.options)
+            return self.listing_summary()
+        return self.run("prepare", work)
+
+    def take_plan(self) -> Union[mk.Plan, mk.PricePlan, None]:
         plan, self.ready = self.ready, None
         return plan
 
@@ -349,38 +592,81 @@ class MarketDesk:
         queue = [(line, asset) for line in plan.lines for asset in line.assets]
 
         def work() -> str:
-            self.total, listed, confirm, refused = len(queue), 0, 0, ""
-            for number, (line, asset) in enumerate(queue):
-                if number:
-                    try:
-                        self.pause(self.options["market_sell_pause"])
-                    except Stopped:
-                        break
-                try:
-                    answer = self._patient(lambda: self.client.sell(asset, line.net))
-                except Stopped:
-                    break
-                except mk.MarketError as exc:
-                    dlog_warn("market", f"sell {line.item.hash_name}: {exc.code} {exc.detail}")
-                    if exc.code != "refused":     # lost answer, login or limit: never send it twice
-                        return self.t("mk_sell_broke", n=listed, total=len(queue), name=line.item.name,
-                                      error=self.error_text(exc))
-                    refused = self.error_text(exc)
-                    if number - listed >= 2:      # three refusals: something is wrong in general
-                        break
-                    continue
-                listed += 1
-                confirm += bool(answer.confirm)
+            confirm = 0
+
+            def send(job: tuple[mk.Line, str]) -> None:
+                nonlocal confirm
+                line, asset = job
+                confirm += bool(self._patient(lambda: self.client.sell(asset, line.net, line.item.app,
+                                                                       line.item.context)).confirm)
                 self.log.add(self.client.steamid, line, plan.currency)
                 dlog_info("market", f"listed {line.item.hash_name} for {line.price} (net {line.net})")
                 self._gone(line.item, asset)
-                self.done = number + 1
-                self._say(self.t("mk_selling", n=listed, total=len(queue), name=line.item.name))
+
+            listed, trouble, lost = self._one_by_one(queue, send, lambda job: job[0].item.name, "mk_selling",
+                                                     self.options["market_sell_pause"])
+            if lost:
+                return lost
             text = self.t("mk_sold", n=listed, total=len(queue))
             if confirm:
                 text += " " + self.t("mk_confirm_app", n=confirm)
-            return f"{text} {refused}".strip()
+            return f"{text} {trouble}".strip()
         return self.run("sell", work)
+
+    def _one_by_one(self, queue: Sequence[Any], send: Callable[[Any], None], name: Callable[[Any], str], words: str,
+                    pause: float) -> tuple[int, str, str]:
+        """Send one after the other: how many went through, Steam's refusal, and a text when it had to break off.
+
+        A lost answer ends it, because nobody knows whether Steam did it. Nothing is ever sent twice.
+        """
+        self.total, good, trouble = len(queue), 0, ""
+        for number, job in enumerate(queue):
+            try:
+                if number:
+                    self.pause(pause)
+                send(job)
+            except Stopped:
+                break
+            except mk.MarketError as exc:
+                dlog_warn("market", f"{words} {name(job)}: {exc.code} {exc.detail}")
+                if exc.code not in ("refused", "cooldown"):     # lost answer, login or limit
+                    return good, trouble, self.t("mk_sell_broke", n=good, total=len(queue), name=name(job),
+                                                 error=self.error_text(exc))
+                trouble = self.error_text(exc)
+                if number - good >= 2:      # three refusals: something is wrong in general
+                    break
+                continue
+            good += 1
+            self.done = number + 1
+            self._say(self.t(words, n=good, total=len(queue), name=name(job)))
+        return good, trouble, ""
+
+    def reprice(self, plan: mk.PricePlan, confirmed: bool = False) -> bool:
+        """Give own listings exactly the prices of ``plan``. They stay on the market."""
+        self._permit("market_sell_enabled", confirmed)
+        if not self.wallet.known or plan.currency != self.wallet.currency:
+            raise NotAllowed("wallet")
+        queue = list(plan.lines)
+
+        def work() -> str:
+            confirm = 0
+
+            def send(line: mk.NewPrice) -> None:
+                nonlocal confirm
+                confirm += bool(self._patient(lambda: self.client.reprice(line.listing, line.net)).confirm)
+                dlog_info("market", f"new price {line.listing.hash_name}: {line.listing.price} -> {line.price}")
+                self.listings = [mk.replace(x, price=line.price, net=line.net)
+                                 if x.listing_id == line.listing.listing_id else x for x in self.listings]
+
+            good, trouble, lost = self._one_by_one(queue, send, lambda x: x.listing.name, "mk_repricing",
+                                                   self.options["market_sell_pause"])
+            if lost:
+                return lost
+            text = self.t("mk_repriced", n=good, total=len(queue))
+            if confirm:
+                text += " " + self.t("mk_confirm_app", n=confirm)
+            return f"{text} {trouble}".strip()
+        return self.run("reprice", work)
 
     def _gone(self, item: mk.Item, asset: str) -> None:
         """Take one piece out of the shown inventory."""
@@ -407,11 +693,11 @@ class MarketDesk:
 
     def gem_plan(self, items: Iterable[mk.Item]) -> list[tuple[mk.Item, tuple[str, ...], int]]:
         """Item, pieces and gems per piece – with the same protection as a sale."""
-        opts, out = self.options, []
+        opts, out = self.sell_options, []
         for item in items:
             gems, spare = self.gems_of(item), min(item.count, len(item.assets)) - opts["market_keep_copies"]
             if gems and spare > 0 and not item.stacked and item.game_appid not in mk.app_ids(opts["market_exclude"]) \
-                    and not (item.is_foil and opts["market_keep_foil"]):
+                    and not (item.is_foil and opts["market_keep_foil"]) and item.market_key not in self.protected:
                 out.append((item, item.assets[:spare], gems))
         return out
 
@@ -441,14 +727,80 @@ class MarketDesk:
             return self.t("mk_crafted", name=badge.name)
         return self.run("craft", work)
 
+    # -- booster packs -----------------------------------------------------------------------------
+    def unpack_plan(self, items: Iterable[mk.Item]) -> list[tuple[mk.Item, tuple[str, ...]]]:
+        """The chosen booster packs without the copies that stay closed."""
+        keep, guard = self.options["market_booster_keep"], self.protected
+        return [(i, i.assets[:spare]) for i in items
+                if i.kind == "booster" and not i.stacked and i.market_key not in guard
+                 and (spare := min(i.count, len(i.assets)) - keep) > 0]
+
+    def unpack(self, plan: list[tuple[mk.Item, tuple[str, ...]]], confirmed: bool = False) -> bool:
+        self._permit("market_destroy_enabled", confirmed)
+        queue = [(item, asset) for item, assets in plan for asset in assets]
+
+        def work() -> str:
+            cards: list[str] = []
+
+            def send(job: tuple[mk.Item, str]) -> None:
+                cards.extend(self._patient(lambda: self.client.open_booster(*job)))
+                self._gone(*job)
+
+            good, trouble, lost = self._one_by_one(queue, send, lambda job: job[0].name, "mk_unpacking", 2)
+            text = self.t("mk_unpacked", n=good, total=len(queue), cards=", ".join(cards) or "–")
+            if good:
+                try:        # the new cards belong into the list
+                    found = self.client.inventory(pause=lambda: self.pause(2))
+                    found += [i for i in self.items if i.app != mk.STEAM_APP]
+                    self.items = sorted(found, key=lambda i: (i.game.lower(), i.name.lower(), i.key))
+                except (mk.MarketError, Stopped):
+                    pass
+            return f"{text} {lost or trouble}".strip()
+        return self.run("unpack", work)
+
+    def booster_plan(self, boosters: Iterable[mk.Booster],
+                     ) -> tuple[list[mk.Booster], list[tuple[mk.Booster, str]]]:
+        return mk.plan_boosters(boosters, self.purse, self.options)
+
+    def booster_preview(self, chosen: Iterable[mk.Booster]) -> tuple[list[mk.Booster], str, str]:
+        """The packs that would be made, the question and the list below it."""
+        t = self.t
+        take, skipped = self.booster_plan(chosen)
+        head = t("mk_ask_create", n=len(take), gems=sum(b.gems for b in take)) if take else t("mk_plan_empty")
+        rows = [f"{b.name}: {b.gems} · {t('mk_col_profit')}: {self.money(self.booster_profit(b))}" for b in take]
+        if skipped:
+            rows += ["", t("mk_skipped", n=len(skipped))] + [f"– {b.name}: {t('mk_skip_' + w)}" for b, w in skipped]
+        return take, head, "\n".join(rows).strip()
+
+    def create_boosters(self, chosen: Iterable[mk.Booster], confirmed: bool = False) -> bool:
+        """Spend gems on exactly these packs, if Steam still asks the same price for them."""
+        self._permit("market_destroy_enabled", confirmed)
+        wanted = {(b.appid, b.series): b.gems for b in chosen}
+
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            self.boosters, self.purse = self._patient(self.client.booster_games)
+            queue, _left = self.booster_plan(b for b in self.boosters if wanted.get((b.appid, b.series)) == b.gems)
+
+            def send(booster: mk.Booster) -> None:
+                self.purse = self._patient(lambda: self.client.create_booster(booster, self.purse))
+                dlog_info("market", f"booster made: {booster.appid} for {booster.gems} gems")
+                self.boosters = [mk.replace(b, ready=False) if b.appid == booster.appid else b for b in self.boosters]
+
+            good, trouble, lost = self._one_by_one(queue, send, lambda b: b.name, "mk_creating", 2)
+            text = self.t("mk_created", n=good, total=len(wanted), gems=self.purse.total)
+            return f"{text} {lost or trouble}".strip()
+        return self.run("create", work)
+
 
 def open_desk(settings: Callable[[], Any], t: Callable[..., str], *, changed: Callable[[], None],
-              allowed: Callable[[], bool]) -> Optional[MarketDesk]:
+              allowed: Callable[[], bool], kind: type[MarketDesk] = MarketDesk,
+              client: type[mk.MarketClient] = mk.MarketClient) -> Optional[MarketDesk]:
     """A desk for the account of the web login, ``None`` without one."""
     s = settings()
     session = cf.CommunitySession(s.free_sessionid, s.free_steam_login_secure)
     steamid = cf.steamid_from_login_secure(s.free_steam_login_secure)
     if not session.is_configured or steamid is None:
         return None
-    return MarketDesk(settings, mk.MarketClient(session, steamid), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
+    return kind(settings, client(session, steamid), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
                       log=cfg.DATA_DIR / mk.LOG_FILE, changed=changed, allowed=allowed)

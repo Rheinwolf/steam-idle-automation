@@ -27,6 +27,7 @@ from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, gu
                      plain, tell)
 from .free_page import FreePage
 from .glow import GlowOverlay
+from .inventory_page import InventoryPage
 from .list_pictures import Pictures
 from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
@@ -357,6 +358,7 @@ class MainWindow(FluentWindow):
         self.store = StorePage(self)
         self.saves = SavesPage(self)
         self.media = MediaPage(self)
+        self.inventory = InventoryPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
@@ -393,6 +395,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")), middle)
         nav.addItemHeader(plain(tr("nav_games")), middle)
         self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")), middle)
+        self.addSubInterface(self.inventory, FIF.LIBRARY, plain(tr("mk_tab_items")), middle)
         self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")), middle)
         self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")), middle)
         nav.addItemHeader(plain(tr("nav_insight")), middle)
@@ -543,6 +546,7 @@ class MainWindow(FluentWindow):
             self.overview.reread()
             self.free.sync()
             self.media.forget()
+            self.inventory.forget()
             QTimer.singleShot(1500, self.steam_login.restore)
         if news.done:
             self.settings_page.sync()
@@ -615,7 +619,8 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free, self.store, self.saves, self.media) and page.isVisible():
+        if page in (self.overview, self.free, self.store, self.saves, self.media,
+                    self.inventory) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
@@ -628,7 +633,7 @@ class MainWindow(FluentWindow):
         return any(scrolling.is_moving(d) for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
                              self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
                              self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
-                             self.saves.panel.scrollDelagate, *self.media.delegates(),
+                             self.saves.panel.scrollDelagate, *self.media.delegates(), *self.inventory.delegates(),
                              self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
@@ -659,6 +664,7 @@ class MainWindow(FluentWindow):
             self.store.apply_look()
             self.saves.apply_look()
             self.media.apply_look()
+            self.inventory.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()
@@ -670,7 +676,7 @@ class MainWindow(FluentWindow):
             self.list_zoomed.emit(list_zoom(self.settings))
         if attr == "stop_all_buttons":
             self.stopper.sync()
-        if attr in ("close_action", "minimize_to_tray"):
+        if attr in ("close_action", "minimize_to_tray", "tray_always"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()

@@ -108,7 +108,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
-            catalog_source=lambda: self.catalog)
+            catalog_source=lambda: self.catalog,
+            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)))
         self._extras_init()
         self._pictures_init()
         self.steam_events = EventDesk(
@@ -160,10 +161,6 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         except Exception as exc:  # noqa: BLE001
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
-
-    def _phone_note(self, title: str, text: str) -> None:
-        if self._remote is not None:
-            self._remote.feed.emit("notice", title=title, text=text)
 
     def _shutdown(self) -> None:
         self._stop_first()
@@ -318,6 +315,12 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._pictures_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
+        if any(k.startswith("push_") for k in keys):
+            self.phone_push.options_changed()
+        if any(k.startswith("tripwire") for k in keys):
+            self.tripwire.options_changed()
+        if any(k.startswith("morning_") for k in keys):
+            self.morning.options_changed()
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -627,6 +630,8 @@ class Live(QObject):
     store_pictures = Signal(object)   # store_pictures.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
+    tripwire = Signal(object)         # the tripwire has checked
+    morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
     stop_state = Signal(object)       # engine_stop.StopState
 
@@ -645,6 +650,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "tripwire": self.tripwire, "morning": self.morning,
                  "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
