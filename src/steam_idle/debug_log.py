@@ -57,7 +57,7 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 # v3.7.0: every secret of config.json (ai_key and itad_key were missing and showed up in the log).
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
                                  "itad_key", "igdb_client_secret", "ai_key", "remote_token",
-                                 "remote_pair_secret", "sgdb_key"})
+                                 "remote_pair_secret", "sgdb_key", "ladder_key"})
 
 
 def normalize_log_level(value: Any) -> str:

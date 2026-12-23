@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, other_device, play_detect
-from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
+from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -251,6 +251,14 @@ def _spic_hours(s: Settings) -> bool:
     return s.spic_when == "window"
 
 
+def _steps(s: Settings) -> bool:
+    return s.rank_goal_mode == "step"
+
+
+def _measured(s: Settings) -> bool:
+    return s.rank_pace in ("auto", "measured")
+
+
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
 
@@ -266,6 +274,10 @@ def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) 
 def _extra(key: str, label: str, step: float = 1) -> Field:
     low, high = ax.LIMITS[key]
     return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
+
+
+def _rank(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *rh.LIMITS[key], step, **kw)
 
 
 def _share(key: str, label: str, step: float = 1) -> Field:
@@ -485,6 +497,34 @@ GROUPS: tuple[Group, ...] = (
             _extra("ach_scan_parallel", "xt_parallel"),
             _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
+    )),
+    Group("rank", "rk_title", "MARKET", (
+        Section(items=(
+            switch("rank_card"),
+            switch("rank_titles"),
+            choice("rank_goal_mode", _pairs("rank_goal_mode_", rh.GOAL_MODES)),
+            _rank("rank_step_hours", 500, needs=_steps),
+            _rank("rank_step_rows", needs=_steps),
+            Field("rank_goals", TEXT, hint="rk_goals_hint", clean=str.strip, check=rh.goals_ok),
+            choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
+            choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
+        )),
+        Section("rk_section_ladder", (
+            switch("rank_ladder"),
+            Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
+            Part("rank_key", ("rk_key_btn",)),
+            choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
+        ), "rk_ladder_hint"),
+        Section(advanced=True, items=(
+            _rank("rank_window_days", needs=_measured),
+            _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
+            _rank("rank_history_days", 30, hint="rk_history_hint"),
+            switch("rank_count_free"),
+            switch("rank_count_apps"),
+            switch("rank_count_family"),
+            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+            _rank("rank_ladder_rows", needs=on("rank_ladder")),
+        )),
     )),
     Group("library", "group_library", "LIBRARY", (
         Section(items=(
@@ -760,7 +800,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events")),
     ("set_area_library", ("library", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "ai", "cli")),

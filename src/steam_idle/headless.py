@@ -37,6 +37,7 @@ from .library import (Game, LibraryError, apply_achievement_progress, detect_loc
                       fetch_achievement_progress, fetch_library, find_steam_folder)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
+from .rank_engine import RankMixin
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
                         is_endless_mode, note_hours, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
@@ -68,7 +69,7 @@ class Options:
     overrides: dict = dataclasses.field(default_factory=dict)  # settings for this run, never saved
 
 
-class Engine:
+class Engine(RankMixin):
     """Implements ``remote_server.RemoteBridge`` without a window."""
 
     def __init__(self, options: Optional[Options] = None, *, echo: Callable[[str], None] = print,
@@ -95,6 +96,7 @@ class Engine:
         self.steam = steam_state.UNKNOWN
         self.loading = False
         self._seed = random.randrange(1, 2**31)
+        self._rank_init()
         self._session_hours: dict[int, float] = {}  # reached by runs that ended
         self._session_unlocked: dict[int, int] = {}
         self._next_account = 0.0
@@ -166,7 +168,7 @@ class Engine:
     def _sync_secrets(self) -> None:
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
-                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key])
+                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.ladder_key])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -253,6 +255,7 @@ class Engine:
         self._check_schedule(now)
         self._check_own_play(now)
         self._check_other_device(now)
+        self._rank_tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
         minutes = self.settings.auto_refresh_minutes

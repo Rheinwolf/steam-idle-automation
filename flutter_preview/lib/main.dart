@@ -102,10 +102,12 @@ import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
+import 'core/rank_hunter.dart';
 import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'picture_sources_card.dart';
+import 'rank_hunter_view.dart';
 import 'slot_share_card.dart';
 import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
@@ -344,6 +346,10 @@ class _PreviewShellState extends State<PreviewShell>
   Map<String, Object> _extraOpts = Map.of(kExtrasDefaults);
   late final ExtrasRunner _extras = ExtrasRunner(() => CacheDir.file(_cacheDataDir, kExtrasCacheFile));
   String _extrasSid = '';
+  // v4.3.8: rank hunter (rank_hunter.dart)
+  Map<String, Object> _rankOpts = Map.of(kRankDefaults);
+  late final RankKeeper _rank = RankKeeper(() => '$_dataDir${Platform.pathSeparator}$kRankFile');
+  Timer? _rankTimer;
   // v4.0.9: shared places (slot_share.dart)
   Map<String, Object> _shareOpts = Map.of(kShareDefaults);
   Map<String, Object> _familyOpts = Map.of(kFamilyDefaults); // v4.1.2: family.dart
@@ -377,6 +383,7 @@ class _PreviewShellState extends State<PreviewShell>
     },
   ));
   final _sgdbKeyCtrl = TextEditingController();
+  final _ladderKeyCtrl = TextEditingController();
   final ShareLoan _shareLoan = ShareLoan();
   Set<int> _shareWanted = {}; // achievement games that start next
   bool _shareWasOn = false; // Playtime runs (or ran a moment ago) with shared places
@@ -808,6 +815,7 @@ class _PreviewShellState extends State<PreviewShell>
 
     if (widget.autoLoadRealLibrary) {
       CoverCache.instance.archive = _storePictures.read;
+      _rankTimer = Timer.periodic(const Duration(minutes: 10), (_) => unawaited(_rankTick()));
       _spicTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         if (_usingRealSteam) unawaited(_storePictures.tick());
       });
@@ -3328,6 +3336,8 @@ class _PreviewShellState extends State<PreviewShell>
     _priceCountryCtrl.dispose();
     _itadKeyCtrl.dispose();
     _sgdbKeyCtrl.dispose();
+    _ladderKeyCtrl.dispose();
+    _rankTimer?.cancel();
     _igdbIdCtrl.dispose();
     _igdbSecretCtrl.dispose();
     _refundHoursCtrl.dispose();
@@ -3519,6 +3529,7 @@ class _PreviewShellState extends State<PreviewShell>
       'itad_key': _itadKeyCtrl.text.trim(),
       'igdb_client_secret': _igdbSecretCtrl.text.trim(),
       'sgdb_key': _sgdbKeyCtrl.text.trim(),
+      'ladder_key': _ladderKeyCtrl.text.trim(),
       'remote_token': _remoteToken,
       'remote_pair_secret': _remotePairSecret,
       if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
@@ -3576,6 +3587,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
       if (secrets['igdb_client_secret'] != null) _igdbSecretCtrl.text = secrets['igdb_client_secret']!;
       if (secrets['sgdb_key'] != null) _sgdbKeyCtrl.text = secrets['sgdb_key']!;
+      if (secrets['ladder_key'] != null) _ladderKeyCtrl.text = secrets['ladder_key']!;
       if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
       if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
       if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
@@ -8249,6 +8261,7 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.itadKey,
         userState.config.igdbClientSecret,
         userState.config.sgdbKey,
+        userState.config.ladderKey,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -8481,6 +8494,8 @@ class _PreviewShellState extends State<PreviewShell>
           CoverCache.instance.setMemory(_spicOpts['qt_pic_memory_mb']! as int);
           _updateOpts = Map.of(userState.config.updateOptions);
           _sgdbKeyCtrl.text = userState.config.sgdbKey;
+          _rankOpts = Map.of(userState.config.rankOptions);
+          _ladderKeyCtrl.text = userState.config.ladderKey;
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -9093,6 +9108,7 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.itadKey,
       _userConfig.igdbClientSecret,
       _userConfig.sgdbKey,
+      _userConfig.ladderKey,
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
@@ -9135,6 +9151,7 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.itadKey,
         _userConfig.igdbClientSecret,
         _userConfig.sgdbKey,
+        _userConfig.ladderKey,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -14155,11 +14172,13 @@ class _PreviewShellState extends State<PreviewShell>
       ...UnlockPacing.normalize(_paceOpts),
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
+      ...normalizeRank(_rankOpts),
       ...normalizeFamily(_familyOpts),
       ...PictureFinder.normalize(_pictureOpts),
       ...normalizeStorePictures(_spicOpts),
       ...AppUpdater.normalize(_updateOpts),
       'sgdb_key': _sgdbKeyCtrl.text.trim(),
+      'ladder_key': _ladderKeyCtrl.text.trim(),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -15941,6 +15960,62 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  // -- v4.3.8: rank hunter -------------------------------------------------------------
+
+  /// The hours are live already: a run raises them from its start, never on top of Steam's number.
+  Iterable<PreviewGame> get _rankGames =>
+      _games.where((g) => rankCounts(isFree: g.isFree, isFamily: g.isFamily, o: _rankOpts));
+
+  double get _rankTotal => _rankGames.fold(0.0, (sum, g) => sum + g.playtimeMinutes) / 60;
+
+  Future<void> _rankTick() async {
+    if (!_usingRealSteam || _games.isEmpty) return;
+    try {
+      final sid = await _wishSteamId(), key = _ladderKeyCtrl.text.trim();
+      await _rank.note(sid, _rankTotal, _rankOpts['rank_history_days']! as int);
+      if (_rank.isDue((await _rank.load(sid)).$2, sid, _rankOpts, key)) await _askLadder();
+    } on Object catch (e) {
+      DebugLogger.instance.warn('rank', '$kRankFile: ${e.runtimeType}');
+    }
+  }
+
+  Future<void> _askLadder() async =>
+      _rank.fetch(await _wishSteamId(), _rankOpts['rank_ladder_area']! as String, _ladderKeyCtrl.text.trim());
+
+  Future<RankReport?> _rankReport() async {
+    if (_games.isEmpty) return null;
+    final sid = await _wishSteamId();
+    final (samples, ladder) = await _rank.load(sid);
+    final cfg = _userConfig, now = DateTime.now().millisecondsSinceEpoch / 1000, total = _rankTotal;
+    final recent = _rankGames.fold(0.0, (sum, g) => sum + g.recentMinutes) / 60;
+    final pace = rankPace([...samples, (now, total)], recent, _ptSlotsMax, _rankOpts, now);
+    final open = _rankGames.where((g) => g.isOpen).toList();
+    final endless = EtaEngine.isEndlessPlaytime(cfg);
+    return RankReport.of(
+      total,
+      pace,
+      _rankOpts,
+      limit: endless ? null : total + open.fold(0.0, (sum, g) => sum + EtaEngine.runSecondsForGame(g, cfg)) / 3600,
+      openHours: [
+        if (cfg.skipAboveHours > 0)
+          for (final g in _rankGames)
+            if (g.isOpen || (g.state == GameRunState.done && g.ptHold.isEmpty)) g.playtimeMinutes / 60,
+      ],
+      ladder: ladder,
+      ownId: sid,
+    );
+  }
+
+  RankHost _rankHost() => RankHost(
+        report: _rankReport,
+        running: () => _playtimeRunning ? _rankGames.where((g) => g.state == GameRunState.running).length : 0,
+        options: () => _rankOpts,
+        hasKey: () => _ladderKeyCtrl.text.trim().isNotEmpty,
+        keeper: _rank,
+        ask: _askLadder,
+        openSettings: () => setState(() => _tab = NavTab.settings),
+      );
+
   Widget _buildStatsView(AppPalette p) {
     final de = L10n.decimalComma;
     final cfg = _userConfig;
@@ -16008,6 +16083,10 @@ class _PreviewShellState extends State<PreviewShell>
         const SizedBox(height: 6),
         Text(status, style: TextStyle(color: p.accent, fontSize: 11.5)),
         const SizedBox(height: 12),
+        if (_rankOpts['rank_card'] == true) ...[
+          RankHunterCard(host: _rankHost(), palette: p),
+          const SizedBox(height: 12),
+        ],
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -17329,6 +17408,20 @@ class _PreviewShellState extends State<PreviewShell>
               busy: _liveRefreshBusy,
               onChanged: (o) => unawaited(_familyChanged(o)),
               onRefresh: () => unawaited(_familyChanged(_familyOpts, ask: true)),
+            ),
+          ]),
+          // Card 18 (v4.3.8): rank hunter
+          _settingsCard(p, '🏆 ${rankT('rk_title')}', [
+            RankSettingsCard(
+              key: ValueKey('rank_card_$_accGen'),
+              palette: p,
+              options: _rankOpts,
+              ladderKey: _ladderKeyCtrl,
+              onChanged: (o) {
+                setState(() => _rankOpts = o);
+                _saveUiPref({...o, 'ladder_key': _ladderKeyCtrl.text.trim()});
+              },
+              openUrl: _openWebUrl,
             ),
           ]),
           ]),

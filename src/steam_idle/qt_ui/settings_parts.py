@@ -20,7 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TitleLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
+                rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
                 update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
@@ -171,6 +171,11 @@ class GamePictures(Part):
         if ask(self.win, self.t("pic_clear") + "?", self.t("pic_title")):
             self.win.pictures.clear()
             self.tick()
+
+
+class RankKey(Part):
+    def build(self) -> None:
+        self.row(self.button("rk_key_btn", lambda: webbrowser.open(rank_hunter.LADDER_KEY_PAGE), FIF.LINK))
 
 
 class PaceFriend(Part):
@@ -723,7 +728,8 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
+    "beat_times": BeatTimes, "pictures": GamePictures,
+    "rank_key": RankKey, "store_pictures": StorePicturesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "storage": DataFolder, "done_lists": DoneLists,
     "autostart": Autostart, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
