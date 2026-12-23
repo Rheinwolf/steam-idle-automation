@@ -12,6 +12,7 @@ after a crash, at the next start.
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 from dataclasses import dataclass
@@ -198,12 +199,13 @@ class RgbSync:
 
     @staticmethod
     def _keep(saved: dict[str, dict]) -> None:
-        path = cfg.DATA_DIR / STATE_FILE
         try:
             if saved:
-                safe_store.atomic_write_json(path, saved, keep_backup=False)
+                safe_store.atomic_write_json(cfg.DATA_DIR / STATE_FILE, saved, keep_backup=False)
             else:
-                path.unlink(missing_ok=True)
+                os.unlink(safe_store.inside(cfg.DATA_DIR, STATE_FILE))
+        except FileNotFoundError:
+            pass
         except OSError as exc:
             dlog_warn("rgb", f"old lighting not noted: {exc.__class__.__name__}")
 

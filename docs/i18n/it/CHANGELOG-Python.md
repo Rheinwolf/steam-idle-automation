@@ -13,6 +13,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Disattivata di serie, con molte opzioni:** effetto, colori, direzione, velocità, luminosità, una luce attraverso tutti i dispositivi o un giro completo su ognuno, solo mentre sono in corso dei giochi e una casella per ogni dispositivo. In entrambe le finestre.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

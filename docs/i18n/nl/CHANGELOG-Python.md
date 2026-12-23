@@ -13,6 +13,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Standaard uit, met veel opties:** effect, kleuren, richting, snelheid, helderheid, één licht door alle apparaten of een hele ronde op elk, alleen zolang er games draaien, en een vinkje per apparaat. In beide vensters.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

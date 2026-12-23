@@ -71,6 +71,12 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - **Hariç tutma listesi:** hile korumalı oyunlar asla başlatılmaz.
 - Steam hesap başına aynı anda 32 oyuna izin verir; program bunu asla aşmaz.
 
+## Tek düğme her şeyi durdurur (4.4.0)
+
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
 ## 🏆 Sıralama avcısı (4.3.8)
 
 - **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.

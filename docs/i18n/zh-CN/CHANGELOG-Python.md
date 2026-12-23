@@ -13,6 +13,12 @@
 - **默认关闭，选项丰富：** 效果、颜色、方向、速度、亮度、一道光穿过所有设备或每个设备完整一圈、仅当有游戏运行时，以及每个设备一个勾选框。两种窗口都有。
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

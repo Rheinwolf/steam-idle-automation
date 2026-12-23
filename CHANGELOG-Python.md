@@ -13,6 +13,12 @@ Both programs share one version number and come in the same release. A version t
 - **Off by default, with many options:** effect, colours, direction, speed, brightness, one light through all devices or a full lap on each, only while games are running, and a tick for every device. In both windows.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

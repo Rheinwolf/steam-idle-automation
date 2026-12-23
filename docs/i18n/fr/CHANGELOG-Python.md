@@ -13,6 +13,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Désactivé par défaut, avec de nombreuses options :** effet, couleurs, sens, vitesse, luminosité, une lumière à travers tous les appareils ou un tour complet sur chacun, seulement quand des jeux tournent, et une case par appareil. Dans les deux fenêtres.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

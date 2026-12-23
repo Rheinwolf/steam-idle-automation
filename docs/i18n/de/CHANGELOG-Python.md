@@ -13,6 +13,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Ab Werk aus, mit vielen Optionen:** Effekt, Farben, Richtung, Tempo, Helligkeit, ein Licht durch alle Geräte oder eine ganze Runde auf jedem, nur solange Spiele laufen, und ein Haken für jedes Gerät. In beiden Fenstern.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

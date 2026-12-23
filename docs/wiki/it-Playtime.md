@@ -71,6 +71,12 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - **Lista di esclusione:** i giochi con anti-cheat non vengono mai avviati.
 - Steam consente 32 giochi contemporanei per account; il programma non li supera mai.
 
+## Un solo pulsante ferma tutto (4.4.0)
+
+- **Ferma tutto:** termina con un clic tutto ciò che è in corso: giochi, achievement, Free Packages, carte collezionabili, ricerche e download. Il programma resta aperto e gli avvii automatici restano fermi finché non avvii qualcosa tu.
+- **Ferma tutto ed esci:** termina tutto in modo pulito, salva e poi chiude davvero il programma, con tutto ciò che è in background. A differenza della X, non finisce mai semplicemente accanto all'orologio.
+- **Scegli tu:** che cosa viene fermato, se chiedere prima, per quanto tempo restano fermi gli avvii automatici e quanto tempo hanno i giochi per chiudersi. I due pulsanti sono anche nel menu dell'icona accanto all'orologio.
+
 ## 🏆 Cacciatore di classifica (4.3.8)
 
 - **Tempo di gioco totale con conto alla rovescia in diretta:** la pagina delle statistiche somma offline le ore di tutta la tua libreria e conta al secondo quanto manca al prossimo obiettivo: 10.000, 20.000, 50.000 … oppure uno ogni 2.000 ore, come preferisci. Il conto alla rovescia avanza solo mentre i giochi sono in esecuzione.

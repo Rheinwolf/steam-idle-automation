@@ -311,10 +311,12 @@ class LiveFinder:
                  count: Callable[[list[int]], dict[int, int]] = lambda _ids: {},
                  catalog_on: Callable[[], bool] = lambda: False,
                  take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
+                 rests: Callable[[], bool] = lambda: False,
                  open_stream: Callable[[], Any] = SteamStream.open, clock: Callable[[], float] = time.time) -> None:
         self._path, self._options, self._on_change, self._on_look = path, options, on_change, on_look
         self._fetch, self._count, self._open, self._clock = fetch_items or self._store_items, count, open_stream, clock
         self._catalog_on, self._take_apps = catalog_on, take_apps
+        self.rests = rests                        # v4.4.0: no look by itself after "Stop everything"
         self._apps_due: set[int] = set()          # changed apps the catalog does not have yet
         self._apps_known: dict[int, dict] = {}    # Store answers this look needed anyway
         self._apps_lock = threading.Lock()
@@ -364,7 +366,8 @@ class LiveFinder:
 
     # -- the clock ------------------------------------------------------------------------------------------------
     def tick(self) -> None:
-        if self._options().on and not self.busy and self._clock() >= self.next_at and not env_disabled():
+        if self._options().on and not self.busy and self._clock() >= self.next_at and not env_disabled() \
+                and not self.rests():
             self.look_now()
 
     def options_changed(self) -> None:
@@ -426,7 +429,7 @@ class LiveFinder:
                 self._hand_over(known)
             todo = sorted(self._apps_due)
             for start in range(0, len(todo), ITEMS_BATCH):
-                if start and self.stop.wait(APPS_PAUSE) or self.stop.is_set():
+                if start and self.stop.wait(APPS_PAUSE) or self.stop.is_set() or self.rests():
                     return
                 part = todo[start:start + ITEMS_BATCH]
                 answers = self._fetch(part)

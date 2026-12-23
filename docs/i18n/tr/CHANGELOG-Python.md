@@ -13,6 +13,12 @@
 - **Varsayılan olarak kapalı, çok seçenekli:** efekt, renkler, yön, hız, parlaklık, tüm cihazlardan geçen tek ışık ya da her birinde tam tur, yalnızca oyunlar çalışırken ve her cihaz için bir onay kutusu. Her iki pencerede.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

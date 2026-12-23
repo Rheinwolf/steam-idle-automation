@@ -13,6 +13,12 @@
 - **預設關閉，選項豐富：** 效果、顏色、方向、速度、亮度、一道光穿過所有裝置或每個裝置完整一圈、僅當有遊戲執行時，以及每個裝置一個核取方塊。兩種視窗都有。
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

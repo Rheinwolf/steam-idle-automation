@@ -13,6 +13,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Domyślnie wyłączone, z wieloma opcjami:** efekt, kolory, kierunek, tempo, jasność, jedno światło przez wszystkie urządzenia albo całe okrążenie na każdym, tylko gdy działają gry, i pole wyboru dla każdego urządzenia. W obu oknach.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.4.0] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
