@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, morning_report as mr, problems
+from steam_idle import cache_store, config as cfg, morning_report as mr, problems
 from steam_idle.config import Settings
 from steam_idle.headless import Engine, Options
 from steam_idle.i18n import Translator
@@ -28,6 +28,7 @@ class Base(unittest.TestCase):
         problems.take()
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         self.box = Path(box.name)
         for key in ("DATA_DIR", "CONFIG_FILE", "DONE_FILE", "ACHIEVEMENTS_DONE_FILE", "CLAIMED_FREE_FILE", "CACHE_DIR",
                     "ETA_STATS_FILE", "LOG_FILE"):
