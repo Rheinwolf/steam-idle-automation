@@ -60,9 +60,10 @@ _ACCOUNT_FILES = {name: part for part, names in account_switch.PART_FILES.items(
 # -- reading ---------------------------------------------------------------------------------------
 def read(path: Any) -> Any:
     """The JSON of a file, or of its backup when it is damaged. ``None``: neither can be read."""
-    for name in (os.fspath(path), os.fspath(path) + safe_store.BACKUP_SUFFIX):
+    folder, name = os.path.split(os.fspath(path))
+    for each in (name, name + safe_store.BACKUP_SUFFIX):
         try:
-            with open(name, encoding="utf-8") as fh:
+            with open(safe_store.inside(folder, each), encoding="utf-8") as fh:
                 return json.load(fh)
         except (OSError, ValueError):
             continue
@@ -466,8 +467,9 @@ def _find_place(text: str, place: str, root: Path) -> Optional[Path]:
     tries = [was]
     if root.anchor and was.anchor and was.anchor != root.anchor:
         tries.append(Path(root.anchor).joinpath(*was.parts[1:]))
-    if os.path.isdir(was):
-        return cfg.check_cache_dir(str(was)) or was
+    there = cfg.check_cache_dir(str(was))
+    if there is not None and os.path.isdir(there):
+        return there
     for base in (root, *list(root.parents)[:2]):
         tries += [base.joinpath(*was.parts[-n:]) for n in (3, 2, 1) if len(was.parts) > n]
     for folder in tries[1:]:
