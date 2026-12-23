@@ -161,6 +161,12 @@ class PackageTest(unittest.TestCase):
             self.assertEqual((app["marketplaceID"], app["bundleIdentifier"]), ("42", ac.BUNDLE))
             self.assertIn("NSCameraUsageDescription", app["appPermissions"]["privacy"])
             self.assertTrue((site / "icon.png").is_file())
+            # sizes Apple takes: iPhone 6.3 inch and iPad 13 inch
+            for kind, size in (("iphone", (1206, 2622)), ("ipad", (2064, 2752))):
+                self.assertTrue(app["screenshots"][kind])
+                for shot in app["screenshots"][kind]:
+                    self.assertEqual((shot["width"], shot["height"]), size)
+                    self.assertTrue((site / shot["imageURL"].rsplit("/", 1)[1]).is_file())
             self.assertIn("https://altstore.io/source/rheinwolf.github.io/", (site / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(len(apple.changes), 1)  # AltStore is asked to prepare it once
 

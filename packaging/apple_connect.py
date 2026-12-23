@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
 import time
 import urllib.error
@@ -293,7 +294,7 @@ def rights(root: Path = ROOT) -> dict:
     return {"entitlements": sorted(entitlements), "privacy": {k: v for k, v in sorted(info.items()) if k.endswith("UsageDescription")}}
 
 
-def source(version: str, app_id: str, manifest: str, size: int, developer: str, when: str, shots: list[str]) -> dict:
+def source(version: str, app_id: str, manifest: str, size: int, developer: str, when: str, shots: dict[str, list[dict]]) -> dict:
     a, b, c = (int(x) for x in version.split("."))
     icon = f"{SITE}/icon.png"
     return {
@@ -319,10 +320,11 @@ def site(connect: Connect, version: str, out: Path, developer: str) -> None:
     folder.mkdir(parents=True)
     manifest = unpack(data, folder)
     pictures = ROOT / "docs" / "altstore"
-    shots = []
-    for picture in sorted(pictures.glob("*.png")) if pictures.is_dir() else []:
+    shots: dict[str, list[dict]] = {"iphone": [], "ipad": []}
+    for picture in sorted(pictures.glob("*.png")):
         shutil.copyfile(picture, out / picture.name)
-        shots.append(f"{SITE}/{picture.name}")
+        width, height = struct.unpack(">II", picture.read_bytes()[16:24])  # AltStore wants the size of every iPad picture
+        shots[picture.name.split("-")[0]].append({"imageURL": f"{SITE}/{picture.name}", "width": width, "height": height})
     icon = ROOT / "mobile/ios-native/SIARemote/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
     shutil.copyfile(icon, out / "icon.png")
     size = max(p.stat().st_size for p in folder.rglob("*") if p.is_file())  # the biggest variant of the app
