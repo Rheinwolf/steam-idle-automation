@@ -24,6 +24,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
 | `own_prices.json` | deine eigenen Preise (Ziel Preis pro Stunde) |
 | `own_times.json` (1.6.4) | deine eigenen Durchspielzeiten |
+| `rank_hunter.json` (1.9.5) | gemessene Gesamtspielzeit |
 | `free_watch.json`, `wishlist_alerts.json` | Gedächtnis von Wächter und Schnäppchen-Alarm |
 | `free_live.json` (1.8.4) | Live-Funde und noch nicht erschienene Gratis-Pakete (Steams Änderungsliste) |
 | `phone_push.json` (1.8.8) | wartende Push-Meldungen, Zähler für heute und Zeitpunkt des Offline-Alarms |

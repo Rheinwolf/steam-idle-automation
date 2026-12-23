@@ -24,6 +24,7 @@
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (1.6.4) | 직접 입력한 클리어 시간 |
+| `rank_hunter.json` (1.9.5) | 측정한 총 플레이 시간 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `free_live.json` (1.8.4) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
 | `phone_push.json` (1.8.8) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |

@@ -316,6 +316,7 @@ steam-idle serve playtime
 | 1.9.2 | Steam Deck: Ein Decky-Plugin zeigt den Idle-Status im Spielmodus und startet oder stoppt den PC | ✅ |
 | 1.9.3 | Inventar als großer Reiter: filtern, schützen und alles verkaufen, was du nie nutzt | ✅ |
 | 1.9.4 | Stolperdraht: Die App merkt selbst, wenn Steam keine Spielzeit zählt oder andere Stunden zeigt | ✅ |
+| 1.9.5 | Ranglisten-Jäger auf der Statistikseite: Gesamtspielzeit, laufender Countdown zum nächsten Ziel, eigener Rang-Titel | ✅ |
 
 ## Community
 

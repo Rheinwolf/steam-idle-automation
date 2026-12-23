@@ -24,6 +24,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `own_times.json` (1.6.4) | your own playthrough times |
+| `rank_hunter.json` (1.9.5) | measured total playtime |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
 | `free_live.json` (1.8.4) | live finds and free packages that are not out yet (Steam's list of changes) |
 | `phone_push.json` (1.8.8) | push messages still waiting, today's count and the time of the offline alarm |

@@ -24,6 +24,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (1.6.4) | twoje własne czasy ukończenia |
+| `rank_hunter.json` (1.9.5) | zmierzony łączny czas gry |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
 | `free_live.json` (1.8.4) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (1.8.8) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |

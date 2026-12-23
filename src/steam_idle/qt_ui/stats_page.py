@@ -21,6 +21,7 @@ from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .common import apply_scrolling, list_text_percent, mnemonic_safe, plain, size_rows
 from .extras_view import UnlockHistory, open_quickest
+from .rank_view import RankCard
 
 
 class NumberCard(SimpleCardWidget):
@@ -155,6 +156,9 @@ class StatsPage(ScrollArea):
         self.status.setWordWrap(True)
         root.addWidget(self.status)
 
+        self.rank = RankCard(win, body)
+        root.addWidget(self.rank)
+
         grid = QGridLayout()
         grid.setSpacing(10)
         self.cards: dict[str, NumberCard] = {}
@@ -222,6 +226,7 @@ class StatsPage(ScrollArea):
 
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
+        self.rank.setVisible(self.win.settings.rank_card)
         self.render_stats()
 
     # -- numbers ----------------------------------------------------------------

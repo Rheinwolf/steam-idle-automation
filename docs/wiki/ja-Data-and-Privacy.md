@@ -24,6 +24,7 @@
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (1.6.4) | 自分で入力したクリア時間 |
+| `rank_hunter.json` (1.9.5) | 測定した総プレイ時間 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `free_live.json` (1.8.4) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (1.8.8) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |

@@ -1,0 +1,82 @@
+{
+  "defaults": {
+    "rank_card": true, "rank_goal_mode": "list",
+    "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000",
+    "rank_step_hours": 2000, "rank_step_rows": 5, "rank_clock": "seconds", "rank_titles": true,
+    "rank_pace": "auto", "rank_window_days": 7, "rank_min_hours": 12, "rank_history_days": 0,
+    "rank_count_free": true, "rank_count_apps": true, "rank_count_family": false,
+    "rank_ladder": false, "rank_ladder_area": "country", "rank_ladder_hours": 24, "rank_ladder_rows": 5
+  },
+  "options": [
+    {"in": {"rank_pace": "fast", "rank_step_hours": 0, "rank_titles": 1, "rank_goals": 7, "rank_window_days": "14"},
+     "out": {"rank_pace": "auto", "rank_step_hours": 10, "rank_titles": true,
+             "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000", "rank_window_days": 14}},
+    {"in": {"rank_goal_mode": "step", "rank_clock": "days", "rank_goals": " 50k ", "rank_ladder_rows": 999},
+     "out": {"rank_goal_mode": "step", "rank_clock": "days", "rank_goals": "50k", "rank_ladder_rows": 100}}
+  ],
+  "titles": [[0, 0], [999.9, 0], [1000, 1], [10656, 3], [1000000, 9], [3137453, 9]],
+  "goals": [
+    {"text": "50000; 10k;Friend = 1.234.567;Friend = 1.234.567", "ok": true,
+     "goals": [["", 10000], ["", 50000], ["Friend", 1234567]]},
+    {"text": "20 000 h\nA=B = 40K", "ok": true, "goals": [["", 20000], ["A=B", 40000]]},
+    {"text": "abc; 5; 0; -3; 99999999999", "ok": false, "goals": [["", 5]]},
+    {"text": "", "ok": true, "goals": []}
+  ],
+  "goals_for": [
+    {"total": 10656, "options": {"rank_goal_mode": "step", "rank_step_rows": 2, "rank_goals": "50000; Friend = 11500"},
+     "goals": [10000, 11500, 12000, 14000]},
+    {"total": 500, "options": {"rank_goal_mode": "step", "rank_step_rows": 1}, "goals": [2000]},
+    {"total": 500, "options": {"rank_goals": "1k;2k"}, "goals": [1000, 2000]}
+  ],
+  "clock": [[0, [0, 0, 0, 0]], [59.2, [0, 0, 1, 0]], [90061, [1, 1, 1, 1]], [-5, [0, 0, 0, 0]]],
+  "needed_target": [
+    {"hours": [10, 20, 30], "missing": 30, "target": 30},
+    {"hours": [10, 20, 30], "missing": 5, "target": 15},
+    {"hours": [26, 26], "missing": 100, "target": 76},
+    {"hours": [], "missing": 100, "target": 0}
+  ],
+  "measure": [
+    {"samples": [[0, 100], [36000, 400], [39600, 5400], [43200, 5432], [46800, 5000]], "now": 46800, "days": 7,
+     "gained": 332, "span": 13},
+    {"samples": [[0, 100], [864000, 200], [867600, 230]], "now": 867600, "days": 1, "gained": 30, "span": 1},
+    {"samples": [], "now": 5, "days": 7, "gained": 0, "span": 0}
+  ],
+  "pace": [
+    {"samples": [[0, 100], [46800, 490]], "now": 46800, "recent": 1400, "slots": 32, "options": {},
+     "per_day": 720, "source": "measured"},
+    {"samples": [[0, 100], [3600, 130]], "now": 3600, "recent": 1400, "slots": 32, "options": {},
+     "per_day": 100, "source": "two_weeks"},
+    {"samples": [], "now": 0, "recent": 0, "slots": 32, "options": {}, "per_day": 768, "source": "plan"},
+    {"samples": [], "now": 0, "recent": 1400, "slots": 30, "options": {"rank_pace": "plan"}, "per_day": 720, "source": "plan"}
+  ],
+  "add_sample": [
+    {"samples": [[1000, 5]], "now": 4000, "total": 6, "keep": 0, "result": null},
+    {"samples": [[1000, 5]], "now": 4600, "total": 6.126, "keep": 0, "result": [[1000, 5], [4600, 6.13]]},
+    {"samples": [[0, 1], [3600, 2], [90000, 3], [1000000, 4]], "now": 1010000, "total": 5, "keep": 0,
+     "result": [[0, 1], [90000, 3], [1000000, 4], [1010000, 5]]},
+    {"samples": [[0, 1], [1000000, 4]], "now": 1010000, "total": 5, "keep": 2, "result": [[1000000, 4], [1010000, 5]]}
+  ],
+  "report": {
+    "total": 10656, "per_day": 600, "limit": 30000, "open_hours": [26, 26, 26, 26],
+    "options": {"rank_ladder": true, "rank_ladder_rows": 2, "rank_goals": "10k;20k;50k"},
+    "reached": 10000, "next": 20000, "seconds": 1345536, "target": 9862,
+    "steps": [
+      {"hours": 11000, "name": "Near", "place": 3, "speed": 0, "days": 0.5733333333, "beyond": false},
+      {"hours": 12000, "name": "Quick", "place": 2, "speed": 700, "days": null, "beyond": false},
+      {"hours": 20000, "name": "", "place": 0, "speed": 0, "days": 15.5733333333, "beyond": false},
+      {"hours": 50000, "name": "", "place": 0, "speed": 0, "days": 65.5733333333, "beyond": true}
+    ]
+  },
+  "ladder": {
+    "own_id": "76561197960265805",
+    "profile": {
+      "steam_user": {"steam_name": "Me", "steam_id": "76561197960265805", "steam_country_code": "DE"},
+      "steam_stats": {"games": {"total_playtime_min": 639360}},
+      "ladder_rank": {"worldwide_playtime": 202410, "region": {"region_playtime": 72765}, "country": {"country_playtime": 8685}}
+    },
+    "last_at": 1000000, "at": 1172800,
+    "before": [["2", "Quick", 10600], ["3", "Near", 11000]],
+    "rows": [["1", "Top", 100000], ["3", "Near", 11000], ["2", "Quick", 12000], ["76561197960265805", "Me", 10600]],
+    "world": 202410, "region": 72765, "country": 8685, "code": "DE", "hours": 10656
+  }
+}

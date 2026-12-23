@@ -323,6 +323,7 @@ steam-idle serve playtime
 | 1.9.2 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
 | 1.9.3 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
 | 1.9.4 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
+| 1.9.5 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 
 ## For developers
 
