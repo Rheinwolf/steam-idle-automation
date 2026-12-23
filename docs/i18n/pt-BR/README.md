@@ -84,6 +84,7 @@ Um app de verdade em vez da página do navegador – as mesmas funções, mais l
 - **Android:** baixe `SteamIdleAutomation-vX.Y.Z-Android.apk` do release, abra e permita *Instalar apps desconhecidos* uma vez. Atualizações instalam por cima da versão antiga.
 - **iPhone:** baixe `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e instale com o [Sideloadly](https://sideloadly.io/) e seu próprio Apple ID (grátis). A Apple deixa esses apps rodarem por 7 dias; o Sideloadly os renova automaticamente enquanto estiver rodando no PC.
 - **Parear:** no PC ative *Configurações → Controle pelo celular*, no app toque em *Adicionar PC → Ler código QR*.
+- **Mensagens push no celular (4.3.1):** um jogo atingiu a meta, tudo terminou, algo parou, novos pacotes grátis foram adicionados. A mensagem agora chega também fora de casa, sem o app estar aberto. a Apple não permite push em apps instalados com o Sideloadly, por isso o app gratuito *ntfy* (iPhone e Android) recebe as mensagens. Ative, digite o canal privado uma vez no ntfy e envie um teste.
 
 ## 🤖 Assistentes de IA (MCP) (novo na 3.5.3)
 
@@ -299,7 +300,11 @@ steam-idle serve playtime
 | 4.2.4 | O Free Packages também continua após uma atualização quando o login da Steam não está salvo | ✅ |
 | 4.2.5 | O tempo de jogo é contado uma só vez: horas certas após atualizar, parar ou pausar | ✅ |
 | 4.2.6 | Todas as pastas em uma visão geral: mover cada uma para seu próprio lugar, copiada e comparada com segurança | ✅ |
-| 4.4.2 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
+| 4.2.7 | Novos pacotes grátis chegam ao vivo da lista de mudanças da Steam e vão para o começo da fila | ✅ |
+| 4.2.8 | As atualizações podem avisar por push em vez de serem procuradas; o horário fixo de busca acabou | ✅ |
+| 4.2.9 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
+| 4.3.0 | O ícone ao lado do relógio fica lá enquanto o programa estiver aberto | ✅ |
+| 4.3.1 | Mensagens push no celular, mesmo com o app fechado, e um alarme quando o PC para de responder | ✅ |
 
 ## Comunidade
 

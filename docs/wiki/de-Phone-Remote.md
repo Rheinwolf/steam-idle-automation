@@ -60,6 +60,20 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Einstellungen → Design** wählt die Darstellung (automatisch, Liquid Glass, Milchglas, feste Karten), klares oder normales Glas, Akzentfarbe, Hintergrund (Polarlicht, Verlauf, Spielbild, einfarbig), dunkel/hell und Vibration. **Erweitert** klappt Eckenradius, Abstand, Verschmelzen, Tab-Leiste und Statusleiste (iOS 26), Spielbilder, Ring oder Balken, Aktualisierung, Protokollgröße und *vor dem Stoppen fragen* auf. Empfohlene Werte sind markiert.
 - Das App-Symbol folgt dem Home-Bildschirm: hell, dunkel, getönt und auf iOS 26 klares oder getöntes Glas. iPhones unter iOS 17 können den klassischen Flutter-Build nutzen (`…-iOS-Flutter-classic.ipa` im All-Files-ZIP).
 
+## Push aufs Handy (4.3.1)
+
+Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
+
+1. Die kostenlose App ntfy auf dem Handy installieren (App Store oder Google Play).
+2. Dort auf + tippen und den Kanalnamen von unten eingeben.
+3. Einen Test schicken.
+
+- **So geht es:** Apple erlaubt für Apps, die mit Sideloadly installiert wurden, keinen Push. Deshalb empfängt die kostenlose App *ntfy* (iPhone und Android) die Meldungen. Einschalten, den privaten Kanal einmal in ntfy eintragen, Test schicken.
+- **Alarm, wenn der PC verstummt:** Hängt sich der PC auf oder verliert er Strom oder Internet, klingelt das Handy nach 30 Minuten (einstellbar). Der Alarm liegt auf dem Server bereit, und der PC schiebt ihn immer wieder nach hinten, solange er lebt.
+- **Auch vom Handy aus:** Die Handy-Apps haben einen neuen Abschnitt, der Push einschaltet, den Kanal zeigt und kopiert und einen Test schickt.
+- **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
+- ntfy.sh erlaubt je Internetadresse und Tag nur eine begrenzte Zahl an Meldungen. Hinter einem VPN teilst du sie dir mit Fremden. Mit einem kostenlosen ntfy-Konto und dessen Token hast du dein eigenes Kontingent.
+
 ## Unterwegs
 
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.

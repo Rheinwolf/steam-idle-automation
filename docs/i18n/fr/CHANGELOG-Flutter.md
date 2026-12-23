@@ -4,11 +4,33 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [4.4.2] – 2026-12-23
+## [4.3.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests :** +6 (`test/limit_watch_test.dart`)
+- **Tests :** +24 (`flutter_preview/test/phone_push_test.dart`)
+
+## [4.3.0] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+## [4.2.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +5 (`flutter_preview/test/update_auto_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

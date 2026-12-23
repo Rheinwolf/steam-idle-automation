@@ -2,6 +2,7 @@
 
 import base64
 import json
+import random
 import socket
 import time
 import sys
@@ -201,11 +202,12 @@ class OtpTests(unittest.TestCase):
 
 def _free_port():
     """Free for the server (TCP) and for the search in the network (UDP): Windows can lock whole ranges for only one."""
-    for _ in range(50):
+    for _ in range(200):
+        # Anywhere: the ports Windows hands out itself follow each other and can all lie in one locked range.
+        port = random.randint(20000, 60000)
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp, socket.socket() as tcp:
-            udp.bind(("127.0.0.1", 0))
-            port = udp.getsockname()[1]
             try:
+                udp.bind(("127.0.0.1", port))
                 tcp.bind(("127.0.0.1", port))
             except OSError:
                 continue

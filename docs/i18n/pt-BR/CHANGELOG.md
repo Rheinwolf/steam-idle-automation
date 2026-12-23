@@ -9,11 +9,41 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.4.2] – 2026-12-23
+## [4.3.1] – 2026-12-23
 
-### Novo – Você mesmo inicia um 33º jogo
-- **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.
-- **Ceder a vaga (opcional):** se você quiser, o jogo em idle mais distante da meta cede a vaga. Ele mantém as horas e continua assim que você fechar o seu jogo. Qual jogo sai, a partir de quantos jogos, em quanto tempo e com que frequência você é avisado: tudo ajustável.
+### Novo – Mensagens push no celular
+- **Chega mesmo com o app do celular fechado:** um jogo atingiu a meta, tudo terminou, algo parou, novos pacotes grátis foram adicionados. A mensagem agora chega também fora de casa, sem o app estar aberto.
+- **Como funciona:** a Apple não permite push em apps instalados com o Sideloadly, por isso o app gratuito *ntfy* (iPhone e Android) recebe as mensagens. Ative, digite o canal privado uma vez no ntfy e envie um teste.
+- **Alarme quando o PC se cala:** se o PC travar ou ficar sem energia ou internet, o celular toca após 30 minutos (ajustável). O alarme fica pronto no servidor, e o PC vai adiando enquanto estiver vivo.
+- **Também pelo celular:** os apps móveis têm uma nova seção que ativa o push, mostra e copia o canal e envia um teste.
+- **Você decide:** desativado por padrão, porque as mensagens passam pelo servidor ntfy. Dá para ajustar o que é avisado, horas de silêncio, agrupamento, importância, limite diário, servidor próprio e mais, também no modo servidor sem janela.
+
+## [4.3.0] – 2026-12-23
+
+### Corrigido – Ícone ao lado do relógio
+- **Ícone ao lado do relógio:** agora ele fica lá enquanto o programa estiver aberto. Até agora só aparecia com a janela escondida ou quando o X ou o botão Minimizar devia escondê-la ali. Pode ser desligado nas configurações (`tray_always`).
+- **Volta sozinho:** se a barra de tarefas ainda não estiver pronta após o login, ou reiniciar, o programa coloca o ícone de volta. Se o Windows o esconder atrás da seta ^, um novo botão abre a página certa do Windows, pois só você pode mudar isso.
+
+## [4.2.9] – 2026-12-23
+
+### Corrigido – A janela volta como estava
+- **Após uma atualização com a janela minimizada:** se a janela estava minimizada quando uma atualização era instalada, ela voltava pequena em vez de maximizada. Agora o programa lembra como ela estava antes de ser minimizada.
+
+## [4.2.8] – 2026-12-23
+
+### Novo – As atualizações avisam (push)
+- **Ser avisado em vez de perguntar:** nova opção em *Configurações → Atualizações → Durante a execução*: “Assim que sair uma versão (push)”. O programa mantém uma linha aberta com o serviço gratuito ntfy.sh e é avisado assim que uma versão fica pronta. Ele continua olhando, baixando e verificando tudo no GitHub, e olha sozinho uma vez por dia caso uma mensagem se perca. Fica desligado até você escolher, porque o ntfy.sh vê o seu endereço IP.
+- **A cada 5 minutos quer dizer a cada 5 minutos:** o horário fixo com dia, hora e minuto acabou. Se você o tinha escolhido, agora vale o intervalo ao lado.
+- **Só o que conta:** a janela clássica esconde as opções de atualização sem efeito com a sua escolha.
+
+## [4.2.7] – 2026-12-23
+
+### Novo – Novos pacotes grátis ao vivo da Steam
+- **Minutos em vez da próxima busca:** a Steam mantém uma lista pública de tudo o que muda na loja. O programa agora a lê a cada cinco minutos, e um novo pacote grátis vai para o começo da fila no Free Packages, antes dos milhares que já esperam. Até agora ele só aparecia quando a lista inteira era pesquisada de novo.
+- **Sem login:** a lista é lida de forma anônima, sem sua conta, seu nome ou sua senha. Só para resgatar é preciso o login da Steam, como antes.
+- **Grátis, mas ainda não lançado:** esses pacotes são lembrados e adicionados assim que saem. O que aconteceu com o programa fechado é recuperado na próxima vez que ele abrir.
+- **O catálogo da Steam também fica em dia:** a mesma lista cita cada jogo, DLC e demo que acabou de mudar. Com o catálogo da Steam ligado, o programa os consulta na loja e grava as respostas direto no cache: preço, desconto, data de lançamento, análises, novos títulos. A atualização normal do catálogo continua para o que a lista da Steam não cobre mais.
+- **Você decide:** nove opções no novo quadro *Ao vivo da Steam* do Free Packages: com que frequência, o que vai para o começo, o que é avisado, se os achados são resgatados na hora mesmo com o Free Packages parado (desligado por padrão) e por quanto tempo tudo é lembrado.
 
 ## [4.2.6] – 2026-12-22
 

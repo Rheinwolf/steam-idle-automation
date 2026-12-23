@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |
 | `update_mode` | `load` | 자동 업데이트: `off` = 끄기, `load` = 내려받기만 하고 준비되면 알림(권장), `auto` = 자동으로 설치하고 실행 중인 게임은 계속 유지 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `clock` = 정해진 시각에 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `push` = 새 버전이 나오는 즉시(푸시) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 확인 간격 (1–999) / 단위: `minutes` = 분, `hours` = 시간, `days` = 일, `weeks` = 주, `months` = 개월(30일) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 요일: `any` = 매일, `mon` = 월요일, `tue` = 화요일, `wed` = 수요일, `thu` = 목요일, `fri` = 금요일, `sat` = 토요일, `sun` = 일요일 / 시(0~23) / 분(0~59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 푸시: 만일을 위해 그래도 확인하는 간격(시간) / 푸시: 메시지를 받은 뒤 무작위로 기다리는 최대 시간(초) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
+| `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
@@ -186,6 +187,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 꺼짐 / 켜짐 | Steam 언어 번호, `any` 또는 `all`, 전체 음성만, 정보 없는 타이틀 유지 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 켜짐 / 0 | 플레이하는 동안 받기 일시 정지, 게임을 닫은 뒤 추가로 기다릴 분 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 켜짐 | 감시자 |
+| `free_live` / `free_live_minutes` | 켜짐 / 5 | Steam 변경 목록 읽기; 확인 간격(분, 1~1440) |
+| `free_live_first` / `free_live_tell` | all / all | 맨 앞에 넣을 것 / 알릴 것: `all`, `timed`(종료일이 있는 것만), `off` |
+| `free_live_claim` | 꺼짐 | Free Packages가 실행 중이 아니어도 바로 추가 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 켜짐 / 6 / 30 | 아직 출시되지 않은 패키지 기억; …시간마다 다시 확인; …일 뒤 잊기 |
+| `free_live_catalog` | 켜짐 | 변경된 게임을 Steam 카탈로그에 기록(`catalog_cache` 필요) |
 | `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 
 ## 도구
@@ -230,6 +236,18 @@
 | `remote_port` | 8765 | 포트 |
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
+| `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
+| `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 서버 / 액세스 토큰(선택) |
+| `push_offline_minutes` / `push_offline_running` | 30 / 켜짐 | 오프라인 경보까지(분) / 무언가 실행 중일 때만 오프라인 경보 |
+| `push_names` / `push_pc_name` | 켜짐 / 꺼짐 | 게임 이름 표시 / 이 PC의 이름 표시 |
+| `push_collect_minutes` | 5 | 완료된 게임 모으기(분, 0 = 바로 알림) |
+| `push_priority` | 3 | 중요도(1 = 소리 없음, 5 = 긴급) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
+| `push_day_max` | 100 | 하루 최대 메시지 수 |
+| `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

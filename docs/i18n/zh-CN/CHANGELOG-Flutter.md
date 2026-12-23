@@ -4,11 +4,33 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
-## [4.4.2] – 2026-12-23
+## [4.3.1] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-- **Tests:** +6 (`test/limit_watch_test.dart`)
+- **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
+
+## [4.3.0] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+## [4.2.9] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.8] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

@@ -4,6 +4,12 @@
 
 يحمل تطبيق الهاتف نفس رقم إصدار برامج الكمبيوتر ويُبنى من جديد مع كل إصدار. الإصدار غير المذكور هنا لا يتضمن تغييرات على التطبيق.
 
+## [4.3.1] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### مضاف – تطبيق iPhone أصلي مع Liquid Glass

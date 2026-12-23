@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Same version as the whole project (file VERSION in the repository root); the build passes it
 # with --build-name, and a test checks that this line, lib/version.dart and VERSION agree.
-version: 4.4.2+40402
+version: 4.3.1+40301
 
 environment:
   sdk: ^3.8.0
@@ -21,6 +21,7 @@ dependencies:
   mobile_scanner: ^7.0.1
   workmanager: ^0.10.10
   flutter_local_notifications: ^23.2.0
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:

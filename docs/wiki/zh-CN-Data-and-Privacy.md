@@ -25,6 +25,8 @@
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `own_times.json` (4.0.7) | 你自己填写的通关时间 |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
+| `free_live.json` (4.2.7) | 实时发现和尚未发行的免费包（Steam 的变更列表） |
+| `phone_push.json` (4.3.1) | 待发送的推送消息、今日计数和离线警报的时间 |
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |
@@ -48,6 +50,7 @@
 ## 数据流向
 
 - 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB 和 GitHub（检查更新）。
+- 如果你为更新选择推送（4.2.8），还会与 ntfy.sh 通信：它会看到你的 IP 地址和程序版本。程序不会向它发送其他任何内容。
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
 

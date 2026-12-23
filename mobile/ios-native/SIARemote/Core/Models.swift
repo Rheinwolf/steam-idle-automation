@@ -90,6 +90,9 @@ struct Ping {
     var tls = false
     var capabilities: Set<String> = []
 
+    /// The PC can send push messages through ntfy (an old PC cannot).
+    var canPush: Bool { capabilities.contains("push") }
+
     /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
     func can(_ action: String) -> Bool { capabilities.isEmpty || capabilities.contains("action:\(action)") }
 
@@ -97,6 +100,20 @@ struct Ping {
     init(_ j: JSON) {
         app = J.s(j["app"]); version = J.s(j["version"]); api = J.i(j["api"], 1); name = J.s(j["name"]); tls = J.b(j["tls"])
         capabilities = Set(((j["capabilities"] as? [Any]) ?? []).map { "\($0)" })
+    }
+}
+
+/// Answer of `GET /api/v1/push` (PC v4.3.1+). `topic` is empty when the line is not encrypted.
+struct PushInfo: Equatable {
+    static let defaultServer = "https://ntfy.sh"
+    static let appStore = URL(string: "https://apps.apple.com/us/app/ntfy/id1625396347")!
+    var enabled = false
+    var topic = "", server = "", state = "", error = ""
+
+    init() {}
+    init(_ j: JSON) {
+        enabled = J.b(j["enabled"]); topic = J.s(j["topic"]); server = J.s(j["server"])
+        state = J.s(j["state"]); error = J.s(j["error"])
     }
 }
 
