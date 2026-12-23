@@ -10,6 +10,18 @@
 
 - **テスト:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.8] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

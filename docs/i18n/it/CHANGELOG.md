@@ -20,6 +20,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 ### Corretto – Inventario, carte e mercato riconoscono di nuovo il tuo accesso
 - **«Accesso non effettuato» anche se lo è:** Steam rilascia un accesso proprio per le pagine della comunità. Ora il programma se lo procura da solo tramite la sua finestra di accesso; prima inviava quello del negozio, che lì Steam rifiuta. La raccolta di carte e il conteggio degli oggetti dei saldi nell'aiuto per gli eventi avevano la stessa causa. Se il programma non ha ancora una finestra di accesso salvata, accedi ancora una volta.
 
+## [4.2.8] – 2026-12-23
+
+### Novità – Gli aggiornamenti si annunciano (push)
+- **Essere avvisati invece di chiedere:** nuova scelta in *Impostazioni → Aggiornamenti → Durante l'esecuzione*: «Appena esce una versione (push)». Il programma tiene aperta una linea con il servizio gratuito ntfy.sh e viene avvisato appena una versione è pronta. Continua a guardare, scaricare e controllare tutto su GitHub, e guarda da solo una volta al giorno nel caso un messaggio vada perso. È spento finché non lo scegli, perché ntfy.sh vede il tuo indirizzo IP.
+- **Ogni 5 minuti vuol dire ogni 5 minuti:** l'orario fisso con giorno, ora e minuto non c'è più. Se lo avevi scelto, ora vale l'intervallo impostato lì accanto.
+- **Solo ciò che conta:** la finestra classica nasconde le opzioni di aggiornamento che non hanno effetto con la tua scelta.
+
+## [4.2.7] – 2026-12-23
+
+### Novità – Nuovi pacchetti gratuiti in diretta da Steam
+- **Minuti invece della prossima ricerca:** Steam tiene un elenco pubblico di tutto ciò che cambia nel suo negozio. Ora il programma lo legge ogni cinque minuti e un nuovo pacchetto gratuito passa in testa alla coda in Free Packages, prima delle migliaia già in attesa. Finora compariva solo rifacendo la ricerca su tutto l'elenco.
+- **Senza accesso:** l'elenco viene letto in modo anonimo, senza il tuo account, il tuo nome o la tua password. Solo per ottenere i pacchetti serve l'accesso a Steam, come prima.
+- **Gratis, ma non ancora uscito:** questi pacchetti vengono ricordati e aggiunti appena escono. Ciò che è successo a programma chiuso viene recuperato al prossimo avvio.
+- **Anche il catalogo di Steam resta aggiornato:** lo stesso elenco nomina ogni gioco, DLC e demo appena modificati. Con il catalogo di Steam attivo, il programma li consulta nel negozio e scrive le risposte direttamente nella cache: prezzo, sconto, data di uscita, recensioni, nuovi titoli. Il normale aggiornamento del catalogo resta attivo per ciò che l'elenco di Steam non copre più.
+- **Decidi tu:** nove opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
+
 ## [4.2.6] – 2026-12-22
 
 ### Novità – Un unico posto per tutte le cartelle

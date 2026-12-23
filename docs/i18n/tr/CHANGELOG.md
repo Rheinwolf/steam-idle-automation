@@ -20,6 +20,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 ### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
 - **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
 
+## [4.2.8] – 2026-12-23
+
+### Yeni – Güncellemeler kendini bildirir (push)
+- **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır.
+- **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir.
+- **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
+
+## [4.2.7] – 2026-12-23
+
+### Yeni – Yeni ücretsiz paketler Steam'den canlı
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
+
 ## [4.2.6] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer

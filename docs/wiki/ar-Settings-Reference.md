@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | `update_mode` = `off`: البحث عن إصدارات جديدة مع ذلك وإخباري فقط |
 | `update_mode` | `load` | التحديثات التلقائية: `off` = متوقفة, `load` = التنزيل فقط وإخباري عندما يصبح التحديث جاهزًا (موصى به), `auto` = التثبيت تلقائيًا مع استمرار الألعاب قيد التشغيل (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `clock` = في وقت محدد (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `push` = فور صدور إصدار جديد (إشعار فوري) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | البحث كل (1–999) / الوحدة: `minutes` = دقائق, `hours` = ساعات, `days` = أيام, `weeks` = أسابيع, `months` = أشهر (30 يومًا) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | اليوم: `any` = كل يوم, `mon` = الاثنين, `tue` = الثلاثاء, `wed` = الأربعاء, `thu` = الخميس, `fri` = الجمعة, `sat` = السبت, `sun` = الأحد / الساعة (0 إلى 23) / الدقيقة (0 إلى 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | الإشعار الفوري: للاحتياط، البحث رغم ذلك كل (ساعات) / الإشعار الفوري: بعد الرسالة، انتظار وقت عشوائي لا يتجاوز (ثوانٍ) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | اللحظة المناسبة: `unused` = عندما لا أستخدم هذا البرنامج لفترة (موصى به), `away` = عندما لا يكون أحد أمام الحاسوب (لا فأرة ولا لوحة مفاتيح), `no_games` = عندما لا تعمل أي لعبة هنا, `start` = بعد بدء البرنامج مباشرة فقط, `now` = فور اكتمال التنزيل / الانتظار هذه المدة دون استخدام (بالدقائق) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | التثبيت في ساعات محددة من اليوم فقط / من (الساعة، 0 إلى 23) / إلى (الساعة، 0 إلى 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | الإشعار قبل هذه المدة (بالثواني، 0 = دون إشعار) / «لاحقًا» تعني: مجددًا بعد (ساعات) / إخباري بعد ذلك بما تم تثبيته (4.2.0) |
@@ -177,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
+| `free_live` / `free_live_minutes` | مفعّل / 5 | قراءة قائمة تغييرات Steam؛ الدقائق بين نظرتين (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ما ينتقل إلى المقدمة / ما يُبلَّغ عنه: `all`، `timed` (فقط ما له تاريخ انتهاء)، `off` |
+| `free_live_claim` | معطّل | إضافة ما يُعثر عليه فورًا حتى لو كان Free Packages متوقفًا |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | مفعّل / 6 / 30 | تذكّر الحزم التي لم تصدر بعد؛ إعادة فحصها كل … ساعة؛ نسيان ما عُثر عليه بعد … يومًا |
+| `free_live_catalog` | مفعّل | كتابة الألعاب المتغيّرة في كتالوج Steam (يتطلب `catalog_cache`) |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
 ## الأدوات

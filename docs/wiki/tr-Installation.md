@@ -61,6 +61,8 @@ Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). 
 
 **4.1.4 – Tüm değişiklik günlüğünü gösteren güncelleme penceresi:** Artık boş güncelleme yok: yeni bir sürüm, Windows dosyalarından 10 ila 30 dakika önce GitHub'da görünür. Bu sürede program yalnızca indirme sayfasını sunabiliyordu. Artık en yeni tamamlanmış sürümü alıyor, daha yenisinin hazırlandığını söylüyor ve kendiliğinden yeniden bakıyor. Tüm sürümlerle büyük pencere: önce sizinkinden sonraki tüm sürümler, altında eskileri, aramayla birlikte. Güncelleme olmadan da açılır (Ayarlar, "Değişiklik günlüğü"). Kendi dilinizde: metin GitHub'daki çevrilmiş günlüklerden gelir, çevirisi olmayan yerler İngilizcedir. Önbellek klasöründe saklanır ve çevrimdışı okunabilir.
 
+**4.2.8 – Güncellemeler kendini bildirir (push):** **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır. **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir. **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
+
 ## Kaldırma
 
 Windows: *Ayarlar → Uygulamalar → Steam Idle Automation (…) → Kaldır*. `Belgeler/Steam Idle Automation` içindeki ayarlarınız ve ilerlemeniz kalır; her şeyin gitmesini istiyorsanız o klasörü elle silin.

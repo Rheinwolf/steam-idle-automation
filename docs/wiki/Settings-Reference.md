@@ -18,9 +18,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | `update_mode` = `off`: Still look for new versions and only tell me |
 | `update_mode` | `load` | Automatic updates: `off` = Off, `load` = Only load, and tell me when the update is ready (recommended), `auto` = Install by itself, running games keep going (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `clock` = At a fixed time of day (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `push` = As soon as a version comes out (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Look every (1–999) / Unit: `minutes` = minutes, `hours` = hours, `days` = days, `weeks` = weeks, `months` = months (30 days) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Day: `any` = Every day, `mon` = Monday, `tue` = Tuesday, `wed` = Wednesday, `thu` = Thursday, `fri` = Friday, `sat` = Saturday, `sun` = Sunday / Hour (0 to 23) / Minute (0 to 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: to be safe, still look every (hours) / Push: after the message, wait a random time of up to (seconds) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (4.2.0) |
@@ -177,6 +177,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / off / on | Steam language numbers; `any` or `all`, only with full audio, keep titles without details |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | on / 0 | pause claiming while you play; extra minutes after the game was closed |
 | `free_watch_hours` / `free_watch_claim` | 0 / on | watcher |
+| `free_live` / `free_live_minutes` | on / 5 | read Steam's list of changes; minutes between two looks (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | what goes to the front / what is reported: `all`, `timed` (only with an end date), `off` |
+| `free_live_claim` | off | add finds at once, even while Free Packages is not running |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | on / 6 / 30 | remember packages that are not out yet; look at them again every … hours; forget a find after … days |
+| `free_live_catalog` | on | write changed games into the Steam catalog (needs `catalog_cache`) |
 | `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 
 ## Tools
