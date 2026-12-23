@@ -84,6 +84,7 @@ Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca Q
 - **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
 - **Eşleştirme:** PC'de *Ayarlar → Telefon kumandası*'nı açın, uygulamada *PC ekle → QR kodu tara*'ya dokunun.
+- **Telefona anlık bildirimler (1.8.8):** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır. Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
 
 ## 🤖 Yapay zekâ asistanları (MCP) (1.1.0'te yeni)
 
@@ -303,6 +304,7 @@ steam-idle serve playtime
 | 1.8.5 | Güncellemeler aranmak yerine push ile bildirilebilir; sabit arama saati kaldırıldı | ✅ |
 | 1.8.6 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
 | 1.8.7 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
+| 1.8.8 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
 
 ## Topluluk
 

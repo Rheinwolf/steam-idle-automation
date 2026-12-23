@@ -4,6 +4,12 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [1.8.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [1.4.2] – 2026-12-21
 
 ### Eklendi – Liquid Glass'lı yerel iPhone uygulaması

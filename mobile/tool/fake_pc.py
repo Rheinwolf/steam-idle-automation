@@ -33,6 +33,7 @@ class FakeBridge:
         self.free = False
         self.slots = 4
         self.start = time.time()
+        self.push = False
         self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
                     "[12:00:02] INFO Playtime started with 4 games",
                     "[12:05:10] WARN Steam answered slowly, retrying"]
@@ -80,6 +81,11 @@ class FakeBridge:
     def remote_log(self, n: int) -> list[str]:
         return list(reversed(self.log))[:n]
 
+    def remote_push(self, encrypted: bool) -> dict:
+        return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
+                "subscribe": "ntfy://ntfy.sh/sia-fake-pc" if encrypted else "", "encrypted": encrypted,
+                "state": "ready" if self.push else "off", "error": ""}
+
     def remote_action(self, action: str, body: dict) -> dict:
         self.log.append(f"[{time.strftime('%H:%M:%S')}] INFO remote: {action}")
         if action == "achievements_start" and body.get("confirm") is not True:
@@ -90,9 +96,11 @@ class FakeBridge:
             self.ach = action.endswith("start")
         elif action in ("free_start", "free_stop"):
             self.free = action.endswith("start")
+        elif action in ("push_on", "push_off"):
+            self.push = action.endswith("on")
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
-        elif action not in ("library_reload", "game_toggle"):
+        elif action not in ("library_reload", "game_toggle", "push_test"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
 

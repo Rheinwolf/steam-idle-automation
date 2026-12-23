@@ -26,6 +26,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `own_times.json` (1.6.4) | deine eigenen Durchspielzeiten |
 | `free_watch.json`, `wishlist_alerts.json` | Gedächtnis von Wächter und Schnäppchen-Alarm |
 | `free_live.json` (1.8.4) | Live-Funde und noch nicht erschienene Gratis-Pakete (Steams Änderungsliste) |
+| `phone_push.json` (1.8.8) | wartende Push-Meldungen, Zähler für heute und Zeitpunkt des Offline-Alarms |
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
 | `steam_idle.log` (+ Teile) | Log-Datei |

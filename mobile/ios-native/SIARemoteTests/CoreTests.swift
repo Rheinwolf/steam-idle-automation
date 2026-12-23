@@ -55,6 +55,15 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Pairing.prettyFingerprint("abcdef0123456789", groups: 2), "ABCD EF01")
     }
 
+    func testPushInfoAndCapability() {
+        XCTAssertFalse(Ping([:]).canPush)
+        XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)
+        let p = PushInfo(["enabled": true, "topic": "sia-a", "server": PushInfo.defaultServer, "state": "ok", "error": "", "new": 1])
+        XCTAssertTrue(p.enabled)
+        XCTAssertEqual(p.topic, "sia-a")
+        XCTAssertEqual(PushInfo([:]), PushInfo())
+    }
+
     func testFormatPlaceholders() {
         XCTAssertEqual(L10n.format("%1$s of %2$d", ["a", 3]), "a of 3")
         XCTAssertEqual(L10n.format("%2$s-%1$s", ["a", "b"]), "b-a")

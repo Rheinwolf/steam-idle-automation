@@ -26,6 +26,7 @@
 | `own_times.json` (1.6.4) | 你自己填寫的破關時間 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `free_live.json` (1.8.4) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
+| `phone_push.json` (1.8.8) | 待傳送的推播訊息、今日計數和離線警報的時間 |
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |

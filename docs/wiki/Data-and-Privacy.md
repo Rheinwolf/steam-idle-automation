@@ -26,6 +26,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `own_times.json` (1.6.4) | your own playthrough times |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
 | `free_live.json` (1.8.4) | live finds and free packages that are not out yet (Steam's list of changes) |
+| `phone_push.json` (1.8.8) | push messages still waiting, today's count and the time of the offline alarm |
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |

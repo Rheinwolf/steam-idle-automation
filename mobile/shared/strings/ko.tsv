@@ -172,3 +172,17 @@ ios_reset_design	디자인을 권장값으로 초기화
 ios_notify_kinds	알림 받을 항목
 ios_preview	미리보기
 ios_done	완료
+push_title	휴대폰 푸시 알림
+push_hint	휴대폰 앱이 닫혀 있거나 밖에 있어도 도착합니다. 무료 앱 ntfy가 메시지를 표시합니다. 메시지는 ntfy 서버를 거치며, 서버는 내용을 읽을 수 있고 이 PC의 인터넷 주소를 볼 수 있습니다.
+push_enable	휴대폰으로 메시지 보내기
+push_topic	개인 채널(비밀번호처럼 비밀로 유지)
+push_copy	채널 복사
+push_test	테스트 보내기
+push_step1	1. 무료 앱 ntfy를 받습니다.
+push_step2	2. 채널을 복사하고 ntfy에서 +를 눌러 붙여 넣습니다.
+push_step3	3. 테스트를 보냅니다.
+push_get	ntfy 받기
+push_open	ntfy에서 채널 열기
+push_copied	채널을 복사했습니다
+push_plain	채널은 비밀이라 암호화된 연결에서만 표시됩니다. PC에서 암호화를 켜거나 PC에서 확인하세요.
+push_twice	중복되지 않도록 이 PC에 대한 이 앱의 자체 알림을 껐습니다.

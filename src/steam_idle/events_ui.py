@@ -31,6 +31,7 @@ class EventsMixin:
         server = getattr(self, "_remote_server", None)
         if server is not None:
             server.feed.emit("notice", title=title, text=text)
+        self.phone_push.notice(title, text)
 
     def _build_events_group(self, inner: ttk.Frame) -> None:
         t, s = self.t, self.settings

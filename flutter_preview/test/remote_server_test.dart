@@ -6,6 +6,9 @@ import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/core/remote_web_assets.dart';
 
 class _FakeBridge implements RemoteBridge {
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
   final List<String> actions = [];
 
   @override

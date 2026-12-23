@@ -35,6 +35,7 @@ class SecretBox {
   static const keys = [
     'api_key', 'itad_key', 'igdb_client_secret', 'remote_token', 'remote_pair_secret', 'ai_key', 'sgdb_key',
     'free_sessionid', 'free_steam_login_secure', // v1.3.6: the Steam login cookies too
+    'push_topic', 'push_token', // v1.8.8: whoever knows the channel can read along
   ];
 
   static SecretVault? _vault;

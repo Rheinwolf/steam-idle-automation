@@ -172,3 +172,17 @@ ios_reset_design	Reset design to recommended
 ios_notify_kinds	What to notify about
 ios_preview	Preview
 ios_done	Done
+push_title	Push to the phone
+push_hint	Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
+push_enable	Send messages to the phone
+push_topic	Private channel (keep it secret like a password)
+push_copy	Copy channel
+push_test	Send a test
+push_step1	1. Get the free app ntfy.
+push_step2	2. Copy the channel, tap + in ntfy and paste it.
+push_step3	3. Send a test.
+push_get	Get ntfy
+push_open	Open channel in ntfy
+push_copied	Channel copied
+push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
+push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.

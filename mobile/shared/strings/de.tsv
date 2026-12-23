@@ -172,3 +172,17 @@ ios_reset_design	Design auf Empfehlung zurücksetzen
 ios_notify_kinds	Worüber benachrichtigen
 ios_preview	Vorschau
 ios_done	Fertig
+push_title	Push aufs Handy
+push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
+push_enable	Meldungen aufs Handy schicken
+push_topic	Privater Kanal (geheim halten wie ein Passwort)
+push_copy	Kanal kopieren
+push_test	Test schicken
+push_step1	1. Die kostenlose App ntfy holen.
+push_step2	2. Den Kanal kopieren, in ntfy auf + tippen und einfügen.
+push_step3	3. Einen Test schicken.
+push_get	ntfy holen
+push_open	Kanal in ntfy öffnen
+push_copied	Kanal kopiert
+push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
+push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.

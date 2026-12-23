@@ -96,6 +96,7 @@ A real app instead of the browser page – same features, plus a QR scanner, sev
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
 - **Pair:** on the PC turn on *Settings → Phone remote*, in the app tap *Add PC → Scan QR code*.
+- **Push messages to the phone (1.8.8):** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running. Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
 
 ## 🤖 AI assistants (MCP) (new in 1.1.0)
 
@@ -315,6 +316,7 @@ steam-idle serve playtime
 | 1.8.5 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
 | 1.8.6 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 | 1.8.7 | The icon next to the clock is there as long as the program runs | ✅ |
+| 1.8.8 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
 
 ## For developers
 

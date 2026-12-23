@@ -51,6 +51,17 @@ void main() {
     expect(await a.pairingSecret(), secret);
   }, skip: tlsSkip);
 
+  test('push messages: the channel only travels over the encrypted line', () async {
+    final host = tlsAddr!.split(':').first, port = int.parse(tlsAddr.split(':').last);
+    final (ping, fp) = await Api.probe(host, port);
+    expect(ping.canPush, isTrue);
+    final a = Api.forTarget(PairTarget(host, port, 'TESTTEST', https: true, fp: fp));
+    await a.action('push_on');
+    final p = await a.push();
+    expect((p.enabled, p.topic, p.subscribe), (true, 'sia-fake-pc', 'ntfy://ntfy.sh/sia-fake-pc'));
+    if (addr != null) expect((await api().push()).topic, isEmpty);
+  }, skip: tlsSkip);
+
   test('encrypted PC: a renewed certificate is taken over only with a valid proof', () async {
     final host = tlsAddr!.split(':').first, port = int.parse(tlsAddr.split(':').last);
     final (_, fp) = await Api.probe(host, port);

@@ -163,6 +163,7 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
     def _phone_note(self, title: str, text: str) -> None:
         if self._remote is not None:
             self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.notice(title, text)
 
     def _shutdown(self) -> None:
         self._control_stop()
@@ -302,6 +303,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
         self._pictures_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
+        if any(k.startswith("push_") for k in keys):
+            self.phone_push.options_changed()
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:

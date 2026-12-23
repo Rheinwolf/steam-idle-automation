@@ -159,8 +159,10 @@ class RestartWindowTests(unittest.TestCase):
         app._free_catalog_items = [app_module.FreeItem(appid=1, subid=2, name="One")]
         app._free_scan_complete = True
         batches = []
+        looked = threading.Event()      # the limit only comes once "busy" was seen, also on a slow machine
 
         def batch(*_a, **_kw):
+            looked.wait(10)
             batches.append(time.time())
             return app_module.BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
 
@@ -177,6 +179,7 @@ class RestartWindowTests(unittest.TestCase):
                 mock.patch.object(app, "_refresh_store_userdata"):
             app.on_start_pipeline()
             self.assertTrue(app._tied_up())                 # packages are being added: wait a moment
+            looked.set()
             self.assertTrue(spin(lambda: app._free_rest))
             self.assertFalse(app._tied_up())                # Steam's limit: the good moment
             note = handoff.read_free_note(app._restart_extra())

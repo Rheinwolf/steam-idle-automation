@@ -26,6 +26,7 @@
 | `own_times.json` (1.6.4) | أوقات الإنهاء الخاصة بك |
 | `free_watch.json` و`wishlist_alerts.json` | ذاكرة المراقب وتنبيه التخفيضات |
 | `free_live.json` (1.8.4) | ما عُثر عليه مباشرة والحزم المجانية التي لم تصدر بعد (قائمة تغييرات Steam) |
+| `phone_push.json` (1.8.8) | الرسائل الفورية المنتظرة وعدد اليوم ووقت إنذار الانقطاع |
 | `keys_redeemed.json` | المفاتيح المفعّلة، **مُقنّعة** |
 | `remote_tls_cert.pem` و`remote_tls_key.pem` و`remote_tls.json` | شهادة التحكم من الهاتف |
 | `steam_idle.log` (+ أجزاء) | ملف السجل |

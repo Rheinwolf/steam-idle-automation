@@ -37,6 +37,7 @@ from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
+from .part_push import PhonePushPart
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -704,4 +705,5 @@ PARTS: dict[str, type[Part]] = {
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
+    "push": PhonePushPart,
 }

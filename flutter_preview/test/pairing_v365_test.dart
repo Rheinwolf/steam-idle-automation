@@ -37,6 +37,9 @@ class _FakeVault implements SecretVault {
 
 class _Bridge implements RemoteBridge {
   @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
+  @override
   Map<String, dynamic> remoteStatus() => {};
   @override
   Map<String, dynamic> remoteList(String list, String filter, String query, int offset, int limit) =>
