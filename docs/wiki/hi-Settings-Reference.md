@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | हर बार बैज लोड होने पर बॉट से भी पूछें (1.9.1) |
 | `market_trade_details` | on | “छूटे हुए कार्ड” बॉट का गेम पेज भी पढ़ता है (1.9.1) |
 | `market_trade_hours` | 6 | बॉट के स्टॉक का उपयोग (घंटे) (1.9.1) |
+| `inventory_filter` | {} | फ़िल्टर (1.9.3) |
+| `inventory_protect` | [] | सुरक्षित करें / सुरक्षा हटाएँ (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “सब बेचें” में शामिल (1.9.3) |
+| `inventory_keep_copies` | 0 | हर आइटम की रखी जाने वाली प्रतियाँ (1.9.3) |
+| `inventory_keep_foil` | off | फ़ॉइल कार्ड कभी न बेचें (1.9.3) |
+| `inventory_min_price` | 0.03 | ख़रीदार का न्यूनतम मूल्य (1.9.3) |
+| `inventory_review_above` | 2.0 | इस मूल्य से ऊपर केवल एक-एक (0 = बंद) (1.9.3) |
+| `inventory_daily_items` | 0 | प्रतिदिन अधिकतम नग (0 = कोई सीमा नहीं) (1.9.3) |
+| `inventory_daily_value` | 0.0 | प्रतिदिन अधिकतम राशि (0 = कोई सीमा नहीं) (1.9.3) |
+| `inventory_fresh_hours` | 6 | बेचने से पहले इससे पुराने मूल्य फिर पूछें (घंटे) (1.9.3) |
+| `inventory_autoload` | on | यह पेज खुलने पर इन्वेंटरी लोड करें (1.9.3) |
+| `inventory_autoprice` | off | लोड होते ही मूल्य लाएँ (1.9.3) |
+| `inventory_skip_games` | "" | इन गेम की इन्वेंटरी लोड न करें (AppID) (1.9.3) |
+| `inventory_load_pause` | 3.0 | दो इन्वेंटरी के बीच विराम (सेकंड) (1.9.3) |
+| `inventory_double` | market | डबल-क्लिक (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | कॉलम (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

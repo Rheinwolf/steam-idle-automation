@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | バッジを読み込むたびに交換ボットも確認 (1.9.1) |
 | `market_trade_details` | on | 「足りないカード」でボットのゲームページも読む (1.9.1) |
 | `market_trade_hours` | 6 | ボットの在庫を使う時間（時間） (1.9.1) |
+| `inventory_filter` | {} | フィルター (1.9.3) |
+| `inventory_protect` | [] | 保護する / 解除する (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「すべて売る」に含めるもの (1.9.3) |
+| `inventory_keep_copies` | 0 | 各アイテムの手元に残す数 (1.9.3) |
+| `inventory_keep_foil` | off | フォイルカードは販売しない (1.9.3) |
+| `inventory_min_price` | 0.03 | 購入者が支払う最低価格 (1.9.3) |
+| `inventory_review_above` | 2.0 | この価格を超えたら1個ずつ（0 = オフ） (1.9.3) |
+| `inventory_daily_items` | 0 | 1日の最大個数（0 = 無制限） (1.9.3) |
+| `inventory_daily_value` | 0.0 | 1日の最大金額（0 = 無制限） (1.9.3) |
+| `inventory_fresh_hours` | 6 | 売る前に、これより古い価格を取り直す（時間） (1.9.3) |
+| `inventory_autoload` | on | このページを開いたらインベントリを読み込む (1.9.3) |
+| `inventory_autoprice` | off | 読み込み直後に価格を取得する (1.9.3) |
+| `inventory_skip_games` | "" | これらのゲームのインベントリを読み込まない（AppID） (1.9.3) |
+| `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (1.9.3) |
+| `inventory_double` | market | ダブルクリック (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 列 (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

@@ -1,0 +1,610 @@
+{
+  "about": "Shared by tests/test_inventory.py and flutter_preview/test/inventory_test.dart",
+  "game_inventory": [
+    {
+      "success": 1,
+      "total_inventory_count": 7,
+      "assets": [
+        {
+          "appid": 730,
+          "contextid": "2",
+          "assetid": "901",
+          "classid": "1",
+          "instanceid": "0",
+          "amount": "1"
+        },
+        {
+          "appid": 730,
+          "contextid": "2",
+          "assetid": "902",
+          "classid": "1",
+          "instanceid": "0",
+          "amount": "1"
+        },
+        {
+          "appid": 730,
+          "contextid": "2",
+          "assetid": "903",
+          "classid": "1",
+          "instanceid": "0",
+          "amount": "1"
+        },
+        {
+          "appid": 730,
+          "contextid": "2",
+          "assetid": "904",
+          "classid": "2",
+          "instanceid": "0",
+          "amount": "1"
+        },
+        {
+          "appid": 730,
+          "contextid": "2",
+          "assetid": "905",
+          "classid": "3",
+          "instanceid": "0",
+          "amount": "1"
+        }
+      ],
+      "descriptions": [
+        {
+          "appid": 730,
+          "classid": "1",
+          "instanceid": "0",
+          "name": "Glove Case",
+          "market_hash_name": "Glove Case",
+          "type": "Base Grade Container",
+          "marketable": 1,
+          "tradable": 1
+        },
+        {
+          "appid": 730,
+          "classid": "2",
+          "instanceid": "0",
+          "name": "AK-47 | Redline (Field-Tested)",
+          "market_hash_name": "AK-47 | Redline (Field-Tested)",
+          "type": "Classified Rifle",
+          "marketable": 1,
+          "tradable": 1
+        },
+        {
+          "appid": 730,
+          "classid": "3",
+          "instanceid": "0",
+          "name": "Service Medal",
+          "market_hash_name": "Service Medal",
+          "type": "Extraordinary Collectible",
+          "marketable": 0,
+          "tradable": 0
+        }
+      ]
+    }
+  ],
+  "owner": "Counter-Strike 2",
+  "game_items": [
+    [
+      "730:AK-47 | Redline (Field-Tested)|11",
+      "730:AK-47 | Redline (Field-Tested)",
+      "AK-47 | Redline (Field-Tested)",
+      "AK-47 | Redline (Field-Tested)",
+      "Counter-Strike 2",
+      730,
+      "other",
+      730,
+      2,
+      "Classified Rifle",
+      [
+        "904"
+      ],
+      1,
+      true
+    ],
+    [
+      "730:Glove Case|11",
+      "730:Glove Case",
+      "Glove Case",
+      "Glove Case",
+      "Counter-Strike 2",
+      730,
+      "other",
+      730,
+      2,
+      "Base Grade Container",
+      [
+        "901",
+        "902",
+        "903"
+      ],
+      3,
+      true
+    ],
+    [
+      "730:Service Medal|00",
+      "730:Service Medal",
+      "Service Medal",
+      "Service Medal",
+      "Counter-Strike 2",
+      730,
+      "other",
+      730,
+      2,
+      "Extraordinary Collectible",
+      [
+        "905"
+      ],
+      1,
+      false
+    ]
+  ],
+  "keys": [
+    [
+      753,
+      "440-Red Spy",
+      "440-Red Spy"
+    ],
+    [
+      730,
+      "Glove Case",
+      "730:Glove Case"
+    ],
+    [
+      730,
+      "A: B",
+      "730:A: B"
+    ]
+  ],
+  "sources": [
+    {
+      "page": "<script>\nvar g_rgAppContextData = {\"753\": {\"appid\": 753, \"name\": \"Steam\", \"rgContexts\": {\"1\": {\"asset_count\": 2, \"id\": \"1\", \"name\": \"Gifts\"}, \"6\": {\"asset_count\": 9, \"id\": \"6\", \"name\": \"Community\"}}}, \"730\": {\"appid\": 730, \"name\": \"Counter-Strike 2\", \"rgContexts\": {\"2\": {\"asset_count\": 5, \"id\": \"2\", \"name\": \"Backpack\"}, \"16\": {\"asset_count\": 0, \"id\": \"16\", \"name\": \"Trade Protected\"}}}, \"440\": {\"appid\": 440, \"name\": \"Team Fortress 2\", \"rgContexts\": {\"2\": {\"asset_count\": 3, \"id\": \"2\", \"name\": \"Backpack\"}}}, \"570\": {\"appid\": 570, \"name\": \"Dota 2\", \"rgContexts\": []}};\nvar g_rgCurrency = [];</script>",
+      "out": [
+        [
+          753,
+          6,
+          "Steam",
+          9
+        ],
+        [
+          730,
+          2,
+          "Counter-Strike 2",
+          5
+        ],
+        [
+          440,
+          2,
+          "Team Fortress 2",
+          3
+        ]
+      ]
+    },
+    {
+      "page": "",
+      "out": [
+        [
+          753,
+          6,
+          "Steam",
+          0
+        ]
+      ]
+    },
+    {
+      "page": "var g_rgAppContextData = [];",
+      "out": [
+        [
+          753,
+          6,
+          "Steam",
+          0
+        ]
+      ]
+    },
+    {
+      "page": "var g_rgAppContextData = {broken",
+      "out": [
+        [
+          753,
+          6,
+          "Steam",
+          0
+        ]
+      ]
+    }
+  ],
+  "nets": {
+    "730:Glove Case": 412,
+    "730:AK-47 | Redline (Field-Tested)": 2175,
+    "440-Red Spy": 7
+  },
+  "protect": [
+    "730:AK-47 | Redline (Field-Tested)"
+  ],
+  "filters": [
+    {
+      "in": {},
+      "saved": {},
+      "out": [
+        "570-Old Thing|00",
+        "620-Night Sky|11",
+        "753-Gems|00",
+        "440-Red Spy|11",
+        "440-Red Spy (Foil)|11",
+        "730:AK-47 | Redline (Field-Tested)|11",
+        "730:Glove Case|11",
+        "730:Service Medal|00"
+      ]
+    },
+    {
+      "in": {
+        "game": "Counter-Strike 2"
+      },
+      "saved": {
+        "game": "Counter-Strike 2"
+      },
+      "out": [
+        "730:AK-47 | Redline (Field-Tested)|11",
+        "730:Glove Case|11",
+        "730:Service Medal|00"
+      ]
+    },
+    {
+      "in": {
+        "kind": "card"
+      },
+      "saved": {
+        "kind": "card"
+      },
+      "out": [
+        "440-Red Spy|11"
+      ]
+    },
+    {
+      "in": {
+        "kind": "other",
+        "state": "sellable"
+      },
+      "saved": {
+        "kind": "other",
+        "state": "sellable"
+      },
+      "out": [
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "in": {
+        "state": "locked"
+      },
+      "saved": {
+        "state": "locked"
+      },
+      "out": [
+        "570-Old Thing|00",
+        "753-Gems|00",
+        "730:Service Medal|00"
+      ]
+    },
+    {
+      "in": {
+        "state": "protected"
+      },
+      "saved": {
+        "state": "protected"
+      },
+      "out": [
+        "730:AK-47 | Redline (Field-Tested)|11"
+      ]
+    },
+    {
+      "in": {
+        "low": 0.05
+      },
+      "saved": {
+        "low": 0.05
+      },
+      "out": [
+        "440-Red Spy|11",
+        "730:AK-47 | Redline (Field-Tested)|11",
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "in": {
+        "high": 5.0
+      },
+      "saved": {
+        "high": 5.0
+      },
+      "out": [
+        "440-Red Spy|11",
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "in": {
+        "low": 1.0,
+        "high": 10.0
+      },
+      "saved": {
+        "low": 1.0,
+        "high": 10.0
+      },
+      "out": [
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "in": {
+        "twice": true
+      },
+      "saved": {
+        "twice": true
+      },
+      "out": [
+        "753-Gems|00",
+        "440-Red Spy|11",
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "in": {
+        "game": "Nothing"
+      },
+      "saved": {
+        "game": "Nothing"
+      },
+      "out": []
+    }
+  ],
+  "for_sale": [
+    {
+      "options": {},
+      "out": [
+        "620-Night Sky|11",
+        "440-Red Spy|11",
+        "440-Red Spy (Foil)|11",
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "options": {
+        "inventory_kinds": "card"
+      },
+      "out": [
+        "440-Red Spy|11"
+      ]
+    },
+    {
+      "options": {
+        "inventory_keep_foil": true
+      },
+      "out": [
+        "620-Night Sky|11",
+        "440-Red Spy|11",
+        "730:Glove Case|11"
+      ]
+    },
+    {
+      "options": {
+        "market_exclude": "730"
+      },
+      "out": [
+        "620-Night Sky|11",
+        "440-Red Spy|11",
+        "440-Red Spy (Foil)|11"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "in": {
+        "inventory_kinds": "foil, card,nonsense",
+        "inventory_skip_games": "730; 440 730",
+        "inventory_double": "explode",
+        "inventory_fresh_hours": 999,
+        "inventory_load_pause": 0,
+        "inventory_min_price": "abc",
+        "inventory_keep_copies": -3,
+        "inventory_protect": [
+          "b",
+          "a",
+          "b",
+          3,
+          ""
+        ],
+        "inventory_columns": [
+          "state",
+          "price"
+        ],
+        "inventory_filter": {
+          "game": "X",
+          "kind": "y",
+          "state": "z",
+          "low": -1,
+          "twice": "yes"
+        }
+      },
+      "out": {
+        "inventory_filter": {
+          "game": "X"
+        },
+        "inventory_protect": [
+          "a",
+          "b"
+        ],
+        "inventory_kinds": "card,foil",
+        "inventory_keep_copies": 0,
+        "inventory_min_price": 0.03,
+        "inventory_fresh_hours": 72,
+        "inventory_skip_games": "440, 730",
+        "inventory_load_pause": 1.0,
+        "inventory_double": "market",
+        "inventory_columns": [
+          "name",
+          "price",
+          "state"
+        ]
+      }
+    },
+    {
+      "in": {
+        "inventory_columns": "broken",
+        "inventory_protect": "broken",
+        "inventory_filter": [
+          "broken"
+        ],
+        "inventory_autoload": false,
+        "inventory_autoprice": 1
+      },
+      "out": {
+        "inventory_filter": {},
+        "inventory_protect": [],
+        "inventory_autoload": false,
+        "inventory_autoprice": false,
+        "inventory_columns": [
+          "name",
+          "game",
+          "kind",
+          "count",
+          "net",
+          "total",
+          "state"
+        ]
+      }
+    }
+  ],
+  "toggle": [
+    {
+      "protect": [],
+      "items": [
+        "730:Glove Case"
+      ],
+      "out": [
+        "730:Glove Case"
+      ]
+    },
+    {
+      "protect": [
+        "730:Glove Case",
+        "x"
+      ],
+      "items": [
+        "730:Glove Case"
+      ],
+      "out": [
+        "x"
+      ]
+    },
+    {
+      "protect": [
+        "730:Glove Case"
+      ],
+      "items": [
+        "730:Glove Case",
+        "440-Red Spy"
+      ],
+      "out": [
+        "440-Red Spy",
+        "730:Glove Case"
+      ]
+    }
+  ],
+  "totals": [
+    "",
+    8,
+    1245,
+    9,
+    3432,
+    2
+  ],
+  "by_game": [
+    [
+      "Counter-Strike 2",
+      3,
+      5,
+      4,
+      3411,
+      0
+    ],
+    [
+      "Team Game",
+      2,
+      4,
+      4,
+      21,
+      1
+    ],
+    [
+      "Steam",
+      1,
+      1234,
+      0,
+      0,
+      0
+    ],
+    [
+      "Dota <3",
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      "Portal",
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "minutes": [
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      3,
+      0
+    ],
+    [
+      21,
+      3,
+      1
+    ],
+    [
+      22,
+      3,
+      2
+    ],
+    [
+      500,
+      3.5,
+      30
+    ]
+  ],
+  "csv": {
+    "heads": [
+      "Item",
+      "Price"
+    ],
+    "rows": [
+      [
+        "Glove Case",
+        "4,12 EUR"
+      ],
+      [
+        "=HYPERLINK(1)",
+        "-5"
+      ],
+      [
+        "a;b \"c\"",
+        "x"
+      ]
+    ],
+    "out": "Item;Price\r\nGlove Case;4,12 EUR\r\n'=HYPERLINK(1);'-5\r\n\"a;b \"\"c\"\"\";x\r\n"
+  }
+}

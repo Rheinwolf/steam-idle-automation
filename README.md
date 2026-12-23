@@ -321,6 +321,7 @@ steam-idle serve playtime
 | 1.9.0 | Playthrough time, Steam Deck and ProtonDB in the store search and the collection rules, templates “Mastered” and “Abandoned” | ✅ |
 | 1.9.1 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
 | 1.9.2 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
+| 1.9.3 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
 
 ## For developers
 

@@ -227,6 +227,22 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_trade_auto` | off | Pytaj bota przy każdym wczytaniu odznak (1.9.1) |
 | `market_trade_details` | on | „Brakujące karty” czyta też stronę gry u bota (1.9.1) |
 | `market_trade_hours` | 6 | Używaj zapasu bota przez (godziny) (1.9.1) |
+| `inventory_filter` | {} | Filtry (1.9.3) |
+| `inventory_protect` | [] | Chroń / zdejmij ochronę (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | „Sprzedaj wszystko” obejmuje (1.9.3) |
+| `inventory_keep_copies` | 0 | Egzemplarze każdego przedmiotu, które zostają (1.9.3) |
+| `inventory_keep_foil` | off | Nigdy nie sprzedawaj kart foliowanych (1.9.3) |
+| `inventory_min_price` | 0.03 | Najniższa cena, którą płaci kupujący (1.9.3) |
+| `inventory_review_above` | 2.0 | Powyżej tej ceny tylko pojedynczo (0 = wyłączone) (1.9.3) |
+| `inventory_daily_items` | 0 | Najwyżej sztuk dziennie (0 = bez limitu) (1.9.3) |
+| `inventory_daily_value` | 0.0 | Najwyższa kwota dziennie (0 = bez limitu) (1.9.3) |
+| `inventory_fresh_hours` | 6 | Przed sprzedażą pobierz ponownie ceny starsze niż (godziny) (1.9.3) |
+| `inventory_autoload` | on | Wczytaj ekwipunek po otwarciu tej strony (1.9.3) |
+| `inventory_autoprice` | off | Pobierz ceny zaraz po wczytaniu (1.9.3) |
+| `inventory_skip_games` | "" | Nie wczytuj ekwipunków tych gier (AppID) (1.9.3) |
+| `inventory_load_pause` | 3.0 | Przerwa między dwoma ekwipunkami (sekundy) (1.9.3) |
+| `inventory_double` | market | Podwójne kliknięcie (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Kolumny (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

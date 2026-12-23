@@ -309,6 +309,7 @@ steam-idle serve playtime
 | 1.9.0 | Duración, Steam Deck y ProtonDB en la búsqueda de la tienda y las reglas de colecciones, plantillas «Dominados» y «Abandonados» | ✅ |
 | 1.9.1 | Las insignias muestran qué cromos que faltan tiene el bot de SteamCardExchange, con enlace (no se envían ofertas de intercambio) | ✅ |
 | 1.9.2 | Steam Deck: un plugin de Decky muestra el estado del idle en el modo Juego e inicia o detiene el PC | ✅ |
+| 1.9.3 | El inventario como página principal: filtrar, proteger y vender todo lo que nunca usas | ✅ |
 
 ## Comunidad
 

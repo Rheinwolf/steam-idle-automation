@@ -227,6 +227,22 @@
 | `market_trade_auto` | off | Спрашивать бота при каждой загрузке значков (1.9.1) |
 | `market_trade_details` | on | «Недостающие карточки» также читает страницу игры у бота (1.9.1) |
 | `market_trade_hours` | 6 | Использовать запас бота в течение (часов) (1.9.1) |
+| `inventory_filter` | {} | Фильтр (1.9.3) |
+| `inventory_protect` | [] | Защитить / снять защиту (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «Продать всё» включает (1.9.3) |
+| `inventory_keep_copies` | 0 | Сколько экземпляров каждого предмета оставлять (1.9.3) |
+| `inventory_keep_foil` | off | Никогда не продавать металлические карточки (1.9.3) |
+| `inventory_min_price` | 0.03 | Минимальная цена для покупателя (1.9.3) |
+| `inventory_review_above` | 2.0 | Выше этой цены только по одному (0 = выкл.) (1.9.3) |
+| `inventory_daily_items` | 0 | Не больше штук в день (0 = без ограничения) (1.9.3) |
+| `inventory_daily_value` | 0.0 | Не больше суммы в день (0 = без ограничения) (1.9.3) |
+| `inventory_fresh_hours` | 6 | Перед продажей заново запрашивать цены старше (часов) (1.9.3) |
+| `inventory_autoload` | on | Загружать инвентарь при открытии этой страницы (1.9.3) |
+| `inventory_autoprice` | off | Запрашивать цены сразу после загрузки (1.9.3) |
+| `inventory_skip_games` | "" | Не загружать инвентари этих игр (AppID) (1.9.3) |
+| `inventory_load_pause` | 3.0 | Пауза между двумя инвентарями (секунды) (1.9.3) |
+| `inventory_double` | market | Двойной щелчок (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Столбцы (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

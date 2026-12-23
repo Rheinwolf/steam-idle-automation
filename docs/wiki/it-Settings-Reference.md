@@ -227,6 +227,22 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_trade_auto` | off | Controlla il bot a ogni caricamento delle medaglie (1.9.1) |
 | `market_trade_details` | on | "Carte mancanti" legge anche la pagina del gioco presso il bot (1.9.1) |
 | `market_trade_hours` | 6 | Usa le scorte del bot per (ore) (1.9.1) |
+| `inventory_filter` | {} | Filtri (1.9.3) |
+| `inventory_protect` | [] | Proteggi / sblocca (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «Vendi tutto» comprende (1.9.3) |
+| `inventory_keep_copies` | 0 | Copie di ogni oggetto che restano (1.9.3) |
+| `inventory_keep_foil` | off | Non vendere mai le carte foil (1.9.3) |
+| `inventory_min_price` | 0.03 | Prezzo minimo pagato dall'acquirente (1.9.3) |
+| `inventory_review_above` | 2.0 | Sopra questo prezzo solo uno alla volta (0 = disattivato) (1.9.3) |
+| `inventory_daily_items` | 0 | Pezzi al giorno al massimo (0 = senza limite) (1.9.3) |
+| `inventory_daily_value` | 0.0 | Importo al giorno al massimo (0 = senza limite) (1.9.3) |
+| `inventory_fresh_hours` | 6 | Prima di una vendita, richiedi di nuovo i prezzi più vecchi di (ore) (1.9.3) |
+| `inventory_autoload` | on | Carica l'inventario all'apertura di questa pagina (1.9.3) |
+| `inventory_autoprice` | off | Chiedi i prezzi subito dopo il caricamento (1.9.3) |
+| `inventory_skip_games` | "" | Non caricare gli inventari di questi giochi (AppID) (1.9.3) |
+| `inventory_load_pause` | 3.0 | Pausa tra due inventari (secondi) (1.9.3) |
+| `inventory_double` | market | Doppio clic (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Colonne (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

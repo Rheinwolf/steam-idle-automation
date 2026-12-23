@@ -116,12 +116,12 @@ const Map<String, (num, num)> kMarketRanges = {
   'market_trade_max_credits': (0, 1000),
 };
 
-double _double(Object? value, double fallback) {
+double marketDouble(Object? value, double fallback) {
   final n = value is num ? value.toDouble() : double.tryParse('$value'.trim().replaceAll(',', '.'));
   return n == null || !n.isFinite ? fallback : n;
 }
 
-int _int(Object? value, int fallback) => value is int ? value : _double(value, fallback.toDouble()).truncate();
+int marketInt(Object? value, int fallback) => value is int ? value : marketDouble(value, fallback.toDouble()).truncate();
 
 Set<int> marketAppIds(Object? text) =>
     {for (final m in RegExp(r'\d+').allMatches('${text ?? ''}')) int.tryParse(m[0]!) ?? 0}..remove(0);
@@ -136,8 +136,8 @@ Map<String, Object> marketOptions(Map<dynamic, dynamic> raw) {
       out[key] = standard ? value != false : value == true;
     } else if (range != null) {
       out[key] = standard is int
-          ? _int(value, standard).clamp(range.$1.toInt(), range.$2.toInt())
-          : _double(value, standard as double).clamp(range.$1.toDouble(), range.$2.toDouble());
+          ? marketInt(value, standard).clamp(range.$1.toInt(), range.$2.toInt())
+          : marketDouble(value, standard as double).clamp(range.$1.toDouble(), range.$2.toDouble());
     } else {
       out[key] = value as Object;
     }
@@ -147,7 +147,7 @@ Map<String, Object> marketOptions(Map<dynamic, dynamic> raw) {
   final wanted = {for (final m in RegExp('[a-z]+').allMatches('${out['market_kinds']}')) m[0]!};
   out['market_kinds'] = kMarketKinds.where(wanted.contains).join(',');
   out['market_exclude'] = (marketAppIds(out['market_exclude']).toList()..sort()).join(', ');
-  final currency = _int(out['market_currency'], 3);
+  final currency = marketInt(out['market_currency'], 3);
   out['market_currency'] = kMarketCurrencies.containsKey(currency) ? currency : 3;
   return out;
 }
@@ -190,14 +190,14 @@ class MarketWallet {
   static MarketWallet parse(String page) {
     String? fact(String name) =>
         RegExp('\\\\?"wallet_$name\\\\?"\\s*:\\s*(?:\\\\?")?([\\d.]+)').firstMatch(page)?[1];
-    final currency = _int(fact('currency'), 0);
+    final currency = marketInt(fact('currency'), 0);
     if (!kMarketCurrencies.containsKey(currency)) return const MarketWallet();
     return MarketWallet(
         currency: currency,
-        steamFee: _double(fact('fee_percent'), 0.05),
-        gameFee: _double(fact('publisher_fee_percent_default'), 0.10),
-        feeMinimum: math.max(1, _int(fact('fee_minimum'), 1)),
-        increment: math.max(1, _int(fact('currency_increment'), 1)),
+        steamFee: marketDouble(fact('fee_percent'), 0.05),
+        gameFee: marketDouble(fact('publisher_fee_percent_default'), 0.10),
+        feeMinimum: math.max(1, marketInt(fact('fee_minimum'), 1)),
+        increment: math.max(1, marketInt(fact('currency_increment'), 1)),
         known: true);
   }
 
@@ -241,6 +241,9 @@ class MarketItem {
     this.gameFee,
     this.gemType = (0, 0, 0),
     this.note = '',
+    this.app = kSteamApp,
+    this.context = kSteamContext,
+    this.type = '',
   });
 
   final String hashName;
@@ -255,8 +258,13 @@ class MarketItem {
   final double? gameFee;
   final (int, int, int) gemType; // app, item type, border: for the gem value
   final String note; // e.g. "Tradable After: …" from Steam
+  final int app; // whose inventory it lies in; Steam's own items by default
+  final int context;
+  final String type; // Steam's own word for it, e.g. "Base Grade Container"
 
-  String get key => '$hashName|${marketable ? 1 : 0}${tradable ? 1 : 0}';
+  /// Its name on the market, unique over all games (see [splitMarketKey]).
+  String get marketKey => marketKeyOf(app, hashName);
+  String get key => '$marketKey|${marketable ? 1 : 0}${tradable ? 1 : 0}';
   bool get isFoil => kind == 'foil';
   bool get stacked => count > assets.length;
 
@@ -272,12 +280,15 @@ class MarketItem {
       count: count,
       gameFee: gameFee,
       gemType: gemType,
-      note: note);
+      note: note,
+      app: app,
+      context: context,
+      type: type);
 
   static final RegExp _goo =
       RegExp(r"GetGooValue\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)");
 
-  static MarketItem _describe(Map<dynamic, dynamic> d) {
+  static MarketItem _describe(Map<dynamic, dynamic> d, int appId, int context, String owner) {
     final tags = <String, Map<dynamic, dynamic>>{
       for (final t in _maps(d['tags'])) '${t['category']}': t,
     };
@@ -302,6 +313,21 @@ class MarketItem {
       break;
     }
     bool yes(Object? v) => v == true || '$v' == '1';
+    if (appId != kSteamApp) {
+      // the item belongs to the game whose inventory this is
+      return MarketItem(
+          hashName: hash,
+          name: _text(d['name'], hash),
+          game: owner.isEmpty ? 'App $appId' : owner,
+          gameAppid: appId,
+          marketable: yes(d['marketable']),
+          tradable: yes(d['tradable']),
+          gameFee: d['market_fee'] == null ? null : marketDouble(d['market_fee'], 0.10),
+          note: note,
+          app: appId,
+          context: context,
+          type: _text(d['type']));
+    }
     return MarketItem(
         hashName: hash,
         name: _text(d['name'], hash),
@@ -310,19 +336,23 @@ class MarketItem {
         kind: kind,
         marketable: yes(d['marketable']),
         tradable: yes(d['tradable']),
-        gameFee: d['market_fee'] == null ? null : _double(d['market_fee'], 0.10),
+        gameFee: d['market_fee'] == null ? null : marketDouble(d['market_fee'], 0.10),
         gemType: goo,
-        note: note);
+        note: note,
+        app: appId,
+        context: context,
+        type: _text(d['type']));
   }
 
   /// Steam's inventory answers as lines, sorted by game and name.
-  static List<MarketItem> parse(Iterable<Object?> pages) {
+  static List<MarketItem> parse(Iterable<Object?> pages,
+      {int app = kSteamApp, int context = kSteamContext, String owner = ''}) {
     final about = <String, MarketItem>{};
     final found = <String, (MarketItem, List<String>, int)>{};
     for (final page in pages) {
       if (page is! Map) continue;
       for (final d in _maps(page['descriptions'])) {
-        about['${d['classid']}|${d['instanceid'] ?? '0'}'] = _describe(d);
+        about['${d['classid']}|${d['instanceid'] ?? '0'}'] = _describe(d, app, context, owner);
       }
       for (final a in _maps(page['assets'])) {
         final item = about['${a['classid']}|${a['instanceid'] ?? '0'}'];
@@ -330,16 +360,26 @@ class MarketItem {
         if (item == null || !_digits.hasMatch(id)) continue;
         final (_, assets, count) = found[item.key] ?? (item, <String>[], 0);
         if (!assets.contains(id)) assets.add(id);
-        found[item.key] = (item, assets, count + math.max(1, _int(a['amount'], 1)));
+        found[item.key] = (item, assets, count + math.max(1, marketInt(a['amount'], 1)));
       }
     }
-    return [for (final (item, assets, count) in found.values) item.withPieces(assets, count)]
-      ..sort((a, b) => _order([
-            a.game.toLowerCase().compareTo(b.game.toLowerCase()),
-            a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-            a.key.compareTo(b.key),
-          ]));
+    return [for (final (item, assets, count) in found.values) item.withPieces(assets, count)]..sort(byGameAndName);
   }
+
+  static int byGameAndName(MarketItem a, MarketItem b) => _order([
+        a.game.toLowerCase().compareTo(b.game.toLowerCase()),
+        a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        a.key.compareTo(b.key),
+      ]);
+}
+
+/// Steam's own items keep their plain name, those of a game get its number in front: `730:Glove Case`.
+String marketKeyOf(int app, String hashName) => app == kSteamApp || hashName.isEmpty ? hashName : '$app:$hashName';
+
+/// The game and the plain market name of a [marketKeyOf].
+(int, String) splitMarketKey(String key) {
+  final m = RegExp(r'^(\d+):(.+)', dotAll: true).firstMatch(key);
+  return m == null ? (kSteamApp, key) : (int.parse(m[1]!), m[2]!);
 }
 
 final RegExp _digits = RegExp(r'^\d+$');
@@ -408,19 +448,19 @@ class MarketOrders {
   static MarketOrders parse(Object? data, int currency, double now) {
     final book = MarketClient._ok(data) ? (data! as Map)['data'] : null;
     if (book is! Map) return MarketOrders(time: now); // nobody ever traded it
-    final own = _int(book['eCurrency'], 0);
+    final own = marketInt(book['eCurrency'], 0);
     if (own != currency) throw MarketError('currency', kMarketCurrencies[own] ?? '');
-    final flat = [for (final n in book['rgCompactBuyOrders'] is List ? book['rgCompactBuyOrders'] as List : const []) _int(n, 0)];
+    final flat = [for (final n in book['rgCompactBuyOrders'] is List ? book['rgCompactBuyOrders'] as List : const []) marketInt(n, 0)];
     final levels = [
       for (var i = 0; i + 1 < flat.length; i += 2)
         if (flat[i] > 0 && flat[i + 1] > 0) (flat[i], flat[i + 1])
     ]..sort((a, b) => _order([b.$1.compareTo(a.$1), b.$2.compareTo(a.$2)]));
-    final top = _int(book['amtMaxBuyOrder'], 0);
+    final top = marketInt(book['amtMaxBuyOrder'], 0);
     if (top > 0 && levels.isEmpty) levels.add((top, 1));
-    final low = _int(book['amtMinSellOrder'], 0);
+    final low = marketInt(book['amtMinSellOrder'], 0);
     return MarketOrders(
         levels: levels.take(levelsKept).toList(),
-        count: _int(book['cBuyOrders'], 0),
+        count: marketInt(book['cBuyOrders'], 0),
         lowest: low == 0 ? null : low,
         time: now);
   }
@@ -445,11 +485,11 @@ class MarketPriceBook {
   MarketPrice? get(String hash, int currency, num hours, {double? now}) {
     final e = entries['$currency|$hash'];
     if (e == null) return null;
-    final time = _double(e['time'], 0);
+    final time = marketDouble(e['time'], 0);
     final age = (now ?? marketNow()) - time;
     if (age < 0 || age >= hours * 3600) return null;
     return MarketPrice(
-        lowest: e['lowest'] as int?, median: e['median'] as int?, volume: _int(e['volume'], 0), time: time);
+        lowest: e['lowest'] as int?, median: e['median'] as int?, volume: marketInt(e['volume'], 0), time: time);
   }
 
   void put(String hash, int currency, MarketPrice price) => (entries['$currency|$hash'] ??= {}).addAll({
@@ -462,16 +502,16 @@ class MarketPriceBook {
   MarketOrders? orders(String hash, int currency, num hours, {double? now}) {
     final e = entries['$currency|$hash'];
     if (e == null || e['orders_time'] == null) return null;
-    final time = _double(e['orders_time'], 0);
+    final time = marketDouble(e['orders_time'], 0);
     final age = (now ?? marketNow()) - time;
     if (age < 0 || age >= hours * 3600) return null;
     final rows = e['orders'];
     return MarketOrders(
         levels: [
           for (final x in rows is List ? rows : const [])
-            if (x is List && x.length == 2) (_int(x[0], 0), _int(x[1], 0))
+            if (x is List && x.length == 2) (marketInt(x[0], 0), marketInt(x[1], 0))
         ],
-        count: _int(e['orders_count'], 0),
+        count: marketInt(e['orders_count'], 0),
         lowest: e['orders_lowest'] as int?,
         time: time);
   }
@@ -537,7 +577,7 @@ class MarketPlan {
     var budget = perDayValue > 0 ? perDayValue - soldValue : 1 << 40;
     final keep = <String, int>{}; // pieces of one kind can be spread over two lines (one still locked)
     for (final item in chosen) {
-      final hash = item.hashName;
+      final hash = item.marketKey;
       final int spare = math.min(item.count, item.assets.length) - math.max(0, copies - (keep[hash] ?? 0));
       final asked = orders == null ? prices[hash]?.asking(o) : null;
       final (steps, missing) = orders != null
@@ -623,7 +663,7 @@ class MarketSalesLog {
           'time': (now ?? marketNow()).round(),
           'account': '$steamId',
           'name': line.item.name,
-          'hash_name': line.item.hashName,
+          'hash_name': line.item.marketKey,
           'price': line.price,
           'net': line.net,
           'currency': currency,
@@ -638,10 +678,10 @@ class MarketSalesLog {
     var pieces = 0;
     var value = 0;
     for (final e in await entries()) {
-      final t = DateTime.fromMillisecondsSinceEpoch(_int(e['time'], 0) * 1000);
+      final t = DateTime.fromMillisecondsSinceEpoch(marketInt(e['time'], 0) * 1000);
       if ('${e['account']}' != '$steamId' || t.year != day.year || t.month != day.month || t.day != day.day) continue;
       pieces++;
-      value += _int(e['net'], 0);
+      value += marketInt(e['net'], 0);
     }
     return (pieces, value);
   }
@@ -767,16 +807,16 @@ class MarketListing {
       final row = entry['listing'];
       if (row is! Map || !_digits.hasMatch('${row['listingid'] ?? ''}')) continue;
       final about = entry['description'] is Map ? entry['description'] as Map : const {};
-      int each(String key) => _int(row['${key}_per_unit'] ?? row[key], 0);
-      final original = _int(row['original_price_per_unit'], 0);
+      int each(String key) => marketInt(row['${key}_per_unit'] ?? row[key], 0);
+      final original = marketInt(row['original_price_per_unit'], 0);
       final net = original != 0 ? original : each('price');
       final game = each('publisher_fee');
-      final currency = _int(row['currencyid'], 0);
+      final currency = marketInt(row['currencyid'], 0);
       out.add(MarketListing('${row['listingid']}', _text(about['name'], _text(about['market_name'], '?')),
           _text(about['type']), net + each('steam_fee') + game, net,
-          created: _int(row['time_created'], 0).toDouble(),
+          created: marketInt(row['time_created'], 0).toDouble(),
           waiting: part == 'pendingconfirmation',
-          hashName: _text(about['market_hash_name']),
+          hashName: marketKeyOf(marketInt(about['appid'], kSteamApp), _text(about['market_hash_name'])),
           held: part == 'onhold',
           currency: currency > _currencyBase ? currency - _currencyBase : currency,
           gamePart: game));
@@ -911,15 +951,15 @@ class MarketBooster {
     }
     final games = [
       for (final r in _maps(rows))
-        if (_int(r['appid'], 0) > 0)
-          MarketBooster(_int(r['appid'], 0), _text(r['name'], '${r['appid']}'),
-              series: _int(r['series'], 1),
-              gems: _int(r['price'], 0),
+        if (marketInt(r['appid'], 0) > 0)
+          MarketBooster(marketInt(r['appid'], 0), _text(r['name'], '${r['appid']}'),
+              series: marketInt(r['series'], 1),
+              gems: marketInt(r['price'], 0),
               ready: !const {true, 1}.contains(r['unavailable']),
               when: _text(r['available_at_time']))
     ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     final rest = page.substring(end, math.min(end + 600, page.length));
-    final gems = [for (final m in RegExp(r'parseFloat\(\s*"?([\d.]+)').allMatches(rest).take(3)) _int(m[1], 0)];
+    final gems = [for (final m in RegExp(r'parseFloat\(\s*"?([\d.]+)').allMatches(rest).take(3)) marketInt(m[1], 0)];
     int gem(int i) => i < gems.length ? gems[i] : 0;
     return (games, GemPurse(gem(0), gem(1), gem(2)));
   }
@@ -967,7 +1007,10 @@ class MarketError implements Exception {
 /// Status, text and last address of one answer.
 typedef MarketSend = Future<(int, String, String)> Function(Uri uri, Map<String, String> headers, String? body);
 
-String marketUrl(String hashName) => '$kMarketHost/market/listings/$kSteamApp/${Uri.encodeComponent(hashName)}';
+String marketUrl(String key) {
+  final (app, name) = splitMarketKey(key);
+  return '$kMarketHost/market/listings/$app/${Uri.encodeComponent(name)}';
+}
 
 /// One request at a time to steamcommunity.com with the login the app already has.
 class MarketClient {
@@ -1065,7 +1108,8 @@ class MarketClient {
     }
   }
 
-  Future<String> _page(String path, Map<String, Object> query) async {
+  /// A page of the logged-in person as text.
+  Future<String> pageText(String path, Map<String, Object> query) async {
     final (text, url) = await _send(path, query: query);
     if (CardFarming.looksLoggedOut(text, url)) throw const MarketError('login');
     return text;
@@ -1093,7 +1137,7 @@ class MarketClient {
   static String _resultText(Object? answer) {
     final said = _reason(answer);
     if (said.isNotEmpty || answer is! Map) return said.isEmpty ? 'Steam: $answer' : said;
-    final codes = [_int(answer['eUpdateResult'], 0), _int(answer['eResult'], 0)];
+    final codes = [marketInt(answer['eUpdateResult'], 0), marketInt(answer['eResult'], 0)];
     return 'Steam: ${codes.firstWhere((c) => c != 0 && c != 1, orElse: () => codes.last)}';
   }
 
@@ -1104,18 +1148,19 @@ class MarketClient {
   Future<MarketWallet> wallet() async {
     var found = const MarketWallet();
     for (final path in ['/profiles/$steamId/inventory/', '/market/']) {
-      found = MarketWallet.parse(await _page(path, {'l': 'english'}));
+      found = MarketWallet.parse(await pageText(path, {'l': 'english'}));
       if (found.known) break;
     }
     return found;
   }
 
-  Future<List<MarketItem>> inventory(Future<void> Function() pause) async {
+  Future<List<MarketItem>> inventory(Future<void> Function() pause,
+      {int app = kSteamApp, int context = kSteamContext, String owner = ''}) async {
     final pages = <Object?>[];
     var start = '';
     for (var number = 0; number < 50; number++) {
       if (number > 0) await pause();
-      final page = await _json('/inventory/$steamId/$kSteamApp/$kSteamContext',
+      final page = await _json('/inventory/$steamId/$app/$context',
           query: {'l': 'english', 'count': 2000, if (start.isNotEmpty) 'start_assetid': start});
       if (!_ok(page)) throw MarketError(page == null ? 'private' : 'refused', _reason(page));
       pages.add(page);
@@ -1123,14 +1168,15 @@ class MarketClient {
       start = _text(map['last_assetid']);
       if (map['more_items'] != 1 && map['more_items'] != true || start.isEmpty) break;
     }
-    return MarketItem.parse(pages);
+    return MarketItem.parse(pages, app: app, context: context, owner: owner);
   }
 
-  Future<MarketPrice> price(String hashName, int currency) async {
+  Future<MarketPrice> price(String key, int currency) async {
+    final (app, name) = splitMarketKey(key);
     Object? data;
     try {
       data = await _json('/market/priceoverview/',
-          query: {'appid': kSteamApp, 'currency': currency, 'market_hash_name': hashName});
+          query: {'appid': app, 'currency': currency, 'market_hash_name': name});
     } on MarketError catch (e) {
       if (const {'limit', 'offline', 'login'}.contains(e.code)) rethrow;
       // Steam answers 500 for things nobody has ever offered
@@ -1143,7 +1189,7 @@ class MarketClient {
     if (app == 0) return 0;
     final data = await _json('/auction/ajaxgetgoovalueforitemtype/',
         query: {'appid': app, 'item_type': kind, 'border_color': border});
-    return _ok(data) ? _int((data! as Map)['goo_value'], 0) : 0;
+    return _ok(data) ? marketInt((data! as Map)['goo_value'], 0) : 0;
   }
 
   Future<List<MarketBadge>> badges(Future<void> Function() pause) async {
@@ -1151,7 +1197,7 @@ class MarketClient {
     var pages = 1;
     for (var p = 1; p <= pages && p <= CardFarming.maxPages; p++) {
       if (p > 1) await pause();
-      final page = await _page('/profiles/$steamId/badges/', {'l': 'english', 'p': p});
+      final page = await pageText('/profiles/$steamId/badges/', {'l': 'english', 'p': p});
       if (p == 1) pages = CardFarming.pageCount(page);
       for (final b in MarketBadge.parse(page)) {
         out.putIfAbsent(b.key, () => b);
@@ -1166,7 +1212,7 @@ class MarketClient {
           ]));
   }
 
-  Future<List<MarketSetCard>> cardSet(MarketBadge badge) async => MarketSetCard.parse(await _page(
+  Future<List<MarketSetCard>> cardSet(MarketBadge badge) async => MarketSetCard.parse(await pageText(
       '/profiles/$steamId/gamecards/${badge.appid}/', {'l': 'english', if (badge.foil) 'border': 1}));
 
   /// Steam's data address of the new market: a method name and its arguments.
@@ -1180,8 +1226,10 @@ class MarketClient {
   }
 
   /// The buy orders of one item, highest first.
-  Future<MarketOrders> orders(String hashName, int currency) async =>
-      MarketOrders.parse(await _ask('/market/orderbook', 'Load', [kSteamApp, hashName]), currency, marketNow());
+  Future<MarketOrders> orders(String key, int currency) async {
+    final (app, hashName) = splitMarketKey(key);
+    return MarketOrders.parse(await _ask('/market/orderbook', 'Load', [app, hashName]), currency, marketNow());
+  }
 
   Future<List<MarketListing>> listings(Future<void> Function() pause) async {
     final out = <String, MarketListing>{};
@@ -1196,29 +1244,29 @@ class MarketClient {
           kMarketListingPage,
           {'category': part, 'bGetAllData': true},
         ]);
-        if (data is! Map || _int(data['eResult'], 0) != 1) throw MarketError('refused', _resultText(data));
+        if (data is! Map || marketInt(data['eResult'], 0) != 1) throw MarketError('refused', _resultText(data));
         for (final row in MarketListing.parse(data, part)) {
           out.putIfAbsent(row.id, () => row);
         }
         final got = data['rgItems'] is List ? (data['rgItems'] as List).length : 0;
         start += got;
-        if (got == 0 || start >= _int(data['cTotal'], 0)) break;
+        if (got == 0 || start >= marketInt(data['cTotal'], 0)) break;
       }
     }
     return out.values.toList();
   }
 
   Future<(List<MarketBooster>, GemPurse)> boosterGames() async {
-    final found = MarketBooster.parsePage(await _page('/tradingcards/boostercreator/', {'l': 'english'}));
+    final found = MarketBooster.parsePage(await pageText('/tradingcards/boostercreator/', {'l': 'english'}));
     if (found == null) throw const MarketError('unknown');
     return found;
   }
 
   // changing – only ever called by MarketDesk after a confirmation
   /// Lists one piece; true when Steam wants a confirmation in its app or by e-mail.
-  Future<bool> sell(String asset, int net) async {
+  Future<bool> sell(String asset, int net, {int app = kSteamApp, int context = kSteamContext}) async {
     final data = await _json('/market/sellitem/',
-        form: {'appid': kSteamApp, 'contextid': kSteamContext, 'assetid': asset, 'amount': 1, 'price': net});
+        form: {'appid': app, 'contextid': context, 'assetid': asset, 'amount': 1, 'price': net});
     if (!_ok(data)) throw MarketError('refused', _reason(data));
     final map = data! as Map;
     return const {true, 1}.contains(map['needs_mobile_confirmation']) ||
@@ -1227,7 +1275,7 @@ class MarketClient {
 
   Future<void> cancel(String id) async {
     final answer = await _ask('/market/actions', 'CancelSellListing', ['${int.parse(id)}'], change: true);
-    if (_int(answer is Map ? answer['eResult'] : answer, 0) != 1) throw MarketError('refused', _resultText(answer));
+    if (marketInt(answer is Map ? answer['eResult'] : answer, 0) != 1) throw MarketError('refused', _resultText(answer));
   }
 
   /// Changes the price of an own listing, which stays on the market the whole time; true when Steam
@@ -1237,10 +1285,10 @@ class MarketClient {
         '/market/actions', 'UpdateSellListingPrice', [listing.id, net, _currencyBase + listing.currency],
         change: true);
     if (answer is! Map) throw const MarketError('unknown');
-    final whole = _int(answer['eResult'], 0);
-    final update = _int(answer['eUpdateResult'], 0);
+    final whole = marketInt(answer['eResult'], 0);
+    final update = marketInt(answer['eUpdateResult'], 0);
     if (whole == _cooldown || update == _cooldown) {
-      throw MarketError('cooldown', '${math.max(1, (_int(answer['csecCooldown'], 60) / 60).ceil())} min');
+      throw MarketError('cooldown', '${math.max(1, (marketInt(answer['csecCooldown'], 60) / 60).ceil())} min');
     }
     if (whole != 1 || update != 1) throw MarketError('refused', _resultText(answer));
     return const {true, 1}.contains(answer['bRequiresConfirmation']);
@@ -1266,9 +1314,9 @@ class MarketClient {
     if (made is! Map || !const {true, 1}.contains(made['success'] ?? 1)) throw MarketError('refused', _reason(data));
     final left = data! as Map;
     return GemPurse(
-        _int(left['goo_amount'], math.max(0, purse.total - b.gems)),
-        _int(left['tradable_goo_amount'], math.max(0, purse.tradable - b.gems)),
-        _int(left['untradable_goo_amount'], purse.untradable));
+        marketInt(left['goo_amount'], math.max(0, purse.total - b.gems)),
+        marketInt(left['tradable_goo_amount'], math.max(0, purse.tradable - b.gems)),
+        marketInt(left['untradable_goo_amount'], purse.untradable));
   }
 
   /// Destroys one item. Steam refuses when it would give anything else than [expected].
@@ -1280,7 +1328,7 @@ class MarketClient {
       'goo_value_expected': expected,
     });
     if (!_ok(data)) throw MarketError('refused', _reason(data));
-    return _int('${(data! as Map)['goo_value_received'] ?? expected}'.trim(), expected);
+    return marketInt('${(data! as Map)['goo_value_received'] ?? expected}'.trim(), expected);
   }
 
   /// Uses up one set of cards for one badge level.

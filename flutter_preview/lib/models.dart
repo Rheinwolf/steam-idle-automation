@@ -1,7 +1,7 @@
 
 import 'core/l10n.dart';
 
-enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, logs, settings }
+enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, inventory, logs, settings }
 
 enum GameRunState { running, queued, done, excluded }
 

@@ -227,6 +227,22 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (1.9.1) |
 | `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (1.9.1) |
 | `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (1.9.1) |
+| `inventory_filter` | {} | Filter (1.9.3) |
+| `inventory_protect` | [] | Protect / unprotect (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Sell everything” includes (1.9.3) |
+| `inventory_keep_copies` | 0 | Copies of each item that stay (1.9.3) |
+| `inventory_keep_foil` | off | Never sell foil cards (1.9.3) |
+| `inventory_min_price` | 0.03 | Lowest price the buyer pays (1.9.3) |
+| `inventory_review_above` | 2.0 | Above this price only one at a time (0 = off) (1.9.3) |
+| `inventory_daily_items` | 0 | Pieces per day at most (0 = no limit) (1.9.3) |
+| `inventory_daily_value` | 0.0 | Amount per day at most (0 = no limit) (1.9.3) |
+| `inventory_fresh_hours` | 6 | Before a sale, ask again for prices older than (hours) (1.9.3) |
+| `inventory_autoload` | on | Load the inventory when this page is opened (1.9.3) |
+| `inventory_autoprice` | off | Get the prices right after loading (1.9.3) |
+| `inventory_skip_games` | "" | Do not load the inventories of these games (AppIDs) (1.9.3) |
+| `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (1.9.3) |
+| `inventory_double` | market | Double-click (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Columns (1.9.3) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

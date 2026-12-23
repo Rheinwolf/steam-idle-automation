@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
 
-from .. import market as mk, market_desk as md, trade_stock as ts
+from .. import inventory, market as mk, market_desk as md, trade_stock as ts
 from .common import DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine, Fold
 from .tables import Column, ListTable
@@ -45,20 +45,25 @@ class PlanDialog(MessageBoxBase):
 class MarketDialog(ToolDialog):
     moved = Signal()        # from the worker thread
 
-    def __init__(self, win, desk: Optional[md.MarketDesk] = None) -> None:
+    def __init__(self, win, desk: Optional[md.MarketDesk] = None, tab: str = "items") -> None:
         super().__init__(win, "mk_title", "mk_hint", 1360, 780)
         t = self.t
         found = desk or md.open_desk(lambda: win.settings, t, changed=self._changed,
                                      allowed=lambda: not win.live.engine.account_busy)
         assert found is not None        # open_market asked for the login
         self.desk: md.MarketDesk = found
+        self.lender = getattr(desk, "changed", None)     # the inventory page lends its desk for a while
+        self.lent = isinstance(desk, inventory.InventoryDesk)
+        if isinstance(desk, inventory.InventoryDesk):
+            desk.careful = True
         self.desk.changed = self._changed
         self.moved.connect(self.refresh)
         self.work_buttons: list[PushButton] = []
         self.buttons: dict[str, PushButton] = {}
         self.tabs = SegmentedWidget(self)
         self.stack = QStackedWidget(self)
-        for page in (self._items_page(), self._badges_page(), self._boosters_page(), self._listings_page(), self._options_page()):
+        for page in (self._items_page(), self._badges_page(), self._boosters_page(), self._listings_page(),
+                     self._options_page()):
             self.stack.addWidget(page)
         add_tabs(self.tabs, ((name, plain(t("mk_tab_" + name))) for name in TABS), self.set_tab)
         self.viewLayout.addWidget(self.tabs)
@@ -67,7 +72,9 @@ class MarketDialog(ToolDialog):
         self.stop_btn = self.button("mk_stop", self.desk.stop)
         self.set_tab("items")
         self.refresh()
-        if not self.desk.items:
+        if tab != "items":
+            self.set_tab(tab)
+        elif not self.desk.items:
             self.desk.load()
 
     def _changed(self) -> None:
@@ -75,7 +82,12 @@ class MarketDialog(ToolDialog):
             self.moved.emit()
 
     def on_close(self) -> None:
-        self.desk.stop()
+        if not self.lent:
+            self.desk.stop()
+            return
+        self.desk.careful = False       # type: ignore[attr-defined]
+        self.desk.changed = self.lender
+        self.desk.changed()
 
     def set_tab(self, name: str) -> None:
         self.tabs.setCurrentItem(name)
@@ -124,8 +136,8 @@ class MarketDialog(ToolDialog):
             Column(t("mk_col_kind"), lambda i: t("mk_kind_" + i.kind), 110),
             Column(t("mk_col_count"), lambda i: str(i.count), 70, key=lambda i: i.count, right=True),
             Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 170, **cents(offer)),
-            Column(t("mk_col_order"), lambda i: desk.money(desk.highest_order(i.hash_name)), 170,
-                   **cents(lambda i: desk.highest_order(i.hash_name))),
+            Column(t("mk_col_order"), lambda i: desk.money(desk.highest_order(i.market_key)), 170,
+                   **cents(lambda i: desk.highest_order(i.market_key))),
             Column(t("mk_col_net"), lambda i: desk.money(desk.net_of(i)), 110, **cents(desk.net_of)),
             Column(t("mk_col_gems"), lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)), 90,
                    **cents(desk.gems_of)),
@@ -136,7 +148,7 @@ class MarketDialog(ToolDialog):
             ("mk_gems", lambda: desk.load_gems(self.chosen() or desk.items)), ("mk_suggest", self.suggest),
             ("mk_sell", self.sell, True), ("mk_sell_order", self.sell_order), ("mk_unpack", self.unpack),
             ("mk_grind", self.grind),
-            ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen()))))
+            ("mk_open_market", lambda: self._browse(i.market_key for i in self.chosen()))))
         return page
 
     def _badges_page(self) -> QWidget:
@@ -444,4 +456,5 @@ class MarketDialog(ToolDialog):
 
 
 def open_market(win) -> None:
-    show(MarketDialog(win) if cookies(win) else None)
+    """On the desk of the Inventory page, so that only one of the two talks to Steam."""
+    show(MarketDialog(win, win.inventory.open_desk()) if cookies(win) else None)

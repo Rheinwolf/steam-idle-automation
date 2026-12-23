@@ -50,8 +50,8 @@ class MarketWindow:
             ("mk_col_kind", 90, lambda i: t("mk_kind_" + i.kind), None),
             ("mk_col_count", 60, lambda i: str(i.count), lambda i: i.count),
             ("mk_col_price", 150, lambda i: desk.money(self._offer(i)), lambda i: self._offer(i) or -1),
-            ("mk_col_order", 130, lambda i: desk.money(desk.highest_order(i.hash_name)),
-             lambda i: desk.highest_order(i.hash_name) or -1),
+            ("mk_col_order", 130, lambda i: desk.money(desk.highest_order(i.market_key)),
+             lambda i: desk.highest_order(i.market_key) or -1),
             ("mk_col_net", 110, lambda i: desk.money(desk.net_of(i)), lambda i: desk.net_of(i) or -1),
             ("mk_col_gems", 80, lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)),
              lambda i: desk.gems_of(i) or -1),
@@ -61,7 +61,7 @@ class MarketWindow:
             ("mk_gems", lambda: desk.load_gems(self.chosen("items") or desk.items)), ("mk_suggest", self.suggest),
             ("mk_sell", self.sell), ("mk_sell_order", self.sell_order), ("mk_unpack", self.unpack),
             ("mk_grind", self.grind),
-            ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen("items")))))
+            ("mk_open_market", lambda: self._browse(i.market_key for i in self.chosen("items")))))
         self.badges = self._list("badges", (
             ("mk_col_game", 300, lambda b: b.name, None),
             ("mk_col_kind", 130, lambda b: t("mk_kind_foil" if b.foil else "mk_kind_card"), None),
@@ -107,17 +107,19 @@ class MarketWindow:
         desk.load()
 
     # -- building ----------------------------------------------------------------------------------
-    def _list(self, name: str, columns: Iterable[tuple], buttons: Iterable[tuple]) -> ttk.Treeview:
+    def _list(self, name: str, columns: Iterable[tuple], buttons: Iterable[tuple],
+              title: str = "") -> ttk.Treeview:
         columns = tuple(columns)
         page = ttk.Frame(self.tabs, padding=6)
-        self.tabs.add(page, text=self.t("mk_tab_" + name))
+        self.tabs.add(page, text=self.t(title or "mk_tab_" + name))
         row = ttk.Frame(page)
         row.pack(side="bottom", fill="x", pady=(6, 0))
         for i, (key, fn) in enumerate(buttons):
             if i % 5 == 0:
                 line = ttk.Frame(row)
                 line.pack(anchor="w", pady=2)
-            btn = ttk.Button(line, text=self.t(key), command=fn, style="Accent.TButton" if key == "mk_sell" else "TButton")
+            btn = ttk.Button(line, text=self.t(key), command=fn,
+                             style="Accent.TButton" if key in ("mk_sell", "inv_sell_all") else "TButton")
             btn.pack(side="left", padx=(0, 6))
             self.buttons[key] = btn
             if key not in LINKS:
@@ -156,15 +158,30 @@ class MarketWindow:
 
         head = ttk.Button(page, text="▸ " + self.t("pace_advanced"), command=toggle, style="Compact.TButton")
         head.pack(anchor="w", pady=8)
-        for parent, options in ((basic, md.BASIC_OPTIONS), (more, md.MORE_OPTIONS)):
+        for parent, options in zip((basic, more), self.option_groups):
             for row, (key, kind) in enumerate(options):
                 self._option(parent, row, key, kind)
+
+    # the Inventory tab (inventory_tab.py) has some options of its own
+    label = staticmethod(md.option_label)
+    option_groups: tuple = (md.BASIC_OPTIONS, md.MORE_OPTIONS)
+    limits = staticmethod(lambda key: mk._RANGES[key])
+
+    def clean(self, key: str) -> Any:
+        return mk.options_from(self.app.settings)[key]
+
+    def choices(self, key: str, kind: str) -> dict[str, Any]:
+        """Text and value of every entry."""
+        if kind in md.CHOICES:
+            values, start = md.CHOICES[kind]
+            return {self.t(start + v): v for v in values}
+        return {name: number for number, name in sorted(mk.CURRENCIES.items(), key=lambda c: c[1])}
 
     def _put(self, key: str, value: Any) -> Any:
         """Clean the value, save it and show the new prices."""
         s = self.app.settings
         setattr(s, key, value)
-        clean = mk.options_from(s)[key]
+        clean = self.clean(key)
         setattr(s, key, clean)
         try:
             self.app._save_settings(s)
@@ -174,7 +191,7 @@ class MarketWindow:
         return clean
 
     def _option(self, parent: ttk.Frame, row: int, key: str, kind: str) -> None:
-        t, value, label = self.t, getattr(self.app.settings, key), md.option_label(self.t, key)
+        t, value, label = self.t, getattr(self.app.settings, key), self.label(self.t, key)
         if kind == "check":
             on = tk.BooleanVar(value=bool(value))
             self.controls[key] = on
@@ -184,8 +201,7 @@ class MarketWindow:
         ttk.Label(parent, text=label).grid(row=row, column=0, sticky="w", pady=3)
         box: Any
         if kind in md.CHOICES or kind == "currency":
-            names = ({t(md.CHOICES[kind][1] + v): v for v in md.CHOICES[kind][0]} if kind in md.CHOICES else
-                     {name: number for number, name in sorted(mk.CURRENCIES.items(), key=lambda c: c[1])})
+            names = self.choices(key, kind)
             var = tk.StringVar(value=next(n for n, v in names.items() if v == value))
             box = ttk.Combobox(parent, textvariable=var, values=list(names), state="readonly", width=44)
             box.bind("<<ComboboxSelected>>", lambda _e: self._put(key, names[var.get()]))
@@ -208,7 +224,7 @@ class MarketWindow:
             if kind == "text":
                 box = ttk.Entry(parent, textvariable=var, width=46)
             else:
-                low, high = mk._RANGES[key]
+                low, high = self.limits(key)
                 box = ttk.Spinbox(parent, from_=low, to=high, increment=1 if kind == "int" else 0.5, width=12,
                                   textvariable=var, command=take)
             box.bind("<FocusOut>", take)
@@ -349,7 +365,7 @@ class MarketWindow:
         """The exact list with a yes button; without ``yes`` it can only be closed."""
         win, answer = tk.Toplevel(self.win), {"yes": False}
         win.title(title)
-        win.transient(self.win)
+        win.transient(self.win.winfo_toplevel())
         frame = ttk.Frame(win, padding=12)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text=head, wraplength=640, justify="left").pack(anchor="w")

@@ -1,0 +1,201 @@
+"""The Inventory page of the Qt window, with a desk that never asks Steam."""
+import importlib.util
+import os
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from steam_idle import cache_store, inventory as inv, market as mk
+from steam_idle.config import Settings
+from steam_idle.i18n import Translator
+
+from tests.test_inventory import make_desk
+
+HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
+LOGIN = "76561197960265729%7C%7Cx"
+
+
+@unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
+class InventoryPageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        from steam_idle.qt_ui import inventory_page, window as qw
+        self.ip = inventory_page
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
+        self.dir = tmp.name
+        self.told, self.opened, self.answer = [], [], True
+        for p in (mock.patch.object(qw.MainWindow, "_begin", lambda _self: None),
+                  mock.patch.object(qw, "save_settings", lambda _s: None),
+                  mock.patch.object(inventory_page, "tell", lambda _w, text, **_k: self.told.append(text)),
+                  mock.patch.object(inventory_page, "ask", lambda *_a: self.answer),
+                  mock.patch.object(inventory_page.webbrowser, "open", self.opened.append),
+                  mock.patch.object(inv, "open_desk", self.open_desk)):
+            p.start()
+        self.addCleanup(mock.patch.stopall)
+        self.s = Settings(language="en", free_sessionid="sid", free_steam_login_secure=LOGIN)
+        self.win = qw.MainWindow(self.s, Translator("en"))
+        self.win.resize(1500, 950)
+        self.page = self.win.inventory
+        self.win.show()
+        self.win.switchTo(self.page)
+        self.wait()
+
+    def open_desk(self, settings, _t, *, changed, allowed):
+        if not settings().free_sessionid:
+            return None
+        desk, self.client, _s = make_desk(self.dir)
+        desk._options, desk.changed, desk.allowed = settings, changed, allowed
+        return desk
+
+    def tearDown(self):
+        self.win._leaving = True
+        self.win.close()
+        self.win.deleteLater()
+        self.spin()
+
+    def spin(self, seconds=0.12):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            self.app.processEvents()
+
+    def wait(self):
+        if self.page.desk is not None:
+            self.page.desk.join()
+        self.spin(0.3)
+
+    def price(self, cents=50):
+        for i in self.page.desk.items:
+            if i.marketable:
+                self.page.desk.book.put(i.market_key, self.page.desk.currency, mk.Price(cents, cents, 10, time.time()))
+        self.page.refresh()
+
+    def names(self):
+        return [i.name for i in self.page.items.model.rows()]
+
+    def test_loads_when_opened_and_counts(self):
+        self.assertEqual(len(self.names()), 8)
+        self.assertFalse(self.page.login_row.isVisible())
+        self.assertEqual(self.page.card_sell.value.text(), "9")
+        self.price()
+        self.assertIn("EUR", self.page.card_value.value.text())
+
+    def test_filter_views_and_columns(self):
+        self.page.set_view("games")
+        rows = self.page.games.model.rows()
+        self.assertEqual(len(rows), 5)
+        self.page.games.activated.emit(next(x for x in rows if x.name == "Counter-Strike 2"))
+        self.assertEqual((self.page.view, len(self.names())), ("items", 3))
+        self.assertEqual(self.s.inventory_filter, {"game": "Counter-Strike 2"})
+        self.page.panel.change("state", "locked")
+        self.assertEqual(self.names(), ["Service Medal"])
+        self.page.panel.reset()
+        self.assertEqual((len(self.names()), self.page.panel.game.currentIndex()), (8, 0))
+        self.page.panel.ticks["inventory_columns"]["gems"].setChecked(False)
+        self.assertTrue(self.page.table.isColumnHidden(inv.COLUMNS.index("gems")))
+
+    def test_nothing_is_sold_without_a_yes(self):
+        self.price()
+        with mock.patch.object(self.ip.PlanDialog, "exec", lambda _d: False):
+            self.page.sell_all()        # the question to switch it on gets a yes, the list a no
+            self.wait()
+        self.assertTrue(self.s.market_sell_enabled)
+        self.assertFalse([x for x in self.client.sent if x[0] == "sell"])
+
+    def test_switched_off_stays_off_with_a_no(self):
+        self.answer = False
+        self.page.sell_all()
+        self.wait()
+        self.assertFalse(self.s.market_sell_enabled)
+        self.assertIsNone(self.page.desk.take_plan())
+
+    def test_sells_exactly_what_is_shown(self):
+        self.price()
+        self.page.panel.change("game", "Counter-Strike 2")
+        self.page.items.search.box(0).setText("glove")
+        self.spin(0.3)
+        self.assertEqual(self.names(), ["Glove Case"])
+        shown = []
+
+        def yes(dialog):
+            shown.append(dialog.box.toPlainText())
+            return True
+        with mock.patch.object(self.ip.PlanDialog, "exec", yes):
+            self.page.sell_all()
+            self.wait()
+            self.wait()
+        self.assertIn("3 × Glove Case", shown[0])
+        self.assertEqual([x[1] for x in self.client.sent if x[0] == "sell"], ["901", "902", "903"])
+        self.page.set_view("sold")
+        self.assertEqual(len(self.page.sold.model.rows()), 3)
+        self.assertIn("3 pieces", self.page.status.text())
+
+    def test_protect_and_never_sell(self):
+        self.page.items.select(lambda i: i.name == "Glove Case")
+        self.page.protect()
+        self.assertEqual(self.s.inventory_protect, ["730:Glove Case"])
+        item = next(i for i in self.page.desk.items if i.name == "Glove Case")
+        self.assertEqual(self.page._state(item), "protected")
+        self.s.inventory_double = "protect"
+        self.page.activate(item)
+        self.assertEqual(self.s.inventory_protect, [])
+        self.page.never_sell({730})
+        self.assertEqual(self.s.market_exclude, "730")
+        self.page.panel.change("game", "Counter-Strike 2")
+        self.page.sell_all()
+        self.assertEqual(self.told[-1], self.win.t("inv_nothing"))
+
+    def test_menu_market_and_file(self):
+        item = next(i for i in self.page.desk.items if i.name == "Glove Case")
+        self.page.activate(item)
+        self.assertEqual(self.opened, ["https://steamcommunity.com/market/listings/730/Glove%20Case"])
+        self.assertGreaterEqual(len(self.page.row_menu(item).actions()), 6)
+        target = Path(self.dir) / "out.csv"
+        with mock.patch.object(self.ip, "show_path", lambda *_a: None):
+            self.page.write_csv(target)
+            self.spin(0.4)
+        self.assertEqual(len(target.read_text(encoding="utf-8-sig").splitlines()), 9)
+
+    def test_badges_on_the_same_desk(self):
+        desk = self.page.desk
+        self.page.open_market("badges")
+        self.wait()
+        self.assertIs(self.page.dialog.desk, desk)
+        self.assertTrue(desk.careful)
+        self.assertEqual(len(self.page.dialog.badges.model.rows()), 2)
+        self.page.dialog.close()
+        self.page.dialog.done(0)
+        self.spin(0.4)
+        self.assertFalse(desk.careful)
+        desk.load()
+        self.wait()
+        self.assertEqual(len(self.names()), 8)
+
+    def test_another_account_and_no_login(self):
+        self.s.free_sessionid = ""
+        self.page.forget()
+        self.assertEqual(self.names(), [])
+        self.assertTrue(self.page.login_row.isVisible())
+        self.page.load()
+        self.assertEqual(self.told[-1], self.win.t("free_need_cookies"))
+
+    def test_renewed_login_keeps_the_list(self):
+        desk, before = self.page.desk, self.client
+        self.s.free_sessionid = "new"
+        self.assertIs(self.page.open_desk(), desk)
+        self.assertIsNot(desk.client, before)
+        self.assertEqual(len(desk.items), 8)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -309,6 +309,7 @@ steam-idle serve playtime
 | 1.9.0 | Mağaza aramasında ve koleksiyon kurallarında bitirme süresi, Steam Deck ve ProtonDB, “Ustalaşılan” ve “Yarım bırakılan” şablonları | ✅ |
 | 1.9.1 | Rozetler, SteamCardExchange botunun hangi eksik kartları stokta tuttuğunu bağlantıyla gösterir (takas teklifi gönderilmez) | ✅ |
 | 1.9.2 | Steam Deck: bir Decky eklentisi Oyun Modunda idle durumunu gösterir, bilgisayarı başlatır veya durdurur | ✅ |
+| 1.9.3 | Ana sayfa olarak envanter: filtrele, koru ve hiç kullanmadığın her şeyi sat | ✅ |
 
 ## Topluluk
 
