@@ -3546,3 +3546,9 @@ from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.0: stop everything, also in their own file (all 17 languages)
+from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+
+for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

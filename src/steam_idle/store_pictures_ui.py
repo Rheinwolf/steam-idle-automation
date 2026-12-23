@@ -43,6 +43,7 @@ class StorePicturesMixin:
     def _spic_tick(self, now: float) -> None:
         if self.store_pictures is not None and now >= self._spic_next:
             self._spic_next = now + 1.0
+            self.store_pictures.held = self._stop_holds("pictures")
             self.store_pictures.tick()
             self._spic_show()
 
