@@ -15,6 +15,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
 - **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
 - **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+- **Yeni sürümler daha erken listede:** bir sürüm, birleştirildikten kısa süre sonra, programlarının hâlâ derlendiğini belirten bir notla sürüm sayfasında yer alır. Eskisi gibi, ancak dosyaları hazır olduğunda güncelleme olarak sunulur.
 
 ## [4.5.9] – 2026-12-24
 

@@ -15,6 +15,7 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Platz ganz von selbst:** Startest du ein Spiel, während alle 32 Plätze belegt sind, macht das am weitesten vom Ziel entfernte Idle-Spiel jetzt von selbst Platz, meist nach wenigen Sekunden. Dein Spiel und die Idle-Spiele sind zusammen wieder 32, und die Liste zeigt es. Schließt du dein Spiel, läuft das Idle-Spiel mit seinen Stunden weiter. Ist „Pausieren, während ich selbst spiele“ an, pausieren wie bisher alle Idle-Spiele.
 - **Deine Einstellung zieht mit um:** Bisher hat das Programm nur Bescheid gesagt, außer du hattest es umgestellt. Beim ersten Start wird jede Installation einmal auf Platz machen umgestellt. Willst du nur die Meldung, wähle in den Einstellungen *Nur melden*; diese Wahl bleibt dann.
 - **Keine 33 nach einem Update:** Nach dem Neustart für ein Update vergab Spielzeit den Platz eines noch laufenden Achievement-Spiels an ein anderes Spiel, eine Zeit lang liefen 33. Spiele, die ein Update überdauern, behalten jetzt ihren Platz.
+- **Neue Versionen stehen früher in der Liste:** Eine Version steht jetzt schon bald nach dem Zusammenführen auf der Release-Seite, mit dem Hinweis, dass die Programme noch gebaut werden. Als Update angeboten wird sie wie bisher erst, wenn die Dateien da sind.
 
 ## [4.5.9] – 2026-12-24
 

@@ -15,6 +15,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Room by itself:** if you start a game while all 32 places are taken, the idle game furthest from its target now steps aside by itself, usually within a few seconds. Your game and the idle games together make 32 again, and the list shows it. When you close your game, the idle game carries on with its hours. If “Pause while I play a game myself” is on, all idle games pause as before.
 - **Your settings move along:** until now the program only told you, unless you had changed that. On the first start every installation is switched to making room, once. If you prefer only the message, choose *Only tell me* in the settings; that choice then stays.
 - **No 33 after an update:** after a restart for an update, Playtime gave the place of an achievement game that was still running to another game, so 33 ran for a while. Games that carry on through an update now keep their places.
+- **New versions are listed sooner:** a version is on the release page soon after it is merged, with a note that its programs are still being built. The programs offer it only once their files are there, as before.
 
 ## [4.5.9] – 2026-12-24
 
