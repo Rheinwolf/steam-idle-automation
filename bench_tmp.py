@@ -158,16 +158,18 @@ def gate(kind, iv, n):
     pump(4)
     if new: give_way.RESTING_S = iv
     else: sys.setswitchinterval(iv)
+    import faulthandler; faulthandler.dump_traceback_later(75, exit=True)
     stop, count = threading.Event(), [0] * max(1, n)
     def views(stop, count, i):
         st = Settings()
         while not stop.is_set(): progress.build_view(games, st, set(), None); count[i] += 1
+    en.snapshot("achievements"); t = time.perf_counter(); en.snapshot("achievements"); print(f"snapshot alone {(time.perf_counter()-t)*1000:.0f} ms", flush=True)
     for i in range(n): threading.Thread(target=views if gated else busy, args=(stop, count, i), daemon=True).start()
     c0 = sum(count); t0 = time.perf_counter(); worst = pump(3)
     print(f"== {kind} interval {iv*1000} ms, {n} threads: background {(sum(count)-c0)/(time.perf_counter()-t0):.1f}/s, window worst {worst:.0f} ms", flush=True)
     def go(name, act):
         a = time.perf_counter(); on(); act(); b = (time.perf_counter() - a) * 1000; off(); c = pump(.5)
-        print(f"  {name:22} blocks {b:6.0f} ms, then worst {c:6.0f} ms", flush=True)
+        print(f"  {name:22} blocks {b:6.0f} ms, then worst {c:6.0f} ms  gave up {give_way.gave_up}", flush=True)
     for m in ("achievements", "playtime") * 2: go("mode " + m, lambda: w.show_mode(m))
     for p in (w.free, w.stats, w.settings_page): go(p.objectName(), lambda: w.switchTo(p))
     for k in ("run", "library"): go("set " + k, lambda: w.settings_page.open(k))
