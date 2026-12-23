@@ -282,7 +282,8 @@ class GroupPage(ScrollArea):
     def _build(self, body: QWidget, lay: QVBoxLayout, blocks):
         page, t = self.page, self.page.t
         target, last = lay, ""
-        for heading, hint, items, advanced, jump in blocks:
+        # v4.6.2: the rare options stand last; what came after them used to be folded away with them
+        for heading, hint, items, advanced, jump in sorted(blocks, key=lambda block: bool(block[3])):
             if advanced and self.fold is None:
                 self.more = TransparentPushButton(FIF.CHEVRON_RIGHT, plain(t("pace_advanced")), body)
                 self.more.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)

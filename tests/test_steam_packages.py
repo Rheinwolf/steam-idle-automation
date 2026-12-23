@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from steam_idle import bundles as b, cache_manager as cm, cache_store, steam_packages as sp
 from steam_idle.config import Settings
 from steam_idle.steam_stream import Changes, StreamError
-from test_bundles import Answer, refused
+from tests.test_bundles import Answer, refused
 
 
 class Steam:
