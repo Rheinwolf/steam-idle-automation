@@ -14,6 +14,15 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 ### Ulepszone – Mniej pamięci
 - **Duże pamięci podręczne leżą w RAM tylko raz:** oba programy trzymały drugą kopię całego katalogu Steam i wszystkich cen jako tekst. Już jej nie ma, a przy zapisie trafia na dysk tylko to, co się zmieniło.
 
+## [4.4.4] – 2026-12-23
+
+### Dodano – Łowca rankingów w klasycznym oknie
+- **Na stronie statystyk klasycznego okna:** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
+
+### Naprawiono
+- **Jeden łączny czas gry:** Kafelek „Łączny czas gry” liczy te same gry i godziny co łowca rankingów, więc oba zawsze pokazują tę samą liczbę.
+- **Jeden język w wierszu stanu:** Powód, dla którego Steam nie przyjmuje kolejnych darmowych pakietów, był zawsze po angielsku. Teraz cały wiersz jest w twoim języku, we wszystkich 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nowość – Łowca rankingów

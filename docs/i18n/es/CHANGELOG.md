@@ -14,6 +14,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 ### Mejorado – Menos memoria
 - **Las cachés grandes están solo una vez en la RAM:** ambos programas guardaban una segunda copia, como texto, de todo el catálogo de Steam y de todos los precios. Ya no existe; al guardar solo se escribe lo que cambió.
 
+## [4.4.4] – 2026-12-23
+
+### Añadido – El cazador de clasificaciones en la ventana clásica
+- **En la página de estadísticas de la ventana clásica:** El tiempo de juego total, el ritmo, la cuenta atrás al segundo, el título y todas las metas están ahora también allí, con su propio grupo en los ajustes. En una ventana pequeña la página se desplaza en lugar de apretarlo todo.
+
+### Corregido
+- **Un único tiempo de juego total:** El recuadro «Tiempo de juego total» cuenta los mismos juegos y horas que el cazador de clasificaciones, así que ambos muestran siempre el mismo número.
+- **Un solo idioma en la línea de estado:** El motivo por el que Steam no acepta más paquetes gratuitos aparecía siempre en inglés. Ahora toda la línea está en tu idioma, en los 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nuevo – Cazador de puestos

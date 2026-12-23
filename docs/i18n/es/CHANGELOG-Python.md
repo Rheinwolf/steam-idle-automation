@@ -12,6 +12,12 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Procesos de juego más ligeros:** el pequeño proceso de cada juego ya no carga los ajustes. Con 32 juegos a la vez se nota.
 - **Pruebas:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

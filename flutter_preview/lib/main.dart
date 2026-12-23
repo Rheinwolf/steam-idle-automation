@@ -63,6 +63,7 @@ import 'core/collections_tidy.dart';
 import 'core/inventory.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
+import 'core/login_pause.dart';
 import 'core/ludusavi.dart';
 import 'core/save_browser.dart';
 import 'core/save_editor.dart';
@@ -274,7 +275,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (last == null) return;
     final dt = (now.difference(last).inMilliseconds / 1000.0).clamp(0.0, 10.0);
     _eta.recordActivity(dt);
-    if (_freeRunning) _eta.recordFreeProgress(activeSec: dt);
+    if (_freeRunning && !_freeLoginWait) _eta.recordFreeProgress(activeSec: dt);
     if (now.difference(_etaLastSave).inSeconds >= 30) {
       _etaLastSave = now;
       unawaited(_eta.save(_userConfig.dataDirPath));
@@ -791,6 +792,8 @@ class _PreviewShellState extends State<PreviewShell>
   String? _selectedFreeKey;
   /// Why the Auto-Claim pipeline is currently waiting (shown above the list).
   String _freeClaimPauseReason = '';
+  final EarlyRenewal _earlyRenewal = EarlyRenewal(); // v4.4.3: a fresh login before the old one ends
+  bool _freeLoginWait = false; // v4.4.3: waits for a new Steam sign-in
   DateTime? _freeClaimPauseUntil;
   String _debugLevel = DebugLogger.levelImportant;
   String _logFileSize = '0 B';
@@ -859,6 +862,9 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       if (_usingRealSteam && !_accBusy) {
+        if (!_loginActive && _earlyRenewal.due(_userConfig.freeSteamLoginSecure)) {
+          unawaited(_restoreLoginFromProfile(renew: true));
+        }
         _live.tick();
         unawaited(_liveMerge());
       }
@@ -9382,6 +9388,9 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.ladderKey,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
+      if (!res.remembered) {
+        _addLog(tr('ℹ Steam hat sich diese Anmeldung nicht gemerkt, sie kann sich also nicht selbst erneuern. Beim nächsten Anmelden „Angemeldet bleiben“ ankreuzen.'), tag: 'login');
+      }
     } else {
       _showToast('⚠ ${trDyn(res.message)}');
     }
@@ -10197,31 +10206,61 @@ class _PreviewShellState extends State<PreviewShell>
       _freeRenewTimes.add(nowDt);
       final profileDir =
           '$_dataDir${Platform.pathSeparator}steam_login_profile';
-      final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
-        profileDir: profileDir,
-        oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
-      );
-      if (renewed.ok) {
+      final dead = _userConfig.freeSteamLoginSecure;
+      Future<bool> renew() async {
+        final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
+          profileDir: profileDir,
+          oldSteamLoginSecure: dead,
+        );
+        if (!renewed.ok) return false;
         await ConfigStore.savePatch({
           'free_sessionid': renewed.sessionId,
           'free_steam_login_secure': renewed.steamLoginSecure,
         });
         final fresh = await ConfigStore.loadReadOnly();
         if (mounted) setState(() => _userConfig = fresh.config);
+        return true;
+      }
+
+      if (await renew()) {
         _showToast(tr('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!'));
         pkg.state = FreePkgState.waiting;
         return 'next';
       }
+      // v4.4.3: only Free Packages waits, and goes on by itself after the sign-in
+      final paused = tr(
+          '🔑 Die Steam-Anmeldung ist abgelaufen. Nur Free Packages macht Pause, Spielzeit und Achievements laufen weiter. Auf der Seite Free Packages auf „Steam-Login“ klicken, danach geht es von selbst weiter.');
       if (mounted) {
         setState(() {
-          _freeRunning = false;
-          _freeClaimPauseReason =
-              tr('🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.');
+          _freeLoginWait = true;
+          _freeClaimPauseReason = paused;
           _freeClaimPauseUntil = null;
+          pkg.state = FreePkgState.waiting;
         });
       }
-      _showToast(tr('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.'));
-      return 'stop';
+      DebugLogger.instance.warn('free', 'Free Packages wait for a new Steam sign-in');
+      _showToast(paused);
+      final back = await waitForLogin(
+        dead: dead,
+        running: () => _freeRunning && !_disposed,
+        current: () => _userConfig.freeSteamLoginSecure,
+        accept: () async => (await FreePackagesService.verifySession(
+          sessionId: _userConfig.freeSessionId,
+          steamLoginSecure: _userConfig.freeSteamLoginSecure,
+        ))
+            .$1,
+        renew: renew,
+        online: FreePackagesService.internetAvailable,
+      );
+      if (mounted) {
+        setState(() {
+          _freeLoginWait = false;
+          _freeClaimPauseReason = '';
+        });
+      }
+      if (!back) return 'stop';
+      _showToast(tr('🔑 Die Steam-Anmeldung klappt wieder, Free Packages macht weiter.'));
+      return 'next';
     }
 
     if (outcome == 'rate_limited') {
@@ -16347,6 +16386,8 @@ class _PreviewShellState extends State<PreviewShell>
     final cfg = _userConfig;
     final source = PriceTarget.normalizeSource(cfg.priceSource);
     final st = StatsDashboard.compute(_games, _statsStore, _statsOwn, source);
+    // One truth for "total playtime": with the rank hunter on the page, the tile counts the same games.
+    final allHours = _rankOpts['rank_card'] == true ? _rankTotal : st.totalHours;
     final cur = st.currency;
     String money(double v) => StatsDashboard.money(v, cur, de);
     String hrs(double v) => StatsDashboard.hoursText(v, de);
@@ -16421,8 +16462,8 @@ class _PreviewShellState extends State<PreviewShell>
                 tr('{0} Spiele · {1} gratis', [cnt(st.total - st.free), cnt(st.free)]), p.accent),
             _statTile(p, 'played', tr('Gespielt'), cnt(st.played),
                 tr('{0} gespielt · {1} nie gestartet', [pct(st.played, st.total), cnt(st.unplayed)]), p.accent),
-            _statTile(p, 'hours', tr('Gesamtspielzeit'), hrs(st.totalHours),
-                tr('das sind {0} Tage am Stück', [(st.totalHours / 24).toStringAsFixed(0)]), p.accent),
+            _statTile(p, 'hours', tr('Gesamtspielzeit'), hrs(allHours),
+                tr('das sind {0} Tage am Stück', [(allHours / 24).toStringAsFixed(0)]), p.accent),
             _statTile(p, 'avg', tr('Ø pro gespieltem Spiel'), hrs(st.avgHours),
                 tr('Median {0}', [hrs(st.medianHours)]), p.accent),
             _statTile(p, 'value', tr('Kontowert'), st.priced > 0 ? money(st.valueChosen) : '–',

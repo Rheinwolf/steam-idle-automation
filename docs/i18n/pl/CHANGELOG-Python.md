@@ -12,6 +12,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Lżejsze procesy gier:** mały proces każdej gry nie wczytuje już ustawień. Przy 32 grach naraz to się sumuje.
 - **Testy:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

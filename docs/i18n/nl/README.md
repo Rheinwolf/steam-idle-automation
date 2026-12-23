@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 4.3.6 | Inventaris als hoofdpagina: filteren, beschermen en alles verkopen wat je nooit gebruikt | ✅ |
 | 4.3.7 | Struikeldraad: de app merkt zelf als Steam geen speeltijd bijtelt of andere uren toont | ✅ |
 | 4.3.8 | Ranglijstjager op de statistiekpagina: totale speeltijd, live aftellen tot het volgende doel, eigen rangtitel | ✅ |
+| 4.4.4 | Ranglijstjager ook in het klassieke venster, overal dezelfde totale speeltijd, de Steam-limiet uitgelegd in jouw taal | ✅ |
 | 4.4.5 | Veel minder geheugen: de Steam-catalogus staat nog maar één keer in het RAM, of alleen het actieve deel | ✅ |
 
 ## Community

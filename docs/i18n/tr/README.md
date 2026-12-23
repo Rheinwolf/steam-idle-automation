@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 4.3.6 | Ana sayfa olarak envanter: filtrele, koru ve hiç kullanmadığın her şeyi sat | ✅ |
 | 4.3.7 | Tuzak teli: Steam oyun süresi eklemediğinde veya farklı saat gösterdiğinde uygulama bunu kendisi fark eder | ✅ |
 | 4.3.8 | İstatistik sayfasında sıralama avcısı: toplam oynama süresi, sonraki hedefe canlı geri sayım, kendi unvanın | ✅ |
+| 4.4.4 | Sıralama avcısı klasik pencerede de var, her yerde aynı toplam süre, Steam sınırı kendi dilinde açıklanıyor | ✅ |
 | 4.4.5 | Çok daha az bellek: Steam kataloğu RAM'de yalnızca bir kez, isterseniz yalnızca etkin kısmı durur | ✅ |
 
 ## Topluluk

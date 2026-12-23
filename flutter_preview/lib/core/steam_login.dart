@@ -12,6 +12,7 @@ class SteamLoginResult {
     this.steamLoginSecure = '',
     this.message = '',
     this.communitySecure = '',
+    this.remembered = true,
   });
 
   final bool ok;
@@ -19,6 +20,7 @@ class SteamLoginResult {
   final String steamLoginSecure;
   final String message;
   final String communitySecure; // v4.3.2: steamcommunity.com has a cookie of its own
+  final bool remembered; // false: "Remember me" was not ticked, no quiet renewal possible
 }
 
 /// Pure-Dart Chromium/Edge Mini-Browser Steam Login using Chrome DevTools Protocol (WebSocket).
@@ -112,6 +114,17 @@ class SteamMiniBrowserLogin {
     }
   }
 
+  /// Steam's own way to a fresh cookie: whoever is still remembered there comes back signed in.
+  static const refreshUrl = 'https://login.steampowered.com/jwt/refresh?redir='
+      'https%3A%2F%2Fstore.steampowered.com%2Faccount%2Flicenses%2F';
+
+  /// Does Steam's long-lived sign-in outlast the browser? Only then can it be renewed quietly.
+  static bool isRemembered(List<dynamic> cookies) => cookies.any((c) =>
+      c is Map &&
+      '${c['name']}'.startsWith('steamRefresh') &&
+      c['session'] != true &&
+      '${c['domain']}'.toLowerCase().replaceFirst(RegExp(r'^\.'), '') == 'login.steampowered.com');
+
   static Future<T> _alone<T>(Future<T> Function() work) {
     final mine = _profileFree.then((_) => work());
     _profileFree = mine.then((_) {}, onError: (_) {});
@@ -169,7 +182,7 @@ class SteamMiniBrowserLogin {
       if (headless) ...[
         '--headless=new',
         '--disable-gpu',
-        'https://store.steampowered.com/account/licenses/',
+        refreshUrl,
       ] else ...[
         '--app=https://store.steampowered.com/login/?redir=account/licenses/',
         '--window-size=540,720',
@@ -203,12 +216,14 @@ class SteamMiniBrowserLogin {
             final sls = cookies['steamLoginSecure'] ?? '';
             final isFresh = oldSteamLoginSecure.isEmpty || sls != oldSteamLoginSecure;
             if (sid.isNotEmpty && sls.isNotEmpty && isFresh) {
+              final community = await communityCookie(wsUrl, sls, isCancelled: isCancelled);
               return SteamLoginResult(
                 ok: true,
                 sessionId: sid,
                 steamLoginSecure: sls,
                 message: 'Frische Steam-Web-Session erfolgreich erfasst!',
-                communitySecure: await communityCookie(wsUrl, sls, isCancelled: isCancelled),
+                communitySecure: community,
+                remembered: isRemembered(await cookiesOverCdp(wsUrl) ?? raw!),
               );
             }
           }
@@ -228,7 +243,7 @@ class SteamMiniBrowserLogin {
       // a clean end lets the browser write the login into its profile
       if (lastWsUrl != null) {
         await _cdp(lastWsUrl, 'Browser.close');
-        await proc.exitCode.timeout(const Duration(seconds: 3), onTimeout: () => -1);
+        await proc.exitCode.timeout(const Duration(seconds: 10), onTimeout: () => -1);
       }
       try {
         proc.kill();

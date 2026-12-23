@@ -14,6 +14,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 ### İyileştirildi – Daha az bellek
 - **Büyük önbellekler RAM'de yalnızca bir kez durur:** iki program da tüm Steam kataloğunun ve tüm fiyatların metin olarak ikinci bir kopyasını tutuyordu. Artık yok; kaydederken yalnızca değişen yazılır.
 
+## [4.4.4] – 2026-12-23
+
+### Eklendi – Sıralama avcısı klasik pencerede
+- **Klasik pencerenin istatistik sayfasında:** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
+
+### Düzeltildi
+- **Tek bir toplam süre:** Toplam oynama süresi kutusu, sıralama avcısıyla aynı oyunları ve saatleri sayar; ikisi her zaman aynı sayıyı gösterir.
+- **Durum satırında tek dil:** Steam'in neden başka ücretsiz paket kabul etmediği hep İngilizce yazıyordu. Artık satırın tamamı senin dilinde, 17 dilin hepsinde.
+
 ## [4.3.8] – 2026-12-23
 
 ### Yeni – Sıralama avcısı

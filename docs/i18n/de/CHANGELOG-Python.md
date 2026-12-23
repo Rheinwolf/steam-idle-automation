@@ -12,6 +12,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Leichtere Spiel-Prozesse:** Der kleine Prozess jedes Spiels lädt die Einstellungen nicht mehr mit. Bei 32 Spielen gleichzeitig läppert sich das.
 - **Tests:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

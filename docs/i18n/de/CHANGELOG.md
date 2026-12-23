@@ -14,6 +14,15 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 ### Verbessert – Weniger Arbeitsspeicher
 - **Große Caches liegen nur noch einmal im RAM:** Beide Programme hielten den ganzen Steam-Katalog und alle Preise zusätzlich noch einmal als Text vor. Diese Kopie ist weg, und beim Speichern wird nur geschrieben, was sich geändert hat.
 
+## [4.4.4] – 2026-12-23
+
+### Neu – Der Ranglisten-Jäger im klassischen Fenster
+- **Auf der Statistikseite des klassischen Fensters:** Gesamtspielzeit, Tempo, Countdown auf die Sekunde, Rang-Titel und alle Etappen gibt es jetzt auch dort, mit eigener Gruppe in den Einstellungen. In kleinen Fenstern lässt sich die Seite scrollen, statt alles zu quetschen.
+
+### Behoben
+- **Eine einzige Gesamtspielzeit:** Die Kachel „Gesamtspielzeit“ zählt dieselben Spiele und Stunden wie der Ranglisten-Jäger, beide zeigen also immer dieselbe Zahl.
+- **Eine Sprache in der Statuszeile:** Warum Steam keine weiteren Gratis-Pakete annimmt, stand immer auf Englisch da. Jetzt ist die ganze Zeile in deiner Sprache, in allen 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Neu – Ranglisten-Jäger
