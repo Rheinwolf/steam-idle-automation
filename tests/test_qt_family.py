@@ -101,10 +101,10 @@ class EngineTest(base.Clean):
         gc.collect()        # Tk windows of earlier tests must not be freed inside the loading thread
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.addCleanup(cache_store.close_all)      # Windows keeps an open database from being deleted
         old = cfg.DATA_DIR
         cfg.set_data_dir(Path(tmp.name))
         self.addCleanup(cfg.set_data_dir, old)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         s = Settings(language="en", steam_id=ME, free_steam_login_secure=base.LOGIN)
         with mock.patch.object(cfg, "load_settings", return_value=s):
             engine = headless.Engine()
