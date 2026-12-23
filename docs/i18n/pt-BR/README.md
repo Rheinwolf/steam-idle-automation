@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 1.9.6 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
 | 1.9.7 | Um botão para tudo, um segundo também fecha o programa de verdade | ✅ |
 | 1.9.8 | Retrospectiva do ano: a ficha funcional do seu PC com horas, turnos e carta de referência, só com dados registrados | ✅ |
+| 1.9.9 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
 
 ## Comunidade
 

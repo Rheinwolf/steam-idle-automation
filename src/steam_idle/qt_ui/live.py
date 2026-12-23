@@ -634,6 +634,7 @@ class Live(QObject):
     tripwire = Signal(object)         # the tripwire has checked
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
+    desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -644,9 +645,9 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login", "event_note"):
+            if kind in ("run", "free_notice", "free_login", "event_note", "desktop_note"):
                 {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
-                 "event_note": self.event_note}[kind].emit(*data)
+                 "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,

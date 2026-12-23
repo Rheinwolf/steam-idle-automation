@@ -13,7 +13,8 @@ import 'unlock_pacing.dart';
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
-  final int maxSlots;
+  /// v1.9.9: fewer while the person plays a game of their own (see limit_watch.dart).
+  int maxSlots;
   final Map<int, String> _active = {};
 
   int get activeCount => _active.length;

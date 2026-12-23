@@ -163,9 +163,18 @@ class Autostart {
     return 'wait';
   }
 
-  /// Windows: minimize this app's own window (the runner's window class, our process only).
+  /// Windows: minimize this app's own window.
   static bool minimizeWindow() {
-    if (!Platform.isWindows) return false;
+    final window = ownWindow();
+    if (window == 0) return false;
+    DynamicLibrary.open('user32.dll')
+        .lookupFunction<Int32 Function(IntPtr, Int32), int Function(int, int)>('ShowWindow')(window, 6); // SW_MINIMIZE
+    return true;
+  }
+
+  /// Windows: handle of this app's own window (the runner's window class, our process only), or 0.
+  static int ownWindow() {
+    if (!Platform.isWindows) return 0;
     try {
       final user32 = DynamicLibrary.open('user32.dll');
       final kernel32 = DynamicLibrary.open('kernel32.dll');
@@ -173,7 +182,6 @@ class Autostart {
           int Function(int, int, Pointer<Uint16>, Pointer<Uint16>)>('FindWindowExW');
       final threadPid = user32.lookupFunction<Uint32 Function(IntPtr, Pointer<Uint32>),
           int Function(int, Pointer<Uint32>)>('GetWindowThreadProcessId');
-      final show = user32.lookupFunction<Int32 Function(IntPtr, Int32), int Function(int, int)>('ShowWindow');
       final heap = kernel32.lookupFunction<IntPtr Function(), int Function()>('GetProcessHeap')();
       final alloc = kernel32.lookupFunction<Pointer<Void> Function(IntPtr, Uint32, IntPtr),
           Pointer<Void> Function(int, int, int)>('HeapAlloc');
@@ -190,16 +198,13 @@ class Autostart {
         var hwnd = 0;
         while ((hwnd = findEx(0, hwnd, name, nullptr)) != 0) {
           threadPid(hwnd, pid);
-          if (pid.value == myPid) {
-            show(hwnd, 6); // SW_MINIMIZE
-            return true;
-          }
+          if (pid.value == myPid) return hwnd;
         }
       } finally {
         free(heap, 0, name.cast());
         free(heap, 0, pid.cast());
       }
     } catch (_) {}
-    return false;
+    return 0;
   }
 }
