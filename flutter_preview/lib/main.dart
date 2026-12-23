@@ -792,6 +792,7 @@ class _PreviewShellState extends State<PreviewShell>
   String? _selectedFreeKey;
   /// Why the Auto-Claim pipeline is currently waiting (shown above the list).
   String _freeClaimPauseReason = '';
+  final EarlyRenewal _earlyRenewal = EarlyRenewal(); // v4.4.3: a fresh login before the old one ends
   bool _freeLoginWait = false; // v4.4.3: waits for a new Steam sign-in
   DateTime? _freeClaimPauseUntil;
   String _debugLevel = DebugLogger.levelImportant;
@@ -861,6 +862,9 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       if (_usingRealSteam && !_accBusy) {
+        if (!_loginActive && _earlyRenewal.due(_userConfig.freeSteamLoginSecure)) {
+          unawaited(_restoreLoginFromProfile(renew: true));
+        }
         _live.tick();
         unawaited(_liveMerge());
       }

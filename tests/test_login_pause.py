@@ -1,6 +1,8 @@
 """An expired Steam sign-in only pauses Free Packages (v4.4.3), and the quiet renewal can work."""
 from __future__ import annotations
 
+import base64
+import json
 import subprocess
 import tempfile
 import threading
@@ -72,6 +74,22 @@ class WaitTests(unittest.TestCase):
     def test_stop(self) -> None:
         self.assertFalse(self.wait(on_show=lambda n: self.stop.set() if n == 2 else None))
         self.assertEqual(self.shown, 2)
+
+
+def cookie(left: float, now: float | None = None) -> str:
+    body = json.dumps({"exp": int((time.time() if now is None else now) + left)}).encode()
+    return "76561197960265729%7C%7Cx." + base64.urlsafe_b64encode(body).decode().rstrip("=") + ".y"
+
+
+class EarlyTests(unittest.TestCase):
+    def test_some_hours_before_the_end_and_not_all_the_time(self) -> None:
+        renewal, now = login_pause.EarlyRenewal(), 1_800_000_000.0
+        self.assertFalse(renewal.due(cookie(36000, now), now))
+        self.assertFalse(renewal.due("no token", now))
+        soon = cookie(7200, now)
+        self.assertEqual([renewal.due(soon, now + s) for s in (0, 600, 1860)], [True, False, True])
+        over = cookie(-3600, now)
+        self.assertEqual([renewal.due(over, now + s) for s in (0, 3600, 6 * 3600)], [True, False, True])
 
 
 class BrowserEndTests(unittest.TestCase):
@@ -174,7 +192,7 @@ class WindowTests(unittest.TestCase):
     def setUp(self) -> None:
         from steam_idle import app as app_mod
         from steam_idle.config import Settings, save_settings
-        self.mod = app_mod
+        self.mod, self.real_restore = app_mod, app_mod.App._restore_login_from_profile
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         old = cfg.DATA_DIR
@@ -221,6 +239,24 @@ class WindowTests(unittest.TestCase):
         polls = [i for i in self.root.tk.splitlist(self.root.tk.call("after", "info"))
                  if "_poll" in str(self.root.tk.call("after", "info", i))]
         self.assertEqual(len(polls), 1)     # and it does not run twice from then on
+
+    def test_a_running_claimer_takes_the_early_renewal_over(self) -> None:
+        app, mod = self.app, self.mod
+        old = cookie(3600)
+        cfg.LOGIN_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+        app.settings.free_steam_login_secure = old
+        app._free_run_session = mod.SteamWebSession("sid", old)
+        app.pipeline_active = True
+        res = steam_login.LoginCaptureResult(ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi")
+        with mock.patch.object(mod.App, "_restore_login_from_profile", self.real_restore), \
+                mock.patch.object(mod, "refresh_steam_cookies_headless", return_value=res) as ask:
+            app._renew_login_early()
+            self.assertTrue(self.pump(lambda: app.settings.free_steam_login_secure == "fresh"))
+            app._renew_login_early()
+        self.assertEqual(ask.call_count, 1)
+        self.assertEqual((app._free_run_session.sessionid, app._free_run_session.steam_login_secure), ("new", "fresh"))
+        self.assertTrue(app.pipeline_active)
+        app.pipeline_active = False
 
     def test_only_free_packages_waits(self) -> None:
         app, mod = self.app, self.mod
