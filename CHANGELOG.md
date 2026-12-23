@@ -9,6 +9,11 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.0.4] – 2026-12-23
+
+### Improved – Window first, everything else after
+- Quicker start of the Python program: window, overview and running games first, the rest one by one.
+
 ## [2.0.3] – 2026-12-23
 
 ### Added – Steam sign-in with the phone

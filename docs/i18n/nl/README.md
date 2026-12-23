@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 2.0.1 | Ranglijstjager ook in het klassieke venster, overal dezelfde totale speeltijd, de Steam-limiet uitgelegd in jouw taal | ✅ |
 | 2.0.2 | Veel minder geheugen: de Steam-catalogus staat nog maar één keer in het RAM, of alleen het actieve deel | ✅ |
 | 2.0.3 | Bij Steam aanmelden vanaf de telefoon: één tik opent de Steam-app, Free Packages gaat verder | ✅ |
+| 2.0.4 | Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één | ✅ |
 
 ## Community
 

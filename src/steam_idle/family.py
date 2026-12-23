@@ -28,7 +28,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import licence, safe_store
+from . import community_login, licence, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .library import KIND_APP, KIND_FAMILY, KIND_GAME, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_login
@@ -411,10 +411,25 @@ def apply_to_library(games: Iterable[Game], share: Optional[Share], opts: Mappin
 
 
 def library_hook(settings: Any, cache_dir: Path, reader: Reader,
-                 force: bool = False) -> Callable[[str, list[Game], set[int]], list[Game]]:
-    """The ``family`` argument of :func:`library.fetch_library`."""
+                 force: bool = False, later: Optional[Callable[[], None]] = None
+                 ) -> Callable[[str, list[Game], set[int]], list[Game]]:
+    """The ``family`` argument of :func:`library.fetch_library`.
+
+    With ``later`` the library does not wait until an invisible browser has renewed the sign-in: the
+    last known family is used and ``later()`` says that Steam should be asked again afterwards.
+    """
     def hook(steam_id: str, games: list[Game], licensed: set[int]) -> list[Game]:
-        _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader, force=force)
+        if later is None or force:
+            _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader, force=force)
+        else:
+            with community_login.without_browser() as skipped:
+                _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader)
+                asked = not skipped()
+            if not asked and _state_now in (DENIED, ERROR):
+                _failed.clear()          # Steam was not really asked, so there is no pause either
+                if share is not None:
+                    set_current(MEMBER, share)
+                later()
         return apply_to_library(games, share, options_from(settings), licensed)
     return hook
 

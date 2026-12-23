@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 2.0.1 | Łowca rankingów także w klasycznym oknie, wszędzie ten sam łączny czas gry, limit Steam wyjaśniony w twoim języku | ✅ |
 | 2.0.2 | Dużo mniej pamięci: katalog Steam leży w RAM tylko raz, a na życzenie tylko jego aktywna część | ✅ |
 | 2.0.3 | Logowanie do Steam z telefonu: jedno dotknięcie otwiera aplikację Steam, Free Packages działa dalej | ✅ |
+| 2.0.4 | Szybszy start programu w Pythonie: najpierw okno, przegląd i uruchomione gry, reszta po kolei | ✅ |
 
 ## Społeczność
 

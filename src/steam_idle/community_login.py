@@ -12,7 +12,8 @@ import json
 import threading
 import time
 import urllib.parse
-from typing import Any, Callable, Optional
+from contextlib import contextmanager
+from typing import Any, Callable, Iterator, Optional
 
 SPARE_SECONDS = 120.0           # a cookie that ends this soon is not used any more
 RETRY_SECONDS = 15 * 60.0       # after a try without success
@@ -20,6 +21,7 @@ RETRY_SECONDS = 15 * 60.0       # after a try without success
 _held: dict[int, str] = {}
 _failed_at: dict[int, float] = {}
 _lock = threading.Lock()
+_here = threading.local()         # .skipped: this thread must not wait for the invisible browser
 
 
 def split(value: str) -> tuple[Optional[int], str]:
@@ -79,10 +81,33 @@ def _from_profile() -> str:
     return steam_login.refresh_steam_cookies_headless(cfg.LOGIN_PROFILE_DIR).community_secure
 
 
+@contextmanager
+def without_browser() -> Iterator[Callable[[], bool]]:
+    """Inside, :func:`secure_for` never opens the invisible browser (up to 20 s) on this thread.
+
+    The yielded function says whether one would have been needed, so somebody can ask again later.
+    """
+    _here.skipped = False
+    try:
+        yield lambda: bool(_here.skipped)
+    finally:
+        _here.skipped = None
+
+
+def _failed_lately(steamid: int) -> bool:
+    return time.monotonic() - _failed_at.get(steamid, -RETRY_SECONDS) < RETRY_SECONDS
+
+
 def secure_for(store_secure: str, fetch: Optional[Callable[[], str]] = None) -> str:
     """The cookie to send to steamcommunity.com for this login. Can take some seconds: never on a window's thread."""
     steamid, _token = split(store_secure)
     if steamid is None:
+        return store_secure
+    if getattr(_here, "skipped", None) is not None:
+        held = _held.get(steamid, "")
+        if usable(held, steamid):
+            return held
+        _here.skipped = _here.skipped or not (opens_community(store_secure) or _failed_lately(steamid))
         return store_secure
     with _lock:
         held = _held.get(steamid, "")
@@ -90,7 +115,7 @@ def secure_for(store_secure: str, fetch: Optional[Callable[[], str]] = None) -> 
             return held
         if opens_community(store_secure):
             return store_secure
-        if time.monotonic() - _failed_at.get(steamid, -RETRY_SECONDS) < RETRY_SECONDS:
+        if _failed_lately(steamid):
             return store_secure
         fresh = (fetch or _from_profile)()
         if usable(fresh, steamid):

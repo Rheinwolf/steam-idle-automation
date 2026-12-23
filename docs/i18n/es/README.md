@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 2.0.1 | Cazador de clasificaciones también en la ventana clásica, un único tiempo de juego total, el límite de Steam explicado en tu idioma | ✅ |
 | 2.0.2 | Mucha menos memoria: el catálogo de Steam está solo una vez en la RAM, o solo su parte activa si quieres | ✅ |
 | 2.0.3 | Iniciar sesión en Steam desde el móvil: un toque abre la app de Steam y Free Packages sigue | ✅ |
+| 2.0.4 | Inicio más rápido del programa Python: primero ventana, resumen y juegos en marcha, el resto uno a uno | ✅ |
 
 ## Comunidad
 

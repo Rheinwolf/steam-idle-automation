@@ -12,7 +12,7 @@ import io
 import os
 import sys
 
-from . import autostart, config as cfg, safe_store
+from . import autostart, cache_store, config as cfg, safe_store
 from .debug_log import dlog_warn
 
 QT, CLASSIC = "qt", "classic"
@@ -55,17 +55,40 @@ def choose(argv: list[str]) -> tuple[str, str]:
     return (want, why) if problem(other) else (other, why)
 
 
+def end_process(code: int) -> None:
+    """End at once, after ``main`` has saved and closed everything.
+
+    Python would first take itself apart while threads (a price lookup, a scan) may still hand
+    their answer to a Qt object that is just being deleted; now and then that crashes the program.
+    On one PC a closed classic window also stayed behind for hours, invisible, with 2 GB still reserved.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.flush()
+        except (AttributeError, OSError, ValueError):    # a windowed .exe has no console
+            pass
+    if sys.platform == "win32":
+        # os._exit lets every library tidy up first, and Qt's then touch what is already gone (access violation).
+        kernel32 = ctypes.WinDLL("kernel32")
+        kernel32.GetCurrentProcess.restype = ctypes.c_void_p
+        kernel32.TerminateProcess.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        kernel32.TerminateProcess(kernel32.GetCurrentProcess(), code & 0xFFFFFFFF)
+    os._exit(code)
+
+
 def open_window() -> int:
     """Open the window; returns when it is closed."""
     kind, why = choose(sys.argv[1:])
     if why:
         dlog_warn("app", f"the wanted window cannot open here, using '{kind}': {why}")
     if kind == QT:
-        from .qt_ui.main import end_process, main as qt_main
+        from .qt_ui.main import main as qt_main
         end_process(qt_main())
     sys.argv[1:] = [a for a in sys.argv[1:] if a not in FLAGS]
     from .app import main as app_main
     app_main()
+    cache_store.close_all()
+    end_process(0)
     return 0
 
 

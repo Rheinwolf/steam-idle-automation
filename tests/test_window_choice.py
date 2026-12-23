@@ -49,6 +49,17 @@ class WindowChoiceTest(unittest.TestCase):
         self.assertNotIn(autostart.FLAG, cmd)
         self.assertEqual(self_update.parse_after_update(cmd), (os.getpid(), None))
 
+    def test_a_closed_classic_window_leaves_no_program_behind(self):
+        self.save(wc.CLASSIC)
+        steps = []
+        classic = mock.MagicMock(main=lambda: steps.append("window"))
+        with mock.patch.dict("sys.modules", {"steam_idle.app": classic}), \
+                mock.patch.object(wc.sys, "argv", ["app"]), \
+                mock.patch.object(wc.cache_store, "close_all", lambda: steps.append("saved")), \
+                mock.patch.object(wc, "end_process", steps.append):
+            wc.open_window()
+        self.assertEqual(steps, ["window", "saved", 0])
+
 
 if __name__ == "__main__":
     unittest.main()

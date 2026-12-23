@@ -144,7 +144,8 @@ class FamilyMixin:
             self._family_reader = fam.Reader(community=self._community_opener)
             self._family_force = False
         force, self._family_force = self._family_force, False
-        return fam.library_hook(self.settings, cfg.CACHE_DIR, self._family_reader, force)
+        return fam.library_hook(self.settings, cfg.CACHE_DIR, self._family_reader, force,
+                                lambda: setattr(self, "_family_waits", True))
 
     def _family_ask_again(self) -> None:
         self._family_apply()
