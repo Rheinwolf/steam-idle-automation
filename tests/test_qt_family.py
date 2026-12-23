@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import test_family as base
-from steam_idle import config as cfg, family as fam, headless
+from steam_idle import cache_store, config as cfg, family as fam, headless
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 from steam_idle.library import KIND_FAMILY, Game
@@ -101,6 +101,7 @@ class EngineTest(base.Clean):
         gc.collect()        # Tk windows of earlier tests must not be freed inside the loading thread
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)      # Windows keeps an open database from being deleted
         old = cfg.DATA_DIR
         cfg.set_data_dir(Path(tmp.name))
         self.addCleanup(cfg.set_data_dir, old)
