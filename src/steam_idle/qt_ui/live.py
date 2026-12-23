@@ -652,10 +652,10 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         games = (self.kept.games if self.games is None else self.games) + self.demo
         if mode == ACHIEVEMENTS:
             view = build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
-                                          ach is not None, self._session_totals, random_seed=self._seed)
+                                          ach is not None, self._session_totals, random_seed=self._seed, other=snap_p)
         else:
             view = build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
-                              random_seed=self._seed)
+                              random_seed=self._seed, other=snap_a)
         names: tuple[str, ...] = ()
         if self._detector.paused:
             playing = set(self._detector.playing)

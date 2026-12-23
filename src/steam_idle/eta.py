@@ -14,7 +14,7 @@ import math
 import os
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Optional
@@ -468,15 +468,19 @@ def estimate_achievement_game_seconds(
     overhead_sec: float,
     avg_unknown_ach: float,
     sec_per_ach: Optional[float] = None,
+    pace: Optional[dict] = None,
 ) -> float:
-    """Estimated seconds for one game in Achievements mode."""
+    """Estimated seconds for one game in Achievements mode.
+
+    ``pace``: the unlock pace, read once by whoever asks for a whole library (v4.6.1)."""
     breathe()
     if game.achievements_total is not None and game.achievements_total > 0:
         open_ach = max(0, game.achievements_total - game.achievements_unlocked)
     else:
         open_ach = int(round(avg_unknown_ach))
     planned = min(open_ach, settings.achievements_max) if settings.achievements_max > 0 else open_ach
-    pace = unlock_pacing.options_from(settings)
+    if pace is None:
+        pace = unlock_pacing.options_from(settings)
     if unlock_pacing.is_active(pace):
         return max(4.0, overhead_sec + unlock_pacing.estimate_seconds(
             open_ach, game.achievements_total or 0, pace, settings.achievements_max))
@@ -486,6 +490,13 @@ def estimate_achievement_game_seconds(
         # natural mode waits a random 0..max seconds between unlocks
         sec_per_ach += max(0.0, float(getattr(settings, "achievements_delay_max_seconds", 0.0) or 0.0)) / 2.0
     return max(4.0, overhead_sec + planned * sec_per_ach)
+
+
+def _at_start(game: Game, job) -> Game:
+    """The game as it was when its run began. The run time is subtracted from the whole estimate,
+    so what a newer library already shows as unlocked must not be subtracted as well (v4.6.1)."""
+    start = getattr(job, "start_unlocked", -1)
+    return game if start < 0 else replace(game, achievements_unlocked=start)
 
 
 def estimate_achievements_eta(
@@ -518,8 +529,10 @@ def estimate_achievements_eta(
     slots = max(1, effective_parallel if effective_parallel is not None else settings.achievements_max_parallel)
     rhythm = _activity_rhythm(stats, now)
 
+    pace = unlock_pacing.options_from(settings)
+
     def game_sec(g: Game) -> float:
-        return estimate_achievement_game_seconds(g, settings, overhead, avg_unknown, per_ach)
+        return estimate_achievement_game_seconds(g, settings, overhead, avg_unknown, per_ach, pace)
 
     if active and snapshot is not None:
         by_id = {g.appid: g for g in game_list}
@@ -527,7 +540,7 @@ def estimate_achievements_eta(
         for job in snapshot.running:
             g = by_id.get(job.appid)
             if g is not None:
-                running_rem.append(max(2.0, game_sec(g) - job.elapsed))
+                running_rem.append(max(2.0, game_sec(_at_start(g, job)) - job.elapsed))
             else:
                 running_rem.append(max(2.0, job.remaining))
         pending_dur = [game_sec(g) for g in snapshot.pending]
@@ -988,15 +1001,17 @@ def achievements_load(games: Optional[Iterable[Game]], ach_done: set[int], setti
         overhead, per_ach = 9.0, max(0.05, settings.achievements_delay_seconds + 0.04)
     n_slots = max(1, slots if slots is not None else settings.achievements_max_parallel)
 
+    pace = unlock_pacing.options_from(settings)
+
     def game_sec(g: Game) -> float:
-        return estimate_achievement_game_seconds(g, settings, overhead, avg_unknown, per_ach)
+        return estimate_achievement_game_seconds(g, settings, overhead, avg_unknown, per_ach, pace)
 
     if active and snapshot is not None:
         by_id = {g.appid: g for g in game_list}
         running = []
         for job in snapshot.running:
             g = by_id.get(job.appid)
-            running.append(max(2.0, game_sec(g) - job.elapsed) if g is not None else max(2.0, job.remaining))
+            running.append(max(2.0, game_sec(_at_start(g, job)) - job.elapsed) if g is not None else max(2.0, job.remaining))
         pending = [game_sec(g) for g in snapshot.pending]
     elif games is not None:
         sel = select_achievement_games(game_list, ach_done, settings)

@@ -341,7 +341,7 @@ class ViewTests(unittest.TestCase):
 
         s = Settings(excluded=[7], include_apps=False)
         snap = Snapshot([JobView(1, "running", "achievements", 5, 10, 15, unlocked_now=2, achievements_total=10)],
-                        [], [], 0, 1, 10, completed_unlocked={4: 1})
+                        [], [], 0, 1, 10, completed_unlocked={4: 3})
         view = build_achievement_view(games, s, set(), snap, session_unlocked={4: 2}, active=True)
         states = {r.appid: r.state for r in view.rows}
         self.assertEqual(states, {
@@ -353,7 +353,7 @@ class ViewTests(unittest.TestCase):
         self.assertEqual([r.appid for r in view.rows][:4], [1, 2, 4, 3])
         by_id = {r.appid: r for r in view.rows}
         self.assertEqual((by_id[1].unlocked, by_id[1].total_achievements), (6, 10))  # 4 + 2 live
-        self.assertEqual((by_id[4].unlocked, by_id[4].total_achievements), (3, 10))  # 0 + 2 session + 1 completed
+        self.assertEqual((by_id[4].unlocked, by_id[4].total_achievements), (3, 10))  # the highest of 0, 2 and 3, never their sum
         # Counted: 1 (6/10=0.6), 2 (15/20=0.75), 3 (5/5=1.0), 4 (3/10=0.3) -> 4 counted, 1 done
         self.assertEqual((view.counted, view.done), (4, 1))
         self.assertEqual((view.unlocked_total, view.achievements_total), (29, 45))
