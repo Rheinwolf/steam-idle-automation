@@ -18,12 +18,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: qt-preview-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: qt-preview-${{ github.run_id }}
 
 jobs:
   windows-x64:
     runs-on: windows-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [gil, modules, modes, pages]
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -43,5 +47,9 @@ jobs:
         shell: bash
         run: |
           python -m pip install -q "cryptography>=44" qrcodegen==1.8.0 -r requirements-qt.txt
-          python bench_tmp.py gil
-          for a in "0.0001 0 off" "0.0001 1 off" "0.001 1 off" "0.005 1 off" "0.0001 1 window" "0.001 1 window"; do python bench_tmp.py window $a || true; done
+          case "${{ matrix.part }}" in
+            gil) python bench_tmp.py gil;;
+            modules) python bench_tmp.py modules;;
+            modes) for a in "0.0001 0 check" "0.0001 1 check" "0.0001 1 nocheck" "0.005 1 check" "0.005 1 nocheck" "0.001 1 nocheck"; do timeout 60 python bench_tmp.py modes $a || echo TIMEOUT; done;;
+            pages) for a in "0.0001 1 off" "0.005 1 off" "0.0001 1 window" "0.005 1 window"; do timeout 90 python bench_tmp.py window $a || echo TIMEOUT; done;;
+          esac

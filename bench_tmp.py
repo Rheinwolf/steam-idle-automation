@@ -82,5 +82,54 @@ def window(iv, threads, glow, pages=True):
             go(f"set {k} {turn}", lambda: w.settings_page.open(k), w.settings_page.stack)
     os._exit(0)
 
+def modules():
+    from PySide6.QtWidgets import QApplication
+    app = QApplication([])
+    from steam_idle.qt_ui import window as qw, gpu_guard
+    print("modules", len(gpu_guard.loaded_modules()))
+    for n in (0, 1, 3):
+        for iv in (0.0001, 0.001, 0.005):
+            sys.setswitchinterval(iv)
+            stop, count = threading.Event(), [0] * max(n, 1)
+            ths = [threading.Thread(target=busy, args=(stop, count, i), daemon=True) for i in range(n)]
+            for t in ths: t.start()
+            took = []; t0 = time.perf_counter()
+            while len(took) < 5 and time.perf_counter() - t0 < 6:
+                a = time.perf_counter(); gpu_guard.gpu_render_modules(); took.append(time.perf_counter() - a)
+            stop.set(); [t.join() for t in ths]
+            print(f"gpu check with {n} busy threads, interval {iv*1000:.1f} ms: p50 {q(took,.5):.1f} max {q(took,1):.1f} ms", flush=True)
+
+def modes(iv, threads, check):
+    from PySide6.QtWidgets import QApplication
+    app = QApplication([])
+    from steam_idle.config import Settings
+    from steam_idle.i18n import Translator
+    from steam_idle.library import Game
+    from steam_idle.qt_ui import window as qw, overview_page
+    if check == "nocheck": overview_page.gpu_guard.gpu_render_modules = lambda *_a: []
+    s = Settings(); s.language = "de"; s.qt_demo_rows = 0; s.qt_glow = "off"; s.qt_design = "midnight"
+    w = qw.MainWindow(s, Translator("de")); w._save = lambda: None
+    en = w.live.engine; en._shutdown = lambda: None
+    games = [Game(appid=i*10, name=f"Spiel {i%977} Nummer {i}", playtime_minutes=(i*37) % 900, has_stats=True, kind="game",
+                  achievements_unlocked=i % 30, achievements_total=30 + i % 40) for i in range(1, 3655)]
+    en._load_library = lambda *a, **k: (setattr(en, "games", games), en._emit("library", games))
+    w.resize(2560, 1400); w.show()
+    def pump(sec):
+        end = time.perf_counter() + sec; worst = 0
+        while time.perf_counter() < end:
+            a = time.perf_counter(); app.processEvents(); worst = max(worst, time.perf_counter() - a); time.sleep(.001)
+        return worst * 1000
+    pump(4); sys.setswitchinterval(iv)
+    stop, count = threading.Event(), [0] * max(1, threads)
+    for i in range(threads): threading.Thread(target=busy, args=(stop, count, i), daemon=True).start()
+    print(f"== modes rows {w.overview.model.rowCount()} interval {iv*1000} ms, busy {threads}, {check}", flush=True)
+    for i in range(6):
+        m = ("achievements", "playtime")[i % 2]
+        a = time.perf_counter(); w.show_mode(m); b = (time.perf_counter() - a) * 1000; c = pump(.8)
+        print(f"  switch {m:13} blocks {b:6.0f} ms, then worst {c:6.0f} ms", flush=True)
+    os._exit(0)
+
 if sys.argv[1] == "gil": gil()
+elif sys.argv[1] == "modules": modules()
+elif sys.argv[1] == "modes": modes(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
 else: window(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
