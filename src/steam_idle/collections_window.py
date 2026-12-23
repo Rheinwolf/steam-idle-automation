@@ -14,7 +14,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable, Optional
 
-from . import catalog, collection_rules as cr, collections_tidy, config as cfg, savegames
+from . import catalog, catalog_part, collection_rules as cr, collections_tidy, config as cfg, savegames
 from .collection_extras import Extras, Run, progress_text
 from .collection_text import CHOICES, RuleText
 from .i18n import steam_language
@@ -380,7 +380,7 @@ class CollectionsWindowMixin:
             write_btn.configure(state="disabled")
             status.set(t("coll_loading"))
             ids = [g.appid for g in games]
-            known = {**(self._catalog.apps if self._catalog is not None else {}), **self._coll_store}
+            known = {**(catalog_part.pick(self._catalog.apps, ids) if self._catalog is not None else {}), **self._coll_store}
             tag_names, tag_lang = self._ss_tag_names(), self._ss_tag_language()
 
             def work() -> None:

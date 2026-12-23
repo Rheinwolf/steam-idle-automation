@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, update_tools
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg.set_log_dir(settings.log_dir)
     moved = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
     cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)
+    catalog_part.configure(settings)
     tr = Translator(settings.language)
     purchase_result.set_message_language(tr.language)
     _start_log(settings)

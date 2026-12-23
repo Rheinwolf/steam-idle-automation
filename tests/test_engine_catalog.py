@@ -68,6 +68,7 @@ def fake_update(cat, _key, _sid, *, on_progress, should_stop, **_kw):
         cat.set_count(appid, 3)
         app = cat.apps[appid]
         app.details_at, app.kind, app.dv, app.coming_soon = time.time(), 0, catalog.DETAILS_VERSION, False
+        cat._touch(appid, app)
     cat.complete, cat.synced_at = True, time.time()
     on_progress(catalog.CatalogProgress(phase=catalog.PHASE_COUNTS, done=1, total=3))
     on_progress(catalog.CatalogProgress(phase=catalog.PHASE_DETAILS, done=1, total=3))

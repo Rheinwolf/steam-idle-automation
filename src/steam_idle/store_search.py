@@ -667,8 +667,7 @@ def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
     name_words = [w for w in words if not w.isdigit()]
     hits: list[Hit] = []
     missing = 0
-    items = list(catalog.apps.items())    # the update thread may add apps meanwhile
-    for n, (appid, app) in enumerate(items):
+    for n, (appid, app) in enumerate(catalog.each(tuple(name_words) if not number_words else ())):
         if n % 20000 == 0 and should_stop():
             break
         if number_words:
@@ -689,6 +688,7 @@ def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
             hits.append(Hit(appid, app, is_owned, facts.beat.get(appid), facts.proton.get(appid)))
             if app.kind is not None and app.kind >= 0 and app.dv < DETAILS_VERSION:
                 missing += 1
+    hits.sort(key=lambda h: h.appid)      # from the file they come in another order
     if query.sort == "relevance":
         if words:
             joined = " ".join(words)
@@ -701,7 +701,7 @@ def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
     total = len(hits)
     if query.limit > 0:
         hits = hits[:query.limit]
-    return Result(hits, total, len(items), time.perf_counter() - start, bad, missing,
+    return Result(hits, total, len(catalog.apps), time.perf_counter() - start, bad, missing,
                   {k: [a for _votes, a in sorted(rows)] for k, rows in unasked.items() if rows})
 
 

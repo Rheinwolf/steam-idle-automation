@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.0.2] – 2026-12-23
+
+### 改進 – 佔用更少記憶體
+- **大型快取在記憶體中只保留一份：** 兩個程式以前都把整個 Steam 目錄和所有價格另外以文字形式再存一份。現在沒有了，儲存時也只寫入有變化的內容。
+
 ## [2.0.1] – 2026-12-23
 
 ### 新增 – 經典視窗中的排行獵手

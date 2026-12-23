@@ -841,7 +841,7 @@ class StorePictures:
             if self._wish[0] < 0 or now - self._wish[0] > 3600.0:
                 self._wish = (now, tuple(self.src.wishes()))
             wishes = self._wish[1]
-        return wanted(opts, cat.apps if cat is not None else {}, list(self.src.library()), wishes, pause)
+        return wanted(opts, cat.core if cat is not None else {}, list(self.src.library()), wishes, pause)
 
     def _fresh(self, opts: Mapping[str, Any], pause: Callable[[], None]) -> set[int]:
         now, days = int(self.clock()), opts["spic_refresh_days"]

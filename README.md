@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 1.9.9 | Notice when you start a 33rd game yourself; an idle game can make room | ✅ |
 | 2.0.0 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
 | 2.0.1 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
+| 2.0.2 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
 
 ## For developers
 

@@ -318,6 +318,7 @@ steam-idle serve playtime
 | 1.9.9 | Avertissement quand tu lances toi-même un 33e jeu ; un jeu en idle peut laisser sa place | ✅ |
 | 2.0.0 | La connexion Steam se renouvelle à temps ; si elle expire, seul Free Packages attend | ✅ |
 | 2.0.1 | Chasseur de classement aussi dans la fenêtre classique, un seul temps de jeu total partout, la limite Steam expliquée dans ta langue | ✅ |
+| 2.0.2 | Beaucoup moins de mémoire : le catalogue Steam n'est plus qu'une fois en RAM, ou seulement sa partie active | ✅ |
 
 ## Communauté
 

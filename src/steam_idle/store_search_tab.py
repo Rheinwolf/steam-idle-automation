@@ -758,7 +758,7 @@ class StoreSearchTabMixin:
             self._ss_catalog_btn.pack_forget()
             cat = self._catalog
             if cat is not None:
-                upgrade = sum(1 for e in list(cat.apps.values())
+                upgrade = sum(1 for e in list(cat.core.values())
                               if e.kind is not None and e.kind >= 0 and e.dv < catalog.DETAILS_VERSION)
                 if upgrade:
                     self._ss_info_var.set(t("ss_hint") + "\n" + t("ss_upgrading", n=self._fmt_int(upgrade)))
