@@ -66,6 +66,12 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
 - O Steam conta no máximo 32 jogos ao mesmo tempo, então o seu próprio jogo pode não receber tempo de jogo. Em jogos de tela cheia o Windows pode reter as mensagens; elas ficam na central de notificações.
 - “Pausar enquanto eu mesmo jogo” está ativado: nesse caso todos os jogos em idle pausam de qualquer forma.
 
+### Continuam 32 jogos quando você mesmo inicia um (4.6.0)
+
+- **A vaga se abre sozinha:** se você iniciar um jogo com as 32 vagas ocupadas, o jogo em idle mais distante da meta agora cede a vaga sozinho, normalmente em poucos segundos. O seu jogo e os jogos em idle voltam a somar 32, e a lista mostra isso. Quando você fecha o seu jogo, o jogo em idle continua com as horas dele. Se “Pausar enquanto eu mesmo jogo” estiver ativado, todos os jogos em idle pausam como antes.
+- **Suas configurações acompanham:** até agora o programa só avisava, a menos que você tivesse mudado isso. No primeiro início, cada instalação passa uma única vez a ceder a vaga. Se preferir só o aviso, escolha *Apenas avisar* nas configurações; essa escolha então fica.
+- **Sem 33 depois de uma atualização:** ao reiniciar para uma atualização, o tempo de jogo dava a outro jogo a vaga de um jogo de conquistas que ainda rodava, e por um tempo rodavam 33. Jogos que continuam durante uma atualização agora mantêm a vaga.
+
 ## Jogos da família Steam (4.1.2)
 
 - **Ver de quem é um jogo:** os jogos que a sua família Steam empresta agora aparecem na biblioteca com o dono. Uma tabela mostra quanto cada um possui, compartilha e pega emprestado, e quais jogos seus a família não pode jogar e por quê.

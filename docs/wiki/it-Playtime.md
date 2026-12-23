@@ -66,6 +66,12 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 - Steam conta al massimo 32 giochi alla volta, quindi il tuo gioco potrebbe non ricevere tempo di gioco. Con i giochi a schermo intero Windows può trattenere i messaggi; li trovi nel centro notifiche.
 - «Metti in pausa mentre gioco io» è attivo: in quel caso si fermano comunque tutti i giochi in idle.
 
+### Restano 32 giochi quando ne avvii uno tu (4.6.0)
+
+- **Il posto si libera da solo:** se avvii un gioco mentre tutti i 32 posti sono occupati, il gioco in idle più lontano dal suo obiettivo ora fa posto da solo, di solito in pochi secondi. Il tuo gioco e quelli in idle sono di nuovo 32 in tutto, e l'elenco lo mostra. Quando chiudi il tuo gioco, quello in idle riprende con le sue ore. Se «Metti in pausa mentre gioco io» è attivo, si fermano come prima tutti i giochi in idle.
+- **Le tue impostazioni si aggiornano:** finora il programma si limitava ad avvisarti, a meno che tu non l'avessi cambiato. Al primo avvio ogni installazione passa una sola volta a fare posto. Se preferisci solo il messaggio, scegli *Solo avvisarmi* nelle impostazioni; la scelta poi resta.
+- **Niente 33 dopo un aggiornamento:** dopo il riavvio per un aggiornamento, il tempo di gioco dava a un altro gioco il posto di un gioco per obiettivi ancora in corso, e per un po' ne giravano 33. I giochi che continuano durante un aggiornamento ora tengono il loro posto.
+
 ## Giochi della famiglia di Steam (4.1.2)
 
 - **Vedere di chi è un gioco:** i giochi che la tua famiglia di Steam ti presta compaiono ora nella libreria con il proprietario. Una tabella mostra quanto ciascuno possiede, condivide e prende in prestito, e quali tuoi giochi la famiglia non può usare e perché.

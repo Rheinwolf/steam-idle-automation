@@ -9,6 +9,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.0] – 2026-12-24
+
+### Corretto – Restano 32 giochi quando ne avvii uno tu
+- **Il posto si libera da solo:** se avvii un gioco mentre tutti i 32 posti sono occupati, il gioco in idle più lontano dal suo obiettivo ora fa posto da solo, di solito in pochi secondi. Il tuo gioco e quelli in idle sono di nuovo 32 in tutto, e l'elenco lo mostra. Quando chiudi il tuo gioco, quello in idle riprende con le sue ore. Se «Metti in pausa mentre gioco io» è attivo, si fermano come prima tutti i giochi in idle.
+- **Le tue impostazioni si aggiornano:** finora il programma si limitava ad avvisarti, a meno che tu non l'avessi cambiato. Al primo avvio ogni installazione passa una sola volta a fare posto. Se preferisci solo il messaggio, scegli *Solo avvisarmi* nelle impostazioni; la scelta poi resta.
+- **Niente 33 dopo un aggiornamento:** dopo il riavvio per un aggiornamento, il tempo di gioco dava a un altro gioco il posto di un gioco per obiettivi ancora in corso, e per un po' ne giravano 33. I giochi che continuano durante un aggiornamento ora tengono il loro posto.
+- **Le nuove versioni compaiono prima:** una versione è nella pagina delle release poco dopo l'integrazione, con una nota che i programmi sono ancora in preparazione. Come prima, viene proposta come aggiornamento solo quando i file sono pronti.
+
 ## [4.5.9] – 2026-12-24
 
 ### Aggiunto – Telecomando dal telefono fuori casa, senza VPN

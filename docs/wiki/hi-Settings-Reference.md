@@ -167,7 +167,7 @@
 | `licence_check` / `licence_retry_days` | चालू / 7 | बिना लाइसेंस वाले गेम छोड़ें / Steam से फिर पूछें (दिन बाद) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
-| `limit_watch_action` | `tell` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
+| `limit_watch_action` | `room` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
 | `limit_watch_pick` | `most_left` | कौन सा गेम जगह देता है: `most_left` = लक्ष्य से सबसे दूर / `least_left` = लक्ष्य के सबसे पास / `newest` = सबसे बाद में शुरू हुआ / `longest_run` = सबसे लंबे समय से चल रहा |
 | `limit_watch_total` | 32 | इतने से ज़्यादा गेम पर भरा माना जाए (1–32) |
 | `limit_watch_seconds` | 5 | हर इतने सेकंड में जाँचें |
@@ -175,6 +175,7 @@
 | `limit_watch_repeat_minutes` | 0 | हर इतने मिनट में याद दिलाएँ (0 = हर गेम पर एक बार) |
 | `limit_watch_desktop` | चालू | इस PC पर सूचना |
 | `limit_watch_phone` | चालू | फ़ोन ऐप में संदेश |
+| `limit_watch_room_default` | चालू | `room` पर एक बार का बदलाव (4.6.0) हो चुका है |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |

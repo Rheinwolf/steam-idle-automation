@@ -167,7 +167,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `licence_check` / `licence_retry_days` | aan / 7 | Spellen zonder licentie overslaan / Steam opnieuw vragen na (dagen) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `limit_watch` | aan | Melden als ik zelf een spel start en alle Steam-plekken bezet zijn (4.4.2) |
-| `limit_watch_action` | `tell` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |
+| `limit_watch_action` | `room` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |
 | `limit_watch_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
 | `limit_watch_total` | 32 | Vol boven dit aantal spellen (1–32) |
 | `limit_watch_seconds` | 5 | Controleren om de (seconden) |
@@ -175,6 +175,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `limit_watch_repeat_minutes` | 0 | Opnieuw herinneren om de (minuten, 0 = één keer per spel) |
 | `limit_watch_desktop` | aan | Melding op deze pc |
 | `limit_watch_phone` | aan | Melding in de telefoon-app |
+| `limit_watch_room_default` | aan | De eenmalige overstap op `room` (4.6.0) is gedaan |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |

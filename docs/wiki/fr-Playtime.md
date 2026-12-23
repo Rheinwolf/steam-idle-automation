@@ -66,6 +66,12 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 - Steam compte au plus 32 jeux à la fois : ton propre jeu risque de ne pas recevoir de temps de jeu. Pendant un jeu en plein écran, Windows peut retenir les messages ; ils sont alors dans le centre de notifications.
 - « Mettre en pause quand je joue moi-même » est activé : tous les jeux en idle s'arrêtent alors de toute façon.
 
+### On reste à 32 jeux quand tu en lances un toi-même (4.6.0)
+
+- **La place se libère toute seule :** si tu lances un jeu alors que les 32 places sont prises, le jeu en idle le plus éloigné de son objectif laisse désormais sa place de lui-même, en général en quelques secondes. Ton jeu et les jeux en idle font de nouveau 32 ensemble, et la liste le montre. Quand tu fermes ton jeu, le jeu en idle reprend avec ses heures. Si « Mettre en pause quand je joue moi-même » est activé, tous les jeux en idle s'arrêtent comme avant.
+- **Tes réglages suivent :** jusqu'ici, le programme se contentait de t'avertir, sauf si tu l'avais changé. Au premier démarrage, chaque installation passe une seule fois à la libération d'une place. Si tu préfères seulement le message, choisis *Seulement m'avertir* dans les réglages ; ce choix reste ensuite.
+- **Plus de 33 après une mise à jour :** après le redémarrage d'une mise à jour, le temps de jeu donnait à un autre jeu la place d'un jeu à succès encore en cours, et 33 jeux tournaient un moment. Les jeux qui continuent pendant une mise à jour gardent maintenant leur place.
+
 ## Jeux de la famille Steam (4.1.2)
 
 - **Voir à qui appartient un jeu :** les jeux que ta famille Steam te prête apparaissent maintenant dans la bibliothèque avec leur propriétaire. Un tableau montre qui possède, partage et emprunte combien de jeux, et lesquels de tes jeux la famille ne peut pas jouer et pourquoi.

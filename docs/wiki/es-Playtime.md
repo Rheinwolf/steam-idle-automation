@@ -66,6 +66,12 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 - Steam cuenta como máximo 32 juegos a la vez, así que tu propio juego podría no sumar tiempo. Con juegos a pantalla completa Windows puede retener los avisos; los encontrarás en el centro de notificaciones.
 - «Pausar mientras juego yo» está activado: entonces se pausan de todos modos todos los juegos en idle.
 
+### Siguen siendo 32 juegos cuando inicias uno tú mismo (4.6.0)
+
+- **Sitio sin hacer nada:** si inicias un juego con las 32 plazas ocupadas, el juego en idle más alejado de su objetivo deja sitio por sí solo, normalmente en unos segundos. Tu juego y los juegos en idle vuelven a sumar 32, y la lista lo muestra. Cuando cierras tu juego, el juego en idle sigue con sus horas. Si «Pausar mientras juego yo» está activado, se pausan todos los juegos en idle como hasta ahora.
+- **Tus ajustes también cambian:** hasta ahora el programa solo avisaba, salvo que lo hubieras cambiado. En el primer inicio, cada instalación pasa una sola vez a dejar sitio. Si prefieres solo el aviso, elige *Solo avisarme* en los ajustes; esa elección se mantiene.
+- **Sin 33 tras una actualización:** al reiniciar por una actualización, el tiempo de juego daba a otro juego la plaza de un juego de logros que seguía en marcha, y durante un rato corrían 33. Los juegos que siguen durante una actualización conservan ahora su plaza.
+
 ## Juegos de la familia de Steam (4.1.2)
 
 - **Ver de quién es un juego:** los juegos que te presta tu familia de Steam aparecen ahora en la biblioteca con su propietario. Una tabla muestra cuánto posee, comparte y toma prestado cada uno, y qué juegos tuyos no puede jugar la familia y por qué.

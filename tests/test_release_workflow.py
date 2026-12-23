@@ -5,6 +5,7 @@ the job starts. If the next pull request is merged while a release is still
 building, the jobs then build the newer code under the older version number,
 or skip a version entirely (this happened to v3.4.3).
 """
+import os
 import re
 import shutil
 import subprocess
@@ -13,6 +14,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+ANNOUNCE = ROOT / "packaging" / "announce_release.sh"
 WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "release.yml"
 PORTABLES = {"pack-portables-windows", "pack-portables-linux"}
 sys.path.insert(0, str(WORKFLOW.parents[2] / "packaging"))
@@ -103,10 +106,58 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertEqual(set(fetches), {"GITHUB_SHA"})
 
     def test_release_targets_the_run_commit(self):
-        self.assertIn('--target "$GITHUB_SHA"', self.text)
+        self.assertIn('sha="${GITHUB_SHA:?set GITHUB_SHA}"', ANNOUNCE.read_text(encoding="utf-8"))
+        self.assertIn('--target "$sha"', ANNOUNCE.read_text(encoding="utf-8"))
 
     def test_release_waits_for_tests(self):
         self.assertRegex(self.text, r"\n  release:\n(?:    .*\n)*?    needs: verify\n")
+
+    def test_version_is_on_the_page_before_the_tests(self):
+        """v4.6.0: a pre-release with a note right after the merge; "publish" takes the note away."""
+        announce = self.text.split("\n  announce:\n")[1].split("\n  verify:\n")[0]
+        self.assertNotIn("needs:", announce)
+        self.assertIn("continue-on-error: true", announce)
+        self.assertEqual(self.text.count("run: bash packaging/announce_release.sh\n"), 1)
+        self.assertIn("          bash packaging/announce_release.sh\n", self.text.split("\n  release:\n")[1])
+        publish = self.text.split("\n  publish:\n")[1].split("\n  ring:\n")[0]
+        self.assertIn('release_notes.py --finished > notes.md', publish)
+        self.assertIn('--prerelease=false --notes-file notes.md', publish)
+
+    def test_note_comes_and_goes(self):
+        text = release_notes.build("4.5.9", "o/r")
+        body = release_notes.BUILDING + text
+        self.assertIn("still being built", body)
+        self.assertEqual(release_notes.finished(body), text)
+        self.assertEqual(release_notes.finished(body.replace("\n", "\r\n")), text)
+        self.assertEqual(release_notes.finished(text), text)
+
+    @unittest.skipIf(sys.platform == "win32", "bash script")
+    def test_announcing(self):
+        """New: created once. There already: kept; its tag only moves forward while it is unfinished."""
+        fake = """#!/bin/sh
+echo "$*" >> "$LOG"
+case "$*" in
+  "release view "*isPrerelease*) echo "$PRE" ;;
+  "release view "*) [ -n "$PRE" ] ;;
+  *compare*) echo "$STATUS" ;;
+  *commits*) echo old ;;
+esac
+"""
+        for pre, status, made, moved in (("", "", True, False), ("true", "ahead", False, True),
+                                         ("true", "behind", False, False), ("false", "ahead", False, False)):
+            with self.subTest(pre=pre, status=status), tempfile.TemporaryDirectory() as tmp:
+                gh = Path(tmp) / "gh"
+                gh.write_text(fake, encoding="utf-8")
+                gh.chmod(0o755)
+                log = Path(tmp) / "log"
+                env = {**os.environ, "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "LOG": str(log), "PRE": pre,
+                       "STATUS": status, "GH_REPO": "o/r", "GITHUB_SHA": "new", "PYTHONUTF8": "1"}
+                done = subprocess.run(["bash", str(ANNOUNCE)], cwd=ROOT, env=env, capture_output=True, text=True,
+                                      encoding="utf-8")
+                self.assertEqual(done.returncode, 0, done.stderr)
+                calls = log.read_text(encoding="utf-8")
+                self.assertEqual("release create v" in calls and "--prerelease" in calls, made)
+                self.assertEqual("PATCH" in calls, moved)
 
     def test_finished_release_becomes_a_deployment(self):
         m = re.search(r"\n  deploy:\n((?:    .*\n|\n)*)", self.text)
@@ -151,7 +202,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
     def test_claude_extension_in_every_release(self):
         """v3.9.9: the newest AI plugin file is attached by itself, with its own link near the top."""
         self.assertIn("run: python3 packaging/gen_mcp_files.py --mcpb\n", self.text)
-        self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 2)  # create + upload again
+        self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 1)
         self.assertIn("-Claude-Extension.mcpb\">", release_notes.downloads("1.2.3", "o/r"))
         flutter_builds = self.text.split("\n  build-windows:\n")[1]
         self.assertEqual(flutter_builds.count("sqlite_latest.py --fetch ||"),
@@ -160,7 +211,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
     def test_steam_deck_plugin_in_every_release(self):
         """v4.3.5: built with the standard library only, attached with its own link."""
         self.assertIn("run: python3 packaging/steam_deck.py\n", self.text)
-        self.assertEqual(self.text.count("SteamIdleAutomation-*-Steam-Deck.zip"), 2)  # create + upload again
+        self.assertEqual(self.text.count("SteamIdleAutomation-*-Steam-Deck.zip"), 1)
         self.assertIn("-Steam-Deck.zip\">", release_notes.downloads("1.2.3", "o/r"))
 
     def test_update_zips_for_the_built_in_updater(self):

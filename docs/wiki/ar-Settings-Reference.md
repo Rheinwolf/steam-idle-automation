@@ -167,7 +167,7 @@
 | `licence_check` / `licence_retry_days` | مفعّل / 7 | تخطّي الألعاب التي بلا رخصة / اسأل Steam مجددًا بعد (أيام) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
 | `limit_watch` | مفعّل | أخبرني عندما أشغّل لعبة بنفسي وتكون كل أماكن Steam مشغولة (4.4.2) |
-| `limit_watch_action` | `tell` | ماذا يحدث عندئذ: `tell` = إخباري فقط / `room` = إخباري، وتفسح لعبة خاملة المكان |
+| `limit_watch_action` | `room` | ماذا يحدث عندئذ: `tell` = إخباري فقط / `room` = إخباري، وتفسح لعبة خاملة المكان |
 | `limit_watch_pick` | `most_left` | أي لعبة تفسح المكان: `most_left` = الأبعد عن هدفها / `least_left` = الأقرب إلى هدفها / `newest` = آخر لعبة بدأت / `longest_run` = الأطول تشغيلًا |
 | `limit_watch_total` | 32 | يُعد ممتلئًا فوق هذا العدد من الألعاب (1–32) |
 | `limit_watch_seconds` | 5 | التحقق كل (ثانية) |
@@ -175,6 +175,7 @@
 | `limit_watch_repeat_minutes` | 0 | تذكير كل (دقيقة، 0 = مرة لكل لعبة) |
 | `limit_watch_desktop` | مفعّل | إشعار على هذا الكمبيوتر |
 | `limit_watch_phone` | مفعّل | رسالة في تطبيق الهاتف |
+| `limit_watch_room_default` | مفعّل | تم التحويل لمرة واحدة إلى `room` (4.6.0) |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |

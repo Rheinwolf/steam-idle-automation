@@ -154,7 +154,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.5.9';
+const String kAppVersion = '4.6.0';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -15386,6 +15386,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
       ...normalizeLimitWatch(_limitOpts),
+      kLimitRoomKey: true,
       ..._tripwire.options,
       ...normalizeRank(_rankOpts),
       ...normalizeStopAll(_stopOpts),

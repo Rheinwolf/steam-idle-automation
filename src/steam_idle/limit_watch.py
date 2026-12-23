@@ -19,11 +19,12 @@ from .slot_share import PICK_MOST_LEFT, PICKS, STEAM_LIMIT
 
 ACTION_TELL, ACTION_ROOM = "tell", "room"
 ACTIONS = (ACTION_TELL, ACTION_ROOM)
+ROOM_KEY = "limit_watch_room_default"   # config.json: the move to "room" (v4.6.0) is done
 GONE_AFTER = 2      # looks in a row without the game before it counts as closed
 
 DEFAULTS = {
     "limit_watch": True,
-    "limit_watch_action": ACTION_TELL,      # only tell, or idle games make room as well
+    "limit_watch_action": ACTION_ROOM,      # only tell, or idle games make room as well
     "limit_watch_pick": PICK_MOST_LEFT,     # which idle game makes room (as in slot_share)
     "limit_watch_total": STEAM_LIMIT,       # more games than this at once = full
     "limit_watch_seconds": 5.0,             # look this often
@@ -60,6 +61,12 @@ def normalize_options(values: dict) -> dict:
             low, high = LIMITS[key]
             out[key] = type(default)(max(low, min(value, high)))
     return out
+
+
+def room_by_default(data: dict) -> bool:
+    """v4.6.0: making room is the default now, also for a ``config.json`` (``data``) of an older version.
+    It wrote "tell" for everybody, chosen or not. Happens once; a later choice stays."""
+    return data.get(ROOM_KEY) is not True
 
 
 def options_from(settings: object) -> dict:
@@ -128,6 +135,7 @@ class Desk:
         self._on = False
 
     def tick(self, now: float, ours: set[int], active: bool) -> None:
+        self._pool.sweep()
         s = self._settings()
         if not s.limit_watch or play_detect.env_disabled() or not active:
             if self._on:
