@@ -155,6 +155,9 @@
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
 | `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (3.6.2) |
+| `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (4.2.6) |
+| `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

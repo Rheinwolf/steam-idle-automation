@@ -155,6 +155,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
+| `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |
+| `move_compare` | `content` | cómo se compara una copia movida: `content` (contenido) o `size` (tamaño) (4.2.6) |
+| `move_originals` | `delete` | originales tras mover: `delete` (borrar) o `keep` (conservar) (4.2.6) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

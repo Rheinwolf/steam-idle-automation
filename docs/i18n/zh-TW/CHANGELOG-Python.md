@@ -10,6 +10,12 @@
 
 - **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
+## [4.2.6] – 2026-12-22
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### 修正 – 遊戲時間只計算一次

@@ -15,6 +15,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer.
 - **Easy on the site:** one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`).
 
+## [4.2.6] – 2026-12-22
+
+### Added – One place for all folders
+- **Every folder at its own place:** settings and progress, caches, store pictures, savegame backups, screenshots and log files stand in one overview. Each can have a place of its own, or all of them go into one folder. *Default* brings each one back at any time.
+- **Copy, compare, only then delete:** choose the new places and confirm. The program copies every file, compares the copy with the original and deletes the original only after that. If anything goes wrong, everything stays where it was. For settings and caches the program restarts once; running games keep going.
+- **Ready for a new installation:** if the chosen folder already holds settings or caches of the program, it asks whether to use them or to set them aside. Caches on another drive can so be used again after Windows was installed anew.
+
 ## [4.2.5] – 2026-12-22
 
 ### Fixed – Playtime is counted once

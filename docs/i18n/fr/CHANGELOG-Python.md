@@ -10,6 +10,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
+## [4.2.6] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois

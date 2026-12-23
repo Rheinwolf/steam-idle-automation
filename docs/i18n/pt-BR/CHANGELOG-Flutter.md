@@ -10,6 +10,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
+## [4.2.6] – 2026-12-22
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

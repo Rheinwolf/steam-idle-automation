@@ -15,6 +15,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
 - **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
 
+## [4.2.6] – 2026-12-22
+
+### Yeni – Tüm klasörler için tek yer
+- **Her klasör kendi yerinde:** ayarlar ve ilerleme, önbellekler, mağaza resimleri, kayıt yedekleri, ekran görüntüleri ve günlükler tek bir genel bakışta durur. Her birinin kendi yeri olabilir ya da hepsi tek klasöre gider. *Varsayılan* her birini istediğiniz an geri getirir.
+- **Kopyala, karşılaştır, ancak ondan sonra sil:** yeni yerleri seçip onaylayın. Program her dosyayı kopyalar, kopyayı asılla karşılaştırır ve aslı ancak ondan sonra siler. Bir sorun çıkarsa her şey olduğu yerde kalır. Ayarlar ve önbellekler için program bir kez yeniden başlar; çalışan oyunlar devam eder.
+- **Yeni kuruluma hazır:** seçilen klasörde programın ayarları veya önbellekleri zaten varsa bunları kullanmayı mı yoksa kenara ayırmayı mı istediğinizi sorar. Böylece başka bir sürücüdeki önbellekler Windows yeniden kurulduktan sonra da kullanılabilir.
+
 ## [4.2.5] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor

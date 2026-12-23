@@ -155,6 +155,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (3.5.2) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (3.6.2) |
 | `cache_dir` | leeg | eigen map voor alle caches; leeg = `<gegevensmap>\cache` (3.6.2) |
+| `log_dir` | leeg | eigen map voor de logbestanden; leeg = gegevensmap (4.2.6) |
+| `move_compare` | `content` | hoe een verplaatste kopie wordt vergeleken: `content` (inhoud) of `size` (grootte) (4.2.6) |
+| `move_originals` | `delete` | originelen na het verplaatsen: `delete` (wissen) of `keep` (bewaren) (4.2.6) |
 | `achievements_order` | `progress` | volgorde |
 
 ## Free Packages

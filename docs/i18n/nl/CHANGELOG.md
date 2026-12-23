@@ -15,6 +15,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod.
 - **Licht voor de site:** één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`).
 
+## [4.2.6] – 2026-12-22
+
+### Nieuw – Eén plek voor alle mappen
+- **Elke map op zijn eigen plek:** instellingen en voortgang, caches, winkelafbeeldingen, back-ups van savegames, screenshots en logbestanden staan in één overzicht. Elk kan een eigen plek hebben, of alles gaat in één map. *Standaard* haalt elk ervan op elk moment terug.
+- **Kopiëren, vergelijken en pas dan wissen:** kies de nieuwe plekken en bevestig. Het programma kopieert elk bestand, vergelijkt de kopie met het origineel en wist het origineel pas daarna. Gaat er iets mis, dan blijft alles waar het was. Voor instellingen en caches start het programma één keer opnieuw; lopende games gaan door.
+- **Klaar voor een nieuwe installatie:** staan er in de gekozen map al instellingen of caches van het programma, dan vraagt het of het die moet gebruiken of opzij moet leggen. Zo zijn caches op een andere schijf na een nieuwe installatie van Windows weer te gebruiken.
+
 ## [4.2.5] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld
