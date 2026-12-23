@@ -29,8 +29,7 @@ class StorePicturesPart(Part):
         self.lay.addWidget(self.bar)
         self.state = self.note()
         self.disk = self.note()
-        self.row(self.button("storage_browse", self._browse, FIF.FOLDER_ADD),
-                 self.button("cache_dir_default_btn", lambda: self._move("")),
+        self.row(self.button("fold_manage", lambda: self.page.open("folders"), FIF.FOLDER_ADD),
                  self.button("storage_open", self._open, FIF.FOLDER), title=plain(self.t("spic_folder")))
         self.path = self.note()
         self._busy = False
@@ -102,18 +101,6 @@ class StorePicturesPart(Part):
     def _open(self) -> None:
         if cfg.check_cache_dir(str(self.archive.archive.path.parent)) is not None:
             show_path(self.win, self.archive.archive.path.parent)
-
-    def _browse(self) -> None:
-        folder = self.pick_folder("spic_folder", str(self.archive.archive.path.parent))
-        if folder:
-            self._move(folder)
-
-    def _move(self, folder: str) -> None:
-        if folder and cfg.check_cache_dir(folder) is None:
-            tell(self.win, self.t("cache_dir_refused", path=folder), error=True)
-            return
-        self._set(spic_folder=folder)
-        self.sync()
 
     def _delete(self) -> None:
         st = self.archive.status
