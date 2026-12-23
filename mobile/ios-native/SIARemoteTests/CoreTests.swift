@@ -55,6 +55,20 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Pairing.prettyFingerprint("abcdef0123456789", groups: 2), "ABCD EF01")
     }
 
+    func testSteamLogin() {
+        let good = "https://s.team/q/1/12345678901234567890"
+        let p = LoginInfo(["login": "running", "state": "code", "url": good, "device": "PC", "new": 1])
+        XCTAssertEqual(p.url?.absoluteString, good)
+        XCTAssertTrue(p.busy)
+        for bad in ["http://s.team/q/1/2", "https://s.team.evil.example/q/1/2", "https://s.team/q/1/2\n", "https://s.team/q/1/2?x=1", "steam://q/1/2", ""] {
+            XCTAssertNil(LoginInfo(["url": bad]).url, bad)
+        }
+        XCTAssertEqual(LoginInfo([:]), LoginInfo())
+        XCTAssertFalse(LoginInfo(["state": "failed"]).busy)
+        XCTAssertEqual(Status(["free": ["login": "needed"]]).free.login, "needed")
+        XCTAssertEqual(Status([:]).free.login, "")
+    }
+
     func testPushInfoAndCapability() {
         XCTAssertFalse(Ping([:]).canPush)
         XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)
@@ -188,5 +202,51 @@ final class CoreTests: XCTestCase {
             XCTAssertLessThanOrEqual(t("ios_app_name").count, 30, lang)  // Apple's limit for names
         }
         L10n.setUp(preferred: ["en"])
+    }
+
+    // MARK: - v4.4.8
+
+    func testRoutes() {
+        XCTAssertEqual(Route(url: URL(string: "steamidle://game/440")!), .game(appid: 440, name: ""))
+        XCTAssertEqual(Route(url: URL(string: "steamidle://rank")!), .rank)
+        XCTAssertNil(Route(url: URL(string: "steamidle://game/none")!))
+        XCTAssertNil(Route(url: URL(string: "https://game/440")!))
+        XCTAssertEqual(Route.playtime.url.absoluteString, "steamidle://playtime")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "game_finished", "appid": 440])), "steamidle://game/440")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "free_claimed"])), "steamidle://free")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "notice"])), "")
+    }
+
+    func testGlanceCountsDownToTheNextGoal() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        func game(_ id: Int, _ hours: Double, _ goal: Double) -> JSON {
+            ["appid": id, "name": "G\(id)", "mode": "playtime", "hours": hours, "target_hours": goal, "progress": hours / goal]
+        }
+        var status = Status(["playtime": ["running": true, "progress": 0.5], "active": [game(1, 1, 10), game(2, 8, 10), game(3, 12, 10)]])
+        let g = Glance(status, pc: "PC", now: now)
+        XCTAssertEqual(g.next?.appid, 2)
+        XCTAssertEqual(g.next?.until, now.addingTimeInterval(2 * 3600))
+        XCTAssertEqual(g.next?.from, now.addingTimeInterval(-8 * 3600))
+        XCTAssertNil(g.games.first { $0.appid == 3 }?.until) // already past its goal
+        status.playtime.paused = "own_play"
+        XCTAssertNil(Glance(status, pc: "PC", now: now).next?.until) // the clock must not run while the PC waits
+        XCTAssertFalse(g.differs(from: Glance(Status(["playtime": ["running": true, "progress": 0.5], "active": [game(2, 8.001, 10), game(1, 1, 10), game(3, 12, 10)]]), pc: "PC", now: now + 9)))
+        XCTAssertTrue(g.differs(from: Glance()))
+    }
+
+    @MainActor func testLiveActivityFollowsTheSwitches() {
+        var g = Glance(); g.free = true
+        var p = AppPrefs()
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+        p.liveFree = true
+        XCTAssertTrue(LiveKeeper.wanted(g, p))
+        p.liveActivity = false
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+    }
+
+    func testGroupNameFromTheProfile() {
+        let plist = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>Entitlements</key><dict><key>com.apple.security.application-groups</key><array><string>group.x.steamidle.AB12</string></array></dict></dict></plist>"
+        XCTAssertEqual(SharedBox.groups(inProfile: Data([1, 2, 255]) + Data(plist.utf8) + Data([0, 9])), ["group.x.steamidle.AB12"])
+        XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
     }
 }

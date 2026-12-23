@@ -83,6 +83,7 @@ class FreeStatus:
     skipped: int = 0
     claiming: bool = False
     stopping: bool = False
+    waits_for_login: bool = False    # the sign-in ran out; goes on by itself with a new one
     scanning: bool = False
     watching: bool = False   # the giveaway watcher is asking Steam right now
     refining: str = ""       # progress of the fine filter's questions
@@ -97,11 +98,12 @@ class FreeEngine(ClaimMixin):
                  new_login: Callable[[str, str], None] = lambda _sid, _secure: None,
                  eta_stats: Callable[[], EtaStats] = EtaStats,
                  catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
-                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None) -> None:
+                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
+                 login_needed: Callable[[], None] = lambda: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
-        self._hand_over, self._new_login = claimed, new_login
+        self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
         self._eta_stats, self._catalog = eta_stats, catalog_source
         self.closed = threading.Event()
         self.held = False                         # the Steam account is changing: nothing may start
@@ -265,6 +267,7 @@ class FreeEngine(ClaimMixin):
         self._check_play(now)
         self._tick_claimer(now)
         self._maybe_watch(now)
+        self._renew_login_early()
         if not self.held:
             self.live.tick()
 
@@ -997,7 +1000,8 @@ class FreeEngine(ClaimMixin):
                 "waiting": counts["waiting"] + counts["claiming"] + counts["cooldown"],
                 "claimed": counts["claimed"],
                 "skipped": counts["skipped"], "total": len(self._view.entries),
-                "claimed_session": self._status.claimed, "pause_reason": "", "pause_until": None}
+                "claimed_session": self._status.claimed,
+                "pause_reason": self.t("free_login_paused") if self._status.waits_for_login else "", "pause_until": None}
 
     def remote_rows(self, flt: str, query: str) -> list[dict]:
         q, rows = (query or "").strip().lower(), []

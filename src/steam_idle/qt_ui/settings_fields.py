@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect
-from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -782,6 +782,17 @@ GROUPS: tuple[Group, ...] = (
             Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
+    Group("phone_login", "pl_title", "VPN", (
+        Section(items=(
+            switch("phone_login", "pl_enable"),
+            switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
+            switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
+        ), hint="pl_hint"),
+        Section(items=(
+            number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),
+            Field("phone_login_name", TEXT, "pl_name", clean=phone_login.clean_name, needs=on("phone_login")),
+        ), advanced=True),
+    )),
     Group("ai", "ai_group", "ROBOT", (
         Section(items=(
             switch("ai_enabled", "ai_enable"),
@@ -883,7 +894,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 
 

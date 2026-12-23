@@ -77,8 +77,3 @@ struct FillCover: View {
         .accessibilityValue("\(Int(level * 100)) %")
     }
 }
-
-extension Font {
-    /// The wide figures that every big number of the app uses.
-    static func figure(_ size: CGFloat) -> Font { .system(size: size, weight: .heavy).width(.expanded).monospacedDigit() }
-}

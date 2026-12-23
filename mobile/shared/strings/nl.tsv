@@ -198,3 +198,148 @@ ios_demo_pc	Demo-pc
 ios_demo_done	Klaar (alleen in de demo)
 ios_privacy	Privacybeleid
 ios_source	Broncode op GitHub
+login_title	Bij Steam aanmelden met de telefoon
+login_plain	Aanmelden met de telefoon werkt alleen via de versleutelde verbinding. Zet op de pc de versleuteling van de afstandsbediening aan.
+login_needed	‘%1$s’ is afgemeld bij Steam en Free Packages wacht.
+login_none	‘%1$s’ is niet bij Steam aangemeld.
+login_open	Bevestigen in de Steam-app
+login_again	Steam-app opnieuw openen
+login_renew	Steam-aanmelding vernieuwen
+login_starting	De pc vraagt het aan Steam …
+login_wait	Wachten op je bevestiging in de Steam-app …
+login_check	Steam toont het apparaat ‘%1$s’. Bevestig alleen als je hier net zelf hebt getikt.
+login_scanned	Geopend in de Steam-app. Bevestig het nu daar.
+login_finishing	Bevestigd. De pc meldt zich aan …
+login_done	Klaar, ‘%1$s’ is weer bij Steam aangemeld.
+login_offline	De pc kan Steam nu niet bereiken en blijft het proberen.
+login_noapp	De Steam-app ging niet open. Installeer hem, meld je daar aan en tik opnieuw.
+d_store	Winkelpagina
+d_old_pc	Je pc draait nog versie %1$s. Werk hem bij om hier alle details te zien.
+d_done_of	%1$d van %2$d klaar
+d_of_n	van %1$s
+d_games	games
+d_games_n	%1$d games
+d_hours	Totaal aantal uren
+d_tripwire	Struikeldraad
+d_events	Steam-evenementen
+d_wait_own	Wacht: je speelt zelf
+d_wait_device	Wacht: je account speelt op een ander apparaat
+d_wait_schedule	Wacht op het schema
+d_wait_steam	Wacht op Steam
+d_tw_ok	Steam telt goed (%1$d games gecontroleerd)
+d_tw_bad	Steam telt minder dan verwacht
+d_tw_no_key	Heeft een Steam Web API-sleutel op de pc nodig
+d_tw_error	Steam gaf geen antwoord bij de laatste controle
+d_tw_wait	De eerste controle loopt nog
+d_tw_off	Uitgeschakeld
+d_tw_idle	Controleert zodra er games draaien
+d_tw_hint	De pc vergelijkt zijn eigen klok met de speeltijd die Steam meldt. Lopen die uit elkaar, dan zie je het hier.
+d_ev_items	%1$d van %2$d items verzameld
+d_ev_none	Nu geen evenement
+d_ev_dates	Data
+d_rate	%1$d uur speeltijd per uur
+d_schedule	Schema
+d_sched_on	Toegestaan tot
+d_sched_off	Pauze tot
+d_stats	Statistieken
+d_perfect	Helemaal voltooid
+d_started	Begonnen
+d_ach_avg	Gemiddelde
+d_played_sub	%1$s gespeeld, %2$s nooit gestart
+d_buckets	Games per speeltijd
+d_buckets_unit	Gespeelde uren
+d_nonstop	Zonder pauze gespeeld
+d_days_n	%1$s dagen
+d_two_weeks	Laatste twee weken
+d_avg	Gemiddeld per game
+d_value	Waarde van de bibliotheek
+d_regular	Normale prijs
+d_now	Prijs vandaag
+d_lowest	Laagste prijs ooit
+d_shame	Nooit gespeeld
+d_per_hour	Prijs per uur
+d_at_goal	Games op je prijsdoel
+d_top	Meest gespeeld
+d_closest	Dicht bij het prijsdoel
+d_worst	Duurste uren
+d_more	Meer tonen
+d_less	Minder tonen
+d_per_day	ongeveer %1$s uur per dag
+d_goals	Volgende doelen
+d_checked	Laatste controle
+d_goal	Doel
+d_left	Nog
+d_price	Prijs
+d_paid	Jij betaalde
+d_zero_at	Prijsdoel bereikt bij
+d_length	Speelduur
+d_beat_main	Hoofdverhaal
+d_beat_extra	Verhaal en extra’s
+d_beat_full	Alles
+d_own	Je eigen waarde
+d_proton_native	Draait van zichzelf
+d_proton_platinum	Platina
+d_proton_gold	Goud
+d_proton_silver	Zilver
+d_proton_bronze	Brons
+d_proton_borked	Werkt niet
+d_reports	%1$d meldingen van spelers
+d_kind_free	Gratis game
+d_kind_app	Programma
+d_kind_family	Van je familie
+d_protected	%1$d zijn door Steam beschermd en kunnen niet worden ontgrendeld
+d_ach_all	Alle
+d_ach_got	Behaald
+d_ach_open	Open
+d_ach_hidden	Verborgen prestatie
+d_ach_none	Hier zijn geen prestaties
+d_tap_reveal	Tik om te onthullen
+lv_title	Toegangsscherm en Dynamic Island
+lv_on	Live-activiteit tonen zolang de pc bezig is
+lv_button	Stopknop
+lv_clock	Lopende klok van de volgende game
+lv_hint	Hij start als je de app opent en blijft tot acht uur staan. De klok loopt vanzelf; de andere cijfers volgen als iOS de app laat kijken, meestal een paar keer per uur.
+lv_sentence	%1$s staat op %2$d procent, %3$d van %4$d games zijn klaar.
+lv_left	Nog ongeveer %1$s.
+lv_nothing	Er draait nu niets.
+lv_old	Stand van %1$s
+ios_haptic_strength	Sterkte van de trilling
+w_title	Voortgang
+w_text	Hoe ver je pc is en welke games draaien.
+w_choice	Wat te tonen
+w_covers	Covers tonen
+w_open_once	Open de app één keer om de widget te vullen.
+w_no_group	Widgets op het beginscherm blijven op deze iPhone leeg: deze kopie van de app is zonder gedeelde map ondertekend. De live-activiteit, Siri en het bedieningspaneel werken wel.
+w_group_ok	Widgets zijn klaar: houd een vrije plek op je beginscherm ingedrukt en zoek deze app.
+in_part	Onderdeel
+in_on	Aan
+in_no_pc	Er is nog geen pc gekoppeld. Open de app en koppel er eerst een.
+in_stop_all	Alles stoppen
+in_stop_all_text	Stopt speeltijd, prestaties en gratis pakketten op de pc.
+in_switch_playtime	Speeltijd aan of uit
+in_switch_free	Gratis pakketten aan of uit
+in_start_text	Start speeltijd, prestaties of gratis pakketten op de pc.
+in_start_sum	%1$s starten
+in_stop_text	Stopt speeltijd, prestaties of gratis pakketten op de pc.
+in_stop_sum	%1$s stoppen
+in_status	Hoe ver is mijn pc?
+in_status_text	Vertelt hoeveel klaar is, wat er draait en hoelang het nog duurt.
+in_slots	Aantal games tegelijk instellen
+in_slots_text	Verandert hoeveel games tegelijk speeltijd verzamelen.
+in_number	Aantal
+in_game	Game
+in_open_game	Game openen
+in_open_game_text	Opent de pagina van een game in de app.
+in_start_playtime	Speeltijd starten
+in_stop_playtime	Speeltijd stoppen
+say_status	Hoe ver is %1$s
+say_status2	Status van %1$s
+say_start	Start de speeltijd met %1$s
+say_start2	Start %1$s
+say_stop	Stop de speeltijd met %1$s
+say_stop_all	Stop alles met %1$s
+say_stop_all2	Stop %1$s
+say_game	Open een game in %1$s
+lv_stop	Alles stoppen
+in_start	Start
+in_stop	Stop

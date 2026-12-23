@@ -120,6 +120,15 @@ class NativeWorkerManager {
   Set<int> runningAppIdsForOwner(String owner) =>
       _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toSet();
 
+  /// v4.4.8: how long the job of a game runs and how long it still will (for the phone); `null` = not running.
+  Map<String, dynamic>? runOf(int appid, String owner) {
+    final job = _jobs[appid];
+    if (job == null || job.owner != owner) return null;
+    final elapsed = DateTime.now().difference(job.startedAt).inSeconds;
+    final left = job.seconds.round() - elapsed;
+    return {'elapsed': elapsed, 'remaining': left > 0 ? left : 0, 'unlocked_now': job.unlockedNow};
+  }
+
   static String? findWorkerExe() {
     final dir = File(Platform.resolvedExecutable).parent.path;
     final exe = File(SteamPaths.join([dir, SteamPaths.workerName()]));

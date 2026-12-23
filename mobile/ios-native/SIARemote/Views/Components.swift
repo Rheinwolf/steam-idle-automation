@@ -145,7 +145,7 @@ struct StartStop: View {
     }
 }
 
-func fmtH(_ h: Double) -> String { h >= 100 ? String(format: "%.0f", h) : String(format: "%.1f", h) }
+func fmtH(_ h: Double) -> String { h.formatted(.number.precision(.fractionLength(h >= 100 ? 0 : 1))) }
 
 func stateLabel(_ s: String) -> String {
     switch s {
@@ -257,16 +257,31 @@ struct RunButton: View {
         } label: {
             Image(systemName: running ? "stop.fill" : "play.fill")
                 .font(.headline).contentTransition(.symbolEffect(.replace))
-                .frame(width: 30, height: 30)
         }
-        .buttonBorderShape(.circle)
-        .siaProminentButton(d, tint: running ? Sia.bad.opacity(0.85) : Sia.ok.opacity(0.85))
+        .buttonStyle(RoundButton(color: running ? Sia.bad : Sia.ok))
         .disabled(!enabled)
         .accessibilityLabel("\(running ? t("stop") : t("start")) \(what)")
         .confirmationDialog(t("ios_stop_confirm", what), isPresented: $askStop, titleVisibility: .visible) {
             Button(t("stop"), role: .destructive, action: stop)
             Button(t("cancel"), role: .cancel) {}
         }
+    }
+}
+
+/// Solid on purpose: glass on a glass card melts into it and loses its edge.
+private struct RoundButton: ButtonStyle {
+    var color: Color
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.white)
+            .frame(width: 46, height: 46)
+            .background(Circle().fill(color.gradient))
+            .overlay(Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1))
+            .contentShape(Circle())
+            .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            .opacity(enabled ? 1 : 0.35)
+            .animation(.spring(duration: 0.25), value: configuration.isPressed)
     }
 }
 
@@ -279,7 +294,7 @@ struct FactRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             if let icon { Image(systemName: icon).foregroundStyle(.secondary).frame(width: 22).accessibilityHidden(true) }
-            Text(label).foregroundStyle(.secondary)
+            Text(label).foregroundStyle(Color.soft)
             Spacer(minLength: 12)
             Text(value).fontWeight(.semibold).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(color ?? .primary)
         }
@@ -297,10 +312,12 @@ struct DetailCard<Content: View>: View {
     @ViewBuilder var content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(title).font(.headline)
-                Spacer()
-                if !trailing.isEmpty { Text(trailing).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary) }
+            if !title.isEmpty {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(title).font(.headline)
+                    Spacer()
+                    if !trailing.isEmpty { Text(trailing).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary) }
+                }
             }
             content
         }

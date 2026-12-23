@@ -36,6 +36,8 @@ test -x "$app/SIARemote"
 echo "--- app bundle"; ls "$app"
 /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Info.plist"
 /usr/libexec/PlistBuddy -c "Print :CFBundleIcons" "$app/Info.plist" || echo "::warning::no CFBundleIcons in Info.plist"
+test -x "$app/PlugIns/SIAWidgets.appex/SIAWidgets" || { echo "::error::Live Activity and widgets missing in the app"; exit 1; }
+test -d "$app/Metadata.appintents" || { echo "::error::Siri and Shortcuts missing in the app"; exit 1; }
 test -f "$app/strings/en.tsv" || { echo "::error::text tables missing in the app"; exit 1; }
 # the app icon (light, dark, tinted and the iOS 26 Liquid Glass icon) is compiled into Assets.car
 xcrun --sdk iphoneos assetutil --info "$app/Assets.car" | python3 -c '

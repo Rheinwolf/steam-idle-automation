@@ -215,6 +215,8 @@ class SetupTest(unittest.TestCase):
         info = plistlib.loads((IOS / "Resources/Info.plist").read_bytes())
         self.assertEqual(info["CFBundleDisplayName"], "Idle Remote")
         self.assertIs(info["MKSellsDigitalGoods"], False)
+        widgets = plistlib.loads((IOS.parent / "Widgets/Info.plist").read_bytes())
+        self.assertEqual(widgets["CFBundleDisplayName"], "Idle Remote")
         privacy = plistlib.loads((IOS / "Resources/PrivacyInfo.xcprivacy").read_bytes())
         self.assertIs(privacy["NSPrivacyTracking"], False)
         swift = "\n".join(p.read_text(encoding="utf-8") for p in IOS.rglob("*.swift"))
@@ -225,7 +227,7 @@ class SetupTest(unittest.TestCase):
     def test_demo_knows_every_request_of_the_app(self) -> None:
         api = (IOS / "Core/API.swift").read_text(encoding="utf-8")
         demo = (IOS / "Core/Demo.swift").read_text(encoding="utf-8")
-        for path in set(re.findall(r'call\("(?:GET|POST)", "([a-z]+)', api)) - {"pairing", "push"}:  # only used when pairing / with push
+        for path in set(re.findall(r'call\("(?:GET|POST)", "([a-z]+)', api)) - {"pairing", "push", "steam"}:  # only when pairing / with push / while the PC is signed out of Steam
             self.assertIn(f'case "{path}"', demo)
         self.assertNotIn('"push"', demo)
 

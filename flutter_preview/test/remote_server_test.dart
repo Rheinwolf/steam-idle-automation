@@ -9,6 +9,10 @@ class _FakeBridge implements RemoteBridge {
   @override
   Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
 
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) =>
+      {'state': 'code', 'url': encrypted ? 'https://s.team/q/1/2' : ''};
+
   final List<String> actions = [];
 
   @override

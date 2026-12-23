@@ -14,6 +14,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_login.dart' show phoneLoginOptions;
 import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
 import 'protondb.dart';
@@ -173,6 +174,7 @@ class AppConfig {
     this.events,
     this.morning,
     this.push = const {},
+    this.phoneLogin = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -479,6 +481,9 @@ class AppConfig {
 
   /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
+
+  /// v4.4.6: Steam sign-in with the phone (see phone_login.dart; same keys as Python).
+  final Map<String, Object> phoneLogin;
 
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
@@ -960,6 +965,7 @@ class ConfigStore {
             events: EvOptions.fromConfig(raw),
             morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
+            phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

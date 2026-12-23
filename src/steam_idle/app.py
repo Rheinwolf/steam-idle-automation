@@ -82,6 +82,7 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
+from .phone_login_ui import PhoneLoginMixin
 from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
 from .morning_ui import MorningMixin
@@ -99,9 +100,10 @@ from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import handoff, login_pause, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
 
+POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
 RENEW_BRAKE_WINDOW = 600.0  # seconds
@@ -398,12 +400,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -442,7 +444,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -506,6 +508,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._push_init()
+        self._phone_login_init()
         self._tripwire_init()
         self._morning_init()
         self._spic_init()
@@ -581,6 +584,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._eta_lock = threading.Lock()
         self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._free_eta_last_tick: Optional[float] = None
+        self._free_login_wait = False     # v4.4.3: Free Packages waits for a new Steam sign-in
+        self._free_run_session: Optional[SteamWebSession] = None     # what the running claimer signs in with
+        self._early_renewal = login_pause.EarlyRenewal()
         self._free_eta_last_save = time.monotonic()
         self._free_scan_started_at = 0.0
         self._free_last_open_count = 0
@@ -1656,6 +1662,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_accounts_group(inner)
         self._build_events_group(inner)
         self._build_push_group(inner)
+        self._build_phone_login_group(inner)
         self._build_tripwire_group(inner)
         self._build_morning_group(inner)
         self._build_schedule_group(inner)
@@ -3055,6 +3062,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._maybe_run_free_watch()
         self._fl_tick()
         self._maybe_run_wishlist_check()
+        self._renew_login_early()
 
         # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
@@ -3068,7 +3076,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._activity_last_tick = None
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
-        if self.pipeline_active:
+        if self.pipeline_active and not self._free_login_wait:
             if self._free_eta_last_tick is not None:
                 dt = max(0.0, min(10.0, now - self._free_eta_last_tick))
                 with self._eta_lock:
@@ -4162,7 +4170,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                      "available": bool(session.is_configured or cfg.LOGIN_PROFILE_DIR.is_dir()),
                      "waiting": counts["waiting"], "claimed": counts["claimed"], "skipped": counts["skipped"],
                      "total": len(entries), "claimed_session": self._free_session_claimed,
-                     "pause_reason": "", "pause_until": None},
+                     "pause_reason": self.t("free_login_paused") if self._free_login_wait else "",
+                     "pause_until": None, "login": self.phone_login.state()},
             "steam_events": self._event_desk.status(),
             "tripwire": self._tripwire.status(),
             "active": active,
@@ -4256,6 +4265,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         pushed = self.phone_push.action(action) if self.phone_push is not None else None
         if pushed is not None:
             return pushed
+        signed = self.phone_login.action(action, body.get("encrypted") is True) if self.phone_login is not None else None
+        if signed is not None:
+            return signed
         if action == "playtime_start":
             if self.playtime_scheduler is None:
                 dll = self._dll()
@@ -4535,6 +4547,24 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._append_box_line(stamp, message)
 
     def _poll(self) -> None:
+        # A message box or dialog opened by one of the calls below holds this method until it is
+        # closed. The spare timer takes over meanwhile, otherwise the whole window waits (v4.4.3).
+        spare = self.root.after(POLL_SPARE_MS, self._poll)
+        try:
+            self._handle_events()
+        finally:
+            self._next_poll(spare)
+
+    def _next_poll(self, spare: str) -> None:
+        """Exactly one timer goes on: if the spare one already ran, it has its own successor."""
+        try:
+            if spare in self.root.tk.splitlist(self.root.tk.call("after", "info")):
+                self.root.after_cancel(spare)
+                self.root.after(200, self._poll)
+        except tk.TclError:
+            pass        # one of the calls closed the window
+
+    def _handle_events(self) -> None:
         try:
             while True:
                 kind, *data = self.events.get_nowait()
@@ -4588,7 +4618,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._append(self.t("steam_installed_log_hint"))
             self.status.set(message)
             self._render()
-        self.root.after(200, self._poll)
 
     def _update_playtime_mode_preview(self) -> None:
         if "playtime_mode_preview" not in self.vars:
@@ -4843,6 +4872,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._phone_login_apply()
         self._tripwire_apply()
         self._morning_apply()
         self._cli_apply()
@@ -8122,6 +8152,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         self.free_status_var.set(msg)
                     self.status.set(msg)
                     self._append(f"Free Packages: {msg}")
+                    if not res.remembered:
+                        self._append(self.t("free_login_not_kept"))
                 elif res.cancelled:
                     msg = self.t("free_mini_login_cancelled")
                     self.free_session_status.set(msg)
@@ -8143,19 +8175,27 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
 
-    def _restore_login_from_profile(self, renew: bool = False) -> None:
+    def _renew_login_early(self) -> None:
+        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
+        if self._login_active or self._account_busy:
+            return
+        if self._early_renewal.due(self.settings.free_steam_login_secure):
+            self._restore_login_from_profile(renew=True, early=True)
+
+    def _restore_login_from_profile(self, renew: bool = False, early: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.
 
         The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
         When the app starts without cookies (box "save" off, Credential Manager entry gone, other
         PC …) but that profile exists, the cookies are read from it silently in the background.
         Nothing is written to disk unless the user chose to save the cookies.
-        ``renew`` replaces an expired login the same way (v3.9.5, for the device list).
+        ``renew`` replaces an expired login the same way (v3.9.5, for the device list), ``early`` also
+        while Free Packages runs, which takes the new one over without stopping (v4.4.3).
         """
         s = self.settings
         if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
-        if self.pipeline_active:
+        if self.pipeline_active and not early:
             return      # v4.2.4: Free Packages went on after an update and gets the login itself
         expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
@@ -8163,7 +8203,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._login_active = True
         self._login_stop.clear()
         self._update_controls()
-        dlog_info("login", "no Steam cookies at start – trying to restore the login from the Mini-Browser profile")
+        dlog_info("login", "the Steam login ends soon – renewing it from the Mini-Browser profile" if early else
+                  "no Steam cookies at start – trying to restore the login from the Mini-Browser profile")
 
         def work() -> None:
             try:
@@ -8179,14 +8220,17 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if not res.ok:
                     dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
                     return
-                if (self.settings.free_sessionid and self.settings.free_steam_login_secure
-                        and self.settings.free_steam_login_secure != expired):
-                    return  # the user signed in by hand meanwhile
+                if self.settings.free_steam_login_secure != expired:
+                    return  # signed in by hand meanwhile, or another account
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
                 self._sync_log_secrets()
                 self.vars["free_sessionid"].set(res.sessionid)
                 self.vars["free_steam_login_secure"].set(res.steam_login_secure)
+                run = self._free_run_session if self.pipeline_active else None
+                if run is not None and run.steam_login_secure == expired:
+                    run.sessionid, run.steam_login_secure = res.sessionid, res.steam_login_secure
+                    run._opener = run._jar = None
                 if self.settings.free_save_cookies:
                     self._save_settings(self.settings)
                 badge = self.t("free_verify_ok", user=res.account_name)
@@ -12411,6 +12455,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._append(self.t("free_pipeline_started"))
 
         self.pipeline_active = True
+        self._free_run_session = session
         self.pipeline_stop.clear()
         self._ff_check_play(time.monotonic(), force=True)   # already playing? then wait from the start
         self._free_eta_last_tick = time.monotonic()
@@ -12504,6 +12549,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return in_order(pending)
 
         renew_times: list[float] = []
+        braked = ""         # text of the emergency brake once it was pulled
 
         def try_auto_renew_session() -> bool:
             """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present).
@@ -12512,13 +12558,14 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             expired session needs one renewal; dozens in a row mean Steam refuses something else
             (e.g. a blocked package answering HTTP 403), and looping would only hammer Steam.
             """
+            nonlocal braked
             if not cfg.LOGIN_PROFILE_DIR.is_dir() or stop.is_set():
                 return False
             now_m = time.monotonic()
             renew_times[:] = [ts for ts in renew_times if now_m - ts < RENEW_BRAKE_WINDOW]
             if len(renew_times) >= RENEW_BRAKE_MAX:
-                self.log(t("free_renew_brake", count=len(renew_times),
-                           minutes=int(RENEW_BRAKE_WINDOW // 60)))
+                braked = t("free_renew_brake", count=len(renew_times), minutes=int(RENEW_BRAKE_WINDOW // 60))
+                self.log(braked)
                 return False
             renew_times.append(now_m)
             self.log(t("free_auto_renew_trying"))
@@ -12553,7 +12600,50 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             ui(_apply_renewed)
             return True
 
-        auth_expired = False
+        def wait_for_login() -> bool:
+            """Only Free Packages pauses; it goes on by itself with the next working login (v4.4.3)."""
+            problems.note(problems.LOGIN)
+            if braked:
+                return False        # Steam refuses something else, a new sign-in would not help
+            text = t("free_login_paused")
+            self.log(text)
+
+            def tell() -> None:
+                self._free_login_wait = True
+                badge = t("free_session_expired_badge")
+                self.free_session_status.set(badge)
+                self._refresh_free_session_badge(badge)
+                self._tray_say(t("title"), text)
+                self.phone_login.needed()
+
+            def show() -> None:
+                self.free_card_vars["free_card_phase"].set(t("free_login_phase"))
+                if not self._login_active:
+                    self.free_status_var.set(text)
+
+            def accept(sessionid: str, secure: str) -> bool:
+                fresh = SteamWebSession(sessionid, secure)
+                ok, info = verify_session(fresh)
+                if ok:
+                    session.sessionid, session.steam_login_secure = fresh.sessionid, secure
+                    session._opener = session._jar = None
+                    badge = t("free_verify_ok", user=info)
+                    ui(lambda: (self.free_session_status.set(badge), self._refresh_free_session_badge(badge)))
+                return ok
+
+            ui(tell)
+            try:
+                back = login_pause.wait_for_login(
+                    stop, session.steam_login_secure, accept=accept, renew=try_auto_renew_session,
+                    current=lambda: (self.settings.free_sessionid, self.settings.free_steam_login_secure),
+                    online=internet_available, show=lambda: ui(show))
+            finally:
+                ui(lambda: setattr(self, "_free_login_wait", False))
+            if back:
+                self.log(t("free_login_back"))
+                set_phase(t("free_phase_claim", done=self._free_session_claimed), t("free_login_back"))
+            return back
+
         try:
             # Verify web session once upfront (and silently renew from Mini-Browser profile if expired!)
             if s.pipeline_claim:
@@ -12572,22 +12662,17 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     return
                 if not ok_sess and try_auto_renew_session():
                     ok_sess, sess_info = verify_session(session)
-                if not ok_sess:
-                    auth_expired = True
-                    msg = t("free_verify_fail", reason=sess_info)
-                    self.log(f"Free Packages: {msg}")
-                    ui(lambda m=msg: (
+                if ok_sess:
+                    ok_msg = t("free_verify_ok", user=sess_info)
+                    self.log(f"Free Packages: {ok_msg}")
+                    ui(lambda m=ok_msg: (
                         self.free_session_status.set(m),
                         self._refresh_free_session_badge(m),
-                        messagebox.showwarning(t("title"), t("free_auth_failed") + f"\n\n({sess_info})"),
                     ))
-                    return
-                ok_msg = t("free_verify_ok", user=sess_info)
-                self.log(f"Free Packages: {ok_msg}")
-                ui(lambda m=ok_msg: (
-                    self.free_session_status.set(m),
-                    self._refresh_free_session_badge(m),
-                ))
+                else:
+                    self.log(f"Free Packages: {t('free_verify_fail', reason=sess_info)}")
+                    if not wait_for_login():
+                        return
 
             loop_idx = 0
             carried = self._free_rest       # Steam's limit was already reached before the update
@@ -12790,16 +12875,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         self._render_free_table(force=True),
                     ))
                     if stats.auth_error:
-                        if try_auto_renew_session():
+                        if try_auto_renew_session() or wait_for_login():
                             restarted_after_cooldown = True
                             continue
-                        auth_expired = True
-                        problems.note(problems.LOGIN)
-                        self.log(t("free_auth_failed"))
-                        ui(lambda: (
-                            self.free_session_status.set(t("free_session_expired_badge")),
-                            self._refresh_free_session_badge(t("free_session_expired_badge")),
-                        ))
                         break
                     if stop.is_set():
                         break
@@ -12850,7 +12928,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 probe_interval = max(15, int(s.free_cooldown_probe_seconds))
                 next_probe_at = time.monotonic() + probe_interval
                 probe_attempt = 0
-                auth_failed_in_probe = False
 
                 self._free_rest = {"until": time.time() + max(0.0, next_claim_at - time.monotonic()),
                                    "reason": cooldown_reason, "window": window_wait}
@@ -12905,16 +12982,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         if outcome == "ready_retry":
                             break
                         if outcome == "auth_error":
-                            if try_auto_renew_session():
+                            if try_auto_renew_session() or wait_for_login():
                                 next_probe_at = time.monotonic() + 2.0
                                 continue
-                            auth_failed_in_probe = True
-                            auth_expired = True
-                            self.log(t("free_auth_failed"))
-                            ui(lambda: (
-                                self.free_session_status.set(t("free_session_expired_badge")),
-                                self._refresh_free_session_badge(t("free_session_expired_badge")),
-                            ))
+                            exhausted = True        # stopped, or the emergency brake
                             break
                         if outcome == "exhausted":
                             exhausted = True
@@ -12953,7 +13024,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     time.sleep(min(1.0, max(0.2, left)))
 
                 self._free_rest = None
-                if auth_failed_in_probe or exhausted:
+                if exhausted:
                     break
                 restarted_after_cooldown = True
         finally:
@@ -12973,12 +13044,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._free_rest = None
                 self._free_eta_last_tick = None
                 self._update_controls()
-                if auth_expired:
-                    phase = t("free_phase_auth_expired")
-                    msg = t("free_auth_failed")
-                elif stopped:
+                if stopped or braked:
                     phase = t("free_phase_stopped")
-                    msg = t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
+                    msg = braked or t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
                 else:
                     phase = t("free_phase_done")
                     msg = t("free_pipeline_finished", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
@@ -13637,6 +13705,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if self.phone_login is not None:
+            self.phone_login.stop()
         if self._event_desk is not None:
             self._event_desk.stop()
         if getattr(self, "card_farmer", None) is not None:
@@ -13913,6 +13983,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._tray_icon.set_menu(self._tray_menu(status))
         self._tray_icon.set_tooltip(f"{self.t('title')} – {tray_panel.summary_line(status, self.t)}")
 
+    def _tray_say(self, title: str, text: str) -> None:
+        """A note in the corner of the screen; unlike a message box nothing waits for it."""
+        if self._tray_icon is not None:
+            self._tray_icon.notify(title, text)
+
     def _tray_click(self, kind: str, x: int, y: int) -> None:
         if kind in ("double", "balloon"):
             self._show_from_tray()
@@ -14070,6 +14145,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._phone_login_apply()
         self._tripwire_apply()
         self._morning_apply()
         self._cli_apply()

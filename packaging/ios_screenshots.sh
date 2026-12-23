@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Pictures of the native iPhone app in the simulator, against the pretend PC (v4.4.8).
-#   packaging/ios_screenshots.sh <out folder> [languages, default "de en"]
+#   packaging/ios_screenshots.sh <out folder> [languages, default "de"]
 set -euo pipefail
-out="${1:?usage: ios_screenshots.sh <out folder> [languages]}"; langs="${2:-de en}"
+out="${1:?usage: ios_screenshots.sh <out folder> [languages]}"; langs="${2:-de}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$out"; out="$(cd "$out" && pwd)"
 source "$root/packaging/xcode_27.sh"
@@ -16,27 +16,35 @@ grep -E 'warning:' build.log | grep SIARemote/ | sort -u | head -30 || true
 app="build/shots/Build/Products/Debug-iphonesimulator/SIARemote.app"
 id=io.github.rheinwolf.steamidle.remote
 
-python3 "$root/mobile/tool/fake_pc.py" --port 18765 > "$out/fake_pc.log" 2>&1 & pc=$!
+python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
 trap 'kill $pc 2>/dev/null || true' EXIT
 xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in home playtime achievements free library rank tripwire events game/1245620 game/292030 start demo demo/library demo/game/900000001; do
+  for page in home home+ playtime achievements free library rank tripwire events game/1245620 game/1245620+ start demo demo/library demo/game/900000001; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
-    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE
+    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM
+    [ "${page%+}" = "$page" ] || export SIMCTL_CHILD_SIA_BOTTOM=1
     case "$page" in
       start) ;;
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
-      *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" ;;
+      *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;;
     esac
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
-    xcrun simctl io "$udid" screenshot "$out/$lang-${page//\//-}.png"
+    xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
+  # another app in front: now the Live Activity sits in the Dynamic Island
+  xcrun simctl launch "$udid" com.apple.Preferences || true
+  sleep 15
+  xcrun simctl io "$udid" screenshot "$out/$lang-island.png"
+  xcrun simctl spawn "$udid" log show --last 2m --style compact --predicate 'subsystem CONTAINS[c] "activitykit"' 2>/dev/null \
+    | grep -i steamidle | tail -15 | cut -c1-300 || true
+  xcrun simctl terminate "$udid" com.apple.Preferences || true
 done
 xcrun simctl shutdown "$udid" || true
 ls -l "$out"
