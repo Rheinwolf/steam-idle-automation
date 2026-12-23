@@ -132,6 +132,19 @@ def fetch_latest(mod: dict, timeout: float = 10.0,
     return parse_release(mod, data)
 
 
+def latest(mod: dict, settings: object = None, fetch: Callable[[dict], ModRelease] = fetch_latest) -> ModRelease:
+    """v4.5.7: :func:`fetch_latest`, but GitHub is only asked again when the kept answer is too old.
+
+    For the display. An installation asks GitHub itself, so that name and checksum are the ones of this moment.
+    """
+    from . import kept
+    known = kept.load_mod(mod["id"], ModRelease, kept.hours_for(settings, kept.MODS, kept.MODS_HOURS))
+    if known is None:
+        known = fetch(mod)
+        kept.save_mod(mod["id"], known)
+    return known
+
+
 def has_update(installed: str, latest: str) -> bool:
     return bool(installed) and updater.is_newer(latest, installed)
 

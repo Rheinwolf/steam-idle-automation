@@ -204,7 +204,8 @@ class AchievementsPage(GamePage):
         def work() -> av.WorkerResult:
             result = av.run_worker(d.appid, list_all=True, dll=d.dll, steam_path=d.s.steam_path)
             if result.rows and d.opts["achv_fetch_percent"]:
-                av.apply_percentages(result.rows, av.fetch_global_percentages(d.appid))
+                av.apply_percentages(result.rows, self.win.live.engine.extras.percentages(
+                    d.appid, d.s.ach_rates_days, av.fetch_global_percentages))
             return result
 
         self.run(self.t("achv_loading", name=d.name), work, lambda result: self.arrived(result, "achv_none"))

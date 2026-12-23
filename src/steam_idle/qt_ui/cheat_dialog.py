@@ -241,7 +241,7 @@ class CheatDialog(ToolDialog):
             for mod in mods if ask_github else ():
                 if mod["id"] not in known:
                     with contextlib.suppress(OSError, ValueError):
-                        found[mod["id"]] = game_mods.fetch_latest(mod)
+                        found[mod["id"]] = game_mods.latest(mod, self.s)
             return folder, self.defs.lock_reason(appid, folder), found
 
         def done(answer: Any) -> None:
@@ -617,7 +617,7 @@ class CheatDialog(ToolDialog):
         self._buttons()
 
         def work() -> game_mods.ModRelease:
-            chosen = release or game_mods.fetch_latest(mod)
+            chosen = game_mods.fetch_latest(mod)       # not the kept one: its checksum guards the file
             game_mods.run_setup(mod, chosen, folder, remove=remove)
             return chosen
 

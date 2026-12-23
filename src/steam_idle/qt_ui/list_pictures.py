@@ -1,5 +1,7 @@
 """The game pictures of the lists: finding them in the background, ready to paint.
 
+They all lie in the picture database (:mod:`steam_idle.store_pictures`), the same for every window.
+
 :class:`Pictures` belongs to the window. The list asks for a picture while painting and gets it
 at once or not at all. Files are read and made small outside the window thread: first those of the
 visible rows, then ahead for the whole library (v4.1.5). The internet is only asked when the list
@@ -16,7 +18,7 @@ from typing import Any, Callable, Iterable, Optional, Union
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QImage, QImageReader, QPixmap
 
-from .. import config as cfg, pictures as gp
+from .. import config as cfg, pictures as gp, store_pictures as sp
 from .rows import FIRST_DEMO_APPID
 
 RATIO = 460 / 215
@@ -44,7 +46,7 @@ def read_picture(source: Union[Path, bytes], size: QSize) -> QImage:
 
 
 class Reader:
-    """Reads cached picture files on its own thread, those on the screen first.
+    """Reads the pictures from the database on its own thread, those on the screen first.
 
     Up to v4.1.4 the thread that waits for downloads did this as well: one slow answer from Steam and the
     pictures lying on the disk had to wait with it.
@@ -52,9 +54,10 @@ class Reader:
     BATCH = 12
 
     def __init__(self, deliver: Callable[[int, list], None], missing: Callable[[list[int], bool], None],
-                 archive: Callable[[int], Optional[bytes]] = lambda _appid: None) -> None:
+                 archive: Callable[[int], Optional[bytes]] = lambda _appid: None,
+                 damaged: Optional[set[int]] = None) -> None:
         self._deliver, self._missing, self._archive = deliver, missing, archive
-        self.damaged: set[int] = set()               # in the archive, but not a picture
+        self.damaged = damaged if damaged is not None else set()     # in the database, but not a picture
         self._wake = threading.Condition()
         self._first: deque[int] = deque()            # on the screen
         self._fresh: deque[int] = deque()            # just downloaded
@@ -136,17 +139,18 @@ class Reader:
                 folder, generation, size = self._job
             made, gone = [], []
             for appid in batch:
-                file = folder / f"{appid}.jpg"
-                before = self._state(file)
-                image = read_picture(file, size)
-                if image.isNull():                   # v4.1.7: perhaps the archive of the whole store has it
-                    body = self._archive(appid) if appid not in self.damaged else None
-                    if body is not None:
-                        image = read_picture(body, size)
+                body = self._archive(appid) if appid not in self.damaged else None
+                image = read_picture(body, size) if body is not None else QImage()
+                if body is not None and image.isNull():
+                    self.damaged.add(appid)
+                if image.isNull():                   # a single file from before v4.5.7, not taken over yet?
+                    file = folder / f"{appid}.jpg"
+                    before = self._state(file)
+                    if before is not None:
+                        image = read_picture(file, size)
                         if image.isNull():
-                            self.damaged.add(appid)
+                            self._drop_damaged(file, before)
                 if image.isNull():
-                    self._drop_damaged(file, before)
                     gone.append(appid)
                 else:
                     made.append((appid, image))
@@ -169,15 +173,20 @@ class Pictures(QObject):
 
     def __init__(self, settings, log: Callable[[str], None], parent=None, opener=None,
                  archive: Any = None) -> None:
-        """``archive``: :class:`steam_idle.store_pictures.StorePictures`, asked when the folder has no file."""
+        """``archive``: :class:`steam_idle.store_pictures.StorePictures`, whose database keeps the pictures."""
         super().__init__(parent)
-        self._archive = archive
+        if archive is None:
+            alone = sp.Archive(Path(cfg.CACHE_DIR) / sp.FILE_NAME)
+            self._store = gp.Store(lambda: alone, Path(cfg.CACHE_DIR) / gp.FOLDER)
+            read = alone.read
+        else:
+            self._store, read = archive.lists(), archive.read
         self.settings, self._log, self._opener = settings, log, opener
         self._made: OrderedDict[int, QPixmap] = OrderedDict()
         self._size, self._ratio = QSize(56, 26), 1.0
         self._generation = 0                         # rises with the size: late pictures of the old size are dropped
         self._finder: Optional[gp.Finder] = None
-        self._reader = Reader(self._deliver, self._tell_gone, *((archive.read,) if archive is not None else ()))
+        self._reader = Reader(self._deliver, self._tell_gone, read, self._store.damaged)
         self._library: tuple[int, ...] = ()
         self._gaps: dict[int, None] = {}             # games of the library without a file
         self._ready.connect(self._keep, Qt.ConnectionType.QueuedConnection)
@@ -198,24 +207,20 @@ class Pictures(QObject):
 
     @property
     def store(self) -> gp.Store:
-        return self.finder.store
+        return self._store
 
     @property
     def finder(self) -> gp.Finder:
-        """Made at first use, and again when the cache folder moved."""
-        old = self._finder
-        if old is None or old.store.folder != Path(cfg.CACHE_DIR) / gp.FOLDER:
-            if old is not None:
-                old.close()
+        """Made at first use."""
+        if self._finder is None:
             extra = {"opener": self._opener} if self._opener else {}
-            self._finder = gp.Finder(gp.Store(cfg.CACHE_DIR), gp.options_from(self.settings), self.settings.sgdb_key,
+            self._finder = gp.Finder(self._store, gp.options_from(self.settings), self.settings.sgdb_key,
                                      self._reader.one_more, log=self._log, **extra)
-            if self._archive is not None:
-                self._finder.store.elsewhere = lambda a: a not in self._reader.damaged and self._archive.has(a)
         return self._finder
 
     def _job(self) -> tuple:
-        return self.finder.store.folder, self._generation, self._size * self._ratio
+        self._store.old_folder = Path(cfg.CACHE_DIR) / gp.FOLDER     # the caches can move while the app runs
+        return self._store.old_folder, self._generation, self._size * self._ratio
 
     def configure(self) -> None:
         """The settings changed."""
@@ -325,11 +330,11 @@ class Pictures(QObject):
         self._load_timer.start()
         self.changed.emit()
 
-    def clear(self) -> int:
-        count = self.store.clear()
+    def deleted(self) -> None:
+        """All pictures were deleted: show none that is only left in memory."""
+        self._store.damaged.clear()
         self._forget()
         self.changed.emit()
-        return count
 
     def stop(self) -> None:
         self._fill_timer.stop()

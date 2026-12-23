@@ -223,4 +223,5 @@ class StorePicturesMixin:
                                                                 size=describe_bytes(st.size)), parent=self.root):
             return
         self._spic_set(spic_on=False, spic_paused=False)
-        self._spic_work(self.store_pictures.delete, lambda _r: self._append(self.t("spic_deleted")))
+        self._spic_work(self.store_pictures.delete, lambda _r: (self._append(self.t("spic_deleted")),
+                                                                self._refresh_cache_overview()))

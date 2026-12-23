@@ -1,6 +1,7 @@
 """Game pictures: Steam's fixed address, its store details, then SteamGridDB (v4.1.1). No network."""
 import io
 import json
+import sqlite3
 import tempfile
 import time
 import unittest
@@ -8,7 +9,7 @@ import urllib.error
 import urllib.parse
 from pathlib import Path
 
-from steam_idle import config as cfg, pictures as gp, secret_box
+from steam_idle import config as cfg, pictures as gp, secret_box, store_pictures as sp
 from steam_idle.debug_log import _SENSITIVE_SETTINGS
 
 JPEG = b"\xff\xd8\xff" + b"x" * 400
@@ -54,7 +55,9 @@ class PicturesTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
-        self.store = gp.Store(self.dir)
+        self.archive = sp.Archive(self.dir / sp.FILE_NAME, clock=lambda: self.now)
+        self.addCleanup(self.archive.close)
+        self.store = gp.Store(lambda: self.archive, self.dir / gp.FOLDER)
         self.found, self.logged, self.now = [], [], 1_000_000.0
 
     def finder(self, net, key="", **options):
@@ -79,7 +82,7 @@ class PicturesTest(unittest.TestCase):
         net = FakeNet(fixed=JPEG)
         self.look(self.finder(net, KEY), 10, 20)
         self.assertEqual(sorted(self.found), [10, 20])
-        self.assertEqual(self.store.path(10).read_bytes(), JPEG)
+        self.assertEqual(self.archive.read(10), JPEG)
         self.assertEqual(len(net.asked), 2)
 
     def test_cached_picture_needs_no_network(self):
@@ -173,19 +176,49 @@ class PicturesTest(unittest.TestCase):
         self.assertFalse(self.store.has(20))
         self.assertFalse(gp.is_picture(JPEG[:3] + b"x" * (gp.MAX_BYTES + 1)))
 
-    def test_clear_only_takes_own_files(self):
+    def test_a_new_picture_ends_the_old_note(self):
+        self.store.save(10, PNG, "Ada")
+        self.assertEqual(self.store.note(10), {"src": "sgdb", "by": "Ada"})
         self.store.save(10, JPEG)
-        self.store.write_notes({10: {"src": "sgdb", "by": "Ada"}})
-        other = self.store.folder / "holiday.jpg"
-        other.write_bytes(JPEG)
-        self.assertEqual(self.store.clear(), 1)
-        self.assertEqual([p.name for p in self.store.folder.iterdir()], ["holiday.jpg"])
+        self.assertEqual((self.store.note(10), self.archive.read(10)), ({}, JPEG))
+
+    def test_single_files_of_before_count_until_they_are_taken_over(self):
+        old = self.dir / gp.FOLDER
+        old.mkdir()
+        (old / "10.jpg").write_bytes(JPEG)
+        self.assertTrue(self.store.has(10))
+        self.assertFalse(self.store.has(11))
+        self.store.damaged.add(10)                   # there, but not readable: fetched again ...
+        self.assertFalse(self.store.has(10))
+        self.store.save(10, JPEG)                    # ... and then fine
+        self.assertTrue(self.store.has(10))
+
+    def test_moving_database_is_left_alone(self):
+        self.archive.away = True
+        with self.assertRaises(OSError):
+            self.store.save(10, JPEG)
+        self.assertFalse(self.store.has(10))
+        self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_a_file_from_before_v457_has_no_notes(self):
+        con = sqlite3.connect(self.dir / sp.FILE_NAME)
+        con.executescript("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID;"
+                          "CREATE TABLE pics(appid INTEGER PRIMARY KEY, state INTEGER NOT NULL, size INTEGER NOT NULL, "
+                          "ver TEXT NOT NULL, at INTEGER NOT NULL, q INTEGER NOT NULL);"
+                          "CREATE TABLE data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL);")
+        con.execute("INSERT INTO data VALUES(10,?)", (JPEG,))
+        con.commit()
+        con.close()
+        self.assertEqual((self.store.note(10), self.store.has(10)), ({}, True))
 
     def test_notes_of_the_other_app_stay(self):
         self.store.note(1)
-        gp.Store(self.dir).write_notes({5: {"src": "none", "t": 1}})
-        self.store.write_notes({6: {"src": "none", "t": 1}})
-        self.assertEqual(set(json.loads((self.store.folder / gp.NOTES_FILE).read_text())), {"5", "6"})
+        other = sp.Archive(self.dir / sp.FILE_NAME)
+        self.addCleanup(other.close)
+        other.write_notes({5: {"src": "none", "t": 1, "at": "s"}})
+        self.store.write_notes({6: {"src": "none", "t": 1, "at": "s"}})
+        self.assertEqual([self.store.note(a).get("src") for a in (5, 6, 7)], ["none", "none", None])
+        self.assertEqual(self.store.forget_missing(), 2)
 
     def test_options(self):
         s = cfg.Settings()
@@ -207,15 +240,13 @@ class PicturesTest(unittest.TestCase):
 
     def test_pictures_move_with_the_cache_folder(self):
         src, dst = self.dir / "a", self.dir / "b"
-        store = gp.Store(src)
-        store.save(10, JPEG)
-        store.save(11, JPEG)
-        store.write_notes({11: {"src": "sgdb", "by": "Ada"}})
-        gp.Store(dst).save(10, PNG)
+        for folder, files in ((src, {"10.jpg": JPEG, "11.jpg": JPEG, "pictures.json": b"{}"}), (dst, {"10.jpg": PNG})):
+            (folder / gp.FOLDER).mkdir(parents=True)
+            for name, data in files.items():
+                (folder / gp.FOLDER / name).write_bytes(data)
         cfg._move_pictures(src / gp.FOLDER, dst / gp.FOLDER)
-        self.assertEqual(gp.Store(dst).path(10).read_bytes(), PNG)          # never overwritten
-        self.assertTrue(gp.Store(dst).has(11))
-        self.assertEqual(gp.Store(dst).note(11)["by"], "Ada")
+        self.assertEqual((dst / gp.FOLDER / "10.jpg").read_bytes(), PNG)    # never overwritten
+        self.assertEqual({f.name for f in (dst / gp.FOLDER).iterdir()}, {"10.jpg", "11.jpg", "pictures.json"})
 
 
 if __name__ == "__main__":
