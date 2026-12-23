@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 1.9.5 | Chasseur de classement sur la page des statistiques : temps de jeu total, compte à rebours en direct jusqu'au prochain objectif, titre personnel | ✅ |
 | 1.9.6 | Chaque matin un rapport sur le téléphone : heures, nouveaux jeux gratuits, succès et erreurs depuis la veille | ✅ |
 | 1.9.7 | Un bouton arrête tout, un second ferme aussi vraiment le programme | ✅ |
+| 1.9.8 | Bilan de l'année : le dossier du personnel de votre PC avec heures, services et certificat de travail, uniquement à partir de données enregistrées | ✅ |
 
 ## Communauté
 

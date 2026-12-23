@@ -50,6 +50,12 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 1.9.8) |
+| `review_ach_runs` | 开 | 年度回顾: 计入仅解锁成就的运行 (Python, 1.9.8) |
+| `review_names` | 开 | 年度回顾: 显示游戏名称（保存的图片中也显示） (Python, 1.9.8) |
+| `review_humor` | 开 | 年度回顾: 带点幽默的推荐信 (Python, 1.9.8) |
+| `review_animate` | 开 | 年度回顾: 页面和印章带动画 (Python, 1.9.8) |
+| `review_remind` | 开 | 年度回顾: 新年前后提醒 (Python, 1.9.8) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 开 | Python: 滑动手感: `direct` = 立即开始，柔和停下（推荐）, `soft` = 柔和开始，柔和停下 / 保留已绘制的行（滚动更流畅，推荐） (1.7.2) |
 | `row_numbers` | 开 | Python: 为游戏列表的行编号（仅供滚动时参考，不影响排序） (1.7.6) |
 | `test_appid` | 480 | 测试按钮使用的游戏 |

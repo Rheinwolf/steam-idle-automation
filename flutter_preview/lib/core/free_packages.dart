@@ -8,6 +8,7 @@ import 'claim_window.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'play_history.dart';
 import 'purchase_result.dart';
 import 'cache_store.dart';
 import 'safe_store.dart';
@@ -1012,6 +1013,7 @@ class FreePackagesService {
     bool countActivation = false,
   }) async {
     if (dataDir.isEmpty) return;
+    if (claimed && countActivation) PlayHistory.instance?.noteFree(pkg.subid > 0 ? pkg.subid : pkg.key);
     final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
     try {
       final map = <String, dynamic>{'appids': <int>[], 'subids': <int>[], 'skipped': <String, dynamic>{}};

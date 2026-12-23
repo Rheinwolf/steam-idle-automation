@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 1.9.5 | Ranglijstjager op de statistiekpagina: totale speeltijd, live aftellen tot het volgende doel, eigen rangtitel | ✅ |
 | 1.9.6 | Elke ochtend een rapport op je telefoon: uren, nieuwe gratis games, prestaties en fouten sinds gisteren | ✅ |
 | 1.9.7 | Eén knop stopt alles, een tweede sluit ook het programma echt af | ✅ |
+| 1.9.8 | Jaaroverzicht: het personeelsdossier van je pc met uren, diensten en getuigschrift, alleen uit vastgelegde gegevens | ✅ |
 
 ## Community
 

@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 1.9.5 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 1.9.6 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 | 1.9.7 | One button stops everything, a second one also closes the program for good | ✅ |
+| 1.9.8 | Year in review: your PC's personnel file with hours, shifts and a letter of reference, only from recorded data | ✅ |
 
 ## For developers
 

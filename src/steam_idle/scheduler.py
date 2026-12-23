@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing
+from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -612,6 +612,7 @@ class Job:
         )
         self._reader = threading.Thread(target=self._read, args=(on_line,), daemon=True)
         self._reader.start()
+        play_history.watch(self, play_history.ACH if achievements_only else play_history.IDLE)
 
     def _read(self, on_line) -> None:
         assert self.process.stdout is not None
@@ -726,6 +727,7 @@ class AdoptedJob(Job):
         self._offset = 0
         self._reader = threading.Thread(target=self._follow, args=(on_line,), daemon=True)
         self._reader.start()
+        play_history.watch(self, play_history.ACH if record.mode == MODE_ACHIEVEMENTS else play_history.IDLE)
 
     def _drain(self, on_line) -> None:
         lines, self._offset = handoff.read_out_lines(self.stop_file, self._offset)

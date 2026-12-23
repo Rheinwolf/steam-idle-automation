@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.9.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
+
 ## [1.9.7] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

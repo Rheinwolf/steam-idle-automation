@@ -62,8 +62,8 @@ class Case(unittest.TestCase):
 
     def fill(self, root, mark="mine"):
         for rel in ("config.json", "config.json.bak", "done.json", "eta_stats.json", "remote_tls_key.pem",
-                    "accounts/a/config.json", "steam_login_profile/Default/deep/er/Cookies", "steam_idle.log",
-                    "steam_idle.log.1", "cache/steam_cache.db", "cache/family.json", "cache/cover_cache/620.jpg",
+                    "play_history_2026.json", "accounts/a/config.json",
+                    "steam_login_profile/Default/deep/er/Cookies", "steam_idle.log", "steam_idle.log.1", "cache/steam_cache.db", "cache/family.json", "cache/cover_cache/620.jpg",
                     "savegames/620/2026-name.sav", "savegames/editor/1.bak", "screenshots/screenshots-2026.zip"):
             self.write(root / rel, json.dumps({"mark": mark, "rel": rel}))
 

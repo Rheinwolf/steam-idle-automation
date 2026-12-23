@@ -314,6 +314,7 @@ steam-idle serve playtime
 | 1.9.5 | İstatistik sayfasında sıralama avcısı: toplam oynama süresi, sonraki hedefe canlı geri sayım, kendi unvanın | ✅ |
 | 1.9.6 | Her sabah telefona bir rapor: dünden beri saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar | ✅ |
 | 1.9.7 | Bir düğme her şeyi durdurur, ikincisi programı da gerçekten kapatır | ✅ |
+| 1.9.8 | Yılın özeti: saatler, vardiyalar ve referans mektubuyla bilgisayarının personel dosyası, yalnızca kaydedilen verilerden | ✅ |
 
 ## Topluluk
 
