@@ -155,6 +155,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_count_steam` | activé | compter comme le profil Steam (1.0.9) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (1.1.9) |
 | `cache_dir` | vide | dossier dédié à tous les caches ; vide = `<dossier de données>\cache` (1.1.9) |
+| `log_dir` | vide | dossier propre aux journaux ; vide = dossier de données (1.8.3) |
+| `move_compare` | `content` | comparaison d'une copie déplacée : `content` (contenu) ou `size` (taille) (1.8.3) |
+| `move_originals` | `delete` | originaux après un déplacement : `delete` (supprimer) ou `keep` (garder) (1.8.3) |
 | `achievements_order` | `progress` | ordre |
 
 ## Free Packages

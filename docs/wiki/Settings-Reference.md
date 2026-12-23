@@ -155,6 +155,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_count_steam` | on | count like the Steam profile (1.0.9) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (1.1.9) |
 | `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (1.1.9) |
+| `log_dir` | empty | own folder for the log files; empty = data folder (1.8.3) |
+| `move_compare` | `content` | how a moved copy is compared: `content` or `size` (1.8.3) |
+| `move_originals` | `delete` | originals after a move: `delete` or `keep` (1.8.3) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

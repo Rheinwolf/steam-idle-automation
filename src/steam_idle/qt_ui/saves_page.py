@@ -15,9 +15,8 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, FlowLayout, FluentIcon as FIF, PrimaryPushButton, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton)
 
-from .. import game_cheats, ludusavi, save_browser, savegames
+from .. import config as cfg, game_cheats, ludusavi, save_browser, savegames
 from ..cleanup import steam_is_running
-from ..config import DATA_DIR
 from ..engine_catalog import num
 from ..save_tools import EDITOR_FOLDER, Saves, SaveTools, folder_of
 from ..storage import human_size
@@ -82,14 +81,14 @@ class SavesPanel(SidePanel):
     def value(self, key: str) -> Any:
         value = super().value(key)
         if key == "savegame_dir":
-            return value or str(DATA_DIR / "savegames")
+            return value or str(cfg.DATA_DIR / "savegames")
         if key == "savegame_ludusavi_url":
             return value or ludusavi.MANIFEST_URL
         return "; ".join(value) if key == "savegame_ludusavi_extra_roots" else value
 
     def change(self, key: str, value: Any) -> None:
         if key == "savegame_dir":
-            value = "" if not value or Path(value).expanduser() == DATA_DIR / "savegames" else value
+            value = "" if not value or Path(value).expanduser() == cfg.DATA_DIR / "savegames" else value
         elif key == "savegame_ludusavi_url":
             value = value if value.startswith("https://") and value != ludusavi.MANIFEST_URL else ""
         elif key == "savegame_ludusavi_extra_roots":

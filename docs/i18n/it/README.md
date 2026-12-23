@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 1.8.0 | Gli aggiornamenti automatici non aspettano più Free Packages, che poi riprende da dove era | ✅ |
 | 1.8.1 | Free Packages continua dopo un aggiornamento anche quando l'accesso a Steam non è salvato | ✅ |
 | 1.8.2 | Il tempo di gioco viene contato una sola volta: ore giuste dopo aggiornamento, stop e pausa | ✅ |
+| 1.8.3 | Tutte le cartelle in una panoramica: ognuna in un posto suo, copiata e confrontata in sicurezza | ✅ |
 
 ## Comunità
 

@@ -155,6 +155,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_count_steam` | an | zählen wie das Steam-Profil (1.0.9) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (1.1.9) |
 | `cache_dir` | leer | eigener Ordner für alle Caches; leer = `<Datenordner>\cache` (1.1.9) |
+| `log_dir` | leer | eigener Ordner für die Protokolldateien; leer = Datenordner (1.8.3) |
+| `move_compare` | `content` | wie eine verschobene Kopie verglichen wird: `content` (Inhalt) oder `size` (Größe) (1.8.3) |
+| `move_originals` | `delete` | Originale nach dem Verschieben: `delete` (löschen) oder `keep` (behalten) (1.8.3) |
 | `achievements_order` | `progress` | Reihenfolge |
 
 ## Free Packages

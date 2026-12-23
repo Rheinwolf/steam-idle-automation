@@ -155,6 +155,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_count_steam` | açık | Steam profili gibi say (1.0.9) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (1.1.9) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (1.1.9) |
+| `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (1.8.3) |
+| `move_compare` | `content` | taşınan kopya nasıl karşılaştırılır: `content` (içerik) veya `size` (boyut) (1.8.3) |
+| `move_originals` | `delete` | taşımadan sonra asıllar: `delete` (sil) veya `keep` (sakla) (1.8.3) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

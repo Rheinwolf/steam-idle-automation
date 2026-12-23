@@ -155,6 +155,9 @@
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (1.0.9) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (1.1.9) |
 | `cache_dir` | 空 | 全キャッシュ用の専用フォルダー。空 = `<データフォルダー>\cache` (1.1.9) |
+| `log_dir` | 空 | ログファイル用のフォルダー。空 = データフォルダー (1.8.3) |
+| `move_compare` | `content` | 移動したコピーの比較方法：`content`（内容）または `size`（サイズ） (1.8.3) |
+| `move_originals` | `delete` | 移動後の元ファイル：`delete`（削除）または `keep`（残す） (1.8.3) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

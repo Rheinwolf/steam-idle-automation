@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 1.8.0 | Las actualizaciones automáticas ya no esperan a Free Packages, que después sigue donde estaba | ✅ |
 | 1.8.1 | Free Packages también continúa tras una actualización cuando la sesión de Steam no está guardada | ✅ |
 | 1.8.2 | El tiempo de juego se cuenta una sola vez: horas correctas tras actualizar, detener o pausar | ✅ |
+| 1.8.3 | Todas las carpetas en una vista: mover cada una a su propio lugar, copiada y comparada con seguridad | ✅ |
 
 ## Comunidad
 

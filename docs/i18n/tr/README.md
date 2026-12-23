@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 1.8.0 | Otomatik güncellemeler artık Free Packages'ı beklemiyor; o da sonra kaldığı yerden devam ediyor | ✅ |
 | 1.8.1 | Free Packages, Steam oturumu kayıtlı değilken de güncellemeden sonra devam ediyor | ✅ |
 | 1.8.2 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
+| 1.8.3 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
 
 ## Topluluk
 

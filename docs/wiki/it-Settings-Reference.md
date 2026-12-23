@@ -155,6 +155,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_count_steam` | attivo | contare come il profilo Steam (1.0.9) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (1.1.9) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (1.1.9) |
+| `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (1.8.3) |
+| `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (1.8.3) |
+| `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (1.8.3) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

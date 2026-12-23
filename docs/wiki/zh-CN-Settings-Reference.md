@@ -155,6 +155,9 @@
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (1.0.9) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (1.1.9) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (1.1.9) |
+| `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (1.8.3) |
+| `move_compare` | `content` | 移动后的副本如何比较：`content`（内容）或 `size`（大小） (1.8.3) |
+| `move_originals` | `delete` | 移动后的原文件：`delete`（删除）或 `keep`（保留） (1.8.3) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages

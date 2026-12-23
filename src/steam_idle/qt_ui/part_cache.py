@@ -26,8 +26,7 @@ class CachePlace(Part):
     def build(self) -> None:
         t = self.t
         title = plain(t("cache_dir")).rstrip(":")
-        self.row(self.button("storage_browse", self._browse, FIF.FOLDER_ADD),
-                 self.button("cache_dir_default_btn", lambda: self.move_to("")),
+        self.row(self.button("fold_manage", lambda: self.page.open("folders"), FIF.FOLDER_ADD),
                  self.button("storage_open", self._open, FIF.FOLDER), title=title)
         self.path = self.note()
         self.note(t("cache_dir_hint"))
@@ -46,25 +45,6 @@ class CachePlace(Part):
     def _open(self) -> None:
         if cfg.check_cache_dir(str(cfg.CACHE_DIR)) is not None:
             show_path(self.win, cfg.CACHE_DIR)
-
-    def _browse(self) -> None:
-        folder = self.pick_folder("cache_dir", str(cfg.CACHE_DIR))
-        if folder:
-            self.move_to(folder)
-
-    def move_to(self, custom: str) -> None:
-        if custom and cfg.check_cache_dir(custom) is None:
-            self.done(self.t("cache_dir_refused", path=custom), error=True)
-            return
-        if cfg.resolve_cache_dir(custom) == cfg.CACHE_DIR and custom == self.s.cache_dir:
-            return
-        engine = self.win.live.engine
-        self.win.live.call(lambda: engine.move_cache(custom), self, self._moved)
-
-    def _moved(self, result: Any) -> None:
-        if isinstance(result, Exception):
-            tell(self.win, str(result), error=True)
-        self.page.sync()
 
     def keep(self, value: str) -> None:
         if value == self.s.cache_storage:

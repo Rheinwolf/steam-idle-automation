@@ -155,6 +155,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_count_steam` | wł. | liczyć jak profil Steam (1.0.9) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (1.1.9) |
 | `cache_dir` | puste | własny folder na wszystkie cache; puste = `<folder danych>\cache` (1.1.9) |
+| `log_dir` | puste | własny folder na dzienniki; puste = folder danych (1.8.3) |
+| `move_compare` | `content` | jak porównywana jest przeniesiona kopia: `content` (zawartość) lub `size` (rozmiar) (1.8.3) |
+| `move_originals` | `delete` | oryginały po przeniesieniu: `delete` (usuń) lub `keep` (zachowaj) (1.8.3) |
 | `achievements_order` | `progress` | kolejność |
 
 ## Free Packages

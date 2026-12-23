@@ -2,10 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'core/cache_dir.dart';
 import 'core/cache_manager.dart' show describeBytes;
 import 'core/eta.dart' show EtaEngine;
-import 'core/l10n.dart';
 import 'core/store_picture_texts.dart';
 import 'core/store_pictures.dart';
 import 'core/unlock_pacing.dart' show UnlockPacing;
@@ -82,7 +80,7 @@ class StorePicturesCard extends StatefulWidget {
 class _StorePicturesCardState extends State<StorePicturesCard> {
   bool _advanced = false, _busy = false;
   late final Map<String, TextEditingController> _text = {
-    for (final k in [...kStorePictureLimits.keys, 'spic_folder']) k: TextEditingController(text: '${widget.options[k]}'),
+    for (final k in kStorePictureLimits.keys) k: TextEditingController(text: '${widget.options[k]}'),
   };
 
   AppPalette get p => widget.palette;
@@ -107,13 +105,7 @@ class _StorePicturesCardState extends State<StorePicturesCard> {
   /// Text fields count when they are left or Enter is pressed.
   void _commit(String key) {
     final text = _text[key]!.text.trim();
-    final Object value = key == 'spic_folder' ? text : int.tryParse(text) ?? o[key]!;
-    if (key == 'spic_folder' && text.isNotEmpty && CacheDir.check(text) == null) {
-      widget.say(tr('{0} geht nicht als Cache-Ordner (Systemordner oder kein vollständiger Pfad). Der Cache-Ordner bleibt, wie er war. Nimm einen Ordner in deinem Benutzerordner, im Programmordner oder auf einem anderen Laufwerk.', [text]));
-      _text[key]!.text = '${o[key]}';
-      return;
-    }
-    final next = normalizeStorePictures({...o, key: value});
+    final next = normalizeStorePictures({...o, key: int.tryParse(text) ?? o[key]!});
     _text[key]!.text = '${next[key]}';
     if (next[key] != o[key]) widget.onChanged(next);
   }
@@ -182,14 +174,14 @@ class _StorePicturesCardState extends State<StorePicturesCard> {
         ),
       );
 
-  Widget _field(String key, {String? label}) => Focus(
+  Widget _field(String key) => Focus(
         onFocusChange: (has) => has ? null : _commit(key),
         child: TextField(
           key: ValueKey(key),
           controller: _text[key],
-          keyboardType: label == null ? TextInputType.number : TextInputType.text,
+          keyboardType: TextInputType.number,
           style: TextStyle(color: p.text, fontSize: 12.5),
-          decoration: InputDecoration(isDense: true, labelText: label),
+          decoration: const InputDecoration(isDense: true),
           onSubmitted: (_) => _commit(key),
         ),
       );
@@ -279,8 +271,6 @@ class _StorePicturesCardState extends State<StorePicturesCard> {
       ),
       _switch('pic_store_lists'),
       if (_advanced) ...[
-        _field('spic_folder', label: storePictureT('spic_folder')),
-        const SizedBox(height: 4),
         Text(widget.pictures.folder, style: muted),
         if (store) ...[
           for (final k in [...kStorePictureKinds, 'spic_soon']) _switch(k),

@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 1.8.0 | Automatic updates no longer wait for Free Packages, which carries on afterwards where it was | ✅ |
 | 1.8.1 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
 | 1.8.2 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
+| 1.8.3 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 
 ## For developers
 
