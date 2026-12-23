@@ -4,7 +4,7 @@ from __future__ import annotations
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Union
 
 from . import button_rows, inventory as inv, market as mk, market_window as mw
 
@@ -50,13 +50,15 @@ class InventoryTab(mw.MarketWindow):
             ("mk_col_kind", 100, lambda i: t("mk_kind_" + i.kind), None),
             ("mk_col_count", 60, lambda i: str(i.count), lambda i: i.count),
             ("mk_col_price", 110, lambda i: self._money(self._offer(i)), lambda i: self._offer(i) or -1),
+            ("mk_col_order", 110, lambda i: self._money(self._order(i)), lambda i: self._order(i) or -1),
             ("mk_col_net", 90, lambda i: self._money(self._net(i)), lambda i: self._net(i) or -1),
             ("inv_col_total", 90, lambda i: self._money(self._total(i)), lambda i: self._total(i) or -1),
             ("mk_col_gems", 80, lambda i: "–" if self._gems(i) is None else str(self._gems(i)),
              lambda i: self._gems(i) or -1),
             ("mk_col_state", 130, lambda i: t("inv_state_" + self._state(i)), None)), (
-            ("mk_load", self.load), ("mk_prices", self.load_prices), ("inv_sell_all", self.sell_all),
-            ("inv_sell_some", self.sell_some), ("inv_protect", self.protect), ("inv_never_game", self.never_sell),
+            ("mk_load", self.load), ("mk_prices", self.load_prices), ("mk_orders", self.load_orders),
+            ("inv_sell_all", self.sell_all), ("inv_sell_some", self.sell_some),
+            ("mk_sell_order", self.sell_order), ("inv_protect", self.protect), ("inv_never_game", self.never_sell),
             ("mk_grind", self.grind), ("mk_open_market", lambda: self._browse(
                 i.market_key for i in self.chosen("items"))), ("ss_export", self.export),
             ("mk_tab_badges", lambda: mw.open_market(self.app))), "inv_view_items")
@@ -164,6 +166,9 @@ class InventoryTab(mw.MarketWindow):
     def _net(self, item: mk.Item) -> Optional[int]:
         return self.desk.net_of(item) if self.desk is not None and item.marketable else None
 
+    def _order(self, item: mk.Item) -> Optional[int]:
+        return self.desk.highest_order(item.market_key) if self.desk is not None else None
+
     def _total(self, item: mk.Item) -> Optional[int]:
         net = self._net(item)
         return None if net is None else net * item.count
@@ -262,6 +267,10 @@ class InventoryTab(mw.MarketWindow):
         if (desk := self._need_desk()) is not None:
             desk.load_prices(self.chosen("items") or self.visible_items() or desk.items)
 
+    def load_orders(self) -> None:
+        if (desk := self._need_desk()) is not None:
+            desk.load_orders(self.chosen("items") or self.visible_items() or desk.items)
+
     def sell_all(self) -> None:
         if (desk := self._need_desk()) is not None:
             self._prepare(desk, desk.for_sale(self.visible_items()))
@@ -275,18 +284,30 @@ class InventoryTab(mw.MarketWindow):
         else:
             self._tell("mk_select_first")
 
+    def sell_order(self) -> None:
+        """At once to whoever pays the most, instead of waiting for a buyer."""
+        if (desk := self._need_desk()) is None:
+            return
+        if not (rows := self.picked()):
+            self._tell("mk_select_first")
+        elif self._selling_allowed():
+            desk.prepare_orders(rows)
+
     def _prepare(self, desk: inv.InventoryDesk, rows: list[mk.Item]) -> None:
         if not rows:
             self._tell("inv_nothing")
-            return
+        elif self._selling_allowed():
+            desk.prepare(rows)          # refresh() shows the finished plan
+
+    def _selling_allowed(self) -> bool:
         if not self.app.settings.market_sell_enabled:
             if not messagebox.askyesno(self.t("mk_plan_title"), self.t("inv_allow_ask"), default="no", parent=self.win):
-                return
+                return False
             self._keep("market_sell_enabled", True)
             self.controls["market_sell_enabled"].set(True)
-        desk.prepare(rows)          # refresh() shows the finished plan
+        return True
 
-    def confirm_sale(self, plan: mk.Plan) -> None:
+    def confirm_sale(self, plan: Union[mk.Plan, mk.PricePlan]) -> None:
         self._asking = True         # the lists may go on changing behind the question
         try:
             super().confirm_sale(plan)

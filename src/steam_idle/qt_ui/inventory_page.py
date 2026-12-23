@@ -9,7 +9,7 @@ import contextlib
 import io
 import webbrowser
 from pathlib import Path
-from typing import Any, Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional, Union
 
 from PySide6.QtCore import QTimer, Signal
 from PySide6.QtWidgets import (QApplication, QFileDialog, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget)
@@ -30,7 +30,8 @@ from .tool_dialogs import AMBER, GREY, show
 VIEWS = ("items", "games", "sold")
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
-                "price": "mk_col_price", "net": "mk_col_net", "total": "inv_col_total", "gems": "mk_col_gems",
+                "price": "mk_col_price", "order": "mk_col_order", "net": "mk_col_net",
+                "total": "inv_col_total", "gems": "mk_col_gems",
                 "state": "mk_col_state"}
 
 
@@ -269,6 +270,7 @@ class InventoryPage(QWidget):
                                     (FIF.MARKET, "mk_prices", self.load_prices, PushButton),
                                     (FIF.SHOPPING_CART, "inv_sell_all", self.sell_all, PrimaryPushButton),
                                     (FIF.SHOPPING_CART, "inv_sell_some", self.sell_some, PushButton),
+                                    (FIF.SPEED_HIGH, "mk_sell_order", self.sell_order, PushButton),
                                     (FIF.VPN, "inv_protect", self.protect, PushButton),
                                     (FIF.LEAF, "mk_grind", self.grind, PushButton)):
             btn = self._button(icon, key, fn, kind)
@@ -317,6 +319,9 @@ class InventoryPage(QWidget):
         price = self.desk.price_of(item) if self.desk is not None else None
         return price.lowest if price is not None else None
 
+    def _order(self, item: mk.Item) -> Optional[int]:
+        return self.desk.highest_order(item.market_key) if self.desk is not None else None
+
     def _state(self, item: mk.Item) -> str:
         return self.desk.state(item) if self.desk is not None else "locked"
 
@@ -343,6 +348,7 @@ class InventoryPage(QWidget):
                              width=110),
                 "count": dict(text=lambda i: str(i.count), width=66, key=lambda i: i.count, right=True),
                 "price": dict(text=lambda i: self.money(self._offer(i)), **cents(self._offer, 120)),
+                "order": dict(text=lambda i: self.money(self._order(i)), **cents(self._order, 120)),
                 "net": dict(text=lambda i: self.money(self._net(i)), **cents(self._net, 100)),
                 "total": dict(text=lambda i: self.money(total(i)), **cents(total, 100)),
                 "gems": dict(text=lambda i: "–" if gems(i) is None else str(gems(i)), **cents(gems, 80)),
@@ -550,6 +556,11 @@ class InventoryPage(QWidget):
             # chosen by hand: the kinds of "sell everything" do not matter, protection and limits still do
             self._prepare(desk, rows)
 
+    def sell_order(self) -> None:
+        """At once to whoever pays the most, instead of waiting for a buyer."""
+        if (desk := self._need_desk()) is not None and (rows := self._picked()) and self._selling_allowed():
+            desk.prepare_orders(rows)
+
     def _prepare(self, desk: inv.InventoryDesk, rows: list[mk.Item]) -> None:
         if not rows:
             tell(self.win, self.t("inv_nothing"), error=True)
@@ -563,18 +574,22 @@ class InventoryPage(QWidget):
             self.panel.change("market_sell_enabled", True)
         return True
 
-    def confirm_sale(self, plan: mk.Plan) -> None:
+    def confirm_sale(self, plan: Union[mk.Plan, mk.PricePlan]) -> None:
         desk = self.desk
         assert desk is not None
         head, rows = desk.preview(plan)
-        yes = plain(self.t("mk_plan_yes")) if plan.lines else ""
+        # new prices for own listings: the market window was closed before their list was ready
+        prices = isinstance(plan, mk.PricePlan)
+        yes = plain(self.t("mk_price_yes" if prices else "mk_plan_yes")) if plan.lines else ""
+        title = plain(self.t("mk_price_title" if prices else "mk_plan_title"))
         self._asking = True         # the lists may go on changing behind the question
         try:
-            said_yes = PlanDialog(self.win, plain(self.t("mk_plan_title")), head, rows, yes).exec()
+            said_yes = PlanDialog(self.win, title, head, rows, yes).exec()
         finally:
             self._asking = False
         if said_yes and plan.lines and desk is self.desk:
-            self._send(lambda: desk.sell(plan, confirmed=True))
+            self._send(lambda: desk.reprice(plan, confirmed=True) if isinstance(plan, mk.PricePlan) else
+                       desk.sell(plan, confirmed=True))
 
     def _send(self, fn: Callable[[], bool]) -> None:
         try:
@@ -645,6 +660,7 @@ class InventoryPage(QWidget):
         add(FIF.GLOBE, "mk_open_market", lambda: self._browse(i.market_key for i in rows))
         add(FIF.SHOPPING_CART, "mk_sell", lambda: self._prepare(self.desk, rows), idle)
         add(FIF.MARKET, "mk_prices", lambda: self.desk.load_prices(rows), idle)
+        add(FIF.PEOPLE, "mk_orders", lambda: self.desk.load_orders(rows), idle)
         menu.addSeparator()
         add(FIF.VPN, "inv_protect", lambda: self.toggle_protection(rows))
         add(FIF.REMOVE_FROM, "inv_never_game", lambda: self.never_sell({i.game_appid for i in rows}))

@@ -22,13 +22,13 @@ import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Optional
+from typing import Any, Callable, Iterable, Mapping, Optional, Union
 
 from . import market as mk, market_desk as md
 
 STATES = ("all", "sellable", "locked", "protected")
 DOUBLE_ACTIONS = ("market", "protect", "sell")
-COLUMNS = ("name", "game", "kind", "count", "price", "net", "total", "gems", "state")
+COLUMNS = ("name", "game", "kind", "count", "price", "order", "net", "total", "gems", "state")
 SHOWN = ("name", "game", "kind", "count", "net", "total", "state")      # what fits beside the panel
 
 DEFAULTS: dict[str, Any] = {
@@ -334,14 +334,14 @@ class InventoryDesk(md.MarketDesk):
 
     def progress(self) -> str:
         """How long the running work still takes, "" when nobody knows."""
-        pause = {"prices": "market_price_pause", "prepare": "market_price_pause", "sell": "market_sell_pause"}.get(
-            self.busy)
+        pause = {"prices": "market_price_pause", "orders": "market_price_pause", "prepare": "market_price_pause",
+                 "sell": "market_sell_pause", "reprice": "market_sell_pause"}.get(self.busy)
         left = minutes(self.total - self.done + 1, self.options[pause]) if pause and self.total > self.done else 0
         return self.t("inv_left", minutes=left) if left else ""
 
-    def preview(self, plan: mk.Plan) -> tuple[str, str]:
+    def preview(self, plan: Union[mk.Plan, mk.PricePlan]) -> tuple[str, str]:
         head, rows = super().preview(plan)
-        if plan.lines and not self.careful:
+        if isinstance(plan, mk.Plan) and plan.lines and not self.careful:
             time_needed = max(1, minutes(plan.pieces, self.options["market_sell_pause"]))
             head += "\n\n" + self.t("inv_plan_phone", minutes=time_needed)
         return head, rows

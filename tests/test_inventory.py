@@ -182,6 +182,28 @@ class DeskTest(unittest.TestCase):
         self.assertEqual([e["hash_name"] for e in desk.history()], ["730:Glove Case"] * 3)
         self.assertIn("3 pieces", desk.history_text(desk.history()))
 
+    def test_sells_to_the_buy_orders_of_the_right_game(self):
+        desk, client, _s = self.loaded(market_sell_enabled=True, market_order_min_percent=0)
+        cases = [i for i in desk.items if i.market_key == "730:Glove Case"]
+        desk.prepare_orders(cases)
+        desk.join()
+        self.assertEqual([x for x in client.sent if x[0] == "orders"], [("orders", "730:Glove Case")])
+        self.assertEqual(desk.highest_order("730:Glove Case"), 5)
+        plan = desk.take_plan()
+        self.assertTrue(plan.to_orders)
+        self.assertEqual([(x.price, x.assets) for x in plan.lines], [(5, ("901", "902"))])   # two are wanted
+
+    def test_opened_boosters_keep_the_game_items(self):
+        desk, _client, s = self.loaded(market_destroy_enabled=True)
+        pack = mk.Item("440-Pack Booster Pack", "Pack", "Game", 440, "booster", True, True, ("77",), 1)
+        desk.items.append(pack)
+        s.inventory_protect = [pack.market_key]
+        self.assertEqual(desk.unpack_plan([pack]), [])
+        s.inventory_protect = []
+        desk.unpack(desk.unpack_plan([pack]), confirmed=True)
+        desk.join()
+        self.assertEqual({i.app for i in desk.items}, {753, 730})
+
     def test_protection_holds_for_every_way(self):
         desk, _client, s = self.loaded(market_sell_enabled=True, market_destroy_enabled=True,
                                        inventory_protect=["730:Glove Case", "440-Red Spy"])
