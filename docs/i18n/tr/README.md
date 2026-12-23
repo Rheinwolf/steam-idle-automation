@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 4.4.4 | Sıralama avcısı klasik pencerede de var, her yerde aynı toplam süre, Steam sınırı kendi dilinde açıklanıyor | ✅ |
 | 4.4.5 | Çok daha az bellek: Steam kataloğu RAM'de yalnızca bir kez, isterseniz yalnızca etkin kısmı durur | ✅ |
 | 4.4.6 | Telefondan Steam girişi: tek dokunuş Steam uygulamasını açar, Free Packages devam eder | ✅ |
+| 4.4.7 | Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla | ✅ |
 
 ## Topluluk
 

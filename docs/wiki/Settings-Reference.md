@@ -33,6 +33,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
+| `start_order` | `staged` | `staged` = window and overview first, the rest one by one, `together` = everything at once (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
+| `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |

@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.7] – 2026-12-23
+
+### تحسين – النافذة أولاً ثم الباقي
+- بدء أسرع لبرنامج Python: النافذة والنظرة العامة والألعاب الجارية أولاً، والباقي بالتتابع.
+
 ## [4.4.6] – 2026-12-23
 
 ### جديد – تسجيل الدخول إلى Steam بالهاتف

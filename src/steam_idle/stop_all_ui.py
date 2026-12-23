@@ -242,6 +242,7 @@ class StopAllMixin:
             self._stop_marks[part] = self._stop_marks.get(part, 0) + 1
         for mode in WORKERS:
             if mode in parts:
+                self._start_wishes.pop(mode, None)      # a start that still waits for the library
                 if mode == "playtime":
                     self._start_after_prices, self._start_waits_for_prices = None, False
                 if forget:

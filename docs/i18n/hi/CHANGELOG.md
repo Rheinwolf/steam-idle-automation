@@ -9,6 +9,11 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.7] – 2026-12-23
+
+### बेहतर – पहले विंडो, बाकी बाद में
+- Python प्रोग्राम की तेज़ शुरुआत: पहले विंडो, अवलोकन और चल रहे गेम, बाकी एक-एक करके.
+
 ## [4.4.6] – 2026-12-23
 
 ### नया – फ़ोन से Steam साइन-इन

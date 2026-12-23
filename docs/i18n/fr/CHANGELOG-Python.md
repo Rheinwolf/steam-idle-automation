@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.4.7] – 2026-12-23
+
+### Amélioré – La fenêtre d'abord, le reste ensuite
+- **La fenêtre ne se fige plus après le démarrage :** la page des réglages, invisible, était construite à chaque démarrage et bloquait la fenêtre pendant la lecture de la bibliothèque. Cela se fait maintenant quand tu ouvres la page. Dans un test avec une bibliothèque de 8 secondes, le plus long blocage est passé de 8 secondes à une demi-seconde (Linux).
+- **L'un après l'autre :** les jeux en cours et l'aperçu passent d'abord. La connexion Steam, le catalogue Steam et la vérification du profil suivent un par un. La bibliothèque n'attend plus non plus jusqu'à 20 secondes le navigateur invisible qui renouvelle la connexion. Dans les réglages généraux, tu peux choisir *Tout en même temps* et régler les pauses.
+- **Corrigé – un démarrage juste avant une mise à jour était perdu :** si tu appuyais sur Démarrer et que le programme redémarrait pour une mise à jour pendant la lecture de la bibliothèque, la nouvelle version n'en savait rien. Maintenant, elle lance les jeux. Après une mise à jour, la bibliothèque est lue une fois au lieu de deux.
+- **Corrigé – la fenêtre fermée se termine vraiment :** sur un PC, le programme de la fenêtre classique restait en arrière-plan, invisible, après la fermeture et gardait 2 Go réservés pendant des heures. Il se termine maintenant juste après l'enregistrement, comme la nouvelle fenêtre.
+- **Tests :** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
 ## [4.4.6] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

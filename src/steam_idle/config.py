@@ -666,6 +666,10 @@ class Settings:
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
+    start_order: str = "staged"           # v4.4.7: "staged" = window and overview first, the rest after · "together"
+    start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
+    start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
+    start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
     tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
@@ -1472,10 +1476,13 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
-    from . import cache_manager, catalog_part
+    from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    settings.start_order = start_order.normalize_mode(settings.start_order)
+    for key in start_order.LIMITS:
+        setattr(settings, key, start_order.clamp(key, getattr(settings, key)))
     settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)
     settings.catalog_memory_auto_gb = catalog_part.clamp(
         settings.catalog_memory_auto_gb, catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, catalog_part.DEFAULT_AUTO_GB)

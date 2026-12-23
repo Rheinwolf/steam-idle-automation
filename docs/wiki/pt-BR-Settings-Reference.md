@@ -33,6 +33,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
 | `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
+| `start_order` | `staged` | `staged` = primeiro janela e visão geral, o resto um a um, `together` = tudo de uma vez (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: segundos de espera depois da visão geral (0–120) |
+| `start_pause_seconds` | `2` | `staged`: segundos entre duas partes (0–60) |
+| `start_limit_seconds` | `90` | `staged`: continuar sem a visão geral após estes segundos (10–600) |
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
 | `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |

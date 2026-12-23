@@ -81,6 +81,12 @@ class StorePageTest(unittest.TestCase):
         while time.monotonic() < end:
             self.app.processEvents()
 
+    def spin_until(self, ready, seconds=15.0):
+        """For answers of a thread: a busy computer needs longer than any fixed pause."""
+        end = time.monotonic() + seconds
+        while not ready() and time.monotonic() < end:
+            self.app.processEvents()
+
     def ids(self):
         return [h.appid for h in self.page.list.model.rows()]
 
@@ -127,7 +133,7 @@ class StorePageTest(unittest.TestCase):
         self.assertIn(self.win.t("ss_facts_open", n="1"), self.page.state.text())
         self.page.load_facts()
         self.assertEqual(self.page.facts_btn.text(), self.win.t("xt_stop"))
-        self.spin(0.4)
+        self.spin_until(lambda: self.ids() and self.page.facts_btn.text() != self.win.t("xt_stop"))
         self.assertEqual((asked, self.ids()), ([([], [10])], [10]))     # only the one that fits otherwise
         self.assertEqual(self.page.cells.proton(self.page.hits[0]), "Gold")
         self.assertEqual(self.page.facts_btn.text(), self.win.t("ss_facts_btn"))
