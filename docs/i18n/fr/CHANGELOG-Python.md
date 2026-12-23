@@ -14,13 +14,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests :** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **Tests :** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests :** +26 (`tests/test_rank_hunter.py`)
+- **Tests :** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 
