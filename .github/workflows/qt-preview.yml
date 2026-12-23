@@ -23,33 +23,8 @@ jobs:
           python-version: "3.12"
       - shell: bash
         env:
-          PYTHONPATH: src
+          PYTHONPATH: src;tests
         run: |
-          python - <<'PY'
-          import ctypes, time
-          from steam_idle import tray
-          def show(*a): print(*a, flush=True)
-          for wait in (0, 0.5, 3):
-              seen = []
-              icon = tray.TrayIcon("diag", None, lambda *a: None, lambda a: None)
-              real_add = icon._add_icon
-              def add(icon=icon, real_add=real_add):
-                  ok = real_add(); seen.append((round(time.monotonic(), 2), ok, icon.error)); return ok
-              icon._add_icon = add
-              t = time.monotonic()
-              show("start", icon.start(), icon.error, round(time.monotonic() - t, 2), "hwnd", icon._hwnd, "thread", icon._thread.is_alive())
-              def call(how, flags):
-                  ctypes.set_last_error(0); t = time.monotonic()
-                  r = icon._shell32.Shell_NotifyIconW(how, ctypes.byref(icon._nid(flags)))
-                  return r, ctypes.get_last_error(), round(time.monotonic() - t, 3)
-              tip = tray.NIF_TIP; full = tray.NIF_MESSAGE | tray.NIF_ICON | tray.NIF_TIP | tray.NIF_SHOWTIP
-              time.sleep(wait)
-              show("wait", wait, "modify", call(1, tip), "delete", call(2, 0), "modify after delete", call(1, tip))
-              t = time.monotonic(); icon.check()
-              for n in range(30):
-                  time.sleep(0.2)
-                  if n % 5 == 0: show("  after check", round(time.monotonic() - t, 1), call(1, tip), "tray thread", seen)
-              show("  add from here", call(0, full), "modify", call(1, tip))
-              icon.check(); time.sleep(1); show("  second check", seen, call(1, tip))
-              icon.stop(); show("  stopped", icon.running)
-          PY
+          echo "=== new"; python -m unittest -v test_window_tray.TrayTests 2>&1 | tail -30
+          sed -i 's/SteamIdleAutomationTray{next(self._numbers)}/SteamIdleAutomationTray/' src/steam_idle/tray.py
+          echo "=== old (one shared class)"; python -m unittest -v test_window_tray.TrayTests 2>&1 | tail -30
