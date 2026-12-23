@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.1.4] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
 ## [2.1.3] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

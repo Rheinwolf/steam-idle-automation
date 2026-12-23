@@ -495,6 +495,12 @@ class CatalogMixin:
         elif action == cm.ACTION_LUDUSAVI:
             if manual or s.savegame_ludusavi:
                 self.update_ludusavi()
+        elif action == cm.ACTION_LIBRARY:
+            self._load_library(lambda _games: self._retarget(), silent=not manual)
+        elif action == cm.ACTION_WISHLIST:
+            self.check_wishlist(manual)
+        elif action == cm.ACTION_PICTURES:
+            self._spawn("pictures-refresh", self.store_pictures.look_again)
         elif doc == "prices_cache" and manual:
             self.reload_prices()
         else:     # filled on demand: every entry is old now, the next use asks Steam again
@@ -503,7 +509,7 @@ class CatalogMixin:
         return ""
 
     def refresh_all_caches(self) -> int:
-        started = sum(1 for doc in cm.CACHES if not self.refresh_cache(doc))
+        started = sum(1 for doc in cm.TABLE if not self.refresh_cache(doc))
         self.log(self.t("cache_refreshed_all", n=started))
         return started
 

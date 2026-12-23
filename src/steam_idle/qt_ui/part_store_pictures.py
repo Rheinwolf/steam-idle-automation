@@ -22,7 +22,7 @@ class StorePicturesPart(Part):
         self.pause = self.button("spic_pause", lambda: self._set(spic_paused=True), FIF.PAUSE)
         self.go_on = self.button("spic_resume", lambda: self._set(spic_paused=False), FIF.PLAY)
         self.off = self.button("spic_stop", lambda: self._set(spic_on=False, spic_paused=False), FIF.CLOSE)
-        self.remove = self.button("spic_delete", self._delete, FIF.DELETE)
+        self.remove = self.button("spic_delete", self.delete, FIF.DELETE)
         self.row(self.start, self.pause, self.go_on, self.off, self.remove)
         self.bar = ProgressBar(self)
         self.bar.setRange(0, 1000)
@@ -102,7 +102,8 @@ class StorePicturesPart(Part):
         if cfg.check_cache_dir(str(self.archive.archive.path.parent)) is not None:
             show_path(self.win, self.archive.archive.path.parent)
 
-    def _delete(self) -> None:
+    def delete(self) -> None:
+        """All pictures of all lists, after a question. Also the "Delete" of the cache table."""
         st = self.archive.status
         if not ask(self.win, self.t("spic_delete_ask", files=num(self.t, st.files), size=describe_bytes(st.size)),
                    plain(self.t("spic_title"))):
@@ -117,5 +118,6 @@ class StorePicturesPart(Part):
                 tell(self.win, str(res), error=True)
             else:
                 self.done(self.t("spic_deleted"))
+            self.win.pictures.deleted()
 
         in_background(self, self.archive.delete, done)

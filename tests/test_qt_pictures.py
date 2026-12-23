@@ -124,20 +124,20 @@ class LibraryPicturesTest(unittest.TestCase):
         self.assertIn("Ada (SteamGridDB)", tip())
 
     def test_settings_block(self):
-        from steam_idle.qt_ui import settings_parts as sp
         self.pump(8, lambda: self.win.pictures.get(100) is not None)
         self.win.switchTo(self.win.settings_page)
-        self.win.settings_page.open("library")
-        part = self.win.settings_page.pages["library"].parts()["pictures"]
+        self.win.settings_page.open("cache")
+        part = self.win.settings_page.pages["cache"].parts()["pictures"]
         part.tick()
         self.pump(5, lambda: "1 pictures" in part.state.text())
         self.assertIn("1 pictures", part.state.text())
         self.win.pictures.finder.error = gp.ERR_KEY
         part.tick()
         self.assertIn("does not accept", part.problem.text())
-        with mock.patch.object(sp, "ask", return_value=True):
-            part._clear()
+        self.win.live.engine.store_pictures.delete()
+        self.win.pictures.deleted()
         self.assertFalse(self.win.pictures.store.has(100))
+        self.assertIsNone(self.win.pictures.get(100))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,12 @@
 
 दोनों प्रोग्राम एक ही संस्करण संख्या साझा करते हैं और एक ही रिलीज़ में आते हैं। जो संस्करण यहाँ नहीं है, उसमें इस प्रोग्राम में कोई बदलाव नहीं है।
 
+## [2.1.4] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
+
 ## [2.1.3] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

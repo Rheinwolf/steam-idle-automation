@@ -19,6 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 TitleLabel)
 
 from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
+from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
@@ -439,6 +440,8 @@ class OverviewPage(QWidget):
             else:
                 text = t("overall_text", percent=f"{view.fraction * 100:.1f}", done=number(view.done),
                          total=number(view.counted), all=number(len(view.rows)))
+            if snap.kept:
+                text += "  ·  " + t("kept_from", age=age_text(snap.kept))
             if snap.loading:
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)

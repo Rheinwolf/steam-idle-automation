@@ -15,7 +15,7 @@ from tkinter import messagebox, ttk
 from typing import Optional
 
 from . import account_switch as acc
-from . import autostart, family, price_target
+from . import autostart, family, kept, price_target
 from . import config as cfg
 from . import safe_store
 from .debug_log import dlog_warn
@@ -371,7 +371,7 @@ class AccountsMixin:
         price_target.clear()
         self.done = cfg.load_done()
         self.ach_done = cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
-        self.games = None
+        self.games, self.kept = None, kept.Library()
         self.session_hours, self.session_unlocked, self.session_ach_totals = {}, {}, {}
         self._realtime_claimed_games = {}
         self._store_userdata = None

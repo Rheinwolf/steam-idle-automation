@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 2.1.1 | Yeni oyun başına fiyatla ucuz oyun paketi araması; işaretli oyunlar birlikte Steam sepetine gider | ✅ |
 | 2.1.2 | Sıralama avcısında Steam Ladder: dünyadaki, bölgedeki ve ülkedeki yerin ve sırada kimi geçeceğin | ✅ |
 | 2.1.3 | Klasör taşıma: çubuk sürekli ilerler; pencereler programın olduğu yerde açılır; tüm değişiklik günlüğü çevrimdışı | ✅ |
+| 2.1.4 | Tüm pencereler için tek resim deposu; oyunlar, istek listesi, envanter ve fiyatlar açılışta hemen görünür; tüm önbellekler tek tabloda | ✅ |
 
 ## Topluluk
 

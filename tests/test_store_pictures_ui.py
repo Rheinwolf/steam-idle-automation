@@ -90,9 +90,9 @@ class QtTest(unittest.TestCase):
 
     def part(self):
         self.win.switchTo(self.win.settings_page)
-        self.win.settings_page.open("library")
+        self.win.settings_page.open("cache")
         self.pump(0.1)
-        return self.win.settings_page.pages["library"].parts()["store_pictures"]
+        return self.win.settings_page.pages["cache"].parts()["store_pictures"]
 
     def shown(self, part):
         return [n for n in ("start", "pause", "go_on", "off", "remove") if not getattr(part, n).isHidden()]
@@ -215,6 +215,9 @@ class ClassicTest(unittest.TestCase):
             def _save_settings(self, _s=None) -> None:
                 self.saves += 1
 
+            def _refresh_cache_overview(self) -> None:
+                self.table_read = True
+
             def turn(self, until) -> None:
                 end = time.monotonic() + 5
                 while time.monotonic() < end and not until():
@@ -255,6 +258,7 @@ class ClassicTest(unittest.TestCase):
             w._spic_buttons["delete"].invoke()
             w.turn(lambda: bool(w.lines))
         self.assertEqual(w.lines, [w.t("spic_deleted")])
+        self.assertTrue(w.table_read, "the pictures are a row of the cache table")
         self.assertFalse(s.spic_on or w.store_pictures.has(7))
 
 

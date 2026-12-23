@@ -21,6 +21,7 @@ class CacheDir {
     'protondb_cache.json',
     'ach_extras_cache.json',
     'changelog_cache.json',
+    'family.json',
     'steam_cache.db', // v1.3.1: all caches in one SQLite file (the .json names: left-overs)
   ];
 

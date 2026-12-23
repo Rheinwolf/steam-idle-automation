@@ -14,7 +14,8 @@
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam स्टोर डेटा के कैश; `free_cache.json` और `appdetails_cache.json` पढ़ने योग्य रूप में, हर पंक्ति में एक प्रविष्टि सहेजी जाती हैं (0.9.5) |
 | `steam_catalog.json` (1.1.9) | सभी कैश, अपने फ़ोल्डर में (डिफ़ॉल्ट `<डेटा फ़ोल्डर>\cache`, सेटिंग्स में बदला जा सकता है); 1.1.9 में नया: `steam_catalog.json` = Steam का हर ऐप उसकी उपलब्धि संख्या के साथ |
 | `steam_cache.db` (1.3.1) | कैश फ़ोल्डर की एक SQLite फ़ाइल में सभी कैश (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages खोज, स्टोर विवरण, कीमतें, टैग, लाइसेंस प्रकार); ऊपर के JSON कैश एक बार ले लिए जाते हैं और फिर हटा दिए जाते हैं। *सेटिंग्स → कैश प्रबंधन*: रीफ़्रेश, हटाएँ, JSON में निर्यात, सिर्फ़ मेमोरी |
-| `cover_cache/` (1.6.8) | गेम की तस्वीरें (Steam, SteamGridDB) |
+| `store_pictures.db` (2.1.4) | गेम की तस्वीरें (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | गेम सूची, Steam परिवार, विशलिस्ट, इन्वेंटरी, मार्केट कीमतें, ट्रेड बॉट का स्टॉक, मॉड के नए संस्करण |
 | `store_pictures.db` (1.7.4) | पूरे Steam स्टोर की तस्वीरें, केवल अगर आपने चालू किया हो |
 | `family.json` (1.6.9) | Steam परिवार: सदस्य, साझा गेम, आख़िरी बार खेला गया |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | बदलाव सूची, GitHub से लोड |

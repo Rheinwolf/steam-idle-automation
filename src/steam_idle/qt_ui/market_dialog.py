@@ -75,7 +75,7 @@ class MarketDialog(ToolDialog):
         self.refresh()
         if tab != "items":
             self.set_tab(tab)
-        elif not self.desk.items:
+        elif not self.desk.young("items"):
             self.desk.load()
 
     def _changed(self) -> None:
@@ -93,11 +93,11 @@ class MarketDialog(ToolDialog):
     def set_tab(self, name: str) -> None:
         self.tabs.setCurrentItem(name)
         self.stack.setCurrentIndex(TABS.index(name))
-        if name == "badges" and not self.desk.badges:
+        if name == "badges" and not self.desk.young("badges"):
             self.desk.load_badges()
-        elif name == "boosters" and not self.desk.boosters:
+        elif name == "boosters" and not self.desk.young("boosters"):
             self.desk.load_boosters()
-        elif name == "listings" and not self.desk.listings:
+        elif name == "listings" and not self.desk.young("listings"):
             self.desk.load_listings()
 
     # -- pages -------------------------------------------------------------------------------------

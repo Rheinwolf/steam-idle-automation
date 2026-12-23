@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 2.1.1 | Búsqueda de paquetes de juegos baratos con el precio por juego nuevo; los juegos marcados van juntos al carrito de Steam | ✅ |
 | 2.1.2 | Steam Ladder en el cazador de clasificaciones: tu puesto en el mundo, la región y el país, y a quién adelantarás después | ✅ |
 | 2.1.3 | Mover carpetas: la barra avanza siempre; las ventanas se abren donde está el programa; registro de cambios completo sin conexión | ✅ |
+| 2.1.4 | Un solo almacén de imágenes para todas las ventanas; juegos, lista de deseados, inventario y precios visibles al iniciar; todas las cachés en una tabla | ✅ |
 
 ## Comunidad
 

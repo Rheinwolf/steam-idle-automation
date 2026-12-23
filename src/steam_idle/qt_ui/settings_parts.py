@@ -150,7 +150,7 @@ class GamePictures(Part):
 
     def build(self) -> None:
         self.row(self.button("sgdb_get_key", lambda: webbrowser.open(pictures.KEY_PAGE), FIF.LINK),
-                 self.button("pic_retry_now", self._again, FIF.SYNC), self.button("pic_clear", self._clear, FIF.DELETE))
+                 self.button("pic_retry_now", self._again, FIF.SYNC))
         self.state = self.note()
         self.problem = self.note()
         self._counting = False
@@ -171,11 +171,6 @@ class GamePictures(Part):
     def _again(self) -> None:
         self.win.pictures.search_again()
         self.tick()
-
-    def _clear(self) -> None:
-        if ask(self.win, self.t("pic_clear") + "?", self.t("pic_title")):
-            self.win.pictures.clear()
-            self.tick()
 
 
 class RankKey(Part):

@@ -268,7 +268,7 @@ class CheatWindow:
             for m in mods:
                 if ask and m["id"] not in self.releases:
                     try:
-                        found[m["id"]] = game_mods.fetch_latest(m)
+                        found[m["id"]] = game_mods.latest(m, self.st)
                     except (OSError, ValueError):
                         pass
 
@@ -654,7 +654,7 @@ class CheatWindow:
 
         def work() -> None:
             try:
-                release = rel or game_mods.fetch_latest(mod)
+                release = game_mods.fetch_latest(mod)      # not the kept one: its checksum guards the file
                 self.releases[mod["id"]] = release
                 game_mods.run_setup(mod, release, folder, remove=remove)
                 msg = self.tx("m_removed") if remove else self.tx("m_done", key=mod["key"])

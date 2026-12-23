@@ -375,10 +375,20 @@ class PriceBook:
     def __init__(self, path: Path) -> None:
         self.path = path
         self._lock = threading.Lock()
-        raw = cache_store.load(path, {}) or {}
+        self._read()
+
+    def _read(self) -> None:
+        self._seen = cache_store.generation(self.path)
+        raw = cache_store.load(self.path, {}) or {}
         self.entries: dict[str, dict] = {k: v for k, v in (raw.get("prices") or {}).items() if isinstance(v, dict)}
 
+    def _look_again(self) -> None:
+        """The cache overview refreshed or deleted the prices: what was in memory does not come back."""
+        if self._seen != cache_store.generation(self.path):
+            self._read()
+
     def get(self, hash_name: str, currency: int, hours: float, now: Optional[float] = None) -> Optional[Price]:
+        self._look_again()
         e = self.entries.get(f"{currency}|{hash_name}")
         now = time.time() if now is None else now
         if e is None or "time" not in e or not 0 <= now - float(e["time"]) < hours * 3600:
@@ -391,6 +401,7 @@ class PriceBook:
                 {"lowest": price.lowest, "median": price.median, "volume": price.volume, "time": price.time})
 
     def orders(self, hash_name: str, currency: int, hours: float, now: Optional[float] = None) -> Optional[Orders]:
+        self._look_again()
         e = self.entries.get(f"{currency}|{hash_name}")
         now = time.time() if now is None else now
         if e is None or "orders_time" not in e or not 0 <= now - float(e["orders_time"]) < hours * 3600:

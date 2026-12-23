@@ -616,7 +616,7 @@ class MainWindow(FluentWindow):
 
     def games(self) -> list[Game]:
         engine = self.live.engine
-        return (engine.games or []) + engine.demo
+        return (engine.kept.games if engine.games is None else engine.games) + engine.demo
 
     def apply_mica(self) -> None:
         """Window background: Mica glass, or the two colours of the chosen design."""

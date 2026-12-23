@@ -14,7 +14,8 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(0.9.5) |
 | `steam_catalog.json` (1.1.9) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。1.1.9 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
 | `steam_cache.db` (1.3.1) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
-| `cover_cache/` (1.6.8) | ゲーム画像 (Steam, SteamGridDB) |
+| `store_pictures.db` (2.1.4) | ゲーム画像 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | ゲーム一覧, Steamファミリー, ウィッシュリスト, インベントリ, マーケット価格, トレードボットの在庫, MODの最新バージョン |
 | `store_pictures.db` (1.7.4) | Steamストア全体の画像（オンにした場合のみ） |
 | `family.json` (1.6.9) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | 変更履歴, GitHub から読み込み |

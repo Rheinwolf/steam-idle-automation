@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/account_switch.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/debug_log.dart';
@@ -205,7 +206,10 @@ void main() {
   group('cache', () {
     late Directory dir;
     setUp(() => dir = Directory.systemTemp.createTempSync('family'));
-    tearDown(() => dir.deleteSync(recursive: true));
+    tearDown(() {
+      CacheStore.closeAll(); // Windows does not delete an open database
+      dir.deleteSync(recursive: true);
+    });
 
     Future<(String, FamilyShare?)> go(FakeSteam steam, [double after = 0, Object? options]) {
       Family.reader = steam.reader;
@@ -223,7 +227,9 @@ void main() {
       expect(steam.asked.length, once * 2);
       await go(steam, 25 * 3600);
       expect(steam.asked.length, once * 3);
-      expect(File('${dir.path}/$kFamilyFile').readAsStringSync(), isNot(contains(token)));
+      final kept = CacheStore.load('${dir.path}/$kFamilyFile');
+      expect(kept, isNotNull);
+      expect(jsonEncode(kept), isNot(contains(token)));
     });
 
     test('an error keeps the family and waits ten minutes', () async {
@@ -246,6 +252,7 @@ void main() {
       expect(alone.asked.length, 1);
       expect(await go(FakeSteam(), 0, {'family_enabled': false}), (FamState.off, null));
       for (final text in ['{', '[]', '{"version": 1, "steam_id": "$me", "fetched": ${now.toInt()}, "apps": 3}']) {
+        CacheStore.delete('${dir.path}/$kFamilyFile');
         File('${dir.path}/$kFamilyFile').writeAsStringSync(text);
         expect((await go(FakeSteam())).$1, FamState.member, reason: text);
       }

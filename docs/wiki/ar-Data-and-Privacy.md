@@ -14,7 +14,8 @@
 | `free_cache.json` و`appdetails_cache.json` و`license_kinds_cache.json` و`store_tags_cache.json` و`prices_cache.json` | ذاكرات مؤقتة لبيانات متجر Steam؛ يُحفظ `free_cache.json` و`appdetails_cache.json` بشكل مقروء، إدخال واحد في كل سطر (0.9.5) |
 | `steam_catalog.json` (1.1.9) | كل الذاكرات المؤقتة، في مجلد خاص (الافتراضي `<مجلد البيانات>\cache`، قابل للتغيير في الإعدادات)؛ جديد في 1.1.9: `steam_catalog.json` = كل تطبيق على Steam مع عدد إنجازاته |
 | `steam_cache.db` (1.3.1) | كل ذاكرات التخزين المؤقت في ملف SQLite واحد داخل مجلد الذاكرة المؤقتة (الكتالوج، فحص الملف الشخصي، بحث Free Packages، تفاصيل المتجر، الأسعار، الوسوم، أنواع التراخيص)؛ تُستورد ملفات JSON أعلاه مرة واحدة ثم تُحذف. *الإعدادات ← إدارة الذاكرة المؤقتة*: تحديث، حذف، تصدير JSON، الذاكرة فقط |
-| `cover_cache/` (1.6.8) | صور الألعاب (Steam, SteamGridDB) |
+| `store_pictures.db` (2.1.4) | صور الألعاب (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | قائمة الألعاب, عائلة Steam, قائمة الرغبات, المخزون, أسعار السوق, مخزون روبوت التبادل, أحدث إصدارات المودات |
 | `store_pictures.db` (1.7.4) | صور متجر Steam كاملًا، فقط إذا فعّلتها |
 | `family.json` (1.6.9) | عائلة Steam: الأعضاء والألعاب المشتركة وآخر لعب |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | سجل التغييرات, يُحمَّل من GitHub |

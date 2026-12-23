@@ -94,7 +94,7 @@ class CacheTable(Part):
         self.table = TableWidget(self)
         ClickAway(self.table)
         self.table.setColumnCount(len(self.COLUMNS))
-        self.table.setRowCount(len(cm.CACHES))
+        self.table.setRowCount(len(cm.TABLE))
         self.table.setHorizontalHeaderLabels([plain(t("cache_col_" + c)) for c in self.COLUMNS])
         self.table.verticalHeader().hide()
         self.table.setWordWrap(False)
@@ -105,19 +105,20 @@ class CacheTable(Part):
         for col, width in enumerate((190, 84, 84, 96)):
             head.resizeSection(col, width)
         head.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
-        for row, doc in enumerate(cm.CACHES):
+        for row, doc in enumerate(cm.TABLE):
             for col in range(len(self.COLUMNS)):
                 item = QTableWidgetItem(plain(t("cache_name_" + doc)) if col == 0 else "–")
                 if col in (1, 2):
                     item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.table.setItem(row, col, item)
-        self.table.setMinimumHeight(len(cm.CACHES) * 38 + 48)
+        self.table.setMinimumHeight(len(cm.TABLE) * 38 + 48)
         self.table.setAccessibleName(plain(t("cache_sec_table")))
         self.table.itemSelectionChanged.connect(self._selected)
         self.lay.addWidget(self.table)
         self.about = self.note()
         self.refresh = self.button("cache_refresh_btn", self._refresh, FIF.SYNC)
-        self.row(self.refresh, self.button("cache_export_btn", self._export, FIF.SAVE),
+        self.export = self.button("cache_export_btn", self._export, FIF.SAVE)
+        self.row(self.refresh, self.export,
                  self.button("cache_delete_btn", self._delete, FIF.DELETE))
         self.row(self.button("cache_refresh_all_btn", self._refresh_all, FIF.SYNC),
                  self.button("cache_delete_all_btn", self._delete_all, FIF.DELETE))
@@ -139,7 +140,7 @@ class CacheTable(Part):
 
     @property
     def doc(self) -> str:
-        return cm.CACHES[max(0, self.table.currentRow())]
+        return cm.TABLE[max(0, self.table.currentRow())]
 
     def rule_text(self, doc: str) -> str:
         t, rule = self.t, cm.rule_for(self.s.cache_refresh, doc)
@@ -163,7 +164,7 @@ class CacheTable(Part):
 
     def reload(self) -> None:
         self._wait = 0
-        for row, doc in enumerate(cm.CACHES):
+        for row, doc in enumerate(cm.TABLE):
             text = self.rule_text(doc)
             self.table.item(row, 4).setText(text)
             self.table.item(row, 4).setToolTip(text)
@@ -172,7 +173,13 @@ class CacheTable(Part):
             return
         self._reading = True
         folder, busy = cfg.CACHE_DIR, self.win.live.engine.cache_busy()
-        in_background(self, lambda: (cache_store.info(folder), cache_store.file_size(folder),
+        pictures = self.win.live.engine.store_pictures
+
+        def info() -> dict:
+            row = pictures.overview()
+            return {**cache_store.info(folder), **({cm.PICTURES: row} if row else {})}
+
+        in_background(self, lambda: (info(), cache_store.file_size(folder),
                                      cache_store.legacy_json_files(folder, [d + ".json" for d in cm.CACHES]), busy),
                       self._show)
 
@@ -183,7 +190,7 @@ class CacheTable(Part):
             return
         info, size, legacy, busy = ({}, 0, [], {}) if isinstance(result, Exception) else result
         t = self.t
-        for row, doc in enumerate(cm.CACHES):
+        for row, doc in enumerate(cm.TABLE):
             data = info.get(doc)
             texts = ("–", "–", "–") if not data else (
                 f"{int(data.get('rows', 0)):,}", cm.describe_bytes(int(data.get("bytes", 0))),
@@ -209,10 +216,15 @@ class CacheTable(Part):
         self.every.setValue(rule.every)
         for w in (self.unit, self.every):
             w.blockSignals(False)
-        self.every.setEnabled(rule.unit in cm.UNIT_SECONDS)
+        inside = doc in cm.CACHES           # the pictures have a file and rules of their own, just below
+        self.unit.setEnabled(inside)
+        self.every.setEnabled(inside and rule.unit in cm.UNIT_SECONDS)
+        self.export.setEnabled(inside)
 
     # -- changing --------------------------------------------------------------------------
     def _rule_changed(self) -> None:
+        if self.doc not in cm.CACHES:
+            return
         rule = cm.normalize_rule({"unit": cm.UNITS[max(0, self.unit.currentIndex())], "every": self.every.value()})
         rules = cm.normalize_rules({**self.s.cache_refresh, self.doc: rule.to_json()})
         if rules != self.s.cache_refresh:
@@ -258,6 +270,9 @@ class CacheTable(Part):
         self.win.live.call(engine.save_caches, self, saved)
 
     def _delete(self) -> None:
+        if self.doc == cm.PICTURES:         # asks with the size and tells the lists
+            self.page.group_page("cache").parts()["store_pictures"].delete()
+            return
         doc, name = self.doc, plain(self.t("cache_name_" + self.doc))
         if ask(self.win, self.t("cache_delete_confirm", name=name)):
             self._empty([doc], lambda _n: self.t("cache_deleted", name=name))

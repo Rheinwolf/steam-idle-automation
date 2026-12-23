@@ -62,7 +62,7 @@ class _MarketDialogState extends State<MarketDialog> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_tab != 'items') {
         _setTab(_tab);
-      } else if (desk.items.isEmpty) {
+      } else if (!desk.young('items')) {
         desk.load();
       }
     });
@@ -95,9 +95,9 @@ class _MarketDialogState extends State<MarketDialog> {
       _tab = name;
       _hint = '';
     });
-    if (name == 'badges' && desk.badges.isEmpty) desk.loadBadges();
-    if (name == 'boosters' && desk.boosters.isEmpty) desk.loadBoosters();
-    if (name == 'listings' && desk.listings.isEmpty) desk.loadListings();
+    if (name == 'badges' && !desk.young('badges')) desk.loadBadges();
+    if (name == 'boosters' && !desk.young('boosters')) desk.loadBoosters();
+    if (name == 'listings' && !desk.young('listings')) desk.loadListings();
   }
 
   List<MarketItem> get _chosen => [for (final i in desk.items) if (_items.contains(i.key)) i];

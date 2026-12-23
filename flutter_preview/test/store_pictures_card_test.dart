@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/cache_dir.dart';
 import 'package:steam_idle_preview/core/cover_cache.dart';
+import 'package:steam_idle_preview/core/picture_finder.dart';
 import 'package:steam_idle_preview/core/store_picture_texts.dart';
 import 'package:steam_idle_preview/core/store_pictures.dart';
 import 'package:steam_idle_preview/store_pictures_card.dart';
@@ -24,6 +25,19 @@ class _Pictures extends StorePictures {
   Future<PicEstimate> estimate() async => answer;
   @override
   Future<void> delete() async => deleted++;
+}
+
+class _Stock implements PictureStock {
+  _Stock(this.answer);
+  final Uint8List? Function(int appid) answer;
+  @override
+  Future<Uint8List?> read(int appid) async => answer(appid);
+  @override
+  dynamic noSuchMethod(Invocation i) => throw StateError('${i.memberName}: nothing is kept with the mode "off"');
+  @override
+  int get notesVersion => 0;
+  @override
+  Future<Map<int, Map<String, Object>>> notes() async => {};
 }
 
 void main() {
@@ -127,30 +141,30 @@ void main() {
     final picture = Uint8List(1000);
     var loads = 0, online = true;
     covers
-      ..configure(dataDir: dir.path, mode: CoverCache.modeOff)
+      ..configure(mode: CoverCache.modeOff)
       ..fetchOverride = (uri, headers) async {
         loads++;
         if (!online) throw const SocketException('offline');
         return (status: 200, body: Uint8List(2000));
       }
-      ..archive = (appid) async => appid < 1000 ? picture : null;
+      ..stock = _Stock((appid) => appid < 1000 ? picture : null);
     addTearDown(() => covers
       ..fetchOverride = null
-      ..archive = null
+      ..stock = null
       ..setMemory(256));
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    expect((await covers.fetch(7, isOwned: false)).bytes, picture);
+    expect((await covers.fetch(7, isOwned: false)), picture);
     expect(loads, 0);
-    expect((await covers.fetch(5000, isOwned: false)).bytes!.length, 2000);
+    expect((await covers.fetch(5000, isOwned: false))!.length, 2000);
     expect(loads, 1);
-    expect((await covers.fetch(7, isOwned: false, forceRefresh: true)).bytes!.length, 2000, reason: 'asked for a new one');
+    expect((await covers.fetch(7, isOwned: false, forceRefresh: true))!.length, 2000, reason: 'asked for a new one');
     online = false;
-    expect((await covers.fetch(8, isOwned: false, forceRefresh: true)).bytes, picture, reason: 'offline: what is there');
+    expect((await covers.fetch(8, isOwned: false, forceRefresh: true)), picture, reason: 'offline: what is there');
 
     covers.setMemory(8); // two of them for files
     for (var i = 10; i < 900; i++) {
-      covers.archive = (_) async => Uint8List(10000);
+      covers.stock = _Stock((_) => Uint8List(10000));
       await covers.fetch(i, isOwned: false);
     }
     expect(covers.getCachedBytesSync(899), isNotNull);
