@@ -35,6 +35,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            load_claimed, load_free_cache, no_free_sub_detail, resolve_free_subid, rewalk_free_searches,
                            save_claimed, save_free_cache, scan_sort_for, sort_free_items, sort_view_entries,
                            stream_all_kinds)
+from .give_way import breathe
 from .library import Game, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo
 from .store_userdata import AppDetailsCache, UserData, list_filter_reason
 
@@ -448,6 +449,8 @@ class FreeEngine(ClaimMixin):
             if item.key in seen:
                 continue
             seen.add(item.key)
+            if len(seen) % 64 == 0:
+                breathe()
             code, detail = self._classify(item, states.get(item.key), owned_apps, owned_subs, hist)
             groups[place.get(code, "active")].append((item, code, detail))
         entries = groups["active"] + groups["open"] + groups["done"] + groups["owned"]
