@@ -87,7 +87,7 @@ Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazu
 
 Braucht Free Packages eine neue Anmeldung, öffnet ein Tipp in der Handy-App die offizielle Steam-App und du bestätigst dort. Kein Passwort läuft durch dieses Programm. Braucht die verschlüsselte Handy-Fernbedienung.
 
-- **Ein Tipp statt ein Gang zum PC:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp öffnet die offizielle Steam-App, du bestätigst dort, und Free Packages macht da weiter, wo es stehen geblieben ist.
+- **Ein Tipp statt einem Gang zum PC:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp öffnet die offizielle Steam-App, du bestätigst dort, und Free Packages macht da weiter, wo es stehen geblieben ist.
 - **Dein Passwort bleibt bei Steam:** Es läuft nie durch dieses Programm. Der Link geht nur über die verschlüsselte Verbindung ans Handy, nie über ntfy und nie ins Protokoll. Bestätige nur, wenn du gerade selbst getippt hast.
 - **Erneuert sich selbst:** Der PC merkt sich die bestätigte Anmeldung verschlüsselt mit AES-256 und erneuert sie ohne Browser. Das lässt sich abschalten. Einstellbar sind auch die Meldung ans Handy, die Wartezeit und der Name, den Steam anzeigt.
 - **Ehrlich gesagt:** Den Link bei Steam zu holen wurde echt getestet. Alles nach der Bestätigung lief bisher nur gegen ein nachgebautes Steam.

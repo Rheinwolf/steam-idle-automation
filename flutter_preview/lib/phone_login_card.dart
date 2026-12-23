@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/phone_login.dart';
 import 'theme.dart';
 
-/// v4.4.6, settings card 21: who may sign in to Steam from the phone, and how long the PC waits for it.
+/// v4.4.6, settings card 24: who may sign in to Steam from the phone, and how long the PC waits for it.
 class PhoneLoginCard extends StatefulWidget {
   const PhoneLoginCard({super.key, required this.palette, required this.login});
   final AppPalette palette;

@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.6] – 2026-12-23
+
+### Nowość – Logowanie do Steam przez telefon
+- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
+- **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
+- **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
+
 ## [4.4.5] – 2026-12-23
 
 ### Ulepszone – Mniej pamięci

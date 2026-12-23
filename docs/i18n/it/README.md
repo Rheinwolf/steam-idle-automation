@@ -319,6 +319,7 @@ steam-idle serve playtime
 | 4.4.3 | L'accesso a Steam si rinnova in tempo; se scade, aspetta solo Free Packages | ✅ |
 | 4.4.4 | Cacciatore di classifica anche nella finestra classica, un solo tempo di gioco totale ovunque, il limite di Steam spiegato nella tua lingua | ✅ |
 | 4.4.5 | Molta meno memoria: il catalogo Steam sta nella RAM una volta sola, o solo la sua parte attiva se vuoi | ✅ |
+| 4.4.6 | Accedere a Steam dal telefono: un tocco apre l'app di Steam e Free Packages riprende | ✅ |
 
 ## Comunità
 

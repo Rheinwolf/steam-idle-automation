@@ -141,7 +141,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.4.5';
+const String kAppVersion = '4.4.6';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -18247,8 +18247,6 @@ class _PreviewShellState extends State<PreviewShell>
               openUrl: _openWebUrl,
             ),
           ]),
-          // Card 21 (v4.4.6): Steam sign-in with the phone
-          _settingsCard(p, '🔑 ${plT('pl_title')}', [PhoneLoginCard(palette: p, login: _phoneLogin)]),
           // Card 20 (v4.3.7): tripwire for the playtime
           _settingsCard(p, '⏱ ${tripT('tw_title')}', [
             TripwireCard(
@@ -18299,6 +18297,8 @@ class _PreviewShellState extends State<PreviewShell>
               },
             ),
           ]),
+          // Card 24 (v4.4.6): Steam sign-in with the phone
+          _settingsCard(p, '🔑 ${plT('pl_title')}', [PhoneLoginCard(palette: p, login: _phoneLogin)]),
           ]),
         ],
       ),
