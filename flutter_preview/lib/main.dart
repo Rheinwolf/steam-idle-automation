@@ -45,6 +45,10 @@ import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'beat_times_card.dart';
 import 'core/beat_times.dart';
+import 'core/collection_extras.dart';
+import 'core/game_facts.dart';
+import 'core/game_facts_texts.dart';
+import 'core/protondb.dart';
 import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
@@ -488,6 +492,10 @@ class _PreviewShellState extends State<PreviewShell>
   SsResult? _ssResult;
   SsTagNames? _ssTags;
   bool _ssBusy = false;
+  GameFacts _ssFacts = const GameFacts(); // v4.3.3: playthrough times and ProtonDB ratings of the last search
+  FactRun? _ssFactRun;
+  String _ssFactText = '';
+  Map<String, int> _protonOpts = kProtonDefaults;
   bool _ssTagsBusy = false;
   bool _ssAdvanced = false;
   bool _ssOptsOpen = false;
@@ -2425,6 +2433,7 @@ class _PreviewShellState extends State<PreviewShell>
       _priceMaxCtrl.text = c.priceMaxHours.toStringAsFixed(0);
       _priceCountryCtrl.text = c.priceCountry;
       _beatOpts = Map.of(c.beatOptions);
+      _protonOpts = c.protonOptions;
       _beatFormGen++;
     });
   }
@@ -7077,6 +7086,8 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     final installed = await CollectionsTidy.installedAppIds(steamDir.path);
+    final played = await SteamVdfReader.readLastPlayed(
+        File([Directory(folder).parent.path, 'localconfig.vdf'].join(Platform.pathSeparator)));
     if (!mounted) return;
     await showDialog<void>(
       context: context,
@@ -7120,6 +7131,8 @@ class _PreviewShellState extends State<PreviewShell>
           toast: _showToast,
           log: (msg) => _addLog(msg, tag: 'collections'),
           steamRunning: Savegames.steamRunning,
+          facts: _factOptions,
+          played: played,
         ),
       ),
     );
@@ -8440,6 +8453,7 @@ class _PreviewShellState extends State<PreviewShell>
           _igdbIdCtrl.text = userState.config.igdbClientId;
           _igdbSecretCtrl.text = userState.config.igdbClientSecret;
           _beatOpts = Map.of(userState.config.beatOptions);
+          _protonOpts = userState.config.protonOptions;
           _beatFormGen++;
           _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
@@ -13253,6 +13267,7 @@ class _PreviewShellState extends State<PreviewShell>
         'appdetails_cache': 'Store-Details (Apps)',
         'prices_cache': 'Preise',
         'beat_times': 'Durchspielzeiten',
+        'protondb_cache': 'ProtonDB-Noten',
         'store_tags_cache': 'Store-Tags',
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
@@ -14019,6 +14034,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
   String _cacheDesc(String doc) => tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
+        for (final doc in const ['protondb_cache', 'steam_tags', 'workshop_details']) doc: kFactsDe['cache_desc_$doc']!,
         'steam_catalog':
             'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',
         'profile_features_cache':
@@ -15012,21 +15028,21 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Text of the Store search (same texts as the Python app); fills named placeholders.
   String ssT(String key, [Map<String, Object?> args = const {}]) {
-    var s = tr(kSsDe[key] ?? key);
+    var s = tr(kFactsDe[key] ?? kSsDe[key] ?? key);
     args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
     return s;
   }
 
   static const Map<String, double> _ssColWidth = {
     'appid': 76, 'kind': 96, 'ach': 64, 'price': 96, 'orig': 84, 'discount': 78, 'ppa': 88,
-    'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'cards': 52,
+    'reviews': 84, 'votes': 84, 'released': 92, 'platforms': 104, 'deck': 56, 'beat': 130, 'proton': 92, 'cards': 52,
     'tags': 220, 'dev': 150, 'pub': 150, 'owned': 58,
   };
-  static const Set<String> _ssRight = {'appid', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes'};
+  static const Set<String> _ssRight = {'appid', 'ach', 'price', 'orig', 'discount', 'ppa', 'reviews', 'votes', 'beat'};
   static const Map<String, String?> _ssColSort = {
     'appid': 'appid', 'name': 'name', 'kind': 'kind', 'ach': 'ach', 'price': 'price', 'orig': 'orig',
     'discount': 'discount', 'ppa': 'ppa', 'reviews': 'reviews', 'votes': 'votes', 'released': 'released',
-    'deck': 'deck', 'dev': 'dev', 'pub': 'pub', 'owned': 'owned', 'platforms': null, 'cards': null, 'tags': null,
+    'deck': 'deck', 'beat': 'beat', 'proton': 'proton', 'dev': 'dev', 'pub': 'pub', 'owned': 'owned', 'platforms': null, 'cards': null, 'tags': null,
   };
 
   SsTagNames _ssTagNames() => _ssTags ??= SsTagNames(CacheDir.file(_cacheDataDir, kSsTagsFile));
@@ -15082,10 +15098,14 @@ class _PreviewShellState extends State<PreviewShell>
       final cat = await _ensureCatalog();
       if (!mounted || gen != _ssGen) return;
       final owned = {for (final g in _games) if (!g.isFamily) g.appid};
-      final res = await ssSearch(cat, query, owned: owned, tags: _ssTagNames(), shouldStop: () => gen != _ssGen);
+      final facts = await GameFacts.load(_priceDataDir, _factOptions);
+      if (!mounted || gen != _ssGen) return;
+      final res = await ssSearch(cat, query,
+          owned: owned, tags: _ssTagNames(), facts: facts, shouldStop: () => gen != _ssGen);
       if (!mounted || gen != _ssGen) return;
       setState(() {
         _ssResult = res;
+        _ssFacts = facts;
         _ssBusy = false;
       });
     } catch (e) {
@@ -15093,6 +15113,54 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() => _ssBusy = false);
       _showToast(ssT('ss_failed', {'error': e}));
     }
+  }
+
+  FactOptions get _factOptions => FactOptions(
+      beat: BeatTimes.normalize(_beatOpts),
+      proton: _protonOpts,
+      clientId: _igdbIdCtrl.text.trim(),
+      secret: _igdbSecretCtrl.text.trim());
+
+  /// v4.3.3: ask IGDB and ProtonDB for the games of this search; a second click stops, what is there stays.
+  Future<void> _ssLoadFacts() async {
+    if (_ssFactRun != null) {
+      setState(() => _ssFactRun!.stop());
+      return;
+    }
+    final res = _ssResult;
+    if (res == null) return;
+    final options = _factOptions;
+    final (beat, proton) = ssToLoad(res, _ssFacts, _ssOpts.factsLimit, options.hasKey);
+    if (beat.isEmpty && proton.isEmpty) {
+      _showToast(ssT('ss_facts_nothing'));
+      return;
+    }
+    final run = _ssFactRun = FactRun({kFactBeat: beat, kFactProton: proton});
+    void moved(int done, int total) {
+      if (mounted) setState(() => _ssFactText = ssT('fx_loading', {'done': done, 'total': total}));
+    }
+
+    moved(0, proton.length);
+    var errors = <String, String>{};
+    try {
+      (_, errors) = await GameFacts.fetch(beat, proton, _priceDataDir, options,
+          shouldStop: () => run.stopped || !mounted, onProgress: moved);
+    } catch (e) {
+      errors = {'': '$e'};
+    }
+    if (!mounted) return;
+    setState(() {
+      _ssFactRun = null;
+      _ssFactText = '';
+    });
+    if (errors.isNotEmpty) {
+      const names = {kFactBeat: 'IGDB', kFactProton: 'ProtonDB'};
+      _showToast(ssT('ss_facts_failed',
+          {'error': [for (final e in errors.entries) '${names[e.key] ?? e.key} (${e.value})'.trim()].join(', ')}));
+    } else if (!run.stopped) {
+      _showToast(ssT('ss_facts_done', {'n': _fmtNum({...beat, ...proton}.length)}));
+    }
+    await _ssRun();
   }
 
   List<SsHit> get _ssShown {
@@ -15108,11 +15176,11 @@ class _PreviewShellState extends State<PreviewShell>
         _ssQuery.desc = !_ssQuery.desc;
       } else {
         _ssQuery.sort = key;
-        _ssQuery.desc = !const {'name', 'appid', 'kind', 'price', 'orig', 'ppa', 'dev', 'pub'}.contains(key);
+        _ssQuery.desc = !const {'name', 'appid', 'kind', 'price', 'orig', 'ppa', 'beat', 'dev', 'pub'}.contains(key);
       }
       if (res != null) {
         _ssResult = SsResult(ssSortHits(List.of(res.hits), _ssQuery.sort, _ssQuery.desc), res.total,
-            res.searched, res.seconds, res.warnings, res.missingDetails);
+            res.searched, res.seconds, res.warnings, res.missingDetails, res.openFacts);
       }
     });
     _ssSaveLater();
@@ -15236,6 +15304,7 @@ class _PreviewShellState extends State<PreviewShell>
     final choice = await _showCtxMenu(pos, [
       _ctxItem('store', Icons.storefront_rounded, ssT('ss_ctx_store')),
       _ctxItem('steamdb', Icons.dataset_rounded, ssT('ss_ctx_steamdb')),
+      _ctxItem('protondb', Icons.dataset_linked_rounded, ssT('ss_ctx_protondb')),
       _ctxItem('steam', Icons.sports_esports_rounded, ssT('ss_ctx_steam')),
       _ctxItem('ach', Icons.emoji_events_rounded, ssT('ss_ctx_achievements'),
           enabled: (h.app.achievements ?? 0) > 0 || h.app.storeAch == true),
@@ -15249,6 +15318,8 @@ class _PreviewShellState extends State<PreviewShell>
         _openSteamStore(h.appid);
       case 'steamdb':
         _openSteamUrl('https://steamdb.info/app/${h.appid}/');
+      case 'protondb':
+        _openSteamUrl(ProtonDb.pageUrl(h.appid));
       case 'steam':
         _openSteamUrl('steam://store/${h.appid}');
       case 'ach':
@@ -15311,6 +15382,10 @@ class _PreviewShellState extends State<PreviewShell>
         return ssPlatformsText(a.platforms);
       case 'deck':
         return const {3: '✔', 2: '◐', 1: '✖'}[a.deck] ?? '';
+      case 'beat':
+        return ssFmtBeat(h.beat, comma: comma);
+      case 'proton':
+        return h.proton == null ? '' : ssT('proton_${h.proton!.tier}');
       case 'cards':
         return a.cards ? '🃏' : '';
       case 'tags':
@@ -15482,6 +15557,10 @@ class _PreviewShellState extends State<PreviewShell>
             const SizedBox(width: 10),
             _ssDrop<String>(p, 'deck', ssT('ss_deck'), q.deck, {for (final k in kSsDeck) k: ssT('ss_deck_$k')},
                 (v) => q.deck = v),
+            _ssDrop<String>(p, 'proton', ssT('ss_proton'), q.proton, {for (final k in kSsProton) k: ssT('ss_proton_$k')},
+                (v) => q.proton = v),
+            _ssNumField(p, 'beat_min', ssT('ss_beat'), q.beatMin, (v) => q.beatMin = ssNum(v), width: 54),
+            _ssNumField(p, 'beat_max', '–', q.beatMax, (v) => q.beatMax = ssNum(v), width: 54),
           ],
         ),
         textRow('tags_all', ssT('ss_tags_all'), names(q.tagsAll, tags.tagName),
@@ -15587,6 +15666,16 @@ class _PreviewShellState extends State<PreviewShell>
                 final l = v.trim().toLowerCase();
                 o.tagLanguage = RegExp(r'^[a-z]{0,20}$').hasMatch(l) ? l : '';
               }, width: 110),
+              num('facts', ssT('ss_opt_facts_limit'), '${o.factsLimit}',
+                  (v) => o.factsLimit = (_ssInt(v) ?? 200).clamp(10, 5000), width: 64),
+              for (final (key, label) in const [
+                ('proton_cache_days', 'ss_opt_proton_days'),
+                ('proton_pause_ms', 'ss_opt_proton_pause'),
+              ])
+                num(key, ssT(label), '${_protonOpts[key]}', (v) {
+                  _protonOpts = ProtonDb.normalize({..._protonOpts, key: _ssInt(v)});
+                  _saveUiPref(_protonOpts);
+                }, width: 64),
               OutlinedButton(
                 onPressed: () => _ssRefreshTags(force: true),
                 child: Text(ssT('ss_tags_refresh')),
@@ -15743,7 +15832,12 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (res.missingDetails > 0) status.write(' · ${ssT('ss_status_missing', {'n': _fmtNum(res.missingDetails)})}');
       if (res.warnings.isNotEmpty) status.write(' · ${ssT('ss_status_unknown', {'words': res.warnings.join(' ')})}');
+      if (res.openFacts.isNotEmpty) {
+        status.write(' · ${ssT('ss_facts_open', {'n': _fmtNum(res.openCount)})}');
+        if (res.openFacts.containsKey(kFactBeat) && !_factOptions.hasKey) status.write(' · ${ssT('ss_facts_no_key')}');
+      }
     }
+    if (_ssFactText.isNotEmpty) status.write(' · $_ssFactText');
     final presetItems = <String, String>{
       for (final k in kSsPresets.keys) k: ssT('ss_preset_$k'),
       for (final x in _ssOpts.presets) 'own:${x['name']}': '⭐ ${x['name']}',
@@ -15851,6 +15945,16 @@ class _PreviewShellState extends State<PreviewShell>
                 icon: Icon(_ssOptsOpen ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
                 label: Text(ssT('ss_options')),
               ),
+              if (_catalogCache)
+                Tooltip(
+                  message: ssT('ss_facts_tip', {'n': _ssOpts.factsLimit}),
+                  child: TextButton.icon(
+                    key: const ValueKey('ss_facts'),
+                    onPressed: res == null || (_ssFactRun?.stopped ?? false) ? null : () => unawaited(_ssLoadFacts()),
+                    icon: Icon(_ssFactRun == null ? Icons.cloud_download_rounded : Icons.stop_rounded, size: 18),
+                    label: Text(_ssFactRun == null ? ssT('ss_facts_btn') : tr(kExtrasDe['xt_stop']!)),
+                  ),
+                ),
             ],
           ),
           Expanded(

@@ -12,6 +12,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'beat_times.dart';
 import 'price_target.dart';
+import 'protondb.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
@@ -103,6 +104,7 @@ class AppConfig {
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
+    this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.familyOptions = kFamilyDefaults,
@@ -326,6 +328,9 @@ class AppConfig {
 
   /// v4.0.7: playthrough time as target and column (`beat_*`).
   final Map<String, Object> beatOptions;
+
+  /// v4.3.3: ProtonDB ratings (`proton_*`, see protondb.dart).
+  final Map<String, int> protonOptions;
 
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
@@ -850,6 +855,7 @@ class ConfigStore {
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
+            protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             familyOptions: normalizeFamily(raw),

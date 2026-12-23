@@ -4,9 +4,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/collections_dialog.dart';
+import 'package:steam_idle_preview/core/beat_times.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/collection_rules.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
+import 'package:steam_idle_preview/core/game_facts.dart';
+import 'package:steam_idle_preview/core/protondb.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/store_search.dart';
 import 'package:steam_idle_preview/theme.dart';
@@ -15,6 +18,8 @@ void main() {
   late Directory tmp;
   late String folder;
   late bool online;
+  late List<List<int>> questions;
+  late Map<int, String>? proton;
   late List<String> toasts, asked;
   late Map<String, Object?> saved;
   final sep = Platform.pathSeparator;
@@ -31,11 +36,26 @@ void main() {
     toasts = [];
     asked = [];
     saved = {};
+    questions = [];
+    proton = {};
   });
   tearDown(() {
     tmp.deleteSync(recursive: true);
     L10n.setLanguage('');
   });
+
+  /// ProtonDB and IGDB of the tests: [proton] answers, null = no answer.
+  Future<(GameFacts, Map<String, String>)> ask(
+      Iterable<int> beat, Iterable<int> wanted, String dir, FactOptions options,
+      {bool Function()? shouldStop, void Function(int, int)? onProgress}) async {
+    questions.add([...wanted]);
+    final all = ProtonDb.loadCache(dir);
+    for (final a in wanted) {
+      if (proton != null) all[a] = ProtonRating(proton![a] ?? 'none', 3, ProtonDb.now());
+    }
+    ProtonDb.saveCache(dir, all);
+    return (await GameFacts.load(dir, options), {if (proton == null) kFactProton: 'HTTP 503'});
+  }
 
   CollectionsHost host() {
     final tags = SsTagNames(null)
@@ -61,6 +81,9 @@ void main() {
       toast: toasts.add,
       log: (_) {},
       steamRunning: () async => false,
+      facts: const FactOptions(beat: kBeatDefaults, proton: kProtonDefaults),
+      played: const {10: 1000},
+      fetchFacts: ask,
       mainTags: (ids, dir, lang) async => {10: 'Action'},
       loadStore: (ids, {known = const {}, shouldStop, onProgress}) async => {
         if (online)
@@ -158,6 +181,37 @@ void main() {
     expect(find.text('S · Fertig'), findsOneWidget);
   });
 
+  testWidgets('v4.3.3: ProtonDB is asked beside the preview, writing waits for every rating', (t) async {
+    proton = null;
+    final rule = {
+      'name': 'Linux', 'on': true, 'match': 'all', 'split': '', 'by': 'name', 'limit': 0, 'min': 1,
+      'conds': [
+        {'f': 'proton', 'op': 'in', 'v': ['platinum', 'native']},
+        {'f': 'kind', 'op': 'in', 'v': ['game']},
+      ],
+    };
+    await open(t, rules: normalizeAutoRules([rule]));
+    await settle(t, 10);
+    expect(questions, [[10, 13]]); // the demos are out already; a failure is not repeated by itself
+    expect(enabled(t), isFalse);
+    expect(find.textContaining('HTTP 503'), findsOneWidget);
+
+    proton = {10: 'platinum'};
+    await t.tap(k('coll_retry'));
+    await settle(t, 12);
+    expect(questions.length, 2);
+    expect(find.text('S · Linux'), findsOneWidget);
+    expect(find.textContaining('HTTP 503'), findsNothing);
+    expect(enabled(t), isTrue);
+  });
+
+  testWidgets('v4.3.3: without an IGDB key there is a hint, no lock', (t) async {
+    await open(t, rules: [collTemplate('beaten', 'Fertig')]);
+    await settle(t, 6);
+    expect(questions, isEmpty);
+    expect(find.textContaining(crT('ss_facts_no_key')), findsOneWidget);
+  });
+
   // every language, also in a small window: no overflow, every field and template drawn
   for (final lang in ['de', ...L10n.tables.keys]) {
     testWidgets('v3.9.6: collections window and rule editor fit in $lang', (t) async {
@@ -180,7 +234,10 @@ void main() {
       for (final s in kCollSplits) {
         expect(h.splitText(s), isNot(startsWith('cr_')));
       }
-      for (final x in ['ach_100', 'lvl_mixed', 'kind_demo', 'kind_other', 'kind_no_store', 'deck_unknown', 'pt_never']) {
+      for (final v in kProtonTiers) {
+        expect(h.valueName('proton', v), isNot(contains('_')));
+      }
+      for (final x in ['beat_5', 'beat_more', 'proton_gold', 'ach_100', 'lvl_mixed', 'kind_demo', 'kind_other', 'kind_no_store', 'deck_unknown', 'pt_never']) {
         expect(h.label(x), isNot(contains('_')));
       }
     });

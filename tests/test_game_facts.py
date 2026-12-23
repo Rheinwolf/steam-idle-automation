@@ -6,7 +6,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import (beat_times, catalog, collection_extras, collection_rules as cr, config as cfg, game_facts as gf,
+from steam_idle import (beat_times, cache_manager, catalog, collection_extras, collection_rules as cr, config as cfg, game_facts as gf,
                         i18n_game_facts, protondb as pdb, store_search as ss)
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
@@ -258,9 +258,9 @@ class TextTest(unittest.TestCase):
                 text.value("proton", v) for v in pdb.TIERS] + [t(f"ss_proton_{v}") for v in ss.PROTON_MIN] + [
                 t(f"ss_col_{c}") for c in ss.COLUMNS] + [t(f"ss_preset_{p}") for p in ss.PRESETS] + [
                 text.label(k) for k in ("beat_5", "beat_more", "proton_gold")] + [text.op(o) for ops in cr.OPS.values()
-                for o in ops]
+                for o in ops] + [t(f"cache_{x}_{doc}") for x in ("name", "desc") for doc in cache_manager.CACHES]
             for name in names:
-                self.assertNotRegex(name, r"^(cr|ss|proton)_", lang)
+                self.assertNotRegex(name, r"^(cr|ss|proton|cache)_", lang)
             self.assertIn("beat<=10", t("ss_help"))
             self.assertIn("proton:gold", t("ss_help"))
 
