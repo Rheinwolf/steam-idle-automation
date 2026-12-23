@@ -238,5 +238,13 @@ class SetupTest(unittest.TestCase):
         self.assertIn("APPLE_TEAM_ID", done.stderr)
 
 
+class VersionTest(unittest.TestCase):
+    def test_only_real_versions(self):
+        self.assertEqual(ac.clean_version("4.4.9"), "4.4.9")
+        for bad in ("", "4.4", "v4.4.9", "4.4.9/..", "../4.4", "4.4.9999", "4.4.²"):
+            self.assertEqual(ac.clean_version(bad), "", bad)
+            self.assertEqual(ac.main(["submit", bad]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

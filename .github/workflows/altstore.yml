@@ -57,7 +57,7 @@ jobs:
           case "$STEP" in
             look) "$py" packaging/apple_connect.py look ;;
             "submit to Apple") "$py" packaging/apple_connect.py submit "$VERSION" ;;
-            publish) "$py" packaging/apple_connect.py site "$VERSION" "$PWD/site" ;;
+            publish) "$py" packaging/apple_connect.py site "$VERSION" ;;
           esac
 
       - name: Pack the website

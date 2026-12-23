@@ -3,7 +3,7 @@
   apple_connect.py has-build <version>        exit 0 when this version is already uploaded
   apple_connect.py look                       what Apple knows about the app right now
   apple_connect.py submit <version>           hands ONE version to Apple for notarization (started by a person)
-  apple_connect.py site <version> <folder>    fetches the finished package and writes the AltStore source
+  apple_connect.py site <version>             fetches the finished package and writes the AltStore source to site/
 
 The keys come from APPLE_API_KEY_ID, APPLE_API_ISSUER_ID and APPLE_API_KEY_P8. Contracts, contact details and
 the first set-up stay with the person who owns the Apple account; this script never accepts or invents them.
@@ -341,17 +341,26 @@ def site(connect: Connect, version: str, out: Path, developer: str) -> None:
         encoding="utf-8")
 
 
+def clean_version(text: str) -> str:
+    """"4.4.9" built again from its three numbers, or "" when it is anything else."""
+    parts = text.split(".")
+    if len(parts) != 3 or not all(p.isascii() and p.isdigit() and len(p) <= 3 for p in parts):
+        return ""
+    return ".".join(str(int(p)) for p in parts)
+
+
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("has-build", "look", "submit", "site"):
         print(__doc__)
         return 2
-    if len(argv) > 1 and not re.fullmatch(r"\d+\.\d+\.\d+", argv[1]):
+    version = clean_version(argv[1]) if len(argv) > 1 else ""
+    if argv[0] != "look" and not version:
         print("::error::version must look like 4.4.9")
         return 2
     connect = Connect()
     try:
         if argv[0] == "has-build":
-            build = connect.build(connect.app()["id"], argv[1])
+            build = connect.build(connect.app()["id"], version)
             print("already uploaded" if build else "not uploaded yet")
             return 0 if build else 1
         if argv[0] == "look":
@@ -361,11 +370,11 @@ def main(argv: list[str]) -> int:
                 x = v["attributes"]
                 print(f"{x['versionString']}: {x['appVersionState']} ({x.get('reviewType')})")
         elif argv[0] == "submit":
-            connect.submit(argv[1], news(argv[1]))
-            print(f"{argv[1]} is with Apple now. Apple sends a mail with the result.")
+            connect.submit(version, news(version))
+            print(f"{version} is with Apple now. Apple sends a mail with the result.")
         else:
             developer = os.environ.get("APPLE_DEVELOPER_NAME", "").strip() or "Rheinwolf"
-            site(connect, argv[1], Path(argv[2]), developer)
+            site(connect, version, ROOT / "site", developer)
             print(f"ready: {SITE}/altstore.json")
     except AppleError as e:
         print(f"::error::{e}")
