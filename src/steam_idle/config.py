@@ -908,6 +908,21 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
+    tripwire: bool = True
+    tripwire_stall: bool = True            # Steam counts no time for a running game
+    tripwire_diff: bool = True             # the app shows other hours than Steam
+    tripwire_minutes: int = 120            # running time without a new minute from Steam, 30-1440
+    tripwire_diff_hours: float = 3.0       # 0.5-100
+    tripwire_check_minutes: int = 10       # 5-120
+    tripwire_confirm: int = 3              # answers in a row before an alarm, 1-20
+    tripwire_learn: bool = True            # wait longer when Steam usually reports later
+    tripwire_repeat_hours: int = 24        # tell the same problem again, 0 = never (0-720)
+    tripwire_recovered: bool = True        # say so when it is fine again
+    tripwire_action: str = "notify"        # notify | restart (start the game again once)
+    tripwire_ignore: list[int] = field(default_factory=list)
+    tripwire_desktop: bool = True
+    tripwire_phone: bool = True
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1317,6 +1332,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in phone_push.options_from(settings).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import tripwire
+    for key, value in tripwire.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

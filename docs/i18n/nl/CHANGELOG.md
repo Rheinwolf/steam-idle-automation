@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.7] – 2026-12-23
+
+### Nieuw – De app bewaakt de eigen speeltijd
+- **Merkt het zelf:** elke 10 minuten vraagt de app Steam naar de eigen uren. De app meldt zich als er twee uur lang niets bijkomt terwijl er spellen draaien, als losse spellen niets krijgen of als app en Steam meer dan 3 uur verschillen. De melding komt in het logboek, op de pc en op de telefoon, daarna volgt het sein veilig.
+- **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
+- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+
 ## [4.3.6] – 2026-12-23
 
 ### Nieuw – De inventaris heeft een eigen pagina

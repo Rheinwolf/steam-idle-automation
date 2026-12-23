@@ -59,6 +59,12 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Jeu sur un autre appareil** (3.9.5): L'idle se met en pause quand un jeu tourne sur votre Steam Deck, portable ou second PC et reprend deux minutes après sa fermeture. Les jeux idlés par ce programme ne comptent jamais, même si Steam les affiche aussi « en jeu ».
 - **Clic droit** sur un jeu : lancer seulement celui-ci, ignorer, ouvrir la page du magasin, copier l'AppID, définir un prix.
 
+## Fil d'alerte : surveiller le temps de jeu (4.3.7)
+
+- **Elle le remarque seule :** toutes les 10 minutes, l'application demande à Steam ses propres heures. Elle prévient si rien ne s'ajoute pendant deux heures alors que des jeux tournent, si certains jeux sont oubliés ou si l'écart avec Steam dépasse 3 heures. Le message arrive dans le journal, sur le PC et sur le téléphone, puis la fin d'alerte.
+- **Presque pas de fausses alertes :** Steam répond souvent en retard. Seul le vrai temps de marche compte, il faut plusieurs contrôles suspects d'affilée, une pause, un PC en veille ou des réponses manquantes de Steam relancent l'attente, et l'application apprend le retard habituel de Steam.
+- **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». Si vous le souhaitez, l'application relance une fois un jeu muet. La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
+
 ## Protection
 
 - **Protection remboursement** (3.0.6) : les jeux achetés il y a moins de 14 jours **et** joués moins de 2 heures ne sont pas touchés, pour ne jamais perdre votre droit au remboursement.

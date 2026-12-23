@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.3.7] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +27 (`flutter_preview/test/tripwire_test.dart`)
+
 ## [4.3.6] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 4.3.4 | As insígnias mostram quais cartas que faltam o bot do SteamCardExchange tem em estoque, com link (nenhuma proposta de troca é enviada) | ✅ |
 | 4.3.5 | Steam Deck: um plugin do Decky mostra o status do idle no Modo de Jogo e inicia ou para o PC | ✅ |
 | 4.3.6 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
+| 4.3.7 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
 
 ## Comunidade
 

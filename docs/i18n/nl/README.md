@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 4.3.4 | Badges tonen welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft, met link (er worden geen ruilaanbiedingen verstuurd) | ✅ |
 | 4.3.5 | Steam Deck: een Decky-plugin toont de idle-status in de Spelmodus en start of stopt de pc | ✅ |
 | 4.3.6 | Inventaris als hoofdpagina: filteren, beschermen en alles verkopen wat je nooit gebruikt | ✅ |
+| 4.3.7 | Struikeldraad: de app merkt zelf als Steam geen speeltijd bijtelt of andere uren toont | ✅ |
 
 ## Community
 

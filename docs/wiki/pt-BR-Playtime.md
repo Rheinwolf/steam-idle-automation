@@ -59,6 +59,12 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - **Jogando em outro dispositivo** (3.9.5): O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
 - **Clique direito** num jogo: iniciar só este, pular, abrir a loja, copiar o AppID, definir um preço próprio.
 
+## Alarme: vigiar o tempo de jogo (4.3.7)
+
+- **Percebe sozinho:** a cada 10 minutos o aplicativo pergunta à Steam pelas horas dela. Ele avisa quando nada é somado por duas horas com jogos em execução, quando alguns jogos ficam sem tempo ou quando a diferença para a Steam passa de 3 horas. O aviso vai para o registro, o PC e o celular, e depois vem o fim do alarme.
+- **Quase sem alarmes falsos:** a Steam costuma atualizar com atraso. Por isso só conta o tempo real de execução, são necessárias várias verificações seguidas, uma pausa, um PC suspenso ou a falta de resposta da Steam reiniciam a espera, e o aplicativo aprende o atraso habitual da Steam.
+- **Você decide:** todos os limites estão nas configurações, em “Alarme”. Se quiser, o aplicativo reinicia uma vez um jogo parado. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
+
 ## Proteção
 
 - **Proteção de reembolso** (3.0.6): jogos comprados há menos de 14 dias **e** jogados menos de 2 horas não são tocados, para você nunca perder o direito ao reembolso.

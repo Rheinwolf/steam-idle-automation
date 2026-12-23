@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活动 – 两次检查之间的小时数 [1–48] / 不早于这个钟点（0–23） [0–23] / 每天最多队列数 [1–10] / 每个游戏的停顿秒数 [1–60] / 提前多少天预告（0 = 仅开始时） [0–14] / 结束前多少天提醒（0 = 从不） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活动 – 提醒内容: `sale` = 大型特卖开始, `open` = 今天尚未领取的物品, `ending` = 特卖即将结束且仍有物品未领, `awards` = Steam 大奖, `nextfest` = 提供免费试玩的 Next Fest, `fest` = 主题游戏节 |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | 开 / 开 / 开 | 绊线 – 监视游戏时间（推荐） / 当 Steam 没有增加游戏时间时提醒 / 当应用与 Steam 显示的时长不同时提醒 |
+| `tripwire_minutes` | 120 | 绊线 – 提醒前没有新增时间的分钟数（30–1440，推荐 120） |
+| `tripwire_diff_hours` | 3 | 绊线 – 允许的小时差（0.5–100，推荐 3） |
+| `tripwire_check_minutes` | 10 | 绊线 – 每隔 … 分钟查询 Steam（5–120，推荐 10） |
+| `tripwire_confirm` | 3 | 绊线 – 提醒前连续异常的检查次数（1–20，推荐 3） |
+| `tripwire_repeat_hours` | 24 | 绊线 – … 小时后再次提醒同一问题（0 = 从不，推荐 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 开 / 开 / 开 / 开 | 绊线 – 学习 Steam 平时的延迟，必要时等待更久（推荐） / 恢复正常时也提醒 / 在这台电脑上显示消息 / 在手机上显示消息 |
+| `tripwire_action` | `notify` (`restart`) | 绊线 – 当个别游戏没有增加时间时: `notify` = 仅提醒（推荐）, `restart` = 提醒并将这些游戏重启一次 |
+| `tripwire_ignore` | 空 | 绊线 – 从不检查这些游戏（AppID，用逗号分隔） |
 
 ## 库
 | 键 | 默认值 | 含义 |

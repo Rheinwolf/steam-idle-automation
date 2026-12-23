@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 4.3.4 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
 | 4.3.5 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
 | 4.3.6 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
+| 4.3.7 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
 
 ## For developers
 
