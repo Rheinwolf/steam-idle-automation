@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 1.8.3 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 | 1.8.4 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
 | 1.8.5 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
+| 1.8.6 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 
 ## For developers
 

@@ -301,6 +301,7 @@ steam-idle serve playtime
 | 1.8.3 | Todas as pastas em uma visão geral: mover cada uma para seu próprio lugar, copiada e comparada com segurança | ✅ |
 | 1.8.4 | Novos pacotes grátis chegam ao vivo da lista de mudanças da Steam e vão para o começo da fila | ✅ |
 | 1.8.5 | As atualizações podem avisar por push em vez de serem procuradas; o horário fixo de busca acabou | ✅ |
+| 1.8.6 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
 
 ## Comunidade
 
