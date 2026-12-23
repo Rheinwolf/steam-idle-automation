@@ -248,6 +248,9 @@ _ROWS = {
     "pl_state_done": (
         "target reached", "Ziel erreicht", "objectif atteint", "objetivo alcanzado", "obiettivo raggiunto", "meta atingida", "doel bereikt", "cel osiągnięty", "цель достигнута", "ціль досягнуто", "hedefe ulaşıldı",
         "目標達成", "已达目标", "已達目標", "목표 달성", "تحقق الهدف", "लक्ष्य पूरा"),
+    "pl_state_out": (
+        "not chosen", "nicht ausgewählt", "non choisi", "no elegido", "non scelto", "não escolhido", "niet gekozen", "niewybrana", "не выбрана", "не вибрана",
+        "seçilmedi", "選択外", "未选择", "未選擇", "선택 안 됨", "غير مختارة", "चुना नहीं गया"),
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

@@ -38,6 +38,9 @@ class PreviewGame {
   /// v4.3.8: played in the last two weeks, as Steam says.
   final double recentMinutes;
   String ptHold = '';
+
+  /// v4.5.1: the filters of the settings hide it, it is only here because a playlist names it.
+  bool onlyPlaylist = false;
   String achHold = '';
 
   /// Waiting for a playtime place, or in one.

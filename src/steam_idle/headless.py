@@ -550,7 +550,7 @@ class Engine(RankMixin):
         def go(_games: Optional[list[Game]] = None) -> None:
             self._retarget()
             runner = self.runners.get(PLAYTIME)
-            if runner is None or runner.fixed_seconds is not None:
+            if runner is None or runner.fixed_seconds is not None or runner._stop.is_set():
                 return
             if playlists.active(self.settings) is None:
                 self.log(self.t("pl_back"))
