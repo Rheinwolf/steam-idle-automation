@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 | 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
+| 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 
 ## For developers
 

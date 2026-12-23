@@ -2779,4 +2779,6 @@ const Map<String, String> nlTexts = {
   'Neue Gratis-Pakete: {count}': 'Nieuwe gratis pakketten: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Al {minutes} minuten geen teken van leven. Staat de pc nog aan?',
   'Der PC ist wieder erreichbar': 'De pc is weer bereikbaar',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Gewijzigde games ook in de Steam-catalogus (cache) verversen',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalogusitems ververst',
 };

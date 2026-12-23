@@ -181,6 +181,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_live_first` / `free_live_tell` | all / all | what goes to the front / what is reported: `all`, `timed` (only with an end date), `off` |
 | `free_live_claim` | off | add finds at once, even while Free Packages is not running |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | on / 6 / 30 | remember packages that are not out yet; look at them again every … hours; forget a find after … days |
+| `free_live_catalog` | on | write changed games into the Steam catalog (needs `catalog_cache`) |
 | `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 
 ## Tools

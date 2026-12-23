@@ -4,11 +4,17 @@
 
 Обидві програми мають спільний номер версії та виходять в одному релізі. Якщо версії тут немає, у цій програмі нічого не змінилося.
 
-## [4.2.7] – 2026-12-22
+## [4.2.9] – 2026-12-23
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 
-- **Тести:** +23 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+- **Тести:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

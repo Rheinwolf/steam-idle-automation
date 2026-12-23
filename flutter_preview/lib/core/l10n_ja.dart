@@ -2779,4 +2779,6 @@ const Map<String, String> jaTexts = {
   'Neue Gratis-Pakete: {count}': '新しい無料パッケージ：{count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} 分間応答がありません。PC は動いていますか？',
   'Der PC ist wieder erreichbar': 'PC に再び接続できました',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '変更されたゲームを Steam カタログ（キャッシュ）でも更新する',
+  '{n} Katalogeinträge aufgefrischt': 'カタログ {n} 件を更新',
 };

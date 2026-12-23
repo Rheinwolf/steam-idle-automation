@@ -2779,4 +2779,6 @@ const Map<String, String> zhCnTexts = {
   'Neue Gratis-Pakete: {count}': '新的免费包：{count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '已 {minutes} 分钟没有响应。电脑还开着吗？',
   'Der PC ist wieder erreichbar': '电脑已恢复连接',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '同时刷新 Steam 目录（缓存）中已变更的游戏',
+  '{n} Katalogeinträge aufgefrischt': '已刷新 {n} 条目录记录',
 };

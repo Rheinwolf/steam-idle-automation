@@ -2779,4 +2779,6 @@ const Map<String, String> esTexts = {
   'Neue Gratis-Pakete: {count}': 'Paquetes gratuitos nuevos: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Sin señales de vida desde hace {minutes} minutos. ¿Sigue encendido el PC?',
   'Der PC ist wieder erreichbar': 'El PC vuelve a responder',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Actualizar también los juegos modificados en el catálogo de Steam (caché)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas del catálogo actualizadas',
 };

@@ -28,6 +28,8 @@ const Map<String, String> kFlDe = {
   'fl_failed': 'Steam antwortet nicht, gleich noch ein Versuch ({error})',
   'fl_listening': 'hört mit',
   'fl_numbers': '{finds} Funde, {waiting} noch nicht erschienen',
+  'fl_catalog': 'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen',
+  'fl_kept': '{n} Katalogeinträge aufgefrischt',
   'free_watch_last': 'zuletzt {when}',
   'free_watch_status_off': 'Wächter ist aus',
 };

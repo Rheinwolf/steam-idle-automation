@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import '../models.dart';
 import 'catalog.dart';
+import 'debug_log.dart';
 import 'safe_store.dart';
 import 'steam_stream.dart';
 
@@ -25,6 +26,7 @@ const Map<String, Object> kLiveDefaults = {
   'free_live_unreleased': true,
   'free_live_recheck_hours': 6,
   'free_live_keep_days': 30,
+  'free_live_catalog': true,
 };
 
 const Map<int, String> kLiveKinds = {0: 'games', 1: 'demos', 2: 'mods', 4: 'dlc', 6: 'software', 11: 'soundtracks'};
@@ -54,6 +56,7 @@ Map<String, Object> liveNormalize(Map<String, dynamic> raw) {
     'free_live_unreleased': flag('free_live_unreleased'),
     'free_live_recheck_hours': number('free_live_recheck_hours', kLiveRecheckHoursMax),
     'free_live_keep_days': number('free_live_keep_days', kLiveKeepDaysMax),
+    'free_live_catalog': flag('free_live_catalog'),
   };
 }
 
@@ -335,6 +338,9 @@ class LiveFinder {
     this.onLook,
     this.fetchItems = liveStoreItems,
     this.count,
+    this.catalogOn,
+    this.takeApps,
+    this.appsPause = const Duration(seconds: 1),
     this.openStream = SteamStream.open,
     double Function()? clock,
   }) : _clock = clock ?? (() => DateTime.now().millisecondsSinceEpoch / 1000.0) {
@@ -342,6 +348,7 @@ class LiveFinder {
   }
 
   static const double firstDelay = 20, retryMax = 3600;
+  static const int appsMax = 10000; // changed apps kept for the catalog; its daily update knows the rest
 
   final String Function() dataDir;
   final Map<String, Object> Function() options;
@@ -349,6 +356,9 @@ class LiveFinder {
   final Future<void> Function(LiveLook look)? onLook;
   final Future<Map<int, Map>> Function(List<int> ids) fetchItems;
   final Future<Map<int, int>> Function(List<int> ids)? count;
+  final bool Function()? catalogOn;
+  final void Function(Map<int, Map> items)? takeApps;
+  final Duration appsPause;
   final Future<ChangeSource> Function() openStream;
   final double Function() _clock;
 
@@ -356,6 +366,12 @@ class LiveFinder {
   String? _from; // the folder the state belongs to
   bool busy = false, closed = false;
   String error = '';
+  final Set<int> _appsDue = {}; // changed apps the catalog does not have yet
+  Map<int, Map> _appsKnown = {}; // Store answers this look needed anyway
+  bool _keeping = false;
+
+  /// Catalog entries refreshed since the program started.
+  int appsKept = 0;
   int _failed = 0;
   late double nextAt;
 
@@ -433,6 +449,43 @@ class LiveFinder {
     if (closed) return;
     if (result != null) await onLook?.call(result);
     onChange?.call();
+    if (result != null) await keepApps();
+  }
+
+  /// Hands the changed apps to the catalog. What fails is asked again after the next look.
+  Future<void> keepApps() async {
+    if (_keeping || closed) return;
+    _keeping = true;
+    void handOver(Map<int, Map> items) {
+      takeApps?.call(items);
+      _appsDue.removeAll(items.keys);
+      appsKept += items.length;
+    }
+
+    bool wanted() => !closed && options()['free_live_catalog'] == true && (catalogOn?.call() ?? false);
+    try {
+      final known = _appsKnown;
+      _appsKnown = {};
+      if (!wanted()) {
+        _appsDue.clear();
+        return;
+      }
+      if (known.isNotEmpty) handOver(known);
+      final todo = _appsDue.toList()..sort();
+      for (var start = 0; start < todo.length; start += 200) {
+        if (start > 0) await Future<void>.delayed(appsPause);
+        if (!wanted()) return;
+        final part = todo.sublist(start, math.min(start + 200, todo.length));
+        final answers = await fetchItems(part);
+        if (!wanted()) return;
+        handOver({for (final a in part) a: answers[a] ?? const {'success': 0}});
+      }
+    } catch (e) {
+      DebugLogger.instance.warn('free', 'live catalog: $e'); // the finds are safe
+    } finally {
+      _keeping = false;
+    }
+    if (!closed) onChange?.call();
   }
 
   /// One visit: read the changes, ask the Store about free packages, remember the result.
@@ -500,6 +553,11 @@ class LiveFinder {
       ..tidy(now, o['free_live_keep_days']! as int);
     if (dataDir() == dir && !closed) {
       _state = next;
+      _appsKnown = store;
+      _appsDue.addAll(apps ?? const {});
+      if (_appsDue.length > appsMax) {
+        _appsDue.removeAll((_appsDue.toList()..sort()).take(_appsDue.length - appsMax));
+      }
       try {
         await SafeStore.atomicWriteJson(LiveState.file(dir).path, next.toJson());
       } catch (_) {

@@ -2779,4 +2779,6 @@ const Map<String, String> ptBrTexts = {
   'Neue Gratis-Pakete: {count}': 'Novos pacotes grátis: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Sem sinal de vida há {minutes} minutos. O PC ainda está ligado?',
   'Der PC ist wieder erreichbar': 'O PC está acessível de novo',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Atualizar também os jogos alterados no catálogo da Steam (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas do catálogo atualizadas',
 };

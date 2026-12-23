@@ -4,11 +4,18 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.2.7] – 2026-12-22
+## [4.2.9] – 2026-12-23
+
+### Corrigido – A janela fica no seu monitor
+- **Após uma atualização com a janela minimizada:** uma janela pequena podia abrir depois no monitor principal. Agora ela é colocada no lugar antes de ser minimizada.
+- **Movida ou oculta:** uma janela maximizada movida para outro monitor com Win + Shift + seta abre lá na próxima vez, e uma janela oculta ao lado do relógio mantém seu último lugar.
+- **Testes:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.7] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-- **Testes:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **Testes:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

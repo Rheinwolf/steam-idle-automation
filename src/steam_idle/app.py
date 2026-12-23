@@ -6691,6 +6691,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                                         ach=self._num(prog.with_achievements),
                                         new=self._num(prog.new_or_changed)), component="catalog")
                 self._merge_catalog_into_free_cache()
+                self._fl_catalog_done()
                 if self.settings.catalog_cache:
                     self._restart_profile_scan_soft()
                 self._refresh_profile_status()
@@ -13638,6 +13639,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
     def _window_init(self) -> None:
         """Put the window back where it was last time and start following its moves."""
         self._win_normal: Optional[tuple[int, int, int, int]] = None
+        self._win_shown = "normal"      # normal | zoomed: how it stood when it was last not minimized
+        self._win_spot: Optional[tuple[int, int, int, int]] = None  # where it stood while maximized
         self._win_fullscreen = False
         self._in_tray = False
         self._tray_icon: Optional[tray.TrayIcon] = None
@@ -13657,11 +13660,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
             (x, y, w, h), mon, how = window_memory.restore_rect(saved, monitors, 640, 480)
             self.root.geometry(window_memory.format_geometry(x, y, w, h))
             self._win_normal = (x, y, w, h)
+            self._win_shown = "zoomed" if saved.state == "zoomed" else "normal"
             dlog_info("window", f"restored {saved.state} at {x},{y} {w}x{h} on {mon.name or 'monitor'} ({how})")
             if saved.state == "zoomed":
                 self.root.after(50, lambda: self._apply_zoomed((x, y, w, h)))
             elif saved.state == "fullscreen":
                 self.root.after(80, lambda: self._toggle_fullscreen(True))
+            else:
+                # Tk moves a window only when it is idle, and forgets the move when the window is
+                # minimized before that (after an update): it then came back on the main monitor.
+                self.root.after(50, self.root.update_idletasks)
         except Exception as exc:  # noqa: BLE001 - a bad file must never stop the start
             dlog_warn("window", f"could not restore the window position: {exc}")
 
@@ -13695,17 +13703,37 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         if self._win_fullscreen:
             return "fullscreen"
         try:
-            if self.root.state() == "zoomed" or bool(self.root.attributes("-zoomed")):
+            state = self.root.state()
+        except tk.TclError:
+            return "normal"
+        if state == "zoomed":
+            return "zoomed"
+        if state == "iconic":           # v4.2.9: remember how it comes back, not "small"
+            back = window_memory.minimized_from_maximized(self.root)
+            if back is not None:
+                return "zoomed" if back else "normal"
+            return getattr(self, "_win_shown", "normal")
+        try:
+            if bool(self.root.attributes("-zoomed")):   # Linux window managers
                 return "zoomed"
         except tk.TclError:
             pass
         return "normal"
 
     def _on_root_configure(self, event: tk.Event) -> None:
-        if event.widget is not self.root or self._win_fullscreen:
+        if event.widget is not self.root:
             return
         try:
-            if self.root.state() != "normal" or self._window_state_name() != "normal":
+            if self.root.state() not in ("normal", "zoomed"):
+                return
+            name = self._window_state_name()
+            if name != "normal":
+                self._win_spot = (self.root.winfo_rootx(), self.root.winfo_rooty(),
+                                  self.root.winfo_width(), self.root.winfo_height())
+            if name == "fullscreen":
+                return
+            self._win_shown = name
+            if name != "normal":
                 return
             rect = window_memory.parse_geometry(self.root.wm_geometry())
         except tk.TclError:
@@ -13733,8 +13761,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                 return
             x, y, w, h = rect
             monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+            name, spot = self._window_state_name(), getattr(self, "_win_spot", None)
+            if name != "normal" and spot is not None:
+                x, y, w, h = window_memory.follow_monitor(rect, spot, monitors)
             mon = window_memory.monitor_of(x, y, w, h, monitors)
-            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=self._window_state_name(),
+            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=name,
                                               monitor=mon.name if mon else "",
                                               monitor_rect=[mon.x, mon.y, mon.w, mon.h] if mon else [])
             if window_memory.save(cfg.WINDOW_FILE, state):
@@ -13838,12 +13869,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
 
     def _hide_to_tray(self) -> bool:
         """Hide the window; the icon next to the clock brings it back. False = no tray here."""
+        self._save_window_state()       # before _in_tray: a hidden window is not saved
         self._in_tray = True
         self._tray_sync()
         if self._tray_icon is None:
             self._in_tray = False
             return False
-        self._save_window_state()
         self._tray_was_state = self._window_state_name()
         self.root.withdraw()
         if not self.settings.tray_hint_shown:

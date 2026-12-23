@@ -2779,4 +2779,6 @@ const Map<String, String> trTexts = {
   'Neue Gratis-Pakete: {count}': 'Yeni ücretsiz paketler: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} dakikadır yaşam belirtisi yok. Bilgisayar hâlâ açık mı?',
   'Der PC ist wieder erreichbar': 'Bilgisayara yeniden ulaşılıyor',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Değişen oyunları Steam kataloğunda (önbellek) da yenile',
+  '{n} Katalogeinträge aufgefrischt': '{n} katalog kaydı yenilendi',
 };

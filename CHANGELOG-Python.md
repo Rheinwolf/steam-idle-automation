@@ -4,11 +4,18 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [4.2.7] – 2026-12-22
+## [4.2.9] – 2026-12-23
+
+### Fixed – The window stays on its monitor
+- **After an update while minimized:** a small window could open on the main monitor afterwards. It is now put in its place before it is minimized.
+- **Moved or hidden:** a maximized window that was moved to another monitor with Win + Shift + arrow key opens there next time, and a window hidden next to the clock keeps its latest place.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.7] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
-- **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

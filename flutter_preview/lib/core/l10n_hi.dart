@@ -2779,4 +2779,6 @@ const Map<String, String> hiTexts = {
   'Neue Gratis-Pakete: {count}': 'नए मुफ़्त पैकेज: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} मिनट से कोई संकेत नहीं। क्या PC अब भी चालू है?',
   'Der PC ist wieder erreichbar': 'PC से फिर संपर्क हो गया',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'बदले हुए गेम Steam कैटलॉग (कैश) में भी ताज़ा करें',
+  '{n} Katalogeinträge aufgefrischt': 'कैटलॉग की {n} प्रविष्टियाँ ताज़ा',
 };

@@ -136,6 +136,19 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "{finds} scoperte, {waiting} non ancora uscite", "{finds} achados, {waiting} ainda não lançados", "{finds} vondsten, {waiting} nog niet uit", "znaleziska: {finds}, przed premierą: {waiting}",
         "находок: {finds}, ещё не вышло: {waiting}", "знахідок: {finds}, ще не вийшло: {waiting}", "{finds} bulgu, {waiting} henüz çıkmadı", "発見 {finds} 件、未発売 {waiting} 件", "发现 {finds} 个，{waiting} 个尚未发行",
         "發現 {finds} 個，{waiting} 個尚未發行", "찾음 {finds}개, 미출시 {waiting}개", "عُثر على {finds}، ولم يصدر بعد {waiting}", "{finds} मिले, {waiting} अभी जारी नहीं"),
+    "fl_catalog": (
+        "Also refresh changed games in the Steam catalog (cache)", "Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen",
+        "Actualiser aussi les jeux modifiés dans le catalogue Steam (cache)", "Actualizar también los juegos modificados en el catálogo de Steam (caché)",
+        "Aggiorna anche i giochi modificati nel catalogo di Steam (cache)", "Atualizar também os jogos alterados no catálogo da Steam (cache)",
+        "Gewijzigde games ook in de Steam-catalogus (cache) verversen", "Odświeżaj też zmienione gry w katalogu Steam (pamięć podręczna)",
+        "Обновлять изменённые игры и в каталоге Steam (кэш)", "Оновлювати змінені ігри й у каталозі Steam (кеш)", "Değişen oyunları Steam kataloğunda (önbellek) da yenile",
+        "変更されたゲームを Steam カタログ（キャッシュ）でも更新する", "同时刷新 Steam 目录（缓存）中已变更的游戏", "同時更新 Steam 目錄（快取）中有變更的遊戲",
+        "변경된 게임을 Steam 카탈로그(캐시)에서도 새로 고침", "تحديث الألعاب المتغيّرة في كتالوج Steam (ذاكرة التخزين المؤقت) أيضًا", "बदले हुए गेम Steam कैटलॉग (कैश) में भी ताज़ा करें"),
+    "fl_kept": (
+        "{n} catalog entries refreshed", "{n} Katalogeinträge aufgefrischt", "{n} entrées du catalogue actualisées", "{n} entradas del catálogo actualizadas",
+        "{n} voci del catalogo aggiornate", "{n} entradas do catálogo atualizadas", "{n} catalogusitems ververst", "odświeżone wpisy katalogu: {n}",
+        "обновлено записей каталога: {n}", "оновлено записів каталогу: {n}", "{n} katalog kaydı yenilendi", "カタログ {n} 件を更新", "已刷新 {n} 条目录记录", "已更新 {n} 筆目錄記錄",
+        "카탈로그 항목 {n}개 새로 고침", "تم تحديث {n} من إدخالات الكتالوج", "कैटलॉग की {n} प्रविष्टियाँ ताज़ा"),
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

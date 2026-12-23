@@ -2799,4 +2799,6 @@ const Map<String, String> enTexts = {
   'Neue Gratis-Pakete: {count}': 'New free packages: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'No sign of life for {minutes} minutes. Is the PC still on?',
   'Der PC ist wieder erreichbar': 'The PC is reachable again',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Also refresh changed games in the Steam catalog (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalog entries refreshed',
 };

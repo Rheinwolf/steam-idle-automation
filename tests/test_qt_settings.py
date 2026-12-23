@@ -283,6 +283,7 @@ class SettingsPageTest(unittest.TestCase):
             text = folder_desk.taken_text(Translator(lang), mock.Mock(taken=lambda: [fm.DATA, fm.CACHE]))
             self.assertEqual(len(pc.three_answers(text)), 3, lang)
         with tempfile.TemporaryDirectory() as tmp:
+            tmp = os.path.realpath(tmp)          # Windows may name it "RUNNER~1", the page shows the full name
             old, new = Path(tmp) / "old", Path(tmp) / "new"
             (old / "620").mkdir(parents=True)
             (old / "620" / "save.zip").write_bytes(b"1234")

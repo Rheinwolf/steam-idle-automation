@@ -2779,4 +2779,6 @@ const Map<String, String> koTexts = {
   'Neue Gratis-Pakete: {count}': '새 무료 패키지: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes}분 동안 신호가 없습니다. PC가 아직 켜져 있나요?',
   'Der PC ist wieder erreichbar': 'PC에 다시 연결됨',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '변경된 게임을 Steam 카탈로그(캐시)에서도 새로 고침',
+  '{n} Katalogeinträge aufgefrischt': '카탈로그 항목 {n}개 새로 고침',
 };

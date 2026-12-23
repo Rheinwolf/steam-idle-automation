@@ -2779,4 +2779,6 @@ const Map<String, String> arTexts = {
   'Neue Gratis-Pakete: {count}': 'حزم مجانية جديدة: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'لا إشارة حياة منذ {minutes} دقيقة. هل ما زال الحاسوب يعمل؟',
   'Der PC ist wieder erreichbar': 'عاد الحاسوب متاحًا',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'تحديث الألعاب المتغيّرة في كتالوج Steam (ذاكرة التخزين المؤقت) أيضًا',
+  '{n} Katalogeinträge aufgefrischt': 'تم تحديث {n} من إدخالات الكتالوج',
 };

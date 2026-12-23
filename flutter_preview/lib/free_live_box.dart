@@ -26,6 +26,7 @@ String liveStatus(LiveFinder live) {
     if (live.lastCheck > 0) ...[
       flT('free_watch_last', {'when': '${two(d.day)}.${two(d.month)}. ${two(d.hour)}:${two(d.minute)}'}),
       flT('fl_numbers', {'finds': live.finds().length, 'waiting': live.waiting}),
+      if (live.appsKept > 0) flT('fl_kept', {'n': live.appsKept}),
     ],
   ].join('  ·  ');
 }
@@ -233,6 +234,7 @@ class _FreeLiveBoxState extends State<FreeLiveBox> {
                     _check('free_live_unreleased', 'fl_unreleased'),
                     _number('free_live_recheck_hours'),
                     _number('free_live_keep_days'),
+                    _check('free_live_catalog', 'fl_catalog'),
                   ],
                 ),
               ],

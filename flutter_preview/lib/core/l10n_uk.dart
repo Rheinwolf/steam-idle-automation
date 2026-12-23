@@ -2779,4 +2779,6 @@ const Map<String, String> ukTexts = {
   'Neue Gratis-Pakete: {count}': 'Нових безкоштовних пакетів: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Немає ознак життя вже {minutes} хв. ПК ще ввімкнено?',
   'Der PC ist wieder erreichbar': 'ПК знову на зв\'язку',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Оновлювати змінені ігри й у каталозі Steam (кеш)',
+  '{n} Katalogeinträge aufgefrischt': 'оновлено записів каталогу: {n}',
 };

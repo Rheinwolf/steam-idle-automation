@@ -2779,4 +2779,6 @@ const Map<String, String> plTexts = {
   'Neue Gratis-Pakete: {count}': 'Nowe darmowe pakiety: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Brak znaku życia od {minutes} minut. Czy komputer jeszcze działa?',
   'Der PC ist wieder erreichbar': 'Komputer jest znów osiągalny',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Odświeżaj też zmienione gry w katalogu Steam (pamięć podręczna)',
+  '{n} Katalogeinträge aufgefrischt': 'odświeżone wpisy katalogu: {n}',
 };
