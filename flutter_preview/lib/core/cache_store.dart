@@ -204,6 +204,89 @@ class CacheStore {
     }
   }
 
+  /// v4.6.2: writes and removes single entries of big maps without ever reading the document
+  /// (Python: `write_rows`). The document and its maps come into being with the first row.
+  static void writeRows(String path, Map<String, Map<String, Object?>> parts,
+      {Map<String, Iterable<String>> gone = const {}, Map<String, Object?> head = const {}}) {
+    final (folder, doc) = _split(path);
+    try {
+      final db = _connect(folder);
+      final before = <(String, String, String)>[], after = <(String, String, String)>[];
+      for (final part in parts.keys) {
+        final mark = db.select("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", [doc, part]);
+        if (mark.isNotEmpty && mark.first['value'] == mapMarker) continue;
+        final small = mark.isEmpty ? null : jsonDecode(mark.first['value'] as String);
+        if (small is Map) before.addAll([for (final e in small.entries) (part, '${e.key}', dumps(e.value))]);
+        after.add(('', part, mapMarker));
+      }
+      db.execute('BEGIN IMMEDIATE');
+      try {
+        final del = db.prepare('DELETE FROM docs WHERE doc=? AND part=? AND key=?');
+        for (final MapEntry(key: part, value: keys) in gone.entries) {
+          for (final k in keys) {
+            del.execute([doc, part, k]);
+          }
+        }
+        del.close();
+        final ins = db.prepare('INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)');
+        for (final (p, k, v) in [
+          ...before,
+          for (final e in parts.entries)
+            for (final x in e.value.entries) (e.key, x.key, dumps(x.value)),
+          for (final e in head.entries) ('', e.key, dumps(e.value)),
+          ...after,
+        ]) {
+          ins.execute([doc, p, k, v]);
+        }
+        ins.close();
+        db.execute('INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)',
+            [doc, DateTime.now().millisecondsSinceEpoch / 1000.0]);
+        db.execute('COMMIT');
+      } catch (_) {
+        try {
+          db.execute('ROLLBACK');
+        } catch (_) {}
+        rethrow;
+      }
+      _rows.remove('${_folderKey(folder)}|$doc');
+      _checkpoint(db, 'PASSIVE');
+    } on SqliteException catch (e) {
+      throw FileSystemException('cache database: ${e.message}', dbPath(folder));
+    }
+  }
+
+  /// v4.6.2: the plain top-level values of a document, without its maps.
+  static Map<String, Object?> loadHead(String path) {
+    final (folder, doc) = _split(path);
+    return {
+      for (final r in _connect(folder).select("SELECT key, value FROM docs WHERE doc=? AND part=''", [doc]))
+        if (r['value'] != mapMarker) r['key'] as String: jsonDecode(r['value'] as String),
+    };
+  }
+
+  /// v4.6.2: `(key, JSON text)` of a big map, never more than a page of it in memory.
+  /// Without [values] only the keys.
+  static Iterable<(String, String)> rowsOf(String path, String part, {bool values = true}) sync* {
+    final (folder, doc) = _split(path);
+    const page = 1000;
+    var last = '';
+    while (true) {
+      final rows = _connect(folder).select(
+          "SELECT key, ${values ? 'value' : "'' AS value"} FROM docs WHERE doc=? AND part=? AND key>? ORDER BY key LIMIT $page",
+          [doc, part, last]);
+      for (final r in rows) {
+        yield (r['key'] as String, r['value'] as String);
+      }
+      if (rows.length < page) return;
+      last = rows.last['key'] as String;
+    }
+  }
+
+  static int countRows(String path, String part) {
+    final (folder, doc) = _split(path);
+    return _connect(folder).select('SELECT COUNT(*) AS n FROM docs WHERE doc=? AND part=?', [doc, part]).first['n'] as int;
+  }
+
   static Database _open(String folder, bool memory) {
     final Database db;
     if (memory) {

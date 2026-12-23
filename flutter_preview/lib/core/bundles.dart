@@ -344,6 +344,28 @@ Future<List<Map>> bdFetchItems(List<Map<String, int>> ids,
     _items(await _ask('IStoreBrowseService/GetItems',
         {'ids': ids, 'context': _context(language, country), 'data_request': data}, http));
 
+/// One page of the packages the store lists, and how many there are.
+Future<(List<Map>, int)> bdFetchPackages(int start,
+    {EvHttp http = bdHttp, String language = 'english', String country = 'DE'}) async {
+  final page = await _ask(
+      'IStoreQueryService/Query',
+      {
+        'query': {
+          'start': start,
+          'count': kBdPage,
+          'filters': {
+            'released_only': true,
+            'type_filters': {'include_packages': true},
+          },
+        },
+        'context': _context(language, country),
+        'data_request': {'include_reviews': true},
+      },
+      http);
+  final meta = page['metadata'];
+  return (_items(page), meta is Map ? bdInt(meta['total_matching_records']) : 0);
+}
+
 /// What is inside: AppID, name, is it a game; games first.
 Future<List<(int, String, bool)>> bdContents(BdPack pack, {EvHttp http = bdHttp, String language = 'english'}) async {
   final out = <(int, String, bool)>[];
@@ -365,7 +387,8 @@ class BdShelf {
   double full = 0; // when the last one through every number ended
   int pending = 0; // an interrupted walk goes on at this step
   String walk = ''; // "full" | "quick" while one is unfinished
-  final int _born = _wiped;
+  bool kept = false; // v4.6.2: comes from the package catalog, which looks after its age itself
+  int _born = _wiped;
   static int _wiped = 0;
 
   /// The cache was emptied or marked old in the settings.
@@ -375,7 +398,7 @@ class BdShelf {
   bool get current => _born == _wiped;
 
   bool due(int hours, [double? now]) =>
-      walk.isNotEmpty || (now ?? DateTime.now().millisecondsSinceEpoch / 1000) - fetched >= hours * 3600;
+      !kept && (walk.isNotEmpty || (now ?? DateTime.now().millisecondsSinceEpoch / 1000) - fetched >= hours * 3600);
 
   static BdShelf load(String path) {
     final shelf = BdShelf();
@@ -403,7 +426,14 @@ class BdShelf {
   }
 
   /// Reads the cache beside the window.
-  static Future<BdShelf> open(String path) => CacheStore.inBackground(() => load(path));
+  static Future<BdShelf> open(String path) => born(() => CacheStore.inBackground(_reader(path)));
+  static BdShelf Function() _reader(String path) => () => load(path);
+
+  /// v4.6.2: the isolate that reads does not know how often the cache was emptied in this one.
+  static Future<BdShelf> born(Future<BdShelf> Function() read) async {
+    final now = _wiped;
+    return (await read()).._born = now;
+  }
 
   Map<String, Object> toJson() => {
         'version': 1,
@@ -493,28 +523,13 @@ class BdShelf {
     // packages first: only a few pages, and there is something to see right away
     final listed = <String>{};
     for (var start = 0; step == 0;) {
-      final page = await attempt(() => _ask(
-          'IStoreQueryService/Query',
-          {
-            'query': {
-              'start': start,
-              'count': kBdPage,
-              'filters': {
-                'released_only': true,
-                'type_filters': {'include_packages': true},
-              },
-            },
-            'context': _context(language, country),
-            'data_request': {'include_reviews': true},
-          },
-          http));
+      final page = await attempt(() => bdFetchPackages(start, http: http, language: language, country: country));
       if (page == null) break;
-      final items = _items(page);
+      final (items, matching) = page;
       take(items, const []);
       listed.addAll([for (final i in items) '$kSub:${bdInt(i['id'])}']);
       start += kBdPage;
-      final meta = page['metadata'];
-      if (items.isEmpty || start >= (meta is Map ? bdInt(meta['total_matching_records']) : 0)) {
+      if (items.isEmpty || start >= matching) {
         packs.removeWhere((k, p) => p.kind == kSub && !listed.contains(k));
         break;
       }

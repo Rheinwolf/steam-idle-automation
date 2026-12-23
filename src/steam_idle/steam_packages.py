@@ -575,7 +575,8 @@ class PackageCatalog:
             head.update(phase=phases[0], pos=0, began=round(self._clock(), 1), scope=opts["pkgs_scope"])
             if walk == QUICK:
                 head["scope"] = self._head.get("scope") or opts["pkgs_scope"]
-        self._write({}, head=head, gen=gen)
+        # both maps exist from the start: asking for entries of a missing one reads the whole document
+        self._write({SHOP: {}, HIDDEN: {}}, head=head, gen=gen)
         self._speed, done = [], 0
         at = phases.index(self._head["phase"])
         ahead = {p: self._questions(p, walk, opts, _int(self._head.get("pos")) if i == at else 0)

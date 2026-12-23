@@ -120,6 +120,8 @@ import 'core/cart.dart';
 import 'core/catalog.dart';
 import 'cheat_dialog.dart';
 import 'core/store_picture_texts.dart';
+import 'core/packages_texts.dart';
+import 'core/steam_packages.dart';
 import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
@@ -149,6 +151,7 @@ import 'playlists_dialog.dart';
 import 'stop_all_view.dart';
 import 'core/tripwire.dart';
 import 'tripwire_card.dart';
+import 'packages_card.dart';
 import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
@@ -581,6 +584,7 @@ class _PreviewShellState extends State<PreviewShell>
         appIds: ids, apiKey: _userConfig.apiKey, steamId: _userConfig.steamId, isCancelled: () => _disposed),
     catalogOn: () => _catalogCache && _catalog != null,
     takeApps: _liveApps,
+    takePackages: (news) => _packages.take(news.packages, news.details, lost: news.lost),
     rests: () => _holds('free'),
   );
   String _saveDir = '';
@@ -607,6 +611,20 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _ssSaveTimer;
   final TextEditingController _ssTextCtrl = TextEditingController();
   final ScrollController _ssHScroll = ScrollController();
+  // v4.6.2: every package of Steam in the cache
+  Map<String, Object> _pkgOpts = packageOptions(const {});
+  late final PackageCatalog _packages = PackageCatalog(
+    path: () => CacheDir.file(_cacheDataDir, kPkFile),
+    options: () => _pkgOpts,
+    save: (patch) {
+      void change() => _pkgOpts = packageOptions({..._pkgOpts, ...patch});
+      mounted ? setState(change) : change();
+      _saveUiPref(patch);
+    },
+    rule: () => cacheRuleFor(_cacheRules, kCachePackages),
+    freeLiveMinutes: () => _flOpts['free_live'] == true && !_holds('free') ? _flOpts['free_live_minutes']! as int : null,
+    language: () => L10n.steamLanguage,
+  );
   // v4.5.4: cheap packs, marked rows and the Steam cart
   bool _ssPacks = false;
   late final PackDesk _packs = PackDesk(
@@ -616,6 +634,8 @@ class _PreviewShellState extends State<PreviewShell>
     login: () => _userConfig.freeSteamLoginSecure,
     country: () => _userConfig.priceCountry,
     log: (text) => _addLog(text, tag: 'store_search'),
+    catalog: _packages,
+    startCatalog: _startPackages,
   );
   LudManifest? _ludManifest;
   bool _ludBusy = false;
@@ -1031,6 +1051,8 @@ class _PreviewShellState extends State<PreviewShell>
       _spicTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         _storePictures.held = _holds('pictures');
         if (_usingRealSteam) unawaited(_storePictures.tick());
+        _packages.held = _holds('scans');
+        if (_usingRealSteam) _packages.tick();
       });
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_selfUpdateInit());
@@ -3637,7 +3659,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Future<void> beforeQuit() async {
-    await _storePictures.close();
+    await Future.wait([_storePictures.close(), _packages.close()]);
     if (_closingForUpdate) return; // the workers were handed over to the new version
     _historyTick();
     await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
@@ -3804,13 +3826,13 @@ class _PreviewShellState extends State<PreviewShell>
     _historyTick();
     await _history.flush();
     if (_closingForUpdate) {
-      await _storePictures.close();
+      await Future.wait([_storePictures.close(), _packages.close()]);
       return AppExitResponse.exit;
     }
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) {
-      await Future.wait([_storePictures.close(), _phonePush.close()]);
+      await Future.wait([_storePictures.close(), _packages.close(), _phonePush.close()]);
       return AppExitResponse.exit;
     }
     final ok = await _confirm(
@@ -3820,7 +3842,7 @@ class _PreviewShellState extends State<PreviewShell>
       danger: true,
     );
     if (!ok) return AppExitResponse.cancel;
-    await _storePictures.close();
+    await Future.wait([_storePictures.close(), _packages.close()]);
     await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
     await _history.flush();
     return AppExitResponse.exit;
@@ -3915,6 +3937,7 @@ class _PreviewShellState extends State<PreviewShell>
     _ssTextCtrl.dispose();
     _ssHScroll.dispose();
     _packs.dispose();
+    _packages.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
     _limitTimer?.cancel();
@@ -4752,7 +4775,7 @@ class _PreviewShellState extends State<PreviewShell>
           _workerMgr.activeCountForOwner('test'),
       'events': one(_events.running),
       'pictures': one(_storePictures.running),
-      'scans': [_scanningFreeStore, _catalogRunning, _profileScanRunning, _catalogPricesRunning, _wishBusy]
+      'scans': [_scanningFreeStore, _catalogRunning, _profileScanRunning, _catalogPricesRunning, _wishBusy, _packages.running]
           .where((on) => on)
           .length,
     };
@@ -4868,6 +4891,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
     }
     if (parts.contains('events')) _events.stop();
+    if (parts.contains('scans')) _packages.halt();
     if (parts.contains('pictures')) {
       _storePictures.held = true; // for one look at least; the timer sets it again as the options want
       unawaited(_storePictures.tick());
@@ -9268,6 +9292,7 @@ class _PreviewShellState extends State<PreviewShell>
       _eta = await EtaEngine.load(userState.config.dataDirPath);
       final sz = await DebugLogger.instance.fileSizeLabel();
       unawaited(_storePictures.count());
+      _packages.lookUp();
       if (!_usingRealSteam || _games.isEmpty) {
         final (kept, at) = await SteamLibraryService.keptLibrary(userState);
         if (mounted && kept.isNotEmpty) {
@@ -9399,6 +9424,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cheatOpts = cheatOptions(userState.config.cheats);
           _ssOpts = SsOptions.fromConfig(userState.config.storeSearch);
           _packs.useConfig(userState.config.packs);
+          _pkgOpts = packageOptions(userState.config.packages);
           _ssQuery = SsQuery.fromJson(_ssOpts.query);
           _ssTextCtrl.text = _ssQuery.text;
           _ssFormGen++;
@@ -10279,6 +10305,20 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() => _spicOpts = next);
     CoverCache.instance.setMemory(next['qt_pic_memory_mb']! as int);
     _saveUiPref(next);
+  }
+
+  /// By hand: from the cache options or the pack search.
+  void _startPackages({bool full = false}) {
+    _byHandAgain('scans');
+    _packages.start(full: full);
+  }
+
+  void _packagesChanged(Map<String, Object> next) {
+    final starts = next['pkgs_on'] == true && _pkgOpts['pkgs_on'] != true;
+    setState(() => _pkgOpts = next);
+    _saveUiPref(next);
+    _packages.optionsChanged();
+    if (starts) _startPackages(); // the switch is the start
   }
 
   /// The whole store is known only from the catalog.
@@ -14410,7 +14450,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   String _cacheName(String doc) => cacheNameOf(doc);
 
-  static String cacheNameOf(String doc) => kKeptDe.containsKey('cache_name_$doc') ? keptT('cache_name_$doc') : tr(const {
+  static String cacheNameOf(String doc) => doc == kCachePackages ? packagesT('cache_name_$doc') : kKeptDe.containsKey('cache_name_$doc') ? keptT('cache_name_$doc') : tr(const {
         'steam_catalog': 'Steam-Katalog',
         'profile_features_cache': 'Steam-Profil-Prüfung',
         'free_cache': 'Free-Packages-Suche',
@@ -14461,6 +14501,7 @@ class _PreviewShellState extends State<PreviewShell>
         'wishlist_cache': _wishBusy,
         'inventory_cache': _marketDesk?.busy.isNotEmpty ?? false,
         kCachePictures: _storePictures.running,
+        kCachePackages: _packages.running,
       };
 
   bool _cacheOverviewBusy = false;
@@ -14570,6 +14611,8 @@ class _PreviewShellState extends State<PreviewShell>
         _extras.forget();
       case 'store_bundles':
         BdShelf.forget();
+      case kCachePackages:
+        _packages.forget();
       case 'inventory_cache':
         // the open list goes too: what is shown must not be written back
         if (_marketDesk?.busy.isEmpty ?? false) _marketDesk = null;
@@ -14618,6 +14661,14 @@ class _PreviewShellState extends State<PreviewShell>
       case kCacheActionPictures:
         await _storePictures.lookAgain();
         CoverCache.instance.forget();
+        return true;
+      case kCacheActionPackages:
+        if (!manual) return false; // a walk that is due by its rule starts by itself
+        if (_pkgOpts['pkgs_on'] != true) {
+          _showToast(packagesT('pk_off'));
+          return false;
+        }
+        _startPackages();
         return true;
     }
     // caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
@@ -14671,7 +14722,9 @@ class _PreviewShellState extends State<PreviewShell>
     final name = _cacheName(doc);
     final ok = await _confirm(
       title: tr('Cache löschen?'),
-      message: tr('„{0}“ wird aus steam_cache.db gelöscht. Er baut sich beim nächsten Gebrauch neu auf.', [name]),
+      message: doc == kCachePackages
+          ? packagesT('pk_delete_ask')
+          : tr('„{0}“ wird aus steam_cache.db gelöscht. Er baut sich beim nächsten Gebrauch neu auf.', [name]),
       okLabel: tr('Löschen'),
       danger: true,
     );
@@ -14957,6 +15010,16 @@ class _PreviewShellState extends State<PreviewShell>
       Text(
           tr('Holt langsam (200 Apps, dann 2 Sekunden Pause) für jede kostenpflichtige App des Katalogs den Preis, höchstens einmal am Tag. Den historisch tiefsten Preis gibt es nur mit IsThereAnyDeal-Key. Braucht den fertigen Steam-Katalog.'),
           style: small),
+      _cacheSectionTitle(p, packagesT('pk_title')),
+      PackagesCard(
+        palette: p,
+        options: _pkgOpts,
+        catalog: _packages,
+        confirm: (title, text, {danger = false}) => _confirm(title: title, message: text, danger: danger),
+        onStart: _startPackages,
+        onDelete: () => unawaited(_onCacheDelete(kCachePackages)),
+        onChanged: _packagesChanged,
+      ),
       // ③ the Steam-profile check: ONE run, own library first, then the rest of the catalog
       _cacheSectionTitle(p, tr('③ Steam-Profil-Prüfung – welche Spiele das Steam-Profil mitzählt')),
       Wrap(
@@ -15230,7 +15293,7 @@ class _PreviewShellState extends State<PreviewShell>
       );
 
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
-  String _cacheDesc(String doc) => kKeptDe.containsKey('cache_desc_$doc') ? keptT('cache_desc_$doc') : tr({
+  String _cacheDesc(String doc) => doc == kCachePackages ? packagesT('cache_desc_$doc') : kKeptDe.containsKey('cache_desc_$doc') ? keptT('cache_desc_$doc') : tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
         'store_bundles': kPacksDe['cache_desc_store_bundles']!,
         'changelog_cache': kUpdateDe['cache_desc_changelog_cache']!,
@@ -15392,6 +15455,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...normalizeFamily(_familyOpts),
       ...PictureFinder.normalize(_pictureOpts),
       ...normalizeStorePictures(_spicOpts),
+      ..._pkgOpts,
       ...AppUpdater.normalize(_updateOpts),
       'sgdb_key': _sgdbKeyCtrl.text.trim(),
       'ladder_key': _ladderKeyCtrl.text.trim(),
