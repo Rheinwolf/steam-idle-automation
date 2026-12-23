@@ -9,7 +9,7 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Toegevoegd – Telefoonbediening onderweg, zonder VPN
 - **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.

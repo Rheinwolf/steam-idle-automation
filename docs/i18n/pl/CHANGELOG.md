@@ -9,7 +9,7 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Dodano – Pilot w telefonie poza domem, bez VPN
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.

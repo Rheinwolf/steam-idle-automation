@@ -9,7 +9,7 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Added – Phone remote on the road, without a VPN
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.

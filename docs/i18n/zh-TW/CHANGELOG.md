@@ -9,7 +9,7 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### 新增 – 外出時使用手機遙控，無需 VPN
 - **隨時隨地連上電腦：** 手機和電腦在你自己的免費 Cloudflare 帳戶裡的一個小信箱會合。在設定的手機遙控群組中點幾下，設定一次即可。下次在家開啟手機應用程式時，它會自動學會這條路，不需要新的 QR 碼。在家時仍直接與電腦通訊。

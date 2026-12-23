@@ -9,7 +9,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.

@@ -9,7 +9,7 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.9] – 2026-12-23
+## [4.5.9] – 2026-12-24
 
 ### 追加 – 外出先でもスマホリモコン、VPN 不要
 - **どこからでも PC に届く:** スマホと PC は、あなた自身の無料 Cloudflare アカウントにある小さな郵便受けで落ち合います。設定のスマホリモコンのグループで、数回のクリックで一度だけ用意します。次に家でアプリを開くと、アプリが道順を自動で覚えます。新しい QR コードは不要です。家ではこれまでどおり PC と直接通信します。
