@@ -9,6 +9,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.0] – 2026-12-23
+
+### Naprawiono – Ikona obok zegara
+- **Ikona obok zegara:** jest teraz widoczna, dopóki program działa. Dotąd pojawiała się tylko przy ukrytym oknie albo gdy X lub przycisk Minimalizuj miał je tam chować. Można to wyłączyć w ustawieniach (`tray_always`).
+- **Wraca sama:** gdy pasek zadań po zalogowaniu nie jest jeszcze gotowy albo uruchamia się ponownie, program sam przywraca ikonę. Jeśli Windows chowa ją za strzałką ^, nowy przycisk otwiera właściwą stronę Windows, bo tylko ty możesz to zmienić.
+
 ## [4.2.9] – 2026-12-23
 
 ### Naprawiono – Okno wraca takie, jakie było

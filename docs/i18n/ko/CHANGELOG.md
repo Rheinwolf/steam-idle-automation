@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.0] – 2026-12-23
+
+### 수정 – 시계 옆 아이콘
+- **시계 옆 아이콘:** 이제 프로그램이 실행되는 동안 항상 있습니다. 지금까지는 창을 숨겼을 때나 X 또는 최소화 버튼이 그곳으로 숨기도록 설정된 경우에만 나타났습니다. 설정에서 끌 수 있습니다(`tray_always`).
+- **스스로 돌아옴:** 로그인 직후 작업 표시줄이 아직 준비되지 않았거나 다시 시작되면 프로그램이 아이콘을 되돌려 놓습니다. Windows가 ^ 화살표 뒤에 숨기면 새 버튼이 해당 Windows 페이지를 엽니다. 이것은 사용자만 바꿀 수 있기 때문입니다.
+
 ## [4.2.9] – 2026-12-23
 
 ### 수정 – 창이 원래 모습으로 돌아옴

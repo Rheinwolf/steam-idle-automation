@@ -9,6 +9,12 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.0] – 2026-12-23
+
+### 修复 – 时钟旁的图标
+- **时钟旁的图标：** 现在只要程序在运行，它就一直在。以前只有窗口被隐藏，或设置了用 X 或最小化按钮隐藏到那里时才会出现。可以在设置中关闭（`tray_always`）。
+- **会自己回来：** 如果登录后任务栏还没准备好，或者任务栏重新启动，程序会自动把图标放回去。如果 Windows 把它藏在 ^ 箭头后面，新按钮会打开对应的 Windows 页面，因为只有你本人可以更改。
+
 ## [4.2.9] – 2026-12-23
 
 ### 修复 – 窗口恢复原来的样子

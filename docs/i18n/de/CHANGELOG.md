@@ -9,6 +9,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.0] – 2026-12-23
+
+### Behoben – Symbol neben der Uhr
+- **Symbol neben der Uhr:** Es ist jetzt da, solange das Programm läuft. Bisher erschien es nur bei verstecktem Fenster oder wenn X oder Minimieren-Knopf das Fenster dorthin verstecken sollten. In den Einstellungen abschaltbar (`tray_always`).
+- **Findet zurück:** Ist die Taskleiste nach dem Anmelden noch nicht bereit oder startet sie neu, setzt das Programm das Symbol selbst wieder ein. Versteckt Windows es hinter dem ^-Pfeil, öffnet ein neuer Knopf die passende Windows-Seite, denn das darfst nur du ändern.
+
 ## [4.2.9] – 2026-12-23
 
 ### Behoben – Das Fenster kommt so zurück, wie es war

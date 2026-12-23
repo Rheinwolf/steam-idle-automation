@@ -9,6 +9,12 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.0] – 2026-12-23
+
+### 修正 – 時鐘旁的圖示
+- **時鐘旁的圖示：** 現在只要程式在執行，它就一直在。以前只有視窗被隱藏，或設定了用 X 或最小化按鈕隱藏到那裡時才會出現。可以在設定中關閉（`tray_always`）。
+- **會自己回來：** 如果登入後工作列還沒準備好，或者工作列重新啟動，程式會自動把圖示放回去。如果 Windows 把它藏在 ^ 箭頭後面，新按鈕會開啟對應的 Windows 頁面，因為只有你本人可以變更。
+
 ## [4.2.9] – 2026-12-23
 
 ### 修正 – 視窗恢復原來的樣子

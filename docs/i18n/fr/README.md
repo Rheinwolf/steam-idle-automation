@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.7 | Les nouveaux paquets gratuits arrivent en direct de la liste des changements de Steam et passent en tête de la file | ✅ |
 | 4.2.8 | Les mises à jour peuvent s'annoncer par push au lieu d'être cherchées ; l'heure de recherche fixe a disparu | ✅ |
 | 4.2.9 | Après une mise à jour, la fenêtre revient agrandie et sur son écran, même si elle était réduite | ✅ |
+| 4.3.0 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
 
 ## Communauté
 
