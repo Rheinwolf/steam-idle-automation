@@ -8,7 +8,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests :** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **Tests :** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

@@ -8,7 +8,7 @@
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 
-- **Тести:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **Тести:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

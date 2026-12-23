@@ -8,7 +8,7 @@
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-- **Testler:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

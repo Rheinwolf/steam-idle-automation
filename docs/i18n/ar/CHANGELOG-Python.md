@@ -8,7 +8,7 @@
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
 
-- **الاختبارات:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **الاختبارات:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

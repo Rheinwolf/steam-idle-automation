@@ -8,7 +8,7 @@
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-- **Tests:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

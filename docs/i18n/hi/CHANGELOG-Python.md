@@ -8,7 +8,7 @@
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-- **टेस्ट:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+- **टेस्ट:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
 ## [4.5.0] – 2026-12-23
 

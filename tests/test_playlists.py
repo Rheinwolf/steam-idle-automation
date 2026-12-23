@@ -13,7 +13,7 @@ from unittest import mock
 
 import test_stop_all as window       # its real window with a stand-in for Steam
 
-from steam_idle import account_switch, playlists as pl, price_target, scheduler as sch, slot_share
+from steam_idle import account_switch, playlists as pl, price_target, rank_engine, rank_hunter, scheduler as sch, slot_share
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.i18n_playlists import LANGS, _ROWS
@@ -208,6 +208,27 @@ class LiveTests(unittest.TestCase):
         sched.jobs, sched.pending = [job], [library[1]]
         sched.retarget(library)
         self.assertEqual((job.stopped, len(sched.pending)), (False, 1))
+
+
+class RankTests(unittest.TestCase):
+    def _limit(self, s: Settings):
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(rank_engine, "account_id", return_value="76561190000000000"):
+            keeper = rank_hunter.Keeper(lambda: Path(folder) / "rank_hunter.json")
+            return rank_engine.make_report([_game(1, 2), _game(2, 3), _game(3, 5)], set(), s, keeper).limit
+
+    def test_the_outlook_follows_the_playlist(self) -> None:
+        """The hours the queue still brings are those of the list, not of the whole library."""
+        s = _settings([1], goal=pl.GOAL_TOTAL, hours=4)
+        s.skip_above_hours = 100.0
+        self.assertAlmostEqual(self._limit(s), 10 + 2 + sch.TARGET_BUFFER_HOURS)
+        s.playlist_active = ""
+        self.assertGreater(self._limit(s), 200)
+
+    def test_a_list_without_an_end_has_no_limit(self) -> None:
+        s = _settings([1])
+        s.skip_above_hours = 100.0
+        self.assertIsNone(self._limit(s))
 
 
 class TextTests(unittest.TestCase):
