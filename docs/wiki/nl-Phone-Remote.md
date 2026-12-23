@@ -60,6 +60,20 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Instellingen → Uiterlijk** kiest de stijl (automatisch, Liquid Glass, matglas, effen kaarten), helder of normaal glas, accentkleur, achtergrond (noorderlicht, verloop, spelafbeelding, effen), donker/licht en trillen. **Geavanceerd** klapt hoekradius, ruimte, samensmelten, tabbalk en statusbalk (iOS 26), afbeeldingen, ring of balk, verversen, loggrootte en *vragen voor stoppen* open. Aanbevolen waarden zijn gemarkeerd.
 - Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP).
 
+## Push naar de telefoon (4.3.1)
+
+Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
+
+1. Installeer de gratis app ntfy op de telefoon (App Store of Google Play).
+2. Tik daar op + en vul de kanaalnaam hieronder in.
+3. Stuur een test.
+
+- **Zo werkt het:** Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
+- **Alarm als de pc stilvalt:** loopt de pc vast of valt de stroom of het internet uit, dan gaat de telefoon na 30 minuten af (instelbaar). Het alarm ligt klaar op de server en de pc schuift het steeds vooruit zolang hij leeft.
+- **Ook vanaf de telefoon:** de telefoon-apps hebben een nieuw onderdeel dat push inschakelt, het kanaal toont en kopieert en een test stuurt.
+- **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
+- ntfy.sh staat per internetadres en dag maar een beperkt aantal berichten toe. Achter een VPN deel je die met vreemden. Met een gratis ntfy-account en het token daarvan heb je je eigen tegoed.
+
 ## Onderweg
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.

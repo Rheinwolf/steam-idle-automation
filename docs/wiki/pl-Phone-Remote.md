@@ -60,6 +60,20 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
 - Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files).
 
+## Push na telefon (4.3.1)
+
+Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
+
+1. Zainstaluj na telefonie darmową aplikację ntfy (App Store lub Google Play).
+2. Dotknij + i wpisz poniższą nazwę kanału.
+3. Wyślij test.
+
+- **Jak to działa:** Apple nie pozwala na push w aplikacjach zainstalowanych przez Sideloadly, dlatego wiadomości odbiera darmowa aplikacja *ntfy* (iPhone i Android). Włącz, wpisz raz prywatny kanał w ntfy, wyślij test.
+- **Alarm, gdy komputer zamilknie:** jeśli komputer się zawiesi albo straci prąd lub internet, telefon odezwie się po 30 minutach (można zmienić). Alarm czeka na serwerze, a komputer odsuwa go, dopóki działa.
+- **Także z telefonu:** aplikacje mobilne mają nową sekcję, która włącza push, pokazuje i kopiuje kanał oraz wysyła test.
+- **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
+- ntfy.sh ogranicza liczbę wiadomości na adres internetowy i dzień. Za VPN-em dzielisz ją z obcymi. Darmowe konto ntfy i jego token dają własny limit.
+
 ## W drodze
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.

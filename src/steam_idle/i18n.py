@@ -3564,3 +3564,9 @@ from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.1: push messages to the phone, also in their own file (all 17 languages)
+from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
+
+for _lang, _texts in _PUSH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

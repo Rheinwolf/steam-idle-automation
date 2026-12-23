@@ -17,6 +17,7 @@ const List<String> kRemoteCapabilities = [
   'action:playtime_start', 'action:playtime_stop', 'action:achievements_start', 'action:achievements_stop',
   'action:free_start', 'action:free_stop', 'action:library_reload', 'action:set_playtime_slots',
   'action:game_toggle', 'otp', 'discover',
+  'push', 'action:push_on', 'action:push_off', 'action:push_test',
 ];
 
 /// v3.6.5: the phone app broadcasts this on UDP (same port as the web server) to find
@@ -140,6 +141,9 @@ abstract class RemoteBridge {
 
   /// Runs an action; returns `{'ok': true, 'message': ...}` or `{'ok': false, 'error': ...}`.
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body);
+
+  /// `GET /api/v1/push` (v4.3.1): state and channel of the push messages; the channel only when [encrypted].
+  Map<String, dynamic> remotePush(bool encrypted);
 }
 
 /// Pairing codes: 8 characters without look-alikes (no 0/O, 1/I/L).
@@ -464,6 +468,9 @@ class RemoteServer {
     } else if (req.method == 'GET' && endpoint == 'pairing') {
       // Lets a phone that was paired by typing learn the secret for later renewals.
       _json(res, 200, {'fingerprint': _tls?.fingerprint ?? '', 'secret': _tls != null ? _pairSecret : ''});
+    } else if (req.method == 'GET' && endpoint == 'push') {
+      // The channel name of the push messages is a secret, so it needs the encrypted line.
+      _json(res, 200, bridge.remotePush(encrypted));
     } else if (req.method == 'GET' && endpoint == 'events') {
       _json(res, 200, feed.since(math.max(0, int.tryParse(q['since'] ?? '') ?? 0)));
     } else if (req.method == 'GET' && endpoint == 'log') {

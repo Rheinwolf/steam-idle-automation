@@ -8,6 +8,7 @@ import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../version.dart';
+import 'push_section.dart';
 import 'settings_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -461,6 +462,10 @@ class _SettingsState extends State<_Settings> {
         ],
       ]),
       const SizedBox(height: 12),
+      if (s.ping?.canPush ?? false) ...[
+        PushSection(key: ValueKey('push_${pc.id}'), s: s),
+        const SizedBox(height: 12),
+      ],
       Section(title: t('about'), tag: '', children: [
         Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),

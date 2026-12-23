@@ -860,6 +860,25 @@ class Settings:
     event_last_days: int = 2               # warn this many days before the end, 0-14
     event_desktop: bool = True             # message on the PC
     event_phone: bool = True               # message on the phone
+    # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
+    push_enabled: bool = False             # off: nothing goes to the ntfy server
+    push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
+    push_topic: str = ""                   # secret channel name, made by itself (stored encrypted)
+    push_token: str = ""                   # access token of an ntfy account, optional (stored encrypted)
+    push_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "notice",
+                                                          "offline"])   # + started
+    push_offline_minutes: int = 30         # alarm when the PC is silent that long, 20-1440
+    push_offline_running: bool = True      # only while a run is active
+    push_names: bool = True                # name the games
+    push_pc_name: bool = False             # name this PC
+    push_collect_minutes: int = 5          # finished games in one message, 0-120
+    push_priority: int = 3                 # 1 (silent) - 5 (urgent); the alarm has at least 4
+    push_quiet: bool = False               # no sound between push_quiet_from and push_quiet_to (hours, 0-23)
+    push_quiet_from: int = 22
+    push_quiet_to: int = 8
+    push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
+    push_day_max: int = 100                # messages per day, 1-1000
+    push_click: bool = True                # a tap opens the phone app of this program
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1258,7 +1277,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper
+    from . import event_helper, phone_push
+    for key, value in phone_push.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
