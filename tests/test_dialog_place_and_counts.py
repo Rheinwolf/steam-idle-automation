@@ -104,18 +104,19 @@ class InstallTests(unittest.TestCase):
                 mock.patch.object(dialog_place, "simpledialog", SimpleNamespace()):
             dialog_place.install(self.root)
             self.root.update()
+            left, top = self.root.winfo_rootx(), self.root.winfo_rooty()     # Windows adds a title bar above it
             self.root.withdraw()
             self.root.update()
             box.showinfo("t", "m")
         self.assertIsNot(seen[0][0], self.root)
         self.assertFalse(seen[0][0].winfo_exists())
-        self.assertTrue(abs(seen[0][1] - 700) < 20 and abs(seen[0][2] - 500) < 20, seen)
+        self.assertTrue(abs(seen[0][1] - left - 400) < 20 and abs(seen[0][2] - top - 300) < 20, seen)
         win = tk.Toplevel(self.root)
         win.geometry("200x100")
         win.update()
         win.update()
         x, y = (int(v) for v in win.wm_geometry().split("+")[1:3])
-        self.assertTrue(abs(x - 600) < 20 and abs(y - 450) < 20, win.wm_geometry())
+        self.assertTrue(abs(x - left - 300) < 20 and abs(y - top - 250) < 20, win.wm_geometry())
 
     def test_first_window_comes_where_the_program_was(self) -> None:
         from steam_idle import config as cfg, dialog_place
