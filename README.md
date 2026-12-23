@@ -320,6 +320,7 @@ steam-idle serve playtime
 | 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
 | 4.3.3 | Playthrough time, Steam Deck and ProtonDB in the store search and the collection rules, templates “Mastered” and “Abandoned” | ✅ |
 | 4.3.4 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
+| 4.3.5 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
 
 ## For developers
 

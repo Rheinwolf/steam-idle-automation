@@ -18,6 +18,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 | Android | `…-Android.apk` | telefoon-app, zie [Telefoonbediening](nl-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | installeren met Sideloadly |
 | Broncode | `steam-idle-automation-….zip` | starten met `start.bat` / `./start.sh` |
+| Steam Deck | `…-Steam-Deck.zip` | plugin voor Decky Loader, niet uitpakken, zie [Steam Deck](nl-Phone-Remote#steam-deck-435) |
 
 **Setup of Portable?** Setup = geïnstalleerd zoals elk programma, met Startmenu-item en verwijderprogramma. Portable = één bestand dat je overal kunt neerzetten (ook op een USB-stick); verwijderen en het is weg.
 
@@ -66,6 +67,8 @@ Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `c
 **4.2.9 – Het venster komt terug zoals het was:** **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd. **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
 
 **4.3.1 – Pushberichten naar de telefoon:** **Komt ook aan als de telefoon-app dicht is:** een spel heeft zijn doel bereikt, alles is klaar, iets is gestopt, er zijn nieuwe gratis pakketten. Het bericht bereikt je nu ook onderweg, zonder dat de telefoon-app draait. **Zo werkt het:** Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen. **Alarm als de pc stilvalt:** loopt de pc vast of valt de stroom of het internet uit, dan gaat de telefoon na 30 minuten af (instelbaar). Het alarm ligt klaar op de server en de pc schuift het steeds vooruit zolang hij leeft. **Ook vanaf de telefoon:** de telefoon-apps hebben een nieuw onderdeel dat push inschakelt, het kanaal toont en kopieert en een test stuurt. **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
+
+**4.3.5 – Idle-status op de Steam Deck:** **Direct in de Spelmodus:** een plugin voor Decky Loader toont in het snelmenu (knop …) wat je pc doet: speeltijd, prestaties, gratis pakketten, resterende tijd en de spellen die nu lopen. Hij kan ze starten en stoppen en meldt het als iets klaar is. **Versleuteld zoals de telefoon-app:** dezelfde controle van het certificaat van de pc en dezelfde eenmalige codes. Je vergelijkt één keer de vingerafdruk en typt de code van 8 tekens. **Zoals jij wilt:** wat er te zien is, welke meldingen komen, hoe vaak er gekeken wordt en de taal zijn instelbaar, met aanbevolen waarden. **Nog niet op een echte Steam Deck geprobeerd:** getest met het echte deel van het pc-programma en een nagebootst Steam-scherm. Meld wat er op jouw Deck niet klopt.
 
 ## Verwijderen
 

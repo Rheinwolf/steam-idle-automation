@@ -74,6 +74,21 @@ Reaches the phone even when the phone app is closed or you are away from home. T
 - **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
 - ntfy.sh allows a limited number of messages per internet address and day. Behind a VPN you share them with strangers. With a free ntfy account and its token you have your own allowance.
 
+## Steam Deck (4.3.5)
+
+A plugin for [Decky Loader](https://decky.xyz/) shows the idle status in Game Mode. The Deck only looks and gives commands; the idling itself still happens on the PC.
+
+1. **Get Decky:** install Decky Loader in Desktop Mode, if you do not have it yet.
+2. **Load the plugin:** still in Desktop Mode, download `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` from the release. Do not unzip it.
+3. **Install:** back in Game Mode press the **…** button → Decky (plug icon) → gear. Turn on *Developer mode* under *General*, then choose *Developer → Install Plugin from ZIP File → Browse*.
+4. **Pair:** turn on the phone remote on the PC. In the plugin choose *Search the home network* or type the address, compare the fingerprint with the one on the PC and type the 8-character code.
+
+- **Shows:** playtime, achievements and Free Packages with progress and time left, the games running now, and why something is paused. A dot on the icon shows it at a glance: green = running, yellow = waiting, grey = off, red = PC not reachable.
+- **Messages:** target reached, everything finished, packages added, stopped; more under *Settings*, further options under *Advanced*.
+- **Security:** same encryption, certificate check and one-time codes as the phone app. The pairing is stored on the Deck in a file that only the Deck's user can read; the file itself is not encrypted. *New code* or a new password on the PC locks a lost Deck out.
+- **Updates:** Decky does not update plugins from a ZIP file by itself. Install the new ZIP the same way; your pairing stays.
+- **Honest note:** so far tested without a real Steam Deck. Controller focus, the on-screen keyboard and standby are the likeliest places for surprises.
+
 ## On the road
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.

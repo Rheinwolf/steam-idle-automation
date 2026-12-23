@@ -37,3 +37,6 @@ third_party/sqlite/sqlite3.c
 third_party/sqlite/sqlite3.h
 mobile/ios-native/SIARemote.xcodeproj/
 mobile/ios-native/Payload/
+
+# built by packaging/steam_deck.py
+/SteamIdleAutomation-v*-Steam-Deck.zip

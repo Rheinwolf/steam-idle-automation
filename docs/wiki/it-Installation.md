@@ -18,6 +18,7 @@ Apri [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e s
 | Android | `…-Android.apk` | app per telefono, vedi [Telecomando dal telefono](it-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | installa con Sideloadly |
 | Codice sorgente | `steam-idle-automation-….zip` | avvia con `start.bat` / `./start.sh` |
+| Steam Deck | `…-Steam-Deck.zip` | plugin per Decky Loader, non decomprimere, vedi [Steam Deck](it-Phone-Remote#steam-deck-435) |
 
 **Setup o Portable?** Setup = installato come ogni programma, con voce nel menu Start e disinstallazione. Portable = un file da mettere ovunque (anche su chiavetta USB); lo cancelli ed è sparito.
 
@@ -66,6 +67,8 @@ Ogni programma cerca una nuova release all'avvio (disattivabile: `check_updates`
 **4.2.9 – La finestra torna com'era:** **Dopo un aggiornamento con la finestra ridotta a icona:** se la finestra era ridotta a icona quando si installava un aggiornamento, tornava piccola invece che ingrandita. Ora il programma ricorda com'era prima di essere ridotta a icona. **Spostata o nascosta:** una finestra ingrandita spostata su un altro monitor con Win + Maiusc + freccia si apre lì la volta successiva, e una finestra nascosta accanto all'orologio mantiene il suo ultimo posto.
 
 **4.3.1 – Messaggi push sul telefono:** **Arriva anche con l'app del telefono chiusa:** un gioco ha raggiunto l'obiettivo, tutto è finito, qualcosa si è fermato, sono stati aggiunti nuovi pacchetti gratuiti. Il messaggio ora ti raggiunge anche fuori casa, senza che l'app sia in funzione. **Come funziona:** Apple non consente il push alle app installate con Sideloadly, perciò i messaggi li riceve l'app gratuita *ntfy* (iPhone e Android). Attiva, inserisci una volta il canale privato in ntfy, invia una prova. **Allarme quando il PC tace:** se il PC si blocca o perde corrente o Internet, il telefono suona dopo 30 minuti (regolabile). L'allarme è già pronto sul server e il PC continua a rimandarlo finché è vivo. **Anche dal telefono:** le app mobili hanno una nuova sezione che attiva il push, mostra e copia il canale e invia una prova. **Decidi tu:** disattivato per impostazione predefinita, perché i messaggi passano dal server ntfy. Puoi regolare che cosa viene segnalato, le ore di silenzio, il raggruppamento, l'importanza, un limite giornaliero, un server proprio e altro, anche nella modalità server senza finestra.
+
+**4.3.5 – Stato dell'idle su Steam Deck:** **Direttamente in modalità Gioco:** un plugin per Decky Loader mostra nel menu di accesso rapido (pulsante …) cosa sta facendo il PC: tempo di gioco, achievement, pacchetti gratuiti, tempo rimanente e giochi in esecuzione. Può avviarli e fermarli e avvisa quando qualcosa è completato. **Cifrato come l'app per telefono:** lo stesso controllo del certificato del PC e gli stessi codici monouso. Confronti l'impronta una volta e scrivi il codice di 8 caratteri. **Come vuoi tu:** cosa viene mostrato, quali notifiche arrivano, ogni quanto controllare e la lingua si possono impostare, con valori consigliati. **Non ancora provato su un vero Steam Deck:** testato con la vera parte del programma per PC e una schermata di Steam imitata. Segnala cosa non va sul tuo Deck.
 
 ## Disinstallare
 

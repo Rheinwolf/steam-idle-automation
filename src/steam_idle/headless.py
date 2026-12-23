@@ -810,6 +810,13 @@ class Engine:
             elif not want and runner.is_paused:
                 runner.resume()
 
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5); "" = it does not."""
+        if mode not in self.runners:
+            return ""
+        return remote_server.pause_reason(mode, own_play=self._detector.paused, other=self._other_paused(),
+                                          schedule=self._schedule_paused, steam_down=self._steam_down)
+
     def _check_schedule(self, now: float) -> None:
         s = self.settings
         if now < self._next_schedule:
@@ -962,13 +969,13 @@ class Engine:
                 "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
                 "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": slot_share.playtime_slots(s),
-                "standby": bool(snap_p and snap_p.waiting_for_games)},
+                "standby": bool(snap_p and snap_p.waiting_for_games), "paused": self._pause_reason(PLAYTIME)},
             "achievements": {
                 "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),
                 "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total, "eta": eta_a[0],
                 "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
-                "standby": bool(snap_a and snap_a.waiting_for_games)},
+                "standby": bool(snap_a and snap_a.waiting_for_games), "paused": self._pause_reason(ACHIEVEMENTS)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},
             "active": active,

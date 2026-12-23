@@ -18,6 +18,7 @@
 | Android | `…-Android.apk` | telefon uygulaması, bkz. [Telefon kumandası](tr-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | Sideloadly ile kurun |
 | Kaynak kod | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` ile başlatın |
+| Steam Deck | `…-Steam-Deck.zip` | Decky Loader eklentisi, açmadan kullan, bkz. [Steam Deck](tr-Phone-Remote#steam-deck-435) |
 
 **Setup mı Portable mı?** Setup = her program gibi kurulur, Başlat menüsü kaydı ve kaldırıcı ile. Portable = istediğiniz yere (USB belleğe de) koyabileceğiniz tek dosya; silerseniz gider.
 
@@ -66,6 +67,8 @@ Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). 
 **4.2.9 – Pencere eski hâliyle geri geliyor:** **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor. **Taşınan veya gizlenen:** Win + Shift + ok tuşuyla başka bir monitöre taşınan, ekranı kaplayan pencere bir sonraki sefer orada açılır; saatin yanına gizlenen pencere de son yerini korur.
 
 **4.3.1 – Telefona anlık bildirimler:** **Telefon uygulaması kapalıyken bile ulaşır:** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır. **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin. **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar. **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var. **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+
+**4.3.5 – Steam Deck'te idle durumu:** **Doğrudan Oyun Modunda:** Decky Loader için bir eklenti, hızlı erişim menüsünde (… düğmesi) bilgisayarın ne yaptığını gösterir: oynama süresi, başarımlar, ücretsiz paketler, kalan süre ve çalışan oyunlar. Bunları başlatıp durdurabilir ve bir şey bittiğinde haber verir. **Telefon uygulaması gibi şifreli:** bilgisayarın sertifikası aynı şekilde denetlenir, aynı tek kullanımlık kodlar kullanılır. Parmak izini bir kez karşılaştırıp 8 karakterlik kodu yazarsın. **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir. **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
 
 ## Kaldırma
 
