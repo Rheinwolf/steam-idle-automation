@@ -67,6 +67,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
 - **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
 
+## iPhone-app: naam, demo en AltStore (4.4.9)
+
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
 ## Push naar de telefoon (4.3.1)
 
 Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
