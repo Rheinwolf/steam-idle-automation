@@ -9,6 +9,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Neu – Dein Platz bei Steam Ladder
+- **Platz im Land und in der Welt (freiwillig):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. In allen Fenstern, auch im klassischen. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
+
 ## [4.5.5] – 2026-12-23
 
 ### Neu – Günstige Spielepakete finden und den Steam-Warenkorb füllen

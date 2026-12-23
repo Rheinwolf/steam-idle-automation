@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 4.4.6 | Iniciar sesión en Steam desde el móvil: un toque abre la app de Steam y Free Packages sigue | ✅ |
 | 4.4.7 | Inicio más rápido del programa Python: primero ventana, resumen y juegos en marcha, el resto uno a uno | ✅ |
 | 4.5.5 | Búsqueda de paquetes de juegos baratos con el precio por juego nuevo; los juegos marcados van juntos al carrito de Steam | ✅ |
+| 4.5.6 | Steam Ladder en el cazador de clasificaciones: tu puesto en el mundo, la región y el país, y a quién adelantarás después | ✅ |
 
 ## Comunidad
 

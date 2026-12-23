@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 4.4.6 | Accedere a Steam dal telefono: un tocco apre l'app di Steam e Free Packages riprende | ✅ |
 | 4.4.7 | Avvio più rapido del programma Python: prima finestra, panoramica e giochi in corso, il resto uno alla volta | ✅ |
 | 4.5.5 | Ricerca di pacchetti di giochi economici con il prezzo per gioco nuovo; i giochi segnati vanno insieme nel carrello di Steam | ✅ |
+| 4.5.6 | Steam Ladder nel cacciatore di classifica: la tua posizione nel mondo, nella regione e nel paese, e chi supererai dopo | ✅ |
 
 ## Comunità
 

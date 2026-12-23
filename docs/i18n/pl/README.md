@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 4.4.6 | Logowanie do Steam z telefonu: jedno dotknięcie otwiera aplikację Steam, Free Packages działa dalej | ✅ |
 | 4.4.7 | Szybszy start programu w Pythonie: najpierw okno, przegląd i uruchomione gry, reszta po kolei | ✅ |
 | 4.5.5 | Wyszukiwanie tanich pakietów gier z ceną za nową grę; zaznaczone gry trafiają razem do koszyka Steam | ✅ |
+| 4.5.6 | Steam Ladder w łowcy rankingów: twoje miejsce na świecie, w regionie i w kraju oraz kogo wyprzedzisz jako następnego | ✅ |
 
 ## Społeczność
 

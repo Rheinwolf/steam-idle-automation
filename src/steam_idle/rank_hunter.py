@@ -13,8 +13,9 @@
 * **Limit** – with a target playtime every game stops one day. The sum of what is left says how
   far the present library can get, and which target would be needed for more.
 * **Steam Ladder** – optional and off: own rank and the players right above, with the person's own
-  key (https://steamladder.com/api/). Request and answer as in the published MIT wrapper
-  ``steamladder`` 2.0.2 (npm); nothing of it is copied.
+  key. Its conditions (read on :data:`LADDER_KEY_PAGE`, 2026-12-23): a link to steamladder.com on every page
+  that shows the data (:data:`LADDER_SITE`), the key belongs to one account and is never passed on, at most
+  1,000 requests an hour (a look takes two, see :data:`PAUSE_SECONDS`).
 
 No window code in here. Same rules as ``flutter_preview/lib/core/rank_hunter.dart``; both are
 checked against ``tests/fixtures/shared/rank_hunter.json``.
@@ -35,10 +36,8 @@ from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 from . import safe_store
 
 FILE = "rank_hunter.json"
-# Off until the conditions of the API are known (they stand behind the login of the site): no field in the
-# settings, no request, whatever config.json says. The Flutter app has the same switch (`rankLadderReady`).
-LADDER_READY = False
 LADDER_URL = "https://steamladder.com/api/v1"
+LADDER_SITE = "https://steamladder.com/"
 LADDER_KEY_PAGE = "https://steamladder.com/user/settings/api"
 
 PACES = ("auto", "measured", "two_weeks", "plan")
@@ -78,6 +77,7 @@ SAMPLE_SECONDS = 3600.0
 FINE_DAYS = 8               # older samples are thinned out to one a day
 SPEED_DAYS = 20 / 24        # two answers of the ladder have to be this far apart to tell a speed
 RETRY_SECONDS = 3600.0
+PAUSE_SECONDS = 15.0        # between two looks with the button: at most 480 requests an hour
 
 
 def normalize_options(values: Mapping) -> dict:
@@ -98,8 +98,6 @@ def normalize_options(values: Mapping) -> dict:
                 number = default
             low, high = LIMITS[key]
             out[key] = max(low, min(number, high))
-    if not LADDER_READY:
-        out["rank_ladder"] = False
     return out
 
 
@@ -374,7 +372,8 @@ class Keeper:
         self._lock = threading.Lock()
         self.busy = False
         self.error = ""
-        self._retry_at = 0.0
+        self._retry_at = 0.0        # the next look on its own
+        self._ask_at = 0.0          # the next look with the button
 
     def _account(self, steam_id: str) -> tuple[dict, dict]:
         data = safe_store.read_json(self._path(), {}, expect=dict)
@@ -439,13 +438,16 @@ class Keeper:
         last = self.ladder(steam_id)
         return last is None or now - last.at >= opts["rank_ladder_hours"] * 3600
 
+    def can_ask(self) -> bool:
+        return not self.busy and time.time() >= self._ask_at
+
     def fetch(self, steam_id: str, area: str, key: str,
               get: Callable[[str, str], Any] = _get) -> bool:
         """Ask on a thread. ``busy`` falls back when it is over, ``error`` says how it went."""
         with self._lock:
-            if self.busy:
+            if not self.can_ask():
                 return False
-            self.busy = True
+            self.busy, self._ask_at = True, time.time() + PAUSE_SECONDS
 
         def work() -> None:
             try:
@@ -453,6 +455,8 @@ class Keeper:
                 self.error = ""
             except LadderError as exc:
                 self.error, self._retry_at = exc.code, time.time() + RETRY_SECONDS
+                if exc.code == "throttled":
+                    self._ask_at = self._retry_at
             except Exception:  # noqa: BLE001 - an odd answer or a full disk must not leave "busy" behind
                 self.error, self._retry_at = "network", time.time() + RETRY_SECONDS
             finally:

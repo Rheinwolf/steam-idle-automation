@@ -9,6 +9,11 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### 追加 – Steam Ladder での順位
+- **国内・世界での順位(任意):** 自分の Steam Ladder キーがあれば、世界・地域・国での順位と、次に誰をいつ追い抜くかも表示されます。キーがなくても、ほかの機能はすべて同じように使えます。クラシックを含むすべてのウィンドウで使えます。キーは steamladder.com のアカウントで取得し、暗号化して保存され、ほかには送られません。自動での問い合わせは 1 日 1 回(変更可能)、それ以上はボタンを押したときだけです。数字の横に steamladder.com へのリンクがあります。
+
 ## [4.5.5] – 2026-12-23
 
 ### 追加 – 安いゲームパックを探して Steam のカートに入れる

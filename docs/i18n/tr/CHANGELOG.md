@@ -9,6 +9,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Eklendi – Steam Ladder'daki yerin
+- **Ülkedeki ve dünyadaki yerin (isteğe bağlı):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
+
 ## [4.5.5] – 2026-12-23
 
 ### Yeni – Ucuz oyun paketleri bulma ve Steam sepetini doldurma

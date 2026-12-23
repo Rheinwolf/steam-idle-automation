@@ -334,6 +334,7 @@ steam-idle serve playtime
 | 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
 | 4.4.7 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
 | 4.5.5 | Store search for cheap game packs with the price per new game, and marked games go into the Steam cart together | ✅ |
+| 4.5.6 | Steam Ladder in the rank hunter: your place in the world, the region and the country, and whom you overtake next | ✅ |
 
 ## For developers
 
