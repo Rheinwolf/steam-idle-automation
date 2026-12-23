@@ -16,13 +16,14 @@ import threading
 
 WORKING_S = 0.0001      # the window gets its turn at once
 RESTING_S = 0.005 if sys.platform == "win32" else WORKING_S      # elsewhere short intervals really are short
-PATIENCE_S = 0.25       # nobody waits longer than that: it might hold something the window needs
+PATIENCE_S = 0.5       # nobody waits longer than that: it might hold something the window needs
 
 _free = threading.Event()
 _free.set()
 _working = False
 _impatient = False      # somebody waited too long; until the window rests again nobody waits any more
 _window = 0
+gave_up = 0             # how often somebody waited too long (for measurements)
 
 
 def window_works() -> None:
@@ -46,6 +47,7 @@ def window_rests() -> None:
 
 def breathe() -> None:
     """For loops on background threads: let the window go first. Costs next to nothing while it rests."""
-    global _impatient
+    global _impatient, gave_up
     if _working and not _impatient and threading.get_ident() != _window and not _free.wait(PATIENCE_S):
         _impatient = True
+        gave_up += 1

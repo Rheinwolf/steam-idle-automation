@@ -37,6 +37,7 @@ from .config import (
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
 from . import family, handoff, licence, price_target, problems, refund_guard, slot_share, unlock_pacing
+from .give_way import breathe
 from .i18n import Translator
 from .library import Game
 from .steamworks import environment_for
@@ -94,6 +95,7 @@ def game_target(appid: int, settings: Settings) -> float:
     In playthrough mode the target is the time people need to finish the game; what
     happens to games without such a time is the setting ``beat_missing``.
     """
+    breathe()       # every loop over the whole library comes by here
     fixed = max(0.0, float(settings.skip_above_hours or 0.0))
     if price_mode(settings):
         return price_target.target_for(appid) or 0.0
@@ -123,6 +125,7 @@ def lacks_price(game: Game, settings: Settings) -> bool:
 
 def passes_filter(game: Game, settings: Settings) -> bool:
     """Type checkboxes and the name search from the settings."""
+    breathe()
     allowed = {"game": settings.include_games, "free": settings.include_free,
                "app": settings.include_apps, "extra": settings.include_extra,
                "family": settings.include_family}
