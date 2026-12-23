@@ -67,8 +67,8 @@ extension Glance {
 struct ProgressWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "progress", intent: WidgetChoice.self, provider: Source()) { ProgressWidgetView(moment: $0) }
-            .configurationDisplayName(LocalizedStringResource("w_title", defaultValue: "Progress"))
-            .description(LocalizedStringResource("w_text", defaultValue: "How far your PC is and which games are running."))
+            .configurationDisplayName(Text(LocalizedStringResource("w_title", defaultValue: "Progress")))
+            .description(Text(LocalizedStringResource("w_text", defaultValue: "How far your PC is and which games are running.")))
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
             .contentMarginsDisabled()
     }
@@ -213,7 +213,7 @@ struct StopControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "control.stop") {
             ControlWidgetButton(action: StopEverything()) {
-                Label(LocalizedStringResource("in_stop_all", defaultValue: "Stop everything"), systemImage: "stop.fill")
+                Label(t("in_stop_all"), systemImage: "stop.fill")
             }
         }
         .displayName(LocalizedStringResource("in_stop_all", defaultValue: "Stop everything"))
