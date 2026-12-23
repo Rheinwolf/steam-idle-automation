@@ -4,7 +4,6 @@ import asyncio
 import json
 import logging
 import re
-import socket
 import stat
 import sys
 import tempfile
@@ -25,6 +24,7 @@ from sia_deck import remote, service, store  # noqa: E402
 from sia_deck.remote import Link, RemoteError  # noqa: E402
 from steam_idle import remote_server as rs  # noqa: E402
 from steam_idle import remote_tls  # noqa: E402
+from test_pairing_v365 import _free_port as free_port  # noqa: E402 - free for TCP and UDP
 
 CODE = "ABCD2345"
 SECRET = "test-secret-only-for-this-file-0123456789"
@@ -51,12 +51,6 @@ class FakeBridge:
     def remote_action(self, action, body):
         self.actions.append((action, body))
         return {"ok": False, "error": "nope"} if action == "free_start" else {"ok": True, "message": "done"}
-
-
-def free_port():
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
 
 
 class WithServer(unittest.TestCase):
