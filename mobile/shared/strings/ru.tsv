@@ -208,7 +208,7 @@ d_of_n	из %1$s
 d_games	игры
 d_games_n	Игр: %1$d
 d_hours	Всего часов
-d_tripwire	Проверка времени
+d_tripwire	Растяжка
 d_events	События Steam
 d_wait_own	Ждёт: вы играете сами
 d_wait_device	Ждёт: ваш аккаунт играет на другом устройстве

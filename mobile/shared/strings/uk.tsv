@@ -208,7 +208,7 @@ d_of_n	з %1$s
 d_games	ігри
 d_games_n	Ігор: %1$d
 d_hours	Усього годин
-d_tripwire	Перевірка часу
+d_tripwire	Розтяжка
 d_events	Події Steam
 d_wait_own	Чекає: ви граєте самі
 d_wait_device	Чекає: ваш акаунт грає на іншому пристрої

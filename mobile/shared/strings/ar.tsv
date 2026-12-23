@@ -208,7 +208,7 @@ d_of_n	من %1$s
 d_games	ألعاب
 d_games_n	عدد الألعاب: %1$d
 d_hours	إجمالي الساعات
-d_tripwire	فحص وقت اللعب
+d_tripwire	سلك الإنذار
 d_events	فعاليات Steam
 d_wait_own	بالانتظار: أنت تلعب الآن
 d_wait_device	بالانتظار: حسابك يلعب على جهاز آخر

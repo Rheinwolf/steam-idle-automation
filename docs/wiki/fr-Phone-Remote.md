@@ -60,6 +60,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Réglages → Apparence** choisit le style (automatique, Liquid Glass, verre dépoli, cartes pleines), verre transparent ou normal, couleur d'accent, fond (aurore, dégradé, image de jeu, uni), sombre/clair et vibration. **Avancé** déplie arrondi, espacement, fusion, barre d'onglets et barre d'état (iOS 26), images, anneau ou barre, actualisation, taille du journal et *confirmer l'arrêt*. Les valeurs recommandées sont signalées.
 - L'icône suit l'écran d'accueil : claire, sombre, teintée et, sur iOS 26, verre transparent ou teinté. Les iPhone sous iOS 17 peuvent utiliser la version Flutter classique (`…-iOS-Flutter-classic.ipa` dans le ZIP All-Files).
 
+## Application iPhone avec tous les détails et un nouveau design (4.4.8)
+
+- **Chaque carte s'ouvre:** Temps de jeu, succès, Free Packages, bibliothèque, heures totales, fil d'alerte et événements Steam ont désormais chacun leur page. Chaque jeu aussi, avec prix, durée de jeu, ProtonDB et ses succès. Les succès secrets restent cachés jusqu'à ce que vous les touchiez. L'application Android a les mêmes pages.
+- **Nouvelle apparence pour iOS 27:** Les jaquettes se remplissent de couleur depuis le bas jusqu'à l'objectif, de grands chiffres montrent d'un coup d'œil ce qui se passe, cartes et boutons sont en Liquid Glass. Les iPhone plus anciens, à partir d'iOS 17, ont du verre dépoli.
+- **En dehors de l'application aussi:** Activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, boutons du centre de contrôle, Siri et Raccourcis, vibrations. Tout se désactive ou se règle dans les paramètres.
+- **En toute franchise:** Installés avec Sideloadly, les widgets n'afficheront probablement qu'une indication au lieu des chiffres, car le fichier non signé n'a pas l'autorisation d'Apple pour un dossier partagé. Les extras n'ont tourné que dans le simulateur d'Apple, pas sur un vrai iPhone.
+
 ## Push vers le téléphone (4.3.1)
 
 Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.

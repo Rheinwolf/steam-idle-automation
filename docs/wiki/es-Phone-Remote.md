@@ -60,6 +60,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Ajustes → Diseño** elige el estilo (automático, Liquid Glass, vidrio esmerilado, tarjetas sólidas), vidrio transparente o normal, color de acento, fondo (aurora, degradado, portada, liso), oscuro/claro y vibración. **Avanzado** despliega radio, espacio, fusión, barra de pestañas y de estado (iOS 26), portadas, anillo o barra, actualización, tamaño del registro y *preguntar antes de detener*. Los valores recomendados están marcados.
 - El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files).
 
+## App de iPhone con todos los detalles y un nuevo diseño (4.4.8)
+
+- **Cada tarjeta se abre:** Tiempo de juego, logros, Free Packages, biblioteca, horas totales, alarma y eventos de Steam tienen ahora su propia página. Cada juego también, con precio, duración, ProtonDB y sus logros. Los secretos siguen tapados hasta que los tocas. La app de Android tiene las mismas páginas.
+- **Nuevo aspecto para iOS 27:** Las carátulas se llenan de color desde abajo hasta alcanzar el objetivo, las cifras grandes muestran de un vistazo qué pasa, y tarjetas y botones son de Liquid Glass. Los iPhone más antiguos, desde iOS 17, tienen cristal esmerilado.
+- **También fuera de la app:** Actividad en vivo en la pantalla bloqueada y en la Dynamic Island, widgets, botones en el centro de control, Siri y Atajos, y vibración. Todo se puede desactivar o ajustar en los ajustes.
+- **Con sinceridad:** Instalados con Sideloadly, los widgets probablemente solo muestren un aviso en lugar de cifras, porque al archivo sin firmar le falta el permiso de Apple para una carpeta compartida. Los extras solo han funcionado hasta ahora en el simulador de Apple, no en un iPhone real.
+
 ## Push al móvil (4.3.1)
 
 Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.

@@ -208,7 +208,7 @@ d_of_n	%1$s में से
 d_games	गेम
 d_games_n	%1$d गेम
 d_hours	कुल घंटे
-d_tripwire	समय की जाँच
+d_tripwire	चौकीदार
 d_events	Steam इवेंट
 d_wait_own	प्रतीक्षा: आप खुद खेल रहे हैं
 d_wait_device	प्रतीक्षा: आपका खाता किसी दूसरे डिवाइस पर खेल रहा है

@@ -208,7 +208,7 @@ d_of_n	sur %1$s
 d_games	jeux
 d_games_n	%1$d jeux
 d_hours	Heures au total
-d_tripwire	Contrôle du temps de jeu
+d_tripwire	Fil d'alerte
 d_events	Événements Steam
 d_wait_own	En attente : tu joues toi-même
 d_wait_device	En attente : ton compte joue sur un autre appareil

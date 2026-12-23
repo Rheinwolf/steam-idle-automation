@@ -208,7 +208,7 @@ d_of_n	di %1$s
 d_games	giochi
 d_games_n	%1$d giochi
 d_hours	Ore totali
-d_tripwire	Controllo del tempo
+d_tripwire	Allarme
 d_events	Eventi di Steam
 d_wait_own	In attesa: stai giocando tu
 d_wait_device	In attesa: il tuo account gioca su un altro dispositivo

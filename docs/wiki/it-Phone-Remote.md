@@ -60,6 +60,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Impostazioni → Aspetto** sceglie lo stile (automatico, Liquid Glass, vetro smerigliato, schede piene), vetro trasparente o normale, colore di accento, sfondo (aurora, sfumatura, copertina, tinta unita), scuro/chiaro e vibrazione. **Avanzate** apre raggio, spazio, fusione, barra delle schede e di stato (iOS 26), copertine, anello o barra, aggiornamento, dimensione del registro e *chiedi prima di fermare*. I valori consigliati sono indicati.
 - L'icona segue la schermata Home: chiara, scura, colorata e su iOS 26 vetro trasparente o colorato. Gli iPhone sotto iOS 17 possono usare la build Flutter classica (`…-iOS-Flutter-classic.ipa` nello ZIP All-Files).
 
+## App per iPhone con tutti i dettagli e un nuovo design (4.4.8)
+
+- **Ogni scheda si apre:** Tempo di gioco, obiettivi, Free Packages, libreria, ore totali, allarme ed eventi Steam hanno ora ciascuno la propria pagina. Anche ogni gioco, con prezzo, durata, ProtonDB e i suoi obiettivi. Quelli segreti restano coperti finché non li tocchi. L'app Android ha le stesse pagine.
+- **Nuovo aspetto per iOS 27:** Le copertine si riempiono di colore dal basso fino all'obiettivo, i numeri grandi mostrano a colpo d'occhio che cosa succede, schede e pulsanti sono in Liquid Glass. Gli iPhone meno recenti, da iOS 17, hanno il vetro satinato.
+- **Anche fuori dall'app:** Attività in tempo reale sulla schermata di blocco e nella Dynamic Island, widget, comandi nel Centro di Controllo, Siri e Comandi Rapidi, vibrazione. Tutto si può disattivare o regolare nelle impostazioni.
+- **In tutta onestà:** Installati con Sideloadly, i widget mostreranno probabilmente solo un avviso invece dei numeri, perché al file non firmato manca il permesso di Apple per una cartella condivisa. Finora gli extra hanno girato solo nel simulatore di Apple, non su un vero iPhone.
+
 ## Push sul telefono (4.3.1)
 
 Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita ntfy mostra i messaggi. Passano dal suo server, che può leggerli e vede l'indirizzo Internet di questo PC.

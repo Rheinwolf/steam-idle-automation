@@ -208,7 +208,7 @@ d_of_n	z %1$s
 d_games	gry
 d_games_n	Gry: %1$d
 d_hours	Łączna liczba godzin
-d_tripwire	Kontrola czasu gry
+d_tripwire	Czujka
 d_events	Wydarzenia Steam
 d_wait_own	Czeka: grasz teraz
 d_wait_device	Czeka: twoje konto gra na innym urządzeniu

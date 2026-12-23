@@ -208,7 +208,7 @@ d_of_n	/ %1$s
 d_games	ゲーム
 d_games_n	ゲーム %1$d 本
 d_hours	合計時間
-d_tripwire	プレイ時間チェック
+d_tripwire	見張り番
 d_events	Steamイベント
 d_wait_own	待機中：自分でプレイしています
 d_wait_device	待機中：アカウントが別の端末でプレイ中です

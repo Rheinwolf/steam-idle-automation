@@ -193,7 +193,7 @@ d_of_n	of %1$s
 d_games	games
 d_games_n	%1$d games
 d_hours	Total hours
-d_tripwire	Playtime check
+d_tripwire	Tripwire
 d_events	Steam events
 d_wait_own	Waits: you are playing yourself
 d_wait_device	Waits: your account is playing on another device

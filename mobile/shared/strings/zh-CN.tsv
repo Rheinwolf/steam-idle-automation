@@ -208,7 +208,7 @@ d_of_n	/ %1$s
 d_games	游戏
 d_games_n	%1$d 款游戏
 d_hours	总小时数
-d_tripwire	时长检查
+d_tripwire	绊线
 d_events	Steam 活动
 d_wait_own	等待中：你正在自己玩
 d_wait_device	等待中：你的账号正在其他设备上玩

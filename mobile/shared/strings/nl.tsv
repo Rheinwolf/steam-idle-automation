@@ -208,7 +208,7 @@ d_of_n	van %1$s
 d_games	games
 d_games_n	%1$d games
 d_hours	Totaal aantal uren
-d_tripwire	Speeltijdcontrole
+d_tripwire	Struikeldraad
 d_events	Steam-evenementen
 d_wait_own	Wacht: je speelt zelf
 d_wait_device	Wacht: je account speelt op een ander apparaat

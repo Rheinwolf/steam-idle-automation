@@ -208,7 +208,7 @@ d_of_n	/ %1$s
 d_games	게임
 d_games_n	게임 %1$d개
 d_hours	총 시간
-d_tripwire	플레이 시간 점검
+d_tripwire	감시선
 d_events	Steam 이벤트
 d_wait_own	대기 중: 직접 플레이하고 있습니다
 d_wait_device	대기 중: 계정이 다른 기기에서 플레이하고 있습니다

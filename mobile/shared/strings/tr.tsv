@@ -208,7 +208,7 @@ d_of_n	/ %1$s
 d_games	oyun
 d_games_n	%1$d oyun
 d_hours	Toplam saat
-d_tripwire	Süre denetimi
+d_tripwire	Tuzak teli
 d_events	Steam etkinlikleri
 d_wait_own	Bekliyor: şu an kendin oynuyorsun
 d_wait_device	Bekliyor: hesabın başka bir cihazda oynuyor
