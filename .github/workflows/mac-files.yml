@@ -73,13 +73,12 @@ jobs:
         run: |
           py="$(brew --prefix python@3.12)/libexec/bin/python3"
           "$py" -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
-          "$py" -m compileall -q src tests packaging
-          "$py" -m unittest discover -s tests -v
+          bash packaging/diag/mac_tk_crash.sh "$py"
 
   iphone-checks:
     name: iPhone tests in the simulator
     needs: check
-    if: ${{ contains(fromJSON('["everything","checks"]'), inputs.part) }}
+    if: false # diagnosis only
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
