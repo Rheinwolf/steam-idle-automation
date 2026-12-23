@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.4.8] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
 ## [4.4.7] – 2026-12-23
 
 ### Verbeterd – Eerst het venster, dan de rest

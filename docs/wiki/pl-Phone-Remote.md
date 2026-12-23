@@ -60,6 +60,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
 - Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files).
 
+## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (4.4.8)
+
+- **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
+- **Nowy wygląd dla iOS 27:** Okładki wypełniają się kolorem od dołu aż do celu, duże liczby od razu pokazują, co się dzieje, a karty i przyciski są z Liquid Glass. Starsze iPhone'y od iOS 17 dostają matowe szkło.
+- **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
+- **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
+
 ## Push na telefon (4.3.1)
 
 Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.

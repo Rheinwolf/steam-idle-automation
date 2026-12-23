@@ -60,6 +60,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Settings → Design** chooses the look (automatic, Liquid Glass, frosted glass, solid cards), clear or regular glass, accent colour, background (aurora, gradient, game cover, plain), dark/light and vibration. **Advanced** folds out corner radius, spacing, morphing, tab bar and status bar (iOS 26), covers, ring or bar, refresh interval, log size, *ask before stopping*. Recommended values are marked.
 - The app icon follows the Home Screen: light, dark, tinted, and on iOS 26 clear or tinted glass. iPhones older than iOS 17 can use the classic Flutter build (`…-iOS-Flutter-classic.ipa` in the All-Files ZIP).
 
+## iPhone app with every detail and a new design (4.4.8)
+
+- **Every card opens:** playtime, achievements, Free Packages, library, total hours, tripwire and Steam events each have a page of their own now. So does every game, with price, playthrough time, ProtonDB and its achievements. Secret ones stay covered until you tap them. The Android app has the same pages.
+- **New look for iOS 27:** covers fill with colour from the bottom until the goal is reached, big figures say at a glance what is going on, and cards and buttons are Liquid Glass. Older iPhones from iOS 17 get frosted glass.
+- **Outside the app too:** Live Activity on the Lock Screen and in the Dynamic Island, widgets, switches in Control Center, Siri and Shortcuts, and vibration. Everything can be switched off or adjusted in the settings.
+- **Honest note:** installed with Sideloadly, the widgets will probably show only a hint instead of numbers, because the unsigned file lacks Apple's permission for a shared folder. So far the extras have only run in Apple's simulator, not on a real iPhone.
+
 ## Push to the phone (4.3.1)
 
 Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.

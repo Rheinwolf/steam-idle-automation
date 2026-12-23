@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.4.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
 ## [4.4.7] – 2026-12-23
 
 ### Melhorado – Primeiro a janela, depois o resto

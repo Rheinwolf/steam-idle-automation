@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.4.8] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
 ## [4.4.7] – 2026-12-23
 
 ### Ulepszono – Najpierw okno, potem reszta

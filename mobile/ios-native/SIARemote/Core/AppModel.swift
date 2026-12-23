@@ -19,6 +19,10 @@ final class AppModel {
     var push: PushInfo?
     var conn: Conn = .connecting
     var log: [String] = []
+    /// Statistics and rank; loaded when a card needs them and kept while the PC is open.
+    var details: Details?
+    /// Where a widget, a Shortcut or a tap on the Live Activity wants to go.
+    var wanted: Route?
     private var fails = 0
 
     // lists
@@ -42,6 +46,8 @@ final class AppModel {
     var pairConfirmTarget: PairTarget?
 
     private let store = Store.shared
+    /// For Shortcuts and tapped notifications, which arrive from outside the views.
+    static weak var running: AppModel?
 
     var current: PC? { pcs.first { $0.id == openId } }
     var shownPCs: [PC] { showHidden ? pcs : pcs.filter { !prefs.hidden.contains($0.id) } }
@@ -49,6 +55,7 @@ final class AppModel {
 
     func start() {
         guard !loaded else { return }
+        AppModel.running = self
         pcs = store.loadPCs()
         prefs = store.loadPrefs()
         loaded = true
@@ -73,7 +80,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        status = nil; ping = nil; push = nil; log = []; conn = .connecting; fails = 0
+        status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -81,9 +88,16 @@ final class AppModel {
 
     func close() { openId = nil }
 
+    /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
+    func follow(_ url: URL) {
+        guard let route = Route(url: url) else { return }
+        wanted = route
+        if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
+    }
+
     private func loadPing() async {
         guard let pc = current else { return }
-        do { ping = try await api(pc).ping() } catch ApiError.tooNew { conn = .tooNew } catch {}
+        do { ping = try await api(pc).ping(); Task { await loadDetails() } } catch ApiError.tooNew { conn = .tooNew } catch {}
     }
 
     /// One poll of `GET /status` (every few seconds while the PC is on screen).
@@ -92,7 +106,9 @@ final class AppModel {
         do {
             let s = try await api(pc).status()
             guard openId == pc.id else { return }
+            feel(s)
             status = s; conn = .online; fails = 0
+            Task { await LiveKeeper.news(pc, s, prefs: prefs) }
             if ping == nil { Task { await loadPing() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
                 savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app }
@@ -110,6 +126,31 @@ final class AppModel {
         } catch {}
     }
 
+    /// A game that reached its goal while you are looking gets its own little drum roll.
+    private func feel(_ new: Status) {
+        if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
+    }
+
+    // MARK: - details (v4.4.8)
+
+    func loadDetails() async {
+        guard let pc = current, ping?.canDetails == true, let d = try? await api(pc).details(), openId == pc.id else { return }
+        details = d
+    }
+
+    func gameDetails(_ appid: Int) async -> GameDetails? {
+        guard let pc = current, ping?.canDetails == true else { return nil }
+        return try? await api(pc).game(appid)
+    }
+
+    func achievementList(_ appid: Int) async -> AchievementList? {
+        guard let pc = current, ping?.canDetails == true else { return nil }
+        return try? await api(pc).achievements(appid)
+    }
+
+    /// Opens a list with a filter already set (the numbers of the cards lead there).
+    func showList(_ l: GameList, _ f: String) { list = l; filter = f; query = ""; items = []; reloadList() }
+
     func can(_ action: String) -> Bool { ping?.can(action) ?? true }
 
     func action(_ name: String, _ extra: JSON = [:]) async {
@@ -117,7 +158,7 @@ final class AppModel {
         do {
             let msg = try await api(pc).action(name, extra)
             show(msg.isEmpty ? t("sent") : msg)
-            Haptics.success(prefs)
+            if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             switch e {
             case .server(_, let text): show(text); Haptics.error(prefs)

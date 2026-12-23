@@ -60,6 +60,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Ajustes → Visual** escolhe o estilo (automático, Liquid Glass, vidro fosco, cartões sólidos), vidro transparente ou normal, cor de destaque, fundo (aurora, degradê, capa de jogo, liso), escuro/claro e vibração. **Avançado** abre raio, espaçamento, fusão, barra de abas e de status (iOS 26), capas, anel ou barra, atualização, tamanho do registro e *perguntar antes de parar*. Os valores recomendados estão marcados.
 - O ícone segue a tela de início: claro, escuro, colorido e, no iOS 26, vidro transparente ou colorido. iPhones abaixo do iOS 17 podem usar a versão Flutter clássica (`…-iOS-Flutter-classic.ipa` no ZIP All-Files).
 
+## App do iPhone com todos os detalhes e novo design (4.4.8)
+
+- **Cada cartão se abre:** Tempo de jogo, conquistas, Free Packages, biblioteca, horas totais, alarme e eventos da Steam agora têm cada um a sua página. Cada jogo também, com preço, duração, ProtonDB e suas conquistas. As secretas ficam cobertas até você tocar nelas. O app Android tem as mesmas páginas.
+- **Novo visual para o iOS 27:** As capas se enchem de cor de baixo para cima até a meta, números grandes mostram de relance o que está acontecendo, e cartões e botões são de Liquid Glass. iPhones mais antigos, a partir do iOS 17, recebem vidro fosco.
+- **Também fora do app:** Atividade ao vivo na tela bloqueada e na Dynamic Island, widgets, botões na Central de Controle, Siri e Atalhos, e vibração. Tudo pode ser desligado ou ajustado nas configurações.
+- **Com sinceridade:** Instalados com o Sideloadly, os widgets provavelmente mostrarão só um aviso em vez de números, porque falta ao arquivo sem assinatura a permissão da Apple para uma pasta compartilhada. Até agora os extras só rodaram no simulador da Apple, não em um iPhone real.
+
 ## Push no celular (4.3.1)
 
 Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.

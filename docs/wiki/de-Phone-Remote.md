@@ -60,6 +60,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Einstellungen → Design** wählt die Darstellung (automatisch, Liquid Glass, Milchglas, feste Karten), klares oder normales Glas, Akzentfarbe, Hintergrund (Polarlicht, Verlauf, Spielbild, einfarbig), dunkel/hell und Vibration. **Erweitert** klappt Eckenradius, Abstand, Verschmelzen, Tab-Leiste und Statusleiste (iOS 26), Spielbilder, Ring oder Balken, Aktualisierung, Protokollgröße und *vor dem Stoppen fragen* auf. Empfohlene Werte sind markiert.
 - Das App-Symbol folgt dem Home-Bildschirm: hell, dunkel, getönt und auf iOS 26 klares oder getöntes Glas. iPhones unter iOS 17 können den klassischen Flutter-Build nutzen (`…-iOS-Flutter-classic.ipa` im All-Files-ZIP).
 
+## iPhone-App mit allen Details und neuem Design (4.4.8)
+
+- **Jede Karte lässt sich öffnen:** Spielzeit, Erfolge, Gratis-Pakete, Bibliothek, Gesamtstunden, Stolperdraht und Steam-Events haben jetzt je eine eigene Seite. Jedes Spiel auch, mit Preis, Durchspielzeit, ProtonDB und seinen Erfolgen. Geheime bleiben verdeckt, bis du sie antippst. Die Android-App hat dieselben Seiten.
+- **Neues Aussehen für iOS 27:** Die Cover füllen sich von unten mit Farbe, bis das Ziel erreicht ist, große Zahlen zeigen auf einen Blick, was läuft, Karten und Knöpfe sind aus Liquid Glass. Ältere iPhones ab iOS 17 bekommen Milchglas.
+- **Auch außerhalb der App:** Live-Aktivität auf dem Sperrbildschirm und in der Dynamic Island, Widgets, Schalter im Kontrollzentrum, Siri und Kurzbefehle sowie Vibration. Alles lässt sich in den Einstellungen abschalten oder anpassen.
+- **Ehrlich gesagt:** Mit Sideloadly installiert zeigen die Widgets voraussichtlich nur einen Hinweis statt Zahlen, weil der unsignierten Datei Apples Freigabe für einen gemeinsamen Ordner fehlt. Die Extras liefen bisher nur in Apples Simulator, nicht auf einem echten iPhone.
+
 ## Push aufs Handy (4.3.1)
 
 Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.

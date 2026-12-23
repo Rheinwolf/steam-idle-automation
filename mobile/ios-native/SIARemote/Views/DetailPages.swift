@@ -1,0 +1,372 @@
+import Charts
+import SwiftUI
+
+/// Every tap ends up here: one page per card and one for each game.
+struct RoutePage: View {
+    var route: Route
+    var openList: (GameList, String) -> Void
+
+    var body: some View {
+        switch route {
+        case .game(let appid, let name): GamePageView(appid: appid, name: name)
+        case .playtime: DetailScroll(title: t("sec_playtime")) { PlaytimePage(openList: openList) }
+        case .achievements: DetailScroll(title: t("sec_achievements")) { AchievementsPage(openList: openList) }
+        case .free: DetailScroll(title: t("sec_free")) { FreePage(openList: openList) }
+        case .library: DetailScroll(title: t("sec_library")) { LibraryPage() }
+        case .rank: DetailScroll(title: t("d_hours")) { RankPage() }
+        case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
+        case .events: DetailScroll(title: t("d_events")) { EventsPage() }
+        }
+    }
+}
+
+/// The frame of a detail page. It keeps the moving background of the app behind it.
+struct DetailScroll<Content: View>: View {
+    @Environment(\.design) private var d
+    @Environment(AppModel.self) private var model
+    var title: String
+    @ViewBuilder var content: Content
+    var body: some View {
+        ScrollView {
+            VStack(spacing: d.spacing) { content; OldPCNote() }.padding()
+        }
+        .siaRehearsalScroll()
+        .refreshable { await model.refresh(); await model.loadDetails() }
+        .scrollContentBackground(.hidden)
+        .background { PageBackdrop() }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.large)
+        .task { await model.loadDetails() }
+    }
+}
+
+struct PageBackdrop: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    var body: some View {
+        Backdrop(style: model.prefs.background, speed: model.prefs.backgroundSpeed, accent: d.accent,
+                 art: model.status?.active.first?.headerURL)
+    }
+}
+
+/// Numbers that lead to the list behind them.
+private struct CountLinks: View {
+    var items: [(String, Int, () -> Void)]
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.offset) { i, it in
+                if i > 0 { Divider().opacity(0.4) }
+                Button(action: it.2) {
+                    HStack {
+                        Text(it.0).foregroundStyle(.primary)
+                        Spacer()
+                        Text(it.1.formatted()).fontWeight(.semibold).monospacedDigit()
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .font(.subheadline).padding(.vertical, 11).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+/// Big number, ring and what it stands for.
+private struct Headline: View {
+    @Environment(\.design) private var d
+    var share: Double
+    var value: String
+    var text: String
+    var color: Color? = nil
+    var body: some View {
+        HStack(spacing: 18) {
+            ZStack {
+                Circle().stroke(.primary.opacity(0.10), lineWidth: 12)
+                Circle().trim(from: 0, to: min(1, max(0, share)))
+                    .stroke(color ?? d.accent, style: StrokeStyle(lineWidth: 12, lineCap: .round)).rotationEffect(.degrees(-90))
+                    .animation(.spring(duration: 0.8), value: share)
+                Text("\(Int((share * 100).rounded())) %").font(.headline).monospacedDigit()
+            }
+            .frame(width: 96, height: 96)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(value).font(.figure(28)).lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText())
+                Text(text).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .siaCard(d)
+    }
+}
+
+// MARK: - playtime
+
+private struct PlaytimePage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    var openList: (GameList, String) -> Void
+    @State private var slots = 0
+
+    var body: some View {
+        if let st = model.status {
+            let pt = st.playtime
+            Headline(share: pt.progress, value: pt.eta.isEmpty ? "–" : pt.eta, text: pt.etaSub.isEmpty ? t("k_eta") : pt.etaSub)
+            StartStop(running: pt.running, canStart: model.can("playtime_start"), canStop: model.can("playtime_stop"), what: t("sec_playtime"),
+                      onStart: { Task { await model.action("playtime_start") } }, onStop: { Task { await model.action("playtime_stop") } })
+            if let why = waitText(pt.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
+            DetailCard(title: t("sec_library")) {
+                CountLinks(items: [(t("k_active"), pt.active, { openList(.playtime, "running") }), (t("k_open"), pt.open, { openList(.playtime, "open") }),
+                                   (t("f_done"), pt.done, { openList(.playtime, "done") }), (t("f_all"), pt.total, { openList(.playtime, "all") })])
+            }
+            if model.can("set_playtime_slots") {
+                DetailCard(title: t("slots"), trailing: "\(slots)") {
+                    Slider(value: Binding(get: { Double(max(1, slots)) }, set: { slots = Int($0.rounded()) }), in: 1...32, step: 1) { editing in
+                        if !editing && slots != pt.slots { Task { await model.action("set_playtime_slots", ["value": slots]) } }
+                    }
+                    .sensoryFeedback(.selection, trigger: slots) { _, _ in model.prefs.haptics }
+                }
+                .onAppear { slots = pt.slots }
+            }
+            if let s = model.details?.schedule, let m = s.modes["playtime"] { ScheduleCard(mode: m) }
+            if !st.active.isEmpty {
+                DetailCard(title: t("active_title"), trailing: "\(st.active.count)") {}
+                GameRows(games: st.active.filter { $0.mode != "achievements" }, toggle: true)
+            }
+        }
+    }
+}
+
+private struct ScheduleCard: View {
+    var mode: ScheduleInfo.Mode
+    var body: some View {
+        DetailCard(title: t("d_schedule")) {
+            FactRow(label: mode.allowed ? t("d_sched_on") : t("d_sched_off"),
+                    value: mode.next > 0 ? t("free_pause_until", fmtWhen(mode.next)) : "", icon: "calendar.badge.clock",
+                    color: mode.allowed ? nil : Sia.warn)
+        }
+    }
+}
+
+private struct GameRows: View {
+    @Environment(AppModel.self) private var model
+    var games: [Game]
+    var toggle = false
+    var body: some View {
+        LazyVStack(spacing: 8) {
+            ForEach(games) { g in
+                GameRow(game: g, onTap: toggle && model.can("game_toggle") ? { Task { await model.action("game_toggle", ["appid": g.appid]) } } : nil)
+            }
+        }
+    }
+}
+
+// MARK: - achievements
+
+private struct AchievementsPage: View {
+    @Environment(AppModel.self) private var model
+    var openList: (GameList, String) -> Void
+    @State private var ask = false
+
+    var body: some View {
+        if let st = model.status {
+            let a = st.achievements
+            Headline(share: a.progress, value: a.unlocked.formatted(), text: t("d_of_n", a.total.formatted()), color: Sia.warn)
+            StartStop(running: a.running, canStart: model.can("achievements_start"), canStop: model.can("achievements_stop"), what: t("sec_achievements"),
+                      onStart: { ask = true }, onStop: { Task { await model.action("achievements_stop") } })
+                .alert(t("ach_confirm_title"), isPresented: $ask) {
+                    Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
+                    Button(t("cancel"), role: .cancel) {}
+                } message: { Text(t("ach_confirm_text")) }
+            if let why = waitText(a.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
+            DetailCard(title: t("sec_library"), trailing: a.eta == "–" ? "" : a.eta) {
+                CountLinks(items: [(t("k_active"), a.active, { openList(.achievements, "open") }), (t("k_open"), a.openGames, { openList(.achievements, "open") })])
+            }
+            if let s = model.details?.stats, s.achGames > 0 {
+                DetailCard(title: t("d_stats")) {
+                    FactRow(label: t("d_perfect"), value: "\(s.perfect.formatted()) / \(s.achGames.formatted())", icon: "star.fill")
+                    FactRow(label: t("d_started"), value: s.started.formatted(), icon: "flag")
+                    FactRow(label: t("d_ach_avg"), value: "\(s.achPercent.formatted(.number.precision(.fractionLength(1)))) %", icon: "chart.pie")
+                }
+            }
+            if let s = model.details?.schedule, let m = s.modes["achievements"] { ScheduleCard(mode: m) }
+            GameRows(games: st.active.filter { $0.mode == "achievements" })
+        }
+    }
+}
+
+// MARK: - free packages
+
+private struct FreePage: View {
+    @Environment(AppModel.self) private var model
+    var openList: (GameList, String) -> Void
+
+    var body: some View {
+        if let st = model.status {
+            let f = st.free
+            Headline(share: f.total > 0 ? Double(f.claimed) / Double(f.total) : 0, value: f.claimed.formatted(), text: t("k_claimed"), color: Sia.ok)
+            StartStop(running: f.running, canStart: model.can("free_start") && f.available, canStop: model.can("free_stop"), what: t("sec_free"),
+                      onStart: { Task { await model.action("free_start") } }, onStop: { Task { await model.action("free_stop") } })
+            if !f.pauseReason.isEmpty { Label(f.pauseReason, systemImage: "hourglass").font(.footnote).foregroundStyle(Sia.warn) }
+            SteamLoginView().id(model.openId)
+            if !f.available && f.login.isEmpty { Label(t("free_no_session"), systemImage: "person.crop.circle.badge.exclamationmark").font(.footnote).foregroundStyle(Sia.warn) }
+            DetailCard(title: t("tab_lists"), trailing: "\(t("k_session")): \(f.claimedSession)") {
+                CountLinks(items: [(t("k_waiting"), f.waiting, { openList(.free, "waiting") }), (t("k_claimed"), f.claimed, { openList(.free, "claimed") }),
+                                   (t("f_skipped"), f.skipped, { openList(.free, "skipped") }), (t("f_all"), f.total, { openList(.free, "all") })])
+            }
+            if let s = model.details?.schedule, let m = s.modes["free"] { ScheduleCard(mode: m) }
+        }
+    }
+}
+
+// MARK: - library
+
+private struct LibraryPage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+
+    var body: some View {
+        let lib = model.status?.library ?? Library()
+        if let s = model.details?.stats {
+            Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
+                     text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))
+            DetailCard(title: t("d_buckets")) {
+                Chart(s.buckets) { b in
+                    BarMark(x: .value("h", b.label), y: .value("n", b.count), width: .ratio(0.7))
+                        .foregroundStyle(b.key == "never" ? Sia.muted.opacity(0.6) : d.accent).cornerRadius(5)
+                        .annotation(position: .top) { Text(b.count.formatted()).font(.caption2.weight(.semibold)).monospacedDigit() }
+                }
+                .chartYAxis(.hidden)
+                .chartXAxis { AxisMarks { AxisValueLabel() } }
+                .frame(height: 170)
+                Text(t("d_buckets_unit")).font(.caption).foregroundStyle(.secondary)
+            }
+            DetailCard(title: t("d_hours"), trailing: "\(Int(s.hours).formatted()) h") {
+                FactRow(label: t("d_nonstop"), value: t("d_days_n", Int(s.hours / 24).formatted()), icon: "calendar")
+                FactRow(label: t("d_two_weeks"), value: "\(fmtH(s.recentHours)) h", icon: "clock.arrow.circlepath")
+                FactRow(label: t("d_avg"), value: "\(fmtH(s.avgHours)) h", icon: "divide")
+            }
+            if s.priced > 0 {
+                DetailCard(title: t("d_value"), trailing: fmtMoney(s.chosen, s.currency)) {
+                    FactRow(label: t("d_regular"), value: fmtMoney(s.regular, s.currency), icon: "tag")
+                    FactRow(label: t("d_now"), value: fmtMoney(s.currentValue, s.currency), icon: "cart")
+                    if let low = s.lowest { FactRow(label: t("d_lowest"), value: fmtMoney(low, s.currency), icon: "arrow.down.to.line") }
+                    FactRow(label: t("d_shame"), value: fmtMoney(s.unplayedValue, s.currency), icon: "shippingbox")
+                    if let per = s.perHour { FactRow(label: t("d_per_hour"), value: fmtMoney(per, s.currency), icon: "hourglass") }
+                    FactRow(label: t("d_at_goal"), value: s.atGoal.formatted(), icon: "checkmark.seal")
+                }
+            }
+            RankedCard(title: t("d_top"), games: s.top) { "\(fmtH($0.hours)) h" }
+            RankedCard(title: t("d_closest"), games: s.closest) { fmtMoney($0.perHour ?? 0, s.currency) + "/h" }
+            RankedCard(title: t("d_worst"), games: s.worst) { fmtMoney($0.perHour ?? 0, s.currency) + "/h" }
+        } else {
+            DetailCard(title: t("lib_titles", lib.total)) {
+                Text(t("lib_source", lib.source.isEmpty ? "–" : lib.source)).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        if model.can("library_reload") {
+            Button { Task { await model.action("library_reload"); await model.loadDetails() } } label: {
+                Label(lib.loading ? t("lib_loading") : t("reload_library"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+            }
+            .siaButton(d, tint: d.accent).controlSize(.large).disabled(lib.loading)
+        }
+    }
+}
+
+private struct RankedCard: View {
+    @Environment(\.design) private var d
+    var title: String
+    var games: [RankedGame]
+    var value: (RankedGame) -> String
+    @State private var all = false
+    var body: some View {
+        if !games.isEmpty {
+            DetailCard(title: title) {
+                ForEach(all ? games : Array(games.prefix(5))) { g in
+                    NavigationLink(value: Route.game(appid: g.appid, name: g.name)) {
+                        HStack(spacing: 10) {
+                            if d.covers {
+                                GameArt(urls: SteamArt.small(g.appid), name: g.name).frame(width: 74, height: 28)
+                                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            }
+                            Text(g.name).lineLimit(1)
+                            Spacer(minLength: 8)
+                            Text(value(g)).fontWeight(.semibold).monospacedDigit().foregroundStyle(.secondary)
+                        }
+                        .font(.subheadline).padding(.vertical, 4).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                if games.count > 5 {
+                    Button(all ? t("d_less") : t("d_more")) { withAnimation { all.toggle() } }.font(.subheadline.weight(.semibold)).padding(.top, 4)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - total playtime
+
+private struct RankPage: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        if let r = model.details?.rank {
+            Headline(share: r.share, value: "\(Int(r.total).formatted()) h", text: t("d_per_day", Int(r.perDay).formatted()))
+            if !r.steps.isEmpty {
+                DetailCard(title: t("d_goals")) {
+                    ForEach(r.steps) { s in
+                        FactRow(label: s.name.isEmpty ? "\(Int(s.hours).formatted()) h" : "\(s.name) · \(Int(s.hours).formatted()) h",
+                                value: s.days.map { $0 < 1 ? fmtSpan(Int($0 * 86400)) : t("d_days_n", Int($0.rounded(.up)).formatted()) } ?? "–",
+                                icon: s.place > 0 ? "person.fill" : "flag", color: s.beyond ? Sia.warn : nil)
+                    }
+                }
+            }
+        } else if model.ping?.canDetails != false {
+            ProgressView().padding(40)
+        }
+    }
+}
+
+// MARK: - tripwire and events
+
+private struct TripwirePage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    var body: some View {
+        if let w = model.status?.tripwire {
+            VStack(spacing: 12) {
+                Image(systemName: w.alarm ? "exclamationmark.triangle.fill" : (w.state == "ok" ? "checkmark.shield.fill" : "shield"))
+                    .font(.system(size: 54)).foregroundStyle(w.alarm ? Sia.bad : (w.state == "ok" ? Sia.ok : Sia.muted)).symbolRenderingMode(.hierarchical)
+                Text(tripwireText(w)).font(.headline).multilineTextAlignment(.center)
+                Text(t("d_tw_hint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            }
+            .padding(20).frame(maxWidth: .infinity).siaCard(d, tint: w.alarm ? Sia.bad : nil)
+            if w.checked > 0 {
+                DetailCard(title: t("d_checked")) { FactRow(label: fmtWhen(w.checked), value: t("d_games_n", w.games), icon: "clock") }
+            }
+        }
+    }
+}
+
+private struct EventsPage: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        if let e = model.status?.events {
+            if e.total > 0 {
+                Headline(share: Double(e.earned) / Double(e.total), value: "\(e.earned) / \(e.total)",
+                         text: e.ends > 0 ? t("free_pause_until", fmtWhen(e.ends)) : t("d_events"))
+            }
+            if e.entries.isEmpty { Text(t("d_ev_none")).font(.subheadline).foregroundStyle(.secondary) } else {
+                DetailCard(title: t("d_ev_dates")) {
+                    ForEach(e.entries) { x in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack { if x.now { Circle().fill(Sia.ok).frame(width: 7, height: 7) }; Text(x.name).font(.subheadline.weight(.semibold)) }
+                            Text("\(fmtWhen(x.start)) – \(fmtWhen(x.end))").font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .padding(.vertical, 5)
+                    }
+                }
+            }
+            if e.checked > 0 { Text("\(t("d_checked")): \(fmtWhen(e.checked))").font(.footnote).foregroundStyle(.secondary) }
+        }
+    }
+}

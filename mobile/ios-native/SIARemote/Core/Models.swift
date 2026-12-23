@@ -92,6 +92,8 @@ struct Ping {
 
     /// The PC can send push messages through ntfy (an old PC cannot).
     var canPush: Bool { capabilities.contains("push") }
+    /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+    var canDetails: Bool { capabilities.contains("details") }
 
     /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
     func can(_ action: String) -> Bool { capabilities.isEmpty || capabilities.contains("action:\(action)") }
@@ -139,12 +141,14 @@ struct Playtime {
     var slots = 0, active = 0, open = 0, done = 0, total = 0
     var progress = 0.0
     var eta = "", etaSub = ""
+    /// Why a running mode waits: own_play, other_device, schedule, steam or "".
+    var paused = ""
 }
 
 struct Achievements {
     var running = false, standby = false
     var slots = 0, active = 0, openGames = 0, unlocked = 0, total = 0
-    var eta = "", etaSub = ""
+    var eta = "", etaSub = "", paused = ""
     var progress: Double { total > 0 ? Double(unlocked) / Double(total) : 0 }
 }
 
@@ -169,6 +173,7 @@ struct Game: Identifiable, Equatable {
     var id: String { "\(appid)-\(subid)-\(mode)" }
     var headerURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/header.jpg") }
     var capsuleURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_184x69.jpg") }
+    var route: Route { .game(appid: appid, name: name) }
 
     init(appid: Int, name: String) { self.appid = appid; self.name = name }
     init(_ j: JSON) {
@@ -186,6 +191,8 @@ struct Status {
     var achievements = Achievements()
     var free = Free()
     var active: [Game] = []
+    var tripwire: Tripwire?      // PC v4.3.7+
+    var events: SteamEvents?     // PC v4.0.5+, not in server mode
 
     init() {}
     init(_ j: JSON) {
@@ -194,15 +201,17 @@ struct Status {
         library = Library(total: J.i(lib["total"]), loading: J.b(lib["loading"]), source: J.s(lib["source"]))
         playtime = Playtime(running: J.b(pt["running"]), standby: J.b(pt["standby"]), slots: J.i(pt["slots"]), active: J.i(pt["active"]),
                             open: J.i(pt["open"]), done: J.i(pt["done"]), total: J.i(pt["total"]), progress: J.d(pt["progress"]),
-                            eta: J.s(pt["eta"]), etaSub: J.s(pt["eta_sub"]))
+                            eta: J.s(pt["eta"]), etaSub: J.s(pt["eta_sub"]), paused: J.s(pt["paused"]))
         achievements = Achievements(running: J.b(ach["running"]), standby: J.b(ach["standby"]), slots: J.i(ach["slots"]),
                                     active: J.i(ach["active"]), openGames: J.i(ach["open_games"]), unlocked: J.i(ach["unlocked"]),
-                                    total: J.i(ach["total"]), eta: J.s(ach["eta"]), etaSub: J.s(ach["eta_sub"]))
+                                    total: J.i(ach["total"]), eta: J.s(ach["eta"]), etaSub: J.s(ach["eta_sub"]), paused: J.s(ach["paused"]))
         free = Free(running: J.b(fr["running"]), available: J.b(fr["available"], true), waiting: J.i(fr["waiting"]),
                     claimed: J.i(fr["claimed"]), skipped: J.i(fr["skipped"]), total: J.i(fr["total"]),
                     claimedSession: J.i(fr["claimed_session"]), pauseReason: J.s(fr["pause_reason"]),
                     pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue, login: J.s(fr["login"]))
         active = J.ml(j["active"]).map(Game.init)
+        tripwire = (j["tripwire"] as? JSON).map(Tripwire.init)
+        events = (j["steam_events"] as? JSON).map(SteamEvents.init)
     }
 }
 

@@ -47,6 +47,9 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/events?since=N` | ✔ | events after sequence number `N` |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
+| GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
+| GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
+| GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -95,6 +98,62 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 | free | `all`, `waiting` (waiting + claiming), `claimed`, `cooldown`, `skipped` |
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
+
+### Detail pages (4.4.8)
+
+Announced as `details`, `game` and `achievements` in `capabilities`. The PC answers from its own files; only `achievements` may ask Steam, and it remembers the answer for 30 minutes. Hours are decimal hours, times are Unix seconds, money is in `currency`. **Any part can be `null`** when the PC does not know it (no price loaded, no library yet).
+
+`GET /api/v1/details`
+
+```jsonc
+{
+  "stats": {
+    "games": 1284, "by_kind": {"paid": 1131, "free": 118, "family": 35}, "played": 902, "unplayed": 382,
+    "hours": 18420.4, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,   // recent: last two weeks
+    "buckets": [{"key": "h1_5", "from": 1, "to": 5, "count": 263}],                       // to: null = no upper end
+    "top": [{"appid": 440, "name": "…", "hours": 812.4}],
+    "achievements": {"games": 811, "unlocked": 21340, "total": 48912, "perfect": 146, "started": 498, "percent": 47.6},
+    "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
+              "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
+    "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
+  },
+  "rank": {"total_hours": 18420.4, "title": 3, "per_day": 768.0, "source": "measured", "reached": 1, "limit": null,
+           "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}]},
+  "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
+  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
+  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []}
+}
+```
+
+`tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
+
+`GET /api/v1/game?appid=N`
+
+```jsonc
+{
+  "appid": 1245620, "name": "…", "kind": "paid", "hours": 12.5, "recent_hours": 11.4,
+  "playtime":     {/* like a row of /games */ "protected": 0, "detail": "", "counts": true,
+                   "run": {"elapsed": 5400, "remaining": 48600, "unlocked_now": 0}},     // run: null = not running
+  "achievements": {/* same shape */},
+  "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
+             "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
+  "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
+  "proton": {"tier": "platinum", "reports": 1893}
+}
+```
+
+`GET /api/v1/achievements?appid=N`
+
+```jsonc
+{
+  "appid": 1245620,
+  "error": "",            // why the list is empty or incomplete: "", "no_data", "no_times" or a code of Steam's answer
+  "items": [{"name": "ACH_1", "display": "First steps", "desc": "…", "hidden": false,
+             "icon": "https://…jpg", "icon_locked": "https://…jpg",
+             "unlocked": true,      // null = the PC does not know
+             "time": 1797900000, "percent": 81.3}]
+}
+```
 
 ### `GET /api/v1/push`
 

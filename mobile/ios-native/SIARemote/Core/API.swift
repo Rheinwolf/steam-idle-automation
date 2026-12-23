@@ -118,6 +118,13 @@ final class API: @unchecked Sendable {
     /// State and channel of the push messages (PC v4.3.1+).
     func push() async throws -> PushInfo { PushInfo(try await call("GET", "push")) }
 
+    /// Statistics, rank and schedules (PC v4.4.8+).
+    func details() async throws -> Details { Details(try await call("GET", "details")) }
+    func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
+    func achievements(_ appid: Int) async throws -> AchievementList {
+        let j = try await call("GET", "achievements?appid=\(appid)")
+        return AchievementList(items: J.ml(j["items"]).map(AchievementItem.init), error: J.s(j["error"]))
+    }
     /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
     func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
 

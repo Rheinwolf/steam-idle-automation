@@ -9,6 +9,14 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.8] – 2026-12-23
+
+### 개선 – 모든 세부 정보와 새 디자인을 갖춘 iPhone 앱
+- **모든 카드가 열립니다:** 플레이 시간, 도전 과제, Free Packages, 라이브러리, 총 시간, 감시선, Steam 이벤트에 이제 각각 전용 페이지가 있습니다. 게임마다 가격, 클리어 시간, ProtonDB, 도전 과제 페이지도 있습니다. 숨겨진 도전 과제는 누를 때까지 가려져 있습니다. Android 앱에도 같은 페이지가 있습니다.
+- **iOS 27을 위한 새로운 모습:** 표지는 목표에 도달할 때까지 아래에서부터 색으로 채워지고, 큰 숫자가 상황을 한눈에 보여 주며, 카드와 버튼은 Liquid Glass입니다. iOS 17 이상의 이전 iPhone은 반투명 유리로 표시됩니다.
+- **앱 밖에서도:** 잠금 화면과 Dynamic Island의 실시간 현황, 위젯, 제어 센터 스위치, Siri와 단축어, 진동. 모두 설정에서 끄거나 조정할 수 있습니다.
+- **솔직히 말하면:** Sideloadly로 설치하면 서명되지 않은 파일에 공유 폴더에 대한 Apple의 허가가 없어 위젯이 숫자 대신 안내만 표시할 것으로 보입니다. 추가 기능은 지금까지 Apple 시뮬레이터에서만 실행했고 실제 iPhone에서는 시험하지 않았습니다.
+
 ## [4.4.7] – 2026-12-23
 
 ### 개선 – 창 먼저, 나머지는 나중에
