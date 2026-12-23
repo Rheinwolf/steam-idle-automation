@@ -20,6 +20,12 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Corrigido – Inventário, cartas e mercado reconhecem seu login de novo
 - **“Não conectado” mesmo estando:** o Steam emite um login próprio para as páginas da comunidade. Agora o programa busca esse login sozinho pela janela de login; antes ele enviava o da loja, que o Steam recusa ali. A coleta de cartas e a contagem dos itens de promoção no ajudante de eventos tinham a mesma causa. Se o programa ainda não tem uma janela de login salva, entre mais uma vez.
 
+## [4.3.0] – 2026-12-23
+
+### Corrigido – Ícone ao lado do relógio
+- **Ícone ao lado do relógio:** agora ele fica lá enquanto o programa estiver aberto. Até agora só aparecia com a janela escondida ou quando o X ou o botão Minimizar devia escondê-la ali. Pode ser desligado nas configurações (`tray_always`).
+- **Volta sozinho:** se a barra de tarefas ainda não estiver pronta após o login, ou reiniciar, o programa coloca o ícone de volta. Se o Windows o esconder atrás da seta ^, um novo botão abre a página certa do Windows, pois só você pode mudar isso.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corrigido – A janela volta como estava

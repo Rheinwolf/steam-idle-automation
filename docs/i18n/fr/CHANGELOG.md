@@ -20,6 +20,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 ### Corrigé – Inventaire, cartes et marché reconnaissent de nouveau votre connexion
 - **« Non connecté » alors que vous l'êtes :** Steam délivre une connexion distincte pour ses pages de communauté. Le programme la récupère maintenant lui-même par sa fenêtre de connexion ; avant, il envoyait celle du magasin, que Steam y refuse. L'obtention de cartes et le compte des objets de soldes dans l'assistant d'événements avaient la même cause. Si le programme n'a pas encore de fenêtre de connexion enregistrée, connectez-vous une nouvelle fois.
 
+## [4.3.0] – 2026-12-23
+
+### Corrigé – Icône près de l'horloge
+- **Icône près de l'horloge :** elle reste désormais affichée tant que le programme tourne. Jusqu'ici, elle n'apparaissait que si la fenêtre était cachée ou si le X ou le bouton Réduire devait l'y cacher. Désactivable dans les paramètres (`tray_always`).
+- **Elle revient toute seule :** si la barre des tâches n'est pas prête après la connexion ou redémarre, le programme remet l'icône. Si Windows la cache derrière la flèche ^, un nouveau bouton ouvre la bonne page de Windows, car vous seul pouvez changer cela.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corrigé – La fenêtre revient comme elle était

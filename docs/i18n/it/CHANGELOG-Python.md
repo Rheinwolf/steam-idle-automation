@@ -10,6 +10,12 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Test:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.3.0] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### Corretto – La finestra resta sul suo monitor

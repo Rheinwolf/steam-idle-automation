@@ -20,6 +20,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 ### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
 - **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
 
+## [4.3.0] – 2026-12-23
+
+### Düzeltildi – Saatin yanındaki simge
+- **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
+- **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
+
 ## [4.2.9] – 2026-12-23
 
 ### Düzeltildi – Pencere eski hâliyle geri geliyor

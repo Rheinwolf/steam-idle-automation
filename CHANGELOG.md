@@ -20,6 +20,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 ### Fixed – Inventory, cards and market recognise your login again
 - **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
 
+## [4.3.0] – 2026-12-23
+
+### Fixed – Icon next to the clock
+- **Icon next to the clock:** it is now there as long as the program runs. Until now it only showed up while the window was hidden or when the X or the minimize button was set to hide it there. You can switch this off in the settings (`tray_always`).
+- **Finds its way back:** if the taskbar is not ready after signing in, or restarts, the program puts the icon back by itself. If Windows hides it behind the ^ arrow, a new button opens the right Windows page, because only you can change that.
+
 ## [4.2.9] – 2026-12-23
 
 ### Fixed – The window comes back the way it was

@@ -10,6 +10,12 @@
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.3.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### 修正 – 視窗留在原來的螢幕上

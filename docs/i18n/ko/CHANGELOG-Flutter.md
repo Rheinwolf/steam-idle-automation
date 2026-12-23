@@ -10,6 +10,10 @@
 
 - **테스트:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
+## [4.3.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
 ## [4.2.9] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

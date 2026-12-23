@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.7 | Nieuwe gratis pakketten komen live uit Steams lijst met wijzigingen en staan vooraan in de rij | ✅ |
 | 4.2.8 | Updates kunnen zich via push melden in plaats van gezocht te worden; het vaste zoektijdstip is weg | ✅ |
 | 4.2.9 | Na een update komt het venster gemaximaliseerd en op zijn monitor terug, ook als het geminimaliseerd was | ✅ |
+| 4.3.0 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
 | 4.3.2 | Kaartenmarkt: hoogste kooporder, nieuwe prijzen voor eigen aanbiedingen, boosterpakketten maken en openen, community-aanmelding hersteld | ✅ |
 
 ## Community

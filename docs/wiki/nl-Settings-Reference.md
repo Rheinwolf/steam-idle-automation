@@ -35,6 +35,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
+| `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |

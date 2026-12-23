@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.7 | Los paquetes gratuitos nuevos llegan en directo desde la lista de cambios de Steam y pasan al principio de la cola | ✅ |
 | 4.2.8 | Las actualizaciones pueden avisar por push en vez de buscarse; la hora fija de búsqueda ha desaparecido | ✅ |
 | 4.2.9 | Tras una actualización, la ventana vuelve maximizada y en su monitor, aunque estuviera minimizada | ✅ |
+| 4.3.0 | El icono junto al reloj está siempre mientras el programa esté abierto | ✅ |
 | 4.3.2 | Mercado de cromos: orden de compra más alta, precios nuevos para tus ofertas, crear y abrir sobres de cromos, sesión de la comunidad reparada | ✅ |
 
 ## Comunidad

@@ -286,7 +286,24 @@ class WindowTest(unittest.TestCase):
             self.app.processEvents()
 
     # -- icon and closing -----------------------------------------------------------------------
+    def test_icon_is_there_as_long_as_the_program_runs(self):
+        b = self.win.background
+        self.tray = False                           # signed in, but the taskbar is not there yet
+        b.sync()
+        self.assertIsNone(b.icon)
+        self.assertTrue(b._retry.isActive())
+        self.tray = True
+        b._retry.timeout.emit()
+        self.assertIsNotNone(b.icon)
+        self.assertFalse(b._retry.isActive())
+        b.hide_window()
+        b.show_window()
+        self.assertIsNotNone(b.icon)
+        self.win.set_option("tray_always", False)
+        self.assertIsNone(b.icon)
+
     def test_x_hides_next_to_the_clock_and_comes_back(self):
+        self.s.tray_always = False
         b, gone = self.win.background, []
         self.win.left.connect(lambda: gone.append(1))
         self.assertIsNone(b.icon)

@@ -20,6 +20,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 ### Corregido – Inventario, cromos y mercado vuelven a reconocer tu sesión
 - **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
 
+## [4.3.0] – 2026-12-23
+
+### Corregido – Icono junto al reloj
+- **Icono junto al reloj:** ahora está siempre mientras el programa esté abierto. Hasta ahora solo aparecía con la ventana oculta o si la X o el botón Minimizar debían ocultarla ahí. Se puede desactivar en los ajustes (`tray_always`).
+- **Vuelve solo:** si la barra de tareas aún no está lista al iniciar sesión, o se reinicia, el programa vuelve a poner el icono. Si Windows lo oculta tras la flecha ^, un botón nuevo abre la página correcta de Windows, porque solo tú puedes cambiarlo.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corregido – La ventana vuelve como estaba

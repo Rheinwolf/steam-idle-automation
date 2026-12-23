@@ -10,6 +10,10 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
+## [4.3.0] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.2.9] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

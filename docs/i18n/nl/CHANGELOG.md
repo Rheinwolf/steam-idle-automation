@@ -20,6 +20,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 ### Opgelost – Inventaris, kaarten en markt herkennen je aanmelding weer
 - **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
 
+## [4.3.0] – 2026-12-23
+
+### Opgelost – Pictogram naast de klok
+- **Pictogram naast de klok:** het staat er nu zolang het programma draait. Tot nu toe verscheen het alleen als het venster verborgen was of als de X of de minimaliseerknop het daar moest verbergen. Uit te zetten in de instellingen (`tray_always`).
+- **Komt vanzelf terug:** is de taakbalk na het aanmelden nog niet klaar of start die opnieuw, dan zet het programma het pictogram terug. Verbergt Windows het achter het pijltje ^, dan opent een nieuwe knop de juiste Windows-pagina, want alleen jij mag dat wijzigen.
+
 ## [4.2.9] – 2026-12-23
 
 ### Opgelost – Het venster komt terug zoals het was
