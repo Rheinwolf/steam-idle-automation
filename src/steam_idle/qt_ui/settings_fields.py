@@ -537,6 +537,8 @@ GROUPS: tuple[Group, ...] = (
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
             switch("remember_window"),
+            switch("tray_always", hint="tray_always_hint"),
+            Part("tray_icon", ("tray_taskbar_btn",)),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),

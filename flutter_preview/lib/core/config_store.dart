@@ -56,6 +56,7 @@ class AppConfig {
     this.autostartDelay = 60,
     this.closeAction = 'ask',
     this.minimizeToTray = false,
+    this.trayAlways = true,
     this.rememberWindow = true,
     // Phone remote
     this.remoteEnabled = false,
@@ -259,6 +260,9 @@ class AppConfig {
 
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
+
+  /// v4.4.3: the icon next to the clock is there as long as the program runs (`tray_always`).
+  final bool trayAlways;
 
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
   final bool rememberWindow;
@@ -804,6 +808,7 @@ class ConfigStore {
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             closeAction: const ['ask', 'tray', 'quit'].contains(raw['close_action']) ? raw['close_action'] as String : 'ask',
             minimizeToTray: raw['minimize_to_tray'] == true,
+            trayAlways: raw['tray_always'] != false,
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),

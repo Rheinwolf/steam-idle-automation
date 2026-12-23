@@ -9,6 +9,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### Corrigé – Icône près de l'horloge
+- **Icône près de l'horloge :** elle reste désormais affichée tant que le programme tourne. Jusqu'ici, elle n'apparaissait que si la fenêtre était cachée ou si le X ou le bouton Réduire devait l'y cacher. Désactivable dans les paramètres (`tray_always`).
+- **Elle revient toute seule :** si la barre des tâches n'est pas prête après la connexion ou redémarre, le programme remet l'icône. Si Windows la cache derrière la flèche ^, un nouveau bouton ouvre la bonne page de Windows, car vous seul pouvez changer cela.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois

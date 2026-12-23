@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | Gli aggiornamenti automatici non aspettano più Free Packages, che poi riprende da dove era | ✅ |
 | 4.2.4 | Free Packages continua dopo un aggiornamento anche quando l'accesso a Steam non è salvato | ✅ |
 | 4.2.5 | Il tempo di gioco viene contato una sola volta: ore giuste dopo aggiornamento, stop e pausa | ✅ |
+| 4.4.3 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 
 ## Comunità
 

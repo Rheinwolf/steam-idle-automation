@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | Les mises à jour automatiques n'attendent plus Free Packages, qui reprend ensuite là où il en était | ✅ |
 | 4.2.4 | Free Packages continue aussi après une mise à jour quand la connexion Steam n'est pas enregistrée | ✅ |
 | 4.2.5 | Le temps de jeu n'est compté qu'une fois : heures justes après une mise à jour, un arrêt ou une pause | ✅ |
+| 4.4.3 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
 
 ## Communauté
 

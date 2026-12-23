@@ -112,7 +112,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.5';
+const String kAppVersion = '4.4.3';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -646,6 +646,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _desktopStarted = false;
   String _closeAction = 'ask';
   bool _minimizeToTray = false;
+  bool _trayAlways = true;
   bool _rememberWindow = true;
   int _autostartDelay = Autostart.defaultDelay;
   bool _updateChecking = false;
@@ -3027,6 +3028,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   bool get minimizeToTray => _minimizeToTray;
   @override
+  bool get trayAlways => _trayAlways;
+  @override
   bool get rememberWindow => _rememberWindow;
   @override
   String get dataDir => _dataDir;
@@ -3173,6 +3176,26 @@ class _PreviewShellState extends State<PreviewShell>
               ),
               Flexible(child: Text(tr('Minimieren-Knopf versteckt auch neben der Uhr'), style: small)),
             ]),
+            if (Platform.isWindows) ...[
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Checkbox(
+                  key: const ValueKey('tray_always'),
+                  value: _trayAlways,
+                  onChanged: (v) {
+                    setState(() => _trayAlways = v ?? true);
+                    unawaited(ConfigStore.savePatch({'tray_always': _trayAlways}));
+                    unawaited(_desktop.syncTray());
+                  },
+                ),
+                Flexible(child: Text(tr('Symbol neben der Uhr immer zeigen, solange das Programm läuft'), style: small)),
+              ]),
+              OutlinedButton.icon(
+                key: const ValueKey('taskbar_settings'),
+                onPressed: () => unawaited(_openOutside('explorer.exe', const ['ms-settings:taskbar'])),
+                icon: const Icon(Icons.settings_outlined, size: 16),
+                label: Text(tr('Taskleisten-Einstellungen …')),
+              ),
+            ],
             Row(mainAxisSize: MainAxisSize.min, children: [
               Checkbox(
                 key: const ValueKey('remember_window'),
@@ -3190,6 +3213,11 @@ class _PreviewShellState extends State<PreviewShell>
           tr('Wie ein Laden, der nur das Rollgitter runterlässt: Mit „Neben der Uhr weiterlaufen“ versteckt das X nur das Fenster – das Idlen läuft weiter, und unten rechts im Infobereich der Taskleiste sitzt ein kleines Symbol (evtl. hinter dem ^-Pfeil). Klick darauf = Menü mit kleiner Übersicht, Fenster öffnen, Start/Stopp und Beenden. F11 schaltet Vollbild an/aus. Mit „Fensterposition merken“ öffnet sich die App auf demselben Monitor, an derselben Stelle und in derselben Größe, maximiert oder im Vollbild wie beim letzten Mal; fehlt der Monitor, erscheint sie stattdessen auf deinem Hauptmonitor.'),
           style: TextStyle(color: p.muted, fontSize: 11.5),
         ),
+        if (Platform.isWindows)
+          Text(
+            tr('Symbol hinter dem ^-Pfeil versteckt? Das darfst laut Windows nur du ändern: „Taskleisten-Einstellungen“ anklicken, dort „Weitere Taskleistensymbole“ aufklappen und Steam Idle Automation einschalten.'),
+            style: TextStyle(color: p.muted, fontSize: 11.5),
+          ),
       ],
     );
   }
@@ -8344,6 +8372,7 @@ class _PreviewShellState extends State<PreviewShell>
           _autostartDelay = userState.config.autostartDelay;
           _closeAction = userState.config.closeAction;
           _minimizeToTray = userState.config.minimizeToTray;
+          _trayAlways = userState.config.trayAlways;
           _rememberWindow = userState.config.rememberWindow;
           if (!_desktopStarted) {
             _desktopStarted = true;

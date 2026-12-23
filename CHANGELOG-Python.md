@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.4.3] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.5] – 2026-12-22
 
 ### Fixed – Playtime is counted once
