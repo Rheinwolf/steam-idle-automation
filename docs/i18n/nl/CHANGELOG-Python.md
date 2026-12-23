@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.5.4] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
 ## [4.5.3] – 2026-12-23
 
 ### Nieuw – De speeltijdlijst filteren

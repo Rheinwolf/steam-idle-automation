@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.4] – 2026-12-23
+
+### Nuevo – Encontrar paquetes de juegos baratos y llenar el carrito de Steam
+- **Packs junto a Juegos en la búsqueda de la tienda:** todos los bundles y paquetes de Steam (unos 49.500) con su número de juegos, cuántos son nuevos para ti y el precio por juego nuevo. Con búsquedas ya preparadas como *Lo más barato por juego* o *Todo hasta 1 €*, filtros y orden. La primera carga tarda unos diez minutos; después la lista aparece al instante.
+- **Marcar y reunir:** marca juegos y paquetes en las dos listas, por ejemplo todos los de 49 céntimos, y *Poner en el carrito* los pone juntos en tu carrito de Steam. Antes ves la lista con los precios de hoy. Lo que ya tienes, lo que ya está en el carrito o en un paquete marcado se deja fuera.
+- **El programa nunca paga:** solo llena el carrito. La compra la terminas tú en la página de Steam.
+- **Nota honesta:** la carga de paquetes y precios se probó con el Steam real. Llenar el carrito de una cuenta con sesión iniciada solo se ha probado por ahora con un Steam simulado.
+
 ## [4.5.1] – 2026-12-23
 
 ### Nuevo – Listas de juegos y solo juegos de pago

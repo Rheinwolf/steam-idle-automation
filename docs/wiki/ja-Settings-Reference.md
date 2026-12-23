@@ -320,6 +320,19 @@
 | `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
 | `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
+| `bundles_auto` | オン | リストが古くなったら自動で読み込み直す (4.5.4) |
+| `bundles_cache_hours` | 24 | 古いとみなすまで（時間） (4.5.4) |
+| `bundles_full_days` | 14 | 全番号を調べ直す間隔（日） (4.5.4) |
+| `bundles_pause_ms` | 500 | 問い合わせの間隔（ms） (4.5.4) |
+| `bundles_limit` | 5000 | 表示する最大行数（0 = すべて、推奨 5000） (4.5.4) |
+| `bundles_double` | store | ダブルクリック (4.5.4) |
+| `cart_max_items` | 50 | 1 クリックの上限 (4.5.4) |
+| `cart_batch` | 10 | まとめて送る件数 (4.5.4) |
+| `cart_pause_ms` | 1000 | 送信の間隔（ms） (4.5.4) |
+| `cart_confirm` | オン | 先に今日の価格のリストを表示する (4.5.4) |
+| `cart_warn_total` | 50 | この金額を超えたらもう一度確認（€、0 = しない） (4.5.4) |
+| `cart_unmark` | オン | そのあとマークを外す (4.5.4) |
+| `cart_open` | browser | そのあと (4.5.4) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1081,6 +1081,21 @@ class Settings:
     store_search_mark_owned: bool = True   # owned apps in green
     store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
     store_search_tag_language: str = ""    # "" = the language of the app
+    # v4.5.4 cheap packs (bundles.py) and the Steam cart (cart.py)
+    bundles_query: dict = field(default_factory=dict)      # the last search
+    bundles_auto: bool = True              # load the list again when it is shown and too old
+    bundles_cache_hours: int = 24          # too old after this many hours
+    bundles_full_days: int = 14            # look through every bundle number again after this many days
+    bundles_pause_ms: int = 500            # pause between two questions to Steam
+    bundles_limit: int = 5000              # rows shown at most (0 = all)
+    bundles_double: str = "store"          # double-click: store | content | mark | steamdb
+    cart_max_items: int = 50               # into the cart with one click at most
+    cart_batch: int = 10                   # sent to Steam together
+    cart_pause_ms: int = 1000              # pause between two of these
+    cart_confirm: bool = True              # show the list with today's prices first
+    cart_warn_total: float = 50.0          # ask once more above this sum in euros (0 = never)
+    cart_unmark: bool = True               # take the marks off what lies in the cart
+    cart_open: str = "browser"             # afterwards: browser | steam | none
     save_editor_hex_width: int = 16        # bytes per hex row
     save_editor_endian: str = "little"     # little | big (hex number search)
     save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
@@ -1191,6 +1206,7 @@ class Settings:
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_packs_open: list[str] = field(default_factory=lambda: ["price", "mine"])    # Packs: its unfolded parts
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_saves_panel: bool = True             # Savegames: the options panel is open
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
@@ -1396,6 +1412,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import store_search as _ss
         for key, value in _ss.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import bundles as _bd, cart as _cart
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

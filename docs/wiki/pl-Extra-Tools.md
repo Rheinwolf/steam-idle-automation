@@ -102,5 +102,10 @@ Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany
 
 **W wyszukiwarce sklepu (4.3.3):** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
 
+- **Pakiety obok Gry w wyszukiwarce sklepu:** każdy zestaw i pakiet na Steam (około 49 500) z liczbą gier, tym, ile z nich jest dla ciebie nowych, i ceną za nową grę. Do tego gotowe wyszukiwania, np. *Najtaniej za grę* albo *Wszystko do 1 €*, filtry i sortowanie. Pierwsze wczytanie trwa około dziesięciu minut, potem lista jest od razu. (4.5.4)
+- **Zaznaczanie i zbieranie:** zaznacz gry i pakiety na obu listach, na przykład wszystkie po 49 centów, a *Włóż do koszyka* włoży je razem do twojego koszyka Steam. Wcześniej widzisz listę z dzisiejszymi cenami. To, co już masz, co leży w koszyku albo jest w zaznaczonym pakiecie, zostaje pominięte.
+- **Program nigdy nie płaci:** tylko napełnia koszyk. Zakup kończysz samodzielnie na stronie Steam.
+- **Uczciwa uwaga:** wczytywanie pakietów i cen sprawdzono na prawdziwym Steam. Napełnianie koszyka zalogowanego konta sprawdzono dotąd tylko na symulowanym Steam.
+
 ## 🔎 Szukanie w każdej kolumnie (3.0.2)
 Każda tabela ma pole wyszukiwania w każdej kolumnie: tekst, `!słowo` (bez), `>20`, `<5`, `5..10`, `a | b` (lub).

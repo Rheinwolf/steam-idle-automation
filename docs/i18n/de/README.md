@@ -332,6 +332,7 @@ steam-idle serve playtime
 | 4.5.1 | Playlists mit bis zu 32 Lieblingsspielen, die laufen, bis du sie stoppst, und ein Modus nur für bezahlte Spiele | ✅ |
 | 4.5.2 | PC-Beleuchtung (RGB): Tastatur, Maus und Lüfter zeigen den farbigen Umlauf des Fensters | ✅ |
 | 4.5.3 | Spielzeit-Liste mit den Reitern Alle, Offen, Fertig und Übersprungen, immer live | ✅ |
+| 4.5.4 | Store-Suche nach günstigen Spielepaketen mit Preis pro neuem Spiel, markierte Spiele kommen zusammen in den Steam-Warenkorb | ✅ |
 
 ## Community
 

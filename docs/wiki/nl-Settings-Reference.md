@@ -320,6 +320,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
 | `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
 | `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
+| `bundles_auto` | aan | Vanzelf opnieuw laden als de lijst te oud is (4.5.4) |
+| `bundles_cache_hours` | 24 | Te oud na (uren) (4.5.4) |
+| `bundles_full_days` | 14 | Alle nummers opnieuw doorlopen na (dagen) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pauze tussen twee vragen (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Hoogstens zoveel rijen (0 = alle, aanbevolen 5000) (4.5.4) |
+| `bundles_double` | store | Dubbelklik (4.5.4) |
+| `cart_max_items` | 50 | Hoogstens per klik (4.5.4) |
+| `cart_batch` | 10 | Samen verstuurd (4.5.4) |
+| `cart_pause_ms` | 1000 | Pauze tussen twee porties (ms) (4.5.4) |
+| `cart_confirm` | aan | Eerst de lijst met de prijzen van vandaag tonen (4.5.4) |
+| `cart_warn_total` | 50 | Nog eens vragen boven (€, 0 = nooit) (4.5.4) |
+| `cart_unmark` | aan | Daarna de markeringen verwijderen (4.5.4) |
+| `cart_open` | browser | Daarna (4.5.4) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

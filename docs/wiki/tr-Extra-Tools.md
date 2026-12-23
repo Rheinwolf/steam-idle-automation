@@ -102,5 +102,10 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 
 **Mağaza aramasında (4.3.3):** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
 
+- **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir. (4.5.4)
+- **İşaretle ve topla:** iki listede de oyunları ve paketleri işaretle, örneğin 49 sentlik olanların hepsini; *Sepete koy* hepsini birlikte Steam sepetine koyar. Önce bugünkü fiyatlarla listeyi görürsün. Zaten sahip oldukların, sepette olanlar veya işaretli bir paketin içindekiler atlanır.
+- **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
+- **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
+
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).

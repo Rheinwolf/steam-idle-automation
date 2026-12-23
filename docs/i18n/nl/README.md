@@ -327,6 +327,7 @@ steam-idle serve playtime
 | 4.5.1 | Playlists met maximaal 32 favoriete games die draaien tot je ze stopt, en een modus voor alleen betaalde games | ✅ |
 | 4.5.2 | Pc-verlichting (RGB): toetsenbord, muis en ventilatoren tonen het rondlopende licht van het venster | ✅ |
 | 4.5.3 | Speeltijdlijst met de tabbladen Alle, Open, Klaar en Overgeslagen, altijd live | ✅ |
+| 4.5.4 | Winkelzoeker voor goedkope gamepakketten met de prijs per nieuwe game; aangevinkte games gaan samen in het Steam-winkelwagentje | ✅ |
 
 ## Community
 

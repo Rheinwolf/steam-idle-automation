@@ -102,5 +102,10 @@ Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespe
 
 **In der Store-Suche (4.3.3):** zwei neue Spalten, *Durchspielzeit* und *ProtonDB* (wie gut ein Spiel unter Linux und auf dem Steam Deck läuft). Beide lassen sich sortieren, im Formular filtern und in die Suchzeile tippen, zum Beispiel `deck:verified beat<=10` oder `proton:gold`. Der Knopf *Durchspielzeiten und ProtonDB laden* fragt die Spiele der aktuellen Suche ab.
 
+- **Pakete neben Spiele in der Store-Suche:** jedes Bundle und Paket auf Steam (rund 49.500) mit der Zahl der Spiele, wie viele davon für dich neu sind, und dem Preis pro neuem Spiel. Dazu fertige Suchen wie *Am billigsten pro Spiel* oder *Alles bis 1 €*, Filter und Sortierung. Das erste Laden dauert ungefähr zehn Minuten, danach ist die Liste sofort da. (4.5.4)
+- **Markieren und einsammeln:** Spiele und Pakete in beiden Listen ankreuzen, zum Beispiel alle für 49 Cent, und *In den Warenkorb legen* legt sie zusammen in deinen Steam-Warenkorb. Vorher siehst du die Liste mit den heutigen Preisen. Was du schon hast, was schon im Warenkorb liegt oder in einem markierten Paket steckt, bleibt weg.
+- **Das Programm bezahlt nie:** Es füllt nur den Warenkorb. Den Kauf schließt du selbst auf der Seite von Steam ab.
+- **Ehrlicher Hinweis:** Das Laden der Pakete und Preise ist mit dem echten Steam getestet. Das Füllen des Warenkorbs mit einem angemeldeten Konto ist bisher nur mit einem nachgebauten Steam getestet.
+
 ## 🔎 Suche in jeder Spalte (3.0.2)
 Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).

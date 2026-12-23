@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.4] – 2026-12-23
+
+### Added – Find cheap game packs and fill the Steam cart
+- **Packs next to Games in the store search:** every bundle and package on Steam (about 49,500) with its number of games, how many of them are new for you, and the price per new game. Ready-made searches such as *Cheapest per game* or *Everything up to 1 €*, filters and sorting included. The first load takes about ten minutes, after that the list is there at once.
+- **Mark and collect:** tick games and packs in both lists, for example all the 49-cent ones, and *Put into the cart* puts them into your Steam cart together. Before that you see the list with today's prices. What you own, what is already in the cart or in a marked pack is left out.
+- **The program never pays:** it only fills the cart. You complete the purchase yourself on Steam's page.
+- **Honest note:** loading packs and prices was tested with the real Steam. Filling the cart of a signed-in account has so far only been tested with a simulated Steam.
+
 ## [4.5.1] – 2026-12-23
 
 ### Added – Playlists and paid games only

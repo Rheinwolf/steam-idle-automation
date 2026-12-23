@@ -320,6 +320,19 @@
 | `store_search_facts_limit` | 200 | 在商店搜索中点击一次“加载通关时间和 ProtonDB”查询的游戏数 (4.3.3) |
 | `proton_cache_days` | 30 | 再次向 ProtonDB 查询同一游戏前的天数 (4.3.3) |
 | `proton_pause_ms` | 300 | 两次查询 ProtonDB 之间的停顿（毫秒） (4.3.3) |
+| `bundles_auto` | 开 | 列表过旧时自动重新加载 (4.5.4) |
+| `bundles_cache_hours` | 24 | 多少小时后算过旧 (4.5.4) |
+| `bundles_full_days` | 14 | 多少天后重新遍历全部编号 (4.5.4) |
+| `bundles_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.5.4) |
+| `bundles_limit` | 5000 | 最多显示行数（0 = 全部，推荐 5000） (4.5.4) |
+| `bundles_double` | store | 双击 (4.5.4) |
+| `cart_max_items` | 50 | 每次点击最多 (4.5.4) |
+| `cart_batch` | 10 | 一起发送 (4.5.4) |
+| `cart_pause_ms` | 1000 | 两批之间的间隔（毫秒） (4.5.4) |
+| `cart_confirm` | 开 | 先显示今天价格的列表 (4.5.4) |
+| `cart_warn_total` | 50 | 超过此金额再次询问（€，0 = 从不） (4.5.4) |
+| `cart_unmark` | 开 | 之后清除标记 (4.5.4) |
+| `cart_open` | browser | 之后 (4.5.4) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控

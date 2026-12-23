@@ -15,7 +15,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from typing import Any, Optional
 
-from . import beat_times, catalog, game_facts, protondb
+from . import beat_times, bundles_view, cart, catalog, game_facts, protondb
 from . import config as cfg
 from . import store_search as ss
 from .i18n import steam_language
@@ -56,6 +56,7 @@ class StoreSearchTabMixin:
         self._ss_result: Optional[ss.Result] = None
         self._ss_facts = game_facts.GameFacts()
         self._ss_facts_stop: Optional[list[bool]] = None    # set while times and ratings are being loaded
+        tab = self._build_store_views(tab)      # v4.5.4: games | packs, and the cart below
         tab.columnconfigure(0, weight=1)
 
         top = ttk.Frame(tab)
@@ -344,8 +345,8 @@ class StoreSearchTabMixin:
         self._ss_cols = cols
         self._ss_vtable = VirtualTable(
             self._ss_table_holder,
-            columns=tuple((c, t(f"ss_col_{c}"), COL_WIDTH.get(c, 90), COL_ANCHOR.get(c, "w"), c in ("name", "tags"))
-                          for c in cols),
+            columns=(("mark", bundles_view.ON, 36, "center", False), *(
+                (c, t(f"ss_col_{c}"), COL_WIDTH.get(c, 90), COL_ANCHOR.get(c, "w"), c in ("name", "tags")) for c in cols)),
             height=14,
             row_height=max(24, int(round(26 * getattr(self, "_ui_scale", 1.0)))),
             selectmode="browse",
@@ -353,6 +354,8 @@ class StoreSearchTabMixin:
             on_context_menu=self._ss_context_menu,
             column_filters=True,
             filter_placeholder=t("col_filter_placeholder"),
+            mark_column="mark",
+            on_mark=lambda rows, extend: self._cart_toggle([cart.of_app(h.appid, h.app) for h in rows], extend),
         )
         self._ss_vtable.tag_configure("owned", foreground=GREEN)
         self._ss_vtable.tag_configure("soon", foreground=AMBER)
@@ -570,7 +573,7 @@ class StoreSearchTabMixin:
         comma = self.t.language not in ("en", "ja", "zh-CN", "zh-TW", "ko", "hi")
         tags = self._ss_tag_names()
         n_tags = self.settings.store_search_tag_count
-        out = []
+        out: list = [bundles_view.ON if f"{cart.APP}:{h.appid}" in self._cart_marks else bundles_view.OFF]
         for c in self._ss_cols:
             if c == "appid":
                 out.append(h.appid)
@@ -802,6 +805,8 @@ class StoreSearchTabMixin:
     def _ss_on_tab_shown(self) -> None:
         """The tab became visible: fetch tag names once a week, search once."""
         self._ss_update_info()
+        if self._store_view.get() == "packs":
+            self._bd_on_shown()
         if self.settings.catalog_cache:
             self._ss_refresh_tags()
             if not self._ss_all_hits:
@@ -839,6 +844,11 @@ class StoreSearchTabMixin:
         if h.owned and h.app.achievements:
             menu.add_command(label=t("ss_ctx_achievements"),
                              command=lambda: self._open_achievement_view(h.appid, h.app.name))
+        mark = cart.of_app(h.appid, h.app)
+        menu.add_separator()
+        menu.add_command(label=t("cart_unmark" if mark.key in self._cart_marks else "cart_mark"),
+                         command=lambda: self._cart_toggle([mark]))
+        menu.add_command(label=t("bd_ctx_find"), command=lambda: self._bd_find_game(h.appid))
         menu.add_separator()
         menu.add_command(label=t("ss_ctx_copy_id"), command=lambda: self._ss_copy(str(h.appid)))
         menu.add_command(label=t("ss_ctx_copy_name"), command=lambda: self._ss_copy(h.app.name))

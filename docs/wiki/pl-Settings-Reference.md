@@ -320,6 +320,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
 | `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
 | `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
+| `bundles_auto` | wł. | Wczytuj ponownie samo, gdy lista jest za stara (4.5.4) |
+| `bundles_cache_hours` | 24 | Za stara po (godzinach) (4.5.4) |
+| `bundles_full_days` | 14 | Przejdź wszystkie numery od nowa po (dniach) (4.5.4) |
+| `bundles_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Maksymalnie wierszy (0 = wszystkie, zalecane 5000) (4.5.4) |
+| `bundles_double` | store | Dwuklik (4.5.4) |
+| `cart_max_items` | 50 | Najwięcej na jedno kliknięcie (4.5.4) |
+| `cart_batch` | 10 | Wysyłane razem (4.5.4) |
+| `cart_pause_ms` | 1000 | Przerwa między porcjami (ms) (4.5.4) |
+| `cart_confirm` | wł. | Najpierw pokaż listę z dzisiejszymi cenami (4.5.4) |
+| `cart_warn_total` | 50 | Zapytaj jeszcze raz powyżej (€, 0 = nigdy) (4.5.4) |
+| `cart_unmark` | wł. | Potem usuń zaznaczenia (4.5.4) |
+| `cart_open` | browser | Potem (4.5.4) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

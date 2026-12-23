@@ -320,6 +320,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `store_search_facts_limit` | 200 | Spiele, die ein Klick auf „Durchspielzeiten und ProtonDB laden“ in der Store-Suche abfragt (4.3.3) |
 | `proton_cache_days` | 30 | Tage, bis ProtonDB erneut nach einem Spiel gefragt wird (4.3.3) |
 | `proton_pause_ms` | 300 | Pause zwischen zwei Fragen an ProtonDB in Millisekunden (4.3.3) |
+| `bundles_auto` | an | Von selbst neu laden, wenn die Liste zu alt ist (4.5.4) |
+| `bundles_cache_hours` | 24 | Zu alt nach (Stunden) (4.5.4) |
+| `bundles_full_days` | 14 | Alle Nummern neu durchgehen nach (Tagen) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Höchstens so viele Zeilen (0 = alle, empfohlen 5000) (4.5.4) |
+| `bundles_double` | store | Doppelklick (4.5.4) |
+| `cart_max_items` | 50 | Höchstens pro Klick (4.5.4) |
+| `cart_batch` | 10 | Zusammen geschickt (4.5.4) |
+| `cart_pause_ms` | 1000 | Pause zwischen zwei Portionen (ms) (4.5.4) |
+| `cart_confirm` | an | Vorher die Liste mit den heutigen Preisen zeigen (4.5.4) |
+| `cart_warn_total` | 50 | Noch einmal fragen ab (€, 0 = nie) (4.5.4) |
+| `cart_unmark` | an | Danach die Markierungen entfernen (4.5.4) |
+| `cart_open` | browser | Danach (4.5.4) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

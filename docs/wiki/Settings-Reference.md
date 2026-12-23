@@ -320,6 +320,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
 | `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
 | `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
+| `bundles_auto` | on | Load again by itself when the list is too old (4.5.4) |
+| `bundles_cache_hours` | 24 | Too old after (hours) (4.5.4) |
+| `bundles_full_days` | 14 | Look through all numbers again after (days) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pause between questions (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Rows shown at most (0 = all, recommended 5000) (4.5.4) |
+| `bundles_double` | store | Double-click (4.5.4) |
+| `cart_max_items` | 50 | At most per click (4.5.4) |
+| `cart_batch` | 10 | Sent together (4.5.4) |
+| `cart_pause_ms` | 1000 | Pause between two parcels (ms) (4.5.4) |
+| `cart_confirm` | on | Show the list with today's prices first (4.5.4) |
+| `cart_warn_total` | 50 | Ask once more above (€, 0 = never) (4.5.4) |
+| `cart_unmark` | on | Remove the marks afterwards (4.5.4) |
+| `cart_open` | browser | Afterwards (4.5.4) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
