@@ -90,6 +90,7 @@ from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
+from .limit_watch_ui import LimitWatchMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
 from .unlock_pacing_ui import UnlockPacingMixin
@@ -437,7 +438,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -495,6 +496,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._card_win: Optional[tk.Toplevel] = None
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
+        self._limit_init()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._events_init()
@@ -1315,6 +1317,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self._build_price_box(run, 10)
         self._build_beat_box(run, 11)
+        self._build_limit_box(run, 12)
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -3063,6 +3066,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             self._free_eta_last_tick = now
         else:
             self._free_eta_last_tick = None
+        self._limit_tick(now)
         self._check_own_play(now)
         self._check_other_device(now)
         if not self._account_busy:
@@ -4921,6 +4925,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
         self._family_apply()
         self._spic_apply()
         self._accounts_apply()
@@ -8543,8 +8548,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             return
         self._play_next_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             self._set_own_play_pause(True, playing)
         elif action == "resume":
             self._set_own_play_pause(False, set())
@@ -14058,6 +14065,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
         self._family_apply()
         self._spic_apply()
         self._accounts_apply()

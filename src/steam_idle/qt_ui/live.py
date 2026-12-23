@@ -159,10 +159,6 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
 
-    def _phone_note(self, title: str, text: str) -> None:
-        if self._remote is not None:
-            self._remote.feed.emit("notice", title=title, text=text)
-
     def _shutdown(self) -> None:
         self._control_stop()
         self.steam_events.stop(wait=5.0)
@@ -637,6 +633,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     event_note = Signal(str, str)     # title, text for the tray bubble
+    desktop_note = Signal(str, str)   # the same, but always as a notification of the system
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -646,9 +643,9 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login", "event_note"):
+            if kind in ("run", "free_notice", "free_login", "event_note", "desktop_note"):
                 {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
-                 "event_note": self.event_note}[kind].emit(*data)
+                 "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,

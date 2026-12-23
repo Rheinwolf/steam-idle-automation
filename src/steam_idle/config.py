@@ -511,6 +511,16 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
+    limit_watch: bool = True
+    limit_watch_action: str = "tell"
+    limit_watch_pick: str = "most_left"
+    limit_watch_total: int = 32
+    limit_watch_seconds: float = 5.0
+    limit_watch_after_seconds: float = 0.0
+    limit_watch_repeat_minutes: float = 0.0
+    limit_watch_desktop: bool = True
+    limit_watch_phone: bool = True
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -1245,9 +1255,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    from . import family, licence
+    from . import family, licence, limit_watch
     for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items(),
-                       *licence.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
