@@ -15,7 +15,7 @@ import time
 from typing import Any, Callable, Iterable, Optional
 
 from . import config as cfg, free_filter as ff, handoff, login_pause, play_detect
-from .debug_log import dlog_debug, dlog_warn
+from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB,
@@ -24,7 +24,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            claim_free_batch, claim_free_license, internet_available, join_playtest, load_claimed,
                            no_free_sub_detail, probe_cooldown_ready, resolve_free_subid, save_claimed,
                            sort_view_items, store_page_reason, verify_session, wait_for_internet)
-from .steam_login import refresh_steam_cookies_headless
+from .steam_login import refresh_steam_cookies_headless, window_open
 from .store_userdata import (PRE_BASE_GAME, USERDATA_TTL_SECONDS, AppDetailsCache, base_appid_from_reason,
                              base_game_is_free, cost_filter_reason, fetch_appdetails, fetch_store_parent,
                              fetch_userdata, paid_reason, precheck_reason)
@@ -50,6 +50,8 @@ class ClaimMixin:
     def _claim_init(self) -> None:
         self.claim_stop = threading.Event()
         self._claim_thread: Optional[threading.Thread] = None
+        self._run: Optional[ClaimRun] = None
+        self._early_renewal = login_pause.EarlyRenewal()
         self._live: Optional[ClaimedHistory] = None     # the history a running claimer works with
         self._single_keys: set[str] = set()
         self.gate = ff.PlayGate()
@@ -99,7 +101,7 @@ class ClaimMixin:
                 self.reload_from_cache()
             if not self.complete:
                 self.scan()                                # new packages stream in while the first are added
-        run = ClaimRun(self, flt, session, list(self.imported), use_store)
+        run = self._run = ClaimRun(self, flt, session, list(self.imported), use_store)
         run.claimed, run.carried = note["claimed"] if note else 0, self.rest
         self._claim_thread = threading.Thread(target=run.work, name="free-claim", daemon=True)
         self._claim_thread.start()
@@ -123,6 +125,27 @@ class ClaimMixin:
                     self._eta_saved = now
                     self._save_eta()
         self._claim_tick = now
+
+    def _renew_login_early(self) -> None:
+        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
+        s, old = self.settings, self.settings.free_steam_login_secure
+        if self.held or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
+            return
+
+        def work() -> None:
+            dlog_info("login", "the Steam login ends soon - renewing it from the Mini-Browser profile")
+            res = refresh_steam_cookies_headless(cfg.LOGIN_PROFILE_DIR, stop_event=self.closed, timeout_seconds=22.0,
+                                                 ignore_expired_token=old)
+            if not res.ok or self.held or s.free_steam_login_secure != old:
+                return
+            run = self._run if self.claiming else None
+            if run is not None and run.session.steam_login_secure == old:
+                run.session.sessionid, run.session.steam_login_secure = res.sessionid, res.steam_login_secure
+                run.session._opener = run.session._jar = None
+            self._new_login(res.sessionid, res.steam_login_secure)
+            self.log(self.t("free_login_restored", user=res.account_name))
+
+        threading.Thread(target=work, name="login-renew", daemon=True).start()
 
     def _check_play(self, now: float, force: bool = False) -> None:
         """Every few seconds while claiming: is a game running that this program did not start?"""

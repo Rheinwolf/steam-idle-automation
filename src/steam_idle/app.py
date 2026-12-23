@@ -583,6 +583,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._free_eta_last_tick: Optional[float] = None
         self._free_login_wait = False     # v4.4.3: Free Packages waits for a new Steam sign-in
+        self._free_run_session: Optional[SteamWebSession] = None     # what the running claimer signs in with
+        self._early_renewal = login_pause.EarlyRenewal()
         self._free_eta_last_save = time.monotonic()
         self._free_scan_started_at = 0.0
         self._free_last_open_count = 0
@@ -3057,6 +3059,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._maybe_run_free_watch()
         self._fl_tick()
         self._maybe_run_wishlist_check()
+        self._renew_login_early()
 
         # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
@@ -8151,19 +8154,27 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
 
-    def _restore_login_from_profile(self, renew: bool = False) -> None:
+    def _renew_login_early(self) -> None:
+        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
+        if self._login_active or self._account_busy:
+            return
+        if self._early_renewal.due(self.settings.free_steam_login_secure):
+            self._restore_login_from_profile(renew=True, early=True)
+
+    def _restore_login_from_profile(self, renew: bool = False, early: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.
 
         The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
         When the app starts without cookies (box "save" off, Credential Manager entry gone, other
         PC …) but that profile exists, the cookies are read from it silently in the background.
         Nothing is written to disk unless the user chose to save the cookies.
-        ``renew`` replaces an expired login the same way (v3.9.5, for the device list).
+        ``renew`` replaces an expired login the same way (v3.9.5, for the device list), ``early`` also
+        while Free Packages runs, which takes the new one over without stopping (v4.4.3).
         """
         s = self.settings
         if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
-        if self.pipeline_active:
+        if self.pipeline_active and not early:
             return      # v4.2.4: Free Packages went on after an update and gets the login itself
         expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
@@ -8171,7 +8182,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._login_active = True
         self._login_stop.clear()
         self._update_controls()
-        dlog_info("login", "no Steam cookies at start – trying to restore the login from the Mini-Browser profile")
+        dlog_info("login", "the Steam login ends soon – renewing it from the Mini-Browser profile" if early else
+                  "no Steam cookies at start – trying to restore the login from the Mini-Browser profile")
 
         def work() -> None:
             try:
@@ -8187,14 +8199,17 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if not res.ok:
                     dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
                     return
-                if (self.settings.free_sessionid and self.settings.free_steam_login_secure
-                        and self.settings.free_steam_login_secure != expired):
-                    return  # the user signed in by hand meanwhile
+                if self.settings.free_steam_login_secure != expired:
+                    return  # signed in by hand meanwhile, or another account
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
                 self._sync_log_secrets()
                 self.vars["free_sessionid"].set(res.sessionid)
                 self.vars["free_steam_login_secure"].set(res.steam_login_secure)
+                run = self._free_run_session if self.pipeline_active else None
+                if run is not None and run.steam_login_secure == expired:
+                    run.sessionid, run.steam_login_secure = res.sessionid, res.steam_login_secure
+                    run._opener = run._jar = None
                 if self.settings.free_save_cookies:
                     self._save_settings(self.settings)
                 badge = self.t("free_verify_ok", user=res.account_name)
@@ -12419,6 +12434,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._append(self.t("free_pipeline_started"))
 
         self.pipeline_active = True
+        self._free_run_session = session
         self.pipeline_stop.clear()
         self._ff_check_play(time.monotonic(), force=True)   # already playing? then wait from the start
         self._free_eta_last_tick = time.monotonic()

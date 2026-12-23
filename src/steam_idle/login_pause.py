@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import threading
 import time
-from typing import Callable
+from typing import Callable, Optional
+
+from . import community_login
 
 LOOK_SECONDS = 2.0
 RENEW_SECONDS = 60 * 60.0       # how often the quiet way is tried again meanwhile
@@ -37,3 +39,32 @@ def wait_for_login(stop: threading.Event, dead: str, *, current: Callable[[], tu
                 return True
         stop.wait(LOOK_SECONDS)
     return False
+
+
+EARLY_SECONDS = 3 * 60 * 60.0       # Steam's web login lasts about a day; this long before its end it is renewed
+EARLY_RETRY_SECONDS = 30 * 60.0
+LATE_RETRY_SECONDS = 6 * 60 * 60.0  # it ran out and there is no saved sign-in: ask rarely
+
+
+def seconds_left(secure: str, now: Optional[float] = None) -> Optional[float]:
+    """How long this ``steamLoginSecure`` still counts; ``None`` when it does not say."""
+    ends = community_login.claims(community_login.split(secure)[1]).get("exp")
+    return ends - (time.time() if now is None else now) if isinstance(ends, (int, float)) else None
+
+
+class EarlyRenewal:
+    """Says when to renew quietly, so that in the normal case nothing ever has to pause."""
+
+    def __init__(self) -> None:
+        self._tried, self._at = "", 0.0
+
+    def due(self, secure: str, now: Optional[float] = None) -> bool:
+        now = time.time() if now is None else now
+        left = seconds_left(secure, now)
+        if left is None or left > EARLY_SECONDS:
+            return False
+        pause = EARLY_RETRY_SECONDS if left > 0 else LATE_RETRY_SECONDS
+        if secure == self._tried and 0 <= now - self._at < pause:
+            return False
+        self._tried, self._at = secure, now
+        return True

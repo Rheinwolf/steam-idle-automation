@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
+from test_login_pause import cookie
 from steam_idle import config as cfg, free_claimer as fc, free_engine as fe, free_live as fl
 from steam_idle.eta import EtaStats
 from steam_idle.freepackages import (CLAIM_AUTH_ERROR, CLAIM_ERROR, CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED,
@@ -217,6 +218,36 @@ class ClaimTests(FreeEngineCase):
         self.assertFalse(self.engine.status.waits_for_login)
         self.assertEqual(self.engine.remote_status()["pause_reason"], "")
         self.assertIn(self.engine.t("free_login_back"), self.logged)
+
+    def test_it_goes_on_where_it_stopped(self) -> None:
+        self.dead_until("fresh")
+        self.settings.free_steam_login_secure = "first"
+        self.patch(fc, "verify_session", lambda s: (s.steam_login_secure in ("first", "fresh"), "tobi"))
+        self.patch(fc.login_pause, "wait_for_login", self.sign_in_again)
+        table = {1002: (CLAIM_AUTH_ERROR, "HTTP 401")}
+        self.table = table
+        self.answers(table)
+        self.fill(game(1), game(2), game(3))
+        self.run_claimer()
+        self.assertEqual(self.asked, [1001, 1002, 1002, 1003])      # the first one is not asked again
+        self.assertEqual(self.engine.status.claimed, 3)
+
+    def sign_in_again(self, _stop, _dead, *, accept, **_kw) -> bool:
+        self.table.clear()
+        return accept("new", "fresh")
+
+    def test_early_renewal_while_it_runs(self) -> None:
+        (self.root / "profile").mkdir()
+        old = cookie(3600)
+        self.settings.free_steam_login_secure = old
+        self.patch(fc, "refresh_steam_cookies_headless", lambda *_a, **_kw: mock.Mock(
+            ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi"))
+        self.engine._run = mock.Mock(session=self.engine.session())
+        self.engine._set(claiming=True)
+        self.engine._renew_login_early()
+        self.assertTrue(wait_for(lambda: ("login", ("new", "fresh")) in self.events))
+        self.assertEqual(self.engine._run.session.steam_login_secure, "fresh")
+        self.engine._set(claiming=False)
 
     def test_stop_while_it_waits_for_the_login(self) -> None:
         self.dead_until("never")
