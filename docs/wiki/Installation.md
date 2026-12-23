@@ -18,6 +18,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 | Android | `…-Android.apk` | phone app, see [Phone remote](Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | install with Sideloadly |
 | Source code | `steam-idle-automation-….zip` | start with `start.bat` / `./start.sh` |
+| Steam Deck | `…-Steam-Deck.zip` | plugin for Decky Loader, do not unzip, see [Steam Deck](Phone-Remote#steam-deck-435) |
 
 **Setup or Portable?** Setup = installed like any program, with Start menu entry and uninstaller. Portable = one file you can put anywhere (USB stick too); delete it and it's gone.
 
@@ -66,6 +67,8 @@ Each program checks for a newer release on start (can be turned off: `check_upda
 **4.2.9 – The window comes back the way it was:** **After an update while minimized:** if the window was minimized when an update installed itself, it came back small instead of maximized. The program now remembers how the window looked before it was minimized. **Moved or hidden:** a maximized window that was moved to another monitor with Win + Shift + arrow key opens there next time, and a window hidden next to the clock keeps its latest place.
 
 **4.3.1 – Push messages to the phone:** **Arrives even when the phone app is closed:** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running. **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test. **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives. **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test. **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+
+**4.3.5 – Idle status on the Steam Deck:** **Right in Game Mode:** a plugin for Decky Loader shows in the Quick Access menu (the … button) what your PC is doing: playtime, achievements, Free Packages, time left and the games running now. It can start and stop them and tells you when something is finished. **Encrypted like the phone app:** the same check of the PC's certificate and the same one-time codes. You compare the fingerprint once and type the 8-character code. **Your way:** what is shown, which messages come, how often it looks and the language can be set, with recommended values. **Not tried on a real Steam Deck yet:** it was tested against the real PC program part and an imitated Steam screen. Please report what looks wrong on your Deck.
 
 ## Uninstall
 

@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | Скільки самоцвітів залишити (4.3.2) |
 | `market_booster_untradable` | off | Використовувати й самоцвіти, що дають необмінюваний набір (4.3.2) |
 | `market_booster_max` | 10 | Не більше наборів за один раз (0 = без обмежень) (4.3.2) |
+| `market_trade_bot` | on | Показувати відсутні картки в бота обміну (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Список значків показує: `all` усі значки, `some` лише з картками в бота, `complete` лише якщо бот має всі відсутні картки (4.3.4) |
+| `market_trade_max_missing` | 0 | З цим фільтром: відсутніх карток не більше (0 = байдуже) (4.3.4) |
+| `market_trade_max_credits` | 0 | З цим фільтром: кредитів за картку не більше (0 = байдуже) (4.3.4) |
+| `market_trade_auto` | off | Запитувати бота під час кожного завантаження значків (4.3.4) |
+| `market_trade_details` | on | «Картки, яких бракує» також читає сторінку гри в бота (4.3.4) |
+| `market_trade_hours` | 6 | Використовувати запас бота протягом (годин) (4.3.4) |
 | `inventory_filter` | {} | Фільтр (4.3.6) |
 | `inventory_protect` | [] | Захистити / зняти захист (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | «Продати все» охоплює (4.3.6) |
@@ -245,6 +252,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
 | `collections_auto_rules` | [] | власні автоправила для колекцій (3.9.6) |
 | `collections_min_size` | 2 | найменша колекція вбудованих правил (3.9.6) |
+| `store_search_facts_limit` | 200 | скільки ігор запитує одне клацання по «Завантажити час проходження і ProtonDB» у пошуку в крамниці (4.3.3) |
+| `proton_cache_days` | 30 | через скільки днів знову питати ProtonDB про гру (4.3.3) |
+| `proton_pause_ms` | 300 | пауза між двома запитами до ProtonDB у мілісекундах (4.3.3) |
 | `cleanup_steam_leftovers` | увімк. | залишки Steam |
 
 ## Пульт з телефона

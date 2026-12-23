@@ -10,6 +10,24 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
+## [4.3.5] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Behoben – Cache-Liste
+- Ein Klick auf *Tag-Namen* oder *Workshop-Namen und -Versionen* in der Cache-Liste zeigt wieder, wofür der Cache da ist, statt gar nichts.
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.3.2] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

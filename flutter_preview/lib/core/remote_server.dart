@@ -126,6 +126,14 @@ class RemoteEventFeed {
   }
 }
 
+/// `paused` of a mode in the status (v4.3.5): why its games wait, '' when they do not.
+String pauseReason(String mode,
+    {required bool ownPlay, required Set<String> other, required Set<String> schedule}) {
+  if (ownPlay) return 'own_play';
+  if (other.contains(mode)) return 'other_device';
+  return schedule.contains(mode) ? 'schedule' : '';
+}
+
 /// What the phone remote may read and do. The app's main state implements it;
 /// tests use a fake. Every method runs on the UI isolate, so implementations
 /// may read and change widget state directly.

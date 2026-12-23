@@ -220,6 +220,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_booster_gems_keep` | 0 | Saklanacak mücevher (4.3.2) |
 | `market_booster_untradable` | off | Takas edilemeyen deste veren mücevherleri de kullan (4.3.2) |
 | `market_booster_max` | 10 | Tek seferde en fazla deste (0 = sınırsız) (4.3.2) |
+| `market_trade_bot` | on | Takas botundaki eksik kartları göster (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Rozet listesi şunları gösterir: `all` tüm rozetler, `some` yalnızca takas botunda kartı olanlar, `complete` yalnızca bot tüm eksik kartlara sahipse (4.3.4) |
+| `market_trade_max_missing` | 0 | Bu filtreyle: en fazla eksik kart (0 = fark etmez) (4.3.4) |
+| `market_trade_max_credits` | 0 | Bu filtreyle: kart başına en fazla kredi (0 = fark etmez) (4.3.4) |
+| `market_trade_auto` | off | Rozetler her yüklendiğinde takas botuna sor (4.3.4) |
+| `market_trade_details` | on | “Eksik kartlar” botun oyun sayfasını da okur (4.3.4) |
+| `market_trade_hours` | 6 | Botun stokunu kullanma süresi (saat) (4.3.4) |
 | `inventory_filter` | {} | Filtre (4.3.6) |
 | `inventory_protect` | [] | Koru / korumayı kaldır (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | “Her şeyi sat” şunları içerir (4.3.6) |
@@ -245,6 +252,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
 | `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |
+| `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (4.3.3) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

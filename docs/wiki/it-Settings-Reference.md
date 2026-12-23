@@ -220,6 +220,13 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
 | `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
 | `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
+| `market_trade_bot` | on | Mostra le carte mancanti presso il bot di scambio (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | L'elenco delle medaglie mostra: `all` tutte le medaglie, `some` solo con carte presso il bot, `complete` solo se il bot ha tutte le carte mancanti (4.3.4) |
+| `market_trade_max_missing` | 0 | Con questo filtro: carte mancanti al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_max_credits` | 0 | Con questo filtro: crediti per carta al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_auto` | off | Controlla il bot a ogni caricamento delle medaglie (4.3.4) |
+| `market_trade_details` | on | "Carte mancanti" legge anche la pagina del gioco presso il bot (4.3.4) |
+| `market_trade_hours` | 6 | Usa le scorte del bot per (ore) (4.3.4) |
 | `inventory_filter` | {} | Filtri (4.3.6) |
 | `inventory_protect` | [] | Proteggi / sblocca (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | «Vendi tutto» comprende (4.3.6) |
@@ -245,6 +252,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |
+| `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (4.3.3) |
+| `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (4.3.3) |
+| `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (4.3.3) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

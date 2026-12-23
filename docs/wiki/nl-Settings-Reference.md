@@ -220,6 +220,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_booster_gems_keep` | 0 | Edelstenen die overblijven (4.3.2) |
 | `market_booster_untradable` | off | Ook edelstenen gebruiken die een niet-ruilbaar pakket geven (4.3.2) |
 | `market_booster_max` | 10 | Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet) (4.3.2) |
+| `market_trade_bot` | on | Ontbrekende kaarten bij de ruilbot tonen (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | De badgelijst toont: `all` alle badges, `some` alleen met kaarten bij de ruilbot, `complete` alleen als de ruilbot alle ontbrekende kaarten heeft (4.3.4) |
+| `market_trade_max_missing` | 0 | Met dit filter: hoogstens ontbrekende kaarten (0 = maakt niet uit) (4.3.4) |
+| `market_trade_max_credits` | 0 | Met dit filter: hoogstens tegoed per kaart (0 = maakt niet uit) (4.3.4) |
+| `market_trade_auto` | off | De ruilbot vragen telkens als de badges worden geladen (4.3.4) |
+| `market_trade_details` | on | “Ontbrekende kaarten” leest ook de pagina van het spel bij de ruilbot (4.3.4) |
+| `market_trade_hours` | 6 | De voorraad van de ruilbot gebruiken gedurende (uren) (4.3.4) |
 | `inventory_filter` | {} | Filter (4.3.6) |
 | `inventory_protect` | [] | Beschermen / vrijgeven (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | “Alles verkopen” omvat (4.3.6) |
@@ -245,6 +252,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `collections_auto_rules` | [] | eigen automatische regels voor collecties (3.9.6) |
 | `collections_min_size` | 2 | kleinste collectie van de ingebouwde regels (3.9.6) |
+| `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
+| `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
+| `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

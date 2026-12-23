@@ -18,6 +18,27 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 
+## [4.3.5] – 2026-12-23
+
+### Nowość – Stan idle na Steam Decku
+- **Prosto w trybie gry:** wtyczka do Decky Loader pokazuje w menu szybkiego dostępu (przycisk …), co robi komputer: czas gry, osiągnięcia, darmowe pakiety, pozostały czas i działające gry. Może je uruchamiać i zatrzymywać, i daje znać, gdy coś jest gotowe.
+- **Szyfrowanie jak w aplikacji na telefon:** to samo sprawdzanie certyfikatu komputera i te same kody jednorazowe. Raz porównujesz odcisk i wpisujesz 8-znakowy kod.
+- **Po swojemu:** co widać, jakie powiadomienia przychodzą, jak często sprawdzać i język można ustawić, z zalecanymi wartościami.
+- **Jeszcze nie wypróbowano na prawdziwym Steam Decku:** testowano z prawdziwą częścią programu na komputer i naśladowanym ekranem Steam. Zgłoś, co na twoim Decku wygląda źle.
+
+## [4.3.4] – 2026-12-23
+
+### Dodano – Brakujące karty u bota wymiany
+- **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany.
+- **Bez obciążania strony:** jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nowość – Czas ukończenia, Steam Deck i ProtonDB jako filtry
+- **W wyszukiwarce sklepu:** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
+- **W regułach kolekcji:** czas ukończenia, rozegrana jego część, dni od ostatniej gry i ProtonDB to nowe warunki, więc „zweryfikowane na Steam Decku i poniżej 10 godzin” to jedna reguła. Nowe szablony to między innymi *Opanowane* (100 % osiągnięć i więcej godzin, niż trwa ukończenie) oraz *Porzucone* (zaczęte, nieukończone i nieruszane od miesięcy).
+- **Z szacunkiem dla innych stron:** ProtonDB jest pytane o jedną grę naraz i tylko o gry spełniające wszystkie pozostałe warunki. Odpowiedzi są zapisywane. Dopóki brakuje oceny, zapis kolekcji jest zablokowany, żeby żadna gra nie wypadła przez pomyłkę. Czasy ukończenia pochodzą z IGDB z twoim własnym darmowym kluczem albo z czasów wpisanych ręcznie.
+
 ## [4.3.2] – 2026-12-23
 
 ### Nowość – Więcej dla kart i rynku

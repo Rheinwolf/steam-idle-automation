@@ -10,6 +10,24 @@
 
 - **टेस्ट:** +13 (`test/inventory_test.dart`)
 
+## [4.3.5] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
 ## [4.3.2] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

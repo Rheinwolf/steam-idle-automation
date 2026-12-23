@@ -10,6 +10,24 @@
 
 - **Tests:** +13 (`test/inventory_test.dart`)
 
+## [4.3.5] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
 ## [4.3.2] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

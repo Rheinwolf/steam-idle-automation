@@ -21,6 +21,7 @@ class InventoryTab(mw.MarketWindow):
         self.app, self.win, self.desk, self.t = app, tab, None, app.t
         t = self.t
         self.work_buttons: list[ttk.Button] = []
+        self.buttons: dict[str, ttk.Button] = {}
         self.pages: dict[str, ttk.Frame] = {}
         self.columns: dict[str, tuple] = {}
         self.rows: dict[str, dict[str, Any]] = {}
@@ -125,10 +126,10 @@ class InventoryTab(mw.MarketWindow):
     def clean(self, key: str) -> Any:
         return inv.clean(key, getattr(self.app.settings, key))
 
-    def choices(self, key: str) -> dict[str, Any]:
+    def choices(self, key: str, kind: str) -> dict[str, Any]:
         if key == "inventory_double":
             return {self.t("inv_double_" + v): v for v in inv.DOUBLE_ACTIONS}
-        return super().choices(key)
+        return super().choices(key, kind)
 
     # -- the desk ----------------------------------------------------------------------------------
     def _changed(self) -> None:

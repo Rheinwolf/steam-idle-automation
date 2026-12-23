@@ -220,6 +220,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `market_booster_gems_keep` | 0 | Gemas que se conservan (4.3.2) |
 | `market_booster_untradable` | off | Usar también gemas que dan un sobre no intercambiable (4.3.2) |
 | `market_booster_max` | 10 | Máximo de sobres creados de una vez (0 = sin límite) (4.3.2) |
+| `market_trade_bot` | on | Mostrar los cromos que faltan en el bot de intercambio (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | La lista de insignias muestra: `all` todas las insignias, `some` solo con cromos en el bot, `complete` solo si el bot tiene todos los cromos que faltan (4.3.4) |
+| `market_trade_max_missing` | 0 | Con este filtro: cromos que faltan como máximo (0 = da igual) (4.3.4) |
+| `market_trade_max_credits` | 0 | Con este filtro: créditos por cromo como máximo (0 = da igual) (4.3.4) |
+| `market_trade_auto` | off | Consultar el bot cada vez que se cargan las insignias (4.3.4) |
+| `market_trade_details` | on | «Cromos que faltan» también lee la página del juego en el bot (4.3.4) |
+| `market_trade_hours` | 6 | Usar las existencias del bot durante (horas) (4.3.4) |
 | `inventory_filter` | {} | Filtros (4.3.6) |
 | `inventory_protect` | [] | Proteger / desproteger (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | «Vender todo» incluye (4.3.6) |
@@ -245,6 +252,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ordenar colecciones |
 | `collections_auto_rules` | [] | reglas automáticas propias para colecciones (3.9.6) |
 | `collections_min_size` | 2 | colección más pequeña de las reglas integradas (3.9.6) |
+| `store_search_facts_limit` | 200 | juegos consultados por clic en «Cargar tiempos y ProtonDB» en la búsqueda de la tienda (4.3.3) |
+| `proton_cache_days` | 30 | días hasta volver a preguntar a ProtonDB por un juego (4.3.3) |
+| `proton_pause_ms` | 300 | pausa entre dos preguntas a ProtonDB en milisegundos (4.3.3) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

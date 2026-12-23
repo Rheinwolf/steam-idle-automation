@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'community_login.dart';
 import 'debug_log.dart';
 import 'l10n.dart';
 import 'market.dart';
 import 'market_texts.dart';
+import 'trade_stock.dart';
 
 /// Text of the market window (same texts as the Python app); fills named placeholders.
 String marketT(String key, [Map<String, Object?> args = const {}]) {
@@ -24,6 +26,8 @@ const List<(String, String)> kMarketBasicOptions = [
   ('market_keep_copies', 'int'),
   ('market_keep_foil', 'check'),
   ('market_daily_items', 'int'),
+  ('market_trade_bot', 'check'),
+  ('market_trade_filter', 'trade_filter'),
 ];
 const List<(String, String)> kMarketMoreOptions = [
   ('market_undercut', 'int'),
@@ -49,7 +53,18 @@ const List<(String, String)> kMarketMoreOptions = [
   ('market_booster_gems_keep', 'int'),
   ('market_booster_max', 'int'),
   ('market_booster_untradable', 'check'),
+  ('market_trade_max_missing', 'int'),
+  ('market_trade_max_credits', 'int'),
+  ('market_trade_auto', 'check'),
+  ('market_trade_details', 'check'),
+  ('market_trade_hours', 'int'),
 ];
+
+/// Choices of one word: values and the beginning of their texts.
+const Map<String, (List<String>, String)> kMarketChoices = {
+  'choice': (kMarketStrategies, 'mk_strategy_'),
+  'trade_filter': (kTradeFilters, 'mk_trade_filter_'),
+};
 
 /// Something would be sent although it is switched off or was not confirmed.
 class MarketNotAllowed implements Exception {
@@ -72,9 +87,11 @@ typedef UnpackPlan = List<(MarketItem, List<String>)>;
 /// `confirmed: true`, which the window only passes after the person has said yes to the exact list.
 class MarketDesk {
   MarketDesk(this.source, this.client,
-      {required String pricesPath, required String logPath, this.allowed = _yes, Future<void> Function(double)? sleep})
+      {required String pricesPath, required String logPath, this.allowed = _yes, Future<void> Function(double)? sleep, TradeClient? trader})
       : book = MarketPriceBook(pricesPath),
         log = MarketSalesLog(logPath),
+        stock = TradeStockBook('${File(pricesPath).parent.path}${Platform.pathSeparator}$kTradeStockFile'),
+        trader = trader ?? TradeClient(),
         _sleep = sleep;
 
   static bool _yes() => true;
@@ -83,6 +100,8 @@ class MarketDesk {
   MarketClient client; // a renewed login of the same account gets a new one
   final MarketPriceBook book;
   final MarketSalesLog log;
+  final TradeStockBook stock;
+  final TradeClient trader;
   bool Function() allowed;
   void Function() changed = () {};
   final Future<void> Function(double)? _sleep;
@@ -335,12 +354,102 @@ class MarketDesk {
   bool loadBadges() => run('badges', () async {
         say(marketT('mk_loading'));
         badges = await _readBadges();
-        return marketT('mk_badge_summary', {
-          'n': badges.length,
-          'ready': badges.where((b) => b.ready).length,
-          'almost': badges.where((b) => b.missing == 1).length,
-        });
+        final o = options;
+        return o['market_trade_bot'] == true && o['market_trade_auto'] == true ? await _tradeText() : badgeSummary();
       });
+
+  String badgeSummary() => marketT('mk_badge_summary', {
+        'n': badges.length,
+        'ready': badges.where((b) => b.ready).length,
+        'almost': badges.where((b) => b.missing == 1).length,
+      });
+
+  // -- the exchange bot (v4.3.4): only looked at -----------------------------------------------
+  /// Which missing cards the bot of SteamCardExchange has. One request for all games.
+  bool loadTrade() => run('trade', () async {
+        if (badges.isEmpty) {
+          say(marketT('mk_loading'));
+          badges = await _readBadges();
+        }
+        return _tradeText(tell: true);
+      });
+
+  /// Fetches the list when the old one is too old; the badges stay useful when that fails.
+  Future<String> _tradeText({bool tell = false}) async {
+    if (!stock.fresh(number('market_trade_hours'))) {
+      say(marketT('mk_trade_loading'));
+      try {
+        stock.put(await trader.stock());
+      } on TradeError catch (e) {
+        final text = marketT('mk_trade_failed', {'error': e.why});
+        if (tell) throw TradeError(text);
+        return '${badgeSummary()} $text';
+      }
+    }
+    return tradeSummary();
+  }
+
+  /// The certain and the possible number of missing cards in stock; equal once the set was opened.
+  (int, int) tradeRange(MarketBadge b) {
+    final found = tradeAvailable(b, stock.games[b.appid]);
+    final cards = found.$2 == 0 ? null : stock.cards(b.appid, number('market_trade_hours'));
+    final set = sets[b.key];
+    final exact = cards == null || set == null ? null : tradeExact(set, cards);
+    return exact == null ? found : (exact, exact);
+  }
+
+  bool tradeComplete(MarketBadge b) {
+    final (low, high) = tradeRange(b);
+    return high > 0 && low == b.missing;
+  }
+
+  String tradeText(MarketBadge b) {
+    if (stock.games.isEmpty || b.foil || b.ready || b.missing == 0) return '';
+    final (low, high) = tradeRange(b);
+    if (high == 0) return marketT('mk_trade_none');
+    if (low == b.missing) return marketT('mk_trade_all', {'n': low});
+    return marketT(low == high ? 'mk_trade_some' : 'mk_trade_range', {'low': low, 'n': high, 'total': b.missing});
+  }
+
+  /// Stock of one missing card, empty while the page of the game was not read.
+  String botCardText(MarketBadge b, MarketSetCard card) {
+    if (b.foil || card.owned > 0) return '';
+    final found = BotCard.find(stock.cards(b.appid, number('market_trade_hours')) ?? const [], card.name);
+    if (found == null) return '';
+    return found.stock == 0
+        ? marketT('mk_trade_none')
+        : marketT('mk_trade_card', {'n': found.stock, 'credits': found.price ?? '?'});
+  }
+
+  /// The badge list with the chosen filter; without a list of the bot there is nothing to filter.
+  List<MarketBadge> shownBadges() {
+    final o = options;
+    if (o['market_trade_bot'] != true || stock.games.isEmpty) return badges;
+    return [for (final b in badges) if (tradeFits(b, stock.games[b.appid], o, tradeRange(b))) b];
+  }
+
+  String tradeSummary() {
+    final at = DateTime.fromMillisecondsSinceEpoch((stock.time * 1000).round());
+    String two(int n) => '$n'.padLeft(2, '0');
+    return marketT('mk_trade_summary', {
+      'some': badges.where((b) => tradeRange(b).$2 > 0).length,
+      'complete': badges.where(tradeComplete).length,
+      'time': '${two(at.hour)}:${two(at.minute)}',
+    });
+  }
+
+  /// The bot's cards of one game, only after the list said that there are some.
+  Future<void> _readBotPage(MarketBadge b) async {
+    final o = options;
+    if (o['market_trade_bot'] != true || o['market_trade_details'] != true || b.foil) return;
+    if ((stock.games[b.appid]?.stocked ?? 0) == 0) return;
+    if (stock.cards(b.appid, number('market_trade_hours')) != null) return;
+    try {
+      stock.putCards(b.appid, await trader.cards(b.appid));
+    } on TradeError catch (e) {
+      DebugLogger.instance.warn('market', 'exchange bot: $e'); // the prices are still worth showing
+    }
+  }
 
   String badgeState(MarketBadge b) =>
       b.ready ? marketT('mk_state_ready') : marketT('mk_state_missing', {'n': b.missing});
@@ -349,6 +458,7 @@ class MarketDesk {
   bool loadSet(MarketBadge badge) => run('set', () async {
         say(marketT('mk_loading'));
         final cards = sets[badge.key] = await patient(() => client.cardSet(badge));
+        await _readBotPage(badge);
         final missing = [for (final c in cards) if (c.owned == 0) c];
         List<String> names(MarketSetCard c) => MarketSetCard.hashNames(badge.appid, c.name, foil: badge.foil);
         await askPrices([for (final c in missing) names(c).first]);

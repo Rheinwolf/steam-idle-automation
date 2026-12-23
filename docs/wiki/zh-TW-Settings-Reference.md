@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 保留的寶石 (4.3.2) |
 | `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (4.3.2) |
 | `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (4.3.2) |
+| `market_trade_bot` | on | 顯示交換機器人處的缺少卡片（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | 徽章清單顯示: `all` 所有徽章, `some` 僅機器人有卡片的徽章, `complete` 僅機器人有全部缺少卡片的徽章 (4.3.4) |
+| `market_trade_max_missing` | 0 | 使用此篩選時：最多缺少卡片數（0 = 不限） (4.3.4) |
+| `market_trade_max_credits` | 0 | 使用此篩選時：每張卡片最多點數（0 = 不限） (4.3.4) |
+| `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (4.3.4) |
+| `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (4.3.4) |
+| `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (4.3.4) |
 | `inventory_filter` | {} | 篩選 (4.3.6) |
 | `inventory_protect` | [] | 保護 / 取消保護 (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | 「全部出售」包括 (4.3.6) |
@@ -245,6 +252,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
 | `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
+| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (4.3.3) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (4.3.3) |
+| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (4.3.3) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

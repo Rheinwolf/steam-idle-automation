@@ -220,6 +220,13 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `market_booster_gems_keep` | 0 | Gemmes à conserver (4.3.2) |
 | `market_booster_untradable` | off | Utiliser aussi les gemmes qui donnent un booster non échangeable (4.3.2) |
 | `market_booster_max` | 10 | Boosters créés en une fois au maximum (0 = sans limite) (4.3.2) |
+| `market_trade_bot` | on | Afficher les cartes manquantes chez le bot d'échange (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | La liste des badges montre: `all` tous les badges, `some` seulement avec des cartes chez le bot, `complete` seulement si le bot a toutes les cartes manquantes (4.3.4) |
+| `market_trade_max_missing` | 0 | Avec ce filtre : cartes manquantes au maximum (0 = peu importe) (4.3.4) |
+| `market_trade_max_credits` | 0 | Avec ce filtre : crédits par carte au maximum (0 = peu importe) (4.3.4) |
+| `market_trade_auto` | off | Consulter le bot d'échange à chaque chargement des badges (4.3.4) |
+| `market_trade_details` | on | « Cartes manquantes » lit aussi la page du jeu chez le bot (4.3.4) |
+| `market_trade_hours` | 6 | Utiliser le stock du bot pendant (heures) (4.3.4) |
 | `inventory_filter` | {} | Filtres (4.3.6) |
 | `inventory_protect` | [] | Protéger / libérer (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | « Tout vendre » comprend (4.3.6) |
@@ -245,6 +252,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ranger les collections |
 | `collections_auto_rules` | [] | règles automatiques personnelles pour les collections (3.9.6) |
 | `collections_min_size` | 2 | plus petite collection des règles intégrées (3.9.6) |
+| `store_search_facts_limit` | 200 | jeux interrogés par clic sur « Charger les durées et ProtonDB » dans la recherche du magasin (4.3.3) |
+| `proton_cache_days` | 30 | jours avant de réinterroger ProtonDB pour un jeu (4.3.3) |
+| `proton_pause_ms` | 300 | pause entre deux questions à ProtonDB en millisecondes (4.3.3) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

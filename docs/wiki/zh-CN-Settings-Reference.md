@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 保留的宝石 (4.3.2) |
 | `market_booster_untradable` | off | 也使用会产生不可交易补充包的宝石 (4.3.2) |
 | `market_booster_max` | 10 | 单次最多制作的补充包（0 = 不限） (4.3.2) |
+| `market_trade_bot` | on | 显示交换机器人处的缺失卡牌（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | 徽章列表显示: `all` 所有徽章, `some` 仅机器人有卡牌的徽章, `complete` 仅机器人有全部缺失卡牌的徽章 (4.3.4) |
+| `market_trade_max_missing` | 0 | 使用此筛选时：最多缺失卡牌数（0 = 不限） (4.3.4) |
+| `market_trade_max_credits` | 0 | 使用此筛选时：每张卡牌最多积分（0 = 不限） (4.3.4) |
+| `market_trade_auto` | off | 每次载入徽章时也查询交换机器人 (4.3.4) |
+| `market_trade_details` | on | “缺少的卡牌”同时读取机器人的游戏页面 (4.3.4) |
+| `market_trade_hours` | 6 | 机器人库存有效时间（小时） (4.3.4) |
 | `inventory_filter` | {} | 筛选 (4.3.6) |
 | `inventory_protect` | [] | 保护 / 取消保护 (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | “全部出售”包括 (4.3.6) |
@@ -245,6 +252,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夹 |
 | `collections_auto_rules` | [] | 收藏夹的自定义自动规则（3.9.6） |
 | `collections_min_size` | 2 | 内置规则的最小收藏夹（3.9.6） |
+| `store_search_facts_limit` | 200 | 在商店搜索中点击一次“加载通关时间和 ProtonDB”查询的游戏数 (4.3.3) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查询同一游戏前的天数 (4.3.3) |
+| `proton_pause_ms` | 300 | 两次查询 ProtonDB 之间的停顿（毫秒） (4.3.3) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控

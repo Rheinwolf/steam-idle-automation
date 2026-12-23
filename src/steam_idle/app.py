@@ -4130,6 +4130,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
+        playtime["paused"] = self._pause_reason("playtime") if pt_active else ""
+        achievements["paused"] = self._pause_reason("achievements") if ach_active else ""
         entries = getattr(self, "_free_all_entries", [])
         counts = {"waiting": 0, "claimed": 0, "skipped": 0}
         for _item, code, _detail in entries:
@@ -8493,6 +8495,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
     @staticmethod
     def _community_opener(sessionid: str, login_secure: str):
         return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5): "" = it does not."""
+        return remote_server.pause_reason(mode, own_play=self._play_detector.paused, other=self._other_device_paused(),
+                                          schedule=getattr(self, "_schedule_paused", set()))
 
     def _other_device_paused(self) -> set[str]:
         """The functions that wait because a game runs on another device."""

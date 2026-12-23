@@ -18,6 +18,27 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Ses propres règles :** prix minimal, exemplaires à garder, types, limites par jour, pauses, colonnes et double-clic se règlent directement sur la page. La fenêtre du marché garde ses propres règles, plus prudentes. La liste peut être enregistrée en fichier CSV.
 - **Testé uniquement avec des données d'exemple :** rien de cela n'a encore été essayé sur un vrai compte Steam. Commencez par un objet bon marché.
 
+## [4.3.5] – 2026-12-23
+
+### Nouveau – L'état de l'idle sur le Steam Deck
+- **Directement en mode Jeu :** un plugin pour Decky Loader montre dans le menu d'accès rapide (bouton …) ce que fait le PC : temps de jeu, succès, paquets gratuits, temps restant et jeux en cours. Il peut les démarrer et les arrêter, et prévient quand quelque chose est terminé.
+- **Chiffré comme l'application mobile :** la même vérification du certificat du PC et les mêmes codes à usage unique. On compare l'empreinte une fois et on saisit le code de 8 caractères.
+- **À votre façon :** l'affichage, les notifications, la fréquence et la langue sont réglables, avec des valeurs recommandées.
+- **Pas encore essayé sur un vrai Steam Deck :** testé avec la vraie partie du programme PC et un écran Steam imité. Merci de signaler ce qui ne va pas sur votre Deck.
+
+## [4.3.4] – 2026-12-23
+
+### Ajouté – Cartes manquantes chez le bot d'échange
+- **Cartes manquantes chez le bot d'échange :** la liste des badges montre quelles cartes manquantes le bot de SteamCardExchange a en stock. Ouvrez un jeu de cartes et chaque carte manquante affiche son stock et son prix en crédits. C'est seulement un affichage avec un lien, le programme n'envoie jamais d'offre d'échange.
+- **Léger pour le site :** une seule requête couvre tous les jeux et reste valable 6 heures. Elle ne part que si vous le demandez, sans connexion ni données de compte. Filtre, limites et consultation automatique sont réglables (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nouveau – Durée de jeu, Steam Deck et ProtonDB comme filtres
+- **Dans la recherche du magasin :** deux nouvelles colonnes, la durée pour finir un jeu et *ProtonDB* (la qualité d'un jeu sous Linux et sur Steam Deck). Elles se trient, se filtrent dans le formulaire et s'écrivent dans la ligne de recherche, par exemple `deck:verified beat<=10` ou `proton:gold`. Le bouton *Charger les durées et ProtonDB* interroge les jeux de la recherche en cours.
+- **Dans les règles de collections :** la durée pour finir, la part déjà jouée, les jours depuis la dernière partie et ProtonDB sont de nouvelles conditions : « vérifié sur Steam Deck et moins de 10 heures » tient en une règle. Parmi les nouveaux modèles : *Maîtrisés* (100 % des succès et plus de temps joué qu'il n'en faut pour finir) et *Abandonnés* (commencé, pas fini et laissé de côté depuis des mois).
+- **Respect des autres sites :** ProtonDB est interrogé un jeu à la fois, et seulement pour les jeux qui remplissent toutes les autres conditions. Les réponses sont conservées. Tant qu'une note manque, l'écriture des collections reste bloquée pour qu'aucun jeu n'en sorte par erreur. Les durées viennent d'IGDB avec ta propre clé gratuite ou de tes propres saisies.
+
 ## [4.3.2] – 2026-12-23
 
 ### Nouveau – Plus pour les cartes et le marché

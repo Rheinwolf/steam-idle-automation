@@ -1,4 +1,4 @@
-"""Writes the Flutter texts of "Inventory & market" from src/steam_idle/i18n_market.py
+"""Writes the Flutter texts of "Inventory & market" from i18n_market.py and i18n_trade.py in src/steam_idle
 and those of the Inventory tab from i18n_inventory.py.
 
 The German texts become lib/core/market_texts.dart; what is missing in the 16 other tables is
@@ -13,10 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from steam_idle import i18n_inventory, i18n_market  # noqa: E402
+from steam_idle import i18n_inventory, i18n_market, i18n_trade  # noqa: E402
 
-KEYS = [*i18n_market.KEYS, *i18n_inventory.KEYS]
-TEXTS = {lang: {**i18n_market.TEXTS[lang], **i18n_inventory.TEXTS[lang]} for lang in i18n_market.TEXTS}
+SOURCES = (i18n_market, i18n_trade, i18n_inventory)
+KEYS = [key for source in SOURCES for key in source.KEYS]
+TEXTS = {lang: {k: v for source in SOURCES for k, v in source.TEXTS[lang].items()} for lang in i18n_market.TEXTS}
 
 LIB = ROOT / "flutter_preview" / "lib" / "core"
 NOTE = "  // inventory & market (packaging/gen_market_texts.py)\n"
@@ -29,7 +30,7 @@ def quote(text: str) -> str:
 
 def main() -> None:
     german = TEXTS["de"]
-    lines = ["// GENERATED from src/steam_idle/i18n_market.py and i18n_inventory.py (German) by packaging/gen_market_texts.py.",
+    lines = ["// GENERATED from i18n_market.py, i18n_trade.py and i18n_inventory.py (German) by packaging/gen_market_texts.py.",
              "// The texts are the keys of the l10n tables; named placeholders ({n}) are filled by marketT().",
              "// ignore_for_file: lines_longer_than_80_chars", "", "const Map<String, String> kMarketDe = {"]
     lines += [f"  {quote(k)}: {quote(german[k])}," for k in KEYS if k != "mk_comma"] + ["};", ""]

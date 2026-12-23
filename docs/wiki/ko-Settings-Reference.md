@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 남겨 둘 보석 (4.3.2) |
 | `market_booster_untradable` | off | 교환 불가 팩이 되는 보석도 사용 (4.3.2) |
 | `market_booster_max` | 10 | 한 번에 만들 최대 부스터 팩 (0 = 제한 없음) (4.3.2) |
+| `market_trade_bot` | on | 교환 봇에 있는 부족한 카드 표시 (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | 배지 목록에 표시: `all` 모든 배지, `some` 교환 봇에 카드가 있는 배지만, `complete` 부족한 카드가 모두 봇에 있는 배지만 (4.3.4) |
+| `market_trade_max_missing` | 0 | 이 필터에서 부족한 카드 최대 수 (0 = 상관없음) (4.3.4) |
+| `market_trade_max_credits` | 0 | 이 필터에서 카드당 최대 크레딧 (0 = 상관없음) (4.3.4) |
+| `market_trade_auto` | off | 배지를 불러올 때마다 교환 봇도 확인 (4.3.4) |
+| `market_trade_details` | on | “없는 카드”에서 봇의 게임 페이지도 읽기 (4.3.4) |
+| `market_trade_hours` | 6 | 봇 재고 사용 시간 (시간) (4.3.4) |
 | `inventory_filter` | {} | 필터 (4.3.6) |
 | `inventory_protect` | [] | 보호 / 보호 해제 (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | “모두 판매”에 포함 (4.3.6) |
@@ -245,6 +252,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
 | `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
 | `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
+| `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

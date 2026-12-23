@@ -18,6 +18,27 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
 - **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 
+## [4.3.5] – 2026-12-23
+
+### Yeni – Steam Deck'te idle durumu
+- **Doğrudan Oyun Modunda:** Decky Loader için bir eklenti, hızlı erişim menüsünde (… düğmesi) bilgisayarın ne yaptığını gösterir: oynama süresi, başarımlar, ücretsiz paketler, kalan süre ve çalışan oyunlar. Bunları başlatıp durdurabilir ve bir şey bittiğinde haber verir.
+- **Telefon uygulaması gibi şifreli:** bilgisayarın sertifikası aynı şekilde denetlenir, aynı tek kullanımlık kodlar kullanılır. Parmak izini bir kez karşılaştırıp 8 karakterlik kodu yazarsın.
+- **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir.
+- **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
+
+## [4.3.4] – 2026-12-23
+
+### Eklendi – Takas botundaki eksik kartlar
+- **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
+- **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
+- **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+- **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
+- **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
+
 ## [4.3.2] – 2026-12-23
 
 ### Yeni – Kartlar ve pazar için daha fazlası

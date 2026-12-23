@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 残しておくジェム (4.3.2) |
 | `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (4.3.2) |
 | `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (4.3.2) |
+| `market_trade_bot` | on | 交換ボットにある不足カードを表示（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | バッジ一覧の表示: `all` すべてのバッジ, `some` 交換ボットにカードがあるものだけ, `complete` 不足カードがすべてボットにあるものだけ (4.3.4) |
+| `market_trade_max_missing` | 0 | このフィルターでの不足カードの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_max_credits` | 0 | このフィルターでの1枚あたりクレジットの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_auto` | off | バッジを読み込むたびに交換ボットも確認 (4.3.4) |
+| `market_trade_details` | on | 「足りないカード」でボットのゲームページも読む (4.3.4) |
+| `market_trade_hours` | 6 | ボットの在庫を使う時間（時間） (4.3.4) |
 | `inventory_filter` | {} | フィルター (4.3.6) |
 | `inventory_protect` | [] | 保護する / 解除する (4.3.6) |
 | `inventory_kinds` | card, foil, booster, background, emoticon, other | 「すべて売る」に含めるもの (4.3.6) |
@@ -245,6 +252,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
 | `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
 | `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |
+| `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
+| `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

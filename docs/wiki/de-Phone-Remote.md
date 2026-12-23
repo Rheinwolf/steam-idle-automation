@@ -74,6 +74,21 @@ Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die ko
 - **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
 - ntfy.sh erlaubt je Internetadresse und Tag nur eine begrenzte Zahl an Meldungen. Hinter einem VPN teilst du sie dir mit Fremden. Mit einem kostenlosen ntfy-Konto und dessen Token hast du dein eigenes Kontingent.
 
+## Steam Deck (4.3.5)
+
+Ein Plugin für [Decky Loader](https://decky.xyz/) zeigt den Idle-Status im Spielmodus. Das Deck schaut nur zu und gibt Befehle; geidlet wird weiter auf dem PC.
+
+1. **Decky holen:** Installiere Decky Loader im Desktop-Modus, falls du es noch nicht hast.
+2. **Plugin laden:** Lade, noch im Desktop-Modus, `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` aus dem Release. Nicht entpacken.
+3. **Installieren:** Zurück im Spielmodus die Taste **…** drücken → Decky (Stecker) → Zahnrad. Unter *Allgemein* die *Entwickleroptionen* einschalten, dann *Entwickler → Installiere Erweiterung via ZIP Datei → Durchsuchen*.
+4. **Koppeln:** Schalte am PC die Handy-Fernbedienung ein. Wähle im Plugin *Heimnetz durchsuchen* oder tippe die Adresse ein, vergleiche den Fingerabdruck mit dem am PC und tippe den 8-stelligen Code ein.
+
+- **Zeigt:** Spielzeit, Achievements und Gratis-Pakete mit Fortschritt und Restzeit, die laufenden Spiele und warum etwas pausiert. Ein Punkt am Symbol sagt es auf einen Blick: grün = läuft, gelb = wartet, grau = aus, rot = PC nicht erreichbar.
+- **Meldungen:** Ziel erreicht, alles fertig, Pakete hinzugefügt, gestoppt; mehr unter *Einstellungen*, weitere Optionen unter *Erweitert*.
+- **Sicherheit:** dieselbe Verschlüsselung, Zertifikatsprüfung und dieselben Einmal-Codes wie bei der Handy-App. Die Kopplung liegt auf dem Deck in einer Datei, die nur der Benutzer des Decks lesen kann; die Datei selbst ist nicht verschlüsselt. *Neuer Code* oder ein neues Passwort am PC sperrt ein verlorenes Deck aus.
+- **Updates:** Decky aktualisiert Plugins aus einer ZIP-Datei nicht von selbst. Installiere die neue ZIP genauso; die Kopplung bleibt.
+- **Ehrlich gesagt:** Bisher ohne echtes Steam Deck getestet. Bedienung mit dem Controller, Bildschirmtastatur und Standby sind die wahrscheinlichsten Stellen für Überraschungen.
+
 ## Unterwegs
 
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.
