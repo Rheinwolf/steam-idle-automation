@@ -573,10 +573,14 @@ class PhonePush:
                                                            if exc.code in ("net", "http") else t("pp_err_" + exc.code)))
 
     # -- what outlives the program -------------------------------------------------------------------------
+    def _file(self) -> str:
+        """The state file; refused if a link leads out of the data folder."""
+        return safe_store.inside(self._folder(), STATE_FILE_NAME)
+
     def _load(self, o: dict[str, Any]) -> None:
         self._loaded = True
         try:
-            data = json.loads((self._folder() / STATE_FILE_NAME).read_text(encoding="utf-8"))
+            data = json.loads(Path(self._file()).read_text(encoding="utf-8"))
             alarm, day, sent = float(data.get("alarm_at") or 0), str(data.get("day") or ""), int(data.get("sent") or 0)
         except (OSError, ValueError, TypeError, AttributeError):
             return
@@ -588,7 +592,7 @@ class PhonePush:
 
     def _store(self) -> None:
         try:
-            safe_store.atomic_write_json(self._folder() / STATE_FILE_NAME,
+            safe_store.atomic_write_json(Path(self._file()),
                                   {"alarm_at": round(self._alarm_at), "day": self._day, "sent": self._sent}, keep_backup=False)
         except (OSError, RuntimeError, ValueError):
             pass            # then a restart counts from zero

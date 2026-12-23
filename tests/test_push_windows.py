@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, phone_push as pp
+from steam_idle import config as cfg, phone_push as pp, safe_store
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get("DISPLAY"))
@@ -58,7 +58,7 @@ class ClassicTest(Base):
         self.assertEqual(self.sent[0]["topic"], s.push_topic)
         self.assertEqual(app.vars["push_topic"].get(), s.push_topic)
         self.assertEqual(cfg.load_settings().push_topic, s.push_topic)
-        self.assertNotIn(s.push_topic, cfg.CONFIG_FILE.read_text(encoding="utf-8"))
+        self.assertNotIn(s.push_topic, Path(safe_store.inside(cfg.DATA_DIR, "config.json")).read_text(encoding="utf-8"))
         self.assertTrue(app.remote_action("push_on", {})["ok"])
         self.assertTrue(app.vars["push_enabled"].get())
         self.assertEqual(app.remote_push(True)["topic"], s.push_topic)
