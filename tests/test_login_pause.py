@@ -17,9 +17,8 @@ from steam_idle.i18n import TEXTS
 
 try:
     import tkinter as tk
-    tk.Tk().destroy()
-    HAS_TK = True
-except Exception:  # noqa: BLE001 - no display or no tkinter
+    HAS_TK = True        # no window here: Tk 9.1 on the Mac crashes after one that was never shown
+except Exception:  # noqa: BLE001 - no tkinter
     HAS_TK = False
 
 
@@ -187,7 +186,7 @@ class TextTests(unittest.TestCase):
                     self.assertIn(TEXTS[lang]["free_mini_login_btn"], TEXTS[lang][key])
 
 
-@unittest.skipUnless(HAS_TK, "needs a display")
+@unittest.skipUnless(HAS_TK, "needs tkinter")
 class WindowTests(unittest.TestCase):
     def setUp(self) -> None:
         from steam_idle import app as app_mod
@@ -199,7 +198,10 @@ class WindowTests(unittest.TestCase):
         self.addCleanup(lambda: cfg.set_data_dir(old))
         cfg.set_data_dir(Path(tmp.name) / "data")
         save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", language="en"), cfg.CONFIG_FILE)
-        self.root = tk.Tk()
+        try:
+            self.root = tk.Tk()
+        except tk.TclError:
+            self.skipTest("needs a display")
         self.root.withdraw()
         self.addCleanup(self.root.destroy)
         for target, name, value in (
