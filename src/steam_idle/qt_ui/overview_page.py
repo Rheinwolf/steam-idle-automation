@@ -18,14 +18,14 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import beat_times, config as cfg, family, game_cheats, playlists, slot_share
+from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, LibraryView, Row,
                         count_achievement_tabs)
 from . import gpu_guard, playlists_dialog, scrolling
 from .achievements_dialog import ask_own_price, ask_text
-from .common import add_tabs, flow_row, mnemonic_safe, plain, tell
+from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
@@ -78,6 +78,8 @@ class RunButton(PrimaryPushButton):
             self.setText(self.texts[on])
             self.setIcon(FIF.PAUSE_BOLD if on else FIF.PLAY_SOLID)
 
+GPU_EVERY_S = 60.0      # how often the program looks whether something started to draw through the graphics card
+
 
 class OverviewPage(QWidget):
     """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
@@ -96,7 +98,7 @@ class OverviewPage(QWidget):
         self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
         self._places: dict[str, int] = {}          # the row at the top of the list of each view
         self._ach_loaded = False
-        self._not_before = 0.0
+        self._not_before = self._next_gpu = 0.0
         self._mode_of_boxes = ""
         self._linked = False
 
@@ -452,9 +454,21 @@ class OverviewPage(QWidget):
         if total and total.why:
             self.total_text.setText(f"{t('total_eta_title')}: {total.value}" + (f" · {total.sub}" if total.sub else ""))
             self.total_text.setToolTip(total.why)
-        gpu = gpu_guard.gpu_render_modules()
-        self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
-                                  else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        self._look_for_gpu()
+
+    def _look_for_gpu(self) -> None:
+        """Windows needs several hundred calls to name the libraries of a program, and after each of them the window
+        waits for Python's lock. Once a second and in the window that made it hang."""
+        now = time.monotonic()
+        if now < self._next_gpu:
+            return
+        self._next_gpu = now + GPU_EVERY_S
+
+        def show(gpu: object) -> None:
+            t = self.win.t
+            self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu and isinstance(gpu, list)
+                                      else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        in_background(self, gpu_guard.gpu_render_modules, show)
 
     def _load_failed(self, text: str) -> None:
         InfoBar.warning(self.win.t("library"), text, duration=8000, position=InfoBarPosition.TOP_RIGHT,
@@ -632,6 +646,12 @@ class OverviewPage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
+        missing = licence.tip(t, row.appid)
+        if missing:
+            why = Action(FIF.INFO, mnemonic_safe(plain(missing)), menu)
+            why.setEnabled(False)
+            menu.addAction(why)
+            menu.addSeparator()
         if self.mode == ACHIEVEMENTS:
             add(FIF.CERTIFICATE, "lib_ctx_start_ach", lambda: self._start_single_achievements(row))
             if row.state in ("done", "checked"):
@@ -655,8 +675,12 @@ class OverviewPage(QWidget):
                 menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
                                       triggered=lambda *_a: self.win.open_cheats(row.appid)))
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
-        add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
+        add(FIF.COPY, "lib_ctx_copy_appid", lambda: self._copy(str(row.appid)), appid=row.appid)
         return menu
+
+    def _copy(self, appid: str) -> None:
+        QApplication.clipboard().setText(appid)
+        tell(self.win, self.win.t("free_copied_id", id_label=f"App {appid}"))
 
     def ask_own_time(self, row: Row) -> None:
         t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME

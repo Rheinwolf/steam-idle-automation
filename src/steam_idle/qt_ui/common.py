@@ -14,11 +14,13 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
-                                SubtitleLabel)
+    from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit,
+                                SpinBox, SubtitleLabel, setCustomStyleSheet)
 
 from ..config import Settings
 from . import scrolling
+
+MONO_QSS = "PlainTextEdit{font-family:Consolas,monospace}"     # for setCustomStyleSheet, survives a new theme
 
 
 def plain(text: str) -> str:
@@ -222,7 +224,7 @@ class TextDialog(MessageBoxBase):
         self.box.setPlainText(text)
         self.box.setMinimumSize(620, 340)
         if mono:
-            self.box.setStyleSheet(self.box.styleSheet() + "\nPlainTextEdit{font-family:Consolas,monospace}")
+            setCustomStyleSheet(self.box, MONO_QSS, MONO_QSS)
             self.box.setLineWrapMode(PlainTextEdit.LineWrapMode.NoWrap)
         self.viewLayout.addWidget(SubtitleLabel(title, self))
         self.viewLayout.addWidget(self.box)

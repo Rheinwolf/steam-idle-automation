@@ -29,6 +29,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `free_live.json` (4.2.7) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (4.3.1) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |
 | `morning_report.json` (4.3.9) | Zdjęcie twojej biblioteki do porannego raportu i ostatni raport |
+| `steam_login_profile/phone_login.json` (4.4.6) | Logowanie do Steam przez telefon: Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
 | `steam_idle.log` (+ części) | plik dziennika |

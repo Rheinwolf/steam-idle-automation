@@ -16,6 +16,70 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
 - **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
 
+## [4.5.0] – 2026-12-23
+
+### Amélioré – La nouvelle fenêtre est fluide
+- Nouvelle fenêtre fluide du programme Python : thèmes, pages et listes réagissent aussitôt, les jeux en cours sont en vert.
+
+## [4.4.9] – 2026-12-23
+
+### Amélioré – App iPhone : nom, démo et AltStore
+- **Nouveau nom sur l'iPhone :** l'app s'appelle désormais *Idle Remote*. Ce n'est pas un produit officiel de Valve. Le programme PC et l'app Android gardent leur nom, vos PC associés restent.
+- **Essayer sans PC :** la démo, sur l'écran de départ ou dans *À propos*, ouvre toutes les pages avec un PC et des jeux inventés. Une bannière le signale, rien ne part vers Steam, et une seconde compte pour une minute.
+- **TestFlight et AltStore PAL sont préparés, mais pas encore ouverts.** Il faut un compte Apple payant et le contrôle de chaque version par Apple. D'ici là, installez avec Sideloadly comme avant. AltStore PAL n'existe que dans l'UE, au Japon et au Brésil.
+
+## [4.4.8] – 2026-12-23
+
+### Amélioré – Application iPhone avec tous les détails et un nouveau design
+- **Chaque carte s'ouvre:** Temps de jeu, succès, Free Packages, bibliothèque, heures totales, fil d'alerte et événements Steam ont désormais chacun leur page. Chaque jeu aussi, avec prix, durée de jeu, ProtonDB et ses succès. Les succès secrets restent cachés jusqu'à ce que vous les touchiez. L'application Android a les mêmes pages.
+- **Nouvelle apparence pour iOS 27:** Les jaquettes se remplissent de couleur depuis le bas jusqu'à l'objectif, de grands chiffres montrent d'un coup d'œil ce qui se passe, cartes et boutons sont en Liquid Glass. Les iPhone plus anciens, à partir d'iOS 17, ont du verre dépoli.
+- **En dehors de l'application aussi:** Activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, boutons du centre de contrôle, Siri et Raccourcis, vibrations. Tout se désactive ou se règle dans les paramètres.
+- **En toute franchise:** Installés avec Sideloadly, les widgets n'afficheront probablement qu'une indication au lieu des chiffres, car le fichier non signé n'a pas l'autorisation d'Apple pour un dossier partagé. Les extras n'ont tourné que dans le simulateur d'Apple, pas sur un vrai iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Amélioré – La fenêtre d'abord, le reste ensuite
+- Démarrage plus rapide du programme Python : d'abord fenêtre, aperçu et jeux en cours, le reste un par un.
+
+## [4.4.6] – 2026-12-23
+
+### Nouveau – Connexion à Steam avec le téléphone
+- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
+- **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
+- **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.
+
+## [4.4.5] – 2026-12-23
+
+### Amélioré – Moins de mémoire
+- **Les gros caches ne sont plus qu'une fois en RAM :** les deux programmes gardaient une seconde copie, en texte, de tout le catalogue Steam et de tous les prix. Elle a disparu ; à l'enregistrement, seul ce qui a changé est écrit.
+
+## [4.4.4] – 2026-12-23
+
+### Ajouté – Le chasseur de classement dans la fenêtre classique
+- **Sur la page des statistiques de la fenêtre classique :** Temps de jeu total, rythme, compte à rebours à la seconde, titre et tous les objectifs y sont aussi, avec leur propre groupe dans les paramètres. Dans une petite fenêtre, la page défile au lieu de tout écraser.
+
+### Corrigé
+- **Un seul temps de jeu total :** La tuile « Temps de jeu total » compte les mêmes jeux et les mêmes heures que le chasseur de classement, les deux affichent donc toujours le même nombre.
+- **Une seule langue dans la ligne d'état :** La raison pour laquelle Steam n'accepte plus de paquets gratuits était toujours en anglais. Toute la ligne est maintenant dans ta langue, dans les 17.
+
+## [4.4.3] – 2026-12-23
+
+### Corrigé – La connexion Steam ne bloque plus le programme
+- **Renouvelée à temps :** jusqu'à trois heures avant l'expiration de la connexion Steam, le programme en récupère une nouvelle en arrière-plan, sans interrompre Free Packages. Pour cela, coche une fois *Se souvenir de moi* en te connectant. La petite fenêtre du navigateur est désormais fermée proprement, la connexion est donc vraiment conservée.
+- **Seul Free Packages attend :** si tu dois quand même te reconnecter, le temps de jeu et les succès continuent. Après la connexion, Free Packages reprend au même paquet. Aucun message ne bloque plus tout le programme.
+
+## [4.4.2] – 2026-12-23
+
+### Nouveau – Tu lances toi-même un 33e jeu
+- **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.
+- **Laisser la place (facultatif) :** si tu le souhaites, le jeu en idle le plus éloigné de son objectif laisse sa place. Il garde ses heures et reprend dès que tu fermes ton jeu. Quel jeu s'arrête, à partir de combien de jeux, dans quel délai et à quelle fréquence tu es prévenu : tout est réglable.
+
+## [4.4.1] – 2026-12-23
+
+### Nouveau – Chaque session est conservée
+- **Les deux programmes prennent note :** quel jeu a tourné et quand, et quand un paquet gratuit a été récupéré : tout est désormais conservé dans un petit fichier par an dans le dossier de données (`play_history_2026.json`). Il reste sur votre ordinateur.
+
 ## [4.4.0] – 2026-12-23
 
 ### Nouveau – Un seul bouton arrête tout

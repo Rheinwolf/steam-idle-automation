@@ -56,6 +56,13 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
   - ayarlardaki hedef
 - **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
 
+## 33. oyunu kendin başlatıyorsun (4.4.2)
+
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+- Steam aynı anda en fazla 32 oyun sayar, bu yüzden kendi oyunun oyun süresi almayabilir. Tam ekran oyunlarda Windows iletileri bekletebilir; onları bildirim merkezinde bulursun.
+- “Ben oynarken duraklat” açık: o zaman bekleyen tüm oyunlar zaten duraklar.
+
 ## Steam ailesinden oyunlar (4.1.2)
 
 - **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
@@ -96,6 +103,7 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 
 - **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
 - **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
+- **Klasik pencerenin istatistik sayfasında (4.4.4):** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
 
 ## Tahmini süre (ETA)
 

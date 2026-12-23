@@ -39,3 +39,9 @@ Você pode fechar a janela a qualquer momento. Os jogos em andamento param de fo
 - **Lista de exclusão:** mantenha os jogos com anti-cheat nela.
 
 Detalhes de cada campo: [Referência de configurações](pt-BR-Settings-Reference).
+
+## A nova janela está fluida (4.5.0)
+
+- **Temas e páginas:** um novo tema não congela mais a janela. O que você vê muda na hora, o resto vem em seguida. Páginas e menus abrem sem animação lenta, e grupos grandes de configurações se montam aos poucos.
+- **Luz giratória:** um cometa lento agora desliza de modo uniforme em vez de andar aos trancos.
+- **Listas:** todos os jogos em execução ficam verdes. Um clique no espaço vazio remove a seleção, e ela permanece no seu jogo quando a lista encurta ou cresce. Enter abre o jogo selecionado, o menu do jogo avisa quando falta uma licença, e a cópia de um AppID é confirmada.

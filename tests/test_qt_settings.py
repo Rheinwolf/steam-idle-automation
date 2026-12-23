@@ -125,8 +125,9 @@ class SettingsPageTest(unittest.TestCase):
         self.assertGreater(min(left, right), 300)
         self.assertLess(abs(left - right), 20)
         page.open("run")
-        self.pump(0.1)
         shown = page.stack.currentWidget()
+        self.pump(3, lambda: shown.unmade is None)
+        self.pump(0.1)
         self.assertEqual(shown.verticalScrollBar().value(), 0)
         page.wheelEvent(QWheelEvent(QPointF(50, 400), QPointF(50, 400), QPoint(), QPoint(0, -120),
                                     Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier,

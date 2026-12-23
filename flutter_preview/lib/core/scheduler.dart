@@ -13,7 +13,8 @@ import 'unlock_pacing.dart';
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
-  final int maxSlots;
+  /// v4.4.2: fewer while the person plays a game of their own (see limit_watch.dart).
+  int maxSlots;
   final Map<int, String> _active = {};
 
   int get activeCount => _active.length;
@@ -114,12 +115,22 @@ class NativeWorkerManager {
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
+  Iterable<ActiveWorkerJob> get jobs => _jobs.values;
   bool get hasRunning => _jobs.isNotEmpty;
   int get count => _jobs.length;
   bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);
   int activeCountForOwner(String owner) => _jobs.values.where((j) => j.owner == owner).length;
   Set<int> runningAppIdsForOwner(String owner) =>
       _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toSet();
+
+  /// v4.4.8: how long the job of a game runs and how long it still will (for the phone); `null` = not running.
+  Map<String, dynamic>? runOf(int appid, String owner) {
+    final job = _jobs[appid];
+    if (job == null || job.owner != owner) return null;
+    final elapsed = DateTime.now().difference(job.startedAt).inSeconds;
+    final left = job.seconds.round() - elapsed;
+    return {'elapsed': elapsed, 'remaining': left > 0 ? left : 0, 'unlocked_now': job.unlockedNow};
+  }
 
   static String? findWorkerExe() {
     final dir = File(Platform.resolvedExecutable).parent.path;

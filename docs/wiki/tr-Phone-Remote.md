@@ -60,6 +60,19 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Ayarlar → Tasarım** görünümü (otomatik, Liquid Glass, buzlu cam, düz kartlar), şeffaf ya da normal camı, vurgu rengini, arka planı (kutup ışığı, geçiş, oyun kapağı, düz), koyu/açık modu ve titreşimi seçer. **Gelişmiş** köşe yarıçapını, boşluğu, birleşmeyi, sekme ve durum çubuğunu (iOS 26), kapakları, halka ya da çubuğu, yenilemeyi, günlük boyutunu ve *durdurmadan önce sor*u açar. Önerilen değerler işaretlidir.
 - Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`).
 
+## Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması (4.4.8)
+
+- **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
+- **iOS 27 için yeni görünüm:** Kapaklar hedefe kadar alttan renkle dolar, büyük sayılar neler olduğunu bir bakışta gösterir, kartlar ve düğmeler Liquid Glass'tır. iOS 17'den itibaren eski iPhone'lar buzlu cam alır.
+- **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
+- **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
+
+## iPhone uygulaması: ad, demo ve AltStore (4.4.9)
+
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
 ## Telefona anlık bildirim (4.3.1)
 
 Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
@@ -82,6 +95,15 @@ Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyu
 - **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
 - **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
 - **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
+## Telefonla Steam girişi (4.4.6)
+
+Free Packages yeni bir giriş istediğinde telefon uygulamasında tek dokunuş resmi Steam uygulamasını açar ve orada onaylarsınız. Bu programdan hiçbir parola geçmez. Şifreli telefon kumandası gerekir.
+
+- **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
+- **Parolanız Steam'de kalır:** Bu programdan asla geçmez. Bağlantı telefona yalnızca şifreli bağlantıyla gider, asla ntfy üzerinden veya günlüğe gitmez. Yalnızca az önce kendiniz dokunduysanız onaylayın.
+- **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
+- **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.
 
 ## Steam Deck (4.3.5)
 

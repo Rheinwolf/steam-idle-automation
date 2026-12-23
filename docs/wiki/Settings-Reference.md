@@ -33,6 +33,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
+| `start_order` | `staged` | `staged` = window and overview first, the rest one by one, `together` = everything at once (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
+| `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
@@ -50,6 +54,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
+| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
+| `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
+| `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
+| `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |
@@ -145,6 +155,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
+| `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
+| `limit_watch_action` | `tell` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
+| `limit_watch_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
+| `limit_watch_total` | 32 | Counts as full above this many games (1–32) |
+| `limit_watch_seconds` | 5 | Check every (seconds) |
+| `limit_watch_after_seconds` | 0 | Only once my game has run for (seconds) |
+| `limit_watch_repeat_minutes` | 0 | Remind me every (minutes, 0 = once per game) |
+| `limit_watch_desktop` | on | Notification on this PC |
+| `limit_watch_phone` | on | Message in the phone app |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
@@ -311,6 +330,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
+| `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
+| `phone_login_notify` | on | Tell the phone when a sign-in is needed |
+| `phone_login_minutes` | 5 | Wait for the approval (minutes) (1–30) |
+| `phone_login_name` | – | Name Steam shows for this PC (empty = automatic) |
 | `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | On these days |
@@ -351,6 +375,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | Key | Default | Meaning |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |
+| `catalog_memory` | `auto` | how much of the Steam catalog lies in RAM: `full` = everything, `part` = only the active part, `auto` = depends on the built-in RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: everything in RAM from this many GB on (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps whose full data stays in RAM (500–400000) |
 | `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
 | `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
 | `profile_scan_scope` | `catalog` | which games the Steam-profile check covers: `library` = only your library, `catalog` = your library, then the rest of the Steam catalog (recommended); its answers stay fresh at least 7 days whatever `cache_refresh` says (3.8.9) |

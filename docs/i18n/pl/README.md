@@ -314,6 +314,16 @@ steam-idle serve playtime
 | 4.3.8 | Łowca rankingów na stronie statystyk: łączny czas gry, odliczanie na żywo do następnego celu, własny tytuł | ✅ |
 | 4.3.9 | Co rano raport na telefonie: godziny, nowe darmowe gry, osiągnięcia i błędy od wczoraj | ✅ |
 | 4.4.0 | Jeden przycisk zatrzymuje wszystko, drugi dodatkowo naprawdę zamyka program | ✅ |
+| 4.4.1 | Podsumowanie roku: akta osobowe Twojego komputera z godzinami, zmianami i świadectwem pracy, tylko z zapisanych danych | ✅ |
+| 4.4.2 | Komunikat, gdy sam uruchamiasz 33. grę; gra w idle może zwolnić miejsce | ✅ |
+| 4.4.3 | Logowanie do Steam odnawia się na czas; gdy wygaśnie, czeka tylko Free Packages | ✅ |
+| 4.4.4 | Łowca rankingów także w klasycznym oknie, wszędzie ten sam łączny czas gry, limit Steam wyjaśniony w twoim języku | ✅ |
+| 4.4.5 | Dużo mniej pamięci: katalog Steam leży w RAM tylko raz, a na życzenie tylko jego aktywna część | ✅ |
+| 4.4.6 | Logowanie do Steam z telefonu: jedno dotknięcie otwiera aplikację Steam, Free Packages działa dalej | ✅ |
+| 4.4.7 | Szybszy start programu w Pythonie: najpierw okno, przegląd i uruchomione gry, reszta po kolei | ✅ |
+| 4.4.8 | Aplikacja na iPhone'a: każda karta i gra otwiera stronę, wygląd iOS 27, aktywność na żywo, widżety, Siri; te same strony na Androidzie | ✅ |
+| 4.4.9 | Aplikacja na iPhone'a nazywa się teraz *Idle Remote*, demo bez komputera, gotowa na TestFlight i AltStore PAL | ✅ |
+| 4.5.0 | Płynne nowe okno programu Python: motywy, strony i listy reagują od razu, uruchomione gry są zielone | ✅ |
 | 4.5.1 | Playlisty do 32 ulubionych gier, które działają do zatrzymania, oraz tryb tylko dla płatnych gier | ✅ |
 
 ## Społeczność

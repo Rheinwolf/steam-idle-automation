@@ -24,9 +24,9 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
-               config as cfg,
-               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_server, remote_tls,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
+               community_login, config as cfg,
+               control, family, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -116,6 +116,11 @@ class Engine(RankMixin):
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
         self._next_play_check = 0.0
+        self._limit_desk = limit_watch.Desk(
+            settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
+            runners=lambda: [self.runners[m] for m in (PLAYTIME, ACHIEVEMENTS) if m in self.runners],
+            name=self._game_name, log=self.log, desktop=lambda *note: self._emit("desktop_note", note),
+            phone=self._phone_note)
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
@@ -123,6 +128,7 @@ class Engine(RankMixin):
         self._family_reader = family.Reader(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
         self._family_force = False
+        self._family_waits = self._family_asking = False    # v4.4.7: needs the sign-in renewed first
         self._other_next_check = 0.0
         self._other_busy = False
         self._other_blind = ""
@@ -222,6 +228,7 @@ class Engine(RankMixin):
         cfg.set_cache_dir(self.settings.cache_dir)
         cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
+        catalog_part.configure(self.settings)
         log = get_logger()
         self._sync_secrets()
         log.install_exception_hooks(None)
@@ -229,6 +236,7 @@ class Engine(RankMixin):
                       app_version=f"{__version__} (server mode)", storage_mode=cfg.load_storage_choice()[0])
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.log(f"Steam Idle Automation {__version__} – server mode, data folder {cfg.DATA_DIR}")
+        play_history.start_for(self.settings)
         self._want = list(self.options.modes)
         if self.options.status_minutes > 0:
             self._next_status = time.monotonic() + self.options.status_minutes * 60
@@ -294,6 +302,7 @@ class Engine(RankMixin):
             save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
         except OSError:
             pass
+        play_history.stop()
         self.log("Stopped.")
         get_logger().end_session("clean shutdown")
 
@@ -305,6 +314,7 @@ class Engine(RankMixin):
         self._check_errors(now)
         self.tripwire.tick(now)
         self._check_schedule(now)
+        self._limit_desk.tick(now, self._own_appids(), bool(self.runners))
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
@@ -312,6 +322,8 @@ class Engine(RankMixin):
         self.morning.tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
+        if self._family_waits and not self.loading:
+            self._family_catch_up()
         minutes = self.settings.auto_refresh_minutes
         if self.runners and minutes > 0 and now >= self._next_refresh and not self.loading and not self._steam_down:
             self._next_refresh = now + minutes * 60
@@ -479,7 +491,8 @@ class Engine(RankMixin):
         s = dataclasses.replace(self.settings)
         with_ach = ACHIEVEMENTS in self.runners or ACHIEVEMENTS in self._want if achievements is None else achievements
 
-        borrowed = family.library_hook(s, cfg.CACHE_DIR, self._family_reader, self._family_force)
+        borrowed = family.library_hook(s, cfg.CACHE_DIR, self._family_reader, self._family_force,
+                                       lambda: setattr(self, "_family_waits", True))
         self._family_force = False
 
         def work() -> None:
@@ -657,6 +670,29 @@ class Engine(RankMixin):
         self._family_force = True
         self._load_library(lambda _games: self._retarget(), silent=False)
 
+    def _family_catch_up(self) -> None:
+        """The library did not wait for the invisible browser that renews the sign-in: do that now."""
+        if self._family_asking:
+            return
+        self._family_waits, self._family_asking = False, True
+        login = self.settings.free_steam_login_secure
+
+        def work() -> None:
+            try:
+                fresh = community_login.secure_for(login) != login
+            except Exception as exc:  # noqa: BLE001 - then the last known family stays
+                dlog_warn("lib", f"family sign-in: {exc.__class__.__name__}")
+                fresh = False
+            self.post(lambda: done(fresh))
+
+        def done(fresh: bool) -> None:
+            self._family_asking = False
+            if fresh and self.settings.free_steam_login_secure == login:
+                self._family_force = True
+                self._load_library(lambda _games: self._retarget(), silent=True)
+
+        threading.Thread(target=work, name="family-login", daemon=True).start()
+
     def _wanted_games(self, games: list[Game]) -> list[Game]:
         return [g for g in games if g.appid in self.options.only] if self.options.only else games
 
@@ -805,6 +841,9 @@ class Engine(RankMixin):
         self.post(apply)
 
     # -- pauses: own play, other device, schedule, Steam gone ----------------------------------------------------
+    def _game_name(self, appid: int) -> str:
+        return next((g.name for g in self.games or [] if g.appid == appid), f"App {appid}")
+
     def _check_own_play(self, now: float) -> None:
         det = self._detector
         if not self.settings.pause_when_playing or play_detect.env_disabled() or not self.runners:
@@ -816,8 +855,10 @@ class Engine(RankMixin):
             return
         self._next_play_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             names = [g.name for g in self.games or [] if g.appid in playing] or [str(a) for a in sorted(playing)]
             self.log(f"Paused: you are playing {', '.join(names)}.")
         elif action == "resume":
@@ -1039,7 +1080,7 @@ class Engine(RankMixin):
     def _row(self, row) -> dict:
         total = row.total_achievements
         return {"appid": row.appid, "name": row.name, "state": self._state(row.state), "hours": row.played_hours,
-                "target_hours": row.target or float(self.settings.skip_above_hours or 0), "progress": row.fraction,
+                "target_hours": row.target or float(self.run_settings.skip_above_hours or 0), "progress": row.fraction,
                 "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
                 "ach_tab": achievement_tab_of(row.state)}
 
@@ -1082,7 +1123,7 @@ class Engine(RankMixin):
                 "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games), "paused": self._pause_reason(ACHIEVEMENTS)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
-                     "claimed_session": 0, "pause_reason": "", "pause_until": None},
+                     "claimed_session": 0, "pause_reason": "", "pause_until": None, "login": "off"},
             "active": active,
             "tripwire": self.tripwire.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
@@ -1090,6 +1131,19 @@ class Engine(RankMixin):
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
                        "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
         }
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        """v4.4.8: for the detail views of the phone, see ``remote_details``."""
+        snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
+                                       tripwire=self.tripwire.status())
+        if appid and self.games is not None:
+            pt_view, ach_view, snap_p, snap_a = self._views()
+            for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
+                row = next((r for r in view.rows if r.appid == appid), None)
+                if row is not None:
+                    snap.rows[mode] = remote_details.game_row(row, self._row(row))
+                    snap.runs[mode] = remote_details.run_of(run, appid)
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:

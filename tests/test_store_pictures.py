@@ -23,6 +23,8 @@ class FakeCatalog:
     def __init__(self, apps):
         self.apps = apps
 
+    core = property(lambda self: self.apps)
+
 
 class FakeSteam:
     """Store details and pictures. ``answers``: number of a picture address -> error to give (used up)."""

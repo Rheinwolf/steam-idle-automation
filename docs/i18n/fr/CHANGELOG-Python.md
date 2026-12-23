@@ -10,6 +10,78 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
+## [4.5.0] – 2026-12-23
+
+### Amélioré – La nouvelle fenêtre est fluide
+- **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
+- **Lumière tournante :** une comète lente glisse maintenant régulièrement au lieu d’avancer par à-coups.
+- **Listes :** tous les jeux en cours sont en vert. Un clic dans le vide annule la sélection, et celle-ci reste sur son jeu quand la liste raccourcit ou s’allonge. Entrée ouvre le jeu sélectionné, le menu du jeu signale une licence manquante, et la copie d’un AppID est confirmée.
+- **Tests :** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Amélioré – La fenêtre d'abord, le reste ensuite
+- **La fenêtre ne se fige plus après le démarrage :** la page des réglages, invisible, était construite à chaque démarrage et bloquait la fenêtre pendant la lecture de la bibliothèque. Cela se fait maintenant quand tu ouvres la page. Dans un test avec une bibliothèque de 8 secondes, le plus long blocage est passé de 8 secondes à une demi-seconde (Linux).
+- **L'un après l'autre :** les jeux en cours et l'aperçu passent d'abord. La connexion Steam, le catalogue Steam et la vérification du profil suivent un par un. La bibliothèque n'attend plus non plus jusqu'à 20 secondes le navigateur invisible qui renouvelle la connexion. Dans les réglages généraux, tu peux choisir *Tout en même temps* et régler les pauses.
+- **Corrigé – un démarrage juste avant une mise à jour était perdu :** si tu appuyais sur Démarrer et que le programme redémarrait pour une mise à jour pendant la lecture de la bibliothèque, la nouvelle version n'en savait rien. Maintenant, elle lance les jeux. Après une mise à jour, la bibliothèque est lue une fois au lieu de deux.
+- **Corrigé – la fenêtre fermée se termine vraiment :** sur un PC, le programme de la fenêtre classique restait en arrière-plan, invisible, après la fermeture et gardait 2 Go réservés pendant des heures. Il se termine maintenant juste après l'enregistrement, comme la nouvelle fenêtre.
+- **Tests :** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Amélioré – Un quart de la mémoire
+- **Beaucoup moins de RAM :** avec tout le catalogue Steam (317 000 apps), la fenêtre prenait 1 393 Mo, maintenant 331 Mo (mesuré sous Linux).
+- **À toi de choisir :** sous « Cache et catalogue Steam », il y a *Automatique*, *Tout en RAM* et *Seulement la partie active* (210 Mo dans le même test). *Automatique* garde tout à partir de 24 Go de RAM installée ; la limite et le nombre d'apps gardées sont réglables. Avec *Seulement la partie active*, une recherche filtrée dans le magasin prend quelques secondes.
+- **Processus de jeu plus légers :** le petit processus de chaque jeu ne charge plus les réglages. Avec 32 jeux à la fois, cela compte.
+- **Tests :** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corrigé
+- **Nouvelle fenêtre et mode serveur :** répondre « Oui » pour arrêter un mode serveur en cours affichait seulement qu'il était arrêté. Il s'arrête maintenant vraiment.
+
+## [4.4.4] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Corrigé – Qt
+- **La nouvelle fenêtre (Qt) se fige beaucoup moins souvent :** le travail en arrière-plan cède la place pendant que la fenêtre se dessine.
+- **Tests :** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nouveau – Bilan de l'année
+- **Le dossier du personnel de votre PC :** le bouton *Bilan de l’année* de la page des statistiques ouvre un dossier de cinq pages : Pointage, Horaires, Missions, Mérites, Certificat. Chaque page peut être enregistrée comme image.
+- **Seulement ce qui est prouvé :** il compte les sessions enregistrées et les heures de déblocage de Steam, n'estime rien et indique à partir de quel jour il y a des données. Au premier démarrage, il lit les sessions plus anciennes dans le journal du programme. Avec plusieurs comptes Steam, il s'en abstient, car le journal ne dit pas à qui appartient une session.
+- **Six options :** par exemple le nombre de jeux dans la liste, masquer les noms des jeux ou des phrases sobres au lieu du clin d'œil.
+- **Tests :** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

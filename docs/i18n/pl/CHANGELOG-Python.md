@@ -10,6 +10,78 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +26 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
+## [4.5.0] – 2026-12-23
+
+### Ulepszono – Nowe okno działa płynnie
+- **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.
+- **Biegnące światło:** wolna kometa sunie teraz równomiernie, zamiast poruszać się skokami.
+- **Listy:** wszystkie uruchomione gry są zielone. Kliknięcie w puste miejsce usuwa zaznaczenie, a zaznaczenie zostaje przy swojej grze, gdy lista się skraca lub wydłuża. Enter otwiera zaznaczoną grę, menu gry informuje o brakującej licencji, a skopiowanie AppID jest potwierdzane.
+- **Testy:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Ulepszono – Najpierw okno, potem reszta
+- **Okno nie zawiesza się już po starcie:** niewidoczna strona ustawień była budowana przy każdym starcie i blokowała okno, dopóki czytana była biblioteka. Teraz dzieje się to dopiero po otwarciu strony. W teście z biblioteką czytaną 8 sekund najdłuższe zawieszenie spadło z 8 sekund do pół sekundy (Linux).
+- **Po kolei:** najpierw uruchomione gry i przegląd. Logowanie do Steam, katalog Steam i sprawdzanie profilu następują pojedynczo. Biblioteka nie czeka też już do 20 sekund na niewidoczną przeglądarkę, która odnawia logowanie. W ustawieniach ogólnych można wybrać *Wszystko naraz* i ustawić przerwy.
+- **Naprawiono – start tuż przed aktualizacją przepadał:** jeśli po naciśnięciu Start program uruchomił się ponownie z powodu aktualizacji, gdy biblioteka była jeszcze czytana, nowa wersja o tym nie wiedziała. Teraz to ona uruchamia gry. Po aktualizacji biblioteka jest czytana raz zamiast dwa razy.
+- **Naprawiono – zamknięte okno naprawdę się kończy:** na jednym komputerze program klasycznego okna po zamknięciu pozostawał niewidoczny i godzinami trzymał zarezerwowane 2 GB. Teraz kończy się zaraz po zapisaniu, tak jak nowe okno.
+- **Testy:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Ulepszone – Jedna czwarta pamięci
+- **Dużo mniej RAM:** z całym katalogiem Steam (317 000 aplikacji) okno zajmowało 1393 MB, teraz 331 MB (zmierzone w Linuksie).
+- **Ty wybierasz:** w „Pamięć podręczna i katalog Steam” są *Automatycznie*, *Wszystko w RAM* i *Tylko aktywna część* (210 MB w tym samym teście). *Automatycznie* trzyma wszystko od 24 GB RAM; granicę i liczbę aplikacji, które zostają, można ustawić. Przy *Tylko aktywna część* wyszukiwanie w sklepie z filtrami trwa kilka sekund.
+- **Lżejsze procesy gier:** mały proces każdej gry nie wczytuje już ustawień. Przy 32 grach naraz to się sumuje.
+- **Testy:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Naprawiono
+- **Nowe okno i tryb serwera:** odpowiedź „Tak” na pytanie o zakończenie działającego trybu serwera dawała tylko komunikat, że się zakończył. Teraz naprawdę się kończy.
+
+## [4.4.4] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Naprawiono – Qt
+- **Nowe okno (Qt) zawiesza się znacznie rzadziej:** praca w tle ustępuje miejsca, gdy okno się rysuje.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nowość – Podsumowanie roku
+- **Akta osobowe Twojego komputera:** przycisk *Podsumowanie roku* na stronie statystyk otwiera teczkę z pięcioma kartami: Karta pracy, Zmiany, Zadania, Pochwały, Opinia. Każdą kartę można zapisać jako obrazek.
+- **Tylko to, co potwierdzone:** liczy zapisane sesje i czasy odblokowania ze Steam, niczego nie szacuje i podaje, od którego dnia są dane. Przy pierwszym uruchomieniu odczytuje starsze sesje z własnego dziennika programu. Przy kilku kontach Steam pomija to, bo dziennik nie mówi, czyja była sesja.
+- **Sześć opcji:** na przykład liczba gier na liście, ukrywanie nazw gier albo rzeczowe zdania zamiast przymrużenia oka.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

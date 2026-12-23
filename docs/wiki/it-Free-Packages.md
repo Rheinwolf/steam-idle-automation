@@ -10,6 +10,7 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 2. Accedi come al solito (Steam Guard incluso). La finestra si chiude da sola.
 3. I cookie sono salvati in `config.json`, cifrati con AES-256-GCM su ogni sistema (dalla 3.7.9; prima Windows li teneva in Gestione credenziali), mai in chiaro. *Ricordami* li rinnova ogni 24 ore in background.
 4. **Dalla 3.7.0** l'accesso sopravvive anche ad aggiornamenti e riavvii: se il programma parte senza cookie, li legge in background dal mini-browser (che mantiene il proprio accesso a Steam). Chiudere la finestra conta come *annullato*.
+5. **Rinnovato in tempo:** fino a tre ore prima che l'accesso a Steam scada, il programma ne ottiene uno nuovo in background, senza interrompere Free Packages. Per questo, spunta una volta *Ricordami* quando accedi. La piccola finestra del browser ora viene chiusa correttamente, così l'accesso resta davvero salvato. **Aspetta solo Free Packages:** se devi comunque accedere di nuovo, tempo di gioco e achievement continuano. Dopo l'accesso Free Packages riprende dallo stesso pacchetto. Nessun messaggio blocca più tutto il programma. (4.4.3)
 
 ## Ricerca e filtri
 

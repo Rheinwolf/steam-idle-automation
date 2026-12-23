@@ -1404,8 +1404,6 @@ TEXTS = {
         "free_col_detail": "Detail / Reason",
         "free_list_range": "Rows {start}–{end} of {total}  ·  Click = highlight · Double-click = Steam page",
         "open_steam_page": "🌐 Opened Steam page: {name}",
-        "free_session_expired_badge": "⚠ Session expired (update cookies in Settings)",
-        "free_phase_auth_expired": "Session expired",
         "free_overview_title": "Live Free Packages Overview",
         "free_progress_text": "Overall: {done} / {total} ({percent} %)  ·  Added: {claimed}  ·  Open: {open}  ·  Skipped: {skipped}",
         "free_progress_scan": "Loaded: {loaded} / ~{total} ({percent} %)  ·  Added: {claimed}  ·  Open: {open}  ·  Skipped: {skipped}",
@@ -1458,7 +1456,6 @@ TEXTS = {
         "free_need_source": "Please select at least one package type or paste a SteamDB SubID list.",
         "free_confirm_clear_history": "Reset claimed history AND clear the local Free Packages disk cache (free_cache.json)?",
         "free_history_cleared": "Free Packages history cleared.",
-        "free_auth_failed": "Steam web session expired or invalid. Please copy fresh 'sessionid' and 'steamLoginSecure' cookies from store.steampowered.com.",
         "free_pipeline_started": "Free Packages started – claiming only (Achievements and Playtime run on their own tabs).",
         "free_pipeline_finished": "Pipeline finished. Added: {claimed}, skipped/owned: {skipped}.",
         "free_pipeline_stopped": "Pipeline stopped. Added: {claimed}, skipped/owned: {skipped}.",
@@ -3041,8 +3038,6 @@ TEXTS = {
         "free_col_detail": "Grund / Detail",
         "free_list_range": "Zeilen {start}–{end} von {total}  ·  Klick = markieren · Doppelklick = Steam-Seite",
         "open_steam_page": "🌐 Steam-Seite geöffnet: {name}",
-        "free_session_expired_badge": "⚠ Session abgelaufen (Cookies in Einstellungen erneuern)",
-        "free_phase_auth_expired": "Session abgelaufen",
         "free_overview_title": "Live-Übersicht Free Packages",
         "free_progress_text": "Gesamt: {done} / {total} ({percent} %)  ·  Hinzugefügt: {claimed}  ·  Offen: {open}  ·  Übersprungen: {skipped}",
         "free_progress_scan": "Geladen: {loaded} / ~{total} ({percent} %)  ·  Hinzugefügt: {claimed}  ·  Offen: {open}  ·  Übersprungen: {skipped}",
@@ -3095,7 +3090,6 @@ TEXTS = {
         "free_need_source": "Bitte mindestens einen Paket-Typ auswählen oder eine SteamDB-SubID-Liste einfügen.",
         "free_confirm_clear_history": "Verlauf der hinzugefügten Pakete UND den lokalen Free-Packages-Cache (free_cache.json) zurücksetzen?",
         "free_history_cleared": "Free-Packages-Verlauf zurückgesetzt.",
-        "free_auth_failed": "Steam-Web-Session abgelaufen oder ungültig. Bitte kopiere frische „sessionid“- und „steamLoginSecure“-Cookies von store.steampowered.com.",
         "free_pipeline_started": "Free Packages gestartet – nur Pakete holen (Achievements und Spielzeit startest du in ihren eigenen Tabs).",
         "free_pipeline_finished": "Pipeline abgeschlossen. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
         "free_pipeline_stopped": "Pipeline gestoppt. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
@@ -3346,6 +3340,12 @@ from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.2: your own game while Steam's places are full, also in its own file (all 17 languages)
+from .i18n_limit_watch import TEXTS as _LIMIT_WATCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIMIT_WATCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.2: the Steam family, also in its own file (all 17 languages)
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
@@ -3591,6 +3591,12 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
+from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
+
+for _lang, _texts in _PHONE_LOGIN_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
 from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
 
@@ -3613,6 +3619,36 @@ for _lang, _texts in _TRIPWIRE_TEXTS.items():
 from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
 
 for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
+from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
+
+for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
+
+for _lang, _texts in _CLAIM_REASON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MEMORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.7: the start in stages, also in its own file (all 17 languages)
+from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
+
+for _lang, _texts in _START_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.5.1: playlists and "paid games only", also in their own file (all 17 languages)

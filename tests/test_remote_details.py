@@ -1,0 +1,156 @@
+"""v4.4.8: what the phone shows when a card is tapped (statistics, one game, its achievements)."""
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from steam_idle import cache_store, config as cfg, price_target, rank_hunter, remote_details as rd, remote_server as rs  # noqa: E402
+from steam_idle.library import Game  # noqa: E402
+from test_remote_server import call, free_port  # noqa: E402
+
+
+def text(key, value):
+    return b"\x01" + key.encode() + b"\0" + value.encode() + b"\0"
+
+
+def block(key, *parts):
+    return b"\x00" + key.encode() + b"\0" + b"".join(parts) + b"\x08"
+
+
+SCHEMA = block("10", block("stats", block("1", block(
+    "bits",
+    block("0", text("name", "WIN"), block("display", block("name", text("english", "Win"), text("german", "Sieg")),
+                                          block("desc", text("english", "Win once")), text("hidden", "0"),
+                                          text("icon", "abc.jpg"), text("icon_gray", "../../evil/def.jpg"))),
+    block("1", text("name", "LOSE"), block("display", block("name", text("english", "Lose")), text("hidden", "1"),
+                                           text("icon", "https://example.org/x.png"))),
+)))) + b"\x08"
+
+GAMES = [Game(10, "Alpha", 600, kind="paid", achievements_unlocked=1, achievements_total=2, recent_minutes=90),
+         Game(20, "Beta", 0, kind="paid"), Game(30, "Gamma", 60, kind="free")]
+
+
+class DetailsTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)
+        self.dir = Path(tmp.name)
+        for name in ("DATA_DIR", "CACHE_DIR"):
+            patch = mock.patch.object(cfg, name, self.dir)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.settings = cfg.Settings(steam_path=str(self.dir), steam_id="76561197960265729", skip_above_hours=26)
+        self.keeper = rank_hunter.Keeper(lambda: self.dir / rank_hunter.FILE)
+
+    def snap(self, **blocks):
+        return rd.snapshot(self.settings, "de", GAMES, set(), self.keeper, **blocks)
+
+    def test_overview(self):
+        price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0, 20: 5.0})
+        d = rd.overview(self.snap(tripwire={"state": "ok"}))
+        self.assertEqual((d["stats"]["games"], d["stats"]["played"], d["stats"]["hours"]), (3, 2, 11.0))
+        self.assertEqual(d["stats"]["recent_hours"], 1.5)
+        self.assertEqual(sum(b["count"] for b in d["stats"]["buckets"]), 3)
+        self.assertEqual([g["appid"] for g in d["stats"]["top"]], [10, 30])
+        self.assertEqual(d["stats"]["value"]["chosen"], 25.0)
+        self.assertEqual(d["stats"]["value"]["unplayed"], 5.0)
+        self.assertEqual(d["stats"]["worst"][0]["per_hour"], 2.0)
+        self.assertGreater(len(d["rank"]["steps"]), 0)
+        self.assertEqual(d["tripwire"], {"state": "ok"})
+        self.assertEqual(d["schedule"], {"enabled": False, "rules": 0, "modes": {}})
+
+    def test_empty_library(self):
+        d = rd.overview(rd.snapshot(self.settings, "en", None, set(), self.keeper))
+        self.assertIsNone(d["stats"])
+        self.assertIsNone(d["rank"])
+
+    def test_one_game(self):
+        snap = self.snap()
+        snap.rows["playtime"] = {"hours": 12.5, "state": "running"}
+        price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 25.0})
+        g = rd.game(snap, 10)
+        self.assertEqual((g["name"], g["hours"], g["recent_hours"]), ("Alpha", 12.5, 1.5))
+        self.assertEqual((g["price"]["own"], g["price"]["per_hour"]), (25.0, 2.0))
+        self.assertEqual(g["playtime"]["run"], None)
+        self.assertIsNone(g["achievements"])
+        self.assertIsNone(rd.game(snap, 20)["price"])
+        self.assertIsNone(rd.game(snap, 99))
+
+    def test_schema(self):
+        win, lose = rd.parse_schema(SCHEMA, 10, "german")
+        self.assertEqual((win["display"], win["desc"], win["hidden"]), ("Sieg", "Win once", False))
+        self.assertTrue(win["icon"].endswith("/apps/10/abc.jpg"))
+        self.assertTrue(win["icon_locked"].endswith("/apps/10/def.jpg"))
+        self.assertEqual((lose["display"], lose["hidden"], lose["icon"]), ("Lose", True, ""))
+
+    def test_achievements_from_the_files_of_steam(self):
+        stats = self.dir / "appcache" / "stats"
+        stats.mkdir(parents=True)
+        (stats / "UserGameStatsSchema_10.bin").write_bytes(SCHEMA)
+        asked = []
+
+        def steam(url):
+            asked.append(url)
+            return {"achievementpercentages": {"achievements": [{"name": "WIN", "percent": 50}, {"name": "LOSE", "percent": 3}]}}
+
+        reader = rd.AchievementReader(steam)
+        with mock.patch.object(rd, "find_steam_folder", return_value=self.dir), \
+                mock.patch.object(rd.ach_extras, "read_local_times", return_value={"LOSE": 1700000000}):
+            got = reader.read(self.settings, "de", 10)
+            reader.read(self.settings, "de", 10)
+        self.assertEqual([(a["name"], a["unlocked"], a["time"], a["percent"]) for a in got["items"]],
+                         [("LOSE", True, 1700000000, 3.0), ("WIN", False, 0, 50.0)])
+        self.assertEqual((got["error"], len(asked)), ("", 1))
+
+    def test_achievements_from_the_web_and_without_anything(self):
+        def steam(url):
+            if "GetSchemaForGame" in url:
+                return {"game": {"availableGameStats": {"achievements": [
+                    {"name": "A", "displayName": "Eins", "hidden": 1, "icon": "https://x/y/1.jpg"}]}}}
+            raise rd.ach_extras.SourceError("private")
+
+        with mock.patch.object(rd, "find_steam_folder", return_value=None):
+            self.assertEqual(rd.AchievementReader(steam).read(self.settings, "de", 10)["error"], "no_data")
+            self.settings.api_key = "SECRET"
+            got = rd.AchievementReader(steam).read(self.settings, "de", 10)
+        self.assertEqual((got["error"], got["items"][0]["display"], got["items"][0]["unlocked"]), ("private", "Eins", None))
+        self.assertNotIn("SECRET", str(got))
+
+    def test_over_the_line_and_off_the_window_thread(self):
+        test, seen = self, []
+
+        class Window:
+            def remote_status(self):
+                return {}
+
+            def remote_snapshot(self, appid=0):
+                seen.append(threading.current_thread().name)
+                return test.snap(tripwire={"state": "ok"})
+
+        def on_window(job):
+            threading.Thread(target=job, name="window").start()
+
+        server = rs.RemoteServer(rs.UiThreadBridge(Window(), on_window), version="4.4.8")
+        port = free_port()
+        server.start(port, "ABCD2345", host="127.0.0.1")
+        try:
+            self.assertEqual(call(port, "GET", "/api/v1/details", "ABCD2345")[1]["stats"]["games"], 3)
+            self.assertEqual(call(port, "GET", "/api/v1/game?appid=20", "ABCD2345")[1]["name"], "Beta")
+            self.assertEqual(call(port, "GET", "/api/v1/game?appid=99", "ABCD2345")[0], 404)
+            self.assertEqual(call(port, "GET", "/api/v1/achievements?appid=99", "ABCD2345")[0], 404)
+            self.assertEqual(call(port, "GET", "/api/v1/details")[0], 401)
+        finally:
+            server.stop()
+        self.assertEqual(set(seen), {"window"})
+        self.assertLessEqual({"game", "achievements", "details"}, set(rs.CAPABILITIES))
+
+
+if __name__ == "__main__":
+    unittest.main()

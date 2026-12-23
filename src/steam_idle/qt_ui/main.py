@@ -9,22 +9,27 @@ SMOKE_TEST = "--qt-smoke-test"
 ZOOM_MARK = "SIA_WINDOW_ZOOM"
 
 
-def main(argv: list[str] | None = None) -> int:
+def software_only() -> None:
     # Qt Widgets must paint in software (raster): never let a leftover environment
     # variable switch them to Direct3D/OpenGL – that would wake up GPU overlays.
     for var in ("QT_WIDGETS_RHI", "QT_WIDGETS_RHI_BACKEND", "QT_QUICK_BACKEND"):
         os.environ.pop(var, None)
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
+
+def main(argv: list[str] | None = None) -> int:
+    software_only()
+
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, update_tools
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
-    from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
+    from .window import THEMES, MainWindow, apply_font_scale
+    from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
 
     if SMOKE_TEST in sys.argv:
         _report_crashes()
@@ -42,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg.set_log_dir(settings.log_dir)
     moved = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
     cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)
+    catalog_part.configure(settings)
     tr = Translator(settings.language)
     purchase_result.set_message_language(tr.language)
     _start_log(settings)
@@ -100,20 +106,6 @@ def set_window_zoom(percent, env=None) -> None:
         env.pop("QT_SCALE_FACTOR", None)
     if percent != 100:
         env["QT_SCALE_FACTOR"], env[ZOOM_MARK] = f"{percent / 100:g}", "1"
-
-
-def end_process(code: int) -> None:
-    """End at once, after ``main`` has saved and closed everything.
-
-    Python would first take itself apart while threads (a price lookup, a scan) may still hand
-    their answer to a Qt object that is just being deleted; now and then that crashes the program.
-    """
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.flush()
-        except (AttributeError, OSError, ValueError):    # a windowed .exe has no console
-            pass
-    os._exit(code)
 
 
 def _report_crashes() -> None:

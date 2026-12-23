@@ -10,6 +10,7 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 2. Zaloguj się normalnie (ze Steam Guard). Okno zamknie się samo.
 3. Pliki cookie są zapisywane w `config.json`, zaszyfrowane AES-256-GCM w każdym systemie (od 3.7.9; wcześniej Windows trzymał je w Menedżerze poświadczeń), nigdy jawnym tekstem. *Zapamiętaj mnie* odnawia je co 24 godziny w tle.
 4. **Od 3.7.0** logowanie przetrwa też aktualizacje i ponowne uruchomienia: gdy program startuje bez ciasteczek, odczytuje je w tle z mini-przeglądarki (która trzyma własne logowanie Steam). Zamknięcie okna liczy się jako *anulowanie*.
+5. **Odnawiane na czas:** do trzech godzin przed wygaśnięciem logowania do Steam program pobiera w tle nowe, bez przerywania Free Packages. W tym celu zaznacz raz *Zapamiętaj mnie* przy logowaniu. Małe okno przeglądarki jest teraz poprawnie zamykane, więc logowanie naprawdę zostaje zachowane. **Czeka tylko Free Packages:** jeśli mimo to musisz zalogować się ponownie, czas gry i osiągnięcia działają dalej. Po zalogowaniu Free Packages kontynuuje od tego samego pakietu. Żaden komunikat nie zatrzymuje już całego programu. (4.4.3)
 
 ## Wyszukiwanie i filtry
 

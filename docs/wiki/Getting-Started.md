@@ -39,3 +39,9 @@ You can close the window at any time. Running games stop cleanly, and the next s
 - **Exclusion list:** leave the anti-cheat games in it.
 
 Details for every field: [Settings reference](Settings-Reference).
+
+## The new window runs smoothly (4.5.0)
+
+- **Designs and pages:** a new design no longer freezes the window. What you see changes at once, the rest follows. Pages and menus open without a slow animation, and large groups of settings build up bit by bit.
+- **Running light:** a slow comet now glides evenly instead of moving in jerks.
+- **Lists:** all running games are green. A click on empty space clears the mark, and the mark stays on its game when the list gets shorter or longer. Enter opens the marked game, the game menu says when a licence is missing, and copying an AppID is confirmed.

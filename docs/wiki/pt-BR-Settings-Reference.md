@@ -33,6 +33,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
 | `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
+| `start_order` | `staged` | `staged` = primeiro janela e visão geral, o resto um a um, `together` = tudo de uma vez (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: segundos de espera depois da visão geral (0–120) |
+| `start_pause_seconds` | `2` | `staged`: segundos entre duas partes (0–60) |
+| `start_limit_seconds` | `90` | `staged`: continuar sem a visão geral após estes segundos (10–600) |
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
 | `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
@@ -50,6 +54,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom das listas e da janela inteira em por cento, menu com os nomes |
+| `review_top` | 8 | Retrospectiva do ano: Jogos na lista de tarefas (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sim | Retrospectiva do ano: Contar sessões que só desbloqueiam conquistas (Python, 4.4.1) |
+| `review_names` | sim | Retrospectiva do ano: Mostrar os nomes dos jogos (também nas imagens salvas) (Python, 4.4.1) |
+| `review_humor` | sim | Retrospectiva do ano: Carta com uma piscadela (Python, 4.4.1) |
+| `review_animate` | sim | Retrospectiva do ano: Páginas e carimbo com movimento (Python, 4.4.1) |
+| `review_remind` | sim | Retrospectiva do ano: Lembrar perto do Ano-Novo (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
 | `row_numbers` | sim | Python: Numerar as linhas das listas de jogos (só orientação ao rolar, não ordena nada) (4.1.9) |
 | `test_appid` | 480 | jogo do botão de teste |
@@ -145,6 +155,15 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `licence_check` / `licence_retry_days` | sim / 7 | Pular jogos sem licença / Perguntar ao Steam de novo após (dias) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
+| `limit_watch` | sim | Avisar quando eu mesmo iniciar um jogo e todas as vagas do Steam estiverem ocupadas (4.4.2) |
+| `limit_watch_action` | `tell` | O que acontece então: `tell` = Apenas avisar / `room` = Avisar, e um jogo em idle cede a vaga |
+| `limit_watch_pick` | `most_left` | Qual jogo cede a vaga: `most_left` = O mais distante da meta / `least_left` = O mais próximo da meta / `newest` = Iniciado por último / `longest_run` = Em execução há mais tempo |
+| `limit_watch_total` | 32 | Cheio acima deste número de jogos (1–32) |
+| `limit_watch_seconds` | 5 | Verificar a cada (segundos) |
+| `limit_watch_after_seconds` | 0 | Só quando meu jogo estiver rodando há (segundos) |
+| `limit_watch_repeat_minutes` | 0 | Lembrar a cada (minutos, 0 = uma vez por jogo) |
+| `limit_watch_desktop` | sim | Notificação neste PC |
+| `limit_watch_phone` | sim | Mensagem no app do celular |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sim / `pause` (`notify`) / `playtime, achievements, cards` | Jogando em outro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
@@ -311,6 +330,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_alarm_loud` | não | O alarme de desconexão pode tocar mesmo assim |
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
+| `phone_login` (4.4.6) | sim | Login na Steam pelo celular: Permitir login pelo celular |
+| `phone_login_keep` | sim | Guardar este login criptografado e renová-lo sozinho |
+| `phone_login_notify` | sim | Avisar o celular quando for preciso fazer login |
+| `phone_login_minutes` | 5 | Esperar pela confirmação (minutos) (1–30) |
+| `phone_login_name` | – | Nome que a Steam mostra para este PC (vazio = automático) |
 | `morning_enabled` (4.3.9) | sim | Relatório de bom dia: Enviar o relatório |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hora (0–23) / Minuto (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Nestes dias |
@@ -351,6 +375,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | Chave | Padrão | Significado |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = só memória, reconstruído a cada início (3.7.4) |
+| `catalog_memory` | `auto` | quanto do catálogo da Steam fica na RAM: `full` = tudo, `part` = só a parte ativa, `auto` = conforme a RAM instalada (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: tudo na RAM a partir destes GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps cujos dados completos ficam na RAM (500–400000) |
 | `cache_refresh` | `{}` | regra de atualização por cache: `auto`, `never` ou a cada N `minutes`/`hours`/`days` quando completo; mínimo 60 min (catálogo, verificação do perfil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar o preço atual e o menor histórico de cada app pago do catálogo, no máximo uma vez por dia (3.7.4) |
 | `profile_scan_scope` | `catalog` | quais jogos a verificação do perfil da Steam cobre: `library` = só sua biblioteca, `catalog` = sua biblioteca, depois o resto do catálogo da Steam (recomendado); as respostas valem pelo menos 7 dias, seja o que for que `cache_refresh` diga (3.8.9) |

@@ -189,6 +189,7 @@ class CentralGroup(unittest.TestCase):
                     app.games = [Game(1, "Mine", achievements_total=10)]
                     app._catalog = catalog.SteamCatalog(None)
                     app._catalog.apps[2] = catalog.CatalogApp(name="Other", achievements=5)
+                    app._start_order._left.clear()     # v4.4.7: the start is over
 
                     def fake_plan(totals, cache, now=None):
                         seen.append(dict(totals))

@@ -8,11 +8,14 @@ import 'theme.dart';
 String msgText(String m) => m.startsWith('=') ? m.substring(1) : t(m);
 
 class Section extends StatelessWidget {
-  const Section({super.key, required this.title, this.running, this.standby = false, this.tag, required this.children});
+  const Section({super.key, required this.title, this.running, this.standby = false, this.tag, this.onTap, required this.children});
   final String title;
   final bool? running;
   final bool standby;
   final String? tag;
+
+  /// Opens the page behind the card (v4.4.8).
+  final VoidCallback? onTap;
   final List<Widget> children;
 
   @override
@@ -26,7 +29,10 @@ class Section extends StatelessWidget {
                 : (t('state_idle'), Sia.muted);
     return Card(
       margin: EdgeInsets.zero,
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
@@ -37,9 +43,11 @@ class Section extends StatelessWidget {
                 decoration: BoxDecoration(color: Sia.card2, borderRadius: BorderRadius.circular(99)),
                 child: Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
               ),
+            if (onTap != null) const Icon(Icons.chevron_right, color: Sia.muted),
           ]),
           for (final c in children) Padding(padding: const EdgeInsets.only(top: 8), child: c),
         ]),
+      ),
       ),
     );
   }

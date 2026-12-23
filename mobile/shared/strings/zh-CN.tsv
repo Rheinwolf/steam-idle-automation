@@ -186,3 +186,160 @@ push_open	在 ntfy 中打开频道
 push_copied	频道已复制
 push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
 push_twice	为避免重复，本应用针对这台电脑的通知已关闭。
+ios_app_name	Idle Remote – 适用于 Steam
+ios_not_valve	非 Valve 官方产品。Steam 是 Valve Corporation 的商标。
+ios_what_title	此应用的功能
+ios_what_text	这是您自己电脑上的免费程序 Steam Idle Automation 的遥控器。该程序会在无人游玩的情况下让 Steam 计算游戏时长，还可以解锁成就、领取免费游戏。此应用显示它正在做什么，并可启动或停止它。
+ios_terms_text	Steam 的规则不允许此类自动化。Steam 可能会限制您的账户。使用风险由您自行承担。
+ios_demo_start	试用演示
+ios_demo_hint	用虚构的电脑和虚构的游戏展示所有页面。不会向 Steam 或真实电脑发送任何内容，一秒按一分钟计算。
+ios_demo_banner	演示 · 虚构数据
+ios_demo_pc	演示电脑
+ios_demo_done	已完成（仅在演示中）
+ios_privacy	隐私政策
+ios_source	GitHub 上的源代码
+login_title	用手机登录 Steam
+login_plain	手机登录只能通过加密连接进行。请在电脑上开启手机遥控的加密。
+login_needed	“%1$s”已退出 Steam，Free Packages 正在等待。
+login_none	“%1$s”未登录 Steam。
+login_open	在 Steam 应用中确认
+login_again	再次打开 Steam 应用
+login_renew	更新 Steam 登录
+login_starting	电脑正在向 Steam 请求…
+login_wait	正在等待你在 Steam 应用中确认…
+login_check	Steam 会显示设备“%1$s”。仅当刚才是你本人点按时才确认。
+login_scanned	已在 Steam 应用中打开，请在那里确认。
+login_finishing	已确认。电脑正在登录…
+login_done	完成，“%1$s”已重新登录 Steam。
+login_offline	电脑目前无法连接 Steam，正在继续尝试。
+login_noapp	Steam 应用未打开。请安装并在其中登录，然后再点一次。
+d_store	商店页面
+d_old_pc	你的电脑仍在使用版本 %1$s。更新后即可在这里看到全部详情。
+d_done_of	已完成 %1$d / %2$d
+d_of_n	/ %1$s
+d_games	游戏
+d_games_n	%1$d 款游戏
+d_hours	总小时数
+d_tripwire	绊线
+d_events	Steam 活动
+d_wait_own	等待中：你正在自己玩
+d_wait_device	等待中：你的账号正在其他设备上玩
+d_wait_schedule	等待时间表
+d_wait_steam	等待 Steam
+d_tw_ok	Steam 计时正确（已检查 %1$d 款游戏）
+d_tw_bad	Steam 的计时少于预期
+d_tw_no_key	电脑上需要 Steam Web API 密钥
+d_tw_error	Steam 没有响应上次检查
+d_tw_wait	首次检查仍在进行
+d_tw_off	已关闭
+d_tw_idle	有游戏运行时开始检查
+d_tw_hint	电脑会把自己的时钟与 Steam 报告的游戏时间进行比较。如果两者出现偏差，你会在这里看到。
+d_ev_items	已收集 %1$d / %2$d 件物品
+d_ev_none	目前没有活动
+d_ev_dates	日期
+d_rate	每小时累计 %1$d 小时游戏时间
+d_schedule	时间表
+d_sched_on	允许至
+d_sched_off	暂停至
+d_stats	统计
+d_perfect	全部完成的游戏
+d_started	已开始
+d_ach_avg	平均
+d_played_sub	玩过 %1$s，从未启动 %2$s
+d_buckets	按游戏时间分布
+d_buckets_unit	已玩小时数
+d_nonstop	连续不停地玩
+d_days_n	%1$s 天
+d_two_weeks	最近两周
+d_avg	每款游戏平均
+d_value	游戏库价值
+d_regular	原价
+d_now	今日价格
+d_lowest	史低价格
+d_shame	从未玩过
+d_per_hour	每小时价格
+d_at_goal	达到价格目标的游戏
+d_top	玩得最多
+d_closest	接近价格目标
+d_worst	每小时最贵
+d_more	显示更多
+d_less	收起
+d_per_day	每天约 %1$s 小时
+d_goals	下一个目标
+d_checked	上次检查
+d_goal	目标
+d_left	剩余
+d_price	价格
+d_paid	你支付了
+d_zero_at	达到价格目标所需时长
+d_length	通关时间
+d_beat_main	主线剧情
+d_beat_extra	剧情和支线
+d_beat_full	全部内容
+d_own	你自己的数值
+d_proton_native	原生运行
+d_proton_platinum	白金
+d_proton_gold	黄金
+d_proton_silver	白银
+d_proton_bronze	青铜
+d_proton_borked	无法运行
+d_reports	%1$d 份玩家报告
+d_kind_free	免费游戏
+d_kind_app	程序
+d_kind_family	来自你的家庭
+d_protected	%1$d 个受 Steam 保护，无法解锁
+d_ach_all	全部
+d_ach_got	已获得
+d_ach_open	未获得
+d_ach_hidden	隐藏成就
+d_ach_none	这里没有成就
+d_tap_reveal	轻点以显示
+lv_title	锁定屏幕和灵动岛
+lv_on	电脑运行时显示实时活动
+lv_button	停止按钮
+lv_clock	下一款游戏的实时计时
+lv_hint	打开应用时开始，最长保留八小时。计时会自行走动；其他数字在 iOS 允许应用检查时更新，通常每小时几次。
+lv_sentence	%1$s 已完成百分之 %2$d，%4$d 款游戏中有 %3$d 款已完成。
+lv_left	大约还需 %1$s。
+lv_nothing	目前没有任何任务在运行。
+lv_old	截至 %1$s
+ios_haptic_strength	振动强度
+w_title	进度
+w_text	你的电脑进展如何，以及正在运行哪些游戏。
+w_choice	显示内容
+w_covers	显示封面
+w_open_once	打开一次应用即可填充小组件。
+w_no_group	这台 iPhone 的主屏幕小组件会保持空白：此应用副本签名时没有共享文件夹。实时活动、Siri 和控制中心仍可使用。
+w_group_ok	小组件已就绪：按住主屏幕的空白处并查找此应用。
+in_part	项目
+in_on	开启
+in_no_pc	尚未配对电脑。请先打开应用并配对。
+in_stop_all	全部停止
+in_stop_all_text	停止电脑上的游戏时间、成就和免费游戏包。
+in_switch_playtime	开启或关闭游戏时间
+in_switch_free	开启或关闭免费游戏包
+in_start_text	开始电脑上的游戏时间、成就或免费游戏包。
+in_start_sum	开始%1$s
+in_stop_text	停止电脑上的游戏时间、成就或免费游戏包。
+in_stop_sum	停止%1$s
+in_status	我的电脑进展如何？
+in_status_text	告诉你完成了多少、正在运行什么以及还需要多久。
+in_slots	设置同时运行的游戏数量
+in_slots_text	更改同时累计游戏时间的游戏数量。
+in_number	数量
+in_game	游戏
+in_open_game	打开游戏
+in_open_game_text	在应用中打开某款游戏的页面。
+in_start_playtime	开始游戏时间
+in_stop_playtime	停止游戏时间
+say_status	%1$s进展如何
+say_status2	%1$s的状态
+say_start	用%1$s开始游戏时间
+say_start2	启动%1$s
+say_stop	用%1$s停止游戏时间
+say_stop_all	用%1$s全部停止
+say_stop_all2	停止%1$s
+say_game	在%1$s中打开游戏
+lv_stop	全部停止
+in_start	开始
+in_stop	停止

@@ -10,18 +10,18 @@ from __future__ import annotations
 
 import queue
 import random
-import sys
 import threading
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, playlists, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
+from ..start_order import StartOrder, Step
 from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
@@ -37,6 +37,7 @@ from ..freepackages import FreeItem
 from ..headless import ACHIEVEMENTS, LOAD_KEYS, PLAYTIME, TICK_SECONDS, Engine, Options
 from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
+from ..phone_login import PhoneLogin
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
@@ -98,18 +99,28 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._schedule_first = False   # like the classic window: a schedule may start a run right away
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
+        self.login_busy = False        # set by the window while it reads or asks for the sign-in
+        self._start_order = StartOrder(settings, (
+            Step("login", lambda: self._emit("login_wanted", None), lambda: self.login_busy),
+            Step("catalog", self._maybe_start_catalog),
+            Step("profile", self.start_profile_scan)))
         self._active_since: Optional[float] = None
         self._accounts_init()
         self._total_text, self._total_for, self._total_until = EtaText(), (), 0.0
         self._lifecycle_init()
         self._catalog_init()
+        self.phone_login = PhoneLogin(
+            lambda: self.settings, lambda: self.t, lambda sid, secure, _user: self._emit("free_login", (sid, secure)),
+            folder=lambda: cfg.LOGIN_PROFILE_DIR, log=self.log, post=self.post, tell=self._phone_note,
+            waiting=lambda: self.free.status.waits_for_login, blocked=lambda: self.account_busy)
         self.free = FreeEngine(
             settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog,
-            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)))
+            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
+            login_needed=lambda: self.post(self.phone_login.needed))
         self._extras_init()
         self._pictures_init()
         self.steam_events = EventDesk(
@@ -123,6 +134,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._report_repairs()
         self._sync_secrets()
         self._sync_servers()
+        play_history.start_for(self.settings)
         self.free.start()
         next_tick = 0.0
         try:
@@ -156,6 +168,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     def _safely(self, fn: Callable[[], None]) -> None:
         """One broken action must not take the running games down with it."""
+        give_way.breathe()
         try:
             fn()
         except Exception as exc:  # noqa: BLE001
@@ -165,6 +178,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def _shutdown(self) -> None:
         self._stop_first()
         self._control_stop()
+        self.phone_login.stop()
         self.steam_events.stop(wait=5.0)
         self._accounts_shutdown()
         self.free.close(wait=5.0)
@@ -176,10 +190,12 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._stop_tick(now)
         if self.account_busy:       # everything ends, nothing begins
             self.steam_events.stop()
+            self.phone_login.stop()
             self._reap()
             self._reap_cards()
             self._accounts_tick()
             return
+        self._start_order.tick(self.games is not None and not self.loading and not self._want)
         super()._tick(now)
         self._lifecycle_tick(now)
         self._reap_cards()
@@ -234,17 +250,28 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
 
     def remote_status(self) -> dict:
-        return {**super().remote_status(), "free": self.free.remote_status(),
+        return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
                 "steam_events": self.steam_events.status()}
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        snap = super().remote_snapshot(appid)
+        snap.blocks["steam_events"] = self.steam_events.status()
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free":
             return remote_server.page(self.free.remote_rows(flt, query), offset, limit)
         return super().remote_list(list_name, flt, query, offset, limit)
 
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        return self.phone_login.answer(encrypted)
+
     def remote_action(self, action: str, body: dict) -> dict:
         if self.account_busy:
             return {"ok": False, "error": self.t("acc_busy")}
+        signed = self.phone_login.action(action, body.get("encrypted") is True)
+        if signed is not None:
+            return signed
         if action == "free_start" and not self.stop_event.is_set():
             why = self.start_free()
             if why in ("", "busy"):
@@ -277,6 +304,10 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             super()._check_steam(now)
 
     # -- library ----------------------------------------------------------------
+    def _family_catch_up(self) -> None:
+        if not self._start_order.holds("login") and not self.login_busy:
+            super()._family_catch_up()
+
     def _load_library(self, then=None, *, silent=False, achievements=None) -> None:
         if self.account_busy:
             return
@@ -296,7 +327,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._beat_column()
         self.free.forget_owned()
         self.free._changed()
-        self._catalog_library()
+        if not self._start_order.holds("profile"):    # v4.4.7: right after the start the overview comes first
+            self._catalog_library()
         self.store_pictures.refresh()
 
     # -- settings ---------------------------------------------------------------
@@ -317,6 +349,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("phone_login") for k in keys):
+            self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
         if any(k.startswith("morning_") for k in keys):
@@ -633,24 +667,27 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
+    login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
+    desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
+        self._give_way: list = []       # the links to Qt's loop, see start()
         self._asked: set[str] = set()       # views whose numbers are on the way
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login", "event_note"):
+            if kind in ("run", "free_notice", "free_login", "event_note", "desktop_note"):
                 {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
-                 "event_note": self.event_note}[kind].emit(*data)
+                 "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
-                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
+                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "morning": self.morning,
                  "stop": self.stop_state,
@@ -665,12 +702,16 @@ class Live(QObject):
 
     def start(self) -> None:
         if self._thread is None:
-            # Python lets a busy thread run on for 5 ms before the window gets its turn, several times per frame.
-            sys.setswitchinterval(0.0001)
+            loop = QAbstractEventDispatcher.instance()
+            self._give_way = [loop.awake.connect(give_way.window_works), loop.aboutToBlock.connect(give_way.window_rests)]
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
     def stop(self, wait: float = 0.0) -> None:
+        for link in self._give_way:         # nothing of Python may hang on Qt's loop when the process ends
+            QObject.disconnect(link)
+        self._give_way = []
+        give_way.window_rests()
         self.engine.request_stop()
         if self._thread is not None and wait > 0:
             self._thread.join(timeout=wait)
