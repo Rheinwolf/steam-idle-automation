@@ -10,7 +10,7 @@ Both programs share one version number and come in the same release. A version t
 - **Your PC's personnel file:** the *Year in review* button on the statistics page opens a file with five pages: Time card, Shifts, Duties, Awards, Reference. Every page can be saved as a picture.
 - **Only what is proven:** it counts recorded runs and the unlock times from Steam, estimates nothing and says from which day on there are data. On the first start it reads older runs from the program's own log. With several Steam accounts it leaves that out, because the log does not say whose run it was.
 - **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
-- **Tests:** +32 (`tests/test_play_history.py`, `tests/test_qt_review.py`)
+- **Tests:** +36 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
 
 ## [4.2.6] – 2026-12-22
 

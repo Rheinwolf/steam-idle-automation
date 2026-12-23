@@ -10,7 +10,7 @@ import datetime as _dt
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable, Mapping, Optional
+from typing import Any, Iterable, Mapping, Optional
 
 from . import play_history as ph
 
@@ -166,10 +166,15 @@ def load(folder: Path, account: str) -> ph.History:
     return ph.load(folder, account)
 
 
-def season(today: _dt.date) -> Optional[int]:
+def season(today: Optional[_dt.date] = None) -> Optional[int]:
     """The year to look back on from 27 December to 15 January."""
     if today.month == 12 and today.day >= 27:
         return today.year
     if today.month == 1 and today.day <= 15:
         return today.year - 1
     return None
+
+
+def reminder_year(settings: Any, today: Optional[_dt.date] = None) -> Optional[int]:
+    """The year to point at around New Year; ``None``: no line now."""
+    return season(today or _dt.date.today()) if options_from(settings)["review_remind"] else None

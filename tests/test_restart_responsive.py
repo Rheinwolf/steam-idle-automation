@@ -160,8 +160,11 @@ class RestartWindowTests(unittest.TestCase):
         app._free_scan_complete = True
         batches = []
 
+        looked = threading.Event()      # the first batch lasts until the test has seen it at work
+
         def batch(*_a, **_kw):
             batches.append(time.time())
+            looked.wait(10)
             return app_module.BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
 
         def spin(check) -> bool:
@@ -177,6 +180,7 @@ class RestartWindowTests(unittest.TestCase):
                 mock.patch.object(app, "_refresh_store_userdata"):
             app.on_start_pipeline()
             self.assertTrue(app._tied_up())                 # packages are being added: wait a moment
+            looked.set()
             self.assertTrue(spin(lambda: app._free_rest))
             self.assertFalse(app._tied_up())                # Steam's limit: the good moment
             note = handoff.read_free_note(app._restart_extra())

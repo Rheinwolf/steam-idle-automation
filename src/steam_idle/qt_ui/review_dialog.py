@@ -259,10 +259,8 @@ class ReviewDialog(ToolDialog):
 
 def reminder(t, settings, today: Optional[_dt.date] = None) -> str:
     """The line on the statistics page around New Year, else ""."""
-    year = idle_review.season(today or _dt.date.today())
-    if year is None or not idle_review.options_from(settings)["review_remind"]:
-        return ""
-    return mnemonic_safe(plain(t("rv_remind_line", year=year)))
+    year = idle_review.reminder_year(settings, today)
+    return "" if year is None else mnemonic_safe(plain(t("rv_remind_line", year=year)))
 
 
 def open_review(win) -> None:
