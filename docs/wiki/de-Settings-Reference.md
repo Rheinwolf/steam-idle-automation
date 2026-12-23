@@ -299,6 +299,20 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_alarm_loud` | aus | Der Offline-Alarm darf auch dann klingeln |
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
+| `phone_login` (4.4.6) | an | Steam-Anmeldung übers Handy: Anmelden übers Handy erlauben |
+| `phone_login_keep` | an | Diese Anmeldung verschlüsselt merken und selbst erneuern |
+| `phone_login_notify` | an | Dem Handy Bescheid geben, wenn eine Anmeldung nötig ist |
+| `phone_login_minutes` | 5 | Auf die Bestätigung warten (Minuten) (1–30) |
+| `phone_login_name` | – | Name, den Steam für diesen PC zeigt (leer = automatisch) |
+| `morning_enabled` (4.3.9) | an | Guten-Morgen-Bericht: Bericht schicken |
+| `morning_hour` / `morning_minute` | 8 / 0 | Stunde (0–23) / Minute (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | An diesen Tagen |
+| `morning_late_hours` | 6 | PC war aus: noch so viele Stunden später schicken (0 = nur pünktlich) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Was drinsteht: `hours` = Gespielte Stunden, `games` = Spiele mit den meisten Stunden, `free` = Neue Gratis-Spiele, `ach` = Neue Achievements, `errors` = Fehler, `now` = Was gerade läuft, `total` = Gesamte Spielzeit, `joke` = Ein Spruch zum Schluss |
+| `morning_top` | 3 | Höchstens so viele Namen pro Zeile |
+| `morning_skip_empty` | aus | Nichts schicken, wenn nichts passiert ist |
+| `morning_phone` / `morning_desktop` | an / aus | Meldung aufs Handy / Meldung auf diesem PC |
+| `morning_push_names` | aus | Spielnamen auch über den fremden Push-Server (ntfy) schicken |
 
 ## KI-Assistenten (MCP)
 | Schlüssel | Standard | Bedeutung |

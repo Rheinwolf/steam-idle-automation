@@ -30,7 +30,9 @@ import 'accounts_card.dart';
 import 'core/account_switch.dart';
 import 'core/event_helper.dart';
 import 'events_card.dart';
+import 'morning_card.dart';
 import 'core/game_cheats.dart';
+import 'core/morning_report.dart';
 import 'core/other_device.dart';
 import 'core/safe_store.dart';
 import 'core/steam_paths.dart';
@@ -51,6 +53,7 @@ import 'core/game_facts.dart';
 import 'core/game_facts_texts.dart';
 import 'core/protondb.dart';
 import 'core/price_target.dart';
+import 'core/problems.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
 import 'core/licence.dart';
@@ -132,7 +135,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.3.8';
+const String kAppVersion = '4.3.9';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -596,6 +599,21 @@ class _PreviewShellState extends State<PreviewShell>
     },
     blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
   );
+  // v4.3.9: good-morning report
+  late final MorningDesk _morning = MorningDesk(
+    diary: MrDiary(() => _dataDir),
+    account: () => MorningDesk.accountOf(_userConfig.freeSteamLoginSecure, _userConfig.steamId),
+    measure: _morningNow,
+    log: (text) => _addLog('☕ $text', tag: 'morning'),
+    desktop: (title, text) => _showToast('☕ $title\n$text'),
+    // The own phone app hears everything, the push server only what it may know.
+    phone: (title, text, push) {
+      _remote?.feed.emit('notice', {'title': title, 'text': text});
+      _phonePush.send('morning', title, push);
+    },
+    busy: () => _loadingSteam,
+    blocked: () => _accBusy || _disposed || !mounted,
+  );
   // v4.3.1: messages that reach the phone even when its app is closed
   late final PhonePush _phonePush = PhonePush(
     status: remoteStatus,
@@ -889,6 +907,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (_usingRealSteam) {
         unawaited(_events.tick());
         unawaited(_tripwire.tick());
+        unawaited(_morning.tick());
       }
     });
     unawaited(CheatDefinitions.load().then((d) {
@@ -1172,6 +1191,19 @@ class _PreviewShellState extends State<PreviewShell>
         'ach_total': g.achTotal,
         'ach_tab': RunControl.achievementTabOf(g),
       };
+
+  /// v4.3.9: this moment in numbers, for the good-morning report.
+  MrNow _morningNow() => MrNow(
+        games: !_usingRealSteam
+            ? null
+            : {
+                for (final g in _games)
+                  g.appid: MrGame(g.name, g.playtimeMinutes, g.achTotal < 0 ? null : g.achUnlocked),
+              },
+        running: _takeover['playtime'] ?? _workerMgr.runningAppIdsForOwner('idle').length,
+        unlocking: _takeover['achievements'] ?? _workerMgr.runningAppIdsForOwner('achievements').length,
+        waiting: _games.where((g) => g.isOpen && g.state != GameRunState.running).length,
+      );
 
   @override
   Map<String, dynamic> remoteStatus() {
@@ -3489,6 +3521,7 @@ class _PreviewShellState extends State<PreviewShell>
     _live.close();
     _events.dispose();
     _phoneLogin.stop();
+    _morning.dispose();
     unawaited(_phonePush.close(update: _closingForUpdate).whenComplete(_phonePush.dispose));
     _tripwire.dispose();
     _cacheTimer?.cancel();
@@ -8674,6 +8707,7 @@ class _PreviewShellState extends State<PreviewShell>
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
+          _morning.setOptions(userState.config.morning ?? MrOptions.defaults);
           _phonePush.setOptions(userState.config.push);
           _phoneLogin.setOptions(userState.config.phoneLogin);
           _tripwire.setOptions(userState.config.tripwire);
@@ -8826,12 +8860,14 @@ class _PreviewShellState extends State<PreviewShell>
           }
         }
       } else {
+        if (_usingRealSteam) Problems.note(Problems.library);
         setState(() => _loadingSteam = false);
         if (!silentIfEmpty) {
           _showToast(tr('ℹ️ Keine lokale Steam-Bibliothek gefunden – Demo aktiv.'));
         }
       }
     } catch (_) {
+      Problems.note(Problems.library);
       if (mounted) setState(() => _loadingSteam = false);
     }
   }
@@ -9026,6 +9062,9 @@ class _PreviewShellState extends State<PreviewShell>
       // before the slot is refilled, or the same game would start again
       status = _licenceRefused(appid) ? 'stopped' : 'error';
       if (status == 'error' && owner == 'achievements') _achLastError[appid] = licT('fam_hold_no_licence');
+    }
+    if (status == 'error') {
+      Problems.note(Problems.game, _games.where((g) => g.appid == appid).firstOrNull?.name ?? '$appid');
     }
     if (status != 'running') _shareStopping.remove(appid);
     // A finished/failed worker frees a slot: refill it right away (the
@@ -10272,6 +10311,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       DebugLogger.instance.warn('free', 'Free Packages wait for a new Steam sign-in');
       _phoneLogin.needed();
+      Problems.note(Problems.login);
       _showToast(paused);
       final back = await waitForLogin(
         dead: dead,
@@ -17781,6 +17821,18 @@ class _PreviewShellState extends State<PreviewShell>
                 _saveUiPref({...o, 'ladder_key': _ladderKeyCtrl.text.trim()});
               },
               openUrl: _openWebUrl,
+            ),
+          ]),
+          // Card 22 (v4.3.9): good-morning report
+          _settingsCard(p, '☕ ${mrT('mr_title')}', [
+            MorningCard(
+              key: ValueKey('morning_card_$_accGen'),
+              palette: p,
+              desk: _morning,
+              onOptions: (patch) {
+                _morning.setOptions(_morning.options.patched(patch));
+                _saveUiPref(_morning.options.toConfig());
+              },
             ),
           ]),
           ]),

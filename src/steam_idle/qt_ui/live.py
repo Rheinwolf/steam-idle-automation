@@ -318,6 +318,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
+        if any(k.startswith("morning_") for k in keys):
+            self.morning.options_changed()
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -626,6 +628,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
+    morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -643,7 +646,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
-                 "tripwire": self.tripwire,
+                 "tripwire": self.tripwire, "morning": self.morning,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

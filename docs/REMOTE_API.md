@@ -46,6 +46,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
 | GET | `/api/v1/events?since=N` | ✔ | events after sequence number `N` |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
+| GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -70,7 +71,8 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
   "achievements": {"running": false, "standby": false, "paused": "", "slots": 4, "active": 0, "open_games": 12,
                    "unlocked": 3400, "total": 5100, "eta": "–", "eta_sub": ""},
   "free": {"running": false, "available": true, "waiting": 0, "claimed": 120, "skipped": 3,
-           "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null},
+           "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null,
+           "login": "ok"},
   "active": [{"appid": 440, "name": "Team Fortress 2", "mode": "playtime", "state": "running",
               "hours": 25.4, "target_hours": 26.0, "progress": 0.97,
               "ach_unlocked": 0, "ach_total": -1, "ach_tab": "open"}]
@@ -106,6 +108,22 @@ Announced as `push` in `capabilities` (4.3.1). A phone app installed with Sidelo
 - The channel is a secret like a password. Without encryption `topic` and `subscribe` are empty and `encrypted` is `false`.
 - `subscribe` opens the channel in the ntfy app on Android. On the iPhone the name has to be pasted.
 - Actions: `push_on` (makes a channel if there is none), `push_off`, `push_test`.
+
+### `GET /api/v1/steam_login`
+
+Announced as `steam_login` in `capabilities` (4.4.6). The PC starts Steam's own QR sign-in and hands its link to the phone, which opens it in the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
+
+```json
+{"enabled": true, "encrypted": true, "login": "running", "state": "code", "url": "https://s.team/q/1/1234567890",
+ "device": "Steam Idle Automation (GAMING-PC)", "seconds_left": 287, "text": ""}
+```
+
+- `login` is also in `status.free.login`: `off` (switched off, or the server mode), `ok`, `none` (not signed in), `needed` (Free Packages is waiting for it) or `running`.
+- `state`: `idle`, `starting`, `code` (waiting for the approval), `scanned`, `offline` (the PC cannot reach Steam and keeps trying), `finishing`, `done` or `failed`. `text` then holds the result in the language of the PC program.
+- `url` changes about every 20 seconds, so ask every 2 seconds. Without encryption it stays empty and starting is refused. Open it only if it matches `https://s.team/q/<number>/<number>`, and only in the Steam app, never in a browser.
+- `device` is the name the Steam app shows. Show it, so that nobody approves a sign-in somebody else has started.
+- Actions: `steam_login_start`, `steam_login_cancel`.
+- The link is never written to the log and never sent as an event or through ntfy. When a sign-in is needed, the phone only gets a `notice` without a link.
 
 ### `GET /api/v1/events?since=N`
 
