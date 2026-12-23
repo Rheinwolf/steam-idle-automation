@@ -37,6 +37,7 @@ CAPABILITIES = (
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "otp", "discover",
+    "push", "action:push_on", "action:push_off", "action:push_test",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
@@ -565,6 +566,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # Lets a phone that was paired by typing learn the secret for later renewals.
                 self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "",
                                  "secret": server.pair_secret if server.tls else ""})
+            elif method == "GET" and endpoint == "push" and hasattr(bridge, "remote_push"):
+                # v4.3.1: the channel name of the push messages is a secret, so it needs the encrypted line.
+                self._json(200, bridge.remote_push(server.encrypted))
             elif method == "GET" and endpoint == "events":
                 self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
             elif method == "GET" and endpoint == "log":
@@ -641,3 +645,6 @@ class UiThreadBridge:
 
     def remote_action(self, action: str, body: dict) -> dict:
         return self._call(lambda: self.inner.remote_action(action, body))
+
+    def remote_push(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_push(encrypted))

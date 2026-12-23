@@ -150,6 +150,20 @@ def _centered(w: int, h: int, m: Monitor, min_w: int, min_h: int) -> tuple[int, 
     return ax + (aw - w) // 2, ay + (ah - h) // 3, w, h
 
 
+def follow_monitor(normal: tuple[int, int, int, int], now: tuple[int, int, int, int],
+                   monitors: list[Monitor]) -> tuple[int, int, int, int]:
+    """The normal rectangle to remember for a maximized or fullscreen window (v4.2.9).
+
+    The window may have been moved to another monitor while it was maximized
+    (Win+Shift+arrow): the rectangle goes along, or it would open on the old one.
+    """
+    source, target = monitor_of(*normal, monitors), monitor_of(*now, monitors)
+    if target is None or target is source:
+        return normal
+    ox, oy = (normal[0] - source.x, normal[1] - source.y) if source is not None else (40, 40)
+    return _fit_into(target.x + ox, target.y + oy, normal[2], normal[3], target.work, 0, 0)
+
+
 def restore_rect(saved: WindowState, monitors: list[Monitor], min_w: int = 640,
                  min_h: int = 480) -> tuple[tuple[int, int, int, int], Monitor, str]:
     """Where to put the window now. Returns ((x, y, w, h), monitor, how).
@@ -237,6 +251,30 @@ def on_other_monitor(root: Any, rect: tuple[int, int, int, int]) -> bool:
         return bool(want and have and want != have)
     except Exception:  # noqa: BLE001 - only a check, the window stays usable
         return False
+
+
+def minimized_from_maximized(root: Any) -> Optional[bool]:
+    """Windows: will the minimized window of ``root`` come back maximized? None = cannot tell."""
+    if sys.platform != "win32":
+        return None
+    try:  # pragma: no cover - Windows only
+        import ctypes
+        from ctypes import wintypes
+
+        class WINDOWPLACEMENT(ctypes.Structure):
+            _fields_ = [("length", wintypes.UINT), ("flags", wintypes.UINT), ("showCmd", wintypes.UINT),
+                        ("ptMinPosition", wintypes.POINT), ("ptMaxPosition", wintypes.POINT),
+                        ("rcNormalPosition", wintypes.RECT)]
+
+        get = ctypes.WinDLL("user32").GetWindowPlacement
+        get.argtypes = [wintypes.HWND, ctypes.POINTER(WINDOWPLACEMENT)]
+        get.restype = wintypes.BOOL
+        place = WINDOWPLACEMENT(length=ctypes.sizeof(WINDOWPLACEMENT))
+        if not get(int(root.wm_frame(), 16), ctypes.byref(place)) or place.showCmd != 2:  # SW_SHOWMINIMIZED
+            return None
+        return bool(place.flags & 2)    # WPF_RESTORETOMAXIMIZED
+    except Exception:  # noqa: BLE001 - then the last state we saw counts
+        return None
 
 
 # -- file --------------------------------------------------------------------

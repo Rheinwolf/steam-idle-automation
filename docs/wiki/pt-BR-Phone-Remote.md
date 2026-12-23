@@ -60,6 +60,20 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Ajustes → Visual** escolhe o estilo (automático, Liquid Glass, vidro fosco, cartões sólidos), vidro transparente ou normal, cor de destaque, fundo (aurora, degradê, capa de jogo, liso), escuro/claro e vibração. **Avançado** abre raio, espaçamento, fusão, barra de abas e de status (iOS 26), capas, anel ou barra, atualização, tamanho do registro e *perguntar antes de parar*. Os valores recomendados estão marcados.
 - O ícone segue a tela de início: claro, escuro, colorido e, no iOS 26, vidro transparente ou colorido. iPhones abaixo do iOS 17 podem usar a versão Flutter clássica (`…-iOS-Flutter-classic.ipa` no ZIP All-Files).
 
+## Push no celular (4.3.1)
+
+Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.
+
+1. Instale o app gratuito ntfy no celular (App Store ou Google Play).
+2. Toque em + e digite o nome do canal abaixo.
+3. Envie um teste.
+
+- **Como funciona:** a Apple não permite push em apps instalados com o Sideloadly, por isso o app gratuito *ntfy* (iPhone e Android) recebe as mensagens. Ative, digite o canal privado uma vez no ntfy e envie um teste.
+- **Alarme quando o PC se cala:** se o PC travar ou ficar sem energia ou internet, o celular toca após 30 minutos (ajustável). O alarme fica pronto no servidor, e o PC vai adiando enquanto estiver vivo.
+- **Também pelo celular:** os apps móveis têm uma nova seção que ativa o push, mostra e copia o canal e envia um teste.
+- **Você decide:** desativado por padrão, porque as mensagens passam pelo servidor ntfy. Dá para ajustar o que é avisado, horas de silêncio, agrupamento, importância, limite diário, servidor próprio e mais, também no modo servidor sem janela.
+- O ntfy.sh limita as mensagens por endereço de internet e dia. Atrás de uma VPN, você divide esse limite com estranhos. Com uma conta ntfy gratuita e o token dela, você tem a sua própria cota.
+
 ## Fora de casa
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.

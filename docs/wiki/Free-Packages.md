@@ -26,6 +26,14 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
 - **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
 
+### New free packages live from Steam (4.2.7)
+
+- **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
+- **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.
+- **Free, but not out yet:** such packages are remembered and added once they are released. What was missed while the program was closed is made up for at the next start.
+- **The Steam catalog stays fresh too:** the same list names every game, DLC and demo that has just changed. With the Steam catalog switched on, the program looks them up in the Store and writes the answers straight into the cache: price, discount, release date, reviews, new titles. The regular catalog update stays on for what Steam's list no longer covers.
+- **You decide:** nine options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
+
 ## Checks before claiming (3.0.5)
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.

@@ -10,6 +10,37 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +24 (`tests/test_rank_hunter.py`)
 
+## [4.3.1] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Corrigido – A janela fica no seu monitor
+- **Após uma atualização com a janela minimizada:** uma janela pequena podia abrir depois no monitor principal. Agora ela é colocada no lugar antes de ser minimizada.
+- **Movida ou oculta:** uma janela maximizada movida para outro monitor com Win + Shift + seta abre lá na próxima vez, e uma janela oculta ao lado do relógio mantém seu último lugar.
+- **Testes:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

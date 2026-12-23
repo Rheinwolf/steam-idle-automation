@@ -10,6 +10,37 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +24 (`tests/test_rank_hunter.py`)
 
+## [4.3.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Corregido – La ventana se queda en su monitor
+- **Tras una actualización con la ventana minimizada:** una ventana pequeña podía abrirse después en el monitor principal. Ahora se coloca en su sitio antes de minimizarse.
+- **Movida u oculta:** una ventana maximizada que se movió a otro monitor con Win + Mayús + flecha se abre allí la próxima vez, y una ventana oculta junto al reloj conserva su último sitio.
+- **Pruebas:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

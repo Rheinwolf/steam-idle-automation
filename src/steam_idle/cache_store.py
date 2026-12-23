@@ -389,6 +389,37 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
     return len(gone) + len(changed)
 
 
+def save_entries(path: Path, part: str, entries: dict[Any, Any]) -> bool:
+    """v4.2.7: write only these ``entries`` of the big map ``part``; everything else stays (Flutter: saveEntries).
+
+    False when the document is not stored that way (missing or still small): then :func:`save` all of it.
+    """
+    folder, doc = _split(path)
+    rows = {(part, str(k)): _dumps(v) for k, v in entries.items()}
+    try:
+        with _lock:
+            conn = _connect(folder)
+            mark = conn.execute("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", (doc, part)).fetchone()
+            if mark is None or json.loads(mark[0]) != {"__map__": True}:
+                return False
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                conn.executemany("INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)",
+                                 [(doc, p, k, v) for (p, k), v in rows.items()])
+                conn.execute("INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)", (doc, time.time()))
+                conn.execute("COMMIT")
+            except sqlite3.Error:
+                conn.execute("ROLLBACK")
+                raise
+            known = _rows.get((_folder_key(folder), doc))
+            if known is not None:
+                known.update(rows)
+            _checkpoint(conn, "PASSIVE")
+            return True
+    except sqlite3.Error as exc:
+        raise OSError(f"cache database: {exc}") from exc
+
+
 def _checkpoint(conn: sqlite3.Connection, mode: str) -> None:
     """v3.7.7: move the write-ahead log into steam_cache.db right away, so other programs
     (DB Browser for SQLite …) see the data in the file itself, not only in steam_cache.db-wal."""

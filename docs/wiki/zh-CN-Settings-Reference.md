@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | `update_mode` = `off`: 仍然检查新版本，但只通知我 |
 | `update_mode` | `load` | 自动更新: `off` = 关闭, `load` = 仅下载，准备好后通知我（推荐）, `auto` = 自动安装，正在运行的游戏继续运行 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 程序启动时检查更新 / 运行期间检查更新: `every` = 按固定间隔反复检查（推荐）, `clock` = 在固定时间 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 程序启动时检查更新 / 运行期间检查更新: `every` = 按固定间隔反复检查（推荐）, `push` = 新版本一发布就通知（推送） (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 检查间隔 (1–999) / 单位: `minutes` = 分钟, `hours` = 小时, `days` = 天, `weeks` = 周, `months` = 个月（30天） (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 日期: `any` = 每天, `mon` = 星期一, `tue` = 星期二, `wed` = 星期三, `thu` = 星期四, `fri` = 星期五, `sat` = 星期六, `sun` = 星期日 / 时（0–23） / 分（0–59） (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 推送：为保险起见仍每隔多久检查（小时） / 推送：收到消息后随机等待，最多（秒） (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合适的时机: `unused` = 我有一段时间没使用本程序时（推荐）, `away` = 电脑前没有人时（无鼠标和键盘操作）, `no_games` = 此处没有游戏运行时, `start` = 仅在程序启动后不久, `now` = 下载完成后立即 / 闲置多久后安装（分钟） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 仅在一天中的特定时段安装 / 从（时，0–23） / 到（时，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / “稍后”表示：多久后再试（小时） / 安装后告诉我装了什么 (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
+| `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
@@ -196,6 +197,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 关 / 开 | Steam 语言编号；`any` 或 `all`、仅完整配音、保留没有信息的条目 |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | 开 / 0 | 你玩游戏时暂停领取；关闭游戏后额外等待的分钟数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 开 | 监视器 |
+| `free_live` / `free_live_minutes` | 开 / 5 | 读取 Steam 的变更列表；两次查看之间的分钟数（1–1440） |
+| `free_live_first` / `free_live_tell` | all / all | 哪些排到最前 / 哪些要通知：`all`、`timed`（仅有截止日期的）、`off` |
+| `free_live_claim` | 关 | 即使 Free Packages 未运行，也立即添加新发现 |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 开 / 6 / 30 | 记住尚未发行的包；每 … 小时重新查看；… 天后忘记 |
+| `free_live_catalog` | 开 | 把已变更的游戏写入 Steam 目录（需要 `catalog_cache`） |
 | `pipeline_loop` | 开 | 连续循环:冷却后领取下一批(其余流水线步骤已在 3.4.8 中移除) |
 
 ## 工具
@@ -240,6 +246,18 @@
 | `remote_port` | 8765 | 端口 |
 | `remote_tls` | 开 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 证书更新 |
+| `push_enabled` (4.3.1) | 关 | 向手机发送消息 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `notice` = Steam 活动（特卖、贴纸、日期）, `offline` = 警报：电脑无法连接, `started` = 有任务启动 |
+| `push_topic` | – | 私人频道（像密码一样保密） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 服务器 / 访问令牌（可选） |
+| `push_offline_minutes` / `push_offline_running` | 30 / 开 | 离线警报延迟（分钟） / 仅在有任务运行时发出离线警报 |
+| `push_names` / `push_pc_name` | 开 / 关 | 写出游戏名称 / 写出这台电脑的名称 |
+| `push_collect_minutes` | 5 | 汇总已完成的游戏（分钟，0 = 立即通知） |
+| `push_priority` | 3 | 重要程度（1 = 无声音，5 = 紧急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
+| `push_day_max` | 100 | 每天最多消息数 |
+| `push_click` | 开 | 点按消息会打开我们的手机应用 |
 
 ## AI 助手（MCP）
 | 键 | 默认值 | 含义 |

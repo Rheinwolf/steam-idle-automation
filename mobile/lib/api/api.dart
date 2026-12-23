@@ -138,6 +138,9 @@ class Api {
     return (j['lines'] is List ? j['lines'] as List : const []).map((e) => '$e').toList();
   }
 
+  /// State and channel of the push messages (PC v4.3.1+).
+  Future<PushInfo> push() async => PushInfo.fromJson(await _call('GET', 'push'));
+
   Future<EventPage> events(int since) async => EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}'));
 
   /// Runs a command. Returns the PC's (translated) message; a refusal throws [ServerError].

@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls,
+               control, family, licence, other_device, phone_push, play_detect, price_target, refund_guard, remote_server, remote_tls,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -134,6 +134,10 @@ class Engine(RankMixin):
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
         self.control: Optional[control.ControlServer] = None
+        self._handing_over = False      # ends for another version that carries on
+        self.phone_push = phone_push.PhonePush(
+            lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
+            lambda: cfg.DATA_DIR)
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -152,6 +156,7 @@ class Engine(RankMixin):
         self._retarget()
         self._next_schedule = 0.0
         self._sync_servers()
+        self.phone_push.options_changed()
 
     def _store(self, **values: Any) -> None:
         """Save single settings without writing this run's overrides into config.json."""
@@ -165,10 +170,15 @@ class Engine(RankMixin):
         except (OSError, RuntimeError) as exc:
             self.log(f"Settings could not be saved: {exc.__class__.__name__}", LVL_WARN)
 
+    def _push_save(self, **values: Any) -> None:
+        self._store(**values)
+        self._sync_secrets()
+
     def _sync_secrets(self) -> None:
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
-                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.ladder_key])
+                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.push_topic, s.push_token,
+                                  s.ladder_key])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -233,6 +243,7 @@ class Engine(RankMixin):
         self.log("Stopping: closing the running games cleanly …")
         # The game stop can take some seconds; do both runs at the same time.
         threads = [threading.Thread(target=r.stop, daemon=True) for r in self.runners.values()]
+        threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
         for th in threads:
             th.start()
         for th in threads:
@@ -256,6 +267,7 @@ class Engine(RankMixin):
         self._check_schedule(now)
         self._check_own_play(now)
         self._check_other_device(now)
+        self.phone_push.tick(now)
         self._rank_tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
@@ -992,10 +1004,16 @@ class Engine(RankMixin):
     def remote_log(self, n: int) -> list[str]:
         return list(reversed(list(self.lines)[-n:]))
 
+    def remote_push(self, encrypted: bool) -> dict:
+        return self.phone_push.answer(encrypted)
+
     def remote_action(self, action: str, body: dict) -> dict:
         t = self.t
         if self.stop_event.is_set():
             return {"ok": False, "error": "closing"}
+        pushed = self.phone_push.action(action)
+        if pushed is not None:
+            return pushed
         if action in ("playtime_start", "achievements_start"):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:
