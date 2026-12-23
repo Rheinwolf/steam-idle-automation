@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [1.9.2] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
 ## [1.9.1] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

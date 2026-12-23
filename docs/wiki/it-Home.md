@@ -17,6 +17,7 @@ Pensalo come un sostituto educato: occupa il posto del gioco perché l'orologio 
 | riscattare giochi e licenze gratis | [Free Packages](it-Free-Packages) |
 | usare carte, lista desideri, chiavi, salvataggi, spazio su disco … | [Strumenti extra](it-Extra-Tools) |
 | controllare il PC dal telefono | [Telecomando dal telefono](it-Phone-Remote) |
+| vedere lo stato dell'idle sul mio Steam Deck | [Steam Deck](it-Phone-Remote#steam-deck-435) |
 | interrogare o controllare il programma da un'app di IA (Claude, ChatGPT …) | [Assistenti IA (MCP)](it-AI-Assistants) |
 | usare comandi o eseguirlo senza finestra su un server | [Riga di comando e modalità server](it-Command-Line-and-Server) |
 | cercare un'impostazione | [Riferimento impostazioni](it-Settings-Reference) |

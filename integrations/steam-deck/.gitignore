@@ -1,0 +1,4 @@
+node_modules/
+preview/out/
+# the built plugin belongs into the repository: the release packs it without npm
+!dist/

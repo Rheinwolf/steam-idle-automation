@@ -308,6 +308,7 @@ steam-idle serve playtime
 | 1.8.9 | Mercado de cartas: maior ordem de compra, preços novos para as próprias ofertas, criar e abrir pacotes de cartas, login da comunidade reparado | ✅ |
 | 1.9.0 | Duração, Steam Deck e ProtonDB na busca da loja e nas regras de coleções, modelos “Dominados” e “Abandonados” | ✅ |
 | 1.9.1 | As insígnias mostram quais cartas que faltam o bot do SteamCardExchange tem em estoque, com link (nenhuma proposta de troca é enviada) | ✅ |
+| 1.9.2 | Steam Deck: um plugin do Decky mostra o status do idle no Modo de Jogo e inicia ou para o PC | ✅ |
 
 ## Comunidade
 

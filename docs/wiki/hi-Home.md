@@ -17,6 +17,7 @@ Steam Idle Automation **आपकी अपनी** Steam लाइब्रे�
 | मुफ़्त गेम और लाइसेंस लेना | [Free Packages](hi-Free-Packages) |
 | कार्ड, विशलिस्ट, कुंजियाँ, सेवगेम, डिस्क स्पेस … इस्तेमाल करना | [अतिरिक्त टूल](hi-Extra-Tools) |
 | फ़ोन से PC चलाना | [फ़ोन रिमोट](hi-Phone-Remote) |
+| अपने Steam Deck पर आइडल स्थिति देखना | [Steam Deck](hi-Phone-Remote#steam-deck-435) |
 | किसी AI ऐप (Claude, ChatGPT …) से प्रोग्राम से पूछना या उसे चलाना | [AI असिस्टेंट (MCP)](hi-AI-Assistants) |
 | कमांड लिखना या प्रोग्राम को सर्वर पर बिना विंडो चलाना | [कमांड लाइन और सर्वर मोड](hi-Command-Line-and-Server) |
 | कोई एक सेटिंग देखना | [सेटिंग्स संदर्भ](hi-Settings-Reference) |

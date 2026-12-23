@@ -17,6 +17,7 @@ Steam Idle Automation は**あなた自身の** Steam ライブラリを巡回�
 | 無料のゲームやライセンスを受け取る | [Free Packages](ja-Free-Packages) |
 | カード、ウィッシュリスト、キー、セーブデータ、ディスク容量 … を使う | [追加ツール](ja-Extra-Tools) |
 | スマホから PC を操作する | [スマホリモコン](ja-Phone-Remote) |
+| Steam Deck で放置状況を見る | [Steam Deck](ja-Phone-Remote#steam-deck-435) |
 | AIアプリ（Claude、ChatGPT …）からプログラムに質問・操作する | [AIアシスタント（MCP）](ja-AI-Assistants) |
 | コマンドで操作する、またはサーバーでウィンドウなしで動かす | [コマンドラインとサーバーモード](ja-Command-Line-and-Server) |
 | 1 つの設定を調べる | [設定リファレンス](ja-Settings-Reference) |

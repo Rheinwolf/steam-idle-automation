@@ -17,6 +17,7 @@ Imaginez un remplaçant poli : il occupe la place du jeu pour que l'horloge tour
 | récupérer des jeux et licences gratuits | [Free Packages](fr-Free-Packages) |
 | utiliser cartes, liste de souhaits, clés, sauvegardes, espace disque … | [Outils supplémentaires](fr-Extra-Tools) |
 | piloter le PC depuis mon téléphone | [Télécommande mobile](fr-Phone-Remote) |
+| voir l'état de l'idle sur mon Steam Deck | [Steam Deck](fr-Phone-Remote#steam-deck-435) |
 | interroger ou piloter le programme depuis une appli d'IA (Claude, ChatGPT …) | [Assistants IA (MCP)](fr-AI-Assistants) |
 | utiliser des commandes ou faire tourner le programme sans fenêtre sur un serveur | [Ligne de commande et mode serveur](fr-Command-Line-and-Server) |
 | chercher un réglage | [Référence des réglages](fr-Settings-Reference) |

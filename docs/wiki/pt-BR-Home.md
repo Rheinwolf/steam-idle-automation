@@ -17,6 +17,7 @@ Pense num substituto educado: ele ocupa o lugar do jogo para o relógio continua
 | resgatar jogos e licenças grátis | [Free Packages](pt-BR-Free-Packages) |
 | usar cartas, lista de desejos, chaves, saves, espaço em disco … | [Ferramentas extras](pt-BR-Extra-Tools) |
 | controlar o PC pelo celular | [Controle pelo celular](pt-BR-Phone-Remote) |
+| ver o status do idle no meu Steam Deck | [Steam Deck](pt-BR-Phone-Remote#steam-deck-435) |
 | perguntar ou controlar o programa a partir de um app de IA (Claude, ChatGPT …) | [Assistentes de IA (MCP)](pt-BR-AI-Assistants) |
 | usar comandos ou rodar sem janela em um servidor | [Linha de comando e modo servidor](pt-BR-Command-Line-and-Server) |
 | consultar uma configuração | [Referência de configurações](pt-BR-Settings-Reference) |

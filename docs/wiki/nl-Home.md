@@ -17,6 +17,7 @@ Zie het als een beleefde plaatsvervanger: hij bezet de stoel van de game zodat d
 | gratis games en licenties claimen | [Free Packages](nl-Free-Packages) |
 | kaarten, verlanglijst, keys, savegames, schijfruimte … gebruiken | [Extra hulpmiddelen](nl-Extra-Tools) |
 | de pc vanaf mijn telefoon bedienen | [Telefoonbediening](nl-Phone-Remote) |
+| de idle-status op mijn Steam Deck zien | [Steam Deck](nl-Phone-Remote#steam-deck-435) |
 | het programma vanuit een AI-app bevragen of besturen (Claude, ChatGPT …) | [AI-assistenten (MCP)](nl-AI-Assistants) |
 | opdrachten typen of het zonder venster op een server draaien | [Opdrachtregel en servermodus](nl-Command-Line-and-Server) |
 | een instelling opzoeken | [Instellingen-overzicht](nl-Settings-Reference) |
