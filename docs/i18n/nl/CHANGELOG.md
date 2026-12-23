@@ -9,18 +9,45 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.5.6] – 2026-12-23
+## [4.5.5] – 2026-12-23
 
 ### Toegevoegd – Je plaats op Steam Ladder
 - **Plaats in het land en de wereld (optioneel):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. In alle vensters, ook in het klassieke. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
 
-## [4.5.5] – 2026-12-23
+## [4.5.4] – 2026-12-23
 
 ### Nieuw – Goedkope gamepakketten vinden en het Steam-winkelwagentje vullen
 - **Pakketten naast Games in de winkelzoeker:** elke bundel en elk pakket op Steam (ongeveer 49.500) met het aantal games, hoeveel daarvan nieuw voor je zijn en de prijs per nieuwe game. Met kant-en-klare zoekopdrachten zoals *Goedkoopst per spel* of *Alles tot 1 €*, filters en sortering. De eerste keer laden duurt ongeveer tien minuten, daarna is de lijst er meteen.
 - **Aanvinken en verzamelen:** vink in beide lijsten games en pakketten aan, bijvoorbeeld alles van 49 cent, en *In de winkelwagen leggen* legt ze samen in je Steam-winkelwagentje. Eerst zie je de lijst met de prijzen van vandaag. Wat je al hebt, wat al in het wagentje ligt of in een aangevinkt pakket zit, blijft weg.
 - **Het programma betaalt nooit:** het vult alleen het wagentje. De aankoop rond je zelf af op de pagina van Steam.
 - **Eerlijke opmerking:** het laden van pakketten en prijzen is met het echte Steam getest. Het vullen van het wagentje met een aangemeld account is tot nu toe alleen met een nagebootst Steam getest.
+
+## [4.5.1] – 2026-12-23
+
+### Nieuw – Playlists en alleen betaalde games
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+
+## [4.5.0] – 2026-12-23
+
+### Verbeterd – Het nieuwe venster loopt soepel
+- Soepel nieuw venster van het Python-programma: thema’s, pagina’s en lijsten reageren meteen, actieve games zijn groen.
+
+## [4.4.9] – 2026-12-23
+
+### Verbeterd – iPhone-app: naam, demo en AltStore
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
+## [4.4.8] – 2026-12-23
+
+### Verbeterd – iPhone-app met alle details en een nieuw ontwerp
+- **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
+- **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
+- **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
+- **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
 
 ## [4.4.7] – 2026-12-23
 

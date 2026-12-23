@@ -39,3 +39,9 @@ Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende 
 - **Uitsluitingslijst:** laat de anti-cheat-games erin staan.
 
 Details van elk veld: [Instellingen-overzicht](nl-Settings-Reference).
+
+## Het nieuwe venster loopt soepel (4.5.0)
+
+- **Thema’s en pagina’s:** een nieuw thema bevriest het venster niet meer. Wat je ziet verandert meteen, de rest volgt. Pagina’s en menu’s openen zonder trage animatie, en grote groepen instellingen worden stukje bij beetje opgebouwd.
+- **Looplicht:** een langzame komeet glijdt nu gelijkmatig in plaats van schokkerig.
+- **Lijsten:** alle actieve games zijn groen. Een klik op een lege plek heft de selectie op, en die blijft bij haar game als de lijst korter of langer wordt. Enter opent de geselecteerde game, het gamemenu meldt een ontbrekende licentie en het kopiëren van een AppID wordt bevestigd.

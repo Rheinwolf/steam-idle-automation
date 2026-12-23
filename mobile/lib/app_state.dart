@@ -61,6 +61,9 @@ class AppState extends ChangeNotifier {
   Status? status;
   Ping? ping;
   PushInfo? push;
+
+  /// Statistics, rank and schedules; loaded when a page needs them.
+  Map<String, dynamic>? details;
   Conn conn = Conn.connecting;
   ListState lists = const ListState();
   List<String> log = [];
@@ -110,6 +113,7 @@ class AppState extends ChangeNotifier {
     status = null;
     ping = null;
     push = null;
+    details = null;
     log = [];
     conn = Conn.connecting;
     _fails = 0;
@@ -185,6 +189,32 @@ class AppState extends ChangeNotifier {
     await refresh();
     if (lists.items.isNotEmpty) reloadList();
   }
+
+  // ---- detail pages (v4.4.8) ----
+  Future<T?> _ask<T>(Future<T> Function(Api api) call) async {
+    final pc = current;
+    if (pc == null || !(ping?.canDetails ?? false)) return null;
+    try {
+      final got = await call(_api(pc));
+      return openId == pc.id ? got : null;
+    } on ApiError {
+      return null; // the page keeps what it shows
+    }
+  }
+
+  Future<void> loadDetails() async {
+    final d = await _ask((a) => a.details());
+    if (d == null) return;
+    details = d;
+    notifyListeners();
+  }
+
+  Future<Map<String, dynamic>?> gameDetails(int appid) => _ask((a) => a.game(appid));
+
+  Future<List<Map<String, dynamic>>?> achievementList(int appid) => _ask((a) async {
+        final items = (await a.achievements(appid))['items'];
+        return [for (final x in items is List ? items : const []) if (x is Map) x.cast<String, dynamic>()];
+      });
 
   // ---- push messages through ntfy (v4.3.1) ----
   Future<void> loadPush() async {

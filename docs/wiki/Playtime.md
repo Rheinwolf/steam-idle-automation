@@ -15,6 +15,9 @@ The queue contains your whole library – bought games, free licenses, installed
 - games that may still be **refunded** (refund protection, see below),
 - games you skipped by right-click.
 
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window. (4.5.3)
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+
 ## Target and limits
 
 | Setting | Meaning |
@@ -40,6 +43,21 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Off by default, everything adjustable:** the number of places, which game makes room (by default the one furthest from its target), from how many waiting games on, protection for almost finished games, how soon the place goes back and an extra limit for slow unlock runs. Several achievement games at once borrow that many places. Paused games continue first (`slot_share*` in `config.json`).
 - If the waiting game is idling itself, it uses its own place.
 - All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
+
+## Playlists and paid games only (4.5.1)
+
+A playlist holds up to 32 favourites. One button starts them, and they run until you stop them. Steam counts no more than 32 games at once.
+
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+- **What runs:** *Whole library* / *Paid games only* / *Playlists* → *Edit playlists …* → *Start this now*
+- **How long:**
+  - until you stop it
+  - until every game has X h
+  - X h per game, then stop
+  - target from the settings
+- **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
 ## You start a 33rd game yourself (4.4.2)
 
@@ -89,7 +107,7 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.
 - **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
 - **On the statistics page of the classic window (4.4.4):** Total playtime, pace, live countdown to the second, rank title and all goals are now there too, with their own group in the settings. In a small window the page scrolls instead of squeezing everything.
-- **Your place on Steam Ladder (4.5.6):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. In all windows, the classic one included. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
+- **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. In all windows, the classic one included. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
 
 ## Estimated time (ETA)
 

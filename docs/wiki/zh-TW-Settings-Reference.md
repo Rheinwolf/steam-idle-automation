@@ -52,6 +52,17 @@
 | `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
+| `rgb_sync` (4.5.2) | 關 | Python: 讓電腦燈光與應用程式同步。實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。 |
+| `rgb_source` | `auto` | 連線方式: `auto` = 自動：OpenRGB，否則 Windows, `openrgb` = 僅 OpenRGB, `windows` = 僅 Windows 動態照明 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 伺服器位址 / OpenRGB 伺服器連接埠 |
+| `rgb_effect` | `app` | 效果: `app` = 與視窗相同, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 顏色: `app` = 與視窗相同, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 燈光如何分布: `device` = 每個裝置顯示完整一圈, `chain` = 一道光穿過所有裝置, `same` = 所有燈珠顏色相同 |
+| `rgb_when` | `always` | 電腦何時亮起: `always` = 永遠, `window` = 僅當此視窗位於最前面時, `games` = 僅當有遊戲執行時 |
+| `rgb_brightness` | 100 | 亮度（百分比）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 每圈秒數（0 = 與視窗相同） / 每秒畫面數（建議 30） |
+| `rgb_reverse` / `rgb_restore` | 關 / 開 | 反方向運行 / 之後恢復原來的燈光 |
+| `rgb_skip` | [] | 參與的裝置: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
 | `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
@@ -136,6 +147,9 @@
 | `slot_share_total` | 32 | 兩種模式合計的位置數（1–32） |
 | `slot_share_pick` | `most_left` | 由哪個遊戲讓出位置：`most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
 | `slot_share_same_game` | 開 | 如果等待的遊戲本身正在掛機，則使用它自己的位置 |
+| `playlist_active` | `""` | 執行內容 (4.5.1): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `id` = 播放清單 |
+| `playlists` | `[]` | 播放清單: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款遊戲達到 X 小時) / `each` (每款遊戲 X 小時後停止) / `app` (設定中的目標), `hours`, `parallel` (同時執行數（0 = 自動）), `order` = `list` (按此清單) / `app` (按收藏庫上方所選), `excluded` (也執行排除清單中的遊戲) |
+| `playlist_paid` | `goal: app` | 僅付費遊戲: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的遊戲（價格未知）) |
 | `slot_share_resume` | `first` | 暫停的遊戲如何繼續：`first` = 最先，優先於其他遊戲 / `queue` = 依正常順序 |
 | `slot_share_batch` | 1 | 等待的遊戲達到此數量時讓出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待這麼多分鐘後（0 = 從不） |
@@ -178,7 +192,7 @@
 | `rank_count_free` | 開 | 計入免費遊戲 |
 | `rank_count_apps` | 開 | 計入軟體 |
 | `rank_count_family` | 關 | 計入從家庭借來的遊戲 |
-| `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (4.5.6) |
+| `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (4.5.5) |
 | `ladder_key` | `""` | Steam Ladder 金鑰. 來自你在 steamladder.com 的帳號。加密儲存。 |
 | `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `world` = 全世界 |
 | `rank_ladder_hours` | 24 | … 小時後再次詢問. 0 = 僅用按鈕。Steam Ladder 自身大約每 8 小時更新一次。 |
@@ -311,19 +325,19 @@
 | `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (4.3.3) |
 | `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (4.3.3) |
 | `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (4.3.3) |
-| `bundles_auto` | 開 | 清單過舊時自動重新載入 (4.5.5) |
-| `bundles_cache_hours` | 24 | 多少小時後算過舊 (4.5.5) |
-| `bundles_full_days` | 14 | 多少天後重新走遍全部編號 (4.5.5) |
-| `bundles_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.5.5) |
-| `bundles_limit` | 5000 | 最多顯示行數（0 = 全部，推薦 5000） (4.5.5) |
-| `bundles_double` | store | 雙擊 (4.5.5) |
-| `cart_max_items` | 50 | 每次點擊最多 (4.5.5) |
-| `cart_batch` | 10 | 一起傳送 (4.5.5) |
-| `cart_pause_ms` | 1000 | 兩批之間的間隔（毫秒） (4.5.5) |
-| `cart_confirm` | 開 | 先顯示今天價格的清單 (4.5.5) |
-| `cart_warn_total` | 50 | 超過此金額再次詢問（€，0 = 從不） (4.5.5) |
-| `cart_unmark` | 開 | 之後清除標記 (4.5.5) |
-| `cart_open` | browser | 之後 (4.5.5) |
+| `bundles_auto` | 開 | 清單過舊時自動重新載入 (4.5.4) |
+| `bundles_cache_hours` | 24 | 多少小時後算過舊 (4.5.4) |
+| `bundles_full_days` | 14 | 多少天後重新走遍全部編號 (4.5.4) |
+| `bundles_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.5.4) |
+| `bundles_limit` | 5000 | 最多顯示行數（0 = 全部，推薦 5000） (4.5.4) |
+| `bundles_double` | store | 雙擊 (4.5.4) |
+| `cart_max_items` | 50 | 每次點擊最多 (4.5.4) |
+| `cart_batch` | 10 | 一起傳送 (4.5.4) |
+| `cart_pause_ms` | 1000 | 兩批之間的間隔（毫秒） (4.5.4) |
+| `cart_confirm` | 開 | 先顯示今天價格的清單 (4.5.4) |
+| `cart_warn_total` | 50 | 超過此金額再次詢問（€，0 = 從不） (4.5.4) |
+| `cart_unmark` | 開 | 之後清除標記 (4.5.4) |
+| `cart_open` | browser | 之後 (4.5.4) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

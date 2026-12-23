@@ -27,6 +27,7 @@ import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
 import 'morning_report.dart';
 import 'other_device.dart';
+import 'playlists.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
@@ -97,6 +98,7 @@ class AppConfig {
     this.nameFilter = '',
     this.excluded = const {},
     // Playtime
+    this.playlists = const PlaylistState(),
     this.hoursPerGame = 12.0,
     this.skipAboveHours = 100.0,
     this.maxParallel = 30,
@@ -326,6 +328,9 @@ class AppConfig {
   final String nameFilter;
   final Set<int> excluded;
 
+  /// v4.5.1: playlists and "paid games only" (see playlists.dart; same keys as Python).
+  final PlaylistState playlists;
+
   final double hoursPerGame;
   final double skipAboveHours;
   final int maxParallel;
@@ -519,7 +524,7 @@ class AppConfig {
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
 
-  /// v4.5.5: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
+  /// v4.5.4: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
   final Map<String, dynamic> packs;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
@@ -903,6 +908,7 @@ class ConfigStore {
             extraAppIds: extra,
             nameFilter: (raw['name_filter'] ?? '').toString(),
             excluded: excl,
+            playlists: PlaylistState.from(raw),
             hoursPerGame: _toDouble(raw['hours_per_game'], 12.0).clamp(0.0, 10000.0),
             skipAboveHours: _toDouble(raw['skip_above_hours'], 100.0).clamp(0.0, 100000.0),
             maxParallel: _toInt(raw['max_parallel'], 30).clamp(1, 32),

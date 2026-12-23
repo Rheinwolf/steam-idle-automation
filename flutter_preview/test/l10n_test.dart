@@ -99,7 +99,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ss_options')));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const ValueKey('ss_sort')), findsOneWidget);
-      // v4.5.5: the packs with their options
+      // v4.5.4: the packs with their options
       await tester.tap(find.byKey(const ValueKey('store_packs')));
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.byKey(const ValueKey('bd_options')));

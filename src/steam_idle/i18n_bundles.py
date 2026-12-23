@@ -1,4 +1,4 @@
-"""Texts of the pack search and the Steam cart (v4.5.5), all 17 languages.
+"""Texts of the pack search and the Steam cart (v4.5.4), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
 ``packaging/bundles_l10n.py`` writes them into the Flutter app.

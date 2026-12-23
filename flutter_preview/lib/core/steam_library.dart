@@ -132,6 +132,7 @@ class SteamLibraryService {
         byId[aid] = PreviewGame(
           appid: aid,
           name: 'Extra App $aid',
+          isExtra: true,
           playtimeMinutes: 0,
           targetMinutes: PriceTarget.targetMinutesFor(aid, cfg),
           achUnlocked: 0,
@@ -153,17 +154,22 @@ class SteamLibraryService {
 
     // Apply library type filters & persistent name filter from Settings
     final needle = cfg.nameFilter.trim().toLowerCase();
-    final list = byId.values.where((g) {
+    bool shown(PreviewGame g) {
       if (g.isFree && !cfg.includeFree) return false;
       if (g.isFamily && cfg.familyOptions['include_family'] != true) return false;
       if (!g.isFree && !g.isFamily && !cfg.includeGames) return false;
       if (needle.isNotEmpty && !g.name.toLowerCase().contains(needle)) return false;
       return true;
-    }).toList()
+    }
+
+    // v4.5.1: a game of a playlist runs whatever the filters say
+    final listed = {for (final p in cfg.playlists.lists) ...p.games};
+    final list = byId.values.where((g) => !(g.onlyPlaylist = !shown(g)) || listed.contains(g.appid)).toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
     Licence.configure(cfg.licenceOptions);
     Family.updateHeld(list, cfg.familyOptions); // before anything can start
+    cfg.playlists.settle(list, cfg, userState.doneAppIds, const {});
 
     DebugLogger.instance.debug(
       'lib',
@@ -295,6 +301,7 @@ class SteamLibraryService {
           out.add(PreviewGame(
             appid: appid,
             name: name,
+            isExtra: true,
             playtimeMinutes: 0,
             targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
             achUnlocked: 0,

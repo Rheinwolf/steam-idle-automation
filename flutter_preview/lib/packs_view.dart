@@ -47,7 +47,7 @@ String packPlanText(CartPlan plan, int limit) => [
       ],
     ].join('\n');
 
-/// v4.5.5: the packs, the marks and the cart. Lives as long as the window, so loading goes on when
+/// v4.5.4: the packs, the marks and the cart. Lives as long as the window, so loading goes on when
 /// another tab is open, and the game list and the pack list share one set of marks.
 class PackDesk extends ChangeNotifier {
   PackDesk({

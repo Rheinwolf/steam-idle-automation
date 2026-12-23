@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'remote_details.dart';
 import 'remote_tls.dart';
 import 'remote_web_assets.dart';
 import 'debug_log.dart';
@@ -18,6 +19,7 @@ const List<String> kRemoteCapabilities = [
   'action:free_start', 'action:free_stop', 'action:library_reload', 'action:set_playtime_slots',
   'action:game_toggle', 'otp', 'discover',
   'push', 'action:push_on', 'action:push_off', 'action:push_test',
+  'game', 'achievements', 'details',
   'steam_login', 'action:steam_login_start', 'action:steam_login_cancel',
 ];
 
@@ -483,6 +485,13 @@ class RemoteServer {
     } else if (req.method == 'GET' && endpoint == 'push') {
       // The channel name of the push messages is a secret, so it needs the encrypted line.
       _json(res, 200, bridge.remotePush(encrypted));
+    } else if (req.method == 'GET' && endpoint == 'details' && bridge is RemoteDetails) {
+      _json(res, 200, await (bridge as RemoteDetails).remoteDetails());
+    } else if (req.method == 'GET' && (endpoint == 'game' || endpoint == 'achievements') && bridge is RemoteDetails) {
+      // v4.4.8: what the phone shows when a game is tapped
+      final appid = int.tryParse(q['appid'] ?? '') ?? 0, details = bridge as RemoteDetails;
+      final found = endpoint == 'game' ? await details.remoteGame(appid) : await details.remoteAchievements(appid);
+      _json(res, found == null ? 404 : 200, found ?? {'error': 'unknown game'});
     } else if (req.method == 'GET' && endpoint == 'steam_login') {
       // Whoever has this address could offer their own login to the PC, so encrypted only.
       _json(res, 200, bridge.remoteSteamLogin(encrypted));

@@ -118,7 +118,10 @@
    "slot_share_min_run_minutes",
    "slot_share_return_seconds",
    "slot_share_slow_minutes",
-   "slot_share_slow_max"
+   "slot_share_slow_max",
+   "playlists",
+   "playlist_active",
+   "playlist_paid"
   ],
   "library": [
    "excluded",

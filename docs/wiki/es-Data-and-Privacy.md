@@ -29,6 +29,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `free_live.json` (4.2.7) | hallazgos en directo y paquetes gratuitos que aún no han salido (lista de cambios de Steam) |
 | `phone_push.json` (4.3.1) | mensajes push pendientes, contador de hoy y hora de la alarma de desconexión |
 | `morning_report.json` (4.3.9) | Imagen de tu biblioteca para el informe de buenos días y el último informe |
+| `rgb_restore.json` (4.5.2) | La iluminación anterior del PC, para poder restaurarla; solo existe mientras el programa la controla |
 | `steam_login_profile/phone_login.json` (4.4.6) | Inicio de sesión en Steam con el móvil: Guardar este inicio de sesión cifrado y renovarlo solo |
 | `keys_redeemed.json` | claves activadas, **enmascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado del mando móvil |

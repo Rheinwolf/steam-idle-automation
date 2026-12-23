@@ -19,7 +19,7 @@ const List<String> kCaches = [
   'store_tags_cache',
   'license_kinds_cache',
   'ludusavi_manifest',
-  'store_bundles', // v4.5.5: every pack of the Steam store with its price per game
+  'store_bundles', // v4.5.4: every pack of the Steam store with its price per game
   'steam_tags', // v3.9.2: tag names of the Store search
   'workshop_details', // v4.0.6: names and newest versions of Workshop items
   'ach_extras_cache', // v4.0.8: unlock times and worldwide rates

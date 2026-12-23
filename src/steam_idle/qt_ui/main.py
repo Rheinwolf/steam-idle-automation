@@ -28,7 +28,8 @@ def main(argv: list[str] | None = None) -> int:
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
-    from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
+    from .window import THEMES, MainWindow, apply_font_scale
+    from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
 
     if SMOKE_TEST in sys.argv:
         _report_crashes()

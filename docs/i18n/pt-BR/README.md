@@ -321,8 +321,14 @@ steam-idle serve playtime
 | 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
 | 4.4.6 | Entrar na Steam pelo celular: um toque abre o app da Steam e o Free Packages continua | ✅ |
 | 4.4.7 | Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um | ✅ |
-| 4.5.5 | Busca por pacotes de jogos baratos com o preço por jogo novo; os jogos marcados vão juntos para o carrinho da Steam | ✅ |
-| 4.5.6 | Steam Ladder no caçador de ranking: sua posição no mundo, na região e no país, e quem você vai ultrapassar em seguida | ✅ |
+| 4.4.8 | App do iPhone: cada cartão e cada jogo abre uma página, design iOS 27, atividade ao vivo, widgets, Siri; mesmas páginas no Android | ✅ |
+| 4.4.9 | O app para iPhone agora se chama *Idle Remote*, demo sem PC, preparado para TestFlight e AltStore PAL | ✅ |
+| 4.5.0 | Nova janela fluida do programa Python: temas, páginas e listas respondem na hora, jogos em execução ficam verdes | ✅ |
+| 4.5.1 | Playlists com até 32 jogos favoritos que rodam até você parar, e um modo só para jogos pagos | ✅ |
+| 4.5.2 | Iluminação do PC (RGB): teclado, mouse e ventoinhas mostram a luz giratória da janela | ✅ |
+| 4.5.3 | Lista de tempo de jogo com as abas Todos, Abertos, Concluídos e Pulados, sempre ao vivo | ✅ |
+| 4.5.4 | Busca por pacotes de jogos baratos com o preço por jogo novo; os jogos marcados vão juntos para o carrinho da Steam | ✅ |
+| 4.5.5 | Steam Ladder no caçador de ranking: sua posição no mundo, na região e no país, e quem você vai ultrapassar em seguida | ✅ |
 
 ## Comunidade
 
@@ -336,4 +342,4 @@ Este projeto destina-se apenas à **sua própria** conta Steam. Acumular tempo d
 
 [MIT](../../../LICENSE) – apenas o texto em inglês da licença tem validade jurídica.
 
-O programa Python empacotado também contém PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e, por isso, é distribuído sob os termos da GPLv3. O código-fonte deste repositório continua MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+O programa Python empacotado também contém PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e, por isso, é distribuído sob os termos da GPLv3. O código-fonte deste repositório continua MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

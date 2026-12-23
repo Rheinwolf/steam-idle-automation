@@ -1,4 +1,4 @@
-"""The bar below the store search (v4.5.5): what is marked, and the way into the Steam cart.
+"""The bar below the store search (v4.5.4): what is marked, and the way into the Steam cart.
 
 It only ever puts things into the cart. Buying stays with the person, on Steam's own page.
 """

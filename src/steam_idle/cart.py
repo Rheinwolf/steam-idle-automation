@@ -1,4 +1,4 @@
-"""Marked games and packs together into the Steam cart (v4.5.5).
+"""Marked games and packs together into the Steam cart (v4.5.4).
 
 The app only fills the cart. Paying is not built in anywhere: the last step is always the
 person's own click on Steam's page.

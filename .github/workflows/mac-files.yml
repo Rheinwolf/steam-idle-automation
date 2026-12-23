@@ -17,7 +17,7 @@ on:
         description: "What to do"
         type: choice
         default: everything
-        options: [everything, checks, mac files, iphone file]
+        options: [everything, checks, iphone checks, mac files, iphone file, iphone pictures, testflight]
 
 permissions:
   contents: read
@@ -33,18 +33,23 @@ jobs:
   check:
     name: Is the release there?
     runs-on: ubuntu-latest
+    outputs:
+      newest: ${{ steps.look.outputs.newest }}
     steps:
       - name: Look for the release
+        id: look
         env:
           GH_TOKEN: ${{ github.token }}
           PART: ${{ inputs.part }}
         run: |
           if [ -z "$VERSION" ]; then
-            [ "$PART" = checks ] || { echo "::error::files need a version"; exit 1; }
+            [ "$PART" = checks ] || [ "$PART" = "iphone checks" ] || [ "$PART" = "iphone pictures" ] || { echo "::error::files need a version"; exit 1; }
             exit 0
           fi
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must look like 3.9.4"; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" --jq .html_url
+          newest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          [ "$newest" != "v$VERSION" ] || echo "newest=yes" >> "$GITHUB_OUTPUT"
 
   mac-checks:
     name: Python tests on a Mac
@@ -79,8 +84,8 @@ jobs:
   iphone-checks:
     name: iPhone tests in the simulator
     needs: check
-    if: ${{ contains(fromJSON('["everything","checks"]'), inputs.part) }}
-    runs-on: macos-latest
+    if: ${{ contains(fromJSON('["everything","checks","iphone checks"]'), inputs.part) }}
+    runs-on: xcode-27  # v4.4.8: the iOS 27 SDK
     timeout-minutes: 60
     steps:
       - name: Check out (SHA-256 repository)
@@ -96,10 +101,43 @@ jobs:
       - name: Build and test on the simulator
         run: bash packaging/build_ios_native.sh "$(tr -d '[:space:]' < VERSION)" "$PWD/dist/SteamIdleAutomation-iOS-preview-unsigned.ipa" --test
 
+      - name: Try the signed build without keys and without an upload (v4.4.9)
+        run: bash packaging/build_ios_signed.sh "$(tr -d '[:space:]' < VERSION)" --no-upload
+
       - uses: actions/upload-artifact@v4
         with:
           name: preview-ios-native-ipa
           path: dist/SteamIdleAutomation-iOS-preview-unsigned.ipa
+          retention-days: 7
+
+  iphone-pictures:
+    # v4.4.8: every page of the iPhone app in the simulator, against a pretend PC. Only on request.
+    name: iPhone pictures
+    needs: check
+    if: ${{ inputs.part == 'iphone pictures' }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${VERSION:+refs/tags/v}${VERSION:-$GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Take the pictures
+        run: |
+          python3 -m venv .venv && .venv/bin/pip install -q "cryptography>=44" qrcodegen==1.8.0
+          PATH="$PWD/.venv/bin:$PATH" bash packaging/ios_screenshots.sh dist/pictures
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: iphone-pictures
+          path: dist/pictures
           retention-days: 7
 
   mac-files:
@@ -183,7 +221,7 @@ jobs:
     needs: check
     # The phone app for the iPhone, built WITHOUT a signature (no Apple developer
     # account). Sideloadly/AltStore sign it with the user's own Apple ID when installing.
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 60
     permissions:
       contents: write
@@ -229,6 +267,42 @@ jobs:
           tag="v$VERSION"
           gh release upload "$tag" "dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa" \
             "dist/SteamIdleAutomation-v$VERSION-iOS-Flutter-classic.ipa" --clobber
+
+  testflight:
+    # v4.4.9: the same app, signed, for TestFlight. Off until the repository variable APPLE_TEAM_ID exists
+    # (docs/APPLE.md); deleting that variable switches it off again. Never holds up the other files.
+    name: iPhone app to TestFlight
+    needs: check
+    if: ${{ vars.APPLE_TEAM_ID != '' && needs.check.outputs.newest == 'yes' && contains(fromJSON('["everything","iphone file","testflight"]'), inputs.part) }}
+    continue-on-error: true
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: apple
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
+          git checkout -q FETCH_HEAD
+
+      - name: Build, sign and upload
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q "cryptography>=44"
+          rc=0; "$RUNNER_TEMP/venv/bin/python" packaging/apple_connect.py has-build "$VERSION" || rc=$?
+          case "$rc" in
+            0) echo "nothing to do" ;;
+            1) bash packaging/build_ios_signed.sh "$VERSION" ;;
+            *) exit "$rc" ;;
+          esac
 
   finish:
     # Runs with the scripts of the branch this was started on (main), so older versions work too.

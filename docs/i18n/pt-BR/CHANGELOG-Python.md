@@ -4,17 +4,60 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.5.6] – 2026-12-23
+## [4.5.5] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.5.5] – 2026-12-23
+## [4.5.4] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Novo – Filtrar a lista de tempo de jogo
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages. Na janela clássica e na nova.
+- **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Novo – A iluminação do PC nas cores da janela
+- **Teclado, mouse, ventoinhas e memória participam:** mostram as mesmas cores em movimento da luz giratória da janela, no mesmo ritmo. Um cometa lento desliza de lâmpada em lâmpada em vez de pular.
+- **Dois caminhos, nada para instalar:** pelo OpenRGB, se você já o usa (ligue nele o “SDK Server”), senão pela iluminação dinâmica do Windows, que só funciona enquanto a janela está na frente.
+- **A iluminação antiga volta:** ao desligar a opção, ao fechar o programa e, após uma falha, na próxima inicialização. As cores nunca são gravadas na memória dos dispositivos.
+- **Desligado de fábrica, com muitas opções:** efeito, cores, direção, velocidade, brilho, uma luz por todos os dispositivos ou uma volta completa em cada um, só enquanto há jogos rodando e uma caixa para cada dispositivo. Nas duas janelas.
+- Experimental: ainda não testado com dispositivos RGB reais. Funcionando ou não, conte para nós em uma issue no GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Melhorado – A nova janela está fluida
+- **Temas e páginas:** um novo tema não congela mais a janela. O que você vê muda na hora, o resto vem em seguida. Páginas e menus abrem sem animação lenta, e grupos grandes de configurações se montam aos poucos.
+- **Luz giratória:** um cometa lento agora desliza de modo uniforme em vez de andar aos trancos.
+- **Listas:** todos os jogos em execução ficam verdes. Um clique no espaço vazio remove a seleção, e ela permanece no seu jogo quando a lista encurta ou cresce. Enter abre o jogo selecionado, o menu do jogo avisa quando falta uma licença, e a cópia de um AppID é confirmada.
+- **Testes:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
 
 ## [4.4.7] – 2026-12-23
 

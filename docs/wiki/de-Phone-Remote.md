@@ -60,6 +60,19 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Einstellungen → Design** wählt die Darstellung (automatisch, Liquid Glass, Milchglas, feste Karten), klares oder normales Glas, Akzentfarbe, Hintergrund (Polarlicht, Verlauf, Spielbild, einfarbig), dunkel/hell und Vibration. **Erweitert** klappt Eckenradius, Abstand, Verschmelzen, Tab-Leiste und Statusleiste (iOS 26), Spielbilder, Ring oder Balken, Aktualisierung, Protokollgröße und *vor dem Stoppen fragen* auf. Empfohlene Werte sind markiert.
 - Das App-Symbol folgt dem Home-Bildschirm: hell, dunkel, getönt und auf iOS 26 klares oder getöntes Glas. iPhones unter iOS 17 können den klassischen Flutter-Build nutzen (`…-iOS-Flutter-classic.ipa` im All-Files-ZIP).
 
+## iPhone-App mit allen Details und neuem Design (4.4.8)
+
+- **Jede Karte lässt sich öffnen:** Spielzeit, Erfolge, Gratis-Pakete, Bibliothek, Gesamtstunden, Stolperdraht und Steam-Events haben jetzt je eine eigene Seite. Jedes Spiel auch, mit Preis, Durchspielzeit, ProtonDB und seinen Erfolgen. Geheime bleiben verdeckt, bis du sie antippst. Die Android-App hat dieselben Seiten.
+- **Neues Aussehen für iOS 27:** Die Cover füllen sich von unten mit Farbe, bis das Ziel erreicht ist, große Zahlen zeigen auf einen Blick, was läuft, Karten und Knöpfe sind aus Liquid Glass. Ältere iPhones ab iOS 17 bekommen Milchglas.
+- **Auch außerhalb der App:** Live-Aktivität auf dem Sperrbildschirm und in der Dynamic Island, Widgets, Schalter im Kontrollzentrum, Siri und Kurzbefehle sowie Vibration. Alles lässt sich in den Einstellungen abschalten oder anpassen.
+- **Ehrlich gesagt:** Mit Sideloadly installiert zeigen die Widgets voraussichtlich nur einen Hinweis statt Zahlen, weil der unsignierten Datei Apples Freigabe für einen gemeinsamen Ordner fehlt. Die Extras liefen bisher nur in Apples Simulator, nicht auf einem echten iPhone.
+
+## iPhone-App: Name, Demo und AltStore (4.4.9)
+
+- **Neuer Name auf dem iPhone:** Die App heißt jetzt *Idle Remote*. Sie ist kein offizielles Produkt von Valve. PC-Programm und Android-App behalten ihre Namen, deine gekoppelten PCs bleiben.
+- **Ausprobieren ohne PC:** *Demo ausprobieren* auf dem Startbildschirm oder unter *Über* öffnet alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Ein Banner sagt das dazu, nichts geht an Steam, und eine Sekunde zählt als eine Minute.
+- **TestFlight und AltStore PAL sind vorbereitet, aber noch nicht offen.** Dafür braucht es ein bezahltes Apple-Konto und Apples Prüfung jeder Version. Bis dahin wie bisher mit Sideloadly installieren. AltStore PAL gibt es nur in der EU, in Japan und Brasilien.
+
 ## Push aufs Handy (4.3.1)
 
 Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.

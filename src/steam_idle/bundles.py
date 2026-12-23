@@ -1,4 +1,4 @@
-"""Cheap game packs (v4.5.5): every bundle and package of the Steam store with its price per game.
+"""Cheap game packs (v4.5.4): every bundle and package of the Steam store with its price per game.
 
 Steam's own search finds bundles by name only. Its store service answers for 200 bundle numbers at
 once, without a login, so this module walks through all of them (about 600 questions, ten minutes),

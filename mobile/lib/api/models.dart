@@ -101,6 +101,9 @@ class Ping {
   /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
   bool get canPush => capabilities.contains('push');
 
+  /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+  bool get canDetails => capabilities.contains('details');
+
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
         app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
@@ -204,8 +207,13 @@ class Status {
   const Status({
     this.app = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
     this.playtime = const Playtime(), this.achievements = const Achievements(), this.free = const Free(),
-    this.active = const [],
+    this.active = const [], this.playPaused = '', this.achPaused = '', this.tripwire, this.events,
   });
+  /// Why a running mode waits: own_play, other_device, schedule, steam or ''.
+  final String playPaused, achPaused;
+
+  /// `null` when the PC does not send them (old version or server mode).
+  final Map<String, dynamic>? tripwire, events;
   final String app, version, host;
   final int time;
   final Library library;
@@ -236,6 +244,9 @@ class Status {
         pauseUntil: fr['pause_until'] is num ? (fr['pause_until'] as num).toInt() : null,
       ),
       active: _ml(j['active']).map(Game.fromJson).toList(),
+      playPaused: _s(pt['paused']), achPaused: _s(ach['paused']),
+      tripwire: j['tripwire'] is Map ? _m(j['tripwire']) : null,
+      events: j['steam_events'] is Map ? _m(j['steam_events']) : null,
     );
   }
 }
