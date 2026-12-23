@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.8] – 2026-12-23
+
+### 改進 – 包含所有細節與全新設計的 iPhone App
+- **每張卡片都能打開：** 遊戲時間、成就、Free Packages、遊戲庫、總時數、絆線和 Steam 活動現在都有自己的頁面。每款遊戲也有，包括價格、破關時間、ProtonDB 和成就。隱藏成就在你點按之前保持遮蓋。Android App 有相同的頁面。
+- **為 iOS 27 打造的新外觀：** 封面從底部逐漸填滿顏色，直到達成目標；大號數字讓你一眼看清狀況；卡片和按鈕採用 Liquid Glass。iOS 17 起的舊款 iPhone 使用霧面玻璃。
+- **App 之外也能用：** 鎖定畫面和動態島上的即時動態、小工具、控制中心開關、Siri 與捷徑，以及震動。全部都可在設定中關閉或調整。
+- **老實說：** 透過 Sideloadly 安裝時，小工具很可能只顯示提示而不顯示數字，因為未簽署的檔案缺少 Apple 對共用資料夾的許可。這些附加功能目前只在 Apple 的模擬器中執行過，沒有在真正的 iPhone 上測試。
+
 ## [4.4.7] – 2026-12-23
 
 ### 改進 – 先顯示視窗，其餘隨後

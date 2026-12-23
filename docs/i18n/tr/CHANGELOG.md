@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.8] – 2026-12-23
+
+### İyileştirildi – Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması
+- **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
+- **iOS 27 için yeni görünüm:** Kapaklar hedefe kadar alttan renkle dolar, büyük sayılar neler olduğunu bir bakışta gösterir, kartlar ve düğmeler Liquid Glass'tır. iOS 17'den itibaren eski iPhone'lar buzlu cam alır.
+- **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
+- **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
+
 ## [4.4.7] – 2026-12-23
 
 ### İyileştirildi – Önce pencere, sonra gerisi

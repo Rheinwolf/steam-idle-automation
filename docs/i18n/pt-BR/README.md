@@ -321,6 +321,7 @@ steam-idle serve playtime
 | 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
 | 4.4.6 | Entrar na Steam pelo celular: um toque abre o app da Steam e o Free Packages continua | ✅ |
 | 4.4.7 | Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um | ✅ |
+| 4.4.8 | App do iPhone: cada cartão e cada jogo abre uma página, design iOS 27, atividade ao vivo, widgets, Siri; mesmas páginas no Android | ✅ |
 
 ## Comunidade
 
