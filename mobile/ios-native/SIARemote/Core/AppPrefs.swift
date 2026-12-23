@@ -9,6 +9,8 @@ struct AppPrefs: Codable, Equatable {
     var start = "auto"
     var hidden: [String] = []
     var lastOpen = ""
+    /// How the PCs are reached (v4.5.9): `auto` · `home` (only directly) · `only` (only through the mailbox)
+    var road = "auto"
 
     // ---- design: basic ----
     /// `auto` (Liquid Glass on iOS 26, frosted glass before) · `glass` · `material` · `solid`
@@ -71,6 +73,7 @@ struct AppPrefs: Codable, Equatable {
         func v<T: Decodable>(_ k: CodingKeys, _ def: T) -> T { (try? c.decode(T.self, forKey: k)) ?? def }
         start = v(.start, d.start); if start.isEmpty { start = "auto" }
         hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
+        road = v(.road, d.road); if !["home", "only"].contains(road) { road = "auto" }
         look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
         accent = v(.accent, d.accent); background = v(.background, d.background); scheme = v(.scheme, d.scheme)
         haptics = v(.haptics, d.haptics); interactiveGlass = v(.interactiveGlass, d.interactiveGlass)
@@ -91,11 +94,11 @@ struct AppPrefs: Codable, Equatable {
         notifyFreeClaimed = v(.notifyFreeClaimed, d.notifyFreeClaimed); notifyStarted = v(.notifyStarted, d.notifyStarted)
     }
 
-    /// Puts every design setting back to the recommended value (start screen and PCs stay).
+    /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, hidden, lastOpen)
+        let keep = (start, hidden, lastOpen, road)
         self = AppPrefs()
-        (start, hidden, lastOpen) = keep
+        (start, hidden, lastOpen, road) = keep
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.

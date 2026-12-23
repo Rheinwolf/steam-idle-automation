@@ -39,6 +39,29 @@ class SettingsPage extends StatelessWidget {
                     RadioListTile<String>(value: c.$1, title: Text(c.$2), contentPadding: EdgeInsets.zero),
                 ]),
               ),
+              const SizedBox(height: 16),
+              Text(t('road_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              const SizedBox(height: 4),
+              Text(t('road_hint'), style: const TextStyle(color: Sia.muted)),
+              RadioGroup<String>(
+                groupValue: prefs.road,
+                onChanged: (v) {
+                  if (v != null) state.setPrefs(prefs.copyWith(road: v));
+                },
+                child: Column(children: [
+                  for (final way in const ['auto', 'home', 'only'])
+                    RadioListTile<String>(
+                        key: ValueKey('road_$way'), value: way, title: Text(t('road_$way')), contentPadding: EdgeInsets.zero),
+                ]),
+              ),
+              for (final pc in state.pcs)
+                ListTile(
+                  key: ValueKey('road_pc_${pc.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(pc.relay == null ? Icons.home_outlined : Icons.public, color: Sia.muted),
+                  title: Text(pc.name),
+                  subtitle: Text(t(pc.relay == null ? 'road_none' : 'road_ready'), style: const TextStyle(color: Sia.muted)),
+                ),
               if (state.pcs.length > 1) ...[
                 const SizedBox(height: 16),
                 Text(t('shown_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),

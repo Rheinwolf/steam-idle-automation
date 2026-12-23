@@ -11,7 +11,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: d.spacing) {
-                ConnBanner(conn: model.conn)
+                ConnBanner(conn: model.conn, road: model.roadError)
                 if let st = model.status {
                     Hero(status: st)
                     // v4.4.6: only while the PC is signed out; else it waits on the page of Free Packages

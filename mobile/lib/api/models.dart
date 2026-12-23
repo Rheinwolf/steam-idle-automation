@@ -4,6 +4,8 @@
 /// may add fields at any time inside API version 1.
 library;
 
+import 'package:steam_idle_preview/core/relay_letter.dart' show RelayWay;
+
 int _i(Object? v, [int d = 0]) => v is num ? v.toInt() : (v is String ? int.tryParse(v) ?? d : d);
 double _d(Object? v, [double d = 0]) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) ?? d : d);
 double? _dn(Object? v) => v is num ? v.toDouble() : null;
@@ -31,6 +33,7 @@ class Pc {
     this.offlineMinutes = 30,
     this.lastOkMs = 0,
     this.offlineAlerted = false,
+    this.relay,
   }) : name = name ?? host;
 
   final String id, host, token, name, app, version;
@@ -54,24 +57,29 @@ class Pc {
   /// The offline alarm was already shown for this outage (no repeat until the PC is back).
   final bool offlineAlerted;
 
+  /// v4.5.9: the way to this PC on the road, learned from it at home; `null` = none.
+  final RelayWay? relay;
+
   bool get encrypted => fp.isNotEmpty;
   String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
   String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
 
   Pc copyWith({String? host, String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
-          bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted}) =>
+          bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted, RelayWay? Function()? relay}) =>
       Pc(
         id: id, host: host ?? this.host, port: port, token: token ?? this.token, name: name ?? this.name,
         app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
         lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
         offlineAlarm: offlineAlarm ?? this.offlineAlarm, offlineMinutes: offlineMinutes ?? this.offlineMinutes,
         lastOkMs: lastOkMs ?? this.lastOkMs, offlineAlerted: offlineAlerted ?? this.offlineAlerted,
+        relay: relay == null ? this.relay : relay(),
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
         'version': version, 'notify': notify, 'lastSeq': lastSeq, 'fp': fp, 'secret': secret,
         'offlineAlarm': offlineAlarm, 'offlineMinutes': offlineMinutes, 'lastOkMs': lastOkMs, 'offlineAlerted': offlineAlerted,
+        'relay': ?relay?.toJson(),
       };
 
   factory Pc.fromJson(Map<String, dynamic> j) => Pc(
@@ -80,6 +88,7 @@ class Pc {
         notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1), fp: _s(j['fp']), secret: _s(j['secret']),
         offlineAlarm: _b(j['offlineAlarm'], true), offlineMinutes: _i(j['offlineMinutes'], 30).clamp(15, 24 * 60),
         lastOkMs: _i(j['lastOkMs'], 0), offlineAlerted: _b(j['offlineAlerted'], false),
+        relay: RelayWay.from(j['relay']),
       );
 
   @override
@@ -102,6 +111,8 @@ class Ping {
   bool get canPush => capabilities.contains('push');
 
   /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+  /// The PC can be reached on the road (v4.5.9).
+  bool get canRelay => capabilities.contains('relay');
   bool get canDetails => capabilities.contains('details');
 
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(

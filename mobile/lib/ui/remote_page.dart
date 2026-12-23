@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:steam_idle_preview/core/column_filter.dart' show cellMatches;
 
+import '../api/api.dart';
 import '../api/models.dart';
 import '../api/pairing.dart';
 import '../app_state.dart';
@@ -127,7 +128,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
               ],
             ),
             body: Column(children: [
-              _ConnBanner(s.conn),
+              _ConnBanner(s.conn, s.roadError),
               Expanded(
                 child: switch (tab) {
                   _Tab.home => _Overview(s),
@@ -145,12 +146,17 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
 }
 
 class _ConnBanner extends StatelessWidget {
-  const _ConnBanner(this.conn);
+  const _ConnBanner(this.conn, this.road);
   final Conn conn;
+  final String road;
   @override
   Widget build(BuildContext context) {
     final key = switch (conn) {
-      Conn.offline => 'offline_banner',
+      Conn.offline => switch (road) {
+          'offline' || 'silent' => 'road_offline',
+          'key' || 'limit' || 'gone' => 'road_$road',
+          _ => 'offline_banner',
+        },
       Conn.auth => 'err_auth',
       Conn.locked => 'err_locked',
       Conn.tooNew => 'err_api',
@@ -484,6 +490,7 @@ class _SettingsState extends State<_Settings> {
       Section(title: t('about'), tag: '', children: [
         Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),
+        if (Api.wayOf(pc) != null) Note(t(Api.wayOf(pc)! ? 'road_relay' : 'road_direct')),
         Note(pc.encrypted ? '🔒 ${t('enc_on')} · ${Pairing.prettyFingerprint(pc.fp, 4)}' : '⚠ ${t('enc_off')}'),
       ]),
       const SizedBox(height: 16),

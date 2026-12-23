@@ -49,13 +49,15 @@ struct PC: Codable, Equatable, Identifiable {
     var offlineMinutes: Int = 30
     var lastOkMs: Int = 0
     var offlineAlerted: Bool = false
+    /// The way to this PC on the road, learned from it at home (v4.5.9); nil = none.
+    var relay: RelayWay?
 
     init(id: String, host: String, port: Int, token: String, name: String? = nil) {
         self.id = id; self.host = host; self.port = port; self.token = token; self.name = name ?? host
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, host, port, token, name, app, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted
+        case id, host, port, token, name, app, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay
     }
 
     init(from decoder: Decoder) throws {
@@ -75,6 +77,7 @@ struct PC: Codable, Equatable, Identifiable {
         offlineMinutes = min(24 * 60, max(15, (try? c.decode(Int.self, forKey: .offlineMinutes)) ?? 30))
         lastOkMs = (try? c.decode(Int.self, forKey: .lastOkMs)) ?? 0
         offlineAlerted = (try? c.decode(Bool.self, forKey: .offlineAlerted)) ?? false
+        relay = try? c.decode(RelayWay.self, forKey: .relay)
     }
 
     var encrypted: Bool { !fp.isEmpty }
@@ -92,6 +95,8 @@ struct Ping {
 
     /// The PC can send push messages through ntfy (an old PC cannot).
     var canPush: Bool { capabilities.contains("push") }
+    /// The PC can be reached on the road (v4.5.9+).
+    var canRelay: Bool { capabilities.contains("relay") }
     /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
     var canDetails: Bool { capabilities.contains("details") }
 

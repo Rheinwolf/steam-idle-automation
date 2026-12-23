@@ -11,8 +11,8 @@ pair_port	Porta
 pair_code	Codice di associazione
 pair_connect	Connetti
 pair_checking	Verifica…
-pair_tailscale	Fuori casa? Installa Tailscale su PC e telefono e usa l'indirizzo 100.x del PC.
-err_offline	PC non raggiungibile. È acceso e nella stessa rete (o in Tailscale)?
+pair_tailscale	Fuori casa? Associa prima a casa, poi configura «Telecomando fuori casa (senza VPN)» nelle impostazioni del PC. Oppure installa Tailscale su entrambi i dispositivi e usa l'indirizzo 100.x del PC.
+err_offline	PC non raggiungibile. È acceso e nella stessa rete? Fuori casa serve la cassetta postale o Tailscale.
 err_auth	Codice di associazione errato. Associa di nuovo il PC.
 err_locked	Troppi codici errati. Aspetta un minuto e riprova.
 err_api	Questo PC usa una versione più recente del telecomando. Aggiorna questa app.
@@ -343,3 +343,16 @@ say_game	Apri un gioco in %1$s
 lv_stop	Ferma tutto
 in_start	Avvia
 in_stop	Ferma
+road_title	Telecomando fuori casa (senza VPN)
+road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
+road_auto	Scegli da sola (consigliato)
+road_home	Solo direttamente (rete di casa o VPN)
+road_only	Solo tramite la cassetta postale
+road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
+road_ready	Questo telefono conosce la strada e può uscire di casa.
+road_direct	Connesso direttamente.
+road_relay	Connesso tramite la tua cassetta postale.
+road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
+road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
+road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
+road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.

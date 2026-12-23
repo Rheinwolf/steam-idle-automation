@@ -18,7 +18,7 @@ const List<String> kRemoteCapabilities = [
   'action:playtime_start', 'action:playtime_stop', 'action:achievements_start', 'action:achievements_stop',
   'action:free_start', 'action:free_stop', 'action:library_reload', 'action:set_playtime_slots',
   'action:game_toggle', 'otp', 'discover',
-  'push', 'action:push_on', 'action:push_off', 'action:push_test',
+  'push', 'relay', 'action:push_on', 'action:push_off', 'action:push_test',
   'game', 'achievements', 'details',
   'steam_login', 'action:steam_login_start', 'action:steam_login_cancel',
 ];
@@ -160,6 +160,12 @@ abstract class RemoteBridge {
   Map<String, dynamic> remoteSteamLogin(bool encrypted);
 }
 
+/// v4.5.9: a bridge that knows the way on the road (see remote_relay.dart).
+abstract class RemoteOnTheRoad {
+  /// `GET /api/v1/relay`: address and keys of the letter box; only when [encrypted].
+  Map<String, dynamic> remoteRelay(bool encrypted);
+}
+
 /// Pairing codes: 8 characters without look-alikes (no 0/O, 1/I/L).
 class RemoteToken {
   static const _alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -240,6 +246,7 @@ class RemoteServer {
 
   RemoteCertInfo? _tls;
   String _pairSecret = '';
+  String get pairSecret => _pairSecret;
 
   bool get running => _server != null;
 
@@ -485,6 +492,8 @@ class RemoteServer {
     } else if (req.method == 'GET' && endpoint == 'push') {
       // The channel name of the push messages is a secret, so it needs the encrypted line.
       _json(res, 200, bridge.remotePush(encrypted));
+    } else if (req.method == 'GET' && endpoint == 'relay' && bridge is RemoteOnTheRoad) {
+      _json(res, 200, (bridge as RemoteOnTheRoad).remoteRelay(encrypted));
     } else if (req.method == 'GET' && endpoint == 'details' && bridge is RemoteDetails) {
       _json(res, 200, await (bridge as RemoteDetails).remoteDetails());
     } else if (req.method == 'GET' && (endpoint == 'game' || endpoint == 'achievements') && bridge is RemoteDetails) {

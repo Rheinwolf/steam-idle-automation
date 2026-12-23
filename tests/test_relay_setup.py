@@ -1,10 +1,15 @@
 """Setting up the letter box in the user's Cloudflare account, against a stand-in; and the Tailscale check."""
 from __future__ import annotations
 
+import contextlib
 import email
 import email.policy
+import io
 import json
 import re
+import shutil
+import sys
+import tempfile
 import time
 import unittest
 import urllib.parse
@@ -14,6 +19,9 @@ from threading import Thread
 from unittest import mock
 
 from steam_idle import relay_setup as rs, remote_relay as rr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packaging"))
+import relay_l10n  # noqa: E402
 
 TOKEN = "cfut_" + "a1B2" * 12
 
@@ -187,6 +195,26 @@ class TailscaleTest(unittest.TestCase):
     def test_a_program_that_answers_nonsense(self):
         with mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=b"no json")):
             self.assertEqual(rs.check_tailscale(tr, None, program=lambda: "ts"), [(False, "rl_ts_off")])
+
+
+class GeneratedFilesTest(unittest.TestCase):
+    """The Flutter program and the phone apps carry the same letter box and the same texts."""
+
+    def test_they_are_current(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            core, phone = Path(tmp, "core"), Path(tmp, "strings")
+            shutil.copytree(relay_l10n.PHONE, phone)
+            core.mkdir()
+            for path in relay_l10n.CORE.glob("l10n_*.dart"):
+                shutil.copy(path, core)
+            with mock.patch.multiple(relay_l10n, CORE=core, PHONE=phone, WORKER=core / "relay_worker.dart"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                relay_l10n.desktop()
+                relay_l10n.phone()
+            for made, there in ((core, relay_l10n.CORE), (phone, relay_l10n.PHONE)):
+                for path in made.iterdir():
+                    self.assertEqual(path.read_text(encoding="utf-8"), (there / path.name).read_text(encoding="utf-8"),
+                                     f"{path.name}: run python packaging/relay_l10n.py")
 
 
 if __name__ == "__main__":

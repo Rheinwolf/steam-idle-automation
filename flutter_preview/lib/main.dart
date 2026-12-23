@@ -125,6 +125,7 @@ import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 import 'core/phone_login.dart';
 import 'core/phone_push.dart';
+import 'core/remote_relay.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
 import 'core/desktop_note.dart';
@@ -139,6 +140,7 @@ import 'family_card.dart';
 import 'folders_card.dart';
 import 'phone_login_card.dart';
 import 'phone_push_card.dart';
+import 'phone_relay_card.dart';
 import 'picture_sources_card.dart';
 import 'limit_watch_card.dart';
 import 'rank_hunter_view.dart';
@@ -243,7 +245,7 @@ class PreviewShell extends StatefulWidget {
 
 class _PreviewShellState extends State<PreviewShell>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver
-    implements RemoteBridge, RemoteDetails, DesktopShellHost {
+    implements RemoteBridge, RemoteDetails, RemoteOnTheRoad, DesktopShellHost {
   NavTab _tab = NavTab.playtime;
   ViewDensity _density = ViewDensity.compactTable;
   StatusFilter _statusFilter = StatusFilter.all;
@@ -700,6 +702,12 @@ class _PreviewShellState extends State<PreviewShell>
     log: (text) => _addLog('📨 $text', tag: 'push'),
     folder: () => _dataDir,
   );
+  // v4.5.9: the phone remote on the road, through a letter box in the user's own Cloudflare account
+  late final RemoteRelay _phoneRelay = RemoteRelay(
+    server: () => _remote,
+    save: _saveUiPref,
+    log: (text) => _addLog('✉️ $text', tag: 'remote'),
+  );
   // v4.4.6: the Steam sign-in handed to the phone
   late final PhoneLogin _phoneLogin = PhoneLogin(
     folder: () => '$_dataDir${Platform.pathSeparator}steam_login_profile',
@@ -971,7 +979,10 @@ class _PreviewShellState extends State<PreviewShell>
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) {
       _onSimTick();
-      if (_usingRealSteam && !_accBusy) _phonePush.tick();
+      if (_usingRealSteam && !_accBusy) {
+        _phonePush.tick();
+        _phoneRelay.tick();
+      }
     });
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
@@ -1529,6 +1540,9 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Map<String, dynamic> remotePush(bool encrypted) => _phonePush.answer(encrypted);
+
+  @override
+  Map<String, dynamic> remoteRelay(bool encrypted) => _phoneRelay.answer(encrypted);
 
   @override
   Map<String, dynamic> remoteSteamLogin(bool encrypted) => _phoneLogin.answer(encrypted);
@@ -3886,6 +3900,7 @@ class _PreviewShellState extends State<PreviewShell>
     _events.dispose();
     _phoneLogin.stop();
     _morning.dispose();
+    _phoneRelay.dispose();
     unawaited(_phonePush.close(update: _closingForUpdate).whenComplete(_phonePush.dispose));
     _tripwire.dispose();
     _stopTimer?.cancel();
@@ -4190,6 +4205,9 @@ class _PreviewShellState extends State<PreviewShell>
     });
     if (secrets['push_topic'] != null || secrets['push_token'] != null) {
       _phonePush.setOptions({..._phonePush.options, ...secrets});
+    }
+    if (secrets['remote_relay_access'] != null || secrets['remote_relay_key'] != null) {
+      _phoneRelay.setOptions({..._phoneRelay.options, ...secrets});
     }
     final files = TransferPack.restoreFiles(content, _dataDir);
     final ok = await ConfigStore.savePatch({...secrets, if (cookies) 'free_save_cookies': true});
@@ -9229,6 +9247,8 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.sgdbKey,
         _phonePush.text('push_topic'),
         _phonePush.text('push_token'),
+        _phoneRelay.text('remote_relay_access'),
+        _phoneRelay.text('remote_relay_key'),
         userState.config.ladderKey,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
@@ -9403,6 +9423,7 @@ class _PreviewShellState extends State<PreviewShell>
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
           _morning.setOptions(userState.config.morning ?? MrOptions.defaults);
           _phonePush.setOptions(userState.config.push);
+          _phoneRelay.setOptions(userState.config.relay);
           _phoneLogin.setOptions(userState.config.phoneLogin);
           _tripwire.setOptions(userState.config.tripwire);
           _mediaOpts = userState.config.media ?? MediaOptions.defaults;
@@ -10130,6 +10151,8 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.sgdbKey,
       _phonePush.text('push_topic'),
       _phonePush.text('push_token'),
+      _phoneRelay.text('remote_relay_access'),
+      _phoneRelay.text('remote_relay_key'),
       _userConfig.ladderKey,
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
@@ -10157,6 +10180,8 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.sgdbKey,
       _phonePush.text('push_topic'),
       _phonePush.text('push_token'),
+      _phoneRelay.text('remote_relay_access'),
+      _phoneRelay.text('remote_relay_key'),
       _userConfig.ladderKey,
     ]);
   }
@@ -18746,6 +18771,15 @@ class _PreviewShellState extends State<PreviewShell>
           ]),
           // Card 24 (v4.4.6): Steam sign-in with the phone
           _settingsCard(p, '🔑 ${plT('pl_title')}', [PhoneLoginCard(palette: p, login: _phoneLogin)]),
+          // Card 25 (v4.5.9): the phone remote on the road
+          _settingsCard(p, '🌍 ${rlT('rl_title')}', [
+            PhoneRelayCard(
+              palette: p,
+              relay: _phoneRelay,
+              confirm: (message) => _confirm(title: rlT('rl_title'), message: message),
+              openUrl: _openWebUrl,
+            ),
+          ]),
           ]),
         ],
       ),

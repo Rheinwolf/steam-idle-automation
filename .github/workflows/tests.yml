@@ -197,10 +197,14 @@ jobs:
           python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
           python3 tool/fake_pc.py --port 18765 &
           python3 tool/fake_pc.py --port 18766 --tls &
+          box=$(printf 'A%.0s' $(seq 43))
+          python3 ../tests/fake_relay.py --port 18767 --access "$box" &
+          sleep 1
+          python3 tool/fake_pc.py --port 18768 --tls --relay http://127.0.0.1:18767 --relay-access "$box" &
           sleep 2
           flutter pub get
           flutter analyze --no-fatal-infos
-          SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 flutter test
+          SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ROAD=127.0.0.1:18768 flutter test
 
       - name: Build check (debug APK)
         working-directory: mobile

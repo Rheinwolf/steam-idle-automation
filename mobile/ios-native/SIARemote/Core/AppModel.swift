@@ -18,6 +18,8 @@ final class AppModel {
     var ping: Ping?
     var push: PushInfo?
     var conn: Conn = .connecting
+    /// Why the letter box did not help either (v4.5.9), "" = not asked.
+    var roadError = ""
     var log: [String] = []
     /// Statistics and rank; loaded when a card needs them and kept while the PC is open.
     var details: Details?
@@ -65,6 +67,7 @@ final class AppModel {
 
     func setPrefs(_ p: AppPrefs) {
         prefs = p
+        Roads.shared.mode = p.road
         store.savePrefs(p)
     }
 
@@ -80,7 +83,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; fails = 0
+        status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -103,7 +106,16 @@ final class AppModel {
 
     private func loadPing() async {
         guard let pc = current else { return }
-        do { ping = try await api(pc).ping(); Task { await loadDetails() } } catch ApiError.tooNew { conn = .tooNew } catch {}
+        do { ping = try await api(pc).ping(); Task { await loadDetails(); await learnRoad() } } catch ApiError.tooNew { conn = .tooNew } catch {}
+    }
+
+    /// Whenever the PC answers: does it have a letter box for the road, and is it still the same?
+    private func learnRoad() async {
+        guard let pc = current, pc.encrypted, ping?.canRelay == true else { return }
+        do {
+            let way = try await api(pc).road()
+            if openId == pc.id, way != current?.relay { savePC(pc.id) { $0.relay = way } }
+        } catch {} // next time
     }
 
     /// One poll of `GET /status` (every few seconds while the PC is on screen).
@@ -113,7 +125,7 @@ final class AppModel {
             let s = try await api(pc).status()
             guard openId == pc.id else { return }
             feel(s)
-            status = s; conn = .online; fails = 0
+            status = s; conn = .online; roadError = ""; fails = 0
             Task { await LiveKeeper.news(pc, s, prefs: prefs) }
             if ping == nil { Task { await loadPing() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
@@ -126,6 +138,7 @@ final class AppModel {
             case .cert: conn = .cert
             case .tooNew: conn = .tooNew
             default:
+                if case .road(let code) = e { roadError = code } else { roadError = "" }
                 fails += 1
                 if fails >= 2 || status == nil { conn = .offline }
             }
@@ -250,7 +263,7 @@ final class AppModel {
 
     func loadLog() async {
         guard let pc = current else { return }
-        if let lines = try? await api(pc).log(prefs.logLines) { log = lines }
+        do { log = try await api(pc).log(prefs.logLines) } catch ApiError.server(_, let text) { log = [text] } catch {} // e.g. off on the road
     }
 
     // MARK: - pairing and PC management
@@ -296,7 +309,7 @@ final class AppModel {
             case .tooNew: pairError = t("err_api")
             case .cert: pairError = t("err_cert")
             case .server(_, let text): pairError = text
-            case .offline: pairError = t("err_offline")
+            case .offline, .road: pairError = t("err_offline")
             }
         } catch {
             pairError = t("err_offline")

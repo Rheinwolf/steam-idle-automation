@@ -11,8 +11,8 @@ pair_port	連接埠
 pair_code	配對碼
 pair_connect	連線
 pair_checking	檢查中…
-pair_tailscale	在外面?在電腦和手機上安裝 Tailscale,並使用電腦的 100.x 位址。
-err_offline	無法連線到電腦。它是否已開機並在同一網路(或 Tailscale)中?
+pair_tailscale	外出使用？請先在家配對，然後在電腦的設定中設定「外出時的手機遙控（無需 VPN）」。或在兩台裝置上安裝 Tailscale，並使用電腦的 100.x 位址。
+err_offline	無法連線到電腦。它是否已開機並在同一網路中？外出時需要信箱或 Tailscale。
 err_auth	配對碼錯誤。請重新配對電腦。
 err_locked	錯誤的配對碼太多。請等一分鐘再試。
 err_api	這台電腦使用較新版本的遙控。請更新此 App。
@@ -343,3 +343,16 @@ say_game	在%1$s中打開遊戲
 lv_stop	全部停止
 in_start	開始
 in_stop	停止
+road_title	外出時的手機遙控（無需 VPN）
+road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
+road_auto	自動選擇（建議）
+road_home	僅直接連線（家用網路或 VPN）
+road_only	僅透過信箱
+road_none	電腦上尚未設定：設定 →「外出時的手機遙控」。
+road_ready	這支手機已經認路，可以出門了。
+road_direct	已直接連線。
+road_relay	已透過您的信箱連線。
+road_offline	信箱有回應，但電腦沒有。它已關機或沒有網路。
+road_key	電腦有了新的配對碼。請在家中開啟一次應用程式，或重新配對電腦。
+road_limit	您信箱的每日免費額度已用完，UTC 午夜重新開始。
+road_gone	信箱已不存在或已重新設定。在家中開啟一次應用程式，它就會認識新的信箱。

@@ -50,6 +50,9 @@ struct PCSettingsView: View {
                     Label(pc.encrypted ? "\(t("enc_on")) · \(Pairing.prettyFingerprint(pc.fp, groups: 4))" : t("enc_off"),
                           systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
                         .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
+                    if pc.relay != nil, model.conn == .online, let far = Roads.shared.way(pc.secret)?.far {
+                        Label(t(far ? "road_relay" : "road_direct"), systemImage: far ? "globe" : "house")
+                    }
                     Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary)
                 }
                 .listRowBackground(rowBackground)
@@ -208,6 +211,18 @@ struct AppSettingsView: View {
                     picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
                            + model.pcs.map { ($0.id, t("start_pc", $0.name)) }, r.start)
                 } header: { Text(t("start_title")) } footer: { Text(t("start_hint")) }
+                .listRowBackground(RowBackground())
+
+                Section {
+                    picker(t("road_title"), \.road, [("auto", t("road_auto")), ("home", t("road_home")), ("only", t("road_only"))], "")
+                        .pickerStyle(.inline).labelsHidden()
+                    ForEach(model.pcs) { pc in
+                        VStack(alignment: .leading) {
+                            Text(pc.name)
+                            Text(t(pc.relay == nil ? "road_none" : "road_ready")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                } header: { Text(t("road_title")) } footer: { Text(t("road_hint")) }
                 .listRowBackground(RowBackground())
 
                 if model.pcs.count > 1 {

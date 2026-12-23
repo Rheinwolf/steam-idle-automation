@@ -82,6 +82,8 @@ targets:
       - path: SIARemoteTests
       - path: ../../tests/fixtures/shared/otp_vectors.json
         buildPhase: resources
+      - path: ../../tests/fixtures/shared/relay_vectors.json
+        buildPhase: resources
     dependencies:
       - target: SIARemote
     settings:

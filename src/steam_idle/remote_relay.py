@@ -67,7 +67,7 @@ def new_key() -> str:
 
 def _key_bytes(text: Any) -> bytes:
     text = str(text or "").strip()
-    if not re.fullmatch(r"[-_A-Za-z0-9]{43}", text):
+    if not re.fullmatch(r"[-_A-Za-z0-9]{42}[AEIMQUYcgkosw048]", text):
         return b""
     return base64.urlsafe_b64decode(text + "=")
 
