@@ -316,6 +316,7 @@ steam-idle serve playtime
 | 4.4.0 | Un pulsante ferma tutto, un secondo chiude anche davvero il programma | ✅ |
 | 4.4.1 | Riepilogo dell'anno: il fascicolo personale del tuo PC con ore, turni e lettera di referenze, solo da dati registrati | ✅ |
 | 4.4.2 | Avviso quando avvii tu un 33º gioco; un gioco in idle può fare posto | ✅ |
+| 4.4.3 | L'accesso a Steam si rinnova in tempo; se scade, aspetta solo Free Packages | ✅ |
 
 ## Comunità
 

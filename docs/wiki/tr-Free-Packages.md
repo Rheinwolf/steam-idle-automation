@@ -10,6 +10,7 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 2. Her zamanki gibi giriş yapın (Steam Guard dahil). Pencere kendiliğinden kapanır.
 3. Çerezler `config.json` içinde, her sistemde AES-256-GCM ile şifrelenmiş olarak saklanır (3.7.9'dan beri; önce Windows bunları Kimlik Bilgileri Yöneticisi'nde tutuyordu), asla düz metin olarak değil. *Beni hatırla* onları arka planda her 24 saatte yeniler.
 4. **3.7.0'dan beri** giriş güncellemelerden ve yeniden başlatmalardan sonra da kalır: program çerezsiz başlarsa onları arka planda mini tarayıcıdan okur (kendi Steam girişini saklar). Pencereyi kapatmak *iptal* sayılır.
+5. **Zamanında yenilenir:** Steam girişinin süresi dolmadan en fazla üç saat önce program, Free Packages'ı kesmeden arka planda yenisini alır. Bunun için giriş yaparken bir kez *Beni hatırla* seçeneğini işaretleyin. Küçük tarayıcı penceresi artık düzgün kapatılıyor, böylece giriş gerçekten korunuyor. **Yalnızca Free Packages bekler:** yine de yeniden giriş yapmanız gerekirse oyun süresi ve başarımlar devam eder. Girişten sonra Free Packages aynı paketten sürer. Artık hiçbir mesaj programın tamamını durdurmuyor. (4.4.3)
 
 ## Arama ve filtreler
 

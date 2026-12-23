@@ -316,6 +316,7 @@ steam-idle serve playtime
 | 4.4.0 | Um botão para tudo, um segundo também fecha o programa de verdade | ✅ |
 | 4.4.1 | Retrospectiva do ano: a ficha funcional do seu PC com horas, turnos e carta de referência, só com dados registrados | ✅ |
 | 4.4.2 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
+| 4.4.3 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
 
 ## Comunidade
 

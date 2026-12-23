@@ -328,6 +328,7 @@ steam-idle serve playtime
 | 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
 | 4.4.1 | Year in review: your PC's personnel file with hours, shifts and a letter of reference, only from recorded data | ✅ |
 | 4.4.2 | Notice when you start a 33rd game yourself; an idle game can make room | ✅ |
+| 4.4.3 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
 
 ## For developers
 

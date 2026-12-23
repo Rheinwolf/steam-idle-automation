@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### 수정 – Steam 로그인이 더 이상 프로그램을 멈추지 않음
+- **제때 갱신:** Steam 로그인이 만료되기 최대 3시간 전부터 Free Packages를 중단하지 않고 백그라운드에서 새 로그인을 가져옵니다. 이를 위해 로그인할 때 *로그인 유지*를 한 번 선택하세요. 작은 브라우저 창을 이제 제대로 닫으므로 로그인이 실제로 유지됩니다.
+- **Free Packages만 대기:** 그래도 다시 로그인해야 한다면 플레이 시간과 도전 과제는 계속됩니다. 로그인하면 Free Packages가 같은 패키지부터 이어집니다. 이제 어떤 메시지도 프로그램 전체를 멈추지 않습니다.
+
 ## [4.4.2] – 2026-12-23
 
 ### 추가 – 직접 33번째 게임을 시작할 때

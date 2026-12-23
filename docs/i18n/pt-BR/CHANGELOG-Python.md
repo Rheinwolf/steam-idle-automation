@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.4.3] – 2026-12-23
+
+### Corrigido – Qt
+- **A nova janela (Qt) trava com muito menos frequência:** o trabalho em segundo plano dá passagem enquanto a janela é desenhada.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
 ## [4.4.2] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

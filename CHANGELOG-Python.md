@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.4.3] – 2026-12-23
+
+### Fixed – Qt
+- **The new window (Qt) hangs far less often:** background work now steps aside while the window draws.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
 ## [4.4.2] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
