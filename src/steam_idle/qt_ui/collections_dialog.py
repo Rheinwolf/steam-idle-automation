@@ -286,6 +286,7 @@ class CollectionsDialog(ToolDialog):
         self.busy = False
         self.run: Optional[Run] = None      # playthrough times and ProtonDB ratings on their way
         self.finished.connect(lambda _c: self.run and self.run.stop())
+        self.stoppable("collection-facts", lambda: self.run and self.run.halt(), lambda: self.run is not None)
         self.waiting: list[Callable[[], None]] = []
         self.review: Optional[Review] = None
         self.progress.connect(lambda done, total: self.status.setText(t("cr_loading", done=done, total=total)))

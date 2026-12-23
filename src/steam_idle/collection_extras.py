@@ -18,14 +18,19 @@ PLAYED_BY = frozenset({"played_new", "played_old"})
 
 
 class Run:
-    """One trip to IGDB and ProtonDB; ``stop()`` ends it after the current question."""
+    """One trip to IGDB and ProtonDB; ``stop()`` ends it after the current question.
+
+    ``halt()`` is "Stop everything": the preview does not ask again by itself afterwards."""
 
     def __init__(self, todo: dict[str, list[int]]) -> None:
-        self.todo, self.stopped = todo, False
+        self.todo, self.stopped, self.halted = todo, False, False
         self.errors: dict[str, str] = {}
 
     def stop(self) -> None:
         self.stopped = True
+
+    def halt(self) -> None:
+        self.stopped = self.halted = True
 
 
 class Extras:
@@ -64,6 +69,7 @@ class Extras:
         self.known = game_facts.load(cfg.CACHE_DIR, cfg.DATA_DIR, self.s)
         if not run.stopped:
             self.errors = run.errors
+        if run.halted or not run.stopped:
             for kind, ids in run.todo.items():
                 self.tried[kind].update(ids)
 

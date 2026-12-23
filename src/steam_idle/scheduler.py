@@ -807,6 +807,15 @@ class Scheduler:
         )
         self._thread.start()
 
+    def ask_stop(self) -> None:
+        """Only ask, wait for nobody; :meth:`stop` is still needed afterwards."""
+        self._stop.set()
+        self._wake.set()
+        with self._lock:
+            jobs = list(self.jobs)
+        for job in jobs:
+            job.request_stop()
+
     def stop(self, wait: float = 15.0) -> None:
         """Ask every worker to shut down cleanly; kill whatever is left after ``wait``."""
         dlog_info("sched", f"Scheduler stop requested mode={self.mode} active_jobs={len(self.jobs)} pending={len(self.pending)}")

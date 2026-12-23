@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 1.9.4 | Allarme: l'app si accorge da sola se Steam non aggiunge tempo di gioco o mostra ore diverse | ✅ |
 | 1.9.5 | Cacciatore di classifica nella pagina delle statistiche: tempo di gioco totale, conto alla rovescia in diretta fino al prossimo obiettivo, titolo personale | ✅ |
 | 1.9.6 | Ogni mattina un rapporto sul telefono: ore, nuovi giochi gratis, achievement ed errori da ieri | ✅ |
+| 1.9.7 | Un pulsante ferma tutto, un secondo chiude anche davvero il programma | ✅ |
 
 ## Comunità
 

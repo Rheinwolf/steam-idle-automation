@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 1.9.4 | Fil d'alerte : l'application remarque seule si Steam n'ajoute pas de temps de jeu ou affiche d'autres heures | ✅ |
 | 1.9.5 | Chasseur de classement sur la page des statistiques : temps de jeu total, compte à rebours en direct jusqu'au prochain objectif, titre personnel | ✅ |
 | 1.9.6 | Chaque matin un rapport sur le téléphone : heures, nouveaux jeux gratuits, succès et erreurs depuis la veille | ✅ |
+| 1.9.7 | Un bouton arrête tout, un second ferme aussi vraiment le programme | ✅ |
 
 ## Communauté
 

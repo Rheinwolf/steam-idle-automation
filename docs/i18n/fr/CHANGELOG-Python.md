@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.9.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
 ## [1.9.6] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

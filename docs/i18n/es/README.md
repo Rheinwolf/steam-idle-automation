@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 1.9.4 | Alarma: la aplicación nota sola si Steam no suma tiempo de juego o muestra otras horas | ✅ |
 | 1.9.5 | Cazador de puestos en la página de estadísticas: tiempo de juego total, cuenta atrás en directo hasta la próxima meta, título propio | ✅ |
 | 1.9.6 | Cada mañana un informe en el móvil: horas, nuevos juegos gratis, logros y errores desde ayer | ✅ |
+| 1.9.7 | Un botón lo detiene todo y otro además cierra el programa de verdad | ✅ |
 
 ## Comunidad
 

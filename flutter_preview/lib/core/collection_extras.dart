@@ -16,13 +16,17 @@ typedef FactFetch = Future<(GameFacts, Map<String, String>)> Function(
     {bool Function()? shouldStop, void Function(int done, int total)? onProgress});
 
 /// One trip to IGDB and ProtonDB; [stop] ends it after the current question.
+/// [halt] is "Stop everything": the preview does not ask again by itself afterwards.
 class FactRun {
+  static final Set<FactRun> active = {}; // of every window, for "Stop everything"
+
   FactRun(this.todo);
   final Map<String, List<int>> todo;
-  bool stopped = false;
+  bool stopped = false, halted = false;
   Map<String, String> errors = {};
 
   void stop() => stopped = true;
+  void halt() => stopped = halted = true;
   int get protonCount => todo[kFactProton]?.length ?? 0;
 }
 
@@ -59,16 +63,19 @@ class CollExtras {
 
   /// The answers are saved as they come. Never throws: writing stays locked, the text says why.
   Future<void> fetch(FactRun run, void Function(int done, int total) onProgress) async {
+    FactRun.active.add(run);
     try {
       final (_, errors) = await _fetch(run.todo[kFactBeat] ?? const [], run.todo[kFactProton] ?? const [], dataDir,
           options, shouldStop: () => run.stopped, onProgress: onProgress);
       run.errors = errors;
     } catch (e) {
       run.errors = {for (final kind in run.todo.keys) kind: '${e.runtimeType}'};
+    } finally {
+      FactRun.active.remove(run);
     }
     await load();
-    if (run.stopped) return;
-    _errors = run.errors;
+    if (run.stopped && !run.halted) return;
+    if (!run.stopped) _errors = run.errors;
     run.todo.forEach((kind, ids) => _tried[kind]!.addAll(ids));
   }
 

@@ -103,6 +103,7 @@ class PicturesMixin:
     def _pictures_tick(self, now: float) -> None:
         if now >= self._spic_next:
             self._spic_next = now + 1.0
+            self.store_pictures.held = self._holds("pictures")
             self.store_pictures.tick()
 
     def _pictures_options(self, keys: set[str]) -> None:

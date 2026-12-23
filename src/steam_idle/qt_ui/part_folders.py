@@ -166,6 +166,8 @@ class FoldersPart(Part):
         t, title = self.t, plain(self.t("fold_title"))
         self._clock.stop()
         if result == fd.RESTART:
+            if self.win.stopper.quitting:
+                return                           # the next start finishes it
             if self._tied_up():                  # started while we copied
                 tell(self.win, t("fold_busy"), error=True, title=title)
                 self.desk.give_up()

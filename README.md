@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 1.9.4 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
 | 1.9.5 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 1.9.6 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
+| 1.9.7 | One button stops everything, a second one also closes the program for good | ✅ |
 
 ## For developers
 

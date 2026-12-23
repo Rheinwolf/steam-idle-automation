@@ -192,6 +192,8 @@ class ClassicTest(unittest.TestCase):
         self.addCleanup(folder.stop)
 
         class Window(ui.StorePicturesMixin):
+            _stop_holds = staticmethod(lambda _part: False)
+
             def __init__(self) -> None:
                 self.root, self.t, self.settings = root, Translator("en"), Settings()
                 self.vars, self._settings_groups, self.games = {}, {}, None

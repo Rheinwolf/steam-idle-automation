@@ -19,6 +19,8 @@ from test_account_switch import A, B, C, Base as Files  # noqa: E402
 class PlainEngine(ea.AccountsMixin, LifecycleMixin, ExtrasMixin, Engine):
     """The engine of the window without Qt; the library never really loads."""
 
+    stops = 0
+
     def __init__(self, settings):
         super().__init__(Options(modes=(), wait_minutes=0, status_minutes=0), echo=lambda _l: None,
                          probe=lambda *_a: "ready")

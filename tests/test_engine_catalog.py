@@ -29,6 +29,9 @@ class FakeFree:
 
 
 class FakeEngine(ec.CatalogMixin):
+    by_hand = staticmethod(lambda _part: None)
+    _holds = staticmethod(lambda _part: False)       # "Stop everything" was not pressed
+
     def __init__(self, settings: cfg.Settings) -> None:
         self.settings, self.t, self.free = settings, Translator("en"), FakeFree()
         self.games = [Game(10, "Own", 0, achievements_total=5), Game(11, "Plain", 0, achievements_total=0)]

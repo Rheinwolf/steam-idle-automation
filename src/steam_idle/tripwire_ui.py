@@ -25,7 +25,8 @@ class TripwireMixin:
             lambda: self.settings, lambda: self.t, log=self._append,
             post=lambda fn: self.events.put(("call", fn)), running=self._tripwire_running,
             shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._remote_views()[0].rows},
-            restart=lambda ids: self.playtime_scheduler.restart_games(ids) if self.playtime_scheduler else 0,
+            restart=lambda ids: self.playtime_scheduler.restart_games(ids)
+            if self.playtime_scheduler and not self._stop_holds("playtime") else 0,
             changed=self._tripwire_show, desktop=self._events_desktop, phone=self._events_phone,
             blocked=lambda: self._account_busy)
 

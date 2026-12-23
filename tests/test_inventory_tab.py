@@ -40,7 +40,7 @@ class InventoryTabTest(unittest.TestCase):
         self.desk, self.client, self.s = make_desk(tmp.name)
         self.app = types.SimpleNamespace(root=root, t=Translator("en"), settings=self.s, events=queue.Queue(),
                                          _save_settings=lambda _s: None, _sync_free_vars_to_settings=lambda: None,
-                                         _account_busy=False)
+                                         _account_busy=False, _stop_tools={})
         frame = ttk.Frame(root)
         frame.pack(fill="both", expand=True)
 

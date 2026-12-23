@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "stop_all_ask": "never",
+    "stop_all_buttons": "both",
+    "stop_all_hold": "manual",
+    "stop_all_hold_minutes": 60,
+    "stop_all_parts": ["playtime", "achievements", "free", "cards", "tools", "events", "pictures", "scans"],
+    "stop_quit_ask": "never",
+    "stop_quit_resume": true,
+    "stop_quit_server": true,
+    "stop_quit_wait_seconds": 15
+  },
+  "normalize": [
+    {"in": {"stop_all_ask": "sometimes", "stop_all_buttons": 3, "stop_quit_resume": "yes"}, "out": {}},
+    {"in": {"stop_all_hold_minutes": 0, "stop_quit_wait_seconds": 999}, "out": {"stop_all_hold_minutes": 1, "stop_quit_wait_seconds": 120}},
+    {"in": {"stop_all_hold_minutes": "abc", "stop_quit_wait_seconds": "7"}, "out": {"stop_quit_wait_seconds": 7}},
+    {"in": {"stop_all_parts": ["cards", "nonsense", "playtime"]}, "out": {"stop_all_parts": ["playtime", "cards"]}},
+    {"in": {"stop_all_parts": "playtime"}, "out": {}},
+    {"in": {"stop_all_parts": [], "stop_all_hold": "minutes", "stop_quit_server": false}, "out": {"stop_all_hold": "minutes", "stop_all_parts": [], "stop_quit_server": false}}
+  ]
+}
