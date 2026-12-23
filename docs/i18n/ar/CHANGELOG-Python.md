@@ -16,7 +16,7 @@
 - **الملف الوظيفي لحاسوبك:** زر *حصاد العام* في صفحة الإحصاءات يفتح ملفًا من خمس صفحات: بطاقة الدوام، الورديات، المهام، التكريم، التوصية. يمكن حفظ كل صفحة كصورة.
 - **المُثبَت فقط:** يحسب مرات التشغيل المسجّلة وأوقات فتح الإنجازات من Steam، ولا يقدّر شيئًا، ويذكر من أي يوم تبدأ البيانات. عند أول تشغيل يقرأ مرات التشغيل الأقدم من سجل البرنامج نفسه. ومع عدة حسابات Steam يتخطى ذلك، لأن السجل لا يذكر صاحب التشغيل.
 - **ستة خيارات:** مثل عدد الألعاب في القائمة، أو إخفاء أسماء الألعاب، أو جمل عادية بدل المزاح.
-- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
 ## [4.4.0] – 2026-12-23
 
@@ -28,7 +28,7 @@
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
 
-- **الاختبارات:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **الاختبارات:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

@@ -16,7 +16,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het personeelsdossier van je pc:** de knop *Jaaroverzicht* op de statistiekpagina opent een dossier met vijf bladen: Prikkaart, Diensten, Taken, Eervol, Getuigschrift. Elk blad kan als afbeelding worden opgeslagen.
 - **Alleen wat bewezen is:** het telt vastgelegde sessies en de ontgrendeltijden van Steam, schat niets en vermeldt vanaf welke dag er gegevens zijn. Bij de eerste start leest het oudere sessies uit het eigen logboek van het programma. Bij meerdere Steam-accounts slaat het dat over, omdat het logboek niet zegt van wie een sessie was.
 - **Zes opties:** bijvoorbeeld het aantal spellen op de lijst, spelnamen verbergen of nuchtere zinnen in plaats van de knipoog.
-- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
 ## [4.4.0] – 2026-12-23
 
@@ -28,7 +28,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

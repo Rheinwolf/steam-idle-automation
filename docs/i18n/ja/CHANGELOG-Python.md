@@ -16,7 +16,7 @@
 - **あなたのPCの人事ファイル:** 統計ページの *年間まとめ* ボタンで、5枚のファイルが開きます：タイムカード、シフト、担当、表彰、推薦状。どのページも画像として保存できます。
 - **証拠のあるものだけ:** 記録された実行と Steam の実績解除時刻だけを数え、推測はしません。いつからのデータがあるかも表示します。初回起動時には、プログラム自身のログから過去の実行を読み込みます。Steam アカウントが複数ある場合は、ログに誰の実行か書かれていないため読み込みません。
 - **6つのオプション:** リストに載せるゲーム数、ゲーム名を隠す、ユーモアの代わりに普通の文章にする、など。
-- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
 ## [4.4.0] – 2026-12-23
 
@@ -28,7 +28,7 @@
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
-- **テスト:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **テスト:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

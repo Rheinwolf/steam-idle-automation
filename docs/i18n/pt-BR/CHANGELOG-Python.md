@@ -16,7 +16,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **A ficha funcional do seu PC:** o botão *Retrospectiva do ano* na página de estatísticas abre uma pasta com cinco páginas: Ponto, Turnos, Tarefas, Méritos, Referência. Cada página pode ser salva como imagem.
 - **Só o que está comprovado:** ela conta as sessões registradas e os horários de desbloqueio do Steam, não estima nada e diz a partir de que dia há dados. No primeiro início, lê sessões mais antigas do próprio registro do programa. Com várias contas Steam, ela pula isso, porque o registro não diz de quem era a sessão.
 - **Seis opções:** por exemplo, o número de jogos na lista, ocultar os nomes dos jogos ou frases sóbrias em vez da piscadela.
-- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
 ## [4.4.0] – 2026-12-23
 
@@ -28,7 +28,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-- **Testes:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **Testes:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

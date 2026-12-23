@@ -16,7 +16,7 @@
 - **你電腦的人事檔案:** 統計頁面上的 *年度回顧* 按鈕會開啟一份五頁的檔案：打卡單、班次、任務、表揚、推薦信。每一頁都可以儲存為圖片。
 - **只呈現有憑有據的內容:** 只統計已記錄的執行和 Steam 的成就解鎖時間，不做任何估算，並註明資料從哪一天開始。首次啟動時，會從程式自己的記錄檔讀取更早的執行。如果有多個 Steam 帳戶則略過，因為記錄檔沒有寫明執行屬於誰。
 - **六個選項:** 例如清單中的遊戲數量、隱藏遊戲名稱，或以平實的句子取代幽默。
-- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
 ## [4.4.0] – 2026-12-23
 
@@ -28,7 +28,7 @@
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 
