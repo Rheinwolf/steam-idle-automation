@@ -63,6 +63,12 @@ class ChangelogFrame(ttk.Frame):
 
         def work() -> None:
             try:
+                kept = changelog.stored(settings, upto, t.language, cfg.CACHE_DIR, self.releases)
+                if kept is not None:                    # v4.5.6: at once; what is new comes a moment later
+                    post(lambda: self.loaded(kept))
+            except Exception:  # noqa: BLE001 - then it is loaded
+                pass
+            try:
                 log = changelog.read(settings, upto, t.language, cfg.CACHE_DIR, self.releases)
             except Exception:  # noqa: BLE001 - the release texts are still there
                 log = changelog.Log(changelog.with_releases([], self.releases, upto), True, True)
@@ -76,10 +82,20 @@ class ChangelogFrame(ttk.Frame):
                 return
         except tk.TclError:
             return
-        self.entries = log.entries
+        same, self.entries = self.entries == log.entries, log.entries
         note = "upd_log_offline" if log.offline else "upd_log_english" if log.english else ""
         self.note.configure(text=self.t(note) if note else "")
-        self.fill()
+        if not same or not log.entries:
+            chosen = self.list.curselection()
+            before = self.rows[chosen[0]] if chosen and chosen[0] else None     # somebody is reading already
+            self.fill()
+            again = next((i for i, row in enumerate(self.rows) if len(row) == 1 and before is not None
+                          and row[0].version == before[0].version), 0)
+            if again:
+                self.list.selection_clear(0, "end")
+                self.list.selection_set(again)
+                self.list.see(again)
+                self.show()
 
     def fill(self) -> None:
         if not self.entries:

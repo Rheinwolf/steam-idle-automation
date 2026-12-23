@@ -328,6 +328,8 @@ steam-idle serve playtime
 | 4.5.2 | PC aydınlatması (RGB): klavye, fare ve fanlar pencerenin dönen ışığını gösterir | ✅ |
 | 4.5.3 | Oynama süresi listesi Tümü, Açık, Biten ve Atlanan sekmeleriyle, her zaman canlı | ✅ |
 | 4.5.4 | Yeni oyun başına fiyatla ucuz oyun paketi araması; işaretli oyunlar birlikte Steam sepetine gider | ✅ |
+| 4.5.5 | Sıralama avcısında Steam Ladder: dünyadaki, bölgedeki ve ülkedeki yerin ve sırada kimi geçeceğin | ✅ |
+| 4.5.6 | Klasör taşıma: çubuk sürekli ilerler; pencereler programın olduğu yerde açılır; tüm değişiklik günlüğü çevrimdışı | ✅ |
 
 ## Topluluk
 

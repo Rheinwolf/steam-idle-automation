@@ -188,6 +188,28 @@ def restore_rect(saved: WindowState, monitors: list[Monitor], min_w: int = 640,
     return _centered(w, h, target, min_w, min_h), target, "fallback"
 
 
+def last_place(saved: Optional[WindowState], monitors: list[Monitor]) -> tuple[int, int, int, int]:
+    """v4.5.6: what a pop-up is centred over while the window itself is not on the screen.
+
+    Where the window was: the whole monitor when it was maximized. Never saved, or its monitor is gone:
+    the main monitor.
+    """
+    if saved is None:
+        return primary_of(monitors).work
+    rect, monitor, how = restore_rect(saved, monitors)
+    return rect if saved.state == "normal" and how != "fallback" else monitor.work
+
+
+def keep_inside(x: int, y: int, w: int, h: int, over: tuple[int, int, int, int],
+                monitors: list[Monitor]) -> tuple[int, int]:
+    """Push a pop-up back onto the monitor that holds ``over``; a too big one starts at its top left."""
+    monitor = monitor_of(*over, monitors)
+    if monitor is None:
+        return x, y
+    ax, ay, aw, ah = monitor.work
+    return max(ax, min(x, ax + aw - w)), max(ay, min(y, ay + ah - h))
+
+
 # -- monitors ----------------------------------------------------------------
 def list_monitors(screen_w: int = 1920, screen_h: int = 1080) -> list[Monitor]:
     """All monitors (Windows: real list via EnumDisplayMonitors; elsewhere: one Tk screen)."""

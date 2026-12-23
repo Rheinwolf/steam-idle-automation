@@ -3302,4 +3302,7 @@ const Map<String, String> trTexts = {
   'Spielepakete': 'Oyun paketleri',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam mağazasındaki tüm demetler ve paketler, fiyat ve oyun sayısıyla. Yenileme yeniden sorar ve hiçbir şeyi silmez.',
   'die ersten {n} werden gezeigt': 'ilk {n} gösteriliyor',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Kopyalandı ve karşılaştırıldı. Eski dosyalar siliniyor: {done} / {total} (%{percent})',
+  'Changelog (alle Versionen)': 'Değişiklik günlüğü',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'bu programın her sürümünde nelerin değiştiği, kendi dilinizde. Yeni bir sürüm çıkar çıkmaz arka planda GitHub\'dan yüklenir; hemen ve internet olmadan da görünür.',
 };

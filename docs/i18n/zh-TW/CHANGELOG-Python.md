@@ -4,6 +4,18 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.5.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.5.4] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

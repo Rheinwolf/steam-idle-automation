@@ -54,16 +54,28 @@ class ChangelogView(QWidget):
         lay.addLayout(right, 1)
         self.text.setPlainText(self.t("upd_log_loading"))
         settings, language = win.settings, win.t.language
+        try:
+            kept = changelog.stored(settings, upto, language, cfg.CACHE_DIR, self.releases)
+        except Exception:  # noqa: BLE001 - then it is loaded
+            kept = None
+        if kept is not None:        # v4.5.6: at once; what is new comes a moment later
+            self.loaded(kept)
         in_background(self, lambda: changelog.read(settings, upto, language, cfg.CACHE_DIR, self.releases), self.loaded)
 
     def loaded(self, log: Any) -> None:
         if isinstance(log, Exception):
             log = changelog.Log(changelog.with_releases([], self.releases, self.upto), True, True)
-        self.entries = log.entries
+        same, self.entries = self.entries == log.entries, log.entries
         note = "upd_log_offline" if log.offline else "upd_log_english" if log.english else ""
         self.note.setText(self.t(note) if note else "")
         self.note.setVisible(bool(note))
-        self.fill()
+        if not same or not log.entries:
+            item = self.list.currentItem() if self.list.currentRow() > 0 else None      # somebody is reading already
+            before = item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+            self.fill()
+            for row in range(self.list.count()):
+                if before is not None and self.list.item(row).data(Qt.ItemDataRole.UserRole) == before:
+                    self.list.setCurrentRow(row)
 
     def fill(self) -> None:
         """The versions that fit the search; "all new versions" on top when there are several."""

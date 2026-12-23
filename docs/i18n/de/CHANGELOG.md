@@ -9,6 +9,18 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Behoben – Fortschritt beim Ordner-Umzug, Pop-ups am richtigen Platz
+- **Der Balken läuft mit:** Beim Verschieben der Ordner folgen Balken und Prozentzahl jetzt dem Kopieren, dem Vergleichen und dem Löschen der alten Dateien. Vorher standen sie im letzten Teil auf 0 %, obwohl alles in Ordnung war. Leere Ordner am alten Ort verschwinden auch.
+- **Pop-ups dort, wo du hinschaust:** Jedes Fenster, das aufgeht, erscheint mittig dort, wo das Programm ist oder vor einem Neustart war, nicht mehr auf dem Hauptmonitor. Fehlt dieser Monitor, wird der Hauptmonitor genommen. Kleine Meldungen platziert Windows selbst; sie kommen auf denselben Monitor.
+- **Änderungsprotokoll immer da:** Das Programm lädt das ganze Änderungsprotokoll im Hintergrund und behält es in der Cache-Datenbank `steam_cache.db`. Es öffnet sich sofort, auch ohne Internet.
+
+## [4.5.5] – 2026-12-23
+
+### Neu – Dein Platz bei Steam Ladder
+- **Platz im Land und in der Welt (freiwillig):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. In allen Fenstern, auch im klassischen. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
+
 ## [4.5.4] – 2026-12-23
 
 ### Neu – Günstige Spielepakete finden und den Steam-Warenkorb füllen

@@ -192,6 +192,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_count_free` | sì | Conta i giochi gratuiti |
 | `rank_count_apps` | sì | Conta i programmi |
 | `rank_count_family` | no | Conta i giochi presi in prestito dalla famiglia |
+| `rank_ladder` | no | Chiedi il mio posto a Steam Ladder. Invia il tuo ID Steam e la tua chiave a steamladder.com, nient'altro. Tutto il resto qui sopra funziona anche senza. (4.5.5) |
+| `ladder_key` | `""` | Chiave di Steam Ladder. Viene dal tuo account su steamladder.com. Viene salvata cifrata. |
+| `rank_ladder_area` | `country` | Mostra i rivali: `country` = del mio paese / `world` = di tutto il mondo |
+| `rank_ladder_hours` | 24 | Chiedi di nuovo dopo … ore. 0 = solo con il pulsante. Steam Ladder si aggiorna circa ogni 8 ore. |
+| `rank_ladder_rows` | 5 | Quanti rivali mostrare |
 
 ## Obiettivi
 | Chiave | Predefinito | Significato |

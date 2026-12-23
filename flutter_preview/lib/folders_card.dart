@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'core/cache_manager.dart' show describeBytes;
+import 'core/config_store.dart';
+import 'core/desktop_shell.dart';
 import 'core/folder_move.dart';
 import 'core/folder_texts.dart';
 import 'core/l10n.dart';
@@ -36,7 +38,7 @@ String foldResult(MoveResult r) {
 }
 
 String foldProgress(MoveProgress p) =>
-    '${foldT('fold_copying', {'done': p.files, 'total': p.totalFiles, 'percent': (100 * p.share).round()})}\n${p.name}';
+    '${foldT(p.deleting ? 'fold_deleting' : 'fold_copying', {'done': p.files, 'total': p.totalFiles, 'percent': (100 * p.share).round()})}\n${p.name}';
 
 /// The question before a move. A place without files that only goes along is not worth a line.
 String foldQuestion(MovePlan plan, Map<String, (int, int)> sizes, Set<String> chosen) {
@@ -394,7 +396,10 @@ Future<void> finishFolderMove() async {
   if (!FolderMove.pending) return;
   final state = ValueNotifier(const MoveProgress());
   L10n.setLanguage(FolderMove.language());
+  final place = DesktopShell.savedIn(ConfigStore.activeDataDir());
+  Future<void>? placed;
   final window = Timer(const Duration(milliseconds: 400), () {
+    placed = DesktopShell.placeAtStart(place);
     runApp(MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppPalette.of(AppStylePreset.steamNeon).toThemeData(),
@@ -419,4 +424,5 @@ Future<void> finishFolderMove() async {
   });
   FolderMove.finished = await FolderMove.resumeBeside((x) => state.value = x);
   window.cancel();
+  await placed; // the program puts its window there itself in a moment: not both at once
 }

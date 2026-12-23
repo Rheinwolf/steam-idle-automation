@@ -574,12 +574,12 @@ GROUPS: tuple[Group, ...] = (
             choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
             choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
         )),
-        *((Section("rk_section_ladder", (
+        Section("rk_section_ladder", (
             switch("rank_ladder"),
             Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
             Part("rank_key", ("rk_key_btn",)),
             choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
-        ), "rk_ladder_hint"),) if rh.LADDER_READY else ()),
+        ), "rk_ladder_hint"),
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
@@ -587,8 +587,8 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_free"),
             switch("rank_count_apps"),
             switch("rank_count_family"),
-            *((_rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
-               _rank("rank_ladder_rows", needs=on("rank_ladder"))) if rh.LADDER_READY else ()),
+            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+            _rank("rank_ladder_rows", needs=on("rank_ladder")),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (

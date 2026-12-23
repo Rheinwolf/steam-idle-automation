@@ -17,14 +17,14 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `cover_cache/` (4.1.1) | Immagini dei giochi (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Immagini di tutto il negozio di Steam, solo se le hai attivate |
 | `family.json` (4.1.2) | Famiglia di Steam: membri, giochi condivisi, ultime partite |
-| `changelog_cache.json` (4.1.4) | Registro delle modifiche, caricato da GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Registro delle modifiche, caricato da GitHub |
 | `own_games.json` (4.1.5) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json`, `window_flutter.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (4.0.7) | i tuoi tempi per finire un gioco |
-| `rank_hunter.json` (4.3.8) | tempo di gioco totale misurato |
+| `rank_hunter.json` (4.3.8) | tempo di gioco totale misurato e ultima risposta di Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
 | `free_live.json` (4.2.7) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `phone_push.json` (4.3.1) | messaggi push in attesa, conteggio di oggi e ora dell'allarme offline |
@@ -53,7 +53,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 
 ## Cosa va dove
 
-- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB e GitHub (controllo aggiornamenti).
+- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder e GitHub (controllo aggiornamenti).
 - Se scegli il push per gli aggiornamenti (4.2.8), anche con ntfy.sh: vede il tuo indirizzo IP e la versione del programma. Dal programma non riceve altro.
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.

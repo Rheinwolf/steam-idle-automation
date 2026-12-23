@@ -107,6 +107,7 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 - **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
 - **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
 - **Auf der Statistikseite des klassischen Fensters (4.4.4):** Gesamtspielzeit, Tempo, Countdown auf die Sekunde, Rang-Titel und alle Etappen gibt es jetzt auch dort, mit eigener Gruppe in den Einstellungen. In kleinen Fenstern lässt sich die Seite scrollen, statt alles zu quetschen.
+- **Dein Platz bei Steam Ladder (4.5.5):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. In allen Fenstern, auch im klassischen. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
 
 ## Geschätzte Zeit (ETA)
 

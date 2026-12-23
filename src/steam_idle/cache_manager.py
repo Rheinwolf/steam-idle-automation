@@ -27,7 +27,7 @@ from typing import Any, Iterable, Mapping, Optional
 # the documents in steam_cache.db, in the order the settings list them
 CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cache", "appdetails_cache",
                            "prices_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest",
-                           "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache",
+                           "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
                            "trade_stock", "mod_releases")
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
@@ -45,7 +45,7 @@ ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROF
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
           "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,
           "store_bundles": ACTION_EMPTY, "steam_tags": ACTION_EMPTY, "workshop_details": ACTION_EMPTY, "ach_extras_cache": ACTION_EMPTY,
-          "library_cache": ACTION_LIBRARY, "family": ACTION_EMPTY, "wishlist_cache": ACTION_WISHLIST,
+          "changelog_cache": ACTION_EMPTY, "library_cache": ACTION_LIBRARY, "family": ACTION_EMPTY, "wishlist_cache": ACTION_WISHLIST,
           "inventory_cache": ACTION_EMPTY, "market_prices": ACTION_EMPTY, "trade_stock": ACTION_EMPTY,
           "mod_releases": ACTION_EMPTY, PICTURES: ACTION_PICTURES}
 
@@ -65,7 +65,7 @@ PROFILE_MIN_AGE_SECONDS = FLOOR_MINUTES["profile_features_cache"] * 60
 # v3.8.9: caches that only fill when something needs them (no background scan of their own)
 ON_DEMAND: frozenset = frozenset({"appdetails_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "workshop_details",
                                   "ach_extras_cache", "store_bundles", "family", "inventory_cache", "market_prices",
-                                  "trade_stock", "mod_releases"})
+                                  "trade_stock", "mod_releases", "changelog_cache"})
 DEFAULT_FLOOR_MINUTES = 15
 TICK_SECONDS = 60                # how often the apps look whether a cache is due
 

@@ -192,6 +192,11 @@
 | `rank_count_free` | オン | 無料ゲームを数える |
 | `rank_count_apps` | オン | ソフトウェアを数える |
 | `rank_count_family` | オフ | ファミリーから借りたゲームを数える |
+| `rank_ladder` | オフ | Steam Ladder に自分の順位を問い合わせる. Steam ID とキーだけを steamladder.com に送ります。上の機能はすべて、これなしでも使えます。 (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder のキー. steamladder.com のアカウントで取得します。暗号化して保存されます。 |
+| `rank_ladder_area` | `country` | ライバルの範囲:`country` = 自分の国 / `world` = 全世界 |
+| `rank_ladder_hours` | 24 | … 時間後に再度問い合わせる. 0 = ボタンのみ。Steam Ladder 自体は約8時間ごとに更新されます。 |
+| `rank_ladder_rows` | 5 | 表示するライバルの数 |
 
 ## 実績
 | キー | 初期値 | 意味 |

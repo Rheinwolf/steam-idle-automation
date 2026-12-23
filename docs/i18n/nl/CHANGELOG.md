@@ -9,6 +9,18 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Opgelost – Voortgang bij het verplaatsen van mappen, vensters op de juiste plek
+- **De balk loopt mee:** bij het verplaatsen van mappen volgen balk en percentage nu het kopiëren, vergelijken en verwijderen van de oude bestanden. Eerst stonden ze in het laatste deel op 0 %, terwijl alles goed ging. Lege mappen op de oude plek verdwijnen ook.
+- **Vensters waar je kijkt:** elk venster dat opent, verschijnt in het midden waar het programma is, of vóór een herstart was, en niet meer op het hoofdscherm. Is dat scherm er niet meer, dan wordt het hoofdscherm gebruikt. Kleine meldingen plaatst Windows zelf; ze komen op hetzelfde scherm.
+- **Wijzigingen altijd bij de hand:** het programma laadt de hele lijst met wijzigingen op de achtergrond en bewaart die in de cachedatabase `steam_cache.db`. Ze opent meteen, ook zonder internet.
+
+## [4.5.5] – 2026-12-23
+
+### Toegevoegd – Je plaats op Steam Ladder
+- **Plaats in het land en de wereld (optioneel):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. In alle vensters, ook in het klassieke. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
+
 ## [4.5.4] – 2026-12-23
 
 ### Nieuw – Goedkope gamepakketten vinden en het Steam-winkelwagentje vullen

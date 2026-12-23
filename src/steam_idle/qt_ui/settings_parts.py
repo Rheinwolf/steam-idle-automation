@@ -702,7 +702,7 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes, "pictures": GamePictures, **({"rank_key": RankKey} if rank_hunter.LADDER_READY else {}),
+    "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
     "store_pictures": StorePicturesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,

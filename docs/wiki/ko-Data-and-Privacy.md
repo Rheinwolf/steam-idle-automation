@@ -17,14 +17,14 @@
 | `cover_cache/` (4.1.1) | 게임 이미지 (Steam, SteamGridDB) |
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
-| `changelog_cache.json` (4.1.4) | 변경 기록, GitHub에서 불러옴 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
 | `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
-| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간 |
+| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `free_live.json` (4.2.7) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
 | `phone_push.json` (4.3.1) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
@@ -53,7 +53,7 @@
 
 ## 무엇이 어디로 가나요
 
-- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB, GitHub(업데이트 확인)와만 통신합니다.
+- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder, GitHub(업데이트 확인)와만 통신합니다.
 - 업데이트에 푸시를 선택하면(4.2.8) ntfy.sh와도 통신합니다. IP 주소와 프로그램 버전을 볼 수 있으며, 그 밖에는 프로그램에서 아무것도 받지 않습니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.

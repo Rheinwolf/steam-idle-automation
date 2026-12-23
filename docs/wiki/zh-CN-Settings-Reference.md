@@ -192,6 +192,11 @@
 | `rank_count_free` | 开 | 计入免费游戏 |
 | `rank_count_apps` | 开 | 计入软件 |
 | `rank_count_family` | 关 | 计入从家庭借来的游戏 |
+| `rank_ladder` | 关 | 向 Steam Ladder 询问我的名次. 只把你的 Steam ID 和密钥发送给 steamladder.com。以上所有功能不用它也能工作。 (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder 密钥. 来自你在 steamladder.com 的账户。加密保存。 |
+| `rank_ladder_area` | `country` | 对手来自:`country` = 我的国家 / `world` = 全世界 |
+| `rank_ladder_hours` | 24 | … 小时后再次询问. 0 = 仅用按钮。Steam Ladder 自身大约每 8 小时更新一次。 |
+| `rank_ladder_rows` | 5 | 显示几个对手 |
 
 ## 成就
 | 键 | 默认值 | 含义 |

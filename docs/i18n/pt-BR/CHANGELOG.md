@@ -9,6 +9,18 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.6] – 2026-12-23
+
+### Corrigido – Progresso ao mover pastas e janelas no lugar certo
+- **A barra acompanha:** ao mover pastas, a barra e a porcentagem agora seguem a cópia, a comparação e a exclusão dos arquivos antigos. Antes ficavam em 0 % na última parte, embora tudo estivesse certo. As pastas vazias no lugar antigo também somem.
+- **Janelas onde você está olhando:** cada janela que se abre aparece centralizada onde o programa está, ou onde estava antes de reiniciar, e não mais no monitor principal. Se esse monitor não existir mais, é usado o principal. O próprio Windows posiciona suas pequenas mensagens; elas vêm para o mesmo monitor.
+- **Registro de alterações sempre disponível:** o programa carrega todo o registro em segundo plano e o guarda no banco de dados de cache `steam_cache.db`. Ele abre na hora, também sem internet.
+
+## [4.5.5] – 2026-12-23
+
+### Adicionado – Sua posição no Steam Ladder
+- **Posição no país e no mundo (opcional):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. Em todas as janelas, inclusive na clássica. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta uma vez por dia (ajustável), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
+
 ## [4.5.4] – 2026-12-23
 
 ### Novo – Encontrar pacotes de jogos baratos e encher o carrinho da Steam

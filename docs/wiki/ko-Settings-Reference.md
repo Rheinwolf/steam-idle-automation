@@ -192,6 +192,11 @@
 | `rank_count_free` | 켜짐 | 무료 게임 포함 |
 | `rank_count_apps` | 켜짐 | 소프트웨어 포함 |
 | `rank_count_family` | 꺼짐 | 가족에게 빌린 게임 포함 |
+| `rank_ladder` | 꺼짐 | Steam Ladder에 내 순위 묻기. Steam ID와 키만 steamladder.com으로 보냅니다. 위의 모든 기능은 이것 없이도 작동합니다. (4.5.5) |
+| `ladder_key` | `""` | Steam Ladder 키. steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다. |
+| `rank_ladder_area` | `country` | 라이벌 범위: `country` = 내 국가 / `world` = 전 세계 |
+| `rank_ladder_hours` | 24 | … 시간 후 다시 묻기. 0 = 버튼으로만. Steam Ladder 자체는 약 8시간마다 갱신됩니다. |
+| `rank_ladder_rows` | 5 | 표시할 라이벌 수 |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |

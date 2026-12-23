@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.5.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/folder_move_test.dart`, `flutter_preview/test/changelog_test.dart`)
+
+## [4.5.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.5.4] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
