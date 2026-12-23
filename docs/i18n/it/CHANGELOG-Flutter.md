@@ -4,6 +4,64 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.5.1] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +6 (`test/playlists_test.dart`)
+
+## [4.5.0] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [4.4.9] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [4.4.8] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +5 (`flutter_preview/test/remote_details_test.dart`)
+
+## [4.4.7] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [4.4.6] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
+## [4.4.5] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +1 (`test/cache_store_test.dart`)
+
+## [4.4.4] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [4.4.3] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +6 (`test/login_pause_test.dart`)
+
+## [4.4.2] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +6 (`test/limit_watch_test.dart`)
+
+## [4.4.1] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
+
 ## [4.4.0] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

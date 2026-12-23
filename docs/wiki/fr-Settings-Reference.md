@@ -33,6 +33,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
 | `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
+| `start_order` | `staged` | `staged` = d'abord fenêtre et aperçu, le reste un par un, `together` = tout en même temps (4.4.7) |
+| `start_wait_seconds` | `3` | `staged` : secondes d'attente une fois l'aperçu affiché (0–120) |
+| `start_pause_seconds` | `2` | `staged` : secondes entre deux parties (0–60) |
+| `start_limit_seconds` | `90` | `staged` : continuer sans l'aperçu après ce nombre de secondes (10–600) |
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |
@@ -61,6 +65,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
+| `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | activé | Bilan de l’année: Compter les sessions qui ne font que déverrouiller des succès (Python, 4.4.1) |
+| `review_names` | activé | Bilan de l’année: Afficher le nom des jeux (aussi dans les images enregistrées) (Python, 4.4.1) |
+| `review_humor` | activé | Bilan de l’année: Certificat avec un clin d’œil (Python, 4.4.1) |
+| `review_animate` | activé | Bilan de l’année: Pages et tampon animés (Python, 4.4.1) |
+| `review_remind` | activé | Bilan de l’année: Le rappeler autour du Nouvel An (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / activé | Python: Sensation du glissement: `direct` = Démarre aussitôt, finit en douceur (recommandé), `soft` = Démarre et finit en douceur / Garder les lignes dessinées prêtes (défilement plus fluide, recommandé) (4.1.5) |
 | `row_numbers` | activé | Python: Numéroter les lignes des listes de jeux (simple repère pour le défilement, ne trie rien) (4.1.9) |
 | `test_appid` | 480 | jeu du bouton de test |
@@ -137,6 +147,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `slot_share_total` | 32 | Places pour les deux modes réunis (1–32) |
 | `slot_share_pick` | `most_left` | Quel jeu laisse sa place : `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
 | `slot_share_same_game` | activé | Si le jeu en attente tourne déjà, il utilise sa propre place |
+| `playlist_active` | `""` | Ce qui tourne (4.5.1): `""` = Toute la bibliothèque / `@paid` = Jeux payants uniquement / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (jusqu'à votre arrêt) / `total` (jusqu'à X h par jeu au total) / `each` (X h par jeu, puis arrêt) / `app` (objectif des paramètres), `hours`, `parallel` (Jeux en même temps (0 = automatique)), `order` = `list` (comme dans cette liste) / `app` (comme choisi au-dessus de la bibliothèque), `excluded` (Lancer aussi les jeux de la liste d'exclusion) |
+| `playlist_paid` | `goal: app` | Jeux payants uniquement: `goal`, `hours`, `parallel`, `unsold` (Aussi les jeux que Steam ne vend plus (prix inconnu)) |
 | `slot_share_resume` | `first` | Reprise des jeux en pause : `first` = en premier, avant tous les autres / `queue` = dans l'ordre normal |
 | `slot_share_batch` | 1 | Laisser la place dès que ce nombre de jeux attend |
 | `slot_share_wait_minutes` | 60 | … ou après ce nombre de minutes d'attente (0 = jamais) |
@@ -153,6 +166,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | activé / 14 / 2,0 | protection remboursement |
 | `licence_check` / `licence_retry_days` | activé / 7 | Laisser de côté les jeux sans licence / Redemander à Steam après (jours) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
+| `limit_watch` | activé | M'avertir quand je lance moi-même un jeu et que toutes les places Steam sont prises (4.4.2) |
+| `limit_watch_action` | `tell` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |
+| `limit_watch_pick` | `most_left` | Quel jeu laisse sa place: `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
+| `limit_watch_total` | 32 | Complet au-delà de ce nombre de jeux (1–32) |
+| `limit_watch_seconds` | 5 | Vérifier toutes les (secondes) |
+| `limit_watch_after_seconds` | 0 | Seulement quand mon jeu tourne depuis (secondes) |
+| `limit_watch_repeat_minutes` | 0 | Rappeler toutes les (minutes, 0 = une fois par jeu) |
+| `limit_watch_desktop` | activé | Notification sur ce PC |
+| `limit_watch_phone` | activé | Message dans l'application mobile |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
@@ -319,6 +341,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
+| `phone_login` (4.4.6) | activé | Connexion à Steam avec le téléphone: Autoriser la connexion avec le téléphone |
+| `phone_login_keep` | activé | Conserver cette connexion chiffrée et la renouveler automatiquement |
+| `phone_login_notify` | activé | Prévenir le téléphone quand une connexion est nécessaire |
+| `phone_login_minutes` | 5 | Attendre la confirmation (minutes) (1–30) |
+| `phone_login_name` | – | Nom affiché par Steam pour ce PC (vide = automatique) |
 | `morning_enabled` (4.3.9) | activé | Rapport du matin: Envoyer le rapport |
 | `morning_hour` / `morning_minute` | 8 / 0 | Heure (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Ces jours-là |
@@ -359,6 +386,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | Clé | Défaut | Signification |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = mémoire uniquement, reconstruit à chaque démarrage (3.7.4) |
+| `catalog_memory` | `auto` | part du catalogue Steam gardée en RAM : `full` = tout, `part` = seulement la partie active, `auto` = selon la RAM installée (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto` : tout en RAM à partir de ce nombre de Go (2–1024) |
+| `catalog_memory_entries` | `5000` | `part` : apps dont toutes les données restent en RAM (500–400000) |
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
 | `profile_scan_scope` | `catalog` | jeux couverts par la vérification du profil Steam : `library` = seulement ta bibliothèque, `catalog` = ta bibliothèque, puis le reste du catalogue Steam (recommandé) ; ses réponses restent fraîches au moins 7 jours, quoi que dise `cache_refresh` (3.8.9) |

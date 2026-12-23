@@ -60,6 +60,19 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
 - Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files).
 
+## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (4.4.8)
+
+- **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
+- **Nowy wygląd dla iOS 27:** Okładki wypełniają się kolorem od dołu aż do celu, duże liczby od razu pokazują, co się dzieje, a karty i przyciski są z Liquid Glass. Starsze iPhone'y od iOS 17 dostają matowe szkło.
+- **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
+- **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
+
+## Aplikacja na iPhone'a: nazwa, demo i AltStore (4.4.9)
+
+- **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
+- **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
+- **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
+
 ## Push na telefon (4.3.1)
 
 Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
@@ -82,6 +95,15 @@ Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, 
 - **Nic nie liczy się podwójnie:** program zapamiętuje zdjęcie twojej biblioteki i porównuje je następnego ranka. Zatrzymania, pauzy i aktualizacje w międzyczasie niczego nie zmieniają.
 - **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
 - **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
+
+## Logowanie do Steam przez telefon (4.4.6)
+
+Gdy Free Packages potrzebuje nowego logowania, jedno dotknięcie w aplikacji na telefonie otwiera oficjalną aplikację Steam i tam potwierdzasz. Żadne hasło nie przechodzi przez ten program. Wymaga szyfrowanego pilota.
+
+- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
+- **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
+- **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
 
 ## Steam Deck (4.3.5)
 

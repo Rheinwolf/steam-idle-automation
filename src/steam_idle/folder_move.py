@@ -69,7 +69,7 @@ _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch
               "licence", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",
-              "update_leftovers_flutter")
+              "update_leftovers_flutter", r"play_history_\d{4}")
 # ".bak", ".corrupt", ".corrupt-2" … of a file belong to it; ".lock" and ".tmp" are litter of a running program
 _SIDE = r"(?:\.(?:bak|corrupt)[\w.-]*)?"
 _DATA_FILE = re.compile(r"(?:" + "|".join(_DATA_JSON) + r")\.json" + _SIDE + r"|remote_tls_(?:cert|key)\.pem"

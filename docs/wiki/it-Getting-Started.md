@@ -39,3 +39,9 @@ Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo puli
 - **Lista di esclusione:** lascia dentro i giochi con anti-cheat.
 
 Dettagli di ogni campo: [Riferimento impostazioni](it-Settings-Reference).
+
+## La nuova finestra è fluida (4.5.0)
+
+- **Temi e pagine:** un nuovo tema non blocca più la finestra. Ciò che vedi cambia subito, il resto segue. Pagine e menu si aprono senza animazioni lente, e i gruppi grandi di impostazioni si formano poco a poco.
+- **Luce rotante:** una cometa lenta ora scorre in modo uniforme invece di procedere a scatti.
+- **Elenchi:** tutti i giochi in corso sono verdi. Un clic nello spazio vuoto toglie la selezione, che resta sul suo gioco quando l’elenco si accorcia o si allunga. Invio apre il gioco selezionato, il menu del gioco segnala una licenza mancante e la copia di un AppID viene confermata.

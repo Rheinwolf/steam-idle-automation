@@ -326,6 +326,17 @@ steam-idle serve playtime
 | 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 | 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
+| 4.4.1 | Year in review: your PC's personnel file with hours, shifts and a letter of reference, only from recorded data | ✅ |
+| 4.4.2 | Notice when you start a 33rd game yourself; an idle game can make room | ✅ |
+| 4.4.3 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
+| 4.4.4 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
+| 4.4.5 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
+| 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
+| 4.4.7 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
+| 4.4.8 | iPhone app: every card and every game opens a page, iOS 27 design, Live Activity, widgets, Siri; same pages on Android | ✅ |
+| 4.4.9 | iPhone app is now called *Idle Remote*, demo without a PC, prepared for TestFlight and AltStore PAL | ✅ |
+| 4.5.0 | Smooth new window of the Python program: designs, pages and lists react at once, running games are green | ✅ |
+| 4.5.1 | Playlists of up to 32 favourite games that run until you stop them, and a mode for paid games only | ✅ |
 | 4.5.2 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
 
 ## For developers

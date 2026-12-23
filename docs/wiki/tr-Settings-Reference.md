@@ -33,6 +33,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_resume` | açık | yeniden başlatmadan sonra çalışan modlara devam et |
 | `autostart_minimized` | açık | bilgisayarla başlarken simge durumunda başlat |
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
+| `start_order` | `staged` | `staged` = önce pencere ve genel bakış, gerisi sırayla, `together` = hepsi birden (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: genel bakış geldikten sonra beklenecek saniye (0–120) |
+| `start_pause_seconds` | `2` | `staged`: iki bölüm arasındaki saniye (0–60) |
+| `start_limit_seconds` | `90` | `staged`: bu kadar saniye sonra genel bakış olmadan devam et (10–600) |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
@@ -61,6 +65,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
+| `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |
+| `review_humor` | açık | Yılın özeti: Esprili referans mektubu (Python, 4.4.1) |
+| `review_animate` | açık | Yılın özeti: Sayfalar ve damga hareketli (Python, 4.4.1) |
+| `review_remind` | açık | Yılın özeti: Yılbaşı civarında hatırlat (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |
 | `row_numbers` | açık | Python: Oyun listelerinin satırlarını numaralandır (yalnızca kaydırırken yol gösterir, sıralama yapmaz) (4.1.9) |
 | `test_appid` | 480 | test düğmesi için oyun |
@@ -137,6 +147,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `slot_share_total` | 32 | İki mod için toplam yer (1–32) |
 | `slot_share_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
 | `slot_share_same_game` | açık | Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır |
+| `playlist_active` | `""` | Ne çalışsın (4.5.1): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `id` = Oynatma listeleri |
+| `playlists` | `[]` | Oynatma listeleri: `name`, `games` (≤ 32), `goal` = `endless` (siz durdurana kadar) / `total` (her oyun X saate ulaşana kadar) / `each` (oyun başına X saat, sonra dur) / `app` (ayarlardaki hedef), `hours`, `parallel` (Aynı anda oyun (0 = otomatik)), `order` = `list` (bu listedeki gibi) / `app` (kütüphanenin üstünde seçildiği gibi), `excluded` (Hariç tutulan oyunları da çalıştır) |
+| `playlist_paid` | `goal: app` | Yalnızca ücretli oyunlar: `goal`, `hours`, `parallel`, `unsold` (Steam'in artık satmadığı oyunlar da (fiyatı bilinmiyor)) |
 | `slot_share_resume` | `first` | Duraklatılan oyunların devamı: `first` = önce, diğerlerinden önce / `queue` = normal sırayla |
 | `slot_share_batch` | 1 | Bu kadar oyun beklediğinde yer aç |
 | `slot_share_wait_minutes` | 60 | … veya bu kadar dakika bekledikten sonra (0 = asla) |
@@ -153,6 +166,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
 | `licence_check` / `licence_retry_days` | açık / 7 | Lisansı olmayan oyunları atla / Steam'e yeniden sorma süresi (gün) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
+| `limit_watch` | açık | Kendim bir oyun başlattığımda tüm Steam yerleri doluysa bildir (4.4.2) |
+| `limit_watch_action` | `tell` | O zaman ne olur: `tell` = Yalnızca bildir / `room` = Bildir ve bekleyen bir oyun yer açsın |
+| `limit_watch_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
+| `limit_watch_total` | 32 | Bu sayının üzerinde dolu sayılır (1–32) |
+| `limit_watch_seconds` | 5 | Kontrol aralığı (saniye) |
+| `limit_watch_after_seconds` | 0 | Ancak oyunum bu kadar çalışınca (saniye) |
+| `limit_watch_repeat_minutes` | 0 | Yeniden hatırlat (dakika, 0 = oyun başına bir kez) |
+| `limit_watch_desktop` | açık | Bu bilgisayarda bildirim |
+| `limit_watch_phone` | açık | Telefon uygulamasında ileti |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
@@ -319,6 +341,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `phone_login` (4.4.6) | açık | Telefonla Steam girişi: Telefonla girişe izin ver |
+| `phone_login_keep` | açık | Bu girişi şifreli sakla ve kendiliğinden yenile |
+| `phone_login_notify` | açık | Giriş gerektiğinde telefona haber ver |
+| `phone_login_minutes` | 5 | Onayı bekle (dakika) (1–30) |
+| `phone_login_name` | – | Steam'in bu bilgisayar için gösterdiği ad (boş = otomatik) |
 | `morning_enabled` (4.3.9) | açık | Günaydın raporu: Raporu gönder |
 | `morning_hour` / `morning_minute` | 8 / 0 | Saat (0–23) / Dakika (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Şu günlerde |
@@ -359,6 +386,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (3.7.4) |
+| `catalog_memory` | `auto` | Steam kataloğunun ne kadarı RAM'de durur: `full` = her şey, `part` = yalnızca etkin kısım, `auto` = takılı RAM'e göre (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: bu kadar GB'tan itibaren her şey RAM'de (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: tüm verileri RAM'de kalan uygulamalar (500–400000) |
 | `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (3.7.4) |
 | `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam profil kontrolünün kapsadığı oyunlar: `library` = yalnızca kütüphanen, `catalog` = önce kütüphanen, sonra Steam kataloğunun geri kalanı (önerilen); yanıtlar `cache_refresh` ne derse desin en az 7 gün taze kalır (3.8.9) |

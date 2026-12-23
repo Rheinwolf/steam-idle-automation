@@ -4,6 +4,22 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [4.5.0] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+## [4.4.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.4.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.3.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

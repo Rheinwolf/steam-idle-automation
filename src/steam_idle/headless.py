@@ -24,9 +24,9 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
-               config as cfg,
-               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_server, remote_tls,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
+               community_login, config as cfg,
+               control, family, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -116,6 +116,11 @@ class Engine(RankMixin):
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
         self._next_play_check = 0.0
+        self._limit_desk = limit_watch.Desk(
+            settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
+            runners=lambda: [self.runners[m] for m in (PLAYTIME, ACHIEVEMENTS) if m in self.runners],
+            name=self._game_name, log=self.log, desktop=lambda *note: self._emit("desktop_note", note),
+            phone=self._phone_note)
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
@@ -123,6 +128,7 @@ class Engine(RankMixin):
         self._family_reader = family.Reader(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
         self._family_force = False
+        self._family_waits = self._family_asking = False    # v4.4.7: needs the sign-in renewed first
         self._other_next_check = 0.0
         self._other_busy = False
         self._other_blind = ""
@@ -159,13 +165,17 @@ class Engine(RankMixin):
     def reload_settings(self) -> None:
         """Take over a changed config.json (``steam-idle config set``) while running."""
         fresh = cfg.load_settings()
+        lists = any(getattr(fresh, key) != getattr(self.settings, key) for key in playlists.KEYS)
         for f in dataclasses.fields(fresh):  # in place: the running schedulers hold this object
             setattr(self.settings, f.name, getattr(fresh, f.name))
         self._apply_overrides()
         self._sync_secrets()
         self.log("Settings read again.")
         self._family_rules(False)
-        self._retarget()
+        if lists:
+            self._playlist_changed()
+        else:
+            self._retarget()
         self._next_schedule = 0.0
         self.tripwire.options_changed()
         self._sync_servers()
@@ -218,6 +228,7 @@ class Engine(RankMixin):
         cfg.set_cache_dir(self.settings.cache_dir)
         cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
+        catalog_part.configure(self.settings)
         log = get_logger()
         self._sync_secrets()
         log.install_exception_hooks(None)
@@ -225,6 +236,7 @@ class Engine(RankMixin):
                       app_version=f"{__version__} (server mode)", storage_mode=cfg.load_storage_choice()[0])
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.log(f"Steam Idle Automation {__version__} – server mode, data folder {cfg.DATA_DIR}")
+        play_history.start_for(self.settings)
         self._want = list(self.options.modes)
         if self.options.status_minutes > 0:
             self._next_status = time.monotonic() + self.options.status_minutes * 60
@@ -290,6 +302,7 @@ class Engine(RankMixin):
             save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
         except OSError:
             pass
+        play_history.stop()
         self.log("Stopped.")
         get_logger().end_session("clean shutdown")
 
@@ -301,6 +314,7 @@ class Engine(RankMixin):
         self._check_errors(now)
         self.tripwire.tick(now)
         self._check_schedule(now)
+        self._limit_desk.tick(now, self._own_appids(), bool(self.runners))
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
@@ -308,6 +322,8 @@ class Engine(RankMixin):
         self.morning.tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
+        if self._family_waits and not self.loading:
+            self._family_catch_up()
         minutes = self.settings.auto_refresh_minutes
         if self.runners and minutes > 0 and now >= self._next_refresh and not self.loading and not self._steam_down:
             self._next_refresh = now + minutes * 60
@@ -475,7 +491,8 @@ class Engine(RankMixin):
         s = dataclasses.replace(self.settings)
         with_ach = ACHIEVEMENTS in self.runners or ACHIEVEMENTS in self._want if achievements is None else achievements
 
-        borrowed = family.library_hook(s, cfg.CACHE_DIR, self._family_reader, self._family_force)
+        borrowed = family.library_hook(s, cfg.CACHE_DIR, self._family_reader, self._family_force,
+                                       lambda: setattr(self, "_family_waits", True))
         self._family_force = False
 
         def work() -> None:
@@ -488,6 +505,7 @@ class Engine(RankMixin):
                                                        log=self._show) if ids else {}
                     games = apply_achievement_progress(games, found) if found else games
                 targets = self._prices(games, s)
+                paid = self._paid_games(games, s) if playlists.needs_prices(s) else None
             except LibraryError as exc:
                 text = str(exc)
                 self.post(lambda: self._load_failed(text))
@@ -495,10 +513,13 @@ class Engine(RankMixin):
                 text = f"The library could not be loaded: {exc.__class__.__name__}"
                 self.post(lambda: self._load_failed(text))
             else:
-                self.post(lambda: answer(games, targets))
+                self.post(lambda: answer(games, targets, paid))
 
-        def answer(games: list[Game], targets: Optional[dict]) -> None:
-            if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS):
+        def answer(games: list[Game], targets: Optional[dict], paid: Optional[frozenset[int]]) -> None:
+            if paid is not None:
+                playlists.set_paid(paid)
+            if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS) \
+                    and (paid is not None or not playlists.needs_prices(self.settings)):
                 self._loaded(games, targets, silent)
                 return
             self.loading = False   # v4.1.3: changed meanwhile, so these targets are no longer the wanted ones
@@ -521,6 +542,40 @@ class Engine(RankMixin):
                                                           s.price_max_hours))
         targets.update({g.appid: None for g in games if g.kind in ("free", "family")})
         return targets
+
+    def _paid_games(self, games: list[Game], s: cfg.Settings) -> frozenset[int]:
+        """v4.5.1: the games that cost money, for "paid games only" (asks Steam for missing prices)."""
+        own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
+        ids = [g.appid for g in games if g.kind not in ("free", "family")]
+        store = price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
+                                            itad_key=s.itad_key, log=self._show, max_age=price_target.CACHE_MAX_AGE)
+        return playlists.paid_ids(games, store, own, playlists.normalize_paid(s.playlist_paid)["unsold"])
+
+    @property
+    def run_settings(self) -> Any:
+        """The settings as the Playtime run reads them: with the chosen playlist laid over them.
+
+        ``--only`` on the command line names its games itself, so no playlist joins in."""
+        return self.settings if self.options.only else playlists.view(self.settings)
+
+    def _playlist_changed(self) -> None:
+        """Another playlist was chosen or one was changed: the running games follow at once."""
+        def go(_games: Optional[list[Game]] = None) -> None:
+            self._retarget()
+            runner = self.runners.get(PLAYTIME)
+            if runner is None or runner.fixed_seconds is not None or runner._stop.is_set():
+                return
+            if playlists.active(self.settings) is None:
+                self.log(self.t("pl_back"))
+            else:
+                snap = runner.snapshot()
+                self.log(playlists.start_text(self.t, self.settings, len(snap.running) + len(snap.pending),
+                                              slot_share.playtime_slots(self.run_settings)))
+
+        if playlists.needs_prices(self.settings) and self.games is not None:
+            self._load_library(go, silent=True)
+        else:
+            go()
 
     def _load_failed(self, text: str) -> None:
         self.loading = False
@@ -615,6 +670,29 @@ class Engine(RankMixin):
         self._family_force = True
         self._load_library(lambda _games: self._retarget(), silent=False)
 
+    def _family_catch_up(self) -> None:
+        """The library did not wait for the invisible browser that renews the sign-in: do that now."""
+        if self._family_asking:
+            return
+        self._family_waits, self._family_asking = False, True
+        login = self.settings.free_steam_login_secure
+
+        def work() -> None:
+            try:
+                fresh = community_login.secure_for(login) != login
+            except Exception as exc:  # noqa: BLE001 - then the last known family stays
+                dlog_warn("lib", f"family sign-in: {exc.__class__.__name__}")
+                fresh = False
+            self.post(lambda: done(fresh))
+
+        def done(fresh: bool) -> None:
+            self._family_asking = False
+            if fresh and self.settings.free_steam_login_secure == login:
+                self._family_force = True
+                self._load_library(lambda _games: self._retarget(), silent=True)
+
+        threading.Thread(target=work, name="family-login", daemon=True).start()
+
     def _wanted_games(self, games: list[Game]) -> list[Game]:
         return [g for g in games if g.appid in self.options.only] if self.options.only else games
 
@@ -622,7 +700,7 @@ class Engine(RankMixin):
         by_id = {g.appid: g for g in games}
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         if pt is not None:
-            added = pt.enqueue_games(select_games(self._wanted_games(games), self.done, self.settings,
+            added = pt.enqueue_games(select_games(self._wanted_games(games), self.done, self.run_settings,
                                                   random_seed=self._seed).todo)
             pt.refresh_playtime_queue(by_id)
             if added:
@@ -665,12 +743,16 @@ class Engine(RankMixin):
         s, t, watch = self.settings, self.t, bool(self.settings.watch_for_new_games)
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
+            s = self.run_settings
             sel = select_games(pool, self.done, s, random_seed=self._seed)
             if not sel.todo and not watch and not self._handed_over(mode):
-                self.log(t("nothing"))
+                self.log(t("nothing") if playlists.active(self.settings) is None
+                         else t("pl_nothing", name=playlists.label(t, self.settings)))
                 return
             if not sel.todo:
                 self.log(t("standby_started_playtime"))
+            elif playlists.active(self.settings) is not None:
+                self.log(playlists.start_text(t, s, len(sel.todo), slot_share.playtime_slots(s)))
             elif is_endless_mode(s):
                 self.log(t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
             elif s.skip_above_hours > 0:
@@ -759,6 +841,9 @@ class Engine(RankMixin):
         self.post(apply)
 
     # -- pauses: own play, other device, schedule, Steam gone ----------------------------------------------------
+    def _game_name(self, appid: int) -> str:
+        return next((g.name for g in self.games or [] if g.appid == appid), f"App {appid}")
+
     def _check_own_play(self, now: float) -> None:
         det = self._detector
         if not self.settings.pause_when_playing or play_detect.env_disabled() or not self.runners:
@@ -770,8 +855,10 @@ class Engine(RankMixin):
             return
         self._next_play_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             names = [g.name for g in self.games or [] if g.appid in playing] or [str(a) for a in sorted(playing)]
             self.log(f"Paused: you are playing {', '.join(names)}.")
         elif action == "resume":
@@ -993,7 +1080,7 @@ class Engine(RankMixin):
     def _row(self, row) -> dict:
         total = row.total_achievements
         return {"appid": row.appid, "name": row.name, "state": self._state(row.state), "hours": row.played_hours,
-                "target_hours": row.target or float(self.settings.skip_above_hours or 0), "progress": row.fraction,
+                "target_hours": row.target or float(self.run_settings.skip_above_hours or 0), "progress": row.fraction,
                 "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
                 "ach_tab": achievement_tab_of(row.state)}
 
@@ -1001,7 +1088,7 @@ class Engine(RankMixin):
         if self.games is None:
             return "–", ""
         fn, done = (estimate_achievements_eta, self.ach_done) if ach else (estimate_playtime_eta, self.done)
-        est = fn(self._wanted_games(self.games), done, self.settings, snap, snap is not None, self.eta_stats)
+        est = fn(self._wanted_games(self.games), done, self.settings if ach else self.run_settings, snap, snap is not None, self.eta_stats)
         if est.endless:
             return self.t("endless_label"), self.t("eta_endless_sub")
         if est.done:
@@ -1036,7 +1123,7 @@ class Engine(RankMixin):
                 "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
                 "standby": bool(snap_a and snap_a.waiting_for_games), "paused": self._pause_reason(ACHIEVEMENTS)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
-                     "claimed_session": 0, "pause_reason": "", "pause_until": None},
+                     "claimed_session": 0, "pause_reason": "", "pause_until": None, "login": "off"},
             "active": active,
             "tripwire": self.tripwire.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
@@ -1044,6 +1131,19 @@ class Engine(RankMixin):
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
                        "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
         }
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        """v4.4.8: for the detail views of the phone, see ``remote_details``."""
+        snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
+                                       tripwire=self.tripwire.status())
+        if appid and self.games is not None:
+            pt_view, ach_view, snap_p, snap_a = self._views()
+            for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
+                row = next((r for r in view.rows if r.appid == appid), None)
+                if row is not None:
+                    snap.rows[mode] = remote_details.game_row(row, self._row(row))
+                    snap.runs[mode] = remote_details.run_of(run, appid)
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:
@@ -1132,7 +1232,7 @@ class Engine(RankMixin):
             library = self._library_file()
             if library is None:
                 return {"ok": False, "error": self.t("dll_missing")}
-            self._run(PLAYTIME, Scheduler([game], self.settings, self.done, log=self._show,
+            self._run(PLAYTIME, Scheduler([game], self.run_settings, self.done, log=self._show,
                                           on_change=lambda *_a: None, dll=library, on_cleanup=self._cleanup(),
                                           slot_pool=self.slot_pool, allow_achievements=False,
                                           on_job_done=self._job_done))

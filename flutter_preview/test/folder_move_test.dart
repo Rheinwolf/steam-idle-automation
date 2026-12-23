@@ -22,7 +22,7 @@ void main() {
 
   void fill(String root, [String mark = 'mine']) {
     for (final rel in const [
-      'config.json', 'config.json.bak', 'done.json', 'remote_tls_key.pem', 'accounts/a/config.json', //
+      'config.json', 'config.json.bak', 'done.json', 'play_history_2026.json', 'remote_tls_key.pem', 'accounts/a/config.json', //
       'steam_login_profile/Default/deep/Cookies', 'steam_idle.log', 'steam_idle.log.1', 'cache/steam_cache.db',
       'cache/cover_cache/620.jpg', 'savegames/620/name.sav', 'savegames/editor/1.bak', 'screenshots/screenshots-1.zip',
     ]) {

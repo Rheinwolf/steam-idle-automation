@@ -14,6 +14,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_login.dart' show phoneLoginOptions;
 import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
 import 'protondb.dart';
@@ -26,12 +27,14 @@ import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
 import 'morning_report.dart';
 import 'other_device.dart';
+import 'playlists.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
+import 'limit_watch.dart';
 import 'rank_hunter.dart';
 import 'slot_share.dart';
 import 'stop_all.dart';
@@ -95,6 +98,7 @@ class AppConfig {
     this.nameFilter = '',
     this.excluded = const {},
     // Playtime
+    this.playlists = const PlaylistState(),
     this.hoursPerGame = 12.0,
     this.skipAboveHours = 100.0,
     this.maxParallel = 30,
@@ -116,6 +120,7 @@ class AppConfig {
     this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.limitOptions = kLimitDefaults,
     this.tripwire = kTripDefaults,
     this.stopOptions = kStopDefaults,
     this.familyOptions = kFamilyDefaults,
@@ -175,6 +180,7 @@ class AppConfig {
     this.events,
     this.morning,
     this.push = const {},
+    this.phoneLogin = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -321,6 +327,9 @@ class AppConfig {
   final String nameFilter;
   final Set<int> excluded;
 
+  /// v4.5.1: playlists and "paid games only" (see playlists.dart; same keys as Python).
+  final PlaylistState playlists;
+
   final double hoursPerGame;
   final double skipAboveHours;
   final int maxParallel;
@@ -360,6 +369,8 @@ class AppConfig {
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
 
+  /// v4.4.2: your own game while Steam's places are full (`limit_watch*` keys, see limit_watch.dart).
+  final Map<String, Object> limitOptions;
   /// v4.4.0: "Stop everything" (`stop_all_*`, `stop_quit_*`, see stop_all.dart).
   final Map<String, Object> stopOptions;
 
@@ -484,6 +495,9 @@ class AppConfig {
 
   /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
+
+  /// v4.4.6: Steam sign-in with the phone (see phone_login.dart; same keys as Python).
+  final Map<String, Object> phoneLogin;
 
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
@@ -740,7 +754,11 @@ class ConfigStore {
     if (!await source.exists()) return copied;
     if (target.absolute.path == source.absolute.path) return copied;
     await target.create(recursive: true);
-    for (final name in dataFiles) {
+    final runs = [
+      for (final e in source.listSync())
+        if (e is File && RegExp(r'play_history_\d{4}\.json$').hasMatch(e.path)) e.uri.pathSegments.last,
+    ];
+    for (final name in [...dataFiles, ...runs]) {
       final src = File('$sourceDir$sep$name');
       final dst = File('$targetDir$sep$name');
       if (!await src.exists()) continue;
@@ -886,6 +904,7 @@ class ConfigStore {
             extraAppIds: extra,
             nameFilter: (raw['name_filter'] ?? '').toString(),
             excluded: excl,
+            playlists: PlaylistState.from(raw),
             hoursPerGame: _toDouble(raw['hours_per_game'], 12.0).clamp(0.0, 10000.0),
             skipAboveHours: _toDouble(raw['skip_above_hours'], 100.0).clamp(0.0, 100000.0),
             maxParallel: _toInt(raw['max_parallel'], 30).clamp(1, 32),
@@ -908,6 +927,7 @@ class ConfigStore {
             protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            limitOptions: normalizeLimitWatch(raw),
             tripwire: normalizeTripwire(raw),
             stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),
@@ -966,6 +986,7 @@ class ConfigStore {
             events: EvOptions.fromConfig(raw),
             morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
+            phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

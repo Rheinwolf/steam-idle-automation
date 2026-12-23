@@ -13,6 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import config as cfg
 from ..engine_catalog import num
+from .click_away import ClickAway
 from .common import ask, plain, tell
 from .part_base import Part
 from .tool_dialogs import ToolDialog, show
@@ -23,6 +24,7 @@ class PairTable(TableWidget):
 
     def __init__(self, what: str, count: str, parent=None) -> None:
         super().__init__(parent)
+        ClickAway(self)
         self.setColumnCount(2)
         self.setHorizontalHeaderLabels([what, count])
         self.verticalHeader().hide()

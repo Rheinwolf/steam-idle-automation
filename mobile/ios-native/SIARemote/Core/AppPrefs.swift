@@ -23,6 +23,8 @@ struct AppPrefs: Codable, Equatable {
     /// `dark` · `light` · `system`
     var scheme = "dark"
     var haptics = true
+    /// 0.3 (gentle) to 1 (strong)
+    var hapticStrength = 1.0
 
     // ---- design: advanced ----
     var interactiveGlass = true
@@ -41,6 +43,15 @@ struct AppPrefs: Codable, Equatable {
     var logLines = 200
     var logFontSize = 11.5
     var confirmStop = false
+
+    // ---- lock screen and Dynamic Island (v4.4.8) ----
+    var liveActivity = true
+    var livePlaytime = true
+    var liveAchievements = true
+    var liveFree = false
+    /// The stop button and the running clock of the next game.
+    var liveButton = true
+    var liveClock = true
 
     // ---- notifications: which events become a notification ----
     var notifyGameFinished = true
@@ -71,6 +82,10 @@ struct AppPrefs: Codable, Equatable {
         refreshSeconds = min(60, max(1, v(.refreshSeconds, d.refreshSeconds)))
         logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
         confirmStop = v(.confirmStop, d.confirmStop)
+        hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
+        liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
+        liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
+        liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
         notifyFreeClaimed = v(.notifyFreeClaimed, d.notifyFreeClaimed); notifyStarted = v(.notifyStarted, d.notifyStarted)

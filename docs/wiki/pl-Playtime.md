@@ -41,6 +41,28 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
 
+## Playlisty i tylko płatne gry (4.5.1)
+
+Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działają, dopóki ich nie zatrzymasz. Steam nie liczy więcej niż 32 gier naraz.
+
+- **Playlisty:** włóż do 32 ulubionych gier na listę z własną nazwą, naciśnij jeden przycisk, a będą działać, dopóki ich nie zatrzymasz. List może być dowolnie wiele; kliknięcie gry prawym przyciskiem dodaje ją do jednej z nich.
+- **Tylko płatne gry:** czas gry obejmuje wtedy tylko gry, które mają cenę, na Steam lub wpisaną przez ciebie. Darmowe gry, tytuły bez ceny i gry pożyczone od rodziny zostają na zewnątrz.
+- **Ty decydujesz:** zamiast działać do zatrzymania, lista może też dojść do określonej liczby godzin na grę. Kolejność, liczbę gier naraz i listę wykluczeń ustawiasz osobno dla każdej listy. Możesz przełączać także wtedy, gdy gry działają.
+- **Co działa:** *Cała biblioteka* / *Tylko płatne gry* / *Playlisty* → *Edytuj playlisty …* → *Uruchom teraz*
+- **Jak długo:**
+  - aż zatrzymasz
+  - aż każda gra będzie mieć X h
+  - X h na grę, potem koniec
+  - cel z ustawień
+- **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
+
+## Sam uruchamiasz 33. grę (4.4.2)
+
+- **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
+- **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
+- Steam liczy najwyżej 32 gry naraz, więc twoja własna gra może nie dostać czasu gry. Przy grach pełnoekranowych Windows może wstrzymać komunikaty; znajdziesz je w centrum powiadomień.
+- „Wstrzymaj, gdy sam gram” jest włączone: wtedy i tak zatrzymują się wszystkie gry w idle.
+
 ## Gry z rodziny Steam (4.1.2)
 
 - **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
@@ -81,6 +103,7 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 
 - **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
 - **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
+- **Na stronie statystyk klasycznego okna (4.4.4):** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
 
 ## Szacowany czas (ETA)
 

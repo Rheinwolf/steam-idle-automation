@@ -22,7 +22,9 @@ from . import scrolling
 from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
-from .models import CELL_ROLE, NO_SORT, PLACE_COLOR, ROW_ROLE
+from .models import CELL_ROLE, LIVE, NO_SORT, PLACE_COLOR, ROW_ROLE
+
+LIVE_COLORS = ("#8fd694", "#1e7d32")        # games that run right now: dark, light
 
 
 class ListDelegate(TableItemDelegate):
@@ -64,6 +66,8 @@ class ListDelegate(TableItemDelegate):
             self._texts[key] = found
         return found
 
+    cell_role = CELL_ROLE
+
     def _row_alpha(self, row: int, dark: bool) -> int:
         pressed, hover = self.pressedRow == row, self.hoverRow == row
         if row in self.selectedRows:
@@ -94,13 +98,20 @@ class ListDelegate(TableItemDelegate):
         if cell is None:
             return
         text, right, color, progress = cell
+        live = color == LIVE
         row, column = index.row(), index.column()
         dark = isDarkTheme()
+        if live:
+            color = LIVE_COLORS[0 if dark else 1]
         rect = QRect(option.rect)               # the background below makes option.rect smaller
         painter.save()
         painter.setClipRect(rect)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
+        if live:
+            tint = QColor(color)
+            tint.setAlpha(34 if dark else 26)
+            painter.fillRect(rect.adjusted(0, 1, 0, -1), tint)
         alpha = self._row_alpha(row, dark)
         if alpha:
             c = 255 if dark else 0
@@ -119,7 +130,7 @@ class ListDelegate(TableItemDelegate):
             painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
             painter.drawRoundedRect(bar, 3, 3)
             if progress > 0:
-                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
+                painter.setBrush(QColor(color) if live else QColor("#5fb85f") if progress >= 1.0 else themeColor())
                 painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
             left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
         if text and width > 0:

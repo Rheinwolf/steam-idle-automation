@@ -39,3 +39,9 @@ Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beende
 - **Ausschlussliste:** die Anti-Cheat-Spiele drinlassen.
 
 Details zu jedem Feld: [Einstellungen](de-Settings-Reference).
+
+## Das neue Fenster läuft flüssig (4.5.0)
+
+- **Designs und Seiten:** Ein neues Design friert das Fenster nicht mehr ein. Was du siehst, ändert sich sofort, der Rest folgt. Seiten und Menüs öffnen ohne langsame Animation, und große Gruppen von Einstellungen bauen sich nach und nach auf.
+- **Umlauf-Licht:** Ein langsamer Komet gleitet jetzt gleichmäßig, statt zu ruckeln.
+- **Listen:** Alle laufenden Spiele sind grün. Ein Klick ins Leere hebt die Markierung auf, und sie bleibt auf ihrem Spiel, wenn die Liste kürzer oder länger wird. Enter öffnet das markierte Spiel, das Spielmenü nennt eine fehlende Lizenz, und das Kopieren einer AppID wird bestätigt.

@@ -186,3 +186,160 @@ push_open	Abrir el canal en ntfy
 push_copied	Canal copiado
 push_plain	El canal es secreto y solo se muestra por la conexión cifrada. Activa el cifrado en el PC o léelo allí.
 push_twice	Las notificaciones propias de esta app para este PC se han desactivado para que nada llegue dos veces.
+ios_app_name	Idle Remote – para Steam
+ios_not_valve	No es un producto oficial de Valve. Steam es una marca de Valve Corporation.
+ios_what_title	Qué hace esta app
+ios_what_text	Es el mando a distancia del programa gratuito Steam Idle Automation en tu propio PC. El programa hace que Steam cuente tiempo de juego sin que nadie juegue, puede desbloquear logros y reclamar juegos gratis. Esta app muestra lo que hace y lo inicia o lo detiene.
+ios_terms_text	Las normas de Steam no permiten este tipo de automatización. Steam puede restringir tu cuenta. La usas bajo tu propia responsabilidad.
+ios_demo_start	Probar la demo
+ios_demo_hint	Muestra todas las páginas con un PC ficticio y juegos inventados. No se envía nada a Steam ni a un PC real, y un segundo cuenta como un minuto.
+ios_demo_banner	Demo · datos inventados
+ios_demo_pc	PC de demo
+ios_demo_done	Hecho (solo en la demo)
+ios_privacy	Política de privacidad
+ios_source	Código fuente en GitHub
+login_title	Inicio de sesión en Steam con el móvil
+login_plain	El inicio de sesión con el móvil solo funciona por la conexión cifrada. Activa el cifrado del control remoto en el PC.
+login_needed	«%1$s» no tiene sesión en Steam y Free Packages está esperando.
+login_none	«%1$s» no tiene sesión en Steam.
+login_open	Confirmar en la app de Steam
+login_again	Abrir de nuevo la app de Steam
+login_renew	Renovar el inicio de sesión en Steam
+login_starting	El PC está consultando a Steam…
+login_wait	Esperando tu confirmación en la app de Steam…
+login_check	Steam muestra el dispositivo «%1$s». Confirma solo si acabas de tocar aquí tú mismo.
+login_scanned	Abierto en la app de Steam. Ahora confírmalo allí.
+login_finishing	Confirmado. El PC está iniciando sesión…
+login_done	Listo, «%1$s» vuelve a tener sesión en Steam.
+login_offline	El PC no logra contactar con Steam y sigue intentándolo.
+login_noapp	La app de Steam no se abrió. Instálala, inicia sesión en ella y vuelve a tocar.
+d_store	Página de la tienda
+d_old_pc	Tu PC aún usa la versión %1$s. Actualízala para ver aquí todos los detalles.
+d_done_of	%1$d de %2$d terminados
+d_of_n	de %1$s
+d_games	juegos
+d_games_n	%1$d juegos
+d_hours	Horas totales
+d_tripwire	Alarma
+d_events	Eventos de Steam
+d_wait_own	En espera: estás jugando tú
+d_wait_device	En espera: tu cuenta juega en otro dispositivo
+d_wait_schedule	Espera al horario
+d_wait_steam	Espera a Steam
+d_tw_ok	Steam cuenta bien (%1$d juegos comprobados)
+d_tw_bad	Steam cuenta menos de lo esperado
+d_tw_no_key	Necesita una clave de Steam Web API en el PC
+d_tw_error	Steam no respondió a la última comprobación
+d_tw_wait	La primera comprobación sigue en curso
+d_tw_off	Desactivado
+d_tw_idle	Comprueba en cuanto haya juegos en marcha
+d_tw_hint	El PC compara su propio reloj con el tiempo de juego que indica Steam. Si se separan, lo verás aquí.
+d_ev_items	%1$d de %2$d objetos conseguidos
+d_ev_none	Ahora no hay ningún evento
+d_ev_dates	Fechas
+d_rate	%1$d horas de juego por hora
+d_schedule	Horario
+d_sched_on	Permitido hasta
+d_sched_off	En pausa hasta
+d_stats	Estadísticas
+d_perfect	Juegos completados
+d_started	Empezados
+d_ach_avg	Media
+d_played_sub	%1$s jugados, %2$s nunca iniciados
+d_buckets	Juegos por tiempo de juego
+d_buckets_unit	Horas jugadas
+d_nonstop	Jugado sin parar
+d_days_n	%1$s días
+d_two_weeks	Últimas dos semanas
+d_avg	Media por juego
+d_value	Valor de la biblioteca
+d_regular	Precio normal
+d_now	Precio de hoy
+d_lowest	Precio más bajo
+d_shame	Nunca jugados
+d_per_hour	Precio por hora
+d_at_goal	Juegos en tu objetivo de precio
+d_top	Más jugados
+d_closest	Cerca del objetivo de precio
+d_worst	Horas más caras
+d_more	Mostrar más
+d_less	Mostrar menos
+d_per_day	unas %1$s horas al día
+d_goals	Próximas metas
+d_checked	Última comprobación
+d_goal	Meta
+d_left	Falta
+d_price	Precio
+d_paid	Pagaste
+d_zero_at	Objetivo de precio a las
+d_length	Duración
+d_beat_main	Historia principal
+d_beat_extra	Historia y extras
+d_beat_full	Todo
+d_own	Tu propio valor
+d_proton_native	Funciona de forma nativa
+d_proton_platinum	Platino
+d_proton_gold	Oro
+d_proton_silver	Plata
+d_proton_bronze	Bronce
+d_proton_borked	No funciona
+d_reports	%1$d informes de jugadores
+d_kind_free	Juego gratis
+d_kind_app	Programa
+d_kind_family	De tu familia
+d_protected	Steam protege %1$d y no se pueden desbloquear
+d_ach_all	Todos
+d_ach_got	Conseguidos
+d_ach_open	Pendientes
+d_ach_hidden	Logro oculto
+d_ach_none	Aquí no hay logros
+d_tap_reveal	Toca para descubrirlo
+lv_title	Pantalla bloqueada y Dynamic Island
+lv_on	Mostrar una actividad en directo mientras el PC trabaja
+lv_button	Botón de detener
+lv_clock	Reloj en marcha del próximo juego
+lv_hint	Empieza cuando abres la app y dura hasta ocho horas. El reloj avanza solo; los demás números se actualizan cuando iOS deja que la app compruebe, normalmente unas pocas veces por hora.
+lv_sentence	%1$s va por el %2$d por ciento, %3$d de %4$d juegos están terminados.
+lv_left	Faltan unas %1$s.
+lv_nothing	Ahora mismo no hay nada en marcha.
+lv_old	A las %1$s
+ios_haptic_strength	Intensidad de la vibración
+w_title	Progreso
+w_text	Cómo va tu PC y qué juegos están en marcha.
+w_choice	Qué mostrar
+w_covers	Mostrar portadas
+w_open_once	Abre la app una vez para llenar el widget.
+w_no_group	Los widgets de la pantalla de inicio quedan vacíos en este iPhone: esta copia de la app se firmó sin carpeta compartida. La actividad en directo, Siri y el Centro de control funcionan igual.
+w_group_ok	Los widgets están listos: mantén pulsado un hueco libre de la pantalla de inicio y busca esta app.
+in_part	Área
+in_on	Activado
+in_no_pc	Aún no hay ningún PC emparejado. Abre la app y empareja uno.
+in_stop_all	Detener todo
+in_stop_all_text	Detiene el tiempo de juego, los logros y los paquetes gratis en el PC.
+in_switch_playtime	Activar o desactivar el tiempo de juego
+in_switch_free	Activar o desactivar los paquetes gratis
+in_start_text	Inicia el tiempo de juego, los logros o los paquetes gratis en el PC.
+in_start_sum	Iniciar %1$s
+in_stop_text	Detiene el tiempo de juego, los logros o los paquetes gratis en el PC.
+in_stop_sum	Detener %1$s
+in_status	¿Cómo va mi PC?
+in_status_text	Dice cuánto está hecho, qué está en marcha y cuánto falta.
+in_slots	Fijar el número de juegos a la vez
+in_slots_text	Cambia cuántos juegos suman tiempo a la vez.
+in_number	Número
+in_game	Juego
+in_open_game	Abrir juego
+in_open_game_text	Abre la página de un juego en la app.
+in_start_playtime	Iniciar tiempo de juego
+in_stop_playtime	Detener tiempo de juego
+say_status	Cómo va %1$s
+say_status2	Estado de %1$s
+say_start	Inicia el tiempo de juego con %1$s
+say_start2	Inicia %1$s
+say_stop	Detén el tiempo de juego con %1$s
+say_stop_all	Detén todo con %1$s
+say_stop_all2	Detén %1$s
+say_game	Abre un juego en %1$s
+lv_stop	Detener todo
+in_start	Iniciar
+in_stop	Detener

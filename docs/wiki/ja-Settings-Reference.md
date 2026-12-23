@@ -33,6 +33,10 @@
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |
 | `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
+| `start_order` | `staged` | `staged` = まずウィンドウと概要、残りは一つずつ、`together` = すべて同時に (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概要の表示後に待つ秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：次の処理までの間隔、秒 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：この秒数が過ぎたら概要なしで続行 (10–600) |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
@@ -61,6 +65,12 @@
 | `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
+| `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |
+| `review_humor` | オン | 年間まとめ: ユーモアのある推薦状 (Python, 4.4.1) |
+| `review_animate` | オン | 年間まとめ: ページとスタンプを動かす (Python, 4.4.1) |
+| `review_remind` | オン | 年間まとめ: 年末年始にお知らせする (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
@@ -137,6 +147,9 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
+| `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
@@ -153,6 +166,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
+| `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
+| `limit_watch_action` | `tell` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
+| `limit_watch_pick` | `most_left` | 枠を譲るゲーム: `most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
+| `limit_watch_total` | 32 | この本数を超えたら満員とみなす（1〜32） |
+| `limit_watch_seconds` | 5 | 確認の間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 自分のゲームがこの秒数動いてから |
+| `limit_watch_repeat_minutes` | 0 | 再通知の間隔（分、0 = ゲームごとに 1 回） |
+| `limit_watch_desktop` | オン | この PC に通知 |
+| `limit_watch_phone` | オン | スマホアプリに通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
@@ -319,6 +341,11 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `phone_login` (4.4.6) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
+| `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
+| `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |
+| `phone_login_minutes` | 5 | 承認を待つ時間（分） (1–30) |
+| `phone_login_name` | – | Steam に表示されるこの PC の名前（空欄 = 自動） |
 | `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
 | `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |
@@ -359,6 +386,9 @@
 | キー | 初期値 | 意味 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`、`memory` = メモリのみ（起動のたびに作り直し）(3.7.4) |
+| `catalog_memory` | `auto` | Steam カタログをどれだけ RAM に置くか: `full` = すべて、`part` = 使用中の部分だけ、`auto` = 搭載 RAM に応じて (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: この GB 数以上ならすべて RAM に置く (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 全データを RAM に残すアプリの数 (500–400000) |
 | `cache_refresh` | `{}` | キャッシュごとの更新ルール: `auto`、`never`、または完成後に N `minutes`/`hours`/`days` ごと。下限 60 分（カタログ、プロフィール確認、Free Packages）または 15 分 (3.7.4) |
 | `catalog_prices` | `false` | カタログ内の全有料アプリの現在価格と過去最安値を保存、最大 1 日 1 回 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam プロフィールチェックの範囲: `library` = ライブラリのみ、`catalog` = ライブラリの後に Steam カタログの残り（推奨）。回答は `cache_refresh` に関係なく最低7日間有効 (3.8.9) |

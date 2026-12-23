@@ -41,6 +41,28 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - Si el juego en espera ya está en marcha, usa su propia plaza.
 - Las 32 plazas están ocupadas: un juego que inicies tú no contará tiempo. Baja el número o activa la pausa mientras juegas.
 
+## Listas de juegos y solo juegos de pago (4.5.1)
+
+Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan hasta que los detengas. Steam no cuenta más de 32 juegos a la vez.
+
+- **Listas de juegos:** mete hasta 32 juegos favoritos en una lista con nombre, pulsa un botón y funcionan hasta que los detengas. Tantas listas como quieras; con un clic derecho en un juego lo añades a una.
+- **Solo juegos de pago:** el tiempo de juego usa entonces solo los juegos que tienen precio, en Steam o puesto por ti. Los juegos gratis, los títulos sin precio y los prestados por la familia quedan fuera.
+- **Tú decides:** en vez de funcionar hasta que la detengas, una lista también puede llegar a un número de horas por juego. El orden, los juegos a la vez y la lista de exclusión se ajustan en cada lista. Puedes cambiar mientras hay juegos en marcha.
+- **Qué se ejecuta:** *Toda la biblioteca* / *Solo juegos de pago* / *Listas de juegos* → *Editar listas …* → *Iniciar esto ahora*
+- **Cuánto tiempo:**
+  - hasta que lo detengas
+  - hasta que cada juego tenga X h
+  - X h por juego y parar
+  - objetivo de los ajustes
+- **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
+
+## Inicias tú mismo un juego número 33 (4.4.2)
+
+- **Inicias tú mismo un juego número 33:** Steam cuenta como máximo 32 juegos a la vez. Si el idle los ocupa todos e inicias uno más, ahora te avisan una notificación de Windows, la app del móvil y el registro, porque tu propio juego podría no sumar tiempo.
+- **Dejar sitio (opcional):** si quieres, el juego en idle más alejado de su objetivo deja sitio. Conserva sus horas y sigue en cuanto cierras tu juego. Qué juego se va, a partir de cuántos juegos, con qué rapidez y con qué frecuencia se te avisa: todo se puede ajustar.
+- Steam cuenta como máximo 32 juegos a la vez, así que tu propio juego podría no sumar tiempo. Con juegos a pantalla completa Windows puede retener los avisos; los encontrarás en el centro de notificaciones.
+- «Pausar mientras juego yo» está activado: entonces se pausan de todos modos todos los juegos en idle.
+
 ## Juegos de la familia de Steam (4.1.2)
 
 - **Ver de quién es un juego:** los juegos que te presta tu familia de Steam aparecen ahora en la biblioteca con su propietario. Una tabla muestra cuánto posee, comparte y toma prestado cada uno, y qué juegos tuyos no puede jugar la familia y por qué.
@@ -81,6 +103,7 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 
 - **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
 - **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
+- **En la página de estadísticas de la ventana clásica (4.4.4):** El tiempo de juego total, el ritmo, la cuenta atrás al segundo, el título y todas las metas están ahora también allí, con su propio grupo en los ajustes. En una ventana pequeña la página se desplaza en lugar de apretarlo todo.
 
 ## Tiempo estimado (ETA)
 

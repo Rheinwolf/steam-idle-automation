@@ -14,6 +14,84 @@
 - Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
+## [4.5.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### İyileştirildi – Yeni pencere akıcı çalışıyor
+- **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.
+- **Dönen ışık:** Yavaş bir kuyruklu yıldız artık sarsılarak değil, düzgün biçimde süzülüyor.
+- **Listeler:** Çalışan tüm oyunlar yeşildir. Boş alana tıklamak seçimi kaldırır, liste kısaldığında veya uzadığında seçim kendi oyununda kalır. Enter seçili oyunu açar, oyun menüsü eksik lisansı belirtir ve bir AppID kopyalandığında bu onaylanır.
+- **Testler:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### İyileştirildi – Önce pencere, sonra gerisi
+- **Pencere başlangıçtan sonra artık donmuyor:** görünmeyen ayarlar sayfası her başlangıçta kuruluyor ve kitaplık okunurken pencereyi kilitliyordu. Bu artık sayfayı açtığınızda oluyor. 8 saniyelik kitaplıkla yapılan testte en uzun donma 8 saniyeden yarım saniyeye indi (Linux).
+- **Sırayla:** önce çalışan oyunlar ve genel bakış gelir. Steam girişi, Steam kataloğu ve profil denetimi tek tek ardından gelir. Kitaplık, girişi yenileyen görünmez tarayıcıyı da artık 20 saniyeye kadar beklemiyor. Genel ayarlarda *Hepsi birden* seçilebilir ve aralar ayarlanabilir.
+- **Düzeltildi – güncellemeden hemen önceki başlatma kayboluyordu:** Başlat'a bastıktan sonra kitaplık hâlâ okunurken program güncelleme için yeniden başlarsa yeni sürümün bundan haberi olmuyordu. Artık oyunları yeni sürüm başlatıyor. Güncellemeden sonra kitaplık iki yerine bir kez okunuyor.
+- **Düzeltildi – kapatılan pencere artık gerçekten sonlanıyor:** Bir bilgisayarda klasik pencerenin programı kapatıldıktan sonra görünmeden açık kaldı ve saatlerce 2 GB ayrılmış tuttu. Artık yeni pencere gibi kaydettikten hemen sonra sonlanıyor.
+- **Testler:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### İyileştirildi – Belleğin dörtte biri
+- **Çok daha az RAM:** tüm Steam kataloğuyla (317.000 uygulama) pencere 1.393 MB kullanıyordu, şimdi 331 MB (Linux'ta ölçüldü).
+- **Seçim sizin:** “Önbellek ve Steam kataloğu” altında *Otomatik*, *Her şey RAM'de* ve *Yalnızca etkin kısım* (aynı testte 210 MB) var. *Otomatik*, 24 GB takılı RAM'den itibaren her şeyi tutar; sınır ve kalan uygulama sayısı ayarlanabilir. *Yalnızca etkin kısım* ile filtreli mağaza araması birkaç saniye sürer.
+- **Daha hafif oyun süreçleri:** her oyunun küçük süreci artık ayarları yüklemez. Aynı anda 32 oyunda bu birikir.
+- **Testler:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Düzeltildi
+- **Yeni pencere ve sunucu modu:** çalışan sunucu modunu bitirmek için “Evet” denince yalnızca bittiği yazılıyordu. Artık gerçekten bitiyor.
+
+## [4.4.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Qt
+- **Yeni pencere (Qt) çok daha seyrek takılıyor:** pencere çizilirken arka plandaki işler yol verir.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Yılın özeti
+- **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.
+- **Yalnızca kanıtlananlar:** kaydedilen çalışmaları ve Steam'deki başarım zamanlarını sayar, hiçbir şeyi tahmin etmez ve verilerin hangi günden başladığını söyler. İlk açılışta programın kendi günlüğünden daha eski çalışmaları okur. Birden fazla Steam hesabı varsa bunu yapmaz, çünkü günlük çalışmanın kime ait olduğunu söylemez.
+- **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

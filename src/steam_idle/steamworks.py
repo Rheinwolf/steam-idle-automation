@@ -26,8 +26,6 @@ from ctypes import POINTER, c_bool, c_char_p, c_float, c_int, c_int32, c_uint32,
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import config as cfg
-
 DLL_NAMES = ("steam_api64.dll", "steam_api.dll", "libsteam_api.so", "libsteam_api.dylib")
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
 STEAM_ERR_MSG_SIZE = 1024  # typedef char SteamErrMsg[1024]
@@ -226,6 +224,7 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
             return path
         raise SteamworksError(f"Steamworks library not found: {path}")
 
+    from . import config as cfg   # only for the search: 32 helpers need not carry the settings (v4.4.5)
     from . import steamclient
 
     plat = sys.platform if platform is None else platform
