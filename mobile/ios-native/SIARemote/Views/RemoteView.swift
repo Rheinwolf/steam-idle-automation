@@ -70,7 +70,7 @@ struct RemoteView: View {
                         Button { model.close() } label: { Image(systemName: "chevron.backward") }
                             .accessibilityLabel(t("pcs_title"))
                     }
-                    ToolbarItem(placement: .principal) { TitleView() }
+                    ToolbarItem(placement: .principal) { if model.openId != Demo.id { TitleView() } } // the demo banner sits there
                 }
                 .toolbarBackground(.hidden, for: .navigationBar)
         }

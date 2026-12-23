@@ -47,4 +47,23 @@ for lang in $langs; do
   xcrun simctl terminate "$udid" com.apple.Preferences || true
 done
 xcrun simctl shutdown "$udid" || true
+
+# v4.4.9: the demo on the 13-inch iPad, a size Apple asks for because the app also runs there
+if pad="$(python3 "$root/packaging/ios_simulator.py" ipad)"; then
+  xcrun simctl boot "$pad" || true
+  xcrun simctl bootstatus "$pad" -b
+  xcrun simctl status_bar "$pad" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+  unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_BOTTOM
+  export SIMCTL_CHILD_SIA_DEMO=1
+  for lang in $langs; do
+    for page in home library game/900000001; do
+      xcrun simctl uninstall "$pad" "$id" || true
+      xcrun simctl install "$pad" "$app"
+      SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" xcrun simctl launch "$pad" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
+      sleep 12
+      xcrun simctl io "$pad" screenshot "$out/$lang-ipad-${page//\//-}.png"
+    done
+  done
+  xcrun simctl shutdown "$pad" || true
+fi
 ls -l "$out"
