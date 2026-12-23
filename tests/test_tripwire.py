@@ -75,6 +75,7 @@ class Folder(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
         cfg.set_data_dir(Path(tmp.name))
+        self.state_file = Path(tmp.name) / td.STATE_FILE
 
 
 class DeskTests(Folder):
@@ -119,7 +120,7 @@ class DeskTests(Folder):
         self.assertEqual((desk.status()["state"], desk.status()["problems"]), ("bad", [10, 20]))
         self.assertIn("2 games", desk.lines()[0])
         # a new program (restart, update) does not tell it again
-        old = json.loads((cfg.DATA_DIR / td.STATE_FILE).read_text("utf-8"))
+        old = json.loads(self.state_file.read_text("utf-8"))
         self.assertIn("all", old["told"])
         desk = self.desk()
         self.minutes(desk, 90)
@@ -136,7 +137,7 @@ class DeskTests(Folder):
     def test_restart_only_once_and_only_when_wanted(self) -> None:
         for action, expect in (("notify", []), ("restart", [[20]])):
             desk = self.desk(tripwire_action=action, tripwire_repeat_hours=1)
-            (cfg.DATA_DIR / td.STATE_FILE).unlink(missing_ok=True)
+            self.state_file.unlink(missing_ok=True)
             for _ in range(20):
                 self.minutes(desk, 10)
                 self.steam[10] += 10
