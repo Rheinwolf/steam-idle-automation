@@ -9,6 +9,11 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.1] – 2026-12-23
+
+### Nowość – Każda sesja jest zapisywana
+- **Oba programy notują:** która gra kiedy działała i kiedy odebrano darmowy pakiet, zostaje teraz na stałe w jednym małym pliku na rok w folderze danych (`play_history_2026.json`). Pozostaje na Twoim komputerze.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nowość – Jedno miejsce dla wszystkich folderów
