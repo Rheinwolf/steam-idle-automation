@@ -12,6 +12,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
@@ -160,6 +161,7 @@ class AppConfig {
     this.accounts,
     this.events,
     this.morning,
+    this.push = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -449,6 +451,10 @@ class AppConfig {
 
   /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
   final MrOptions? morning;
+
+  /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
+  final Map<String, dynamic> push;
+
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -921,6 +927,7 @@ class ConfigStore {
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
             morning: MrOptions.fromConfig(raw),
+            push: pushOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

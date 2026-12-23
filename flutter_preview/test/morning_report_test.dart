@@ -186,8 +186,8 @@ void main() {
     final saved = <String, dynamic>{};
     final desk = makeDesk();
     Future<void> settle() async {
-      for (var i = 0; i < 5; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      for (var i = 0; i < 25; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 15)));
         await tester.pump();
       }
     }
