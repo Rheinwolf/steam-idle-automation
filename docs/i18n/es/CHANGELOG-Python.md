@@ -28,7 +28,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Pruebas:** +26 (`tests/test_rank_hunter.py`)
+- **Pruebas:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 

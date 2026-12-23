@@ -1,7 +1,5 @@
-"""Rank hunter (v4.3.8): shared rules, the file, Steam Ladder, the engine and the Qt card."""
+"""Rank hunter (v4.3.8): shared rules, the file, Steam Ladder, and the engine. The Qt card: test_qt_rank.py."""
 import json
-import os
-import sys
 import tempfile
 import time
 import unittest
@@ -9,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import cache_store, config as cfg, debug_log, rank_engine, rank_hunter as rh, secret_box
+from steam_idle import config as cfg, debug_log, rank_engine, rank_hunter as rh, secret_box
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS
 from steam_idle.library import KIND_APP, KIND_FAMILY, KIND_FREE, Game, parse_owned_games
@@ -266,104 +264,6 @@ class EngineTest(unittest.TestCase):
         for lang, texts in TEXTS.items():
             for key in (*rh.DEFAULTS, *(f"rk_title_{i}" for i in range(len(rh.TITLES)))):
                 self.assertTrue(texts.get(key), f"{lang} {key}")
-
-
-class QtRankTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
-            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-        from PySide6.QtWidgets import QApplication
-        cls.app = QApplication.instance() or QApplication([])
-
-    def setUp(self):
-        from steam_idle.i18n import Translator
-        from steam_idle.qt_ui import rank_view, window as qw
-        self.rv = rank_view
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.addCleanup(cache_store.close_all)
-        old = cfg.DATA_DIR
-        cfg.set_data_dir(Path(tmp.name) / "data")
-        self.addCleanup(cfg.set_data_dir, old)
-        for p in (mock.patch.object(qw.MainWindow, "_begin", lambda _s: None),
-                  mock.patch.object(qw, "save_settings", lambda _s: None),
-                  mock.patch.object(rank_view, "in_background", lambda _o, work, done: done(work()))):
-            p.start()
-        self.addCleanup(mock.patch.stopall)
-        self.settings = Settings(language="de", steam_id=SID, skip_above_hours=0.0, hours_per_game=0.0)
-        self.win = qw.MainWindow(self.settings, Translator("de"))
-        self.win.resize(1280, 900)
-        self.engine = self.win.live.engine
-        self.engine.games = [Game(1, "A", playtime_minutes=10656 * 60, recent_minutes=8400 * 60)]
-        self.win.show()
-        self.win.switchTo(self.win.stats)
-        self.card = self.win.stats.rank
-        self.spin()
-
-    def tearDown(self):
-        self.win._leaving = True
-        self.win.close()
-        self.win.deleteLater()
-        self.spin()
-
-    def spin(self, seconds=0.05):
-        end = time.monotonic() + seconds
-        while time.monotonic() < end:
-            self.app.processEvents()
-
-    def test_headline_without_ladder(self):
-        self.assertEqual(self.card.total.text(), "10.656 h")
-        self.assertEqual(self.card.until.text(), "Bis 20.000 h")
-        self.assertEqual(self.card.clock.parts, (15, 13, 45, 36))
-        self.assertIn("600 h am Tag", self.card.pace.text())
-        self.assertIn("still", self.card.pace.text())
-        self.assertEqual(self.card.tiles["rank"].value.text(), TEXTS["de"]["rk_title_3"])
-        self.assertFalse(self.card.tiles["world"].isVisible())
-        self.assertFalse(self.card.ask_btn.isVisible())
-        self.assertEqual(self.card.ladder.text(), TEXTS["de"]["rk_ladder_off"])
-        self.assertEqual(self.card._rows[1][0].text(), "20.000 h")
-
-    def test_countdown_ticks_only_while_something_runs(self):
-        before = self.card.clock.parts
-        self.card._count(30)
-        self.assertEqual(self.card.clock.parts, before)
-        self.card._running = 32
-        self.card._count(60)
-        self.assertEqual(self.card.total.text(), "10.656,53 h")
-        self.assertEqual(self.card.clock.parts, (15, 13, 44, 20))
-
-    def test_steps_and_ladder(self):
-        s = self.settings
-        s.rank_goal_mode, s.rank_ladder, s.ladder_key, s.rank_clock = "step", True, KEY, "days"
-        self.engine.rank.save_ladder(SID, shared_ladder())
-        self.card.refresh()
-        self.spin()
-        self.assertEqual(self.card.until.text(), "Bis 12.000 h")
-        self.assertEqual(self.card.clock.shown, 1)
-        self.assertEqual(self.card.tiles["country"].value.text(), "#8.685")
-        self.assertIn("(DE)", self.card.tiles["country"].heading.text())
-        self.assertIn("#3 Near", self.card._rows[1][0].text())
-        self.assertTrue(self.card.ask_btn.isVisible())
-
-    def test_ask_and_errors(self):
-        self.card.ask()
-        self.assertIs(self.win.stackedWidget.currentWidget(), self.win.settings_page)
-        self.settings.rank_ladder, self.settings.ladder_key = True, KEY
-        self.engine.rank.error = "key"
-        self.card.refresh()
-        self.assertEqual(self.card.ladder.text(), TEXTS["de"]["rk_err_key"])
-
-    def test_all_reached_and_off(self):
-        self.settings.rank_goals = "5000"
-        self.card.refresh()
-        self.assertEqual(self.card.until.text(), TEXTS["de"]["rk_all_reached"])
-        self.assertFalse(self.card.clock.isVisible())
-        self.settings.rank_card = False
-        self.win.switchTo(self.win.settings_page)
-        self.win.switchTo(self.win.stats)
-        self.spin()
-        self.assertFalse(self.card.isVisible())
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-- **टेस्ट:** +26 (`tests/test_rank_hunter.py`)
+- **टेस्ट:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 
