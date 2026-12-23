@@ -36,7 +36,7 @@ class Words(unittest.TestCase):
         plan = fm.Plan([fm.Step(fm.DATA, Path("/a"), Path("/b"), fm.MERGE)], {})
         found = merge.Found(Path("/b"), [fm.DATA, fm.CACHE], "765", 7, time.time(), ["api_key"], ["/gone"])
         text = fd.connect_text(t, plan, found)
-        for word in ("/b", "765", "finished games: 7", "/gone", t("api_key"), t("fold_ask_restart")):
+        for word in (str(Path("/b")), "765", "finished games: 7", "/gone", t("api_key"), t("fold_ask_restart")):
             self.assertIn(word, text)
         text = fd.result_text(t, fm.Result([(fm.DATA, "/a", "/b"), (fm.CACHE, "/a/c", "/b/c")], 3, 10, [], [], ["/b/x"],
                                            merged=[fm.DATA, fm.CACHE], lost=["itad_key"]))
