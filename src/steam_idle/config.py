@@ -778,6 +778,18 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.2: buy orders, new prices for own listings, booster packs
+    market_orders_with_prices: bool = False
+    market_order_min_percent: int = 70
+    market_order_levels: int = 1
+    market_reprice_raise: bool = True
+    market_reprice_max_drop: int = 50
+    market_reprice_min_change: int = 1
+    market_reprice_min_days: int = 0
+    market_booster_keep: int = 0
+    market_booster_gems_keep: int = 0
+    market_booster_untradable: bool = False
+    market_booster_max: int = 10
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
