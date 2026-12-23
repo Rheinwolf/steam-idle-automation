@@ -303,7 +303,7 @@ class StorePage(QWidget):
                 return None
             facts = game_facts.load(cfg.CACHE_DIR, cfg.DATA_DIR, settings)
             result = ss.search(cat, query, owned, engine.tags, should_stop=lambda: gen != self._gen, facts=facts)
-            old = sum(1 for a in list(cat.apps.values())
+            old = sum(1 for a in list(cat.core.values())
                       if a.kind is not None and a.kind >= 0 and a.dv < catalog.DETAILS_VERSION)
             return Found(result, old, facts)
 

@@ -9,6 +9,11 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.5] – 2026-12-23
+
+### Ulepszone – Mniej pamięci
+- **Duże pamięci podręczne leżą w RAM tylko raz:** oba programy trzymały drugą kopię całego katalogu Steam i wszystkich cen jako tekst. Już jej nie ma, a przy zapisie trafia na dysk tylko to, co się zmieniło.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nowość – Łowca rankingów

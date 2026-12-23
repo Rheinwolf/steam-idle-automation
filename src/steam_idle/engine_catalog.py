@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (ach_extras, cache_manager as cm, cache_store, catalog, config as cfg, ludusavi, price_target,
+from . import (ach_extras, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
                profile_features as pf, store_search as ss)
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
@@ -25,6 +25,7 @@ from .i18n import TEXTS, decimal_comma
 from .library import KIND_FAMILY, own_appids
 
 PROFILE_FILE = "profile_features_cache.json"
+MEMORY_KEYS = {"catalog_memory", "catalog_memory_auto_gb", "catalog_memory_entries"}
 CATALOG_KEYS = {"catalog_cache", "api_key", "steam_id"}
 PROFILE_KEYS = {"ach_count_steam", "profile_scan_scope", "profile_page_delay"}
 LIVE_LATER_MAX = 2_000       # changed apps kept while the catalog is being updated
@@ -112,6 +113,8 @@ class CatalogMixin:
                 self._with_catalog(lambda: (self._maybe_start_catalog(), self._scan_again()))
             else:
                 self._cat_stop = True
+        if changed & MEMORY_KEYS:
+            self._catalog_memory()
         if "catalog_prices" in changed:
             self._prices_stop = not s.catalog_prices
             self._maybe_start_prices()
@@ -183,11 +186,23 @@ class CatalogMixin:
                 for fn in waiting:
                     fn()
                 self._status_changed()
+                self._catalog_memory()      # the choice changed while it was read
 
             self.post(done)
 
         self._spawn("catalog-load", work)
         self._status_changed()
+
+    def _catalog_memory(self) -> None:
+        """v4.4.5: read the catalog again if it lies in memory another way than chosen (not during its update)."""
+        catalog_part.configure(self.settings)
+        cat = self.catalog
+        if cat is None or self._cat_running or self._cat_loading or cat.fits_memory():
+            return
+        cat.save()
+        cat.detach()      # a thread that still holds it can read on, but not write
+        self.catalog = None
+        self._with_catalog(self._status_changed)
 
     def open_catalog(self) -> None:
         """The store search is on screen: the catalog is needed now."""
@@ -285,6 +300,7 @@ class CatalogMixin:
         if self.settings.catalog_cache:
             self._scan_again()
         self._status_changed()
+        self._catalog_memory()      # the choice changed during the update
 
     def take_live_apps(self, items: dict[int, dict]) -> None:
         """Apps Steam has just changed, fresh from the Store (:mod:`free_live`)."""
@@ -400,7 +416,7 @@ class CatalogMixin:
                 have = price_target.load_cache(folder / price_target.CACHE_FILE_NAME)
                 fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
                          and (p.lowest is not None or not key.strip())}
-                todo = [a for a in cm.catalog_price_apps(dict(cat.apps), have) if a not in fresh]
+                todo = [a for a in cm.catalog_price_apps(dict(cat.core), have) if a not in fresh]
                 dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
                 for start in range(0, len(todo), cm.CATALOG_PRICE_CHUNK):
                     if self._prices_stop:
@@ -665,7 +681,7 @@ class CatalogMixin:
         cat = self.catalog
         if cat is not None and cat.apps:
             for appid, _package, name in catalog.free_candidates(cat, set(catalog.FREE_KINDS.values())):
-                e = cat.apps[appid]
+                e = cat.core[appid]
                 found.append((appid, name, e.achievements if e.achievements is not None
                               else (0 if e.store_ach is False else None)))
         return achievement_potential(owned, found)

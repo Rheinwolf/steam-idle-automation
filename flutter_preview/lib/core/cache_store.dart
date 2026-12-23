@@ -30,7 +30,24 @@ class CacheStore {
 
   static final Map<String, Database> _conns = {};
   static final Map<String, Map<String, String>> _rows = {}; // "<folder>|<doc>" -> "part\u0000key" -> text
+  /// v4.4.5: only small documents keep a copy of their rows. For the Steam catalog and the prices
+  /// it was a second copy of the whole cache file in RAM; they are compared with the file instead.
+  static const int keepRows = 5000;
   static bool _memoryOnly = false;
+
+  static void _remember(String key, Map<String, String> rows) {
+    if (rows.length <= keepRows) {
+      _rows[key] = rows;
+    } else {
+      _rows.remove(key);
+    }
+  }
+
+  /// How many rows are kept in RAM for the cache file [path] (tests).
+  static int rememberedRows(String path) {
+    final (folder, doc) = _split(path);
+    return _rows['${_folderKey(folder)}|$doc']?.length ?? 0;
+  }
 
   static String get _sep => Platform.pathSeparator;
 
@@ -316,7 +333,12 @@ class CacheStore {
       if (!known) return null;
       final rs = db.select('SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key', [doc]);
       final rows = [for (final r in rs) (r['part'] as String, r['key'] as String, r['value'] as String)];
-      _rows['${_folderKey(folder)}|$doc'] = {for (final (p, k, v) in rows) '$p\u0000$k': v};
+      final key = '${_folderKey(folder)}|$doc';
+      if (rows.length <= keepRows) {
+        _rows[key] = {for (final (p, k, v) in rows) '$p\u0000$k': v};
+      } else {
+        _rows.remove(key);
+      }
       return _rowsToDoc(rows);
     } catch (_) {
       return null;
@@ -393,7 +415,7 @@ class CacheStore {
       _rows.remove(key);
       rethrow;
     }
-    _rows[key] = fresh;
+    _remember(key, fresh);
     _checkpoint(db, 'PASSIVE');
     return gone.length + changed.length;
   }

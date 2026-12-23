@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                config as cfg,
                control, family, licence, other_device, phone_push, play_detect, price_target, refund_guard, remote_server, remote_tls,
                safe_store, schedule, slot_share, steam_state)
@@ -213,6 +213,7 @@ class Engine(RankMixin):
         cfg.set_cache_dir(self.settings.cache_dir)
         cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
+        catalog_part.configure(self.settings)
         log = get_logger()
         self._sync_secrets()
         log.install_exception_hooks(None)

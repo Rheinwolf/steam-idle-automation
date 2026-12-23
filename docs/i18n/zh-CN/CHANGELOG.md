@@ -9,6 +9,11 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.5] – 2026-12-23
+
+### 改进 – 占用更少内存
+- **大型缓存在内存中只保留一份：** 两个程序以前都把整个 Steam 目录和所有价格另外以文本形式再存一份。现在没有了，保存时也只写入有变化的内容。
+
 ## [4.3.8] – 2026-12-23
 
 ### 新增 – 排名猎人
