@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (QApplication, QFileDialog, QHBoxLayout, QStackedW
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, PrimaryPushButton,
-                                PushButton, RoundMenu, SegmentedWidget, TitleLabel, ToggleButton)
+                                PushButton, RoundMenu, SegmentedWidget, TitleLabel, ToggleButton, ToolButton)
 
 from .. import inventory as inv, market as mk, market_desk as md
 from ..engine_catalog import num
@@ -218,10 +218,21 @@ class InventoryPage(QWidget):
         self.title = TitleLabel(plain(t("mk_tab_items")), self)
         top.addWidget(self.title)
         top.addStretch(1)
-        for icon, key, tab in ((FIF.CERTIFICATE, "mk_tab_badges", "badges"), (FIF.TAG, "mk_tab_listings", "listings")):
-            top.addWidget(self._button(icon, key, lambda name=tab: self.open_market(name)))
+        self.badges_btn, self.listings_btn = (
+            self._button(icon, key, lambda name=tab: self.open_market(name)) for icon, key, tab in (
+                (FIF.CERTIFICATE, "mk_tab_badges", "badges"), (FIF.TAG, "mk_tab_listings", "listings")))
         self.export_btn = self._button(FIF.SAVE_AS, "ss_export", self.export)
-        top.addWidget(self.export_btn)
+        self.top_pairs: list[tuple[PushButton, ToolButton]] = []
+        for btn, icon in ((self.badges_btn, FIF.CERTIFICATE), (self.listings_btn, FIF.TAG),
+                          (self.export_btn, FIF.SAVE_AS)):
+            small = ToolButton(icon, self)
+            small.setToolTip(btn.text().replace("&&", "&"))
+            small.setAccessibleName(small.toolTip())
+            small.clicked.connect(btn.click)
+            small.hide()
+            self.top_pairs.append((btn, small))
+            top.addWidget(btn)
+            top.addWidget(small)
         self.filter_btn = ToggleButton(FIF.FILTER, name_of(t, "qt_filter"), self)
         self.filter_btn.setChecked(bool(s.qt_inventory_panel))
         self.filter_btn.toggled.connect(self._panel_toggled)
@@ -349,7 +360,7 @@ class InventoryPage(QWidget):
                 "count": dict(text=lambda i: str(i.count), width=66, key=lambda i: i.count, right=True),
                 "price": dict(text=lambda i: self.money(self._offer(i)), **cents(self._offer, 120)),
                 "order": dict(text=lambda i: self.money(self._order(i)), **cents(self._order, 120)),
-                "net": dict(text=lambda i: self.money(self._net(i)), **cents(self._net, 100)),
+                "net": dict(text=lambda i: self.money(self._net(i)), **cents(self._net, 112)),
                 "total": dict(text=lambda i: self.money(total(i)), **cents(total, 100)),
                 "gems": dict(text=lambda i: "–" if gems(i) is None else str(gems(i)), **cents(gems, 80)),
                 "state": dict(text=state, width=120,
@@ -406,9 +417,21 @@ class InventoryPage(QWidget):
                 card.set_low(low)
             self.title.setHidden(low)       # the menu says it as well
             self.hint.setHidden(low)
+        QTimer.singleShot(0, self, self._fit_top)       # after the panel has made room
+
+    def _fit_top(self) -> None:
+        """Without room for all words the buttons at the top only show their icon, the text moves to the tooltip."""
+        row = [btn for btn, _small in self.top_pairs] + [self.filter_btn] + (
+            [] if self.title.isHidden() else [self.title])
+        room = self.width() - 56 - (self.panel.width() + 12 if self.filter_btn.isChecked() else 0)
+        tight = sum(w.sizeHint().width() + 8 for w in row) > room
+        for btn, small in self.top_pairs:
+            btn.setHidden(tight)
+            small.setHidden(not tight)
 
     def _panel_toggled(self, on: bool) -> None:
         self.panel.setVisible(on)
+        self._fit_top()
         self.win.set_option("qt_inventory_panel", bool(on))
 
     def _columns(self) -> None:
@@ -507,7 +530,8 @@ class InventoryPage(QWidget):
         for btn in self.work:
             btn.setEnabled(desk is not None and not desk.busy)
         self.stop_btn.setEnabled(desk is not None and bool(desk.busy))
-        self.export_btn.setEnabled(bool(everything))
+        for btn in self.top_pairs[-1]:
+            btn.setEnabled(bool(everything))
         if desk is not None and not desk.busy and not desk.careful and not self._asking \
                 and (plan := desk.take_plan()) is not None:
             self.confirm_sale(plan)

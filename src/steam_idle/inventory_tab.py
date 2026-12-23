@@ -46,14 +46,14 @@ class InventoryTab(mw.MarketWindow):
         nb = self.tabs = ttk.Notebook(tab)
         nb.pack(fill="both", expand=True, pady=(6, 0))
         self.items = self._list("items", (
-            ("mk_col_name", 210, lambda i: i.name, None), ("mk_col_game", 150, lambda i: i.game, None),
+            ("mk_col_name", 190, lambda i: i.name, None), ("mk_col_game", 150, lambda i: i.game, None),
             ("mk_col_kind", 100, lambda i: t("mk_kind_" + i.kind), None),
             ("mk_col_count", 60, lambda i: str(i.count), lambda i: i.count),
-            ("mk_col_price", 110, lambda i: self._money(self._offer(i)), lambda i: self._offer(i) or -1),
-            ("mk_col_order", 110, lambda i: self._money(self._order(i)), lambda i: self._order(i) or -1),
-            ("mk_col_net", 90, lambda i: self._money(self._net(i)), lambda i: self._net(i) or -1),
-            ("inv_col_total", 90, lambda i: self._money(self._total(i)), lambda i: self._total(i) or -1),
-            ("mk_col_gems", 80, lambda i: "–" if self._gems(i) is None else str(self._gems(i)),
+            ("mk_col_price", 95, lambda i: self._money(self._offer(i)), lambda i: self._offer(i) or -1),
+            ("mk_col_order", 95, lambda i: self._money(self._order(i)), lambda i: self._order(i) or -1),
+            ("mk_col_net", 85, lambda i: self._money(self._net(i)), lambda i: self._net(i) or -1),
+            ("inv_col_total", 80, lambda i: self._money(self._total(i)), lambda i: self._total(i) or -1),
+            ("mk_col_gems", 75, lambda i: "–" if self._gems(i) is None else str(self._gems(i)),
              lambda i: self._gems(i) or -1),
             ("mk_col_state", 130, lambda i: t("inv_state_" + self._state(i)), None)), (
             ("mk_load", self.load), ("mk_prices", self.load_prices), ("mk_orders", self.load_orders),
