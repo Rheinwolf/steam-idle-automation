@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 4.4.6 | 用手機登入 Steam：點一下開啟 Steam 應用程式，Free Packages 繼續執行 | ✅ |
 | 4.4.7 | Python 程式啟動更快：先視窗、總覽和執行中的遊戲，其餘逐一載入 | ✅ |
 | 4.4.8 | iPhone App：每張卡片和每款遊戲都能打開頁面，iOS 27 設計、即時動態、小工具、Siri；Android 上有相同的頁面 | ✅ |
+| 4.4.9 | iPhone App 現名 *Idle Remote*，無需電腦的示範，已為 TestFlight 和 AltStore PAL 做好準備 | ✅ |
 
 ## 社群
 
