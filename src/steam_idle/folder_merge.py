@@ -36,7 +36,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, Optional
 
-from . import account_switch, cache_store, config as cfg, play_history, safe_store, secret_box
+from . import account_switch, cache_store, config as cfg, limit_watch, play_history, safe_store, secret_box
 from .debug_log import dlog_info, dlog_warn
 
 if TYPE_CHECKING:
@@ -243,10 +243,18 @@ def _named(row: Any) -> str:
     return str(_dict(row).get("id") or _dict(row).get("name") or json.dumps(row, sort_keys=True))
 
 
+def _room(side: dict) -> dict:
+    """v4.6.0: settings of an older version say "tell" whether it was chosen or not, see limit_watch.room_by_default.
+    Without this the "tell" of an old folder would win and count as chosen, as our side has already moved on."""
+    old = "limit_watch_action" in side and limit_watch.room_by_default(side)
+    return {**side, "limit_watch_action": "room"} if old else side
+
+
 def merge_config(theirs: dict, ours: dict, prefer: str = OLD, *, defaults: Optional[Mapping[str, Any]] = None,
                  opens: Callable[[Any], bool] = lambda v: secret_box.open_value(v)[1]) -> tuple[dict, list[str]]:
     """``(settings, secrets nobody can open here)``. Folders are not decided here, see :func:`connect_plan`."""
     std = asdict(cfg.Settings()) if defaults is None else defaults
+    theirs, ours = _room(theirs), _room(ours)
     first, second = (ours, theirs) if prefer == NEW else (theirs, ours)
     out: dict[str, Any] = {}
     for key in {**theirs, **ours}:
