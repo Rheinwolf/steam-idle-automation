@@ -50,16 +50,20 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
         let p = model.prefs
         let design = Design(p)
+        let demo = model.openId == Demo.id
         ZStack(alignment: .bottom) {
             Backdrop(style: p.background, speed: p.backgroundSpeed, accent: design.accent,
                      art: !p.showCovers ? nil : model.status?.active.first?.headerURL)
             if model.openId != nil {
                 RemoteView()
-                    .safeAreaInset(edge: .top, spacing: 0) { if model.openId == Demo.id { DemoBanner() } }
+                    .safeAreaInset(edge: .top, spacing: 0) { if demo && width != .regular { DemoBanner() } }
+                    // on an iPad the tabs sit in the middle of the top, so the banner moves next to the share button
+                    .overlay(alignment: .topTrailing) { if demo && width == .regular { DemoBanner().padding(.top, 8).padding(.trailing, 76) } }
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 PCListView().transition(.move(edge: .leading).combined(with: .opacity))
