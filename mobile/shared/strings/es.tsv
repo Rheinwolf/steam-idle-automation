@@ -11,8 +11,8 @@ pair_port	Puerto
 pair_code	Código de vinculación
 pair_connect	Conectar
 pair_checking	Comprobando…
-pair_tailscale	¿Fuera de casa? Instala Tailscale en el PC y en el móvil y usa la dirección 100.x del PC.
-err_offline	No se puede contactar con el PC. ¿Está encendido y en la misma red (o en Tailscale)?
+pair_tailscale	¿Fuera de casa? Vincula primero en casa y después configura «Control remoto fuera de casa (sin VPN)» en los ajustes del PC. O instala Tailscale en ambos dispositivos y usa la dirección 100.x del PC.
+err_offline	No se puede llegar al PC. ¿Está encendido y en la misma red? Fuera de casa hace falta el buzón o Tailscale.
 err_auth	Código de vinculación incorrecto. Vuelve a vincular el PC.
 err_locked	Demasiados códigos erróneos. Espera un minuto e inténtalo de nuevo.
 err_api	Este PC usa una versión más nueva del mando remoto. Actualiza esta app.
@@ -343,3 +343,16 @@ say_game	Abre un juego en %1$s
 lv_stop	Detener todo
 in_start	Iniciar
 in_stop	Detener
+road_title	Control remoto fuera de casa (sin VPN)
+road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
+road_auto	Elegir por sí sola (recomendado)
+road_home	Solo directamente (red de casa o VPN)
+road_only	Solo a través del buzón
+road_none	Aún sin configurar en el PC: Ajustes → «Control remoto fuera de casa».
+road_ready	Este móvil conoce el camino y puede salir de casa.
+road_direct	Conectado directamente.
+road_relay	Conectado a través de tu buzón.
+road_offline	El buzón responde, pero el PC no. Está apagado o no tiene internet.
+road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
+road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
+road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.

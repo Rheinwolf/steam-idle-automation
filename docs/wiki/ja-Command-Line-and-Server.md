@@ -32,6 +32,7 @@
 | `steam-idle list` | ゲームの一覧。`running`、`open`、`done`、`checked` も可 |
 | `steam-idle log` | 最新のログを表示 |
 | `steam-idle remote on` | スマホリモコンをオンにし、アドレス・コード・QRコードを表示 |
+| `steam-idle relay show` | 外出先のスマホリモコン。`setup`、`test`、`on`、`off`、`remove` も使えます |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 設定を一覧表示、または1つ変更 |
 | `steam-idle check` | Steam、ログイン、データフォルダーを確認 |
 | `steam-idle quit` | サーバーモードを終了し、ゲームをきれいに閉じる |

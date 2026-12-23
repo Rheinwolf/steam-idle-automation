@@ -332,6 +332,7 @@ steam-idle serve playtime
 | 2.1.3 | Spostamento cartelle: la barra avanza sempre; le finestre si aprono dove si trova il programma; registro delle modifiche completo offline | ✅ |
 | 2.1.4 | Un solo archivio di immagini per tutte le finestre; giochi, lista dei desideri, inventario e prezzi visibili subito all'avvio; tutte le cache in una tabella | ✅ |
 | 2.1.5 | Collegare una vecchia cartella dei dati dopo un nuovo Windows: riconosciuta e unita, niente viene sovrascritto | ✅ |
+| 2.1.6 | Telecomando fuori casa senza VPN: tramite una cassetta postale nel tuo account Cloudflare gratuito; Tailscale resta come opzione con guida passo passo | ✅ |
 
 ## Comunità
 

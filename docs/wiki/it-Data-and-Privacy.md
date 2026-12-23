@@ -58,6 +58,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Se scegli il push per gli aggiornamenti (1.8.5), anche con ntfy.sh: vede il tuo indirizzo IP e la versione del programma. Dal programma non riceve altro.
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
+- Telecomando fuori casa (2.1.6, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
 
 ## Segreti
 

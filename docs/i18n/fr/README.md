@@ -332,6 +332,7 @@ steam-idle serve playtime
 | 2.1.3 | Déplacement des dossiers : la barre avance tout le temps ; les fenêtres s'ouvrent là où est le programme ; journal des modifications complet hors ligne | ✅ |
 | 2.1.4 | Une seule réserve d'images pour toutes les fenêtres ; jeux, liste de souhaits, inventaire et prix visibles dès le démarrage ; tous les caches dans un tableau | ✅ |
 | 2.1.5 | Connecter un ancien dossier de données après un nouveau Windows : reconnu et fusionné, rien n'est écrasé | ✅ |
+| 2.1.6 | Télécommande sur téléphone en déplacement sans VPN : via une boîte aux lettres dans votre propre compte Cloudflare gratuit ; Tailscale reste possible, avec une aide pas à pas | ✅ |
 
 ## Communauté
 

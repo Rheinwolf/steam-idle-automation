@@ -32,6 +32,7 @@ Zie het venster als het dashboard van een auto. De opdrachtregel is de afstandsb
 | `steam-idle list` | toont de spellen; ook `running`, `open`, `done`, `checked` |
 | `steam-idle log` | toont de laatste logregels |
 | `steam-idle remote on` | zet de telefoonbediening aan, toont adres, code en QR-code |
+| `steam-idle relay show` | telefoonbediening onderweg: ook `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | toont instellingen of wijzigt er één |
 | `steam-idle check` | controleert Steam, aanmelding en gegevensmap |
 | `steam-idle quit` | beëindigt de servermodus en sluit zijn spellen netjes |

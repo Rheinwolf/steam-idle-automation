@@ -233,7 +233,7 @@ class SetupTest(unittest.TestCase):
     def test_demo_knows_every_request_of_the_app(self) -> None:
         api = (IOS / "Core/API.swift").read_text(encoding="utf-8")
         demo = (IOS / "Core/Demo.swift").read_text(encoding="utf-8")
-        for path in set(re.findall(r'call\("(?:GET|POST)", "([a-z]+)', api)) - {"pairing", "push", "steam"}:  # only when pairing / with push / while the PC is signed out of Steam
+        for path in set(re.findall(r'call\("(?:GET|POST)", "([a-z]+)', api)) - {"pairing", "push", "steam", "relay"}:  # only when pairing / with push / with a letter box / while the PC is signed out of Steam
             self.assertIn(f'case "{path}"', demo)
         self.assertNotIn('"push"', demo)
 

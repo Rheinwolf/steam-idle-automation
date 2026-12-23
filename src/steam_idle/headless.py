@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
+               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -147,6 +147,10 @@ class Engine(RankMixin):
         self.phone_push = phone_push.PhonePush(
             lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
             lambda: cfg.DATA_DIR)
+        self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
+        self.relay_setup = relay_setup.Setup(
+            lambda: self.t, lambda got: self.post(lambda: self._push_save(remote_relay=True, **got)))
+        self.tailscale_check = relay_setup.TailscaleCheck(lambda: self.t, lambda: self._remote)
         self.tripwire = TripwireDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._tripwire_running,
             shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
@@ -202,7 +206,7 @@ class Engine(RankMixin):
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
                                   s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.push_topic, s.push_token,
-                                  s.ladder_key])
+                                  s.ladder_key, s.remote_relay_access, s.remote_relay_key])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -292,6 +296,7 @@ class Engine(RankMixin):
         # The game stop can take some seconds; do both runs at the same time.
         threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
+        threads.append(threading.Thread(target=self.phone_relay.close, daemon=True))
         for th in threads:
             th.start()
         for th in threads:
@@ -319,6 +324,7 @@ class Engine(RankMixin):
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
+        self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)
         if self._want and self._ready() and not self.loading:
@@ -1171,6 +1177,9 @@ class Engine(RankMixin):
 
     def remote_push(self, encrypted: bool) -> dict:
         return self.phone_push.answer(encrypted)
+
+    def remote_relay(self, encrypted: bool) -> dict:
+        return self.phone_relay.answer(encrypted)
 
     def remote_action(self, action: str, body: dict) -> dict:
         t = self.t

@@ -58,6 +58,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Jeśli wybierzesz push dla aktualizacji (1.8.5), także z ntfy.sh: widzi twój adres IP i wersję programu. Niczego więcej od programu nie dostaje.
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
+- Pilot poza domem (2.1.6, tylko jeśli go skonfigurujesz): zapieczętowane wiadomości idą przez twoje własne konto Cloudflare. Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
 
 ## Sekrety
 

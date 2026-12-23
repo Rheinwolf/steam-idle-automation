@@ -58,6 +58,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 - Wenn du für Updates Push wählst (1.8.5), auch mit ntfy.sh: Der Dienst sieht deine IP-Adresse und die Version des Programms. Mehr bekommt er vom Programm nicht.
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
+- Handy-Fernbedienung unterwegs (2.1.6, nur wenn du sie einrichtest): Versiegelte Nachrichten laufen über dein eigenes Cloudflare-Konto. Cloudflare sieht Internetadressen, Zeit und Größe, aber nicht den Inhalt.
 
 ## Geheimnisse
 

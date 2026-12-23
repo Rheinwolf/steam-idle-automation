@@ -11,8 +11,8 @@ pair_port	Porta
 pair_code	Código de pareamento
 pair_connect	Conectar
 pair_checking	Verificando…
-pair_tailscale	Fora de casa? Instale o Tailscale no PC e no celular e use o endereço 100.x do PC.
-err_offline	PC inacessível. Ele está ligado e na mesma rede (ou no Tailscale)?
+pair_tailscale	Fora de casa? Pareie primeiro em casa e depois configure "Controle remoto fora de casa (sem VPN)" nas configurações do PC. Ou instale o Tailscale nos dois aparelhos e use o endereço 100.x do PC.
+err_offline	PC inacessível. Está ligado e na mesma rede? Fora de casa é preciso a caixa postal ou o Tailscale.
 err_auth	Código de pareamento errado. Pareie o PC de novo.
 err_locked	Códigos errados demais. Espere um minuto e tente de novo.
 err_api	Este PC usa uma versão mais nova do controle remoto. Atualize este app.
@@ -343,3 +343,16 @@ say_game	Abra um jogo em %1$s
 lv_stop	Parar tudo
 in_start	Iniciar
 in_stop	Parar
+road_title	Controle remoto fora de casa (sem VPN)
+road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
+road_auto	Escolher sozinho (recomendado)
+road_home	Só diretamente (rede de casa ou VPN)
+road_only	Só pela caixa postal
+road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
+road_ready	Este celular conhece o caminho e pode sair de casa.
+road_direct	Conectado diretamente.
+road_relay	Conectado pela sua caixa postal.
+road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
+road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
+road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
+road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.

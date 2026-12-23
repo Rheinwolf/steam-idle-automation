@@ -11,8 +11,8 @@ pair_port	Port
 pair_code	Kopplungscode
 pair_connect	Verbinden
 pair_checking	Prüfe…
-pair_tailscale	Unterwegs? Installiere Tailscale auf PC und Handy und nimm die 100.x-Adresse des PCs.
-err_offline	PC nicht erreichbar. Ist er an und im selben Netz (oder in Tailscale)?
+pair_tailscale	Unterwegs? Kopple zuerst zu Hause und richte dann am PC in den Einstellungen „Handy-Fernbedienung unterwegs (ohne VPN)“ ein. Oder installiere Tailscale auf beiden Geräten und nimm die 100.x-Adresse des PCs.
+err_offline	PC nicht erreichbar. Ist er an und im selben Netz? Unterwegs braucht es das Postfach oder Tailscale.
 err_auth	Falscher Kopplungscode. Bitte den PC neu koppeln.
 err_locked	Zu viele falsche Codes. Warte eine Minute und versuch es nochmal.
 err_api	Dieser PC spricht eine neuere Fernbedienungs-Version. Bitte aktualisiere diese App.
@@ -343,3 +343,16 @@ say_stop	Stoppe die Spielzeit mit %1$s
 say_stop_all	Stoppe alles mit %1$s
 say_stop_all2	Stoppe %1$s
 say_game	Öffne ein Spiel in %1$s
+road_title	Handy-Fernbedienung unterwegs (ohne VPN)
+road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
+road_auto	Selbst wählen (empfohlen)
+road_home	Nur direkt (Heimnetz oder VPN)
+road_only	Nur über das Postfach
+road_none	Am PC noch nicht eingerichtet: Einstellungen → „Handy-Fernbedienung unterwegs“.
+road_ready	Dieses Handy kennt den Weg und darf aus dem Haus.
+road_direct	Direkt verbunden.
+road_relay	Über dein Postfach verbunden.
+road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein Internet.
+road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
+road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
+road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.

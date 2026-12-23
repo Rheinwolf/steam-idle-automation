@@ -288,6 +288,60 @@ def cmd_remote(args) -> int:
     return EXIT_OK
 
 
+# -- phone remote on the road ------------------------------------------------------------------------------
+def cmd_relay(args) -> int:
+    """The mailbox in the user's own Cloudflare account, for computers without a window."""
+    from . import relay_setup, remote_relay
+    from .i18n import Translator
+    t = Translator("en")
+    s = cfg.load_settings()
+    if args.what == "setup":
+        if sys.stdin.isatty():
+            out(f"1. Free account:      {relay_setup.SIGN_UP}\n2. Create the token:  {relay_setup.token_url()}")
+            token = getpass.getpass("3. Paste it here (it is used once and not stored): ")
+        else:
+            token = sys.stdin.readline()
+        try:
+            got = relay_setup.set_up(token, s.remote_relay_url, step=lambda n: out(t(f"rl_step_{n}")))
+        except relay_setup.SetupError as exc:
+            err(t("rl_setup_" + exc.code, error=exc.detail))
+            return EXIT_FAILED
+        code = _config_store(got | {"remote_relay": True})
+        if code == EXIT_OK:
+            out(t("rl_done"))
+        return code
+    if args.what in ("on", "off", "remove"):
+        code = _config_store(relay_setup.FORGET if args.what == "remove" else {"remote_relay": args.what == "on"})
+        if code != EXIT_OK:
+            return code
+        s = cfg.load_settings()
+    o = remote_relay.options_from(s)
+    if not remote_relay.is_set_up(o):
+        out(t("rl_state_setup") + " steam-idle relay setup")
+        return EXIT_OK
+    out(f"{t('rl_url')}: {o['remote_relay_url']}")
+    if not o["remote_relay"]:
+        out(t("rl_state_off") + " steam-idle relay on")
+        return EXIT_OK
+    if not (s.remote_enabled and s.remote_tls and s.remote_pair_secret):
+        out(t("rl_state_home"))
+        return EXIT_OK
+    if args.what != "test":
+        return EXIT_OK
+    begin = time.monotonic()
+    try:
+        status, _content = remote_relay.call_as_phone(
+            o["remote_relay_url"], remote_relay.phone_access(o["remote_relay_access"]), o["remote_relay_key"],
+            s.remote_pair_secret, "GET", remote_relay.API + "ping")
+        if status != 200:
+            raise remote_relay.RelayError("http", f"HTTP {status}")
+    except remote_relay.RelayError as exc:
+        err(t("rl_err_" + exc.code, error=exc.detail))
+        return EXIT_FAILED
+    out(t("rl_test_ok", ms=round((time.monotonic() - begin) * 1000)))
+    return EXIT_OK
+
+
 # -- settings ----------------------------------------------------------------------------------------------
 def _shown(key: str, value: Any) -> Any:
     if key in SECRET_KEYS:
@@ -324,20 +378,27 @@ def _convert(key: str, text: str) -> Any:
 
 
 def _config_set(key: str, value: Any, quiet: bool = False) -> int:
+    return _config_store({key: value}, quiet)
+
+
+def _config_store(values: dict[str, Any], quiet: bool = True) -> int:
     s = cfg.load_settings()
-    setattr(s, key, value)
+    for key, value in values.items():
+        setattr(s, key, value)
     bad = s.validate()
-    if key in bad:
-        err(f"{key}: this value is not allowed")
-        return EXIT_USAGE
+    for key in values:
+        if key in bad:
+            err(f"{key}: this value is not allowed")
+            return EXIT_USAGE
     try:
         cfg.save_settings(s)
     except (OSError, RuntimeError) as exc:
         err(f"config.json could not be written: {exc}")
         return EXIT_FAILED
-    now = getattr(cfg.load_settings(), key)
     if not quiet:
-        out(f"{key} = {json.dumps(_shown(key, now), ensure_ascii=False)}")
+        stored = cfg.load_settings()
+        for key in values:
+            out(f"{key} = {json.dumps(_shown(key, getattr(stored, key)), ensure_ascii=False)}")
     client = _client()
     if client is not None and client.kind == "server":
         client.call("reload")
@@ -648,6 +709,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("switch", nargs="?", choices=("show", "on", "off"), default="show")
     p.add_argument("--address", help="address the phone should use")
     p.add_argument("--no-qr", action="store_true")
+
+    p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
+    p.add_argument("what", nargs="?", choices=("show", "setup", "test", "on", "off", "remove"), default="show")
 
     p = add("config", None, "read and change settings", json_flag=False)
     p.set_defaults(fn=cmd_config)

@@ -332,6 +332,7 @@ steam-idle serve playtime
 | 2.1.3 | Mappen verplaatsen: de balk loopt steeds mee; vensters openen waar het programma is; volledige wijzigingen offline | ✅ |
 | 2.1.4 | Eén opslag met afbeeldingen voor alle vensters; games, verlanglijst, inventaris en prijzen direct na de start zichtbaar; alle caches in één tabel | ✅ |
 | 2.1.5 | Oude gegevensmap verbinden na een nieuwe Windows: herkend en samengevoegd, niets wordt overschreven | ✅ |
+| 2.1.6 | Telefoonbediening onderweg zonder VPN: via een postbus in je eigen gratis Cloudflare-account; Tailscale blijft als optie met stap-voor-staphulp | ✅ |
 
 ## Community
 

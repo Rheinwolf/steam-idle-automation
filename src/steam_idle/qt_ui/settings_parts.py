@@ -40,6 +40,7 @@ from .part_rgb import RgbDevices
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
 from .part_push import PhonePushPart
+from .part_relay import RelayPart, TailscalePart
 from .part_tripwire import Tripwire
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
@@ -709,5 +710,5 @@ PARTS: dict[str, type[Part]] = {
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
-    "push": PhonePushPart,
+    "push": PhonePushPart, "relay": RelayPart, "tailscale": TailscalePart,
 }

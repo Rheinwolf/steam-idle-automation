@@ -48,6 +48,8 @@ const Map<String, String> _secrets = {
   'free_steam_login_secure': 'fold_secret_login',
   'remote_token': 'fold_secret_phone',
   'remote_pair_secret': 'fold_secret_phone',
+  'remote_relay_access': 'fold_secret_phone',
+  'remote_relay_key': 'fold_secret_phone',
   'push_topic': 'fold_secret_push',
   'push_token': 'fold_secret_push',
 };

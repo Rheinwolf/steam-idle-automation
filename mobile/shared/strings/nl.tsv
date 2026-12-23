@@ -11,8 +11,8 @@ pair_port	Poort
 pair_code	Koppelcode
 pair_connect	Verbinden
 pair_checking	Controleren…
-pair_tailscale	Onderweg? Installeer Tailscale op pc en telefoon en gebruik het 100.x-adres van de pc.
-err_offline	Pc niet bereikbaar. Staat hij aan en in hetzelfde netwerk (of in Tailscale)?
+pair_tailscale	Onderweg? Koppel eerst thuis en stel daarna "Afstandsbediening onderweg (zonder VPN)" in bij de instellingen van de pc. Of installeer Tailscale op beide apparaten en gebruik het 100.x-adres van de pc.
+err_offline	Pc niet bereikbaar. Staat hij aan en in hetzelfde netwerk? Onderweg is de postbus of Tailscale nodig.
 err_auth	Verkeerde koppelcode. Koppel de pc opnieuw.
 err_locked	Te veel verkeerde codes. Wacht een minuut en probeer het opnieuw.
 err_api	Deze pc gebruikt een nieuwere versie van de bediening. Werk deze app bij.
@@ -343,3 +343,16 @@ say_game	Open een game in %1$s
 lv_stop	Alles stoppen
 in_start	Start
 in_stop	Stop
+road_title	Afstandsbediening onderweg (zonder VPN)
+road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
+road_auto	Zelf kiezen (aanbevolen)
+road_home	Alleen rechtstreeks (thuisnetwerk of VPN)
+road_only	Alleen via de postbus
+road_none	Nog niet ingesteld op de pc: Instellingen → "Afstandsbediening onderweg".
+road_ready	Deze telefoon kent de weg en mag de deur uit.
+road_direct	Rechtstreeks verbonden.
+road_relay	Verbonden via je postbus.
+road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen internet.
+road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
+road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
+road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.

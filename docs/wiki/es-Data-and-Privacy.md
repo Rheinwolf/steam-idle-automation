@@ -58,6 +58,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 - Si eliges push para las actualizaciones (1.8.5), también con ntfy.sh: ve tu dirección IP y la versión del programa. No recibe nada más del programa.
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.
+- Control remoto fuera de casa (2.1.6, solo si lo configuras): los mensajes sellados pasan por tu propia cuenta de Cloudflare. Cloudflare ve direcciones de internet, hora y tamaño, pero no el contenido.
 
 ## Secretos
 

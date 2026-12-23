@@ -45,6 +45,9 @@ enum Background {
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
                 }
                 await offline(pc.id, reachable: true)
+            } catch ApiError.road(let code) {
+                // the others say something about the letter box, not about the PC
+                if ["offline", "silent", "net"].contains(code) { await offline(pc.id, reachable: false) }
             } catch ApiError.offline {
                 await offline(pc.id, reachable: false)
             } catch {

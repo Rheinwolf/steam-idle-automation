@@ -344,6 +344,7 @@ steam-idle serve playtime
 | 2.1.3 | Moving folders: the bar runs all the time; pop-ups open where the program is; whole change log kept offline | ✅ |
 | 2.1.4 | One picture store for all windows; game list, wishlist, inventory and prices are there at once after the start; all caches in one table | ✅ |
 | 2.1.5 | Connect an old data folder after a new Windows: recognised and merged, nothing overwritten | ✅ |
+| 2.1.6 | Phone remote on the road without a VPN: through a mailbox in your own free Cloudflare account; Tailscale stays as an option with step-by-step help | ✅ |
 
 ## For developers
 

@@ -58,6 +58,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - If you choose push for updates (1.8.5), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
+- Phone remote on the road (2.1.6, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
 
 ## Secrets
 

@@ -32,6 +32,7 @@ Think of the window as the dashboard of a car. The command line is the remote ke
 | `steam-idle list` | lists the games; also `running`, `open`, `done`, `checked` |
 | `steam-idle log` | shows the latest log lines |
 | `steam-idle remote on` | switches the phone remote on, shows address, code and QR code |
+| `steam-idle relay show` | phone remote on the road: also `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lists settings, or changes one |
 | `steam-idle check` | checks Steam, login and data folder |
 | `steam-idle quit` | ends the server mode and closes its games cleanly |

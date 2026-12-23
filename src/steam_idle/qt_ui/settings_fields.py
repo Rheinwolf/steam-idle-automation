@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -797,6 +797,20 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
         ), advanced=True),
     )),
+    Group("relay", "rl_title", "CLOUD", (
+        Section(items=(
+            switch("remote_relay", "rl_enable"),
+            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
+        ), hint="rl_hint"),
+        Section(items=(
+            switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
+            switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
+            switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
+                  check=lambda x: bool(remote_relay.clean_url(x))),
+            Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
+        ), advanced=True),
+    )),
     Group("push", "pp_title", "MESSAGE", (
         Section(items=(
             switch("push_enabled", "pp_enable"),
@@ -979,7 +993,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "relay", "push", "phone_login", "ai", "cli")),
 )
 
 

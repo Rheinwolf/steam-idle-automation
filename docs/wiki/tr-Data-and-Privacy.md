@@ -58,6 +58,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Güncellemeler için push seçerseniz (1.8.5) ntfy.sh ile de: IP adresinizi ve programın sürümünü görür. Programdan başka bir şey almaz.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
+- Dışarıdayken telefon kumandası (2.1.6, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 
 ## Gizli bilgiler
 

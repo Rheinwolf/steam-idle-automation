@@ -16,6 +16,7 @@ import 'free_live.dart';
 import 'beat_times.dart';
 import 'phone_login.dart' show phoneLoginOptions;
 import 'phone_push.dart' show pushOptions;
+import 'remote_relay.dart' show relayOptions;
 import 'price_target.dart';
 import 'protondb.dart';
 import 'safe_store.dart';
@@ -180,6 +181,7 @@ class AppConfig {
     this.events,
     this.morning,
     this.push = const {},
+    this.relay = const {},
     this.phoneLogin = const {},
     this.media,
     this.steamLibrary = 'steamclient',
@@ -497,6 +499,9 @@ class AppConfig {
 
   /// v1.8.8: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
+
+  /// v2.1.6: the phone remote on the road (see remote_relay.dart; same keys as Python).
+  final Map<String, dynamic> relay;
 
   /// v2.0.3: Steam sign-in with the phone (see phone_login.dart; same keys as Python).
   final Map<String, Object> phoneLogin;
@@ -991,6 +996,7 @@ class ConfigStore {
             events: EvOptions.fromConfig(raw),
             morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
+            relay: relayOptions(raw),
             phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',

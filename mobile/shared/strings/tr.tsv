@@ -11,8 +11,8 @@ pair_port	Port
 pair_code	Eşleştirme kodu
 pair_connect	Bağlan
 pair_checking	Kontrol ediliyor…
-pair_tailscale	Dışarıda mısın? Bilgisayara ve telefona Tailscale kur ve bilgisayarın 100.x adresini kullan.
-err_offline	Bilgisayara ulaşılamıyor. Açık ve aynı ağda (veya Tailscale'de) mı?
+pair_tailscale	Dışarıda mısınız? Önce evde eşleştirin, sonra bilgisayarın ayarlarında "Dışarıdayken telefon kumandası (VPN olmadan)" bölümünü kurun. Ya da iki cihaza da Tailscale yükleyip bilgisayarın 100.x adresini kullanın.
+err_offline	Bilgisayara ulaşılamıyor. Açık ve aynı ağda mı? Dışarıdayken posta kutusu veya Tailscale gerekir.
 err_auth	Yanlış eşleştirme kodu. Bilgisayarı yeniden eşleştir.
 err_locked	Çok fazla yanlış kod. Bir dakika bekleyip tekrar dene.
 err_api	Bu bilgisayar kumandanın daha yeni bir sürümünü kullanıyor. Lütfen uygulamayı güncelle.
@@ -343,3 +343,16 @@ say_game	%1$s içinde bir oyun aç
 lv_stop	Her şeyi durdur
 in_start	Başlat
 in_stop	Durdur
+road_title	Dışarıdayken telefon kumandası (VPN olmadan)
+road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
+road_auto	Kendisi seçsin (önerilir)
+road_home	Yalnızca doğrudan (ev ağı veya VPN)
+road_only	Yalnızca posta kutusu üzerinden
+road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
+road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
+road_direct	Doğrudan bağlı.
+road_relay	Posta kutunuz üzerinden bağlı.
+road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
+road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
+road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
+road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.

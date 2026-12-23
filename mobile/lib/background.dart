@@ -67,6 +67,7 @@ class Background {
 
   static Future<void> checkAll() async {
     final store = PcStore();
+    Api.roadMode = (await store.loadPrefs()).road;
     for (final pc in (await store.load()).where((p) => p.notify)) {
       try {
         final ev = await Api.forPc(pc,
@@ -83,6 +84,8 @@ class Background {
           await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq > p.lastSeq ? ev.seq : p.lastSeq));
         }
         await _offline(store, pc, reachable: true);
+      } on RoadError catch (e) {
+        if (e.pcOffline) await _offline(store, pc, reachable: false);
       } on OfflineError {
         await _offline(store, pc, reachable: false);
       } on ApiError {
