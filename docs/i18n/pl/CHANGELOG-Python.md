@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.5.0] – 2026-12-23
+
+### Ulepszono – Nowe okno działa płynnie
+- **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.
+- **Biegnące światło:** wolna kometa sunie teraz równomiernie, zamiast poruszać się skokami.
+- **Listy:** wszystkie uruchomione gry są zielone. Kliknięcie w puste miejsce usuwa zaznaczenie, a zaznaczenie zostaje przy swojej grze, gdy lista się skraca lub wydłuża. Enter otwiera zaznaczoną grę, menu gry informuje o brakującej licencji, a skopiowanie AppID jest potwierdzane.
+- **Testy:** +15 (`tests/test_qt_quick.py`)
+
 ## [4.4.9] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

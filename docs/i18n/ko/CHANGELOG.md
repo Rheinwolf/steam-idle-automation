@@ -9,6 +9,11 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.0] – 2026-12-23
+
+### 개선 – 새 창이 부드럽게 작동합니다
+- Python 프로그램의 부드러운 새 창: 디자인, 페이지, 목록이 바로 반응하고 실행 중인 게임은 초록색으로 표시.
+
 ## [4.4.9] – 2026-12-23
 
 ### 개선 – iPhone 앱: 이름, 데모, AltStore

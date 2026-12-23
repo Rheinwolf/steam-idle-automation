@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.5.0] – 2026-12-23
+
+### Verbeterd – Het nieuwe venster loopt soepel
+- **Thema’s en pagina’s:** een nieuw thema bevriest het venster niet meer. Wat je ziet verandert meteen, de rest volgt. Pagina’s en menu’s openen zonder trage animatie, en grote groepen instellingen worden stukje bij beetje opgebouwd.
+- **Looplicht:** een langzame komeet glijdt nu gelijkmatig in plaats van schokkerig.
+- **Lijsten:** alle actieve games zijn groen. Een klik op een lege plek heft de selectie op, en die blijft bij haar game als de lijst korter of langer wordt. Enter opent de geselecteerde game, het gamemenu meldt een ontbrekende licentie en het kopiëren van een AppID wordt bevestigd.
+- **Tests:** +15 (`tests/test_qt_quick.py`)
+
 ## [4.4.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

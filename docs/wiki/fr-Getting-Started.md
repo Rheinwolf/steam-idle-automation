@@ -39,3 +39,9 @@ Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent pro
 - **Liste d'exclusion :** laissez-y les jeux avec anti-triche.
 
 Détails de chaque champ : [Référence des réglages](fr-Settings-Reference).
+
+## La nouvelle fenêtre est fluide (4.5.0)
+
+- **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
+- **Lumière tournante :** une comète lente glisse maintenant régulièrement au lieu d’avancer par à-coups.
+- **Listes :** tous les jeux en cours sont en vert. Un clic dans le vide annule la sélection, et celle-ci reste sur son jeu quand la liste raccourcit ou s’allonge. Entrée ouvre le jeu sélectionné, le menu du jeu signale une licence manquante, et la copie d’un AppID est confirmée.

@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.5.0] – 2026-12-23
+
+### Verbessert – Das neue Fenster läuft flüssig
+- **Designs und Seiten:** Ein neues Design friert das Fenster nicht mehr ein. Was du siehst, ändert sich sofort, der Rest folgt. Seiten und Menüs öffnen ohne langsame Animation, und große Gruppen von Einstellungen bauen sich nach und nach auf.
+- **Umlauf-Licht:** Ein langsamer Komet gleitet jetzt gleichmäßig, statt zu ruckeln.
+- **Listen:** Alle laufenden Spiele sind grün. Ein Klick ins Leere hebt die Markierung auf, und sie bleibt auf ihrem Spiel, wenn die Liste kürzer oder länger wird. Enter öffnet das markierte Spiel, das Spielmenü nennt eine fehlende Lizenz, und das Kopieren einer AppID wird bestätigt.
+- **Tests:** +15 (`tests/test_qt_quick.py`)
+
 ## [4.4.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

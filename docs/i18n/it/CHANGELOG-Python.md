@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.5.0] – 2026-12-23
+
+### Migliorato – La nuova finestra è fluida
+- **Temi e pagine:** un nuovo tema non blocca più la finestra. Ciò che vedi cambia subito, il resto segue. Pagine e menu si aprono senza animazioni lente, e i gruppi grandi di impostazioni si formano poco a poco.
+- **Luce rotante:** una cometa lenta ora scorre in modo uniforme invece di procedere a scatti.
+- **Elenchi:** tutti i giochi in corso sono verdi. Un clic nello spazio vuoto toglie la selezione, che resta sul suo gioco quando l’elenco si accorcia o si allunga. Invio apre il gioco selezionato, il menu del gioco segnala una licenza mancante e la copia di un AppID viene confermata.
+- **Test:** +15 (`tests/test_qt_quick.py`)
+
 ## [4.4.9] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
