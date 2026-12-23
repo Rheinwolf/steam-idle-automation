@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 1.8.2 | Speeltijd wordt één keer geteld: juiste uren na een update, stop of pauze | ✅ |
 | 1.8.3 | Alle mappen in één overzicht: elk naar een eigen plek, veilig gekopieerd en vergeleken | ✅ |
 | 1.8.4 | Nieuwe gratis pakketten komen live uit Steams lijst met wijzigingen en staan vooraan in de rij | ✅ |
+| 1.8.5 | Updates kunnen zich via push melden in plaats van gezocht te worden; het vaste zoektijdstip is weg | ✅ |
 
 ## Community
 

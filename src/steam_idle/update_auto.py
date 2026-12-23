@@ -43,11 +43,10 @@ def looks(settings: object) -> bool:
 
 def fits(key: str, opts: Mapping, looking: bool = True) -> bool:
     """Does this option change anything together with the others? (the settings grey it out otherwise)"""
-    if key.startswith("update_check_"):
-        by_clock = opts["update_check_plan"] == "clock"
-        return looking and (not by_clock if key in ("update_check_every", "update_check_unit")
-                            else by_clock if key in ("update_check_day", "update_check_hour", "update_check_minute")
-                            else True)
+    if key.startswith(("update_check_", "update_push_")):
+        push = opts["update_check_plan"] == "push"
+        return looking and (not push if key in ("update_check_every", "update_check_unit")
+                            else push if key.startswith("update_push_") else True)
     if key not in _ONLY_AUTO:
         return True
     return opts["update_mode"] == AUTO and (

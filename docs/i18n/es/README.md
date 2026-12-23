@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 1.8.2 | El tiempo de juego se cuenta una sola vez: horas correctas tras actualizar, detener o pausar | ✅ |
 | 1.8.3 | Todas las carpetas en una vista: mover cada una a su propio lugar, copiada y comparada con seguridad | ✅ |
 | 1.8.4 | Los paquetes gratuitos nuevos llegan en directo desde la lista de cambios de Steam y pasan al principio de la cola | ✅ |
+| 1.8.5 | Las actualizaciones pueden avisar por push en vez de buscarse; la hora fija de búsqueda ha desaparecido | ✅ |
 
 ## Comunidad
 

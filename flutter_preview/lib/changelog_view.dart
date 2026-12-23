@@ -209,9 +209,9 @@ class _ChangeLogViewState extends State<ChangeLogView> {
 /// v1.7.7: always visible, as far as they change something; all others are behind "Advanced".
 const _basicOptions = [
   'update_mode', 'update_check_start', 'update_check_plan', 'update_check_every', 'update_check_unit', //
-  'update_check_day', 'update_check_hour', 'update_check_minute', 'update_unfinished',
+  'update_unfinished',
 ];
-const _optionHints = {'update_mode': 'update_mode_hint', 'update_check_unit': 'update_check_unit_hint'};
+const _optionHints = {'update_mode': 'update_mode_hint', 'update_check_plan': 'update_check_plan_hint', 'update_check_unit': 'update_check_unit_hint'};
 
 /// v1.7.1: the options for updates and the change log.
 class UpdateOptionsBox extends StatefulWidget {

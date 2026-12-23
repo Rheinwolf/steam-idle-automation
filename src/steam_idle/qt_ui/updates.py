@@ -124,8 +124,9 @@ class Updates(QObject):
         QTimer.singleShot(FIRST_LOOK_MS, lambda: self._auto_timer.start(AUTO_MS))
 
     def _look_again(self) -> None:
-        if update_auto.looks(self.win.settings) and not self.busy and not self.checking \
-                and self.watch.due(tools.options(self.win.settings)):
+        opts, looking = tools.options(self.win.settings), update_auto.looks(self.win.settings)
+        self.watch.listen(opts, looking)
+        if looking and not self.busy and not self.checking and self.watch.due(opts):
             self.check()
 
     def sweep(self) -> None:
