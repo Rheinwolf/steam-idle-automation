@@ -520,8 +520,8 @@ def renew_with_refresh_token(
 
 # -- the saved login ---------------------------------------------------------------
 
-def _token_file(profile_dir: Path) -> Path:
-    return Path(profile_dir) / TOKEN_FILE
+def _token_file(profile_dir: Path) -> str:
+    return safe_store.inside(profile_dir, TOKEN_FILE)
 
 
 def save_token(profile_dir: Path, token: str) -> bool:
@@ -531,9 +531,10 @@ def save_token(profile_dir: Path, token: str) -> bool:
         dlog_info("login", "phone login: not kept, the key for secrets is missing")
         return False
     try:
-        os.makedirs(profile_dir, exist_ok=True)
+        file = _token_file(profile_dir)
+        os.makedirs(os.path.dirname(file), exist_ok=True)
         # No backup copy: a second file would keep a login that was meant to go away.
-        safe_store.atomic_write_json(_token_file(profile_dir), {"token": sealed}, keep_backup=False)
+        safe_store.atomic_write_json(Path(file), {"token": sealed}, keep_backup=False)
     except OSError as exc:
         dlog_warn("login", f"phone login: could not be kept ({exc.__class__.__name__})")
         return False
@@ -541,7 +542,11 @@ def save_token(profile_dir: Path, token: str) -> bool:
 
 
 def load_token(profile_dir: Path) -> str:
-    data = safe_store.read_json(_token_file(profile_dir), default={}, expect=dict)
+    try:
+        file = _token_file(profile_dir)
+    except OSError:
+        return ""
+    data = safe_store.read_json(Path(file), default={}, expect=dict)
     sealed = data.get("token")
     if not isinstance(sealed, str) or not sealed.startswith(secret_box.PREFIX):
         return ""
@@ -550,7 +555,9 @@ def load_token(profile_dir: Path) -> str:
 
 def drop_token(profile_dir: Path) -> None:
     try:
-        _token_file(profile_dir).unlink(missing_ok=True)
+        file = _token_file(profile_dir)
+        if os.path.exists(file):
+            os.unlink(file)
     except OSError as exc:
         dlog_warn("login", f"phone login: could not be removed ({exc.__class__.__name__})")
 
