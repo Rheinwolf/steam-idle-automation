@@ -71,6 +71,11 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Ausschlussliste:** Anti-Cheat-Spiele werden nie gestartet.
 - Steam erlaubt 32 Spiele gleichzeitig pro Konto; das Programm geht nie darüber.
 
+## 🏆 Ranglisten-Jäger (4.3.8)
+
+- **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
+- **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
+
 ## Geschätzte Zeit (ETA)
 
 Das Programm lernt, wie schnell es wirklich arbeitet und wann dein PC meist an ist. Die Fertig-Zeit ist ein echtes Datum. Fahr mit der Maus über die ETA-Kachel, um die Rechnung zu sehen.

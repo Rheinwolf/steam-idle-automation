@@ -136,6 +136,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
+| `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (4.3.8) |
+| `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lijst met doelen. Gescheiden door puntkomma's, 50k mag ook. Met een naam wordt het een rivaal: Vriend = 40k. Rivalen tellen in beide standen. |
+| `rank_step_hours` | 2000 | Een doel om de … uur |
+| `rank_step_rows` | 5 | Hoeveel ervan tonen |
+| `rank_clock` | `seconds` | Aftellen: `seconds` = op de seconde / `minutes` = op de minuut / `days` = in dagen |
+| `rank_titles` | aan | Mijn rangtitel tonen |
+| `rank_pace` | `auto` | Tempo: `auto` = automatisch / `measured` = gemeten door de app / `two_weeks` = laatste twee weken volgens Steam / `plan` = beste geval (alle plekken dag en nacht) |
+| `rank_window_days` | 7 | Meten over de laatste … dagen |
+| `rank_min_hours` | 12 | De meting vertrouwen na … uur |
+| `rank_history_days` | 0 | Gemeten verloop … dagen bewaren. 0 = voor altijd. Het verloop is één getal per uur, later één per dag. |
+| `rank_count_free` | aan | Gratis spellen meetellen |
+| `rank_count_apps` | aan | Programma's meetellen |
+| `rank_count_family` | uit | Geleende gezinsspellen meetellen |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |

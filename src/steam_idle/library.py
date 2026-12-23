@@ -65,6 +65,7 @@ class Game:
     achievements_unlocked: int = 0
     achievements_total: Optional[int] = None  # None = not loaded yet; 0 = confirmed no achievements
     achievements_protected: int = 0  # server-only achievements a client cannot unlock
+    recent_minutes: int = 0  # v4.3.8: played in the last two weeks, as Steam says
 
     @property
     def achievements_reachable_done(self) -> bool:
@@ -100,7 +101,7 @@ def parse_owned_games(payload: dict) -> list[Game]:
         )
     games = [
         Game(int(g["appid"]), str(g.get("name") or f"App {g['appid']}"), int(g.get("playtime_forever", 0)),
-             bool(g.get("has_community_visible_stats", False)))
+             bool(g.get("has_community_visible_stats", False)), recent_minutes=int(g.get("playtime_2weeks") or 0))
         for g in response["games"]
     ]
     return sorted(games, key=lambda g: g.name.lower())

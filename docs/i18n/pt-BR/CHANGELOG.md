@@ -9,6 +9,12 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.8] – 2026-12-23
+
+### Novo – Caçador de ranking
+- **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
+- **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
+
 ## [4.3.7] – 2026-12-23
 
 ### Novo – O aplicativo vigia o próprio tempo de jogo

@@ -136,6 +136,20 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sí / `pause` (`notify`) / `playtime, achievements, cards` | Jugar en otro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre dos comprobaciones / Minutos de espera al terminar el juego / Continuar tras estos minutos sin respuesta (0 = seguir esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sí / sí / no / vacío | Consultar mis dispositivos de Steam conectados (inicio de sesión) / Consultar el perfil de Steam (clave Web API) / Contar también juegos ajenos a Steam (solo lista de dispositivos) / Dispositivos que no cuentan |
+| `rank_card` | sí | Mostrar el cazador de puestos en la página de estadísticas (4.3.8) |
+| `rank_goal_mode` | `list` | Metas: `list` = de una lista / `step` = cada cierto número de horas |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista de metas. Separadas por punto y coma, 50k también vale. Con un nombre es un rival: Amigo = 40k. Los rivales cuentan en ambos modos. |
+| `rank_step_hours` | 2000 | Una meta cada … horas |
+| `rank_step_rows` | 5 | Cuántas mostrar |
+| `rank_clock` | `seconds` | Cuenta atrás: `seconds` = al segundo / `minutes` = al minuto / `days` = en días |
+| `rank_titles` | sí | Mostrar mi título |
+| `rank_pace` | `auto` | Ritmo: `auto` = automático / `measured` = medido por la aplicación / `two_weeks` = últimas dos semanas según Steam / `plan` = mejor caso (todas las plazas día y noche) |
+| `rank_window_days` | 7 | Medir los últimos … días |
+| `rank_min_hours` | 12 | Confiar en la medición tras … horas |
+| `rank_history_days` | 0 | Guardar el historial medido durante … días. 0 = para siempre. El historial es un número por hora y después uno por día. |
+| `rank_count_free` | sí | Contar los juegos gratuitos |
+| `rank_count_apps` | sí | Contar los programas |
+| `rank_count_family` | no | Contar los juegos prestados de la familia |
 
 ## Logros
 | Clave | Defecto | Significado |

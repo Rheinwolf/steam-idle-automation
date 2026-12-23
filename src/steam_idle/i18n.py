@@ -3406,6 +3406,12 @@ from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
 for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.3.8: rank hunter, also in their own file (all 17 languages)
+from .i18n_rank_hunter import TEXTS as _RANK_TEXTS  # noqa: E402
+
+for _lang, _texts in _RANK_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.8: command line and server mode, also in their own file (all 17 languages)
 from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
 

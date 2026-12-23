@@ -25,7 +25,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
@@ -510,6 +510,26 @@ class Settings:
     slot_share_return_seconds: float = 30.0
     slot_share_slow_minutes: float = 30.0
     slot_share_slow_max: int = 0
+    # v4.3.8 rank hunter (rank_hunter.DEFAULTS explains every key)
+    rank_card: bool = True
+    rank_goal_mode: str = "list"
+    rank_goals: str = "10000; 20000; 50000; 100000; 250000; 500000; 1000000"
+    rank_step_hours: int = 2000
+    rank_step_rows: int = 5
+    rank_clock: str = "seconds"
+    rank_titles: bool = True
+    rank_pace: str = "auto"
+    rank_window_days: int = 7
+    rank_min_hours: int = 12
+    rank_history_days: int = 0
+    rank_count_free: bool = True
+    rank_count_apps: bool = True
+    rank_count_family: bool = False
+    rank_ladder: bool = False
+    rank_ladder_area: str = "country"
+    rank_ladder_hours: int = 24
+    rank_ladder_rows: int = 5
+    ladder_key: str = ""                   # own Steam Ladder key
     # v4.1.2 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -1363,8 +1383,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    from . import family, licence
-    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items(),
+    settings.ladder_key = str(settings.ladder_key or "").strip()
+    from . import family, licence, rank_hunter
+    for key, value in (*rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+                       *family.options_from(settings).items(),
                        *licence.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)

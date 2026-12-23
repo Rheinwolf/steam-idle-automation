@@ -311,6 +311,7 @@ steam-idle serve playtime
 | 4.3.5 | Steam Deck: um plugin do Decky mostra o status do idle no Modo de Jogo e inicia ou para o PC | ✅ |
 | 4.3.6 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
 | 4.3.7 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
+| 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
 
 ## Comunidade
 

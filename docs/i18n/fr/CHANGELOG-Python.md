@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.3.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.7] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

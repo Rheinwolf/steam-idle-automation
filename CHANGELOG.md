@@ -9,6 +9,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.8] – 2026-12-23
+
+### Added – Rank hunter
+- **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.
+- **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
+
 ## [4.3.7] – 2026-12-23
 
 ### Added – The app watches its own playtime

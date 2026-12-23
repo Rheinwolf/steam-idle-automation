@@ -136,6 +136,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
+| `rank_card` | açık | Sıralama avcısını istatistik sayfasında göster (4.3.8) |
+| `rank_goal_mode` | `list` | Hedefler: `list` = listeden / `step` = belirli saatte bir |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Hedef listesi. Noktalı virgülle ayrılır, 50k da olur. Ad verirsen rakip olur: Arkadaş = 40k. Rakipler iki kipte de sayılır. |
+| `rank_step_hours` | 2000 | Her … saatte bir hedef |
+| `rank_step_rows` | 5 | Kaç tanesi gösterilsin |
+| `rank_clock` | `seconds` | Geri sayım: `seconds` = saniyesine kadar / `minutes` = dakikasına kadar / `days` = gün olarak |
+| `rank_titles` | açık | Unvanımı göster |
+| `rank_pace` | `auto` | Tempo: `auto` = otomatik / `measured` = uygulamanın ölçtüğü / `two_weeks` = Steam'e göre son iki hafta / `plan` = en iyi durum (tüm yerler gece gündüz) |
+| `rank_window_days` | 7 | Son … günü ölç |
+| `rank_min_hours` | 12 | Ölçüme … saat sonra güven |
+| `rank_history_days` | 0 | Ölçülen geçmişi … gün sakla. 0 = sonsuza dek. Geçmiş saatte bir sayıdır, sonra günde bir. |
+| `rank_count_free` | açık | Ücretsiz oyunları say |
+| `rank_count_apps` | açık | Programları say |
+| `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |

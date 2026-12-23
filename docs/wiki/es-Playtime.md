@@ -71,6 +71,11 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Lista de exclusión:** los juegos con antitrampas nunca se inician.
 - Steam permite 32 juegos a la vez por cuenta; el programa nunca lo supera.
 
+## 🏆 Cazador de puestos (4.3.8)
+
+- **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
+- **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
+
 ## Tiempo estimado (ETA)
 
 El programa aprende lo rápido que trabaja de verdad y cuándo suele estar encendido tu PC. La hora de fin es una fecha real. Pasa el ratón sobre la tarjeta ETA para ver el cálculo.

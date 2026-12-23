@@ -71,6 +71,11 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
 - Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
 
+## 🏆 Ranglijstjager (4.3.8)
+
+- **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
+- **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
+
 ## Geschatte tijd (ETA)
 
 Het programma leert hoe snel het echt werkt en wanneer je pc meestal aanstaat. De eindtijd is een echte datum. Beweeg de muis over de ETA-kaart om de berekening te zien.

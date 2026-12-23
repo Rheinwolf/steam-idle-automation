@@ -98,7 +98,7 @@ from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, self_update, setup_live, update_auto, update_tools
+from . import handoff, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -523,6 +523,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
+        self._rank = rank_hunter.Keeper(lambda: cfg.DATA_DIR / rank_hunter.FILE)
         self.ach_scheduler: Optional[Scheduler] = None
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
@@ -4314,7 +4315,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token))
+                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token, s.ladder_key))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -5185,6 +5186,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._feed_active_schedulers(self.games)
             self._render()
 
+    def _note_total(self, games: list[Game]) -> None:
+        """v4.3.8: remember the total playtime (at most once an hour) for the pace of the rank hunter."""
+        opts = rank_hunter.options_from(self.settings)
+        try:
+            self._rank.note(rank_engine.account_id(self.settings), rank_engine.total_hours(games, opts),
+                            opts["rank_history_days"])
+        except OSError as exc:
+            dlog_warn("rank", f"{rank_hunter.FILE}: {exc.__class__.__name__}")
+
     def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
         """Remember when each game first appeared and hold back games that may still be refunded."""
         path = cfg.DATA_DIR / refund_guard.FIRST_SEEN_FILE_NAME
@@ -5650,6 +5660,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
                 self._family_rules(merged, announce=not silent)
+                self._note_total(merged)
                 self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}

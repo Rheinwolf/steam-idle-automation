@@ -24,6 +24,7 @@
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `own_times.json` (4.0.7) | 你自己填写的通关时间 |
+| `rank_hunter.json` (4.3.8) | 测得的总游戏时间 |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
 | `free_live.json` (4.2.7) | 实时发现和尚未发行的免费包（Steam 的变更列表） |
 | `phone_push.json` (4.3.1) | 待发送的推送消息、今日计数和离线警报的时间 |

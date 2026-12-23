@@ -31,6 +31,7 @@ import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
+import 'rank_hunter.dart';
 import 'slot_share.dart';
 import 'tripwire.dart';
 import 'updater.dart';
@@ -121,6 +122,8 @@ class AppConfig {
     this.storePicturePlace = '',
     this.updateOptions = kUpdateDefaults,
     this.sgdbKey = '',
+    this.rankOptions = kRankDefaults,
+    this.ladderKey = '',
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -372,6 +375,10 @@ class AppConfig {
   /// v4.1.4: updates and their change log (`update_*` keys, see updater.dart).
   final Map<String, Object> updateOptions;
   final String sgdbKey;
+
+  /// v4.3.8: rank hunter (`rank_*` keys, see rank_hunter.dart) and the own Steam Ladder key.
+  final Map<String, Object> rankOptions;
+  final String ladderKey;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -653,6 +660,7 @@ class ConfigStore {
     'claimed_free.json',
     'free_cache.json',
     'eta_stats.json',
+    'rank_hunter.json',
   ];
 
   /// Test hook: pretend the pointer file lives here.
@@ -898,6 +906,8 @@ class ConfigStore {
             storePicturePlace: '${raw['spic_place'] ?? ''}'.trim(),
             updateOptions: AppUpdater.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
+            rankOptions: normalizeRank(raw),
+            ladderKey: '${raw['ladder_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),

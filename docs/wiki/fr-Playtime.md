@@ -71,6 +71,11 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Liste d'exclusion :** les jeux avec anti-triche ne sont jamais lancés.
 - Steam autorise 32 jeux simultanés par compte ; le programme ne dépasse jamais.
 
+## 🏆 Chasseur de classement (4.3.8)
+
+- **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.
+- **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
+
 ## Temps estimé (ETA)
 
 Le programme apprend sa vitesse réelle et les heures où votre PC est allumé. L'heure de fin est une vraie date. Survolez la tuile ETA pour voir le calcul.

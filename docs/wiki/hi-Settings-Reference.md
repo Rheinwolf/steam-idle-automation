@@ -136,6 +136,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
+| `rank_card` | चालू | आँकड़ों के पेज पर रैंक शिकारी दिखाएँ (4.3.8) |
+| `rank_goal_mode` | `list` | लक्ष्य: `list` = सूची से / `step` = हर कुछ घंटों पर |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | लक्ष्यों की सूची. सेमीकोलन से अलग करें, 50k भी चलेगा। नाम देने पर वह प्रतिद्वंद्वी बनता है: Friend = 40k। प्रतिद्वंद्वी दोनों तरीकों में गिने जाते हैं। |
+| `rank_step_hours` | 2000 | हर … घंटे पर एक लक्ष्य |
+| `rank_step_rows` | 5 | कितने दिखाएँ |
+| `rank_clock` | `seconds` | उलटी गिनती: `seconds` = सेकंड तक / `minutes` = मिनट तक / `days` = दिनों में |
+| `rank_titles` | चालू | मेरी उपाधि दिखाएँ |
+| `rank_pace` | `auto` | रफ़्तार: `auto` = अपने आप / `measured` = ऐप का माप / `two_weeks` = Steam के पिछले दो हफ़्ते / `plan` = सबसे अच्छी स्थिति (सभी जगहें चौबीसों घंटे) |
+| `rank_window_days` | 7 | पिछले … दिनों का माप लें |
+| `rank_min_hours` | 12 | … घंटे बाद माप पर भरोसा करें |
+| `rank_history_days` | 0 | मापा गया इतिहास … दिन रखें. 0 = हमेशा। इतिहास हर घंटे एक संख्या है, बाद में हर दिन एक। |
+| `rank_count_free` | चालू | मुफ़्त गेम गिनें |
+| `rank_count_apps` | चालू | सॉफ़्टवेयर गिनें |
+| `rank_count_family` | बंद | परिवार से उधार लिए गेम गिनें |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |

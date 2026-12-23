@@ -136,6 +136,20 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
+| `rank_card` | activé | Afficher le chasseur de classement sur la page des statistiques (4.3.8) |
+| `rank_goal_mode` | `list` | Objectifs: `list` = depuis une liste / `step` = toutes les tant d'heures |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Liste des objectifs. Séparés par des points-virgules, 50k convient. Avec un nom, c'est un rival : Ami = 40k. Les rivaux comptent dans les deux modes. |
+| `rank_step_hours` | 2000 | Un objectif toutes les … heures |
+| `rank_step_rows` | 5 | Combien en afficher |
+| `rank_clock` | `seconds` | Compte à rebours: `seconds` = à la seconde / `minutes` = à la minute / `days` = en jours |
+| `rank_titles` | activé | Afficher mon titre |
+| `rank_pace` | `auto` | Rythme: `auto` = automatique / `measured` = mesuré par l'application / `two_weeks` = deux dernières semaines selon Steam / `plan` = au mieux (toutes les places, jour et nuit) |
+| `rank_window_days` | 7 | Mesurer sur les … derniers jours |
+| `rank_min_hours` | 12 | Se fier à la mesure après … heures |
+| `rank_history_days` | 0 | Garder l'historique mesuré pendant … jours. 0 = pour toujours. L'historique est un nombre par heure, puis un par jour. |
+| `rank_count_free` | activé | Compter les jeux gratuits |
+| `rank_count_apps` | activé | Compter les logiciels |
+| `rank_count_family` | désactivé | Compter les jeux empruntés à la famille |
 
 ## Succès
 | Clé | Défaut | Signification |

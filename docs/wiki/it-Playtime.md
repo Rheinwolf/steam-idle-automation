@@ -71,6 +71,11 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - **Lista di esclusione:** i giochi con anti-cheat non vengono mai avviati.
 - Steam consente 32 giochi contemporanei per account; il programma non li supera mai.
 
+## 🏆 Cacciatore di classifica (4.3.8)
+
+- **Tempo di gioco totale con conto alla rovescia in diretta:** la pagina delle statistiche somma offline le ore di tutta la tua libreria e conta al secondo quanto manca al prossimo obiettivo: 10.000, 20.000, 50.000 … oppure uno ogni 2.000 ore, come preferisci. Il conto alla rovescia avanza solo mentre i giochi sono in esecuzione.
+- **Il tuo ritmo reale:** il programma misura quante ore al giorno si accumulano davvero invece di supporre 32 giochi giorno e notte. Se il tuo obiettivo di tempo di gioco viene raggiunto prima della prossima tappa, te lo dice. C'è anche un titolo, da “Nuovo arrivato” a “Signore degli orologi”.
+
 ## Tempo stimato (ETA)
 
 Il programma impara quanto è veloce davvero e quando il tuo PC è di solito acceso. L'orario di fine è una data reale. Passa il mouse sulla scheda ETA per vedere il calcolo.

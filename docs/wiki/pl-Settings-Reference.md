@@ -136,6 +136,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
+| `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (4.3.8) |
+| `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista celów. Oddzielone średnikami, może być 50k. Z nazwą to rywal: Kolega = 40k. Rywale liczą się w obu trybach. |
+| `rank_step_hours` | 2000 | Cel co … godzin |
+| `rank_step_rows` | 5 | Ile z nich pokazać |
+| `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
+| `rank_titles` | wł. | Pokaż mój tytuł |
+| `rank_pace` | `auto` | Tempo: `auto` = automatycznie / `measured` = zmierzone przez aplikację / `two_weeks` = ostatnie dwa tygodnie według Steam / `plan` = najlepszy przypadek (wszystkie miejsca całą dobę) |
+| `rank_window_days` | 7 | Mierz z ostatnich … dni |
+| `rank_min_hours` | 12 | Ufaj pomiarowi po … godzinach |
+| `rank_history_days` | 0 | Przechowuj zmierzoną historię przez … dni. 0 = na zawsze. Historia to jedna liczba na godzinę, później jedna na dzień. |
+| `rank_count_free` | wł. | Licz darmowe gry |
+| `rank_count_apps` | wł. | Licz programy |
+| `rank_count_family` | wył. | Licz pożyczone gry rodzinne |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |

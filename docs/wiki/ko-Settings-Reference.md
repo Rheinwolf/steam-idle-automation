@@ -136,6 +136,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
+| `rank_card` | 켜짐 | 통계 페이지에 순위 사냥꾼 표시 (4.3.8) |
+| `rank_goal_mode` | `list` | 목표: `list` = 목록에서 / `step` = 일정 시간마다 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 목표 목록. 세미콜론으로 구분하며 50k도 됩니다. 이름을 붙이면 라이벌이 됩니다: Friend = 40k. 라이벌은 두 방식 모두에서 적용됩니다. |
+| `rank_step_hours` | 2000 | … 시간마다 목표 하나 |
+| `rank_step_rows` | 5 | 표시할 개수 |
+| `rank_clock` | `seconds` | 카운트다운: `seconds` = 초 단위까지 / `minutes` = 분 단위까지 / `days` = 일 단위 |
+| `rank_titles` | 켜짐 | 내 칭호 표시 |
+| `rank_pace` | `auto` | 속도: `auto` = 자동 / `measured` = 앱에서 측정 / `two_weeks` = Steam의 최근 2주 / `plan` = 최선의 경우(모든 자리를 하루 종일) |
+| `rank_window_days` | 7 | 최근 … 일 측정 |
+| `rank_min_hours` | 12 | … 시간 후 측정값 신뢰 |
+| `rank_history_days` | 0 | 측정 기록을 … 일 보관. 0 = 영구. 기록은 시간당 숫자 하나, 나중에는 하루에 하나입니다. |
+| `rank_count_free` | 켜짐 | 무료 게임 포함 |
+| `rank_count_apps` | 켜짐 | 소프트웨어 포함 |
+| `rank_count_family` | 꺼짐 | 가족에게 빌린 게임 포함 |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |

@@ -136,6 +136,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
+| `rank_card` | 开 | 在统计页面显示排名猎人 (4.3.8) |
+| `rank_goal_mode` | `list` | 目标: `list` = 来自列表 / `step` = 每隔若干小时 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目标列表. 用分号分隔,也可以写 50k。加上名字就成了对手:Friend = 40k。对手在两种方式中都有效。 |
+| `rank_step_hours` | 2000 | 每 … 小时一个目标 |
+| `rank_step_rows` | 5 | 显示几个 |
+| `rank_clock` | `seconds` | 倒计时: `seconds` = 精确到秒 / `minutes` = 精确到分钟 / `days` = 按天 |
+| `rank_titles` | 开 | 显示我的称号 |
+| `rank_pace` | `auto` | 速度: `auto` = 自动 / `measured` = 由应用测量 / `two_weeks` = Steam 的最近两周 / `plan` = 最佳情况(所有位置全天运行) |
+| `rank_window_days` | 7 | 测量最近 … 天 |
+| `rank_min_hours` | 12 | … 小时后信任测量 |
+| `rank_history_days` | 0 | 测量历史保留 … 天. 0 = 永久。历史是每小时一个数字,之后每天一个。 |
+| `rank_count_free` | 开 | 计入免费游戏 |
+| `rank_count_apps` | 开 | 计入软件 |
+| `rank_count_family` | 关 | 计入从家庭借来的游戏 |
 
 ## 成就
 | 键 | 默认值 | 含义 |

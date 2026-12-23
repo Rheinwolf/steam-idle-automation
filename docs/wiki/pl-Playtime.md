@@ -71,6 +71,11 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Lista wykluczeń:** gry z anty-cheatem nigdy nie są uruchamiane.
 - Steam pozwala na 32 gry jednocześnie na konto; program nigdy tego nie przekracza.
 
+## 🏆 Łowca rankingów (4.3.8)
+
+- **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
+- **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
+
 ## Szacowany czas (ETA)
 
 Program uczy się, jak szybko naprawdę pracuje i kiedy twój komputer jest zwykle włączony. Czas zakończenia to prawdziwa data. Najedź na kafelek ETA, aby zobaczyć obliczenia.

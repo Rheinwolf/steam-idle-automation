@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.3.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
+
 ## [4.3.7] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
