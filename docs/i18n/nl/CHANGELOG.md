@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.7] – 2026-12-23
+
+### Verbeterd – Eén cache voor alles
+- **Eén plek voor alle afbeeldingen:** elk venster haalt zijn spelafbeeldingen nu uit hetzelfde bestand, `store_pictures.db`, en geen afbeelding wordt twee keer geladen. De oude map `cover_cache` wordt overgenomen: elke afbeelding wordt gekopieerd en vergeleken, en pas dan wordt het oude bestand verwijderd. Er wordt niets opnieuw gedownload.
+- **Meteen aanwezig:** spellenlijst, Steam-gezin, verlanglijst, inventaris, marktprijzen, voorraad van de ruilbot en modversies staan in `steam_cache.db`. Na de start zie je de laatste stand met de leeftijd ervan, tot Steam heeft geantwoord. Games starten alleen met de verse lijst, en vóór een verkoop wordt Steam opnieuw gevraagd.
+- **Eén tabel voor alle caches:** elke cache toont aantal, grootte en leeftijd en is daar te vernieuwen of te verwijderen. *Vernieuwen* verwijdert nooit iets. Aanmeldingen, cookies en sleutels komen nooit in de cache.
+- **Jouw keuze voor afbeeldingen vooraf:** alleen je eigen games, of de hele winkel met jouw games eerst. De hele winkel is ongeveer 12 GB en laadt alleen als je dat inschakelt.
+
 ## [4.5.6] – 2026-12-23
 
 ### Opgelost – Voortgang bij het verplaatsen van mappen, vensters op de juiste plek

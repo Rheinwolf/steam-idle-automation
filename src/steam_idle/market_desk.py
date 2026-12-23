@@ -13,7 +13,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Sequence, Union
 
-from . import card_farming as cf, community_login, config as cfg, market as mk, trade_stock as ts
+from . import card_farming as cf, community_login, config as cfg, kept, market as mk, trade_stock as ts
+from .cache_manager import age_text
 from .debug_log import dlog_info, dlog_warn
 
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
@@ -87,6 +88,44 @@ class MarketDesk:
         self._start = threading.Lock()
         self._sleep = sleep or self._stop.wait
         self._thread: Optional[threading.Thread] = None
+        self.shelf = kept.Shelf(getattr(client, "steamid", ""), prices.parent)     # v4.5.7: the lists of the last time
+        self.old: dict[str, float] = {}     # lists that come from the cache -> when Steam said so
+        self._recall()
+
+    KEPT = {"items": mk.Item, "badges": mk.Badge, "listings": mk.Listing, "boosters": mk.Booster}
+    ON_SHELF = {"items": "steam_items"}     # only Steam's own inventory; the Inventory tab keeps all of them
+    CHANGES = frozenset({"sell", "grind", "unpack", "craft", "reprice", "create", "cancel"})
+
+    def _recall(self) -> None:
+        """Show what was there last time. Before anything is sold, Steam is asked again (:meth:`_fresh_items`)."""
+        if not self.shelf.steam_id.isdigit():
+            return
+        found = self.shelf.lists({self.ON_SHELF.get(name, name): kind for name, kind in self.KEPT.items()})
+        for name in self.KEPT:
+            rows, fetched = found.get(self.ON_SHELF.get(name, name), ([], 0.0))
+            if rows:
+                setattr(self, name, rows)
+                self.old[name] = fetched
+        if "items" in self.old:
+            self.status = self.t("kept_from", age=age_text(self.old["items"]))
+
+    def _keep(self, *names: str) -> None:
+        for name in names:
+            self.old.pop(name, None)
+        if names and self.shelf.steam_id.isdigit():
+            self.shelf.put(**{self.ON_SHELF.get(name, name): getattr(self, name) for name in names})
+
+    def young(self, name: str) -> bool:
+        """The list was read just now, or is still young enough by the rule of the cache overview."""
+        if name == "boosters" and name in self.old:     # the gems of this moment belong to it
+            return False
+        return bool(getattr(self, name)) and (name not in self.old or kept.is_young(
+            self.old[name], kept.hours_for(self._options(), kept.INVENTORY, kept.INVENTORY_HOURS)))
+
+    def _need_wallet(self) -> None:
+        """Lists from the cache come without the wallet: its currency has to be known before prices are asked for."""
+        if self.old and not self.wallet.known:
+            self.wallet = self._patient(self.client.wallet)
 
     # -- helpers ---------------------------------------------------------------------------------
     @property
@@ -149,6 +188,8 @@ class MarketDesk:
             except Exception as exc:  # noqa: BLE001 - shown in the window
                 dlog_warn("market", f"{name}: {exc.__class__.__name__}: {exc}")
                 text, problem = self.error_text(exc), True
+            if name in self.CHANGES:        # what was sold or used is gone from the kept lists, too
+                self._keep(*(n for n in self.KEPT if n not in self.old and getattr(self, n)))
             self.busy = ""
             self._say(text, problem)
 
@@ -182,10 +223,23 @@ class MarketDesk:
     def load(self) -> bool:
         def work() -> str:
             self._say(self.t("mk_loading"))
-            self.wallet = self._patient(self.client.wallet)
-            self.items = self._patient(lambda: self.client.inventory(pause=lambda: self.pause(2)))
+            self._read_items()
             return self.summary()
         return self.run("load", work)
+
+    def _read_items(self) -> None:
+        self.wallet = self._patient(self.client.wallet)
+        self.items = self._patient(lambda: self.client.inventory(pause=lambda: self.pause(2)))
+        self._keep("items")
+
+    def _fresh_items(self, chosen: list[mk.Item]) -> list[mk.Item]:
+        """The chosen lines as Steam has them now; a kept list only says what was there last time."""
+        if "items" not in self.old:
+            return chosen
+        self._say(self.t("mk_loading"))
+        self._read_items()
+        wanted = {i.key for i in chosen}
+        return [i for i in self.items if i.key in wanted]
 
     def summary(self) -> str:
         value = sum((self.net_of(i) or 0) * i.count for i in self.items if i.marketable)
@@ -216,6 +270,7 @@ class MarketDesk:
         return "" if net is None or gems is None else "gems" if gems > net else "sell"
 
     def _ask_prices(self, names: Iterable[str], hours: Optional[float] = None) -> int:
+        self._need_wallet()
         currency, hours = self.currency, hours or self.options["market_price_hours"]
         wanted = [n for n in dict.fromkeys(names) if self.book.get(n, currency, hours) is None]
         self.done, self.total = 0, len(wanted)
@@ -250,6 +305,7 @@ class MarketDesk:
         return found.highest if found is not None else None
 
     def _ask_orders(self, names: Iterable[str], hours: Optional[float] = None) -> None:
+        self._need_wallet()
         currency = self.currency
         wanted = [n for n in dict.fromkeys(names) if self.orders_of(n, hours) is None]
         self.done, self.total = 0, len(wanted)
@@ -298,6 +354,7 @@ class MarketDesk:
 
     def _read_badges(self) -> None:
         self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+        self._keep("badges")
 
     # -- the exchange bot (v4.3.4): only looked at -----------------------------------------------
     def load_trade(self) -> bool:
@@ -433,6 +490,7 @@ class MarketDesk:
 
     def _read_listings(self) -> str:
         self.listings = self._patient(lambda: self.client.listings(pause=lambda: self.pause(1.5)))
+        self._keep("listings")
         return self.listing_summary()
 
     def listing_summary(self) -> str:
@@ -456,6 +514,7 @@ class MarketDesk:
         def work() -> str:
             self._say(self.t("mk_loading"))
             self.boosters, self.purse = self._patient(self.client.booster_games)
+            self._keep("boosters")
             self._ask_prices([mk.SACK_OF_GEMS])
             return self.booster_summary()
         return self.run("boosters", work)
@@ -544,8 +603,9 @@ class MarketDesk:
         chosen = list(items)
 
         def work() -> str:
-            self._ask_prices([i.market_key for i in chosen if i.marketable], hours=self.fresh_hours)
-            self.ready = self.plan(chosen)
+            now = self._fresh_items(chosen)
+            self._ask_prices([i.market_key for i in now if i.marketable], hours=self.fresh_hours)
+            self.ready = self.plan(now)
             return self.summary()
         return self.run("prepare", work)
 
@@ -554,8 +614,9 @@ class MarketDesk:
         chosen = list(items)
 
         def work() -> str:
-            self._ask_orders([i.market_key for i in chosen if i.marketable], hours=SELL_ORDER_HOURS)
-            self.ready = self.plan(chosen, to_orders=True)
+            now = self._fresh_items(chosen)
+            self._ask_orders([i.market_key for i in now if i.marketable], hours=SELL_ORDER_HOURS)
+            self.ready = self.plan(now, to_orders=True)
             return self.summary()
         return self.run("prepare", work)
 
@@ -564,6 +625,11 @@ class MarketDesk:
         chosen = list(listings)
 
         def work() -> str:
+            nonlocal chosen
+            if "listings" in self.old:      # prices may have changed since then
+                wanted = {x.listing_id for x in chosen}
+                self._read_listings()
+                chosen = [x for x in self.listings if x.listing_id in wanted]
             self._ask_prices([x.hash_name for x in chosen if x.active and x.hash_name], hours=SELL_PRICE_HOURS)
             prices = {x.hash_name: p for x in chosen
                       if (p := self.book.get(x.hash_name, self.currency, SELL_PRICE_HOURS)) is not None}
@@ -724,6 +790,7 @@ class MarketDesk:
             self._patient(lambda: self.client.craft(badge))
             self.sets.pop(badge.key, None)
             self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+            self._keep("badges")
             return self.t("mk_crafted", name=badge.name)
         return self.run("craft", work)
 
@@ -780,6 +847,7 @@ class MarketDesk:
         def work() -> str:
             self._say(self.t("mk_loading"))
             self.boosters, self.purse = self._patient(self.client.booster_games)
+            self._keep("boosters")
             queue, _left = self.booster_plan(b for b in self.boosters if wanted.get((b.appid, b.series)) == b.gems)
 
             def send(booster: mk.Booster) -> None:

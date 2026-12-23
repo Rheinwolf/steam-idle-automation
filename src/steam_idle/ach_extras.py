@@ -626,6 +626,17 @@ class Runner:
                 self._cache = ExtrasCache(self._path())
             return self._cache
 
+    def percentages(self, appid: int, days: float, fetch: Callable[[int], dict[str, float]]) -> dict[str, float]:
+        """Worldwide rates of one game: the kept ones while they are young enough, else Steam's. Not for the window."""
+        cache, now = self.cache(), time.time()
+        if cache.rates_fresh(appid, days, now) and cache.rates[appid][1]:
+            return cache.rates[appid][1]
+        rates = fetch(appid)
+        if rates:
+            cache.put_rates(appid, rates, now)
+            cache.save()
+        return rates or cache.rates.get(appid, (0.0, {}))[1]
+
     def forget(self) -> None:
         """The cache was deleted, marked old, or moves to another folder."""
         self.stop_event.set()

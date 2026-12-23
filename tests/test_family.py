@@ -15,7 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import family as fam, progress as pg, scheduler as sch  # noqa: E402
+from steam_idle import cache_store, family as fam, progress as pg, scheduler as sch  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
 from steam_idle.i18n_family import _ROWS  # noqa: E402
@@ -176,6 +176,7 @@ class RefreshTests(Clean):
         super().setUp()
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         self.dir = Path(tmp.name)
         self.s = Settings(free_steam_login_secure=LOGIN)
 
@@ -194,7 +195,9 @@ class RefreshTests(Clean):
         self.assertEqual(len(steam.asked), asked * 2)
         self.go(steam, NOW + 25 * 3600)
         self.assertEqual(len(steam.asked), asked * 3)
-        self.assertNotIn(TOKEN, (self.dir / fam.FILE_NAME).read_text("utf-8"))
+        kept = cache_store.load(self.dir / fam.FILE_NAME, {})
+        self.assertTrue(kept)
+        self.assertNotIn(TOKEN, json.dumps(kept))
 
     def test_an_error_keeps_the_family_and_waits(self) -> None:
         self.go(FakeSteam())

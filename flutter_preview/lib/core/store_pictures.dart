@@ -11,7 +11,8 @@ import 'package:sqlite3/sqlite3.dart';
 
 import 'cache_dir.dart';
 import 'catalog.dart';
-import 'picture_finder.dart' show PictureFinder;
+import 'debug_log.dart';
+import 'picture_finder.dart' show PictureFinder, PictureStock;
 
 /// v4.1.7: the pictures of the whole Steam store in one file, loaded in advance.
 ///
@@ -130,6 +131,12 @@ class PicEstimate {
 
 const int kGb = 1024 * 1024 * 1024;
 const String kStorePictureFile = 'store_pictures.db';
+
+/// v4.5.7: single files of the lists from before, taken over into the database.
+const String kOldPictureFolder = 'cover_cache';
+const int _oldBatch = 50;
+final RegExp _oldPicture = RegExp(r'^[1-9][0-9]{0,9}\.jpg$');
+final RegExp _oldPart = RegExp(r'^[0-9]{1,10}\.jpg\.[0-9A-Za-z_-]{1,40}\.tmp$');
 const int _batch = 100, _sample = 40, _leaseSeconds = 120, _noneDays = 14;
 const Map<String, List<String>> _assets = {
   'small': ['small_capsule', 'header'],
@@ -204,6 +211,9 @@ class PictureArchive {
       db.execute('CREATE TABLE IF NOT EXISTS pics(appid INTEGER PRIMARY KEY, state INTEGER NOT NULL, '
           'size INTEGER NOT NULL, ver TEXT NOT NULL, at INTEGER NOT NULL, q INTEGER NOT NULL)');
       db.execute('CREATE TABLE IF NOT EXISTS data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)');
+      // v4.5.7: what the lists know about a game: src "sgdb" (with the author) or "none" (when, asked where)
+      db.execute('CREATE TABLE IF NOT EXISTS notes(appid INTEGER PRIMARY KEY, src TEXT NOT NULL, '
+          't INTEGER NOT NULL, places TEXT NOT NULL, author TEXT NOT NULL)');
     } catch (_) {
       db.close(); // not a database
       rethrow;
@@ -246,12 +256,17 @@ class PictureArchive {
     }
   }
 
+  static void _store(Database db, int appid, Uint8List body, String ver, int now, int step) {
+    db.execute('REPLACE INTO data VALUES(?,?)', [appid, body]);
+    db.execute('REPLACE INTO pics VALUES(?,1,?,?,?,?)', [appid, body.length, ver, now, step]);
+    db.execute('DELETE FROM notes WHERE appid=?', [appid]); // an author or a "nobody has one" of before
+  }
+
   /// One box: new pictures (app, picture, version), apps without one, unchanged ones.
   void put(List<(int, Uint8List, String)> fresh, Iterable<int> none, Iterable<int> same, int q) => _together((db) {
         final now = _now;
         for (final (appid, body, ver) in fresh) {
-          db.execute('REPLACE INTO data VALUES(?,?)', [appid, body]);
-          db.execute('REPLACE INTO pics VALUES(?,1,?,?,?,?)', [appid, body.length, ver, now, q]);
+          _store(db, appid, body, ver, now, q);
         }
         for (final appid in none) {
           // a picture that Steam has taken down stays
@@ -262,6 +277,88 @@ class PictureArchive {
           db.execute('UPDATE pics SET at=? WHERE appid=?', [now, appid]);
         }
       });
+
+  // -- the counter for the lists (v4.5.7) --------------------------------------------------------
+  static final int _normal = kPictureSizes.indexOf('normal'); // the size the lists fetch
+
+  /// A picture a list has fetched. It counts as loaded: the worker does not fetch it once more.
+  void keep(int appid, Uint8List body, [String? author]) => _together((db) {
+        _store(db, appid, body, author == null ? '' : 'sgdb', _now, _normal);
+        if (author != null) _note(db, appid, {'src': 'sgdb', 'by': author});
+      });
+
+  static void _note(Database db, int appid, Map note, [String word = 'REPLACE']) {
+    final t = note['t'];
+    db.execute('$word INTO notes VALUES(?,?,?,?,?)',
+        [appid, '${note['src'] ?? ''}', t is num ? t.toInt() : 0, '${note['at'] ?? ''}', '${note['by'] ?? ''}']);
+  }
+
+  Map<int, Map<String, Object>> notes() {
+    if (_db == null && !exists) return {};
+    return {
+      for (final r in open().select('SELECT appid, src, t, places, author FROM notes'))
+        r['appid'] as int: r['src'] == 'sgdb'
+            ? {'src': 'sgdb', 'by': r['author'] as String}
+            : {'src': r['src'] as String, 't': r['t'] as int, 'at': r['places'] as String},
+    };
+  }
+
+  void writeNotes(Map<int, Map> fresh) =>
+      _together((db) => fresh.forEach((appid, note) => _note(db, appid, note)));
+
+  /// Look again for games nobody had a picture for.
+  void forgetMissing() {
+    if (_db != null || exists) open().execute("DELETE FROM notes WHERE src='none'");
+  }
+
+  /// "Refresh": nothing is deleted. Steam is asked again which pictures are new or have changed.
+  void expire() {
+    if (_db == null && !exists) return;
+    _together((db) {
+      db.execute("DELETE FROM notes WHERE src='none'");
+      // those a list fetched have no version to compare: leave them, or all would travel again
+      db.execute("UPDATE pics SET at=0 WHERE state=0 OR ver<>''");
+    });
+  }
+
+  /// Pictures, their bytes, when the last one came in.
+  (int, int, int) overview() {
+    if (_db == null && !exists) return (0, 0, 0);
+    final (files, size) = totals();
+    return (files, size, open().select('SELECT COALESCE(MAX(at),0) AS t FROM pics WHERE state=1').first['t'] as int);
+  }
+
+  /// Take pictures over from single files; what is here already stays. Returns those that are safely here.
+  Set<int> adopt(Map<int, Uint8List> files, Map<int, Map> notes) {
+    final now = _now, copied = <int>{};
+    _together((db) => files.forEach((appid, body) {
+          final row = db.select('SELECT body FROM data WHERE appid=?', [appid]);
+          if (row.isNotEmpty && PictureFinder.isPicture(row.first['body'] as Uint8List)) return;
+          final note = notes[appid], ours = note?['src'] == 'sgdb';
+          _store(db, appid, body, ours ? 'sgdb' : '', now, _normal);
+          copied.add(appid);
+          if (ours) _note(db, appid, note!);
+        }));
+    open().select('PRAGMA wal_checkpoint(PASSIVE)'); // really on the disk, not only on its way there
+    return {
+      for (final MapEntry(key: appid, value: body) in files.entries)
+        if (read(appid) case final got? when copied.contains(appid) ? _same(got, body) : PictureFinder.isPicture(got)) appid,
+    };
+  }
+
+  static bool _same(Uint8List a, Uint8List b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  void adoptMissing(Map<int, Map> notes) => _together((db) => notes.forEach((appid, note) {
+        if (note['src'] == 'none' && db.select('SELECT 1 FROM data WHERE appid=?', [appid]).isEmpty) {
+          _note(db, appid, note, 'INSERT OR IGNORE');
+        }
+      }));
 
   Map<int, (String, int)> known(List<int> appids) => {
         for (final r in open().select(
@@ -320,9 +417,64 @@ class PictureArchive {
     final db = open();
     db.execute('DROP TABLE data');
     db.execute('DELETE FROM pics');
+    db.execute('DELETE FROM notes');
     db.execute('CREATE TABLE data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)');
     db.select('PRAGMA incremental_vacuum');
     close();
+  }
+}
+
+// -- the single files from before v4.5.7 -------------------------------------------------------
+/// Names of the pictures (`620.jpg`) and unfinished downloads in the old folder; nothing else is touched.
+(List<String>, List<String>) _oldFiles(String folder) {
+  final names = <String>[];
+  try {
+    for (final e in Directory(folder).listSync(followLinks: false)) {
+      if (e is File) names.add(e.uri.pathSegments.last);
+    }
+  } on FileSystemException {
+    return (const [], const []);
+  }
+  return ([for (final n in names) if (_oldPicture.hasMatch(n)) n], [for (final n in names) if (_oldPart.hasMatch(n)) n]);
+}
+
+String _inOld(String folder, String name) => '$folder${Platform.pathSeparator}$name';
+
+Map<int, Map> _oldNotes(String folder) {
+  try {
+    final raw = jsonDecode(File(_inOld(folder, PictureFinder.notesFile)).readAsStringSync());
+    return {
+      if (raw is Map)
+        for (final e in raw.entries)
+          if (int.tryParse('${e.key}') case final appid? when e.value is Map) appid: e.value as Map,
+    };
+  } catch (_) {
+    return const {}; // none, or damaged: then the games are simply asked again
+  }
+}
+
+void _drop(String path) {
+  try {
+    File(path).deleteSync();
+  } on FileSystemException {
+    // in use or read-only: next start
+  }
+}
+
+/// Delete the app's own files in the old folder, and the folder when nothing else is in it.
+void clearOldPictures(String folder, {bool pictures = true}) {
+  final (names, parts) = _oldFiles(folder);
+  for (final name in [
+    if (pictures) ...names,
+    ...parts,
+    if (pictures || names.isEmpty) PictureFinder.notesFile,
+  ]) {
+    _drop(_inOld(folder, name));
+  }
+  try {
+    Directory(folder).deleteSync(); // only when it is empty
+  } on FileSystemException {
+    // something of the user is in it
   }
 }
 
@@ -645,8 +797,72 @@ class PictureEngine {
     return out;
   }
 
+  // -- the single files from before v4.5.7 -----------------------------------------------------------
+  Object? _take;
+  Future<void>? _taking;
+
+  /// Bring the pictures and notes of `cover_cache` into the database: copy, read back, compare, and only
+  /// then delete the file. May be interrupted at any time and goes on with what is left. Both apps may do
+  /// it at once. Returns the number of pictures, and whether it is through.
+  Future<(int, bool)> takeOver(String folder) async {
+    await endTakeOver();
+    final job = _take = Object(), finished = Completer<void>();
+    _taking = finished.future;
+    var count = 0;
+    try {
+      final (names, _) = _oldFiles(folder);
+      final notes = _oldNotes(folder);
+      for (var at = 0; at < names.length; at += _oldBatch) {
+        await Future<void>.delayed(Duration.zero); // the lists want their pictures meanwhile
+        if (!identical(job, _take)) return (count, false);
+        final files = <int, Uint8List>{};
+        for (final name in names.sublist(at, math.min(names.length, at + _oldBatch))) {
+          final file = File(_inOld(folder, name));
+          try {
+            if (file.lengthSync() <= PictureFinder.maxBytes) {
+              final body = file.readAsBytesSync();
+              if (PictureFinder.isPicture(body)) {
+                files[int.parse(name.substring(0, name.length - 4))] = body;
+                continue;
+              }
+            }
+          } on FileSystemException {
+            continue;
+          }
+          _drop(file.path); // a torn download: it is fetched again when it is needed
+        }
+        final safe = files.isEmpty ? const <int>{} : archive.adopt(files, notes);
+        for (final appid in safe) {
+          _drop(_inOld(folder, '$appid.jpg'));
+        }
+        count += safe.length;
+      }
+      if (notes.isNotEmpty) archive.adoptMissing(notes);
+      clearOldPictures(folder, pictures: false);
+      return (count, true);
+    } finally {
+      finished.complete();
+    }
+  }
+
+  Future<void> endTakeOver() async {
+    _take = null;
+    await _taking;
+  }
+
   // -- orders ----------------------------------------------------------------------------------------
-  Uint8List? read(int appid) => archive.read(appid);
+  /// [old]: the folder with single files that are not taken over yet.
+  Uint8List? read(int appid, [String old = '']) {
+    final body = archive.read(appid);
+    if (body != null || old.isEmpty) return body;
+    try {
+      final file = File(_inOld(old, '$appid.jpg'));
+      final single = file.existsSync() ? file.readAsBytesSync() : null;
+      return single != null && PictureFinder.isPicture(single) ? single : null;
+    } on FileSystemException {
+      return null;
+    }
+  }
 
   (int, int) count() {
     try {
@@ -714,14 +930,17 @@ class PictureEngine {
         free: free);
   }
 
-  Future<void> delete() async {
+  Future<void> delete([String old = '']) async {
+    await endTakeOver();
     await halt();
     archive.delete();
+    if (old.isNotEmpty) clearOldPictures(old);
     _status = const PicStatus();
   }
 
   /// Another file from now on; an existing one goes along. Returns '' or what went wrong.
   Future<String> moveTo(String path) async {
+    await endTakeOver();
     await halt();
     archive.close();
     final error = await _bring(File(archive.path), File(path));
@@ -755,7 +974,15 @@ class PictureEngine {
     }
   }
 
+  /// Nothing touches the file until the next order.
+  Future<void> rest() async {
+    await endTakeOver();
+    await halt();
+    archive.close();
+  }
+
   Future<void> close() async {
+    await endTakeOver();
     await halt();
     archive.close();
     _http?.close(force: true);
@@ -764,17 +991,34 @@ class PictureEngine {
 
   /// One order of [StorePictures], by name: the same way with and without an isolate.
   Future<Object?> order(String name, List<Object?> a) async {
-    if (name == 'stop') {
-      stop();
-      return null;
+    switch (name) {
+      case 'stop':
+        stop();
+        return null;
+      case 'keep':
+        archive.keep(a[0]! as int, a[1]! as Uint8List, a[2] as String?);
+        return null;
+      case 'write_notes':
+        archive.writeNotes((a[0]! as Map).cast<int, Map>());
+        return null;
+      case 'forget_missing':
+        archive.forgetMissing();
+        return null;
+      case 'expire':
+        archive.expire();
+        return null;
     }
     return switch (name) {
-        'read' => read(a[0]! as int),
+        'read' => read(a[0]! as int, a[1]! as String),
+        'notes' => archive.notes(),
+        'overview' => archive.overview(),
+        'take_over' => await takeOver(a[0]! as String),
+        'rest' => await rest().then<Object?>((_) => null),
         'count' => count(),
         'run' => await run((a[0]! as List).cast<int>(), (a[1]! as Map).cast<String, Object>()),
         'estimate' =>
           await estimate((a[0]! as List).cast<int>(), (a[1]! as Map).cast<String, Object>(), a[2]! as String),
-        'delete' => await delete().then<Object?>((_) => null),
+        'delete' => await delete(a[0]! as String).then<Object?>((_) => null),
         'move' => await moveTo(a[0]! as String),
         'close' => await close().then<Object?>((_) => null),
         _ => throw ArgumentError(name),
@@ -876,7 +1120,7 @@ class PictureSources {
 }
 
 /// The archive as the window sees it.
-class StorePictures {
+class StorePictures implements PictureStock {
   StorePictures(this.src, {bool? isolate, PictureEngine Function(String path, void Function(PicStatus) onStatus)? engine})
       : _isolate = isolate ?? !Platform.environment.containsKey('FLUTTER_TEST'),
         _make = engine;
@@ -1017,7 +1261,9 @@ class StorePictures {
   /// v4.2.6: the file is being copied to another folder; load nothing meanwhile.
   Future<void> hold(bool on) async {
     _held = on;
-    if (on) await _end();
+    if (!on) return;
+    await _end();
+    if (_starting != null) await _order<void>('rest');
   }
 
   bool _ticking = false;
@@ -1031,6 +1277,7 @@ class StorePictures {
     try {
       final o = src.options();
       if (!_moving && !_held && !DateTime.now().isBefore(_moveNext)) await _follow();
+      _takeOver();
       final why = await _gate(o);
       if (_closed) return;
       if (why.isNotEmpty) {
@@ -1051,6 +1298,41 @@ class StorePictures {
     } finally {
       _ticking = false;
     }
+  }
+
+  // -- the single files from before v4.5.7 -----------------------------------------------------------
+  String get _old => _under(CacheDir.of(), kOldPictureFolder);
+  static String _under(String folder, String name) => '$folder${Platform.pathSeparator}$name';
+  String _taken = ''; // this folder is through
+  bool _taking = false;
+  DateTime _takeNext = DateTime(0);
+
+  /// Once per start and folder: what still lies in `cover_cache` moves into the database.
+  void _takeOver() {
+    final folder = _old;
+    if (_taking || _moving || _held || _taken == folder || DateTime.now().isBefore(_takeNext)) return;
+    if (!Directory(folder).existsSync()) {
+      _taken = folder;
+      return;
+    }
+    _taking = true;
+    unawaited(() async {
+      try {
+        final (count, through) = await _order<(int, bool)>('take_over', [folder]);
+        if (through) _taken = folder;
+        if (count > 0) {
+          DebugLogger.instance.info('cover', '$count single files are now in $kStorePictureFile');
+          notesVersion++;
+          await this.count();
+        }
+      } catch (e) {
+        _takeNext = DateTime.now().add(const Duration(minutes: 10));
+        DebugLogger.instance.warn('cover', 'pictures not taken over: $e');
+      } finally {
+        _taking = false;
+        if (!_closed) src.changed();
+      }
+    }());
   }
 
   Future<void> _end() async {
@@ -1128,19 +1410,64 @@ class StorePictures {
 
   // -- for the window -----------------------------------------------------------------------------------
   /// The picture, or null. Costs next to nothing while there is no archive.
+  @override
   Future<Uint8List?> read(int appid) async {
     if (_closed || _moving) return null;
     if (!_there) {
       final now = DateTime.now();
       if (now.isBefore(_lookNext)) return null;
       _lookNext = now.add(const Duration(seconds: 5));
-      if (!(_there = await File(path).exists())) return null;
+      if (!(_there = await File(path).exists() || await Directory(_old).exists())) return null;
     }
     try {
-      return await _order<Uint8List?>('read', [appid]);
+      return await _order<Uint8List?>('read', [appid, _taken == _old ? '' : _old]);
     } catch (_) {
       return null;
     }
+  }
+
+  bool get _away => _closed || _moving || _held; // on its way to another folder
+
+  @override
+  Future<void> keep(int appid, Uint8List body, [String? author]) async {
+    if (_away) return;
+    await _order<void>('keep', [appid, body, author]);
+    _there = true;
+  }
+
+  void Function()? onEmptied; // the lists forget what they show
+
+  /// Counts up when the notes changed without the finder.
+  @override
+  int notesVersion = 0;
+
+  @override
+  Future<Map<int, Map<String, Object>>> notes() async =>
+      _away || !File(path).existsSync() ? {} : await _order<Map<int, Map<String, Object>>>('notes');
+
+  @override
+  Future<void> writeNotes(Map<int, Map<String, Object>> fresh) async {
+    if (!_away) await _order<void>('write_notes', [fresh]);
+  }
+
+  @override
+  Future<void> forgetMissing() async {
+    if (!_away && File(path).existsSync()) await _order<void>('forget_missing');
+  }
+
+  /// "Refresh": nothing is deleted; ask again what is missing or has changed.
+  Future<void> lookAgain() async {
+    if (_away) return;
+    if (File(path).existsSync()) await _order<void>('expire');
+    notesVersion++;
+    _next = DateTime(0);
+  }
+
+  /// For the table of all caches: the same keys as one row of `CacheStore.overview`; empty without pictures.
+  Future<Map<String, num>> overview() async {
+    if (_away || !File(path).existsSync()) return const {};
+    final (files, size, at) = await _order<(int, int, int)>('overview');
+    return files == 0 ? const {} : {'rows': files, 'bytes': size, 'updated_at': at};
   }
 
   Future<void> count() async {
@@ -1165,8 +1492,10 @@ class StorePictures {
   /// All pictures of the archive; the caller has asked before.
   Future<void> delete() async {
     await _end();
-    await _order<void>('delete');
+    await _order<void>('delete', [_old]);
     _there = false;
+    notesVersion++;
+    onEmptied?.call();
     _next = DateTime(0);
     _why = '';
     _show(PicStatus(state: status.state));

@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.7] – 2026-12-23
+
+### Ulepszono – Jedna pamięć podręczna na wszystko
+- **Jedno miejsce na obrazki:** każde okno bierze teraz obrazki gier z tego samego pliku, `store_pictures.db`, i żaden nie jest pobierany dwa razy. Stary folder `cover_cache` zostaje przejęty: każdy obrazek jest kopiowany i porównywany, a dopiero potem stary plik jest usuwany. Nic nie jest pobierane ponownie.
+- **Od razu na miejscu:** lista gier, rodzina Steam, lista życzeń, ekwipunek, ceny rynkowe, zapas bota wymiany i wersje modów są przechowywane w `steam_cache.db`. Po uruchomieniu widzisz ostatni stan wraz z jego wiekiem, dopóki Steam nie odpowie. Gry uruchamiane są tylko ze świeżą listą, a przed sprzedażą Steam jest pytany ponownie.
+- **Jedna tabela dla wszystkich:** każda pamięć pokazuje liczbę wpisów, rozmiar i wiek, i można ją tam odświeżyć lub usunąć. *Odśwież* nigdy niczego nie usuwa. Logowania, ciasteczka i klucze nigdy nie trafiają do pamięci podręcznej.
+- **Obrazki z wyprzedzeniem według wyboru:** tylko własne gry albo cały sklep, z twoimi grami na początku. Cały sklep to około 12 GB i pobiera się tylko po włączeniu.
+
 ## [4.5.6] – 2026-12-23
 
 ### Naprawiono – Postęp przenoszenia folderów i okna we właściwym miejscu

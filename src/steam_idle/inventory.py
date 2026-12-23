@@ -255,11 +255,13 @@ def parse_sources(page: str) -> list[Source]:
 class InventoryDesk(md.MarketDesk):
     """The market desk with every inventory and the rules of this tab."""
 
+    ON_SHELF: dict[str, str] = {}
+
     def __init__(self, *args: Any, **kw: Any) -> None:
         super().__init__(*args, **kw)
         self.sources: list[Source] = []
         self.failed: list[str] = []         # games whose inventory Steam did not hand out
-        self.loaded = False
+        self.loaded = self.young("items")   # the list of the last time (v4.5.7)
         self.login = ("", "")               # the cookies its client was made from
         self.careful = False                # the market window is open on this desk: its rules count
 
@@ -300,33 +302,37 @@ class InventoryDesk(md.MarketDesk):
 
     def load(self) -> bool:
         def work() -> str:
-            own = self.own
             self._say(self.t("mk_loading"))
-            self.wallet = self._patient(self.client.wallet)
-            skip = mk.app_ids(own["inventory_skip_games"])
-            sources = [s for s in self._patient(self.client.sources) if s.app not in skip]
-            self.sources, self.failed, found = sources, [], []
-            self.total = len(sources)
-            for number, source in enumerate(sources):
-                if number:
-                    self.pause(own["inventory_load_pause"])
-                self._say(self.t("inv_loading_game", name=source.name, n=number + 1, total=len(sources)))
-                try:
-                    found += self._patient(lambda s=source: self.client.inventory(
-                        s.app, s.context, pause=lambda: self.pause(own["inventory_load_pause"]), owner=s.name))
-                except mk.MarketError as exc:
-                    # one closed inventory must not hide the others; without a login or a line nothing works
-                    if exc.code in ("login", "limit", "offline") or len(sources) == 1:
-                        raise
-                    self.failed.append(source.name)
-                self.done = number + 1
-            # only now: a stopped or broken run leaves the old list as it was
-            self.items = sorted(found, key=lambda i: (i.game.lower(), i.name.lower(), i.key))
-            self.loaded = True
-            if own["inventory_autoprice"]:
+            self._read_items()
+            if self.own["inventory_autoprice"]:
                 self._ask_prices([i.market_key for i in self.items if i.marketable])
             return self.summary()
         return self.run("load", work)
+
+    def _read_items(self) -> None:
+        own = self.own
+        self.wallet = self._patient(self.client.wallet)
+        skip = mk.app_ids(own["inventory_skip_games"])
+        sources = [s for s in self._patient(self.client.sources) if s.app not in skip]
+        self.sources, self.failed, found = sources, [], []
+        self.total = len(sources)
+        for number, source in enumerate(sources):
+            if number:
+                self.pause(own["inventory_load_pause"])
+            self._say(self.t("inv_loading_game", name=source.name, n=number + 1, total=len(sources)))
+            try:
+                found += self._patient(lambda s=source: self.client.inventory(
+                    s.app, s.context, pause=lambda: self.pause(own["inventory_load_pause"]), owner=s.name))
+            except mk.MarketError as exc:
+                # one closed inventory must not hide the others; without a login or a line nothing works
+                if exc.code in ("login", "limit", "offline") or len(sources) == 1:
+                    raise
+                self.failed.append(source.name)
+            self.done = number + 1
+        # only now: a stopped or broken run leaves the old list as it was
+        self.items = sorted(found, key=lambda i: (i.game.lower(), i.name.lower(), i.key))
+        self.loaded = True
+        self._keep("items")
 
     def summary(self) -> str:
         text = super().summary()

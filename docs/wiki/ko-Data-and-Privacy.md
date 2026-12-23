@@ -14,7 +14,8 @@
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
 | `steam_catalog.json` (3.6.2) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 3.6.2 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
 | `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
-| `cover_cache/` (4.1.1) | 게임 이미지 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | 게임 이미지 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 게임 목록, Steam 가족, 찜 목록, 보관함, 장터 가격, 교환 봇 재고, 최신 모드 버전 |
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |

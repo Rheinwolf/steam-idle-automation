@@ -4,6 +4,12 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [4.5.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
+
 ## [4.5.6] – 2026-12-23
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

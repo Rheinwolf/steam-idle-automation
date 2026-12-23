@@ -50,6 +50,7 @@ GENTLE_ROWS = 400         # a gentle load pauses for a millisecond after this ma
 _lock = threading.RLock()
 _conns: dict[str, sqlite3.Connection] = {}
 _rows: dict[tuple[str, str], dict[tuple[str, str], str]] = {}   # last written text per row (small documents)
+_wiped: dict[tuple[str, str], int] = {}     # how often a document was marked old or deleted in this run
 _memory_only = False
 
 
@@ -524,7 +525,7 @@ def save(path: Path, payload: dict) -> int:
 
 # v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
 # again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
-STAMP_KEYS = ("t", "checked_at", "fetched", "fetched_at", "details_at", "names_time")
+STAMP_KEYS = ("t", "checked_at", "fetched", "fetched_at", "details_at", "names_time", "time", "orders_time")
 
 
 def _expired(node):
@@ -545,13 +546,28 @@ def expire(path: Path) -> bool:
     if not isinstance(payload, dict) or not payload:
         return False
     save(path, _expired(payload))
+    _wipe(path)
     return True
+
+
+def _wipe(path: Path) -> None:
+    folder, doc = _split(path)
+    key = (_folder_key(folder), doc)
+    _wiped[key] = _wiped.get(key, 0) + 1
+
+
+def generation(path: Path) -> int:
+    """v4.5.7: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
+    memory reads it again then, instead of writing its old state back."""
+    folder, doc = _split(path)
+    return _wiped.get((_folder_key(folder), doc), 0)
 
 
 def delete(path: Path) -> bool:
     """Forget one cache. True when there was something to forget (the old JSON file counts too)."""
     folder, doc = _split(path)
     removed = False
+    _wipe(path)
     with _lock:
         conn = _connect(folder)
         cur = conn.execute("DELETE FROM docs WHERE doc=?", (doc,))
@@ -577,6 +593,7 @@ def delete_all(folder: Path) -> int:
         conn.execute("DELETE FROM doc_info")
         for doc in docs:
             _rows.pop((_folder_key(folder), doc), None)
+            _wipe(Path(folder) / doc)
         vacuum(folder)
     return len(docs)
 
@@ -637,7 +654,28 @@ def _info(conn: sqlite3.Connection) -> dict[str, dict]:
             main.add(doc)
         elif doc not in main:
             out[doc]["rows"] += int(rows)
+    # v4.5.7: a list that is still small lies in one row; its entries count all the same
+    for doc, row in out.items():
+        if row["rows"] == 0:
+            row["rows"] = _small_entries(v for (v,) in conn.execute(
+                "SELECT value FROM docs WHERE doc=? AND part=''", (doc,)))
     return out
+
+
+def _small_entries(values: Iterable[str]) -> int:
+    """The entries of the longest map or list among the top-level values. A map of whole lists
+    (``{"badges": {"rows": [...]}, ...}``, the inventory) counts what is in them."""
+    longest = 0
+    for text in values:
+        if text[:1] in "{[":
+            try:
+                value = json.loads(text)
+            except ValueError:
+                continue
+            lists = [v["rows"] for v in value.values() if isinstance(v, dict) and isinstance(v.get("rows"), list)] \
+                if isinstance(value, dict) else []
+            longest = max(longest, sum(map(len, lists)) if lists else len(value))
+    return longest
 
 
 def file_size(folder: Path) -> int:

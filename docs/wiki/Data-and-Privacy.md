@@ -14,7 +14,8 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (3.3.8) |
 | `steam_catalog.json` (3.6.2) | all caches, in their own folder (default `<data folder>\cache`, changeable in the settings); new in 3.6.2: `steam_catalog.json` = every app on Steam with its achievement count |
 | `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
-| `cover_cache/` (4.1.1) | Game pictures (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Game pictures (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
 | `store_pictures.db` (4.1.7) | Pictures of the whole Steam store, only if you switched them on |
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |

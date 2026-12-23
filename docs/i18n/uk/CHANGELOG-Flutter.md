@@ -4,6 +4,12 @@
 
 Обидві програми мають спільний номер версії та виходять в одному релізі. Якщо версії тут немає, у цій програмі нічого не змінилося.
 
+## [4.5.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
+
 ## [4.5.6] – 2026-12-23
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

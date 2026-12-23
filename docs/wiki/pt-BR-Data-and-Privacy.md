@@ -14,7 +14,8 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam; `free_cache.json` e `appdetails_cache.json` são salvos legíveis, um item por linha (3.3.8) |
 | `steam_catalog.json` (3.6.2) | todos os caches, em pasta própria (padrão `<pasta de dados>\cache`, alterável nas configurações); novo na 3.6.2: `steam_catalog.json` = todo app da Steam com sua contagem de conquistas |
 | `steam_cache.db` (3.7.4) | todos os caches em um arquivo SQLite na pasta de cache (catálogo, verificação do perfil, busca de Free Packages, detalhes da loja, preços, tags, tipos de licença); os caches JSON acima são assumidos uma vez e depois apagados. *Configurações → Gerenciamento de caches*: atualizar, apagar, exportar como JSON, só memória |
-| `cover_cache/` (4.1.1) | Imagens dos jogos (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Imagens dos jogos (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Lista de jogos, Família Steam, Lista de desejos, Inventário, Preços do mercado, Estoque do bot de trocas, Versões mais novas dos mods |
 | `store_pictures.db` (4.1.7) | Imagens de toda a loja Steam, só se você as ligou |
 | `family.json` (4.1.2) | Família Steam: membros, jogos compartilhados, últimas partidas |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Registro de alterações, carregado do GitHub |

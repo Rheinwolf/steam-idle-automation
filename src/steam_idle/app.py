@@ -110,7 +110,7 @@ from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
 from . import give_way
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, changelog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
+from . import account_switch, ach_extras, ai_connect, bundles, kept, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, changelog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -456,6 +456,7 @@ class _QuietMessages:
 
 class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
+    kept = kept.Library()       # v4.5.7: the list of the last time, only shown until Steam has answered
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
     @property
@@ -510,6 +511,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
+        self.ach_rates = ach_extras.Runner(lambda: cfg.CACHE_DIR / ach_extras.CACHE_FILE)
         # Shared 32-slot Steam process pool across independent Playtime & Achievements runners
         self.slot_pool = SteamSlotPool(STEAM_PARALLEL_LIMIT)
         self.card_farmer: Optional[card_farming.CardFarmer] = None
@@ -2387,7 +2389,13 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.card_vars["card_remaining"].set(eta_val)
         self.card_eta_sub.set(eta_sub)
 
-        if self.games is None:
+        games, kept_note = self.games, ""
+        if games is None and self.kept.games:       # v4.5.7: the last list until Steam has answered
+            games = self.kept.games
+            kept_note = "  ·  " + t("kept_from", age=cache_manager.age_text(self.kept.fetched)) + "  ·  " + (
+                t("takeover_row", count=takeover) if takeover else
+                t("library_loading") if self.loading else t("library_missing"))
+        if games is None:
             self.card_vars["card_done"].set("–")
             self.overall_bar["value"] = 0
             if takeover:
@@ -2401,7 +2409,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
         if is_ach_view:
             view = build_achievement_view(
-                self.games, self.settings, self.ach_done, snap if active else None,
+                games, self.settings, self.ach_done, snap if active else None,
                 self.session_unlocked, active, self.session_ach_totals,
                 random_seed=self._ach_random_seed,
             )
@@ -2414,7 +2422,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                             total=view.counted, all=len(view.rows))
             if self.ach_loading:
                 summary += "  ·  " + t("ach_progress_loading")
-            self.overall_text.set(summary)
+            self.overall_text.set(summary + kept_note)
             self._update_ach_tab_buttons(count_achievement_tabs(view.rows))
             rows = []
             for row in filter_achievement_tab(view.rows, self._ach_status_tab):
@@ -2439,7 +2447,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._show_rows(rows)
             return
 
-        view = build_view(self.games, self.settings, self.done, snap if active else None,
+        view = build_view(games, self.settings, self.done, snap if active else None,
                           self.session_hours, active, random_seed=self._pt_random_seed)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
@@ -5760,6 +5768,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._render()
         settings = self.settings
         borrowed = self._family_hook()
+        if self.games is None and not self.kept.games:
+            self._show_kept_library(settings)
 
         def work():
             try:
@@ -5796,6 +5806,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     )
                     if progress:
                         games = apply_achievement_progress(games, progress)
+
+            kept.save_library(settings, games)
 
             def done():
                 self.loading = False
@@ -5840,6 +5852,22 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self.events.put(("call", done))
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _show_kept_library(self, settings: Settings) -> None:
+        """v4.5.7: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
+        account = self._account_active
+
+        def show(found: kept.Library) -> None:
+            if self.games is None and account == self._account_active:
+                self.kept = found
+                self._render()
+
+        def work() -> None:
+            found = kept.load_library(settings)
+            if found.games:
+                self.events.put(("call", lambda: show(found)))
+
+        threading.Thread(target=work, name="kept-library", daemon=True).start()
 
     # -- v3.5.2: achievement counts, library and Steam profile -------------------------
     def _num(self, value: int) -> str:
@@ -6310,14 +6338,14 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         # ⑤ every cache in one table, with what the selected one is for
         section("cache_sec_table")
         cols = ("entries", "size", "changed", "rule")
-        tree = ttk.Treeview(grp, columns=cols, show="tree headings", height=len(cache_manager.CACHES),
+        tree = ttk.Treeview(grp, columns=cols, show="tree headings", height=len(cache_manager.TABLE),
                             selectmode="browse")
         tree.heading("#0", text=t("cache_col_name"), anchor="w")
         tree.column("#0", width=210, stretch=False)
         for col, width in (("entries", 90), ("size", 80), ("changed", 90), ("rule", 260)):
             tree.heading(col, text=t("cache_col_" + col), anchor="w")
             tree.column(col, width=width, stretch=col == "rule", anchor="e" if col in ("entries", "size") else "w")
-        for doc in cache_manager.CACHES:
+        for doc in cache_manager.TABLE:
             tree.insert("", "end", iid=doc, text=t("cache_name_" + doc))
         put(tree, (0, 4))
         tree.bind("<<TreeviewSelect>>", lambda _e: self._on_cache_select())
@@ -6340,6 +6368,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                                 textvariable=self.vars["cache_rule_unit"])
         unit_box.pack(side="left", padx=(6, 6))
         unit_box.bind("<<ComboboxSelected>>", lambda _e: self._on_cache_rule_change())
+        self._cache_unit_box = unit_box
         self.vars["cache_rule_every"] = tk.StringVar(value="1")
         spin = ttk.Spinbox(rule_row, from_=1, to=cache_manager.EVERY_MAX, increment=1, width=5,
                            textvariable=self.vars["cache_rule_every"], command=self._on_cache_rule_change)
@@ -6353,7 +6382,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         act_row = ttk.Frame(adv)
         for key, cmd in (("cache_refresh_btn", self.on_cache_refresh), ("cache_delete_btn", self.on_cache_delete),
                          ("cache_export_btn", self.on_cache_export)):
-            ttk.Button(act_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
+            self._cache_export_button = ttk.Button(act_row, text=t(key), command=cmd)       # the last one stays
+            self._cache_export_button.pack(side="left", padx=(0, 8))
         act_row.pack(anchor="w", pady=(2, 2))
         all_row = ttk.Frame(adv)
         for key, cmd in (("cache_refresh_all_btn", self.on_cache_refresh_all),
@@ -6436,6 +6466,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         def work() -> None:   # v3.9.9: counts every row of the file, far too slow for the window thread
             try:
                 info, size = cache_store.info(folder), cache_store.file_size(folder)
+                if self.store_pictures is not None and (row := self.store_pictures.overview()):
+                    info[cache_manager.PICTURES] = row
             except Exception as exc:  # noqa: BLE001
                 dlog_warn("cache", f"overview failed: {exc}")
                 info, size = {}, 0
@@ -6451,7 +6483,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         busy = self._cache_busy()
         if info.get("free_cache"):   # v3.7.7: packages, not their achievement counts
             info["free_cache"]["rows"] = self._free_cache_package_count()
-        for doc in cache_manager.CACHES:
+        for doc in cache_manager.TABLE:
             row = info.get(doc) or {}
             changed = cache_manager.age_text(float(row.get("updated_at") or 0.0))
             if busy.get(doc):
@@ -6459,7 +6491,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             try:
                 tree.item(doc, values=(self._num(int(row.get("rows", 0))) if row else "–",
                                        cache_manager.describe_bytes(int(row.get("bytes", 0))) if row else "–",
-                                       changed or "–", self._cache_rule_text(doc)))
+                                       changed or "–", self._cache_rule_text(doc) if doc in cache_manager.CACHES
+                                       else self.t("cache_unit_" + cache_manager.UNIT_AUTO)))
             except tk.TclError:
                 return
         where = (self.t("cache_summary_memory") if cache_store.memory_only()
@@ -6488,6 +6521,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             dvar.set(self.t("cache_name_" + doc) + ": " + self.t("cache_desc_" + doc))
         self._cache_rule_doc = doc   # v3.7.7: an edit belongs to the cache shown, not to a newer selection
         rule = cache_manager.rule_for(self.settings.cache_refresh, doc)
+        own_file = doc == cache_manager.PICTURES      # its rules stand in its own group, just below
+        self._cache_unit_box.configure(state="disabled" if own_file else "readonly")
+        self._cache_export_button.state(["disabled" if own_file else "!disabled"])
         self._cache_rule_loading = True
         try:
             self.vars["cache_rule_unit"].set(self._cache_unit_labels[rule.unit])
@@ -6500,6 +6536,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if getattr(self, "_cache_rule_loading", False):
             return
         doc = getattr(self, "_cache_rule_doc", None) or self._selected_cache()
+        if doc not in cache_manager.CACHES:
+            return
         label = self.vars["cache_rule_unit"].get()
         unit = next((u for u, lbl in self._cache_unit_labels.items() if lbl == label), cache_manager.UNIT_AUTO)
         try:
@@ -6596,6 +6634,17 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             if not manual and not self.settings.savegame_ludusavi:
                 return False
             return self._ludusavi_update(force=False, notify=None)
+        if action == cache_manager.ACTION_LIBRARY:
+            self._load_library(lambda games: None, force=True, silent=not manual)
+            return True
+        if action == cache_manager.ACTION_WISHLIST:
+            self._run_wishlist_check(manual=manual)
+            return True
+        if action == cache_manager.ACTION_PICTURES:
+            if self.store_pictures is None:
+                return False
+            threading.Thread(target=self.store_pictures.look_again, name="pictures-refresh", daemon=True).start()
+            return True
         # caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
         # the next use asks Steam again; only "Delete" empties a cache
         self._forget_cache_objects(doc)
@@ -6628,6 +6677,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._ludusavi = None
         elif doc == "store_bundles":
             bundles.forget()
+        elif doc == "ach_extras_cache":
+            self.ach_rates.forget()
 
     def on_cache_refresh(self) -> None:
         doc = self._selected_cache()
@@ -6638,12 +6689,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def on_cache_refresh_all(self) -> None:
         if not messagebox.askyesno(self.t("cache_group"), self.t("cache_refresh_all_confirm"), parent=self.root):
             return
-        started = [doc for doc in cache_manager.CACHES if self._refresh_cache(doc, manual=True)]
+        started = [doc for doc in cache_manager.TABLE if self._refresh_cache(doc, manual=True)]
         self._append(self.t("cache_refreshed_all", n=len(started)), component="cache")
         self.root.after(1500, self._refresh_cache_overview)
 
     def on_cache_delete(self) -> None:
         doc = self._selected_cache()
+        if doc == cache_manager.PICTURES:       # a file of its own that asks with its size
+            self._spic_delete()
+            return
         name = self.t("cache_name_" + doc)
         if not messagebox.askyesno(self.t("cache_group"), self.t("cache_delete_confirm", name=name), parent=self.root):
             return
@@ -6681,6 +6735,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def on_cache_export(self) -> None:
         doc = self._selected_cache()
+        if doc not in cache_manager.CACHES:
+            return
         self._save_pending_caches()
         target = filedialog.asksaveasfilename(parent=self.root, title=self.t("cache_export_btn"),
                                               initialdir=str(cfg.CACHE_DIR), initialfile=f"{doc}.json",
@@ -7117,10 +7173,13 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._flush_ach_waiters()
             return
         self.ach_loading = True
-        api_key, steam_id, steam_path = self.settings.api_key, self.settings.steam_id, self.settings.steam_path
+        settings = self.settings
+        api_key, steam_id, steam_path = settings.api_key, settings.steam_id, settings.steam_path
 
         def work():
             progress = fetch_achievement_progress(api_key, steam_id, appids, steam_path=steam_path, log=self.log)
+            if progress:
+                kept.save_library(settings, apply_achievement_progress(games, progress))
 
             def apply():
                 if gen != self._library_gen or self.games is None:
@@ -7153,7 +7212,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             if self.settings.auto_refresh_minutes > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                 self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
             if self.playtime_scheduler is None and self.ach_scheduler is None and not self.pipeline_active:
-                self.games = None  # account, extra AppIDs or Steam folder may have changed
+                self.games, self.kept = None, kept.Library()  # account, extra AppIDs or Steam folder may have changed
                 self._load_library(lambda games: None, force=True)
 
     def on_reload(self) -> None:
@@ -7378,7 +7437,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
             def work() -> None:
                 result = run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
-                percents = fetch_global_percentages(appid) if (result.rows and opts["achv_fetch_percent"]) else {}
+                percents = (self.ach_rates.percentages(appid, self.settings.ach_rates_days, fetch_global_percentages)
+                            if result.rows and opts["achv_fetch_percent"] else {})
                 apply_percentages(result.rows, percents)
 
                 def done() -> None:
@@ -11214,6 +11274,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             else:
                 prices = wishlist.fetch_prices([w.appid for w in wish], country, language)
                 items = wishlist.sort_items(wishlist.merge(wish, prices))
+                kept.save_wishlist(sid, items)
                 reported = wishlist.load_alerts(alerts_path)
                 deals, updated = wishlist.new_deals(items, reported, min_discount, max_price)
                 try:
@@ -11318,6 +11379,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 status.set(error)
             else:
                 status.set(t("wish_checked", total=len(items), sale=sum(1 for i in items if i.on_sale), new=len(deals)))
+
+        def show_kept(found: kept.Wishes) -> None:      # v4.5.7: until "Check now" is pressed
+            if win.winfo_exists() and not tree.get_children() and not btn_check.instate(["disabled"]):
+                fill(wishlist.sort_items(found.items), [], "")
+                status.set(t("kept_from", age=cache_manager.age_text(found.fetched)))
+
+        def read_kept() -> None:
+            found = kept.load_wishlist(kept.owner(s))
+            if found.items:
+                self.events.put(("call", lambda: show_kept(found)))
+
+        threading.Thread(target=read_kept, name="kept-wishlist", daemon=True).start()
 
         def check() -> None:
             save_opts()

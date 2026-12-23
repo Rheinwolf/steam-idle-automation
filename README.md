@@ -342,6 +342,7 @@ steam-idle serve playtime
 | 4.5.4 | Store search for cheap game packs with the price per new game, and marked games go into the Steam cart together | ✅ |
 | 4.5.5 | Steam Ladder in the rank hunter: your place in the world, the region and the country, and whom you overtake next | ✅ |
 | 4.5.6 | Moving folders: the bar runs all the time; pop-ups open where the program is; whole change log kept offline | ✅ |
+| 4.5.7 | One picture store for all windows; game list, wishlist, inventory and prices are there at once after the start; all caches in one table | ✅ |
 
 ## For developers
 

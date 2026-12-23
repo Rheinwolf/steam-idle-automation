@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.7] – 2026-12-23
+
+### Improved – One cache for everything
+- **One place for all pictures:** every window now takes its game pictures from the same file, `store_pictures.db`, and no picture is loaded twice. The old folder `cover_cache` is taken over: each picture is copied and compared, and only then is the old file deleted. Nothing is downloaded again.
+- **There at once:** game list, Steam Family, wishlist, inventory, market prices, stock of the trading bot and mod versions are kept in `steam_cache.db`. After a start you see the last state with its age until Steam has answered. Games are started only with the fresh list, and before a sale Steam is asked again.
+- **One table for all caches:** each one shows entries, size and age, and can be refreshed or deleted there. *Refresh* never deletes anything. Sign-ins, cookies and keys are never kept in the cache.
+- **Your choice for pictures in advance:** only your own games, or the whole store with your own games first. The whole store is about 12 GB and starts only when you switch it on.
+
 ## [4.5.6] – 2026-12-23
 
 ### Fixed – Progress while folders move, and pop-ups in the right place

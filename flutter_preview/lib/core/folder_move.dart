@@ -72,7 +72,6 @@ const List<String> _dataDirs = ['accounts', 'collections_backup', 'stats_backups
 final RegExp _cacheFile = RegExp(
     '^(?:${[
       ...CacheDir.files,
-      'family.json',
       'workshop_details.json',
       'market_prices.json',
       'trade_stock.json',

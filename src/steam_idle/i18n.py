@@ -3370,6 +3370,12 @@ from .i18n_store_pictures import TEXTS as _STORE_PICTURES_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.5.7: everything Steam and GitHub said is kept for the next start, also in their own file (all 17 languages)
+from .i18n_kept import TEXTS as _KEPT_TEXTS  # noqa: E402
+
+for _lang, _texts in _KEPT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.2.6: moving every folder of the program, also in their own file (all 17 languages)
 from .i18n_folders import TEXTS as _FOLDERS_TEXTS  # noqa: E402
 

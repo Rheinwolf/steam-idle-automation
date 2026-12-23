@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, kept, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -84,6 +84,7 @@ class Snapshot:
     ach_line: str = ""        # counts of the achievements view, one line
     other_play: str = ""      # the game on another device that pauses the run
     total: EtaText = EtaText()   # all modes side by side
+    kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
@@ -321,6 +322,24 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         super()._load_library(then, silent=silent, achievements=achievements)
         if not was:
             self._emit("loading", True)
+        if self.games is None and not self.kept.games:
+            self._show_kept()
+
+    def _show_kept(self) -> None:
+        """v4.5.7: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
+        s, account = self.settings, self._account
+
+        def work() -> None:
+            found = kept.load_library(s)
+            if found.games:
+                self.post(lambda: show(found))
+
+        def show(found: kept.Library) -> None:
+            if self.games is None and account == self._account and not self.account_busy:
+                self.kept = found
+                self._emit("loading", self.loading)
+
+        threading.Thread(target=work, name="kept-library", daemon=True).start()
 
     def _load_failed(self, text: str) -> None:
         super()._load_failed(text)
@@ -630,7 +649,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         began = time.perf_counter()
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
-        games = (self.games or []) + self.demo
+        games = (self.kept.games if self.games is None else self.games) + self.demo
         if mode == ACHIEVEMENTS:
             view = build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
                                           ach is not None, self._session_totals, random_seed=self._seed)
@@ -649,7 +668,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             frozenset(self._schedule_paused & set(self.runners)),
             self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "",
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
-            time.perf_counter() - began)
+            0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began)
 
 
 class Live(QObject):

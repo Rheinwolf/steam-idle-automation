@@ -316,7 +316,12 @@ class InventoryClient extends MarketClient {
 /// The market desk with every inventory and the rules of this tab.
 class InventoryDesk extends MarketDesk {
   InventoryDesk(super.source, InventoryClient super.client,
-      {required super.pricesPath, required super.logPath, super.allowed, super.sleep});
+      {required super.pricesPath, required super.logPath, super.allowed, super.sleep, super.rules}) {
+    loaded = young('items'); // the list of the last time (v4.5.7)
+  }
+
+  @override
+  String get itemsOnShelf => 'items';
 
   List<InventorySource> sources = [];
   List<String> failed = []; // games whose inventory Steam did not hand out
@@ -354,38 +359,44 @@ class InventoryDesk extends MarketDesk {
 
   @override
   bool load() => run('load', () async {
-        final mine = own;
-        Future<void> rest() => pause(mine['inventory_load_pause']! as num);
         say(marketT('mk_loading'));
-        wallet = await patient(client.wallet);
-        final skip = marketAppIds(mine['inventory_skip_games']);
-        final all = await patient((client as InventoryClient).sources);
-        final wanted = [for (final s in all) if (!skip.contains(s.app)) s];
-        final closed = <String>[];
-        final found = <MarketItem>[];
-        total = wanted.length;
-        for (final (number, s) in wanted.indexed) {
-          if (number > 0) await rest();
-          say(marketT('inv_loading_game', {'name': s.name, 'n': number + 1, 'total': wanted.length}));
-          try {
-            found.addAll(await patient(() => client.inventory(rest, app: s.app, context: s.context, owner: s.name)));
-          } on MarketError catch (e) {
-            // one closed inventory must not hide the others; without a login or a line nothing works
-            if (const {'login', 'limit', 'offline'}.contains(e.code) || wanted.length == 1) rethrow;
-            closed.add(s.name);
-          }
-          done = number + 1;
-        }
-        // only now: a stopped or broken run leaves the old list as it was
-        sources = wanted;
-        failed = closed;
-        items = found..sort(MarketItem.byGameAndName);
-        loaded = true;
-        if (mine['inventory_autoprice'] == true) {
+        await readItems();
+        if (own['inventory_autoprice'] == true) {
           await askPrices([for (final i in items) if (i.marketable) i.marketKey]);
         }
         return summary();
       });
+
+  @override
+  Future<void> readItems() async {
+    final mine = own;
+    Future<void> rest() => pause(mine['inventory_load_pause']! as num);
+    wallet = await patient(client.wallet);
+    final skip = marketAppIds(mine['inventory_skip_games']);
+    final all = await patient((client as InventoryClient).sources);
+    final wanted = [for (final s in all) if (!skip.contains(s.app)) s];
+    final closed = <String>[];
+    final found = <MarketItem>[];
+    total = wanted.length;
+    for (final (number, s) in wanted.indexed) {
+      if (number > 0) await rest();
+      say(marketT('inv_loading_game', {'name': s.name, 'n': number + 1, 'total': wanted.length}));
+      try {
+        found.addAll(await patient(() => client.inventory(rest, app: s.app, context: s.context, owner: s.name)));
+      } on MarketError catch (e) {
+        // one closed inventory must not hide the others; without a login or a line nothing works
+        if (const {'login', 'limit', 'offline'}.contains(e.code) || wanted.length == 1) rethrow;
+        closed.add(s.name);
+      }
+      done = number + 1;
+    }
+    // only now: a stopped or broken run leaves the old list as it was
+    sources = wanted;
+    failed = closed;
+    items = found..sort(MarketItem.byGameAndName);
+    loaded = true;
+    keep(const ['items']);
+  }
 
   @override
   String summary() =>

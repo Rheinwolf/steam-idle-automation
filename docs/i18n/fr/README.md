@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 4.5.4 | Recherche de packs de jeux pas chers avec le prix par nouveau jeu, les jeux cochés vont ensemble dans le panier Steam | ✅ |
 | 4.5.5 | Steam Ladder dans le chasseur de classement : votre place dans le monde, la région et le pays, et qui vous dépasserez ensuite | ✅ |
 | 4.5.6 | Déplacement des dossiers : la barre avance tout le temps ; les fenêtres s'ouvrent là où est le programme ; journal des modifications complet hors ligne | ✅ |
+| 4.5.7 | Une seule réserve d'images pour toutes les fenêtres ; jeux, liste de souhaits, inventaire et prix visibles dès le démarrage ; tous les caches dans un tableau | ✅ |
 
 ## Communauté
 

@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, family, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
+               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, remote_details, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -84,6 +84,7 @@ class Engine(RankMixin):
         self.done = cfg.load_done()
         self.ach_done = cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
+        self.kept = kept.Library()        # v4.5.7: the library of the last time, only to be shown until Steam answers
         self.slot_pool = SteamSlotPool()
         self.runners: dict[str, Scheduler] = {}
         self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
@@ -365,7 +366,7 @@ class Engine(RankMixin):
             safe_store.forget(path)
         self.reload_settings()
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
-        self.games = None
+        self.games, self.kept = None, kept.Library()
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self.log(self.t("acc_external", name=active))
@@ -514,6 +515,7 @@ class Engine(RankMixin):
                 self.post(lambda: self._load_failed(text))
             else:
                 self.post(lambda: answer(games, targets, paid))
+                kept.save_library(s, games)
 
         def answer(games: list[Game], targets: Optional[dict], paid: Optional[frozenset[int]]) -> None:
             if paid is not None:
@@ -588,7 +590,7 @@ class Engine(RankMixin):
 
     def _loaded(self, fresh: list[Game], targets: Optional[dict], silent: bool) -> None:
         self.loading = False
-        self.games = self._merge(fresh)
+        self.games, self.kept = self._merge(fresh), kept.Library()
         self._refund_guard(self.games, not silent)
         if targets is None:
             price_target.clear()

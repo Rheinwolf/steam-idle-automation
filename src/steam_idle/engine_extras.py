@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, config as cfg, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, config as cfg, kept, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
@@ -45,6 +45,7 @@ class WishResult:
     items: list = field(default_factory=list)
     deals: list = field(default_factory=list)
     error: str = ""
+    fetched: float = 0.0        # when Steam said so, 0 = just now
 
 
 class CardRun:
@@ -299,6 +300,12 @@ class ExtrasMixin:
         if wishlist.is_due(self._wish_last, hours):
             self.check_wishlist()
 
+    def kept_wishlist(self) -> Optional[WishResult]:
+        """The wishlist as it was last time (v4.5.7), to be shown before Steam is asked. Not for the window's thread."""
+        s = self.settings
+        found = kept.load_wishlist(kept.owner(s))
+        return WishResult(wishlist.sort_items(found.items), fetched=found.fetched) if found.items else None
+
     def check_wishlist(self, manual: bool = False) -> None:
         """Wishlist with today's prices; every new deal is reported once."""
         if self._wish_busy:
@@ -320,6 +327,7 @@ class ExtrasMixin:
                 return WishResult(error=t("wish_error" if wish is None else "wish_empty"))
             items = wishlist.sort_items(wishlist.merge(wish, wishlist.fetch_prices([w.appid for w in wish], country,
                                                                                    language)))
+            kept.save_wishlist(steam_id, items)
             deals, reported = wishlist.new_deals(items, wishlist.load_alerts(alerts), *limits)
             wishlist.save_alerts(alerts, reported, time.time())
             return WishResult(items, deals)
