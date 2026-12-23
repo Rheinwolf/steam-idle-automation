@@ -745,7 +745,7 @@ void main() {
       expect(find.text('Erledigt-Listen zurücksetzen'), findsOneWidget);
       expect(find.text('Session prüfen'), findsOneWidget);
       expect(find.textContaining('Aktiver Modus:'), findsOneWidget);
-      expect(find.textContaining('Aktueller Datenordner:'), findsOneWidget);
+      expect(find.byKey(const ValueKey('fold_now_data')), findsOneWidget); // v4.2.6: card "folders"
       await tester.ensureVisible(find.text('Vorteile & Nachteile'));
       await tester.tap(find.text('Vorteile & Nachteile'));
       await tester.pump(const Duration(milliseconds: 250));
