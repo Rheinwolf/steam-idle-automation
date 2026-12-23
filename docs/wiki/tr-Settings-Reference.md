@@ -363,6 +363,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (3.7.4) |
+| `catalog_memory` | `auto` | Steam kataloğunun ne kadarı RAM'de durur: `full` = her şey, `part` = yalnızca etkin kısım, `auto` = takılı RAM'e göre (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: bu kadar GB'tan itibaren her şey RAM'de (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: tüm verileri RAM'de kalan uygulamalar (500–400000) |
 | `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (3.7.4) |
 | `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam profil kontrolünün kapsadığı oyunlar: `library` = yalnızca kütüphanen, `catalog` = önce kütüphanen, sonra Steam kataloğunun geri kalanı (önerilen); yanıtlar `cache_refresh` ne derse desin en az 7 gün taze kalır (3.8.9) |

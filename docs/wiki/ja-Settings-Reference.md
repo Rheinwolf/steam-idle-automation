@@ -363,6 +363,9 @@
 | キー | 初期値 | 意味 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`、`memory` = メモリのみ（起動のたびに作り直し）(3.7.4) |
+| `catalog_memory` | `auto` | Steam カタログをどれだけ RAM に置くか: `full` = すべて、`part` = 使用中の部分だけ、`auto` = 搭載 RAM に応じて (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: この GB 数以上ならすべて RAM に置く (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 全データを RAM に残すアプリの数 (500–400000) |
 | `cache_refresh` | `{}` | キャッシュごとの更新ルール: `auto`、`never`、または完成後に N `minutes`/`hours`/`days` ごと。下限 60 分（カタログ、プロフィール確認、Free Packages）または 15 分 (3.7.4) |
 | `catalog_prices` | `false` | カタログ内の全有料アプリの現在価格と過去最安値を保存、最大 1 日 1 回 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam プロフィールチェックの範囲: `library` = ライブラリのみ、`catalog` = ライブラリの後に Steam カタログの残り（推奨）。回答は `cache_refresh` に関係なく最低7日間有効 (3.8.9) |

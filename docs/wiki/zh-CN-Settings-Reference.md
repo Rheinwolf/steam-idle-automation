@@ -363,6 +363,9 @@
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 仅内存，每次启动重新构建 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 目录有多少放在内存中：`full` = 全部，`part` = 仅活动部分，`auto` = 按已安装的内存 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`：内存达到此 GB 数时全部放入内存 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`：完整数据保留在内存中的应用数 (500–400000) |
 | `cache_refresh` | `{}` | 每个缓存的刷新规则：`auto`、`never` 或完成后每 N `minutes`/`hours`/`days`；下限 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟 (3.7.4) |
 | `catalog_prices` | `false` | 保存目录中每个付费应用的当前价格和史低价格，每天最多一次 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 个人资料检查覆盖哪些游戏: `library` = 仅你的库，`catalog` = 先你的库，再 Steam 目录其余部分（推荐）；无论 `cache_refresh` 如何，答案至少 7 天内保持新鲜 (3.8.9) |

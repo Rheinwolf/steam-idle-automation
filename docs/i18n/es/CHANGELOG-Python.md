@@ -4,6 +4,17 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.4.5] – 2026-12-23
+
+### Mejorado – Una cuarta parte de la memoria
+- **Mucha menos RAM:** con todo el catálogo de Steam (317.000 apps) la ventana ocupaba 1.393 MB, ahora 331 MB (medido en Linux).
+- **Tú eliges:** en «Caché y catálogo de Steam» hay *Automático*, *Todo en la RAM* y *Solo la parte activa* (210 MB en la misma prueba). *Automático* lo guarda todo a partir de 24 GB de RAM instalada; el límite y el número de apps que quedan se pueden ajustar. Con *Solo la parte activa*, una búsqueda con filtros en la tienda tarda unos segundos.
+- **Procesos de juego más ligeros:** el pequeño proceso de cada juego ya no carga los ajustes. Con 32 juegos a la vez se nota.
+- **Pruebas:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corregido
+- **Ventana nueva y modo servidor:** al responder «Sí» para terminar un modo servidor en marcha solo se afirmaba que había terminado. Ahora termina de verdad.
+
 ## [4.4.4] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

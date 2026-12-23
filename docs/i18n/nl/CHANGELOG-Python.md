@@ -4,6 +4,17 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Een kwart van het geheugen
+- **Veel minder RAM:** met de hele Steam-catalogus (317.000 apps) gebruikte het venster 1.393 MB, nu 331 MB (gemeten op Linux).
+- **Jij kiest:** onder ‘Cache en Steam-catalogus’ staan *Automatisch*, *Alles in het RAM* en *Alleen het actieve deel* (210 MB in dezelfde test). *Automatisch* houdt alles vast vanaf 24 GB ingebouwd RAM; de grens en het aantal apps dat blijft zijn instelbaar. Met *Alleen het actieve deel* duurt zoeken met filters in de winkel een paar seconden.
+- **Lichtere spelprocessen:** het kleine proces van elk spel laadt de instellingen niet meer. Bij 32 spellen tegelijk telt dat op.
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Opgelost
+- **Nieuw venster en servermodus:** wie een lopende servermodus met “Ja” wilde beëindigen, kreeg alleen de melding dat die beëindigd was. Nu stopt hij echt.
+
 ## [4.4.4] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

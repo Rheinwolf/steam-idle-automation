@@ -363,6 +363,9 @@
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 目錄有多少放在記憶體中：`full` = 全部，`part` = 僅使用中的部分，`auto` = 依安裝的記憶體 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`：記憶體達到此 GB 數時全部放入記憶體 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`：完整資料保留在記憶體中的應用程式數 (500–400000) |
 | `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
 | `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (3.8.9) |

@@ -363,6 +363,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
+| `catalog_memory` | `auto` | hoeveel van de Steam-catalogus in het RAM staat: `full` = alles, `part` = alleen het actieve deel, `auto` = afhankelijk van het RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: alles in het RAM vanaf dit aantal GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps waarvan alle gegevens in het RAM blijven (500–400000) |
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
 | `profile_scan_scope` | `catalog` | welke games de Steam-profielcontrole dekt: `library` = alleen je bibliotheek, `catalog` = eerst je bibliotheek, dan de rest van de Steam-catalogus (aanbevolen); de antwoorden blijven minstens 7 dagen vers, wat `cache_refresh` ook zegt (3.8.9) |

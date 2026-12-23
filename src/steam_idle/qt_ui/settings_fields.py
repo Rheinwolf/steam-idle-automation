@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
 from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -904,8 +904,16 @@ GROUPS: tuple[Group, ...] = (
         Section("cache_sec_catalog", (
             switch("catalog_cache"),
             Part("catalog", ("catalog_title", "catalog_update_btn", "catalog_rebuild_btn")),
+            choice("catalog_memory", _pairs("cmem_", catalog_part.MODES), "cmem_title", "cmem_hint"),
+            Note(catalog_part.now_text),
             switch("catalog_prices", hint="catalog_prices_hint"),
         )),
+        Section(items=(
+            number("catalog_memory_auto_gb", catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, 2, "cmem_auto_gb",
+                   needs=lambda s: s.catalog_memory == catalog_part.AUTO),
+            number("catalog_memory_entries", catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, 500, "cmem_entries",
+                   needs=lambda s: s.catalog_memory != catalog_part.FULL),
+        ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
                    needs=on("ach_count_steam")),

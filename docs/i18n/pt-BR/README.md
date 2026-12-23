@@ -318,6 +318,7 @@ steam-idle serve playtime
 | 4.4.2 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
 | 4.4.3 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
 | 4.4.4 | Caçador de ranking também na janela clássica, um único tempo de jogo total em todo lugar, o limite do Steam explicado no seu idioma | ✅ |
+| 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
 
 ## Comunidade
 

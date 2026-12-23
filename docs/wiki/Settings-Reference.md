@@ -363,6 +363,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | Key | Default | Meaning |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |
+| `catalog_memory` | `auto` | how much of the Steam catalog lies in RAM: `full` = everything, `part` = only the active part, `auto` = depends on the built-in RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: everything in RAM from this many GB on (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps whose full data stays in RAM (500–400000) |
 | `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
 | `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
 | `profile_scan_scope` | `catalog` | which games the Steam-profile check covers: `library` = only your library, `catalog` = your library, then the rest of the Steam catalog (recommended); its answers stay fresh at least 7 days whatever `cache_refresh` says (3.8.9) |

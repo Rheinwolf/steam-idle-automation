@@ -3632,3 +3632,9 @@ from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
 
 for _lang, _texts in _CLAIM_REASON_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MEMORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

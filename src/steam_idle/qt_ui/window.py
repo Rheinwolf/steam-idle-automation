@@ -37,7 +37,7 @@ from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
-from .stop_buttons import StopButtons
+from .stop_buttons import StopButtons, end_server
 from .store_page import StorePage
 from .tables import ListTable
 from .updates import Updates

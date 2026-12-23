@@ -4,6 +4,17 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.4.5] – 2026-12-23
+
+### İyileştirildi – Belleğin dörtte biri
+- **Çok daha az RAM:** tüm Steam kataloğuyla (317.000 uygulama) pencere 1.393 MB kullanıyordu, şimdi 331 MB (Linux'ta ölçüldü).
+- **Seçim sizin:** “Önbellek ve Steam kataloğu” altında *Otomatik*, *Her şey RAM'de* ve *Yalnızca etkin kısım* (aynı testte 210 MB) var. *Otomatik*, 24 GB takılı RAM'den itibaren her şeyi tutar; sınır ve kalan uygulama sayısı ayarlanabilir. *Yalnızca etkin kısım* ile filtreli mağaza araması birkaç saniye sürer.
+- **Daha hafif oyun süreçleri:** her oyunun küçük süreci artık ayarları yüklemez. Aynı anda 32 oyunda bu birikir.
+- **Testler:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Düzeltildi
+- **Yeni pencere ve sunucu modu:** çalışan sunucu modunu bitirmek için “Evet” denince yalnızca bittiği yazılıyordu. Artık gerçekten bitiyor.
+
 ## [4.4.4] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

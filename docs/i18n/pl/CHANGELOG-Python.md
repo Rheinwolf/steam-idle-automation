@@ -4,6 +4,17 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.4.5] – 2026-12-23
+
+### Ulepszone – Jedna czwarta pamięci
+- **Dużo mniej RAM:** z całym katalogiem Steam (317 000 aplikacji) okno zajmowało 1393 MB, teraz 331 MB (zmierzone w Linuksie).
+- **Ty wybierasz:** w „Pamięć podręczna i katalog Steam” są *Automatycznie*, *Wszystko w RAM* i *Tylko aktywna część* (210 MB w tym samym teście). *Automatycznie* trzyma wszystko od 24 GB RAM; granicę i liczbę aplikacji, które zostają, można ustawić. Przy *Tylko aktywna część* wyszukiwanie w sklepie z filtrami trwa kilka sekund.
+- **Lżejsze procesy gier:** mały proces każdej gry nie wczytuje już ustawień. Przy 32 grach naraz to się sumuje.
+- **Testy:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Naprawiono
+- **Nowe okno i tryb serwera:** odpowiedź „Tak” na pytanie o zakończenie działającego trybu serwera dawała tylko komunikat, że się zakończył. Teraz naprawdę się kończy.
+
 ## [4.4.4] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -32,7 +32,7 @@ import sqlite3
 import threading
 import time
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Callable, Iterable, Iterator, Optional
 
 from . import give_way
 from .readable_json import natural_key
@@ -41,11 +41,15 @@ DB_NAME = "steam_cache.db"
 SCHEMA_VERSION = 1
 SPLIT_MIN = 32            # maps with more entries are stored one entry per row
 BUSY_TIMEOUT_MS = 10000
+# v4.4.5: only documents up to this size keep their written text in RAM to find changed rows. The whole
+# Steam catalog (317,000 rows) took several hundred MB that way; big ones are compared with the file.
+KEEP_ROWS = 5000
+PAGE_ROWS = 1000          # rows read at once by iter_map
 GENTLE_ROWS = 400         # a gentle load pauses for a millisecond after this many rows
 
 _lock = threading.RLock()
 _conns: dict[str, sqlite3.Connection] = {}
-_rows: dict[tuple[str, str], dict[tuple[str, str], str]] = {}   # last written text per row
+_rows: dict[tuple[str, str], dict[tuple[str, str], str]] = {}   # last written text per row (small documents)
 _memory_only = False
 
 
@@ -296,7 +300,7 @@ def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
         return _load_gently(reader, folder, doc, default)
     with _lock:
         rows = conn.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key", (doc,)).fetchall()
-        _rows[(_folder_key(folder), doc)] = {(p, k): v for p, k, v in rows}
+        _remember(folder, doc, {(p, k): v for p, k, v in rows} if len(rows) <= KEEP_ROWS else {}, len(rows))
         try:
             return _rows_to_doc(rows)
         except ValueError:
@@ -305,11 +309,17 @@ def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
 
 def _load_gently(reader: sqlite3.Connection, folder: Path, doc: str, default: Any) -> Any:
     texts: dict[tuple[str, str], str] = {}
+    count = 0
 
     def rows():
+        nonlocal count
         for part, key, value in reader.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key",
                                                (doc,)):
-            texts[(part, key)] = value
+            count += 1
+            if count <= KEEP_ROWS:
+                texts[(part, key)] = value
+            elif texts:
+                texts.clear()
             yield part, key, value
 
     try:
@@ -319,8 +329,68 @@ def _load_gently(reader: sqlite3.Connection, folder: Path, doc: str, default: An
     finally:
         reader.close()
     with _lock:
-        _rows.setdefault((_folder_key(folder), doc), texts)   # a save meanwhile knows better
+        if (_folder_key(folder), doc) not in _rows:   # a save meanwhile knows better
+            _remember(folder, doc, texts, count)
     return result
+
+
+def _remember(folder: Path, doc: str, texts: dict[tuple[str, str], str], count: int) -> None:
+    """Keep the written text of a small document; a big one is read from the file when it is saved."""
+    key = (_folder_key(folder), doc)
+    if count <= KEEP_ROWS:
+        _rows[key] = texts
+    else:
+        _rows.pop(key, None)
+
+
+def _is_map(conn: sqlite3.Connection, doc: str, part: str) -> bool:
+    row = conn.execute("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", (doc, part)).fetchone()
+    return row is not None and json.loads(row[0]) == {"__map__": True}
+
+
+def iter_map(path: Path, part: str) -> Iterator[tuple[str, str]]:
+    """v4.4.5: ``(key, JSON text)`` of a big map, page by page: nobody waits long for the lock and
+    never more than a page lies in memory. A map that is still small comes at once."""
+    folder, doc = _split(path)
+    with _lock:
+        split = _is_map(_connect(folder), doc, part)
+    if not split:   # one row, nothing at all, or a JSON file from before v3.7.4
+        raw = load(path, {})
+        entries = raw.get(part) if isinstance(raw, dict) else None
+        yield from ((k, _dumps(v)) for k, v in (entries.items() if isinstance(entries, dict) else ()))
+        return
+    last = ""
+    while True:
+        with _lock:
+            rows = _connect(folder).execute(
+                "SELECT key, value FROM docs WHERE doc=? AND part=? AND key>? ORDER BY key LIMIT ?",
+                (doc, part, last, PAGE_ROWS)).fetchall()
+        yield from rows
+        if len(rows) < PAGE_ROWS:
+            return
+        last = rows[-1][0]
+
+
+def load_map(path: Path, part: str, make: Callable[[Any], Any], *, key_of: Callable[[str], Any] = str,
+             gentle: bool = False) -> tuple[dict, dict]:
+    """v4.4.5: a big map row by row: ``(the other top-level values, {key_of(key): make(value)})``.
+
+    :func:`load` builds the whole document first. For the Steam catalog that was a million
+    small objects which were thrown away again right after, and Python kept their RAM.
+    ``make`` returns ``None`` to leave an entry out. The entries come in the order of the file.
+    """
+    folder, doc = _split(path)
+    out: dict[Any, Any] = {}
+    for count, (key, text) in enumerate(iter_map(path, part), 1):
+        if gentle:
+            _breathe(count)
+        made = make(json.loads(text))
+        if made is not None:
+            out[key_of(key)] = made
+    with _lock:
+        head = {key: json.loads(text) for key, text in _connect(folder).execute(
+            "SELECT key, value FROM docs WHERE doc=? AND part='' AND key<>?", (doc, part))}
+    return head, out
 
 
 def load_entries(path: Path, part: str, keys: Iterable[Any]) -> dict[str, Any]:
@@ -369,11 +439,16 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
     key = (_folder_key(folder), doc)
     new = _doc_rows(payload) if new is None else new
     old = _rows.get(key)
-    if old is None:
-        old = {(p, k): v for p, k, v in
-               conn.execute("SELECT part, key, value FROM docs WHERE doc=?", (doc,)).fetchall()}
-    gone = [(doc, p, k) for (p, k) in old if (p, k) not in new]
-    changed = [(doc, p, k, v) for (p, k), v in new.items() if old.get((p, k)) != v]
+    rows = ((p, k, v) for (p, k), v in old.items()) if old is not None else \
+        conn.execute("SELECT part, key, value FROM docs WHERE doc=?", (doc,))
+    gone, same = [], set()
+    for p, k, v in rows:   # one row at a time: the old text of a big document never lies in RAM (v4.4.5)
+        text = new.get((p, k))
+        if text is None:
+            gone.append((doc, p, k))
+        elif text == v:
+            same.add((p, k))
+    changed = [(doc, p, k, v) for (p, k), v in new.items() if (p, k) not in same]
     conn.execute("BEGIN IMMEDIATE")
     try:
         if gone:
@@ -386,18 +461,20 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
         conn.execute("ROLLBACK")
         _rows.pop(key, None)
         raise
-    _rows[key] = new
+    _remember(folder, doc, new, len(new))
     _checkpoint(conn, "PASSIVE")
     return len(gone) + len(changed)
 
 
-def save_entries(path: Path, part: str, entries: dict[Any, Any]) -> bool:
+def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[dict[str, Any]] = None) -> bool:
     """v4.2.7: write only these ``entries`` of the big map ``part``; everything else stays (Flutter: saveEntries).
 
+    ``head`` (v4.4.5): plain top-level values to write along with them, in the same step.
     False when the document is not stored that way (missing or still small): then :func:`save` all of it.
     """
     folder, doc = _split(path)
     rows = {(part, str(k)): _dumps(v) for k, v in entries.items()}
+    rows.update({("", str(k)): _dumps(v) for k, v in (head or {}).items()})
     try:
         with _lock:
             conn = _connect(folder)
@@ -416,6 +493,7 @@ def save_entries(path: Path, part: str, entries: dict[Any, Any]) -> bool:
             known = _rows.get((_folder_key(folder), doc))
             if known is not None:
                 known.update(rows)
+                _remember(folder, doc, known, len(known))
             _checkpoint(conn, "PASSIVE")
             return True
     except sqlite3.Error as exc:

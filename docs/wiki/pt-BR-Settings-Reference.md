@@ -363,6 +363,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | Chave | Padrão | Significado |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = só memória, reconstruído a cada início (3.7.4) |
+| `catalog_memory` | `auto` | quanto do catálogo da Steam fica na RAM: `full` = tudo, `part` = só a parte ativa, `auto` = conforme a RAM instalada (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: tudo na RAM a partir destes GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: apps cujos dados completos ficam na RAM (500–400000) |
 | `cache_refresh` | `{}` | regra de atualização por cache: `auto`, `never` ou a cada N `minutes`/`hours`/`days` quando completo; mínimo 60 min (catálogo, verificação do perfil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar o preço atual e o menor histórico de cada app pago do catálogo, no máximo uma vez por dia (3.7.4) |
 | `profile_scan_scope` | `catalog` | quais jogos a verificação do perfil da Steam cobre: `library` = só sua biblioteca, `catalog` = sua biblioteca, depois o resto do catálogo da Steam (recomendado); as respostas valem pelo menos 7 dias, seja o que for que `cache_refresh` diga (3.8.9) |

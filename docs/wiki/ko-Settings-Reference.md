@@ -363,6 +363,9 @@
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = 메모리만, 시작할 때마다 새로 만듦 (3.7.4) |
+| `catalog_memory` | `auto` | Steam 카탈로그를 RAM에 얼마나 둘지: `full` = 모두, `part` = 사용 중인 부분만, `auto` = 설치된 RAM에 따라 (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: 이 GB 이상이면 모두 RAM에 보관 (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: 전체 데이터를 RAM에 두는 앱 수 (500–400000) |
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 | `profile_scan_scope` | `catalog` | Steam 프로필 확인 범위: `library` = 내 라이브러리만, `catalog` = 내 라이브러리 다음 Steam 카탈로그 나머지(권장). 답은 `cache_refresh` 와 관계없이 최소 7일 동안 유효 (3.8.9) |

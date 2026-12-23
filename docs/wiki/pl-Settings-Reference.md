@@ -363,6 +363,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = tylko RAM, odbudowywane po każdym starcie (3.7.4) |
+| `catalog_memory` | `auto` | ile katalogu Steam leży w RAM: `full` = wszystko, `part` = tylko aktywna część, `auto` = zależnie od ilości RAM (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: wszystko w RAM od tylu GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: aplikacje, których pełne dane zostają w RAM (500–400000) |
 | `cache_refresh` | `{}` | reguła odświeżania dla każdej pamięci: `auto`, `never` lub co N `minutes`/`hours`/`days` po skompletowaniu; dolna granica 60 min (katalog, sprawdzanie profilu, Free Packages) lub 15 min (3.7.4) |
 | `catalog_prices` | `false` | zapisywanie aktualnej i historycznie najniższej ceny każdej płatnej aplikacji z katalogu, najwyżej raz dziennie (3.7.4) |
 | `profile_scan_scope` | `catalog` | które gry obejmuje sprawdzanie profilu Steam: `library` = tylko twoja biblioteka, `catalog` = najpierw biblioteka, potem reszta katalogu Steam (zalecane); odpowiedzi są aktualne co najmniej 7 dni, niezależnie od `cache_refresh` (3.8.9) |
