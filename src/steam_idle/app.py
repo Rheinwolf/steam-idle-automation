@@ -8149,10 +8149,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _renew_login_early(self) -> None:
         """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
-        if (self._login_active or self._account_busy or not cfg.LOGIN_PROFILE_DIR.is_dir()
-                or not self._early_renewal.due(self.settings.free_steam_login_secure)):
+        if self._login_active or self._account_busy:
             return
-        self._restore_login_from_profile(renew=True, early=True)
+        if self._early_renewal.due(self.settings.free_steam_login_secure):
+            self._restore_login_from_profile(renew=True, early=True)
 
     def _restore_login_from_profile(self, renew: bool = False, early: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.

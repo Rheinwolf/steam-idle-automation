@@ -243,7 +243,6 @@ class WindowTests(unittest.TestCase):
     def test_a_running_claimer_takes_the_early_renewal_over(self) -> None:
         app, mod = self.app, self.mod
         old = cookie(3600)
-        cfg.LOGIN_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         app.settings.free_steam_login_secure = old
         app._free_run_session = mod.SteamWebSession("sid", old)
         app.pipeline_active = True
