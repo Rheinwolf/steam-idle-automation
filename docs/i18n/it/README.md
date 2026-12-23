@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 4.2.5 | Il tempo di gioco viene contato una sola volta: ore giuste dopo aggiornamento, stop e pausa | ✅ |
 | 4.2.6 | Tutte le cartelle in una panoramica: ognuna in un posto suo, copiata e confrontata in sicurezza | ✅ |
 | 4.2.7 | I nuovi pacchetti gratuiti arrivano in diretta dall'elenco delle modifiche di Steam e passano in testa alla coda | ✅ |
+| 4.2.8 | Gli aggiornamenti possono annunciarsi via push invece di essere cercati; l'orario fisso di ricerca non c'è più | ✅ |
 
 ## Comunità
 

@@ -61,6 +61,8 @@ Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `c
 
 **4.1.4 – Updatevenster met het hele wijzigingslogboek:** Geen lege update meer: een nieuwe release staat 10 tot 30 minuten eerder op GitHub dan de Windows-bestanden. In die tijd kon het programma alleen de downloadpagina aanbieden. Nu neemt het de nieuwste voltooide versie, meldt dat er een nog nieuwere wordt gebouwd en kijkt vanzelf opnieuw. Groot venster met alle versies: eerst alle versies sinds die van jou, daaronder de oudere, met een zoekveld. Het opent ook zonder update (Instellingen, ‘Wijzigingen’). In jouw taal: de tekst komt uit de vertaalde logboeken op GitHub, in het Engels waar een vertaling ontbreekt. Hij blijft in de cachemap en is offline leesbaar.
 
+**4.2.8 – Updates melden zich (push):** **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres. **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat. **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
+
 ## Verwijderen
 
 Windows: *Instellingen → Apps → Steam Idle Automation (…) → Verwijderen*. Instellingen en voortgang in `Documenten/Steam Idle Automation` blijven; verwijder die map handmatig als je alles weg wilt.

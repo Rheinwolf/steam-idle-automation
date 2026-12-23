@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 4.2.5 | Le temps de jeu n'est compté qu'une fois : heures justes après une mise à jour, un arrêt ou une pause | ✅ |
 | 4.2.6 | Tous les dossiers dans une vue d'ensemble : chacun à son propre emplacement, copié et comparé en sécurité | ✅ |
 | 4.2.7 | Les nouveaux paquets gratuits arrivent en direct de la liste des changements de Steam et passent en tête de la file | ✅ |
+| 4.2.8 | Les mises à jour peuvent s'annoncer par push au lieu d'être cherchées ; l'heure de recherche fixe a disparu | ✅ |
 
 ## Communauté
 

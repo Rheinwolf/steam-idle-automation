@@ -61,6 +61,8 @@ Cada programa procura uma versão nova ao abrir (dá para desligar: `check_updat
 
 **4.1.4 – Janela de atualização com todo o registro de alterações:** Chega de atualização vazia: uma nova versão fica no GitHub de 10 a 30 minutos antes dos arquivos para Windows. Nesse tempo o programa só podia oferecer a página de download. Agora ele usa a última versão pronta, avisa que uma mais nova está sendo gerada e verifica de novo sozinho. Janela grande com todas as versões: primeiro todas as versões desde a sua, abaixo as mais antigas, com busca. Ela também abre sem atualização (Configurações, "Registro de alterações"). No seu idioma: o texto vem dos registros traduzidos no GitHub, em inglês onde falta tradução. Ele fica na pasta de cache e pode ser lido offline.
 
+**4.2.8 – As atualizações avisam (push):** **Ser avisado em vez de perguntar:** nova opção em *Configurações → Atualizações → Durante a execução*: “Assim que sair uma versão (push)”. O programa mantém uma linha aberta com o serviço gratuito ntfy.sh e é avisado assim que uma versão fica pronta. Ele continua olhando, baixando e verificando tudo no GitHub, e olha sozinho uma vez por dia caso uma mensagem se perca. Fica desligado até você escolher, porque o ntfy.sh vê o seu endereço IP. **A cada 5 minutos quer dizer a cada 5 minutos:** o horário fixo com dia, hora e minuto acabou. Se você o tinha escolhido, agora vale o intervalo ao lado. **Só o que conta:** a janela clássica esconde as opções de atualização sem efeito com a sua escolha.
+
 ## Desinstalar
 
 Windows: *Configurações → Aplicativos → Steam Idle Automation (…) → Desinstalar*. Configurações e progresso em `Documentos/Steam Idle Automation` continuam lá; apague a pasta manualmente se quiser remover tudo.

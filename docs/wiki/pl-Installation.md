@@ -61,6 +61,8 @@ Każdy program przy starcie szuka nowszego wydania (można wyłączyć: `check_u
 
 **4.1.4 – Okno aktualizacji z całą listą zmian:** Koniec z pustą aktualizacją: nowe wydanie jest na GitHubie 10 do 30 minut wcześniej niż jego pliki dla Windows. W tym czasie program mógł zaproponować tylko stronę pobierania. Teraz bierze najnowszą gotową wersję, informuje, że budowana jest jeszcze nowsza, i sam sprawdza ponownie. Duże okno ze wszystkimi wersjami: najpierw wszystkie wersje od twojej, niżej starsze, z wyszukiwaniem. Otwiera się też bez aktualizacji (Ustawienia, „Lista zmian”). W twoim języku: tekst pochodzi z przetłumaczonych list zmian na GitHubie, po angielsku tam, gdzie brakuje tłumaczenia. Zostaje w folderze pamięci podręcznej i można go czytać offline.
 
+**4.2.8 – Aktualizacje same się zgłaszają (push):** **Powiadomienie zamiast pytania:** nowy wybór w *Ustawienia → Aktualizacje → W trakcie działania*: „Gdy tylko pojawi się wersja (push)”. Program utrzymuje otwarte połączenie z bezpłatną usługą ntfy.sh i dowiaduje się, gdy wersja jest gotowa. Nadal sam sprawdza, pobiera i weryfikuje wszystko na GitHubie, a raz dziennie zagląda tam na wypadek zgubionej wiadomości. Wyłączone, dopóki tego nie wybierzesz, bo ntfy.sh widzi twój adres IP. **Co 5 minut znaczy co 5 minut:** stała godzina z dniem, godziną i minutą zniknęła. Jeśli była wybrana, działa teraz odstęp ustawiony obok. **Tylko to, co ma znaczenie:** klasyczne okno ukrywa opcje aktualizacji, które przy twoim wyborze nic nie dają.
+
 ## Odinstalowanie
 
 Windows: *Ustawienia → Aplikacje → Steam Idle Automation (…) → Odinstaluj*. Ustawienia i postęp w `Dokumenty/Steam Idle Automation` zostają; usuń ten folder ręcznie, jeśli chcesz usunąć wszystko.

@@ -116,7 +116,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.2.7';
+const String kAppVersion = '4.2.8';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1514,7 +1514,9 @@ class _PreviewShellState extends State<PreviewShell>
     if (!mounted || _disposed || _closingForUpdate || watch == null || auto == null) return;
     auto.see(_windowFocused);
     final mode = _updateOpts['update_mode'], idle = !(_updateChecking || _updateDownloading || _swappingFiles);
-    if (idle && (mode != kUpdateOff || _checkUpdates) && watch.due(_updateOpts)) {
+    final looking = mode != kUpdateOff || _checkUpdates;
+    watch.listen(_updateOpts, looking: looking, current: kAppVersion);
+    if (idle && looking && watch.due(_updateOpts)) {
       unawaited(_checkForUpdates(manual: false));
       return;
     }
@@ -3322,6 +3324,7 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     _updateTimer?.cancel();
+    _updateWatch?.line.want(false);
     _updateNotice.dispose();
     _setupTimer?.cancel();
     _setupLive.close();

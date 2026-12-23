@@ -53,12 +53,11 @@ BUILD_HOURS = 6                 # a version without its files after this time is
 OPTIONS = {
     "update_unfinished": PREVIOUS,      # take the newest finished one | wait | take it as soon as our file is there
     "update_check_start": True,         # look right after the start
-    "update_check_plan": "every",       # v4.2.0 (update_watch): every ... | clock = at a fixed time
+    "update_check_plan": "every",       # v4.2.0 (update_watch): every ... | push = when told (update_push)
     "update_check_every": 6,
     "update_check_unit": "hours",       # minutes | hours | days | weeks | months
-    "update_check_day": "any",          # clock: any | mon ... sun
-    "update_check_hour": 3,
-    "update_check_minute": 0,
+    "update_push_rest_hours": 24,       # v4.2.8, push: look this often anyway
+    "update_push_spread_seconds": 30,   # push: up to this long after the message, so not everybody comes at once
     "update_pending_minutes": 15,       # ... and this often while a new version is being built
     "update_log_language": "",          # change log: "" = language of the program
     "update_log_others": False,         # change log: also the other program and the phone app
@@ -79,15 +78,14 @@ OPTIONS = {
 CHOICES = {
     "update_unfinished": UNFINISHED,
     "update_mode": ("off", "load", "auto"),
-    "update_check_plan": ("every", "clock"),
+    "update_check_plan": ("every", "push"),
     "update_check_unit": ("minutes", "hours", "days", "weeks", "months"),
-    "update_check_day": ("any", "mon", "tue", "wed", "thu", "fri", "sat", "sun"),
     "update_install_when": ("unused", "away", "no_games", "start", "now"),
 }
 LIMITS = {
     "update_check_every": (1, 999),
-    "update_check_hour": (0, 23),
-    "update_check_minute": (0, 59),
+    "update_push_rest_hours": (1, 168),
+    "update_push_spread_seconds": (0, 600),
     "update_pending_minutes": (5, 240),
     "update_quiet_minutes": (1, 240),
     "update_hours_from": (0, 23),
