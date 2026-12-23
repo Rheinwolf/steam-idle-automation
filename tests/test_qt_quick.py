@@ -99,7 +99,7 @@ class LiveRowsTest(WindowCase):
     def check(self):
         table, rows = self.page.table, self.page.model.rows()
         first, last = table.rowAt(1) + 1, table.rowAt(table.viewport().height() - 1) - 1
-        self.assertGreater(last - first, 6)
+        self.assertGreater(last - first, 3)        # the screen of the Windows machines at GitHub is small
         for row in range(first, last):
             self.assertEqual(self.is_green(row), rows[row].state == "running", (row, rows[row].state))
 
