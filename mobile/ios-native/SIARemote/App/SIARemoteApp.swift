@@ -9,6 +9,7 @@ struct SIARemoteApp: App {
     init() {
         L10n.setUp()
         Background.register()
+        LiveKeeper.hook()
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
     }
 
@@ -34,6 +35,16 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound])
+    }
+
+    /// A tap on a notification opens the page it is about.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let link = (response.notification.request.content.userInfo["route"] as? String).flatMap(URL.init(string:))
+        Task { @MainActor in
+            if let link { AppModel.running?.follow(link) }
+            completionHandler()
+        }
     }
 }
 

@@ -282,3 +282,52 @@ login_finishing	Approved. The PC is signing in …
 login_done	Done, “%1$s” is signed in to Steam again.
 login_offline	The PC cannot reach Steam right now and keeps trying.
 login_noapp	The Steam app did not open. Install it, sign in there and tap again.
+lv_title	Lock screen and Dynamic Island
+lv_on	Show a Live Activity while the PC is running
+lv_button	Stop button
+lv_clock	Running clock of the next game
+lv_hint	It starts when you look into the app and stays for up to eight hours. The clock counts by itself; the other numbers follow when iOS lets the app check, usually a few times an hour.
+lv_sentence	%1$s is at %2$d percent, %3$d of %4$d games are finished.
+lv_left	About %1$s left.
+lv_nothing	Nothing is running right now.
+lv_stop	Stop everything
+lv_old	As of %1$s
+ios_haptic_strength	Strength of the vibration
+w_title	Progress
+w_text	How far your PC is and which games are running.
+w_choice	What to show
+w_covers	Show covers
+w_open_once	Open the app once to fill the widget.
+w_no_group	Home screen widgets stay empty on this phone: this copy of the app was signed without a shared folder. The Live Activity, Siri and Control Center work anyway.
+w_group_ok	Widgets are ready: hold a free spot on your home screen and look for this app.
+in_part	Area
+in_on	On
+in_no_pc	No PC is paired yet. Open the app and pair one first.
+in_stop_all	Stop everything
+in_stop_all_text	Stops playtime, achievements and free packages on the PC.
+in_switch_playtime	Playtime on or off
+in_switch_free	Free packages on or off
+in_start	Start
+in_start_text	Starts playtime, achievements or free packages on the PC.
+in_start_sum	Start %1$s
+in_stop	Stop
+in_stop_text	Stops playtime, achievements or free packages on the PC.
+in_stop_sum	Stop %1$s
+in_status	How far is my PC?
+in_status_text	Tells how much is done, what is running and how long it still takes.
+in_slots	Set number of games at once
+in_slots_text	Changes how many games collect playtime at the same time.
+in_number	Number
+in_game	Game
+in_open_game	Open game
+in_open_game_text	Opens the page of a game in the app.
+in_start_playtime	Start playtime
+in_stop_playtime	Stop playtime
+say_status	How far is %1$s
+say_status2	Status of %1$s
+say_start	Start playtime with %1$s
+say_start2	Start %1$s
+say_stop	Stop playtime with %1$s
+say_stop_all	Stop everything with %1$s
+say_stop_all2	Stop %1$s
+say_game	Open a game in %1$s

@@ -46,6 +46,8 @@ final class AppModel {
     var pairConfirmTarget: PairTarget?
 
     private let store = Store.shared
+    /// For Shortcuts and tapped notifications, which arrive from outside the views.
+    static weak var running: AppModel?
 
     var current: PC? { pcs.first { $0.id == openId } }
     var shownPCs: [PC] { showHidden ? pcs : pcs.filter { !prefs.hidden.contains($0.id) } }
@@ -53,6 +55,7 @@ final class AppModel {
 
     func start() {
         guard !loaded else { return }
+        AppModel.running = self
         pcs = store.loadPCs()
         prefs = store.loadPrefs()
         loaded = true
@@ -103,7 +106,9 @@ final class AppModel {
         do {
             let s = try await api(pc).status()
             guard openId == pc.id else { return }
+            feel(s)
             status = s; conn = .online; fails = 0
+            Task { await LiveKeeper.news(pc, s, prefs: prefs) }
             if ping == nil { Task { await loadPing() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
                 savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app }
@@ -119,6 +124,11 @@ final class AppModel {
                 if fails >= 2 || status == nil { conn = .offline }
             }
         } catch {}
+    }
+
+    /// A game that reached its goal while you are looking gets its own little drum roll.
+    private func feel(_ new: Status) {
+        if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
     }
 
     // MARK: - details (v4.4.8)
@@ -148,7 +158,7 @@ final class AppModel {
         do {
             let msg = try await api(pc).action(name, extra)
             show(msg.isEmpty ? t("sent") : msg)
-            Haptics.success(prefs)
+            if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             switch e {
             case .server(_, let text): show(text); Haptics.error(prefs)
