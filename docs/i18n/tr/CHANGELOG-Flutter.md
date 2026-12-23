@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.3.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

@@ -2066,7 +2066,7 @@ const Map<String, String> ukTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Проходжу чергу … ігор: {apps}, черг готово: {queues}',
   'Steam wird nach Events gefragt …': 'Запит до Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Інвентар і ринок',
   'Inventar, Abzeichen und Markt': 'Інвентар, значки та ринок',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Ваші предмети Steam із ринковою ціною, вартістю в самоцвітах і поступом значків. Перегляд нічого не змінює. Нічого не продається, доки ви не дозволите це в розділі «Параметри» й не підтвердите точний список. Потім Steam ще раз запитає про кожен лот у власному мобільному застосунку. Усе залишається на цьому комп\'ютері.',
@@ -2277,7 +2277,6 @@ const Map<String, String> ukTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'Виставлено {n} шт., разом {value} для вас після продажу.',
   'Zeit': 'Час',
   'Zusammen': 'Разом',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Дозволити самоцвіти та значки (незворотно)',
   'Screenshots & Workshop': 'Скриншоти й Майстерня',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Скриншоти та файли Майстерні на цьому ПК. Звідси нічого не вивантажується й не публікується, і нічого не видаляється без запитання.',
   'Screenshots': 'Скриншоти',

@@ -46,6 +46,15 @@ class FakeSteam {
       sent.add('price ${uri.queryParameters['appid']} ${uri.queryParameters['market_hash_name']}');
       return (200, jsonEncode({'success': true, 'lowest_price': '0,50€', 'median_price': '0,50€'}), '$uri');
     }
+    if (path.endsWith('orderbook')) {
+      sent.add('orders ${uri.queryParameters['qp']}');
+      return (200, jsonEncode({
+          'data': {
+            'success': true,
+            'data': {'eCurrency': 3, 'amtMinSellOrder': 6, 'cBuyOrders': 2, 'rgCompactBuyOrders': [5, 2]},
+          }
+        }), '$uri');
+    }
     final sources = ((fix['sources'] as List).first as Map)['page'];
     return (200, '${(market['wallet'] as Map)['page']}$sources', '$uri');
   }
@@ -177,7 +186,7 @@ void main() {
     final cases = desk.items.where((i) => i.marketKey == '730:Glove Case').toList();
     desk.prepare(cases);
     await desk.finished;
-    final plan = desk.takePlan()!;
+    final plan = desk.takePlan()! as MarketPlan;
     expect(plan.pieces, 3);
     expect(desk.preview(plan).$1, contains('Steam-App'));
     expect(() => desk.sell(plan), throwsA(isA<MarketNotAllowed>()));
@@ -189,6 +198,31 @@ void main() {
     await desk.readSales();
     expect([for (final e in desk.sales) e['hash_name']], List.filled(3, '730:Glove Case'));
     expect(desk.salesText(), contains('3'));
+  });
+
+  test('sells to the buy orders of the right game', () async {
+    opts['market_sell_enabled'] = true;
+    opts['market_order_min_percent'] = 0;
+    final desk = await loaded();
+    steam.sent.clear();
+    final cases = desk.items.where((i) => i.marketKey == '730:Glove Case').toList();
+    desk.prepareOrders(cases);
+    await desk.finished;
+    expect(steam.sent, ['orders [730,"Glove Case"]']);
+    expect(desk.highestOrder('730:Glove Case'), 5);
+    final plan = desk.takePlan()! as MarketPlan;
+    expect(plan.toOrders, isTrue);
+    expect(plan.lines.single.price, 5);
+    expect(plan.lines.single.assets, ['901', '902']);
+  });
+
+  test('protected boosters stay closed', () async {
+    final desk = await loaded();
+    const pack = MarketItem(hashName: '440-Pack Booster Pack', name: 'Pack', kind: 'booster', marketable: true,
+        assets: ['77'], count: 1);
+    expect(desk.unpackPlan([pack]), hasLength(1));
+    opts['inventory_protect'] = ['440-Pack Booster Pack'];
+    expect(desk.unpackPlan([pack]), isEmpty);
   });
 
   test('protection holds for every way, own rules stay on this page', () async {
@@ -319,7 +353,7 @@ void main() {
       await tester.pump();
       expect(opened, ['https://steamcommunity.com/market/listings/730/Glove%20Case']);
       await tester.tap(key('inv_export'));
-      expect(told.last, '8/9');
+      expect(told.last, '8/10');
     });
 
     testWidgets('no login shows the way to it', (tester) async {

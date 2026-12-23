@@ -299,6 +299,7 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages continua dopo un aggiornamento anche quando l'accesso a Steam non è salvato | ✅ |
 | 4.2.5 | Il tempo di gioco viene contato una sola volta: ore giuste dopo aggiornamento, stop e pausa | ✅ |
 | 4.2.6 | Tutte le cartelle in una panoramica: ognuna in un posto suo, copiata e confrontata in sicurezza | ✅ |
+| 4.3.2 | Mercato delle carte: ordine d'acquisto più alto, nuovi prezzi per le proprie offerte, creare e aprire pacchetti di carte, accesso alla comunità riparato | ✅ |
 
 ## Comunità
 

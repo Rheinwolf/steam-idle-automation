@@ -12,7 +12,7 @@ import 'market_desk.dart';
 /// clearing out and a protection for single items that holds for every way of selling or destroying them.
 const List<String> kInventoryStates = ['all', 'sellable', 'locked', 'protected'];
 const List<String> kInventoryDouble = ['market', 'protect', 'sell'];
-const List<String> kInventoryColumns = ['name', 'game', 'kind', 'count', 'price', 'net', 'total', 'gems', 'state'];
+const List<String> kInventoryColumns = ['name', 'game', 'kind', 'count', 'price', 'order', 'net', 'total', 'gems', 'state'];
 
 /// config.json, same keys and defaults as Python.
 const Map<String, Object> kInventoryDefaults = {
@@ -395,8 +395,10 @@ class InventoryDesk extends MarketDesk {
   String progress() {
     final key = const {
       'prices': 'market_price_pause',
+      'orders': 'market_price_pause',
       'prepare': 'market_price_pause',
       'sell': 'market_sell_pause',
+      'reprice': 'market_sell_pause',
     }[busy];
     final left = key == null || total <= done ? 0 : inventoryMinutes(total - done + 1, number(key));
     return left > 0 ? marketT('inv_left', {'minutes': left}) : '';

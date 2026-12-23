@@ -9,6 +9,17 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.2] – 2026-12-23
+
+### Nouveau – Plus pour les cartes et le marché
+- **Meilleur ordre d'achat :** l'inventaire montre ce que quelqu'un paierait tout de suite pour un objet. *Vendre aux offres d’achat* vend aussitôt à ce prix, mais seulement à partir d'une part de l'offre la moins chère que vous fixez (70 % par défaut).
+- **Nouveaux prix pour vos annonces :** le programme calcule de nouveaux prix selon votre règle et montre l'ancien et le nouveau côte à côte. Seul ce que vous confirmez est modifié. Vous fixez de combien un prix peut baisser, et à partir de quel âge et de quel écart il est touché.
+- **Boosters :** un nouvel onglet montre pour quels jeux vous pouvez créer des boosters, combien de gemmes ils coûtent et si cela vaut la peine. Vous les créez et les ouvrez sur place, après un aperçu et votre accord. Comme rien de cela n'est réversible, tout est désactivé tant que vous ne l'autorisez pas.
+- **Testé uniquement avec des données d'exemple :** rien de cela n'a encore été essayé sur un vrai compte Steam. Commencez par un objet bon marché.
+
+### Corrigé – Inventaire, cartes et marché reconnaissent de nouveau votre connexion
+- **« Non connecté » alors que vous l'êtes :** Steam délivre une connexion distincte pour ses pages de communauté. Le programme la récupère maintenant lui-même par sa fenêtre de connexion ; avant, il envoyait celle du magasin, que Steam y refuse. L'obtention de cartes et le compte des objets de soldes dans l'assistant d'événements avaient la même cause. Si le programme n'a pas encore de fenêtre de connexion enregistrée, connectez-vous une nouvelle fois.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nouveau – Un seul endroit pour tous les dossiers

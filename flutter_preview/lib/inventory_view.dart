@@ -17,15 +17,16 @@ const _columnTexts = {
   'kind': 'mk_col_kind',
   'count': 'mk_col_count',
   'price': 'mk_col_price',
+  'order': 'mk_col_order',
   'net': 'mk_col_net',
   'total': 'inv_col_total',
   'gems': 'mk_col_gems',
   'state': 'mk_col_state',
 };
 const _widths = <String, double>{
-  'game': 130, 'kind': 105, 'count': 62, 'price': 92, 'net': 88, 'total': 92, 'gems': 70, 'state': 112, //
+  'game': 130, 'kind': 105, 'count': 62, 'price': 92, 'order': 92, 'net': 88, 'total': 92, 'gems': 70, 'state': 112, //
 };
-const _dropFirst = ['kind', 'gems', 'price', 'game', 'state', 'total']; // when the window is narrow
+const _dropFirst = ['kind', 'gems', 'order', 'price', 'game', 'state', 'total']; // when the window is narrow
 
 /// The Inventory page (v4.3.6): every Steam inventory as one list, filters, protection and a bulk sale.
 /// What may be sold is decided in [InventoryDesk]; nothing is sent before the person has said yes to the exact list.
@@ -118,7 +119,9 @@ class _InventoryViewState extends State<InventoryView> {
     if (desk == null || desk.busy.isNotEmpty || desk.careful || _asking) return;
     if (_view == 'sold') _readSales();
     final plan = desk.takePlan();
-    if (plan != null) _confirmSale(desk, plan);
+    if (plan is MarketPlan) _confirmSale(desk, plan);
+    // new prices for own listings: the market window was closed before their list was ready
+    if (plan is MarketPricePlan) _confirmPrices(desk, plan);
   }
 
   Future<void> _readSales() async {
@@ -177,6 +180,7 @@ class _InventoryViewState extends State<InventoryView> {
     final Comparable<Object> Function(MarketItem) key = switch (_sort) {
       'count' => (i) => i.count,
       'price' => (i) => widget.desk?.priceOf(i)?.lowest ?? -1,
+      'order' => (i) => widget.desk?.highestOrder(i.marketKey) ?? -1,
       'net' => (i) => _net(i) ?? -1,
       'total' => (i) => _total(i) ?? -1,
       'gems' => (i) => widget.desk?.gemsOf(i) ?? -1,
@@ -226,7 +230,7 @@ class _InventoryViewState extends State<InventoryView> {
     return ok == true && mounted;
   }
 
-  Future<void> _prepare(List<MarketItem> rows) async {
+  Future<void> _prepare(List<MarketItem> rows, {bool toOrders = false}) async {
     final desk = widget.desk!;
     if (rows.isEmpty) return widget.tell(marketT('inv_nothing'));
     if (widget.options()['market_sell_enabled'] != true) {
@@ -234,7 +238,13 @@ class _InventoryViewState extends State<InventoryView> {
       if (!yes) return;
       _put('market_sell_enabled', true);
     }
-    desk.prepare(rows); // _changed shows the finished plan
+    toOrders ? desk.prepareOrders(rows) : desk.prepare(rows); // _changed shows the finished plan
+  }
+
+  /// At once to whoever pays the most, instead of waiting for a buyer.
+  void _sellOrder() {
+    final rows = _picked();
+    if (rows.isNotEmpty) _prepare(rows, toOrders: true);
   }
 
   void _sellAll() {
@@ -255,6 +265,15 @@ class _InventoryViewState extends State<InventoryView> {
         rows: rows, yes: plan.lines.isEmpty ? null : marketT('mk_plan_yes'));
     _asking = false;
     if (yes && plan.lines.isNotEmpty && identical(desk, widget.desk)) _send(() => desk.sell(plan, confirmed: true));
+  }
+
+  Future<void> _confirmPrices(InventoryDesk desk, MarketPricePlan plan) async {
+    final (head, rows) = desk.previewPrices(plan);
+    _asking = true;
+    final yes = await _ask(marketT('mk_price_title'), head,
+        rows: rows, yes: plan.lines.isEmpty ? null : marketT('mk_price_yes'));
+    _asking = false;
+    if (yes && plan.lines.isNotEmpty && identical(desk, widget.desk)) _send(() => desk.reprice(plan, confirmed: true));
   }
 
   void _send(bool Function() work) {
@@ -322,10 +341,10 @@ class _InventoryViewState extends State<InventoryView> {
       color: p.surface,
       position: RelativeRect.fromLTRB(at.dx, at.dy, size.width - at.dx, size.height - at.dy),
       items: [
-        for (final key in ['mk_open_market', 'mk_sell', 'inv_protect', if (i.gameAppid > 0) 'inv_never_game'])
+        for (final key in ['mk_open_market', 'mk_orders', 'mk_sell', 'mk_sell_order', 'inv_protect', if (i.gameAppid > 0) 'inv_never_game'])
           PopupMenuItem(
               value: key,
-              enabled: key != 'mk_sell' || widget.desk!.busy.isEmpty,
+              enabled: !const {'mk_orders', 'mk_sell', 'mk_sell_order'}.contains(key) || widget.desk!.busy.isEmpty,
               child: Text(marketT(key), style: TextStyle(color: p.text, fontSize: 12.5))),
       ],
     );
@@ -333,8 +352,12 @@ class _InventoryViewState extends State<InventoryView> {
     switch (what) {
       case 'mk_open_market':
         if (i.hashName.isNotEmpty) widget.openUrl(marketUrl(i.marketKey));
+      case 'mk_orders':
+        widget.desk!.loadOrders([i]);
       case 'mk_sell':
         _prepare([i]);
+      case 'mk_sell_order':
+        _prepare([i], toOrders: true);
       case 'inv_protect':
         _protect([i]);
       case 'inv_never_game':
@@ -348,7 +371,8 @@ class _InventoryViewState extends State<InventoryView> {
     widget.export([
       for (final i in rows)
         [
-          i.name, i.game, _kind(i), '${i.count}', desk.money(desk.priceOf(i)?.lowest), desk.money(_net(i)), //
+          i.name, i.game, _kind(i), '${i.count}', desk.money(desk.priceOf(i)?.lowest), //
+          desk.money(desk.highestOrder(i.marketKey)), desk.money(_net(i)),
           desk.money(_total(i)), '${desk.gemsOf(i) ?? ''}', _state(i),
         ]
     ], [
@@ -370,7 +394,7 @@ class _InventoryViewState extends State<InventoryView> {
     Widget cell(int c, Widget child) => columns[c].$3 == 0
         ? Expanded(child: child)
         : SizedBox(width: columns[c].$3, child: Padding(padding: const EdgeInsetsDirectional.only(start: 8), child: child));
-    bool right(int c) => const {'count', 'price', 'net', 'total', 'gems'}.contains(columns[c].$1);
+    bool right(int c) => const {'count', 'price', 'order', 'net', 'total', 'gems'}.contains(columns[c].$1);
     return Column(children: [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -468,6 +492,7 @@ class _InventoryViewState extends State<InventoryView> {
               'kind' => (_kind(i), null),
               'count' => ('${i.count}', null),
               'price' => (desk.money(desk.priceOf(i)?.lowest), null),
+              'order' => (desk.money(desk.highestOrder(i.marketKey)), null),
               'net' => (desk.money(_net(i)), null),
               'total' => (desk.money(_total(i)), p.text),
               'gems' => ('${desk.gemsOf(i) ?? '–'}', null),
@@ -835,6 +860,7 @@ class _InventoryViewState extends State<InventoryView> {
                   }),
                   _button('inv_sell_all', _sellAll, main: true),
                   _button('inv_sell_some', _sellSome),
+                  _button('mk_sell_order', _sellOrder),
                   _button('inv_protect', () => _protect(_picked()), always: true),
                   _button('mk_grind', _grind),
                   TextButton(

@@ -4,6 +4,12 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [4.3.2] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
 ## [4.2.6] – 2026-12-22
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

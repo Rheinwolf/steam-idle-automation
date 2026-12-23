@@ -2066,7 +2066,7 @@ const Map<String, String> jaTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'キューを巡回中 … ゲーム {apps} 本、完了 {queues} 件',
   'Steam wird nach Events gefragt …': 'Steam に問い合わせ中 …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'インベントリとマーケット',
   'Inventar, Abzeichen und Markt': 'インベントリ・バッジ・マーケット',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Steamアイテムの市場価格、ジェム換算値、バッジの進み具合を表示します。見るだけでは何も変わりません。オプションで許可し、正確な一覧を確認するまで何も販売されません。その後、Steamが出品ごとに公式モバイルアプリで再確認します。データはすべてこのPCに残ります。',
@@ -2277,7 +2277,6 @@ const Map<String, String> jaTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'これまでに {n} 個を出品、売れれば合計 {value} を受け取れます。',
   'Zeit': '時刻',
   'Zusammen': '合計',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'ジェムとバッジを許可（元に戻せません）',
   'Screenshots & Workshop': 'スクリーンショットとワークショップ',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'この PC にあるスクリーンショットとワークショップのファイルです。ここからアップロードや公開は行わず、確認なしに削除することもありません。',
   'Screenshots': 'スクリーンショット',

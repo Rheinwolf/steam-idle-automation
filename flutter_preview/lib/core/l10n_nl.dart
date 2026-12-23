@@ -2066,7 +2066,7 @@ const Map<String, String> nlTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Wachtrij wordt doorlopen … {apps} spellen, {queues} wachtrijen klaar',
   'Steam wird nach Events gefragt …': 'Steam wordt gevraagd …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventaris & markt',
   'Inventar, Abzeichen und Markt': 'Inventaris, badges en markt',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Je Steam-voorwerpen met marktprijs, waarde in edelstenen en badgevoortgang. Bekijken verandert niets. Er wordt niets verkocht tot je het onder Opties toestaat en de exacte lijst bevestigt. Daarna vraagt Steam elke aanbieding nog eens in de eigen mobiele app. Alles blijft op deze computer.',
@@ -2277,7 +2277,6 @@ const Map<String, String> nlTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'Tot nu toe {n} stuks aangeboden, samen {value} voor jou zodra ze verkocht zijn.',
   'Zeit': 'Tijd',
   'Zusammen': 'Samen',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Edelstenen en badges toestaan (onomkeerbaar)',
   'Screenshots & Workshop': 'Screenshots en Workshop',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Screenshots en Workshop-bestanden op deze pc. Hier wordt niets geüpload of gepubliceerd en niets verwijderd zonder eerst te vragen.',
   'Screenshots': 'Screenshots',

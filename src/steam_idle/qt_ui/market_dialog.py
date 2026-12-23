@@ -45,7 +45,7 @@ class MarketDialog(ToolDialog):
     moved = Signal()        # from the worker thread
 
     def __init__(self, win, desk: Optional[md.MarketDesk] = None, tab: str = "items") -> None:
-        super().__init__(win, "mk_title", "mk_hint", 1180, 760)
+        super().__init__(win, "mk_title", "mk_hint", 1360, 780)
         t = self.t
         found = desk or md.open_desk(lambda: win.settings, t, changed=self._changed,
                                      allowed=lambda: not win.live.engine.account_busy)
@@ -132,8 +132,8 @@ class MarketDialog(ToolDialog):
             Column(t("mk_col_game"), lambda i: i.game, 180),
             Column(t("mk_col_kind"), lambda i: t("mk_kind_" + i.kind), 110),
             Column(t("mk_col_count"), lambda i: str(i.count), 70, key=lambda i: i.count, right=True),
-            Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 160, **cents(offer)),
-            Column(t("mk_col_order"), lambda i: desk.money(desk.highest_order(i.market_key)), 150,
+            Column(t("mk_col_price"), lambda i: desk.money(offer(i)), 170, **cents(offer)),
+            Column(t("mk_col_order"), lambda i: desk.money(desk.highest_order(i.market_key)), 170,
                    **cents(lambda i: desk.highest_order(i.market_key))),
             Column(t("mk_col_net"), lambda i: desk.money(desk.net_of(i)), 110, **cents(desk.net_of)),
             Column(t("mk_col_gems"), lambda i: "–" if desk.gems_of(i) is None else str(desk.gems_of(i)), 90,
@@ -183,8 +183,8 @@ class MarketDialog(ToolDialog):
 
         page, self.boosters = self._page((
             Column(t("mk_col_game"), lambda b: b.name),
-            Column(t("mk_col_cost"), lambda b: str(b.gems), 140, key=lambda b: b.gems, right=True),
-            Column(t("mk_col_worth"), lambda b: desk.money(desk.gem_money(b.gems)), 150,
+            Column(t("mk_col_cost"), lambda b: str(b.gems), 165, key=lambda b: b.gems, right=True),
+            Column(t("mk_col_worth"), lambda b: desk.money(desk.gem_money(b.gems)), 170,
                    **money(lambda b: desk.gem_money(b.gems))),
             Column(t("mk_col_net"), lambda b: desk.money(desk.booster_net(b)), 130, **money(desk.booster_net)),
             Column(t("mk_col_profit"), lambda b: desk.money(desk.booster_profit(b)), 120, color=gain,
@@ -209,7 +209,7 @@ class MarketDialog(ToolDialog):
             Column(t("mk_col_game"), lambda x: x.game, 240),
             Column(t("mk_col_ask"), lambda x: desk.money(x.price), 120, key=lambda x: x.price, right=True,
                    color=dearer),
-            Column(t("mk_col_price"), lambda x: desk.money(desk.listing_offer(x)), 150,
+            Column(t("mk_col_price"), lambda x: desk.money(desk.listing_offer(x)), 170,
                    key=lambda x: desk.listing_offer(x) or -1, right=True),
             Column(t("mk_col_net"), lambda x: desk.money(x.net), 110, key=lambda x: x.net, right=True),
             Column(t("mk_col_state"), desk.listing_state, 210,

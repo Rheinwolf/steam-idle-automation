@@ -2066,7 +2066,7 @@ const Map<String, String> esTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Recorriendo la lista … {apps} juegos, {queues} listas terminadas',
   'Steam wird nach Events gefragt …': 'Preguntando a Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventario y mercado',
   'Inventar, Abzeichen und Markt': 'Inventario, insignias y mercado',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Tus artículos de Steam con precio de mercado, valor en gemas y progreso de insignias. Mirar no cambia nada. No se vende nada hasta que lo permitas en Opciones y confirmes la lista exacta. Después Steam vuelve a preguntar por cada anuncio en su propia app móvil. Todo se queda en este ordenador.',
@@ -2277,7 +2277,6 @@ const Map<String, String> esTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '{n} piezas puestas a la venta hasta ahora, en total {value} para ti cuando se vendan.',
   'Zeit': 'Hora',
   'Zusammen': 'En total',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Permitir gemas e insignias (no se puede deshacer)',
   'Screenshots & Workshop': 'Capturas y Workshop',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Capturas de pantalla y archivos de Workshop en este PC. Desde aquí no se sube ni se publica nada, y nada se borra sin preguntar.',
   'Screenshots': 'Capturas',

@@ -2066,7 +2066,7 @@ const Map<String, String> frTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Parcours de la liste … {apps} jeux, {queues} listes terminées',
   'Steam wird nach Events gefragt …': 'Interrogation de Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventaire et marché',
   'Inventar, Abzeichen und Markt': 'Inventaire, badges et marché',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Tes objets Steam avec prix du marché, valeur en gemmes et progression des badges. Consulter ne change rien. Rien n\'est vendu tant que tu ne l\'autorises pas dans Options et que tu ne confirmes pas la liste exacte. Steam redemande ensuite chaque annonce dans sa propre application mobile. Tout reste sur cet ordinateur.',
@@ -2277,7 +2277,6 @@ const Map<String, String> frTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '{n} pièces mises en vente jusqu\'ici, soit {value} pour vous une fois vendues.',
   'Zeit': 'Heure',
   'Zusammen': 'Total',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Autoriser gemmes et badges (irréversible)',
   'Screenshots & Workshop': 'Captures et Workshop',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Captures d\'écran et fichiers du Workshop sur ce PC. Rien n\'est mis en ligne ni publié d\'ici, et rien n\'est supprimé sans confirmation.',
   'Screenshots': 'Captures d\'écran',

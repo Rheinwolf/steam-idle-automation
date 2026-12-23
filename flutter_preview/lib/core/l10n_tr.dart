@@ -2066,7 +2066,7 @@ const Map<String, String> trTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Kuyruk geziliyor … {apps} oyun, {queues} kuyruk tamam',
   'Steam wird nach Events gefragt …': 'Steam\'e soruluyor …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Envanter ve pazar',
   'Inventar, Abzeichen und Markt': 'Envanter, rozetler ve pazar',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Pazar fiyatı, mücevher değeri ve rozet ilerlemesiyle Steam eşyaların. Bakmak hiçbir şeyi değiştirmez. Seçenekler\'de izin verip tam listeyi onaylamadan hiçbir şey satılmaz. Ardından Steam her ilanı kendi mobil uygulamasında bir kez daha sorar. Her şey bu bilgisayarda kalır.',
@@ -2277,7 +2277,6 @@ const Map<String, String> trTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'Şimdiye kadar {n} parça satışa kondu, satılınca sana toplam {value}.',
   'Zeit': 'Zaman',
   'Zusammen': 'Toplam',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Mücevher ve rozetlere izin ver (geri alınamaz)',
   'Screenshots & Workshop': 'Ekran görüntüleri ve Atölye',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Bu bilgisayardaki ekran görüntüleri ve Atölye dosyaları. Buradan hiçbir şey yüklenmez veya yayımlanmaz ve sorulmadan hiçbir şey silinmez.',
   'Screenshots': 'Ekran görüntüleri',

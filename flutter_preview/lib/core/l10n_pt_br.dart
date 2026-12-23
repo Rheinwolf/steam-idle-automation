@@ -2066,7 +2066,7 @@ const Map<String, String> ptBrTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Percorrendo a lista … {apps} jogos, {queues} listas concluídas',
   'Steam wird nach Events gefragt …': 'Consultando a Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventário e mercado',
   'Inventar, Abzeichen und Markt': 'Inventário, insígnias e mercado',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Seus itens do Steam com preço de mercado, valor em gemas e progresso das insígnias. Consultar não muda nada. Nada é vendido até você permitir em Opções e confirmar a lista exata. Depois, o Steam pede confirmação de cada anúncio no próprio aplicativo móvel. Tudo fica neste computador.',
@@ -2277,7 +2277,6 @@ const Map<String, String> ptBrTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '{n} peças anunciadas até agora, ao todo {value} para você quando forem vendidas.',
   'Zeit': 'Hora',
   'Zusammen': 'Ao todo',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Permitir gemas e insígnias (irreversível)',
   'Screenshots & Workshop': 'Capturas e Oficina',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Capturas de tela e arquivos da Oficina neste PC. Nada é enviado ou publicado daqui, e nada é excluído sem perguntar antes.',
   'Screenshots': 'Capturas de tela',

@@ -2086,7 +2086,7 @@ const Map<String, String> enTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Going through the queue … {apps} games, {queues} queues done',
   'Steam wird nach Events gefragt …': 'Asking Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventory & market',
   'Inventar, Abzeichen und Markt': 'Inventory, badges and market',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Your Steam items with market price, gem value and badge progress. Reading changes nothing. Nothing is sold until you allow it under Options and confirm the exact list. Steam then asks for every listing again in its own mobile app. Everything stays on this computer.',
@@ -2297,7 +2297,6 @@ const Map<String, String> enTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '{n} pieces listed so far, together {value} for you once they are sold.',
   'Zeit': 'Time',
   'Zusammen': 'Together',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Allow gems and badges (cannot be undone)',
   'Screenshots & Workshop': 'Screenshots & Workshop',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Screenshots and Workshop files on this PC. Nothing is uploaded or published from here, and nothing is deleted without asking first.',
   'Screenshots': 'Screenshots',

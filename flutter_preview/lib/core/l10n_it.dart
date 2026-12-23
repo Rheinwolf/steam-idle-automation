@@ -2066,7 +2066,7 @@ const Map<String, String> itTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Scorro la lista … {apps} giochi, {queues} liste completate',
   'Steam wird nach Events gefragt …': 'Chiedo a Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Inventario e mercato',
   'Inventar, Abzeichen und Markt': 'Inventario, medaglie e mercato',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'I tuoi oggetti Steam con prezzo di mercato, valore in gemme e avanzamento delle medaglie. Guardare non cambia nulla. Non si vende nulla finché non lo consenti in Opzioni e non confermi l\'elenco esatto. Poi Steam chiede di nuovo conferma di ogni annuncio nella propria app mobile. Tutto resta su questo computer.',
@@ -2277,7 +2277,6 @@ const Map<String, String> itTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '{n} pezzi messi in vendita finora, in totale {value} per te quando saranno venduti.',
   'Zeit': 'Ora',
   'Zusammen': 'In totale',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Consenti gemme e medaglie (non annullabile)',
   'Screenshots & Workshop': 'Screenshot e Workshop',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Screenshot e file del Workshop su questo PC. Da qui non viene caricato né pubblicato nulla e nulla viene eliminato senza chiedere.',
   'Screenshots': 'Screenshot',

@@ -2066,7 +2066,7 @@ const Map<String, String> koTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': '대기열을 둘러보는 중 … 게임 {apps}개, 대기열 {queues}개 완료',
   'Steam wird nach Events gefragt …': 'Steam에 묻는 중 …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': '보관함 및 장터',
   'Inventar, Abzeichen und Markt': '보관함, 배지 및 장터',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Steam 아이템의 장터 가격, 보석 가치, 배지 진행도를 보여 줍니다. 보기만 해서는 아무것도 바뀌지 않습니다. 옵션에서 허용하고 정확한 목록을 확인하기 전에는 아무것도 판매되지 않습니다. 그 뒤 Steam이 공식 모바일 앱에서 등록마다 다시 확인합니다. 모든 데이터는 이 컴퓨터에 남습니다.',
@@ -2277,7 +2277,6 @@ const Map<String, String> koTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '지금까지 {n}개 등록, 판매되면 총 {value}을(를) 받습니다.',
   'Zeit': '시간',
   'Zusammen': '합계',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': '보석과 배지 허용 (되돌릴 수 없음)',
   'Screenshots & Workshop': '스크린샷 및 창작마당',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': '이 PC의 스크린샷과 창작마당 파일입니다. 여기서는 아무것도 업로드하거나 게시하지 않으며, 묻지 않고 삭제하지 않습니다.',
   'Screenshots': '스크린샷',

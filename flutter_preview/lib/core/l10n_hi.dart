@@ -2066,7 +2066,7 @@ const Map<String, String> hiTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'कतार देखी जा रही है … {apps} गेम, {queues} कतारें पूरी',
   'Steam wird nach Events gefragt …': 'Steam से पूछा जा रहा है …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'इन्वेंटरी और बाज़ार',
   'Inventar, Abzeichen und Markt': 'इन्वेंटरी, बैज और बाज़ार',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'आपके Steam आइटम, बाज़ार मूल्य, रत्न मूल्य और बैज की प्रगति के साथ। देखने से कुछ नहीं बदलता। जब तक आप विकल्पों में अनुमति न दें और सटीक सूची की पुष्टि न करें, कुछ नहीं बिकता। उसके बाद Steam हर लिस्टिंग के लिए अपने मोबाइल ऐप में फिर पूछता है। सब कुछ इसी कंप्यूटर पर रहता है।',
@@ -2277,7 +2277,6 @@ const Map<String, String> hiTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'अब तक {n} नग सूचीबद्ध, बिकने पर आपको कुल {value}।',
   'Zeit': 'समय',
   'Zusammen': 'कुल',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'रत्न और बैज की अनुमति दें (वापस नहीं होगा)',
   'Screenshots & Workshop': 'स्क्रीनशॉट और वर्कशॉप',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'इस पीसी पर मौजूद स्क्रीनशॉट और वर्कशॉप फ़ाइलें। यहाँ से कुछ भी अपलोड या प्रकाशित नहीं होता, और बिना पूछे कुछ भी नहीं हटता।',
   'Screenshots': 'स्क्रीनशॉट',

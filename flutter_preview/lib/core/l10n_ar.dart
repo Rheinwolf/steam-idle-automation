@@ -2066,7 +2066,7 @@ const Map<String, String> arTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'جارٍ تصفح القائمة … {apps} من الألعاب، واكتمل {queues} من القوائم',
   'Steam wird nach Events gefragt …': 'جارٍ سؤال Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'المخزون والسوق',
   'Inventar, Abzeichen und Markt': 'المخزون والشارات والسوق',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'عناصر Steam لديك مع سعر السوق وقيمتها بالجواهر وتقدّم الشارات. المشاهدة لا تغيّر شيئًا. لا يُباع شيء حتى تسمح بذلك في «الخيارات» وتؤكد القائمة الدقيقة. بعدها يسألك Steam مرة أخرى عن كل عرض في تطبيقه للهاتف. كل شيء يبقى على هذا الحاسوب.',
@@ -2277,7 +2277,6 @@ const Map<String, String> arTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'عُرضت {n} قطعة حتى الآن، بمجموع {value} لك عند بيعها.',
   'Zeit': 'الوقت',
   'Zusammen': 'المجموع',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'السماح بالجواهر والشارات (لا يمكن التراجع)',
   'Screenshots & Workshop': 'لقطات الشاشة والورشة',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'لقطات الشاشة وملفات الورشة على هذا الجهاز. لا يُرفع أو يُنشر شيء من هنا، ولا يُحذف شيء دون سؤال.',
   'Screenshots': 'لقطات الشاشة',

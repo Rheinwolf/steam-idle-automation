@@ -2066,7 +2066,7 @@ const Map<String, String> zhCnTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': '正在浏览队列 … {apps} 款游戏，已完成 {queues} 个队列',
   'Steam wird nach Events gefragt …': '正在询问 Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': '库存与市场',
   'Inventar, Abzeichen und Markt': '库存、徽章与市场',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': '显示你的 Steam 物品的市场价格、宝石价值和徽章进度。查看不会改变任何内容。只有你在“选项”中允许并确认准确清单后才会出售。之后 Steam 还会在官方手机应用中逐一确认每个上架。所有数据都留在这台电脑上。',
@@ -2277,7 +2277,6 @@ const Map<String, String> zhCnTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': '迄今已上架 {n} 件，售出后你共得 {value}。',
   'Zeit': '时间',
   'Zusammen': '合计',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': '允许宝石和徽章操作（无法撤销）',
   'Screenshots & Workshop': '截图与创意工坊',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': '这台电脑上的截图和创意工坊文件。这里不会上传或发布任何内容，也不会未经询问就删除。',
   'Screenshots': '截图',

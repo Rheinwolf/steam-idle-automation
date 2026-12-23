@@ -2066,7 +2066,7 @@ const Map<String, String> plTexts = {
   'Liste wird durchgegangen … {apps} Spiele, {queues} Listen fertig': 'Przeglądanie kolejki … gry: {apps}, ukończone kolejki: {queues}',
   'Steam wird nach Events gefragt …': 'Pytanie do Steam …',
   // end v4.0.5
-  // v4.0.4 inventory & market (packaging/gen_market_texts.py)
+  // inventory & market (packaging/gen_market_texts.py)
   'Inventar & Markt': 'Ekwipunek i rynek',
   'Inventar, Abzeichen und Markt': 'Ekwipunek, odznaki i rynek',
   'Deine Steam-Gegenstände mit Marktpreis, Edelstein-Wert und Abzeichen-Fortschritt. Ansehen ändert nichts. Verkauft wird erst, wenn du es unter Optionen erlaubst und die genaue Liste bestätigst. Danach fragt Steam jedes Angebot noch einmal in der eigenen Handy-App ab. Alles bleibt auf diesem Computer.': 'Twoje przedmioty Steam z ceną rynkową, wartością w klejnotach i postępem odznak. Przeglądanie niczego nie zmienia. Nic nie zostanie sprzedane, dopóki nie zezwolisz na to w Opcjach i nie potwierdzisz dokładnej listy. Potem Steam pyta o każdą ofertę jeszcze raz we własnej aplikacji mobilnej. Wszystko zostaje na tym komputerze.',
@@ -2277,7 +2277,6 @@ const Map<String, String> plTexts = {
   'Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.': 'Dotąd wystawiono {n} szt., razem {value} dla ciebie po sprzedaży.',
   'Zeit': 'Czas',
   'Zusammen': 'Razem',
-  'Edelsteine und Abzeichen erlauben (nicht umkehrbar)': 'Zezwól na klejnoty i odznaki (nieodwracalne)',
   'Screenshots & Workshop': 'Zrzuty i Warsztat',
   'Screenshots und Workshop-Dateien auf diesem PC. Von hier wird nichts hochgeladen oder veröffentlicht, und nichts wird ohne Nachfrage gelöscht.': 'Zrzuty ekranu i pliki Warsztatu na tym komputerze. Nic nie jest stąd wysyłane ani publikowane i nic nie jest usuwane bez pytania.',
   'Screenshots': 'Zrzuty ekranu',

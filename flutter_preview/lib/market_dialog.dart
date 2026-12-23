@@ -11,7 +11,7 @@ import 'core/unlock_pacing.dart';
 import 'theme.dart';
 import 'unlock_pacing_card.dart' show paceT;
 
-const _tabs = ['items', 'badges', 'listings', 'options'];
+const _tabs = ['items', 'badges', 'boosters', 'listings', 'options'];
 
 /// Inventory, badges and market (v4.0.4). What may be sent is decided in [MarketDesk].
 class MarketDialog extends StatefulWidget {
@@ -43,6 +43,7 @@ class _MarketDialogState extends State<MarketDialog> {
   bool _advanced = false;
   final Set<String> _items = {};
   final Set<String> _listings = {};
+  final Set<int> _boosters = {};
   String? _badge;
   String _hint = ''; // why a button did nothing
 
@@ -83,7 +84,8 @@ class _MarketDialogState extends State<MarketDialog> {
     setState(() {});
     if (desk.busy.isNotEmpty) return;
     final plan = desk.takePlan();
-    if (plan != null) _confirmSale(plan);
+    if (plan is MarketPlan) _confirmSale(plan);
+    if (plan is MarketPricePlan) _confirmPrices(plan);
   }
 
   void _setTab(String name) {
@@ -92,6 +94,7 @@ class _MarketDialogState extends State<MarketDialog> {
       _hint = '';
     });
     if (name == 'badges' && desk.badges.isEmpty) desk.loadBadges();
+    if (name == 'boosters' && desk.boosters.isEmpty) desk.loadBoosters();
     if (name == 'listings' && desk.listings.isEmpty) desk.loadListings();
   }
 
@@ -184,6 +187,53 @@ class _MarketDialogState extends State<MarketDialog> {
     }
   }
 
+  void _sellOrder() {
+    if (_switchedOn('market_sell_enabled', 'mk_sell_off') && _picked(_chosen)) desk.prepareOrders(_chosen);
+  }
+
+  List<MarketListing> get _chosenListings => [for (final x in desk.listings) if (_listings.contains(x.id)) x];
+
+  void _reprice() {
+    if (_switchedOn('market_sell_enabled', 'mk_sell_off') && _picked(_chosenListings)) {
+      desk.prepareReprice(_chosenListings);
+    }
+  }
+
+  Future<void> _confirmPrices(MarketPricePlan plan) async {
+    final (head, rows) = desk.previewPrices(plan);
+    final yes = plan.lines.isEmpty ? null : marketT('mk_price_yes');
+    if (await _ask(marketT('mk_price_title'), head, rows: rows, yes: yes)) {
+      _send(() => desk.reprice(plan, confirmed: true));
+    }
+  }
+
+  Future<void> _unpack() async {
+    if (!_switchedOn('market_destroy_enabled', 'mk_destroy_off') || !_picked(_chosen)) return;
+    final plan = desk.unpackPlan(_chosen);
+    if (plan.isEmpty) {
+      _tell('mk_plan_empty');
+      return;
+    }
+    final head = marketT('mk_ask_unpack', {'n': plan.fold<int>(0, (s, x) => s + x.$2.length)});
+    final rows = [for (final (i, a) in plan) '${a.length} × ${i.name} (${i.game})'].join('\n');
+    if (await _ask(_title('mk_unpack'), head, rows: rows, yes: marketT('mk_unpack'))) {
+      _send(() => desk.unpack(plan, confirmed: true));
+    }
+  }
+
+  String _title(String key) => marketT(key).replaceAll(RegExp(r'[ …]+$'), '');
+
+  List<MarketBooster> get _chosenBoosters => [for (final b in desk.boosters) if (_boosters.contains(b.appid)) b];
+
+  Future<void> _create() async {
+    if (!_switchedOn('market_destroy_enabled', 'mk_destroy_off') || !_picked(_chosenBoosters)) return;
+    final (take, head, rows) = desk.boosterPreview(_chosenBoosters);
+    final yes = take.isEmpty ? null : marketT('mk_create');
+    if (await _ask(_title('mk_create'), head, rows: rows, yes: yes)) {
+      _send(() => desk.createBoosters(take, confirmed: true));
+    }
+  }
+
   Future<void> _grind() async {
     if (!_switchedOn('market_destroy_enabled', 'mk_destroy_off') || !_picked(_chosen)) return;
     final plan = desk.gemPlan(_chosen);
@@ -212,7 +262,7 @@ class _MarketDialogState extends State<MarketDialog> {
   }
 
   Future<void> _cancel() async {
-    final rows = [for (final x in desk.listings) if (_listings.contains(x.id)) x];
+    final rows = _chosenListings;
     if (!_picked(rows)) return;
     if (await _ask(marketT('mk_title'), marketT('mk_ask_cancel', {'n': rows.length}), yes: marketT('mk_cancel'))) {
       _send(() => desk.cancel(rows, confirmed: true));
@@ -272,12 +322,14 @@ class _MarketDialogState extends State<MarketDialog> {
             final i = rows[n];
             final gems = desk.gemsOf(i);
             final better = desk.betterText(i);
+            final order = desk.highestOrder(i.marketKey);
             return _row(
               id: i.key,
               title: '${i.count} × ${i.name}',
               subtitle: [i.game, marketT('mk_kind_${i.kind}'), if (i.note.isNotEmpty) i.note].join(' · '),
               side: [
                 if (i.marketable) '${desk.money(desk.priceOf(i)?.lowest)} → ${desk.money(desk.netOf(i))}',
+                if (order != null) '${marketT('mk_col_order')}: ${desk.money(order)}',
                 [if (gems != null) '${marketT('mk_col_gems')}: $gems', if (better.isNotEmpty) i.marketable ? '${marketT('mk_col_better')}: $better' : better].join(' · '),
               ].where((x) => x.isNotEmpty).join('\n'),
               sideColor: i.marketable ? null : p.muted,
@@ -292,11 +344,14 @@ class _MarketDialogState extends State<MarketDialog> {
       _buttons([
         ('mk_load', desk.load),
         ('mk_prices', () => desk.loadPrices(_chosen.isEmpty ? desk.items : _chosen)),
+        ('mk_orders', () => desk.loadOrders(_chosen.isEmpty ? desk.items : _chosen)),
         ('mk_gems', () => desk.loadGems(_chosen.isEmpty ? desk.items : _chosen)),
         ('mk_suggest', () => setState(() => _items
           ..clear()
           ..addAll(desk.suggested().map((i) => i.key)))),
         ('mk_sell', _sell),
+        ('mk_sell_order', _sellOrder),
+        ('mk_unpack', _unpack),
         ('mk_grind', _grind),
         ('mk_open_market', () => _browse(_chosen.map((i) => i.marketKey))),
       ]),
@@ -353,6 +408,39 @@ class _MarketDialogState extends State<MarketDialog> {
     ]);
   }
 
+  Widget _boostersPage() {
+    final rows = [for (final b in desk.boosters) if (_shown(b.name, '')) b];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(
+        child: ListView.builder(
+          itemCount: rows.length,
+          itemBuilder: (_, n) {
+            final b = rows[n];
+            final profit = desk.boosterProfit(b);
+            return _row(
+              id: '${b.appid}',
+              title: b.name,
+              subtitle: '${marketT('mk_col_cost')}: ${b.gems} (${desk.money(desk.gemMoney(b.gems))})'
+                  ' · ${desk.boosterState(b)}',
+              side: '${marketT('mk_col_net')}: ${desk.money(desk.boosterNet(b))}\n'
+                  '${marketT('mk_col_profit')}: ${desk.money(profit)}',
+              sideColor: profit == null ? p.muted : (profit > 0 ? p.success : p.danger),
+              chosen: _boosters.contains(b.appid),
+              onTap: () => setState(() => _boosters.remove(b.appid) || _boosters.add(b.appid)),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 6),
+      _buttons([
+        ('mk_load', desk.loadBoosters),
+        ('mk_prices', () => desk.loadBoosterPrices(_chosenBoosters.isEmpty ? desk.boosters : _chosenBoosters)),
+        ('mk_create', _create),
+        ('mk_open_market', () => _browse(_chosenBoosters.map((b) => b.hashName))),
+      ]),
+    ]);
+  }
+
   Widget _listingsPage() {
     final rows = [for (final x in desk.listings) if (_shown(x.name, x.game)) x];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -365,7 +453,7 @@ class _MarketDialogState extends State<MarketDialog> {
             return _row(
               id: x.id,
               title: x.name,
-              subtitle: '${x.game} · ${marketT(x.waiting ? 'mk_state_waiting' : 'mk_state_listed')}',
+              subtitle: '${x.game} · ${desk.listingState(x)}',
               side: '${marketT('mk_col_ask')}: ${desk.money(x.price)}'
                   '${offer == null ? '' : '\n${marketT('mk_col_price')}: ${desk.money(offer)}'}',
               sideColor: offer == null ? null : (x.price > offer ? p.danger : p.success),
@@ -379,8 +467,9 @@ class _MarketDialogState extends State<MarketDialog> {
       _buttons([
         ('mk_load', desk.loadListings),
         ('mk_prices', desk.loadListingPrices),
+        ('mk_reprice', _reprice),
         ('mk_cancel', _cancel),
-        ('mk_open_market', () => _browse([for (final x in desk.listings) if (_listings.contains(x.id)) x.hashName])),
+        ('mk_open_market', () => _browse(_chosenListings.map((x) => x.hashName))),
       ]),
     ]);
   }
@@ -487,6 +576,22 @@ class _MarketDialogState extends State<MarketDialog> {
             Padding(padding: const EdgeInsets.only(bottom: 8), child: _option(key, kind)),
       ]);
 
+  /// In a small window the tabs stay in one line that can be pushed sideways.
+  Widget _tabBar(bool roomy) {
+    final chips = [
+      for (final t in _tabs)
+        ChoiceChip(
+          key: ValueKey('mk_tab_$t'),
+          label: Text(marketT('mk_tab_$t'), style: const TextStyle(fontSize: 12)),
+          selected: _tab == t,
+          onSelected: (_) => _setTab(t),
+        ),
+    ];
+    return roomy
+        ? Wrap(spacing: 6, runSpacing: 4, children: chips)
+        : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(spacing: 6, children: chips));
+  }
+
   @override
   Widget build(BuildContext context) => AlertDialog(
         backgroundColor: p.surface,
@@ -499,15 +604,7 @@ class _MarketDialogState extends State<MarketDialog> {
               Text(marketT('mk_hint'), style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
               const SizedBox(height: 8),
             ],
-            Wrap(spacing: 6, runSpacing: 4, children: [
-              for (final t in _tabs)
-                ChoiceChip(
-                  key: ValueKey('mk_tab_$t'),
-                  label: Text(marketT('mk_tab_$t'), style: const TextStyle(fontSize: 12)),
-                  selected: _tab == t,
-                  onSelected: (_) => _setTab(t),
-                ),
-            ]),
+            _tabBar(MediaQuery.sizeOf(context).height >= 640),
             if (_tab != 'options')
               TextField(
                 key: const ValueKey('mk_search'),
@@ -521,6 +618,7 @@ class _MarketDialogState extends State<MarketDialog> {
                 type: MaterialType.transparency,
                 child: switch (_tab) {
                   'badges' => _badgesPage(),
+                  'boosters' => _boostersPage(),
                   'listings' => _listingsPage(),
                   'options' => _optionsPage(),
                   _ => _itemsPage(),
