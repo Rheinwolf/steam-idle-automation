@@ -31,6 +31,7 @@ struct GamePageView: View {
             }
             .padding(.bottom, 24)
         }
+        .siaRehearsalScroll()
         .ignoresSafeArea(edges: .top)
         .scrollContentBackground(.hidden)
         .background { PageBackdrop() }

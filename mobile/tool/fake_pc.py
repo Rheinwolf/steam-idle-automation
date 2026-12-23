@@ -10,6 +10,7 @@ Then pair the app with http://<this computer's IP>:8765/?t=TESTTEST
 from __future__ import annotations
 
 import argparse
+import socket
 import sys
 import time
 from pathlib import Path
@@ -61,7 +62,7 @@ class FakeBridge:
             "library": {"total": len(rows), "loading": False, "source": "Steam Web API"},
             "playtime": {"running": self.playtime, "standby": False, "slots": self.slots, "active": len(active),
                          "open": len(rows) - done, "done": done, "total": len(rows), "progress": done / len(rows),
-                         "eta": "2 d 3 h", "eta_sub": "Remaining"},
+                         "eta": "2 d 3 h", "eta_sub": ""},
             "achievements": {"running": self.ach, "standby": False, "slots": 4, "active": 0, "open_games": 5,
                              "unlocked": 340, "total": 510, "eta": "–", "eta_sub": ""},
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
@@ -186,6 +187,7 @@ class FakeBridge:
 
 
 def main() -> None:
+    socket.gethostname = lambda: "GAMING-PC"  # pictures should not show the name of the build machine
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--token", default="TESTTEST")

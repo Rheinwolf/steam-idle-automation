@@ -25,6 +25,7 @@ struct HomeView: View {
             .padding(.bottom)
             .animation(.spring(duration: 0.4), value: model.conn)
         }
+        .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
         .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
             Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
@@ -40,11 +41,11 @@ struct HomeView: View {
             Tile(route: .playtime, title: t("sec_playtime"), icon: "clock.fill", running: pt.running, waiting: pt.standby || !pt.paused.isEmpty) {
                 HStack(alignment: .lastTextBaseline, spacing: 10) {
                     Text("\(Int((pt.progress * 100).rounded())) %").font(.figure(40)).contentTransition(.numericText())
-                    Text(pt.eta.isEmpty ? "" : pt.eta).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).lineLimit(1)
+                    Text(pt.eta.isEmpty ? "" : pt.eta).font(.subheadline.weight(.semibold)).foregroundStyle(Color.soft).lineLimit(1)
                 }
                 Bar(value: pt.progress, color: d.accent, height: 6)
                 Text(waitText(pt.paused) ?? t("d_done_of", pt.done, pt.total)).font(.footnote)
-                    .foregroundStyle(pt.paused.isEmpty ? Color.secondary : Sia.warn)
+                    .foregroundStyle(pt.paused.isEmpty ? Color.soft : Sia.warn)
             } button: {
                 RunButton(running: pt.running, enabled: model.can(pt.running ? "playtime_stop" : "playtime_start"),
                           what: t("sec_playtime"), start: act("playtime_start"), stop: act("playtime_stop"))
@@ -52,7 +53,7 @@ struct HomeView: View {
             Pair {
                 Tile(route: .achievements, title: t("sec_achievements"), icon: "trophy.fill", running: ach.running, waiting: ach.standby || !ach.paused.isEmpty) {
                     Text(ach.unlocked.formatted()).font(.figure(24)).lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
-                    Text(t("d_of_n", ach.total.formatted())).font(.footnote).foregroundStyle(.secondary)
+                    Text(t("d_of_n", ach.total.formatted())).font(.footnote).foregroundStyle(Color.soft)
                 } button: {
                     RunButton(running: ach.running, enabled: model.can(ach.running ? "achievements_stop" : "achievements_start"),
                               what: t("sec_achievements"), start: { askAchievements = true }, stop: act("achievements_stop"))
@@ -60,7 +61,7 @@ struct HomeView: View {
             } second: {
                 Tile(route: .free, title: t("sec_free"), icon: "gift.fill", running: fr.running, waiting: !fr.pauseReason.isEmpty) {
                     Text(fr.claimed.formatted()).font(.figure(24)).lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
-                    Text("\(t("k_waiting")): \(fr.waiting)").font(.footnote).foregroundStyle(.secondary)
+                    Text("\(t("k_waiting")): \(fr.waiting)").font(.footnote).foregroundStyle(Color.soft)
                 } button: {
                     RunButton(running: fr.running, enabled: model.can(fr.running ? "free_stop" : "free_start") && (fr.running || fr.available),
                               what: t("sec_free"), start: act("free_start"), stop: act("free_stop"))
@@ -70,7 +71,7 @@ struct HomeView: View {
                 Tile(route: .library, title: t("sec_library"), icon: "books.vertical.fill") {
                     Text(st.library.total.formatted()).font(.figure(24)).lineLimit(1).minimumScaleFactor(0.6)
                     if let s = model.details?.stats { Spark(buckets: s.buckets).frame(height: 30) } else {
-                        Text(st.library.loading ? t("lib_loading") : t("d_games")).font(.footnote).foregroundStyle(.secondary)
+                        Text(st.library.loading ? t("lib_loading") : t("d_games")).font(.footnote).foregroundStyle(Color.soft)
                     }
                 }
             } second: {
@@ -79,10 +80,10 @@ struct HomeView: View {
                         Text("\(Int(r.total).formatted()) h").font(.figure(24)).lineLimit(1).minimumScaleFactor(0.5)
                         if let next = r.steps.first {
                             Bar(value: r.share, color: d.accent, height: 6)
-                            Text("→ \(Int(next.hours).formatted()) h").font(.footnote).foregroundStyle(.secondary)
+                            Text("→ \(Int(next.hours).formatted()) h").font(.footnote).foregroundStyle(Color.soft)
                         }
                     } else {
-                        Text("–").font(.figure(24)).foregroundStyle(.secondary)
+                        Text("–").font(.figure(24)).foregroundStyle(Color.soft)
                     }
                 }
             }
@@ -152,7 +153,7 @@ private struct Hero: View {
                 Text("\(count)").font(.figure(min(size, 96))).contentTransition(.numericText()).foregroundStyle(count > 0 ? .primary : .secondary)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(t("active_title")).font(.headline)
-                    Text(count > 0 ? t("d_rate", status.playtime.active) : t("nothing_running")).font(.footnote).foregroundStyle(.secondary)
+                    Text(count > 0 ? t("d_rate", status.playtime.active) : t("nothing_running")).font(.footnote).foregroundStyle(Color.soft)
                 }
             }
             if !status.active.isEmpty {
@@ -195,13 +196,10 @@ private struct Tile<Content: View, Control: View>: View {
         let color = stateColor(running: running, standby: waiting && running)
         NavigationLink(value: route) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    Image(systemName: icon).font(.subheadline.weight(.semibold)).foregroundStyle(running ? color : d.accent)
-                        .symbolEffect(.pulse, isActive: running && !waiting)
-                    Text(title).font(.subheadline.weight(.semibold)).lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.leading)
-                }
-                .frame(minHeight: 40, alignment: .leading)
-                .padding(.trailing, Control.self == EmptyView.self ? 0 : 50)
+                Image(systemName: icon).font(.title3.weight(.semibold)).foregroundStyle(running ? Color.primary : d.accent)
+                    .symbolEffect(.pulse, isActive: running && !waiting)
+                    .frame(height: 34, alignment: .leading)
+                Text(title).font(.subheadline.weight(.semibold)).lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.leading)
                 content
                 Spacer(minLength: 0)
             }
@@ -232,7 +230,7 @@ private struct Strip: View {
                 Image(systemName: icon).font(.title3).foregroundStyle(color).frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold))
-                    Text(text).font(.footnote).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(text).font(.footnote).foregroundStyle(Color.soft).lineLimit(2).multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)

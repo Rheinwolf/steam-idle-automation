@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Pictures of the native iPhone app in the simulator, against the pretend PC (v4.4.8).
-#   packaging/ios_screenshots.sh <out folder> [languages, default "de en"]
+#   packaging/ios_screenshots.sh <out folder> [languages, default "de"]
 set -euo pipefail
-out="${1:?usage: ios_screenshots.sh <out folder> [languages]}"; langs="${2:-de en}"
+out="${1:?usage: ios_screenshots.sh <out folder> [languages]}"; langs="${2:-de}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$out"; out="$(cd "$out" && pwd)"
 source "$root/packaging/xcode_27.sh"
@@ -22,18 +22,21 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in home playtime achievements free library rank tripwire events game/1245620 game/292030; do
+  for page in home home+ playtime achievements free library rank tripwire events game/1245620 game/1245620+; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
-    SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" \
+    if [ "${page%+}" != "$page" ]; then export SIMCTL_CHILD_SIA_BOTTOM=1; else unset SIMCTL_CHILD_SIA_BOTTOM; fi
+    SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" \
       xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
-    xcrun simctl io "$udid" screenshot "$out/$lang-${page//\//-}.png"
+    xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
   xcrun simctl launch "$udid" com.apple.Preferences || true
-  sleep 4
+  sleep 15
   xcrun simctl io "$udid" screenshot "$out/$lang-island.png"
+  xcrun simctl spawn "$udid" log show --last 2m --style compact --predicate 'subsystem CONTAINS[c] "activitykit"' 2>/dev/null \
+    | grep -i steamidle | tail -15 | cut -c1-300 || true
   xcrun simctl terminate "$udid" com.apple.Preferences || true
 done
 xcrun simctl shutdown "$udid" || true

@@ -62,7 +62,7 @@ struct RemoteView: View {
                         .environment(\.zoom, zoom)
                 }
                 .scrollContentBackground(.hidden)
-                .background(Color.clear)
+                .background { PageBackdrop() } // the stack paints its own ground over the one of the window
                 .navigationTitle(model.current?.name ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

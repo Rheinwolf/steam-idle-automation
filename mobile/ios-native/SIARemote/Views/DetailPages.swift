@@ -30,6 +30,7 @@ struct DetailScroll<Content: View>: View {
         ScrollView {
             VStack(spacing: d.spacing) { content; OldPCNote() }.padding()
         }
+        .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
         .scrollContentBackground(.hidden)
         .background { PageBackdrop() }
@@ -177,7 +178,7 @@ private struct AchievementsPage: View {
                     Button(t("cancel"), role: .cancel) {}
                 } message: { Text(t("ach_confirm_text")) }
             if let why = waitText(a.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
-            DetailCard(title: t("sec_library"), trailing: a.eta) {
+            DetailCard(title: t("sec_library"), trailing: a.eta == "–" ? "" : a.eta) {
                 CountLinks(items: [(t("k_active"), a.active, { openList(.achievements, "open") }), (t("k_open"), a.openGames, { openList(.achievements, "open") })])
             }
             if let s = model.details?.stats, s.achGames > 0 {

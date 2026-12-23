@@ -80,3 +80,19 @@ extension Font {
     /// The wide figures that every big number of the app uses.
     static func figure(_ size: CGFloat) -> Font { .system(size: size, weight: .heavy).width(.expanded).monospacedDigit() }
 }
+
+extension Color {
+    /// The second voice on a card. A little stronger than `.secondary`, which fades on tinted glass.
+    static var soft: Color { .primary.opacity(0.7) }
+}
+
+extension View {
+    /// Only for the pictures of the simulator: `SIA_BOTTOM=1` starts a page at its end.
+    @ViewBuilder func siaRehearsalScroll() -> some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SIA_BOTTOM"] != nil { defaultScrollAnchor(.bottom) } else { self }
+        #else
+        self
+        #endif
+    }
+}
