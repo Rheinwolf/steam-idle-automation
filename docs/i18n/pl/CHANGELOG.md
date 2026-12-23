@@ -9,6 +9,17 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.2] – 2026-12-23
+
+### Nowość – Więcej dla kart i rynku
+- **Najwyższe zlecenie kupna:** ekwipunek pokazuje, ile ktoś zapłaciłby za przedmiot od razu. *Sprzedaj zleceniom kupna* sprzedaje natychmiast po tej cenie, ale tylko od ustawionej przez ciebie części najtańszej oferty (domyślnie 70 %).
+- **Nowe ceny twoich ofert:** program wylicza nowe ceny według twojej reguły i pokazuje starą i nową obok siebie. Zmienia się tylko to, co potwierdzisz. Ustawiasz, o ile cena może spaść oraz od jakiego wieku i jakiej różnicy jest zmieniana.
+- **Zestawy kart:** nowa karta pokazuje, dla których gier możesz tworzyć zestawy, ile klejnotów kosztują i czy to się opłaca. Tworzysz i otwierasz je od razu tam, po podglądzie i twoim „tak”. Ponieważ żadnej z tych czynności nie da się cofnąć, są wyłączone, dopóki na nie nie pozwolisz.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
+### Naprawiono – Ekwipunek, karty i rynek znów rozpoznają twoje logowanie
+- **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
+
 ## [4.3.1] – 2026-12-23
 
 ### Nowość – Powiadomienia push na telefon

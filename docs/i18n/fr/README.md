@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Après une mise à jour, la fenêtre revient agrandie et sur son écran, même si elle était réduite | ✅ |
 | 4.3.0 | L'icône près de l'horloge reste affichée tant que le programme tourne | ✅ |
 | 4.3.1 | Messages push vers le téléphone, même application fermée, et une alarme quand le PC ne répond plus | ✅ |
+| 4.3.2 | Marché des cartes : meilleur ordre d'achat, nouveaux prix pour ses annonces, création et ouverture de boosters, connexion à la communauté réparée | ✅ |
 
 ## Communauté
 

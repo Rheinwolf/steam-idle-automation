@@ -9,6 +9,17 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.2] – 2026-12-23
+
+### Added – More for cards and market
+- **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
+- **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
+- **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
+### Fixed – Inventory, cards and market recognise your login again
+- **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
+
 ## [4.3.1] – 2026-12-23
 
 ### New – Push messages to the phone

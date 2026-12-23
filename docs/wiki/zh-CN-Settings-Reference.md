@@ -208,7 +208,18 @@
 | `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (4.0.4) |
 | `market_price_hours` | 12 | 价格有效时间（小时） (4.0.4) |
 | `market_currency` | 3 | 钱包未知时使用的货币 (4.0.4) |
-| `market_destroy_enabled` | off | 允许宝石和徽章操作（无法撤销） (4.0.4) |
+| `market_destroy_enabled` | off | 允许宝石、徽章和补充包操作（无法撤销） (4.0.4) |
+| `market_orders_with_prices` | off | “获取价格”时也查询最高求购价 (4.3.2) |
+| `market_order_min_percent` | 70 | 仅当求购价达到最低售价的此比例时才卖（%，0 = 始终） (4.3.2) |
+| `market_order_levels` | 1 | 使用多少档求购价格 (4.3.2) |
+| `market_reprice_raise` | on | 新价格也可以更高 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 降价幅度绝不超过（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | 忽略更小的价格变动（分） (4.3.2) |
+| `market_reprice_min_days` | 0 | 仅限上架至少这么多天的物品 (4.3.2) |
+| `market_booster_keep` | 0 | 每款游戏保留不打开的补充包 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 保留的宝石 (4.3.2) |
+| `market_booster_untradable` | off | 也使用会产生不可交易补充包的宝石 (4.3.2) |
+| `market_booster_max` | 10 | 单次最多制作的补充包（0 = 不限） (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

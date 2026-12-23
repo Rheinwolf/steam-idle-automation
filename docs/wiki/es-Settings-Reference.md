@@ -208,7 +208,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `market_backoff_minutes` | 5 | Espera tras «demasiadas solicitudes» (minutos) (4.0.4) |
 | `market_price_hours` | 12 | Usar un precio durante (horas) (4.0.4) |
 | `market_currency` | 3 | Moneda mientras no se conozca la cartera (4.0.4) |
-| `market_destroy_enabled` | off | Permitir gemas e insignias (no se puede deshacer) (4.0.4) |
+| `market_destroy_enabled` | off | Permitir gemas, insignias y sobres (no se puede deshacer) (4.0.4) |
+| `market_orders_with_prices` | off | «Obtener precios» también pide la mejor orden de compra (4.3.2) |
+| `market_order_min_percent` | 70 | Vender a una orden de compra solo desde esta parte de la oferta más barata (%, 0 = siempre) (4.3.2) |
+| `market_order_levels` | 1 | Cuántos niveles de precio de las órdenes de compra se usan (4.3.2) |
+| `market_reprice_raise` | on | Los precios nuevos también pueden ser más altos (4.3.2) |
+| `market_reprice_max_drop` | 50 | No bajar nunca un precio más de (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignorar cambios de precio menores (céntimos) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo anuncios con al menos estos días (4.3.2) |
+| `market_booster_keep` | 0 | Sobres de cada juego que quedan cerrados (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemas que se conservan (4.3.2) |
+| `market_booster_untradable` | off | Usar también gemas que dan un sobre no intercambiable (4.3.2) |
+| `market_booster_max` | 10 | Máximo de sobres creados de una vez (0 = sin límite) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

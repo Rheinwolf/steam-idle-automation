@@ -208,7 +208,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (4.0.4) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (4.0.4) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (4.0.4) |
-| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (4.0.4) |
+| `market_destroy_enabled` | off | Consenti gemme, medaglie e pacchetti (non annullabile) (4.0.4) |
+| `market_orders_with_prices` | off | «Ottieni prezzi» chiede anche l’ordine d’acquisto più alto (4.3.2) |
+| `market_order_min_percent` | 70 | Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quanti livelli di prezzo degli ordini d’acquisto usare (4.3.2) |
+| `market_reprice_raise` | on | I nuovi prezzi possono anche salire (4.3.2) |
+| `market_reprice_max_drop` | 50 | Non abbassare mai un prezzo di più di (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignora variazioni di prezzo più piccole (centesimi) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo inserzioni vecchie almeno questi giorni (4.3.2) |
+| `market_booster_keep` | 0 | Pacchetti di ogni gioco che restano chiusi (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
+| `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
+| `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

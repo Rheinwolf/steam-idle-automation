@@ -37,11 +37,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
+from . import community_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
 STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir="
 STEAM_REFRESH_URL = "https://store.steampowered.com/account/licenses/"
+# Steam's sign-in page of the community: a browser that is signed in already gets that site's own cookie from it.
+COMMUNITY_LOGIN_URL = "https://steamcommunity.com/login/home/?goto=%2Fmy%2Fbadges"
+COMMUNITY_WAIT_SECONDS = 9.0
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
 
@@ -53,6 +57,7 @@ class LoginCaptureResult:
     account_name: str = ""
     reason: str = ""
     cancelled: bool = False
+    community_secure: str = ""      # v4.3.2: steamcommunity.com has a cookie of its own
 
 
 def find_chromium_browser(extra_paths: Optional[Iterable[Path]] = None) -> Optional[Path]:
@@ -308,6 +313,41 @@ def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
     return best_sid, best_login
 
 
+def extract_community_cookie(cookies: Iterable[dict]) -> str:
+    """The ``steamLoginSecure`` of ``steamcommunity.com``, "" when there is none."""
+    for c in cookies:
+        if isinstance(c, dict) and c.get("name") == "steamLoginSecure" \
+                and str(c.get("domain") or "").lower().lstrip(".") == "steamcommunity.com":
+            return str(c.get("value") or "").strip()
+    return ""
+
+
+def _community_cookie(ws_url: str, store_secure: str, stop: threading.Event) -> str:
+    """Wait for the community's own cookie; after a moment its sign-in page is asked for it.
+
+    Without one the login still counts: the store works, only the community pages do not.
+    """
+    steamid, _token = community_login.split(store_secure)
+    if steamid is None:
+        return ""
+    start, asked = time.monotonic(), False
+    while not stop.is_set() and time.monotonic() - start < COMMUNITY_WAIT_SECONDS:
+        cookies = _cdp_fetch_cookies(ws_url, timeout=3.0)
+        if cookies is None:
+            break
+        value = extract_community_cookie(cookies)
+        if community_login.usable(value, steamid):
+            community_login.remember(value)
+            dlog_info("login", "steamcommunity.com login captured too")
+            return value
+        if not asked and time.monotonic() - start >= 1.5:
+            asked = True
+            _cdp_command(ws_url, "Target.createTarget", {"url": COMMUNITY_LOGIN_URL, "background": True}, timeout=3.0)
+        time.sleep(0.3)
+    dlog_info("login", "no steamcommunity.com login in the Mini-Browser")
+    return ""
+
+
 def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
     """Close any leftover Mini-Browser process holding a lock on ``profile_dir`` (never touches user's browser)."""
     resolved = str(profile_dir.resolve())
@@ -351,6 +391,7 @@ def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
 
 def clear_login_profile(profile_dir: Path) -> bool:
     """Remove the isolated Mini-Browser profile directory (signs out saved Steam login)."""
+    community_login.forget()
     _cleanup_stale_profile_processes(profile_dir)
     if not profile_dir.exists():
         dlog_debug("login", f"clear_login_profile: directory does not exist ({profile_dir})")
@@ -445,6 +486,8 @@ def capture_steam_login(
 
     dlog_debug("login", f"Mini-Browser started pid={getattr(proc, 'pid', None)}")
     ws_url: Optional[str] = None
+    if not headless:
+        window_open.set()
     try:
         if on_status is not None:
             on_status("starting")
@@ -535,6 +578,7 @@ def capture_steam_login(
                                     sessionid=final_sid,
                                     steam_login_secure=login_sec,
                                     account_name=info,
+                                    community_secure=_community_cookie(ws_url, login_sec, stop),
                                 )
                         last_failed_pair = pair
 
@@ -548,6 +592,8 @@ def capture_steam_login(
         dlog_warn("login", f"Mini-Browser login timed out after {timeout_seconds:.0f}s (headless={headless}).")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
+        if not headless:
+            window_open.clear()
         if ws_url:
             dlog_debug("login", "Sending CDP Browser.close to flush cookies cleanly.")
             _cdp_browser_close(ws_url)
@@ -556,6 +602,7 @@ def capture_steam_login(
 
 
 _refresh_lock = threading.Lock()
+window_open = threading.Event()     # somebody is signing in right now
 
 
 def refresh_steam_cookies_headless(

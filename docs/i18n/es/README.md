@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Tras una actualización, la ventana vuelve maximizada y en su monitor, aunque estuviera minimizada | ✅ |
 | 4.3.0 | El icono junto al reloj está siempre mientras el programa esté abierto | ✅ |
 | 4.3.1 | Mensajes push al teléfono, incluso con la app cerrada, y una alarma cuando el PC deja de responder | ✅ |
+| 4.3.2 | Mercado de cromos: orden de compra más alta, precios nuevos para tus ofertas, crear y abrir sobres de cromos, sesión de la comunidad reparada | ✅ |
 
 ## Comunidad
 

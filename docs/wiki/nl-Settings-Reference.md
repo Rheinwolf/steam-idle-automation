@@ -208,7 +208,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (4.0.4) |
 | `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (4.0.4) |
 | `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (4.0.4) |
-| `market_destroy_enabled` | off | Edelstenen en badges toestaan (onomkeerbaar) (4.0.4) |
+| `market_destroy_enabled` | off | Edelstenen, badges en boosters toestaan (onomkeerbaar) (4.0.4) |
+| `market_orders_with_prices` | off | “Prijzen ophalen” vraagt ook de hoogste kooporder op (4.3.2) |
+| `market_order_min_percent` | 70 | Alleen aan een kooporder verkopen vanaf dit deel van het goedkoopste aanbod (%, 0 = altijd) (4.3.2) |
+| `market_order_levels` | 1 | Zoveel prijsniveaus van kooporders gebruiken (4.3.2) |
+| `market_reprice_raise` | on | Nieuwe prijzen mogen ook hoger zijn (4.3.2) |
+| `market_reprice_max_drop` | 50 | Een prijs nooit meer verlagen dan (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Kleinere prijswijzigingen overslaan (cent) (4.3.2) |
+| `market_reprice_min_days` | 0 | Alleen aanbiedingen van minstens zoveel dagen oud (4.3.2) |
+| `market_booster_keep` | 0 | Boosterpakketten per spel die dicht blijven (4.3.2) |
+| `market_booster_gems_keep` | 0 | Edelstenen die overblijven (4.3.2) |
+| `market_booster_untradable` | off | Ook edelstenen gebruiken die een niet-ruilbaar pakket geven (4.3.2) |
+| `market_booster_max` | 10 | Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

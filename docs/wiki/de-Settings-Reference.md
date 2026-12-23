@@ -208,7 +208,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `market_backoff_minutes` | 5 | Wartezeit nach „zu viele Anfragen“ (Minuten) (4.0.4) |
 | `market_price_hours` | 12 | Einen Preis verwenden für (Stunden) (4.0.4) |
 | `market_currency` | 3 | Währung, solange das Guthabenkonto unbekannt ist (4.0.4) |
-| `market_destroy_enabled` | off | Edelsteine und Abzeichen erlauben (nicht umkehrbar) (4.0.4) |
+| `market_destroy_enabled` | off | Edelsteine, Abzeichen und Booster erlauben (nicht umkehrbar) (4.0.4) |
+| `market_orders_with_prices` | off | „Preise holen“ fragt auch das höchste Kaufgebot ab (4.3.2) |
+| `market_order_min_percent` | 70 | An ein Kaufgebot nur ab diesem Anteil des günstigsten Angebots verkaufen (%, 0 = immer) (4.3.2) |
+| `market_order_levels` | 1 | So viele Preisstufen der Kaufgebote nutzen (4.3.2) |
+| `market_reprice_raise` | on | Neue Preise dürfen auch höher sein (4.3.2) |
+| `market_reprice_max_drop` | 50 | Einen Preis nie um mehr senken als (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Kleinere Preisänderungen auslassen (Cent) (4.3.2) |
+| `market_reprice_min_days` | 0 | Nur Angebote, die mindestens so viele Tage alt sind (4.3.2) |
+| `market_booster_keep` | 0 | Booster-Packs je Spiel, die geschlossen bleiben (4.3.2) |
+| `market_booster_gems_keep` | 0 | Edelsteine, die übrig bleiben sollen (4.3.2) |
+| `market_booster_untradable` | off | Auch Edelsteine nutzen, die ein nicht handelbares Pack ergeben (4.3.2) |
+| `market_booster_max` | 10 | Höchstens so viele Booster-Packs auf einmal herstellen (0 = keine Grenze) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

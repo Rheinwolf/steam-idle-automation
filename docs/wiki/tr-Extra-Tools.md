@@ -12,6 +12,13 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
 - **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
 
+### Kartlar ve pazar için daha fazlası (4.3.2)
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

@@ -208,7 +208,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
 | `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
 | `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
-| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher, rozet ve destelere izin ver (geri alınamaz) (4.0.4) |
+| `market_orders_with_prices` | off | “Fiyatları al” en yüksek alım emrini de sorar (4.3.2) |
+| `market_order_min_percent` | 70 | Alım emrine yalnızca en ucuz teklifin bu oranından itibaren sat (%, 0 = her zaman) (4.3.2) |
+| `market_order_levels` | 1 | Alım emirlerinin kaç fiyat basamağı kullanılsın (4.3.2) |
+| `market_reprice_raise` | on | Yeni fiyatlar daha yüksek de olabilir (4.3.2) |
+| `market_reprice_max_drop` | 50 | Bir fiyatı asla şundan fazla düşürme (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Daha küçük fiyat değişikliklerini atla (kuruş) (4.3.2) |
+| `market_reprice_min_days` | 0 | Yalnızca en az bu kadar günlük ilanlar (4.3.2) |
+| `market_booster_keep` | 0 | Her oyundan kapalı kalacak desteler (4.3.2) |
+| `market_booster_gems_keep` | 0 | Saklanacak mücevher (4.3.2) |
+| `market_booster_untradable` | off | Takas edilemeyen deste veren mücevherleri de kullan (4.3.2) |
+| `market_booster_max` | 10 | Tek seferde en fazla deste (0 = sınırsız) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

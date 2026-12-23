@@ -208,7 +208,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
 | `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
 | `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
-| `market_destroy_enabled` | off | Allow gems and badges (cannot be undone) (4.0.4) |
+| `market_destroy_enabled` | off | Allow gems, badges and booster packs (cannot be undone) (4.0.4) |
+| `market_orders_with_prices` | off | “Get prices” also asks for the highest buy order (4.3.2) |
+| `market_order_min_percent` | 70 | Sell to a buy order only from this share of the cheapest offer (%, 0 = always) (4.3.2) |
+| `market_order_levels` | 1 | How many price steps of buy orders are used (4.3.2) |
+| `market_reprice_raise` | on | New prices may also be higher (4.3.2) |
+| `market_reprice_max_drop` | 50 | Never lower a price by more than (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Leave smaller price changes alone (cents) (4.3.2) |
+| `market_reprice_min_days` | 0 | Only listings that are at least this many days old (4.3.2) |
+| `market_booster_keep` | 0 | Booster packs of each game that stay closed (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gems that are kept (4.3.2) |
+| `market_booster_untradable` | off | Also use gems that make an untradable pack (4.3.2) |
+| `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

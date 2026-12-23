@@ -317,6 +317,7 @@ steam-idle serve playtime
 | 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 | 4.3.0 | The icon next to the clock is there as long as the program runs | ✅ |
 | 4.3.1 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
+| 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
 
 ## For developers
 

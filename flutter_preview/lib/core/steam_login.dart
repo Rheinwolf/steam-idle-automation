@@ -2,18 +2,23 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'community_login.dart';
+import 'debug_log.dart';
+
 class SteamLoginResult {
   const SteamLoginResult({
     required this.ok,
     this.sessionId = '',
     this.steamLoginSecure = '',
     this.message = '',
+    this.communitySecure = '',
   });
 
   final bool ok;
   final String sessionId;
   final String steamLoginSecure;
   final String message;
+  final String communitySecure; // v4.3.2: steamcommunity.com has a cookie of its own
 }
 
 /// Pure-Dart Chromium/Edge Mini-Browser Steam Login using Chrome DevTools Protocol (WebSocket).
@@ -21,6 +26,14 @@ class SteamLoginResult {
 /// - Supports headless 24h background cookie renewal via saved isolated profile.
 /// - Supports deleting the saved isolated login profile cleanly.
 class SteamMiniBrowserLogin {
+  /// Steam's sign-in page of the community: a browser that is signed in already gets that site's own
+  /// cookie from it.
+  static const String communityLoginUrl = 'https://steamcommunity.com/login/home/?goto=%2Fmy%2Fbadges';
+
+  /// Somebody is signing in right now; the profile belongs to that window.
+  static bool windowOpen = false;
+  static Future<void> _profileFree = Future.value(); // two browsers cannot share one profile
+
   static String? findBrowserExecutable() {
     if (Platform.isMacOS) {
       final home = Platform.environment['HOME'] ?? '';
@@ -66,6 +79,7 @@ class SteamMiniBrowserLogin {
   }
 
   static Future<bool> clearLoginProfile(String profileDir) async {
+    CommunityLogin.forget();
     final d = Directory(profileDir);
     if (!await d.exists()) return true;
     try {
@@ -83,14 +97,25 @@ class SteamMiniBrowserLogin {
     bool Function()? isCancelled,
     Duration timeout = const Duration(minutes: 5),
   }) async {
-    return _captureWithCdp(
-      profileDir: profileDir,
-      headless: false,
-      oldSteamLoginSecure: oldSteamLoginSecure,
-      onStatus: onStatus,
-      isCancelled: isCancelled,
-      timeout: timeout,
-    );
+    windowOpen = true; // a silent renewal that is running gives way
+    try {
+      return await _alone(() => _captureWithCdp(
+            profileDir: profileDir,
+            headless: false,
+            oldSteamLoginSecure: oldSteamLoginSecure,
+            onStatus: onStatus,
+            isCancelled: isCancelled,
+            timeout: timeout,
+          ));
+    } finally {
+      windowOpen = false;
+    }
+  }
+
+  static Future<T> _alone<T>(Future<T> Function() work) {
+    final mine = _profileFree.then((_) => work());
+    _profileFree = mine.then((_) {}, onError: (_) {});
+    return mine;
   }
 
   /// Attempts silent headless session refresh using the saved Mini-Browser profile
@@ -102,12 +127,13 @@ class SteamMiniBrowserLogin {
     if (!await Directory(profileDir).exists()) {
       return const SteamLoginResult(ok: false, message: 'Kein gespeichertes Login-Profil vorhanden.');
     }
-    return _captureWithCdp(
-      profileDir: profileDir,
-      headless: true,
-      oldSteamLoginSecure: oldSteamLoginSecure,
-      timeout: const Duration(seconds: 18),
-    );
+    return _alone(() => _captureWithCdp(
+          profileDir: profileDir,
+          headless: true,
+          oldSteamLoginSecure: oldSteamLoginSecure,
+          isCancelled: () => windowOpen,
+          timeout: const Duration(seconds: 18),
+        ));
   }
 
   static Future<SteamLoginResult> _captureWithCdp({
@@ -157,6 +183,7 @@ class SteamMiniBrowserLogin {
     final httpClient = HttpClient()..connectionTimeout = const Duration(seconds: 3);
     var seenCdpOnce = false;
     var missingCdpStreak = 0;
+    String? lastWsUrl;
 
     try {
       while (DateTime.now().isBefore(deadline)) {
@@ -168,7 +195,9 @@ class SteamMiniBrowserLogin {
         if (wsUrl != null) {
           seenCdpOnce = true;
           missingCdpStreak = 0;
-          final cookies = await _fetchCookiesOverCdp(wsUrl);
+          lastWsUrl = wsUrl;
+          final raw = await cookiesOverCdp(wsUrl);
+          final cookies = raw == null ? null : extractStoreCookies(raw);
           if (cookies != null) {
             final sid = cookies['sessionid'] ?? '';
             final sls = cookies['steamLoginSecure'] ?? '';
@@ -179,6 +208,7 @@ class SteamMiniBrowserLogin {
                 sessionId: sid,
                 steamLoginSecure: sls,
                 message: 'Frische Steam-Web-Session erfolgreich erfasst!',
+                communitySecure: await communityCookie(wsUrl, sls, isCancelled: isCancelled),
               );
             }
           }
@@ -195,6 +225,11 @@ class SteamMiniBrowserLogin {
       return SteamLoginResult(ok: false, message: 'Mini-Browser Fehler: $e');
     } finally {
       httpClient.close(force: true);
+      // a clean end lets the browser write the login into its profile
+      if (lastWsUrl != null) {
+        await _cdp(lastWsUrl, 'Browser.close');
+        await proc.exitCode.timeout(const Duration(seconds: 3), onTimeout: () => -1);
+      }
       try {
         proc.kill();
       } catch (_) {}
@@ -251,23 +286,64 @@ class SteamMiniBrowserLogin {
     return null;
   }
 
-  static Future<Map<String, String>?> _fetchCookiesOverCdp(String wsUrl) async {
+  /// The `steamLoginSecure` of `steamcommunity.com`, '' when there is none.
+  static String extractCommunityCookie(List<dynamic> cookies) {
+    for (final c in cookies) {
+      if (c is! Map || c['name'] != 'steamLoginSecure') continue;
+      final domain = '${c['domain'] ?? ''}'.toLowerCase();
+      if (domain == 'steamcommunity.com' || domain == '.steamcommunity.com') return '${c['value'] ?? ''}'.trim();
+    }
+    return '';
+  }
+
+  /// Waits for the community's own cookie; after a moment its sign-in page is asked for it.
+  /// Without one the login still counts: the store works, only the community pages do not.
+  static Future<String> communityCookie(String wsUrl, String storeSecure,
+      {bool Function()? isCancelled, Duration wait = const Duration(seconds: 9)}) async {
+    final steamId = CommunityLogin.split(storeSecure).$1;
+    if (steamId == null) return '';
+    final watch = Stopwatch()..start();
+    var asked = false;
+    while (watch.elapsed < wait && !(isCancelled?.call() ?? false)) {
+      final cookies = await cookiesOverCdp(wsUrl);
+      if (cookies == null) break;
+      final value = extractCommunityCookie(cookies);
+      if (CommunityLogin.usable(value, steamId)) {
+        CommunityLogin.remember(value);
+        DebugLogger.instance.info('login', 'steamcommunity.com login captured too');
+        return value;
+      }
+      if (!asked && watch.elapsedMilliseconds >= 1500) {
+        asked = true;
+        await _cdp(wsUrl, 'Page.navigate', {'url': communityLoginUrl});
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+    DebugLogger.instance.info('login', 'no steamcommunity.com login in the Mini-Browser');
+    return '';
+  }
+
+  /// Every cookie of the Mini-Browser, `null` when it does not answer.
+  static Future<List<dynamic>?> cookiesOverCdp(String wsUrl) async {
+    final result = await _cdp(wsUrl, 'Network.getAllCookies');
+    if (result == null) return null;
+    return result['cookies'] is List ? result['cookies'] as List : const [];
+  }
+
+  static Future<Map<dynamic, dynamic>?> _cdp(String wsUrl, String method,
+      [Map<String, Object> params = const {}]) async {
     WebSocket? ws;
     try {
       ws = await WebSocket.connect(wsUrl).timeout(const Duration(seconds: 2));
-      ws.add(jsonEncode({'id': 1, 'method': 'Network.getAllCookies'}));
+      ws.add(jsonEncode({'id': 1, 'method': method, 'params': params}));
       await for (final raw in ws.timeout(const Duration(seconds: 2))) {
         final msg = jsonDecode(raw.toString());
-        if (msg is Map && msg['id'] == 1) {
-          final result = msg['result'];
-          final cookies =
-              (result is Map && result['cookies'] is List) ? result['cookies'] as List : const [];
-          return extractStoreCookies(cookies);
-        }
+        if (msg is Map && msg['id'] == 1) return msg['result'] is Map ? msg['result'] as Map : const {};
       }
-    } catch (_) {} finally {
+    } catch (_) {
+    } finally {
       try {
-        await ws?.close();
+        await ws?.close().timeout(const Duration(seconds: 1));
       } catch (_) {}
     }
     return null;

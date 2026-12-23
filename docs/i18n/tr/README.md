@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
 | 4.3.0 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
 | 4.3.1 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
+| 4.3.2 | Kart pazarı: en yüksek alım emri, kendi ilanların için yeni fiyatlar, deste paketi yapma ve açma, topluluk girişi onarıldı | ✅ |
 
 ## Topluluk
 
