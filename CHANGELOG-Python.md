@@ -12,6 +12,12 @@ Both programs share one version number and come in the same release. A version t
 - **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
 
+## [4.2.7] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 No individual changes – see the [shared change log](CHANGELOG.md).

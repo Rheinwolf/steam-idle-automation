@@ -12,6 +12,12 @@
 - **Шість налаштувань:** наприклад, кількість ігор у списку, приховування назв ігор або сухі речення замість жартів.
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
 
+## [4.2.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

@@ -10,6 +10,12 @@
 
 - **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
 
+## [4.2.7] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

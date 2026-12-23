@@ -25,6 +25,7 @@
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
+| `free_live.json` (4.2.7) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
