@@ -60,6 +60,11 @@ class LibraryModel(QAbstractTableModel):
     def rows(self) -> list[Row]:
         return self._rows
 
+    @staticmethod
+    def key(row: Row) -> int:
+        """Tells two rows apart, so that the mark stays on its game."""
+        return row.appid
+
     def set_filter(self, *, needle: Optional[str] = None, kinds: Optional[set[str]] = None,
                    tab: Optional[str] = None, queries: Optional[dict[int, str]] = None) -> None:
         if needle is not None:

@@ -269,5 +269,52 @@ class GlowTest(WindowCase):
             self.assertTrue(all((s < 0) == reverse for s in steps))
 
 
+@unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
+class LikeTheClassicWindowTest(WindowCase):
+    """Small habits of the old window that were missing here."""
+
+    def marked(self):
+        table = self.page.table
+        return {table.model().rows()[i.row()].name for i in table.selectionModel().selectedRows()}
+
+    def test_the_mark_stays_on_its_game(self):
+        rows = self.fill(200)
+        table = self.page.table
+        table.selectRow(42)
+        self.page.model.set_filter(needle="4")
+        self.assertEqual(self.marked(), {"Game 0042"})
+        self.assertEqual(table.model().rows()[table.currentIndex().row()].name, "Game 0042")
+        self.page.model.set_filter(needle="")
+        self.assertEqual(self.marked(), {"Game 0042"})
+        self.page.model.set_rows(rows[10:])
+        self.assertEqual(self.marked(), {"Game 0042"})
+        self.assertEqual(set(table.delegate.selectedRows), {32})
+        self.page.model.set_rows(rows[:10])
+        self.assertEqual(self.marked(), set())
+
+    def test_enter_opens_the_marked_game(self):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from steam_idle.qt_ui import overview_page
+        self.fill(20)
+        table = self.page.table
+        with mock.patch.object(overview_page.webbrowser, "open") as opened:
+            QTest.keyClick(table, Qt.Key.Key_Return)
+            opened.assert_not_called()
+            table.selectRow(3)
+            QTest.keyClick(table, Qt.Key.Key_Return)
+        opened.assert_called_once_with("https://store.steampowered.com/app/103/")
+
+    def test_the_menu_says_why_a_game_waits_and_copying_answers(self):
+        from steam_idle.qt_ui import overview_page
+        row = self.fill(4)[0]
+        with mock.patch.object(overview_page.licence, "tip", lambda *_a: "Licence is missing"):
+            action = self.page.game_menu(row).actions()[0]
+        self.assertEqual((action.text(), action.isEnabled()), ("Licence is missing", False))
+        with mock.patch.object(overview_page, "tell") as told:
+            self.page._copy("100")
+        self.assertIn("100", told.call_args.args[1])
+
+
 if __name__ == "__main__":
     unittest.main()

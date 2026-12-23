@@ -22,7 +22,7 @@ import contextlib
 import io
 from typing import Callable, Optional
 
-from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt
+from PySide6.QtCore import QEvent, QItemSelectionModel, QModelIndex, QPoint, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QRegion
 from PySide6.QtWidgets import QStyleOptionViewItem, QWidget
 
@@ -74,6 +74,8 @@ class FastTable(TableView):
         self._cells: dict = {}               # row -> what stood in it when it was drawn
         self._doubt = False                  # the data changed: compare before anything is copied
         ClickAway(self)
+        self._marks: list = []               # keys of the marked rows while the model is exchanged
+        self._mark_now = None
         header = self.horizontalHeader()
         for signal in (header.sectionResized, header.sectionMoved, header.sectionCountChanged):
             signal.connect(self.forget_rows)
@@ -101,10 +103,42 @@ class FastTable(TableView):
     def setModel(self, model) -> None:  # noqa: N802
         super().setModel(model)
         self.forget_rows()
+        if hasattr(model, "key"):
+            model.modelAboutToBeReset.connect(self._note_marks)
+            model.modelReset.connect(self._mark_again)
         if model is not None:
             for signal in (model.dataChanged, model.layoutChanged, model.modelReset, model.rowsInserted,
                            model.rowsRemoved, model.rowsMoved):
                 signal.connect(self._data_changed)
+
+    def _note_marks(self) -> None:
+        """Fewer or more rows than before: Qt forgets what is marked, the classic window did not."""
+        model, chosen = self.model(), self.selectionModel()
+        rows, now = model.rows(), self.currentIndex().row()
+        self._marks = [model.key(rows[ix.row()]) for ix in chosen.selectedRows()] if chosen is not None else []
+        self._mark_now = model.key(rows[now]) if 0 <= now < len(rows) and self._marks else None
+
+    def _mark_again(self) -> None:
+        marks, self._marks = set(self._marks), []
+        if not marks:
+            return
+        model, chosen, flag = self.model(), self.selectionModel(), QItemSelectionModel.SelectionFlag
+        for i, row in enumerate(model.rows()):
+            key = model.key(row)
+            if key in marks:
+                chosen.select(model.index(i, 0), flag.Select | flag.Rows)
+                if key == self._mark_now:
+                    chosen.setCurrentIndex(model.index(i, 0), flag.NoUpdate)
+        self.updateSelectedRows()       # what the delegate paints
+
+    def keyPressEvent(self, e) -> None:  # noqa: N802
+        """Enter does what a double click does."""
+        now: QModelIndex = self.currentIndex()
+        if (e.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter) and not e.isAutoRepeat() and now.isValid()
+                and self.selectionModel().isRowSelected(now.row(), QModelIndex())):
+            self.doubleClicked.emit(now)
+            return
+        super().keyPressEvent(e)
 
     def changeEvent(self, e) -> None:  # noqa: N802
         if e.type() in (QEvent.Type.StyleChange, QEvent.Type.FontChange, QEvent.Type.PaletteChange,
