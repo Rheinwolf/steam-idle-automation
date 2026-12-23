@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.4.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +6 (`test/limit_watch_test.dart`)
+
 ## [4.3.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

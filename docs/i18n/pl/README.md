@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Po aktualizacji okno wraca zmaksymalizowane i na swoim monitorze, nawet jeśli było zminimalizowane | ✅ |
 | 4.3.0 | Ikona obok zegara jest widoczna, dopóki program działa | ✅ |
 | 4.3.1 | Powiadomienia push na telefon, także przy zamkniętej aplikacji, oraz alarm, gdy komputer zamilknie | ✅ |
+| 4.4.2 | Komunikat, gdy sam uruchamiasz 33. grę; gra w idle może zwolnić miejsce | ✅ |
 
 ## Społeczność
 

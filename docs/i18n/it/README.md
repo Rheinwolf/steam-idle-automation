@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Dopo un aggiornamento la finestra torna ingrandita e sul suo monitor, anche se era ridotta a icona | ✅ |
 | 4.3.0 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 | 4.3.1 | Messaggi push sul telefono, anche con l'app chiusa, e un allarme quando il PC non dà più segni di vita | ✅ |
+| 4.4.2 | Avviso quando avvii tu un 33º gioco; un gioco in idle può fare posto | ✅ |
 
 ## Comunità
 

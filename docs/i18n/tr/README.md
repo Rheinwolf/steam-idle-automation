@@ -305,6 +305,7 @@ steam-idle serve playtime
 | 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
 | 4.3.0 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
 | 4.3.1 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
+| 4.4.2 | 33. oyunu kendin başlattığında bildirim; bekleyen bir oyun yer açabilir | ✅ |
 
 ## Topluluk
 
