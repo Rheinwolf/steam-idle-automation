@@ -108,7 +108,7 @@ def main() -> None:
                 pass
             sys.exit(1)
     if len(sys.argv) > 1 and sys.argv[1] == "--welcome":
-        # v4.2.7: the welcome screen, a program of its own that the starting one waits for
+        # v4.4.4: the welcome screen, a program of its own that the starting one waits for
         from steam_idle.qt_ui.welcome_window import main as welcome_main
 
         sys.exit(welcome_main(sys.argv[2:]))

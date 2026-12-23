@@ -1,4 +1,4 @@
-"""Settings group "Welcome screen" (v4.3.0) of the classic window: the options of :mod:`welcome`.
+"""Settings group "Welcome screen" (v4.4.4) of the classic window: the options of :mod:`welcome`.
 
 A mixin like the shared places, so ``app.py`` only calls :meth:`_build_welcome_group` and
 :meth:`_welcome_apply`.

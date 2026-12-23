@@ -1,4 +1,4 @@
-"""The room of the welcome screen, painted by hand (v4.3.0): a computer that works while nobody is there.
+"""The room of the welcome screen, painted by hand (v4.4.4): a computer that works while nobody is there.
 
 Everything has a fixed place in a room of ``ROOM`` size; :mod:`welcome_stage` moves the camera. Each part is
 a function of its own time ``t`` in seconds, so it can be drawn at any moment, also as a still picture

@@ -1008,7 +1008,7 @@ class Settings:
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
-    # v4.3.0 welcome screen (welcome.DEFAULTS explains every key)
+    # v4.4.4 welcome screen (welcome.DEFAULTS explains every key)
     welcome_show: str = "first"
     welcome_seen: int = 0
     welcome_animation: bool = True
