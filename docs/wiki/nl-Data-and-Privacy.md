@@ -47,7 +47,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 ## Wat gaat waarheen
 
-- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB en GitHub (updatecontrole).
+- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange en GitHub (updatecontrole).
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
 

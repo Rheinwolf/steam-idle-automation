@@ -70,6 +70,32 @@ class MarketWindowTest(unittest.TestCase):
         self.win._sort_by("items", 3)
         self.assertEqual(self.win.items.get_children()[0].split("|")[0], "753-Gems")
 
+    def test_exchange_bot(self):
+        from steam_idle import trade_stock as ts
+        w = self.win
+        w.tabs.select(1)
+        self.app.root.update()
+        self.wait()
+        w.buttons["mk_trade_load"].invoke()
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list"])
+        w.badges.selection_set("440")
+        with mock.patch.object(mw.webbrowser, "open") as opened:
+            w.buttons["mk_trade_open"].invoke()
+        opened.assert_called_once_with(ts.game_url(440))
+        w.show_set()
+        self.wait()
+        self.assertIn(self.app.t("mk_trade_card", n=1, credits=9), w.cards_text.get())
+        self.assertEqual(w.badges.set("440", "mk_trade_col"), self.app.t("mk_trade_all", n=1))
+        for on in (False, True):
+            self.s.market_trade_bot = on
+            w.refresh()
+            self.assertEqual("mk_trade_col" in w.badges.cget("displaycolumns"), on)
+            self.assertEqual(bool(w.buttons["mk_trade_load"].winfo_manager()), on)
+        self.s.market_trade_filter = "complete"
+        w.refresh()
+        self.assertEqual(w.badges.get_children(), ("440",))
+
     def test_sale_only_after_yes(self):
         self.win.suggest()
         with mock.patch.object(mw.messagebox, "showwarning") as warned:

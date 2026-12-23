@@ -10,16 +10,17 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
 
-from .. import market as mk, market_desk as md
+from .. import market as mk, market_desk as md, trade_stock as ts
 from .common import DecimalBox, IntBox, add_tabs, ask, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine, Fold
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, cookies, show
 
 TABS = ("items", "badges", "listings", "options")
+LINKS = ("mk_open_market", "mk_trade_open", "mk_trade_matcher")       # only open the browser, always possible
 
 
 class PlanDialog(MessageBoxBase):
@@ -54,6 +55,7 @@ class MarketDialog(ToolDialog):
         self.desk.changed = self._changed
         self.moved.connect(self.refresh)
         self.work_buttons: list[PushButton] = []
+        self.buttons: dict[str, PushButton] = {}
         self.tabs = SegmentedWidget(self)
         self.stack = QStackedWidget(self)
         for page in (self._items_page(), self._badges_page(), self._listings_page(), self._options_page()):
@@ -99,7 +101,8 @@ class MarketDialog(ToolDialog):
             btn = (PrimaryPushButton if primary else PushButton)(mnemonic_safe(plain(self.t(text))), page)
             btn.clicked.connect(lambda _c=False, f=fn: f())
             row.addWidget(btn)
-            if text != "mk_open_market":
+            self.buttons[text] = btn
+            if text not in LINKS:
                 self.work_buttons.append(btn)
         row.addStretch(1)
         lay.addLayout(row)
@@ -140,19 +143,28 @@ class MarketDialog(ToolDialog):
             Column(t("mk_col_level"), lambda b: str(b.level), 80, key=lambda b: b.level, right=True),
             Column(t("mk_col_set"), lambda b: f"{b.have} / {b.total}", 100, key=lambda b: b.have, right=True),
             Column(t("mk_col_state"), desk.badge_state, 200, key=lambda b: (not b.ready, b.missing),
-                   color=lambda b: GREEN if b.ready else AMBER if b.missing == 1 else "")), lambda b: b.key, (
-            ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft)), multi=False)
+                   color=lambda b: GREEN if b.ready else AMBER if b.missing == 1 else ""),
+            Column(t("mk_trade_col"), desk.trade_text, 170, key=desk.trade_rank,
+                   color=lambda b: GREEN if not desk.trade_rank(b)[0] else "")), lambda b: b.key, (
+            ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft),
+            ("mk_trade_load", desk.load_trade), ("mk_trade_open", self.open_bot),
+            ("mk_trade_matcher", lambda: webbrowser.open(ts.MATCHER_URL))), multi=False)
         self.cards = ListTable((
             Column(t("mk_kind_card"), lambda c: c.name),
             Column(t("mk_col_count"), lambda c: str(c.owned), 90, key=lambda c: c.owned, right=True),
             Column(t("mk_col_price"), lambda c: "" if c.owned else desk.money(desk.card_price(self.set_badge, c)), 150,
-                   right=True)), lambda c: c.name, self.t, page, search=False)
+                   right=True),
+            Column(t("mk_trade_col"), lambda c: desk.bot_card_text(self.set_badge, c), 220)),
+            lambda c: c.name, self.t, page, search=False)
         self.cards.apply_look(self.s)
         self.cards.setMaximumHeight(190)
         self.cards.activated.connect(lambda c: self._browse([desk.card_offer(self.set_badge, c)[0]]))
         self.cards.hide()
         self.set_badge: Optional[mk.Badge] = None
         page.layout().insertWidget(1, self.cards)
+        self.trade_hint = CaptionLabel(plain(t("mk_trade_hint")), page)
+        self.trade_hint.setWordWrap(True)
+        page.layout().addWidget(self.trade_hint)
         return page
 
     def _listings_page(self) -> QWidget:
@@ -212,10 +224,11 @@ class MarketDialog(ToolDialog):
             lay.addWidget(line)
             return
         box: QWidget
-        if kind in ("choice", "currency"):
-            values = list(mk.STRATEGIES) if kind == "choice" else sorted(mk.CURRENCIES, key=lambda c: mk.CURRENCIES[c])
+        if kind in md.CHOICES or kind == "currency":
+            chosen, start = md.CHOICES.get(kind, (sorted(mk.CURRENCIES, key=lambda c: mk.CURRENCIES[c]), ""))
+            values = list(chosen)
             box = ComboBox(self)
-            box.addItems([plain(t("mk_strategy_" + v)) if kind == "choice" else mk.CURRENCIES[v] for v in values])
+            box.addItems([plain(t(start + v)) if start else mk.CURRENCIES[v] for v in values])
             box.setCurrentIndex(values.index(value))
             box.currentIndexChanged.connect(lambda i: put(values[i]))
             guard_wheel(box)
@@ -258,7 +271,8 @@ class MarketDialog(ToolDialog):
             return
         desk = self.desk
         self.items.set_rows(desk.items)
-        self.badges.set_rows(desk.badges)
+        self.badges.set_rows(desk.shown_badges())
+        self._show_trade(bool(self.s.market_trade_bot))
         self.listings.set_rows(desk.listings)
         if self.set_badge is not None:
             cards = desk.sets.get(self.set_badge.key, [])
@@ -271,6 +285,22 @@ class MarketDialog(ToolDialog):
         self.stop_btn.setEnabled(bool(desk.busy))
         if not desk.busy and (plan := desk.take_plan()) is not None:
             self.confirm_sale(plan)
+
+    def _show_trade(self, on: bool) -> None:
+        for widget in (self.trade_hint, *(self.buttons[k] for k in self.buttons if k.startswith("mk_trade_"))):
+            widget.setVisible(on)
+        for table in (self.badges, self.cards):
+            last = len(table.model.columns) - 1
+            if table.table.isColumnHidden(last) == on:
+                table.table.setColumnHidden(last, not on)
+                if table.search is not None:
+                    table.search.place()
+
+    def open_bot(self) -> None:
+        """The bot's page of the marked game; the trade itself happens there."""
+        rows = self.badges.selected()
+        if self._picked(rows):
+            webbrowser.open(ts.game_url(rows[0].appid))
 
     def chosen(self) -> list[mk.Item]:
         return self.items.selected()

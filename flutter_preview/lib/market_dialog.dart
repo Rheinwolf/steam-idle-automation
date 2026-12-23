@@ -4,11 +4,13 @@ import 'accounts_card.dart' show accT;
 import 'core/l10n.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
+import 'core/trade_stock.dart';
 import 'core/unlock_pacing.dart';
 import 'theme.dart';
 import 'unlock_pacing_card.dart' show paceT;
 
 const _tabs = ['items', 'badges', 'listings', 'options'];
+const _links = {'mk_open_market', 'mk_trade_open', 'mk_trade_matcher'}; // only open the browser, always possible
 
 /// Inventory, badges and market (v4.0.4). What may be sent is decided in [MarketDesk].
 class MarketDialog extends StatefulWidget {
@@ -207,7 +209,7 @@ class _MarketDialogState extends State<MarketDialog> {
         for (final (key, fn) in buttons)
           OutlinedButton(
             key: ValueKey(key),
-            onPressed: desk.busy.isNotEmpty && key != 'mk_open_market' ? null : fn,
+            onPressed: desk.busy.isNotEmpty && !_links.contains(key) ? null : fn,
             child: Text(marketT(key), style: const TextStyle(fontSize: 12)),
           ),
       ]);
@@ -282,8 +284,16 @@ class _MarketDialogState extends State<MarketDialog> {
     ]);
   }
 
+  /// Market price and, once read, the stock of the exchange bot.
+  String _cardFacts(MarketBadge b, MarketSetCard c, bool trade) {
+    final bot = trade ? desk.botCardText(b, c) : '';
+    final price = desk.money(desk.cardOffer(b, c).$2);
+    return bot.isEmpty ? price : '$price; ${marketT('mk_trade_col')}: $bot';
+  }
+
   Widget _badgesPage() {
-    final rows = [for (final b in desk.badges) if (_shown(b.name, '')) b];
+    final rows = [for (final b in desk.shownBadges()) if (_shown(b.name, '')) b];
+    final trade = widget.options()['market_trade_bot'] == true;
     final badge = _chosenBadge;
     final cards = badge == null ? const <MarketSetCard>[] : (desk.sets[badge.key] ?? const <MarketSetCard>[]);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -292,13 +302,14 @@ class _MarketDialogState extends State<MarketDialog> {
           itemCount: rows.length,
           itemBuilder: (_, n) {
             final b = rows[n];
+            final bot = trade ? desk.tradeText(b) : '';
             return _row(
               id: b.key,
               title: b.name,
               subtitle: '${marketT('mk_kind_${b.foil ? 'foil' : 'card'}')} · ${marketT('mk_col_level')} ${b.level}'
                   ' · ${marketT('mk_col_set')} ${b.have} / ${b.total}',
-              side: desk.badgeState(b),
-              sideColor: b.ready ? p.success : (b.missing == 1 ? p.warning : p.muted),
+              side: '${desk.badgeState(b)}${bot.isEmpty ? '' : '\n${marketT('mk_trade_col')}: $bot'}',
+              sideColor: b.ready || bot.isNotEmpty && desk.tradeComplete(b) ? p.success : (b.missing == 1 ? p.warning : p.muted),
               chosen: b.key == _badge,
               onTap: () => setState(() => _badge = b.key),
             );
@@ -314,7 +325,7 @@ class _MarketDialogState extends State<MarketDialog> {
                 ActionChip(
                   key: ValueKey('mk_card_${c.name}'),
                   label: Text(
-                      c.owned > 0 ? '${c.owned} × ${c.name}' : '${c.name}: ${desk.money(desk.cardOffer(badge!, c).$2)}',
+                      c.owned > 0 ? '${c.owned} × ${c.name}' : '${c.name}: ${_cardFacts(badge!, c, trade)}',
                       style: TextStyle(color: c.owned > 0 ? p.muted : p.text, fontSize: 11.5)),
                   onPressed: () => _browse([desk.cardOffer(badge!, c).$1]),
                 ),
@@ -328,7 +339,18 @@ class _MarketDialogState extends State<MarketDialog> {
           if (_picked([?badge])) desk.loadSet(badge!);
         }),
         ('mk_craft', _craft),
+        if (trade) ...[
+          ('mk_trade_load', desk.loadTrade),
+          ('mk_trade_open', () {
+            if (_picked([?badge])) widget.openUrl(tradeGameUrl(badge!.appid));
+          }),
+          ('mk_trade_matcher', () => widget.openUrl(kTradeMatcherUrl)),
+        ],
       ]),
+      if (trade && MediaQuery.sizeOf(context).height >= 640) ...[
+        const SizedBox(height: 6),
+        Text(marketT('mk_trade_hint'), style: TextStyle(color: p.muted, fontSize: 11, height: 1.35)),
+      ],
     ]);
   }
 
@@ -375,6 +397,9 @@ class _MarketDialogState extends State<MarketDialog> {
     final label = marketT('mk_opt_${key.substring(7)}');
     final value = kMarketDefaults[key]!;
     if (key == 'market_strategy') return paceT('pace_rec', {'label': label, 'value': marketT('mk_strategy_$value')});
+    if (key == 'market_trade_filter') {
+      return paceT('pace_rec', {'label': label, 'value': marketT('mk_trade_filter_$value')});
+    }
     if (value is! num || key == 'market_currency') return label;
     return paceT('pace_rec', {'label': label, 'value': _numberText(value)});
   }
@@ -410,10 +435,11 @@ class _MarketDialogState extends State<MarketDialog> {
         ]),
       ]);
     }
-    if (kind == 'choice' || kind == 'currency') {
+    final words = kMarketChoices[kind];
+    if (words != null || kind == 'currency') {
       final choices = <Object, String>{
-        if (kind == 'choice')
-          for (final s in kMarketStrategies) s: marketT('mk_strategy_$s')
+        if (words != null)
+          for (final s in words.$1) s: marketT('${words.$2}$s')
         else
           for (final e in kMarketCurrencies.entries.toList()..sort((a, b) => a.value.compareTo(b.value))) e.key: e.value,
       };

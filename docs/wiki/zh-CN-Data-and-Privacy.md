@@ -47,7 +47,7 @@
 
 ## 数据流向
 
-- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB 和 GitHub（检查更新）。
+- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB/SteamCardExchange 和 GitHub（检查更新）。
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
 

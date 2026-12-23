@@ -9,6 +9,7 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 
 ## 🛒 Inventário e mercado (4.0.4)
 - **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
+- **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca. uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`). (4.3.4)
 - **Só vende depois do seu sim:** fica desligado até você permitir. Depois você vê a lista exata com os preços e confirma, e o Steam pergunta mais uma vez no próprio app do celular. Uma cópia de cada item e todas as cartas brilhantes ficam, itens caros só são oferecidos um por vez, há um limite diário, e uma venda cuja resposta se perdeu nunca é repetida.
 - **Ajustável:** regra de preço, preço mínimo, pausas, limites e mais (`market_*`, `cards_order`, `cards_warmup_*` em `config.json`). Testado com dados de exemplo, ainda não com uma venda real no Steam.
 

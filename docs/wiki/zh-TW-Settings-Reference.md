@@ -200,6 +200,13 @@
 | `market_price_hours` | 12 | 價格有效時間（小時） (4.0.4) |
 | `market_currency` | 3 | 錢包未知時使用的貨幣 (4.0.4) |
 | `market_destroy_enabled` | off | 允許寶石和徽章操作（無法復原） (4.0.4) |
+| `market_trade_bot` | on | 顯示交換機器人處的缺少卡片（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | 徽章清單顯示: `all` 所有徽章, `some` 僅機器人有卡片的徽章, `complete` 僅機器人有全部缺少卡片的徽章 (4.3.4) |
+| `market_trade_max_missing` | 0 | 使用此篩選時：最多缺少卡片數（0 = 不限） (4.3.4) |
+| `market_trade_max_credits` | 0 | 使用此篩選時：每張卡片最多點數（0 = 不限） (4.3.4) |
+| `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (4.3.4) |
+| `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (4.3.4) |
+| `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

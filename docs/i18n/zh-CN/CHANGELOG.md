@@ -9,6 +9,12 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### 新增 – 交换机器人那里的缺少卡牌
+- **交换机器人那里的缺少卡牌：** 徽章列表会显示 SteamCardExchange 的机器人有哪些你缺少的卡牌。打开一套卡牌后，每张缺少的卡牌都会显示库存和所需点数。这里只显示并提供链接，程序绝不会发送交易报价。
+- **不给网站增加负担：** 一次查询就包含所有游戏，并保留 6 小时。只有在你需要时才查询，不登录，也不发送账户数据。筛选、上限和自动查询都可以设置（`market_trade_*`）。
+
 ## [4.2.5] – 2026-12-22
 
 ### 修复 – 游戏时间只计算一次

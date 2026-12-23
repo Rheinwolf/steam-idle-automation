@@ -9,6 +9,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### Añadido – Cromos que faltan en el bot de intercambio
+- **Cromos que faltan en el bot de intercambio:** la lista de insignias muestra qué cromos que faltan tiene el bot de SteamCardExchange. Al abrir un conjunto, cada cromo que falta muestra sus existencias y su precio en créditos. Solo se muestra y se enlaza, el programa nunca envía una oferta de intercambio.
+- **Sin cargar la página:** una sola consulta sirve para todos los juegos y vale 6 horas. Solo se hace cuando la pides, sin inicio de sesión ni datos de la cuenta. El filtro, los límites y la consulta automática se pueden ajustar (`market_trade_*`).
+
 ## [4.2.5] – 2026-12-22
 
 ### Corregido – El tiempo de juego se cuenta una sola vez

@@ -200,6 +200,13 @@
 | `market_price_hours` | 12 | Використовувати ціну протягом (годин) (4.0.4) |
 | `market_currency` | 3 | Валюта, поки гаманець невідомий (4.0.4) |
 | `market_destroy_enabled` | off | Дозволити самоцвіти та значки (незворотно) (4.0.4) |
+| `market_trade_bot` | on | Показувати відсутні картки в бота обміну (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Список значків показує: `all` усі значки, `some` лише з картками в бота, `complete` лише якщо бот має всі відсутні картки (4.3.4) |
+| `market_trade_max_missing` | 0 | З цим фільтром: відсутніх карток не більше (0 = байдуже) (4.3.4) |
+| `market_trade_max_credits` | 0 | З цим фільтром: кредитів за картку не більше (0 = байдуже) (4.3.4) |
+| `market_trade_auto` | off | Запитувати бота під час кожного завантаження значків (4.3.4) |
+| `market_trade_details` | on | «Картки, яких бракує» також читає сторінку гри в бота (4.3.4) |
+| `market_trade_hours` | 6 | Використовувати запас бота протягом (годин) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

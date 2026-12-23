@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | As atualizações automáticas não esperam mais pelo Free Packages, que depois continua de onde estava | ✅ |
 | 4.2.4 | O Free Packages também continua após uma atualização quando o login da Steam não está salvo | ✅ |
 | 4.2.5 | O tempo de jogo é contado uma só vez: horas certas após atualizar, parar ou pausar | ✅ |
+| 4.3.4 | As insígnias mostram quais cartas que faltam o bot do SteamCardExchange tem em estoque, com link (nenhuma proposta de troca é enviada) | ✅ |
 
 ## Comunidade
 

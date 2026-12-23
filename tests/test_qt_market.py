@@ -75,6 +75,35 @@ class MarketDialogTest(unittest.TestCase):
         self.assertEqual(len(self.dialog.listings.model.rows()), 2)
         self.assertEqual({x[0] for x in self.client.sent}, {"price"})
 
+    def test_exchange_bot(self):
+        from steam_idle import trade_stock as ts
+        d = self.dialog
+        d.set_tab("badges")
+        self.wait()
+        d.buttons["mk_trade_load"].click()
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list"])
+        d.badges.select(lambda b: b.appid == 440)
+        d.show_set()
+        with mock.patch.object(self.md.webbrowser, "open") as opened:
+            d.buttons["mk_trade_open"].click()              # links work while something runs
+            d.buttons["mk_trade_matcher"].click()
+        self.assertEqual([c.args[0] for c in opened.call_args_list], [ts.game_url(440), ts.MATCHER_URL])
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list", 440])
+        last = len(d.badges.model.columns) - 1
+        self.assertFalse(d.badges.table.isColumnHidden(last))
+        self.s.market_trade_bot = False
+        d.refresh()
+        self.assertTrue(d.badges.table.isColumnHidden(last))
+        self.assertFalse(d.buttons["mk_trade_load"].isVisible())
+        self.s.market_trade_bot = True
+        d.refresh()
+        self.assertTrue(d.buttons["mk_trade_load"].isVisible())
+        d.controls["market_trade_filter"].setCurrentIndex(mk.TRADE_FILTERS.index("complete"))
+        d.refresh()
+        self.assertEqual([b.appid for b in d.badges.model.rows()], [440])
+
     def test_switched_off_leads_to_the_options(self):
         self.dialog.suggest()
         self.assertEqual([i.hash_name for i in self.dialog.chosen()], ["440-Red Spy"])

@@ -298,6 +298,7 @@ steam-idle serve playtime
 | 4.2.3 | Automatische updates wachten niet meer op Free Packages, dat daarna verdergaat waar het was | ✅ |
 | 4.2.4 | Free Packages gaat na een update ook verder als de Steam-aanmelding niet is opgeslagen | ✅ |
 | 4.2.5 | Speeltijd wordt één keer geteld: juiste uren na een update, stop of pauze | ✅ |
+| 4.3.4 | Badges tonen welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft, met link (er worden geen ruilaanbiedingen verstuurd) | ✅ |
 
 ## Community
 

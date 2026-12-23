@@ -6,8 +6,9 @@ import webbrowser
 from tkinter import messagebox, ttk
 from typing import Any, Callable, Iterable, Optional
 
-from . import market as mk, market_desk as md
+from . import market as mk, market_desk as md, trade_stock as ts
 
+LINKS = ("mk_open_market", "mk_trade_open", "mk_trade_matcher")       # only open the browser, always possible
 GREEN, AMBER, RED, GREY = "#4caf50", "#e0a030", "#e5605a", "#8a8a8a"
 
 
@@ -35,6 +36,7 @@ class MarketWindow:
         self.stop_btn.pack(side="left")
         ttk.Button(bottom, text=t("free_skipped_close"), command=self.close).pack(side="right")
         self.work_buttons: list[ttk.Button] = []
+        self.buttons: dict[str, ttk.Button] = {}
         self.pages: dict[str, ttk.Frame] = {}
         self.columns: dict[str, tuple] = {}
         self.rows: dict[str, dict[str, Any]] = {}
@@ -56,12 +58,17 @@ class MarketWindow:
             ("mk_sell", self.sell), ("mk_grind", self.grind),
             ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen("items")))))
         self.badges = self._list("badges", (
-            ("mk_col_game", 380, lambda b: b.name, None),
+            ("mk_col_game", 300, lambda b: b.name, None),
             ("mk_col_kind", 130, lambda b: t("mk_kind_foil" if b.foil else "mk_kind_card"), None),
             ("mk_col_level", 80, lambda b: str(b.level), lambda b: b.level),
             ("mk_col_set", 100, lambda b: f"{b.have} / {b.total}", lambda b: b.have),
-            ("mk_col_state", 200, desk.badge_state, lambda b: (not b.ready, b.missing))), (
-            ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft)))
+            ("mk_col_state", 170, desk.badge_state, lambda b: (not b.ready, b.missing)),
+            ("mk_trade_col", 170, desk.trade_text, desk.trade_rank)), (
+            ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft),
+            ("mk_trade_load", desk.load_trade), ("mk_trade_open", self.open_bot),
+            ("mk_trade_matcher", lambda: webbrowser.open(ts.MATCHER_URL))))
+        self.trade_hint = ttk.Label(self.pages["badges"], text=t("mk_trade_hint"), style="Muted.TLabel", justify="left",
+                                    wraplength=1100)
         self.cards_text = tk.StringVar()
         ttk.Label(self.pages["badges"], textvariable=self.cards_text, justify="left", wraplength=1100).pack(
             side="bottom", anchor="w", pady=(4, 0))
@@ -91,7 +98,8 @@ class MarketWindow:
                 line.pack(anchor="w", pady=2)
             btn = ttk.Button(line, text=self.t(key), command=fn, style="Accent.TButton" if key == "mk_sell" else "TButton")
             btn.pack(side="left", padx=(0, 6))
-            if key != "mk_open_market":
+            self.buttons[key] = btn
+            if key not in LINKS:
                 self.work_buttons.append(btn)
         area = ttk.Frame(page)
         area.pack(fill="both", expand=True)
@@ -154,8 +162,8 @@ class MarketWindow:
             return
         ttk.Label(parent, text=label).grid(row=row, column=0, sticky="w", pady=3)
         box: Any
-        if kind in ("choice", "currency"):
-            names = ({t("mk_strategy_" + v): v for v in mk.STRATEGIES} if kind == "choice" else
+        if kind in md.CHOICES or kind == "currency":
+            names = ({t(md.CHOICES[kind][1] + v): v for v in md.CHOICES[kind][0]} if kind in md.CHOICES else
                      {name: number for number, name in sorted(mk.CURRENCIES.items(), key=lambda c: c[1])})
             var = tk.StringVar(value=next(n for n, v in names.items() if v == value))
             box = ttk.Combobox(parent, textvariable=var, values=list(names), state="readonly", width=44)
@@ -233,12 +241,13 @@ class MarketWindow:
             return
         desk = self.desk
         self._fill("items", desk.items, lambda i: i.key)
-        self._fill("badges", desk.badges, lambda b: b.key)
+        self._fill("badges", desk.shown_badges(), lambda b: b.key)
+        self._show_trade(bool(self.app.settings.market_trade_bot))
         self._fill("listings", desk.listings, lambda x: x.listing_id)
         if self.set_badge is not None:
             self.cards_text.set("   ·   ".join(
                 f"{'✓' if c.owned else '✗'} {c.name}" + ("" if c.owned else
-                                                         f" ({desk.money(desk.card_price(self.set_badge, c))})")
+                                                         f" ({self._card_facts(c)})")
                 for c in desk.sets.get(self.set_badge.key, [])))
         self.status.set(desk.status)
         for btn in self.work_buttons:
@@ -246,6 +255,34 @@ class MarketWindow:
         self.stop_btn.state(["!disabled"] if desk.busy else ["disabled"])
         if not desk.busy and (plan := desk.take_plan()) is not None:
             self.confirm_sale(plan)
+
+    def _card_facts(self, card: mk.SetCard) -> str:
+        """Market price and, once read, the stock of the exchange bot."""
+        price, bot = self.desk.money(self.desk.card_price(self.set_badge, card)), ""
+        if self.app.settings.market_trade_bot:
+            bot = self.desk.bot_card_text(self.set_badge, card)
+        return f"{price}; {self.t('mk_trade_col')}: {bot}" if bot else price
+
+    def _show_trade(self, on: bool) -> None:
+        names = [c[0] for c in self.columns["badges"]]
+        self.badges.configure(displaycolumns=names if on else names[:-1])
+        if on == bool(self.trade_hint.winfo_manager()):
+            return
+        for key in ("mk_trade_load", "mk_trade_open", "mk_trade_matcher"):
+            if on:
+                self.buttons[key].pack(side="left", padx=(0, 6))
+            else:
+                self.buttons[key].pack_forget()
+        if on:
+            self.trade_hint.pack(side="bottom", anchor="w", pady=(4, 0), before=self.badges.master)
+        else:
+            self.trade_hint.pack_forget()
+
+    def open_bot(self) -> None:
+        """The bot's page of the marked game; the trade itself happens there."""
+        rows = self.chosen("badges")
+        if self._may("", "", rows):
+            webbrowser.open(ts.game_url(rows[0].appid))
 
     def chosen(self, name: str) -> list[Any]:
         return [self.rows[name][i] for i in getattr(self, name).selection() if i in self.rows[name]]

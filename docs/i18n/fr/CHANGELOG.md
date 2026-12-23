@@ -9,6 +9,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### Ajouté – Cartes manquantes chez le bot d'échange
+- **Cartes manquantes chez le bot d'échange :** la liste des badges montre quelles cartes manquantes le bot de SteamCardExchange a en stock. Ouvrez un jeu de cartes et chaque carte manquante affiche son stock et son prix en crédits. C'est seulement un affichage avec un lien, le programme n'envoie jamais d'offre d'échange.
+- **Léger pour le site :** une seule requête couvre tous les jeux et reste valable 6 heures. Elle ne part que si vous le demandez, sans connexion ni données de compte. Filtre, limites et consultation automatique sont réglables (`market_trade_*`).
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois

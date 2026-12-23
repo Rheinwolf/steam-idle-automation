@@ -778,6 +778,14 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.4 missing cards at the exchange bot, only shown
+    market_trade_bot: bool = True
+    market_trade_auto: bool = False
+    market_trade_details: bool = True
+    market_trade_hours: int = 6
+    market_trade_filter: str = "all"
+    market_trade_max_missing: int = 0
+    market_trade_max_credits: int = 0
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)

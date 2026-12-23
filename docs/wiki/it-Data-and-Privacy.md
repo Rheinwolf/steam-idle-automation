@@ -47,7 +47,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 
 ## Cosa va dove
 
-- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB e GitHub (controllo aggiornamenti).
+- Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB/SteamCardExchange e GitHub (controllo aggiornamenti).
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 
