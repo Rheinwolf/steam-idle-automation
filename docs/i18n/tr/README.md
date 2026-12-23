@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.6 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
 | 4.2.7 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
 | 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
+| 4.3.0 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
 | 4.3.1 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
 
 ## Topluluk

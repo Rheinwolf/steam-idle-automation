@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.6 | Todas las carpetas en una vista: mover cada una a su propio lugar, copiada y comparada con seguridad | ✅ |
 | 4.2.7 | Los paquetes gratuitos nuevos llegan en directo desde la lista de cambios de Steam y pasan al principio de la cola | ✅ |
 | 4.2.9 | Tras una actualización, la ventana vuelve maximizada y en su monitor, aunque estuviera minimizada | ✅ |
+| 4.3.0 | El icono junto al reloj está siempre mientras el programa esté abierto | ✅ |
 | 4.3.1 | Mensajes push al teléfono, incluso con la app cerrada, y una alarma cuando el PC deja de responder | ✅ |
 
 ## Comunidad

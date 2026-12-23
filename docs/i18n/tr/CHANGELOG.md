@@ -18,6 +18,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
 - **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
 
+## [4.3.0] – 2026-12-23
+
+### Düzeltildi – Saatin yanındaki simge
+- **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
+- **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
+
 ## [4.2.9] – 2026-12-23
 
 ### Düzeltildi – Pencere eski hâliyle geri geliyor

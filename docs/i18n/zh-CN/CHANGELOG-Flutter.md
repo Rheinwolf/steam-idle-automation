@@ -10,6 +10,10 @@
 
 - **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
 
+## [4.3.0] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
 ## [4.2.9] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

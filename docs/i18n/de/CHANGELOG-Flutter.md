@@ -10,6 +10,10 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
 
+## [4.3.0] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [4.2.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

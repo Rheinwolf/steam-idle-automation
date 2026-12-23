@@ -18,6 +18,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Depuis le téléphone aussi :** les applications mobiles ont une nouvelle section qui active le push, affiche et copie le canal et envoie un test.
 - **À vous de choisir :** désactivé par défaut, car les messages passent par le serveur ntfy. Ce qui est signalé, les heures calmes, le regroupement, l'importance, une limite par jour, votre propre serveur et d'autres points sont réglables, aussi en mode serveur sans fenêtre.
 
+## [4.3.0] – 2026-12-23
+
+### Corrigé – Icône près de l'horloge
+- **Icône près de l'horloge :** elle reste désormais affichée tant que le programme tourne. Jusqu'ici, elle n'apparaissait que si la fenêtre était cachée ou si le X ou le bouton Réduire devait l'y cacher. Désactivable dans les paramètres (`tray_always`).
+- **Elle revient toute seule :** si la barre des tâches n'est pas prête après la connexion ou redémarre, le programme remet l'icône. Si Windows la cache derrière la flèche ^, un nouveau bouton ouvre la bonne page de Windows, car vous seul pouvez changer cela.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corrigé – La fenêtre revient comme elle était

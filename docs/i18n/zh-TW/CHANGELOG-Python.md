@@ -10,6 +10,12 @@
 
 - **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
+## [4.3.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +4 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### 修正 – 視窗留在原來的螢幕上

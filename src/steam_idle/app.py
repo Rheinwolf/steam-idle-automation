@@ -1500,6 +1500,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self.vars["minimize_to_tray"] = tk.BooleanVar(value=s.minimize_to_tray)
         ttk.Checkbutton(close_row, text=t("minimize_to_tray"), variable=self.vars["minimize_to_tray"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        if tray.is_supported():
+            self.vars["tray_always"] = tk.BooleanVar(value=s.tray_always)
+            ttk.Checkbutton(close_row, text=t("tray_always"), variable=self.vars["tray_always"],
+                            command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+            ttk.Button(close_row, text=t("tray_taskbar_btn"), command=self._open_taskbar_settings
+                       ).pack(side="left", padx=(8, 0))
         self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
         ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
@@ -1509,7 +1515,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="left", padx=(12, 0))
         button_rows.wrap(close_row)
         close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
-        ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
+        ttk.Label(extras, text=f"{t('close_action_hint')}\n{t('tray_always_hint')}" if tray.is_supported()
+                  else t("close_action_hint_notray"),
                   style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.2: two ways to count achievements, each can be shown or hidden
@@ -8325,6 +8332,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
             if label == self.t("close_action_" + key):
                 s.close_action = key
         s.minimize_to_tray = bool(self.vars["minimize_to_tray"].get())
+        if "tray_always" in self.vars:
+            s.tray_always = bool(self.vars["tray_always"].get())
         s.remember_window = bool(self.vars["remember_window"].get())
         s.row_numbers = bool(self.vars["row_numbers"].get())
         self._show_row_numbers()
@@ -8337,6 +8346,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         """Takes effect at once (no Save click needed): the tray icon appears/disappears right away."""
         self._sync_window_vars_to_settings()
         self._save_settings()
+
+    def _open_taskbar_settings(self) -> None:
+        try:
+            tray.open_taskbar_settings()
+        except OSError as exc:
+            self._append(str(exc))
 
     def _sync_autostart_vars_to_settings(self) -> None:
         s = self.settings
@@ -13647,6 +13662,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._tray_icon: Optional[tray.TrayIcon] = None
         self._tray_panel: Optional[tray_panel.TrayPanel] = None
         self._tray_next_update = 0.0
+        self._tray_modes: Optional[tuple[bool, bool]] = None
+        self._tray_failed = False
         self._tray_status_cache: Optional[dict] = None
         self.root.bind("<Configure>", self._on_root_configure, add="+")
         self.root.bind("<Unmap>", self._on_root_unmap, add="+")
@@ -13776,10 +13793,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
 
     def _tray_wanted(self) -> bool:
         s = self.settings
-        return tray.is_supported() and (s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
+        return tray.is_supported() and (s.tray_always or s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
 
     def _tray_sync(self) -> None:
-        """Show the icon next to the clock while it is useful, remove it otherwise."""
+        """Show the icon next to the clock while it is wanted, remove it otherwise."""
         if self._tray_wanted():
             if self._tray_icon is None:
                 icon = tray.TrayIcon(f"{self.t('title')} v{__version__}", _find_icon("icon.ico"),
@@ -13788,9 +13805,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                 icon.set_menu(self._tray_menu(self._tray_status()))
                 if icon.start():
                     self._tray_icon = icon
+                    self._tray_failed = False
                     dlog_info("tray", "notification-area icon shown")
                 else:
-                    dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    if not self._tray_failed:       # the tick tries again, e.g. until the taskbar is there after sign-in
+                        dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    self._tray_failed = True
                     icon.stop()
         elif self._tray_icon is not None:
             self._tray_icon.stop()
@@ -13827,10 +13847,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         return items
 
     def _tray_tick(self, now: float) -> None:
-        if self._tray_icon is None or now < self._tray_next_update:
+        modes = (self.playtime_scheduler is not None, self.ach_scheduler is not None)
+        if now < self._tray_next_update and modes == self._tray_modes:
             return
-        self._tray_next_update = now + 3.0
+        self._tray_modes = modes
+        if self._tray_icon is None:
+            self._tray_next_update = now + 15.0
+            self._tray_sync()
+            return
+        self._tray_icon.check()
+        started = time.monotonic()
         status = self._tray_status()
+        self._tray_next_update = now + tray.refresh_pause(time.monotonic() - started, self._in_tray)
         self._tray_icon.set_menu(self._tray_menu(status))
         self._tray_icon.set_tooltip(f"{self.t('title')} – {tray_panel.summary_line(status, self.t)}")
 

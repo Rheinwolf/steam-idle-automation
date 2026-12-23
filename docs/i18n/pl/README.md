@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.6 | Wszystkie foldery w jednym przeglądzie: każdy na własne miejsce, bezpiecznie skopiowany i porównany | ✅ |
 | 4.2.7 | Nowe darmowe pakiety przychodzą na żywo z listy zmian Steam i trafiają na początek kolejki | ✅ |
 | 4.2.9 | Po aktualizacji okno wraca zmaksymalizowane i na swoim monitorze, nawet jeśli było zminimalizowane | ✅ |
+| 4.3.0 | Ikona obok zegara jest widoczna, dopóki program działa | ✅ |
 | 4.3.1 | Powiadomienia push na telefon, także przy zamkniętej aplikacji, oraz alarm, gdy komputer zamilknie | ✅ |
 
 ## Społeczność

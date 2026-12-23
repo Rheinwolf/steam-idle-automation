@@ -10,6 +10,10 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +24 (`flutter_preview/test/phone_push_test.dart`)
 
+## [4.3.0] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [4.2.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

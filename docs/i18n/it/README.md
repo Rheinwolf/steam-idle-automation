@@ -302,6 +302,7 @@ steam-idle serve playtime
 | 4.2.6 | Tutte le cartelle in una panoramica: ognuna in un posto suo, copiata e confrontata in sicurezza | ✅ |
 | 4.2.7 | I nuovi pacchetti gratuiti arrivano in diretta dall'elenco delle modifiche di Steam e passano in testa alla coda | ✅ |
 | 4.2.9 | Dopo un aggiornamento la finestra torna ingrandita e sul suo monitor, anche se era ridotta a icona | ✅ |
+| 4.3.0 | L'icona accanto all'orologio c'è sempre finché il programma è aperto | ✅ |
 | 4.3.1 | Messaggi push sul telefono, anche con l'app chiusa, e un allarme quando il PC non dà più segni di vita | ✅ |
 
 ## Comunità

@@ -18,6 +18,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Anche dal telefono:** le app mobili hanno una nuova sezione che attiva il push, mostra e copia il canale e invia una prova.
 - **Decidi tu:** disattivato per impostazione predefinita, perché i messaggi passano dal server ntfy. Puoi regolare che cosa viene segnalato, le ore di silenzio, il raggruppamento, l'importanza, un limite giornaliero, un server proprio e altro, anche nella modalità server senza finestra.
 
+## [4.3.0] – 2026-12-23
+
+### Corretto – Icona accanto all'orologio
+- **Icona accanto all'orologio:** ora c'è sempre finché il programma è aperto. Finora compariva solo con la finestra nascosta o se la X o il pulsante Riduci dovevano nasconderla lì. Si può disattivare nelle impostazioni (`tray_always`).
+- **Torna da sola:** se dopo l'accesso la barra delle applicazioni non è pronta, o si riavvia, il programma rimette l'icona. Se Windows la nasconde dietro la freccia ^, un nuovo pulsante apre la pagina giusta di Windows, perché solo tu puoi cambiarlo.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corretto – La finestra torna com'era
