@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.0.3] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
 ## [2.0.2] – 2026-12-23
 
 ### Migliorato – Un quarto della memoria

@@ -62,6 +62,18 @@ void main() {
     if (addr != null) expect((await api().push()).topic, isEmpty);
   }, skip: tlsSkip);
 
+  test('Steam sign-in: the link only travels over the encrypted line', () async {
+    final host = tlsAddr!.split(':').first, port = int.parse(tlsAddr.split(':').last);
+    final a = Api.forTarget(PairTarget(host, port, 'TESTTEST', https: true, fp: (await Api.probe(host, port)).$2));
+    await a.action('steam_login_start');
+    final got = await a.steamLogin();
+    expect((got.state, got.busy, got.url), ('code', true, 'https://s.team/q/1/1234567890'));
+    expect((await a.status()).free.login, 'running');
+    await a.action('steam_login_cancel');
+    expect((await a.steamLogin()).url, isEmpty);
+    if (addr != null) await expectLater(api().action('steam_login_start', {'encrypted': true}), throwsA(isA<ServerError>()));
+  }, skip: tlsSkip);
+
   test('encrypted PC: a renewed certificate is taken over only with a valid proof', () async {
     final host = tlsAddr!.split(':').first, port = int.parse(tlsAddr.split(':').last);
     final (_, fp) = await Api.probe(host, port);

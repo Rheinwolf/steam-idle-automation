@@ -29,6 +29,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `free_live.json` (1.8.4) | Live-Funde und noch nicht erschienene Gratis-Pakete (Steams Änderungsliste) |
 | `phone_push.json` (1.8.8) | wartende Push-Meldungen, Zähler für heute und Zeitpunkt des Offline-Alarms |
 | `morning_report.json` (1.9.6) | Foto deiner Bibliothek für den Guten-Morgen-Bericht und der letzte Bericht |
+| `steam_login_profile/phone_login.json` (2.0.3) | Steam-Anmeldung übers Handy: Diese Anmeldung verschlüsselt merken und selbst erneuern |
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
 | `steam_idle.log` (+ Teile) | Log-Datei |

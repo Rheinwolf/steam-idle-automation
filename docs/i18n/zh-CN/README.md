@@ -319,6 +319,7 @@ steam-idle serve playtime
 | 2.0.0 | Steam 登录会及时自动续期；如果过期，只有 Free Packages 等待 | ✅ |
 | 2.0.1 | 经典窗口也有排行猎手，总游戏时间处处一致，用你的语言解释 Steam 上限 | ✅ |
 | 2.0.2 | 内存占用大幅减少：Steam 目录在内存中只保留一份，也可以只保留活动部分 | ✅ |
+| 2.0.3 | 用手机登录 Steam：点一下打开 Steam 应用，Free Packages 继续运行 | ✅ |
 
 ## 社区
 

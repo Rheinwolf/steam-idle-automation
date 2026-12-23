@@ -319,6 +319,7 @@ steam-idle serve playtime
 | 2.0.0 | Steam-aanmelding vernieuwt zich op tijd; verloopt ze toch, dan wacht alleen Free Packages | ✅ |
 | 2.0.1 | Ranglijstjager ook in het klassieke venster, overal dezelfde totale speeltijd, de Steam-limiet uitgelegd in jouw taal | ✅ |
 | 2.0.2 | Veel minder geheugen: de Steam-catalogus staat nog maar één keer in het RAM, of alleen het actieve deel | ✅ |
+| 2.0.3 | Bij Steam aanmelden vanaf de telefoon: één tik opent de Steam-app, Free Packages gaat verder | ✅ |
 
 ## Community
 

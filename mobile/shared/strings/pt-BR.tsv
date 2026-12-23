@@ -186,3 +186,18 @@ push_open	Abrir o canal no ntfy
 push_copied	Canal copiado
 push_plain	O canal é secreto e só aparece pela conexão criptografada. Ative a criptografia no PC ou leia-o lá.
 push_twice	As notificações próprias deste app para este PC foram desativadas para nada chegar em dobro.
+login_title	Login na Steam pelo celular
+login_plain	O login pelo celular só funciona pela conexão criptografada. Ative a criptografia do controle remoto no PC.
+login_needed	“%1$s” está desconectado da Steam e o Free Packages está esperando.
+login_none	“%1$s” não está conectado à Steam.
+login_open	Confirmar no app da Steam
+login_again	Abrir o app da Steam de novo
+login_renew	Renovar o login na Steam
+login_starting	O PC está consultando a Steam…
+login_wait	Esperando sua confirmação no app da Steam…
+login_check	A Steam mostra o dispositivo “%1$s”. Só confirme se foi você quem acabou de tocar aqui.
+login_scanned	Aberto no app da Steam. Agora confirme por lá.
+login_finishing	Confirmado. O PC está entrando…
+login_done	Pronto, “%1$s” está conectado à Steam de novo.
+login_offline	O PC não consegue acessar a Steam agora e continua tentando.
+login_noapp	O app da Steam não abriu. Instale-o, entre nele e toque de novo.

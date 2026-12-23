@@ -186,3 +186,18 @@ push_open	ntfy में चैनल खोलें
 push_copied	चैनल कॉपी हुआ
 push_plain	चैनल गुप्त है और केवल एन्क्रिप्टेड कनेक्शन पर दिखता है। PC पर एन्क्रिप्शन चालू करें या वहीं देख लें।
 push_twice	कुछ दो बार न आए, इसलिए इस PC के लिए इस ऐप की अपनी सूचनाएँ बंद कर दी गईं।
+login_title	फ़ोन से Steam साइन-इन
+login_plain	फ़ोन से साइन-इन केवल एन्क्रिप्टेड कनेक्शन पर चलता है। PC पर फ़ोन रिमोट का एन्क्रिप्शन चालू करें।
+login_needed	“%1$s” Steam से साइन-आउट है और Free Packages प्रतीक्षा में है।
+login_none	“%1$s” Steam में साइन-इन नहीं है।
+login_open	Steam ऐप में पुष्टि करें
+login_again	Steam ऐप फिर से खोलें
+login_renew	Steam साइन-इन नवीनीकृत करें
+login_starting	PC Steam से पूछ रहा है…
+login_wait	Steam ऐप में आपकी पुष्टि की प्रतीक्षा…
+login_check	Steam में डिवाइस “%1$s” दिखेगा। तभी पुष्टि करें जब आपने अभी खुद यहाँ टैप किया हो।
+login_scanned	Steam ऐप में खुल गया। अब वहीं पुष्टि करें।
+login_finishing	पुष्टि हुई। PC साइन-इन कर रहा है…
+login_done	हो गया, “%1$s” फिर से Steam में साइन-इन है।
+login_offline	PC अभी Steam तक नहीं पहुँच पा रहा और कोशिश जारी है।
+login_noapp	Steam ऐप नहीं खुला। उसे इंस्टॉल करें, उसमें साइन-इन करें और फिर टैप करें।

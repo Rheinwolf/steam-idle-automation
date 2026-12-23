@@ -186,3 +186,18 @@ push_open	فتح القناة في ntfy
 push_copied	نُسخت القناة
 push_plain	القناة سرية ولا تُعرض إلا عبر الاتصال المشفّر. فعّل التشفير على الحاسوب أو اقرأها هناك.
 push_twice	أُوقفت إشعارات هذا التطبيق الخاصة بهذا الحاسوب حتى لا يصل شيء مرتين.
+login_title	تسجيل الدخول إلى Steam بالهاتف
+login_plain	لا يعمل تسجيل الدخول بالهاتف إلا عبر الاتصال المشفّر. فعّل تشفير التحكم بالهاتف على الحاسوب.
+login_needed	الحاسوب «%1$s» غير مسجّل في Steam وFree Packages ينتظر.
+login_none	الحاسوب «%1$s» غير مسجّل في Steam.
+login_open	التأكيد في تطبيق Steam
+login_again	فتح تطبيق Steam مجددًا
+login_renew	تجديد تسجيل الدخول إلى Steam
+login_starting	الحاسوب يسأل Steam…
+login_wait	بانتظار تأكيدك في تطبيق Steam…
+login_check	يعرض Steam الجهاز «%1$s». أكّد فقط إن كنت أنت من لمس هنا للتو.
+login_scanned	فُتح في تطبيق Steam. أكّد هناك الآن.
+login_finishing	تم التأكيد. الحاسوب يسجّل الدخول…
+login_done	تم، الحاسوب «%1$s» مسجّل في Steam من جديد.
+login_offline	لا يستطيع الحاسوب الوصول إلى Steam الآن ويواصل المحاولة.
+login_noapp	لم يفتح تطبيق Steam. ثبّته وسجّل الدخول فيه ثم المس مجددًا.

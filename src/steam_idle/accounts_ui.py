@@ -244,6 +244,7 @@ class AccountsMixin:
         self._account_stop_all()
         self._free_scan_stop.set()
         self._login_stop.set()
+        self.phone_login.stop()
         self._account_say(self.t("acc_stopping") if modes else self.t("acc_busy"))
         deadline = time.monotonic() + STOP_SECONDS
 
