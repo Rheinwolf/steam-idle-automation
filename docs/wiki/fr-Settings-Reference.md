@@ -167,7 +167,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `licence_check` / `licence_retry_days` | activé / 7 | Laisser de côté les jeux sans licence / Redemander à Steam après (jours) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
 | `limit_watch` | activé | M'avertir quand je lance moi-même un jeu et que toutes les places Steam sont prises (4.4.2) |
-| `limit_watch_action` | `tell` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |
+| `limit_watch_action` | `room` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |
 | `limit_watch_pick` | `most_left` | Quel jeu laisse sa place: `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
 | `limit_watch_total` | 32 | Complet au-delà de ce nombre de jeux (1–32) |
 | `limit_watch_seconds` | 5 | Vérifier toutes les (secondes) |
@@ -175,6 +175,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `limit_watch_repeat_minutes` | 0 | Rappeler toutes les (minutes, 0 = une fois par jeu) |
 | `limit_watch_desktop` | activé | Notification sur ce PC |
 | `limit_watch_phone` | activé | Message dans l'application mobile |
+| `limit_watch_room_default` | activé | Le passage unique à `room` (4.6.0) est fait |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | activé / `pause` (`notify`) / `playtime, achievements, cards` | Jeu sur un autre appareil |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |

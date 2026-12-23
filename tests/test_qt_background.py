@@ -17,6 +17,7 @@ from steam_idle import (__version__, autostart, changelog, config as cfg, engine
                         update_auto, update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
+from steam_idle.scheduler import SteamSlotPool  # noqa: E402
 
 try:
     import PySide6  # noqa: F401
@@ -52,6 +53,7 @@ class Base:
     def __init__(self, **options):
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
+        self.slot_pool = SteamSlotPool()
         self.free = SimpleNamespace(baton=lambda: None, carry_on=mock.Mock(return_value=""))
         folder = tempfile.mkdtemp(prefix="steam_idle_")
         atexit.register(shutil.rmtree, folder, True)
@@ -117,6 +119,7 @@ class LifecycleTest(unittest.TestCase):
                 mock.patch.object(handoff, "claim_worker", return_value=True):
             e.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, ["playtime", "achievements"]))
         self.assertEqual((e._handed_over("playtime"), e._handed_over("achievements")), (2, 1))
+        self.assertEqual(e.slot_pool.counts(), (3, {"idle": 2, "achievements": 1}))     # nobody else gets their places
         e._run("playtime", Runner("idle"))
         self.assertEqual((e._handed_over("playtime"), e._handed_over("achievements")), (0, 1))
 

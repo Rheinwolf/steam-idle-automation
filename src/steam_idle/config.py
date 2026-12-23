@@ -551,7 +551,8 @@ class Settings:
     licence_retry_days: int = 7
     # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
     limit_watch: bool = True
-    limit_watch_action: str = "tell"
+    limit_watch_action: str = "room"
+    limit_watch_room_default: bool = True    # v4.6.0: False/missing = "tell" may be the old default (limit_watch.py)
     limit_watch_pick: str = "most_left"
     limit_watch_total: int = 32
     limit_watch_seconds: float = 5.0
@@ -1339,6 +1340,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
                                                                    if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    from . import limit_watch
+    old_room = {}
+    if limit_watch.room_by_default(data):
+        settings.limit_watch_action, settings.limit_watch_room_default = limit_watch.ACTION_ROOM, True
+        old_room = {"limit_watch_action": data.get("limit_watch_action"), limit_watch.ROOM_KEY: False}
     from .update_auto import mode_from
     settings.update_mode = mode_from(data)      # before v4.2.0: two switches
     if "update_check_every" not in data and "update_check_hours" in data:   # v4.1.4 to v4.1.9: hours only
@@ -1506,7 +1512,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, limit_watch, playlists, rank_hunter, stop_all
+    from . import family, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
@@ -1622,7 +1628,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     # What this process now believes is in the file: the base of the three-way merge on save,
     # so settings changed meanwhile by the Flutter app (or another window) are not overwritten.
-    safe_store.remember(target, secret_box.seal_dict(asdict(settings)))
+    # ``old_room`` is what the file really says, so the next save writes the new default.
+    safe_store.remember(target, secret_box.seal_dict({**asdict(settings), **old_room}))
     if secret_box.has_plain(data):
         # Plain-text secrets of an older version (or of an older app next to this one): seal them now.
         try:

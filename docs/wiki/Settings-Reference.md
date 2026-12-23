@@ -167,7 +167,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
-| `limit_watch_action` | `tell` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
+| `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
 | `limit_watch_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `limit_watch_total` | 32 | Counts as full above this many games (1–32) |
 | `limit_watch_seconds` | 5 | Check every (seconds) |
@@ -175,6 +175,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `limit_watch_repeat_minutes` | 0 | Remind me every (minutes, 0 = once per game) |
 | `limit_watch_desktop` | on | Notification on this PC |
 | `limit_watch_phone` | on | Message in the phone app |
+| `limit_watch_room_default` | on | The one-time switch to `room` (4.6.0) is done |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |

@@ -17,7 +17,22 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Se mantiene al día solo:** los paquetes que nombra la lista de cambios de Steam se vuelven a consultar en pocos minutos. Además hay pasadas cortas según la regla de la tabla de cachés y una completa cada 30 días. Actualizar nunca borra nada.
 - **Búsqueda de paquetes incluida:** mientras el catálogo está encendido, la búsqueda de paquetes usa su lista y ya no carga una propia.
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+### Corregido – Las cifras de tiempo de juego y logros son correctas y ya no van a tirones
+- **Los logros se cuentan una sola vez (ventanas de Python):** si la biblioteca se actualizaba durante una sesión, todo lo desbloqueado hasta entonces se sumaba otra vez. En una sesión real había 628 desbloqueados y se mostraban 1093. Las ventanas cuentan ahora desde el inicio de la sesión, también tras una actualización, una parada o una pausa. El tiempo restante tampoco se reduce ya por error.
+- **Cifras que encajan:** un juego que se ejecuta en Logros suma ahora sus horas también en la lista de tiempo de juego. Una respuesta tardía de Steam ya no hace retroceder las cifras. Tras bloquear o desbloquear logros a mano, la lista muestra enseguida el número correcto. La línea de abajo corresponde a la vista abierta.
+- **Menos tirones en la ventana clásica:** el trabajo en segundo plano cede el paso mientras la ventana se redibuja una vez por segundo, y una lista que nadie ve no se dibuja. Medido en un equipo de prueba con 3955 juegos y mucho trabajo de fondo: unos 0,05 en lugar de 0,4 a 1,2 segundos por redibujado.
+
+## [4.6.0] – 2026-12-24
+
+### Corregido – Siguen siendo 32 juegos cuando inicias uno tú mismo
+- **Sitio sin hacer nada:** si inicias un juego con las 32 plazas ocupadas, el juego en idle más alejado de su objetivo deja sitio por sí solo, normalmente en unos segundos. Tu juego y los juegos en idle vuelven a sumar 32, y la lista lo muestra. Cuando cierras tu juego, el juego en idle sigue con sus horas. Si «Pausar mientras juego yo» está activado, se pausan todos los juegos en idle como hasta ahora.
+- **Tus ajustes también cambian:** hasta ahora el programa solo avisaba, salvo que lo hubieras cambiado. En el primer inicio, cada instalación pasa una sola vez a dejar sitio. Si prefieres solo el aviso, elige *Solo avisarme* en los ajustes; esa elección se mantiene.
+- **Sin 33 tras una actualización:** al reiniciar por una actualización, el tiempo de juego daba a otro juego la plaza de un juego de logros que seguía en marcha, y durante un rato corrían 33. Los juegos que siguen durante una actualización conservan ahora su plaza.
+- **Las versiones nuevas aparecen antes:** una versión está en la página de versiones poco después de integrarse, con una nota de que sus programas aún se están creando. Como antes, solo se ofrece como actualización cuando sus archivos están listos.
+
+## [4.5.9] – 2026-12-24
 
 ### Añadido – Control remoto desde el móvil fuera de casa, sin VPN
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.

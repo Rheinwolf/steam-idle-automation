@@ -345,6 +345,8 @@ steam-idle serve playtime
 | 4.5.7 | One picture store for all windows; game list, wishlist, inventory and prices are there at once after the start; all caches in one table | ✅ |
 | 4.5.8 | Connect an old data folder after a new Windows: recognised and merged, nothing overwritten | ✅ |
 | 4.5.9 | Phone remote on the road without a VPN: through a mailbox in your own free Cloudflare account; Tailscale stays as an option with step-by-step help | ✅ |
+| 4.6.0 | Idle games make room by themselves when you start a game, so it stays at 32; no 33 games after an update | ✅ |
+| 4.6.1 | Achievements are counted once during a run; playtime and status line follow the open view; the classic window redraws without lag | ✅ |
 | 4.6.2 | Package catalog: every package on Steam in the cache database, kept fresh by Steam's list of changes | ✅ |
 
 ## For developers

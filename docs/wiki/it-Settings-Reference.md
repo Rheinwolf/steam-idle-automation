@@ -167,7 +167,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `licence_check` / `licence_retry_days` | sì / 7 | Escludi i giochi senza licenza / Chiedi di nuovo a Steam dopo (giorni) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
-| `limit_watch_action` | `tell` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
+| `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
 | `limit_watch_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
 | `limit_watch_total` | 32 | Pieno oltre questo numero di giochi (1–32) |
 | `limit_watch_seconds` | 5 | Controlla ogni (secondi) |
@@ -175,6 +175,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `limit_watch_repeat_minutes` | 0 | Ricorda ogni (minuti, 0 = una volta per gioco) |
 | `limit_watch_desktop` | sì | Notifica su questo PC |
 | `limit_watch_phone` | sì | Messaggio nell'app del telefono |
+| `limit_watch_room_default` | sì | Il passaggio unico a `room` (4.6.0) è fatto |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |

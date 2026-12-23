@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,10 +13,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import limit_watch as lw  # noqa: E402
+from steam_idle import handoff, limit_watch as lw  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
-from steam_idle.scheduler import MODE_IDLE, SteamSlotPool  # noqa: E402
+from steam_idle.scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, SteamSlotPool  # noqa: E402
 import test_slot_share as shared_places  # noqa: E402
 
 SHARED = json.loads((Path(__file__).parent / "fixtures" / "shared" / "limit_watch.json").read_text("utf-8"))
@@ -49,6 +50,26 @@ class SettingsTests(unittest.TestCase):
                              ("room", 32, False))
 
 
+    def test_old_files_move_to_room_once(self) -> None:
+        for data, want in SHARED["files"]:
+            with self.subTest(data), tempfile.TemporaryDirectory() as folder:
+                file = Path(folder) / "config.json"
+                file.write_text(json.dumps({"language": "de", **data}), "utf-8")
+                self.assertEqual(load_settings(file).limit_watch_action, want)
+
+    def test_the_move_reaches_the_file_and_a_later_choice_stays(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "config.json"
+            for choice in ("room", "tell"):
+                file.write_text(json.dumps({"language": "de", "limit_watch_action": "tell"}), "utf-8")
+                s = load_settings(file)
+                self.assertEqual(load_settings(file).limit_watch_action, "room")    # nothing saved so far
+                s.limit_watch_action = choice
+                save_settings(s, file)
+                self.assertEqual(json.loads(file.read_text("utf-8"))["limit_watch_action"], choice)
+                self.assertEqual(load_settings(file).limit_watch_action, choice)
+
+
 class DeskTests(unittest.TestCase):
     def setUp(self) -> None:
         self.s = Settings(pause_when_playing=False)
@@ -66,6 +87,7 @@ class DeskTests(unittest.TestCase):
         self.ours = set(range(1, 33))
 
     def test_tells_everywhere_once(self) -> None:
+        self.s.limit_watch_action = "tell"
         self.desk.tick(0, self.ours, True)
         self.assertEqual(self.desktop, [])
         self.playing = {1, 570}                             # 1 is ours
@@ -93,7 +115,6 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.log, [])
 
     def test_room_is_given_back(self) -> None:
-        self.s.limit_watch_action = "room"
         self.playing = {570}
         self.desk.tick(0, self.ours, True)
         self.assertEqual(self.pool.max_slots, 31)
@@ -150,6 +171,83 @@ class RoomTests(shared_places.PlacesCase):
         self.assertEqual(pt.make_room("least_left"), 2)
         self.step(pt)
         self.assertEqual(self.ids(pt), {3, 4})
+
+    def test_32_stay_32(self) -> None:
+        """31 playtime games and one achievement run, then the person starts a game (v4.6.0)."""
+        self.s.slot_share_total, self.s.achievements_max_parallel, self.s.pause_when_playing = 32, 1, False
+        pt = self.runner(MODE_IDLE, [shared_places.idle_game(i, 90 - i) for i in range(1, 41)])
+        ach = self.runner(MODE_ACHIEVEMENTS, [shared_places.ach_game(101)])
+        self.step(ach, pt)
+        self.assertEqual((len(pt.jobs), self.ids(ach)), (31, {101}))
+        playing: set[int] = {570}
+        told: list[str] = []
+        desk = lw.Desk(settings=lambda: self.s, tr=lambda: Translator("en"), pool=self.pool, runners=lambda: [pt, ach],
+                       name=str, log=told.append, desktop=lambda *_a: None, phone=lambda *_a: None)
+        desk.detector = SimpleNamespace(ignored=set(), foreign=lambda own: playing - own)
+        with mock.patch.object(lw.play_detect, "env_disabled", return_value=False):
+            for now in (0, 5, 10):
+                desk.tick(now, self.pool.active_appids(), True)
+                self.step(ach, pt)
+            self.assertEqual((len(pt.jobs), self.ids(ach), len(told)), (30, {101}, 1))      # + 570 = 32
+            playing.clear()
+            for now in (15, 20):
+                desk.tick(now, self.pool.active_appids(), True)
+                self.step(ach, pt)
+        self.assertEqual((len(pt.jobs), self.ids(ach), pt.finished), (31, {101}, 0))
+
+
+class HandOverTests(shared_places.PlacesCase):
+    """After an update 33 games ran: Playtime took the place of the achievement game that still waited."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.alive = {(11, "a"), (12, "a"), (13, "a"), (14, "a")}
+        for name, value in (("same_process", lambda pid, created: (pid, created) in self.alive),
+                            ("safe_stop_file", lambda f: f), ("claim_worker", lambda *_a: True),
+                            ("read_out_lines", lambda *_a: ([], 0)), ("remove_worker_files", lambda *_a: None)):
+            patcher = mock.patch.object(handoff, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        followed = mock.patch.object(shared_places.sch, "AdoptedJob", lambda game, rec, _line: shared_places.FakeJob(
+            game, rec.seconds, achievements_only=rec.mode == MODE_ACHIEVEMENTS))
+        followed.start()
+        self.addCleanup(followed.stop)
+        self.jobs = [handoff.HandoffJob(MODE_IDLE if n < 4 else MODE_ACHIEVEMENTS, n, f"g{n}", 10 + n, "a", f"stop_{n}",
+                                        3600.0, time.time()) for n in range(1, 5)]
+        handoff.hold_places(self.pool, self.jobs)
+        self.pt = self.runner(MODE_IDLE, [shared_places.idle_game(i, 90 - i) for i in (1, 2, 3, 5, 6)])
+        self.ach = self.runner(MODE_ACHIEVEMENTS, [])
+
+    def test_a_waiting_game_keeps_its_place(self) -> None:
+        self.assertEqual(len(self.pt.adopt(self.jobs)), 3)
+        self.step(self.pt)
+        self.assertEqual(self.ids(self.pt), {1, 2, 3})      # not 5: number 4 runs already
+        self.assertEqual(len(self.ach.adopt(self.jobs)), 1)
+        self.assertEqual(self.pool.counts(), (4, {MODE_IDLE: 3, MODE_ACHIEVEMENTS: 1}))
+        self.alive.clear()
+        self.pool.sweep()                                   # followed by a runner now: that one frees the place
+        self.assertEqual(self.pool.counts()[0], 4)
+
+    def test_a_game_that_ends_while_it_waits_frees_its_place(self) -> None:
+        self.pt.adopt(self.jobs)
+        self.alive.discard((14, "a"))
+        self.pool.sweep()
+        self.step(self.pt)
+        self.assertEqual(self.ids(self.pt), {1, 2, 3, 5})
+        self.assertEqual(self.ach.adopt(self.jobs), [])
+        self.assertEqual(self.pool.counts(), (4, {MODE_IDLE: 4}))
+
+    def test_a_dead_game_leaves_no_place_behind(self) -> None:
+        self.alive.discard((14, "a"))
+        self.ach.adopt(self.jobs)
+        self.assertEqual(self.pool.counts(), (3, {MODE_IDLE: 3}))
+
+    def test_a_full_pool_still_knows_every_running_game(self) -> None:
+        pool = SteamSlotPool(1)
+        self.assertTrue(pool.try_acquire(9, MODE_IDLE))
+        pool.hold(4, MODE_ACHIEVEMENTS)
+        self.assertEqual(pool.active_appids(), {4, 9})
+        self.assertFalse(pool.try_acquire(10, MODE_IDLE))
 
 
 if __name__ == "__main__":

@@ -11,7 +11,19 @@ Both programs share one version number and come in the same release. A version t
 
 - **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 

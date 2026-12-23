@@ -29,6 +29,10 @@ class PreviewGame {
   double targetMinutes;
   int achUnlocked;
   int achTotal;
+
+  /// v4.6.1: what a run of this program session reached. Steam reports it late, so a lower number of a
+  /// refreshed library does not replace it. Back to 0 once Steam's client was asked directly.
+  int achReached = 0;
   GameRunState state;
   final bool isFree;
 

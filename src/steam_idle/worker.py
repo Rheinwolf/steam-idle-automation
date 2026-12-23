@@ -474,6 +474,8 @@ def run(args: argparse.Namespace) -> int:
                     planner=planner,
                     on_wait=lambda n, planned, wait: say(
                         appid, f"Next achievement ({n}/{planned}) in {format_duration(wait)}"),
+                    # always, not only with --debug: the window counts from this number (v4.6.1)
+                    on_start=lambda done, count: say(appid, f"DEBUG Achievements at start: {done}/{count}"),
                 )
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
                            f"{steam.last_protected} protected")

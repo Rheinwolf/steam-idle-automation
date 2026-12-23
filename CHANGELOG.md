@@ -17,7 +17,22 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Stays fresh by itself:** packages that Steam's list of changes names are asked for again within minutes. On top of that there are short passes by the rule in the cache table and a complete one every 30 days. Refreshing never deletes anything.
 - **Pack search included:** while the catalog is on, the pack search uses its list and no longer loads its own.
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+### Fixed – Playtime and achievement numbers are right and stop lagging
+- **Achievements are counted once (Python windows):** when the library was refreshed during a run, everything unlocked so far was added a second time. In one real run 628 were unlocked and 1093 were shown. The windows now count from the start of the run, also after an update, a stop or a pause. The time left no longer shrinks by mistake either.
+- **Numbers that match:** a game that runs under Achievements now gains its hours in the playtime list too. A late answer from Steam no longer takes numbers back. After you lock or unlock achievements by hand, the list shows the right count at once. The line at the bottom belongs to the view you have open.
+- **Less lag in the classic window:** the background now steps aside while the window redraws once a second, and a list nobody sees is not drawn. Measured on a test machine with 3,955 games and a busy background: about 0.05 instead of 0.4 to 1.2 seconds per redraw.
+
+## [4.6.0] – 2026-12-24
+
+### Fixed – It stays at 32 games when you start one yourself
+- **Room by itself:** if you start a game while all 32 places are taken, the idle game furthest from its target now steps aside by itself, usually within a few seconds. Your game and the idle games together make 32 again, and the list shows it. When you close your game, the idle game carries on with its hours. If “Pause while I play a game myself” is on, all idle games pause as before.
+- **Your settings move along:** until now the program only told you, unless you had changed that. On the first start every installation is switched to making room, once. If you prefer only the message, choose *Only tell me* in the settings; that choice then stays.
+- **No 33 after an update:** after a restart for an update, Playtime gave the place of an achievement game that was still running to another game, so 33 ran for a while. Games that carry on through an update now keep their places.
+- **New versions are listed sooner:** a version is on the release page soon after it is merged, with a note that its programs are still being built. The programs offer it only once their files are there, as before.
+
+## [4.5.9] – 2026-12-24
 
 ### Added – Phone remote on the road, without a VPN
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.

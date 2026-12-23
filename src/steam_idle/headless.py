@@ -34,7 +34,7 @@ from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, 
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
-                      fetch_achievement_progress, fetch_library, find_steam_folder)
+                      fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
 from .rank_engine import RankMixin
@@ -617,11 +617,12 @@ class Engine(RankMixin):
         old = {g.appid: g for g in self.games or []}
         reached, unlocked, totals = self._session_hours, self._session_unlocked, self._session_totals
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
-        if PLAYTIME in self.runners:
-            note_hours(reached, self.runners[PLAYTIME].flush_completed_deltas()[0])
+        for mode in (PLAYTIME, ACHIEVEMENTS):
+            if mode in self.runners:
+                hours, counts = self.runners[mode].flush_completed_deltas()
+                note_hours(reached, hours)
+                note_hours(unlocked, counts)
         if ACHIEVEMENTS in self.runners:
-            for appid, n in self.runners[ACHIEVEMENTS].flush_completed_deltas()[1].items():
-                unlocked[appid] = unlocked.get(appid, 0) + n
             totals.update(self.runners[ACHIEVEMENTS].snapshot().known_totals)
         out = []
         for g in fresh:
@@ -632,7 +633,7 @@ class Engine(RankMixin):
             minutes, count = g.playtime_minutes, g.achievements_unlocked
             if was is not None:
                 minutes = max(minutes, was.playtime_minutes, round(reached.get(g.appid, 0.0) * 60))
-                count = max(count, was.achievements_unlocked + unlocked.get(g.appid, 0))
+                count = max(count, was.achievements_unlocked, unlocked.get(g.appid, 0))
             if total is not None and total >= 0:
                 count = min(count, total)
             out.append(dataclasses.replace(
@@ -640,6 +641,15 @@ class Engine(RankMixin):
                 has_stats=g.has_stats or bool(total),
                 achievements_protected=g.achievements_protected or (was.achievements_protected if was else 0)))
         return out
+
+    def achievements_read(self, appid: int, unlocked: int, total: int) -> None:
+        """Steam's client just told the exact numbers of one game. They count even when they are
+        lower: achievements can be locked again (v4.6.1)."""
+        self._session_unlocked.pop(appid, None)
+        for runner in self.runners.values():
+            runner.forget_unlocked(appid)
+        if self.games is not None:
+            self.games = with_achievement_count(self.games, appid, unlocked, total)
 
     def _refund_guard(self, games: list[Game], announce: bool) -> None:
         path = Path(cfg.DATA_DIR) / refund_guard.FIRST_SEEN_FILE_NAME
@@ -812,13 +822,12 @@ class Engine(RankMixin):
             self._emit("run", (mode, "ended"))
             stopped = runner._stop.is_set()
             snap = runner.snapshot()
+            note_hours(self._session_hours, snap.completed)
+            note_hours(self._session_unlocked, snap.completed_unlocked)
             if mode == PLAYTIME:
-                note_hours(self._session_hours, snap.completed)
                 self.log(self.t("stopped_playtime" if stopped else "finished_playtime"))
             else:
                 self.log(self.t("ach_summary", count=runner.unlocked))
-                for appid, n in snap.completed_unlocked.items():
-                    self._session_unlocked[appid] = self._session_unlocked.get(appid, 0) + n
                 self._session_totals.update(snap.known_totals)
                 self.log(self.t("stopped_ach" if stopped else "finished_ach"))
 
@@ -1061,9 +1070,9 @@ class Engine(RankMixin):
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
         games = self._wanted_games(self.games or [])
         return (build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
-                           random_seed=self._seed),
+                           random_seed=self._seed, other=snap_a),
                 build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
-                                       ach is not None, self._session_totals, random_seed=self._seed),
+                                       ach is not None, self._session_totals, random_seed=self._seed, other=snap_p),
                 snap_p, snap_a)
 
     def _morning_now(self) -> morning_report.Now:

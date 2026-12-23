@@ -17,7 +17,22 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Resta aggiornato da solo:** i pacchetti citati dall'elenco delle modifiche di Steam vengono richiesti di nuovo entro pochi minuti. In più ci sono passaggi brevi secondo la regola nella tabella delle cache e uno completo ogni 30 giorni. Aggiornare non cancella mai nulla.
 - **Ricerca dei pacchetti inclusa:** finché il catalogo è acceso, la ricerca dei pacchetti usa il suo elenco e non ne carica più uno proprio.
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+### Corretto – I numeri di tempo di gioco e achievement sono giusti e non vanno più a scatti
+- **Gli achievement sono contati una sola volta (finestre Python):** se la libreria veniva aggiornata durante una sessione, tutto ciò che era già sbloccato veniva sommato di nuovo. In una sessione reale erano 628 gli sbloccati e 1093 quelli mostrati. Ora le finestre contano dall’inizio della sessione, anche dopo un aggiornamento, uno stop o una pausa. Anche il tempo rimanente non cala più per errore.
+- **Numeri coerenti:** un gioco in esecuzione in Achievement guadagna ora le sue ore anche nella lista del tempo di gioco. Una risposta tardiva di Steam non fa più tornare indietro i numeri. Dopo aver bloccato o sbloccato a mano, la lista mostra subito il numero giusto. La riga in basso appartiene alla vista aperta.
+- **Meno scatti nella finestra classica:** il lavoro in background si fa da parte mentre la finestra si ridisegna una volta al secondo, e una lista che nessuno vede non viene disegnata. Misurato su un computer di prova con 3.955 giochi e molto lavoro in background: circa 0,05 invece di 0,4–1,2 secondi per ogni ridisegno.
+
+## [4.6.0] – 2026-12-24
+
+### Corretto – Restano 32 giochi quando ne avvii uno tu
+- **Il posto si libera da solo:** se avvii un gioco mentre tutti i 32 posti sono occupati, il gioco in idle più lontano dal suo obiettivo ora fa posto da solo, di solito in pochi secondi. Il tuo gioco e quelli in idle sono di nuovo 32 in tutto, e l'elenco lo mostra. Quando chiudi il tuo gioco, quello in idle riprende con le sue ore. Se «Metti in pausa mentre gioco io» è attivo, si fermano come prima tutti i giochi in idle.
+- **Le tue impostazioni si aggiornano:** finora il programma si limitava ad avvisarti, a meno che tu non l'avessi cambiato. Al primo avvio ogni installazione passa una sola volta a fare posto. Se preferisci solo il messaggio, scegli *Solo avvisarmi* nelle impostazioni; la scelta poi resta.
+- **Niente 33 dopo un aggiornamento:** dopo il riavvio per un aggiornamento, il tempo di gioco dava a un altro gioco il posto di un gioco per obiettivi ancora in corso, e per un po' ne giravano 33. I giochi che continuano durante un aggiornamento ora tengono il loro posto.
+- **Le nuove versioni compaiono prima:** una versione è nella pagina delle release poco dopo l'integrazione, con una nota che i programmi sono ancora in preparazione. Come prima, viene proposta come aggiornamento solo quando i file sono pronti.
+
+## [4.5.9] – 2026-12-24
 
 ### Aggiunto – Telecomando dal telefono fuori casa, senza VPN
 - **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.

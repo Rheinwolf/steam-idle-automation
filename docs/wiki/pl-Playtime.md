@@ -66,6 +66,12 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 - Steam liczy najwyżej 32 gry naraz, więc twoja własna gra może nie dostać czasu gry. Przy grach pełnoekranowych Windows może wstrzymać komunikaty; znajdziesz je w centrum powiadomień.
 - „Wstrzymaj, gdy sam gram” jest włączone: wtedy i tak zatrzymują się wszystkie gry w idle.
 
+### Zostają 32 gry, gdy sam uruchomisz jedną (4.6.0)
+
+- **Miejsce zwalnia się samo:** gdy uruchomisz grę, a wszystkie 32 miejsca są zajęte, gra w idle najdalsza od celu sama ustępuje miejsca, zwykle w kilka sekund. Twoja gra i gry w idle to razem znowu 32, a lista to pokazuje. Gdy zamkniesz swoją grę, gra w idle działa dalej ze swoimi godzinami. Jeśli „Wstrzymaj, gdy sam gram” jest włączone, jak dotąd zatrzymują się wszystkie gry w idle.
+- **Twoje ustawienia też się zmienią:** dotąd program tylko powiadamiał, chyba że to zmieniono. Przy pierwszym uruchomieniu każda instalacja jednorazowo przechodzi na zwalnianie miejsca. Jeśli wolisz tylko komunikat, wybierz w ustawieniach *Tylko powiadom*; ten wybór już zostanie.
+- **Bez 33 gier po aktualizacji:** po ponownym uruchomieniu z powodu aktualizacji czas gry oddawał innej grze miejsce wciąż działającej gry z osiągnięciami i przez chwilę działały 33. Gry, które działają dalej podczas aktualizacji, zachowują teraz swoje miejsca.
+
 ## Gry z rodziny Steam (4.1.2)
 
 - **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.

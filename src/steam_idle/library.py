@@ -219,8 +219,12 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
 
 
 def apply_achievement_progress(games: Iterable[Game],
-                               progress: Mapping[int, tuple[int, int]]) -> list[Game]:
-    """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts."""
+                               progress: Mapping[int, tuple[int, int]], *, keep: bool = False) -> list[Game]:
+    """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts.
+
+    ``keep``: ``games`` already holds what was unlocked here. Steam reports that late, so a
+    lower number does not replace it (v4.6.1).
+    """
     out: list[Game] = []
     for game in games:
         counts = progress.get(game.appid)
@@ -228,9 +232,18 @@ def apply_achievement_progress(games: Iterable[Game],
             out.append(game)
         else:
             unlocked, total = counts
+            if keep:
+                unlocked = min(max(unlocked, game.achievements_unlocked), total)
             out.append(replace(game, achievements_unlocked=unlocked, achievements_total=total,
                                has_stats=(total > 0)))
     return out
+
+
+def with_achievement_count(games: Iterable[Game], appid: int, unlocked: int, total: int) -> list[Game]:
+    """``games`` with the numbers just read from Steam's client for one game. They may be lower
+    than before: achievements can be locked again."""
+    return [replace(g, achievements_unlocked=unlocked, achievements_total=total, has_stats=total > 0)
+            if g.appid == appid else g for g in games]
 
 
 # -- installed apps and tools ---------------------------------------------------

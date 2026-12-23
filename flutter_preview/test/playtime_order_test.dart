@@ -70,6 +70,19 @@ void main() {
     expect(current.single.state, GameRunState.queued);
   });
 
+  test('a late Steam number does not take back what a run unlocked', () {
+    PreviewGame a(int unlocked) => PreviewGame(
+        appid: 508900, name: 'Zup! X', playtimeMinutes: 0, targetMinutes: 0, achUnlocked: unlocked, achTotal: 2880);
+    final current = [a(628)..achReached = 628];
+    RunControl.mergeLibrary(current, [a(465)]);
+    expect(current.single.achUnlocked, 628);
+    RunControl.mergeLibrary(current, [a(700)]);
+    expect(current.single.achUnlocked, 700);
+    current.single.achReached = 0; // Steam's client was asked: locked again by hand
+    RunControl.mergeLibrary(current, [a(3)]);
+    expect(current.single.achUnlocked, 3);
+  });
+
   test('achievement tabs', () {
     PreviewGame a(int id, int un, int tot, {bool prot = false, GameRunState st = GameRunState.queued}) =>
         PreviewGame(appid: id, name: 'g$id', playtimeMinutes: 0, targetMinutes: 0, achUnlocked: un, achTotal: tot, state: st)

@@ -29,7 +29,7 @@ if __package__ in (None, ""):
 
 from . import __version__, cache_manager, cache_store, config as cfg, problems, safe_store
 from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
-                               plan_changes, run_worker, summary)
+                               plan_changes, run_worker, summary as achievement_summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
 from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
                      PT_ORDER_MODES,
@@ -69,7 +69,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            wait_for_internet)
 from .i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, TEXTS, Translator, decimal_comma, steam_language
 from .library import (KIND_FAMILY, KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
-                      fetch_library, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo)
+                      fetch_library, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo,
+                      with_achievement_count)
 from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, achievement_tab_of, checked_appids,
                        count_achievement_tabs, filter_achievement_tab, without_protected,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
@@ -555,8 +556,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
         self._pipeline_owns_ach = False
+        self._run_status: dict[str, tuple[int, int, int]] = {}  # run -> (running, done, total), for the status line
         self.session_hours: dict[int, float] = {}  # hours reached by runs that ended since the library was loaded
-        self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
+        self.session_unlocked: dict[int, int] = {}   # achievements reached by ended runs, never added up
         self.session_ach_totals: dict[int, int] = {}
         self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
         self._ach_random_seed = random.randrange(1, 2**31)
@@ -1934,7 +1936,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
         if mode != self.view_mode:
             dlog_debug("ui", f"Switched Overview mode: {self.view_mode} -> {mode}")
-        self.view_mode = mode
+        changed, self.view_mode = mode != self.view_mode, mode
+        if changed:
+            self._show_run_status()
         t = self.t
         for key, button in self.btn_view.items():
             button.configure(style="CompactAccent.TButton" if key == mode else "Compact.TButton")
@@ -2417,6 +2421,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 games, self.settings, self.ach_done, snap if active else None,
                 self.session_unlocked, active, self.session_ach_totals,
                 random_seed=self._ach_random_seed,
+                other=self.playtime_snapshot if self.playtime_scheduler is not None else None,
             )
             self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
             self.overall_bar["value"] = int(view.fraction * 1000)
@@ -2453,7 +2458,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
 
         view = build_view(games, self.settings, self.done, snap if active else None,
-                          self.session_hours, active, random_seed=self._pt_random_seed)
+                          self.session_hours, active, random_seed=self._pt_random_seed,
+                          other=self.ach_snapshot if self.ach_scheduler is not None else None)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -2582,7 +2588,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.status.set(msg)
         self._run_ach(Scheduler(
             [game], self.settings, self.ach_done, log=self._log_ui_only,
-            on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
+            on_change=self._status_of(MODE_ACHIEVEMENTS), dll=dll,
             done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
             on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
             on_job_done=self._on_job_done, watch_mode=False,
@@ -3041,6 +3047,25 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._render()
 
     def _tick(self) -> None:
+        """Once a second. Background work steps aside until the result is drawn, like in :meth:`_poll`:
+        with three busy threads one round took half a second to a second, now under 0.1 (v4.6.1)."""
+        give_way.window_works()
+        try:
+            self._tick_now()
+        finally:
+            try:
+                self.root.after_idle(give_way.window_rests)
+            except tk.TclError:     # the window is gone
+                give_way.window_rests()
+
+    def _overview_open(self) -> bool:
+        """Is the overview the open tab of a window that can be seen?"""
+        try:
+            return self.tabs.select() == str(self.dashboard_tab) and self.root.state() not in ("iconic", "withdrawn")
+        except tk.TclError:
+            return False
+
+    def _tick_now(self) -> None:
         now = time.monotonic()
         if self.playtime_scheduler is not None:
             self.playtime_snapshot = self.playtime_scheduler.snapshot()
@@ -3155,7 +3180,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._update_total_eta()
         if self.view_mode == "free":
             self._update_free_eta_card()
-        else:
+        elif self._overview_open():     # nobody sees it otherwise; opening the tab draws it
             self._render()
         if hasattr(self, "log_tab") and self.tabs.select() == str(self.log_tab):
             self._update_log_file_info()
@@ -4127,10 +4152,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ach_active = self.ach_scheduler is not None
         pt_view = build_view(self.games or [], self.settings, self.done,
                              self.playtime_snapshot if pt_active else None, self.session_hours, pt_active,
-                             random_seed=self._pt_random_seed)
+                             random_seed=self._pt_random_seed, other=self.ach_snapshot if ach_active else None)
         ach_view = build_achievement_view(self.games or [], self.settings, self.ach_done,
                                           self.ach_snapshot if ach_active else None, self.session_unlocked,
-                                          ach_active, self.session_ach_totals, random_seed=self._ach_random_seed)
+                                          ach_active, self.session_ach_totals, random_seed=self._ach_random_seed,
+                                          other=self.playtime_snapshot if pt_active else None)
         return pt_view, ach_view
 
     def _remote_game(self, row, target: float) -> dict:
@@ -4633,12 +4659,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 elif kind == "debug_ui":
                     self._append_box_line(data[0], data[1], tag="debug")
                 elif kind == "status":
-                    running, done, total = data
-                    active_sched = self.ach_scheduler if self.view_mode == "achievements" else self.playtime_scheduler
-                    if running == 0 and active_sched is not None and active_sched.is_waiting_for_games:
-                        self.status.set(self.t("standby_manual_hint"))
-                    else:
-                        self.status.set(self.t("status", running=running, done=done, total=total))
+                    self._run_status[data[0]] = tuple(data[1:])
+                    self._show_run_status()
                 elif kind == "call":
                     data[0]()
         except queue.Empty:
@@ -4651,6 +4673,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             snap = sched.snapshot()
             self.playtime_snapshot = snap
             note_hours(self.session_hours, snap.completed)
+            note_hours(self.session_unlocked, snap.completed_unlocked)
             self.playtime_scheduler = None
             self._update_controls()
             message = self.t("finished_playtime") if finished_all else self.t("stopped_playtime")
@@ -4665,8 +4688,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._append(self.t("ach_summary", count=sched.unlocked))
             snap = sched.snapshot()
             self.ach_snapshot = snap
-            for appid, count in snap.completed_unlocked.items():
-                self.session_unlocked[appid] = self.session_unlocked.get(appid, 0) + count
+            note_hours(self.session_unlocked, snap.completed_unlocked)
+            note_hours(self.session_hours, snap.completed)
             for appid, total in snap.known_totals.items():
                 self.session_ach_totals[appid] = total
             self.ach_scheduler = None
@@ -5052,26 +5075,42 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         else:
             self.pill.configure(text=self.t("pill_idle"), style="Pill.TLabel")
 
+    def _achievements_read(self, appid: int, unlocked: int, total: int) -> None:
+        """Steam's client just told the exact numbers of one game (window "Achievements"). They count,
+        even when they are lower: achievements can be locked again (v4.6.1)."""
+        self.session_unlocked.pop(appid, None)
+        for sched in (self.playtime_scheduler, self.ach_scheduler):
+            if sched is not None:
+                sched.forget_unlocked(appid)
+        if self.playtime_scheduler is not None:
+            self.playtime_snapshot = self.playtime_scheduler.snapshot()
+        if self.ach_scheduler is not None:
+            self.ach_snapshot = self.ach_scheduler.snapshot()
+        if self.games is not None:
+            self.games = with_achievement_count(self.games, appid, unlocked, total)
+            if self.view_mode != "free":
+                self._render()
+
     def _set_running(self, _running: bool) -> None:
         self._update_controls()
 
     def _merge_live_library(self, fresh_games: list[Game]) -> list[Game]:
         """Merge freshly fetched Steam library data safely while runners may be active.
 
-        Folds completed playtime/unlock deltas via ``max(...)`` and flushes scheduler delta maps
+        Takes the hours and achievements ended runs reached via ``max(...)`` and clears those maps
         so progress never double-counts and never flickers backwards if Steam Web API lags.
         """
         old_by_id = {g.appid: g for g in (self.games or [])}
         reached: dict[int, float] = dict(self.session_hours)
-        comp_unl: dict[int, int] = dict(self.session_unlocked)
+        reached_unl: dict[int, int] = dict(self.session_unlocked)
         known_tot: dict[int, int] = dict(self.session_ach_totals)
 
-        if self.playtime_scheduler is not None:
-            note_hours(reached, self.playtime_scheduler.flush_completed_deltas()[0])
+        for sched in (self.playtime_scheduler, self.ach_scheduler):
+            if sched is not None:
+                hours, unlocked = sched.flush_completed_deltas()
+                note_hours(reached, hours)
+                note_hours(reached_unl, unlocked)
         if self.ach_scheduler is not None:
-            _, a_unl = self.ach_scheduler.flush_completed_deltas()
-            for aid, cnt in a_unl.items():
-                comp_unl[aid] = comp_unl.get(aid, 0) + cnt
             snap_a = self.ach_scheduler.snapshot()
             for aid, tot in snap_a.known_totals.items():
                 known_tot[aid] = tot
@@ -5095,8 +5134,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 elif rt is not None and rt.achievements_total is not None:
                     ach_tot = rt.achievements_total
             if old is not None:
-                prev_unl = old.achievements_unlocked + comp_unl.get(g.appid, 0)
-                ach_unl = max(ach_unl, prev_unl)
+                ach_unl = max(ach_unl, old.achievements_unlocked, reached_unl.get(g.appid, 0))
             if ach_tot is not None and ach_tot >= 0:
                 ach_unl = min(ach_unl, ach_tot)
             merged.append(Game(
@@ -5124,7 +5162,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 ach_tot = old.achievements_total
             ach_unl = rt.achievements_unlocked
             if old is not None:
-                ach_unl = max(ach_unl, old.achievements_unlocked + comp_unl.get(aid, 0))
+                ach_unl = max(ach_unl, old.achievements_unlocked, reached_unl.get(aid, 0))
             if ach_tot is not None and ach_tot >= 0:
                 ach_unl = min(ach_unl, ach_tot)
             merged.append(Game(
@@ -5593,7 +5631,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _on_tab_changed(self) -> None:
         try:
-            if self.tabs.select() == str(self.stats_tab):
+            if self.tabs.select() == str(self.dashboard_tab):
+                if self.view_mode != "free":
+                    self._render()
+            elif self.tabs.select() == str(self.stats_tab):
                 self._render_stats()
             elif self.tabs.select() == str(self.savetab_tab):
                 self._savetab_render()
@@ -7206,7 +7247,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     return
                 self.ach_loading = False
                 if progress:
-                    self.games = apply_achievement_progress(self.games, progress)
+                    self.games = apply_achievement_progress(self.games, progress, keep=True)
                     if not silent:
                         done_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u >= tot)
                         open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
@@ -7439,7 +7480,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 pct = "" if row.percent is None else f"{row.percent:.1f} %"
                 tree.insert("", "end", iid=row.name,
                             values=(mark, row.display, desc, format_unlock_time(row.unlocktime), pct))
-            got, total, prot = summary(state["rows"])
+            got, total, prot = achievement_summary(state["rows"])
             head.configure(text=t("achv_summary", name=name, got=got, total=total, protected=prot))
 
         search_var.trace_add("write", lambda *_: render())
@@ -7466,6 +7507,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         return
                     state["rows"] = result.rows
                     set_busy(False)
+                    if result.rows:
+                        self._achievements_read(appid, *achievement_summary(result.rows)[:2])
                     if result.error and not result.rows:
                         head.configure(text=t("achv_error", error=result.error))
                     elif not result.rows:
@@ -7895,13 +7938,35 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
         return clean
 
+    def _status_of(self, mode: str):
+        """What a run calls when its numbers change. It says which run it is, because the line at the
+        bottom belongs to the open view (v4.6.1)."""
+        return lambda running, done, total: self.events.put(("status", mode, running, done, total))
+
+    def _show_run_status(self) -> None:
+        """The numbers of the run whose view is open; in Free Packages the ones of the only run."""
+        runs = {MODE_IDLE: self.playtime_scheduler, MODE_ACHIEVEMENTS: self.ach_scheduler}
+        if self.view_mode == "free":
+            active = [m for m, sched in runs.items() if sched is not None]
+            mode = active[0] if active else MODE_IDLE
+        else:
+            mode = MODE_ACHIEVEMENTS if self.view_mode == "achievements" else MODE_IDLE
+        sched, numbers = runs[mode], self._run_status.get(mode)
+        if sched is None or numbers is None:
+            return
+        running, done, total = numbers
+        if running == 0 and sched.is_waiting_for_games:
+            self.status.set(self.t("standby_manual_hint"))
+        else:
+            self.status.set(self.t("status", running=running, done=done, total=total))
+
     def _new_scheduler(self, games: list[Game], dll: str, **extra) -> Scheduler:
         extra.setdefault("on_cleanup", self._cleanup_callback())
         extra.setdefault("slot_pool", self.slot_pool)
         extra.setdefault("allow_achievements", False)
         extra.setdefault("on_job_done", self._on_job_done)
         sched = Scheduler(games, playlists.view(self.settings), self.done, log=self._log_ui_only,
-                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
+                          on_change=self._status_of(MODE_IDLE), dll=dll, **extra)
         sched.playtime_seed = self._pt_random_seed
         return sched
 
@@ -7960,7 +8025,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._append(self.t("standby_started_ach"))
             self.status.set(self.t("standby_started_ach"))
         self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self._log_ui_only,
-                                on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
+                                on_change=self._status_of(MODE_ACHIEVEMENTS), dll=dll,
                                 done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
                                 on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
                                 on_job_done=self._on_job_done, watch_mode=watch))
@@ -13491,6 +13556,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]
         self._handoff = data
+        handoff.hold_places(self.slot_pool, claimed)
         self._other_prober.memory.add(j.appid for j in data.jobs)
         dlog_info("update", f"after update: {len(claimed)}/{len(data.jobs)} worker(s) claimed, modes={data.modes}")
         if claimed:

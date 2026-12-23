@@ -17,7 +17,22 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
 - **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+### Düzeltildi – Oyun süresi ve başarım sayıları doğru ve artık takılmıyor
+- **Başarımlar yalnızca bir kez sayılır (Python pencereleri):** Kütüphane bir çalışma sırasında yenilenince o ana kadar açılan her şey ikinci kez ekleniyordu. Gerçek bir çalışmada 628 başarım açılmıştı, 1093 gösteriliyordu. Pencereler artık çalışmanın başından sayıyor; bir güncellemeden, durdurmadan veya duraklatmadan sonra da. Kalan süre de artık yanlışlıkla kısalmıyor.
+- **Birbirine uyan sayılar:** Başarımlar altında çalışan bir oyunun saatleri artık oyun süresi listesinde de artar. Steam’in geç gelen yanıtı sayıları geri almaz. Elle kilitledikten veya açtıktan sonra liste doğru sayıyı hemen gösterir. En alttaki satır açık olan görünüme aittir.
+- **Klasik pencerede daha az takılma:** Pencere saniyede bir yeniden çizilirken arka plan artık kenara çekilir ve kimsenin görmediği bir liste çizilmez. 3.955 oyunlu ve arka planı yoğun bir test bilgisayarında ölçüldü: çizim başına 0,4–1,2 saniye yerine yaklaşık 0,05 saniye.
+
+## [4.6.0] – 2026-12-24
+
+### Düzeltildi – Kendin bir oyun başlatınca da 32 oyun kalır
+- **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
+- **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
+- **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+- **Yeni sürümler daha erken listede:** bir sürüm, birleştirildikten kısa süre sonra, programlarının hâlâ derlendiğini belirten bir notla sürüm sayfasında yer alır. Eskisi gibi, ancak dosyaları hazır olduğunda güncelleme olarak sunulur.
+
+## [4.5.9] – 2026-12-24
 
 ### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.

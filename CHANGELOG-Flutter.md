@@ -11,7 +11,19 @@ Both programs share one version number and come in the same release. A version t
 
 - **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
 
-## [4.5.9] – 2026-12-23
+## [4.6.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
+## [4.6.0] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
+
+## [4.5.9] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 

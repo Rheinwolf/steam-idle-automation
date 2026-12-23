@@ -40,7 +40,32 @@ permissions:
   packages: write
 
 jobs:
-  # Gate: no release is published unless the core checks pass on this exact commit
+  # v4.6.0: the version is on the release page right after the merge, as a pre-release that says its programs
+  # are still being built. Nothing waits for the tests here and nothing fails with it: job "release" does the
+  # same again if this did not work.
+  announce:
+    name: put the version on the release page (pre-release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Pre-release with its text
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/announce_release.sh
+
+  # Gate: no release gets files or is finished unless the core checks pass on this exact commit
   # (the full matrix runs in tests.yml; this is the minimum that must be green).
   # Each step fails the job on the first error (bash -e, no pipes that hide exit codes).
   verify:
@@ -116,28 +141,13 @@ jobs:
       - name: Steam Deck plugin (Decky, v4.3.5)
         run: python3 packaging/steam_deck.py
 
-      - name: Build release notes (packaging/release_notes.py)
-        env:
-          V: ${{ steps.v.outputs.version }}
-          REPO: ${{ github.repository }}
-        run: |
-          python3 packaging/release_notes.py "$V" "$REPO" > notes.md
-          cat notes.md
-
-      - name: Create GitHub release
+      - name: GitHub release (packaging/announce_release.sh) with the first files
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          tag="v${{ steps.v.outputs.version }}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists – uploading the ZIP again."
-            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
-          else
-            # v4.1.4: "pre-release" until the Windows files are attached (job "publish"). The programs only
-            # ask for the latest finished release, so nobody is offered an update without a file.
-            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip \
-              --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
-          fi
+          bash packaging/announce_release.sh
+          gh release upload "v${{ steps.v.outputs.version }}" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -712,7 +722,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: v${{ needs.release.outputs.version }}
         run: |
-          gh release edit "$TAG" --prerelease=false
+          gh release view "$TAG" --json body --jq .body | python3 packaging/release_notes.py --finished > notes.md
+          [ -s notes.md ]
+          gh release edit "$TAG" --prerelease=false --notes-file notes.md
           newest="$(bash packaging/newest_release.sh "$TAG")"
           echo "newest: $newest"
           gh release edit "$newest" --latest

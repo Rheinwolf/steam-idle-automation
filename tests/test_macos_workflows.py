@@ -76,7 +76,8 @@ class MacWorkflowTest(unittest.TestCase):
         self.assertIn('gh release edit "$newest" --latest', text)
         self.assertIn("newest_release.sh \"v", text)  # Docker "latest" too
         # v4.1.4: a pre-release until every Windows file is attached
-        self.assertIn('gh release create "$tag" --prerelease', text)
+        self.assertIn('gh release create "$tag" --prerelease',
+                      (ROOT / "packaging/announce_release.sh").read_text(encoding="utf-8"))
         publish = text[text.index("\n  publish:"):text.index("\n  build-linux:")]
         for job in ("build-windows", "build-flutter-windows", "build-windows-arm64", "build-flutter-windows-arm64",
                     "build-windows-setup"):

@@ -49,6 +49,7 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 | Giriş penceresi hemen kapanıyor | Edge/Chrome güncellemesi; tekrar deneyin veya başka bir tarayıcı. |
 | Pencere *Güncellemeleri denetle*de donuyor (Python, 3.6.8–3.8.6) | 3.8.7'de düzeltildi. 3.8.7'yi bir kez sürüm sayfasındaki Windows Setup ile kurun (güncelleme penceresiyle değil). |
 | Steam profil kontrolü tekrar tekrar kütüphanemden başlıyor | 3.8.9'da düzeltildi: yanıtlar en az 7 gün taze kalır. *Temalar ve Ayarlar → Önbellek ve Steam kataloğu* ③ iki aşamayı da gösterir. |
+| Çalışma sırasında başarım sayısı fazla yüksek (Python, 4.6.0’a kadar) | 4.6.1’de düzeltildi. Yalnızca gösterilen sayı yanlıştı, fazladan hiçbir şey açılmadı. |
 | "Uygulama ayrıntıları" önbelleğinde yalnızca birkaç düzine kayıt var | Normal: yalnızca ücretsiz paket alırken gerektiğinde, Steam kataloğunun yanıtlayamadığı uygulamalar için dolar. |
 | Telefon bağlanamıyor | Aynı Wi-Fi mı? Güvenlik duvarına izin verildi mi? Kumanda açık mı? Doğru adres mi (127.0.0.1 değil)? Yolda: *Dışarıdayken telefon kumandası (VPN olmadan)* / Tailscale. |
 | Tarayıcı sertifika hakkında uyarıyor | Beklenen durum (kendi yapımı sertifika). Bir kez devam edin. |
