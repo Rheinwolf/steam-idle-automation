@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import beat_times, config as cfg, family, game_cheats, slot_share
+from .. import beat_times, config as cfg, family, game_cheats, licence, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, LibraryView, Row,
@@ -612,6 +612,12 @@ class OverviewPage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
+        missing = licence.tip(t, row.appid)
+        if missing:
+            why = Action(FIF.INFO, mnemonic_safe(plain(missing)), menu)
+            why.setEnabled(False)
+            menu.addAction(why)
+            menu.addSeparator()
         if self.mode == ACHIEVEMENTS:
             add(FIF.CERTIFICATE, "lib_ctx_start_ach", lambda: self._start_single_achievements(row))
             if row.state in ("done", "checked"):
@@ -634,8 +640,12 @@ class OverviewPage(QWidget):
                 menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
                                       triggered=lambda *_a: self.win.open_cheats(row.appid)))
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
-        add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
+        add(FIF.COPY, "lib_ctx_copy_appid", lambda: self._copy(str(row.appid)), appid=row.appid)
         return menu
+
+    def _copy(self, appid: str) -> None:
+        QApplication.clipboard().setText(appid)
+        tell(self.win, self.win.t("free_copied_id", id_label=f"App {appid}"))
 
     def ask_own_time(self, row: Row) -> None:
         t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME

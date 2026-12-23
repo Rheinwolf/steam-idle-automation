@@ -9,6 +9,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.0.7] – 2026-12-23
+
+### Verbessert – Das neue Fenster läuft flüssig
+- Flüssiges neues Fenster des Python-Programms: Designs, Seiten und Listen reagieren sofort, laufende Spiele sind grün.
+
 ## [2.0.6] – 2026-12-23
 
 ### Verbessert – iPhone-App: Name, Demo und AltStore

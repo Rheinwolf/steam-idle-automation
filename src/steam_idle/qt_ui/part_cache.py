@@ -13,6 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import cache_manager as cm, cache_store, config as cfg
 from ..eta import format_eta_duration
+from .click_away import ClickAway
 from .common import IntBox, ask, in_background, plain, show_path, tell
 from .part_base import Part
 
@@ -91,6 +92,7 @@ class CacheTable(Part):
     def build(self) -> None:
         t = self.t
         self.table = TableWidget(self)
+        ClickAway(self.table)
         self.table.setColumnCount(len(self.COLUMNS))
         self.table.setRowCount(len(cm.CACHES))
         self.table.setHorizontalHeaderLabels([plain(t("cache_col_" + c)) for c in self.COLUMNS])

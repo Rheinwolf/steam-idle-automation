@@ -115,12 +115,21 @@ class LogPage(QWidget):
         listener = self.entry.emit
         self.logger.add_listener(listener)
         self.destroyed.connect(lambda _o=None, lg=self.logger, cb=listener: lg.remove_listener(cb))
-        qconfig.themeChanged.connect(lambda _t: self.render_lines())
+        self._old_colors = False      # lines still carry the colours of the theme before
+        qconfig.themeChanged.connect(self._theme_changed)
         self._refresh_limits()
 
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
+        if self._old_colors:
+            self.render_lines()
         self.refresh_file_info()
+
+    def _theme_changed(self, _theme=None) -> None:
+        """Up to 4,000 lines get new colours: only while somebody looks at them."""
+        self._old_colors = True
+        if self.isVisible():
+            self.render_lines()
 
     # -- lines ------------------------------------------------------------------
     def _wanted(self, line: tuple[str, str, str, str]) -> bool:
@@ -160,6 +169,7 @@ class LogPage(QWidget):
             bar.setValue(bar.maximum())
 
     def render_lines(self) -> None:
+        self._old_colors = False
         self.box.clear()
         self._write([line for line in self.lines if self._wanted(line)])
         self.box.verticalScrollBar().setValue(self.box.verticalScrollBar().maximum())

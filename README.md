@@ -335,6 +335,7 @@ steam-idle serve playtime
 | 2.0.4 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
 | 2.0.5 | iPhone app: every card and every game opens a page, iOS 27 design, Live Activity, widgets, Siri; same pages on Android | ✅ |
 | 2.0.6 | iPhone app is now called *Idle Remote*, demo without a PC, prepared for TestFlight and AltStore PAL | ✅ |
+| 2.0.7 | Smooth new window of the Python program: designs, pages and lists react at once, running games are green | ✅ |
 
 ## For developers
 

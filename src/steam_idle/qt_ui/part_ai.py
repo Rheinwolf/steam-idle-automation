@@ -12,11 +12,11 @@ from PySide6.QtWidgets import QApplication, QGridLayout, QHBoxLayout, QVBoxLayou
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, MessageBoxBase, PlainTextEdit,
-                                PrimaryPushButton, PushButton, StrongBodyLabel, SubtitleLabel)
+                                PrimaryPushButton, PushButton, StrongBodyLabel, SubtitleLabel, setCustomStyleSheet)
 
 from .. import ai_server, config as cfg, mcp_core, mcp_setup
 from ..ai_steps import steps
-from .common import IntBox, ask, in_background, mnemonic_safe, open_path, plain, tell
+from .common import MONO_QSS, IntBox, ask, in_background, mnemonic_safe, open_path, plain, tell
 from .part_base import Part
 from .side_panel import CheckLine
 from .tool_dialogs import ToolDialog, show
@@ -150,7 +150,7 @@ class AiAppsDialog(MessageBoxBase):
         self.text = PlainTextEdit(self)
         self.text.setReadOnly(True)
         self.text.setLineWrapMode(PlainTextEdit.LineWrapMode.NoWrap)
-        self.text.setStyleSheet(self.text.styleSheet() + "\nPlainTextEdit{font-family:Consolas,monospace}")
+        setCustomStyleSheet(self.text, MONO_QSS, MONO_QSS)
         self.text.setMinimumSize(620, 240)
         for w in (self.place, self.text, self.hint):
             self.viewLayout.addWidget(w)

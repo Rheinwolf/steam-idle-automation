@@ -23,6 +23,7 @@ from .. import media_library as ml
 from ..engine_catalog import num
 from ..media_tools import MediaTools, Workshop
 from ..storage import human_size
+from .click_away import ClickAway
 from .common import apply_scrolling, ask, in_background, mnemonic_safe, open_path, plain, tell
 from .side_panel import RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, ZoomBar
@@ -207,6 +208,7 @@ class Gallery(ListView):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        ClickAway(self)
         self.pictures = GalleryModel(self)
         self.setModel(self.pictures)
         self.setItemDelegate(GalleryDelegate(self))

@@ -70,6 +70,7 @@ jobs:
         shell: bash
         env:
           PYTHONPATH: src;tests   # Windows separates with ";"
+          PYTHONFAULTHANDLER: "1"   # a crash inside Qt prints where it happened
         run: |
           # one process per file: windows of earlier tests would stay in memory
           bad=""
