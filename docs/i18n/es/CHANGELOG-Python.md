@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.3.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
 ## [4.3.3] – 2026-12-23
 
 ### Corregido – Lista de cachés

@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | Сколько самоцветов оставить (4.3.2) |
 | `market_booster_untradable` | off | Использовать и самоцветы, дающие необмениваемый набор (4.3.2) |
 | `market_booster_max` | 10 | Не больше наборов за один раз (0 = без ограничений) (4.3.2) |
+| `market_trade_bot` | on | Показывать недостающие карточки у бота обмена (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Список значков показывает: `all` все значки, `some` только с карточками у бота, `complete` только если у бота есть все недостающие карточки (4.3.4) |
+| `market_trade_max_missing` | 0 | С этим фильтром: недостающих карточек не больше (0 = неважно) (4.3.4) |
+| `market_trade_max_credits` | 0 | С этим фильтром: кредитов за карточку не больше (0 = неважно) (4.3.4) |
+| `market_trade_auto` | off | Спрашивать бота при каждой загрузке значков (4.3.4) |
+| `market_trade_details` | on | «Недостающие карточки» также читает страницу игры у бота (4.3.4) |
+| `market_trade_hours` | 6 | Использовать запас бота в течение (часов) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

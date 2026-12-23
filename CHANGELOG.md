@@ -9,6 +9,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### Added – Missing cards at the trade bot
+- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer.
+- **Easy on the site:** one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`).
+
 ## [4.3.3] – 2026-12-23
 
 ### Added – Playthrough time, Steam Deck and ProtonDB as filters

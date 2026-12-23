@@ -99,14 +99,24 @@ DEFAULTS: dict[str, Any] = {
     "market_booster_gems_keep": 0,      # gems that stay
     "market_booster_untradable": False,  # also use gems that make an untradable pack
     "market_booster_max": 10,           # packs made in one go, 0 = no limit
+    # v4.3.4 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
+    "market_trade_bot": True,           # show the column and the buttons
+    "market_trade_auto": False,         # ask for the list together with the badges
+    "market_trade_details": True,       # opening a set also reads the bot's page of that game
+    "market_trade_hours": 6,            # list and pages count this long
+    "market_trade_filter": "all",       # badge list: all | some (cards there) | complete (all of them)
+    "market_trade_max_missing": 0,      # with a filter: at most this many missing cards, 0 = any
+    "market_trade_max_credits": 0,      # with a filter: at most this many credits per card, 0 = any
 }
+TRADE_FILTERS = ("all", "some", "complete")
 _RANGES = {"market_undercut": (0, 1000), "market_adjust_percent": (-50, 200), "market_min_price": (0.03, 10000.0),
            "market_review_above": (0.0, 100000.0), "market_keep_copies": (0, 100), "market_daily_items": (0, 1000),
            "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 120.0),
            "market_backoff_minutes": (1, 120), "market_price_hours": (1, 720), "market_order_min_percent": (0, 100),
            "market_order_levels": (1, 20), "market_reprice_max_drop": (1, 100), "market_reprice_min_change": (1, 10000),
            "market_reprice_min_days": (0, 365), "market_booster_keep": (0, 1000),
-           "market_booster_gems_keep": (0, 10000000), "market_booster_max": (0, 1000)}
+           "market_booster_gems_keep": (0, 10000000), "market_booster_max": (0, 1000),
+           "market_trade_hours": (1, 168), "market_trade_max_missing": (0, 100), "market_trade_max_credits": (0, 1000)}
 
 
 def to_number(value: Any, default: Any) -> Any:
@@ -138,6 +148,8 @@ def options_from(source: Any) -> dict[str, Any]:
             out[key] = value
     if out["market_strategy"] not in STRATEGIES:
         out["market_strategy"] = DEFAULTS["market_strategy"]
+    if out["market_trade_filter"] not in TRADE_FILTERS:
+        out["market_trade_filter"] = DEFAULTS["market_trade_filter"]
     wanted = set(re.findall(r"[a-z]+", str(out["market_kinds"] or "")))
     out["market_kinds"] = ",".join(k for k in KINDS if k in wanted)
     out["market_exclude"] = ", ".join(str(n) for n in sorted(app_ids(out["market_exclude"])))

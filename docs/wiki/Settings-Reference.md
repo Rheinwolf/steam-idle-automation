@@ -220,6 +220,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_booster_gems_keep` | 0 | Gems that are kept (4.3.2) |
 | `market_booster_untradable` | off | Also use gems that make an untradable pack (4.3.2) |
 | `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (4.3.2) |
+| `market_trade_bot` | on | Show missing cards at the trade bot (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Badge list shows: `all` all badges, `some` only with cards at the trade bot, `complete` only if the trade bot has all missing cards (4.3.4) |
+| `market_trade_max_missing` | 0 | With this filter: missing cards at most (0 = any) (4.3.4) |
+| `market_trade_max_credits` | 0 | With this filter: credits per card at most (0 = any) (4.3.4) |
+| `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (4.3.4) |
+| `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (4.3.4) |
+| `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

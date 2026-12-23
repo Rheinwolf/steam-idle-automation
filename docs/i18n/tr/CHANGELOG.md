@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### Eklendi – Takas botundaki eksik kartlar
+- **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
+- **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
+
 ## [4.3.3] – 2026-12-23
 
 ### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak

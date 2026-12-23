@@ -9,6 +9,12 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### 追加 – 交換ボットにある足りないカード
+- **交換ボットにある足りないカード:** バッジの一覧に、SteamCardExchange のボットが足りないカードのどれを在庫に持っているかを表示します。セットを開くと、足りないカードごとに在庫とクレジットでの価格が出ます。表示とリンクだけで、アプリがトレードオファーを送ることはありません。
+- **サイトに負担をかけない:** 1 回の問い合わせで全ゲーム分がそろい、6 時間使い回します。頼んだときだけ実行し、ログインもアカウント情報も使いません。絞り込み、上限、自動確認は設定できます(`market_trade_*`)。
+
 ## [4.3.3] – 2026-12-23
 
 ### 追加 – クリア時間、Steam Deck、ProtonDB で絞り込み

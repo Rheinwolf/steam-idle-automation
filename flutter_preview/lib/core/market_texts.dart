@@ -1,4 +1,4 @@
-// GENERATED from src/steam_idle/i18n_market.py (German) by packaging/gen_market_texts.py.
+// GENERATED from src/steam_idle/i18n_market.py and i18n_trade.py (German) by packaging/gen_market_texts.py.
 // The texts are the keys of the l10n tables; named placeholders ({n}) are filled by marketT().
 // ignore_for_file: lines_longer_than_80_chars
 
@@ -179,4 +179,27 @@ const Map<String, String> kMarketDe = {
   'mk_opt_booster_gems_keep': 'Edelsteine, die übrig bleiben sollen',
   'mk_opt_booster_untradable': 'Auch Edelsteine nutzen, die ein nicht handelbares Pack ergeben',
   'mk_opt_booster_max': 'Höchstens so viele Booster-Packs auf einmal herstellen (0 = keine Grenze)',
+  'mk_trade_load': 'Beim Tauschbot nachsehen',
+  'mk_trade_open': 'Beim Tauschbot öffnen',
+  'mk_trade_matcher': 'SteamTradeMatcher',
+  'mk_trade_col': 'Beim Tauschbot',
+  'mk_trade_hint': 'Der Bot von SteamCardExchange tauscht Karten gegen Guthaben, das du für eigene Karten bekommst. Das Programm zeigt nur seinen Bestand und verschickt nie ein Tauschangebot. Getauscht wird von dir auf der Seite. Kontodaten gehen nicht dorthin.',
+  'mk_trade_loading': 'Frage SteamCardExchange …',
+  'mk_trade_summary': 'Tauschbot: Für {some} Abzeichen hat er fehlende Karten, für {complete} alle fehlenden. Stand {time}.',
+  'mk_trade_failed': 'SteamCardExchange ist gerade nicht erreichbar ({error}).',
+  'mk_trade_all': 'alle {n}',
+  'mk_trade_some': '{n} von {total}',
+  'mk_trade_range': '{low} bis {n} von {total}',
+  'mk_trade_none': 'keine',
+  'mk_trade_card': '{n} auf Lager, {credits} Guthaben',
+  'mk_opt_trade_bot': 'Fehlende Karten beim Tauschbot anzeigen (SteamCardExchange)',
+  'mk_opt_trade_filter': 'Die Abzeichen-Liste zeigt',
+  'mk_trade_filter_all': 'alle Abzeichen',
+  'mk_trade_filter_some': 'nur mit Karten beim Tauschbot',
+  'mk_trade_filter_complete': 'nur wenn der Tauschbot alle fehlenden Karten hat',
+  'mk_opt_trade_max_missing': 'Mit diesem Filter: höchstens fehlende Karten (0 = egal)',
+  'mk_opt_trade_max_credits': 'Mit diesem Filter: höchstens Guthaben je Karte (0 = egal)',
+  'mk_opt_trade_auto': 'Den Tauschbot bei jedem Laden der Abzeichen mit abfragen',
+  'mk_opt_trade_details': '„Fehlende Karten“ liest auch die Seite des Spiels beim Tauschbot',
+  'mk_opt_trade_hours': 'Den Bestand des Tauschbots verwenden für (Stunden)',
 };

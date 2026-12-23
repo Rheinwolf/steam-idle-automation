@@ -49,7 +49,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 ## What goes where
 
-- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB and GitHub (update check).
+- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB and GitHub (update check).
 - If you choose push for updates (4.2.8), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.

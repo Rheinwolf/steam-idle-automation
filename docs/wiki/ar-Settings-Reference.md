@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
 | `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
 | `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
+| `market_trade_bot` | on | عرض البطاقات الناقصة لدى بوت التبادل (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | تعرض قائمة الشارات: `all` كل الشارات, `some` فقط ما له بطاقات لدى البوت, `complete` فقط إذا كانت كل البطاقات الناقصة لدى البوت (4.3.4) |
+| `market_trade_max_missing` | 0 | مع هذا المرشح: أقصى عدد للبطاقات الناقصة (0 = لا يهم) (4.3.4) |
+| `market_trade_max_credits` | 0 | مع هذا المرشح: أقصى رصيد لكل بطاقة (0 = لا يهم) (4.3.4) |
+| `market_trade_auto` | off | سؤال البوت عند كل تحميل للشارات (4.3.4) |
+| `market_trade_details` | on | «البطاقات الناقصة» يقرأ أيضًا صفحة اللعبة لدى البوت (4.3.4) |
+| `market_trade_hours` | 6 | مدة استخدام مخزون البوت (ساعات) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.4] – 2026-12-23
+
+### 추가 – 교환 봇에 있는 없는 카드
+- **교환 봇에 있는 없는 카드:** 배지 목록에 아직 없는 카드 중 SteamCardExchange 봇이 가진 카드가 표시됩니다. 세트를 열면 없는 카드마다 재고와 크레딧 가격이 나옵니다. 표시하고 링크만 걸 뿐, 프로그램이 거래 제안을 보내는 일은 없습니다.
+- **사이트에 부담 없음:** 한 번의 요청으로 모든 게임을 확인하고 6시간 동안 사용합니다. 원할 때만 실행되며 로그인이나 계정 정보는 쓰지 않습니다. 필터, 한도, 자동 확인을 설정할 수 있습니다(`market_trade_*`).
+
 ## [4.3.3] – 2026-12-23
 
 ### 추가 – 클리어 시간, Steam Deck, ProtonDB로 거르기

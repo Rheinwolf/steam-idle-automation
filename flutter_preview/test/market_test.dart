@@ -9,6 +9,7 @@ import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/market.dart';
 import 'package:steam_idle_preview/core/market_desk.dart';
 import 'package:steam_idle_preview/core/market_texts.dart';
+import 'package:steam_idle_preview/core/trade_stock.dart';
 import 'package:steam_idle_preview/market_dialog.dart';
 import 'package:steam_idle_preview/theme.dart';
 
@@ -129,6 +130,7 @@ void main() {
         pricesPath: '${dir.path}/$kMarketPricesFile',
         logPath: '${dir.path}/$kMarketLogFile',
         sleep: (s) async => waits.add(s),
+        trader: TradeClient(get: (uri, _) async => fail('not asked for: $uri')),
       );
 
   Future<MarketDesk> loaded() async {

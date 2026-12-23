@@ -37,6 +37,7 @@ const Map<String, String> _classes = {
   'item_class_7': 'gems',
 };
 const List<String> kMarketStrategies = ['lowest', 'undercut', 'median', 'higher'];
+const List<String> kTradeFilters = ['all', 'some', 'complete']; // badges with cards at the exchange bot (v4.3.4)
 
 /// Steam's currency numbers (what a wallet can have).
 const Map<int, String> kMarketCurrencies = {
@@ -80,6 +81,14 @@ const Map<String, Object> kMarketDefaults = {
   'market_booster_gems_keep': 0,
   'market_booster_untradable': false, // also use gems that make an untradable pack
   'market_booster_max': 10, // packs made in one go, 0 = no limit
+  // missing cards at the bot of SteamCardExchange (v4.3.4), only shown: trade_stock.dart
+  'market_trade_bot': true,
+  'market_trade_auto': false,
+  'market_trade_details': true,
+  'market_trade_hours': 6,
+  'market_trade_filter': 'all',
+  'market_trade_max_missing': 0,
+  'market_trade_max_credits': 0,
 };
 
 const Map<String, (num, num)> kMarketRanges = {
@@ -102,6 +111,9 @@ const Map<String, (num, num)> kMarketRanges = {
   'market_booster_keep': (0, 1000),
   'market_booster_gems_keep': (0, 10000000),
   'market_booster_max': (0, 1000),
+  'market_trade_hours': (1, 168),
+  'market_trade_max_missing': (0, 100),
+  'market_trade_max_credits': (0, 1000),
 };
 
 double _double(Object? value, double fallback) {
@@ -131,6 +143,7 @@ Map<String, Object> marketOptions(Map<dynamic, dynamic> raw) {
     }
   });
   if (!kMarketStrategies.contains(out['market_strategy'])) out['market_strategy'] = 'lowest';
+  if (!kTradeFilters.contains(out['market_trade_filter'])) out['market_trade_filter'] = 'all';
   final wanted = {for (final m in RegExp('[a-z]+').allMatches('${out['market_kinds']}')) m[0]!};
   out['market_kinds'] = kMarketKinds.where(wanted.contains).join(',');
   out['market_exclude'] = (marketAppIds(out['market_exclude']).toList()..sort()).join(', ');
@@ -663,7 +676,7 @@ class MarketBadge {
       final cards = _set.firstMatch(chunk);
       final ready = chunk.contains('badge_craft_button');
       if (cards == null && !ready) continue;
-      final name = _plain(CardFarming.titleRe.firstMatch(chunk)?[1] ?? '');
+      final name = plainText(CardFarming.titleRe.firstMatch(chunk)?[1] ?? '');
       final badge = MarketBadge(int.parse(app[1]!), name.isEmpty ? 'App ${app[1]}' : name,
           foil: (app[2] ?? '').contains('border=1'),
           level: int.parse(_level.firstMatch(chunk)?[1] ?? '0'),
@@ -677,7 +690,8 @@ class MarketBadge {
   }
 }
 
-String _plain(String markup) => _unescape(markup.replaceAll(RegExp(r'<[^>]+>'), '')).trim();
+/// Text of a piece of a web page.
+String plainText(String markup) => _unescape(markup.replaceAll(RegExp(r'<[^>]+>'), '')).trim();
 
 class MarketSetCard {
   const MarketSetCard(this.name, this.owned);
@@ -696,7 +710,7 @@ class MarketSetCard {
     final out = <MarketSetCard>[];
     for (final chunk in page.split(_split).skip(1)) {
       final m = _label.firstMatch(chunk); // the first text is the name, the second "1 of 8, Series 1"
-      final name = m == null ? '' : _plain(m[2]!);
+      final name = m == null ? '' : plainText(m[2]!);
       if (name.isEmpty || out.any((c) => c.name == name)) continue;
       final head = chunk.substring(0, math.min(80, chunk.length));
       out.add(MarketSetCard(name, int.tryParse(m![1] ?? '') ?? (head.contains('unowned') ? 0 : 1)));

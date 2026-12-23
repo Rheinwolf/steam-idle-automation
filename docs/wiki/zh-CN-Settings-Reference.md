@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 保留的宝石 (4.3.2) |
 | `market_booster_untradable` | off | 也使用会产生不可交易补充包的宝石 (4.3.2) |
 | `market_booster_max` | 10 | 单次最多制作的补充包（0 = 不限） (4.3.2) |
+| `market_trade_bot` | on | 显示交换机器人处的缺失卡牌（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | 徽章列表显示: `all` 所有徽章, `some` 仅机器人有卡牌的徽章, `complete` 仅机器人有全部缺失卡牌的徽章 (4.3.4) |
+| `market_trade_max_missing` | 0 | 使用此筛选时：最多缺失卡牌数（0 = 不限） (4.3.4) |
+| `market_trade_max_credits` | 0 | 使用此筛选时：每张卡牌最多积分（0 = 不限） (4.3.4) |
+| `market_trade_auto` | off | 每次载入徽章时也查询交换机器人 (4.3.4) |
+| `market_trade_details` | on | “缺少的卡牌”同时读取机器人的游戏页面 (4.3.4) |
+| `market_trade_hours` | 6 | 机器人库存有效时间（小时） (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

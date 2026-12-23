@@ -220,6 +220,13 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_booster_gems_keep` | 0 | Klejnoty, które mają zostać (4.3.2) |
 | `market_booster_untradable` | off | Używaj też klejnotów dających niewymienny zestaw (4.3.2) |
 | `market_booster_max` | 10 | Najwięcej zestawów tworzonych naraz (0 = bez limitu) (4.3.2) |
+| `market_trade_bot` | on | Pokazuj brakujące karty u bota wymiany (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Lista odznak pokazuje: `all` wszystkie odznaki, `some` tylko z kartami u bota, `complete` tylko gdy bot ma wszystkie brakujące karty (4.3.4) |
+| `market_trade_max_missing` | 0 | Z tym filtrem: najwięcej brakujących kart (0 = dowolnie) (4.3.4) |
+| `market_trade_max_credits` | 0 | Z tym filtrem: najwięcej kredytów za kartę (0 = dowolnie) (4.3.4) |
+| `market_trade_auto` | off | Pytaj bota przy każdym wczytaniu odznak (4.3.4) |
+| `market_trade_details` | on | „Brakujące karty” czyta też stronę gry u bota (4.3.4) |
+| `market_trade_hours` | 6 | Używaj zapasu bota przez (godziny) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

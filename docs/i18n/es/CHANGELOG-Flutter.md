@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.3.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
 ## [4.3.3] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

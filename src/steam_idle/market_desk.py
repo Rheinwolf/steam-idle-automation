@@ -1,4 +1,4 @@
-"""The Market window without a window (v4.0.4): what is loaded, what runs, what may be sent.
+"""The Market window without a window (v4.0.4, exchange bot v4.3.4): what is loaded, what runs, what may be sent.
 
 Both Python windows (Qt and the classic one) show a :class:`MarketDesk`. Slow work runs on one
 background thread at a time and can be stopped; ``changed`` is called from that thread after every
@@ -9,10 +9,11 @@ step. Selling, new prices, turning into gems, crafting, booster packs and taking
 from __future__ import annotations
 
 import threading
+import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Sequence, Union
 
-from . import card_farming as cf, community_login, config as cfg, market as mk
+from . import card_farming as cf, community_login, config as cfg, market as mk, trade_stock as ts
 from .debug_log import dlog_info, dlog_warn
 
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
@@ -21,7 +22,8 @@ SELL_ORDER_HOURS = 0.1      # buy orders move faster
 
 # the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
 BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
-                 ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"))
+                 ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"),
+                 ("market_trade_bot", "check"), ("market_trade_filter", "trade_filter"))
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("market_review_above", "money"),
                 ("market_daily_value", "money"), ("market_kinds", "kinds"), ("market_exclude", "text"),
                 ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"), ("market_backoff_minutes", "int"),
@@ -30,7 +32,11 @@ MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("
                 ("market_order_levels", "int"), ("market_reprice_raise", "check"), ("market_reprice_max_drop", "int"),
                 ("market_reprice_min_change", "int"), ("market_reprice_min_days", "int"),
                 ("market_booster_keep", "int"), ("market_booster_gems_keep", "int"), ("market_booster_max", "int"),
-                ("market_booster_untradable", "check"))
+                ("market_booster_untradable", "check"),
+                ("market_trade_max_missing", "int"), ("market_trade_max_credits", "int"), ("market_trade_auto", "check"),
+                ("market_trade_details", "check"), ("market_trade_hours", "int"))
+# choices of one word: values and the beginning of their texts
+CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
 
 
 def option_label(t: Callable[..., str], key: str) -> str:
@@ -39,6 +45,8 @@ def option_label(t: Callable[..., str], key: str) -> str:
     value = mk.DEFAULTS[key]
     if key == "market_strategy":
         return t("pace_rec", label=label, value=t("mk_strategy_" + value))
+    if key == "market_trade_filter":
+        return t("pace_rec", label=label, value=t("mk_trade_filter_" + value))
     if isinstance(value, (bool, str)) or key == "market_currency":
         return label
     text = f"{value:g}"
@@ -56,9 +64,11 @@ class Stopped(Exception):
 class MarketDesk:
     def __init__(self, options: Callable[[], Any], client: mk.MarketClient, t: Callable[..., str], *,
                  prices: Path, log: Path, changed: Callable[[], None] = lambda: None,
-                 allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None) -> None:
+                 allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None,
+                 stock: Optional[Path] = None, trader: Optional[ts.TradeClient] = None) -> None:
         self._options, self.client, self.t, self.changed, self.allowed = options, client, t, changed, allowed
         self.book, self.log = mk.PriceBook(prices), mk.SalesLog(log)
+        self.stock, self.trader = ts.StockBook(stock or prices.with_name(ts.STOCK_FILE)), trader or ts.TradeClient()
         self.items: list[mk.Item] = []
         self.badges: list[mk.Badge] = []
         self.listings: list[mk.Listing] = []
@@ -263,9 +273,101 @@ class MarketDesk:
     def load_badges(self) -> bool:
         def work() -> str:
             self._say(self.t("mk_loading"))
-            self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
-            return self.badge_summary()
+            self._read_badges()
+            opts = self.options
+            return self._trade_text() if opts["market_trade_bot"] and opts["market_trade_auto"] else self.badge_summary()
         return self.run("badges", work)
+
+    def _read_badges(self) -> None:
+        self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+
+    # -- the exchange bot (v4.3.4): only looked at -----------------------------------------------
+    def load_trade(self) -> bool:
+        """Which missing cards the bot of SteamCardExchange has. One request for all games."""
+        def work() -> str:
+            if not self.badges:
+                self._say(self.t("mk_loading"))
+                self._read_badges()
+            return self._trade_text(True)
+        return self.run("trade", work)
+
+    def _trade_text(self, tell: bool = False) -> str:
+        """Fetches the list when the old one is too old; the badges stay useful when that fails."""
+        if not self.stock.fresh(self.options["market_trade_hours"]):
+            self._say(self.t("mk_trade_loading"))
+            try:
+                self.stock.put(self.trader.stock())
+            except ts.TradeError as exc:
+                text = self.t("mk_trade_failed", error=exc)
+                if tell:
+                    raise RuntimeError(text) from exc
+                return f"{self.badge_summary()} {text}"
+        return self.trade_summary()
+
+    def bot_game(self, badge: mk.Badge) -> Optional[ts.BotGame]:
+        return self.stock.games.get(badge.appid)
+
+    def bot_card(self, badge: mk.Badge, card: mk.SetCard) -> Optional[ts.BotCard]:
+        """Stock of one card of an opened set, ``None`` while the page of the game was not read."""
+        cards = None if badge.foil else self.stock.cards(badge.appid, self.options["market_trade_hours"])
+        return ts.find_card(cards, card.name) if cards else None
+
+    def trade_range(self, badge: mk.Badge) -> tuple[int, int]:
+        """The certain and the possible number of missing cards in stock; equal once the set was opened."""
+        found = ts.available(badge, self.bot_game(badge))
+        cards = self.stock.cards(badge.appid, self.options["market_trade_hours"]) if found[1] else None
+        exact = ts.exact(self.sets[badge.key], cards) if cards and badge.key in self.sets else None
+        return found if exact is None else (exact, exact)
+
+    def trade_text(self, badge: mk.Badge) -> str:
+        if not self.stock.games:
+            return ""
+        if badge.foil or badge.ready or not badge.missing:
+            return "–"
+        low, high = self.trade_range(badge)
+        if not high:
+            return self.t("mk_trade_none")
+        if low == badge.missing:
+            return self.t("mk_trade_all", n=low)
+        return self.t("mk_trade_some" if low == high else "mk_trade_range", low=low, n=high, total=badge.missing)
+
+    def trade_rank(self, badge: mk.Badge) -> tuple[bool, float, int]:
+        """Sorts the column: complete sets first, then by the share that is there."""
+        low, high = self.trade_range(badge)
+        missing = badge.missing or 1
+        return not (high and low == badge.missing), -(low + high) / missing, badge.missing
+
+    def bot_card_text(self, badge: Optional[mk.Badge], card: mk.SetCard) -> str:
+        found = None if badge is None or card.owned else self.bot_card(badge, card)
+        if found is None:
+            return ""
+        if not found.stock:
+            return self.t("mk_trade_none")
+        return self.t("mk_trade_card", n=found.stock, credits="?" if found.price is None else found.price)
+
+    def shown_badges(self) -> list[mk.Badge]:
+        """The badge list with the chosen filter; without a list of the bot there is nothing to filter."""
+        opts = self.options
+        if not opts["market_trade_bot"] or not self.stock.games:
+            return self.badges
+        return [b for b in self.badges if ts.fits(b, self.bot_game(b), opts, self.trade_range(b))]
+
+    def trade_summary(self) -> str:
+        found = [(b, self.trade_range(b)) for b in self.badges]
+        return self.t("mk_trade_summary", some=sum(high > 0 for _b, (_low, high) in found),
+                      complete=sum(high > 0 and low == b.missing for b, (low, high) in found),
+                      time=time.strftime("%H:%M", time.localtime(self.stock.time)))
+
+    def _read_bot_page(self, badge: mk.Badge) -> None:
+        """The bot's cards of one game, only after the list said that there are some."""
+        opts, game = self.options, self.bot_game(badge)
+        if not (opts["market_trade_bot"] and opts["market_trade_details"]) or badge.foil or not game or not game.stocked \
+                or self.stock.cards(badge.appid, opts["market_trade_hours"]) is not None:
+            return
+        try:
+            self.stock.put_cards(badge.appid, self.trader.cards(badge.appid))
+        except ts.TradeError as exc:        # the prices are still worth showing
+            dlog_warn("market", f"exchange bot: {exc}")
 
     def badge_summary(self) -> str:
         return self.t("mk_badge_summary", n=len(self.badges), ready=sum(b.ready for b in self.badges),
@@ -277,6 +379,7 @@ class MarketDesk:
             self._say(self.t("mk_loading"))
             cards = self._patient(lambda: self.client.card_set(badge))
             self.sets[badge.key] = cards
+            self._read_bot_page(badge)
             missing = [c for c in cards if not c.owned]
             first = [mk.card_hash_names(badge.appid, c.name, badge.foil)[0] for c in missing]
             self._ask_prices(first)
