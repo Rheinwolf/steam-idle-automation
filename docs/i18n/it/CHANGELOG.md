@@ -9,6 +9,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### Corretto – L'accesso a Steam non ferma più il programma
+- **Rinnovato in tempo:** fino a tre ore prima che l'accesso a Steam scada, il programma ne ottiene uno nuovo in background, senza interrompere Free Packages. Per questo, spunta una volta *Ricordami* quando accedi. La piccola finestra del browser ora viene chiusa correttamente, così l'accesso resta davvero salvato.
+- **Aspetta solo Free Packages:** se devi comunque accedere di nuovo, tempo di gioco e achievement continuano. Dopo l'accesso Free Packages riprende dallo stesso pacchetto. Nessun messaggio blocca più tutto il programma.
+
 ## [4.4.2] – 2026-12-23
 
 ### Novità – Avvii tu un 33º gioco

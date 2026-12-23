@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Qt
+- **Yeni pencere (Qt) çok daha seyrek takılıyor:** pencere çizilirken arka plandaki işler yol verir.
+- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
 ## [4.4.2] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

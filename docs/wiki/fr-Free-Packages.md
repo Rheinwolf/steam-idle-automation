@@ -10,6 +10,7 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 2. Connectez-vous normalement (Steam Guard inclus). La fenêtre se ferme toute seule.
 3. Les cookies sont stockés dans `config.json`, chiffrés en AES-256-GCM sur chaque système (depuis 3.7.9 ; avant, Windows les gardait dans le Gestionnaire d'identification), jamais en clair. *Se souvenir de moi* les renouvelle toutes les 24 heures en arrière-plan.
 4. **Depuis 3.7.0**, la connexion survit aussi aux mises à jour et redémarrages : si le programme démarre sans cookies, il les lit en arrière-plan dans le mini-navigateur (qui garde sa propre connexion Steam). Fermer la fenêtre de connexion compte comme *annulé*.
+5. **Renouvelée à temps :** jusqu'à trois heures avant l'expiration de la connexion Steam, le programme en récupère une nouvelle en arrière-plan, sans interrompre Free Packages. Pour cela, coche une fois *Se souvenir de moi* en te connectant. La petite fenêtre du navigateur est désormais fermée proprement, la connexion est donc vraiment conservée. **Seul Free Packages attend :** si tu dois quand même te reconnecter, le temps de jeu et les succès continuent. Après la connexion, Free Packages reprend au même paquet. Aucun message ne bloque plus tout le programme. (4.4.3)
 
 ## Recherche et filtres
 

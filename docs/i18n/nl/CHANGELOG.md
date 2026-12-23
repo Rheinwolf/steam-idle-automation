@@ -9,6 +9,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### Opgelost – De Steam-aanmelding legt het programma niet meer stil
+- **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft.
+- **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen.
+
 ## [4.4.2] – 2026-12-23
 
 ### Nieuw – Je start zelf een 33e spel

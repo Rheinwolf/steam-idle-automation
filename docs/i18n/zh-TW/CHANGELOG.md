@@ -9,6 +9,12 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### 修正 – Steam 登入不再讓程式停住
+- **及時續期：** 在 Steam 登入過期前最多三小時，程式會在背景取得新的登入，不會中斷 Free Packages。為此請在登入時勾選一次 *記住我*。小瀏覽器視窗現在會正常關閉，登入因此能真正保留。
+- **只有 Free Packages 等待：** 如果仍需重新登入，遊戲時數和成就會繼續執行。登入後 Free Packages 從同一個套件繼續。不再有訊息讓整個程式停住。
+
 ## [4.4.2] – 2026-12-23
 
 ### 新增 – 您自己啟動第 33 個遊戲

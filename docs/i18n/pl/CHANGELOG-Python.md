@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.4.3] – 2026-12-23
+
+### Naprawiono – Qt
+- **Nowe okno (Qt) zawiesza się znacznie rzadziej:** praca w tle ustępuje miejsca, gdy okno się rysuje.
+- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
 ## [4.4.2] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
