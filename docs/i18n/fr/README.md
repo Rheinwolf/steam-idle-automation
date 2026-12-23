@@ -323,6 +323,7 @@ steam-idle serve playtime
 | 4.4.7 | Démarrage plus rapide du programme Python : d'abord fenêtre, aperçu et jeux en cours, le reste un par un | ✅ |
 | 4.4.8 | Application iPhone : chaque carte et chaque jeu ouvre une page, design iOS 27, activité en direct, widgets, Siri ; mêmes pages sur Android | ✅ |
 | 4.4.9 | L'app iPhone s'appelle désormais *Idle Remote*, démo sans PC, préparée pour TestFlight et AltStore PAL | ✅ |
+| 4.5.0 | Nouvelle fenêtre fluide du programme Python : thèmes, pages et listes réagissent aussitôt, les jeux en cours sont en vert | ✅ |
 
 ## Communauté
 

@@ -4,6 +4,10 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.5.0] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [4.4.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

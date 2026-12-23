@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.0] – 2026-12-23
+
+### تحسين – النافذة الجديدة تعمل بسلاسة
+- نافذة جديدة سلسة لبرنامج Python: التصاميم والصفحات والقوائم تستجيب فورًا، والألعاب قيد التشغيل باللون الأخضر.
+
 ## [4.4.9] – 2026-12-23
 
 ### تحسين – تطبيق iPhone: الاسم والعرض التجريبي وAltStore
