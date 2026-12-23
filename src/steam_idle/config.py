@@ -610,6 +610,7 @@ class Settings:
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     log_dir: str = ""                        # v4.2.6: own folder for steam_idle.log ("" = data folder)
+    connect_settings: str = "old"            # v4.5.8: connecting an old folder: whose settings count: old (the folder) | new (this PC)
     move_compare: str = "content"            # v4.2.6: moving folders compares: content (SHA-256) | size
     move_originals: str = "delete"           # v4.2.6: originals after the comparison: delete | keep
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
