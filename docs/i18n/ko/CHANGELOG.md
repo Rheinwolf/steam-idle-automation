@@ -9,6 +9,13 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.3] – 2026-12-23
+
+### 추가 – 클리어 시간, Steam Deck, ProtonDB로 거르기
+- **상점 검색:** 새 열 두 개, 클리어 시간과 *ProtonDB*(게임이 Linux와 Steam Deck에서 얼마나 잘 돌아가는지)가 생겼습니다. 둘 다 정렬하고, 양식에서 거르고, 검색줄에 입력할 수 있습니다. 예: `deck:verified beat<=10`, `proton:gold`. *클리어 시간과 ProtonDB 불러오기* 버튼은 현재 검색의 게임을 조회합니다.
+- **모음집 규칙:** 클리어 시간, 그중 플레이한 비율, 마지막 플레이 후 지난 날, ProtonDB가 새 조건입니다. 그래서 “Steam Deck 검증됨, 10시간 미만”이 규칙 하나로 됩니다. 새 템플릿에는 *마스터함*(도전 과제 100 %, 클리어 시간보다 오래 플레이)과 *중단함*(시작했지만 끝내지 않고 몇 달째 손대지 않음)이 있습니다.
+- **다른 사이트 배려:** ProtonDB에는 한 번에 게임 하나씩, 다른 조건을 모두 만족하는 게임만 물어봅니다. 답은 저장됩니다. 등급이 빠져 있는 동안에는 모음집 쓰기가 잠겨 있어 실수로 빠지는 게임이 없습니다. 클리어 시간은 본인의 무료 키로 IGDB에서 가져오거나 직접 입력한 값을 씁니다.
+
 ## [4.2.6] – 2026-12-22
 
 ### 추가 – 모든 폴더를 한곳에서

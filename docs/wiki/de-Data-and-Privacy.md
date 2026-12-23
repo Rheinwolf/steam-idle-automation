@@ -47,7 +47,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 
 ## Was geht wohin
 
-- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB und GitHub (Update-Prüfung).
+- Das Programm spricht **nur** mit Steam (Store, Community, Web API) und – wenn du es nutzt – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB und GitHub (Update-Prüfung).
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
 

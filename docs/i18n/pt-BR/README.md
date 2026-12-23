@@ -299,6 +299,7 @@ steam-idle serve playtime
 | 4.2.4 | O Free Packages também continua após uma atualização quando o login da Steam não está salvo | ✅ |
 | 4.2.5 | O tempo de jogo é contado uma só vez: horas certas após atualizar, parar ou pausar | ✅ |
 | 4.2.6 | Todas as pastas em uma visão geral: mover cada uma para seu próprio lugar, copiada e comparada com segurança | ✅ |
+| 4.3.3 | Duração, Steam Deck e ProtonDB na busca da loja e nas regras de coleções, modelos “Dominados” e “Abandonados” | ✅ |
 
 ## Comunidade
 

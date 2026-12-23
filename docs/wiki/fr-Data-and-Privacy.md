@@ -47,7 +47,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 
 ## Ce qui va où
 
-- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB et GitHub (vérification des mises à jour).
+- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB et GitHub (vérification des mises à jour).
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 

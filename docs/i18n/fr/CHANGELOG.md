@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.3] – 2026-12-23
+
+### Nouveau – Durée de jeu, Steam Deck et ProtonDB comme filtres
+- **Dans la recherche du magasin :** deux nouvelles colonnes, la durée pour finir un jeu et *ProtonDB* (la qualité d'un jeu sous Linux et sur Steam Deck). Elles se trient, se filtrent dans le formulaire et s'écrivent dans la ligne de recherche, par exemple `deck:verified beat<=10` ou `proton:gold`. Le bouton *Charger les durées et ProtonDB* interroge les jeux de la recherche en cours.
+- **Dans les règles de collections :** la durée pour finir, la part déjà jouée, les jours depuis la dernière partie et ProtonDB sont de nouvelles conditions : « vérifié sur Steam Deck et moins de 10 heures » tient en une règle. Parmi les nouveaux modèles : *Maîtrisés* (100 % des succès et plus de temps joué qu'il n'en faut pour finir) et *Abandonnés* (commencé, pas fini et laissé de côté depuis des mois).
+- **Respect des autres sites :** ProtonDB est interrogé un jeu à la fois, et seulement pour les jeux qui remplissent toutes les autres conditions. Les réponses sont conservées. Tant qu'une note manque, l'écriture des collections reste bloquée pour qu'aucun jeu n'en sorte par erreur. Les durées viennent d'IGDB avec ta propre clé gratuite ou de tes propres saisies.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nouveau – Un seul endroit pour tous les dossiers

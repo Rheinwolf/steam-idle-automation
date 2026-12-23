@@ -47,7 +47,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Qué va adónde
 
-- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB y GitHub (búsqueda de actualizaciones).
+- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB y GitHub (búsqueda de actualizaciones).
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.
 

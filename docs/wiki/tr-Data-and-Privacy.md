@@ -47,7 +47,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Ne nereye gider
 
-- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB ve GitHub (güncelleme kontrolü) ile konuşur.
+- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB ve GitHub (güncelleme kontrolü) ile konuşur.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 

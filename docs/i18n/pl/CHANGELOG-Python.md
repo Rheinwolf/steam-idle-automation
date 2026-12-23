@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.3.3] – 2026-12-23
+
+### Naprawiono – Lista pamięci podręcznych
+- Kliknięcie nazw tagów lub nazw z Warsztatu na liście pamięci podręcznych znów pokazuje, do czego służy dana pamięć, zamiast niczego.
+- **Testy:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

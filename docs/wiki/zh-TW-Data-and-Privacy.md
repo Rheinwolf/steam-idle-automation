@@ -47,7 +47,7 @@
 
 ## 資料流向
 
-- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB 和 GitHub（檢查更新）。
+- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB 和 GitHub（檢查更新）。
 - 沒有遙測，沒有我們這邊的賬戶，沒有云端。
 - 手機遙控：手機 ↔ 電腦直連，加密。
 

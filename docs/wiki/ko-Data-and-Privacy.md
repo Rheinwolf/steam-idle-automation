@@ -47,7 +47,7 @@
 
 ## 무엇이 어디로 가나요
 
-- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB, GitHub(업데이트 확인)와만 통신합니다.
+- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB, GitHub(업데이트 확인)와만 통신합니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
 

@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.3] – 2026-12-23
+
+### Nieuw – Uitspeeltijd, Steam Deck en ProtonDB als filter
+- **In de winkelzoekfunctie:** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
+- **In de collectieregels:** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt).
+- **Rekening houden met andere sites:** ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nieuw – Eén plek voor alle mappen
