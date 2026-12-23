@@ -3546,3 +3546,10 @@ from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

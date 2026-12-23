@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, other_device, play_detect, price_target, refund_guard, remote_server, remote_tls,
+               control, family, licence, other_device, play_detect, play_history, price_target, refund_guard, remote_server, remote_tls,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -199,6 +199,7 @@ class Engine:
                       app_version=f"{__version__} (server mode)", storage_mode=cfg.load_storage_choice()[0])
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.log(f"Steam Idle Automation {__version__} – server mode, data folder {cfg.DATA_DIR}")
+        play_history.start_for(self.settings)
         self._want = list(self.options.modes)
         if self.options.status_minutes > 0:
             self._next_status = time.monotonic() + self.options.status_minutes * 60
@@ -241,6 +242,7 @@ class Engine:
             save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
         except OSError:
             pass
+        play_history.stop()
         self.log("Stopped.")
         get_logger().end_session("clean shutdown")
 
