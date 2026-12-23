@@ -8,7 +8,7 @@
 
 ### إصلاح – Qt
 - **النافذة الجديدة (Qt) تتجمد أقل بكثير:** يفسح العمل في الخلفية المجال أثناء رسم النافذة.
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

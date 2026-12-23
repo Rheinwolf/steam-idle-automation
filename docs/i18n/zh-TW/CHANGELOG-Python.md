@@ -8,7 +8,7 @@
 
 ### 修正 – Qt
 - **新視窗（Qt）卡住的次數大幅減少：** 視窗繪製時，背景工作會讓路。
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 
