@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 2.0.9 | PC-Beleuchtung (RGB): Tastatur, Maus und Lüfter zeigen den farbigen Umlauf des Fensters | ✅ |
 | 2.1.0 | Spielzeit-Liste mit den Reitern Alle, Offen, Fertig und Übersprungen, immer live | ✅ |
 | 2.1.1 | Store-Suche nach günstigen Spielepaketen mit Preis pro neuem Spiel, markierte Spiele kommen zusammen in den Steam-Warenkorb | ✅ |
+| 2.1.2 | Steam Ladder im Ranglisten-Jäger: dein Platz in Welt, Region und Land und wen du als Nächstes überholst | ✅ |
 
 ## Community
 

@@ -24,7 +24,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (1.6.4) | twoje własne czasy ukończenia |
-| `rank_hunter.json` (1.9.5) | zmierzony łączny czas gry |
+| `rank_hunter.json` (1.9.5) | zmierzony łączny czas gry i ostatnia odpowiedź Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
 | `free_live.json` (1.8.4) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (1.8.8) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |
@@ -53,7 +53,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 ## Co trafia dokąd
 
-- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB i GitHubem (sprawdzanie aktualizacji).
+- Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder i GitHubem (sprawdzanie aktualizacji).
 - Jeśli wybierzesz push dla aktualizacji (1.8.5), także z ntfy.sh: widzi twój adres IP i wersję programu. Niczego więcej od programu nie dostaje.
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.

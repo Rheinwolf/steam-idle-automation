@@ -17,14 +17,6 @@ from test_rank_hunter import KEY, SID, shared_ladder
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 
 
-def setUpModule():
-    rh.LADDER_READY = True      # the rules stay tested although the program does not offer it yet
-
-
-def tearDownModule():
-    rh.LADDER_READY = False
-
-
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
 class QtRankTest(unittest.TestCase):
     @classmethod
@@ -112,6 +104,13 @@ class QtRankTest(unittest.TestCase):
         self.assertIn("(DE)", self.card.tiles["country"].heading.text())
         self.assertIn("#3 Near", self.card._rows[1][0].text())
         self.assertTrue(self.card.ask_btn.isVisible())
+        self.assertTrue(self.card.link.isVisible())         # a condition of their API
+        self.assertEqual(self.card.link.getUrl().toString(), rh.LADDER_SITE)
+
+    def test_key_does_not_wait_ten_minutes(self):
+        self.engine._rank_next = 1e9
+        self.win.set_option("ladder_key", KEY)
+        self.assertEqual(self.engine._rank_next, 0.0)
 
     def test_ask_and_errors(self):
         self.card.ask()

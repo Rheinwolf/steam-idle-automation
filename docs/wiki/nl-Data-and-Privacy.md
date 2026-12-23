@@ -24,7 +24,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
 | `own_times.json` (1.6.4) | je eigen uitspeeltijden |
-| `rank_hunter.json` (1.9.5) | gemeten totale speeltijd |
+| `rank_hunter.json` (1.9.5) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `free_live.json` (1.8.4) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (1.8.8) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
@@ -53,7 +53,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 ## Wat gaat waarheen
 
-- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB en GitHub (updatecontrole).
+- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder en GitHub (updatecontrole).
 - Als je push kiest voor updates (1.8.5), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.

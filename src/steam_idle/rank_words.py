@@ -59,6 +59,19 @@ class Words:
             text += " " + self.t("rk_limit_target", goal=self.goal(first.goal), target=self.hours(r.target))
         return text
 
+    def place(self, number: int) -> str:
+        return "#" + (f"{number:,}".replace(",", ".") if self.german else f"{number:,}")
+
+    def ladder(self, s, error: str, ladder: Optional[rh.Ladder], when: Callable[[float], str]) -> str:
+        """The line about Steam Ladder. ``when``: a time stamp as text."""
+        if not s.rank_ladder:
+            return self.t("rk_ladder_off")
+        if not s.ladder_key.strip():
+            return self.t("rk_ladder_no_key")
+        if error:
+            return self.t("rk_err_" + error)
+        return self.t("rk_ladder_state", when=when(ladder.at), hours=self.hours(ladder.hours)) if ladder else ""
+
     def rank(self, total: float) -> tuple[str, str]:
         """The own title and where the next one starts."""
         n = rh.title_of(total)

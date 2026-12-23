@@ -328,6 +328,7 @@ steam-idle serve playtime
 | 2.0.9 | Iluminación del PC (RGB): teclado, ratón y ventiladores muestran la luz giratoria de la ventana | ✅ |
 | 2.1.0 | Lista de tiempo de juego con las pestañas Todos, Pendientes, Hechos y Omitidos, siempre en directo | ✅ |
 | 2.1.1 | Búsqueda de paquetes de juegos baratos con el precio por juego nuevo; los juegos marcados van juntos al carrito de Steam | ✅ |
+| 2.1.2 | Steam Ladder en el cazador de clasificaciones: tu puesto en el mundo, la región y el país, y a quién adelantarás después | ✅ |
 
 ## Comunidad
 

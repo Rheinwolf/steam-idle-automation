@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 2.0.9 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
 | 2.1.0 | Playtime list with the tabs All, Open, Done and Skipped, always live | ✅ |
 | 2.1.1 | Store search for cheap game packs with the price per new game, and marked games go into the Steam cart together | ✅ |
+| 2.1.2 | Steam Ladder in the rank hunter: your place in the world, the region and the country, and whom you overtake next | ✅ |
 
 ## For developers
 

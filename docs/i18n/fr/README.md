@@ -328,6 +328,7 @@ steam-idle serve playtime
 | 2.0.9 | Éclairage du PC (RGB) : clavier, souris et ventilateurs affichent la lumière tournante de la fenêtre | ✅ |
 | 2.1.0 | Liste du temps de jeu avec les onglets Tous, Restants, Terminés et Ignorés, toujours en direct | ✅ |
 | 2.1.1 | Recherche de packs de jeux pas chers avec le prix par nouveau jeu, les jeux cochés vont ensemble dans le panier Steam | ✅ |
+| 2.1.2 | Steam Ladder dans le chasseur de classement : votre place dans le monde, la région et le pays, et qui vous dépasserez ensuite | ✅ |
 
 ## Communauté
 

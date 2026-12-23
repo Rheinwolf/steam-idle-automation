@@ -148,7 +148,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.1.1';
+const String kAppVersion = '2.1.2';
 
 Future<void> main(List<String> args) async {
   // v1.5.0: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -17253,6 +17253,7 @@ class _PreviewShellState extends State<PreviewShell>
         keeper: _rank,
         ask: _askLadder,
         openSettings: () => setState(() => _tab = NavTab.settings),
+        openUrl: _openWebUrl,
       );
 
   Widget _buildStatsView(AppPalette p) {

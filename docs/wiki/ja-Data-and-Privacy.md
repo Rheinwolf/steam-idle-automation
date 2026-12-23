@@ -24,7 +24,7 @@
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (1.6.4) | 自分で入力したクリア時間 |
-| `rank_hunter.json` (1.9.5) | 測定した総プレイ時間 |
+| `rank_hunter.json` (1.9.5) | 測定した総プレイ時間と Steam Ladder の最後の回答 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `free_live.json` (1.8.4) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (1.8.8) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
@@ -53,7 +53,7 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder と GitHub（更新確認）**だけ**です。
 - アップデートでプッシュを選んだ場合（1.8.5）は ntfy.sh とも通信します。相手に見えるのは IP アドレスとプログラムのバージョンで、それ以外はプログラムから送られません。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。

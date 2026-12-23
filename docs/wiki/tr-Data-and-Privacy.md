@@ -24,7 +24,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (1.6.4) | kendi bitirme sürelerin |
-| `rank_hunter.json` (1.9.5) | ölçülen toplam oynama süresi |
+| `rank_hunter.json` (1.9.5) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `free_live.json` (1.8.4) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `phone_push.json` (1.8.8) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
@@ -53,7 +53,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Ne nereye gider
 
-- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB ve GitHub (güncelleme kontrolü) ile konuşur.
+- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder ve GitHub (güncelleme kontrolü) ile konuşur.
 - Güncellemeler için push seçerseniz (1.8.5) ntfy.sh ile de: IP adresinizi ve programın sürümünü görür. Programdan başka bir şey almaz.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.

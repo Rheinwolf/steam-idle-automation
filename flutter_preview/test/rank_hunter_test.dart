@@ -45,14 +45,6 @@ Ladder _ladder() => parseLadder(
     ));
 
 void main() {
-  setUp(() => rankLadderReady = true);
-  tearDown(() => rankLadderReady = false);
-
-  test('Steam Ladder is off for everyone until its conditions are known', () {
-    rankLadderReady = false;
-    expect(normalizeRank({'rank_ladder': true})['rank_ladder'], isFalse);
-  });
-
   test('options, goals, titles and clock as in the Python app', () {
     expect(kRankDefaults, _shared['defaults']);
     for (final c in _shared['options'] as List) {
@@ -157,10 +149,14 @@ void main() {
       expect(keeper.isDue(null, _sid, on, _key), isTrue);
       expect(keeper.isDue(null, _sid, on, ''), isFalse);
       expect(keeper.isDue(null, _sid, kRankDefaults, _key), isFalse);
+      expect(keeper.canAsk, isFalse);
+      await keeper.fetch(_sid, 'world', _key, get: (_, _) async => fail('two looks right after each other'));
+      keeper = RankKeeper(() => '${dir.path}/$kRankFile');
       await keeper.fetch(_sid, 'world', _key, get: (_, _) async => throw const LadderError('throttled'));
       expect(keeper.error, 'throttled');
       expect(keeper.busy, isFalse);
       expect(keeper.isDue(null, _sid, on, _key), isFalse);
+      keeper = RankKeeper(() => '${dir.path}/$kRankFile');
       await keeper.fetch(_sid, 'world', 'a\nb', get: (_, _) async => null);
       expect(keeper.error, 'key');
     });
@@ -176,6 +172,7 @@ void main() {
 
   group('card', () {
     final palette = AppPalette.of(AppStylePreset.steamNeon);
+    final opened = <String>[];
     setUp(() => L10n.setLanguage('de'));
 
     Future<void> show(WidgetTester tester, Map<String, Object> o, {int running = 0, Ladder? ladder, double width = 900}) async {
@@ -192,6 +189,7 @@ void main() {
         keeper: RankKeeper(() => ''),
         ask: () async {},
         openSettings: () {},
+        openUrl: opened.add,
       );
       await tester.pumpWidget(MaterialApp(
           home: Scaffold(body: SingleChildScrollView(child: RankHunterCard(host: host, palette: palette)))));
@@ -220,23 +218,10 @@ void main() {
       expect(find.text('Bis 12.000 h'), findsOneWidget);
       expect(find.text('#8.685'), findsOneWidget);
       expect(find.textContaining('#3 Near'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('rank_ladder_link'))); // a condition of their API
+      expect(opened, ['https://steamladder.com/']);
       expect(find.byKey(const ValueKey('rk_hours')), findsNothing);
       await tester.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('no word about Steam Ladder while it is not ready', (tester) async {
-      rankLadderReady = false;
-      final o = normalizeRank({'rank_ladder': true});
-      await show(tester, o, ladder: _ladder());
-      expect(find.byKey(const ValueKey('rank_world')), findsNothing);
-      expect(find.byKey(const ValueKey('rank_ladder_note')), findsNothing);
-      await tester.pumpWidget(MaterialApp(
-          home: Scaffold(
-              body: SingleChildScrollView(
-                  child: RankSettingsCard(
-                      palette: palette, options: o, ladderKey: TextEditingController(), onChanged: (_) {}, openUrl: (_) {})))));
-      expect(find.byKey(const ValueKey('rank_ladder')), findsNothing);
-      expect(find.textContaining('Steam Ladder'), findsNothing);
     });
 
     testWidgets('settings', (tester) async {

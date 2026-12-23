@@ -8,6 +8,7 @@ import datetime as _dt
 import threading
 import time
 import tkinter as tk
+import webbrowser
 from tkinter import font as tkfont, ttk
 from typing import Callable, Optional
 
@@ -22,7 +23,9 @@ _DATES = {"en": "%Y-%m-%d", "fr": "%d/%m/%Y", "es": "%d/%m/%Y", "it": "%d/%m/%Y"
           "zh-TW": "%Y/%m/%d", "ko": "%Y. %m. %d."}
 _NUMBERS_BASIC = ("rank_step_hours", "rank_step_rows")
 _NUMBERS_MORE = ("rank_window_days", "rank_min_hours", "rank_history_days")
-_PICKS = {"rank_goal_mode": rh.GOAL_MODES, "rank_clock": rh.CLOCKS, "rank_pace": rh.PACES}
+_NUMBERS_LADDER = ("rank_ladder_hours", "rank_ladder_rows")
+_PICKS = {"rank_goal_mode": rh.GOAL_MODES, "rank_clock": rh.CLOCKS, "rank_pace": rh.PACES,
+          "rank_ladder_area": rh.AREAS}
 _CHECKS_BASIC = ("rank_card", "rank_titles")
 _CHECKS_MORE = ("rank_count_free", "rank_count_apps", "rank_count_family")
 
@@ -32,11 +35,15 @@ def date_text(days: int, lang: str, today: Optional[_dt.date] = None) -> str:
     return day.strftime(_DATES.get(lang, "%d.%m.%Y"))
 
 
+def time_text(at: float, lang: str) -> str:
+    return _dt.datetime.fromtimestamp(at).strftime(_DATES.get(lang, "%d.%m.%Y") + " %H:%M")
+
+
 class RankPanel(ttk.Frame):
     """The headline of the statistics tab. It is fed by the window and counts on by itself."""
 
     def __init__(self, parent: tk.Misc, t: Callable[..., str], open_settings: Callable[[], None],
-                 on_total: Callable[[float], None], resized: Callable[[], None]) -> None:
+                 ask: Callable[[], None], on_total: Callable[[float], None], resized: Callable[[], None]) -> None:
         super().__init__(parent, style="Card.TFrame", padding=(14, 8))
         self.t, self.words = t, Words(t)
         self.on_total, self.resized = on_total, resized
@@ -54,8 +61,11 @@ class RankPanel(ttk.Frame):
         self.columnconfigure(1, weight=1)
 
         ttk.Label(self, text="🏆 " + t("rk_title").upper(), style="CardTitle.TLabel").grid(row=0, column=0, sticky="w")
-        ttk.Button(self, text=t("tab_settings").strip(), style="Compact.TButton", command=open_settings
-                   ).grid(row=0, column=1, sticky="e")
+        buttons = ttk.Frame(self, style="Card.TFrame")
+        buttons.grid(row=0, column=1, sticky="e")
+        ttk.Button(buttons, text=t("tab_settings").strip(), style="Compact.TButton", command=open_settings
+                   ).pack(side="right")
+        self.ask = ttk.Button(buttons, text=t("rk_ladder_btn"), style="Compact.TButton", command=ask)
 
         numbers = ttk.Frame(self, style="Card.TFrame")
         numbers.grid(row=1, column=0, sticky="nw", padx=(0, 20), pady=(4, 0))
@@ -82,8 +92,22 @@ class RankPanel(ttk.Frame):
         self.notes[1].configure(foreground=WARN)
         self.goals = ttk.Frame(self, style="Card.TFrame")
         self.goals.columnconfigure(0, weight=1)
-        self.goals.grid(row=4, column=0, columnspan=2, sticky="we", pady=(6, 0))
+        self.goals.grid(row=6, column=0, columnspan=2, sticky="we", pady=(6, 0))
         self._rows: list[list[ttk.Label]] = []
+
+        self.places = ttk.Frame(self, style="Card.TFrame")
+        self.place_boxes: dict[str, tuple[ttk.Frame, ttk.Label, ttk.Label]] = {}
+        for key in ("country", "region", "world"):
+            box = ttk.Frame(self.places, style="Card.TFrame")
+            self.place_boxes[key] = (box, self._label(box, "CardTitle.TLabel", t("rk_" + key)),
+                                     self._label(box, "MiniCardValue.TLabel"))
+        about = ttk.Frame(self, style="Card.TFrame")
+        about.grid(row=5, column=0, columnspan=2, sticky="w", pady=(6, 0))
+        self.ladder = ttk.Label(about, style="CardTitle.TLabel", justify="left", wraplength=700)
+        self.ladder.pack(anchor="w")
+        self.link = ttk.Label(about, text="steamladder.com", style="MiniCardLink.TLabel", cursor="hand2")
+        self.link.pack(anchor="w")          # a condition of their API: a link wherever its numbers are shown
+        self.link.bind("<Button-1>", lambda _e: webbrowser.open(rh.LADDER_SITE))
         self.bind("<Configure>", self._wrap)
 
     @staticmethod
@@ -95,7 +119,7 @@ class RankPanel(ttk.Frame):
     def _wrap(self, e: tk.Event) -> None:
         width = max(200, e.width - 32)
         if int(str(self.notes[0].cget("wraplength"))) != width:
-            for note in self.notes:
+            for note in (*self.notes, self.ladder):
                 note.configure(wraplength=width)
             self.resized()
 
@@ -125,6 +149,33 @@ class RankPanel(ttk.Frame):
         self._show_goals(w.rows(report, lambda days: date_text(days, self.t.language)))
         self.count()
         self.resized()
+
+    def show_ladder(self, s: cfg.Settings, keeper: rh.Keeper) -> None:
+        """Places from Steam Ladder, and what there is to say about it."""
+        ladder = self.report.ladder if self.report is not None else None
+        any_place = False
+        for key, (box, head, value) in self.place_boxes.items():
+            place = getattr(ladder, key) if ladder is not None else 0
+            box.pack_forget()
+            if place > 0:
+                any_place = True
+                head.configure(text=self.t("rk_" + key) + (f" ({ladder.code})" if key == "country" and ladder.code else ""))
+                value.configure(text=self.words.place(place))
+                box.pack(side="left", padx=(0, 36))
+        if any_place:
+            self.places.grid(row=4, column=0, columnspan=2, sticky="w", pady=(6, 0))
+        else:
+            self.places.grid_remove()
+        self.ladder.configure(text=self.words.ladder(s, keeper.error, ladder, lambda at: time_text(at, self.t.language)))
+        if s.rank_ladder and s.ladder_key.strip():
+            self.ask.pack(side="right", padx=(0, 6))
+        else:
+            self.ask.pack_forget()
+        self.ask_state(keeper)
+        self.resized()
+
+    def ask_state(self, keeper: rh.Keeper) -> None:
+        self.ask.state(["!disabled" if keeper.can_ask() else "disabled"])
 
     def _show_goals(self, rows: list[tuple[str, ...]]) -> None:
         while len(self._rows) < len(rows):
@@ -199,6 +250,7 @@ class RankUiMixin:
         self._rank_next = 0.0           # the next look for the hourly sample
         self._rank_writing = False
         self._rank_reading = False
+        self._rank_asking = False       # Steam Ladder is being asked, the card waits for it
         self._rank_panel: Optional[RankPanel] = None
 
     # -- numbers -----------------------------------------------------------------------------------
@@ -223,7 +275,9 @@ class RankUiMixin:
     def _rank_tick(self, now: float) -> None:
         """Every second: count on while somebody looks, and note the total now and then."""
         if self._rank_open():
-            if self._rank_panel.count() or now - self._rank_panel.read_at >= REFRESH_SECONDS:
+            asked, self._rank_asking = self._rank_asking, self._rank.busy
+            self._rank_panel.ask_state(self._rank)
+            if self._rank_panel.count() or asked and not self._rank_asking or now - self._rank_panel.read_at >= REFRESH_SECONDS:
                 self._rank_refresh()
         if now < self._rank_next or self._rank_writing or self.loading or not self.games:
             return
@@ -233,10 +287,19 @@ class RankUiMixin:
         def work() -> None:
             try:
                 rank_engine.take_sample(self._rank, games, settings)
+                if not self._stop_holds("scans"):
+                    rank_engine.look_at_ladder(self._rank, settings)
+            except OSError as exc:
+                dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
             finally:
                 self._rank_writing = False
 
         threading.Thread(target=work, name="rank-sample", daemon=True).start()
+
+    def _rank_ask(self) -> None:
+        if rank_engine.ask_ladder(self._rank, self.settings):
+            self._rank_asking = True
+            self._rank_panel.ask_state(self._rank)
 
     def _rank_refresh(self) -> None:
         """Read the report on a thread (it looks into files), then show it."""
@@ -261,6 +324,7 @@ class RankUiMixin:
             try:
                 if report is not None and panel is self._rank_panel:
                     panel.show(report, running, read_at, settings.rank_titles, settings.rank_clock)
+                    panel.show_ladder(settings, self._rank)
                     self._rank_place()
                 elif report is None:
                     panel.read_at = read_at     # try again in a minute, not every second
@@ -273,7 +337,8 @@ class RankUiMixin:
     def _build_rank_panel(self, page: ttk.Frame, before: tk.Misc) -> None:
         self._rank_before = before
         self._rank_reading = False
-        self._rank_panel = RankPanel(page, self.t, self._open_rank_settings, self._rank_show_total, self._stats_fit)
+        self._rank_panel = RankPanel(page, self.t, self._open_rank_settings, self._rank_ask, self._rank_show_total,
+                                     self._stats_fit)
 
     def _rank_place(self) -> None:
         panel = self._rank_panel
@@ -367,18 +432,38 @@ class RankUiMixin:
         pick(grp, 7, "rank_clock")
         pick(grp, 8, "rank_pace")
         adv_btn = ttk.Button(grp, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
-        adv_btn.grid(row=9, column=0, sticky="w", pady=(6, 0))
+        adv_btn.grid(row=15, column=0, sticky="w", pady=(6, 0))
+
+        ttk.Separator(grp).grid(row=9, column=0, columnspan=2, sticky="we", pady=6)
+        check(grp, 10, "rank_ladder")
+        hint(grp, 11, "rk_ladder_hint")
+        key_row = ttk.Frame(grp)
+        key_row.columnconfigure(0, weight=1)
+        self.vars["ladder_key"] = tk.StringVar(value=s.ladder_key)
+        ladder_key = ttk.Entry(key_row, textvariable=self.vars["ladder_key"], show="•")
+        ladder_key.grid(row=0, column=0, sticky="we")
+        ttk.Button(key_row, text=t("rk_key_btn"), style="Compact.TButton",
+                   command=lambda: webbrowser.open(rh.LADDER_KEY_PAGE)).grid(row=0, column=1, padx=(6, 0))
+        field(grp, 12, "ladder_key", key_row, "we")
+        self._rank_boxes["ladder_key"] = ladder_key
+        for event in ("<FocusOut>", "<Return>"):
+            ladder_key.bind(event, save)
+        hint(grp, 13, "rk_key_hint")
+        pick(grp, 14, "rank_ladder_area")
 
         for line, key in enumerate(_NUMBERS_MORE):
             number(adv, line, key)
         hint(adv, 3, "rk_history_hint")
         for line, key in enumerate(_CHECKS_MORE, 4):
             check(adv, line, key)
+        number(adv, 7, "rank_ladder_hours")
+        hint(adv, 8, "rk_hours_hint")
+        number(adv, 9, "rank_ladder_rows")
 
         def toggle_adv() -> None:
             closed = not adv.winfo_manager()
             if closed:
-                adv.grid(row=10, column=0, columnspan=2, sticky="we", pady=(6, 0))
+                adv.grid(row=16, column=0, columnspan=2, sticky="we", pady=(6, 0))
             else:
                 adv.grid_remove()
             adv_btn.configure(text=t("schedule_advanced") + (" ▾" if closed else " ▸"))
@@ -390,7 +475,8 @@ class RankUiMixin:
         s = self.settings
         steps, measured = s.rank_goal_mode == "step", s.rank_pace in ("auto", "measured")
         for key, on in (("rank_step_hours", steps), ("rank_step_rows", steps),
-                        ("rank_window_days", measured), ("rank_min_hours", s.rank_pace == "auto")):
+                        ("rank_window_days", measured), ("rank_min_hours", s.rank_pace == "auto"),
+                        *((key, s.rank_ladder) for key in ("ladder_key", "rank_ladder_area", *_NUMBERS_LADDER))):
             self._rank_boxes[key].state(["!disabled" if on else "disabled"])
 
     def _rank_apply(self) -> None:
@@ -398,7 +484,8 @@ class RankUiMixin:
         if "rank_count_family" not in v:
             return
         raw = {**{key: getattr(s, key) for key in rh.DEFAULTS},
-               **{key: v[key].get() for key in (*_CHECKS_BASIC, *_CHECKS_MORE, *_NUMBERS_BASIC, *_NUMBERS_MORE)}}
+               **{key: v[key].get() for key in (
+                   *_CHECKS_BASIC, *_CHECKS_MORE, "rank_ladder", *_NUMBERS_BASIC, *_NUMBERS_MORE, *_NUMBERS_LADDER)}}
         for key, labels in self._rank_picks.items():
             raw[key] = next((value for value, label in labels.items() if label == v[key].get()), "")
         fine = rh.goals_ok(v["rank_goals"].get())
@@ -406,11 +493,13 @@ class RankUiMixin:
             "Muted.TLabel", "foreground"))
         if fine:        # else the last list that could be read stays in force
             raw["rank_goals"] = v["rank_goals"].get()
-        ladder = s.rank_ladder
+        before = (s.rank_ladder, s.ladder_key)
         for key, value in rh.options_from(raw).items():
             setattr(s, key, value)
-        s.rank_ladder = ladder          # not shown in this window, so not changed either
-        for key in (*_NUMBERS_BASIC, *_NUMBERS_MORE):
+        s.ladder_key = v["ladder_key"].get().strip()
+        if (s.rank_ladder, s.ladder_key) != before:
+            self._rank_next = 0.0       # do not let anybody wait ten minutes for the first answer
+        for key in (*_NUMBERS_BASIC, *_NUMBERS_MORE, *_NUMBERS_LADDER):
             v[key].set(str(getattr(s, key)))
         self._rank_show_needs()
 
@@ -418,3 +507,5 @@ class RankUiMixin:
         self._rank_apply()
         self._save_settings(self.settings)
         self._rank_place()
+        if self._rank_panel is not None and self._rank_panel.report is not None:
+            self._rank_panel.show_ladder(self.settings, self._rank)

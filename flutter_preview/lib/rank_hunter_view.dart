@@ -27,6 +27,7 @@ class RankHost {
     required this.keeper,
     required this.ask,
     required this.openSettings,
+    required this.openUrl,
   });
 
   final Future<RankReport?> Function() report;
@@ -36,6 +37,7 @@ class RankHost {
   final RankKeeper keeper;
   final Future<void> Function() ask;
   final VoidCallback openSettings;
+  final void Function(String url) openUrl;
 }
 
 String _hours(double v, [int? digits]) {
@@ -181,7 +183,7 @@ class _RankHunterCardState extends State<RankHunterCard> {
       'n': (r.pace.perDay / 24).round(),
     });
     final ladderNote = !on
-        ? (rankLadderReady ? rankT('rk_ladder_off') : '')
+        ? rankT('rk_ladder_off')
         : !h.hasKey()
             ? rankT('rk_ladder_no_key')
             : h.keeper.error.isNotEmpty
@@ -217,7 +219,7 @@ class _RankHunterCardState extends State<RankHunterCard> {
           if (on && h.hasKey())
             OutlinedButton.icon(
               key: const ValueKey('rank_ask'),
-              onPressed: h.keeper.busy ? null : () => unawaited(_ask()),
+              onPressed: !h.keeper.canAsk ? null : () => unawaited(_ask()),
               icon: const Icon(Icons.sync_rounded, size: 15),
               label: Text(rankT('rk_ladder_btn'), style: const TextStyle(fontSize: 12)),
             ),
@@ -293,6 +295,12 @@ class _RankHunterCardState extends State<RankHunterCard> {
           const SizedBox(height: 8),
           Text(ladderNote, key: const ValueKey('rank_ladder_note'), style: small),
         ],
+        InkWell(
+          key: const ValueKey('rank_ladder_link'),
+          onTap: () => h.openUrl(kLadderSite),
+          child: Text('steamladder.com',
+              style: small.copyWith(color: p.accent, decoration: TextDecoration.underline, decorationColor: p.accent)),
+        ),
         if (r.steps.isNotEmpty) ...[
           const SizedBox(height: 8),
           Table(
@@ -436,10 +444,8 @@ class _RankSettingsCardState extends State<RankSettingsCard> {
       const SizedBox(height: 6),
       _choice('rank_clock'),
       _choice('rank_pace'),
-      if (rankLadderReady) ...[
-        _switch('rank_ladder'),
-        Text(rankT('rk_ladder_hint'), style: small),
-      ],
+      _switch('rank_ladder'),
+      Text(rankT('rk_ladder_hint'), style: small),
       if (ladder) ...[
         const SizedBox(height: 6),
         Row(children: [
