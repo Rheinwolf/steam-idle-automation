@@ -16,6 +16,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Merged, not overwritten:** what the fresh program has collected so far is put together with the old data. Lists are united, playtime is never counted twice, for prices and other cached answers the newer one counts, for pictures the larger one. The old version of every changed list is kept in the folder `_before_merge …`, and if something fails everything is as before. Under *Advanced* you choose whose settings count.
 - **Good to know:** keys and sign-ins are encrypted with the key of the old Windows. The program tells you which ones to enter again; a transfer pack (`.siapack`) from back then brings them back. If the folder belongs to another Steam account, its lists are stored for that account and never mixed with yours.
 
+## [4.5.7] – 2026-12-23
+
+### Improved – One cache for everything
+- **One place for all pictures:** every window now takes its game pictures from the same file, `store_pictures.db`, and no picture is loaded twice. The old folder `cover_cache` is taken over: each picture is copied and compared, and only then is the old file deleted. Nothing is downloaded again.
+- **There at once:** game list, Steam Family, wishlist, inventory, market prices, stock of the trading bot and mod versions are kept in `steam_cache.db`. After a start you see the last state with its age until Steam has answered. Games are started only with the fresh list, and before a sale Steam is asked again.
+- **One table for all caches:** each one shows entries, size and age, and can be refreshed or deleted there. *Refresh* never deletes anything. Sign-ins, cookies and keys are never kept in the cache.
+- **Your choice for pictures in advance:** only your own games, or the whole store with your own games first. The whole store is about 12 GB and starts only when you switch it on.
+
 ## [4.5.6] – 2026-12-23
 
 ### Fixed – Progress while folders move, and pop-ups in the right place

@@ -330,6 +330,7 @@ steam-idle serve playtime
 | 4.5.4 | Busca por pacotes de jogos baratos com o preço por jogo novo; os jogos marcados vão juntos para o carrinho da Steam | ✅ |
 | 4.5.5 | Steam Ladder no caçador de ranking: sua posição no mundo, na região e no país, e quem você vai ultrapassar em seguida | ✅ |
 | 4.5.6 | Mover pastas: a barra anda o tempo todo; as janelas abrem onde o programa está; registro de alterações completo offline | ✅ |
+| 4.5.7 | Um só arquivo de imagens para todas as janelas; jogos, lista de desejos, inventário e preços visíveis logo ao iniciar; todos os caches em uma tabela | ✅ |
 | 4.5.8 | Conectar uma pasta de dados antiga depois de um Windows novo: reconhecida e mesclada, nada é sobrescrito | ✅ |
 
 ## Comunidade

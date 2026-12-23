@@ -16,6 +16,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Fusionné, pas écrasé :** ce que le programme tout neuf a déjà recueilli s'ajoute aux anciennes données. Les listes sont réunies, le temps de jeu n'est jamais compté deux fois, pour les prix et autres réponses en cache la plus récente compte, pour les images la plus grande. L'ancienne version de chaque liste modifiée reste dans le dossier `_before_merge …`, et en cas d'échec tout est comme avant. Sous *Avancé*, tu choisis quels paramètres comptent.
 - **Bon à savoir :** les clés et connexions sont chiffrées avec la clé de l'ancien Windows. Le programme te dit lesquelles saisir à nouveau ; un paquet de transfert (`.siapack`) de l'époque les ramène. Si le dossier appartient à un autre compte Steam, ses listes sont rangées pour ce compte et jamais mélangées aux tiennes.
 
+## [4.5.7] – 2026-12-23
+
+### Amélioré – Un seul cache pour tout
+- **Un seul endroit pour les images :** toutes les fenêtres prennent désormais leurs images de jeux dans le même fichier, `store_pictures.db`, et aucune image n'est chargée deux fois. L'ancien dossier `cover_cache` est repris : chaque image est copiée et comparée, et seulement ensuite l'ancien fichier est supprimé. Rien n'est téléchargé de nouveau.
+- **Là tout de suite :** liste des jeux, famille Steam, liste de souhaits, inventaire, prix du marché, stock du bot d'échange et versions des mods sont gardés dans `steam_cache.db`. Après un démarrage, tu vois le dernier état avec son âge jusqu'à la réponse de Steam. Les jeux ne sont lancés qu'avec la liste à jour, et Steam est de nouveau interrogé avant une vente.
+- **Un tableau pour tous les caches :** chacun montre ses entrées, sa taille et son âge, et peut y être actualisé ou supprimé. *Actualiser* ne supprime jamais rien. Connexions, cookies et clés ne vont jamais dans le cache.
+- **Ton choix pour les images à l'avance :** seulement tes jeux, ou toute la boutique avec tes jeux d'abord. Toute la boutique pèse environ 12 Go et ne se charge que si tu l'actives.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corrigé – Progression du déplacement des dossiers et fenêtres au bon endroit

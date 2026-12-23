@@ -16,6 +16,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Samengevoegd, niet overschreven:** wat het verse programma tot dan toe heeft verzameld, komt bij de oude gegevens. Lijsten worden verenigd, speeltijd telt nooit dubbel, bij prijzen en andere bewaarde antwoorden geldt de nieuwste, bij afbeeldingen de grootste. De oude versie van elke gewijzigde lijst blijft in de map `_before_merge …`, en als er iets misgaat, is alles zoals voorheen. Onder *Geavanceerd* kies je wiens instellingen gelden.
 - **Goed om te weten:** sleutels en aanmeldingen zijn versleuteld met de sleutel van de oude Windows. Het programma zegt welke je opnieuw moet invoeren; een verhuispakket (`.siapack`) van toen brengt ze terug. Hoort de map bij een ander Steam-account, dan worden die lijsten voor dat account bewaard en nooit met de jouwe gemengd.
 
+## [4.5.7] – 2026-12-23
+
+### Verbeterd – Eén cache voor alles
+- **Eén plek voor alle afbeeldingen:** elk venster haalt zijn spelafbeeldingen nu uit hetzelfde bestand, `store_pictures.db`, en geen afbeelding wordt twee keer geladen. De oude map `cover_cache` wordt overgenomen: elke afbeelding wordt gekopieerd en vergeleken, en pas dan wordt het oude bestand verwijderd. Er wordt niets opnieuw gedownload.
+- **Meteen aanwezig:** spellenlijst, Steam-gezin, verlanglijst, inventaris, marktprijzen, voorraad van de ruilbot en modversies staan in `steam_cache.db`. Na de start zie je de laatste stand met de leeftijd ervan, tot Steam heeft geantwoord. Games starten alleen met de verse lijst, en vóór een verkoop wordt Steam opnieuw gevraagd.
+- **Eén tabel voor alle caches:** elke cache toont aantal, grootte en leeftijd en is daar te vernieuwen of te verwijderen. *Vernieuwen* verwijdert nooit iets. Aanmeldingen, cookies en sleutels komen nooit in de cache.
+- **Jouw keuze voor afbeeldingen vooraf:** alleen je eigen games, of de hele winkel met jouw games eerst. De hele winkel is ongeveer 12 GB en laadt alleen als je dat inschakelt.
+
 ## [4.5.6] – 2026-12-23
 
 ### Opgelost – Voortgang bij het verplaatsen van mappen, vensters op de juiste plek

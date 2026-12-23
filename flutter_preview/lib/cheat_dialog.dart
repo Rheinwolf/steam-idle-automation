@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'core/game_cheats.dart';
 import 'core/game_mods.dart';
+import 'core/kept.dart';
 import 'core/l10n.dart';
 import 'core/save_editor.dart';
 import 'core/savegames.dart';
@@ -28,7 +29,10 @@ class CheatHost {
     required this.askPath,
     required this.openExpert,
     required this.log,
+    this.cacheRules = const {},
   });
+
+  final Map<dynamic, dynamic> cacheRules; // v4.5.7: how old the newest mod version may be
 
   final AppPalette palette;
   final String language;
@@ -206,7 +210,7 @@ class _CheatDialogState extends State<CheatDialog> {
       for (final m in list('mods')) {
         if (GameMods.check(m).isNotEmpty || releases.containsKey(m['id'])) continue;
         try {
-          found['${m['id']}'] = await GameMods.fetchLatest(m);
+          found['${m['id']}'] = await Kept.latestMod(m, host.cacheRules);
         } catch (_) {} // no network: the button asks again
       }
     }
@@ -342,7 +346,7 @@ class _CheatDialogState extends State<CheatDialog> {
     setState(() => busy = true);
     String msg;
     try {
-      rel ??= await GameMods.fetchLatest(mod);
+      if (!remove || rel == null) rel = await GameMods.fetchLatest(mod); // what is installed is asked for now
       releases['${mod['id']}'] = rel;
       await GameMods.runSetup(mod, rel, folder, remove: remove);
       msg = remove ? tx('m_removed') : tx('m_done', {'key': mod['key']});

@@ -16,6 +16,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Mesclado, não sobrescrito:** o que o programa recém-instalado já reuniu se junta aos dados antigos. As listas são unidas, o tempo de jogo nunca conta em dobro, nos preços e outras respostas em cache vale a mais nova, nas imagens a maior. A versão antiga de cada lista alterada fica na pasta `_before_merge …`, e se algo falhar tudo fica como antes. Em *Avançado* você escolhe quais configurações valem.
 - **Bom saber:** chaves e logins são criptografados com a chave do Windows antigo. O programa diz quais você precisa digitar de novo; um pacote de mudança (`.siapack`) daquela época os traz de volta. Se a pasta pertence a outra conta Steam, as listas dela ficam guardadas para essa conta e nunca se misturam com as suas.
 
+## [4.5.7] – 2026-12-23
+
+### Melhorado – Um só cache para tudo
+- **Um só lugar para as imagens:** todas as janelas agora pegam as imagens dos jogos do mesmo arquivo, `store_pictures.db`, e nenhuma é baixada duas vezes. A pasta antiga `cover_cache` é aproveitada: cada imagem é copiada e comparada, e só então o arquivo antigo é excluído. Nada é baixado de novo.
+- **Na hora:** lista de jogos, família Steam, lista de desejos, inventário, preços do mercado, estoque do bot de trocas e versões dos mods ficam em `steam_cache.db`. Depois de iniciar, você vê o último estado com sua idade até o Steam responder. Os jogos só são iniciados com a lista atual, e antes de uma venda o Steam é consultado de novo.
+- **Uma tabela para todos os caches:** cada um mostra entradas, tamanho e idade, e pode ser atualizado ou excluído ali. *Atualizar* nunca exclui nada. Logins, cookies e chaves nunca vão para o cache.
+- **Você escolhe as imagens antecipadas:** só os seus jogos, ou a loja inteira com os seus jogos primeiro. A loja inteira tem cerca de 12 GB e só é baixada se você ativar.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corrigido – Progresso ao mover pastas e janelas no lugar certo

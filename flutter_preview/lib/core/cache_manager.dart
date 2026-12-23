@@ -24,13 +24,27 @@ const List<String> kCaches = [
   'workshop_details', // v4.0.6: names and newest versions of Workshop items
   'ach_extras_cache', // v4.0.8: unlock times and worldwide rates
   'changelog_cache', // v4.5.6: every change log of the program
+  'library_cache', // v4.5.7: see kept.dart
+  'family',
+  'wishlist_cache',
+  'inventory_cache',
+  'market_prices',
+  'trade_stock',
+  'mod_releases',
 ];
+
+/// v4.5.7: a database of its own, shown and managed in the same table.
+const String kCachePictures = 'store_pictures';
+const List<String> kCacheTable = [...kCaches, kCachePictures];
 
 const String kCacheActionCatalog = 'catalog';
 const String kCacheActionProfile = 'profile';
 const String kCacheActionFree = 'free';
 const String kCacheActionEmpty = 'empty';
 const String kCacheActionLudusavi = 'ludusavi'; // v3.8.2: new Ludusavi manifest? (ETag)
+const String kCacheActionLibrary = 'library'; // v4.5.7: read the library from Steam again
+const String kCacheActionWishlist = 'wishlist'; // v4.5.7: look at the wishlist and its prices again
+const String kCacheActionPictures = 'pictures'; // v4.5.7: look for the pictures Steam did not have
 const Map<String, String> kCacheAction = {
   'steam_catalog': kCacheActionCatalog,
   'profile_features_cache': kCacheActionProfile,
@@ -47,6 +61,14 @@ const Map<String, String> kCacheAction = {
   'workshop_details': kCacheActionEmpty,
   'ach_extras_cache': kCacheActionEmpty,
   'changelog_cache': kCacheActionEmpty,
+  'library_cache': kCacheActionLibrary,
+  'family': kCacheActionEmpty,
+  'wishlist_cache': kCacheActionWishlist,
+  'inventory_cache': kCacheActionEmpty,
+  'market_prices': kCacheActionEmpty,
+  'trade_stock': kCacheActionEmpty,
+  'mod_releases': kCacheActionEmpty,
+  kCachePictures: kCacheActionPictures,
 };
 
 const String kCacheUnitAuto = 'auto';
@@ -61,6 +83,7 @@ const Map<String, int> kCacheFloorMinutes = {
   'profile_features_cache': 7 * 24 * 60,
   'free_cache': 60,
   'ludusavi_manifest': 60,
+  'wishlist_cache': 60,
 };
 const int kCacheDefaultFloorMinutes = 15;
 const int kCacheTickSeconds = 60;
@@ -141,7 +164,7 @@ double? cacheMaxAge(CacheRule rule, [String doc = '']) {
 const int kProfileMinAgeSeconds = 7 * 24 * 3600;
 
 /// v3.8.9: caches that only fill when something needs them (no background scan of their own).
-const Set<String> kCacheOnDemand = {'appdetails_cache', 'beat_times', 'protondb_cache', 'store_tags_cache', 'license_kinds_cache', 'workshop_details', 'ach_extras_cache', 'store_bundles', 'changelog_cache'};
+const Set<String> kCacheOnDemand = {'appdetails_cache', 'beat_times', 'protondb_cache', 'store_tags_cache', 'license_kinds_cache', 'workshop_details', 'ach_extras_cache', 'store_bundles', 'changelog_cache', 'family', 'inventory_cache', 'market_prices', 'trade_stock', 'mod_releases'};
 
 /// v3.8.9: how far the Steam-profile check reaches (`profile_scan_scope` in config.json).
 const List<String> kProfileScanScopes = ['library', 'catalog'];

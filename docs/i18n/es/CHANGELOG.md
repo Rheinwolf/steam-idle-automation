@@ -16,6 +16,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Fusionado, no sobrescrito:** lo que el programa recién instalado haya reunido se suma a los datos antiguos. Las listas se unen, el tiempo de juego nunca se cuenta dos veces, en precios y otras respuestas guardadas vale la más nueva, en imágenes la más grande. La versión antigua de cada lista cambiada queda en la carpeta `_before_merge …`, y si algo falla todo queda como antes. En *Avanzado* eliges qué ajustes cuentan.
 - **Conviene saber:** las claves y los inicios de sesión están cifrados con la clave del Windows antiguo. El programa te dice cuáles debes introducir de nuevo; un paquete de traslado (`.siapack`) de entonces los recupera. Si la carpeta pertenece a otra cuenta de Steam, sus listas se guardan para esa cuenta y nunca se mezclan con las tuyas.
 
+## [4.5.7] – 2026-12-23
+
+### Mejorado – Una sola caché para todo
+- **Un solo lugar para las imágenes:** todas las ventanas toman ahora las imágenes de los juegos del mismo archivo, `store_pictures.db`, y ninguna se descarga dos veces. La carpeta antigua `cover_cache` se incorpora: cada imagen se copia y se compara, y solo entonces se borra el archivo antiguo. No se vuelve a descargar nada.
+- **Al instante:** lista de juegos, familia de Steam, lista de deseados, inventario, precios del mercado, existencias del bot de intercambio y versiones de los mods se guardan en `steam_cache.db`. Tras iniciar ves el último estado con su antigüedad hasta que Steam responde. Los juegos solo se inician con la lista actual, y antes de una venta se vuelve a preguntar a Steam.
+- **Una tabla para todas las cachés:** cada una muestra entradas, tamaño y antigüedad, y allí se puede actualizar o borrar. *Actualizar* nunca borra nada. Los inicios de sesión, las cookies y las claves nunca van a la caché.
+- **Tú eliges las imágenes por adelantado:** solo tus juegos, o toda la tienda con tus juegos primero. Toda la tienda ocupa unos 12 GB y solo se descarga si lo activas.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corregido – Progreso al mover carpetas y ventanas en su sitio

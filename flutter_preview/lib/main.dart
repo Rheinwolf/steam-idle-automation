@@ -110,6 +110,8 @@ import 'core/cache_manager.dart';
 import 'core/cache_store.dart';
 import 'ach_extras_view.dart';
 import 'core/ach_extras.dart';
+import 'core/kept.dart';
+import 'core/kept_texts.dart';
 import 'core/ach_extras_texts.dart';
 import 'core/ach_potential.dart';
 import 'core/bundles.dart';
@@ -117,6 +119,7 @@ import 'core/bundles_texts.dart';
 import 'core/cart.dart';
 import 'core/catalog.dart';
 import 'cheat_dialog.dart';
+import 'core/store_picture_texts.dart';
 import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
@@ -246,6 +249,18 @@ class _PreviewShellState extends State<PreviewShell>
   StatusFilter _statusFilter = StatusFilter.all;
 
   late List<PreviewGame> _games;
+
+  /// v4.5.7: the library of the last time, shown until Steam has answered. Only to look at: runs use [_games].
+  List<PreviewGame>? _keptGames;
+  double _keptAt = 0;
+  List<PreviewGame> get _listed => _keptGames ?? _games;
+
+  /// True (and says so) while only the kept list is there.
+  bool get _listNotFresh {
+    if (_keptGames == null) return false;
+    _showToast(tr('Bibliothek wird schon geladen…'));
+    return true;
+  }
   late List<PreviewFreePackage> _freePackages;
 
   bool _usingRealSteam = false;
@@ -834,12 +849,6 @@ class _PreviewShellState extends State<PreviewShell>
   String _remoteError = '';
   List<RemoteAddress> _remoteAddrs = const [];
   int _remoteQrIndex = 0;
-  CoverCacheStats _coverStats = const CoverCacheStats(
-    fileCount: 0,
-    totalBytes: 0,
-    failedCount: 0,
-    dirPath: '',
-  );
 
   bool _playtimeRunning = false;
   /// v4.1.0: games of the version before the update that still run and are taken over as soon
@@ -1006,7 +1015,7 @@ class _PreviewShellState extends State<PreviewShell>
     });
 
     if (widget.autoLoadRealLibrary) {
-      CoverCache.instance.archive = _storePictures.read;
+      CoverCache.instance.stock = _storePictures..onEmptied = CoverCache.instance.forget;
       _rankTimer = Timer.periodic(const Duration(minutes: 10), (_) => unawaited(_rankTick()));
       _spicTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         _storePictures.held = _holds('pictures');
@@ -3907,7 +3916,7 @@ class _PreviewShellState extends State<PreviewShell>
     unawaited(_remote?.stop());
     _ai.dispose();
     _spicTimer?.cancel();
-    if (CoverCache.instance.archive == _storePictures.read) CoverCache.instance.archive = null;
+    if (CoverCache.instance.stock == _storePictures) CoverCache.instance.stock = null;
     unawaited(_storePictures.close());
     _spicChanged.dispose();
     CoverCache.instance.close();
@@ -4221,11 +4230,10 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _refreshCoverStats() async {
-    final st = await CoverCache.instance.stats();
+    await _storePictures.count();
     final logSz = await DebugLogger.instance.fileSizeLabel();
     if (!mounted) return;
     setState(() {
-      _coverStats = st;
       _logFileSize = logSz;
     });
   }
@@ -5016,6 +5024,7 @@ class _PreviewShellState extends State<PreviewShell>
     _byHand.clear();
     setState(() {
       _games = [];
+      _keptGames = null;
       _freePackages = [];
       _doneIds.clear();
       _achDoneIds.clear();
@@ -6202,6 +6211,7 @@ class _PreviewShellState extends State<PreviewShell>
       pricesPath: CacheDir.file(_cacheDataDir, kMarketPricesFile),
       logPath: '${cfg.dataDirPath}${Platform.pathSeparator}$kMarketLogFile',
       allowed: () => !_accBusy,
+      rules: () => _cacheRules,
     );
   }
 
@@ -7400,6 +7410,7 @@ class _PreviewShellState extends State<PreviewShell>
           palette: AppPalette.of(widget.preset),
           language: L10n.language,
           options: _cheatOpts,
+          cacheRules: _cacheRules,
           saveOptions: (o) async {
             _cheatOpts = Map.of(o);
             await ConfigStore.savePatch({...o});
@@ -8177,6 +8188,7 @@ class _PreviewShellState extends State<PreviewShell>
       final prices = await Wishlist.fetchPrices([for (final w in wish) w.appid], country,
           language: L10n.steamLanguage);
       final items = Wishlist.sortItems(Wishlist.merge(wish, prices));
+      Kept.saveWishlist(CacheDir.of(_cacheDataDir), sid, items);
       final (reported, _) = await Wishlist.loadAlerts(_userConfig.dataDirPath);
       final (deals, updated) = Wishlist.newDeals(items, reported, _wishMinDiscount, _wishMaxPrice);
       await Wishlist.saveAlerts(_userConfig.dataDirPath, updated, now);
@@ -8196,6 +8208,9 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  /// The wishlist of the last time (v4.5.7).
+  Future<(List<WishItem>, double)> _keptWishlist() async => Kept.loadWishlist(CacheDir.of(_cacheDataDir), await _wishSteamId());
+
   Future<void> _openWishlist() async {
     final p = AppPalette.of(widget.preset);
     final hoursCtrl = TextEditingController(text: '$_wishHours');
@@ -8205,6 +8220,12 @@ class _PreviewShellState extends State<PreviewShell>
     var items = <WishItem>[];
     var busy = false;
     var status = tr('„Jetzt prüfen“ drücken, um die Wunschliste zu laden.');
+    final (kept, keptAt) = await _keptWishlist();
+    if (!mounted) return;
+    if (kept.isNotEmpty) {
+      items = kept;
+      status = keptAge(keptAt);
+    }
 
     void saveOpts() {
       _wishHours = Wishlist.normalizeHours(hoursCtrl.text);
@@ -8944,7 +8965,8 @@ class _PreviewShellState extends State<PreviewShell>
           final res = await AchievementView.runWorker(
               workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
           if (res.rows.isNotEmpty && opts['achv_fetch_percent'] != false) {
-            AchievementView.applyPercentages(res.rows, await AchievementView.fetchGlobalPercentages(g.appid));
+            AchievementView.applyPercentages(
+                res.rows, await _extras.ratesOf(g.appid, _extraOpts['ach_rates_days']! as num));
           }
           if (!ctx.mounted) return;
           setD(() {
@@ -9218,7 +9240,6 @@ class _PreviewShellState extends State<PreviewShell>
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
-        dataDir: userState.config.dataDirPath,
         mode: userState.config.coverCacheMode,
         options: userState.config.pictureOptions,
         key: userState.config.sgdbKey,
@@ -9226,7 +9247,16 @@ class _PreviewShellState extends State<PreviewShell>
       await CacheStore.warmUp(CacheDir.of(userState.config.dataDirPath)); // v4.1.0: before the first cache read
       _eta = await EtaEngine.load(userState.config.dataDirPath);
       final sz = await DebugLogger.instance.fileSizeLabel();
-      final covSt = await CoverCache.instance.stats();
+      unawaited(_storePictures.count());
+      if (!_usingRealSteam || _games.isEmpty) {
+        final (kept, at) = await SteamLibraryService.keptLibrary(userState);
+        if (mounted && kept.isNotEmpty) {
+          setState(() {
+            _keptGames = kept;
+            _keptAt = at;
+          });
+        }
+      }
       final res = await SteamLibraryService.loadRealLibrary(userState);
       final dll = await SteamworksFinder.findDll(
           customSteamPath: userState.config.steamPath, mode: userState.config.steamLibrary);
@@ -9237,6 +9267,7 @@ class _PreviewShellState extends State<PreviewShell>
       );
       if (!mounted) return;
       _userConfig = userState.config;
+      _keptGames = null; // drawn again below
       _steamDllPath = dll;
       _doneIds
         ..clear()
@@ -9310,7 +9341,6 @@ class _PreviewShellState extends State<PreviewShell>
           _remoteEnabled = userState.config.remoteEnabled;
           _remotePort = userState.config.remotePort;
           _remoteToken = userState.config.remoteToken;
-          _coverStats = covSt;
           _logFileSize = sz;
           _includeGames = userState.config.includeGames;
           _includeFree = userState.config.includeFree;
@@ -9495,12 +9525,14 @@ class _PreviewShellState extends State<PreviewShell>
               _achLoadedCount = 0;
               _achTotalToLoad = withStats.length;
             });
+            final counts = <int, (int, int)>{};
             unawaited(
               SteamLibraryService.fetchAchievementProgress(
                 cfg: userState.config,
                 appIds: withStats,
                 isCancelled: () => _disposed || !_usingRealSteam,
                 onBatch: (batch) {
+                  counts.addAll(batch);
                   if (!mounted) return;
                   setState(() {
                     for (final g in _games) {
@@ -9514,6 +9546,7 @@ class _PreviewShellState extends State<PreviewShell>
                   });
                 },
               ).whenComplete(() {
+                unawaited(SteamLibraryService.keepCounts(userState.config, counts));
                 if (mounted) {
                   setState(() => _loadingAchStats = false);
                   _addLog(tr('🏆 Echte Achievement-Zahlen für {0} Spiele geladen.', [_achLoadedCount]));
@@ -9535,6 +9568,8 @@ class _PreviewShellState extends State<PreviewShell>
     } catch (_) {
       Problems.note(Problems.library);
       if (mounted) setState(() => _loadingSteam = false);
+    } finally {
+      if (_keptGames != null && mounted) setState(() => _keptGames = null);
     }
   }
 
@@ -9543,6 +9578,7 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() {
         _usingRealSteam = false;
         _librarySourceLabel = 'Demo-Bibliothek';
+        _keptGames = null;
         _games = buildDemoGames();
       });
       _showToast(tr('🎮 Zurück zu Demo-Spielen gewechselt.'));
@@ -9800,6 +9836,7 @@ class _PreviewShellState extends State<PreviewShell>
       _usingRealSteam && _steamDllPath != null && NativeWorkerManager.findWorkerExe() != null;
 
   Future<void> _toggleSingleGameIdle(PreviewGame g) async {
+    if (_listNotFresh) return;
     if (_takeoverBlocks('playtime')) return;
     final isRunning = g.state == GameRunState.running;
     if (!isRunning) {
@@ -9847,6 +9884,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _togglePlaytimeBatch() async {
+    if (_listNotFresh) return;
     if (_takeoverBlocks('playtime')) return;
     if (_playtimeRunning) {
       // Strictly stop ONLY Playtime workers – NEVER disturb running Achievements!
@@ -10155,6 +10193,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _toggleAchBatch({bool confirmed = false}) async {
+    if (_listNotFresh) return;
     if (_takeoverBlocks('achievements')) return;
     if (_achRunning) {
       setState(() {
@@ -10226,7 +10265,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _picturesChanged(Map<String, Object> next) {
     setState(() => _pictureOpts = next);
     final key = _sgdbKeyCtrl.text.trim();
-    CoverCache.instance.configure(dataDir: _cacheDataDir, mode: _coverCacheMode, options: next, key: key);
+    CoverCache.instance.configure(mode: _coverCacheMode, options: next, key: key);
     _saveUiPref({...next, 'sgdb_key': key});
   }
 
@@ -11373,9 +11412,9 @@ class _PreviewShellState extends State<PreviewShell>
     return 'ok';
   }
 
-  List<PreviewGame> _filteredGames() {
+  List<PreviewGame> _filteredGames([List<PreviewGame>? of]) {
     final q = _search.trim().toLowerCase();
-    return _games.where((g) {
+    return (of ?? _games).where((g) {
       if (q.isNotEmpty && !g.name.toLowerCase().contains(q) && !g.appid.toString().contains(q)) {
         return false;
       }
@@ -11388,8 +11427,8 @@ class _PreviewShellState extends State<PreviewShell>
     }).toList();
   }
 
-  List<PreviewGame> _sortedAchievementGames() {
-    final list = List<PreviewGame>.from(_filteredGames());
+  List<PreviewGame> _sortedAchievementGames([List<PreviewGame>? of]) {
+    final list = List<PreviewGame>.from(_filteredGames(of));
     // Rank groups 1:1 with start queue: open (0) -> checked protected (1) -> 100% done (2) -> no ach (3)
     int bucket(PreviewGame g) {
       if (g.achTotal == 0) return 3;
@@ -11710,13 +11749,13 @@ class _PreviewShellState extends State<PreviewShell>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning || (_takeover['playtime'] ?? 0) > 0),
+                _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _listed.length, _playtimeRunning || (_takeover['playtime'] ?? 0) > 0),
                 _navItem(
                   p,
                   NavTab.achievements,
                   Icons.emoji_events_rounded,
                   tr('Achievements'),
-                  _games.where((g) => g.hasOpenAchievements).length,
+                  _listed.where((g) => g.hasOpenAchievements).length,
                   _achRunning,
                 ),
                 _navItem(
@@ -11956,7 +11995,8 @@ class _PreviewShellState extends State<PreviewShell>
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      trDyn(_librarySourceLabel),
+                      _keptGames != null ? '${cacheNameOf('library_cache')} · ${keptAge(_keptAt)}' : trDyn(_librarySourceLabel),
+                      key: const ValueKey('library_source'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: p.muted, fontSize: 11.5, fontWeight: FontWeight.w600),
@@ -12073,15 +12113,15 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildPlaytimeView(AppPalette p) {
-    final games = RunControl.sortPlaytimeView(_filteredGames(), _runConfig, _ptOrder, seed: _ptRandomSeed);
-    final running = _games.where((g) => g.state == GameRunState.running).length;
-    final open = _games.where((g) => g.isOpen).length;
-    final done = _games.where((g) => g.state == GameRunState.done).length;
-    final avgProgress = _games.isEmpty
+    final games = RunControl.sortPlaytimeView(_filteredGames(_listed), _runConfig, _ptOrder, seed: _ptRandomSeed);
+    final running = _listed.where((g) => g.state == GameRunState.running).length;
+    final open = _listed.where((g) => g.isOpen).length;
+    final done = _listed.where((g) => g.state == GameRunState.done).length;
+    final avgProgress = _listed.isEmpty
         ? 0.0
-        : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
+        : _listed.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _listed.length;
 
-    final playtimeEta = _eta.estimatePlaytime(_games, _runConfig, _ptSlotsMax,
+    final playtimeEta = _eta.estimatePlaytime(_listed, _runConfig, _ptSlotsMax,
         running: _playtimeRunning, inflow: _freeInflow());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -12100,7 +12140,7 @@ class _PreviewShellState extends State<PreviewShell>
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    _miniKpi(p, tr('Fortschritt'), '${(avgProgress * 100).round()} %', '$done/${_games.length}', p.accent),
+                    _miniKpi(p, tr('Fortschritt'), '${(avgProgress * 100).round()} %', '$done/${_listed.length}', p.accent),
                     _miniKpi(
                       p,
                       tr('Laufend'),
@@ -12165,7 +12205,7 @@ class _PreviewShellState extends State<PreviewShell>
                 // Status filter strip
                 Row(
                   children: [
-                    _statusPill(p, StatusFilter.all, tr('Alle ({0})', [_games.length])),
+                    _statusPill(p, StatusFilter.all, tr('Alle ({0})', [_listed.length])),
                     const SizedBox(width: 6),
                     _statusPill(p, StatusFilter.running, '${tr('Laufend')} ($running)'),
                     const SizedBox(width: 6),
@@ -12672,7 +12712,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildAchievementsView(AppPalette p) {
-    final allSorted = _sortedAchievementGames();
+    final allSorted = _sortedAchievementGames(_listed);
     final tabCounts = RunControl.countAchievementTabs(allSorted);
     var games = _achTab == 'all'
         ? allSorted
@@ -12689,10 +12729,10 @@ class _PreviewShellState extends State<PreviewShell>
               }))
           .toList();
     }
-    final knownTotal = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achTotal);
-    final unlocked = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achUnlocked);
+    final knownTotal = _listed.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achTotal);
+    final unlocked = _listed.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achUnlocked);
 
-    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots, running: _achRunning, inflow: _freeInflow());
+    final achEta = _eta.estimateAchievements(_listed, _userConfig, _achSlots, running: _achRunning, inflow: _freeInflow());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
@@ -12724,7 +12764,7 @@ class _PreviewShellState extends State<PreviewShell>
                   p.playfulBadges ? 'Hunter-Level' : tr('Offene Spiele'),
                   p.playfulBadges
                       ? 'LVL ${(unlocked ~/ 25) + 1}'
-                      : '${_games.where((g) => g.hasOpenAchievements && !g.achCheckedProtected).length}',
+                      : '${_listed.where((g) => g.hasOpenAchievements && !g.achCheckedProtected).length}',
                   _achStandby
                       ? tr('⏸ Standby')
                       : (p.playfulBadges ? '${unlocked * 10} XP ✨' : tr('Mit Stats')),
@@ -14343,7 +14383,9 @@ class _PreviewShellState extends State<PreviewShell>
 
   // -- v3.7.4: cache overview (every cache in steam_cache.db) -------------------------
 
-  String _cacheName(String doc) => tr(const {
+  String _cacheName(String doc) => cacheNameOf(doc);
+
+  static String cacheNameOf(String doc) => kKeptDe.containsKey('cache_name_$doc') ? keptT('cache_name_$doc') : tr(const {
         'steam_catalog': 'Steam-Katalog',
         'profile_features_cache': 'Steam-Profil-Prüfung',
         'free_cache': 'Free-Packages-Suche',
@@ -14390,6 +14432,10 @@ class _PreviewShellState extends State<PreviewShell>
         'free_cache': _scanningFreeStore || _freeRunning,
         'prices_cache': _catalogPricesRunning,
         'ach_extras_cache': _extras.running,
+        'library_cache': _loadingSteam,
+        'wishlist_cache': _wishBusy,
+        'inventory_cache': _marketDesk?.busy.isNotEmpty ?? false,
+        kCachePictures: _storePictures.running,
       };
 
   bool _cacheOverviewBusy = false;
@@ -14407,7 +14453,8 @@ class _PreviewShellState extends State<PreviewShell>
         _cacheOverviewAgain = false;
         final (info, size, legacy) =
             await CacheStore.overview(CacheDir.of(_cacheDataDir), [for (final d in kCaches) '$d.json']);
-        _cacheInfo = info;
+        final pictures = await _storePictures.overview();
+        _cacheInfo = {...info, if (pictures.isNotEmpty) kCachePictures: pictures};
         _cacheDbSize = size;
         _cacheLegacy = legacy;
       } while (_cacheOverviewAgain && mounted);
@@ -14498,6 +14545,9 @@ class _PreviewShellState extends State<PreviewShell>
         _extras.forget();
       case 'store_bundles':
         BdShelf.forget();
+      case 'inventory_cache':
+        // the open list goes too: what is shown must not be written back
+        if (_marketDesk?.busy.isEmpty ?? false) _marketDesk = null;
     }
   }
 
@@ -14532,6 +14582,18 @@ class _PreviewShellState extends State<PreviewShell>
       case kCacheActionLudusavi:
         if (!manual && !_ludOpts.enabled) return false;
         return _ludUpdate();
+      case kCacheActionLibrary:
+        if (_loadingSteam || !_usingRealSteam) return false;
+        unawaited(_loadRealSteamLibrary(silentIfEmpty: !manual));
+        return true;
+      case kCacheActionWishlist:
+        if (_wishBusy || !_usingRealSteam) return false;
+        unawaited(_runWishlistCheck());
+        return true;
+      case kCacheActionPictures:
+        await _storePictures.lookAgain();
+        CoverCache.instance.forget();
+        return true;
     }
     // caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
     // the next use asks Steam again; only "Löschen" empties a cache
@@ -14553,14 +14615,34 @@ class _PreviewShellState extends State<PreviewShell>
     );
     if (!ok || !mounted) return;
     var started = 0;
-    for (final doc in kCaches) {
+    for (final doc in kCacheTable) {
       if (await _refreshCache(doc)) started++;
     }
     _addLog(tr('{0} Caches werden aktualisiert.', [started]), tag: 'cache');
     Timer(const Duration(milliseconds: 1500), _refreshCacheOverview);
   }
 
+  /// Asks with the number and the size; the bulk loader is off afterwards, or it would start again at once.
+  Future<void> _deletePictures() async {
+    final s = _storePictures.status;
+    final ok = await _confirm(
+        title: storePictureT('spic_title'),
+        message: storePictureT('spic_delete_ask', {'files': _fmtNum(s.files), 'size': describeBytes(s.size)}),
+        okLabel: tr('Löschen'),
+        danger: true);
+    if (!ok || !mounted) return;
+    _storePicturesChanged({..._spicOpts, 'spic_on': false, 'spic_paused': false});
+    try {
+      await _storePictures.delete();
+      _showToast(storePictureT('spic_deleted'));
+    } catch (e) {
+      _showToast('$e');
+    }
+    _refreshCacheOverview();
+  }
+
   Future<void> _onCacheDelete(String doc) async {
+    if (doc == kCachePictures) return _deletePictures();
     final name = _cacheName(doc);
     final ok = await _confirm(
       title: tr('Cache löschen?'),
@@ -14946,7 +15028,7 @@ class _PreviewShellState extends State<PreviewShell>
       DefaultTextStyle(
         style: head,
         child: Column(children: [
-          for (final doc in kCaches)
+          for (final doc in kCacheTable)
             InkWell(
               key: ValueKey('cache_row_$doc'),
               onTap: () => setState(() {
@@ -15012,7 +15094,8 @@ class _PreviewShellState extends State<PreviewShell>
             dropdownColor: p.surface,
             style: TextStyle(color: p.text, fontSize: 12.5),
             items: [for (final u in kCacheUnits) DropdownMenuItem(value: u, child: Text(_cacheUnitLabel(u)))],
-            onChanged: (u) {
+            // the pictures have a file and rules of their own, just below
+            onChanged: _cacheSel == kCachePictures ? null : (u) {
               if (u == null) return;
               unawaited(_setCacheRule(_cacheSel, u, int.tryParse(_cacheEveryCtrl.text.trim()) ?? rule.every));
             },
@@ -15048,7 +15131,7 @@ class _PreviewShellState extends State<PreviewShell>
         ),
         OutlinedButton.icon(
           key: const ValueKey('cache_export_btn'),
-          onPressed: () => unawaited(_onCacheExport(_cacheSel)),
+          onPressed: _cacheSel == kCachePictures ? null : () => unawaited(_onCacheExport(_cacheSel)),
           icon: const Icon(Icons.file_download_outlined, size: 15),
           label: Text(tr('Als JSON exportieren'), style: const TextStyle(fontSize: 12)),
         ),
@@ -15122,7 +15205,7 @@ class _PreviewShellState extends State<PreviewShell>
       );
 
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
-  String _cacheDesc(String doc) => tr({
+  String _cacheDesc(String doc) => kKeptDe.containsKey('cache_desc_$doc') ? keptT('cache_desc_$doc') : tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
         'store_bundles': kPacksDe['cache_desc_store_bundles']!,
         'changelog_cache': kUpdateDe['cache_desc_changelog_cache']!,
@@ -15367,10 +15450,7 @@ class _PreviewShellState extends State<PreviewShell>
       _resetTargetControls(_userConfig);
     }
     await ConfigStore.savePatch(patch);
-    CoverCache.instance.configure(
-      dataDir: _userConfig.dataDirPath,
-      mode: _coverCacheMode,
-    );
+    CoverCache.instance.configure(mode: _coverCacheMode);
     DebugLogger.instance.setLevel(_debugLevel);
     DebugLogger.instance.showDebugInWindow = _debugShowInWindow;
     _showToast(tr('💾 Alle Einstellungen in config.json gespeichert – lade Bibliothek neu …'));
@@ -17792,7 +17872,7 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             _cacheSectionTitle(p, tr('① Wo die Caches liegen')),
             Text(
-              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und alle übrigen Caches in steam_cache.db.', [CacheDir.of(dataDir)]),
+              tr('Speichert Steam-Cover dauerhaft unter {0}\\store_pictures.db und alle übrigen Caches in steam_cache.db.', [CacheDir.of(dataDir)]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
             const SizedBox(height: 4),
@@ -17816,7 +17896,7 @@ class _PreviewShellState extends State<PreviewShell>
                     borderRadius: BorderRadius.circular(10),
                     onTap: () {
                       setState(() => _coverCacheMode = item.$1);
-                      CoverCache.instance.configure(dataDir: dataDir, mode: item.$1);
+                      CoverCache.instance.configure(mode: item.$1);
                       _saveUiPref({'cover_cache_mode': item.$1});
                       _showToast(tr('🖼️ Bilder-Cache-Modus: {0}', [item.$2]));
                     },
@@ -17866,7 +17946,7 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 10),
             Text(
-              tr('Aktuell gecacht: {0} Cover-Bilder ({1}) • {2} hängend/fehlgeschlagen • {3} Free Packages', [_coverStats.fileCount, _coverStats.sizeLabel, _coverStats.failedCount, _freePackages.length]),
+              tr('Aktuell gecacht: {0} Cover-Bilder ({1}) • {2} hängend/fehlgeschlagen • {3} Free Packages', [_storePictures.status.files, describeBytes(_storePictures.status.size), CoverCache.instance.failedCount, _freePackages.length]),
               style: TextStyle(color: p.accentSecondary, fontSize: 12, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
@@ -17885,16 +17965,6 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.accentSecondary, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.sync_rounded, size: 15),
                   label: Text(tr('Alle Cover neu laden'), style: TextStyle(fontSize: 12)),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () async {
-                    final cleared = await CoverCache.instance.clearDiskCache();
-                    await _refreshCoverStats();
-                    _showToast(tr('🗑 Bilder-Cache geleert ({0} Dateien / {1} freigegeben).', [cleared.fileCount, cleared.sizeLabel]));
-                  },
-                  style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
-                  icon: const Icon(Icons.delete_sweep_rounded, size: 15),
-                  label: Text(tr('Bilder-Cache leeren'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {

@@ -443,7 +443,7 @@ class CacheStore {
 
   // v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
   // again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
-  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time'};
+  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time', 'time', 'orders_time'};
 
   static Object? _expired(Object? node) {
     if (node is Map) {
@@ -464,11 +464,26 @@ class CacheStore {
     final payload = load(path);
     if (payload == null || payload.isEmpty) return false;
     save(path, _expired(payload) as Map);
+    _wipe(path);
     return true;
   }
 
+  static final Map<String, int> _wiped = {}; // how often a document was marked old or deleted in this run
+
+  static String _wipeKey(String path) {
+    final (folder, doc) = _split(path);
+    return '${_folderKey(folder)}|$doc';
+  }
+
+  static void _wipe(String path) => _wiped[_wipeKey(path)] = generation(path) + 1;
+
+  /// v4.5.7: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
+  /// memory reads it again then, instead of writing its old state back.
+  static int generation(String path) => _wiped[_wipeKey(path)] ?? 0;
+
   /// Forget one cache (the old JSON file counts too).
   static bool delete(String path) {
+    _wipe(path);
     final (folder, doc) = _split(path);
     final db = _connect(folder);
     db.execute('DELETE FROM docs WHERE doc=?', [doc]);
@@ -488,6 +503,7 @@ class CacheStore {
     db.execute('DELETE FROM doc_info');
     for (final d in docs) {
       _rows.remove('${_folderKey(folder)}|$d');
+      _wipe('$folder$_sep$d.json');
     }
     vacuum(folder);
     return docs.length;
@@ -539,7 +555,36 @@ class CacheStore {
     for (final m in out.values) {
       m.remove('main');
     }
+    // v4.5.7: a list that is still small lies in one row; its entries count all the same
+    for (final e in out.entries) {
+      if (e.value['rows'] != 0) continue;
+      e.value['rows'] = _smallEntries([
+        for (final r in db.select("SELECT value FROM docs WHERE doc=? AND part=''", [e.key])) r['value'] as String,
+      ]);
+    }
     return out;
+  }
+
+  /// The entries of the longest map or list among the top-level values. A map of whole lists
+  /// (`{"badges": {"rows": [...]}, ...}`, the inventory) counts what is in them.
+  static int _smallEntries(Iterable<String> values) {
+    var longest = 0;
+    for (final text in values) {
+      if (!text.startsWith('{') && !text.startsWith('[')) continue;
+      final Object? value;
+      try {
+        value = jsonDecode(text);
+      } on FormatException {
+        continue;
+      }
+      var n = value is Map ? value.length : (value as List).length;
+      if (value is Map) {
+        final lists = [for (final v in value.values) if (v is Map && v['rows'] is List) (v['rows'] as List).length];
+        if (lists.isNotEmpty) n = lists.fold(0, (a, b) => a + b);
+      }
+      if (n > longest) longest = n;
+    }
+    return longest;
   }
 
   /// Bytes the database takes on disk (with its write-ahead log); 0 in RAM-only mode.

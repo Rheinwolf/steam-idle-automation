@@ -16,6 +16,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Scalone, nie nadpisane:** to, co świeżo zainstalowany program zdążył zebrać, dołącza do starych danych. Listy są łączone, czas gry nigdy nie liczy się podwójnie, przy cenach i innych zapamiętanych odpowiedziach liczy się nowsza, przy obrazach większy. Stara wersja każdej zmienionej listy zostaje w folderze `_before_merge …`, a gdy coś się nie uda, wszystko jest jak przedtem. W sekcji *Zaawansowane* wybierasz, czyje ustawienia się liczą.
 - **Warto wiedzieć:** klucze i logowania są zaszyfrowane kluczem starego Windows. Program mówi, które trzeba wpisać ponownie; pakiet przenosin (`.siapack`) z tamtego czasu je przywraca. Jeśli folder należy do innego konta Steam, jego listy są odkładane dla tamtego konta i nigdy nie mieszają się z twoimi.
 
+## [4.5.7] – 2026-12-23
+
+### Ulepszono – Jedna pamięć podręczna na wszystko
+- **Jedno miejsce na obrazki:** każde okno bierze teraz obrazki gier z tego samego pliku, `store_pictures.db`, i żaden nie jest pobierany dwa razy. Stary folder `cover_cache` zostaje przejęty: każdy obrazek jest kopiowany i porównywany, a dopiero potem stary plik jest usuwany. Nic nie jest pobierane ponownie.
+- **Od razu na miejscu:** lista gier, rodzina Steam, lista życzeń, ekwipunek, ceny rynkowe, zapas bota wymiany i wersje modów są przechowywane w `steam_cache.db`. Po uruchomieniu widzisz ostatni stan wraz z jego wiekiem, dopóki Steam nie odpowie. Gry uruchamiane są tylko ze świeżą listą, a przed sprzedażą Steam jest pytany ponownie.
+- **Jedna tabela dla wszystkich:** każda pamięć pokazuje liczbę wpisów, rozmiar i wiek, i można ją tam odświeżyć lub usunąć. *Odśwież* nigdy niczego nie usuwa. Logowania, ciasteczka i klucze nigdy nie trafiają do pamięci podręcznej.
+- **Obrazki z wyprzedzeniem według wyboru:** tylko własne gry albo cały sklep, z twoimi grami na początku. Cały sklep to około 12 GB i pobiera się tylko po włączeniu.
+
 ## [4.5.6] – 2026-12-23
 
 ### Naprawiono – Postęp przenoszenia folderów i okna we właściwym miejscu

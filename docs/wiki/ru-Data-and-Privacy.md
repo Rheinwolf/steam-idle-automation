@@ -14,7 +14,8 @@
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | кэши данных магазина Steam; `free_cache.json` и `appdetails_cache.json` сохраняются в читаемом виде, по одной записи в строке (3.3.8) |
 | `steam_catalog.json` (3.6.2) | все кэши, в отдельной папке (по умолчанию `<папка данных>\cache`, меняется в настройках); новое в 3.6.2: `steam_catalog.json` = каждое приложение Steam с числом достижений |
 | `steam_cache.db` (3.7.4) | все кэши в одном файле SQLite в папке кэша (каталог, проверка профиля, поиск Free Packages, данные магазина, цены, теги, виды лицензий); JSON-кэши выше переносятся один раз и затем удаляются. *Настройки → Управление кэшами*: обновить, удалить, экспорт в JSON, только память |
-| `cover_cache/` (4.1.1) | Картинки игр (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Картинки игр (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Список игр, Семья Steam, Список желаемого, Инвентарь, Цены торговой площадки, Запас бота обмена, Новейшие версии модов |
 | `store_pictures.db` (4.1.7) | Картинки всего магазина Steam, только если вы их включили |
 | `family.json` (4.1.2) | Семья Steam: участники, общие игры, последние запуски |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Список изменений, загружен с GitHub |

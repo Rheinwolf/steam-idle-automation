@@ -16,6 +16,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Unito, non sovrascritto:** ciò che il programma appena installato ha raccolto si aggiunge ai vecchi dati. Gli elenchi vengono uniti, il tempo di gioco non conta mai due volte, per i prezzi e le altre risposte in cache vale la più recente, per le immagini la più grande. La vecchia versione di ogni elenco modificato resta nella cartella `_before_merge …`, e se qualcosa va storto tutto resta come prima. In *Avanzate* scegli quali impostazioni contano.
 - **Buono a sapersi:** chiavi e accessi sono cifrati con la chiave del vecchio Windows. Il programma ti dice quali inserire di nuovo; un pacchetto di trasferimento (`.siapack`) di allora li riporta. Se la cartella appartiene a un altro account Steam, i suoi elenchi vengono riposti per quell'account e mai mescolati con i tuoi.
 
+## [4.5.7] – 2026-12-23
+
+### Migliorato – Una sola cache per tutto
+- **Un solo posto per le immagini:** ogni finestra prende ora le immagini dei giochi dallo stesso file, `store_pictures.db`, e nessuna viene scaricata due volte. La vecchia cartella `cover_cache` viene ripresa: ogni immagine è copiata e confrontata, e solo dopo il vecchio file viene eliminato. Non si scarica nulla di nuovo.
+- **Subito presenti:** elenco dei giochi, famiglia Steam, lista dei desideri, inventario, prezzi del mercato, scorte del bot di scambio e versioni delle mod restano in `steam_cache.db`. Dopo l'avvio vedi l'ultimo stato con la sua età finché Steam non risponde. I giochi partono solo con l'elenco aggiornato, e prima di una vendita si chiede di nuovo a Steam.
+- **Una tabella per tutte le cache:** ognuna mostra voci, dimensione ed età, e lì si può aggiornare o eliminare. *Aggiorna* non elimina mai nulla. Accessi, cookie e chiavi non finiscono mai nella cache.
+- **Immagini in anticipo a tua scelta:** solo i tuoi giochi, oppure tutto il negozio con i tuoi giochi per primi. Tutto il negozio occupa circa 12 GB e si scarica solo se lo attivi.
+
 ## [4.5.6] – 2026-12-23
 
 ### Corretto – Avanzamento dello spostamento cartelle e finestre al posto giusto

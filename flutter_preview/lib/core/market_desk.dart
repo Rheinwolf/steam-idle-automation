@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'community_login.dart';
 import 'debug_log.dart';
+import 'kept.dart';
 import 'l10n.dart';
 import 'market.dart';
 import 'market_texts.dart';
@@ -87,12 +88,84 @@ typedef UnpackPlan = List<(MarketItem, List<String>)>;
 /// `confirmed: true`, which the window only passes after the person has said yes to the exact list.
 class MarketDesk {
   MarketDesk(this.source, this.client,
-      {required String pricesPath, required String logPath, this.allowed = _yes, Future<void> Function(double)? sleep, TradeClient? trader})
+      {required String pricesPath, required String logPath, this.allowed = _yes, Future<void> Function(double)? sleep, TradeClient? trader, this.rules = _noRules})
       : book = MarketPriceBook(pricesPath),
         log = MarketSalesLog(logPath),
         stock = TradeStockBook('${File(pricesPath).parent.path}${Platform.pathSeparator}$kTradeStockFile'),
         trader = trader ?? TradeClient(),
-        _sleep = sleep;
+        shelf = KeptShelf('${client.steamId}', File(pricesPath).parent.path),
+        _sleep = sleep {
+    _recall();
+  }
+
+  static Map<dynamic, dynamic> _noRules() => const {};
+
+  /// v4.5.7: the lists of the last time, and those of them that Steam has not confirmed yet (-> their time).
+  final KeptShelf shelf;
+  final Map<String, double> old = {};
+  final Map<dynamic, dynamic> Function() rules; // of the cache overview
+
+  /// Only Steam's own inventory; the Inventory tab keeps all of them.
+  String get itemsOnShelf => 'steam_items';
+  static const _changes = {'sell', 'grind', 'unpack', 'craft', 'reprice', 'create', 'cancel'};
+
+  /// Shows what was there last time. Before anything is sold, Steam is asked again ([_freshItems]).
+  void _recall() {
+    List<T> had<T>(String name, String stored, T Function(Map<dynamic, dynamic>) read) {
+      final (rows, at) = shelf.list(stored, read);
+      if (rows.isNotEmpty) old[name] = at;
+      return rows;
+    }
+
+    items = had('items', itemsOnShelf, KeptShelf.item);
+    badges = had('badges', 'badges', KeptShelf.badge);
+    listings = had('listings', 'listings', KeptShelf.listing);
+    boosters = had('boosters', 'boosters', KeptShelf.booster);
+    if (old['items'] case final double at) status = keptAge(at);
+  }
+
+  List<Object> _list(String name) => switch (name) { 'items' => items, 'badges' => badges, 'listings' => listings, _ => boosters };
+
+  void keep(List<String> names) {
+    names.forEach(old.remove);
+    shelf.put({
+      for (final name in names)
+        name == 'items' ? itemsOnShelf : name: switch (name) {
+          'items' => [for (final i in items) KeptShelf.itemRow(i)],
+          'badges' => [for (final b in badges) KeptShelf.badgeRow(b)],
+          'listings' => [for (final x in listings) KeptShelf.listingRow(x)],
+          _ => [for (final b in boosters) KeptShelf.boosterRow(b)],
+        },
+    });
+  }
+
+  /// The list was read just now, or is still young enough by the rule of the cache overview.
+  bool young(String name) {
+    final at = old[name];
+    if (name == 'boosters' && at != null) return false; // the gems of this moment belong to it
+    return _list(name).isNotEmpty &&
+        (at == null || Kept.isYoung(at, Kept.hoursFor(rules(), Kept.inventory, Kept.inventoryHours)));
+  }
+
+  /// Lists from the cache come without the wallet: its currency has to be known before prices are asked for.
+  Future<void> _needWallet() async {
+    if (old.isNotEmpty && !wallet.known) wallet = await patient(client.wallet);
+  }
+
+  /// The chosen lines as Steam has them now; a kept list only says what was there last time.
+  Future<List<MarketItem>> _freshItems(List<MarketItem> chosen) async {
+    if (!old.containsKey('items')) return chosen;
+    say(marketT('mk_loading'));
+    await readItems();
+    final wanted = {for (final i in chosen) i.key};
+    return [for (final i in items) if (wanted.contains(i.key)) i];
+  }
+
+  Future<void> readItems() async {
+    wallet = await patient(client.wallet);
+    items = await patient(() => client.inventory(() => pause(2)));
+    keep(const ['items']);
+  }
 
   static bool _yes() => true;
 
@@ -198,6 +271,10 @@ class MarketDesk {
         text = errorText(e);
         bad = true;
       }
+      if (_changes.contains(name)) {
+        // what was sold or used is gone from the kept lists, too
+        keep([for (final n in const ['items', 'badges', 'listings', 'boosters']) if (!old.containsKey(n) && _list(n).isNotEmpty) n]);
+      }
       busy = '';
       say(text, problem: bad);
     }();
@@ -229,8 +306,7 @@ class MarketDesk {
   // -- reading ---------------------------------------------------------------------------------
   bool load() => run('load', () async {
         say(marketT('mk_loading'));
-        wallet = await patient(client.wallet);
-        items = await patient(() => client.inventory(() => pause(2)));
+        await readItems();
         return summary();
       });
 
@@ -276,6 +352,7 @@ class MarketDesk {
   }
 
   Future<void> askPrices(Iterable<String> names, [num? hours]) async {
+    await _needWallet();
     final money = currency;
     final fresh = hours ?? number('market_price_hours');
     final wanted = names.toSet().where((n) => book.get(n, money, fresh) == null).toList();
@@ -309,6 +386,7 @@ class MarketDesk {
   int? highestOrder(String hash) => ordersOf(hash)?.highest;
 
   Future<void> _askOrders(Iterable<String> names, [num? hours]) async {
+    await _needWallet();
     final money = currency;
     final wanted = names.toSet().where((n) => ordersOf(n, hours) == null).toList();
     done = 0;
@@ -349,11 +427,14 @@ class MarketDesk {
     });
   }
 
-  Future<List<MarketBadge>> _readBadges() => patient(() => client.badges(() => pause(1.5)));
+  Future<void> _readBadges() async {
+    badges = await patient(() => client.badges(() => pause(1.5)));
+    keep(const ['badges']);
+  }
 
   bool loadBadges() => run('badges', () async {
         say(marketT('mk_loading'));
-        badges = await _readBadges();
+        await _readBadges();
         final o = options;
         return o['market_trade_bot'] == true && o['market_trade_auto'] == true ? await _tradeText() : badgeSummary();
       });
@@ -369,7 +450,7 @@ class MarketDesk {
   bool loadTrade() => run('trade', () async {
         if (badges.isEmpty) {
           say(marketT('mk_loading'));
-          badges = await _readBadges();
+          await _readBadges();
         }
         return _tradeText(tell: true);
       });
@@ -493,6 +574,7 @@ class MarketDesk {
 
   Future<String> _readListings() async {
     listings = await patient(() => client.listings(() => pause(1.5)));
+    keep(const ['listings']);
     return listingSummary();
   }
 
@@ -524,6 +606,7 @@ class MarketDesk {
     final (games, gems) = await patient(client.boosterGames);
     boosters = games;
     purse = gems;
+    keep(const ['boosters']);
   }
 
   bool loadBoosters() => run('boosters', () async {
@@ -589,8 +672,9 @@ class MarketDesk {
   bool prepare(Iterable<MarketItem> of) {
     final chosen = of.toList();
     return run('prepare', () async {
-      await askPrices([for (final i in chosen) if (i.marketable) i.marketKey], freshHours);
-      _ready = await plan(chosen);
+      final now = await _freshItems(chosen);
+      await askPrices([for (final i in now) if (i.marketable) i.marketKey], freshHours);
+      _ready = await plan(now);
       return summary();
     });
   }
@@ -599,16 +683,23 @@ class MarketDesk {
   bool prepareOrders(Iterable<MarketItem> of) {
     final chosen = of.toList();
     return run('prepare', () async {
-      await _askOrders([for (final i in chosen) if (i.marketable) i.marketKey], _sellOrderHours);
-      _ready = await plan(chosen, toOrders: true);
+      final now = await _freshItems(chosen);
+      await _askOrders([for (final i in now) if (i.marketable) i.marketKey], _sellOrderHours);
+      _ready = await plan(now, toOrders: true);
       return summary();
     });
   }
 
   /// New prices for own listings by the price rule.
   bool prepareReprice(Iterable<MarketListing> of) {
-    final chosen = of.toList();
+    var chosen = of.toList();
     return run('prepare', () async {
+      if (old.containsKey('listings')) {
+        // prices may have changed since then
+        final wanted = {for (final x in chosen) x.id};
+        await _readListings();
+        chosen = [for (final x in listings) if (wanted.contains(x.id)) x];
+      }
       await askPrices([for (final x in chosen) if (x.active && x.hashName.isNotEmpty) x.hashName], _sellPriceHours);
       final prices = <String, MarketPrice>{
         for (final x in chosen) x.hashName: ?book.get(x.hashName, currency, _sellPriceHours),
@@ -824,7 +915,7 @@ class MarketDesk {
     return run('craft', () async {
       await patient(() => client.craft(badge));
       sets.remove(badge.key);
-      badges = await _readBadges();
+      await _readBadges();
       return marketT('mk_crafted', {'name': badge.name});
     });
   }

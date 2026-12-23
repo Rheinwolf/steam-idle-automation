@@ -16,6 +16,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Üzerine yazılmaz, birleştirilir:** yeni kurulan programın o ana kadar topladıkları eski verilere eklenir. Listeler birleştirilir, oynama süresi asla iki kez sayılmaz, fiyatlarda ve önbellekteki diğer yanıtlarda yenisi, resimlerde büyüğü geçerlidir. Değişen her listenin eski hâli `_before_merge …` klasöründe kalır ve bir şey ters giderse her şey eskisi gibi olur. *Gelişmiş* bölümünde kimin ayarlarının geçerli olacağını seçersiniz.
 - **Bilmekte fayda var:** anahtarlar ve oturumlar eski Windows'un anahtarıyla şifrelenmiştir. Program hangilerini yeniden girmeniz gerektiğini söyler; o zamandan kalma bir taşıma paketi (`.siapack`) onları geri getirir. Klasör başka bir Steam hesabına aitse listeleri o hesap için saklanır ve sizinkilerle asla karışmaz.
 
+## [4.5.7] – 2026-12-23
+
+### İyileştirildi – Her şey için tek önbellek
+- **Tüm resimler için tek yer:** her pencere oyun resimlerini artık aynı dosyadan, `store_pictures.db` dosyasından alıyor ve hiçbir resim iki kez indirilmiyor. Eski `cover_cache` klasörü devralınıyor: her resim kopyalanıp karşılaştırılıyor, eski dosya ancak ondan sonra siliniyor. Hiçbir şey yeniden indirilmiyor.
+- **Hemen hazır:** oyun listesi, Steam Ailesi, istek listesi, envanter, pazar fiyatları, takas botunun stoku ve mod sürümleri `steam_cache.db` içinde tutuluyor. Açılıştan sonra Steam yanıt verene kadar son durumu yaşıyla birlikte görürsünüz. Oyunlar yalnızca güncel listeyle başlatılır ve satıştan önce Steam'e yeniden sorulur.
+- **Tüm önbellekler için tek tablo:** her biri kayıt sayısını, boyutunu ve yaşını gösterir; orada yenilenebilir veya silinebilir. *Yenile* hiçbir şeyi silmez. Oturumlar, çerezler ve anahtarlar asla önbelleğe girmez.
+- **Önceden resim indirmek sizin seçiminiz:** yalnızca kendi oyunlarınız ya da önce sizin oyunlarınız olmak üzere tüm mağaza. Tüm mağaza yaklaşık 12 GB'tır ve yalnızca siz açarsanız indirilir.
+
 ## [4.5.6] – 2026-12-23
 
 ### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler

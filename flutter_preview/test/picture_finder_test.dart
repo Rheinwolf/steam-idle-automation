@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' show SocketException;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -14,6 +14,29 @@ import 'package:steam_idle_preview/theme.dart';
 final _jpeg = Uint8List.fromList([0xff, 0xd8, 0xff, ...List.filled(400, 1)]);
 final _png = Uint8List.fromList([0x89, 0x50, 0x4e, 0x47, ...List.filled(400, 1)]);
 const _key = 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk';
+
+/// The stock of pictures in memory.
+class _Stock implements PictureStock {
+  final pictures = <int, Uint8List>{};
+  Map<int, Map<String, Object>> kept = {};
+  @override
+  int notesVersion = 0;
+  @override
+  Future<Uint8List?> read(int appid) async => pictures[appid];
+  @override
+  Future<void> keep(int appid, Uint8List body, [String? author]) async {
+    pictures[appid] = body;
+    kept.remove(appid);
+    if (author != null) kept[appid] = {'src': 'sgdb', 'by': author};
+  }
+
+  @override
+  Future<Map<int, Map<String, Object>>> notes() async => {...kept};
+  @override
+  Future<void> writeNotes(Map<int, Map<String, Object>> fresh) async => kept.addAll(fresh);
+  @override
+  Future<void> forgetMissing() async => kept.removeWhere((_, n) => n['src'] == 'none');
+}
 
 /// Answers by host; a number is an HTTP error.
 class _Net {
@@ -58,14 +81,14 @@ Map<String, Object> _grids([String address = 'https://cdn2.steamgriddb.com/thumb
     };
 
 void main() {
-  late Directory dir;
+  var stock = _Stock();
   var now = DateTime.utc(2026, 12, 22);
-  setUp(() => dir = Directory.systemTemp.createTempSync('sia_pictures'));
-  tearDown(() => dir.deleteSync(recursive: true));
+  setUp(() => stock = _Stock());
 
   PictureFinder finder(_Net net, {String key = '', Map<String, Object> options = const {}}) =>
       PictureFinder(fetch: net.call, clock: () => now, pause: Duration.zero)
-        ..configure(options: options, key: key, folder: dir.path);
+        ..stock = stock
+        ..configure(options: options, key: key);
 
   test('a new game comes from the store details, in one question for all', () async {
     final net = _Net({'details': _details(20), 'asset': _jpeg});
@@ -105,9 +128,9 @@ void main() {
     final first = net.asked.length;
     await f.find(20);
     expect(net.asked.length, first);
-    expect(f.configure(options: {}, key: _key, folder: dir.path), isTrue);
+    expect(f.configure(options: {}, key: _key), isTrue);
     expect(f.worthAsking(20), isTrue);
-    f.configure(options: {}, key: '', folder: dir.path);
+    f.configure(options: {}, key: '');
     expect(f.worthAsking(20), isFalse);
     now = now.add(const Duration(days: 15));
     expect(f.worthAsking(20), isTrue);
@@ -127,9 +150,8 @@ void main() {
   test('notes have the format of the Python app', () async {
     final net = _Net({});
     await finder(net, key: _key).find(20);
-    final notes = jsonDecode(File('${dir.path}/pictures.json').readAsStringSync()) as Map;
     // tests/test_pictures.py checks the same text
-    expect(notes['20'], {'src': 'none', 't': now.millisecondsSinceEpoch ~/ 1000, 'at': 'sg:any:00'});
+    expect(stock.kept[20], {'src': 'none', 't': now.millisecondsSinceEpoch ~/ 1000, 'at': 'sg:any:00'});
   });
 
   test('settings: defaults, limits, encrypted key', () {
@@ -139,19 +161,44 @@ void main() {
     expect(SecretBox.keys, contains('sgdb_key'));
   });
 
-  test('the cover cache uses the finder and counts only pictures', () async {
-    final net = _Net({'details': _details(20), 'asset': _jpeg});
-    final c = CoverCache.instance..fetchOverride = net.call;
-    addTearDown(() => c.fetchOverride = null);
-    c.configure(dataDir: dir.path, mode: CoverCache.modeAll);
-    final got = await Future.wait([c.fetch(20, isOwned: true), c.fetch(30, isOwned: true)]);
-    expect(got[0].file?.readAsBytesSync(), _jpeg);
-    expect(got[1].file, isNull);
-    final folder = got[0].file!.parent;
-    expect(File('${folder.path}/pictures.json').existsSync(), isTrue);
-    expect((await c.stats()).fileCount, 1);
-    expect((await c.clearDiskCache()).fileCount, 1);
-    expect(folder.listSync(), isEmpty);
+  test('notes that came in from elsewhere are seen', () async {
+    final net = _Net({});
+    final f = finder(net);
+    await f.find(20);
+    stock.kept[30] = {'src': 'none', 't': now.millisecondsSinceEpoch ~/ 1000, 'at': 's'};
+    stock.notesVersion++;
+    final before = net.asked.length;
+    expect(await f.find(30), isNull);
+    expect(net.asked.length, before, reason: 'the old single files said so');
+  });
+
+  test('v4.5.7: covers go into the one stock of pictures and are not loaded again', () async {
+    final net = _Net({'details': _details(20), 'asset': _jpeg, 'sgdb': _grids(), 'file': _png});
+    final c = CoverCache.instance
+      ..fetchOverride = net.call
+      ..stock = stock
+      ..configure(mode: CoverCache.modeOwned, options: {}, key: _key)
+      ..forget();
+    addTearDown(() => c
+      ..fetchOverride = null
+      ..stock = null
+      ..configure(mode: CoverCache.modeOwned, options: {}, key: '')
+      ..forget());
+    expect(await Future.wait([c.fetch(20, isOwned: true), c.fetch(30, isOwned: true), c.fetch(20, isOwned: false)]),
+        [_jpeg, _png, _jpeg]);
+    await pumpEventQueue();
+    expect(stock.pictures.keys.toSet(), {20, 30});
+    expect(stock.kept, {30: {'src': 'sgdb', 'by': 'Ada'}});
+    final asked = net.asked.length;
+    await c.refreshStuckImages();
+    c.forget();
+    expect(await c.fetch(20, isOwned: true), _jpeg);
+    expect(net.asked.length, asked);
+    stock.pictures.clear();
+    c.forget();
+    expect(await c.fetch(20, isOwned: false), _jpeg);
+    await pumpEventQueue();
+    expect(stock.pictures, isEmpty, reason: 'only the own games are kept');
   });
 
   testWidgets('card: key, refused key, advanced options', (tester) async {

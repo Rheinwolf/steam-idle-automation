@@ -4,8 +4,8 @@
 import 'l10n.dart';
 
 const Map<String, String> kStorePictureDe = {
-  'spic_title': 'Bilder des ganzen Steam-Stores',
-  'spic_hint': 'Lädt die Bilder im Voraus, damit jede Liste sie sofort und auch offline zeigt. Ab Werk aus. Läuft gemächlich im Hintergrund, lässt sich jederzeit anhalten und macht nach einem Neustart weiter. Vor dem Start misst die App mit echten Bildern, wie viel Platz und Zeit es braucht.',
+  'spic_title': 'Spielbilder im Voraus laden',
+  'spic_hint': 'Alle Listen in allen Fenstern teilen sich eine Bilder-Datenbank; was dort liegt, wird nie ein zweites Mal geladen. Lädt die Bilder im Voraus, damit jede Liste sie sofort und auch offline zeigt. Ab Werk aus. Läuft gemächlich im Hintergrund, lässt sich jederzeit anhalten und macht nach einem Neustart weiter. Vor dem Start misst die App mit echten Bildern, wie viel Platz und Zeit es braucht.',
   'spic_scope': 'Welche Bilder',
   'spic_scope_store': 'Ganzer Store (Bibliothek und Wunschliste zuerst)',
   'spic_scope_library': 'Nur meine Bibliothek',

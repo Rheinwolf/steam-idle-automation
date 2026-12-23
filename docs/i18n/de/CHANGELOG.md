@@ -16,6 +16,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Zusammengeführt statt überschrieben:** Was das frische Programm bis dahin gesammelt hat, kommt zu den alten Daten dazu. Listen werden vereint, Spielzeit zählt nie doppelt, bei Preisen und anderen gemerkten Antworten gilt die neuere, bei Bildern das größere. Die alte Fassung jeder geänderten Liste bleibt im Ordner `_before_merge …`, und wenn etwas schiefgeht, ist alles wie vorher. Unter *Erweitert* wählst du, wessen Einstellungen zählen.
 - **Gut zu wissen:** Schlüssel und Anmeldungen sind mit dem Schlüssel des alten Windows verschlüsselt. Das Programm sagt dir, welche du neu eingeben musst; ein Umzugspaket (`.siapack`) von damals bringt sie zurück. Gehört der Ordner zu einem anderen Steam-Konto, werden dessen Listen für dieses Konto abgelegt und nie mit deinen vermischt.
 
+## [4.5.7] – 2026-12-23
+
+### Verbessert – Ein Cache für alles
+- **Ein Platz für alle Bilder:** Jedes Fenster holt seine Spielbilder jetzt aus derselben Datei, `store_pictures.db`, und kein Bild wird doppelt geladen. Der alte Ordner `cover_cache` wird übernommen: Jedes Bild wird kopiert und verglichen, erst dann wird die alte Datei gelöscht. Nichts wird neu heruntergeladen.
+- **Sofort da:** Spieleliste, Steam-Familie, Wunschliste, Inventar, Marktpreise, Bestand des Tauschbots und Mod-Versionen liegen in `steam_cache.db`. Nach dem Start siehst du den letzten Stand mit seinem Alter, bis Steam geantwortet hat. Gestartet werden Spiele nur mit der frischen Liste, und vor einem Verkauf wird Steam noch einmal gefragt.
+- **Eine Tabelle für alle Caches:** Jeder zeigt Einträge, Größe und Alter und lässt sich dort aktualisieren oder löschen. *Aktualisieren* löscht nie etwas. Anmeldungen, Cookies und Schlüssel kommen nie in den Cache.
+- **Deine Wahl bei Bildern im Voraus:** nur eigene Spiele oder der ganze Store mit deinen Spielen zuerst. Der ganze Store hat etwa 12 GB und lädt nur, wenn du ihn einschaltest.
+
 ## [4.5.6] – 2026-12-23
 
 ### Behoben – Fortschritt beim Ordner-Umzug, Pop-ups am richtigen Platz
