@@ -74,6 +74,15 @@ Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita nt
 - **Decidi tu:** disattivato per impostazione predefinita, perché i messaggi passano dal server ntfy. Puoi regolare che cosa viene segnalato, le ore di silenzio, il raggruppamento, l'importanza, un limite giornaliero, un server proprio e altro, anche nella modalità server senza finestra.
 - ntfy.sh limita i messaggi per indirizzo Internet e giorno. Dietro una VPN li condividi con estranei. Con un account ntfy gratuito e il suo token hai una quota tua.
 
+## Rapporto del buongiorno (4.3.9)
+
+Un breve messaggio ogni mattina: ore aggiunte dall'ultimo rapporto, nuovi giochi gratis, achievement ed errori. Ciò che passa da un server push esterno contiene solo numeri, a meno che tu non consenta lì i nomi dei giochi.
+
+- **Ogni mattina sul telefono:** quante ore si sono aggiunte dall'ultimo rapporto e per quali giochi, nuovi giochi gratis, achievement, errori e che cosa è in esecuzione adesso. Il rapporto arriva nell'app del telefono e anche tramite ntfy se i messaggi push sono attivi.
+- **Niente viene contato due volte:** il programma ricorda un'immagine della tua libreria e la confronta la mattina dopo. Arresti, pause e aggiornamenti nel frattempo non cambiano nulla.
+- **Poco esce da casa tua:** ciò che passa dal server ntfy contiene solo numeri. I nomi dei giochi ci vanno solo se lo attivi tu.
+- **Decidi tu:** ora e giorni, contenuto, quanti nomi, con quanto ritardo può arrivare se il PC era spento, nessun messaggio se non è successo nulla. Un pulsante mostra il rapporto in qualsiasi momento.
+
 ## Steam Deck (4.3.5)
 
 Un plugin per [Decky Loader](https://decky.xyz/) mostra lo stato dell'idle in modalità Gioco. Il Deck guarda e dà comandi; l'idle avviene sempre sul PC.

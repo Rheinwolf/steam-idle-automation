@@ -37,10 +37,25 @@
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `stop_all_buttons` | `both` | ウィンドウ内のボタン (4.4.0): `both` = 両方（推奨） / `stop` = 「すべて停止」のみ / `quit` = 「すべて停止して終了」のみ / `none` = なし（時計横のメニューには残ります） |
+| `stop_all_hold` | `manual` | その後の自動開始: `manual` = 自分で開始するまで休止（推奨） / `minutes` = 一定時間休止 / `none` = すぐに許可（スケジュールが再開することがあります） |
+| `stop_all_hold_minutes` | 60 | 休止する分数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「すべて停止」の対象: `playtime` = プレイ時間 / `achievements` = 実績 / `free` = Free Packages / `cards` = トレーディングカード / `tools` = マーケット、キー、ライセンス整理 / `events` = イベントヘルパー / `pictures` = ストア画像の読み込み / `scans` = 検索（カタログ、無料リスト、価格、ウィッシュリスト） |
+| `stop_all_ask` | `never` | 停止前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_ask` | `never` | 停止して終了する前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
+| `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
+| `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
+| `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |
+| `review_humor` | オン | 年間まとめ: ユーモアのある推薦状 (Python, 4.4.1) |
+| `review_animate` | オン | 年間まとめ: ページとスタンプを動かす (Python, 4.4.1) |
+| `review_remind` | オン | 年間まとめ: 年末年始にお知らせする (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
@@ -133,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
+| `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
+| `limit_watch_action` | `tell` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
+| `limit_watch_pick` | `most_left` | 枠を譲るゲーム: `most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
+| `limit_watch_total` | 32 | この本数を超えたら満員とみなす（1〜32） |
+| `limit_watch_seconds` | 5 | 確認の間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 自分のゲームがこの秒数動いてから |
+| `limit_watch_repeat_minutes` | 0 | 再通知の間隔（分、0 = ゲームごとに 1 回） |
+| `limit_watch_desktop` | オン | この PC に通知 |
+| `limit_watch_phone` | オン | スマホアプリに通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
@@ -299,6 +323,15 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
+| `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |
+| `morning_late_hours` | 6 | PCがオフだった場合、何時間後まで送るか（0 = 定刻のみ） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | レポートの内容: `hours` = プレイ時間, `games` = 時間が最も増えたゲーム, `free` = 新しい無料ゲーム, `ach` = 新しい実績, `errors` = エラー, `now` = 現在実行中のもの, `total` = 合計プレイ時間, `joke` = 最後のひとこと |
+| `morning_top` | 3 | 1行に表示する名前の最大数 |
+| `morning_skip_empty` | オフ | 何も起きなかったときは送らない |
+| `morning_phone` / `morning_desktop` | オン / オフ | スマホに通知 / このPCに通知 |
+| `morning_push_names` | オフ | 外部のプッシュサーバー（ntfy）にもゲーム名を送る |
 
 ## AIアシスタント（MCP）
 | キー | 初期値 | 意味 |

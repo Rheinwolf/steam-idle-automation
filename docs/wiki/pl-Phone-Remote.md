@@ -74,6 +74,15 @@ Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza
 - **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
 - ntfy.sh ogranicza liczbę wiadomości na adres internetowy i dzień. Za VPN-em dzielisz ją z obcymi. Darmowe konto ntfy i jego token dają własny limit.
 
+## Poranny raport (4.3.9)
+
+Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, nowe darmowe gry, osiągnięcia i błędy. To, co idzie przez obcy serwer push, zawiera tylko liczby, chyba że zezwolisz tam na nazwy gier.
+
+- **Co rano na telefonie:** ile godzin przybyło od ostatniego raportu i w których grach, nowe darmowe gry, osiągnięcia, błędy i to, co właśnie działa. Raport przychodzi do aplikacji na telefonie, a także przez ntfy, jeśli wiadomości push są włączone.
+- **Nic nie liczy się podwójnie:** program zapamiętuje zdjęcie twojej biblioteki i porównuje je następnego ranka. Zatrzymania, pauzy i aktualizacje w międzyczasie niczego nie zmieniają.
+- **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
+- **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
+
 ## Steam Deck (4.3.5)
 
 Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. Deck tylko patrzy i wydaje polecenia; idle nadal odbywa się na komputerze.

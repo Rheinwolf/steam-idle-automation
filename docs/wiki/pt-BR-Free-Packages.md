@@ -10,6 +10,7 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 2. Faça login normalmente (com Steam Guard). A janela fecha sozinha.
 3. Os cookies ficam em `config.json`, criptografados com AES-256-GCM em todo sistema (desde a 3.7.9; antes, o Windows os guardava no Gerenciador de Credenciais), nunca em texto puro. *Lembrar de mim* os renova a cada 24 horas em segundo plano.
 4. **Desde a 3.7.0** o login também sobrevive a atualizações e reinícios: se o programa iniciar sem cookies, ele os lê em segundo plano do mininavegador (que mantém seu próprio login da Steam). Fechar a janela conta como *cancelado*.
+5. **Renovado a tempo:** até três horas antes de o login da Steam expirar, o programa busca um novo em segundo plano, sem interromper o Free Packages. Para isso, marque uma vez *Lembrar de mim* ao entrar. A pequena janela do navegador agora é fechada corretamente, então o login é mesmo mantido. **Só o Free Packages espera:** se você precisar entrar de novo, o tempo de jogo e as conquistas continuam. Depois do login, o Free Packages segue no mesmo pacote. Nenhuma mensagem trava mais o programa inteiro. (4.4.3)
 
 ## Busca e filtros
 

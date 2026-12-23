@@ -16,6 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
+from .stop_all import PARTS as _STOP_PARTS
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -193,7 +194,7 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
         except OSError:
             continue
         found_any = False
-        for name in DATA_FILES:
+        for name in (*DATA_FILES, *sorted(p.name for p in src.glob("play_history_*.json"))):
             src_file = src / name
             dst_file = target_dir / name
             if src_file.is_file() and (overwrite or not dst_file.is_file()):
@@ -547,6 +548,23 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
+    limit_watch: bool = True
+    limit_watch_action: str = "tell"
+    limit_watch_pick: str = "most_left"
+    limit_watch_total: int = 32
+    limit_watch_seconds: float = 5.0
+    limit_watch_after_seconds: float = 0.0
+    limit_watch_repeat_minutes: float = 0.0
+    limit_watch_desktop: bool = True
+    limit_watch_phone: bool = True
+    # v4.4.1 year in review (idle_review.DEFAULTS)
+    review_top: int = 8                      # games on the duty list, 3-12
+    review_ach_runs: bool = True             # runs that only unlock achievements count as well
+    review_names: bool = True                # names of games, also in saved pictures
+    review_humor: bool = True                # the reference letter with a wink
+    review_animate: bool = True              # pages turn, the stamp comes down
+    review_remind: bool = True               # a line on the statistics page around New Year
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -650,6 +668,16 @@ class Settings:
     tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
     remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
     tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
+    # v4.4.0: "Stop everything" / "Stop everything and quit" (stop_all.py)
+    stop_all_buttons: str = "both"        # at the top of the window: "both" | "stop" | "quit" | "none"
+    stop_all_ask: str = "never"           # "never" | "running" | "always"
+    stop_all_parts: list = field(default_factory=lambda: list(_STOP_PARTS))
+    stop_all_hold: str = "manual"         # automatic starts afterwards: "manual" (rest) | "minutes" | "none"
+    stop_all_hold_minutes: int = 60
+    stop_quit_ask: str = "never"
+    stop_quit_wait_seconds: int = 15      # what games get to end cleanly before they are killed
+    stop_quit_resume: bool = True         # the next autostart carries on with what ran
+    stop_quit_server: bool = True         # also ends a server mode that runs on its own
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -943,6 +971,18 @@ class Settings:
     tripwire_ignore: list[int] = field(default_factory=list)
     tripwire_desktop: bool = True
     tripwire_phone: bool = True
+    # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
+    morning_enabled: bool = True
+    morning_hour: int = 8                  # 0-23
+    morning_minute: int = 0                # 0-59
+    morning_days: list[int] = field(default_factory=lambda: list(range(7)))     # 0 = Monday
+    morning_late_hours: int = 6            # the PC was off: still send it this many hours later, 0-23
+    morning_parts: list[str] = field(default_factory=lambda: ["hours", "games", "free", "ach", "errors", "now", "total", "joke"])
+    morning_top: int = 3                   # names per line, 1-10
+    morning_skip_empty: bool = False       # no message when nothing has happened
+    morning_phone: bool = True             # message on the phone
+    morning_push_names: bool = False       # game names in what passes through the ntfy server
+    morning_desktop: bool = False          # message on the PC
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1356,6 +1396,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import tripwire
     for key, value in tripwire.options_from(settings).items():
         setattr(settings, key, value)
+    from . import morning_report
+    for key, value in morning_report.options_from(settings).items():
+        setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
     from .stats_editor import options_from
@@ -1378,16 +1421,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
-    from . import store_pictures
+    from . import idle_review, store_pictures
+    for key, value in idle_review.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in (*pictures.options_from(settings).items(), *store_pictures.options_from(settings).items()):
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, rank_hunter
-    for key, value in (*rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import family, licence, limit_watch, rank_hunter, stop_all
+    for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

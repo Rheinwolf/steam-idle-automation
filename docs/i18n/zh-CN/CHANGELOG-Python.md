@@ -10,6 +10,38 @@
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
+## [4.4.3] – 2026-12-23
+
+### 修复 – Qt
+- **新窗口（Qt）卡住的次数大大减少：** 窗口绘制时，后台工作会让路。
+- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### 新增 – 年度回顾
+- **你电脑的人事档案:** 统计页面上的 *年度回顾* 按钮会打开一份五页的档案：考勤卡、班次、任务、表彰、推荐信。每一页都可以保存为图片。
+- **只展示有据可查的内容:** 只统计已记录的运行和 Steam 的成就解锁时间，不做任何估算，并注明数据从哪一天开始。首次启动时，会从程序自己的日志中读取更早的运行。如果有多个 Steam 账户则跳过，因为日志中没有写明运行属于谁。
+- **六个选项:** 例如列表中的游戏数量、隐藏游戏名称，或用平实的句子代替幽默。
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
 ## [4.3.8] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

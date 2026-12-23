@@ -10,6 +10,38 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
+## [4.4.3] – 2026-12-23
+
+### Naprawiono – Qt
+- **Nowe okno (Qt) zawiesza się znacznie rzadziej:** praca w tle ustępuje miejsca, gdy okno się rysuje.
+- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nowość – Podsumowanie roku
+- **Akta osobowe Twojego komputera:** przycisk *Podsumowanie roku* na stronie statystyk otwiera teczkę z pięcioma kartami: Karta pracy, Zmiany, Zadania, Pochwały, Opinia. Każdą kartę można zapisać jako obrazek.
+- **Tylko to, co potwierdzone:** liczy zapisane sesje i czasy odblokowania ze Steam, niczego nie szacuje i podaje, od którego dnia są dane. Przy pierwszym uruchomieniu odczytuje starsze sesje z własnego dziennika programu. Przy kilku kontach Steam pomija to, bo dziennik nie mówi, czyja była sesja.
+- **Sześć opcji:** na przykład liczba gier na liście, ukrywanie nazw gier albo rzeczowe zdania zamiast przymrużenia oka.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -41,6 +41,13 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - If the waiting game is idling itself, it uses its own place.
 - All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
 
+## You start a 33rd game yourself (4.4.2)
+
+- **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.
+- **Make room (optional):** if you like, the idle game furthest from its target steps aside. It keeps its hours and goes on as soon as you close your game. Which game goes, from how many games on, how soon and how often you are told: all adjustable.
+- Steam counts at most 32 games at once, so your own game may get no playtime. Windows can hold messages back while a full-screen game runs; you then find them in the notification center.
+- “Pause while I play a game myself” is on: all idle games pause then anyway.
+
 ## Games from the Steam family (4.1.2)
 
 - **See whose game it is:** games your Steam family lends you now appear in the library with their owner. A table shows who owns, shares and borrows how much, and which of your games the family cannot play and why.
@@ -70,6 +77,12 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.
 - **Exclusion list:** anti-cheat games are never started.
 - Steam allows 32 games at once per account; the program never goes beyond that.
+
+## One button stops everything (4.4.0)
+
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
 
 ## 🏆 Rank hunter (4.3.8)
 

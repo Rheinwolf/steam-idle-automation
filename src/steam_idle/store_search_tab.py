@@ -533,6 +533,8 @@ class StoreSearchTabMixin:
             return
         stop = self._ss_facts_stop = [False]
         self._ss_facts_btn.configure(text=t("xt_stop"))
+        self._stop_tools["store-facts"] = (lambda: stop.__setitem__(0, True),
+                                           lambda: self._ss_facts_stop is stop)     # v4.4.0
 
         def moved(done: int, total: int) -> None:
             self.events.put(("call", lambda: self._ss_status.set(t("fx_loading", done=done, total=total))))

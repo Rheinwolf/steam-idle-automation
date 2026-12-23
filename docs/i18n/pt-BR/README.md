@@ -312,6 +312,11 @@ steam-idle serve playtime
 | 4.3.6 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
 | 4.3.7 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
 | 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
+| 4.3.9 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
+| 4.4.0 | Um botão para tudo, um segundo também fecha o programa de verdade | ✅ |
+| 4.4.1 | Retrospectiva do ano: a ficha funcional do seu PC com horas, turnos e carta de referência, só com dados registrados | ✅ |
+| 4.4.2 | Aviso quando você mesmo inicia um 33º jogo; um jogo em idle pode ceder a vaga | ✅ |
+| 4.4.3 | O login da Steam se renova a tempo; se expirar, só o Free Packages espera | ✅ |
 | 4.4.4 | Caçador de ranking também na janela clássica, um único tempo de jogo total em todo lugar, o limite do Steam explicado no seu idioma | ✅ |
 
 ## Comunidade

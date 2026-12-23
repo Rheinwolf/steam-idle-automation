@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, phone_push, play_detect
-from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
+from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -157,6 +157,10 @@ def share_note(t: Tr, s: Settings) -> str:
     return slot_share.note(t, s)[0]
 
 
+def limit_note(t: Tr, s: Settings) -> str:
+    return t("lw_pause_note") if s.limit_watch and s.pause_when_playing else ""
+
+
 def share_warn(s: Settings) -> bool:
     return slot_share.note(lambda key, **_kw: key, s)[1]
 
@@ -280,6 +284,11 @@ def _extra(key: str, label: str, step: float = 1) -> Field:
     return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
 
 
+def _limit(key: str, label: str, step: float = 1) -> Field:
+    return number(key, *limit_watch.LIMITS[key], step, label, needs=on("limit_watch"),
+                  digits=0 if isinstance(limit_watch.DEFAULTS[key], int) else 1)
+
+
 def _rank(key: str, step: float = 1, **kw) -> Field:
     return number(key, *rh.LIMITS[key], step, **kw)
 
@@ -380,6 +389,24 @@ GROUPS: tuple[Group, ...] = (
             switch("event_phone", "ev_phone"),
         ), advanced=True),
     )),
+    Group("morning", "mr_title", "MAIL", (
+        Section(items=(
+            switch("morning_enabled", "mr_enabled"),
+            *(number(key, *morning_report.LIMITS[key][1:], label=key.replace("morning_", "mr_"), needs=on("morning_enabled"))
+              for key in ("morning_hour", "morning_minute")),
+            Part("morning", ("mr_preview",)),
+        ), hint="mr_hint"),
+        Section(items=(
+            Field("morning_parts", MULTI, "mr_parts", choices=_pairs("mr_part_", morning_report.PARTS)),
+            number("morning_top", *morning_report.LIMITS["morning_top"][1:], label="mr_top"),
+            Field("morning_days", MULTI, "mr_days", choices=tuple((d, f"mr_day_{d}") for d in morning_report.DAYS)),
+            number("morning_late_hours", *morning_report.LIMITS["morning_late_hours"][1:], label="mr_late_hours"),
+            switch("morning_skip_empty", "mr_skip_empty"),
+            switch("morning_phone", "mr_phone"),
+            switch("morning_push_names", "mr_push_names", needs=on("morning_phone")),
+            switch("morning_desktop", "mr_desktop"),
+        ), advanced=True),
+    )),
     Group("run", "view_playtime", "PLAY", (
         Section(items=(
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
@@ -390,6 +417,9 @@ GROUPS: tuple[Group, ...] = (
             choice("playtime_order", _PT_ORDER, "achievements_order"),
             switch("watch_for_new_games"),
             switch("pause_when_playing"),
+            switch("limit_watch", "lw_on", hint="lw_on_hint"),
+            choice("limit_watch_action", _pairs("lw_action_", limit_watch.ACTIONS), "lw_action", needs=on("limit_watch")),
+            Note(limit_note),
         )),
         Section("share_title", (
             switch("slot_share", "share_on"),
@@ -438,6 +468,16 @@ GROUPS: tuple[Group, ...] = (
             _share("slot_share_slow_max", "share_slow_max"),
             _share("slot_share_slow_minutes", "share_slow_minutes", 5),
         ), title="share_title", advanced=True),
+        Section(items=(
+            choice("limit_watch_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick",
+                   needs=lambda s: s.limit_watch and s.limit_watch_action == limit_watch.ACTION_ROOM),
+            _limit("limit_watch_total", "lw_total"),
+            _limit("limit_watch_after_seconds", "lw_after", 5),
+            _limit("limit_watch_repeat_minutes", "lw_repeat", 5),
+            _limit("limit_watch_seconds", "lw_seconds"),
+            switch("limit_watch_desktop", "lw_desktop", needs=on("limit_watch")),
+            switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
+        ), title="lw_title", advanced=True),
         Section(items=(
             Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
             Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
@@ -608,11 +648,37 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
+            choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
+            number("stop_all_hold_minutes", *stop_all.LIMITS["stop_all_hold_minutes"], 5, "stopall_hold_time",
+                   when=lambda s: s.stop_all_hold == "minutes"),
+        ), "stopall_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_ask_label"),
+            Field("stop_all_parts", MULTI, "stopall_parts", choices=_pairs("stopall_part_", stop_all.PARTS)),
+            choice("stop_quit_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_quit_ask_label"),
+            number("stop_quit_wait_seconds", *stop_all.LIMITS["stop_quit_wait_seconds"], 5, "stopall_wait"),
+            switch("stop_quit_resume", "stopall_quit_resume"),
+            switch("stop_quit_server", "stopall_quit_server"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
         ), "steam_installed_hint", advanced=True),
         Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
+    )),
+    Group("review", "rv_button", "CALENDAR", (
+        Section(items=(
+            number("review_top", *idle_review.TOP_LIMITS, label="rv_set_top"),
+            switch("review_names", "rv_set_names"),
+            switch("review_humor", "rv_set_humor"),
+            switch("review_remind", "rv_set_remind"),
+        ), hint="rv_set_hint"),
+        Section(items=(
+            switch("review_ach_runs", "rv_set_ach"),
+            switch("review_animate", "rv_set_animate"),
+        ), advanced=True),
     )),
     Group("updates", "set_updates", "UPDATE", (
         Section(items=(
@@ -862,8 +928,8 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire")),
-    ("set_area_library", ("library", "folders", "cache", "editor")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
+    ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "ai", "cli")),
 )

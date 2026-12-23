@@ -37,10 +37,25 @@
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
+| `stop_all_buttons` | `both` | 창의 버튼 (4.4.0): `both` = 둘 다(권장) / `stop` = "모두 중지"만 / `quit` = "모두 중지하고 종료"만 / `none` = 없음(시계 옆 메뉴에는 남음) |
+| `stop_all_hold` | `manual` | 이후 자동 시작: `manual` = 내가 시작할 때까지 쉬기(권장) / `minutes` = 정해진 시간 동안 쉬기 / `none` = 바로 허용(일정이 다시 시작할 수 있음) |
+| `stop_all_hold_minutes` | 60 | 쉬는 시간(분) |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | "모두 중지"가 멈추는 것: `playtime` = 플레이 시간 / `achievements` = 도전 과제 / `free` = Free Packages / `cards` = 트레이딩 카드 / `tools` = 장터, 키, 라이선스 정리 / `events` = 이벤트 도우미 / `pictures` = 상점 이미지 불러오기 / `scans` = 검색(카탈로그, 무료 목록, 가격, 찜 목록) |
+| `stop_all_ask` | `never` | 중지 전에 묻기: `never` = 묻지 않음, 한 번 클릭으로 충분(권장) / `running` = 무언가 실행 중일 때만 / `always` = 항상 |
+| `stop_quit_ask` | `never` | 중지하고 종료하기 전에 묻기: `never` = 묻지 않음, 한 번 클릭으로 충분(권장) / `running` = 무언가 실행 중일 때만 / `always` = 항상 |
+| `stop_quit_wait_seconds` | 15 | 게임이 정상 종료될 때까지 기다리는 초 |
+| `stop_quit_resume` | 켬 | 다음 자동 시작 때 실행 중이던 것을 이어서 하기 |
+| `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
+| `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |
+| `review_humor` | 켜짐 | 연간 결산: 유머가 담긴 추천서 (Python, 4.4.1) |
+| `review_animate` | 켜짐 | 연간 결산: 페이지와 도장 움직임 (Python, 4.4.1) |
+| `review_remind` | 켜짐 | 연간 결산: 새해 무렵에 알림 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
@@ -133,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `licence_check` / `licence_retry_days` | 켜짐 / 7 | 라이선스가 없는 게임 제외 / Steam에 다시 물을 때까지 (일) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
+| `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
+| `limit_watch_action` | `tell` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |
+| `limit_watch_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
+| `limit_watch_total` | 32 | 이 게임 수를 넘으면 가득 찬 것으로 봄 (1–32) |
+| `limit_watch_seconds` | 5 | 확인 간격 (초) |
+| `limit_watch_after_seconds` | 0 | 내 게임이 이만큼 실행된 뒤에만 (초) |
+| `limit_watch_repeat_minutes` | 0 | 다시 알림 간격 (분, 0 = 게임당 한 번) |
+| `limit_watch_desktop` | 켜짐 | 이 PC에 알림 |
+| `limit_watch_phone` | 켜짐 | 휴대폰 앱에 알림 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
@@ -299,6 +323,15 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |
+| `morning_late_hours` | 6 | PC가 꺼져 있었다면 몇 시간 뒤까지 보낼지 (0 = 정시에만) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 보고서 내용: `hours` = 플레이 시간, `games` = 시간이 가장 많이 늘어난 게임, `free` = 새 무료 게임, `ach` = 새 도전 과제, `errors` = 오류, `now` = 지금 실행 중인 항목, `total` = 총 플레이 시간, `joke` = 마무리 한마디 |
+| `morning_top` | 3 | 한 줄에 표시할 최대 이름 수 |
+| `morning_skip_empty` | 꺼짐 | 아무 일도 없었으면 보내지 않기 |
+| `morning_phone` / `morning_desktop` | 켜짐 / 꺼짐 | 휴대폰으로 알림 / 이 PC에서 알림 |
+| `morning_push_names` | 꺼짐 | 외부 푸시 서버(ntfy)로도 게임 이름 보내기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

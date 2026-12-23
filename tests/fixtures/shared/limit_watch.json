@@ -1,0 +1,492 @@
+{
+ "defaults": {
+  "limit_watch": true,
+  "limit_watch_action": "tell",
+  "limit_watch_pick": "most_left",
+  "limit_watch_total": 32,
+  "limit_watch_seconds": 5.0,
+  "limit_watch_after_seconds": 0.0,
+  "limit_watch_repeat_minutes": 0.0,
+  "limit_watch_desktop": true,
+  "limit_watch_phone": true
+ },
+ "normalized": [
+  [
+   {},
+   {
+    "limit_watch": true,
+    "limit_watch_action": "tell",
+    "limit_watch_pick": "most_left",
+    "limit_watch_total": 32,
+    "limit_watch_seconds": 5.0,
+    "limit_watch_after_seconds": 0.0,
+    "limit_watch_repeat_minutes": 0.0,
+    "limit_watch_desktop": true,
+    "limit_watch_phone": true
+   }
+  ],
+  [
+   {
+    "limit_watch": "yes",
+    "limit_watch_action": "boom",
+    "limit_watch_pick": "newest",
+    "limit_watch_total": 99,
+    "limit_watch_seconds": 0,
+    "limit_watch_repeat_minutes": "x"
+   },
+   {
+    "limit_watch": true,
+    "limit_watch_action": "tell",
+    "limit_watch_pick": "newest",
+    "limit_watch_total": 32,
+    "limit_watch_seconds": 2.0,
+    "limit_watch_after_seconds": 0.0,
+    "limit_watch_repeat_minutes": 0.0,
+    "limit_watch_desktop": true,
+    "limit_watch_phone": true
+   }
+  ],
+  [
+   {
+    "limit_watch": false,
+    "limit_watch_action": "room",
+    "limit_watch_total": 0,
+    "limit_watch_after_seconds": 30,
+    "limit_watch_desktop": false,
+    "limit_watch_phone": null
+   },
+   {
+    "limit_watch": false,
+    "limit_watch_action": "room",
+    "limit_watch_pick": "most_left",
+    "limit_watch_total": 1,
+    "limit_watch_seconds": 5.0,
+    "limit_watch_after_seconds": 30.0,
+    "limit_watch_repeat_minutes": 0.0,
+    "limit_watch_desktop": false,
+    "limit_watch_phone": true
+   }
+  ],
+  [
+   {
+    "limit_watch_total": 30.9,
+    "limit_watch_seconds": 7.5,
+    "limit_watch_repeat_minutes": 5000
+   },
+   {
+    "limit_watch": true,
+    "limit_watch_action": "tell",
+    "limit_watch_pick": "most_left",
+    "limit_watch_total": 30,
+    "limit_watch_seconds": 7.5,
+    "limit_watch_after_seconds": 0.0,
+    "limit_watch_repeat_minutes": 1440.0,
+    "limit_watch_desktop": true,
+    "limit_watch_phone": true
+   }
+  ]
+ ],
+ "looks": [
+  {
+   "name": "the 33rd game is reported once",
+   "options": {},
+   "steps": [
+    {
+     "now": 0,
+     "playing": [],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 5,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    },
+    {
+     "now": 10,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 600,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "31 idle games leave room for one",
+   "options": {},
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 31,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 5,
+     "playing": [
+      570,
+      440
+     ],
+     "ours": 31,
+     "tell": [
+      440,
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "nothing idles, nothing to report",
+   "options": {
+    "limit_watch_total": 1
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570,
+      440
+     ],
+     "ours": 0,
+     "tell": [],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "places fill up while the game runs",
+   "options": {},
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 20,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 5,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "one missing look is not the end, two are",
+   "options": {},
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    },
+    {
+     "now": 5,
+     "playing": [],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 10,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 15,
+     "playing": [],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 20,
+     "playing": [],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 25,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "only after a while",
+   "options": {
+    "limit_watch_after_seconds": 60
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 59,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 60,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "right before the pause there is no waiting",
+   "options": {
+    "limit_watch_after_seconds": 60
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "pausing": true,
+     "at_once": true,
+     "tell": [
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "tell again",
+   "options": {
+    "limit_watch_repeat_minutes": 10
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    },
+    {
+     "now": 599,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 600,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 32
+    },
+    {
+     "now": 601,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "games make room and get it back",
+   "options": {
+    "limit_watch_action": "room"
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "tell": [
+      570
+     ],
+     "places": 31
+    },
+    {
+     "now": 5,
+     "playing": [
+      570
+     ],
+     "ours": 31,
+     "tell": [],
+     "places": 31
+    },
+    {
+     "now": 10,
+     "playing": [
+      570,
+      440
+     ],
+     "ours": 31,
+     "tell": [
+      440
+     ],
+     "places": 30
+    },
+    {
+     "now": 15,
+     "playing": [],
+     "ours": 30,
+     "tell": [],
+     "places": 30
+    },
+    {
+     "now": 20,
+     "playing": [],
+     "ours": 30,
+     "tell": [],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "no room needed when idling pauses anyway",
+   "options": {
+    "limit_watch_action": "room"
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570
+     ],
+     "ours": 32,
+     "pausing": true,
+     "tell": [
+      570
+     ],
+     "places": 32
+    }
+   ]
+  },
+  {
+   "name": "a lower limit of your own",
+   "options": {
+    "limit_watch_action": "room",
+    "limit_watch_total": 25
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [],
+     "ours": 25,
+     "tell": [],
+     "places": 32
+    },
+    {
+     "now": 5,
+     "playing": [
+      570
+     ],
+     "ours": 25,
+     "tell": [
+      570
+     ],
+     "places": 24
+    }
+   ]
+  },
+  {
+   "name": "at least one place stays",
+   "options": {
+    "limit_watch_action": "room",
+    "limit_watch_total": 1
+   },
+   "steps": [
+    {
+     "now": 0,
+     "playing": [
+      570,
+      440
+     ],
+     "ours": 1,
+     "tell": [
+      440,
+      570
+     ],
+     "places": 1
+    }
+   ]
+  }
+ ]
+}
