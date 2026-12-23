@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.9] – 2026-12-24
+
+### Neu – Handy-Fernbedienung unterwegs, ohne VPN
+- **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
+- **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
+- **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Bisher wurde das Postfach mit Cloudflares Software auf einem Rechner getestet, noch nicht mit einem echten Konto und einem Handy im Mobilfunknetz.
+
 ## [4.5.8] – 2026-12-23
 
 ### Neu – Alten Datenordner verbinden, wie eine Steam-Bibliothek

@@ -348,6 +348,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_port` | 8765 | port |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
+| `remote_relay` (4.5.9) | off | Reach this PC on the road through my mailbox |
+| `remote_relay_url` | – | Address of the mailbox |
+| `remote_relay_access` / `remote_relay_key` | – | The two keys of the mailbox, stored encrypted |
+| `remote_relay_actions` | on | Control on the road too (off: only look) |
+| `remote_relay_login` | on | Steam sign-in on the road too |
+| `remote_relay_log` | on | Show the log on the road too |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
 | `push_topic` | – | Private channel (keep it secret like a password) |

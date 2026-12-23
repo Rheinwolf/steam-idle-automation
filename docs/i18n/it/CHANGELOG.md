@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.9] – 2026-12-24
+
+### Aggiunto – Telecomando dal telefono fuori casa, senza VPN
+- **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.
+- **Nessuno legge:** ogni messaggio viene sigillato con AES-256 prima di lasciare il PC o il telefono. Cloudflare trasporta solo buste chiuse. Nel router non si apre nessuna porta e decidi tu se fuori casa il telefono può comandare, accedere a Steam e vedere il registro, oppure solo guardare.
+- **Buono a sapersi:** è spento finché non lo configuri e ognuno usa il proprio account. Tailscale funziona ancora, ora con i passaggi e un controllo che dice cosa manca. Finora la cassetta è stata provata con il software di Cloudflare su un computer, non ancora con un account vero e un telefono in rete mobile.
+
 ## [4.5.8] – 2026-12-23
 
 ### Aggiunto – Collegare la vecchia cartella dei dati, come una libreria di Steam

@@ -11,8 +11,8 @@ pair_port	포트
 pair_code	페어링 코드
 pair_connect	연결
 pair_checking	확인 중…
-pair_tailscale	외출 중인가요? PC와 휴대폰에 Tailscale을 설치하고 PC의 100.x 주소를 사용하세요.
-err_offline	PC에 연결할 수 없습니다. 켜져 있고 같은 네트워크(또는 Tailscale)에 있나요?
+pair_tailscale	밖에서 쓰려면 먼저 집에서 페어링한 뒤 PC 설정에서 "밖에서 쓰는 휴대폰 리모컨(VPN 없이)"을(를) 설정하세요. 또는 두 기기에 Tailscale을 설치하고 PC의 100.x 주소를 사용하세요.
+err_offline	PC에 연결할 수 없습니다. 켜져 있고 같은 네트워크에 있나요? 밖에서는 우편함이나 Tailscale이 필요합니다.
 err_auth	페어링 코드가 틀렸습니다. PC를 다시 페어링하세요.
 err_locked	틀린 코드가 너무 많습니다. 1분 후 다시 시도하세요.
 err_api	이 PC는 더 새로운 리모컨 버전을 사용합니다. 앱을 업데이트하세요.
@@ -343,3 +343,16 @@ say_game	%1$s에서 게임 열기
 lv_stop	모두 중지
 in_start	시작
 in_stop	중지
+road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
+road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
+road_auto	알아서 선택(권장)
+road_home	직접 연결만(집 네트워크 또는 VPN)
+road_only	우편함을 통해서만
+road_none	PC에서 아직 설정되지 않음: 설정 → "밖에서 쓰는 휴대폰 리모컨".
+road_ready	이 휴대폰은 길을 알고 있으니 집을 나서도 됩니다.
+road_direct	직접 연결되었습니다.
+road_relay	우편함을 통해 연결되었습니다.
+road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼져 있거나 인터넷이 없습니다.
+road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
+road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
+road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.

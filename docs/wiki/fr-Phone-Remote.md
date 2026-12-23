@@ -122,6 +122,21 @@ Un plugin pour [Decky Loader](https://decky.xyz/) affiche l'état de l'idle en m
 
 ## En déplacement
 
+### Télécommande en déplacement (sans VPN) (4.5.9)
+
+Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boîte aux lettres dans votre propre compte Cloudflare gratuit. Cloudflare ne transporte que des lettres scellées : elles sont chiffrées, et seuls ce PC et vos téléphones associés ont la clé.
+
+1. Créez un compte gratuit chez Cloudflare (ou utilisez le vôtre).
+2. Ouvrez la page du jeton. Tout y est déjà rempli : « Continue to summary », puis « Create Token », et copiez-le.
+3. Collez-le ici et lancez la configuration. Le programme utilise le jeton une seule fois et ne le garde pas.
+4. Ouvrez l'application du téléphone une fois à la maison. Elle apprend le chemin toute seule, sans nouveau QR code.
+
+- **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
+- **Personne ne lit :** chaque message est scellé en AES-256 avant de quitter le PC ou le téléphone. Cloudflare ne transporte que des enveloppes fermées. Aucun port n'est ouvert dans votre box, et vous décidez si le téléphone peut commander, se connecter à Steam et voir le journal en déplacement, ou seulement regarder.
+- **Bon à savoir :** la fonction est désactivée tant que vous ne la configurez pas, et chacun utilise son propre compte. Tailscale fonctionne toujours, désormais avec un guide et un contrôle qui dit ce qui manque. Jusqu'ici, la boîte a été testée avec le logiciel de Cloudflare sur un ordinateur, pas encore avec un vrai compte et un téléphone sur le réseau mobile.
+
+### L'autre chemin : Tailscale (VPN)
+
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.
 
 **Proton VPN & co. n'aident pas ici :** ils mènent le téléphone vers internet, pas vers vos propres appareils, et Android n'autorise qu'un VPN à la fois. Tailscale (gratuit pour un usage privé) relie vos appareils directement et de façon chiffrée.

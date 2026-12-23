@@ -51,7 +51,9 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setPrefs(AppPrefs p) async {
+    if (p.road != prefs.road) Api.forgetWays();
     prefs = p;
+    Api.roadMode = p.road;
     await _store.savePrefs(p);
     notifyListeners();
   }
@@ -65,6 +67,9 @@ class AppState extends ChangeNotifier {
   /// Statistics, rank and schedules; loaded when a page needs them.
   Map<String, dynamic>? details;
   Conn conn = Conn.connecting;
+
+  /// Why the letter box did not help either (v4.5.9), '' = not asked. A `road_…` text exists for some.
+  String roadError = '';
   ListState lists = const ListState();
   List<String> log = [];
   int _fails = 0;
@@ -96,6 +101,7 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     pcs = await _store.load();
     prefs = await _store.loadPrefs();
+    Api.roadMode = prefs.road;
     loaded = true;
     openId = prefs.startPc([for (final p in pcs) p.id]);
     notifyListeners();
@@ -116,6 +122,7 @@ class AppState extends ChangeNotifier {
     details = null;
     log = [];
     conn = Conn.connecting;
+    roadError = '';
     _fails = 0;
     lists = const ListState();
     notifyListeners();
@@ -133,12 +140,25 @@ class AppState extends ChangeNotifier {
     if (pc == null) return;
     try {
       ping = await _api(pc).ping();
+      if (ping!.canRelay && pc.encrypted) unawaited(_learnRoad(pc));
     } on TooNewError {
       conn = Conn.tooNew;
     } on ApiError {
       // try again with the next status poll
     }
     notifyListeners();
+  }
+
+  /// Whenever the PC answers: does it have a letter box for the road, and is it still the same?
+  Future<void> _learnRoad(Pc pc) async {
+    try {
+      final way = await _api(pc).road();
+      if (way == current?.relay || openId != pc.id) return;
+      await _saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(relay: () => way) : p]);
+      notifyListeners();
+    } on ApiError {
+      // next time
+    }
   }
 
   /// One poll of `GET /status` (every 3 seconds while the overview is on screen).
@@ -150,6 +170,7 @@ class AppState extends ChangeNotifier {
       if (openId != pc.id) return;
       status = s;
       conn = Conn.online;
+      roadError = '';
       _fails = 0;
       if (ping == null) unawaited(_loadPing());
       if (s.host.isNotEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app)) {
@@ -161,7 +182,8 @@ class AppState extends ChangeNotifier {
       conn = Conn.locked;
     } on CertError {
       conn = Conn.cert;
-    } on ApiError {
+    } on ApiError catch (e) {
+      roadError = e is RoadError ? e.code : '';
       _fails++;
       if (_fails >= 2 || status == null) conn = Conn.offline;
     }
@@ -314,6 +336,9 @@ class AppState extends ChangeNotifier {
     if (pc == null) return;
     try {
       log = await _api(pc).log(200);
+      notifyListeners();
+    } on ServerError catch (e) {
+      log = [e.text]; // e.g. switched off on the road
       notifyListeners();
     } on ApiError {
       // keep the old lines

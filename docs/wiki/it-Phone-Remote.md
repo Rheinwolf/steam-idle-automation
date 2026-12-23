@@ -122,6 +122,21 @@ Un plugin per [Decky Loader](https://decky.xyz/) mostra lo stato dell'idle in mo
 
 ## Fuori casa
 
+### Telecomando fuori casa (senza VPN) (4.5.9)
+
+Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta postale nel tuo account Cloudflare gratuito. Cloudflare trasporta solo lettere sigillate: sono cifrate, e la chiave ce l'hanno solo questo PC e i tuoi telefoni associati.
+
+1. Crea un account gratuito su Cloudflare (o usa quello che hai).
+2. Apri la pagina del token. È già tutto compilato: «Continue to summary», poi «Create Token», e copialo.
+3. Incollalo qui e configura. Il programma usa il token una sola volta e non lo conserva.
+4. Apri l'app del telefono una volta a casa. Impara la strada da sola, senza un nuovo codice QR.
+
+- **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.
+- **Nessuno legge:** ogni messaggio viene sigillato con AES-256 prima di lasciare il PC o il telefono. Cloudflare trasporta solo buste chiuse. Nel router non si apre nessuna porta e decidi tu se fuori casa il telefono può comandare, accedere a Steam e vedere il registro, oppure solo guardare.
+- **Buono a sapersi:** è spento finché non lo configuri e ognuno usa il proprio account. Tailscale funziona ancora, ora con i passaggi e un controllo che dice cosa manca. Finora la cassetta è stata provata con il software di Cloudflare su un computer, non ancora con un account vero e un telefono in rete mobile.
+
+### L'altra strada: Tailscale (VPN)
+
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.
 
 **Proton VPN e simili qui non aiutano:** portano il telefono su internet, non ai tuoi dispositivi, e Android consente una sola VPN alla volta. Tailscale (gratis per uso privato) collega i tuoi dispositivi direttamente e in modo cifrato.

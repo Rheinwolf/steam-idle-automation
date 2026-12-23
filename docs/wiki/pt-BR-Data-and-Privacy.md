@@ -58,6 +58,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Se você escolher push para as atualizações (4.2.8), também com o ntfy.sh: ele vê o seu endereço IP e a versão do programa. Não recebe mais nada do programa.
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
+- Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
 
 ## Segredos
 

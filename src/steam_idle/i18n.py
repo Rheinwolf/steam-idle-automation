@@ -3603,6 +3603,12 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.5.9: the phone remote on the road without a VPN, also in its own file (all 17 languages)
+from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
+
+for _lang, _texts in _RELAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
 from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
 

@@ -348,6 +348,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_port` | 8765 | Port |
 | `remote_tls` | an | Verschlüsselung |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | Zertifikat erneuern |
+| `remote_relay` (4.5.9) | off | Diesen PC unterwegs über mein Postfach erreichen |
+| `remote_relay_url` | – | Adresse des Postfachs |
+| `remote_relay_access` / `remote_relay_key` | – | Die beiden Schlüssel des Postfachs, verschlüsselt gespeichert |
+| `remote_relay_actions` | on | Auch unterwegs steuern (aus: nur schauen) |
+| `remote_relay_login` | on | Steam-Anmeldung auch unterwegs |
+| `remote_relay_log` | on | Protokoll auch unterwegs zeigen |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `notice` = Steam-Events (Sales, Sticker, Termine), `offline` = Alarm: Der PC ist nicht mehr erreichbar, `started` = Etwas wurde gestartet |
 | `push_topic` | – | Privater Kanal (geheim halten wie ein Passwort) |

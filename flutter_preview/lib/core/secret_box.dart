@@ -36,6 +36,7 @@ class SecretBox {
     'api_key', 'itad_key', 'igdb_client_secret', 'remote_token', 'remote_pair_secret', 'ai_key', 'sgdb_key', 'ladder_key',
     'free_sessionid', 'free_steam_login_secure', // v3.7.9: the Steam login cookies too
     'push_topic', 'push_token', // v4.3.1: whoever knows the channel can read along
+    'remote_relay_access', 'remote_relay_key', // v4.5.9: the letter box for the road
   ];
 
   static SecretVault? _vault;

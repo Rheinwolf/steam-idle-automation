@@ -348,6 +348,12 @@
 | `remote_port` | 8765 | ポート |
 | `remote_tls` | オン | 暗号化 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 証明書の更新 |
+| `remote_relay` (4.5.9) | off | 外出先から自分の郵便受け経由でこの PC に接続する |
+| `remote_relay_url` | – | 郵便受けのアドレス |
+| `remote_relay_access` / `remote_relay_key` | – | 郵便受けの 2 つの鍵。暗号化して保存 |
+| `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
+| `remote_relay_login` | on | 外出先でも Steam ログイン |
+| `remote_relay_log` | on | 外出先でもログを表示 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

@@ -332,6 +332,7 @@ steam-idle serve playtime
 | 4.5.6 | Przenoszenie folderów: pasek cały czas się przesuwa; okna otwierają się tam, gdzie jest program; pełna lista zmian offline | ✅ |
 | 4.5.7 | Jeden zbiór obrazków dla wszystkich okien; gry, lista życzeń, ekwipunek i ceny widoczne zaraz po starcie; wszystkie pamięci podręczne w jednej tabeli | ✅ |
 | 4.5.8 | Podłączanie starego folderu danych po nowym Windows: rozpoznany i scalony, nic nie jest nadpisywane | ✅ |
+| 4.5.9 | Pilot w telefonie poza domem bez VPN: przez skrzynkę na własnym darmowym koncie Cloudflare; Tailscale pozostaje opcją z pomocą krok po kroku | ✅ |
 
 ## Społeczność
 

@@ -122,6 +122,21 @@ Um plugin para o [Decky Loader](https://decky.xyz/) mostra o status do idle no M
 
 ## Fora de casa
 
+### Controle remoto fora de casa (sem VPN) (4.5.9)
+
+Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa postal na sua própria conta gratuita da Cloudflare. A Cloudflare só transporta cartas lacradas: elas são criptografadas, e só este PC e seus celulares pareados têm a chave.
+
+1. Crie uma conta gratuita na Cloudflare (ou use a que você tem).
+2. Abra a página do token. Tudo já está preenchido: "Continue to summary", depois "Create Token", e copie.
+3. Cole aqui e configure. O programa usa o token uma única vez e não o guarda.
+4. Abra o app do celular uma vez em casa. Ele aprende o caminho sozinho, sem novo QR code.
+
+- **Seu PC ao alcance de qualquer lugar:** o celular e o PC se encontram em uma pequena caixa postal na sua própria conta gratuita da Cloudflare. Configure uma vez com poucos cliques nas configurações, grupo do controle pelo celular. Os apps aprendem o caminho sozinhos na próxima vez que você os abrir em casa, sem novo QR code. Em casa eles continuam falando direto com o PC.
+- **Ninguém lê:** cada mensagem é lacrada com AES-256 antes de sair do PC ou do celular. A Cloudflare só transporta envelopes fechados. Nenhuma porta é aberta no roteador, e você decide se fora de casa o celular pode controlar, entrar na Steam e ver o registro, ou só olhar.
+- **Bom saber:** fica desligado até você configurar, e cada pessoa usa a própria conta. O Tailscale continua funcionando, agora com passos e uma verificação que diz o que falta. Até aqui a caixa postal foi testada com o software da Cloudflare em um computador, ainda não com uma conta real e um celular na rede móvel.
+
+### O outro caminho: Tailscale (VPN)
+
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.
 
 **Proton VPN e afins não ajudam aqui:** levam o celular à internet, não aos seus próprios aparelhos, e o Android roda só uma VPN por vez. O Tailscale (grátis para uso pessoal) conecta seus aparelhos diretamente e com criptografia.

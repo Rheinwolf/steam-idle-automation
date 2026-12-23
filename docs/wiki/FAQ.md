@@ -50,7 +50,7 @@ The Python program speaks 17: English, German, French, Spanish, Italian, Portugu
 | Window freezes on *Check for updates* (Python, 3.6.8–3.8.6) | Fixed in 3.8.7. Install 3.8.7 once with the Windows Setup from the release page (not via the update window). |
 | Steam-profile check starts over at my library again and again | Fixed in 3.8.9: answers stay fresh for at least 7 days. *Themes & Settings → Cache & Steam catalog* ③ shows both stages. |
 | "App details" cache has only a few dozen entries | Normal: it fills only on demand when claiming free packages, for apps the Steam catalog cannot answer. |
-| Phone can't connect | Same Wi-Fi? Firewall allowed? Remote turned on? Right address (not 127.0.0.1)? On the road: Tailscale. |
+| Phone can't connect | Same Wi-Fi? Firewall allowed? Remote turned on? Right address (not 127.0.0.1)? On the road: *Phone remote on the road (without a VPN)* / Tailscale. |
 | Browser warns about certificate | Expected (self-made certificate). Continue once. |
 | Defender / SmartScreen / antivirus warns ("Trojan", "Wacatac") | A false alarm: the program is not code-signed and packed with PyInstaller. Download only from the official Releases page and compare the SHA-256 shown there. Then *Allow* it in Windows Security and report it at [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: "app is damaged" | `xattr -cr /Applications/SteamIdleAutomation.app` |

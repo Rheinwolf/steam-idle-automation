@@ -11,8 +11,8 @@ pair_port	Port
 pair_code	Kod parowania
 pair_connect	Połącz
 pair_checking	Sprawdzanie…
-pair_tailscale	Poza domem? Zainstaluj Tailscale na komputerze i telefonie i użyj adresu 100.x komputera.
-err_offline	Komputer nieosiągalny. Czy jest włączony i w tej samej sieci (lub w Tailscale)?
+pair_tailscale	Poza domem? Najpierw sparuj w domu, a potem skonfiguruj „Pilot w telefonie poza domem (bez VPN)” w ustawieniach komputera. Albo zainstaluj Tailscale na obu urządzeniach i użyj adresu 100.x komputera.
+err_offline	Komputer nieosiągalny. Czy jest włączony i w tej samej sieci? Poza domem potrzebna jest skrzynka lub Tailscale.
 err_auth	Zły kod parowania. Sparuj komputer ponownie.
 err_locked	Za dużo błędnych kodów. Poczekaj minutę i spróbuj ponownie.
 err_api	Ten komputer używa nowszej wersji pilota. Zaktualizuj tę aplikację.
@@ -343,3 +343,16 @@ say_game	Otwórz grę w %1$s
 lv_stop	Zatrzymaj wszystko
 in_start	Start
 in_stop	Stop
+road_title	Pilot w telefonie poza domem (bez VPN)
+road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
+road_auto	Wybieraj samodzielnie (zalecane)
+road_home	Tylko bezpośrednio (sieć domowa lub VPN)
+road_only	Tylko przez skrzynkę
+road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
+road_ready	Ten telefon zna drogę i może wyjść z domu.
+road_direct	Połączono bezpośrednio.
+road_relay	Połączono przez Twoją skrzynkę.
+road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
+road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
+road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
+road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.

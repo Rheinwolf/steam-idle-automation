@@ -348,6 +348,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_port` | 8765 | porta |
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
+| `remote_relay` (4.5.9) | off | Raggiungere questo PC fuori casa tramite la mia cassetta postale |
+| `remote_relay_url` | – | Indirizzo della cassetta postale |
+| `remote_relay_access` / `remote_relay_key` | – | Le due chiavi della cassetta postale, salvate cifrate |
+| `remote_relay_actions` | on | Comandare anche fuori casa (disattivato: solo guardare) |
+| `remote_relay_login` | on | Accesso a Steam anche fuori casa |
+| `remote_relay_log` | on | Mostrare il registro anche fuori casa |
 | `push_enabled` (4.3.1) | no | Invia messaggi al telefono |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `notice` = Eventi di Steam (saldi, adesivi, date), `offline` = Allarme: il PC non è più raggiungibile, `started` = È stato avviato qualcosa |
 | `push_topic` | – | Canale privato (tienilo segreto come una password) |

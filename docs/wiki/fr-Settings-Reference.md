@@ -348,6 +348,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_port` | 8765 | port |
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
+| `remote_relay` (4.5.9) | off | Accéder à ce PC en déplacement par ma boîte aux lettres |
+| `remote_relay_url` | – | Adresse de la boîte aux lettres |
+| `remote_relay_access` / `remote_relay_key` | – | Les deux clés de la boîte aux lettres, stockées chiffrées |
+| `remote_relay_actions` | on | Commander aussi en déplacement (désactivé : regarder seulement) |
+| `remote_relay_login` | on | Connexion à Steam aussi en déplacement |
+| `remote_relay_log` | on | Afficher le journal aussi en déplacement |
 | `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
 | `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |

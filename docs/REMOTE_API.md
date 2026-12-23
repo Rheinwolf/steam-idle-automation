@@ -26,7 +26,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
-- On the road use **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
+- On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
 - Every `/api/v1/*` call except `ping` and `cert` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
 - After **10 wrong codes** from one address, that address gets `429` for **60 seconds**.
 - CORS: `/api/` answers `OPTIONS` preflights and sends `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Headers: Authorization, Content-Type`, `Access-Control-Allow-Methods: GET, POST, OPTIONS`. (The code is still required; CORS only lets a client from another origin ask.)
@@ -270,3 +270,44 @@ Capability `discover`. Used by the phone app when a paired PC stops answering (a
 3. The phone compares `id` with the one it computes from its own secret and switches to the sender's address. Certificate pinning and the one-time code still apply, so a fake answer leads nowhere.
 
 iOS needs the multicast entitlement for broadcasts; sideloaded apps may not have it, so there the user types the new address.
+
+## On the road: the mailbox (4.5.9)
+
+PC and phones meet at a small relay in the user's **own** Cloudflare account: a Worker with one SQLite Durable Object, one Worker per PC (`src/steam_idle/relay_worker.js`). It passes sealed letters on and keeps none. Both PC programs and both phone apps use the same format; `tests/fixtures/shared/relay_vectors.json` holds the shared test cases.
+
+### `GET /api/v1/relay`
+
+How a phone learns the way. It asks at home, over the encrypted line only; the capability `relay` in `ping` says that the PC knows this call.
+
+```json
+{ "enabled": true, "encrypted": true, "url": "https://steam-idle-relay-ab12c.example.workers.dev", "access": "<43 chars>", "key": "<43 chars>" }
+```
+
+`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is `base64url(HMAC-SHA256(PC key, "sia-relay-phone-v1"))`.
+
+### The mailbox
+
+| Call | Who | Meaning |
+| --- | --- | --- |
+| `GET /pc` | PC | WebSocket; text `ping` is answered with `pong`. A new PC connection replaces the old one (close code `4001`) |
+| `POST /call` | phone | one letter in the body, the PC's letter as the answer |
+| `GET /health` | both | is the PC connected? |
+
+All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
+
+### The letter
+
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. The pairing secret never travels through the mailbox: a phone that was not paired at home cannot make a valid letter.
+
+```json
+{ "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }
+{ "v": 1, "t": 1766500001, "s": 200, "b": { "ok": true } }
+```
+
+`t` may differ by 120 seconds. Special statuses: `408` the clock is off (set it by the answer's `t`, send once more), `409` this letter was used before, `403` switched off on the road (`remote_relay_actions`, `_login`, `_log`).
+
+### Which way a phone takes
+
+1. The way that worked last counts for 60 seconds.
+2. Otherwise it knocks at the PC directly (`ping`, 2.5 s). If the PC answers, the call goes directly, else through the mailbox. While the mailbox is in use, the app looks for the direct way in the background.
+3. A `GET` that fails directly is asked again through the mailbox. A `POST` is **never** sent twice.

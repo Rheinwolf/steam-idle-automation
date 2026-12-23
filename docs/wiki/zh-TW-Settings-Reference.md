@@ -348,6 +348,12 @@
 | `remote_port` | 8765 | 埠 |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
+| `remote_relay` (4.5.9) | off | 外出時透過我的信箱連線到這台電腦 |
+| `remote_relay_url` | – | 信箱位址 |
+| `remote_relay_access` / `remote_relay_key` | – | 信箱的兩把金鑰，加密儲存 |
+| `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
+| `remote_relay_login` | on | 外出時也可登入 Steam |
+| `remote_relay_log` | on | 外出時也顯示記錄 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |

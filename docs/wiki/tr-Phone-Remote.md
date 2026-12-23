@@ -122,6 +122,21 @@ Free Packages yeni bir giriş istediğinde telefon uygulamasında tek dokunuş r
 
 ## Yolda
 
+### Dışarıdayken telefon kumandası (VPN olmadan) (4.5.9)
+
+Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabınızdaki bir posta kutusunda buluşur. Cloudflare yalnızca mühürlü mektuplar taşır: şifrelidirler ve anahtar yalnızca bu bilgisayarda ve eşleştirilmiş telefonlarınızdadır.
+
+1. Cloudflare'de ücretsiz bir hesap açın (ya da mevcut hesabınızı kullanın).
+2. Belirteç sayfasını açın. Her şey zaten doldurulmuştur: "Continue to summary", ardından "Create Token" ve kopyalayın.
+3. Buraya yapıştırıp kurun. Program belirteci bir kez kullanır ve saklamaz.
+4. Telefon uygulamasını evde bir kez açın. Yolu kendiliğinden öğrenir, yeni QR kodu gerekmez.
+
+- **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
+- **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
+- **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Posta kutusu şimdiye kadar bir bilgisayarda Cloudflare'in yazılımıyla denendi, henüz gerçek bir hesap ve mobil verideki bir telefonla denenmedi.
+
+### Diğer yol: Tailscale (VPN)
+
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.
 
 **Proton VPN ve benzerleri burada işe yaramaz:** telefonu kendi cihazlarınıza değil internete götürürler ve Android aynı anda yalnızca bir VPN çalıştırır. Tailscale (kişisel kullanım için ücretsiz) kendi cihazlarınızı doğrudan ve şifreli bağlar.

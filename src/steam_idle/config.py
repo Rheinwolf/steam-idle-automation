@@ -969,6 +969,14 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.5.9 phone remote on the road through a mailbox in the user's own Cloudflare account (see remote_relay.py)
+    remote_relay: bool = False             # needs remote_enabled and remote_tls
+    remote_relay_url: str = ""             # https://steam-idle-relay-….workers.dev, filled in by the setup
+    remote_relay_access: str = ""          # this PC's key to the mailbox (stored encrypted)
+    remote_relay_key: str = ""             # seals the letters, Cloudflare never sees it (stored encrypted)
+    remote_relay_actions: bool = True      # off: on the road the phone may only look
+    remote_relay_login: bool = True        # Steam sign-in on the road too
+    remote_relay_log: bool = True          # show the log on the road too
     # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
     phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
     phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
@@ -1444,8 +1452,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper, phone_push
-    for key, value in phone_push.options_from(settings).items():
+    from . import event_helper, phone_push, remote_relay
+    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)

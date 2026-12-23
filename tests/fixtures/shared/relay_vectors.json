@@ -1,0 +1,31 @@
+{
+  "_": "Sealed letters of the phone remote on the road (v4.5.9): Python, Dart and Swift must agree",
+  "key": "AQgPFh0kKzI5QEdOVVxjanF4f4aNlJuiqbC3vsXM09o",
+  "access_pc": "Y2pxeH-GjZSboqmwt77FzNPa4ejv9v0ECxIZICcuNTw",
+  "pair_secret": "Kopplung-ü-123",
+  "access": "FHtfa1TQExFu38Ai8vxKcGdhvxaqFdniYQnD4p4-K7k",
+  "up": "10305fc9501add6b54d94579f3fe6ef285bfe11498b298c5418e1fa4f2ef707f",
+  "down": "7db62ce4134dab2ea179d0e9533fe0984f1c53377082a7a3355dbcbc1538425b",
+  "ask": {
+    "v": 1,
+    "t": 1800000000,
+    "m": "POST",
+    "p": "/api/v1/action",
+    "b": {
+      "action": "idle_start"
+    }
+  },
+  "ask_nonce": "000102030405060708090a0b",
+  "ask_letter": "01000102030405060708090a0bf126a49334d93888cf0acf4a4b6d65c4c7fc523231869dba227c6fe4fe002fe848e959f2899ae5ed6b516d339a130cb2eb808e349bd0ca7cc4c926ee9db1d4ed0edb9e3755c2fd706d30d3f8a561851818b506ae610f862a222fc8d0001ee3c8ced2",
+  "answer": {
+    "v": 1,
+    "t": 1800000001,
+    "s": 200,
+    "b": {
+      "ok": true,
+      "message": "läuft"
+    }
+  },
+  "answer_nonce": "0b0a09080706050403020100",
+  "answer_letter": "010b0a09080706050403020100aae86aaadc3730d02e6bbf47ef282034ad97c821533ab4a96ed7af9d051164aeaedd319136b18a2334e7d1003c9789856c216a38b04386cedb95141baf531bdf9f093fcc3522c3a2770acafba17b11abc2"
+}

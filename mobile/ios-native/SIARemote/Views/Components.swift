@@ -356,10 +356,18 @@ struct Toast: View {
 struct ConnBanner: View {
     @Environment(\.design) private var d
     var conn: Conn
+    /// Why the letter box did not help either (v4.5.9).
+    var road = ""
     var body: some View {
         let key: String? = {
             switch conn {
-            case .offline: return "offline_banner"; case .auth: return "err_auth"; case .locked: return "err_locked"
+            case .offline:
+                switch road {
+                case "offline", "silent": return "road_offline"
+                case "key", "limit", "gone": return "road_\(road)"
+                default: return "offline_banner"
+                }
+            case .auth: return "err_auth"; case .locked: return "err_locked"
             case .tooNew: return "err_api"; case .cert: return "conn_cert"; default: return nil
             }
         }()

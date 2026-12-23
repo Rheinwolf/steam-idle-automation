@@ -149,7 +149,8 @@ def read_package(data: bytes) -> dict[str, Any]:
 class WebSocketLine:
     """One encrypted WebSocket; goes through the system's HTTPS proxy when there is one."""
 
-    def __init__(self, host: str, port: int, timeout: float) -> None:
+    def __init__(self, host: str, port: int, timeout: float, *, path: str = "/cmsocket/", headers: str = "",
+                 tls: bool = True) -> None:
         self._buffer = b""
         proxy = None if urllib.request.proxy_bypass(host) else urllib.request.getproxies().get("https")
         way = urllib.parse.urlsplit(proxy if "://" in proxy else f"http://{proxy}") if proxy else None
@@ -162,12 +163,13 @@ class WebSocketLine:
                     pair = f"{urllib.parse.unquote(way.username)}:{urllib.parse.unquote(way.password or '')}"
                     login = f"Proxy-Authorization: Basic {base64.b64encode(pair.encode()).decode()}\r\n"
                 self._request(f"CONNECT {host}:{port} HTTP/1.1\r\nHost: {host}:{port}\r\n{login}\r\n", 200)
-            context = ssl.create_default_context()
-            context.minimum_version = ssl.TLSVersion.TLSv1_2
-            self._sock = context.wrap_socket(raw, server_hostname=host)
+            if tls:
+                context = ssl.create_default_context()
+                context.minimum_version = ssl.TLSVersion.TLSv1_2
+                self._sock = context.wrap_socket(raw, server_hostname=host)
             key = base64.b64encode(os.urandom(16)).decode()
-            self._request(f"GET /cmsocket/ HTTP/1.1\r\nHost: {host}:{port}\r\nUpgrade: websocket\r\n"
-                          f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n", 101)
+            self._request(f"GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                          f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n{headers}\r\n", 101)
         except BaseException:
             self.close()
             raise
@@ -208,15 +210,8 @@ class WebSocketLine:
         self._sock.settimeout(max(0.1, timeout))
         out = b""
         while True:
-            first, second = self._take(2)
-            size, code = second & 0x7F, first & 0x0F
-            if size == 126:
-                size = int.from_bytes(self._take(2), "big")
-            elif size == 127:
-                size = int.from_bytes(self._take(8), "big")
-            if size + len(out) > MAX_MESSAGE or second & 0x80:
-                raise StreamError("broken message")
-            data = self._take(size)
+            first, data = self._frame(len(out))
+            code = first & 0x0F
             if code == 0x8:
                 raise StreamError("connection closed")
             if code == 0x9:
@@ -225,6 +220,18 @@ class WebSocketLine:
                 out += data
                 if first & 0x80:
                     return out
+
+    def _frame(self, have: int = 0) -> tuple[int, bytes]:
+        """First byte (last part? kind?) and content of the next frame."""
+        first, second = self._take(2)
+        size = second & 0x7F
+        if size == 126:
+            size = int.from_bytes(self._take(2), "big")
+        elif size == 127:
+            size = int.from_bytes(self._take(8), "big")
+        if size + have > MAX_MESSAGE or second & 0x80:
+            raise StreamError("broken message")
+        return first, self._take(size)
 
     def close(self) -> None:
         try:

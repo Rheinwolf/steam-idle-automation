@@ -84,6 +84,7 @@ from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .phone_login_ui import PhoneLoginMixin
 from .push_ui import PushMixin
+from .relay_ui import RelayMixin
 from .tripwire_ui import TripwireMixin
 from .rank_ui import RankUiMixin
 from .morning_ui import MorningMixin
@@ -410,12 +411,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -454,7 +455,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     kept = kept.Library()       # v4.5.7: the list of the last time, only shown until Steam has answered
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
@@ -524,6 +525,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._push_init()
+        self._relay_init()
         self._phone_login_init()
         self._tripwire_init()
         self._morning_init()
@@ -1679,6 +1681,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
         self._build_events_group(inner)
+        self._build_relay_group(inner)
         self._build_push_group(inner)
         self._build_phone_login_group(inner)
         self._build_tripwire_group(inner)
@@ -3139,6 +3142,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             if not self._stop_holds("events"):
                 self._event_desk.tick(now)
             self._push_tick(now)
+            self._relay_tick(now)
             self._morning.tick(now)
         self._tripwire.tick(now)
         self._rgb_tick()
@@ -4391,7 +4395,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token, s.ladder_key))
+                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token, s.ladder_key,
+                                s.remote_relay_access, s.remote_relay_key))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -4924,6 +4929,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._relay_apply()
         self._phone_login_apply()
         self._tripwire_apply()
         self._rank_apply()
@@ -13973,6 +13979,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._closing = True
         if self._rgb is not None:               # the old lighting comes back
             self._rgb.close()
+        if self.phone_relay is not None:
+            self.phone_relay.close()
         if self.phone_push is not None:         # closed before the window was complete
             self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
@@ -14395,6 +14403,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._relay_apply()
         self._phone_login_apply()
         self._tripwire_apply()
         self._rank_apply()

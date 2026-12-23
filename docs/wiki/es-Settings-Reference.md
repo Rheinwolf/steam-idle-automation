@@ -348,6 +348,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_port` | 8765 | puerto |
 | `remote_tls` | sí | cifrado |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovación del certificado |
+| `remote_relay` (4.5.9) | off | Llegar a este PC fuera de casa a través de mi buzón |
+| `remote_relay_url` | – | Dirección del buzón |
+| `remote_relay_access` / `remote_relay_key` | – | Las dos claves del buzón, guardadas cifradas |
+| `remote_relay_actions` | on | Controlar también fuera de casa (desactivado: solo mirar) |
+| `remote_relay_login` | on | Inicio de sesión de Steam también fuera de casa |
+| `remote_relay_log` | on | Mostrar el registro también fuera de casa |
 | `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `notice` = Eventos de Steam (ofertas, pegatinas, fechas), `offline` = Alarma: el PC ya no responde, `started` = Algo se ha iniciado |
 | `push_topic` | – | Canal privado (mantenlo en secreto como una contraseña) |

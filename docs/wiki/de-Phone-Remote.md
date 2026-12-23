@@ -122,6 +122,21 @@ Ein Plugin für [Decky Loader](https://decky.xyz/) zeigt den Idle-Status im Spie
 
 ## Unterwegs
 
+### Handy-Fernbedienung unterwegs (ohne VPN) (4.5.9)
+
+Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in deinem eigenen, kostenlosen Cloudflare-Konto. Cloudflare trägt nur versiegelte Briefe: Sie sind verschlüsselt, und den Schlüssel haben nur dieser PC und deine gekoppelten Handys.
+
+1. Lege bei Cloudflare ein kostenloses Konto an (oder nimm dein vorhandenes).
+2. Öffne die Token-Seite. Dort ist schon alles ausgefüllt: „Continue to summary“, dann „Create Token“, und kopieren.
+3. Hier einfügen und einrichten. Das Programm benutzt den Token einmal und speichert ihn nicht.
+4. Öffne die Handy-App einmal zu Hause. Sie lernt den Weg von selbst, ohne neuen QR-Code.
+
+- **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
+- **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
+- **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Bisher wurde das Postfach mit Cloudflares Software auf einem Rechner getestet, noch nicht mit einem echten Konto und einem Handy im Mobilfunknetz.
+
+### Der andere Weg: Tailscale (VPN)
+
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.
 
 **Proton VPN & Co. helfen hier nicht:** Sie führen das Handy ins Internet, nicht zu deinen eigenen Geräten, und Android erlaubt nur ein VPN gleichzeitig. Tailscale (privat kostenlos) verbindet deine eigenen Geräte direkt und verschlüsselt.

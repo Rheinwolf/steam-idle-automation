@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.9] – 2026-12-24
+
+### Added – Phone remote on the road, without a VPN
+- **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
+- **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
+- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. So far the mailbox has been tested with Cloudflare's software on a computer, not yet with a real account and a phone on mobile data.
+
 ## [4.5.8] – 2026-12-23
 
 ### Added – Connect your old data folder, like a Steam library

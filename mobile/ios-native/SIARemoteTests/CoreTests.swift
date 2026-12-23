@@ -69,6 +69,45 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Status([:]).free.login, "")
     }
 
+    // v4.5.9: the same sealed letters as in both PC programs and the Flutter app
+    func testRelayLetters() throws {
+        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "relay_vectors", withExtension: "json"))
+        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+        func raw(_ name: String) -> Data {
+            let hex = Array(J.s(v[name]).utf8)
+            return Data(stride(from: 0, to: hex.count, by: 2).compactMap { UInt8(String(decoding: hex[$0..<$0 + 2], as: UTF8.self), radix: 16) })
+        }
+        let keys = try XCTUnwrap(Letter.keys(J.s(v["key"]), pairSecret: J.s(v["pair_secret"])))
+        XCTAssertEqual(keys.up.withUnsafeBytes { Data($0) }, raw("up"))
+        XCTAssertEqual(keys.down.withUnsafeBytes { Data($0) }, raw("down"))
+        let ask = raw("ask_letter"), answer = raw("answer_letter")
+        XCTAssertEqual(try XCTUnwrap(Letter.open(keys.up, ask, bound: Letter.ask)) as NSDictionary, v["ask"] as? NSDictionary)
+        XCTAssertEqual(try XCTUnwrap(Letter.open(keys.down, answer, bound: Letter.replyTo(ask))) as NSDictionary, v["answer"] as? NSDictionary)
+        let ours = try Letter.seal(keys.up, ["v": 1, "p": "/api/v1/ping"], bound: Letter.ask)
+        XCTAssertEqual(J.s(Letter.open(keys.up, ours, bound: Letter.ask)?["p"]), "/api/v1/ping")
+        XCTAssertNil(Letter.open(keys.down, ours, bound: Letter.ask))
+        XCTAssertNil(Letter.open(keys.down, answer, bound: Letter.replyTo(ours)))
+        XCTAssertNil(Letter.open(keys.up, ask.prefix(20), bound: Letter.ask))
+        XCTAssertNil(Letter.keys(J.s(v["key"]), pairSecret: ""))
+    }
+
+    func testRelayWay() throws {
+        let key = String(repeating: "A", count: 43)
+        let answer: JSON = ["enabled": true, "url": "https://a.b.workers.dev", "access": key, "key": key]
+        let way = try XCTUnwrap(RelayWay(answer))
+        for (name, bad) in [("enabled", false), ("url", "http://a.b.workers.dev"), ("url", "https://a/b"), ("url", ""), ("key", "x")] as [(String, Any)] {
+            XCTAssertNil(RelayWay(answer.merging([name: bad]) { $1 }), "\(name) \(bad)")
+        }
+        var pc = PC(id: "a", host: "h", port: 1, token: "t")
+        pc.relay = way
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)), pc)
+        XCTAssertTrue(Ping(["capabilities": ["relay"]]).canRelay)
+        var p = AppPrefs(); p.road = "only"; p.resetDesign()
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)).road, "only")
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"road":"x"}"#.utf8)).road, "auto")
+        XCTAssertEqual([401, 404, 409, 429, 503, 504, 502].map(RelayWay.problem), ["gone", "gone", "key", "limit", "offline", "silent", "net"])
+    }
+
     func testPushInfoAndCapability() {
         XCTAssertFalse(Ping([:]).canPush)
         XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)

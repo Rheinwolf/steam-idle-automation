@@ -122,6 +122,21 @@ Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Sp
 
 ## Onderweg
 
+### Afstandsbediening onderweg (zonder VPN) (4.5.9)
+
+Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus in je eigen gratis Cloudflare-account. Cloudflare vervoert alleen verzegelde brieven: ze zijn versleuteld, en alleen deze pc en je gekoppelde telefoons hebben de sleutel.
+
+1. Maak een gratis account bij Cloudflare (of gebruik je bestaande).
+2. Open de tokenpagina. Alles is daar al ingevuld: "Continue to summary", dan "Create Token", en kopieer het.
+3. Plak het hier en stel in. Het programma gebruikt het token één keer en bewaart het niet.
+4. Open de telefoon-app één keer thuis. Die leert de weg vanzelf, zonder nieuwe QR-code.
+
+- **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
+- **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
+- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Tot nu toe is de postbus getest met de software van Cloudflare op een computer, nog niet met een echt account en een telefoon op mobiel internet.
+
+### De andere weg: Tailscale (VPN)
+
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.
 
 **Proton VPN en co. helpen hier niet:** ze leiden de telefoon naar internet, niet naar je eigen apparaten, en Android draait maar één VPN tegelijk. Tailscale (gratis voor privégebruik) verbindt je eigen apparaten direct en versleuteld.
