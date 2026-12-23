@@ -9,12 +9,16 @@ SMOKE_TEST = "--qt-smoke-test"
 ZOOM_MARK = "SIA_WINDOW_ZOOM"
 
 
-def main(argv: list[str] | None = None) -> int:
+def software_only() -> None:
     # Qt Widgets must paint in software (raster): never let a leftover environment
     # variable switch them to Direct3D/OpenGL – that would wake up GPU overlays.
     for var in ("QT_WIDGETS_RHI", "QT_WIDGETS_RHI_BACKEND", "QT_QUICK_BACKEND"):
         os.environ.pop(var, None)
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
+
+
+def main(argv: list[str] | None = None) -> int:
+    software_only()
 
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QIcon
@@ -79,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
 
         QTimer.singleShot(4000, report)
     code = app.exec()
-    win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
+    win.live.stop(wait=win.stopper.exit_wait)   # closes the running games cleanly and ends the log session
     cache_store.close_all()
     win.updates.finish()     # the new version or its Setup, if that is why we end
     if SMOKE_TEST in sys.argv:
@@ -137,7 +141,7 @@ def _start_log(settings) -> None:
     logger.set_secrets((settings.api_key, settings.free_sessionid, settings.free_steam_login_secure,
                         settings.remote_token, settings.remote_pair_secret, settings.itad_key,
                         settings.igdb_client_secret, settings.ai_key, settings.sgdb_key,
-                        settings.push_topic, settings.push_token))
+                        settings.push_topic, settings.push_token, settings.ladder_key))
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,

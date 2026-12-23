@@ -4,11 +4,67 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
+
+### Neu – Jahresrückblick
+- **Die Personalakte deines PCs:** Der Knopf *Jahresrückblick* auf der Statistikseite öffnet eine Akte mit fünf Blättern: Stechkarte, Schichten, Einsätze, Ehrungen, Zeugnis. Jedes Blatt lässt sich als Bild speichern.
+- **Nur Belegtes:** Gezählt werden aufgezeichnete Läufe und die Freischaltzeiten von Steam. Geschätzt wird nichts, und es steht dabei, ab welchem Tag es Daten gibt. Beim ersten Start liest das Programm ältere Läufe aus seinem eigenen Protokoll. Bei mehreren Steam-Konten lässt es das weg, weil im Protokoll nicht steht, wem ein Lauf gehört.
+- **Sechs Optionen:** Zum Beispiel die Anzahl der Spiele auf der Liste, Spielnamen verbergen oder nüchterne Sätze statt Augenzwinkern.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+
+## [4.4.0] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
-- **Tests:** +11 (`tests/test_limit_watch.py`)
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Behoben – Cache-Liste
+- Ein Klick auf *Tag-Namen* oder *Workshop-Namen und -Versionen* in der Cache-Liste zeigt wieder, wofür der Cache da ist, statt gar nichts.
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
 ## [4.3.1] – 2026-12-23
 

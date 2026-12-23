@@ -66,11 +66,28 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Granie na innym urządzeniu** (3.9.5): Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze, i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
 - **Prawy klik** na grze: uruchom tylko tę, pomiń, otwórz stronę sklepu, skopiuj AppID, ustaw własną cenę.
 
+## Czujka: pilnowanie czasu gry (4.3.7)
+
+- **Sama to zauważa:** co 10 minut aplikacja pyta Steam o jego własne godziny. Daje znać, gdy przez dwie godziny nic nie przybywa mimo działających gier, gdy pojedyncze gry nic nie dostają albo gdy różnica względem Steam przekracza 3 godziny. Wiadomość trafia do dziennika, na komputer i na telefon, a potem przychodzi odwołanie alarmu.
+- **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
+- **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
+
 ## Ochrona
 
 - **Ochrona zwrotu** (3.0.6): gry kupione mniej niż 14 dni temu **i** grane krócej niż 2 godziny pozostają nietknięte – idle nigdy nie odbierze ci prawa do zwrotu.
 - **Lista wykluczeń:** gry z anty-cheatem nigdy nie są uruchamiane.
 - Steam pozwala na 32 gry jednocześnie na konto; program nigdy tego nie przekracza.
+
+## Jeden przycisk zatrzymuje wszystko (4.4.0)
+
+- **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
+- **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
+- **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
+
+## 🏆 Łowca rankingów (4.3.8)
+
+- **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
+- **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
 
 ## Szacowany czas (ETA)
 

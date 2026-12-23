@@ -310,7 +310,16 @@ steam-idle serve playtime
 | 4.2.9 | Nach einem Update kommt das Fenster maximiert und auf seinem Monitor zurück, auch wenn es minimiert war | ✅ |
 | 4.3.0 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
 | 4.3.1 | Push-Meldungen aufs Handy, auch bei geschlossener Handy-App, dazu ein Alarm, wenn der PC verstummt | ✅ |
-| 4.4.2 | Meldung, wenn du selbst ein 33. Spiel startest; ein Idle-Spiel kann Platz machen | ✅ |
+| 4.3.2 | Karten-Markt: höchstes Kaufgebot, neue Preise für eigene Angebote, Booster-Packs herstellen und öffnen, Community-Anmeldung repariert | ✅ |
+| 4.3.3 | Durchspielzeit, Steam Deck und ProtonDB in der Store-Suche und den Sammlungs-Regeln, Vorlagen „Gemeistert“ und „Abgebrochen“ | ✅ |
+| 4.3.4 | Abzeichen zeigen, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat, mit Link (es werden keine Tauschangebote verschickt) | ✅ |
+| 4.3.5 | Steam Deck: Ein Decky-Plugin zeigt den Idle-Status im Spielmodus und startet oder stoppt den PC | ✅ |
+| 4.3.6 | Inventar als großer Reiter: filtern, schützen und alles verkaufen, was du nie nutzt | ✅ |
+| 4.3.7 | Stolperdraht: Die App merkt selbst, wenn Steam keine Spielzeit zählt oder andere Stunden zeigt | ✅ |
+| 4.3.8 | Ranglisten-Jäger auf der Statistikseite: Gesamtspielzeit, laufender Countdown zum nächsten Ziel, eigener Rang-Titel | ✅ |
+| 4.3.9 | Jeden Morgen ein Bericht aufs Handy: Stunden, neue Gratis-Spiele, Achievements und Fehler seit gestern | ✅ |
+| 4.4.0 | Ein Knopf stoppt alles, ein zweiter beendet zusätzlich das Programm richtig | ✅ |
+| 4.4.1 | Jahresrückblick: die Personalakte deines PCs mit Stunden, Schichten und Arbeitszeugnis, nur aus aufgezeichneten Daten | ✅ |
 
 ## Community
 

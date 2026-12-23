@@ -4,11 +4,65 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
-- **테스트:** +6 (`test/limit_watch_test.dart`)
+- **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
+
+## [4.4.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
+
+## [4.3.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +6 (`flutter_preview/test/morning_report_test.dart`)
+
+## [4.3.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
+
+## [4.3.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +27 (`flutter_preview/test/tripwire_test.dart`)
+
+## [4.3.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +13 (`test/inventory_test.dart`)
+
+## [4.3.5] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
+## [4.3.2] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
 ## [4.3.1] – 2026-12-23
 

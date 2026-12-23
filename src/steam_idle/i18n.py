@@ -3412,6 +3412,12 @@ from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
 for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.3.8: rank hunter, also in their own file (all 17 languages)
+from .i18n_rank_hunter import TEXTS as _RANK_TEXTS  # noqa: E402
+
+for _lang, _texts in _RANK_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.8: command line and server mode, also in their own file (all 17 languages)
 from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
 
@@ -3435,6 +3441,14 @@ from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
 
 for _lang, _texts in _EVENT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.9: the good-morning report, also in its own file (all 17 languages)
+from .i18n_morning import TEXTS as _MORNING_TEXTS  # noqa: E402
+
+for _lang, _texts in _MORNING_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+    for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
+        TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
 
 # v4.0.6: screenshots and Workshop, also in their own file (all 17 languages)
 from .i18n_media import TEXTS as _MEDIA_TEXTS  # noqa: E402
@@ -3565,6 +3579,12 @@ class Translator:
         text = TEXTS[self.language].get(key) or TEXTS["en"][key]
         return text.format(**values) if values else text
 
+# v4.3.6: the inventory tab, also in its own file
+from .i18n_inventory import TEXTS as _INVENTORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _INVENTORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.0.4: inventory and market, also in their own file (all 17 languages)
 from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
@@ -3575,4 +3595,34 @@ for _lang, _texts in _MARKET_TEXTS.items():
 from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 
 for _lang, _texts in _PUSH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
+from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
+
+for _lang, _texts in _GAME_FACTS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
+from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRADE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.7: tripwire for the playtime, also in its own file (all 17 languages)
+from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRIPWIRE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.0: stop everything, also in their own file (all 17 languages)
+from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+
+for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

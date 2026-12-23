@@ -106,12 +106,15 @@ def options(settings: object) -> dict:
     return updater.options_from(settings)
 
 
-def window_extra(state: str, page: str, auto: bool, free: Optional[dict] = None) -> dict:
+def window_extra(state: str, page: str, auto: bool, free: Optional[dict] = None,
+                 stopped: Optional[dict] = None) -> dict:
     """``state``: tray | minimized | behind | front; the new version comes back the same way.
 
     ``free``: :func:`steam_idle.handoff.free_note` if packages are being added.
+    ``stopped``: what rests after "Stop everything", see :meth:`steam_idle.stop_all.Hold.note`.
     """
-    return {"auto": auto, "page": page, "window": state, **({"free": free} if free else {})}
+    return {"auto": auto, "page": page, "window": state, **({"free": free} if free else {}),
+            **({"stop_hold": stopped} if stopped else {})}
 
 
 def set_mode(settings: cfg.Settings, mode: str) -> None:

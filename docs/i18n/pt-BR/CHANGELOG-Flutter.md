@@ -4,11 +4,65 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-- **Testes:** +6 (`test/limit_watch_test.dart`)
+- **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
+
+## [4.4.0] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
+
+## [4.3.9] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +6 (`flutter_preview/test/morning_report_test.dart`)
+
+## [4.3.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
+
+## [4.3.7] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +27 (`flutter_preview/test/tripwire_test.dart`)
+
+## [4.3.6] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +13 (`test/inventory_test.dart`)
+
+## [4.3.5] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
+## [4.3.2] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
 ## [4.3.1] – 2026-12-23
 

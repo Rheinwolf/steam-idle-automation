@@ -74,6 +74,30 @@ Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy
 - **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
 - ntfy.sh staat per internetadres en dag maar een beperkt aantal berichten toe. Achter een VPN deel je die met vreemden. Met een gratis ntfy-account en het token daarvan heb je je eigen tegoed.
 
+## Goedemorgenrapport (4.3.9)
+
+Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rapport, nieuwe gratis games, prestaties en fouten. Wat via een vreemde pushserver gaat, bevat alleen getallen, tenzij je daar namen van games toestaat.
+
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
+## Steam Deck (4.3.5)
+
+Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Spelmodus. De Deck kijkt alleen en geeft opdrachten; het idlen gebeurt nog steeds op de pc.
+
+1. **Decky halen:** installeer Decky Loader in de Bureaubladmodus, als je het nog niet hebt.
+2. **Plugin downloaden:** download, nog in de Bureaubladmodus, `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` uit de release. Niet uitpakken.
+3. **Installeren:** terug in de Spelmodus de knop **…** → Decky (stekker) → tandwiel. Zet bij de algemene instellingen de ontwikkelaarsmodus aan en kies *Developer → Install Plugin from ZIP File → Browse*.
+4. **Koppelen:** zet op de pc de telefoonbediening aan. Kies in de plugin *Thuisnetwerk doorzoeken* of typ het adres, vergelijk de vingerafdruk met die op de pc en typ de code van 8 tekens.
+
+- **Toont:** speeltijd, prestaties en gratis pakketten met voortgang en resterende tijd, de lopende spellen en waarom iets gepauzeerd is. Een stip op het pictogram zegt het in één blik: groen = bezig, geel = wacht, grijs = uit, rood = pc onbereikbaar.
+- **Meldingen:** doel bereikt, alles klaar, pakketten toegevoegd, gestopt; meer bij *Instellingen*, verdere opties onder *Geavanceerd*.
+- **Beveiliging:** dezelfde versleuteling, certificaatcontrole en eenmalige codes als de telefoon-app. De koppeling staat op de Deck in een bestand dat alleen de gebruiker van de Deck kan lezen; het bestand zelf is niet versleuteld. *Nieuwe code* of een nieuw wachtwoord op de pc sluit een verloren Deck buiten.
+- **Updates:** Decky werkt plugins uit een ZIP-bestand niet vanzelf bij. Installeer de nieuwe ZIP op dezelfde manier; de koppeling blijft.
+- **Eerlijk gezegd:** tot nu toe zonder echte Steam Deck getest. Bediening met de controller, het schermtoetsenbord en de slaapstand zijn de waarschijnlijkste plekken voor verrassingen.
+
 ## Onderweg
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.

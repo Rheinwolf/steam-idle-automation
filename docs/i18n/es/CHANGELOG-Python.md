@@ -4,11 +4,67 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
+
+### Nuevo – Resumen del año
+- **El expediente laboral de tu PC:** el botón *Resumen del año* de la página de estadísticas abre un expediente con cinco hojas: Fichajes, Turnos, Tareas, Méritos, Informe. Cada hoja se puede guardar como imagen.
+- **Solo lo demostrado:** cuenta las sesiones registradas y las horas de desbloqueo de Steam, no estima nada e indica desde qué día hay datos. En el primer inicio lee sesiones anteriores del propio registro del programa. Con varias cuentas de Steam lo omite, porque el registro no dice de quién era cada sesión.
+- **Seis opciones:** por ejemplo, el número de juegos de la lista, ocultar los nombres de los juegos o frases sobrias en lugar del guiño.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+
+## [4.4.0] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Pruebas:** +11 (`tests/test_limit_watch.py`)
+- **Pruebas:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Corregido – Lista de cachés
+- Un clic en los nombres de etiquetas o de Workshop en la lista de cachés vuelve a mostrar para qué sirve la caché, en lugar de nada.
+- **Pruebas:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
 ## [4.3.1] – 2026-12-23
 

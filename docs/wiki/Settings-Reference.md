@@ -37,10 +37,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
+| `stop_all_buttons` | `both` | Buttons in the window (4.4.0): `both` = Both (recommended) / `stop` = Only "Stop everything" / `quit` = Only "Stop everything and quit" / `none` = None (still in the menu next to the clock) |
+| `stop_all_hold` | `manual` | Automatic starts afterwards: `manual` = Rest until I start something (recommended) / `minutes` = Rest for a set time / `none` = Allowed right away (a schedule may start again) |
+| `stop_all_hold_minutes` | 60 | Minutes of rest |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | What "Stop everything" stops: `playtime` = Playtime / `achievements` = Achievements / `free` = Free Packages / `cards` = Trading cards / `tools` = Market, keys and licence clean-up / `events` = Event helper / `pictures` = Loading store pictures / `scans` = Searches (catalog, free list, prices, wishlist) |
+| `stop_all_ask` | `never` | Ask before stopping: `never` = Never, one click is enough (recommended) / `running` = Only while something is running / `always` = Always |
+| `stop_quit_ask` | `never` | Ask before stopping and quitting: `never` = Never, one click is enough (recommended) / `running` = Only while something is running / `always` = Always |
+| `stop_quit_wait_seconds` | 15 | Seconds games get to end cleanly when quitting |
+| `stop_quit_resume` | on | The next automatic start continues what was running |
+| `stop_quit_server` | on | Also end a server mode running in the background |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
+| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
+| `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
+| `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
+| `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |
@@ -62,6 +77,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | on / off / on / on / on | Steam events – Go through the discovery queue when the sale gives something for it / Also without a sale (gives nothing) / Take the free sticker of the day, if the sale has one / Message on this PC / Message on the phone |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam events – Hours between two checks [1–48] / Not before this hour of the day (0–23) [0–23] / Queues per day at most [1–10] / Pause per game in seconds [1–60] / Announce this many days ahead (0 = only at the start) [0–14] / Warn this many days before the end (0 = never) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam events – Tell me about: `sale` = Start of a big sale, `open` = Items still open today, `ending` = End of a sale with open items, `awards` = Steam Awards, `nextfest` = Next Fest with free demos, `fest` = Themed fests |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | on / on / on | Tripwire – Watch the playtime (recommended) / Tell me when Steam adds no playtime / Tell me when the app and Steam show different hours |
+| `tripwire_minutes` | 120 | Tripwire – Minutes without new playtime before an alarm (30–1440, recommended 120) |
+| `tripwire_diff_hours` | 3 | Tripwire – Allowed difference in hours (0.5–100, recommended 3) |
+| `tripwire_check_minutes` | 10 | Tripwire – Ask Steam every … minutes (5–120, recommended 10) |
+| `tripwire_confirm` | 3 | Tripwire – Checks in a row before an alarm (1–20, recommended 3) |
+| `tripwire_repeat_hours` | 24 | Tripwire – Remind me of the same problem after … hours (0 = never, recommended 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
+| `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
+| `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
 
 ## Library
 | Key | Default | Meaning |
@@ -136,6 +160,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
+| `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
+| `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | List of goals. Separated by semicolons, 50k is fine. A name makes it a rival: Friend = 40k. Rivals count in both modes. |
+| `rank_step_hours` | 2000 | A goal every … hours |
+| `rank_step_rows` | 5 | How many of them to show |
+| `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
+| `rank_titles` | on | Show my rank title |
+| `rank_pace` | `auto` | Pace: `auto` = automatic / `measured` = measured by the app / `two_weeks` = Steam's last two weeks / `plan` = best case (all slots around the clock) |
+| `rank_window_days` | 7 | Measure over the last … days |
+| `rank_min_hours` | 12 | Trust the measurement after … hours |
+| `rank_history_days` | 0 | Keep the measured history for … days. 0 = forever. The history is one number an hour, later one a day. |
+| `rank_count_free` | on | Count free games |
+| `rank_count_apps` | on | Count programs |
+| `rank_count_family` | off | Count borrowed family games |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -217,7 +255,41 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
 | `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
 | `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
-| `market_destroy_enabled` | off | Allow gems and badges (cannot be undone) (4.0.4) |
+| `market_destroy_enabled` | off | Allow gems, badges and booster packs (cannot be undone) (4.0.4) |
+| `market_orders_with_prices` | off | “Get prices” also asks for the highest buy order (4.3.2) |
+| `market_order_min_percent` | 70 | Sell to a buy order only from this share of the cheapest offer (%, 0 = always) (4.3.2) |
+| `market_order_levels` | 1 | How many price steps of buy orders are used (4.3.2) |
+| `market_reprice_raise` | on | New prices may also be higher (4.3.2) |
+| `market_reprice_max_drop` | 50 | Never lower a price by more than (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Leave smaller price changes alone (cents) (4.3.2) |
+| `market_reprice_min_days` | 0 | Only listings that are at least this many days old (4.3.2) |
+| `market_booster_keep` | 0 | Booster packs of each game that stay closed (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gems that are kept (4.3.2) |
+| `market_booster_untradable` | off | Also use gems that make an untradable pack (4.3.2) |
+| `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (4.3.2) |
+| `market_trade_bot` | on | Show missing cards at the trade bot (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Badge list shows: `all` all badges, `some` only with cards at the trade bot, `complete` only if the trade bot has all missing cards (4.3.4) |
+| `market_trade_max_missing` | 0 | With this filter: missing cards at most (0 = any) (4.3.4) |
+| `market_trade_max_credits` | 0 | With this filter: credits per card at most (0 = any) (4.3.4) |
+| `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (4.3.4) |
+| `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (4.3.4) |
+| `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (4.3.4) |
+| `inventory_filter` | {} | Filter (4.3.6) |
+| `inventory_protect` | [] | Protect / unprotect (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Sell everything” includes (4.3.6) |
+| `inventory_keep_copies` | 0 | Copies of each item that stay (4.3.6) |
+| `inventory_keep_foil` | off | Never sell foil cards (4.3.6) |
+| `inventory_min_price` | 0.03 | Lowest price the buyer pays (4.3.6) |
+| `inventory_review_above` | 2.0 | Above this price only one at a time (0 = off) (4.3.6) |
+| `inventory_daily_items` | 0 | Pieces per day at most (0 = no limit) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Amount per day at most (0 = no limit) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Before a sale, ask again for prices older than (hours) (4.3.6) |
+| `inventory_autoload` | on | Load the inventory when this page is opened (4.3.6) |
+| `inventory_autoprice` | off | Get the prices right after loading (4.3.6) |
+| `inventory_skip_games` | "" | Do not load the inventories of these games (AppIDs) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
+| `inventory_double` | market | Double-click (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -227,6 +299,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
 | `collections_auto_rules` | [] | own auto rules for collections (3.9.6) |
 | `collections_min_size` | 2 | smallest collection of the built-in rules (3.9.6) |
+| `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
+| `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
+| `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -248,6 +323,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
+| `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | On these days |
+| `morning_late_hours` | 6 | PC was off: still send it up to this many hours later (0 = only on time) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | What is in it: `hours` = Hours played, `games` = Games with the most hours, `free` = New free games, `ach` = New achievements, `errors` = Errors, `now` = What is running right now, `total` = Total playtime, `joke` = A closing remark |
+| `morning_top` | 3 | Names per line at most |
+| `morning_skip_empty` | off | Send nothing when nothing has happened |
+| `morning_phone` / `morning_desktop` | on / off | Message on the phone / Message on this PC |
+| `morning_push_names` | off | Also send game names through the foreign push server (ntfy) |
 
 ## AI assistants (MCP)
 | Key | Default | Meaning |

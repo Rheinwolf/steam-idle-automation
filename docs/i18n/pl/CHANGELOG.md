@@ -9,11 +9,79 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
 
-### Nowość – Sam uruchamiasz 33. grę
-- **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
-- **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
+### Nowość – Każda sesja jest zapisywana
+- **Oba programy notują:** która gra kiedy działała i kiedy odebrano darmowy pakiet, zostaje teraz na stałe w jednym małym pliku na rok w folderze danych (`play_history_2026.json`). Pozostaje na Twoim komputerze.
+
+## [4.4.0] – 2026-12-23
+
+### Nowość – Jeden przycisk zatrzymuje wszystko
+- **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
+- **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
+- **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
+
+## [4.3.9] – 2026-12-23
+
+### Nowość – Poranny raport
+- **Co rano na telefonie:** ile godzin przybyło od ostatniego raportu i w których grach, nowe darmowe gry, osiągnięcia, błędy i to, co właśnie działa. Raport przychodzi do aplikacji na telefonie, a także przez ntfy, jeśli wiadomości push są włączone.
+- **Nic nie liczy się podwójnie:** program zapamiętuje zdjęcie twojej biblioteki i porównuje je następnego ranka. Zatrzymania, pauzy i aktualizacje w międzyczasie niczego nie zmieniają.
+- **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
+- **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
+
+## [4.3.8] – 2026-12-23
+
+### Nowość – Łowca rankingów
+- **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
+- **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
+
+## [4.3.7] – 2026-12-23
+
+### Nowość – Aplikacja pilnuje własnego czasu gry
+- **Sama to zauważa:** co 10 minut aplikacja pyta Steam o jego własne godziny. Daje znać, gdy przez dwie godziny nic nie przybywa mimo działających gier, gdy pojedyncze gry nic nie dostają albo gdy różnica względem Steam przekracza 3 godziny. Wiadomość trafia do dziennika, na komputer i na telefon, a potem przychodzi odwołanie alarmu.
+- **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
+- **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
+
+## [4.3.6] – 2026-12-23
+
+### Nowość – Ekwipunek ma własną stronę
+- **Wszystko na jednej liście:** nowa strona *Ekwipunek* w głównym oknie pokazuje razem wszystkie twoje ekwipunki Steam: karty, tła, emotikony, pakiety kart i przedmioty z gier. Z wartością po opłatach Steam, jako lista albo zsumowane według gier, z filtrami gry, rodzaju, stanu i ceny.
+- **Wyprzedaj wszystko:** *Sprzedaj wszystko, co widać* wystawia to, co zostawi filtr. Najpierw widzisz każdy przedmiot, liczbę sztuk i kwotę po opłatach; bez twojej zgody nic się nie sprzeda. Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji na telefon. Program o tym mówi, ale nie może zrobić tego za ciebie.
+- **Ulubione zostają:** *Chroń / zdejmij ochronę* chroni przedmiot przed sprzedażą, zamianą w klejnoty i otwarciem. *Nigdy nie sprzedawaj przedmiotów z tej gry* pomija całą grę. Rzeczy droższe niż ustawiony przez ciebie próg (domyślnie 2) są wystawiane tylko pojedynczo.
+- **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
+## [4.3.5] – 2026-12-23
+
+### Nowość – Stan idle na Steam Decku
+- **Prosto w trybie gry:** wtyczka do Decky Loader pokazuje w menu szybkiego dostępu (przycisk …), co robi komputer: czas gry, osiągnięcia, darmowe pakiety, pozostały czas i działające gry. Może je uruchamiać i zatrzymywać, i daje znać, gdy coś jest gotowe.
+- **Szyfrowanie jak w aplikacji na telefon:** to samo sprawdzanie certyfikatu komputera i te same kody jednorazowe. Raz porównujesz odcisk i wpisujesz 8-znakowy kod.
+- **Po swojemu:** co widać, jakie powiadomienia przychodzą, jak często sprawdzać i język można ustawić, z zalecanymi wartościami.
+- **Jeszcze nie wypróbowano na prawdziwym Steam Decku:** testowano z prawdziwą częścią programu na komputer i naśladowanym ekranem Steam. Zgłoś, co na twoim Decku wygląda źle.
+
+## [4.3.4] – 2026-12-23
+
+### Dodano – Brakujące karty u bota wymiany
+- **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany.
+- **Bez obciążania strony:** jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nowość – Czas ukończenia, Steam Deck i ProtonDB jako filtry
+- **W wyszukiwarce sklepu:** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
+- **W regułach kolekcji:** czas ukończenia, rozegrana jego część, dni od ostatniej gry i ProtonDB to nowe warunki, więc „zweryfikowane na Steam Decku i poniżej 10 godzin” to jedna reguła. Nowe szablony to między innymi *Opanowane* (100 % osiągnięć i więcej godzin, niż trwa ukończenie) oraz *Porzucone* (zaczęte, nieukończone i nieruszane od miesięcy).
+- **Z szacunkiem dla innych stron:** ProtonDB jest pytane o jedną grę naraz i tylko o gry spełniające wszystkie pozostałe warunki. Odpowiedzi są zapisywane. Dopóki brakuje oceny, zapis kolekcji jest zablokowany, żeby żadna gra nie wypadła przez pomyłkę. Czasy ukończenia pochodzą z IGDB z twoim własnym darmowym kluczem albo z czasów wpisanych ręcznie.
+
+## [4.3.2] – 2026-12-23
+
+### Nowość – Więcej dla kart i rynku
+- **Najwyższe zlecenie kupna:** ekwipunek pokazuje, ile ktoś zapłaciłby za przedmiot od razu. *Sprzedaj zleceniom kupna* sprzedaje natychmiast po tej cenie, ale tylko od ustawionej przez ciebie części najtańszej oferty (domyślnie 70 %).
+- **Nowe ceny twoich ofert:** program wylicza nowe ceny według twojej reguły i pokazuje starą i nową obok siebie. Zmienia się tylko to, co potwierdzisz. Ustawiasz, o ile cena może spaść oraz od jakiego wieku i jakiej różnicy jest zmieniana.
+- **Zestawy kart:** nowa karta pokazuje, dla których gier możesz tworzyć zestawy, ile klejnotów kosztują i czy to się opłaca. Tworzysz i otwierasz je od razu tam, po podglądzie i twoim „tak”. Ponieważ żadnej z tych czynności nie da się cofnąć, są wyłączone, dopóki na nie nie pozwolisz.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
+### Naprawiono – Ekwipunek, karty i rynek znów rozpoznają twoje logowanie
+- **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
 
 ## [4.3.1] – 2026-12-23
 

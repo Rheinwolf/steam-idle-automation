@@ -4,11 +4,67 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
+
+### 新機能 – 一年の振り返り
+- **あなたのPCの人事ファイル:** 統計ページの *年間まとめ* ボタンで、5枚のファイルが開きます：タイムカード、シフト、担当、表彰、推薦状。どのページも画像として保存できます。
+- **証拠のあるものだけ:** 記録された実行と Steam の実績解除時刻だけを数え、推測はしません。いつからのデータがあるかも表示します。初回起動時には、プログラム自身のログから過去の実行を読み込みます。Steam アカウントが複数ある場合は、ログに誰の実行か書かれていないため読み込みません。
+- **6つのオプション:** リストに載せるゲーム数、ゲーム名を隠す、ユーモアの代わりに普通の文章にする、など。
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+
+## [4.4.0] – 2026-12-23
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
-- **テスト:** +11 (`tests/test_limit_watch.py`)
+- **テスト:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 修正 – キャッシュ一覧
+- キャッシュ一覧でタグ名やワークショップ名をクリックすると、何も出ない代わりに、キャッシュの用途が再び表示されます。
+- **テスト:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
 ## [4.3.1] – 2026-12-23
 

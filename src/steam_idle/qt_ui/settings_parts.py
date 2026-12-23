@@ -20,7 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TitleLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
+                rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
                 update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
@@ -35,9 +35,11 @@ from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
+from .part_morning import MorningReport
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
 from .part_push import PhonePushPart
+from .part_tripwire import Tripwire
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -173,6 +175,11 @@ class GamePictures(Part):
         if ask(self.win, self.t("pic_clear") + "?", self.t("pic_title")):
             self.win.pictures.clear()
             self.tick()
+
+
+class RankKey(Part):
+    def build(self) -> None:
+        self.row(self.button("rk_key_btn", lambda: webbrowser.open(rank_hunter.LADDER_KEY_PAGE), FIF.LINK))
 
 
 class PaceFriend(Part):
@@ -699,11 +706,12 @@ class Security(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
+    "beat_times": BeatTimes, "pictures": GamePictures, **({"rank_key": RankKey} if rank_hunter.LADDER_READY else {}),
+    "store_pictures": StorePicturesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "morning": MorningReport, "family": SteamFamily,
     "push": PhonePushPart,
 }

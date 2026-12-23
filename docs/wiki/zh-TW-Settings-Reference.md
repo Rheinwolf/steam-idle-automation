@@ -37,10 +37,25 @@
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
+| `stop_all_buttons` | `both` | 視窗中的按鈕 (4.4.0): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
+| `stop_all_hold` | `manual` | 之後的自動啟動: `manual` = 暫停，直到我手動啟動（建議） / `minutes` = 暫停固定時間 / `none` = 立即允許（排程可能再次啟動） |
+| `stop_all_hold_minutes` | 60 | 暫停分鐘數 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「全部停止」會停止哪些內容: `playtime` = 遊戲時間 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集換式卡牌 / `tools` = 市集、金鑰與授權清理 / `events` = 活動助手 / `pictures` = 載入商店圖片 / `scans` = 搜尋（目錄、免費清單、價格、願望清單） |
+| `stop_all_ask` | `never` | 停止前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_ask` | `never` | 停止並結束前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
+| `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
+| `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
+| `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
+| `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |
+| `review_humor` | 開 | 年度回顧: 帶點幽默的推薦信 (Python, 4.4.1) |
+| `review_animate` | 開 | 年度回顧: 頁面和印章有動畫 (Python, 4.4.1) |
+| `review_remind` | 開 | 年度回顧: 新年前後提醒 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
 | `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (4.1.9) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
@@ -62,6 +77,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活動 – 兩次檢查之間的小時數 [1–48] / 不早於這個鐘點（0–23） [0–23] / 每天最多佇列數 [1–10] / 每款遊戲的停頓秒數 [1–60] / 提前多少天預告（0 = 僅開始時） [0–14] / 結束前多少天提醒（0 = 從不） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活動 – 提醒內容: `sale` = 大型特賣開始, `open` = 今天尚未領取的物品, `ending` = 特賣即將結束且仍有物品未領, `awards` = Steam 大獎, `nextfest` = 提供免費試玩的 Next Fest, `fest` = 主題遊戲節 |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | 開 / 開 / 開 | 絆線 – 監視遊戲時間（建議） / 當 Steam 沒有增加遊戲時間時提醒 / 當應用程式與 Steam 顯示的時數不同時提醒 |
+| `tripwire_minutes` | 120 | 絆線 – 提醒前沒有新增時間的分鐘數（30–1440，建議 120） |
+| `tripwire_diff_hours` | 3 | 絆線 – 允許的小時差（0.5–100，建議 3） |
+| `tripwire_check_minutes` | 10 | 絆線 – 每隔 … 分鐘查詢 Steam（5–120，建議 10） |
+| `tripwire_confirm` | 3 | 絆線 – 提醒前連續異常的檢查次數（1–20，建議 3） |
+| `tripwire_repeat_hours` | 24 | 絆線 – … 小時後再次提醒同一問題（0 = 從不，建議 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 開 / 開 / 開 / 開 | 絆線 – 學習 Steam 平時的延遲，必要時等待更久（建議） / 恢復正常時也提醒 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `tripwire_action` | `notify` (`restart`) | 絆線 – 當個別遊戲沒有增加時間時: `notify` = 僅提醒（建議）, `restart` = 提醒並將這些遊戲重新啟動一次 |
+| `tripwire_ignore` | 空 | 絆線 – 從不檢查這些遊戲（AppID，以逗號分隔） |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |
@@ -136,6 +160,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
+| `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
+| `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標清單. 用分號分隔,也可以寫 50k。加上名字就成了對手:Friend = 40k。對手在兩種方式中都有效。 |
+| `rank_step_hours` | 2000 | 每 … 小時一個目標 |
+| `rank_step_rows` | 5 | 顯示幾個 |
+| `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
+| `rank_titles` | 開 | 顯示我的稱號 |
+| `rank_pace` | `auto` | 速度: `auto` = 自動 / `measured` = 由應用程式測量 / `two_weeks` = Steam 的最近兩週 / `plan` = 最佳情況(所有位置全天執行) |
+| `rank_window_days` | 7 | 測量最近 … 天 |
+| `rank_min_hours` | 12 | … 小時後信任測量 |
+| `rank_history_days` | 0 | 測量歷史保留 … 天. 0 = 永久。歷史是每小時一個數字,之後每天一個。 |
+| `rank_count_free` | 開 | 計入免費遊戲 |
+| `rank_count_apps` | 開 | 計入軟體 |
+| `rank_count_family` | 關 | 計入從家庭借來的遊戲 |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |
@@ -217,7 +255,41 @@
 | `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (4.0.4) |
 | `market_price_hours` | 12 | 價格有效時間（小時） (4.0.4) |
 | `market_currency` | 3 | 錢包未知時使用的貨幣 (4.0.4) |
-| `market_destroy_enabled` | off | 允許寶石和徽章操作（無法復原） (4.0.4) |
+| `market_destroy_enabled` | off | 允許寶石、徽章和補充包操作（無法復原） (4.0.4) |
+| `market_orders_with_prices` | off | 「取得價格」時也查詢最高求購價 (4.3.2) |
+| `market_order_min_percent` | 70 | 僅當求購價達到最低售價的此比例時才賣（%，0 = 一律） (4.3.2) |
+| `market_order_levels` | 1 | 使用多少檔求購價格 (4.3.2) |
+| `market_reprice_raise` | on | 新價格也可以更高 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 降價幅度絕不超過（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | 忽略更小的價格變動（分） (4.3.2) |
+| `market_reprice_min_days` | 0 | 僅限上架至少這麼多天的物品 (4.3.2) |
+| `market_booster_keep` | 0 | 每款遊戲保留不開啟的補充包 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 保留的寶石 (4.3.2) |
+| `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (4.3.2) |
+| `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (4.3.2) |
+| `market_trade_bot` | on | 顯示交換機器人處的缺少卡片（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | 徽章清單顯示: `all` 所有徽章, `some` 僅機器人有卡片的徽章, `complete` 僅機器人有全部缺少卡片的徽章 (4.3.4) |
+| `market_trade_max_missing` | 0 | 使用此篩選時：最多缺少卡片數（0 = 不限） (4.3.4) |
+| `market_trade_max_credits` | 0 | 使用此篩選時：每張卡片最多點數（0 = 不限） (4.3.4) |
+| `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (4.3.4) |
+| `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (4.3.4) |
+| `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (4.3.4) |
+| `inventory_filter` | {} | 篩選 (4.3.6) |
+| `inventory_protect` | [] | 保護 / 取消保護 (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「全部出售」包括 (4.3.6) |
+| `inventory_keep_copies` | 0 | 每種物品保留的數量 (4.3.6) |
+| `inventory_keep_foil` | off | 永不出售閃亮卡片 (4.3.6) |
+| `inventory_min_price` | 0.03 | 買家支付的最低價格 (4.3.6) |
+| `inventory_review_above` | 2.0 | 高於此價格只能逐件出售（0 = 關閉） (4.3.6) |
+| `inventory_daily_items` | 0 | 每天最多件數（0 = 不限） (4.3.6) |
+| `inventory_daily_value` | 0.0 | 每天最多金額（0 = 不限） (4.3.6) |
+| `inventory_fresh_hours` | 6 | 出售前重新查詢早於以下時間的價格（小時） (4.3.6) |
+| `inventory_autoload` | on | 開啟此頁面時載入物品庫 (4.3.6) |
+| `inventory_autoprice` | off | 載入後立即查詢價格 (4.3.6) |
+| `inventory_skip_games` | "" | 不載入這些遊戲的物品庫（AppID） (4.3.6) |
+| `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (4.3.6) |
+| `inventory_double` | market | 按兩下 (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -227,6 +299,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
 | `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
+| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (4.3.3) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (4.3.3) |
+| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (4.3.3) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -248,6 +323,15 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
+| `morning_enabled` (4.3.9) | 開 | 早安報告: 傳送報告 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 小時（0–23） / 分鐘（0–59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 傳送日期 |
+| `morning_late_hours` | 6 | 電腦當時關機：最多延後多少小時仍然傳送（0 = 僅準時） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 報告內容: `hours` = 遊玩時數, `games` = 時數最多的遊戲, `free` = 新的免費遊戲, `ach` = 新的成就, `errors` = 錯誤, `now` = 目前正在執行的內容, `total` = 總遊玩時數, `joke` = 結尾一句話 |
+| `morning_top` | 3 | 每行最多顯示的名稱數 |
+| `morning_skip_empty` | 關 | 沒有任何變化時不傳送 |
+| `morning_phone` / `morning_desktop` | 開 / 關 | 傳送到手機 / 在這台電腦上顯示 |
+| `morning_push_names` | 關 | 也透過外部推播伺服器 (ntfy) 傳送遊戲名稱 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

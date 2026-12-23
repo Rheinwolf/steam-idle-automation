@@ -107,6 +107,13 @@ def main() -> None:
             except Exception:
                 pass
             sys.exit(1)
+    if len(sys.argv) > 1 and sys.argv[1] == "--review":
+        # v4.4.1: the year in review, a window of its own for the classic window
+        import os
+
+        from steam_idle.qt_ui.review_window import main as review_main
+
+        os._exit(review_main(sys.argv[2:]))
     from steam_idle.window_choice import open_window
 
     try:

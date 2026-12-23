@@ -4,11 +4,67 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
-## [4.4.2] – 2026-12-23
+## [4.4.1] – 2026-12-23
+
+### 새 기능 – 올해 돌아보기
+- **내 PC의 인사 기록:** 통계 페이지의 *연간 결산* 버튼을 누르면 다섯 장짜리 기록이 열립니다: 출근 카드, 근무표, 업무, 표창, 추천서. 모든 장을 그림으로 저장할 수 있습니다.
+- **증명된 것만:** 기록된 실행과 Steam의 도전 과제 달성 시각만 세고, 아무것도 추정하지 않으며, 언제부터 데이터가 있는지 알려 줍니다. 처음 시작할 때 프로그램 자체 로그에서 더 오래된 실행을 읽습니다. Steam 계정이 여러 개이면 로그에 누구의 실행인지 적혀 있지 않으므로 건너뜁니다.
+- **여섯 가지 옵션:** 예를 들어 목록의 게임 수, 게임 이름 숨기기, 농담 대신 담백한 문장.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
+
+## [4.4.0] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
-- **테스트:** +11 (`tests/test_limit_watch.py`)
+- **테스트:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 수정 – 캐시 목록
+- 캐시 목록에서 태그 이름이나 창작마당 이름을 클릭하면 빈칸 대신 캐시의 용도가 다시 표시됩니다.
+- **테스트:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
 ## [4.3.1] – 2026-12-23
 

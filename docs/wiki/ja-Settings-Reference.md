@@ -37,10 +37,25 @@
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `stop_all_buttons` | `both` | ウィンドウ内のボタン (4.4.0): `both` = 両方（推奨） / `stop` = 「すべて停止」のみ / `quit` = 「すべて停止して終了」のみ / `none` = なし（時計横のメニューには残ります） |
+| `stop_all_hold` | `manual` | その後の自動開始: `manual` = 自分で開始するまで休止（推奨） / `minutes` = 一定時間休止 / `none` = すぐに許可（スケジュールが再開することがあります） |
+| `stop_all_hold_minutes` | 60 | 休止する分数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「すべて停止」の対象: `playtime` = プレイ時間 / `achievements` = 実績 / `free` = Free Packages / `cards` = トレーディングカード / `tools` = マーケット、キー、ライセンス整理 / `events` = イベントヘルパー / `pictures` = ストア画像の読み込み / `scans` = 検索（カタログ、無料リスト、価格、ウィッシュリスト） |
+| `stop_all_ask` | `never` | 停止前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_ask` | `never` | 停止して終了する前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
+| `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
+| `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
+| `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |
+| `review_humor` | オン | 年間まとめ: ユーモアのある推薦状 (Python, 4.4.1) |
+| `review_animate` | オン | 年間まとめ: ページとスタンプを動かす (Python, 4.4.1) |
+| `review_remind` | オン | 年間まとめ: 年末年始にお知らせする (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
@@ -62,6 +77,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
+| `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
+| `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
+| `tripwire_check_minutes` | 10 | 見張り番 – Steam に確認する間隔（5〜120 分、推奨 10） |
+| `tripwire_confirm` | 3 | 見張り番 – 知らせるまでの連続確認回数（1〜20、推奨 3） |
+| `tripwire_repeat_hours` | 24 | 見張り番 – 同じ問題を再度知らせるまでの時間（0 = しない、推奨 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
+| `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
+| `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |
@@ -136,6 +160,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
+| `rank_card` | オン | 統計ページにランキングハンターを表示 (4.3.8) |
+| `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標のリスト. セミコロンで区切ります。50k も使えます。名前を付けるとライバルになります: Friend = 40k。ライバルはどちらの方式でも有効です。 |
+| `rank_step_hours` | 2000 | … 時間ごとに目標を置く |
+| `rank_step_rows` | 5 | 表示する数 |
+| `rank_clock` | `seconds` | カウントダウン: `seconds` = 秒まで / `minutes` = 分まで / `days` = 日数で |
+| `rank_titles` | オン | 自分の称号を表示 |
+| `rank_pace` | `auto` | ペース: `auto` = 自動 / `measured` = アプリの計測 / `two_weeks` = Steam の過去2週間 / `plan` = 最良の場合(全枠を24時間) |
+| `rank_window_days` | 7 | 過去 … 日間で計測 |
+| `rank_min_hours` | 12 | … 時間後に計測を信頼 |
+| `rank_history_days` | 0 | 計測履歴を … 日間保存. 0 = ずっと。履歴は1時間に1つ、後に1日に1つの数値です。 |
+| `rank_count_free` | オン | 無料ゲームを数える |
+| `rank_count_apps` | オン | ソフトウェアを数える |
+| `rank_count_family` | オフ | ファミリーから借りたゲームを数える |
 
 ## 実績
 | キー | 初期値 | 意味 |
@@ -217,7 +255,41 @@
 | `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (4.0.4) |
 | `market_price_hours` | 12 | 価格を使う時間（時間） (4.0.4) |
 | `market_currency` | 3 | ウォレットが不明なときの通貨 (4.0.4) |
-| `market_destroy_enabled` | off | ジェムとバッジを許可（元に戻せません） (4.0.4) |
+| `market_destroy_enabled` | off | ジェム、バッジ、ブースターパックを許可（元に戻せません） (4.0.4) |
+| `market_orders_with_prices` | off | 「価格を取得」で最高の買い注文も調べる (4.3.2) |
+| `market_order_min_percent` | 70 | 最安の出品に対してこの割合以上の買い注文にだけ売る（%、0 = 常に） (4.3.2) |
+| `market_order_levels` | 1 | 使用する買い注文の価格段階の数 (4.3.2) |
+| `market_reprice_raise` | on | 新しい価格は高くなってもよい (4.3.2) |
+| `market_reprice_max_drop` | 50 | 価格を次より大きく下げない（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | これより小さい価格変更は見送る（1/100 単位） (4.3.2) |
+| `market_reprice_min_days` | 0 | この日数以上経った出品だけ (4.3.2) |
+| `market_booster_keep` | 0 | ゲームごとに開けずに残すパック (4.3.2) |
+| `market_booster_gems_keep` | 0 | 残しておくジェム (4.3.2) |
+| `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (4.3.2) |
+| `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (4.3.2) |
+| `market_trade_bot` | on | 交換ボットにある不足カードを表示（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | バッジ一覧の表示: `all` すべてのバッジ, `some` 交換ボットにカードがあるものだけ, `complete` 不足カードがすべてボットにあるものだけ (4.3.4) |
+| `market_trade_max_missing` | 0 | このフィルターでの不足カードの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_max_credits` | 0 | このフィルターでの1枚あたりクレジットの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_auto` | off | バッジを読み込むたびに交換ボットも確認 (4.3.4) |
+| `market_trade_details` | on | 「足りないカード」でボットのゲームページも読む (4.3.4) |
+| `market_trade_hours` | 6 | ボットの在庫を使う時間（時間） (4.3.4) |
+| `inventory_filter` | {} | フィルター (4.3.6) |
+| `inventory_protect` | [] | 保護する / 解除する (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「すべて売る」に含めるもの (4.3.6) |
+| `inventory_keep_copies` | 0 | 各アイテムの手元に残す数 (4.3.6) |
+| `inventory_keep_foil` | off | フォイルカードは販売しない (4.3.6) |
+| `inventory_min_price` | 0.03 | 購入者が支払う最低価格 (4.3.6) |
+| `inventory_review_above` | 2.0 | この価格を超えたら1個ずつ（0 = オフ） (4.3.6) |
+| `inventory_daily_items` | 0 | 1日の最大個数（0 = 無制限） (4.3.6) |
+| `inventory_daily_value` | 0.0 | 1日の最大金額（0 = 無制限） (4.3.6) |
+| `inventory_fresh_hours` | 6 | 売る前に、これより古い価格を取り直す（時間） (4.3.6) |
+| `inventory_autoload` | on | このページを開いたらインベントリを読み込む (4.3.6) |
+| `inventory_autoprice` | off | 読み込み直後に価格を取得する (4.3.6) |
+| `inventory_skip_games` | "" | これらのゲームのインベントリを読み込まない（AppID） (4.3.6) |
+| `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (4.3.6) |
+| `inventory_double` | market | ダブルクリック (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -227,6 +299,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
 | `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
 | `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |
+| `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
+| `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン
@@ -248,6 +323,15 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
+| `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |
+| `morning_late_hours` | 6 | PCがオフだった場合、何時間後まで送るか（0 = 定刻のみ） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | レポートの内容: `hours` = プレイ時間, `games` = 時間が最も増えたゲーム, `free` = 新しい無料ゲーム, `ach` = 新しい実績, `errors` = エラー, `now` = 現在実行中のもの, `total` = 合計プレイ時間, `joke` = 最後のひとこと |
+| `morning_top` | 3 | 1行に表示する名前の最大数 |
+| `morning_skip_empty` | オフ | 何も起きなかったときは送らない |
+| `morning_phone` / `morning_desktop` | オン / オフ | スマホに通知 / このPCに通知 |
+| `morning_push_names` | オフ | 外部のプッシュサーバー（ntfy）にもゲーム名を送る |
 
 ## AIアシスタント（MCP）
 | キー | 初期値 | 意味 |

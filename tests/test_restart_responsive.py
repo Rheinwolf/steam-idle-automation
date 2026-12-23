@@ -161,9 +161,12 @@ class RestartWindowTests(unittest.TestCase):
         batches = []
         looked = threading.Event()      # the limit only comes once "busy" was seen, also on a slow machine
 
+        looked = threading.Event()      # the first batch lasts until the test has seen it at work
+
         def batch(*_a, **_kw):
             looked.wait(10)
             batches.append(time.time())
+            looked.wait(10)
             return app_module.BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
 
         def spin(check) -> bool:

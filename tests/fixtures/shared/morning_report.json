@@ -1,0 +1,33 @@
+{
+  "about": "One night, told by both programs: since 2026-12-21 22:00, until 2026-12-22 12:00 local time. games: name, minutes, unlocked",
+  "expected": {
+    "de": ["⏱ Spielzeit: +32,5 h (Spiele: 3)", "🎮 Am meisten: Äon (+20 h), Portal (+8 h)", "🎁 Neue Gratis-Spiele: 3 (Freebie, Zebra)", "🏆 Neue Achievements: 4", "⚠ Mit Fehler beendete Spiele: 2 (Doom, Quake)", "⚠ Verbindung zu Steam verloren: 1×", "⚠ Auffällige Spielzeiten: 3", "▶ Läuft gerade: 32, wartet noch: 1.207", "Σ Gesamte Spielzeit: 1.214 h", "☕ Das sind 1,4 Tage Dauerzocken. Du hast geschlafen. Respekt."],
+    "en": ["⏱ Playtime: +32.5 h (games: 3)", "🎮 Most hours: Äon (+20 h), Portal (+8 h)", "🎁 New free games: 3 (Freebie, Zebra)", "🏆 New achievements: 4", "⚠ Games ended with an error: 2 (Doom, Quake)", "⚠ Connection to Steam lost: 1×", "⚠ Playtimes that look wrong: 3", "▶ Running now: 32, still waiting: 1,207", "Σ Total playtime: 1,214 h", "☕ That is 1.4 days of non-stop gaming. You were asleep. Respect."],
+    "en_without_library": ["⏱ Playtime unknown, the library could not be loaded.", "🎁 New free games: 3", "⚠ Games ended with an error: 2 (Doom, Quake)", "⚠ Connection to Steam lost: 1×", "⚠ Playtimes that look wrong: 3", "▶ Running now: 32, still waiting: 1,207"],
+    "en_without_names": ["⏱ Playtime: +32.5 h (games: 3)", "🎁 New free games: 3", "🏆 New achievements: 4", "⚠ Games ended with an error: 2", "⚠ Connection to Steam lost: 1×", "⚠ Playtimes that look wrong: 3", "▶ Running now: 32, still waiting: 1,207", "Σ Total playtime: 1,214 h", "☕ That is 1.4 days of non-stop gaming. You were asleep. Respect."],
+    "fr": ["⏱ Temps de jeu : +32,5 h (jeux : 3)", "🎮 Le plus d'heures : Äon (+20 h), Portal (+8 h)", "🎁 Nouveaux jeux gratuits : 3 (Freebie, Zebra)", "🏆 Nouveaux succès : 4", "⚠ Jeux terminés avec une erreur : 2 (Doom, Quake)", "⚠ Connexion à Steam perdue : 1×", "⚠ Temps de jeu suspects : 3", "▶ En cours : 32, en attente : 1 207", "Σ Temps de jeu total : 1 214 h", "☕ Cela fait 1,4 jours de jeu non-stop. Vous dormiez. Respect."]
+  },
+  "games": {
+    "1": ["Portal", 1080, 9],
+    "2": ["Half-Life", 450.4, 60],
+    "3": ["Doom", 60.5, 0],
+    "4": ["Freebie", 30, 1],
+    "5": ["Äon", 71200, null],
+    "6": ["Zebra", 4, null]
+  },
+  "now": {
+    "claimed": ["a1", "a4", "a6", "s11", "s44", "s45", "s46"],
+    "running": 31,
+    "unlocking": 1,
+    "waiting": 1207
+  },
+  "options": {"morning_top": 2},
+  "page": {
+    "claimed": ["a1", "s11"],
+    "error_games": ["Doom", "Quake"],
+    "errors": {"check": 3, "game": 2, "steam": 1},
+    "minutes": {"1": 600.0, "2": 180, "3": 60, "5": 70000.5},
+    "since": "SINCE",
+    "unlocked": {"1": 5, "3": 0}
+  }
+}

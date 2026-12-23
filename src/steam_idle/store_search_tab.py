@@ -10,11 +10,12 @@ from __future__ import annotations
 import threading
 import tkinter as tk
 import webbrowser
+from dataclasses import replace
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from typing import Any, Optional
 
-from . import catalog
+from . import beat_times, catalog, game_facts, protondb
 from . import config as cfg
 from . import store_search as ss
 from .i18n import steam_language
@@ -27,11 +28,13 @@ MUTED = "#8f98a0"
 KIND_CHOICES = ("game", "dlc", "demo", "software", "music", "mod", "video", "tool")
 ROW_KINDS = KIND_CHOICES + ("no_store", "unknown")   # singular names in the table ("Game", not "Games")
 COL_WIDTH = {"appid": 80, "name": 260, "kind": 80, "ach": 70, "price": 96, "orig": 78, "discount": 60, "ppa": 80,
-             "reviews": 92, "votes": 80, "released": 90, "platforms": 96, "deck": 76, "cards": 50, "tags": 220,
+             "reviews": 92, "votes": 80, "released": 90, "platforms": 96, "deck": 76, "beat": 130, "proton": 110, "cards": 50, "tags": 220,
              "dev": 150, "pub": 150, "owned": 54}
 COL_ANCHOR = {"appid": "e", "ach": "e", "price": "e", "orig": "e", "discount": "e", "ppa": "e", "reviews": "e",
-              "votes": "e", "cards": "center", "owned": "center", "deck": "center"}
+              "votes": "e", "beat": "e", "cards": "center", "owned": "center", "deck": "center"}
 COL_SORT = {"platforms": None, "cards": None, "tags": None, "owned": "owned"}   # columns -> sort key
+FACT_OPTIONS = {"opt_facts": "store_search_facts_limit", "opt_proton_days": "proton_cache_days",
+                "opt_proton_pause": "proton_pause_ms"}
 
 
 class StoreSearchTabMixin:
@@ -50,6 +53,9 @@ class StoreSearchTabMixin:
         self._ss_tags_busy = False
         self._ss_vtable: Optional[VirtualTable] = None
         self._ss_vars: dict[str, Any] = {}
+        self._ss_result: Optional[ss.Result] = None
+        self._ss_facts = game_facts.GameFacts()
+        self._ss_facts_stop: Optional[list[bool]] = None    # set while times and ratings are being loaded
         tab.columnconfigure(0, weight=1)
 
         top = ttk.Frame(tab)
@@ -77,6 +83,9 @@ class StoreSearchTabMixin:
                    command=self._ss_save_preset).pack(side="left")
         ttk.Button(row1, text=t("ss_preset_delete"), style="Compact.TButton",
                    command=self._ss_delete_preset).pack(side="left", padx=(6, 0))
+        self._ss_facts_btn = ttk.Button(row1, text=t("ss_facts_btn"), style="Compact.TButton",
+                                        command=self._ss_load_facts)
+        self._ss_facts_btn.pack(side="right")
         self._ss_refresh_presets()
 
         # basic row 2: the search line
@@ -202,6 +211,21 @@ class StoreSearchTabMixin:
                              state="readonly")
         combo.pack(side="left")
         combo.bind("<<ComboboxSelected>>", lambda _e: self._ss_run())
+        # playthrough time + ProtonDB
+        grid_row = ttk.Frame(box)
+        grid_row.pack(fill="x", pady=(4, 0))
+        ttk.Label(grid_row, text=t("ss_beat")).pack(side="left")
+        num("beat_min", q.beat_min).pack(side="left", padx=(4, 2))
+        ttk.Label(grid_row, text="–").pack(side="left")
+        num("beat_max", q.beat_max).pack(side="left", padx=(2, 0))
+        proton_labels = {k: t(f"ss_proton_{k}") for k in ss.PROTON_MIN}
+        v["proton"] = tk.StringVar(value=proton_labels.get(q.proton, proton_labels["any"]))
+        v["proton_map"] = {lab: k for k, lab in proton_labels.items()}
+        label("ss_proton")
+        combo = ttk.Combobox(grid_row, textvariable=v["proton"], values=list(proton_labels.values()), width=16,
+                             state="readonly")
+        combo.pack(side="left")
+        combo.bind("<<ComboboxSelected>>", lambda _e: self._ss_run())
         # 7: tags, categories, developer, publisher
         for key, value in (("tags_all", ", ".join(tags.tag_name(x) for x in q.tags_all)),
                            ("tags_none", ", ".join(tags.tag_name(x) for x in q.tags_none)),
@@ -290,6 +314,17 @@ class StoreSearchTabMixin:
         ent.bind("<FocusOut>", lambda _e: self._ss_options_changed())
         ttk.Button(line, text=t("ss_tags_refresh"), style="Compact.TButton",
                    command=lambda: self._ss_refresh_tags(force=True)).pack(side="left", padx=(6, 0))
+        for key, text, low, high, step in (("opt_facts", "ss_opt_facts_limit", 10, 5000, 50),
+                                           ("opt_proton_days", "ss_opt_proton_days", 1, 365, 1),
+                                           ("opt_proton_pause", "ss_opt_proton_pause", 100, 5000, 100)):
+            line = ttk.Frame(opts)
+            line.pack(fill="x", pady=(4, 0))
+            v[key] = tk.StringVar(value=str(getattr(s, FACT_OPTIONS[key])))
+            ttk.Label(line, text=t(text)).pack(side="left")
+            spin = ttk.Spinbox(line, from_=low, to=high, increment=step, width=6, textvariable=v[key],
+                               command=self._ss_options_changed)
+            spin.pack(side="left", padx=(4, 0))
+            spin.bind("<FocusOut>", lambda _e: self._ss_options_changed())
         line = ttk.Frame(opts)
         line.pack(fill="x", pady=(4, 0))
         ttk.Label(line, text=t("ss_opt_columns")).pack(side="left")
@@ -361,6 +396,8 @@ class StoreSearchTabMixin:
             q.__dict__[key] = v[key + "_map"].get(v[key].get(), "any")
         q.platforms = [p for p in ("windows", "mac", "linux") if v["plat_" + p].get()]
         q.deck = v["deck_map"].get(v["deck"].get(), "any")
+        q.beat_min, q.beat_max = opt_float("beat_min"), opt_float("beat_max")
+        q.proton = v["proton_map"].get(v["proton"].get(), "any")
         q.tags_all = ids(v["tags_all"].get(), tags.find_tags)
         q.tags_none = ids(v["tags_none"].get(), tags.find_tags)
         q.cats_all = ids(v["cats_all"].get(), tags.find_cats)
@@ -381,7 +418,7 @@ class StoreSearchTabMixin:
             for k in KIND_CHOICES:
                 v["kind_" + k].set(k in q.kinds)
             for name in ("ach_min", "ach_max", "price_min", "price_max", "discount_min", "ppa_max", "reviews_min",
-                         "votes_min", "year_from", "year_to"):
+                         "votes_min", "year_from", "year_to", "beat_min", "beat_max"):
                 val = getattr(q, name)
                 v[name].set("" if val is None else f"{val:g}" if isinstance(val, float) else str(val))
             for key in ("owned", "f2p", "free", "soon", "cards", "vr"):
@@ -389,6 +426,7 @@ class StoreSearchTabMixin:
             for p in ("windows", "mac", "linux"):
                 v["plat_" + p].set(p in q.platforms)
             v["deck"].set(t(f"ss_deck_{q.deck}"))
+            v["proton"].set(t(f"ss_proton_{q.proton}"))
             v["tags_all"].set(", ".join(tags.tag_name(x) for x in q.tags_all))
             v["tags_none"].set(", ".join(tags.tag_name(x) for x in q.tags_none))
             v["cats_all"].set(", ".join(tags.cat_name(x) for x in q.cats_all))
@@ -428,7 +466,7 @@ class StoreSearchTabMixin:
         owned = {g.appid for g in (self.games or [])}
         tags = self._ss_tag_names()
         cat = self._catalog
-        path = self._catalog_path()
+        path, settings = self._catalog_path(), replace(self.settings)
         self._ss_status.set(t("ss_searching"))
 
         def work() -> None:
@@ -441,7 +479,8 @@ class StoreSearchTabMixin:
             if cat is None:
                 cat = catalog.SteamCatalog(path, gentle=True)
             try:
-                result = ss.search(cat, query, owned, tags, should_stop=lambda: gen != self._ss_gen)
+                facts = game_facts.load(cfg.CACHE_DIR, cfg.DATA_DIR, settings)
+                result = ss.search(cat, query, owned, tags, should_stop=lambda: gen != self._ss_gen, facts=facts)
             except Exception as exc:  # noqa: BLE001 – never let a search take the app down
                 text = t("ss_failed", error=str(exc))
                 self.events.put(("call", lambda: self._ss_status.set(text)))
@@ -451,6 +490,7 @@ class StoreSearchTabMixin:
                 if self._catalog is None:
                     self._catalog = cat
                 if gen == self._ss_gen:
+                    self._ss_facts = facts
                     self._ss_show(result)
             self.events.put(("call", done))
 
@@ -458,7 +498,7 @@ class StoreSearchTabMixin:
 
     def _ss_show(self, result: ss.Result) -> None:
         t = self.t
-        self._ss_all_hits = result.hits
+        self._ss_result, self._ss_all_hits = result, result.hits
         limit = self.settings.store_search_limit
         self._ss_hits = result.hits[:limit] if limit > 0 else list(result.hits)
         if self._ss_vtable is not None:
@@ -471,7 +511,54 @@ class StoreSearchTabMixin:
             parts.append(t("ss_status_missing", n=self._fmt_int(result.missing_details)))
         if result.warnings:
             parts.append(t("ss_status_unknown", words=" ".join(result.warnings)))
+        if result.open_facts:
+            parts.append(t("ss_facts_open", n=self._fmt_int(ss.open_count(result))))
+            if game_facts.BEAT in result.open_facts and not beat_times.has_key(self.settings):
+                parts.append(t("ss_facts_no_key"))
         self._ss_status.set(" · ".join(parts))
+
+    def _ss_load_facts(self) -> None:
+        """Playthrough times and ProtonDB ratings of this search; a second click stops, what is there stays."""
+        t = self.t
+        if self._ss_facts_stop is not None:
+            self._ss_facts_stop[0] = True
+            return
+        if self._ss_result is None:
+            return
+        settings = replace(self.settings)
+        beat, proton = ss.to_load(self._ss_result, self._ss_facts, settings.store_search_facts_limit,
+                                  beat_times.has_key(settings))
+        if not beat and not proton:
+            self._ss_status.set(t("ss_facts_nothing"))
+            return
+        stop = self._ss_facts_stop = [False]
+        self._ss_facts_btn.configure(text=t("xt_stop"))
+        self._stop_tools["store-facts"] = (lambda: stop.__setitem__(0, True),
+                                           lambda: self._ss_facts_stop is stop)     # v4.4.0
+
+        def moved(done: int, total: int) -> None:
+            self.events.put(("call", lambda: self._ss_status.set(t("fx_loading", done=done, total=total))))
+
+        def work() -> None:
+            try:
+                errors = game_facts.fetch(beat, proton, cfg.CACHE_DIR, cfg.DATA_DIR, settings,
+                                          should_stop=lambda: stop[0], on_progress=moved)[1]
+            except Exception as exc:  # noqa: BLE001 - extra facts are a bonus
+                errors = {"": f"{exc.__class__.__name__}: {exc}"}
+            self.events.put(("call", lambda: done(errors)))
+
+        def done(errors: dict[str, str]) -> None:
+            self._ss_facts_stop = None
+            self._ss_facts_btn.configure(text=t("ss_facts_btn"))
+            names = {game_facts.BEAT: "IGDB", game_facts.PROTON: "ProtonDB"}
+            if errors:
+                self.log(t("ss_facts_failed", error=", ".join(f"{names.get(k, k)} ({e})".strip()
+                                                              for k, e in errors.items())))
+            elif not stop[0]:
+                self.log(t("ss_facts_done", n=self._fmt_int(len({*beat, *proton}))))
+            self._ss_run()
+
+        threading.Thread(target=work, name="store-facts", daemon=True).start()
 
     def _fmt_int(self, n: int) -> str:
         sep = "." if self.t.language in ("de", "es", "it", "pt-BR", "nl", "tr", "pl", "ru", "uk") else ","
@@ -511,6 +598,10 @@ class StoreSearchTabMixin:
                 out.append(ss.platforms_text(a.platforms))
             elif c == "deck":
                 out.append({3: "✔", 2: "◐", 1: "✖"}.get(a.deck, ""))
+            elif c == "beat":
+                out.append(ss.beat_text(h.beat, comma))
+            elif c == "proton":
+                out.append("" if h.proton is None else t(f"proton_{h.proton.tier}"))
             elif c == "cards":
                 out.append("🃏" if a.cards else "")
             elif c == "tags":
@@ -540,7 +631,7 @@ class StoreSearchTabMixin:
             v["desc"].set(not v["desc"].get())
         else:
             v["sort"].set(self.t(f"ss_sort_{key}") if key in ss.SORTS else self.t("ss_sort_relevance"))
-            v["desc"].set(key in ("ach", "discount", "reviews", "votes", "released", "owned"))
+            v["desc"].set(key in ("ach", "discount", "reviews", "votes", "released", "proton", "owned"))
         if key == "owned":
             hits = ss.sort_hits(list(self._ss_all_hits), "owned", bool(v["desc"].get()))
             self._ss_all_hits = hits
@@ -616,11 +707,12 @@ class StoreSearchTabMixin:
                "store_search_mark_owned": v["opt_owned"].get(),
                "store_search_double": v["opt_double_map"].get(v["opt_double"].get(), "store"),
                "store_search_cheap_max": (ss._num(v["opt_cheap"].get()) or 1.0),
-               "store_search_tag_language": v["opt_lang"].get()}
+               "store_search_tag_language": v["opt_lang"].get(),
+               **{name: v[key].get() for key, name in FACT_OPTIONS.items()}}
         old_lang = s.store_search_tag_language
         for key, value in raw.items():
             setattr(s, key, value)
-        for key, value in ss.options_from(s).items():
+        for key, value in {**ss.options_from(s), **protondb.options_from(s)}.items():
             setattr(s, key, value)
         self._save_settings(s)
         if s.store_search_tag_language != old_lang:
@@ -741,6 +833,8 @@ class StoreSearchTabMixin:
                          command=lambda: webbrowser.open(f"https://store.steampowered.com/app/{h.appid}/"))
         menu.add_command(label=t("ss_ctx_steamdb"),
                          command=lambda: webbrowser.open(f"https://steamdb.info/app/{h.appid}/"))
+        menu.add_command(label=t("ss_ctx_protondb"),
+                         command=lambda: webbrowser.open(protondb.PAGE_URL.format(appid=h.appid)))
         menu.add_command(label=t("ss_ctx_steam"), command=lambda: webbrowser.open(f"steam://store/{h.appid}"))
         if h.owned and h.app.achievements:
             menu.add_command(label=t("ss_ctx_achievements"),

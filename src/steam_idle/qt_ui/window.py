@@ -27,6 +27,7 @@ from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, gu
                      plain, tell)
 from .free_page import FreePage
 from .glow import GlowOverlay
+from .inventory_page import InventoryPage
 from .list_pictures import Pictures
 from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
@@ -36,6 +37,7 @@ from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
+from .stop_buttons import StopButtons
 from .store_page import StorePage
 from .tables import ListTable
 from .updates import Updates
@@ -357,11 +359,13 @@ class MainWindow(FluentWindow):
         self.store = StorePage(self)
         self.saves = SavesPage(self)
         self.media = MediaPage(self)
+        self.inventory = InventoryPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
         self._build_menu()
+        self.stopper = StopButtons(self)
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
@@ -392,6 +396,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")), middle)
         nav.addItemHeader(plain(tr("nav_games")), middle)
         self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")), middle)
+        self.addSubInterface(self.inventory, FIF.LIBRARY, plain(tr("mk_tab_items")), middle)
         self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")), middle)
         self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")), middle)
         nav.addItemHeader(plain(tr("nav_insight")), middle)
@@ -501,7 +506,7 @@ class MainWindow(FluentWindow):
         if isinstance(client, Exception) or client is None or client.kind != control.KIND_SERVER:
             live.post(live.engine.allow_control)
         elif self.isVisible() and not self.isMinimized() and ask(self, self.t("cli_server_ask")):
-            in_background(self, lambda: _end_server(client), lambda _res: live.post(
+            in_background(self, lambda: end_server(client), lambda _res: live.post(
                 lambda: (live.engine.log(self.t("cli_server_ended")), live.engine.allow_control())))
         else:   # its control file stays: the command line keeps talking to the server
             live.post(lambda: live.engine.log(self.t("cli_server_runs")))
@@ -542,6 +547,7 @@ class MainWindow(FluentWindow):
             self.overview.reread()
             self.free.sync()
             self.media.forget()
+            self.inventory.forget()
             QTimer.singleShot(1500, self.steam_login.restore)
         if news.done:
             self.settings_page.sync()
@@ -614,7 +620,8 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free, self.store, self.saves, self.media) and page.isVisible():
+        if page in (self.overview, self.free, self.store, self.saves, self.media,
+                    self.inventory) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
@@ -627,7 +634,7 @@ class MainWindow(FluentWindow):
         return any(scrolling.is_moving(d) for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
                              self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
                              self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
-                             self.saves.panel.scrollDelagate, *self.media.delegates(),
+                             self.saves.panel.scrollDelagate, *self.media.delegates(), *self.inventory.delegates(),
                              self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
@@ -658,6 +665,7 @@ class MainWindow(FluentWindow):
             self.store.apply_look()
             self.saves.apply_look()
             self.media.apply_look()
+            self.inventory.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()
@@ -667,6 +675,8 @@ class MainWindow(FluentWindow):
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
+        if attr == "stop_all_buttons":
+            self.stopper.sync()
         if attr in ("close_action", "minimize_to_tray", "tray_always"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
@@ -714,6 +724,9 @@ class MainWindow(FluentWindow):
 
     def closeEvent(self, e) -> None:  # noqa: N802
         app = QApplication.instance()
+        if self.stopper.quitting and not self._leaving and not app.isSavingSession():
+            e.ignore()          # it closes by itself in a moment
+            return
         if not self._leaving and not app.isSavingSession():     # signing out of the system: no questions
             if self.background.closing() != "quit" or (
                     self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec()):
@@ -735,17 +748,6 @@ class MainWindow(FluentWindow):
             return
         self._leaving = True
         self.close()
-
-
-def _end_server(client) -> None:
-    import time
-    try:
-        client.call("quit")
-        until = time.monotonic() + 45
-        while control.find_running() is not None and time.monotonic() < until:
-            time.sleep(0.5)
-    except control.NotRunning:
-        pass
 
 
 def apply_font_scale(app: QApplication, percent) -> None:
