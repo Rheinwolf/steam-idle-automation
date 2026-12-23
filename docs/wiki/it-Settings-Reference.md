@@ -52,6 +52,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stop_quit_server` | on | Chiudi anche una modalità server in background |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizza l'illuminazione del PC con l'app. Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub. |
+| `rgb_source` | `auto` | Connessione: `auto` = Automatico: OpenRGB, altrimenti Windows, `openrgb` = Solo OpenRGB, `windows` = Solo l'illuminazione dinamica di Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Indirizzo del server OpenRGB / Porta del server OpenRGB |
+| `rgb_effect` | `app` | Effetto: `app` = Come nella finestra, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colori: `app` = Come nella finestra, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Come si distribuisce la luce: `device` = Ogni dispositivo mostra un giro completo, `chain` = Una luce attraversa tutti i dispositivi, `same` = Tutte le lampade dello stesso colore |
+| `rgb_when` | `always` | Quando il PC si illumina: `always` = Sempre, `window` = Solo quando questa finestra è in primo piano, `games` = Solo mentre sono in corso dei giochi |
+| `rgb_brightness` | 100 | Luminosità (percento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Secondi per giro (0 = come nella finestra) / Immagini al secondo (30 consigliato) |
+| `rgb_reverse` / `rgb_restore` | no / sì | Gira al contrario / Ripristina poi l'illuminazione precedente |
+| `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
 | `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |

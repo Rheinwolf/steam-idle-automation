@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.4.9 | iPhone uygulamasının adı artık *Idle Remote*, PC'siz demo, TestFlight ve AltStore PAL için hazırlandı | ✅ |
 | 4.5.0 | Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir | ✅ |
 | 4.5.1 | Sen durdurana kadar çalışan, en fazla 32 favori oyunluk listeler ve yalnızca ücretli oyunlar için bir mod | ✅ |
+| 4.5.2 | PC aydınlatması (RGB): klavye, fare ve fanlar pencerenin dönen ışığını gösterir | ✅ |
 
 ## Topluluk
 
@@ -338,4 +339,4 @@ Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama s
 
 [MIT](../../../LICENSE) – yalnızca lisansın İngilizce metni hukuken bağlayıcıdır.
 
-Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

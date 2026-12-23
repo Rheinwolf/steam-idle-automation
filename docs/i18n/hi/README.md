@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.4.9 | iPhone ऐप का नाम अब *Idle Remote*, PC के बिना डेमो, TestFlight और AltStore PAL के लिए तैयार | ✅ |
 | 4.5.0 | Python प्रोग्राम की सहज नई विंडो: थीम, पेज और सूचियाँ तुरंत प्रतिक्रिया देती हैं, चल रहे गेम हरे दिखते हैं | ✅ |
 | 4.5.1 | 32 तक पसंदीदा गेम की प्लेलिस्ट जो रोकने तक चलती हैं, और केवल पेड गेम का मोड | ✅ |
+| 4.5.2 | पीसी की रोशनी (RGB): कीबोर्ड, माउस और पंखे विंडो की घूमती रोशनी दिखाते हैं | ✅ |
 
 ## समुदाय
 
@@ -338,4 +339,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – केवल अंग्रेज़ी लाइसेंस पाठ ही कानूनी रूप से बाध्यकारी है।
 
-तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

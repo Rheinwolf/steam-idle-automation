@@ -52,6 +52,17 @@
 | `stop_quit_server` | चालू | पृष्ठभूमि में चल रहा सर्वर मोड भी बंद करें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
+| `rgb_sync` (4.5.2) | बंद | Python: पीसी की रोशनी को ऐप के साथ मिलाएँ. प्रायोगिक: असली RGB डिवाइस के साथ अभी जाँचा नहीं गया। आपके यहाँ चले या न चले, कृपया GitHub issue में हमें बताएँ। |
+| `rgb_source` | `auto` | कनेक्शन: `auto` = अपने आप: OpenRGB, नहीं तो Windows, `openrgb` = केवल OpenRGB, `windows` = केवल Windows डायनामिक लाइटिंग |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB सर्वर का पता / OpenRGB सर्वर का पोर्ट |
+| `rgb_effect` | `app` | प्रभाव: `app` = विंडो जैसा, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | रंग: `app` = विंडो जैसा, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | रोशनी कैसे फैले: `device` = हर डिवाइस पूरा चक्कर दिखाए, `chain` = एक रोशनी सभी डिवाइस से गुज़रे, `same` = सभी लैंप एक ही रंग में |
+| `rgb_when` | `always` | पीसी कब चमके: `always` = हमेशा, `window` = केवल जब यह विंडो सबसे आगे हो, `games` = केवल जब गेम चल रहे हों |
+| `rgb_brightness` | 100 | चमक (प्रतिशत), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | प्रति चक्कर सेकंड (0 = विंडो जैसा) / प्रति सेकंड चित्र (30 अनुशंसित) |
+| `rgb_reverse` / `rgb_restore` | बंद / चालू | उल्टी दिशा में घूमे / बाद में पुरानी रोशनी लौटाएँ |
+| `rgb_skip` | [] | शामिल डिवाइस: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): सहज स्क्रॉल, पूरी पंक्तियों पर रुकना, प्रति व्हील-चरण पंक्तियाँ, पंक्ति की ऊँचाई, टेक्स्ट का आकार |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): सूचियों और पूरी विंडो का ज़ूम प्रतिशत में, नामों वाला मेनू |
 | `review_top` | 8 | साल का लेखा-जोखा: काम की सूची में गेम (3–12) (Python, 4.4.1) |

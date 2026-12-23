@@ -52,6 +52,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stop_quit_server` | activado | Cerrar también un modo servidor en segundo plano |
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizar la iluminación del PC con la aplicación. Experimental: aún no se ha probado con dispositivos RGB reales. Te funcione o no, cuéntanoslo en una incidencia de GitHub. |
+| `rgb_source` | `auto` | Conexión: `auto` = Automático: OpenRGB y, si no, Windows, `openrgb` = Solo OpenRGB, `windows` = Solo la iluminación dinámica de Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Dirección del servidor OpenRGB / Puerto del servidor OpenRGB |
+| `rgb_effect` | `app` | Efecto: `app` = Como en la ventana, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colores: `app` = Como en la ventana, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Cómo se reparte la luz: `device` = Cada dispositivo muestra una vuelta completa, `chain` = Una luz recorre todos los dispositivos, `same` = Todas las lámparas del mismo color |
+| `rgb_when` | `always` | Cuándo se ilumina el PC: `always` = Siempre, `window` = Solo mientras esta ventana está delante, `games` = Solo mientras hay juegos en marcha |
+| `rgb_brightness` | 100 | Brillo (por ciento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Segundos por vuelta (0 = como en la ventana) / Imágenes por segundo (30 recomendado) |
+| `rgb_reverse` / `rgb_restore` | no / sí | Girar al revés / Restaurar después la iluminación anterior |
+| `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
 | `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |

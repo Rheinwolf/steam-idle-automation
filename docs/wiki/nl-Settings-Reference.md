@@ -52,6 +52,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stop_quit_server` | aan | Ook een servermodus op de achtergrond afsluiten |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
+| `rgb_sync` (4.5.2) | uit | Python: Pc-verlichting met de app synchroniseren. Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue. |
+| `rgb_source` | `auto` | Verbinding: `auto` = Automatisch: OpenRGB, anders Windows, `openrgb` = Alleen OpenRGB, `windows` = Alleen dynamische verlichting van Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres van de OpenRGB-server / Poort van de OpenRGB-server |
+| `rgb_effect` | `app` | Effect: `app` = Zoals in het venster, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Kleuren: `app` = Zoals in het venster, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Hoe het licht verdeeld wordt: `device` = Elk apparaat toont een hele ronde, `chain` = Eén licht loopt door alle apparaten, `same` = Alle lampjes in dezelfde kleur |
+| `rgb_when` | `always` | Wanneer de pc oplicht: `always` = Altijd, `window` = Alleen zolang dit venster vooraan staat, `games` = Alleen zolang er games draaien |
+| `rgb_brightness` | 100 | Helderheid (procent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconden per ronde (0 = zoals in het venster) / Beelden per seconde (30 aanbevolen) |
+| `rgb_reverse` / `rgb_restore` | uit / aan | Andersom lopen / Daarna de oude verlichting terugzetten |
+| `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 4.4.1) |

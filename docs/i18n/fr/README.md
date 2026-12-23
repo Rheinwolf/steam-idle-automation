@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.4.9 | L'app iPhone s'appelle désormais *Idle Remote*, démo sans PC, préparée pour TestFlight et AltStore PAL | ✅ |
 | 4.5.0 | Nouvelle fenêtre fluide du programme Python : thèmes, pages et listes réagissent aussitôt, les jeux en cours sont en vert | ✅ |
 | 4.5.1 | Playlists de 32 jeux préférés au plus qui tournent jusqu'à l'arrêt, et un mode pour les jeux payants uniquement | ✅ |
+| 4.5.2 | Éclairage du PC (RGB) : clavier, souris et ventilateurs affichent la lumière tournante de la fenêtre | ✅ |
 
 ## Communauté
 
@@ -338,4 +339,4 @@ Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourne
 
 [MIT](../../../LICENSE) – seul le texte anglais de la licence a valeur juridique.
 
-Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

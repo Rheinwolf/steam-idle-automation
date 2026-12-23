@@ -52,6 +52,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stop_quit_server` | on | Also end a server mode running in the background |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
+| `rgb_sync` (4.5.2) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
+| `rgb_source` | `auto` | Connection: `auto` = Automatic: OpenRGB, otherwise Windows, `openrgb` = Only OpenRGB, `windows` = Only Windows Dynamic Lighting |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Address of the OpenRGB server / Port of the OpenRGB server |
+| `rgb_effect` | `app` | Effect: `app` = Like in the window, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colours: `app` = Like in the window, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | How the light is spread: `device` = Every device shows a full lap, `chain` = One light runs through all devices, `same` = All lamps in the same colour |
+| `rgb_when` | `always` | When the PC lights up: `always` = Always, `window` = Only while this window is in front, `games` = Only while games are running |
+| `rgb_brightness` | 100 | Brightness (percent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconds per lap (0 = like in the window) / Pictures per second (30 recommended) |
+| `rgb_reverse` / `rgb_restore` | off / on | Run the other way round / Put the old lighting back afterwards |
+| `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |

@@ -39,6 +39,7 @@ from ..i18n import Translator
 from ..library import Game, detect_local_steam_id, find_steam_folder
 from ..phone_login import PhoneLogin
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
+from ..rgb_sync import RgbSync
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
 from .rows import demo_games
@@ -123,6 +124,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             login_needed=lambda: self.post(self.phone_login.needed))
         self._extras_init()
         self._pictures_init()
+        self.rgb = RgbSync(
+            lambda: self.settings, lambda: self.t, log=self._show, changed=lambda: self._emit("rgb", None),
+            games=lambda: bool(self.slot_pool.active_appids()), blocked=lambda: self.account_busy)
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
@@ -136,6 +140,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._sync_servers()
         play_history.start_for(self.settings)
         self.free.start()
+        self.rgb.options_changed()
         next_tick = 0.0
         try:
             while not self.stop_event.is_set():
@@ -176,6 +181,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._show(f"{exc.__class__.__name__}: {exc}")
 
     def _shutdown(self) -> None:
+        self.rgb.close()
         self._stop_first()
         self._control_stop()
         self.phone_login.stop()
@@ -353,6 +359,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
+        if any(k.startswith("rgb_") for k in keys):
+            self.rgb.options_changed()
         if any(k.startswith("morning_") for k in keys):
             self.morning.options_changed()
         if any(k.startswith("schedule_") for k in keys):
@@ -667,6 +675,7 @@ class Live(QObject):
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
+    rgb = Signal(object)              # the PC lighting has another state
     login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
@@ -689,7 +698,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
-                 "tripwire": self.tripwire, "morning": self.morning,
+                 "tripwire": self.tripwire, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone

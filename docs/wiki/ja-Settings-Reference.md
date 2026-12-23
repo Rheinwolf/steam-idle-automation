@@ -52,6 +52,17 @@
 | `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
+| `rgb_sync` (4.5.2) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
+| `rgb_source` | `auto` | 接続: `auto` = 自動：OpenRGB、なければWindows, `openrgb` = OpenRGBのみ, `windows` = Windowsの動的ライティングのみ |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGBサーバーのアドレス / OpenRGBサーバーのポート |
+| `rgb_effect` | `app` | 効果: `app` = ウィンドウと同じ, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 色: `app` = ウィンドウと同じ, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 光の広がり方: `device` = 各機器が1周分を表示, `chain` = 1つの光がすべての機器を通り抜ける, `same` = すべてのランプを同じ色に |
+| `rgb_when` | `always` | PCが光るとき: `always` = 常に, `window` = このウィンドウが手前にある間だけ, `games` = ゲームの実行中だけ |
+| `rgb_brightness` | 100 | 明るさ（パーセント）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 1周の秒数（0 = ウィンドウと同じ） / 1秒あたりの画像数（推奨 30） |
+| `rgb_reverse` / `rgb_restore` | オフ / オン | 逆向きに回る / 終わったら元の照明に戻す |
+| `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |

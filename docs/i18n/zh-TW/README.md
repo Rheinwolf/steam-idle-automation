@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.4.9 | iPhone App 現名 *Idle Remote*，無需電腦的示範，已為 TestFlight 和 AltStore PAL 做好準備 | ✅ |
 | 4.5.0 | Python 程式的新視窗更流暢：主題、頁面和清單立即回應，執行中的遊戲顯示為綠色 | ✅ |
 | 4.5.1 | 最多 32 個喜歡的遊戲的播放清單，一直執行到您停止，以及僅付費遊戲模式 | ✅ |
+| 4.5.2 | 電腦燈光（RGB）：鍵盤、滑鼠和風扇顯示視窗的環繞燈光 | ✅ |
 
 ## 社群
 
@@ -338,4 +339,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——僅英文授權條款具有法律效力。
 
-封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

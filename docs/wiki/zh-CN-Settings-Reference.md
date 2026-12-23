@@ -52,6 +52,17 @@
 | `stop_quit_server` | 开 | 同时结束后台的服务器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
+| `rgb_sync` (4.5.2) | 关 | Python: 让电脑灯光与应用同步。实验性功能：尚未用真实的 RGB 设备测试。无论是否能用，请通过 GitHub Issue 告诉我们。 |
+| `rgb_source` | `auto` | 连接方式: `auto` = 自动：OpenRGB，否则 Windows, `openrgb` = 仅 OpenRGB, `windows` = 仅 Windows 动态照明 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 服务器地址 / OpenRGB 服务器端口 |
+| `rgb_effect` | `app` | 效果: `app` = 与窗口相同, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 颜色: `app` = 与窗口相同, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 灯光如何分布: `device` = 每个设备显示完整一圈, `chain` = 一道光穿过所有设备, `same` = 所有灯珠颜色相同 |
+| `rgb_when` | `always` | 电脑何时亮起: `always` = 始终, `window` = 仅当此窗口位于最前面时, `games` = 仅当有游戏运行时 |
+| `rgb_brightness` | 100 | 亮度（百分比）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 每圈秒数（0 = 与窗口相同） / 每秒画面数（推荐 30） |
+| `rgb_reverse` / `rgb_restore` | 关 / 开 | 反方向运行 / 之后恢复原来的灯光 |
+| `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
 | `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 4.4.1) |

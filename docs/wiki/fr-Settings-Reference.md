@@ -52,6 +52,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stop_quit_server` | activé | Arrêter aussi un mode serveur en arrière-plan |
 | `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
+| `rgb_sync` (4.5.2) | désactivé | Python: Synchroniser l'éclairage du PC avec l'application. Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub. |
+| `rgb_source` | `auto` | Connexion: `auto` = Automatique : OpenRGB, sinon Windows, `openrgb` = Seulement OpenRGB, `windows` = Seulement l'éclairage dynamique de Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adresse du serveur OpenRGB / Port du serveur OpenRGB |
+| `rgb_effect` | `app` | Effet: `app` = Comme dans la fenêtre, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Couleurs: `app` = Comme dans la fenêtre, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Répartition de la lumière: `device` = Chaque appareil affiche un tour complet, `chain` = Une seule lumière traverse tous les appareils, `same` = Toutes les lampes de la même couleur |
+| `rgb_when` | `always` | Quand le PC s'illumine: `always` = Toujours, `window` = Seulement quand cette fenêtre est au premier plan, `games` = Seulement quand des jeux tournent |
+| `rgb_brightness` | 100 | Luminosité (pour cent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Secondes par tour (0 = comme dans la fenêtre) / Images par seconde (30 recommandé) |
+| `rgb_reverse` / `rgb_restore` | désactivé / activé | Tourner dans l'autre sens / Rétablir ensuite l'ancien éclairage |
+| `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
 | `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 4.4.1) |

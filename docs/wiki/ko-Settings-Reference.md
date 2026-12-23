@@ -52,6 +52,17 @@
 | `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
+| `rgb_sync` (4.5.2) | 꺼짐 | Python: PC 조명을 앱과 동기화. 실험 기능: 아직 실제 RGB 기기로 테스트하지 않았습니다. 작동하든 안 하든 GitHub 이슈로 알려 주세요. |
+| `rgb_source` | `auto` | 연결: `auto` = 자동: OpenRGB, 없으면 Windows, `openrgb` = OpenRGB만, `windows` = Windows 동적 조명만 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 서버 주소 / OpenRGB 서버 포트 |
+| `rgb_effect` | `app` | 효과: `app` = 창과 같게, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 색상: `app` = 창과 같게, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 빛이 퍼지는 방식: `device` = 기기마다 한 바퀴 전체 표시, `chain` = 빛 하나가 모든 기기를 지나감, `same` = 모든 램프를 같은 색으로 |
+| `rgb_when` | `always` | PC가 빛나는 때: `always` = 항상, `window` = 이 창이 맨 앞에 있을 때만, `games` = 게임이 실행 중일 때만 |
+| `rgb_brightness` | 100 | 밝기(퍼센트), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 한 바퀴 시간(초, 0 = 창과 같게) / 초당 화면 수(30 권장) |
+| `rgb_reverse` / `rgb_restore` | 꺼짐 / 켜짐 | 반대 방향으로 돌기 / 끝나면 이전 조명으로 되돌리기 |
+| `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |

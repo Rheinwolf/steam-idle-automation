@@ -327,6 +327,7 @@ steam-idle serve playtime
 | 4.4.9 | أصبح اسم تطبيق iPhone هو *Idle Remote*، وعرض تجريبي دون كمبيوتر، وتجهيز لـTestFlight وAltStore PAL | ✅ |
 | 4.5.0 | نافذة جديدة سلسة لبرنامج Python: التصاميم والصفحات والقوائم تستجيب فورًا، والألعاب قيد التشغيل باللون الأخضر | ✅ |
 | 4.5.1 | قوائم تشغيل حتى 32 لعبة مفضلة تعمل حتى توقفها، ووضع للألعاب المدفوعة فقط | ✅ |
+| 4.5.2 | إضاءة الحاسوب (RGB): لوحة المفاتيح والفأرة والمراوح تعرض الضوء الدائر للنافذة | ✅ |
 
 ## المجتمع
 
@@ -340,6 +341,6 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – النص الإنجليزي للترخيص هو وحده الملزم قانونيًا.
 
-يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
 
 </div>

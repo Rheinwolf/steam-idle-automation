@@ -52,6 +52,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stop_quit_server` | an | Auch einen Server-Modus im Hintergrund beenden |
 | `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
+| `rgb_sync` (4.5.2) | aus | Python: PC-Beleuchtung mit der App synchronisieren. Experimentell: noch nicht mit echten RGB-Geräten getestet. Ob es bei dir klappt oder nicht, schreib uns bitte ein GitHub-Issue. |
+| `rgb_source` | `auto` | Verbindung: `auto` = Automatisch: OpenRGB, sonst Windows, `openrgb` = Nur OpenRGB, `windows` = Nur Windows Dynamic Lighting |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adresse des OpenRGB-Servers / Port des OpenRGB-Servers |
+| `rgb_effect` | `app` | Effekt: `app` = Wie im Fenster, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Farben: `app` = Wie im Fenster, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Wie sich das Licht verteilt: `device` = Jedes Gerät zeigt eine ganze Runde, `chain` = Ein Licht läuft durch alle Geräte, `same` = Alle Lampen in derselben Farbe |
+| `rgb_when` | `always` | Wann der PC leuchtet: `always` = Immer, `window` = Nur solange dieses Fenster vorne ist, `games` = Nur solange Spiele laufen |
+| `rgb_brightness` | 100 | Helligkeit (Prozent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Sekunden pro Runde (0 = wie im Fenster) / Bilder pro Sekunde (30 empfohlen) |
+| `rgb_reverse` / `rgb_restore` | aus / an | Andersherum laufen / Danach die alte Beleuchtung zurückholen |
+| `rgb_skip` | [] | Geräte, die mitmachen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
 | `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 4.4.1) |

@@ -52,6 +52,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
+| `rgb_sync` (4.5.2) | wył. | Python: Synchronizuj podświetlenie komputera z aplikacją. Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie. |
+| `rgb_source` | `auto` | Połączenie: `auto` = Automatycznie: OpenRGB, w przeciwnym razie Windows, `openrgb` = Tylko OpenRGB, `windows` = Tylko dynamiczne oświetlenie Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres serwera OpenRGB / Port serwera OpenRGB |
+| `rgb_effect` | `app` | Efekt: `app` = Jak w oknie, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Kolory: `app` = Jak w oknie, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Jak rozkłada się światło: `device` = Każde urządzenie pokazuje całe okrążenie, `chain` = Jedno światło biegnie przez wszystkie urządzenia, `same` = Wszystkie diody w tym samym kolorze |
+| `rgb_when` | `always` | Kiedy komputer świeci: `always` = Zawsze, `window` = Tylko gdy to okno jest na wierzchu, `games` = Tylko gdy działają gry |
+| `rgb_brightness` | 100 | Jasność (procent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Sekundy na okrążenie (0 = jak w oknie) / Obrazy na sekundę (zalecane 30) |
+| `rgb_reverse` / `rgb_restore` | wył. / wł. | W przeciwnym kierunku / Potem przywróć poprzednie podświetlenie |
+| `rgb_skip` | [] | Urządzenia, które biorą udział: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
 | `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 4.4.1) |

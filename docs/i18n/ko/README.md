@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.4.9 | iPhone 앱 이름이 이제 *Idle Remote*, PC 없는 데모, TestFlight와 AltStore PAL 준비 | ✅ |
 | 4.5.0 | Python 프로그램의 부드러운 새 창: 디자인, 페이지, 목록이 바로 반응하고 실행 중인 게임은 초록색으로 표시 | ✅ |
 | 4.5.1 | 멈출 때까지 실행되는 최대 32개 게임의 플레이리스트와 유료 게임만 모드 | ✅ |
+| 4.5.2 | PC 조명(RGB): 키보드, 마우스, 팬이 창의 회전 조명을 보여 줌 | ✅ |
 
 ## 커뮤니티
 
@@ -338,4 +339,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

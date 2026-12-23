@@ -4,6 +4,16 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.5.2] – 2026-12-23
+
+### Nowość – Podświetlenie komputera w kolorach okna
+- **Klawiatura, mysz, wentylatory i pamięć biorą udział:** pokazują te same ruchome kolory co krążące światło okna, w tym samym rytmie. Powolna kometa płynie od diody do diody, zamiast przeskakiwać.
+- **Dwie drogi, nic do instalowania:** przez OpenRGB, jeśli już go używasz (włącz tam „SDK Server”), w przeciwnym razie przez dynamiczne oświetlenie Windows, które działa tylko, gdy okno jest na wierzchu.
+- **Poprzednie podświetlenie wraca:** po wyłączeniu opcji, po zamknięciu programu, a po awarii przy następnym uruchomieniu. Kolory nigdy nie są zapisywane w pamięci urządzeń.
+- **Domyślnie wyłączone, z wieloma opcjami:** efekt, kolory, kierunek, tempo, jasność, jedno światło przez wszystkie urządzenia albo całe okrążenie na każdym, tylko gdy działają gry, i pole wyboru dla każdego urządzenia. W obu oknach.
+- Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.5.1] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

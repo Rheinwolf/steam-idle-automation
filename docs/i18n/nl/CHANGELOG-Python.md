@@ -4,6 +4,16 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.5.2] – 2026-12-23
+
+### Nieuw – Pc-verlichting in de kleuren van het venster
+- **Toetsenbord, muis, ventilatoren en geheugen doen mee:** ze tonen dezelfde bewegende kleuren als het rondlopende licht van het venster, in dezelfde maat. Een langzame komeet glijdt van lampje naar lampje in plaats van te springen.
+- **Twee wegen, niets te installeren:** via OpenRGB als je dat al gebruikt (zet daar ‘SDK Server’ aan), anders via dynamische verlichting van Windows, die alleen werkt zolang het venster vooraan staat.
+- **De oude verlichting komt terug:** bij uitschakelen, bij afsluiten en na een crash bij de volgende start. De kleuren worden nooit in het geheugen van de apparaten geschreven.
+- **Standaard uit, met veel opties:** effect, kleuren, richting, snelheid, helderheid, één licht door alle apparaten of een hele ronde op elk, alleen zolang er games draaien, en een vinkje per apparaat. In beide vensters.
+- Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.5.1] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
