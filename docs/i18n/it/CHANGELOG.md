@@ -9,6 +9,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.2] – 2026-12-23
+
+### Novità – Avvii tu un 33º gioco
+- **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.
+- **Fare posto (facoltativo):** se vuoi, il gioco in idle più lontano dal suo obiettivo fa posto. Conserva le sue ore e riprende appena chiudi il tuo gioco. Quale gioco si ferma, da quanti giochi in poi, quanto presto e quanto spesso vieni avvisato: tutto regolabile.
+
 ## [4.2.6] – 2026-12-22
 
 ### Novità – Un unico posto per tutte le cartelle

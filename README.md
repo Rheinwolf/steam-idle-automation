@@ -311,6 +311,7 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages also carries on after an update when the Steam login is not saved | ✅ |
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
+| 4.4.2 | Notice when you start a 33rd game yourself; an idle game can make room | ✅ |
 
 ## For developers
 

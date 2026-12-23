@@ -41,6 +41,13 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - Se il gioco in attesa è già in esecuzione, usa il proprio posto.
 - Tutti i 32 posti sono occupati: un gioco avviato da te non conta tempo. Abbassa il numero o attiva la pausa mentre giochi.
 
+## Avvii tu un 33º gioco (4.4.2)
+
+- **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.
+- **Fare posto (facoltativo):** se vuoi, il gioco in idle più lontano dal suo obiettivo fa posto. Conserva le sue ore e riprende appena chiudi il tuo gioco. Quale gioco si ferma, da quanti giochi in poi, quanto presto e quanto spesso vieni avvisato: tutto regolabile.
+- Steam conta al massimo 32 giochi alla volta, quindi il tuo gioco potrebbe non ricevere tempo di gioco. Con i giochi a schermo intero Windows può trattenere i messaggi; li trovi nel centro notifiche.
+- «Metti in pausa mentre gioco io» è attivo: in quel caso si fermano comunque tutti i giochi in idle.
+
 ## Giochi della famiglia di Steam (4.1.2)
 
 - **Vedere di chi è un gioco:** i giochi che la tua famiglia di Steam ti presta compaiono ora nella libreria con il proprietario. Una tabella mostra quanto ciascuno possiede, condivide e prende in prestito, e quali tuoi giochi la famiglia non può usare e perché.
