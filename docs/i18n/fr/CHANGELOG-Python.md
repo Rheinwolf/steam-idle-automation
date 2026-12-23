@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.3.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
 ## [4.3.2] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

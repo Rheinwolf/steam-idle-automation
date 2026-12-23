@@ -9,6 +9,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.6] – 2026-12-23
+
+### Nieuw – De inventaris heeft een eigen pagina
+- **Alles in één lijst:** de nieuwe pagina *Inventaris* in het hoofdvenster toont al je Steam-inventarissen samen: kaarten, achtergronden, emoticons, boosterpacks en de items van je games. Met de waarde na Steams kosten, als lijst of opgeteld per game, en met filters voor game, soort, status en prijs.
+- **Alles eruit:** *Alles wat getoond wordt verkopen* biedt aan wat je filter overlaat. Eerst zie je elk item, het aantal stuks en wat je na de kosten krijgt; zonder jouw ja wordt er niets verkocht. Afhankelijk van het account wil Steam daarna elke aanbieding bevestigd zien in de telefoon-app. Het programma zegt het je, maar kan het niet voor je doen.
+- **Favorieten blijven:** *Beschermen / vrijgeven* voorkomt dat een item wordt verkocht, in edelstenen veranderd of geopend. *Items van deze game nooit verkopen* slaat een hele game over. Wat duurder is dan een prijs die jij instelt (standaard 2), wordt alleen per stuk aangeboden.
+- **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
 ## [4.3.2] – 2026-12-23
 
 ### Nieuw – Meer voor kaarten en markt

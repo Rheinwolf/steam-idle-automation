@@ -9,6 +9,15 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.6] – 2026-12-23
+
+### Nouveau – L'inventaire a sa propre page
+- **Tout dans une seule liste :** la nouvelle page *Inventaire* de la fenêtre principale réunit tous vos inventaires Steam : cartes, fonds, émoticônes, packs de cartes et objets de vos jeux. Avec la valeur après les frais de Steam, en liste ou additionnée par jeu, et des filtres par jeu, type, état et prix.
+- **Faire place nette :** *Vendre tout ce qui est affiché* propose tout ce que votre filtre laisse. Vous voyez d'abord chaque objet, le nombre de pièces et ce que vous touchez après les frais ; sans votre accord, rien n'est vendu. Selon le compte, Steam demande ensuite de confirmer chaque offre dans son application mobile. Le programme vous le dit, mais ne peut pas le faire à votre place.
+- **Vos favoris restent :** *Protéger / libérer* empêche qu'un objet soit vendu, changé en gemmes ou ouvert. *Ne jamais vendre les objets de ce jeu* exclut un jeu entier. Au-dessus d'un prix que vous fixez (2 par défaut), les objets ne sont proposés qu'un par un.
+- **Ses propres règles :** prix minimal, exemplaires à garder, types, limites par jour, pauses, colonnes et double-clic se règlent directement sur la page. La fenêtre du marché garde ses propres règles, plus prudentes. La liste peut être enregistrée en fichier CSV.
+- **Testé uniquement avec des données d'exemple :** rien de cela n'a encore été essayé sur un vrai compte Steam. Commencez par un objet bon marché.
+
 ## [4.3.2] – 2026-12-23
 
 ### Nouveau – Plus pour les cartes et le marché

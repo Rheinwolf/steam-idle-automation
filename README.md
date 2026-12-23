@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 | 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
+| 4.3.6 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
 
 ## For developers
 

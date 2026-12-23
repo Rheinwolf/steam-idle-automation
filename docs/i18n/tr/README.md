@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 4.2.5 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
 | 4.2.6 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
 | 4.3.2 | Kart pazarı: en yüksek alım emri, kendi ilanların için yeni fiyatlar, deste paketi yapma ve açma, topluluk girişi onarıldı | ✅ |
+| 4.3.6 | Ana sayfa olarak envanter: filtrele, koru ve hiç kullanmadığın her şeyi sat | ✅ |
 
 ## Topluluk
 

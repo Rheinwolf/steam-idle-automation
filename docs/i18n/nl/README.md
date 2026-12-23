@@ -300,6 +300,7 @@ steam-idle serve playtime
 | 4.2.5 | Speeltijd wordt één keer geteld: juiste uren na een update, stop of pauze | ✅ |
 | 4.2.6 | Alle mappen in één overzicht: elk naar een eigen plek, veilig gekopieerd en vergeleken | ✅ |
 | 4.3.2 | Kaartenmarkt: hoogste kooporder, nieuwe prijzen voor eigen aanbiedingen, boosterpakketten maken en openen, community-aanmelding hersteld | ✅ |
+| 4.3.6 | Inventaris als hoofdpagina: filteren, beschermen en alles verkopen wat je nooit gebruikt | ✅ |
 
 ## Community
 

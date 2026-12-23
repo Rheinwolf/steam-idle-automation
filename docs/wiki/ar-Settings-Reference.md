@@ -214,6 +214,22 @@
 | `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
 | `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
 | `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
+| `inventory_filter` | {} | تصفية (4.3.6) |
+| `inventory_protect` | [] | حماية / إلغاء الحماية (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «بيع الكل» يشمل (4.3.6) |
+| `inventory_keep_copies` | 0 | عدد النسخ التي تبقى من كل عنصر (4.3.6) |
+| `inventory_keep_foil` | off | عدم بيع البطاقات اللامعة أبدًا (4.3.6) |
+| `inventory_min_price` | 0.03 | أدنى سعر يدفعه المشتري (4.3.6) |
+| `inventory_review_above` | 2.0 | فوق هذا السعر واحدًا واحدًا فقط (0 = متوقف) (4.3.6) |
+| `inventory_daily_items` | 0 | أقصى عدد قطع يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_daily_value` | 0.0 | أقصى مبلغ يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_fresh_hours` | 6 | قبل البيع، إعادة طلب الأسعار الأقدم من (ساعات) (4.3.6) |
+| `inventory_autoload` | on | تحميل المخزون عند فتح هذه الصفحة (4.3.6) |
+| `inventory_autoprice` | off | جلب الأسعار مباشرة بعد التحميل (4.3.6) |
+| `inventory_skip_games` | "" | عدم تحميل مخزونات هذه الألعاب (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | الفاصل بين مخزونين (ثوانٍ) (4.3.6) |
+| `inventory_double` | market | النقر المزدوج (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | الأعمدة (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
