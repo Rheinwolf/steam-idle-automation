@@ -62,6 +62,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | on / off / on / on / on | Steam events – Go through the discovery queue when the sale gives something for it / Also without a sale (gives nothing) / Take the free sticker of the day, if the sale has one / Message on this PC / Message on the phone |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam events – Hours between two checks [1–48] / Not before this hour of the day (0–23) [0–23] / Queues per day at most [1–10] / Pause per game in seconds [1–60] / Announce this many days ahead (0 = only at the start) [0–14] / Warn this many days before the end (0 = never) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam events – Tell me about: `sale` = Start of a big sale, `open` = Items still open today, `ending` = End of a sale with open items, `awards` = Steam Awards, `nextfest` = Next Fest with free demos, `fest` = Themed fests |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | on / on / on | Tripwire – Watch the playtime (recommended) / Tell me when Steam adds no playtime / Tell me when the app and Steam show different hours |
+| `tripwire_minutes` | 120 | Tripwire – Minutes without new playtime before an alarm (30–1440, recommended 120) |
+| `tripwire_diff_hours` | 3 | Tripwire – Allowed difference in hours (0.5–100, recommended 3) |
+| `tripwire_check_minutes` | 10 | Tripwire – Ask Steam every … minutes (5–120, recommended 10) |
+| `tripwire_confirm` | 3 | Tripwire – Checks in a row before an alarm (1–20, recommended 3) |
+| `tripwire_repeat_hours` | 24 | Tripwire – Remind me of the same problem after … hours (0 = never, recommended 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
+| `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
+| `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
 
 ## Library
 | Key | Default | Meaning |

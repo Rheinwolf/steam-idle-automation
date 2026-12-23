@@ -62,6 +62,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | activé / désactivé / activé / activé / activé | Événements Steam – Parcourir la liste de découvertes quand les soldes offrent quelque chose pour cela / Aussi hors soldes (ne rapporte rien) / Prendre l'autocollant gratuit du jour, si les soldes en proposent un / Message sur ce PC / Message sur le téléphone |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Événements Steam – Heures entre deux vérifications [1–48] / Pas avant cette heure de la journée (0–23) [0–23] / Nombre maximal de listes par jour [1–10] / Pause par jeu en secondes [1–60] / Annoncer autant de jours à l'avance (0 = seulement au début) [0–14] / Avertir autant de jours avant la fin (0 = jamais) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Événements Steam – M'avertir pour: `sale` = Début de grandes soldes, `open` = Objets encore à récupérer aujourd'hui, `ending` = Fin de soldes avec des objets manquants, `awards` = Steam Awards, `nextfest` = Next Fest avec démos gratuites, `fest` = Festivals thématiques |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | activé / activé / activé | Fil d'alerte – Surveiller le temps de jeu (recommandé) / Me prévenir si Steam n'ajoute pas de temps de jeu / Me prévenir si l'application et Steam affichent des heures différentes |
+| `tripwire_minutes` | 120 | Fil d'alerte – Minutes sans nouveau temps de jeu avant l'alerte (30–1440, conseillé 120) |
+| `tripwire_diff_hours` | 3 | Fil d'alerte – Écart toléré en heures (0,5–100, conseillé 3) |
+| `tripwire_check_minutes` | 10 | Fil d'alerte – Interroger Steam toutes les … minutes (5–120, conseillé 10) |
+| `tripwire_confirm` | 3 | Fil d'alerte – Contrôles suspects d'affilée avant l'alerte (1–20, conseillé 3) |
+| `tripwire_repeat_hours` | 24 | Fil d'alerte – Rappeler le même problème après … heures (0 = jamais, conseillé 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | activé / activé / activé / activé | Fil d'alerte – Apprendre le retard habituel de Steam et attendre plus si besoin (recommandé) / Me prévenir aussi quand tout est rentré dans l'ordre / Message sur ce PC / Message sur le téléphone |
+| `tripwire_action` | `notify` (`restart`) | Fil d'alerte – Si certains jeux ne reçoivent pas de temps: `notify` = Seulement prévenir (recommandé), `restart` = Prévenir et relancer ces jeux une fois |
+| `tripwire_ignore` | vide | Fil d'alerte – Ne jamais vérifier ces jeux (AppID séparés par des virgules) |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |

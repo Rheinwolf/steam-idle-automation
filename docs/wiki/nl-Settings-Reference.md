@@ -62,6 +62,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | aan / uit / aan / aan / aan | Steam-evenementen – De ontdekkingswachtrij doorlopen als de uitverkoop er iets voor geeft / Ook zonder uitverkoop (levert niets op) / De gratis sticker van de dag ophalen, als de uitverkoop er een heeft / Melding op deze pc / Melding op de telefoon |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-evenementen – Uren tussen twee controles [1–48] / Niet vóór dit uur van de dag (0–23) [0–23] / Hoogstens zoveel wachtrijen per dag [1–10] / Pauze per spel in seconden [1–60] / Zoveel dagen vooraf aankondigen (0 = pas bij het begin) [0–14] / Zoveel dagen voor het einde waarschuwen (0 = nooit) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam-evenementen – Melden bij: `sale` = Begin van een grote uitverkoop, `open` = Items die vandaag nog openstaan, `ending` = Einde van een uitverkoop met open items, `awards` = Steam Awards, `nextfest` = Next Fest met gratis demo's, `fest` = Themafestivals |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | aan / aan / aan | Struikeldraad – Speeltijd bewaken (aanbevolen) / Melden als Steam geen speeltijd bijtelt / Melden als app en Steam verschillende uren tonen |
+| `tripwire_minutes` | 120 | Struikeldraad – Minuten zonder nieuwe speeltijd tot de melding (30–1440, aanbevolen 120) |
+| `tripwire_diff_hours` | 3 | Struikeldraad – Toegestaan verschil in uren (0,5–100, aanbevolen 3) |
+| `tripwire_check_minutes` | 10 | Struikeldraad – Steam elke … minuten vragen (5–120, aanbevolen 10) |
+| `tripwire_confirm` | 3 | Struikeldraad – Controles op rij tot de melding (1–20, aanbevolen 3) |
+| `tripwire_repeat_hours` | 24 | Struikeldraad – Na … uur opnieuw aan hetzelfde probleem herinneren (0 = nooit, aanbevolen 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
+| `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
+| `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |

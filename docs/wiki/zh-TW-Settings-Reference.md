@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 開 / 關 / 開 / 開 / 開 | Steam 活動 – 特賣有獎勵時瀏覽探索佇列 / 沒有特賣時也瀏覽（沒有獎勵） / 如果特賣提供，領取每日免費貼圖 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活動 – 兩次檢查之間的小時數 [1–48] / 不早於這個鐘點（0–23） [0–23] / 每天最多佇列數 [1–10] / 每款遊戲的停頓秒數 [1–60] / 提前多少天預告（0 = 僅開始時） [0–14] / 結束前多少天提醒（0 = 從不） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活動 – 提醒內容: `sale` = 大型特賣開始, `open` = 今天尚未領取的物品, `ending` = 特賣即將結束且仍有物品未領, `awards` = Steam 大獎, `nextfest` = 提供免費試玩的 Next Fest, `fest` = 主題遊戲節 |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | 開 / 開 / 開 | 絆線 – 監視遊戲時間（建議） / 當 Steam 沒有增加遊戲時間時提醒 / 當應用程式與 Steam 顯示的時數不同時提醒 |
+| `tripwire_minutes` | 120 | 絆線 – 提醒前沒有新增時間的分鐘數（30–1440，建議 120） |
+| `tripwire_diff_hours` | 3 | 絆線 – 允許的小時差（0.5–100，建議 3） |
+| `tripwire_check_minutes` | 10 | 絆線 – 每隔 … 分鐘查詢 Steam（5–120，建議 10） |
+| `tripwire_confirm` | 3 | 絆線 – 提醒前連續異常的檢查次數（1–20，建議 3） |
+| `tripwire_repeat_hours` | 24 | 絆線 – … 小時後再次提醒同一問題（0 = 從不，建議 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 開 / 開 / 開 / 開 | 絆線 – 學習 Steam 平時的延遲，必要時等待更久（建議） / 恢復正常時也提醒 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `tripwire_action` | `notify` (`restart`) | 絆線 – 當個別遊戲沒有增加時間時: `notify` = 僅提醒（建議）, `restart` = 提醒並將這些遊戲重新啟動一次 |
+| `tripwire_ignore` | 空 | 絆線 – 從不檢查這些遊戲（AppID，以逗號分隔） |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |

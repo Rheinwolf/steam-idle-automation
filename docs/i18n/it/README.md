@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 1.9.1 | Le medaglie mostrano quali carte mancanti ha il bot di SteamCardExchange, con link (non viene inviata alcuna offerta di scambio) | ✅ |
 | 1.9.2 | Steam Deck: un plugin Decky mostra lo stato dell'idle in modalità Gioco e avvia o ferma il PC | ✅ |
 | 1.9.3 | L'inventario come pagina principale: filtrare, proteggere e vendere tutto ciò che non usi mai | ✅ |
+| 1.9.4 | Allarme: l'app si accorge da sola se Steam non aggiunge tempo di gioco o mostra ore diverse | ✅ |
 
 ## Comunità
 

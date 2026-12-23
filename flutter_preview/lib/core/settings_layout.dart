@@ -7,7 +7,7 @@
 /// 11 unlock pace (v1.5.4), 12 AI assistants (v1.5.6), 13 Steam accounts (v1.5.9),
 /// 14 Steam events (v1.6.2), 15 quickest 100 % and chart (v1.6.5), 16 shared places (v1.6.6),
 /// 17 Steam family (v1.6.9), 18 folders (v1.8.3),
-/// 19 push messages to the phone (v1.8.8).
+/// 19 push messages to the phone (v1.8.8), 20 tripwire (v1.9.4).
 library;
 
 /// Columns for a Settings page that is [width] logical pixels wide.
@@ -21,15 +21,15 @@ int settingsColumnsFor(double width) {
 /// to another column when something inside it opens or closes.
 const Map<int, List<List<int>>> kSettingsColumns = {
   1: [
-    [0, 19, 1, 18, 2, 3, 13, 4, 17, 5, 16, 11, 15, 10, 9, 14, 6, 7, 8, 12],
+    [0, 19, 1, 18, 2, 3, 13, 4, 17, 5, 16, 11, 15, 10, 9, 14, 20, 6, 7, 8, 12],
   ],
   2: [
-    [3, 13, 4, 5, 16, 11, 10, 9, 14, 7],
+    [3, 13, 4, 5, 16, 11, 10, 9, 14, 20, 7],
     [0, 19, 12, 6, 17, 8, 15, 1, 18, 2],
   ],
   3: [
     [3, 13, 4, 17, 18, 2, 7],
-    [5, 16, 11, 10, 9, 14, 8, 0, 19, 12],
+    [5, 16, 11, 10, 9, 14, 20, 8, 0, 19, 12],
     [6, 15, 1],
   ],
 };

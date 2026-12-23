@@ -62,6 +62,15 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sí / no / sí / sí / sí | Eventos de Steam – Recorrer la lista de descubrimientos cuando las rebajas den algo por ello / También sin rebajas (no da nada) / Recoger la pegatina gratuita del día, si las rebajas la tienen / Mensaje en este PC / Mensaje en el teléfono |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventos de Steam – Horas entre dos comprobaciones [1–48] / No antes de esta hora del día (0–23) [0–23] / Máximo de listas al día [1–10] / Pausa por juego en segundos [1–60] / Anunciar con estos días de antelación (0 = solo al empezar) [0–14] / Avisar estos días antes del final (0 = nunca) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Eventos de Steam – Avisarme de: `sale` = Inicio de unas grandes rebajas, `open` = Objetos pendientes de hoy, `ending` = Fin de unas rebajas con objetos pendientes, `awards` = Steam Awards, `nextfest` = Next Fest con demos gratuitas, `fest` = Festivales temáticos |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | sí / sí / sí | Alarma – Vigilar el tiempo de juego (recomendado) / Avisar cuando Steam no sume tiempo de juego / Avisar cuando la aplicación y Steam muestren horas distintas |
+| `tripwire_minutes` | 120 | Alarma – Minutos sin tiempo nuevo antes de avisar (30–1440, recomendado 120) |
+| `tripwire_diff_hours` | 3 | Alarma – Diferencia permitida en horas (0,5–100, recomendado 3) |
+| `tripwire_check_minutes` | 10 | Alarma – Preguntar a Steam cada … minutos (5–120, recomendado 10) |
+| `tripwire_confirm` | 3 | Alarma – Comprobaciones seguidas antes de avisar (1–20, recomendado 3) |
+| `tripwire_repeat_hours` | 24 | Alarma – Recordar el mismo problema tras … horas (0 = nunca, recomendado 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sí / sí / sí / sí | Alarma – Aprender cuánto suele tardar Steam y esperar más si hace falta (recomendado) / Avisar también cuando vuelva a estar bien / Mensaje en este PC / Mensaje en el teléfono |
+| `tripwire_action` | `notify` (`restart`) | Alarma – Cuando algunos juegos no suman tiempo: `notify` = Solo avisar (recomendado), `restart` = Avisar y reiniciar esos juegos una vez |
+| `tripwire_ignore` | vacío | Alarma – No comprobar nunca estos juegos (AppID separados por comas) |
 
 ## Biblioteca
 | Clave | Defecto | Significado |

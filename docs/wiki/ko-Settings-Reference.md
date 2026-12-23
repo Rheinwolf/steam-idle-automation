@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 이벤트 – 확인 간격(시간) [1–48] / 이 시각 이전에는 하지 않음(0–23시) [0–23] / 하루 최대 대기열 수 [1–10] / 게임당 멈춤 시간(초) [1–60] / 며칠 전에 미리 알릴지(0 = 시작할 때만) [0–14] / 종료 며칠 전에 경고할지(0 = 안 함) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 이벤트 – 알림 받을 내용: `sale` = 대규모 할인 시작, `open` = 오늘 아직 받지 않은 아이템, `ending` = 받지 않은 아이템이 있는 할인의 종료, `awards` = Steam 어워드, `nextfest` = 무료 데모가 있는 Next Fest, `fest` = 테마 축제 |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | 켜짐 / 켜짐 / 켜짐 | 감시선 – 플레이 시간 감시 (권장) / Steam이 플레이 시간을 더하지 않으면 알림 / 앱과 Steam의 시간이 다르면 알림 |
+| `tripwire_minutes` | 120 | 감시선 – 알리기 전까지 시간이 늘지 않은 분 (30–1440, 권장 120) |
+| `tripwire_diff_hours` | 3 | 감시선 – 허용되는 시간 차이 (0.5–100, 권장 3) |
+| `tripwire_check_minutes` | 10 | 감시선 – Steam 확인 간격(분) (5–120, 권장 10) |
+| `tripwire_confirm` | 3 | 감시선 – 알리기 전 연속 확인 횟수 (1–20, 권장 3) |
+| `tripwire_repeat_hours` | 24 | 감시선 – 같은 문제를 …시간 뒤 다시 알림 (0 = 안 함, 권장 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
+| `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |

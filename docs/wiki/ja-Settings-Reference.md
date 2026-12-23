@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
+| `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
+| `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
+| `tripwire_check_minutes` | 10 | 見張り番 – Steam に確認する間隔（5〜120 分、推奨 10） |
+| `tripwire_confirm` | 3 | 見張り番 – 知らせるまでの連続確認回数（1〜20、推奨 3） |
+| `tripwire_repeat_hours` | 24 | 見張り番 – 同じ問題を再度知らせるまでの時間（0 = しない、推奨 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
+| `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
+| `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |

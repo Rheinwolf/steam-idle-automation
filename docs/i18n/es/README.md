@@ -310,6 +310,7 @@ steam-idle serve playtime
 | 1.9.1 | Las insignias muestran qué cromos que faltan tiene el bot de SteamCardExchange, con enlace (no se envían ofertas de intercambio) | ✅ |
 | 1.9.2 | Steam Deck: un plugin de Decky muestra el estado del idle en el modo Juego e inicia o detiene el PC | ✅ |
 | 1.9.3 | El inventario como página principal: filtrar, proteger y vender todo lo que nunca usas | ✅ |
+| 1.9.4 | Alarma: la aplicación nota sola si Steam no suma tiempo de juego o muestra otras horas | ✅ |
 
 ## Comunidad
 

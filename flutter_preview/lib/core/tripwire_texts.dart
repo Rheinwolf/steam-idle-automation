@@ -1,0 +1,37 @@
+// GENERATED from src/steam_idle/i18n_tripwire.py (German) by packaging/gen_tripwire_texts.py.
+// The texts are the keys of the l10n tables; named placeholders ({names}) are filled by tripT().
+// ignore_for_file: lines_longer_than_80_chars
+
+const Map<String, String> kTripDe = {
+  'tw_title': 'Stolperdraht: Spielzeit überwachen',
+  'tw_hint': 'Die App fragt Steam regelmäßig nach dessen eigenen Stunden und meldet sich, wenn trotz laufender Spiele nichts dazukommt oder die Zahlen nicht zusammenpassen. Steam meldet oft verspätet, deshalb wartet sie erst geduldig ab. Braucht den Steam-Web-API-Schlüssel.',
+  'tw_on': 'Spielzeit überwachen (empfohlen)',
+  'tw_stall': 'Melden, wenn Steam keine Spielzeit dazuzählt',
+  'tw_diff': 'Melden, wenn App und Steam verschiedene Stunden zeigen',
+  'tw_minutes': 'Minuten ohne neue Spielzeit bis zur Meldung (30–1440, empfohlen 120)',
+  'tw_diff_hours': 'Erlaubter Unterschied in Stunden (0,5–100, empfohlen 3)',
+  'tw_check_minutes': 'Steam alle … Minuten fragen (5–120, empfohlen 10)',
+  'tw_confirm': 'Auffällige Prüfungen in Folge bis zur Meldung (1–20, empfohlen 3)',
+  'tw_learn': 'Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen)',
+  'tw_repeat_hours': 'Nach … Stunden erneut an dasselbe Problem erinnern (0 = nie, empfohlen 24)',
+  'tw_recovered': 'Auch melden, wenn wieder alles stimmt',
+  'tw_action': 'Wenn einzelne Spiele keine Spielzeit bekommen',
+  'tw_action_notify': 'Nur melden (empfohlen)',
+  'tw_action_restart': 'Melden und diese Spiele einmal neu starten',
+  'tw_ignore': 'Diese Spiele nie prüfen (AppIDs, mit Komma getrennt)',
+  'tw_check': 'Jetzt prüfen',
+  'tw_state_off': 'Ausgeschaltet.',
+  'tw_state_idle': 'Nichts zu überwachen: Es laufen keine Spielzeit-Spiele.',
+  'tw_state_wait': 'Steam wird zum ersten Mal gefragt …',
+  'tw_state_no_key': 'Nicht möglich: Ohne Steam-Web-API-Schlüssel gibt es keine Zahlen von Steam zum Vergleichen.',
+  'tw_state_error': 'Steam hat nicht geantwortet. Das ist kein Alarm, die App fragt später noch einmal.',
+  'tw_state_ok': 'Letzte Prüfung {time}: nichts auffällig, {games} Spiele laufen.',
+  'tw_state_bad': 'Letzte Prüfung {time}: Bei {count} Spielen stimmt etwas nicht. Einzelheiten stehen im Protokoll.',
+  'tw_learned': 'Längste normale Verspätung von Steam bisher: {minutes} Minuten.',
+  'tw_msg_all': '{count} Spiele laufen, aber Steam hat seit {minutes} Minuten bei keinem Spielzeit dazugezählt. Ist Steam online und mit dem richtigen Konto angemeldet?',
+  'tw_msg_stall': 'Steam zählt seit {minutes} Minuten keine Spielzeit bei: {names}.',
+  'tw_msg_diff': 'App und Steam zeigen verschiedene Stunden: {names}. Es gilt die Zahl von Steam.',
+  'tw_diff_one': '{name} (App {app} h, Steam {steam} h)',
+  'tw_msg_ok': 'Entwarnung, die Zahlen stimmen wieder: {names}.',
+  'tw_msg_restart': 'Wird neu gestartet: {names}.',
+};
