@@ -119,6 +119,22 @@ class PushInfo {
       );
 }
 
+/// Answer of `GET /api/v1/steam_login` (v4.4.6). [url] is empty until Steam has answered and when the line is not encrypted.
+class LoginInfo {
+  const LoginInfo({this.login = '', this.state = 'idle', this.url = '', this.device = '', this.text = ''});
+  final String login, state, url, device, text;
+
+  bool get busy => !const ['idle', 'done', 'failed'].contains(state);
+
+  factory LoginInfo.fromJson(Map<String, dynamic> j) {
+    final url = _s(j['url']);
+    return LoginInfo(
+      login: _s(j['login']), state: _s(j['state'], 'idle'), device: _s(j['device']), text: _s(j['text']),
+      url: RegExp(r'^https://s\.team/q/\d{1,4}/\d{1,20}$').hasMatch(url) ? url : '', // only ever Steam's own sign-in
+    );
+  }
+}
+
 class Library {
   const Library({this.total = 0, this.loading = false, this.source = ''});
   final int total;
@@ -151,11 +167,14 @@ class Achievements {
 class Free {
   const Free({
     this.running = false, this.available = true, this.waiting = 0, this.claimed = 0, this.skipped = 0,
-    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil,
+    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil, this.login = '',
   });
   final bool running, available;
   final int waiting, claimed, skipped, total, claimedSession;
   final String pauseReason;
+
+  /// v4.4.6: '' (older PC), off, ok, none, needed or running.
+  final String login;
   final int? pauseUntil;
 }
 
@@ -213,7 +232,7 @@ class Status {
       free: Free(
         running: _b(fr['running']), available: _b(fr['available'], true), waiting: _i(fr['waiting']),
         claimed: _i(fr['claimed']), skipped: _i(fr['skipped']), total: _i(fr['total']),
-        claimedSession: _i(fr['claimed_session']), pauseReason: _s(fr['pause_reason']),
+        claimedSession: _i(fr['claimed_session']), login: _s(fr['login']), pauseReason: _s(fr['pause_reason']),
         pauseUntil: fr['pause_until'] is num ? (fr['pause_until'] as num).toInt() : null,
       ),
       active: _ml(j['active']).map(Game.fromJson).toList(),

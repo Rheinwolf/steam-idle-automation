@@ -34,6 +34,7 @@ class FakeBridge:
         self.slots = 4
         self.start = time.time()
         self.push = False
+        self.login = "idle"
         self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
                     "[12:00:02] INFO Playtime started with 4 games",
                     "[12:05:10] WARN Steam answered slowly, retrying"]
@@ -62,7 +63,8 @@ class FakeBridge:
             "achievements": {"running": self.ach, "standby": False, "slots": 4, "active": 0, "open_games": 5,
                              "unlocked": 340, "total": 510, "eta": "–", "eta_sub": ""},
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
-                     "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None},
+                     "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
+                     "login": "running" if self.login == "code" else "needed"},
             "active": active,
         }
 
@@ -86,6 +88,12 @@ class FakeBridge:
                 "subscribe": "ntfy://ntfy.sh/sia-fake-pc" if encrypted else "", "encrypted": encrypted,
                 "state": "ready" if self.push else "off", "error": ""}
 
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        busy = self.login == "code"
+        return {"enabled": True, "encrypted": encrypted, "login": "running" if busy else "needed", "state": self.login,
+                "url": "https://s.team/q/1/1234567890" if busy and encrypted else "",  # leads nowhere
+                "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
+
     def remote_action(self, action: str, body: dict) -> dict:
         self.log.append(f"[{time.strftime('%H:%M:%S')}] INFO remote: {action}")
         if action == "achievements_start" and body.get("confirm") is not True:
@@ -98,6 +106,10 @@ class FakeBridge:
             self.free = action.endswith("start")
         elif action in ("push_on", "push_off"):
             self.push = action.endswith("on")
+        elif action in ("steam_login_start", "steam_login_cancel"):
+            if not body.get("encrypted"):
+                return {"ok": False, "error": "not encrypted"}
+            self.login = "code" if action.endswith("start") else "idle"
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
         elif action not in ("library_reload", "game_toggle", "push_test"):
