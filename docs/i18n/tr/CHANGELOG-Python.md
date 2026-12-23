@@ -4,6 +4,26 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Qt
+- **Yeni pencere (Qt) çok daha seyrek takılıyor:** pencere çizilirken arka plandaki işler yol verir.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Yılın özeti
+- **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.
+- **Yalnızca kanıtlananlar:** kaydedilen çalışmaları ve Steam'deki başarım zamanlarını sayar, hiçbir şeyi tahmin etmez ve verilerin hangi günden başladığını söyler. İlk açılışta programın kendi günlüğünden daha eski çalışmaları okur. Birden fazla Steam hesabı varsa bunu yapmaz, çünkü günlük çalışmanın kime ait olduğunu söylemez.
+- **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

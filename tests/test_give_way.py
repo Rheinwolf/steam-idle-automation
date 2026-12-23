@@ -1,5 +1,7 @@
-"""Background work steps aside while the window works (v4.5.0). No network."""
+"""Background work steps aside while the window works (v4.4.3). No network."""
 import importlib.util
+import os
+import subprocess
 import sys
 import threading
 import time
@@ -123,6 +125,32 @@ class EventLoopTest(unittest.TestCase):
         thread.join(2)
         self.assertEqual(inside, [True])
         self.assertGreater(outside.count(False), 10)         # while nothing happens the background is free
+
+
+class EndTest(unittest.TestCase):
+    @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
+    def test_nothing_hangs_on_the_loop_after_the_end(self):
+        """Python functions still tied to Qt's loop could crash the program while Windows ends it."""
+        from PySide6.QtWidgets import QApplication
+        from steam_idle.qt_ui.live import Live
+        self.addCleanup(sys.setswitchinterval, sys.getswitchinterval())
+        app = QApplication.instance() or QApplication([])
+        live = Live(Settings())
+        with mock.patch.object(live.engine, "run", lambda: None):
+            live.start()
+            self.assertEqual(len(live._give_way), 2)
+            give_way.window_works()
+            live.stop(wait=2)
+        self.assertEqual(live._give_way, [])
+        with mock.patch.object(give_way, "_window", -1):
+            app.processEvents()
+            self.assertFalse(give_way._working)
+
+    def test_the_process_ends_with_its_code(self):
+        code = "import sys; from steam_idle.qt_ui.main import end_process; print('saved'); end_process(3)"
+        env = dict(os.environ, PYTHONPATH=str(Path(give_way.__file__).parents[1]))
+        done = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual((done.returncode, done.stdout.strip()), (3, "saved"))
 
 
 class SourceTest(unittest.TestCase):

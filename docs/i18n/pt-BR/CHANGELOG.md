@@ -9,6 +9,23 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.3] – 2026-12-23
+
+### Corrigido – O login da Steam não para mais o programa
+- **Renovado a tempo:** até três horas antes de o login da Steam expirar, o programa busca um novo em segundo plano, sem interromper o Free Packages. Para isso, marque uma vez *Lembrar de mim* ao entrar. A pequena janela do navegador agora é fechada corretamente, então o login é mesmo mantido.
+- **Só o Free Packages espera:** se você precisar entrar de novo, o tempo de jogo e as conquistas continuam. Depois do login, o Free Packages segue no mesmo pacote. Nenhuma mensagem trava mais o programa inteiro.
+
+## [4.4.2] – 2026-12-23
+
+### Novo – Você mesmo inicia um 33º jogo
+- **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.
+- **Ceder a vaga (opcional):** se você quiser, o jogo em idle mais distante da meta cede a vaga. Ele mantém as horas e continua assim que você fechar o seu jogo. Qual jogo sai, a partir de quantos jogos, em quanto tempo e com que frequência você é avisado: tudo ajustável.
+
+## [4.4.1] – 2026-12-23
+
+### Novo – Cada sessão fica registrada
+- **Os dois programas anotam:** qual jogo rodou e quando, e quando um pacote gratuito foi resgatado, agora fica guardado para sempre em um pequeno arquivo por ano na pasta de dados (`play_history_2026.json`). Ele permanece no seu computador.
+
 ## [4.4.0] – 2026-12-23
 
 ### Novo – Um só botão para tudo

@@ -50,6 +50,12 @@
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
+| `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |
+| `review_humor` | オン | 年間まとめ: ユーモアのある推薦状 (Python, 4.4.1) |
+| `review_animate` | オン | 年間まとめ: ページとスタンプを動かす (Python, 4.4.1) |
+| `review_remind` | オン | 年間まとめ: 年末年始にお知らせする (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (4.1.5) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (4.1.9) |
 | `test_appid` | 480 | テストボタン用のゲーム |
@@ -142,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
+| `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
+| `limit_watch_action` | `tell` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
+| `limit_watch_pick` | `most_left` | 枠を譲るゲーム: `most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
+| `limit_watch_total` | 32 | この本数を超えたら満員とみなす（1〜32） |
+| `limit_watch_seconds` | 5 | 確認の間隔（秒） |
+| `limit_watch_after_seconds` | 0 | 自分のゲームがこの秒数動いてから |
+| `limit_watch_repeat_minutes` | 0 | 再通知の間隔（分、0 = ゲームごとに 1 回） |
+| `limit_watch_desktop` | オン | この PC に通知 |
+| `limit_watch_phone` | オン | スマホアプリに通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |

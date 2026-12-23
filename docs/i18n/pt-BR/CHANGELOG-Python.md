@@ -4,6 +4,26 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.4.3] – 2026-12-23
+
+### Corrigido – Qt
+- **A nova janela (Qt) trava com muito menos frequência:** o trabalho em segundo plano dá passagem enquanto a janela é desenhada.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Novo – Retrospectiva do ano
+- **A ficha funcional do seu PC:** o botão *Retrospectiva do ano* na página de estatísticas abre uma pasta com cinco páginas: Ponto, Turnos, Tarefas, Méritos, Referência. Cada página pode ser salva como imagem.
+- **Só o que está comprovado:** ela conta as sessões registradas e os horários de desbloqueio do Steam, não estima nada e diz a partir de que dia há dados. No primeiro início, lê sessões mais antigas do próprio registro do programa. Com várias contas Steam, ela pula isso, porque o registro não diz de quem era a sessão.
+- **Seis opções:** por exemplo, o número de jogos na lista, ocultar os nomes dos jogos ou frases sóbrias em vez da piscadela.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
 ## [4.4.0] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

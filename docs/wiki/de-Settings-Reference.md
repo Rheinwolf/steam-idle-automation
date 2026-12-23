@@ -50,6 +50,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
+| `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | an | Jahresrückblick: Läufe mitzählen, die nur Achievements freischalten (Python, 4.4.1) |
+| `review_names` | an | Jahresrückblick: Spielnamen zeigen (auch in gespeicherten Bildern) (Python, 4.4.1) |
+| `review_humor` | an | Jahresrückblick: Zeugnis mit Augenzwinkern (Python, 4.4.1) |
+| `review_animate` | an | Jahresrückblick: Blätter und Stempel bewegen sich (Python, 4.4.1) |
+| `review_remind` | an | Jahresrückblick: Rund um Silvester darauf hinweisen (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / an | Python: Gefühl beim Gleiten: `direct` = Startet sofort, endet sanft (empfohlen), `soft` = Startet und endet sanft / Gezeichnete Zeilen bereithalten (flüssigeres Scrollen, empfohlen) (4.1.5) |
 | `row_numbers` | an | Python: Zeilen der Spielelisten durchnummerieren (nur Orientierung beim Scrollen, sortiert nichts) (4.1.9) |
 | `test_appid` | 480 | Spiel für den Test-Knopf |
@@ -142,6 +148,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `licence_check` / `licence_retry_days` | an / 7 | Spiele ohne Lizenz auslassen / Bei Steam erneut nachfragen nach (Tage) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
+| `limit_watch` | an | Melden, wenn ich selbst ein Spiel starte und alle Steam-Plätze belegt sind (4.4.2) |
+| `limit_watch_action` | `tell` | Was dann passiert: `tell` = Nur melden / `room` = Melden, und ein Idle-Spiel macht Platz |
+| `limit_watch_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
+| `limit_watch_total` | 32 | Gilt als voll ab mehr als so vielen Spielen (1–32) |
+| `limit_watch_seconds` | 5 | Nachsehen alle (Sekunden) |
+| `limit_watch_after_seconds` | 0 | Erst, wenn mein Spiel so lange läuft (Sekunden) |
+| `limit_watch_repeat_minutes` | 0 | Erneut erinnern alle (Minuten, 0 = einmal pro Spiel) |
+| `limit_watch_desktop` | an | Benachrichtigung an diesem PC |
+| `limit_watch_phone` | an | Meldung in der Handy-App |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | an / `pause` (`notify`) / `playtime, achievements, cards` | Spielen auf einem anderen Gerät |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |

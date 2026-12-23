@@ -314,6 +314,9 @@ steam-idle serve playtime
 | 4.3.8 | Chasseur de classement sur la page des statistiques : temps de jeu total, compte à rebours en direct jusqu'au prochain objectif, titre personnel | ✅ |
 | 4.3.9 | Chaque matin un rapport sur le téléphone : heures, nouveaux jeux gratuits, succès et erreurs depuis la veille | ✅ |
 | 4.4.0 | Un bouton arrête tout, un second ferme aussi vraiment le programme | ✅ |
+| 4.4.1 | Bilan de l'année : le dossier du personnel de votre PC avec heures, services et certificat de travail, uniquement à partir de données enregistrées | ✅ |
+| 4.4.2 | Avertissement quand tu lances toi-même un 33e jeu ; un jeu en idle peut laisser sa place | ✅ |
+| 4.4.3 | La connexion Steam se renouvelle à temps ; si elle expire, seul Free Packages attend | ✅ |
 
 ## Communauté
 

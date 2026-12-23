@@ -50,6 +50,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
+| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
+| `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
+| `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
+| `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |
@@ -142,6 +148,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
+| `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
+| `limit_watch_action` | `tell` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
+| `limit_watch_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
+| `limit_watch_total` | 32 | Counts as full above this many games (1–32) |
+| `limit_watch_seconds` | 5 | Check every (seconds) |
+| `limit_watch_after_seconds` | 0 | Only once my game has run for (seconds) |
+| `limit_watch_repeat_minutes` | 0 | Remind me every (minutes, 0 = once per game) |
+| `limit_watch_desktop` | on | Notification on this PC |
+| `limit_watch_phone` | on | Message in the phone app |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |

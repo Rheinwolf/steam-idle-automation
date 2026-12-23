@@ -376,6 +376,7 @@ class MainWindow(FluentWindow):
         self.steam_login = SteamLogin(self)
         self.background = Background(self)
         self.live.event_note.connect(self._event_note)
+        self.live.desktop_note.connect(self.background.system_note)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account

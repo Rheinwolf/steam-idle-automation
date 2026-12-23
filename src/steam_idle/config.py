@@ -194,7 +194,7 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
         except OSError:
             continue
         found_any = False
-        for name in DATA_FILES:
+        for name in (*DATA_FILES, *sorted(p.name for p in src.glob("play_history_*.json"))):
             src_file = src / name
             dst_file = target_dir / name
             if src_file.is_file() and (overwrite or not dst_file.is_file()):
@@ -548,6 +548,23 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
+    limit_watch: bool = True
+    limit_watch_action: str = "tell"
+    limit_watch_pick: str = "most_left"
+    limit_watch_total: int = 32
+    limit_watch_seconds: float = 5.0
+    limit_watch_after_seconds: float = 0.0
+    limit_watch_repeat_minutes: float = 0.0
+    limit_watch_desktop: bool = True
+    limit_watch_phone: bool = True
+    # v4.4.1 year in review (idle_review.DEFAULTS)
+    review_top: int = 8                      # games on the duty list, 3-12
+    review_ach_runs: bool = True             # runs that only unlock achievements count as well
+    review_names: bool = True                # names of games, also in saved pictures
+    review_humor: bool = True                # the reference letter with a wink
+    review_animate: bool = True              # pages turn, the stamp comes down
+    review_remind: bool = True               # a line on the statistics page around New Year
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -1404,16 +1421,18 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
-    from . import store_pictures
+    from . import idle_review, store_pictures
+    for key, value in idle_review.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in (*pictures.options_from(settings).items(), *store_pictures.options_from(settings).items()):
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, rank_hunter, stop_all
+    from . import family, licence, limit_watch, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

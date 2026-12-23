@@ -84,6 +84,7 @@ class FreeStatus:
     skipped: int = 0
     claiming: bool = False
     stopping: bool = False
+    waits_for_login: bool = False    # the sign-in ran out; goes on by itself with a new one
     scanning: bool = False
     watching: bool = False   # the giveaway watcher is asking Steam right now
     refining: str = ""       # progress of the fine filter's questions
@@ -270,6 +271,7 @@ class FreeEngine(ClaimMixin):
         self._check_play(now)
         self._tick_claimer(now)
         self._maybe_watch(now)
+        self._renew_login_early()
         if not self.held:
             self.live.tick()
 
@@ -1010,7 +1012,8 @@ class FreeEngine(ClaimMixin):
                 "waiting": counts["waiting"] + counts["claiming"] + counts["cooldown"],
                 "claimed": counts["claimed"],
                 "skipped": counts["skipped"], "total": len(self._view.entries),
-                "claimed_session": self._status.claimed, "pause_reason": "", "pause_until": None}
+                "claimed_session": self._status.claimed,
+                "pause_reason": self.t("free_login_paused") if self._status.waits_for_login else "", "pause_until": None}
 
     def remote_rows(self, flt: str, query: str) -> list[dict]:
         q, rows = (query or "").strip().lower(), []

@@ -29,7 +29,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import free_filter, purchase_result
+from . import free_filter, play_history, purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from . import cache_store, safe_store
 
@@ -1949,6 +1949,7 @@ class ClaimedHistory:
         self.fail_counts.pop(item.key, None)
         self.skipped.pop(item.key, None)
         self.activations.append(time.time() if now is None else float(now))
+        play_history.note_free(item.subid if item.subid is not None else item.key)
         self.prune_activations(now=now)
 
     # -- rolling activation window ------------------------------------------
