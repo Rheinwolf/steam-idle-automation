@@ -20,6 +20,7 @@ import 'account_switch.dart';
 import 'event_helper.dart';
 import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
+import 'morning_report.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -158,6 +159,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.morning,
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -444,6 +446,9 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
+  final MrOptions? morning;
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -915,6 +920,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            morning: MrOptions.fromConfig(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
