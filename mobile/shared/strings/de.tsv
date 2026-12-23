@@ -267,6 +267,18 @@ d_ach_open	Offen
 d_ach_hidden	Versteckter Erfolg
 d_ach_none	Hier gibt es keine Erfolge
 d_tap_reveal	Antippen zum Aufdecken
+ios_app_name	Idle Remote – für Steam
+ios_not_valve	Kein offizielles Produkt von Valve. Steam ist eine Marke der Valve Corporation.
+ios_what_title	Was diese App macht
+ios_what_text	Das ist die Fernbedienung für das kostenlose Programm Steam Idle Automation auf deinem eigenen PC. Das Programm lässt Steam Spielzeit für deine Spiele zählen, ohne dass jemand sie spielt, kann Erfolge freischalten und Gratis-Spiele abholen. Diese App zeigt, was es gerade tut, und startet oder stoppt es.
+ios_terms_text	Steams Regeln erlauben solche Automatik nicht. Steam kann dein Konto einschränken. Du benutzt sie auf eigene Gefahr.
+ios_demo_start	Demo ausprobieren
+ios_demo_hint	Zeigt alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Nichts geht an Steam oder an einen echten PC, und eine Sekunde zählt als eine Minute.
+ios_demo_banner	Demo · erfundene Daten
+ios_demo_pc	Demo-PC
+ios_demo_done	Erledigt (nur in der Demo)
+ios_privacy	Datenschutzerklärung
+ios_source	Quellcode auf GitHub
 login_title	Steam-Anmeldung übers Handy
 login_plain	Das Anmelden übers Handy geht nur über die verschlüsselte Verbindung. Schalte am PC die Verschlüsselung der Handy-Fernbedienung ein.
 login_needed	„%1$s“ ist bei Steam abgemeldet und Free Packages wartet.

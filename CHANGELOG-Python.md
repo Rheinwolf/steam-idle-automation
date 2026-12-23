@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.0.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
 ## [2.0.5] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

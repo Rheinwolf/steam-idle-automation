@@ -186,6 +186,18 @@ push_open	ntfy에서 채널 열기
 push_copied	채널을 복사했습니다
 push_plain	채널은 비밀이라 암호화된 연결에서만 표시됩니다. PC에서 암호화를 켜거나 PC에서 확인하세요.
 push_twice	중복되지 않도록 이 PC에 대한 이 앱의 자체 알림을 껐습니다.
+ios_app_name	Idle Remote – Steam용
+ios_not_valve	Valve의 공식 제품이 아닙니다. Steam은 Valve Corporation의 상표입니다.
+ios_what_title	이 앱이 하는 일
+ios_what_text	내 PC에서 실행되는 무료 프로그램 Steam Idle Automation의 리모컨입니다. 이 프로그램은 아무도 플레이하지 않아도 Steam이 플레이 시간을 집계하게 하고, 도전 과제를 해제하거나 무료 게임을 받을 수 있습니다. 이 앱은 현재 동작을 보여 주고 시작하거나 중지합니다.
+ios_terms_text	Steam 규정은 이런 자동화를 허용하지 않습니다. Steam이 계정을 제한할 수 있습니다. 사용에 따른 책임은 본인에게 있습니다.
+ios_demo_start	데모 체험하기
+ios_demo_hint	가상의 PC와 지어낸 게임으로 모든 화면을 보여 줍니다. Steam이나 실제 PC로는 아무것도 전송되지 않으며, 1초가 1분으로 계산됩니다.
+ios_demo_banner	데모 · 가상 데이터
+ios_demo_pc	데모 PC
+ios_demo_done	완료(데모에서만)
+ios_privacy	개인정보 처리방침
+ios_source	GitHub의 소스 코드
 login_title	휴대폰으로 Steam 로그인
 login_plain	휴대폰 로그인은 암호화된 연결에서만 됩니다. PC에서 휴대폰 리모컨 암호화를 켜세요.
 login_needed	‘%1$s’이(가) Steam에서 로그아웃되어 Free Packages가 기다리고 있습니다.

@@ -203,7 +203,8 @@ class WindowTests(unittest.TestCase):
         orig_level, orig_path = dlog.level, dlog.path
         real_sleep = time.sleep
         try:
-            with tempfile.TemporaryDirectory() as tmp:
+            # Windows: a background thread of the window may still write a last file while the folder goes
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
                 steam = make_steam(Path(tmp))
                 folder = ct.cloud_dir(steam, ACC)
                 before = (folder / ct.NS_FILE).read_bytes()

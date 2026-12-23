@@ -180,6 +180,7 @@ final class API: @unchecked Sendable {
     }
 
     func once(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, trustAny: Bool = false) async throws -> (JSON, String) {
+        if Demo.handles(baseURL) { return (try Demo.shared.answer(method, path, body), "") }
         guard let url = URL(string: "\(baseURL)/api/v1/\(path)") else { throw ApiError.offline("bad address") }
         let delegate = PinDelegate(expected: fp, trustAny: trustAny)
         let cfg = URLSessionConfiguration.ephemeral

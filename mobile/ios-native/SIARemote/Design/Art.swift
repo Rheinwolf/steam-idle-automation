@@ -3,7 +3,7 @@ import SwiftUI
 /// Pictures of one game from Steam, best one first. Old and very new games lack some of them.
 enum SteamArt {
     private static func url(_ appid: Int, _ file: String) -> URL? {
-        appid > 0 ? URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/\(file)") : nil
+        appid > 0 && !Demo.isDemo(appid) ? URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/\(file)") : nil
     }
     static func portrait(_ appid: Int) -> [URL] { ["library_600x900.jpg", "header.jpg"].compactMap { url(appid, $0) } }
     static func wide(_ appid: Int) -> [URL] { ["library_hero.jpg", "header.jpg"].compactMap { url(appid, $0) } }
@@ -15,9 +15,10 @@ struct GameArt: View {
     var urls: [URL]
     var name: String
     @State private var index = 0
+    @Environment(\.design) private var d
 
     var body: some View {
-        if index < urls.count {
+        if d.covers && index < urls.count {  // covers off = Steam is not asked at all
             AsyncImage(url: urls[index], transaction: Transaction(animation: .easeOut(duration: 0.25))) { phase in
                 switch phase {
                 case .success(let image): image.resizable().scaledToFill()

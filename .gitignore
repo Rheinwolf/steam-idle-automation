@@ -40,3 +40,6 @@ mobile/ios-native/Payload/
 
 # built by packaging/steam_deck.py
 /SteamIdleAutomation-v*-Steam-Deck.zip
+
+# v2.0.6: AltStore website, built on GitHub only
+/site/

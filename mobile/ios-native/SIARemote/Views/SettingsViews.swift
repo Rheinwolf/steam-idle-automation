@@ -124,10 +124,6 @@ struct RowBackground: View {
     }
 }
 
-enum AppInfo {
-    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
-}
-
 /// Settings of the app itself: start screen, shown PCs, design (basic + Advanced), behaviour, notifications.
 struct AppSettingsView: View {
     @Environment(AppModel.self) private var model
@@ -228,7 +224,9 @@ struct AppSettingsView: View {
                     .listRowBackground(RowBackground())
                 }
 
-                Section { Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary) }
+                Section {
+                    NavigationLink { AboutView { dismiss() } } label: { Label(t("about"), systemImage: "info.circle") }
+                } footer: { Text(t("app_version", AppInfo.version)) }
                     .listRowBackground(RowBackground())
             }
             .scrollContentBackground(.hidden)

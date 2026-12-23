@@ -322,6 +322,7 @@ steam-idle serve playtime
 | 2.0.3 | 휴대폰에서 Steam 로그인: 한 번 누르면 Steam 앱이 열리고 Free Packages가 계속됩니다 | ✅ |
 | 2.0.4 | Python 프로그램의 더 빠른 시작: 창, 개요, 실행 중인 게임 먼저, 나머지는 하나씩 | ✅ |
 | 2.0.5 | iPhone 앱: 모든 카드와 게임이 페이지를 열고, iOS 27 디자인, 실시간 현황, 위젯, Siri. Android에도 같은 페이지 | ✅ |
+| 2.0.6 | iPhone 앱 이름이 이제 *Idle Remote*, PC 없는 데모, TestFlight와 AltStore PAL 준비 | ✅ |
 
 ## 커뮤니티
 

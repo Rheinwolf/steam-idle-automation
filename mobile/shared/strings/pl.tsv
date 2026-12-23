@@ -186,6 +186,18 @@ push_open	Otwórz kanał w ntfy
 push_copied	Kanał skopiowany
 push_plain	Kanał jest tajny i widoczny tylko przez szyfrowane połączenie. Włącz szyfrowanie na komputerze albo odczytaj go tam.
 push_twice	Własne powiadomienia tej aplikacji dla tego komputera zostały wyłączone, aby nic nie przychodziło podwójnie.
+ios_app_name	Idle Remote – dla Steam
+ios_not_valve	To nie jest oficjalny produkt Valve. Steam jest znakiem towarowym Valve Corporation.
+ios_what_title	Co robi ta aplikacja
+ios_what_text	To pilot do darmowego programu Steam Idle Automation na twoim własnym komputerze. Program sprawia, że Steam nalicza czas gry, choć nikt nie gra, może odblokowywać osiągnięcia i odbierać darmowe gry. Ta aplikacja pokazuje, co robi program, oraz uruchamia go lub zatrzymuje.
+ios_terms_text	Zasady Steam nie pozwalają na taką automatyzację. Steam może ograniczyć twoje konto. Używasz jej na własne ryzyko.
+ios_demo_start	Wypróbuj demo
+ios_demo_hint	Pokazuje wszystkie strony z fikcyjnym komputerem i wymyślonymi grami. Nic nie jest wysyłane do Steam ani do prawdziwego komputera, a sekunda liczy się jak minuta.
+ios_demo_banner	Demo · zmyślone dane
+ios_demo_pc	Komputer demo
+ios_demo_done	Gotowe (tylko w demo)
+ios_privacy	Polityka prywatności
+ios_source	Kod źródłowy na GitHubie
 login_title	Logowanie do Steam przez telefon
 login_plain	Logowanie przez telefon działa tylko przez szyfrowane połączenie. Włącz szyfrowanie pilota na komputerze.
 login_needed	„%1$s” jest wylogowany ze Steam, a Free Packages czeka.
