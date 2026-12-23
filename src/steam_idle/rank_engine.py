@@ -23,6 +23,18 @@ def total_hours(games, opts: Mapping) -> float:
     return sum(g.playtime_hours for g in games if rh.counts(g.kind, opts))
 
 
+def build_report(games: list[Game], s: Any, done: set[int], keeper: rh.Keeper) -> rh.Report:
+    """Also for the phone (v4.4.8). Reads files."""
+    opts, steam_id = rh.options_from(s), account_id(s)
+    total = total_hours(games, opts)
+    recent = sum(g.recent_minutes for g in games if rh.counts(g.kind, opts)) / 60
+    now = time.time()
+    samples = [*keeper.samples(steam_id), (now, total)]
+    the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
+    limit, open_hours = rh.outlook(games, done, s, total)
+    return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
+
+
 class RankMixin:
     """Expects the attributes of :class:`headless.Engine`."""
 
@@ -63,15 +75,7 @@ class RankMixin:
         games = self.rank_games()
         if not games:
             return None
-        s = self.settings
-        opts, steam_id = rh.options_from(s), account_id(s)
-        total = total_hours(games, opts)
-        recent = sum(g.recent_minutes for g in games if rh.counts(g.kind, opts)) / 60
-        now = time.time()
-        samples = [*self.rank.samples(steam_id), (now, total)]
-        the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-        limit, open_hours = rh.outlook(games, set(self.done), s, total)
-        return rh.report(total, the_pace, opts, limit, open_hours, self.rank.ladder(steam_id), steam_id)
+        return build_report(games, self.settings, set(self.done), self.rank)
 
     def ask_ladder(self) -> bool:
         s = self.settings

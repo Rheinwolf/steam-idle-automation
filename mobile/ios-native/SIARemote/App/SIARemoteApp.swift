@@ -17,6 +17,10 @@ struct SIARemoteApp: App {
             RootView()
                 .environment(model)
                 .onAppear { model.start() }
+                .onOpenURL { model.follow($0) }
+                #if DEBUG
+                .task { await Rehearsal.run(model) }
+                #endif
         }
         .onChange(of: phase) { _, p in
             if p == .background && model.pcs.contains(where: { $0.notify }) { Background.schedule() }
@@ -57,3 +61,22 @@ struct RootView: View {
         .preferredColorScheme(p.scheme == "light" ? .light : (p.scheme == "system" ? nil : .dark))
     }
 }
+
+#if DEBUG
+/// Only in test builds: `SIA_PAIR=<link of the PC>` pairs at start and `SIA_ROUTE=steamidle://game/440` opens a page,
+/// so the simulator can take pictures of every page without a finger (packaging/ios_screenshots.sh).
+@MainActor
+enum Rehearsal {
+    static func run(_ model: AppModel) async {
+        let env = ProcessInfo.processInfo.environment
+        if let link = env["SIA_PAIR"], model.openId == nil {
+            _ = await model.pair(Pairing.parse(link))
+            if model.openId == nil, let pc = model.pcs.first { await model.open(pc.id) }
+        }
+        if let route = env["SIA_ROUTE"].flatMap(URL.init(string:)) {
+            try? await Task.sleep(for: .seconds(1.5))
+            model.follow(route)
+        }
+    }
+}
+#endif

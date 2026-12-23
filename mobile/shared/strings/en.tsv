@@ -186,3 +186,84 @@ push_open	Open channel in ntfy
 push_copied	Channel copied
 push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
 push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.
+d_store	Store page
+d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
+d_done_of	%1$d of %2$d finished
+d_of_n	of %1$s
+d_games	games
+d_games_n	%1$d games
+d_hours	Total hours
+d_tripwire	Playtime check
+d_events	Steam events
+d_wait_own	Waits: you are playing yourself
+d_wait_device	Waits: your account is playing on another device
+d_wait_schedule	Waits for the schedule
+d_wait_steam	Waits for Steam
+d_tw_ok	Steam counts correctly (%1$d games checked)
+d_tw_bad	Steam counts less than expected
+d_tw_no_key	Needs a Steam Web API key on the PC
+d_tw_error	Steam did not answer the last check
+d_tw_wait	The first check is still running
+d_tw_off	Switched off
+d_tw_idle	Checks as soon as games are running
+d_tw_hint	The PC compares its own clock with the playtime Steam reports. If the two drift apart, you see it here.
+d_ev_items	%1$d of %2$d items collected
+d_ev_none	No event right now
+d_ev_dates	Dates
+d_rate	%1$d hours of playtime every hour
+d_schedule	Schedule
+d_sched_on	Allowed until
+d_sched_off	Paused until
+d_stats	Statistics
+d_perfect	Completed games
+d_started	Started
+d_ach_avg	Average
+d_played_sub	%1$s played, %2$s never started
+d_buckets	Games by playtime
+d_buckets_unit	Hours played
+d_nonstop	Played nonstop
+d_days_n	%1$s days
+d_two_weeks	Last two weeks
+d_avg	Average per game
+d_value	Library value
+d_regular	Regular price
+d_now	Price today
+d_lowest	Lowest price ever
+d_shame	Never played
+d_per_hour	Price per hour
+d_at_goal	Games at your price goal
+d_top	Most played
+d_closest	Close to the price goal
+d_worst	Most expensive per hour
+d_more	Show more
+d_less	Show less
+d_per_day	about %1$s hours a day
+d_goals	Next goals
+d_checked	Last check
+d_goal	Goal
+d_left	Left
+d_price	Price
+d_paid	You paid
+d_zero_at	Price goal reached at
+d_length	Time to beat
+d_beat_main	Main story
+d_beat_extra	Story and extras
+d_beat_full	Everything
+d_own	Your own value
+d_proton_native	Runs natively
+d_proton_platinum	Platinum
+d_proton_gold	Gold
+d_proton_silver	Silver
+d_proton_bronze	Bronze
+d_proton_borked	Broken
+d_reports	%1$d reports from players
+d_kind_free	Free game
+d_kind_app	Program
+d_kind_family	From your family
+d_protected	%1$d are protected by Steam and cannot be unlocked
+d_ach_all	All
+d_ach_got	Unlocked
+d_ach_open	Open
+d_ach_hidden	Hidden achievement
+d_ach_none	No achievements here
+d_tap_reveal	Tap to reveal

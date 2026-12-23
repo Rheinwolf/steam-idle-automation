@@ -99,7 +99,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -4163,6 +4163,21 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             "tripwire": self._tripwire.status(),
             "active": active,
         }
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        """v4.4.8: for the detail views of the phone, see ``remote_details``."""
+        snap = remote_details.snapshot(self.settings, self.t.language, self.games, self.done, self._rank,
+                                       tripwire=self._tripwire.status(), steam_events=self._event_desk.status())
+        if appid and self.games is not None:
+            pt_view, ach_view = self._remote_views()
+            target = float(self.settings.skip_above_hours or 0)
+            for mode, view, run in (("playtime", pt_view, self.playtime_snapshot if self.playtime_scheduler else None),
+                                    ("achievements", ach_view, self.ach_snapshot if self.ach_scheduler else None)):
+                row = next((r for r in view.rows if r.appid == appid), None)
+                if row is not None:
+                    snap.rows[mode] = remote_details.game_row(row, self._remote_game(row, target))
+                    snap.runs[mode] = remote_details.run_of(run, appid)
+        return snap
 
     @staticmethod
     def _remote_free_state(code: str) -> str:

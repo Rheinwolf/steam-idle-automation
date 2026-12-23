@@ -186,3 +186,84 @@ push_open	Kanal in ntfy öffnen
 push_copied	Kanal kopiert
 push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
 push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.
+d_store	Store-Seite
+d_old_pc	Dein PC läuft noch mit Version %1$s. Nach einem Update siehst du hier alle Details.
+d_done_of	%1$d von %2$d fertig
+d_of_n	von %1$s
+d_games	Spiele
+d_games_n	%1$d Spiele
+d_hours	Gesamtstunden
+d_tripwire	Spielzeit-Wächter
+d_events	Steam-Events
+d_wait_own	Wartet: du spielst gerade selbst
+d_wait_device	Wartet: dein Konto spielt auf einem anderen Gerät
+d_wait_schedule	Wartet auf den Zeitplan
+d_wait_steam	Wartet auf Steam
+d_tw_ok	Steam zählt richtig (%1$d Spiele geprüft)
+d_tw_bad	Steam zählt weniger als erwartet
+d_tw_no_key	Braucht einen Steam-Web-API-Key am PC
+d_tw_error	Steam hat bei der letzten Prüfung nicht geantwortet
+d_tw_wait	Die erste Prüfung läuft noch
+d_tw_off	Ausgeschaltet
+d_tw_idle	Prüft, sobald Spiele laufen
+d_tw_hint	Der PC vergleicht seine eigene Uhr mit der Spielzeit, die Steam meldet. Laufen die beiden auseinander, siehst du es hier.
+d_ev_items	%1$d von %2$d Gegenständen gesammelt
+d_ev_none	Gerade kein Event
+d_ev_dates	Termine
+d_rate	%1$d Stunden Spielzeit pro Stunde
+d_schedule	Zeitplan
+d_sched_on	Erlaubt bis
+d_sched_off	Pause bis
+d_stats	Statistik
+d_perfect	Komplett geschafft
+d_started	Angefangen
+d_ach_avg	Durchschnitt
+d_played_sub	%1$s gespielt, %2$s nie gestartet
+d_buckets	Spiele nach Spielzeit
+d_buckets_unit	Gespielte Stunden
+d_nonstop	Am Stück gespielt
+d_days_n	%1$s Tage
+d_two_weeks	Letzte zwei Wochen
+d_avg	Durchschnitt pro Spiel
+d_value	Wert der Bibliothek
+d_regular	Normalpreis
+d_now	Preis heute
+d_lowest	Tiefster Preis
+d_shame	Nie gespielt
+d_per_hour	Preis pro Stunde
+d_at_goal	Spiele am Preisziel
+d_top	Meistgespielt
+d_closest	Kurz vor dem Preisziel
+d_worst	Teuerste Stunden
+d_more	Mehr zeigen
+d_less	Weniger zeigen
+d_per_day	rund %1$s Stunden am Tag
+d_goals	Nächste Ziele
+d_checked	Letzte Prüfung
+d_goal	Ziel
+d_left	Noch
+d_price	Preis
+d_paid	Du hast bezahlt
+d_zero_at	Preisziel erreicht bei
+d_length	Durchspielzeit
+d_beat_main	Hauptgeschichte
+d_beat_extra	Geschichte und Extras
+d_beat_full	Alles
+d_own	Dein eigener Wert
+d_proton_native	Läuft nativ
+d_proton_platinum	Platin
+d_proton_gold	Gold
+d_proton_silver	Silber
+d_proton_bronze	Bronze
+d_proton_borked	Läuft nicht
+d_reports	%1$d Berichte von Spielern
+d_kind_free	Gratis-Spiel
+d_kind_app	Programm
+d_kind_family	Aus der Familie
+d_protected	%1$d sind von Steam geschützt und lassen sich nicht freischalten
+d_ach_all	Alle
+d_ach_got	Geschafft
+d_ach_open	Offen
+d_ach_hidden	Verstecktes Achievement
+d_ach_none	Hier gibt es keine Achievements
+d_tap_reveal	Antippen zum Aufdecken

@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, other_device, phone_push, play_detect, price_target, refund_guard, remote_server, remote_tls,
+               control, family, licence, other_device, phone_push, play_detect, price_target, refund_guard, remote_details, remote_server, remote_tls,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -1013,6 +1013,19 @@ class Engine(RankMixin):
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
                        "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
         }
+
+    def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        """v4.4.8: for the detail views of the phone, see ``remote_details``."""
+        snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
+                                       tripwire=self.tripwire.status())
+        if appid and self.games is not None:
+            pt_view, ach_view, snap_p, snap_a = self._views()
+            for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
+                row = next((r for r in view.rows if r.appid == appid), None)
+                if row is not None:
+                    snap.rows[mode] = remote_details.game_row(row, self._row(row))
+                    snap.runs[mode] = remote_details.run_of(run, appid)
+        return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:

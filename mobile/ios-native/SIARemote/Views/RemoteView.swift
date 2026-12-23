@@ -6,26 +6,40 @@ struct RemoteView: View {
     @Environment(\.design) private var d
     @Environment(\.scenePhase) private var phase
     @State private var tab = 0
+    @State private var home: [Route] = []
+    @State private var lists: [Route] = []
+    @Namespace private var zoom
 
     var body: some View {
         TabView(selection: $tab) {
-            page { OverviewView() }
+            page($home) { HomeView(openList: openList) }
                 .tabItem { Label(t("tab_home"), systemImage: "gauge.with.dots.needle.67percent") }.tag(0)
-            page { ListsView() }
+            page($lists) { ListsView() }
                 .tabItem { Label(t("tab_lists"), systemImage: "list.bullet.rectangle") }.tag(1)
-            page { LogView() }
+            page(.constant([])) { LogView() }
                 .tabItem { Label(t("tab_log"), systemImage: "terminal") }.tag(2)
-            page { PCSettingsView() }
+            page(.constant([])) { PCSettingsView() }
                 .tabItem { Label(t("tab_settings"), systemImage: "slider.horizontal.3") }.tag(3)
         }
         .siaTabBarMinimize(model.prefs.tabBarMinimize)
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
         .task(id: model.openId) { await poll() }
+        .onChange(of: model.wanted, initial: true) { _, route in
+            guard let route else { return }
+            tab = 0; home = [route]; model.wanted = nil
+        }
         .onChange(of: tab) { _, newTab in
             Haptics.tap(model.prefs)
-            if newTab == 1 { model.reloadList() }
+            if newTab == 1 && model.items.isEmpty { model.reloadList() }
             if newTab == 2 { Task { await model.loadLog() } }
         }
+    }
+
+    /// A number on a card leads to the list with that filter.
+    private func openList(_ list: GameList, _ filter: String) {
+        model.showList(list, filter)
+        lists = []
+        tab = 1
     }
 
     /// Asks the PC every few seconds while the app is in the foreground – like the web remote.
@@ -39,9 +53,14 @@ struct RemoteView: View {
         }
     }
 
-    private func page<C: View>(@ViewBuilder _ content: () -> C) -> some View {
-        NavigationStack {
+    private func page<C: View>(_ path: Binding<[Route]>, @ViewBuilder _ content: () -> C) -> some View {
+        NavigationStack(path: path) {
             content()
+                .navigationDestination(for: Route.self) { route in
+                    RoutePage(route: route, openList: openList)
+                        .siaZoomTarget(route)
+                        .environment(\.zoom, zoom)
+                }
                 .scrollContentBackground(.hidden)
                 .background(Color.clear)
                 .navigationTitle(model.current?.name ?? "")
@@ -55,6 +74,7 @@ struct RemoteView: View {
                 }
                 .toolbarBackground(.hidden, for: .navigationBar)
         }
+        .environment(\.zoom, zoom)
     }
 }
 
@@ -91,111 +111,6 @@ private struct StatusAccessory: View {
             Text("\(Int((pt.progress * 100).rounded()))%").font(.footnote.weight(.bold)).monospacedDigit()
         }
         .padding(.horizontal, 16)
-    }
-}
-
-// MARK: - overview
-
-struct OverviewView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.design) private var d
-    @State private var askAchievements = false
-    @Namespace private var ns
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: d.spacing) {
-                ConnBanner(conn: model.conn)
-                if let st = model.status {
-                    GlassGroup { cards(st) }
-                    active(st)
-                } else {
-                    ProgressView().controlSize(.large).padding(.top, 80)
-                }
-            }
-            .padding()
-            .animation(.spring(duration: 0.4), value: model.conn)
-        }
-        .refreshable { await model.refresh() }
-        .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
-            Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
-            Button(t("cancel"), role: .cancel) {}
-        } message: { Text(t("ach_confirm_text")) }
-    }
-
-    @ViewBuilder private func cards(_ st: Status) -> some View {
-        let pt = st.playtime, ach = st.achievements, fr = st.free, lib = st.library
-        VStack(spacing: d.spacing) {
-            SectionCard(title: t("sec_playtime"), icon: "clock.fill", running: pt.running, standby: pt.standby) {
-                KpiRow(items: [(t("k_active"), "\(pt.active) / \(pt.slots)"), (t("k_open"), "\(pt.open)"),
-                               (pt.etaSub.isEmpty ? t("k_eta") : pt.etaSub, pt.eta.isEmpty ? "–" : pt.eta)])
-                ProgressView2(value: pt.progress, caption: t("progress_done", Int((pt.progress * 100).rounded()), pt.done, pt.total))
-                StartStop(running: pt.running, canStart: model.can("playtime_start"), canStop: model.can("playtime_stop"),
-                          what: t("sec_playtime"),
-                          onStart: { Task { await model.action("playtime_start") } },
-                          onStop: { Task { await model.action("playtime_stop") } })
-            }
-            .siaGlassID("playtime", in: ns, d)
-
-            SectionCard(title: t("sec_achievements"), icon: "trophy.fill", running: ach.running, standby: ach.standby) {
-                KpiRow(items: [(t("k_active"), "\(ach.active) / \(ach.slots)"), (t("k_open"), "\(ach.openGames)"),
-                               (ach.etaSub.isEmpty ? t("k_eta") : ach.etaSub, ach.eta.isEmpty ? "–" : ach.eta)])
-                ProgressView2(value: ach.progress, caption: t("ach_progress", ach.unlocked, ach.total), color: Sia.warn)
-                StartStop(running: ach.running, canStart: model.can("achievements_start"), canStop: model.can("achievements_stop"),
-                          what: t("sec_achievements"),
-                          onStart: { askAchievements = true },
-                          onStop: { Task { await model.action("achievements_stop") } })
-            }
-            .siaGlassID("achievements", in: ns, d)
-
-            SectionCard(title: t("sec_free"), icon: "gift.fill", running: fr.running, standby: !fr.pauseReason.isEmpty) {
-                KpiRow(items: [(t("k_waiting"), "\(fr.waiting)"), (t("k_claimed"), "\(fr.claimed)"), (t("k_session"), "\(fr.claimedSession)")])
-                if !fr.pauseReason.isEmpty {
-                    Label(fr.pauseReason + (fr.pauseUntil.map { " · " + t("free_pause_until", clock($0)) } ?? ""),
-                          systemImage: "hourglass").font(.footnote).foregroundStyle(Sia.warn)
-                }
-                if !fr.available { Label(t("free_no_session"), systemImage: "person.crop.circle.badge.exclamationmark").font(.footnote).foregroundStyle(Sia.warn) }
-                StartStop(running: fr.running, canStart: model.can("free_start") && fr.available, canStop: model.can("free_stop"),
-                          what: t("sec_free"),
-                          onStart: { Task { await model.action("free_start") } },
-                          onStop: { Task { await model.action("free_stop") } })
-            }
-            .siaGlassID("free", in: ns, d)
-
-            SectionCard(title: t("sec_library"), icon: "books.vertical.fill",
-                        tag: lib.loading ? t("lib_loading") : t("lib_titles", lib.total)) {
-                Text(t("lib_source", lib.source.isEmpty ? "–" : lib.source)).font(.footnote).foregroundStyle(.secondary)
-                if model.can("library_reload") {
-                    Button { Task { await model.action("library_reload") } } label: {
-                        Label(t("reload_library"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
-                    }
-                    .siaButton(d, tint: d.accent).disabled(lib.loading)
-                }
-            }
-            .siaGlassID("library", in: ns, d)
-        }
-    }
-
-    @ViewBuilder private func active(_ st: Status) -> some View {
-        HStack {
-            Text("\(t("active_title")) (\(st.active.count))").font(.title3.weight(.bold))
-            Spacer()
-        }
-        .padding(.top, 6)
-        if st.active.isEmpty {
-            Text(t("nothing_running")).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
-        }
-        LazyVStack(spacing: 8) {
-            ForEach(st.active) { g in
-                GameRow(game: g, onTap: model.can("game_toggle") && g.mode != "achievements"
-                        ? { Task { await model.action("game_toggle", ["appid": g.appid]) } } : nil)
-            }
-        }
-    }
-
-    private func clock(_ unix: Int) -> String {
-        let f = DateFormatter(); f.dateFormat = "HH:mm"
-        return f.string(from: Date(timeIntervalSince1970: TimeInterval(unix)))
     }
 }
 
@@ -258,6 +173,7 @@ struct ListsView: View {
             }
             .padding()
         }
+        .siaSwipeContainer()
         .searchable(text: Binding(get: { model.query }, set: { model.setQuery($0) }), prompt: t("search_hint"))
         .refreshable { model.reloadList() }
         .onAppear { if model.items.isEmpty { model.reloadList() } }
