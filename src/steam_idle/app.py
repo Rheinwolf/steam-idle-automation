@@ -4216,7 +4216,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
 
     def _remote_do(self, action: str, body: dict) -> dict:
         t, s = self.t, self.settings
-        pushed = self.phone_push.action(action)
+        pushed = self.phone_push.action(action) if self.phone_push is not None else None
         if pushed is not None:
             return pushed
         if action == "playtime_start":
@@ -13596,7 +13596,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                 self._free_scan_thread.join(timeout=3)
         else:
             self._closing = True
-        self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
+        if self.phone_push is not None:         # closed before the window was complete
+            self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
         self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
