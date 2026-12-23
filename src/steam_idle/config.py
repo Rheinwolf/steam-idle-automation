@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -460,7 +460,7 @@ DEFAULT_EXCLUDED = {
 
 
 _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
-                         "tags", "owned")
+                         "deck", "beat", "proton", "tags", "owned")
 
 
 # AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
@@ -717,6 +717,9 @@ class Settings:
     beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
     beat_column: bool = True               # show the times in the library
     beat_cache_days: int = 30              # ask IGDB again after this many days
+    # v4.3.3 ProtonDB ratings (protondb.DEFAULTS)
+    proton_cache_days: int = 30            # ask ProtonDB again after this many days
+    proton_pause_ms: int = 300             # pause between two questions
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
@@ -874,6 +877,8 @@ class Settings:
     store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
     store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
     store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_columns_rev: int = 0      # v4.3.3: 1 = the columns were checked for the new default ones
+    store_search_facts_limit: int = 200    # playthrough times / ProtonDB ratings fetched per click at most
     store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
     store_search_live: bool = True         # search while typing
     store_search_delay_ms: int = 400       # pause after the last key before searching
@@ -1183,8 +1188,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
-        from . import beat_times as _bt
-        for key, value in _bt.options_from(settings).items():
+        from . import beat_times as _bt, protondb as _pdb
+        for key, value in {**_bt.options_from(settings), **_pdb.options_from(settings)}.items():
             setattr(settings, key, value)
         settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
         settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
