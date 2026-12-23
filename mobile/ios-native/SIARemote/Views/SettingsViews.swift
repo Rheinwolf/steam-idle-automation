@@ -213,7 +213,9 @@ struct AppSettingsView: View {
                     .listRowBackground(RowBackground())
                 }
 
-                Section { Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary) }
+                Section {
+                    NavigationLink { AboutView { dismiss() } } label: { Label(t("about"), systemImage: "info.circle") }
+                } footer: { Text(t("app_version", AppInfo.version)) }
                     .listRowBackground(RowBackground())
             }
             .scrollContentBackground(.hidden)

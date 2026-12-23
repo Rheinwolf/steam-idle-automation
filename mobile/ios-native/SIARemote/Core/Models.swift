@@ -154,8 +154,8 @@ struct Game: Identifiable, Equatable {
     var achUnlocked = 0, achTotal = -1, subid = 0
 
     var id: String { "\(appid)-\(subid)-\(mode)" }
-    var headerURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/header.jpg") }
-    var capsuleURL: URL? { URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_184x69.jpg") }
+    var headerURL: URL? { Demo.isDemo(appid) ? nil : URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/header.jpg") }
+    var capsuleURL: URL? { Demo.isDemo(appid) ? nil : URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_184x69.jpg") }
     var route: Route { .game(appid: appid, name: name) }
 
     init(appid: Int, name: String) { self.appid = appid; self.name = name }

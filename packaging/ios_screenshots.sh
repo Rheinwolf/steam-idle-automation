@@ -22,11 +22,18 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in home playtime achievements free library rank tripwire events game/1245620 game/292030; do
+  for page in home playtime achievements free library rank tripwire events game/1245620 game/292030 start demo demo/library demo/game/900000001; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
-    SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" \
-      xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
+    # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
+    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE
+    case "$page" in
+      start) ;;
+      demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
+      demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
+      *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" ;;
+    esac
+    xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
     xcrun simctl io "$udid" screenshot "$out/$lang-${page//\//-}.png"
   done

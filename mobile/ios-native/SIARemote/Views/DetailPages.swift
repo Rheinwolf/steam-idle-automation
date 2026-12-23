@@ -44,7 +44,7 @@ struct PageBackdrop: View {
     @Environment(\.design) private var d
     var body: some View {
         Backdrop(style: model.prefs.background, speed: model.prefs.backgroundSpeed, accent: d.accent,
-                 art: model.status?.active.first?.headerURL)
+                 art: !d.covers ? nil : model.status?.active.first?.headerURL)
     }
 }
 

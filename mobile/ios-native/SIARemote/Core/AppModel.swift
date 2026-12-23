@@ -85,6 +85,12 @@ final class AppModel {
 
     func close() { openId = nil }
 
+    /// Opens the built-in demo PC (Core/Demo.swift). It stays in the list until it is removed there.
+    func openDemo() async {
+        if !pcs.contains(where: { $0.id == Demo.id }) { saveAll(pcs + [Demo.pc()]) }
+        await open(Demo.id)
+    }
+
     /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
     func follow(_ url: URL) {
         guard let route = Route(url: url) else { return }

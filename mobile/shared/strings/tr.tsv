@@ -186,3 +186,15 @@ push_open	Kanalı ntfy'de aç
 push_copied	Kanal kopyalandı
 push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
 push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
+ios_app_name	Idle Remote – Steam için
+ios_not_valve	Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.
+ios_what_title	Bu uygulama ne yapar
+ios_what_text	Bu, kendi bilgisayarınızdaki ücretsiz Steam Idle Automation programının uzaktan kumandasıdır. Program, kimse oynamadan Steam'in oyun süresi saymasını sağlar, başarımları açabilir ve ücretsiz oyunları alabilir. Bu uygulama programın ne yaptığını gösterir, başlatır ve durdurur.
+ios_terms_text	Steam kuralları bu tür otomasyona izin vermez. Steam hesabınızı kısıtlayabilir. Kullanım riski size aittir.
+ios_demo_start	Demoyu dene
+ios_demo_hint	Tüm sayfaları uydurma bir bilgisayar ve hayalî oyunlarla gösterir. Steam'e veya gerçek bir bilgisayara hiçbir şey gönderilmez; bir saniye bir dakika sayılır.
+ios_demo_banner	Demo · uydurma veriler
+ios_demo_pc	Demo bilgisayar
+ios_demo_done	Tamam (yalnızca demoda)
+ios_privacy	Gizlilik politikası
+ios_source	GitHub'da kaynak kodu

@@ -45,9 +45,11 @@ struct RootView: View {
         let design = Design(p)
         ZStack(alignment: .bottom) {
             Backdrop(style: p.background, speed: p.backgroundSpeed, accent: design.accent,
-                     art: model.status?.active.first?.headerURL)
+                     art: !p.showCovers ? nil : model.status?.active.first?.headerURL)
             if model.openId != nil {
-                RemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                RemoteView()
+                    .safeAreaInset(edge: .top, spacing: 0) { if model.openId == Demo.id { DemoBanner() } }
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 PCListView().transition(.move(edge: .leading).combined(with: .opacity))
             }
@@ -63,12 +65,13 @@ struct RootView: View {
 }
 
 #if DEBUG
-/// Only in test builds: `SIA_PAIR=<link of the PC>` pairs at start and `SIA_ROUTE=steamidle://game/440` opens a page,
+/// Only in test builds: `SIA_DEMO=1` opens the demo, `SIA_PAIR=<link of the PC>` pairs at start and `SIA_ROUTE=steamidle://game/440` opens a page,
 /// so the simulator can take pictures of every page without a finger (packaging/ios_screenshots.sh).
 @MainActor
 enum Rehearsal {
     static func run(_ model: AppModel) async {
         let env = ProcessInfo.processInfo.environment
+        if env["SIA_DEMO"] != nil { await model.openDemo() }
         if let link = env["SIA_PAIR"], model.openId == nil {
             _ = await model.pair(Pairing.parse(link))
             if model.openId == nil, let pc = model.pcs.first { await model.open(pc.id) }

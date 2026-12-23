@@ -186,3 +186,15 @@ push_open	ntfy でチャンネルを開く
 push_copied	チャンネルをコピーしました
 push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
 push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。
+ios_app_name	Idle Remote – Steam用
+ios_not_valve	Valveの公式製品ではありません。SteamはValve Corporationの商標です。
+ios_what_title	このアプリの機能
+ios_what_text	自分のPCで動く無料プログラム「Steam Idle Automation」のリモコンです。このプログラムは、誰も遊んでいなくてもSteamにプレイ時間を記録させ、実績の解除や無料ゲームの受け取りもできます。このアプリは動作状況を表示し、開始や停止を行います。
+ios_terms_text	Steamの規約ではこのような自動化は認められていません。アカウントが制限される場合があります。自己責任でご利用ください。
+ios_demo_start	デモを試す
+ios_demo_hint	架空のPCと架空のゲームですべての画面を表示します。Steamや実際のPCには何も送信されず、1秒が1分として進みます。
+ios_demo_banner	デモ · 架空のデータ
+ios_demo_pc	デモPC
+ios_demo_done	完了（デモ内のみ）
+ios_privacy	プライバシーポリシー
+ios_source	GitHubのソースコード

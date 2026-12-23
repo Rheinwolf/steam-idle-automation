@@ -186,3 +186,15 @@ push_open	Abrir o canal no ntfy
 push_copied	Canal copiado
 push_plain	O canal é secreto e só aparece pela conexão criptografada. Ative a criptografia no PC ou leia-o lá.
 push_twice	As notificações próprias deste app para este PC foram desativadas para nada chegar em dobro.
+ios_app_name	Idle Remote – para Steam
+ios_not_valve	Não é um produto oficial da Valve. Steam é uma marca da Valve Corporation.
+ios_what_title	O que este app faz
+ios_what_text	É o controle remoto do programa gratuito Steam Idle Automation no seu próprio PC. O programa faz a Steam contar tempo de jogo sem ninguém jogar, pode desbloquear conquistas e resgatar jogos grátis. Este app mostra o que ele está fazendo e o inicia ou para.
+ios_terms_text	As regras da Steam não permitem esse tipo de automação. A Steam pode restringir sua conta. O uso é por sua conta e risco.
+ios_demo_start	Experimentar a demonstração
+ios_demo_hint	Mostra todas as páginas com um PC fictício e jogos inventados. Nada é enviado à Steam nem a um PC real, e um segundo conta como um minuto.
+ios_demo_banner	Demonstração · dados fictícios
+ios_demo_pc	PC de demonstração
+ios_demo_done	Feito (só na demonstração)
+ios_privacy	Política de privacidade
+ios_source	Código-fonte no GitHub

@@ -267,3 +267,15 @@ d_ach_open	Open
 d_ach_hidden	Hidden achievement
 d_ach_none	No achievements here
 d_tap_reveal	Tap to reveal
+ios_app_name	Idle Remote – for Steam
+ios_not_valve	Not an official product of Valve. Steam is a trademark of Valve Corporation.
+ios_what_title	What this app does
+ios_what_text	This is the remote control for the free program Steam Idle Automation on your own PC. The program makes Steam count playtime for your games without anyone playing them, can unlock achievements and can claim free games. This app shows what it is doing and starts or stops it.
+ios_terms_text	Steam's rules do not allow this kind of automation. Steam can restrict your account. You use it at your own risk.
+ios_demo_start	Try the demo
+ios_demo_hint	Shows every page with a made-up PC and invented games. Nothing is sent to Steam or to a real PC, and one second counts as one minute.
+ios_demo_banner	Demo · invented data
+ios_demo_pc	Demo PC
+ios_demo_done	Done (only in the demo)
+ios_privacy	Privacy policy
+ios_source	Source code on GitHub

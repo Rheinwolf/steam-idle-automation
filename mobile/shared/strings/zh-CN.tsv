@@ -186,3 +186,15 @@ push_open	在 ntfy 中打开频道
 push_copied	频道已复制
 push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
 push_twice	为避免重复，本应用针对这台电脑的通知已关闭。
+ios_app_name	Idle Remote – 适用于 Steam
+ios_not_valve	非 Valve 官方产品。Steam 是 Valve Corporation 的商标。
+ios_what_title	此应用的功能
+ios_what_text	这是您自己电脑上的免费程序 Steam Idle Automation 的遥控器。该程序会在无人游玩的情况下让 Steam 计算游戏时长，还可以解锁成就、领取免费游戏。此应用显示它正在做什么，并可启动或停止它。
+ios_terms_text	Steam 的规则不允许此类自动化。Steam 可能会限制您的账户。使用风险由您自行承担。
+ios_demo_start	试用演示
+ios_demo_hint	用虚构的电脑和虚构的游戏展示所有页面。不会向 Steam 或真实电脑发送任何内容，一秒按一分钟计算。
+ios_demo_banner	演示 · 虚构数据
+ios_demo_pc	演示电脑
+ios_demo_done	已完成（仅在演示中）
+ios_privacy	隐私政策
+ios_source	GitHub 上的源代码

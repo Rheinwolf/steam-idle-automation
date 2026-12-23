@@ -186,3 +186,15 @@ push_open	Kanaal openen in ntfy
 push_copied	Kanaal gekopieerd
 push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
 push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
+ios_app_name	Idle Remote – voor Steam
+ios_not_valve	Geen officieel product van Valve. Steam is een merk van Valve Corporation.
+ios_what_title	Wat deze app doet
+ios_what_text	Dit is de afstandsbediening voor het gratis programma Steam Idle Automation op je eigen pc. Het programma laat Steam speeltijd tellen zonder dat iemand speelt, kan prestaties ontgrendelen en gratis games ophalen. Deze app toont wat het doet en start of stopt het.
+ios_terms_text	De regels van Steam staan dit soort automatisering niet toe. Steam kan je account beperken. Je gebruikt het op eigen risico.
+ios_demo_start	Demo proberen
+ios_demo_hint	Toont alle pagina's met een verzonnen pc en verzonnen games. Er gaat niets naar Steam of een echte pc, en één seconde telt als één minuut.
+ios_demo_banner	Demo · verzonnen gegevens
+ios_demo_pc	Demo-pc
+ios_demo_done	Klaar (alleen in de demo)
+ios_privacy	Privacybeleid
+ios_source	Broncode op GitHub
