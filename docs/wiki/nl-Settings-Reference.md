@@ -177,6 +177,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / uit / aan | Steam-taalnummers; `any` of `all`, alleen met volledige spraak, titels zonder gegevens houden |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | aan / 0 | claimen pauzeren terwijl je speelt; extra minuten na het sluiten van het spel |
 | `free_watch_hours` / `free_watch_claim` | 0 / aan | wachter |
+| `free_live` / `free_live_minutes` | aan / 5 | Steams lijst met wijzigingen lezen; minuten tussen twee keer kijken (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | wat vooraan komt / wat wordt gemeld: `all`, `timed` (alleen met einddatum), `off` |
+| `free_live_claim` | uit | vondsten meteen toevoegen, ook als Free Packages niet loopt |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | aan / 6 / 30 | pakketten onthouden die nog niet uit zijn; elke … uur opnieuw bekijken; een vondst na … dagen vergeten |
+| `free_live_catalog` | aan | gewijzigde games in de Steam-catalogus schrijven (vereist `catalog_cache`) |
 | `pipeline_loop` | aan | doorlopende lus: volgende pakketten na de wachttijd (de andere pipelinestappen zijn in 3.4.8 verwijderd) |
 
 ## Hulpmiddelen

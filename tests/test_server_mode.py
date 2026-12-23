@@ -255,7 +255,7 @@ class ServeTests(unittest.TestCase):
         keep = {k: v for k, v in os.environ.items() if not k.startswith(("XDG_", "Steam", "SIA_"))}
         self.env = {**keep, "HOME": str(self.home), "XDG_CONFIG_HOME": str(self.home / ".config"),
                     "PYTHONPATH": str(ROOT / "src"), "LANG": "C.UTF-8",
-                    "STEAM_IDLE_NO_PLAY_DETECT": "1"}
+                    "STEAM_IDLE_NO_PLAY_DETECT": "1", "STEAM_IDLE_NO_STREAM": "1"}
         self.proc = None
         self.addCleanup(self._kill)
         for key, value in (("steam_path", str(self.steam)), ("extra_appids", "220,400,620"), ("max_parallel", "2"),

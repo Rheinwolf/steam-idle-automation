@@ -177,6 +177,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / désactivé / activé | numéros de langue Steam ; `any` ou `all`, seulement avec doublage complet, garder les titres sans données |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | activé / 0 | pause pendant que vous jouez ; minutes supplémentaires après la fermeture du jeu |
 | `free_watch_hours` / `free_watch_claim` | 0 / activé | veilleur |
+| `free_live` / `free_live_minutes` | activé / 5 | lire la liste des changements de Steam ; minutes entre deux lectures (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ce qui passe en tête / ce qui est signalé : `all`, `timed` (seulement avec une date de fin), `off` |
+| `free_live_claim` | désactivé | ajouter les trouvailles aussitôt, même si Free Packages est arrêté |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | activé / 6 / 30 | retenir les paquets pas encore sortis ; les revoir toutes les … heures ; oublier une trouvaille après … jours |
+| `free_live_catalog` | activé | écrire les jeux modifiés dans le catalogue Steam (nécessite `catalog_cache`) |
 | `pipeline_loop` | activé | boucle continue : paquets suivants après l’attente (les autres étapes de la pipeline ont été supprimées en 3.4.8) |
 
 ## Outils

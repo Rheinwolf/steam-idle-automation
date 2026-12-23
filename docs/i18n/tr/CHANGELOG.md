@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.7] – 2026-12-23
+
+### Yeni – Yeni ücretsiz paketler Steam'den canlı
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
+
 ## [4.2.6] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer

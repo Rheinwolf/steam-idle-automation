@@ -177,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / вимк. / увімк. | номери мов Steam; `any` або `all`, лише з повним озвученням, залишати ігри без даних |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | увімк. / 0 | пауза отримання, поки ви граєте; додаткові хвилини після закриття гри |
 | `free_watch_hours` / `free_watch_claim` | 0 / увімк. | спостерігач |
+| `free_live` / `free_live_minutes` | увімк. / 5 | читати список змін Steam; хвилини між перевірками (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | що ставити на початок / про що повідомляти: `all`, `timed` (лише з датою завершення), `off` |
+| `free_live_claim` | вимк. | додавати знахідки одразу, навіть якщо Free Packages не запущено |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | увімк. / 6 / 30 | запам'ятовувати ще не випущені пакети; перевіряти їх кожні … годин; забувати знахідку через … днів |
+| `free_live_catalog` | увімк. | записувати змінені ігри в каталог Steam (потрібен `catalog_cache`) |
 | `pipeline_loop` | увімк. | безперервний цикл: наступні пакети після очікування (інші кроки конвеєра видалено в 3.4.8) |
 
 ## Інструменти

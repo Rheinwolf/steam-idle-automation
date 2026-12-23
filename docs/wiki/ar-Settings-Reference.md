@@ -177,6 +177,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
+| `free_live` / `free_live_minutes` | مفعّل / 5 | قراءة قائمة تغييرات Steam؛ الدقائق بين نظرتين (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ما ينتقل إلى المقدمة / ما يُبلَّغ عنه: `all`، `timed` (فقط ما له تاريخ انتهاء)، `off` |
+| `free_live_claim` | معطّل | إضافة ما يُعثر عليه فورًا حتى لو كان Free Packages متوقفًا |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | مفعّل / 6 / 30 | تذكّر الحزم التي لم تصدر بعد؛ إعادة فحصها كل … ساعة؛ نسيان ما عُثر عليه بعد … يومًا |
+| `free_live_catalog` | مفعّل | كتابة الألعاب المتغيّرة في كتالوج Steam (يتطلب `catalog_cache`) |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
 ## الأدوات

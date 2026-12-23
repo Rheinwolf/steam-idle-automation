@@ -177,6 +177,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / aus / an | Steam-Sprachnummern; `any` oder `all`, nur mit voller Sprachausgabe, Titel ohne Angaben behalten |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | an / 0 | Einlösen pausieren, während du spielst; Extraminuten nach dem Schließen |
 | `free_watch_hours` / `free_watch_claim` | 0 / an | Wächter |
+| `free_live` / `free_live_minutes` | an / 5 | Steams Änderungsliste mitlesen; Minuten zwischen zwei Blicken (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | was nach vorn kommt / was gemeldet wird: `all`, `timed` (nur mit Enddatum), `off` |
+| `free_live_claim` | aus | Funde sofort hinzufügen, auch wenn Free Packages gerade nicht läuft |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | an / 6 / 30 | noch nicht erschienene Pakete merken; alle … Stunden erneut ansehen; Fund nach … Tagen vergessen |
+| `free_live_catalog` | an | geänderte Spiele in den Steam-Katalog schreiben (braucht `catalog_cache`) |
 | `pipeline_loop` | an | Dauerlauf-Schleife: nach dem Cooldown die nächsten Pakete (die übrigen Pipeline-Schritte wurden in 3.4.8 entfernt) |
 
 ## Werkzeuge

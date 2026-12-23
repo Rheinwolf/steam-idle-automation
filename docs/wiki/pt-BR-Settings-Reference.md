@@ -177,6 +177,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / não / sim | números de idioma da Steam; `any` ou `all`, só com dublagem completa, manter títulos sem dados |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sim / 0 | pausar o resgate enquanto você joga; minutos extras depois de fechar o jogo |
 | `free_watch_hours` / `free_watch_claim` | 0 / sim | vigia |
+| `free_live` / `free_live_minutes` | sim / 5 | ler a lista de mudanças da Steam; minutos entre duas leituras (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | o que vai para o começo / o que é avisado: `all`, `timed` (só com data de término), `off` |
+| `free_live_claim` | não | adicionar os achados na hora, mesmo com o Free Packages parado |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sim / 6 / 30 | lembrar dos pacotes ainda não lançados; revê-los a cada … horas; esquecer um achado após … dias |
+| `free_live_catalog` | sim | gravar os jogos alterados no catálogo da Steam (precisa de `catalog_cache`) |
 | `pipeline_loop` | sim | loop contínuo: próximos pacotes depois da espera (as outras etapas da pipeline foram removidas na 3.4.8) |
 
 ## Ferramentas
