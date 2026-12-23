@@ -41,6 +41,13 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
 
+## Sam uruchamiasz 33. grę (4.4.2)
+
+- **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
+- **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
+- Steam liczy najwyżej 32 gry naraz, więc twoja własna gra może nie dostać czasu gry. Przy grach pełnoekranowych Windows może wstrzymać komunikaty; znajdziesz je w centrum powiadomień.
+- „Wstrzymaj, gdy sam gram” jest włączone: wtedy i tak zatrzymują się wszystkie gry w idle.
+
 ## Gry z rodziny Steam (4.1.2)
 
 - **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
@@ -71,10 +78,17 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Lista wykluczeń:** gry z anty-cheatem nigdy nie są uruchamiane.
 - Steam pozwala na 32 gry jednocześnie na konto; program nigdy tego nie przekracza.
 
+## Jeden przycisk zatrzymuje wszystko (4.4.0)
+
+- **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
+- **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
+- **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
+
 ## 🏆 Łowca rankingów (4.3.8)
 
 - **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
 - **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
+- **Na stronie statystyk klasycznego okna (4.4.4):** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
 
 ## Szacowany czas (ETA)
 

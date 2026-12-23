@@ -340,6 +340,7 @@ class LiveFinder {
     this.count,
     this.catalogOn,
     this.takeApps,
+    this.rests,
     this.appsPause = const Duration(seconds: 1),
     this.openStream = SteamStream.open,
     double Function()? clock,
@@ -358,6 +359,7 @@ class LiveFinder {
   final Future<Map<int, int>> Function(List<int> ids)? count;
   final bool Function()? catalogOn;
   final void Function(Map<int, Map> items)? takeApps;
+  final bool Function()? rests; // v4.4.0: no look by itself after "Stop everything"
   final Duration appsPause;
   final Future<ChangeSource> Function() openStream;
   final double Function() _clock;
@@ -408,7 +410,9 @@ class LiveFinder {
   static bool get envDisabled => Platform.environment['STEAM_IDLE_NO_STREAM'] == '1';
 
   void tick() {
-    if (options()['free_live'] == true && !busy && _clock() >= nextAt && !envDisabled) unawaited(lookNow());
+    if (options()['free_live'] == true && !busy && _clock() >= nextAt && !envDisabled && !(rests?.call() ?? false)) {
+      unawaited(lookNow());
+    }
   }
 
   void optionsChanged() {
@@ -474,7 +478,7 @@ class LiveFinder {
       final todo = _appsDue.toList()..sort();
       for (var start = 0; start < todo.length; start += 200) {
         if (start > 0) await Future<void>.delayed(appsPause);
-        if (!wanted()) return;
+        if (!wanted() || (rests?.call() ?? false)) return;
         final part = todo.sublist(start, math.min(start + 200, todo.length));
         final answers = await fetchItems(part);
         if (!wanted()) return;

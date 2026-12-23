@@ -91,6 +91,12 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Arrêter et reprendre :** mettez en pause à tout moment, après un redémarrage le chargement reprend où il s'était arrêté. Les deux programmes partagent le fichier et ne chargent jamais deux fois la même image. Une question est toujours posée avant de supprimer.
 - **Plus de mémoire pour les images :** 256 Mo au lieu de 64, jusqu'à 8 Go (`qt_pic_memory_mb`). La fenêtre Python classique n'affiche pas d'images, mais peut les charger pour les autres.
 
+## 🗃️ Bilan de l’année (4.4.1)
+- **Le dossier du personnel de votre PC :** le bouton *Bilan de l’année* de la page des statistiques ouvre un dossier de cinq pages : Pointage, Horaires, Missions, Mérites, Certificat. Chaque page peut être enregistrée comme image.
+- **Seulement ce qui est prouvé :** il compte les sessions enregistrées et les heures de déblocage de Steam, n'estime rien et indique à partir de quel jour il y a des données. Au premier démarrage, il lit les sessions plus anciennes dans le journal du programme. Avec plusieurs comptes Steam, il s'en abstient, car le journal ne dit pas à qui appartient une session.
+- **Les deux programmes prennent note :** quel jeu a tourné et quand, et quand un paquet gratuit a été récupéré : tout est désormais conservé dans un petit fichier par an dans le dossier de données (`play_history_2026.json`). Il reste sur votre ordinateur.
+- **Six options :** par exemple le nombre de jeux dans la liste, masquer les noms des jeux ou des phrases sobres au lieu du clin d'œil.
+
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

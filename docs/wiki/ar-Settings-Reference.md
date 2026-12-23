@@ -37,10 +37,25 @@
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
 | `tray_always` | مفعّل | إظهار الأيقونة بجانب الساعة دائمًا ما دام البرنامج يعمل (4.3.0) |
 | `remember_window` | تشغيل | الفتح على الشاشة نفسها وفي المكان والحجم نفسيهما، مكبّرة/ملء الشاشة كما في المرة السابقة |
+| `stop_all_buttons` | `both` | الأزرار في النافذة (4.4.0): `both` = كلاهما (موصى به) / `stop` = «إيقاف كل شيء» فقط / `quit` = «إيقاف كل شيء والخروج» فقط / `none` = لا شيء (تبقى في القائمة بجانب الساعة) |
+| `stop_all_hold` | `manual` | البدء التلقائي بعد ذلك: `manual` = تتوقف حتى أبدأ شيئًا بنفسي (موصى به) / `minutes` = تتوقف لمدة محددة / `none` = مسموحة فورًا (قد يعيد الجدول التشغيل) |
+| `stop_all_hold_minutes` | 60 | دقائق التوقف |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | ما الذي يوقفه «إيقاف كل شيء»: `playtime` = وقت اللعب / `achievements` = الإنجازات / `free` = Free Packages / `cards` = بطاقات التبادل / `tools` = السوق والمفاتيح وتنظيف التراخيص / `events` = مساعد الفعاليات / `pictures` = تحميل صور المتجر / `scans` = عمليات البحث (الكتالوج، القائمة المجانية، الأسعار، الأمنيات) |
+| `stop_all_ask` | `never` | السؤال قبل الإيقاف: `never` = أبدًا، نقرة واحدة تكفي (موصى به) / `running` = فقط عند وجود شيء قيد التشغيل / `always` = دائمًا |
+| `stop_quit_ask` | `never` | السؤال قبل الإيقاف والخروج: `never` = أبدًا، نقرة واحدة تكفي (موصى به) / `running` = فقط عند وجود شيء قيد التشغيل / `always` = دائمًا |
+| `stop_quit_wait_seconds` | 15 | الثواني المتاحة لإنهاء الألعاب بشكل سليم |
+| `stop_quit_resume` | تشغيل | يتابع البدء التلقائي التالي ما كان يعمل |
+| `stop_quit_server` | تشغيل | إنهاء وضع الخادم في الخلفية أيضًا |
 | `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): التمرير السلس، التوقف عند صفوف كاملة، عدد الصفوف لكل نقرة عجلة، ارتفاع الصف، حجم النص |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): تكبير القوائم والنافذة كلها بالنسبة المئوية، قائمة بالأسماء |
+| `review_top` | 8 | حصاد العام: عدد الألعاب في قائمة المهام (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | مفعّل | حصاد العام: احتساب الجلسات التي تفتح الإنجازات فقط (Python, 4.4.1) |
+| `review_names` | مفعّل | حصاد العام: إظهار أسماء الألعاب (وفي الصور المحفوظة أيضًا) (Python, 4.4.1) |
+| `review_humor` | مفعّل | حصاد العام: توصية بروح الدعابة (Python, 4.4.1) |
+| `review_animate` | مفعّل | حصاد العام: حركة الصفحات والختم (Python, 4.4.1) |
+| `review_remind` | مفعّل | حصاد العام: التذكير به قرب رأس السنة (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / مفعّل | Python: إحساس الانزلاق: `direct` = يبدأ فورًا وينتهي بلطف (موصى به), `soft` = يبدأ وينتهي بلطف / إبقاء الصفوف المرسومة جاهزة (تمرير أكثر سلاسة، موصى به) (4.1.5) |
 | `row_numbers` | مفعّل | Python: ترقيم صفوف قوائم الألعاب (للاسترشاد أثناء التمرير فقط، لا يرتّب شيئًا) (4.1.9) |
 | `test_appid` | 480 | لعبة زر الاختبار |
@@ -133,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `licence_check` / `licence_retry_days` | مفعّل / 7 | تخطّي الألعاب التي بلا رخصة / اسأل Steam مجددًا بعد (أيام) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
+| `limit_watch` | مفعّل | أخبرني عندما أشغّل لعبة بنفسي وتكون كل أماكن Steam مشغولة (4.4.2) |
+| `limit_watch_action` | `tell` | ماذا يحدث عندئذ: `tell` = إخباري فقط / `room` = إخباري، وتفسح لعبة خاملة المكان |
+| `limit_watch_pick` | `most_left` | أي لعبة تفسح المكان: `most_left` = الأبعد عن هدفها / `least_left` = الأقرب إلى هدفها / `newest` = آخر لعبة بدأت / `longest_run` = الأطول تشغيلًا |
+| `limit_watch_total` | 32 | يُعد ممتلئًا فوق هذا العدد من الألعاب (1–32) |
+| `limit_watch_seconds` | 5 | التحقق كل (ثانية) |
+| `limit_watch_after_seconds` | 0 | فقط بعد أن تعمل لعبتي هذه المدة (ثوانٍ) |
+| `limit_watch_repeat_minutes` | 0 | تذكير كل (دقيقة، 0 = مرة لكل لعبة) |
+| `limit_watch_desktop` | مفعّل | إشعار على هذا الكمبيوتر |
+| `limit_watch_phone` | مفعّل | رسالة في تطبيق الهاتف |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |

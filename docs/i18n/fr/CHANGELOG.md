@@ -9,6 +9,39 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Ajouté – Le chasseur de classement dans la fenêtre classique
+- **Sur la page des statistiques de la fenêtre classique :** Temps de jeu total, rythme, compte à rebours à la seconde, titre et tous les objectifs y sont aussi, avec leur propre groupe dans les paramètres. Dans une petite fenêtre, la page défile au lieu de tout écraser.
+
+### Corrigé
+- **Un seul temps de jeu total :** La tuile « Temps de jeu total » compte les mêmes jeux et les mêmes heures que le chasseur de classement, les deux affichent donc toujours le même nombre.
+- **Une seule langue dans la ligne d'état :** La raison pour laquelle Steam n'accepte plus de paquets gratuits était toujours en anglais. Toute la ligne est maintenant dans ta langue, dans les 17.
+
+## [4.4.3] – 2026-12-23
+
+### Corrigé – La connexion Steam ne bloque plus le programme
+- **Renouvelée à temps :** jusqu'à trois heures avant l'expiration de la connexion Steam, le programme en récupère une nouvelle en arrière-plan, sans interrompre Free Packages. Pour cela, coche une fois *Se souvenir de moi* en te connectant. La petite fenêtre du navigateur est désormais fermée proprement, la connexion est donc vraiment conservée.
+- **Seul Free Packages attend :** si tu dois quand même te reconnecter, le temps de jeu et les succès continuent. Après la connexion, Free Packages reprend au même paquet. Aucun message ne bloque plus tout le programme.
+
+## [4.4.2] – 2026-12-23
+
+### Nouveau – Tu lances toi-même un 33e jeu
+- **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.
+- **Laisser la place (facultatif) :** si tu le souhaites, le jeu en idle le plus éloigné de son objectif laisse sa place. Il garde ses heures et reprend dès que tu fermes ton jeu. Quel jeu s'arrête, à partir de combien de jeux, dans quel délai et à quelle fréquence tu es prévenu : tout est réglable.
+
+## [4.4.1] – 2026-12-23
+
+### Nouveau – Chaque session est conservée
+- **Les deux programmes prennent note :** quel jeu a tourné et quand, et quand un paquet gratuit a été récupéré : tout est désormais conservé dans un petit fichier par an dans le dossier de données (`play_history_2026.json`). Il reste sur votre ordinateur.
+
+## [4.4.0] – 2026-12-23
+
+### Nouveau – Un seul bouton arrête tout
+- **Tout arrêter :** met fin en un clic à tout ce qui tourne : jeux, succès, Free Packages, cartes à échanger, recherches et téléchargements. Le programme reste ouvert et les démarrages automatiques sont suspendus jusqu'à ce que tu lances toi-même quelque chose.
+- **Tout arrêter et quitter :** arrête tout proprement, enregistre, puis ferme vraiment le programme, y compris tout ce qui tourne en arrière-plan. Contrairement au X, il ne se réduit jamais simplement à côté de l'horloge.
+- **À toi de choisir :** ce qui est arrêté, s'il faut confirmer, combien de temps les démarrages automatiques sont suspendus et le temps laissé aux jeux pour se fermer. Les deux boutons se trouvent aussi dans le menu de l'icône à côté de l'horloge.
+
 ## [4.3.9] – 2026-12-23
 
 ### Nouveau – Rapport du matin

@@ -318,6 +318,11 @@ steam-idle serve playtime
 | 4.3.7 | Stolperdraht: Die App merkt selbst, wenn Steam keine Spielzeit zählt oder andere Stunden zeigt | ✅ |
 | 4.3.8 | Ranglisten-Jäger auf der Statistikseite: Gesamtspielzeit, laufender Countdown zum nächsten Ziel, eigener Rang-Titel | ✅ |
 | 4.3.9 | Jeden Morgen ein Bericht aufs Handy: Stunden, neue Gratis-Spiele, Achievements und Fehler seit gestern | ✅ |
+| 4.4.0 | Ein Knopf stoppt alles, ein zweiter beendet zusätzlich das Programm richtig | ✅ |
+| 4.4.1 | Jahresrückblick: die Personalakte deines PCs mit Stunden, Schichten und Arbeitszeugnis, nur aus aufgezeichneten Daten | ✅ |
+| 4.4.2 | Meldung, wenn du selbst ein 33. Spiel startest; ein Idle-Spiel kann Platz machen | ✅ |
+| 4.4.3 | Steam-Anmeldung erneuert sich rechtzeitig selbst; läuft sie doch ab, wartet nur Free Packages | ✅ |
+| 4.4.4 | Ranglisten-Jäger auch im klassischen Fenster, überall dieselbe Gesamtspielzeit, das Steam-Limit in deiner Sprache erklärt | ✅ |
 
 ## Community
 

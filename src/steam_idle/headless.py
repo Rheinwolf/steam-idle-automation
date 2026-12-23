@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_server, remote_tls,
+               control, family, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -104,6 +104,7 @@ class Engine(RankMixin):
         self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
         self._session_totals: dict[int, int] = {}
         self._after_load: list[Callable[[list[Game]], None]] = []
+        self.stop_wait = 15.0             # seconds a game may take to end by itself
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
         self._steam_down = False
         self._failed_checks = 0
@@ -115,6 +116,11 @@ class Engine(RankMixin):
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
         self._next_play_check = 0.0
+        self._limit_desk = limit_watch.Desk(
+            settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
+            runners=lambda: [self.runners[m] for m in (PLAYTIME, ACHIEVEMENTS) if m in self.runners],
+            name=self._game_name, log=self.log, desktop=lambda *note: self._emit("desktop_note", note),
+            phone=self._phone_note)
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
@@ -224,6 +230,7 @@ class Engine(RankMixin):
                       app_version=f"{__version__} (server mode)", storage_mode=cfg.load_storage_choice()[0])
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.log(f"Steam Idle Automation {__version__} – server mode, data folder {cfg.DATA_DIR}")
+        play_history.start_for(self.settings)
         self._want = list(self.options.modes)
         if self.options.status_minutes > 0:
             self._next_status = time.monotonic() + self.options.status_minutes * 60
@@ -255,7 +262,7 @@ class Engine(RankMixin):
 
     def _tripwire_restart(self, appids: list[int]) -> int:
         runner = self.runners.get(PLAYTIME)
-        return runner.restart_games(appids) if runner is not None else 0
+        return runner.restart_games(appids) if runner is not None and not self._holds(PLAYTIME) else 0
 
     def _phone_note(self, title: str, text: str) -> None:
         if self._remote is not None:
@@ -266,15 +273,22 @@ class Engine(RankMixin):
         """Safe from a signal handler and from any thread."""
         self.stop_event.set()
 
+    def _holds(self, _part: str) -> bool:
+        """A window may keep automatic starts back for a while (v4.4.0)."""
+        return False
+
+    def by_hand(self, part: str) -> None:
+        """Somebody started ``part`` themselves."""
+
     def _shutdown(self) -> None:
         self.log("Stopping: closing the running games cleanly …")
         # The game stop can take some seconds; do both runs at the same time.
-        threads = [threading.Thread(target=r.stop, daemon=True) for r in self.runners.values()]
+        threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
         for th in threads:
             th.start()
         for th in threads:
-            th.join(timeout=30)
+            th.join(timeout=self.stop_wait + 15)
         for server in (self._remote, self._ai):
             if server is not None:
                 server.stop()
@@ -282,6 +296,7 @@ class Engine(RankMixin):
             save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
         except OSError:
             pass
+        play_history.stop()
         self.log("Stopped.")
         get_logger().end_session("clean shutdown")
 
@@ -293,6 +308,7 @@ class Engine(RankMixin):
         self._check_errors(now)
         self.tripwire.tick(now)
         self._check_schedule(now)
+        self._limit_desk.tick(now, self._own_appids(), bool(self.runners))
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
@@ -751,6 +767,9 @@ class Engine(RankMixin):
         self.post(apply)
 
     # -- pauses: own play, other device, schedule, Steam gone ----------------------------------------------------
+    def _game_name(self, appid: int) -> str:
+        return next((g.name for g in self.games or [] if g.appid == appid), f"App {appid}")
+
     def _check_own_play(self, now: float) -> None:
         det = self._detector
         if not self.settings.pause_when_playing or play_detect.env_disabled() or not self.runners:
@@ -762,8 +781,10 @@ class Engine(RankMixin):
             return
         self._next_play_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             names = [g.name for g in self.games or [] if g.appid in playing] or [str(a) for a in sorted(playing)]
             self.log(f"Paused: you are playing {', '.join(names)}.")
         elif action == "resume":
@@ -881,7 +902,7 @@ class Engine(RankMixin):
             if s.schedule_log and not first:
                 self.log(self.t("schedule_log_allowed" if state == "allowed" else "schedule_log_blocked",
                                 mode=name, until=until))
-            if state == "allowed" and opts[mode]["auto_start"] and not active:
+            if state == "allowed" and opts[mode]["auto_start"] and not active and not self._holds(mode):
                 self.log(self.t("schedule_log_autostart", mode=name))
                 self._want.append(mode)
             elif state != "allowed" and opts[mode]["outside"] == "stop" and active and not first:
@@ -1073,6 +1094,7 @@ class Engine(RankMixin):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:
                 return {"ok": False, "error": "confirm required"}
+            self.by_hand(mode)
             if mode not in self.runners and mode not in self._want:
                 self._want.append(mode)
             return {"ok": True, "message": t("remote_msg_pt_started" if mode == PLAYTIME else "remote_msg_ach_started")}
@@ -1113,6 +1135,7 @@ class Engine(RankMixin):
         if job is not None:
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}
+        self.by_hand(PLAYTIME)
         if appid in self.done:
             self.done.discard(appid)
             cfg.save_done(self.done)

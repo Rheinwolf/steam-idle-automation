@@ -9,6 +9,39 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Eklendi – Sıralama avcısı klasik pencerede
+- **Klasik pencerenin istatistik sayfasında:** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
+
+### Düzeltildi
+- **Tek bir toplam süre:** Toplam oynama süresi kutusu, sıralama avcısıyla aynı oyunları ve saatleri sayar; ikisi her zaman aynı sayıyı gösterir.
+- **Durum satırında tek dil:** Steam'in neden başka ücretsiz paket kabul etmediği hep İngilizce yazıyordu. Artık satırın tamamı senin dilinde, 17 dilin hepsinde.
+
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Steam girişi artık programı durdurmuyor
+- **Zamanında yenilenir:** Steam girişinin süresi dolmadan en fazla üç saat önce program, Free Packages'ı kesmeden arka planda yenisini alır. Bunun için giriş yaparken bir kez *Beni hatırla* seçeneğini işaretleyin. Küçük tarayıcı penceresi artık düzgün kapatılıyor, böylece giriş gerçekten korunuyor.
+- **Yalnızca Free Packages bekler:** yine de yeniden giriş yapmanız gerekirse oyun süresi ve başarımlar devam eder. Girişten sonra Free Packages aynı paketten sürer. Artık hiçbir mesaj programın tamamını durdurmuyor.
+
+## [4.4.2] – 2026-12-23
+
+### Yeni – 33. oyunu kendin başlatıyorsun
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Her çalışma kaydedilir
+- **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
+
+## [4.4.0] – 2026-12-23
+
+### Yeni – Tek düğme her şeyi durdurur
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
 ## [4.3.9] – 2026-12-23
 
 ### Yeni – Günaydın raporu

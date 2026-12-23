@@ -91,6 +91,12 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Zatrzymaj i kontynuuj:** wstrzymaj w każdej chwili, po ponownym uruchomieniu wczytywanie rusza tam, gdzie się skończyło. Oba programy dzielą plik i nigdy nie wczytują tego samego obrazka dwa razy. Przed usunięciem zawsze jest pytanie.
 - **Więcej pamięci na obrazki:** 256 MB zamiast 64, do 8 GB (`qt_pic_memory_mb`). Klasyczne okno Pythona samo nie pokazuje obrazków, ale może je wczytać dla pozostałych.
 
+## 🗃️ Podsumowanie roku (4.4.1)
+- **Akta osobowe Twojego komputera:** przycisk *Podsumowanie roku* na stronie statystyk otwiera teczkę z pięcioma kartami: Karta pracy, Zmiany, Zadania, Pochwały, Opinia. Każdą kartę można zapisać jako obrazek.
+- **Tylko to, co potwierdzone:** liczy zapisane sesje i czasy odblokowania ze Steam, niczego nie szacuje i podaje, od którego dnia są dane. Przy pierwszym uruchomieniu odczytuje starsze sesje z własnego dziennika programu. Przy kilku kontach Steam pomija to, bo dziennik nie mówi, czyja była sesja.
+- **Oba programy notują:** która gra kiedy działała i kiedy odebrano darmowy pakiet, zostaje teraz na stałe w jednym małym pliku na rok w folderze danych (`play_history_2026.json`). Pozostaje na Twoim komputerze.
+- **Sześć opcji:** na przykład liczba gier na liście, ukrywanie nazw gier albo rzeczowe zdania zamiast przymrużenia oka.
+
 ## 🔎 Wyszukiwarka sklepu (3.9.2)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

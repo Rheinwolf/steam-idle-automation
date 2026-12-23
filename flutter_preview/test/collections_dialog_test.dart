@@ -7,6 +7,7 @@ import 'package:steam_idle_preview/collections_dialog.dart';
 import 'package:steam_idle_preview/core/beat_times.dart';
 import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
+import 'package:steam_idle_preview/core/collection_extras.dart';
 import 'package:steam_idle_preview/core/collection_rules.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
 import 'package:steam_idle_preview/core/game_facts.dart';
@@ -25,6 +26,7 @@ void main() {
   late Map<String, Object?> saved;
   final sep = Platform.pathSeparator;
 
+  var halt = false;
   setUp(() {
     tmp = Directory.systemTemp.createTempSync('coll_dialog');
     folder = CollectionsTidy.cloudDir(tmp.path, 1);
@@ -41,6 +43,7 @@ void main() {
     proton = {};
   });
   tearDown(() {
+    halt = false;
     CacheStore.closeAll(); // Windows does not delete an open database
     tmp.deleteSync(recursive: true);
     L10n.setLanguage('');
@@ -51,6 +54,12 @@ void main() {
       Iterable<int> beat, Iterable<int> wanted, String dir, FactOptions options,
       {bool Function()? shouldStop, void Function(int, int)? onProgress}) async {
     questions.add([...wanted]);
+    if (halt) {
+      expect(FactRun.active.length, 1);
+      FactRun.active.single.halt(); // what "Stop everything" does
+      expect(shouldStop!(), isTrue);
+      return (await GameFacts.load(dir, options), <String, String>{});
+    }
     final all = ProtonDb.loadCache(dir);
     for (final a in wanted) {
       if (proton != null) all[a] = ProtonRating(proton![a] ?? 'none', 3, ProtonDb.now());
@@ -205,6 +214,23 @@ void main() {
     expect(find.text('S · Linux'), findsOneWidget);
     expect(find.textContaining('HTTP 503'), findsNothing);
     expect(enabled(t), isTrue);
+  });
+
+  testWidgets('v4.4.0: "Stop everything" ends the questions, they come back only by hand', (t) async {
+    halt = true;
+    final rule = {
+      'name': 'Linux', 'on': true, 'match': 'all', 'split': '', 'by': 'name', 'limit': 0, 'min': 1,
+      'conds': [
+        {'f': 'proton', 'op': 'in', 'v': ['platinum']},
+      ],
+    };
+    await open(t, rules: normalizeAutoRules([rule]));
+    await settle(t, 10);
+    expect((questions.length, FactRun.active.length, enabled(t)), (1, 0, false));
+    halt = false;
+    await t.tap(k('coll_retry'));
+    await settle(t, 12);
+    expect(questions.length, 2);
   });
 
   testWidgets('v4.3.3: without an IGDB key there is a hint, no lock', (t) async {

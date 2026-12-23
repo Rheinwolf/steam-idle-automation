@@ -41,6 +41,13 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
 
+## Je start zelf een 33e spel (4.4.2)
+
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+- Steam telt hooguit 32 spellen tegelijk, dus je eigen spel krijgt misschien geen speeltijd. Bij spellen op volledig scherm kan Windows meldingen achterhouden; je vindt ze dan in het meldingencentrum.
+- 'Pauzeren als ik zelf een game speel' staat aan: dan pauzeren sowieso alle idle-spellen.
+
 ## Spellen van de Steam-familie (4.1.2)
 
 - **Zien van wie een spel is:** spellen die je Steam-familie je uitleent, staan nu met hun eigenaar in de bibliotheek. Een tabel toont wie hoeveel bezit, deelt en leent, en welke van jouw spellen de familie niet kan spelen en waarom.
@@ -71,10 +78,17 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
 - Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
 
+## Eén knop stopt alles (4.4.0)
+
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
 ## 🏆 Ranglijstjager (4.3.8)
 
 - **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
 - **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
+- **Op de statistiekpagina van het klassieke venster (4.4.4):** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
 
 ## Geschatte tijd (ETA)
 

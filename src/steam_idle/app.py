@@ -85,6 +85,7 @@ from .events_ui import EventsMixin
 from .phone_login_ui import PhoneLoginMixin
 from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
+from .rank_ui import RankUiMixin
 from .morning_ui import MorningMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
@@ -95,13 +96,15 @@ from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .update_auto_ui import AutoUpdateMixin
 from .slot_share_ui import SlotShareMixin
+from .limit_watch_ui import LimitWatchMixin
+from .stop_all_ui import StopAllMixin
 from .family_ui import FamilyMixin
 from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, login_pause, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -270,6 +273,7 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("CardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 9))
     style.configure("CardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 18, "bold"))
     style.configure("CardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
+    style.configure("CardRow.TLabel", background=CARD, foreground=TEXT, font=(family, 9))
     style.configure("MiniCardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 8))
     style.configure("MiniCardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 13, "bold"))
     style.configure("MiniCardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
@@ -399,11 +403,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -444,7 +448,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -492,6 +496,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             storage_mode=self.storage_mode,
         )
         self._dlog.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
+        play_history.start_for(self.settings)
         self.t = Translator(self.settings.language)
         purchase_result.set_message_language(self.t.language)
         self.done = load_done()
@@ -503,6 +508,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._card_win: Optional[tk.Toplevel] = None
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
+        self._limit_init()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
@@ -511,6 +517,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._phone_login_init()
         self._tripwire_init()
         self._morning_init()
+        self._stop_init()
         self._spic_init()
         self._folders_init()
         self._other_watch = other_device.Watcher()
@@ -528,7 +535,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
-        self._rank = rank_hunter.Keeper(lambda: cfg.DATA_DIR / rank_hunter.FILE)
+        self._rank_init()
         self.ach_scheduler: Optional[Scheduler] = None
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
@@ -665,6 +672,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ttk.Label(header, text=f"  v{__version__} ({updater.EDITION})", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
         self.pill = ttk.Label(header, text=t("pill_idle"), style="Pill.TLabel")
         self.pill.pack(side="right")
+        self._build_stop_buttons(header)
         # v3.6.8: appears once a new version is downloaded and can be switched to with one click
         self.btn_update_ready = ttk.Button(header, text="", style="Accent.TButton",
                                            command=self._on_update_ready_click)
@@ -1242,26 +1250,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         # v3.9.1: bind_all sees every wheel event of the program, so only scroll when the
         # mouse is over the settings page itself (not over a dialog, another window or an
         # inner list/text box that scrolls by itself) - see wheel_scope.
-        def _mine(event) -> bool:
-            return self.tabs.select() == str(tab) and wheel_scope.owns_wheel(canvas, event)
-
-        def _on_wheel(event):
-            if _mine(event):
-                step = wheel_scope.wheel_steps(getattr(event, "delta", 0), sys.platform == "darwin")
-                if step:
-                    canvas.yview_scroll(step, "units")
-
-        def _on_x11_up(event):
-            if _mine(event):
-                canvas.yview_scroll(-3, "units")
-
-        def _on_x11_down(event):
-            if _mine(event):
-                canvas.yview_scroll(3, "units")
-
-        canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
-        canvas.bind_all("<Button-4>", _on_x11_up, add="+")
-        canvas.bind_all("<Button-5>", _on_x11_down, add="+")
+        wheel_scope.bind_page(canvas, lambda: self.tabs.select() == str(tab))
         self._settings_inner = inner
         # v3.4.8: the groups sit in 1, 2 or 3 columns, depending on how wide the window is.
         # The column frames are created before the groups so that they stay below them.
@@ -1337,6 +1326,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self._build_price_box(run, 10)
         self._build_beat_box(run, 11)
+        self._build_limit_box(run, 12)
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -1653,6 +1643,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_editor_group(inner)
         self._build_pace_group(inner)
         self._build_share_group(inner)
+        self._build_stop_group(inner)
         self._build_family_group(inner)
         self._build_folders_group(inner)
         self._build_cache_group(inner)
@@ -1664,6 +1655,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_push_group(inner)
         self._build_phone_login_group(inner)
         self._build_tripwire_group(inner)
+        self._build_rank_group(inner)
         self._build_morning_group(inner)
         self._build_schedule_group(inner)
 
@@ -2472,6 +2464,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def _start_single_playtime(self, appid: int, name: str) -> None:
         if self._account_blocked():
             return
+        self._stop_by_hand("playtime")
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.playtime_scheduler is not None:
@@ -2510,6 +2503,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def _start_single_achievements(self, appid: int, name: str) -> None:
         if self._account_blocked():
             return
+        self._stop_by_hand("achievements")
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
         if self.ach_scheduler is not None:
@@ -2711,7 +2705,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         self.status.set(m),
                     ))
                 elif status == CLAIM_RATE_LIMITED:
-                    msg = self.t("free_single_cooldown", name=name, detail=detail)
+                    msg = self.t("free_single_cooldown", name=name, detail=claim_reason.shown(detail, self.t))
                     ui(lambda d=detail, m=msg: (
                         self._upsert_free_row(item, CLAIM_RATE_LIMITED, d),
                         self._append(m),
@@ -3059,6 +3053,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 silent=True,
             )
 
+        self._stop_tick(now)
         self._maybe_run_free_watch()
         self._fl_tick()
         self._maybe_run_wishlist_check()
@@ -3090,6 +3085,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._free_eta_last_tick = now
         else:
             self._free_eta_last_tick = None
+        self._limit_tick(now)
         self._check_own_play(now)
         self._check_other_device(now)
         if not self._account_busy:
@@ -3100,10 +3096,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self._account_busy:
             self._event_desk.stop()
         else:
-            self._event_desk.tick(now)
+            if not self._stop_holds("events"):
+                self._event_desk.tick(now)
             self._push_tick(now)
             self._morning.tick(now)
         self._tripwire.tick(now)
+        self._rank_tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4201,7 +4199,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if not hit(item.display_name, item.appid if item.appid else item.subid):
                     continue
                 rows.append({"appid": item.appid or 0, "subid": item.subid or 0, "name": item.display_name,
-                             "state": st, "detail": detail, "achievements": item.achievements or 0})
+                             "state": st, "detail": claim_reason.shown(detail, self.t), "achievements": item.achievements or 0})
             return remote_server.page(rows, offset, limit)
         if self.games is None:
             return remote_server.page([], offset, limit)
@@ -4231,7 +4229,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def remote_action(self, action: str, body: dict) -> dict:
         """Runs a phone command. Dialogs that would wait for a click on the PC are
         answered "no" and their text is sent back to the phone instead."""
-        if self._closing:
+        if self._closing or self._stop_quitting:
             return {"ok": False, "error": "closing"}
         self._dlog.log(LVL_INFO, "remote", f"Remote action: {action}")
         quiet = _QuietMessages()
@@ -4258,7 +4256,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 dll = self._dll()
                 if dll is None:
                     return {"ok": True}
-                self._load_library(lambda games: self._start_run(games, dll), force=True)
+                self._stop_by_hand("playtime")
+                self._load_library(self._unless_stopped("playtime", lambda games: self._start_run(games, dll)), force=True)
             return {"ok": True, "message": t("remote_msg_pt_started")}
         if action == "playtime_stop":
             sched = self.playtime_scheduler
@@ -4274,8 +4273,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 dll = self._dll()
                 if dll is None:
                     return {"ok": True}
-                self._load_library(lambda games: self._start_achievements(games, dll), force=True,
-                                   include_achievements=True)
+                self._stop_by_hand("achievements")
+                self._load_library(self._unless_stopped("achievements", lambda games: self._start_achievements(games, dll)),
+                                   force=True, include_achievements=True)
             return {"ok": True, "message": t("remote_msg_ach_started")}
         if action == "achievements_stop":
             sched = self.ach_scheduler
@@ -4291,6 +4291,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if action == "free_stop":
             self.on_stop_free()
             return {"ok": True, "message": t("remote_msg_free_stopped")}
+        if action == "stop_all":        # v4.4.0
+            self._stop_all(ask=False)
+            return {"ok": True, "message": t("stopall_btn")}
         if action == "library_reload":
             if self.loading:
                 return {"ok": True, "message": t("remote_msg_loading")}
@@ -4852,6 +4855,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
+        self._stop_apply()
         self._family_apply()
         self._spic_apply()
         self._accounts_apply()
@@ -4859,6 +4864,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._push_apply()
         self._phone_login_apply()
         self._tripwire_apply()
+        self._rank_apply()
         self._morning_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -5221,15 +5227,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._feed_active_schedulers(self.games)
             self._render()
 
-    def _note_total(self, games: list[Game]) -> None:
-        """v4.3.8: remember the total playtime (at most once an hour) for the pace of the rank hunter."""
-        opts = rank_hunter.options_from(self.settings)
-        try:
-            self._rank.note(rank_engine.account_id(self.settings), rank_engine.total_hours(games, opts),
-                            opts["rank_history_days"])
-        except OSError as exc:
-            dlog_warn("rank", f"{rank_hunter.FILE}: {exc.__class__.__name__}")
-
     def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
         """Remember when each game first appeared and hold back games that may still be refunded."""
         path = cfg.DATA_DIR / refund_guard.FIRST_SEEN_FILE_NAME
@@ -5404,6 +5401,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _build_stats(self, tab: ttk.Frame) -> None:
         t = self.t
+        page = tab
+        tab, self._stats_fit = wheel_scope.scroll_page(page, PANEL, lambda: self.tabs.select() == str(page))
         top = ttk.Frame(tab)
         top.pack(fill="x")
         ttk.Label(top, text=t("stats_title"), style="Section.TLabel").pack(side="left")
@@ -5411,12 +5410,24 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                    command=self._load_stats_prices).pack(side="right")
         ttk.Button(top, text=t("stats_refresh"), style="Compact.TButton",
                    command=self._render_stats).pack(side="right", padx=(0, 6))
+        ttk.Button(top, text="⚙", width=3, style="Compact.TButton",
+                   command=self._review_options).pack(side="right", padx=(0, 6))
+        self.review_btn = ttk.Button(top, text="🗃 " + t("rv_button"), style="Compact.TButton",
+                                     command=self._open_review)
+        self.review_btn.pack(side="right", padx=(0, 2))
+        button_rows.wrap(top)
+        remind = idle_review.reminder_year(self.settings)
+        if remind is not None:
+            ttk.Label(tab, text="🗃 " + t("rv_remind_line", year=remind), style="Hint.TLabel", wraplength=960,
+                      justify="left").pack(fill="x", pady=(6, 0))
         self.stats_status = tk.StringVar(value=t("stats_empty"))
-        ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960,
-                  justify="left").pack(fill="x", pady=(6, 8))
+        status = ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960, justify="left")
+        status.pack(fill="x", pady=(6, 8))
+        status.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(200, e.width - 2)))
 
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
+        self._build_rank_panel(tab, cards)
         self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
         layout = stats_dashboard.CARD_ROWS
         for r, row in enumerate(layout):
@@ -5467,6 +5478,46 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         nb.add(self.stats_worst_tree._frame, text=t("st_worst"))  # type: ignore[attr-defined]
         nb.add(self.stats_close_tree._frame, text=t("st_closest"))  # type: ignore[attr-defined]
 
+    def _open_review(self) -> None:
+        """v4.4.1: the personnel file is drawn with Qt, so it opens as a window of its own."""
+        why = window_choice.problem(window_choice.QT)
+        if not why:
+            try:
+                review_open.show(self.games or [])
+                return
+            except OSError as exc:
+                why = str(exc)
+        messagebox.showwarning(self.t("title"), why)
+
+    def _review_options(self) -> None:
+        t, s = self.t, self.settings
+        menu = tk.Menu(self.root, tearoff=0, bg=CARD, fg=TEXT, activebackground="#2e5c8a",
+                       activeforeground="#ffffff", selectcolor=TEXT, relief="flat", bd=1)
+        now = idle_review.options_from(s)
+
+        def put(key: str, value: object) -> None:
+            setattr(s, key, value)
+            self._save_settings(s)
+
+        self._review_vars = []          # Tk forgets a variable that nobody holds
+        for key, text in (("review_ach_runs", "ach"), ("review_names", "names"), ("review_humor", "humor"),
+                          ("review_animate", "animate"), ("review_remind", "remind")):
+            var = tk.BooleanVar(value=now[key])
+            self._review_vars.append(var)
+            menu.add_checkbutton(label=t("rv_set_" + text), variable=var,
+                                 command=lambda k=key, v=var: put(k, bool(v.get())))
+        count = tk.IntVar(value=now["review_top"])
+        self._review_vars.append(count)
+        more = tk.Menu(menu, tearoff=0, bg=CARD, fg=TEXT, activebackground="#2e5c8a",
+                       activeforeground="#ffffff", selectcolor=TEXT)
+        for n in range(idle_review.TOP_LIMITS[0], idle_review.TOP_LIMITS[1] + 1):
+            more.add_radiobutton(label=str(n), value=n, variable=count, command=lambda v=n: put("review_top", v))
+        menu.add_cascade(label=t("rv_set_top"), menu=more)
+        try:
+            menu.tk_popup(self.review_btn.winfo_rootx(), self.review_btn.winfo_rooty() + self.review_btn.winfo_height())
+        finally:
+            menu.grab_release()
+
     def _on_tab_changed(self) -> None:
         try:
             if self.tabs.select() == str(self.stats_tab):
@@ -5505,7 +5556,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if not hasattr(self, "stats_cards"):
             return
         t = self.t
-        games = list(self.games or [])
+        games = self._rank_games()      # with the hours of right now, like the rank hunter above
         if not games:
             self.stats_status.set(t("stats_empty"))
             return
@@ -5540,6 +5591,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 tree.insert("", "end", values=(v.name, money(v.price), hrs(v.hours),
                                                money(v.per_hour or 0.0)))
         self._draw_stats_buckets()
+        self._rank_refresh()
+        self._stats_fit()
 
     def _draw_stats_buckets(self) -> None:
         canvas = getattr(self, "stats_canvas", None)
@@ -5696,7 +5749,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
                 self._family_rules(merged, announce=not silent)
-                self._note_total(merged)
+                self._rank_next = 0.0       # new numbers: look at the total again
                 self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
@@ -5759,7 +5812,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def _start_profile_scan(self) -> None:
         """Find out in the background which games the Steam profile counts (cached, see profile_features)."""
         self._refresh_profile_status()
-        if not self.settings.ach_count_steam or not self.games or self._profile_scan_running:
+        if not self.settings.ach_count_steam or not self.games or self._profile_scan_running or self._stop_holds("scans"):
             return
         if self._profile_cache is None:
             self._profile_cache = profile_features.ProfileFeaturesCache(
@@ -6035,7 +6088,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _maybe_start_catalog(self) -> None:
         """On: load the catalog and update it once a day (or finish an interrupted run)."""
-        if not self.settings.catalog_cache or self._catalog_running:
+        if not self.settings.catalog_cache or self._catalog_running or self._stop_holds("scans"):
             return
         if self._catalog is None:
             self._load_catalog_async(self._maybe_start_catalog)
@@ -6626,7 +6679,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def _maybe_start_catalog_prices(self) -> None:
         """Fill prices_cache.json for every paid app of the catalog, slowly, once a day at most."""
         if (not self.settings.catalog_prices or getattr(self, "_catalog_prices_running", False)
-                or self._catalog is None or not self._catalog.complete or self._catalog_running):
+                or self._catalog is None or not self._catalog.complete or self._catalog_running
+                or self._stop_holds("scans")):
             return
         last = self._cache_refreshed_at("catalog_prices")
         if last and time.time() - last < price_target.CACHE_MAX_AGE:
@@ -6970,6 +7024,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._profile_statuses = {}
         self._profile_scan = None
         dlog_info("profile", f"profile cache deleted by user ({removed} file(s))")
+        self._stop_by_hand("scans")
         self._append(self.t("ach_scan_restart_log"), component="profile")
         if not self._profile_scan_running:
             self._start_profile_scan()       # else the old scan's done() starts the new one
@@ -7657,7 +7712,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         dll = self._dll()
         if dll is None:
             return
-        self._load_library(lambda games: self._start_run(games, dll), force=True)
+        self._stop_by_hand("playtime")
+        self._load_library(self._unless_stopped("playtime", lambda games: self._start_run(games, dll)), force=True)
 
     def _cleanup_callback(self):
         if not self.settings.cleanup_steam_leftovers:
@@ -7713,7 +7769,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
         if not messagebox.askyesno(self.t("title"), self.t("confirm_ach_only", pacing=self._pacing_summary())):
             return
-        self._load_library(lambda games: self._start_achievements(games, dll), force=True, include_achievements=True)
+        self._stop_by_hand("achievements")
+        self._load_library(self._unless_stopped("achievements", lambda games: self._start_achievements(games, dll)),
+                           force=True, include_achievements=True)
 
     def _start_achievements(self, games: list[Game], dll: str) -> None:
         if self._account_blocked():
@@ -7794,6 +7852,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         appid = self.settings.test_appid
         name = next((g.name for g in self.games or [] if g.appid == appid),
                     "Spacewar" if appid == 480 else f"App {appid}")
+        self._stop_by_hand("playtime")
         self._append(self.t("test_started", appid=appid))
         self._run_playtime(self._new_scheduler([Game(appid, name)], dll, seconds=120, remember=False))
 
@@ -8162,7 +8221,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _renew_login_early(self) -> None:
         """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
-        if self._login_active or self._account_busy:
+        if self._login_active or self._account_busy or self._stop_holds("free"):
             return
         if self._early_renewal.due(self.settings.free_steam_login_secure):
             self._restore_login_from_profile(renew=True, early=True)
@@ -8338,7 +8397,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
         src_str = {"import": "SteamDB", "live": self.t("fl_source")}.get(item.source, "Steam Store")
         st_label, tags = self._free_row_style(status_code)
-        return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
+        return (item.display_name, id_str, ach_str, src_str, st_label, claim_reason.shown(detail, self.t)), tags
 
     def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
                          at_top: bool = False, scroll_into_view: bool = False,
@@ -8462,9 +8521,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._append(self.t("autostart_waiting", delay=s.autostart_delay))
         self.status.set(self.t("autostart_waiting", delay=s.autostart_delay))
         state = {"started": time.time(), "steam": None}
+        wanted = {m: self._unless_stopped(m, lambda: True) for m in modes}      # v4.4.0: "Stop everything" while waiting
 
         def check() -> None:
-            if getattr(self, "_closing", False):
+            if getattr(self, "_closing", False) or not any(go() for go in wanted.values()):
                 return
             now = time.time()
             if state["steam"] is None and steam_is_running():
@@ -8476,11 +8536,13 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             if step == "give_up":
                 self._append(self.t("autostart_no_steam"))
                 return
-            self._autostart_resume(modes)
+            self._autostart_resume([m for m in modes if wanted[m]()])
 
         self.root.after(1000, check)
 
     def _autostart_resume(self, modes: list[str]) -> None:
+        if not modes:
+            return
         dll = self._dll()
         if dll is None:
             for mode in modes:
@@ -8490,10 +8552,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._append(self.t("autostart_resumed", modes=names))
         self.status.set(self.t("autostart_resumed", modes=names))
         if "playtime" in modes and self.playtime_scheduler is None:
-            self._load_library(lambda games: self._start_run(games, dll), force=True)
+            self._load_library(self._unless_stopped("playtime", lambda games: self._start_run(games, dll)), force=True)
         if "achievements" in modes and self.ach_scheduler is None:
-            self._load_library(lambda games: self._start_achievements(games, dll), force=True,
-                               include_achievements=True)
+            self._load_library(self._unless_stopped("achievements", lambda games: self._start_achievements(games, dll)),
+                               force=True, include_achievements=True)
 
     # -- Pause while you play yourself (#16) ----------------------------------
     def _idle_runners(self) -> list:
@@ -8512,8 +8574,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
         self._play_next_check = now + play_detect.CHECK_SECONDS
         det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
-        action, playing = det.check(self.slot_pool.active_appids())
+        ours = self.slot_pool.active_appids()
+        action, playing = det.check(ours)
         if action == "pause":
+            self._limit_desk.before_pause(now, playing, len(ours))
             self._set_own_play_pause(True, playing)
         elif action == "resume":
             self._set_own_play_pause(False, set())
@@ -8886,7 +8950,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if not first and s.schedule_log:
                     self._append(self.t("schedule_log_allowed", mode=name,
                                         until=self._schedule_when(schedule.next_change(rules, mode, wall))))
-                if o["auto_start"]:
+                if o["auto_start"] and not self._stop_holds(mode):
                     if not self._schedule_running(mode):
                         self._append(self.t("schedule_log_autostart", mode=name))
                         self._schedule_start(mode)
@@ -9297,6 +9361,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         dll = self._dll()
         if dll is None:
             return False
+        self._stop_by_hand("cards")
         stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_cards_"))
         s = self.settings
 
@@ -11015,7 +11080,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _maybe_run_wishlist_check(self) -> None:
         s = self.settings
-        if s.wishlist_check_hours <= 0 or getattr(self, "_wishlist_busy", False):
+        if s.wishlist_check_hours <= 0 or getattr(self, "_wishlist_busy", False) or self._stop_holds("scans"):
             return
         last = getattr(self, "_wishlist_last_check", None)
         if last is None:
@@ -11294,6 +11359,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._keys_win = None
             win.destroy()
 
+        self._stop_tools["keys"] = (stop, lambda: state["busy"])        # v4.4.0
         btn_start = ttk.Button(buttons, text=t("keys_start"), style="Accent.TButton", command=start)
         btn_start.pack(side="left")
         btn_stop = ttk.Button(buttons, text=t("cards_stop"), command=stop)
@@ -11419,11 +11485,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 names += "\n\n" + t("lic_protected_skipped", n=skipped)
             if not messagebox.askyesno(t("title"), t("lic_confirm", n=len(picked), names=names), parent=win):
                 return
-            state["busy"] = True
+            state["busy"], state["stop"] = True, False
+
+            def halt() -> None:
+                state["stop"] = True
+
+            self._stop_tools["licences"] = (halt, lambda: state["busy"])        # v4.4.0
 
             def work() -> None:
                 removed: list[int] = []
                 for i, lic in enumerate(picked, 1):
+                    if state["stop"]:
+                        break
                     self.events.put(("call", lambda i=i, lic=lic: status.set(
                         t("lic_removing", i=i, n=len(picked), name=lic.name))))
                     result, detail = license_cleanup.remove_free_license(lic.packageid, session)
@@ -11490,7 +11563,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _maybe_run_free_watch(self) -> None:
         hours = self.settings.free_watch_hours
-        if hours <= 0 or self._free_watch_busy or self.pipeline_active or self._account_busy:
+        if hours <= 0 or self._free_watch_busy or self.pipeline_active or self._account_busy or self._stop_holds("free"):
             return
         if self._free_watch_state.is_due(hours):
             # v3.9.4: you are playing – look again in a minute instead of claiming now
@@ -11520,6 +11593,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         owned_apps, _owned_subs, _hist = self._owned_sets_fast()
         owned_apps = set(owned_apps)
         self._free_watch_busy = True
+        go_on = self._unless_stopped("free", lambda: True)     # v4.4.0: "Stop everything" ends it between two packages
         self._update_free_watch_status()
         t = self.t
 
@@ -11544,6 +11618,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     for item in new:
                         results[item.key] = "found"
                 for item in (new if claim else []):
+                    if not go_on():
+                        break
                     if self.pipeline_active:
                         lines.append(t("free_watch_pipeline_took_over"))
                         break
@@ -12439,6 +12515,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._free_rest = handoff.free_rest(note)
         self._append(self.t("free_pipeline_started"))
 
+        if note is None:
+            self._stop_by_hand("free")
         self.pipeline_active = True
         self._free_run_session = session
         self.pipeline_stop.clear()
@@ -13000,10 +13078,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     if probe_enabled and probe_candidates:
                         p_clock = format_clock(max(0.0, next_probe_at - now))
                         banner = t("free_cooldown_probe_banner",
-                                   reason=cooldown_reason or t("free_limit_short"),
+                                   reason=claim_reason.shown(cooldown_reason, t) or t("free_limit_short"),
                                    probe_clock=p_clock, attempt=probe_attempt + 1, clock=clock)
                     else:
-                        banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)
+                        banner = (t("free_cooldown_banner", reason=claim_reason.shown(cooldown_reason, t), clock=clock)
                                   if cooldown_reason else t("free_phase_cooldown", clock=clock))
                     set_phase(t("free_phase_cooldown", clock=clock), banner)
                     time.sleep(min(1.0, max(0.2, left)))
@@ -13216,7 +13294,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._come_back(data.extra, data.version_from or "?")
         note = handoff.read_free_note(data.extra)
         if note is not None:
-            self.root.after(1500, lambda: self._carry_on_free(note))
+            self.root.after(1500, self._unless_stopped("free", lambda: self._carry_on_free(note)))
         me = os.getpid()
         claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
                    and handoff.claim_worker(j.stop_file, me)]
@@ -13232,7 +13310,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._takeover_running = {m: sum(1 for j in claimed if j.mode == runner[m]) for m in modes}
             self._update_controls()
             self._render()
-            self.root.after(1500, lambda: self._autostart_resume(modes))
+            wanted = {m: self._unless_stopped(m, lambda: True) for m in modes}
+            self.root.after(1500, lambda: self._autostart_resume([m for m in modes if wanted[m]()]))
 
     def _takeover_count(self, mode: str) -> int:
         """Games of the previous version that keep running until the library is there (v3.9.9)."""
@@ -13686,7 +13765,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         except OSError as exc:
             messagebox.showerror(self.t("update_title"), self.t("update_failed", error=str(exc)))
 
-    def on_close(self, *, defer_destroy_ms: int = 50) -> None:
+    def on_close(self, *, defer_destroy_ms: int = 50, ask: bool = True) -> None:
+        """``ask`` False: "Stop everything and quit" has already asked and stopped (v4.4.0)."""
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
@@ -13699,7 +13779,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:
-            if not getattr(self, "_closing_for_update", False) \
+            if ask and not getattr(self, "_closing_for_update", False) \
                     and not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
                 return
             self._closing = True
@@ -13733,6 +13813,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
                 except OSError:
                     pass
+            review_open.close()
+            play_history.stop()
             self._read_form_silently()
             self._save_window_state()
             if getattr(self, "_tray_panel", None) is not None:
@@ -13948,7 +14030,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             tray.MenuItem(t("tray_stop_achievements" if ach_on else "tray_start_achievements"),
                           "achievements_stop" if ach_on else "achievements_start"),
             tray.MenuItem.sep(),
-            tray.MenuItem(t("tray_quit"), "quit"),
+            tray.MenuItem(t("stopall_btn"), "stop_all"),
+            tray.MenuItem(t("stopall_quit_btn"), "stop_all_quit"),
         ]
         return items
 
@@ -13998,6 +14081,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._toggle_tray_panel(x, y)
         elif action == "quit":
             self._quit_from_tray()
+        elif action == "stop_all":
+            self._stop_all()
+        elif action == "stop_all_quit":
+            self._stop_all_quit()
         elif action == "achievements_start":
             # unlocking is never started blindly from a menu: show the window and ask like the button does
             self._show_from_tray()
@@ -14125,6 +14212,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._editor_apply()
         self._pace_apply()
         self._share_apply()
+        self._limit_apply()
+        self._stop_apply()
         self._family_apply()
         self._spic_apply()
         self._accounts_apply()
@@ -14132,6 +14221,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._push_apply()
         self._phone_login_apply()
         self._tripwire_apply()
+        self._rank_apply()
         self._morning_apply()
         self._cli_apply()
         try:

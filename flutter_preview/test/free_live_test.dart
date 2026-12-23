@@ -73,6 +73,7 @@ void main() {
           Object store = const {},
           Future<ChangeSource> Function()? open,
           String Function()? where,
+          bool Function()? rests,
           Future<Map<int, int>> Function(List<int>)? count}) =>
       LiveFinder(
         dataDir: where ?? () => dir.path,
@@ -84,6 +85,7 @@ void main() {
         openStream: open ?? () async => steam!,
         count: count,
         clock: () => now,
+        rests: rests,
       );
 
   group('cases shared with the Python app', () {
@@ -165,6 +167,20 @@ void main() {
     now = live.nextAt;
     live.tick();
     expect(live.busy, isFalse);
+  });
+
+  test('no look by itself after "Stop everything"', () async {
+    var resting = true;
+    final live = finder(open: () async => throw StreamError('no answer'), rests: () => resting);
+    now = live.nextAt;
+    live.tick();
+    expect(live.busy, isFalse);
+    resting = false;
+    live.tick();
+    expect(live.busy, !LiveFinder.envDisabled);
+    while (live.busy) {
+      await Future<void>.delayed(Duration.zero);
+    }
   });
 
   test('one look at a time', () async {

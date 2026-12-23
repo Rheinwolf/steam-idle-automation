@@ -22,9 +22,10 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import __version__, config as cfg, window_memory
 from ..debug_log import dlog_info, dlog_warn
 from ..tray_info import mode_lines, panel_position, summary_line
-from .common import ask, mnemonic_safe, plain
+from .common import ask, mnemonic_safe, plain, tell
 
 STATUS_MS = 3000
+NOTE_ICON_MS = 25_000       # a borrowed icon stays this long for its notification
 STATUS_MS_OPEN = 10_000            # while the window itself shows everything
 RETRY_MS = 15_000
 PANEL_WIDTH = 380
@@ -298,7 +299,7 @@ class Background(QObject):
         for mode in ("playtime", "achievements"):
             word = "stop" if on.get(mode) else "start"
             spec.append((t(f"tray_{word}_{mode}"), f"{mode}_{word}"))
-        return [*spec, ("", ""), (t("tray_quit"), "quit")]
+        return [*spec, ("", ""), (t("stopall_btn"), "stop_all"), (t("stopall_quit_btn"), "stop_all_quit")]
 
     def _fill_menu(self) -> None:
         spec = self.menu_spec()
@@ -340,6 +341,10 @@ class Background(QObject):
             self.toggle_panel()
         elif action == "quit":
             self.quit()
+        elif action == "stop_all":
+            self.win.stopper.stop()
+        elif action == "stop_all_quit":
+            self.win.stopper.quit()
         elif action == "achievements_start":
             # unlocking is never started blindly from a menu: show the window and ask like the button does
             self.show_window()
@@ -353,6 +358,22 @@ class Background(QObject):
         """``always``: also while the window is only minimized."""
         if self.icon is not None and (self.hidden or always):
             self.icon.showMessage(title, text, QGuiApplication.windowIcon(), 10_000)
+
+    def system_note(self, title: str, text: str) -> None:
+        """A notification of the system even while the window is open; it needs an icon to come from."""
+        if self.icon is not None:
+            self.icon.showMessage(title, text, QGuiApplication.windowIcon(), 15_000)
+            return
+        if not QSystemTrayIcon.isSystemTrayAvailable():
+            tell(self.win, text, title=title)
+            return
+        icon = QSystemTrayIcon(QGuiApplication.windowIcon(), self.win)
+        icon.setToolTip(plain(self.t("title")))
+        icon.messageClicked.connect(self.show_window)
+        icon.activated.connect(lambda _reason: self.show_window())
+        icon.show()
+        icon.showMessage(title, text, QGuiApplication.windowIcon(), 15_000)
+        QTimer.singleShot(NOTE_ICON_MS, icon.deleteLater)
 
     # -- hide, show, close --------------------------------------------------------------------------
     def hide_window(self) -> bool:

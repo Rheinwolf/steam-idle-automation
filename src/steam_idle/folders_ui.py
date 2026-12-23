@@ -197,7 +197,7 @@ class FoldersMixin:
 
     def _fold_done(self, result: Any) -> None:
         if result == fd.RESTART:
-            if self._closing:
+            if self._closing or self._stop_quitting:
                 return                               # the next start finishes it
             if self._tied_up():                      # started while we copied: the next start finishes it
                 messagebox.showinfo(self.t("fold_title"), self.t("fold_busy"), parent=self.root)

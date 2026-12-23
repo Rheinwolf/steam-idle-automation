@@ -37,10 +37,25 @@
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
 | `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
+| `stop_all_buttons` | `both` | विंडो के बटन (4.4.0): `both` = दोनों (अनुशंसित) / `stop` = केवल "सब कुछ रोकें" / `quit` = केवल "सब कुछ रोकें और बंद करें" / `none` = कोई नहीं (घड़ी के पास के मेनू में रहेंगे) |
+| `stop_all_hold` | `manual` | इसके बाद अपने आप शुरू होना: `manual` = मेरे कुछ शुरू करने तक रुके रहें (अनुशंसित) / `minutes` = तय समय तक रुके रहें / `none` = तुरंत अनुमति (शेड्यूल फिर शुरू कर सकता है) |
+| `stop_all_hold_minutes` | 60 | रुकने के मिनट |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | "सब कुछ रोकें" क्या-क्या रोकता है: `playtime` = खेल का समय / `achievements` = उपलब्धियाँ / `free` = Free Packages / `cards` = ट्रेडिंग कार्ड / `tools` = मार्केट, कुंजियाँ और लाइसेंस सफ़ाई / `events` = इवेंट सहायक / `pictures` = स्टोर की तस्वीरें लोड करना / `scans` = खोजें (कैटलॉग, मुफ़्त सूची, कीमतें, इच्छा-सूची) |
+| `stop_all_ask` | `never` | रोकने से पहले पूछें: `never` = कभी नहीं, एक क्लिक काफ़ी है (अनुशंसित) / `running` = केवल जब कुछ चल रहा हो / `always` = हमेशा |
+| `stop_quit_ask` | `never` | रोकने और बंद करने से पहले पूछें: `never` = कभी नहीं, एक क्लिक काफ़ी है (अनुशंसित) / `running` = केवल जब कुछ चल रहा हो / `always` = हमेशा |
+| `stop_quit_wait_seconds` | 15 | गेम ठीक से बंद होने के लिए सेकंड |
+| `stop_quit_resume` | चालू | अगला ऑटोस्टार्ट वही जारी रखता है जो चल रहा था |
+| `stop_quit_server` | चालू | पृष्ठभूमि में चल रहा सर्वर मोड भी बंद करें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): सहज स्क्रॉल, पूरी पंक्तियों पर रुकना, प्रति व्हील-चरण पंक्तियाँ, पंक्ति की ऊँचाई, टेक्स्ट का आकार |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): सूचियों और पूरी विंडो का ज़ूम प्रतिशत में, नामों वाला मेनू |
+| `review_top` | 8 | साल का लेखा-जोखा: काम की सूची में गेम (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | चालू | साल का लेखा-जोखा: सिर्फ़ अचीवमेंट अनलॉक करने वाले रन भी गिनें (Python, 4.4.1) |
+| `review_names` | चालू | साल का लेखा-जोखा: गेम के नाम दिखाएँ (सहेजे गए चित्रों में भी) (Python, 4.4.1) |
+| `review_humor` | चालू | साल का लेखा-जोखा: हल्के मज़ाक वाला सिफ़ारिशी पत्र (Python, 4.4.1) |
+| `review_animate` | चालू | साल का लेखा-जोखा: पन्ने और मुहर हिलते हुए दिखें (Python, 4.4.1) |
+| `review_remind` | चालू | साल का लेखा-जोखा: नए साल के आसपास याद दिलाएँ (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / चालू | Python: स्क्रॉल का एहसास: `direct` = तुरंत शुरू, धीरे से रुकता है (अनुशंसित), `soft` = धीरे से शुरू और धीरे से रुकता है / बनी हुई पंक्तियाँ तैयार रखें (और स्मूद स्क्रॉल, अनुशंसित) (4.1.5) |
 | `row_numbers` | चालू | Python: गेम सूचियों की पंक्तियों को नंबर दें (केवल स्क्रॉल करते समय सहारा, कुछ क्रमबद्ध नहीं करता) (4.1.9) |
 | `test_appid` | 480 | टेस्ट बटन का गेम |
@@ -133,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `licence_check` / `licence_retry_days` | चालू / 7 | बिना लाइसेंस वाले गेम छोड़ें / Steam से फिर पूछें (दिन बाद) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+| `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
+| `limit_watch_action` | `tell` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
+| `limit_watch_pick` | `most_left` | कौन सा गेम जगह देता है: `most_left` = लक्ष्य से सबसे दूर / `least_left` = लक्ष्य के सबसे पास / `newest` = सबसे बाद में शुरू हुआ / `longest_run` = सबसे लंबे समय से चल रहा |
+| `limit_watch_total` | 32 | इतने से ज़्यादा गेम पर भरा माना जाए (1–32) |
+| `limit_watch_seconds` | 5 | हर इतने सेकंड में जाँचें |
+| `limit_watch_after_seconds` | 0 | जब मेरा गेम इतने सेकंड चल चुका हो तभी |
+| `limit_watch_repeat_minutes` | 0 | हर इतने मिनट में याद दिलाएँ (0 = हर गेम पर एक बार) |
+| `limit_watch_desktop` | चालू | इस PC पर सूचना |
+| `limit_watch_phone` | चालू | फ़ोन ऐप में संदेश |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |

@@ -244,6 +244,10 @@ class ClaimTests(FreeEngineCase):
             ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi"))
         self.engine._run = mock.Mock(session=self.engine.session())
         self.engine._set(claiming=True)
+        self.engine.rests = lambda: True        # after "Stop everything" nothing starts by itself
+        self.engine._renew_login_early()
+        self.assertFalse(self.engine._early_renewal._tried)
+        self.engine.rests = lambda: False
         self.engine._renew_login_early()
         self.assertTrue(wait_for(lambda: ("login", ("new", "fresh")) in self.events))
         self.assertEqual(self.engine._run.session.steam_login_secure, "fresh")
