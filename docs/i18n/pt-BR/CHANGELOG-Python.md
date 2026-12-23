@@ -11,6 +11,12 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Movida ou oculta:** uma janela maximizada movida para outro monitor com Win + Shift + seta abre lá na próxima vez, e uma janela oculta ao lado do relógio mantém seu último lugar.
 - **Testes:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Testes:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

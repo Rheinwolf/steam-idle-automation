@@ -11,6 +11,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Verschoben oder versteckt:** Ein maximiertes Fenster, das mit Win + Umschalt + Pfeiltaste auf einen anderen Monitor verschoben wurde, öffnet sich beim nächsten Mal dort. Ein neben der Uhr verstecktes Fenster behält seinen letzten Platz.
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
 
+## [4.2.8] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

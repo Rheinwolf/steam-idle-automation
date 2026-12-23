@@ -49,6 +49,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 ## Ce qui va où
 
 - Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal/SteamGridDB et GitHub (vérification des mises à jour).
+- Si vous choisissez le push pour les mises à jour (4.2.8), aussi à ntfy.sh : il voit votre adresse IP et la version du programme. Il ne reçoit rien d'autre du programme.
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 

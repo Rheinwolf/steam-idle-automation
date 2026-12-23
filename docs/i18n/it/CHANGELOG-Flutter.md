@@ -10,6 +10,12 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Test:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
+## [4.2.8] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.2.7] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

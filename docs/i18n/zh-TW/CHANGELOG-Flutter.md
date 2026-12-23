@@ -10,6 +10,12 @@
 
 - **Tests:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
+## [4.2.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
 ## [4.2.7] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

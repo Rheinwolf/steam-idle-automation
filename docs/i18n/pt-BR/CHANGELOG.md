@@ -14,6 +14,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Corrigido – A janela volta como estava
 - **Após uma atualização com a janela minimizada:** se a janela estava minimizada quando uma atualização era instalada, ela voltava pequena em vez de maximizada. Agora o programa lembra como ela estava antes de ser minimizada.
 
+## [4.2.8] – 2026-12-23
+
+### Novo – As atualizações avisam (push)
+- **Ser avisado em vez de perguntar:** nova opção em *Configurações → Atualizações → Durante a execução*: “Assim que sair uma versão (push)”. O programa mantém uma linha aberta com o serviço gratuito ntfy.sh e é avisado assim que uma versão fica pronta. Ele continua olhando, baixando e verificando tudo no GitHub, e olha sozinho uma vez por dia caso uma mensagem se perca. Fica desligado até você escolher, porque o ntfy.sh vê o seu endereço IP.
+- **A cada 5 minutos quer dizer a cada 5 minutos:** o horário fixo com dia, hora e minuto acabou. Se você o tinha escolhido, agora vale o intervalo ao lado.
+- **Só o que conta:** a janela clássica esconde as opções de atualização sem efeito com a sua escolha.
+
 ## [4.2.7] – 2026-12-23
 
 ### Novo – Novos pacotes grátis ao vivo da Steam
