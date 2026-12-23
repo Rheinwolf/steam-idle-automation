@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, free_filter as ff, handoff, login_pause, play_detect
+from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
@@ -325,7 +325,8 @@ class ClaimMixin:
 
     def _single_failed(self, item: FreeItem, code: str, detail: str) -> None:
         self._state(item, code, detail)
-        self.tell(self.t("free_single_failed", name=item.display_name, detail=detail), True)
+        self.tell(self.t("free_single_failed", name=item.display_name,
+                             detail=claim_reason.shown(detail, self.t)), True)
 
     def _single_owned(self, item: FreeItem, detail: str) -> None:
         self.edit_history(lambda h: h.record_skipped(item, detail, category=SKIP_CAT_OWNED))
@@ -377,7 +378,8 @@ class ClaimMixin:
             self._single_owned(item, detail)
         elif status == CLAIM_RATE_LIMITED:
             self._state(item, status, detail)
-            self.tell(self.t("free_single_cooldown", name=item.display_name, detail=detail), True)
+            self.tell(self.t("free_single_cooldown", name=item.display_name,
+                             detail=claim_reason.shown(detail, self.t)), True)
         elif status == CLAIM_AUTH_ERROR:
             self._single_login(item, detail)
         else:
@@ -805,10 +807,11 @@ class Cooldown:
                 next_try = time.monotonic() + self.pause
                 continue
             if trying:
-                line = t("free_cooldown_probe_banner", reason=self.reason or t("free_limit_short"), clock=clock,
+                line = t("free_cooldown_probe_banner", clock=clock,
+                         reason=claim_reason.shown(self.reason, t) or t("free_limit_short"),
                          probe_clock=format_clock(next_try - now), attempt=self.attempt + 1)
             elif self.reason:
-                line = t("free_cooldown_banner", reason=self.reason, clock=clock)
+                line = t("free_cooldown_banner", reason=claim_reason.shown(self.reason, t), clock=clock)
             else:
                 line = t("free_phase_cooldown", clock=clock)
             run.phase(t("free_phase_cooldown", clock=clock), line)

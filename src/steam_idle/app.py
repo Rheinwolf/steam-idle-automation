@@ -84,6 +84,7 @@ from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
+from .rank_ui import RankUiMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .free_live import finds_first
@@ -98,7 +99,7 @@ from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, login_pause, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
+from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
 from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
@@ -268,6 +269,7 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("CardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 9))
     style.configure("CardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 18, "bold"))
     style.configure("CardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
+    style.configure("CardRow.TLabel", background=CARD, foreground=TEXT, font=(family, 9))
     style.configure("MiniCardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 8))
     style.configure("MiniCardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 13, "bold"))
     style.configure("MiniCardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
@@ -397,11 +399,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "rank_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "rank_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -442,7 +444,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, RankUiMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -524,7 +526,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
-        self._rank = rank_hunter.Keeper(lambda: cfg.DATA_DIR / rank_hunter.FILE)
+        self._rank_init()
         self.ach_scheduler: Optional[Scheduler] = None
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
@@ -1238,26 +1240,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         # v3.9.1: bind_all sees every wheel event of the program, so only scroll when the
         # mouse is over the settings page itself (not over a dialog, another window or an
         # inner list/text box that scrolls by itself) - see wheel_scope.
-        def _mine(event) -> bool:
-            return self.tabs.select() == str(tab) and wheel_scope.owns_wheel(canvas, event)
-
-        def _on_wheel(event):
-            if _mine(event):
-                step = wheel_scope.wheel_steps(getattr(event, "delta", 0), sys.platform == "darwin")
-                if step:
-                    canvas.yview_scroll(step, "units")
-
-        def _on_x11_up(event):
-            if _mine(event):
-                canvas.yview_scroll(-3, "units")
-
-        def _on_x11_down(event):
-            if _mine(event):
-                canvas.yview_scroll(3, "units")
-
-        canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
-        canvas.bind_all("<Button-4>", _on_x11_up, add="+")
-        canvas.bind_all("<Button-5>", _on_x11_down, add="+")
+        wheel_scope.bind_page(canvas, lambda: self.tabs.select() == str(tab))
         self._settings_inner = inner
         # v3.4.8: the groups sit in 1, 2 or 3 columns, depending on how wide the window is.
         # The column frames are created before the groups so that they stay below them.
@@ -1659,6 +1642,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_events_group(inner)
         self._build_push_group(inner)
         self._build_tripwire_group(inner)
+        self._build_rank_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -2705,7 +2689,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                         self.status.set(m),
                     ))
                 elif status == CLAIM_RATE_LIMITED:
-                    msg = self.t("free_single_cooldown", name=name, detail=detail)
+                    msg = self.t("free_single_cooldown", name=name, detail=claim_reason.shown(detail, self.t))
                     ui(lambda d=detail, m=msg: (
                         self._upsert_free_row(item, CLAIM_RATE_LIMITED, d),
                         self._append(m),
@@ -3097,6 +3081,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._event_desk.tick(now)
             self._push_tick(now)
         self._tripwire.tick(now)
+        self._rank_tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4194,7 +4179,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if not hit(item.display_name, item.appid if item.appid else item.subid):
                     continue
                 rows.append({"appid": item.appid or 0, "subid": item.subid or 0, "name": item.display_name,
-                             "state": st, "detail": detail, "achievements": item.achievements or 0})
+                             "state": st, "detail": claim_reason.shown(detail, self.t), "achievements": item.achievements or 0})
             return remote_server.page(rows, offset, limit)
         if self.games is None:
             return remote_server.page([], offset, limit)
@@ -4848,6 +4833,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._events_apply()
         self._push_apply()
         self._tripwire_apply()
+        self._rank_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -5209,15 +5195,6 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._feed_active_schedulers(self.games)
             self._render()
 
-    def _note_total(self, games: list[Game]) -> None:
-        """v4.3.8: remember the total playtime (at most once an hour) for the pace of the rank hunter."""
-        opts = rank_hunter.options_from(self.settings)
-        try:
-            self._rank.note(rank_engine.account_id(self.settings), rank_engine.total_hours(games, opts),
-                            opts["rank_history_days"])
-        except OSError as exc:
-            dlog_warn("rank", f"{rank_hunter.FILE}: {exc.__class__.__name__}")
-
     def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
         """Remember when each game first appeared and hold back games that may still be refunded."""
         path = cfg.DATA_DIR / refund_guard.FIRST_SEEN_FILE_NAME
@@ -5392,6 +5369,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _build_stats(self, tab: ttk.Frame) -> None:
         t = self.t
+        page = tab
+        tab, self._stats_fit = wheel_scope.scroll_page(page, PANEL, lambda: self.tabs.select() == str(page))
         top = ttk.Frame(tab)
         top.pack(fill="x")
         ttk.Label(top, text=t("stats_title"), style="Section.TLabel").pack(side="left")
@@ -5400,11 +5379,13 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ttk.Button(top, text=t("stats_refresh"), style="Compact.TButton",
                    command=self._render_stats).pack(side="right", padx=(0, 6))
         self.stats_status = tk.StringVar(value=t("stats_empty"))
-        ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960,
-                  justify="left").pack(fill="x", pady=(6, 8))
+        status = ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960, justify="left")
+        status.pack(fill="x", pady=(6, 8))
+        status.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(200, e.width - 2)))
 
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
+        self._build_rank_panel(tab, cards)
         self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
         layout = stats_dashboard.CARD_ROWS
         for r, row in enumerate(layout):
@@ -5493,7 +5474,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if not hasattr(self, "stats_cards"):
             return
         t = self.t
-        games = list(self.games or [])
+        games = self._rank_games()      # with the hours of right now, like the rank hunter above
         if not games:
             self.stats_status.set(t("stats_empty"))
             return
@@ -5528,6 +5509,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 tree.insert("", "end", values=(v.name, money(v.price), hrs(v.hours),
                                                money(v.per_hour or 0.0)))
         self._draw_stats_buckets()
+        self._rank_refresh()
+        self._stats_fit()
 
     def _draw_stats_buckets(self) -> None:
         canvas = getattr(self, "stats_canvas", None)
@@ -5683,7 +5666,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
                 self._family_rules(merged, announce=not silent)
-                self._note_total(merged)
+                self._rank_next = 0.0       # new numbers: look at the total again
                 self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
@@ -8325,7 +8308,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
         src_str = {"import": "SteamDB", "live": self.t("fl_source")}.get(item.source, "Steam Store")
         st_label, tags = self._free_row_style(status_code)
-        return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
+        return (item.display_name, id_str, ach_str, src_str, st_label, claim_reason.shown(detail, self.t)), tags
 
     def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
                          at_top: bool = False, scroll_into_view: bool = False,
@@ -12985,10 +12968,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     if probe_enabled and probe_candidates:
                         p_clock = format_clock(max(0.0, next_probe_at - now))
                         banner = t("free_cooldown_probe_banner",
-                                   reason=cooldown_reason or t("free_limit_short"),
+                                   reason=claim_reason.shown(cooldown_reason, t) or t("free_limit_short"),
                                    probe_clock=p_clock, attempt=probe_attempt + 1, clock=clock)
                     else:
-                        banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)
+                        banner = (t("free_cooldown_banner", reason=claim_reason.shown(cooldown_reason, t), clock=clock)
                                   if cooldown_reason else t("free_phase_cooldown", clock=clock))
                     set_phase(t("free_phase_cooldown", clock=clock), banner)
                     time.sleep(min(1.0, max(0.2, left)))
@@ -14114,6 +14097,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._events_apply()
         self._push_apply()
         self._tripwire_apply()
+        self._rank_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))

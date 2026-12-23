@@ -3600,3 +3600,9 @@ from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
 
 for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
+
+for _lang, _texts in _CLAIM_REASON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

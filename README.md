@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 4.3.6 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
 | 4.3.7 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
 | 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
+| 4.4.4 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
 
 ## For developers
 

@@ -130,7 +130,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.3.8';
+const String kAppVersion = '4.4.4';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -16386,6 +16386,8 @@ class _PreviewShellState extends State<PreviewShell>
     final cfg = _userConfig;
     final source = PriceTarget.normalizeSource(cfg.priceSource);
     final st = StatsDashboard.compute(_games, _statsStore, _statsOwn, source);
+    // One truth for "total playtime": with the rank hunter on the page, the tile counts the same games.
+    final allHours = _rankOpts['rank_card'] == true ? _rankTotal : st.totalHours;
     final cur = st.currency;
     String money(double v) => StatsDashboard.money(v, cur, de);
     String hrs(double v) => StatsDashboard.hoursText(v, de);
@@ -16460,8 +16462,8 @@ class _PreviewShellState extends State<PreviewShell>
                 tr('{0} Spiele · {1} gratis', [cnt(st.total - st.free), cnt(st.free)]), p.accent),
             _statTile(p, 'played', tr('Gespielt'), cnt(st.played),
                 tr('{0} gespielt · {1} nie gestartet', [pct(st.played, st.total), cnt(st.unplayed)]), p.accent),
-            _statTile(p, 'hours', tr('Gesamtspielzeit'), hrs(st.totalHours),
-                tr('das sind {0} Tage am Stück', [(st.totalHours / 24).toStringAsFixed(0)]), p.accent),
+            _statTile(p, 'hours', tr('Gesamtspielzeit'), hrs(allHours),
+                tr('das sind {0} Tage am Stück', [(allHours / 24).toStringAsFixed(0)]), p.accent),
             _statTile(p, 'avg', tr('Ø pro gespieltem Spiel'), hrs(st.avgHours),
                 tr('Median {0}', [hrs(st.medianHours)]), p.accent),
             _statTile(p, 'value', tr('Kontowert'), st.priced > 0 ? money(st.valueChosen) : '–',

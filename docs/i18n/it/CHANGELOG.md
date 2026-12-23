@@ -9,6 +9,15 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.4] – 2026-12-23
+
+### Aggiunto – Il cacciatore di classifica nella finestra classica
+- **Nella pagina delle statistiche della finestra classica:** Tempo di gioco totale, ritmo, conto alla rovescia al secondo, titolo e tutti gli obiettivi ora ci sono anche lì, con un proprio gruppo nelle impostazioni. In una finestra piccola la pagina scorre invece di schiacciare tutto.
+
+### Corretto
+- **Un solo tempo di gioco totale:** Il riquadro «Tempo di gioco totale» conta gli stessi giochi e le stesse ore del cacciatore di classifica, quindi entrambi mostrano sempre lo stesso numero.
+- **Una sola lingua nella riga di stato:** Il motivo per cui Steam non accetta altri pacchetti gratuiti era sempre in inglese. Ora tutta la riga è nella tua lingua, in tutte le 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Novità – Cacciatore di classifica

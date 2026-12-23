@@ -18,8 +18,10 @@ and the settings page behind it.
 
 from __future__ import annotations
 
+import sys
 import tkinter as tk
-from typing import Optional
+from tkinter import ttk
+from typing import Callable, Optional
 
 # Tk widget classes that already scroll (or change their value) on the wheel themselves.
 SELF_SCROLLING_CLASSES = frozenset({
@@ -95,3 +97,55 @@ def wheel_steps(delta: int, darwin: bool) -> int:
     if darwin:
         return -int(delta)
     return int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
+
+
+def bind_page(canvas: tk.Canvas, shown: Callable[[], bool]) -> None:
+    """Scroll ``canvas`` with the wheel, but only while ``shown()`` and with the mouse over it."""
+    def scroll(event: tk.Event, step: int) -> None:
+        if step and shown() and owns_wheel(canvas, event) and can_scroll(canvas.yview()):
+            canvas.yview_scroll(step, "units")
+
+    canvas.bind_all("<MouseWheel>", lambda e: scroll(e, wheel_steps(getattr(e, "delta", 0), sys.platform == "darwin")),
+                    add="+")
+    canvas.bind_all("<Button-4>", lambda e: scroll(e, -3), add="+")
+    canvas.bind_all("<Button-5>", lambda e: scroll(e, 3), add="+")
+
+
+def scroll_page(tab: ttk.Frame, background: str, shown: Callable[[], bool]) -> tuple[ttk.Frame, Callable[[], None]]:
+    """A page that fills the tab and scrolls once it needs more height than there is.
+
+    Returns the frame for the content and ``fit``, to be called when the content grew or shrank."""
+    canvas = tk.Canvas(tab, bg=background, highlightthickness=0, bd=0)
+    bar = ttk.Scrollbar(tab, orient="vertical", command=canvas.yview)
+    inner = ttk.Frame(canvas)
+    item = canvas.create_window((0, 0), window=inner, anchor="nw")
+    canvas.configure(yscrollcommand=bar.set)
+
+    def fit() -> None:
+        try:
+            canvas.update_idletasks()
+            width, need = canvas.winfo_width(), inner.winfo_reqheight()
+            height = max(canvas.winfo_height(), need)
+            canvas.itemconfigure(item, width=width, height=height)
+            canvas.configure(scrollregion=(0, 0, width, height))
+            if height <= canvas.winfo_height():
+                canvas.yview_moveto(0)
+        except tk.TclError:     # the window is being closed or built again
+            pass
+
+    waiting = [False]
+
+    def later(_e: object = None) -> None:
+        if not waiting[0]:
+            waiting[0] = True
+            canvas.after_idle(run)
+
+    def run() -> None:
+        waiting[0] = False
+        fit()
+
+    canvas.bind("<Configure>", later)
+    bar.pack(side="right", fill="y")
+    canvas.pack(side="left", fill="both", expand=True, padx=(0, 8))
+    bind_page(canvas, shown)
+    return inner, later
