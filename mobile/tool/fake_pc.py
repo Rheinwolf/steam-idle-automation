@@ -87,7 +87,7 @@ class FakeBridge:
                   "per_hour": round(29.99 / max(1.0, r["hours"]), 4)} for r in top]
         steps = [(20000, 1580.0, 2.1), (50000, 31580.0, 41.1), (100000, 81580.0, 106.2), (250000, 231580.0, 301.5)]
         return {
-            "stats": {"games": 1284, "by_kind": {"game": 1131, "free": 118, "app": 35}, "played": 902, "unplayed": 382,
+            "stats": {"games": 1284, "by_kind": {"paid": 1131, "free": 118, "family": 35}, "played": 902, "unplayed": 382,
                       "hours": 18420.4, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,
                       "buckets": [{"key": k, "from": a, "to": b, "count": n} for k, a, b, n in (
                           ("never", 0, 0, 382), ("lt1", 0, 1, 148), ("h1_5", 1, 5, 263), ("h5_20", 5, 20, 197),
@@ -121,7 +121,7 @@ class FakeBridge:
             return None
         run = ({"elapsed": 5400, "remaining": round((row["target_hours"] - row["hours"]) * 3600), "unlocked_now": 0}
                if row["state"] == "running" else None)
-        return {"appid": appid, "name": row["name"], "kind": "game", "hours": row["hours"], "recent_hours": 11.4,
+        return {"appid": appid, "name": row["name"], "kind": "paid", "hours": row["hours"], "recent_hours": 11.4,
                 "playtime": {**row, "protected": 0, "detail": "", "counts": True, "run": run},
                 "achievements": {**row, "mode": "achievements", "state": "queued", "ach_unlocked": 7, "ach_total": 12,
                                  "protected": 1, "detail": "", "counts": True, "run": None},

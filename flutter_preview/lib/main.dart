@@ -41,6 +41,7 @@ import 'core/key_redeem.dart';
 import 'core/l10n.dart';
 import 'core/media_library.dart';
 
+import 'core/remote_details.dart';
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
@@ -220,7 +221,7 @@ class PreviewShell extends StatefulWidget {
 
 class _PreviewShellState extends State<PreviewShell>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver
-    implements RemoteBridge, DesktopShellHost {
+    implements RemoteBridge, RemoteDetails, DesktopShellHost {
   NavTab _tab = NavTab.playtime;
   ViewDensity _density = ViewDensity.compactTable;
   StatusFilter _statusFilter = StatusFilter.all;
@@ -1329,6 +1330,55 @@ class _PreviewShellState extends State<PreviewShell>
         return {'ok': true, 'message': wasRunning ? tr('⏹ {0} gestoppt.', [g.name]) : tr('▶ {0} gestartet.', [g.name])};
     }
     return {'ok': false, 'error': 'unknown action'};
+  }
+
+  // -- detail pages of the phone (v4.4.8), see core/remote_details.dart
+  final AchievementReader _achReader = AchievementReader();
+
+  Future<(Map<int, StorePrice>, Map<int, double>)> _remotePrices(Iterable<int> appids) async =>
+      (PriceTarget.loadCache(_priceDataDir, appids), await PriceTarget.loadOwn(_priceDataDir));
+
+  @override
+  Future<Map<String, dynamic>> remoteDetails() async {
+    final games = List<PreviewGame>.of(_games), cfg = _userConfig;
+    final (store, own) = await _remotePrices(games.map((g) => g.appid));
+    return {
+      'stats': detailStats(games, store, own, cfg.priceSource),
+      'rank': detailRank(await _rankReport()),
+      'schedule': detailSchedule(_schedEnabled, _schedRules, DateTime.now()),
+      'tripwire': _tripwire.status(),
+      'steam_events': _events.status(),
+    };
+  }
+
+  @override
+  Future<Map<String, dynamic>?> remoteGame(int appid) async {
+    final g = _games.where((x) => x.appid == appid).firstOrNull;
+    if (g == null) return null;
+    final (store, own) = await _remotePrices([appid]);
+    return detailGame(
+      g,
+      _remoteGame(g),
+      {'playtime': _workerMgr.runOf(appid, 'idle'), 'achievements': _workerMgr.runOf(appid, 'achievements')},
+      store: store,
+      own: own,
+      beat: BeatTimes.loadCache(_priceDataDir),
+      ownBeat: await BeatTimes.loadOwn(_priceDataDir),
+      proton: ProtonDb.loadCache(_priceDataDir)[appid],
+      cfg: _userConfig,
+    );
+  }
+
+  @override
+  Future<Map<String, dynamic>?> remoteAchievements(int appid) async {
+    if (!_games.any((g) => g.appid == appid)) return null;
+    return _achReader.read(
+      appid,
+      steam: await SteamLibraryService.findSteamDir(_userConfig.steamPath),
+      steamId: await _wishSteamId(),
+      apiKey: _userConfig.apiKey,
+      language: L10n.steamLanguage,
+    );
   }
 
   @override

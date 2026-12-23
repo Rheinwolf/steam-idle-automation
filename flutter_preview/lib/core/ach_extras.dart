@@ -220,6 +220,9 @@ class AchExtras {
 
   // -- reading from Steam ----------------------------------------------------------------------
 
+  /// The real way to Steam (also for the phone's list of achievements, v4.4.8).
+  static const ExtrasGet httpGet = _httpGet;
+
   static Future<Map<String, dynamic>> _httpGet(Uri url) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
     try {
