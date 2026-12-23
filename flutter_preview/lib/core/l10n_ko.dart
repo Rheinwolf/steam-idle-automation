@@ -2719,4 +2719,6 @@ const Map<String, String> koTexts = {
   'hört mit': '확인 중',
   '{finds} Funde, {waiting} noch nicht erschienen': '찾음 {finds}개, 미출시 {waiting}개',
   'zuletzt {when}': '마지막 확인 {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '변경된 게임을 Steam 카탈로그(캐시)에서도 새로 고침',
+  '{n} Katalogeinträge aufgefrischt': '카탈로그 항목 {n}개 새로 고침',
 };

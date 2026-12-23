@@ -2719,4 +2719,6 @@ const Map<String, String> plTexts = {
   'hört mit': 'nasłuchuje',
   '{finds} Funde, {waiting} noch nicht erschienen': 'znaleziska: {finds}, przed premierą: {waiting}',
   'zuletzt {when}': 'ostatnie sprawdzenie {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Odświeżaj też zmienione gry w katalogu Steam (pamięć podręczna)',
+  '{n} Katalogeinträge aufgefrischt': 'odświeżone wpisy katalogu: {n}',
 };

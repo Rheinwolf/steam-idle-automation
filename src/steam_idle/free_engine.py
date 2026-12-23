@@ -51,7 +51,7 @@ VERDICT_KEYS = frozenset({
     "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos"})
 LIVE_KEYS = frozenset({
     "free_live", "free_live_minutes", "free_live_first", "free_live_claim", "free_live_tell", "free_live_unreleased",
-    "free_live_recheck_hours", "free_live_keep_days"})
+    "free_live_recheck_hours", "free_live_keep_days", "free_live_catalog"})
 REFINE_KEYS = frozenset({
     "free_min_rating", "free_min_reviews", "free_keep_unrated", "free_rating_from_base", "free_tags_include",
     "free_tags_mode", "free_tags_exclude", "free_languages", "free_languages_mode", "free_language_audio",
@@ -96,7 +96,8 @@ class FreeEngine(ClaimMixin):
                  claimed: Callable[[FreeItem], None] = lambda _item: None,
                  new_login: Callable[[str, str], None] = lambda _sid, _secure: None,
                  eta_stats: Callable[[], EtaStats] = EtaStats,
-                 catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None) -> None:
+                 catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
+                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
@@ -134,7 +135,8 @@ class FreeEngine(ClaimMixin):
         self._watch_after = 0.0
         self.live = free_live.LiveFinder(
             lambda: cfg.DATA_DIR / "free_live.json", lambda: free_live.LiveOptions.from_settings(self.settings),
-            on_change=self._live_changed, on_look=self._live_look, count=self._count_achievements)
+            on_change=self._live_changed, on_look=self._live_look, count=self._count_achievements,
+            catalog_on=lambda: self.settings.catalog_cache and self._catalog() is not None, take_apps=take_apps)
         self._live_tries: collections.Counter = collections.Counter()
         self._claim_init()
 
@@ -637,6 +639,10 @@ class FreeEngine(ClaimMixin):
             catalog.merge_into_free_cache(cat.known_counts(), self._loaded_cache().achievements)
             self._changed()
 
+    def catalog_touched(self) -> None:
+        """Something in the catalog became free, or no longer is."""
+        self._changed()
+
     def rescan(self, *, search: bool, details: bool, auto_skips: bool, manual_skips: bool) -> None:
         """"Reload": forget the chosen parts, then search the whole Store from zero. Added titles stay."""
         if self.claiming or self.scanning:
@@ -953,6 +959,8 @@ class FreeEngine(ClaimMixin):
         if live.last_check > 0:
             parts.append(t("free_watch_last", when=time.strftime("%d.%m. %H:%M", time.localtime(live.last_check))))
             parts.append(t("fl_numbers", finds=len(live.finds()), waiting=f"{live.waiting:,}"))
+        if live.apps_kept:
+            parts.append(t("fl_kept", n=f"{live.apps_kept:,}"))
         return "  ·  ".join(parts)
 
     def watch_text(self) -> str:

@@ -181,6 +181,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_live_first` / `free_live_tell` | all / all | co trafia na początek / o czym powiadamiać: `all`, `timed` (tylko z datą końca), `off` |
 | `free_live_claim` | wył. | dodawanie znalezisk od razu, nawet gdy Free Packages nie działa |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | wł. / 6 / 30 | zapamiętywanie pakietów przed premierą; ponowne sprawdzanie co … godzin; zapomnienie znaleziska po … dniach |
+| `free_live_catalog` | wł. | zapisywanie zmienionych gier w katalogu Steam (wymaga `catalog_cache`) |
 | `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 
 ## Narzędzia

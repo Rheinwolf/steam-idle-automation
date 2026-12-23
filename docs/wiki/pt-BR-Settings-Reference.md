@@ -181,6 +181,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `free_live_first` / `free_live_tell` | all / all | o que vai para o começo / o que é avisado: `all`, `timed` (só com data de término), `off` |
 | `free_live_claim` | não | adicionar os achados na hora, mesmo com o Free Packages parado |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sim / 6 / 30 | lembrar dos pacotes ainda não lançados; revê-los a cada … horas; esquecer um achado após … dias |
+| `free_live_catalog` | sim | gravar os jogos alterados no catálogo da Steam (precisa de `catalog_cache`) |
 | `pipeline_loop` | sim | loop contínuo: próximos pacotes depois da espera (as outras etapas da pipeline foram removidas na 3.4.8) |
 
 ## Ferramentas

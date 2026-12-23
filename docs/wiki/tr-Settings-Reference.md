@@ -181,6 +181,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_live_first` / `free_live_tell` | all / all | neyin başa geçeceği / neyin bildirileceği: `all`, `timed` (yalnızca bitiş tarihi olanlar), `off` |
 | `free_live_claim` | kapalı | Free Packages çalışmıyorken bile bulguları hemen ekleme |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | açık / 6 / 30 | henüz çıkmamış paketleri hatırlama; onlara her … saatte bir yeniden bakma; bir bulguyu … gün sonra unutma |
+| `free_live_catalog` | açık | değişen oyunları Steam kataloğuna yaz (`catalog_cache` gerekir) |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
 ## Araçlar

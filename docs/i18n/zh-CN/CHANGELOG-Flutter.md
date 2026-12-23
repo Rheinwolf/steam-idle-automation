@@ -10,11 +10,11 @@
 
 - **Tests:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
-## [4.2.7] – 2026-12-22
+## [4.2.7] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-- **Tests:** +23 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+- **Tests:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

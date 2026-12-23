@@ -2719,4 +2719,6 @@ const Map<String, String> trTexts = {
   'hört mit': 'dinliyor',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} bulgu, {waiting} henüz çıkmadı',
   'zuletzt {when}': 'son kontrol {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Değişen oyunları Steam kataloğunda (önbellek) da yenile',
+  '{n} Katalogeinträge aufgefrischt': '{n} katalog kaydı yenilendi',
 };

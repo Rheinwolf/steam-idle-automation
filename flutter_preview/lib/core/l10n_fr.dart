@@ -2719,4 +2719,6 @@ const Map<String, String> frTexts = {
   'hört mit': 'à l\'écoute',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} trouvailles, {waiting} pas encore sorties',
   'zuletzt {when}': 'dernière vérification {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Actualiser aussi les jeux modifiés dans le catalogue Steam (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entrées du catalogue actualisées',
 };

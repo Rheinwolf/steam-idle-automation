@@ -703,6 +703,7 @@ class Settings:
     free_live_unreleased: bool = True      # remember packages that are not out yet
     free_live_recheck_hours: int = 6       # look at those again every N hours
     free_live_keep_days: int = 30          # drop a find nobody added after N days
+    free_live_catalog: bool = True         # write changed games into the Steam catalog (needs catalog_cache)
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore

@@ -10,11 +10,11 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_update_auto.py`)
 
-## [4.2.7] – 2026-12-22
+## [4.2.7] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
-- **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

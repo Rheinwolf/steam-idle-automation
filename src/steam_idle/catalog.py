@@ -491,6 +491,38 @@ class SteamCatalog:
         self._dirty = True
         return True
 
+    def take_live(self, items: dict[int, dict], now: float) -> tuple[list[int], bool]:
+        """v4.2.7: store answers about apps Steam has just changed (:mod:`free_live`).
+
+        Returns the entries to write with :meth:`save_apps`, and whether the list of free apps is another one now.
+        """
+        def free() -> set[int]:
+            return {a for a in items if a in self.apps and self.apps[a].free_now and self.apps[a].coming_soon is False}
+
+        dirty, before, taken = self._dirty, free(), []
+        for appid, item in items.items():
+            there = int(item.get("success") or 0) == 1
+            if not there and appid not in self.apps:
+                continue                    # tools, servers, depots: nothing the Store knows
+            demos = self.set_details(appid, item, now)
+            if there and item.get("name"):
+                self.apps[appid].name = str(item["name"])
+            taken += [appid, *(d for d in demos if self.add_found(d))]
+        self._dirty = dirty
+        return taken, free() != before
+
+    def save_apps(self, appids: list[int]) -> None:
+        """Write only these entries (milliseconds); the whole catalog takes seconds."""
+        if self.path is None or not appids:
+            return
+        rows = {a: _app_to_json(self.apps[a]) for a in appids if a in self.apps}
+        try:
+            if cache_store.save_entries(self.path, "apps", rows):
+                return
+        except OSError as exc:
+            dlog_debug("catalog", f"live entries not saved: {exc}")
+        self._dirty = True                  # the next save writes them
+
     def detach(self) -> None:
         """Never write this object to disk again ("rebuild" while an update still runs)."""
         self.path = None

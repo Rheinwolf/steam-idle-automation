@@ -181,6 +181,7 @@
 | `free_live_first` / `free_live_tell` | all / all | 맨 앞에 넣을 것 / 알릴 것: `all`, `timed`(종료일이 있는 것만), `off` |
 | `free_live_claim` | 꺼짐 | Free Packages가 실행 중이 아니어도 바로 추가 |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 켜짐 / 6 / 30 | 아직 출시되지 않은 패키지 기억; …시간마다 다시 확인; …일 뒤 잊기 |
+| `free_live_catalog` | 켜짐 | 변경된 게임을 Steam 카탈로그에 기록(`catalog_cache` 필요) |
 | `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 
 ## 도구

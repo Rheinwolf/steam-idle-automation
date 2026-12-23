@@ -2719,4 +2719,6 @@ const Map<String, String> esTexts = {
   'hört mit': 'a la escucha',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} hallazgos, {waiting} aún sin salir',
   'zuletzt {when}': 'última comprobación {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Actualizar también los juegos modificados en el catálogo de Steam (caché)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas del catálogo actualizadas',
 };

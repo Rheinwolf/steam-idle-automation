@@ -2739,4 +2739,6 @@ const Map<String, String> enTexts = {
   'hört mit': 'listening',
   '{finds} Funde, {waiting} noch nicht erschienen': '{finds} finds, {waiting} not out yet',
   'zuletzt {when}': 'last check {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Also refresh changed games in the Steam catalog (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalog entries refreshed',
 };

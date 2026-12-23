@@ -10,11 +10,11 @@
 
 - **테스트:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
-## [4.2.7] – 2026-12-22
+## [4.2.7] – 2026-12-23
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
-- **테스트:** +23 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+- **테스트:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

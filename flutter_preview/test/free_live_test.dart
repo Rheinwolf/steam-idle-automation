@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/free_live.dart';
 import 'package:steam_idle_preview/core/free_live_texts.dart';
 import 'package:steam_idle_preview/core/l10n_en.dart';
@@ -226,6 +227,61 @@ void main() {
         store: store,
         count: (ids) async => {for (final i in ids) i: 24}).look();
     expect([for (final f in look.fresh) f.achievements], [24]);
+  });
+
+  test('changed apps go into the Steam catalog', () async {
+    final asked = <int>[];
+    final taken = <Map<int, Map>>[];
+    var on = true, fail = false;
+    // 450 changed apps, one of them unknown to the Store
+    final steam = _PretendSteam({
+      'number': 100, 'packages': <int>[], 'packages_from': 0, 'apps_from': 0, //
+      'apps': [for (var i = 1; i <= 450; i++) i], 'free': <String, String>{}, 'paid': <int>[],
+    });
+    LiveFinder live() => LiveFinder(
+          dataDir: () => file().parent.path,
+          options: () => options,
+          openStream: () async => steam,
+          clock: () => now,
+          appsPause: Duration.zero,
+          catalogOn: () => on,
+          takeApps: taken.add,
+          fetchItems: (ids) async {
+            asked.add(ids.length);
+            if (fail) throw CatalogError('HTTP 429');
+            return {for (final i in ids) if (i != 7) i: {'success': 1, 'name': 'App $i'}};
+          },
+        );
+    file().writeAsStringSync(jsonEncode({'number': 50, 'top': 5}));
+    var l = live();
+    fail = true;
+    await l.lookNow();
+    expect((l.error, taken.length, l.appsKept), ('', 0, 0)); // the look itself is fine
+    fail = false;
+    asked.clear();
+    await l.keepApps();
+    expect(asked, [200, 200, 50]);
+    expect(taken.first[7], {'success': 0});
+    expect(l.appsKept, 450);
+    taken.clear();
+    on = false;
+    l = live();
+    await l.lookNow();
+    expect(taken, isEmpty);
+  });
+
+  test('the catalog takes live changes', () {
+    final cat = SteamCatalog(null)
+      ..mergeApp(3, 'Old', 1)
+      ..mergeApp(4, 'Gone', 1);
+    const free = {
+      'success': 1, 'type': 0, 'name': 'New', 'is_free': true, //
+      'related_items': {'demo_appid': [900]},
+    };
+    expect(cat.takeLive({3: free, 4: {'success': 0}, 800: free, 801: {'success': 0}}, 9), isTrue);
+    expect(cat.apps.keys, unorderedEquals([3, 4, 800, 900]));
+    expect((cat.apps[3]!.name, cat.apps[4]!.kind), ('New', kCatKindNoStore));
+    expect(cat.takeLive({3: free}, 10), isFalse); // free as before
   });
 
   test('every text is translated', () {

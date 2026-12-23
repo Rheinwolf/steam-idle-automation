@@ -2719,4 +2719,6 @@ const Map<String, String> arTexts = {
   'hört mit': 'يتابع',
   '{finds} Funde, {waiting} noch nicht erschienen': 'عُثر على {finds}، ولم يصدر بعد {waiting}',
   'zuletzt {when}': 'آخر فحص {when}',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'تحديث الألعاب المتغيّرة في كتالوج Steam (ذاكرة التخزين المؤقت) أيضًا',
+  '{n} Katalogeinträge aufgefrischt': 'تم تحديث {n} من إدخالات الكتالوج',
 };
