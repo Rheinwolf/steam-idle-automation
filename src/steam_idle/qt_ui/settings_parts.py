@@ -35,6 +35,7 @@ from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
+from .part_morning import MorningReport
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
 from .part_push import PhonePushPart
@@ -688,6 +689,6 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "morning": MorningReport, "family": SteamFamily,
     "push": PhonePushPart,
 }

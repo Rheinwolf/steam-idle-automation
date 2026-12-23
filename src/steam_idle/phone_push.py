@@ -38,6 +38,7 @@ ALARM_ID = "sia-offline"
 
 TELL = ("game", "finished", "stopped", "standby", "free", "notice", "offline", "started")
 DEFAULT_TELL = TELL[:-1]
+OWN_SWITCH = ("morning",)       # switched on and off in their own settings, not in "push_tell"
 SWITCHES = {"push_enabled": False, "push_offline_running": True, "push_names": True, "push_pc_name": False,
             "push_quiet": False, "push_alarm_loud": False, "push_click": True}
 # key: (default, lowest, highest)
@@ -45,7 +46,7 @@ LIMITS = {"push_offline_minutes": (30, 20, 1440), "push_collect_minutes": (5, 0,
           "push_quiet_from": (22, 0, 23), "push_quiet_to": (8, 0, 23), "push_day_max": (100, 1, 1000)}
 MODES = ("playtime", "achievements", "free")
 TAGS = {"game": "video_game", "finished": "white_check_mark", "stopped": "warning", "standby": "hourglass",
-        "free": "gift", "notice": "bell", "started": "arrow_forward", "offline": "rotating_light",
+        "free": "gift", "notice": "bell", "started": "arrow_forward", "morning": "sunrise", "offline": "rotating_light",
         "back": "satellite", "test": "tada"}
 
 LOOK_SECONDS = 10.0         # how often the state of the runs is compared
@@ -272,13 +273,13 @@ class PhonePush:
         self.send("notice", title, text)
 
     def send(self, kind: str, title: str, text: str, done: Optional[Callable[[bool], None]] = None) -> bool:
-        """One message of another part of the program. ``kind`` = an entry of ``TELL``.
+        """One message of another part of the program. ``kind`` = an entry of ``TELL`` or ``OWN_SWITCH``.
 
         False = not wanted (push or this kind is switched off), nothing happens and ``done`` stays silent.
         Otherwise ``done`` is called once from the sending thread: True = the server has taken it,
         False = given up (refused, too old, daily limit, program closing)."""
         o = options_from(self._settings())
-        if not o["push_enabled"] or kind not in o["push_tell"]:
+        if not o["push_enabled"] or kind not in (*OWN_SWITCH, *o["push_tell"]):
             return False
         self._put(Message(kind, text, title, done=done))
         return True
