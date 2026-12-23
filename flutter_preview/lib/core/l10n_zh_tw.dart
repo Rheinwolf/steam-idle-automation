@@ -3302,4 +3302,7 @@ const Map<String, String> zhTwTexts = {
   'Spielepakete': '遊戲組合包',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam 商店的所有同捆包與套件，含價格與遊戲數量。重新整理會重新詢問，不會刪除任何內容。',
   'die ersten {n} werden gezeigt': '顯示前 {n} 個',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '已複製並比較。正在刪除舊檔案：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '更新日誌',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '本程式每個版本的更改內容，使用你的語言。一有新版本就在背景從 GitHub 載入；立即顯示，沒有網路也可以。',
 };

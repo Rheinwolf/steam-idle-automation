@@ -3302,4 +3302,7 @@ const Map<String, String> zhCnTexts = {
   'Spielepakete': '游戏组合包',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam 商店的所有捆绑包和礼包，含价格和游戏数量。刷新会重新询问，不会删除任何内容。',
   'die ersten {n} werden gezeigt': '显示前 {n} 个',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '已复制并比较。正在删除旧文件：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '更新日志',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '本程序每个版本的更改内容，使用你的语言。一有新版本就在后台从 GitHub 加载；立即显示，没有网络也可以。',
 };

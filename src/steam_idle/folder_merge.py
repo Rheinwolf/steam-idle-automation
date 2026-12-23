@@ -647,20 +647,23 @@ class Merger:
     def run(self) -> None:
         from . import folder_move as fm
         todo = sorted(self.m.merge)
-        self.m.progress = fm.Progress(total_files=len(todo), total_size=sum(self.m._size(i, rel) for i, rel in todo),
-                                      phase="merge")
+        sizes = [self.m._size(i, rel) for i, rel in todo]
+        self.m.progress = fm.Progress(total_files=len(todo), total_size=sum(sizes), phase="merge",
+                                      total_work=sum(sizes) + len(todo) * fm.PER_FILE)
+        self.m._goal = 0
         data = next((i for i, s in enumerate(self.m.steps) if s.place == fm.DATA and s.conflict == fm.MERGE), None)
         settings: dict = {}
         if data is not None:
             settings = self._settings(data)
             self._foreign_notes(data)
-        for i, rel in todo:
+        for (i, rel), size in zip(todo, sizes):
             self.m.progress.name = rel
-            size = self.m._size(i, rel)
+            self.m._goal += size + fm.PER_FILE
             if data != i or rel != CONFIG:
                 self._one(i, rel, self.m.steps[i])
             self.m.progress.files += 1
-            self.m._watch(size)
+            self.m.progress.work = self.m._goal
+            self.m._watch()
         if data is not None:                    # last: until it is written, a crash finds the old folder's account
             self._owner(data, str(settings.get("steam_id") or ""))
             self._write(data, CONFIG, settings)

@@ -3302,4 +3302,7 @@ const Map<String, String> ruTexts = {
   'Spielepakete': 'Наборы игр',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'все комплекты и наборы магазина Steam с ценой и числом игр. Обновление спрашивает заново и ничего не удаляет.',
   'die ersten {n} werden gezeigt': 'показаны первые {n}',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Скопировано и проверено. Удаление старых файлов: {done} из {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Список изменений',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'что изменилось в каждой версии этой программы, на вашем языке. Загружается с GitHub в фоне, как только выходит новая версия; показывается сразу, даже без интернета.',
 };

@@ -110,7 +110,7 @@ from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
 from . import give_way
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, changelog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -13318,6 +13318,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         same = seen is self._update_seen
         self._watch.looked(update_tools.options(self.settings), failed=seen is None, building=building is not None,
                            full=not same)
+        if seen is not None:
+            changelog.keep_in_background(self.settings, (info or building).version if info or building else __version__,
+                                         self.t.language, cfg.CACHE_DIR)
         if same and not manual:             # the newest number is still the one we know
             return
         if seen is not None:

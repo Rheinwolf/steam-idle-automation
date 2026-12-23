@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'cache_dir.dart';
@@ -329,13 +330,20 @@ MovePlan makeMovePlan(Map<String, String> targets, FolderSettings s) {
   return (files, size);
 }
 
+/// What opening, naming and deleting one file weighs in the bar, next to its bytes.
+const int kPerFile = 64 * 1024;
+
 class MoveProgress {
-  const MoveProgress({this.files = 0, this.totalFiles = 0, this.size = 0, this.totalSize = 0, this.name = ''});
+  const MoveProgress({this.files = 0, this.totalFiles = 0, this.work = 0, this.totalWork = 0, this.name = '', this.deleting = false});
 
-  final int files, totalFiles, size, totalSize;
+  final int files, totalFiles;
+
+  /// v4.5.6: what the bar shows: bytes copied, bytes compared and files.
+  final int work, totalWork;
   final String name;
+  final bool deleting;
 
-  double get share => totalSize == 0 ? 0 : (size / totalSize).clamp(0.0, 1.0);
+  double get share => totalWork == 0 ? 0 : (work / totalWork).clamp(0.0, 1.0);
 }
 
 class MoveResult {
@@ -383,7 +391,7 @@ class Mover {
   /// A file that says "stop": the only thing an isolate that never waits can look at.
   String cancelFile = '';
 
-  int _files = 0, _total = 0, _size = 0, _totalSize = 0;
+  int _files = 0, _total = 0, _work = 0, _totalWork = 0, _goal = 0;
   String _name = '';
 
   static Future<Map<int, int>> spaceFor(List<MoveStep> steps) async => {
@@ -438,8 +446,8 @@ class Mover {
   static bool _exists(String path) => FileSystemEntity.typeSync(path, followLinks: false) != FileSystemEntityType.notFound;
 
   void _watch([int more = 0]) {
-    _size += more;
-    report?.call(MoveProgress(files: _files, totalFiles: _total, size: _size, totalSize: _totalSize, name: _name));
+    _work = math.min(_work + more, _goal);
+    report?.call(MoveProgress(files: _files, totalFiles: _total, work: _work, totalWork: _totalWork, name: _name));
     if (cancelFile.isNotEmpty && File(cancelFile).existsSync()) throw const MoveError('cancel');
   }
 
@@ -462,7 +470,7 @@ class Mover {
           for (var i = words << 2; i < n; i++) {
             if (ba[i] != bb[i]) return false;
           }
-          _watch();
+          _watch(n);
         }
       } finally {
         fb.closeSync();
@@ -595,21 +603,24 @@ class Mover {
     } on FileSystemException catch (e) {
       throw MoveError('write', e.path ?? steps.first.dst, e.message); // another program has it open
     }
-    final open = <FileRow>[], room = <int, int>{};
+    final open = <(FileRow, int)>[], room = <int, int>{};
     for (var i = 0; i < steps.length; i++) {
       for (final rel in steps[i].files()) {
         final sig = _signature(_join(steps[i].src, rel));
         if (sig == null || done[(i, rel)] == sig) continue;
-        open.add((i, rel));
+        open.add(((i, rel), sig.$1));
         room[i] = (room[i] ?? 0) + sig.$1;
       }
     }
     _files = 0;
-    _size = 0;
+    _work = 0;
+    _goal = 0;
     _total = open.length;
-    _totalSize = room.values.fold(0, (a, b) => a + b);
+    final passes = compare == 'size' ? 1 : 2; // every byte is written, then read again
+    _totalWork = room.values.fold(0, (a, b) => a + b) * passes + _total * kPerFile;
     if (!last) _space(room);
-    for (final f in open) {
+    for (final (f, bytes) in open) {
+      _goal += bytes * passes + kPerFile;
       try {
         _copy(f, last);
       } on MoveError catch (e) {
@@ -622,6 +633,7 @@ class Mover {
         if (last || !Directory(steps[f.$1].dst).existsSync()) throw MoveError('read', _src(f), e.message);
       }
       _files++;
+      _work = _goal; // also when there was nothing to copy
       _watch();
     }
     if (!last) return;
@@ -685,7 +697,11 @@ class Mover {
   List<String> clean() {
     final left = <String>[];
     if (originals == 'keep') return left;
+    var gone = 0;
     done.forEach((f, sig) {
+      gone++;
+      report?.call(MoveProgress(
+          files: gone, totalFiles: done.length, work: gone, totalWork: done.length, name: f.$2, deleting: true));
       final src = _src(f);
       if (!_exists(src)) return;
       if (_signature(src) != sig || !File(_dst(f)).existsSync()) {
@@ -700,6 +716,7 @@ class Mover {
     });
     for (var i = 0; i < steps.length; i++) {
       _prune([for (final f in done.keys) if (f.$1 == i) _src(f)], steps[i].src);
+      if (steps[i].conflict != kAdopt && !samePath(steps[i].src, steps[i].dst)) _dropEmptyTrees(steps[i]);
     }
     for (var i = 0; i < steps.length; i++) {
       // litter of the old program, then the empty folder
@@ -731,6 +748,34 @@ class Mover {
 }
 
 /// Removes folders that became empty, up to (not including) [top].
+/// v4.5.6: a browser profile has folders that never held a file; they stayed behind as an empty skeleton.
+void _dropEmptyTrees(MoveStep step) {
+  final tops = [
+    if (step.place == kData) for (final d in _dataDirs) _join(step.src, d),
+    if (step.place == kSaves)
+      for (final e in _names(step.src))
+        if (e is Directory && _saveDir.hasMatch(_base(e.path))) e.path,
+  ];
+  for (final top in tops) {
+    if (FileSystemEntity.typeSync(top, followLinks: false) != FileSystemEntityType.directory) continue;
+    final folders = [top];
+    try {
+      for (final e in Directory(top).listSync(recursive: true, followLinks: false)) {
+        if (e is Directory) folders.add(e.path);
+      }
+    } on FileSystemException {
+      continue;
+    }
+    for (final folder in folders..sort((a, b) => b.length.compareTo(a.length))) {
+      try {
+        Directory(folder).deleteSync(); // only works when nothing is in it
+      } on FileSystemException {
+        // something is
+      }
+    }
+  }
+}
+
 void _prune(Iterable<String> files, String top) {
   final folders = <String>{};
   for (final file in files) {

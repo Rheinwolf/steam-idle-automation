@@ -3302,4 +3302,7 @@ const Map<String, String> koTexts = {
   'Spielepakete': '게임 묶음',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam 상점의 모든 번들과 패키지의 가격과 게임 수. 새로고침은 다시 묻기만 하고 아무것도 지우지 않습니다.',
   'die ersten {n} werden gezeigt': '처음 {n}개 표시',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': '복사 및 비교 완료. 이전 파일 삭제 중: {done} / {total}개({percent} %)',
+  'Changelog (alle Versionen)': '변경 기록',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': '이 프로그램의 모든 버전에서 바뀐 내용을 사용 중인 언어로 보여 줍니다. 새 버전이 나오면 백그라운드에서 GitHub에서 불러오며, 인터넷 없이도 바로 표시됩니다.',
 };

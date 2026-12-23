@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
                                 PushButton)
 
-from .. import __version__, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
+from .. import __version__, changelog, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
     update_watch, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
@@ -152,6 +152,9 @@ class Updates(QObject):
             if manual:
                 tell(self.win, self.t("update_failed", error=str(seen)), error=True, title=self.t("update_title"))
             return
+        newest = seen.offer or seen.building
+        changelog.keep_in_background(self.win.settings, newest.version if newest else __version__,
+                                     self.t.language, cfg.CACHE_DIR)
         if seen is self.seen and not manual:        # the door sign says: nothing new
             return
         self.seen, info = seen, seen.offer
@@ -410,7 +413,7 @@ class Updates(QObject):
         except OSError as exc:
             from PySide6.QtWidgets import QMessageBox
             dlog_error("update", f"could not start the new version: {exc}")
-            QMessageBox.warning(None, plain(self.t("update_title")),
+            QMessageBox.warning(self.win, plain(self.t("update_title")),
                                 self.t("update_restart_failed", path=sys.executable, error=str(exc)))
 
     # -- what the window shows ----------------------------------------------------------------------
