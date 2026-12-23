@@ -70,7 +70,7 @@ class RankMixin:
         now = time.time()
         samples = [*self.rank.samples(steam_id), (now, total)]
         the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-        limit, open_hours = rh.outlook(games, set(self.done), s, total)
+        limit, open_hours = rh.outlook(games, set(self.done), getattr(self, "run_settings", s), total)
         return rh.report(total, the_pace, opts, limit, open_hours, self.rank.ladder(steam_id), steam_id)
 
     def ask_ladder(self) -> bool:

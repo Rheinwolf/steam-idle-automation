@@ -155,7 +155,7 @@ class PreviewDialog(ToolDialog):
 
     def __init__(self, win, sel: Selection) -> None:
         super().__init__(win, "list_title", width=860, height=680)
-        t, s = self.t, self.s
+        t, s = self.t, win.engine.run_settings
         endless = t("endless_label")
         whole = endless if is_endless_mode(s) else format_eta_duration(t, sel.estimated_hours(s) * 3600)
         text = BodyLabel(t("list_summary", todo=len(sel.todo), duration=whole, done=len(sel.skipped[SKIP_DONE]),
@@ -181,4 +181,4 @@ def open_preview(win) -> None:
     if engine.games is None:
         tell(win, win.t("stats_empty"), error=True)
         return
-    show(PreviewDialog(win, select_games(engine.games, engine.done, win.settings, random_seed=engine._seed)))
+    show(PreviewDialog(win, select_games(engine.games, engine.done, engine.run_settings, random_seed=engine._seed)))
