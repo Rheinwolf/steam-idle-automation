@@ -17,6 +17,42 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Po swojemu:** co widać, jakie powiadomienia przychodzą, jak często sprawdzać i język można ustawić, z zalecanymi wartościami.
 - **Jeszcze nie wypróbowano na prawdziwym Steam Decku:** testowano z prawdziwą częścią programu na komputer i naśladowanym ekranem Steam. Zgłoś, co na twoim Decku wygląda źle.
 
+## [4.3.1] – 2026-12-23
+
+### Nowość – Powiadomienia push na telefon
+- **Dociera także przy zamkniętej aplikacji:** gra osiągnęła cel, wszystko gotowe, coś się zatrzymało, dodano nowe darmowe pakiety. Wiadomość dociera teraz także poza domem, bez uruchomionej aplikacji w telefonie.
+- **Jak to działa:** Apple nie pozwala na push w aplikacjach zainstalowanych przez Sideloadly, dlatego wiadomości odbiera darmowa aplikacja *ntfy* (iPhone i Android). Włącz, wpisz raz prywatny kanał w ntfy, wyślij test.
+- **Alarm, gdy komputer zamilknie:** jeśli komputer się zawiesi albo straci prąd lub internet, telefon odezwie się po 30 minutach (można zmienić). Alarm czeka na serwerze, a komputer odsuwa go, dopóki działa.
+- **Także z telefonu:** aplikacje mobilne mają nową sekcję, która włącza push, pokazuje i kopiuje kanał oraz wysyła test.
+- **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
+
+## [4.3.0] – 2026-12-23
+
+### Naprawiono – Ikona obok zegara
+- **Ikona obok zegara:** jest teraz widoczna, dopóki program działa. Dotąd pojawiała się tylko przy ukrytym oknie albo gdy X lub przycisk Minimalizuj miał je tam chować. Można to wyłączyć w ustawieniach (`tray_always`).
+- **Wraca sama:** gdy pasek zadań po zalogowaniu nie jest jeszcze gotowy albo uruchamia się ponownie, program sam przywraca ikonę. Jeśli Windows chowa ją za strzałką ^, nowy przycisk otwiera właściwą stronę Windows, bo tylko ty możesz to zmienić.
+
+## [4.2.9] – 2026-12-23
+
+### Naprawiono – Okno wraca takie, jakie było
+- **Po aktualizacji przy zminimalizowanym oknie:** jeśli okno było zminimalizowane podczas instalowania aktualizacji, wracało małe zamiast zmaksymalizowane. Program pamięta teraz, jak okno wyglądało przed zminimalizowaniem.
+
+## [4.2.8] – 2026-12-23
+
+### Nowość – Aktualizacje same się zgłaszają (push)
+- **Powiadomienie zamiast pytania:** nowy wybór w *Ustawienia → Aktualizacje → W trakcie działania*: „Gdy tylko pojawi się wersja (push)”. Program utrzymuje otwarte połączenie z bezpłatną usługą ntfy.sh i dowiaduje się, gdy wersja jest gotowa. Nadal sam sprawdza, pobiera i weryfikuje wszystko na GitHubie, a raz dziennie zagląda tam na wypadek zgubionej wiadomości. Wyłączone, dopóki tego nie wybierzesz, bo ntfy.sh widzi twój adres IP.
+- **Co 5 minut znaczy co 5 minut:** stała godzina z dniem, godziną i minutą zniknęła. Jeśli była wybrana, działa teraz odstęp ustawiony obok.
+- **Tylko to, co ma znaczenie:** klasyczne okno ukrywa opcje aktualizacji, które przy twoim wyborze nic nie dają.
+
+## [4.2.7] – 2026-12-23
+
+### Nowość – Nowe darmowe pakiety na żywo ze Steam
+- **Minuty zamiast następnego wyszukiwania:** Steam prowadzi publiczną listę wszystkiego, co zmienia się w sklepie. Program czyta ją teraz co pięć minut, a nowy darmowy pakiet trafia na początek kolejki w Free Packages, przed tysiące już czekających. Dotąd pojawiał się dopiero po ponownym przeszukaniu całej listy.
+- **Bez logowania:** lista jest czytana anonimowo, bez Twojego konta, nazwy i hasła. Tylko odbieranie wymaga logowania do Steam, tak jak dotąd.
+- **Darmowe, ale jeszcze przed premierą:** takie pakiety są zapamiętywane i dodawane, gdy tylko się ukażą. To, co wydarzyło się przy zamkniętym programie, jest nadrabiane przy następnym uruchomieniu.
+- **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
+- **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nowość – Jedno miejsce dla wszystkich folderów

@@ -94,6 +94,12 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(st["app"], "python")
         self.assertEqual(st["api"], 1)
 
+    def test_push_channel_only_over_an_encrypted_line(self):
+        self.assertEqual(call(self.port, "GET", "/api/v1/push", "ABCD2345")[0], 404)     # a program without push
+        self.bridge.remote_push = lambda encrypted: {"topic": "sia-x" if encrypted else ""}
+        self.assertEqual(call(self.port, "GET", "/api/v1/push")[0], 401)
+        self.assertEqual(call(self.port, "GET", "/api/v1/push", "ABCD2345"), (200, {"topic": ""}))
+
     def test_lockout_after_wrong_codes(self):
         for _ in range(3):
             self.assertEqual(call(self.port, "GET", "/api/v1/status", token="WRONG")[0], 401)

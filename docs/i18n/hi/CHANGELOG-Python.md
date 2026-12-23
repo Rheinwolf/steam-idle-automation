@@ -10,6 +10,37 @@
 
 - **टेस्ट:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
+## [4.3.1] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### ठीक किया गया – विंडो अपने मॉनिटर पर रहती है
+- **मिनिमाइज़ रहते हुए अपडेट के बाद:** छोटी विंडो बाद में मुख्य मॉनिटर पर खुल सकती थी। अब उसे पहले अपनी जगह रखा जाता है और फिर मिनिमाइज़ किया जाता है।
+- **खिसकाई या छिपाई गई:** Win + Shift + तीर कुंजी से दूसरे मॉनिटर पर ले जाई गई मैक्सिमाइज़ विंडो अगली बार वहीं खुलती है, और घड़ी के पास छिपाई गई विंडो अपनी आख़िरी जगह बनाए रखती है।
+- **टेस्ट:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

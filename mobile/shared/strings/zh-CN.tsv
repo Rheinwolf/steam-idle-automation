@@ -172,3 +172,17 @@ ios_reset_design	将外观重置为推荐值
 ios_notify_kinds	通知内容
 ios_preview	预览
 ios_done	完成
+push_title	手机推送
+push_hint	即使手机应用已关闭或你不在家也能收到。消息由免费应用 ntfy 显示，并经过它的服务器；该服务器能读取内容，也能看到这台电脑的互联网地址。
+push_enable	向手机发送消息
+push_topic	私人频道（像密码一样保密）
+push_copy	复制频道
+push_test	发送测试
+push_step1	1. 获取免费应用 ntfy。
+push_step2	2. 复制频道，在 ntfy 中点按 + 并粘贴。
+push_step3	3. 发送测试。
+push_get	获取 ntfy
+push_open	在 ntfy 中打开频道
+push_copied	频道已复制
+push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
+push_twice	为避免重复，本应用针对这台电脑的通知已关闭。

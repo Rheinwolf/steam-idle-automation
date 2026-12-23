@@ -4,6 +4,12 @@
 
 手機 App 與電腦程式使用相同的版本號，並在每個版本中重新建置。此處缺少的版本表示 App 沒有變更。
 
+## [4.3.1] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### 新增 – 支援 Liquid Glass 的原生 iPhone App

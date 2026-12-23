@@ -18,9 +18,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `steam_library` | `steamclient` | `steamclient` = el `steamclient64.dll` de Steam (recomendado); `game` = depuración: el `steam_api64.dll` de un juego, si no el de Steam. El antiguo `auto` pasa a `steamclient` |
 | `check_updates` | sí | `update_mode` = `off`: Buscar versiones nuevas de todos modos y solo avisarme |
 | `update_mode` | `load` | Actualizaciones automáticas: `off` = Desactivadas, `load` = Solo descargar y avisarme cuando la actualización esté lista (recomendado), `auto` = Instalar por sí solo, los juegos en marcha siguen (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Buscar actualizaciones al iniciar el programa / Mientras está en marcha, buscar actualizaciones: `every` = Una y otra vez cada cierto tiempo (recomendado), `clock` = A una hora fija (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Buscar actualizaciones al iniciar el programa / Mientras está en marcha, buscar actualizaciones: `every` = Una y otra vez cada cierto tiempo (recomendado), `push` = En cuanto salga una versión (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Buscar cada (1–999) / Unidad: `minutes` = minutos, `hours` = horas, `days` = días, `weeks` = semanas, `months` = meses (30 días) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Día: `any` = Todos los días, `mon` = lunes, `tue` = martes, `wed` = miércoles, `thu` = jueves, `fri` = viernes, `sat` = sábado, `sun` = domingo / Hora (0 a 23) / Minuto (0 a 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: por seguridad, buscar igualmente cada (horas) / Push: tras el mensaje, esperar un tiempo aleatorio de hasta (segundos) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Buen momento: `unused` = Cuando lleve un rato sin usar este programa (recomendado), `away` = Cuando no haya nadie en el PC (sin ratón ni teclado), `no_games` = Cuando no haya ningún juego en marcha aquí, `start` = Solo justo después de iniciar el programa, `now` = Enseguida, en cuanto se haya descargado / Esperar este tiempo sin uso (minutos) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instalar solo a ciertas horas del día / Desde (hora, 0 a 23) / Hasta (hora, 0 a 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Avisar con esta antelación (segundos, 0 = nunca) / «Más tarde» significa: de nuevo tras (horas) / Decirme después qué se instaló (4.2.0) |
@@ -35,6 +35,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `autostart_delay` | 60 | segundos de espera tras iniciar sesión antes de continuar (0–900); también espera a Steam |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
+| `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |
 | `remember_window` | activado | volver a abrir en el mismo monitor, lugar y tamaño, maximizada/pantalla completa como la última vez |
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
@@ -177,6 +178,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sí | números de idioma de Steam; `any` o `all`, solo con voces completas, conservar títulos sin datos |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sí / 0 | pausar el canje mientras juegas; minutos extra tras cerrar el juego |
 | `free_watch_hours` / `free_watch_claim` | 0 / sí | vigilante |
+| `free_live` / `free_live_minutes` | sí / 5 | leer la lista de cambios de Steam; minutos entre dos lecturas (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | qué pasa al principio / de qué se avisa: `all`, `timed` (solo con fecha de fin), `off` |
+| `free_live_claim` | no | añadir los hallazgos al momento, aunque Free Packages no esté en marcha |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sí / 6 / 30 | recordar los paquetes que aún no han salido; revisarlos cada … horas; olvidar un hallazgo tras … días |
+| `free_live_catalog` | sí | escribir los juegos modificados en el catálogo de Steam (necesita `catalog_cache`) |
 | `pipeline_loop` | sí | bucle continuo: siguientes paquetes tras la espera (los demás pasos de la pipeline se eliminaron en 3.4.8) |
 
 ## Herramientas
@@ -221,6 +227,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_port` | 8765 | puerto |
 | `remote_tls` | sí | cifrado |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovación del certificado |
+| `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `notice` = Eventos de Steam (ofertas, pegatinas, fechas), `offline` = Alarma: el PC ya no responde, `started` = Algo se ha iniciado |
+| `push_topic` | – | Canal privado (mantenlo en secreto como una contraseña) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Servidor ntfy / Token de acceso (opcional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sí | Alarma de desconexión tras (minutos) / Alarma de desconexión solo si hay algo en marcha |
+| `push_names` / `push_pc_name` | sí / no | Mencionar los nombres de los juegos / Mencionar el nombre de este PC |
+| `push_collect_minutes` | 5 | Agrupar juegos terminados durante (minutos, 0 = al momento) |
+| `push_priority` | 3 | Importancia (1 = sin sonido, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | no / 22 / 8 | Horas de silencio: llegan sin sonido / Silencio desde (hora) / Silencio hasta (hora) |
+| `push_alarm_loud` | no | La alarma de desconexión puede sonar incluso entonces |
+| `push_day_max` | 100 | Máximo de mensajes al día |
+| `push_click` | sí | Al tocar un mensaje se abre nuestra app |
 
 ## Asistentes de IA (MCP)
 | Clave | Defecto | Significado |

@@ -290,9 +290,6 @@
       "looking": true,
       "opts": {},
       "off": [
-        "update_check_day",
-        "update_check_hour",
-        "update_check_minute",
         "update_countdown_seconds",
         "update_hours_from",
         "update_hours_on",
@@ -301,6 +298,8 @@
         "update_later_hours",
         "update_min_age_hours",
         "update_min_gap_hours",
+        "update_push_rest_hours",
+        "update_push_spread_seconds",
         "update_quiet_minutes",
         "update_tell_after"
       ]
@@ -311,10 +310,7 @@
         "update_mode": "off"
       },
       "off": [
-        "update_check_day",
         "update_check_every",
-        "update_check_hour",
-        "update_check_minute",
         "update_check_plan",
         "update_check_start",
         "update_check_unit",
@@ -326,6 +322,8 @@
         "update_later_hours",
         "update_min_age_hours",
         "update_min_gap_hours",
+        "update_push_rest_hours",
+        "update_push_spread_seconds",
         "update_quiet_minutes",
         "update_tell_after"
       ]
@@ -334,7 +332,7 @@
       "looking": true,
       "opts": {
         "update_mode": "auto",
-        "update_check_plan": "clock"
+        "update_check_plan": "push"
       },
       "off": [
         "update_check_every",
@@ -351,9 +349,8 @@
         "update_install_when": "now"
       },
       "off": [
-        "update_check_day",
-        "update_check_hour",
-        "update_check_minute",
+        "update_push_rest_hours",
+        "update_push_spread_seconds",
         "update_quiet_minutes"
       ]
     }
@@ -361,27 +358,138 @@
   "free": [
     {
       "why": "not running",
-      "steps": [[0, "", false], [3600, "", false]]
+      "steps": [
+        [
+          0,
+          "",
+          false
+        ],
+        [
+          3600,
+          "",
+          false
+        ]
+      ]
     },
     {
       "why": "the break after Steam's limit is a good moment",
-      "steps": [[0, "busy", true], [60, "rest", false], [61, "rest", false]]
+      "steps": [
+        [
+          0,
+          "busy",
+          true
+        ],
+        [
+          60,
+          "rest",
+          false
+        ],
+        [
+          61,
+          "rest",
+          false
+        ]
+      ]
     },
     {
       "why": "a trial claim during the break does not count",
-      "steps": [[0, "rest", false], [1, "busy", false], [20, "busy", false], [21, "busy", true]]
+      "steps": [
+        [
+          0,
+          "rest",
+          false
+        ],
+        [
+          1,
+          "busy",
+          false
+        ],
+        [
+          20,
+          "busy",
+          false
+        ],
+        [
+          21,
+          "busy",
+          true
+        ]
+      ]
     },
     {
       "why": "no break for ten minutes: the patience ends",
-      "steps": [[0, "busy", true], [599, "busy", true], [600, "busy", false], [700, "busy", false]]
+      "steps": [
+        [
+          0,
+          "busy",
+          true
+        ],
+        [
+          599,
+          "busy",
+          true
+        ],
+        [
+          600,
+          "busy",
+          false
+        ],
+        [
+          700,
+          "busy",
+          false
+        ]
+      ]
     },
     {
       "why": "after a break the patience starts anew",
-      "steps": [[0, "busy", true], [500, "rest", false], [530, "busy", true], [1100, "busy", true], [1130, "busy", false]]
+      "steps": [
+        [
+          0,
+          "busy",
+          true
+        ],
+        [
+          500,
+          "rest",
+          false
+        ],
+        [
+          530,
+          "busy",
+          true
+        ],
+        [
+          1100,
+          "busy",
+          true
+        ],
+        [
+          1130,
+          "busy",
+          false
+        ]
+      ]
     },
     {
       "why": "stopped and started again",
-      "steps": [[0, "rest", false], [1, "", false], [2, "busy", true]]
+      "steps": [
+        [
+          0,
+          "rest",
+          false
+        ],
+        [
+          1,
+          "",
+          false
+        ],
+        [
+          2,
+          "busy",
+          true
+        ]
+      ]
     }
   ],
   "mode": [
@@ -470,74 +578,191 @@
     {
       "last": "2026-12-22T07:15:30",
       "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 3,
-        "update_check_minute": 30
+        "update_check_every": 5,
+        "update_check_unit": "minutes"
       },
-      "want": "2026-12-23T03:30:00"
-    },
-    {
-      "last": "2026-12-22T03:29:59",
-      "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 3,
-        "update_check_minute": 30
-      },
-      "want": "2026-12-22T03:30:00"
-    },
-    {
-      "last": "2026-12-22T03:30:00",
-      "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 3,
-        "update_check_minute": 30
-      },
-      "want": "2026-12-23T03:30:00"
-    },
-    {
-      "last": "2026-12-31T23:00:00",
-      "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 3,
-        "update_check_minute": 30
-      },
-      "want": "2027-01-01T03:30:00"
+      "want": "2026-12-22T07:20:30"
     },
     {
       "last": "2026-12-22T07:15:30",
       "opts": {
         "update_check_plan": "clock",
-        "update_check_hour": 20,
-        "update_check_day": "sun"
+        "update_check_every": 5,
+        "update_check_unit": "minutes",
+        "update_check_hour": 3
       },
-      "want": "2026-12-27T20:00:00"
+      "want": "2026-12-22T07:20:30"
     },
     {
       "last": "2026-12-22T07:15:30",
       "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 20,
-        "update_check_day": "tue"
+        "update_check_plan": "push",
+        "update_check_every": 5,
+        "update_check_unit": "minutes"
       },
-      "want": "2026-12-22T20:00:00"
-    },
-    {
-      "last": "2026-12-22T20:00:00",
-      "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 20,
-        "update_check_day": "tue"
-      },
-      "want": "2026-12-29T20:00:00"
+      "told": true,
+      "want": "2026-12-23T07:15:30"
     },
     {
       "last": "2026-12-22T07:15:30",
       "opts": {
-        "update_check_plan": "clock",
-        "update_check_hour": 0,
-        "update_check_day": "mon"
+        "update_check_plan": "push"
       },
-      "want": "2026-12-28T00:00:00"
+      "want": "2026-12-22T08:15:30"
+    }
+  ],
+  "push": [
+    {
+      "line": "{\"id\":\"a\",\"time\":1797978169,\"event\":\"open\",\"topic\":\"x\"}",
+      "want": [
+        "open",
+        1797978169,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":1797978171,\"expires\":1798021371,\"event\":\"message\",\"topic\":\"x\",\"title\":\"Steam Idle Automation\",\"message\":\"4.2.8\"}",
+      "want": [
+        "message",
+        1797978171,
+        "4.2.8"
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":1797978171,\"event\":\"message\",\"message\":\"4.2.8\\n\"}",
+      "want": [
+        "message",
+        1797978171,
+        "4.2.8"
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"https://example.com/4.2.8\"}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"v4.2.8 is out\"}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"4.2\"}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"99999.0.0\"}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":5}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":null}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "{\"id\":\"a\",\"time\":5,\"event\":\"message\",\"message\":\"٤.٢.٩\"}",
+      "want": [
+        "message",
+        5,
+        ""
+      ]
+    },
+    {
+      "line": "",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "[]",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "5",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "{\"time\":5}",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "{\"event\":\"open\"}",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "{\"event\":\"open\",\"time\":\"5\"}",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "{\"event\":\"open\",\"time\":-1}",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "<html>",
+      "want": [
+        "",
+        0,
+        ""
+      ]
+    },
+    {
+      "line": "{\"event\":\"open\",\"time\":5.5}",
+      "want": [
+        "",
+        0,
+        ""
+      ]
     }
   ]
 }

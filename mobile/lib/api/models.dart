@@ -98,9 +98,24 @@ class Ping {
   /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
   bool can(String action) => capabilities.isEmpty || capabilities.contains('action:$action');
 
+  /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
+  bool get canPush => capabilities.contains('push');
+
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
         app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
+      );
+}
+
+/// Answer of `GET /api/v1/push`. [topic] is empty when the line is not encrypted.
+class PushInfo {
+  const PushInfo({this.enabled = false, this.topic = '', this.server = '', this.subscribe = '', this.state = '', this.error = ''});
+  final bool enabled;
+  final String topic, server, subscribe, state, error;
+
+  factory PushInfo.fromJson(Map<String, dynamic> j) => PushInfo(
+        enabled: _b(j['enabled'], false), topic: _s(j['topic']), server: _s(j['server']),
+        subscribe: _s(j['subscribe']), state: _s(j['state']), error: _s(j['error']),
       );
 }
 

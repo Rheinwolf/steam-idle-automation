@@ -253,6 +253,13 @@ void main() {
       expect(await w.bounds(), [1920, 0, 3840, 2160]);
     });
 
+    test('a minimized window is remembered the way it comes back (v4.2.9)', () {
+      expect(stateToRemember('normal', minimized: true, shown: 'zoomed'), 'zoomed');
+      expect(stateToRemember('normal', minimized: true, shown: 'normal'), 'normal');
+      expect(stateToRemember('normal', minimized: false, shown: 'zoomed'), 'normal');
+      expect(stateToRemember('fullscreen', minimized: true, shown: 'zoomed'), 'fullscreen');
+    });
+
     test('gives up after a few tries instead of looping', () async {
       final w = _FakeWindow(monitors, undoMaximize: 99);
       expect(await placeWindow(w, [2100, 150, 1500, 1050], second, monitors, maximized: true), isFalse);

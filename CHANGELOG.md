@@ -17,6 +17,42 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Your way:** what is shown, which messages come, how often it looks and the language can be set, with recommended values.
 - **Not tried on a real Steam Deck yet:** it was tested against the real PC program part and an imitated Steam screen. Please report what looks wrong on your Deck.
 
+## [4.3.1] – 2026-12-23
+
+### New – Push messages to the phone
+- **Arrives even when the phone app is closed:** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running.
+- **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
+- **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives.
+- **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test.
+- **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+
+## [4.3.0] – 2026-12-23
+
+### Fixed – Icon next to the clock
+- **Icon next to the clock:** it is now there as long as the program runs. Until now it only showed up while the window was hidden or when the X or the minimize button was set to hide it there. You can switch this off in the settings (`tray_always`).
+- **Finds its way back:** if the taskbar is not ready after signing in, or restarts, the program puts the icon back by itself. If Windows hides it behind the ^ arrow, a new button opens the right Windows page, because only you can change that.
+
+## [4.2.9] – 2026-12-23
+
+### Fixed – The window comes back the way it was
+- **After an update while minimized:** if the window was minimized when an update installed itself, it came back small instead of maximized. The program now remembers how the window looked before it was minimized.
+
+## [4.2.8] – 2026-12-23
+
+### Added – Updates are announced (push)
+- **Told instead of asking:** new choice under *Settings → Updates → While it is running*: “As soon as a version comes out (push)”. The program keeps a line open to the free service ntfy.sh and is told once a version is ready. It still looks at GitHub itself, loads and checks everything there, and looks once a day in case a message got lost. It is off until you choose it, because ntfy.sh sees your IP address.
+- **Every 5 minutes means every 5 minutes:** the fixed time with day, hour and minute is gone. If you had chosen it, the interval next to it now applies.
+- **Only what counts:** the classic window hides update options that have no effect with your choice.
+
+## [4.2.7] – 2026-12-23
+
+### New – New free packages live from Steam
+- **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
+- **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.
+- **Free, but not out yet:** such packages are remembered and added once they are released. What was missed while the program was closed is made up for at the next start.
+- **The Steam catalog stays fresh too:** the same list names every game, DLC and demo that has just changed. With the Steam catalog switched on, the program looks them up in the Store and writes the answers straight into the cache: price, discount, release date, reviews, new titles. The regular catalog update stays on for what Steam's list no longer covers.
+- **You decide:** nine options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
+
 ## [4.2.6] – 2026-12-22
 
 ### Added – One place for all folders

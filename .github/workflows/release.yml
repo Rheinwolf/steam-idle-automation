@@ -717,6 +717,37 @@ jobs:
           echo "newest: $newest"
           gh release edit "$newest" --latest
 
+  ring:
+    # v4.2.8: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
+    # goes out; they look at GitHub themselves. If this fails they find it with their daily look.
+    needs: [release, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Wait until everybody can see the release, then ring
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          latest="https://github.com/${GITHUB_REPOSITORY}/releases/latest"
+          for _ in $(seq 20); do
+            seen="$(curl -sS -o /dev/null -w '%{redirect_url}' "$latest" || true)"
+            [ "${seen##*/tag/}" = "v$VERSION" ] && break
+            sleep 15
+          done
+          if [ "${seen##*/tag/}" != "v$VERSION" ]; then
+            echo "::notice::latest is ${seen##*/}, not v$VERSION: nobody is told"
+            exit 0
+          fi
+          sleep 60    # GitHub's list of releases is up to a minute behind
+          for wait in 20 60 120 0; do
+            if curl -fsS -m 20 -H "Title: Steam Idle Automation" -d "$VERSION" https://ntfy.sh/steam-idle-automation-releases-x7q4m2; then
+              exit 0
+            fi
+            sleep "$wait"
+          done
+          echo "::warning::ntfy did not take the message, the programs will find v$VERSION with their daily look"
+
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release

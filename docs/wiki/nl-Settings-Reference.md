@@ -18,9 +18,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | `update_mode` = `off`: Toch naar nieuwe versies zoeken en het alleen melden |
 | `update_mode` | `load` | Automatische updates: `off` = Uit, `load` = Alleen downloaden en melden wanneer de update klaarstaat (aanbevolen), `auto` = Vanzelf installeren, draaiende games gaan door (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Bij het starten naar updates zoeken / Tijdens het draaien naar updates zoeken: `every` = Steeds opnieuw met een tussenpoos (aanbevolen), `clock` = Op een vast tijdstip (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Bij het starten naar updates zoeken / Tijdens het draaien naar updates zoeken: `every` = Steeds opnieuw met een tussenpoos (aanbevolen), `push` = Zodra er een versie uitkomt (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Zoeken elke (1–999) / Eenheid: `minutes` = minuten, `hours` = uren, `days` = dagen, `weeks` = weken, `months` = maanden (30 dagen) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dag: `any` = Elke dag, `mon` = maandag, `tue` = dinsdag, `wed` = woensdag, `thu` = donderdag, `fri` = vrijdag, `sat` = zaterdag, `sun` = zondag / Uur (0 tot 23) / Minuut (0 tot 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: voor de zekerheid toch zoeken elke (uur) / Push: na het bericht een willekeurige tijd wachten, hooguit (seconden) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Goed moment: `unused` = Als ik dit programma een tijdje niet gebruik (aanbevolen), `away` = Als er niemand achter de pc zit (geen muis, geen toetsenbord), `no_games` = Als hier geen game draait, `start` = Alleen direct na het starten van het programma, `now` = Meteen, zodra de update is gedownload / Zo lang zonder gebruik wachten (minuten) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Alleen op bepaalde uren van de dag installeren / Van (uur, 0 tot 23) / Tot (uur, 0 tot 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Zo lang van tevoren melden (seconden, 0 = niet) / “Later” betekent: opnieuw na (uren) / Achteraf melden wat er is geïnstalleerd (4.2.0) |
@@ -35,6 +35,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
+| `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
@@ -177,6 +178,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / uit / aan | Steam-taalnummers; `any` of `all`, alleen met volledige spraak, titels zonder gegevens houden |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | aan / 0 | claimen pauzeren terwijl je speelt; extra minuten na het sluiten van het spel |
 | `free_watch_hours` / `free_watch_claim` | 0 / aan | wachter |
+| `free_live` / `free_live_minutes` | aan / 5 | Steams lijst met wijzigingen lezen; minuten tussen twee keer kijken (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | wat vooraan komt / wat wordt gemeld: `all`, `timed` (alleen met einddatum), `off` |
+| `free_live_claim` | uit | vondsten meteen toevoegen, ook als Free Packages niet loopt |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | aan / 6 / 30 | pakketten onthouden die nog niet uit zijn; elke … uur opnieuw bekijken; een vondst na … dagen vergeten |
+| `free_live_catalog` | aan | gewijzigde games in de Steam-catalogus schrijven (vereist `catalog_cache`) |
 | `pipeline_loop` | aan | doorlopende lus: volgende pakketten na de wachttijd (de andere pipelinestappen zijn in 3.4.8 verwijderd) |
 
 ## Hulpmiddelen
@@ -221,6 +227,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_port` | 8765 | poort |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
+| `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
+| `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy-server / Toegangstoken (optioneel) |
+| `push_offline_minutes` / `push_offline_running` | 30 / aan | Offline-alarm na (minuten) / Offline-alarm alleen als er iets loopt |
+| `push_names` / `push_pc_name` | aan / uit | Namen van spellen noemen / Naam van deze pc noemen |
+| `push_collect_minutes` | 5 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) |
+| `push_priority` | 3 | Belang (1 = zonder geluid, 5 = dringend) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
+| `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
+| `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 
 ## AI-assistenten (MCP)
 | Sleutel | Standaard | Betekenis |
