@@ -96,6 +96,7 @@ A real app instead of the browser page – same features, plus a QR scanner, sev
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
 - **Pair:** on the PC turn on *Settings → Phone remote*, in the app tap *Add PC → Scan QR code*.
+- **Push messages to the phone (4.3.1):** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running. Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
 
 ## 🤖 AI assistants (MCP) (new in 3.5.3)
 
@@ -312,6 +313,19 @@ steam-idle serve playtime
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 | 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
+| 4.2.8 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
+| 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
+| 4.3.0 | The icon next to the clock is there as long as the program runs | ✅ |
+| 4.3.1 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
+| 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
+| 4.3.3 | Playthrough time, Steam Deck and ProtonDB in the store search and the collection rules, templates “Mastered” and “Abandoned” | ✅ |
+| 4.3.4 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
+| 4.3.5 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
+| 4.3.6 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
+| 4.3.7 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
+| 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
+| 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
+| 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
 | 4.4.1 | Year in review: your PC's personnel file with hours, shifts and a letter of reference, only from recorded data | ✅ |
 
 ## For developers

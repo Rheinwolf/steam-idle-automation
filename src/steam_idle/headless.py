@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, other_device, play_detect, play_history, price_target, refund_guard, remote_server, remote_tls,
+               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -37,9 +37,11 @@ from .library import (Game, LibraryError, apply_achievement_progress, detect_loc
                       fetch_achievement_progress, fetch_library, find_steam_folder)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
+from .rank_engine import RankMixin
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
                         is_endless_mode, note_hours, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
+from .tripwire_desk import TripwireDesk
 
 PLAYTIME = "playtime"
 ACHIEVEMENTS = "achievements"
@@ -68,7 +70,7 @@ class Options:
     overrides: dict = dataclasses.field(default_factory=dict)  # settings for this run, never saved
 
 
-class Engine:
+class Engine(RankMixin):
     """Implements ``remote_server.RemoteBridge`` without a window."""
 
     def __init__(self, options: Optional[Options] = None, *, echo: Callable[[str], None] = print,
@@ -95,12 +97,14 @@ class Engine:
         self.steam = steam_state.UNKNOWN
         self.loading = False
         self._seed = random.randrange(1, 2**31)
+        self._rank_init()
         self._session_hours: dict[int, float] = {}  # reached by runs that ended
         self._session_unlocked: dict[int, int] = {}
         self._next_account = 0.0
         self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
         self._session_totals: dict[int, int] = {}
         self._after_load: list[Callable[[list[Game]], None]] = []
+        self.stop_wait = 15.0             # seconds a game may take to end by itself
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
         self._steam_down = False
         self._failed_checks = 0
@@ -132,6 +136,20 @@ class Engine:
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
         self.control: Optional[control.ControlServer] = None
+        self._handing_over = False      # ends for another version that carries on
+        self.phone_push = phone_push.PhonePush(
+            lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
+            lambda: cfg.DATA_DIR)
+        self.tripwire = TripwireDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._tripwire_running,
+            shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
+            restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
+            blocked=lambda: getattr(self, "account_busy", False))
+        self.morning = morning_desk.MorningDesk(
+            lambda: self.settings, lambda: self.t, measure=self._morning_now, log=self.log, busy=lambda: self.loading,
+            changed=lambda: self._emit("morning", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._morning_phone)
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -149,7 +167,9 @@ class Engine:
         self._family_rules(False)
         self._retarget()
         self._next_schedule = 0.0
+        self.tripwire.options_changed()
         self._sync_servers()
+        self.phone_push.options_changed()
 
     def _store(self, **values: Any) -> None:
         """Save single settings without writing this run's overrides into config.json."""
@@ -163,10 +183,15 @@ class Engine:
         except (OSError, RuntimeError) as exc:
             self.log(f"Settings could not be saved: {exc.__class__.__name__}", LVL_WARN)
 
+    def _push_save(self, **values: Any) -> None:
+        self._store(**values)
+        self._sync_secrets()
+
     def _sync_secrets(self) -> None:
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
-                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key])
+                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.push_topic, s.push_token,
+                                  s.ladder_key])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -224,18 +249,41 @@ class Engine:
     def post(self, fn: Callable[[], None]) -> None:
         self.events.put(fn)
 
+    def _tripwire_running(self) -> list[int]:
+        runner = self.runners.get(PLAYTIME)
+        if runner is None or runner.fixed_seconds is not None:      # the Test button is no real run
+            return []
+        return [j.appid for j in runner.snapshot().running if j.state == "running"]
+
+    def _tripwire_restart(self, appids: list[int]) -> int:
+        runner = self.runners.get(PLAYTIME)
+        return runner.restart_games(appids) if runner is not None and not self._holds(PLAYTIME) else 0
+
+    def _phone_note(self, title: str, text: str) -> None:
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.notice(title, text)
+
     def request_stop(self, *_args: Any) -> None:
         """Safe from a signal handler and from any thread."""
         self.stop_event.set()
 
+    def _holds(self, _part: str) -> bool:
+        """A window may keep automatic starts back for a while (v4.4.0)."""
+        return False
+
+    def by_hand(self, part: str) -> None:
+        """Somebody started ``part`` themselves."""
+
     def _shutdown(self) -> None:
         self.log("Stopping: closing the running games cleanly …")
         # The game stop can take some seconds; do both runs at the same time.
-        threads = [threading.Thread(target=r.stop, daemon=True) for r in self.runners.values()]
+        threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
+        threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
         for th in threads:
             th.start()
         for th in threads:
-            th.join(timeout=30)
+            th.join(timeout=self.stop_wait + 15)
         for server in (self._remote, self._ai):
             if server is not None:
                 server.stop()
@@ -253,9 +301,13 @@ class Engine:
         self._check_account(now)
         self._reap()
         self._check_errors(now)
+        self.tripwire.tick(now)
         self._check_schedule(now)
         self._check_own_play(now)
         self._check_other_device(now)
+        self.phone_push.tick(now)
+        self._rank_tick(now)
+        self.morning.tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
         minutes = self.settings.auto_refresh_minutes
@@ -350,6 +402,7 @@ class Engine:
                 self.steam = before
                 return
             self._steam_down = True
+            problems.note(problems.STEAM)
             self.log(steam_state.TEXTS[state] + ". The run waits and carries on when Steam is back.", LVL_WARN)
             self._apply_pauses()
         elif before != state:
@@ -396,6 +449,8 @@ class Engine:
             back = [g for g in self.games or [] if g.name in failed]
             runner.pause()
             runner.enqueue_games(back, force_requeue=True, front=True)
+            if not self._steam_down:
+                problems.note(problems.STEAM)
             self._steam_down = True
             self.steam = steam_state.NOT_RUNNING
             self._next_probe = time.monotonic() + 5.0
@@ -471,6 +526,7 @@ class Engine:
 
     def _load_failed(self, text: str) -> None:
         self.loading = False
+        problems.note(problems.LIBRARY)
         self.log(text, LVL_WARN)
         self._after_load.clear()
         self._next_probe = max(self._next_probe, time.monotonic() + 30.0)
@@ -801,6 +857,13 @@ class Engine:
             elif not want and runner.is_paused:
                 runner.resume()
 
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5); "" = it does not."""
+        if mode not in self.runners:
+            return ""
+        return remote_server.pause_reason(mode, own_play=self._detector.paused, other=self._other_paused(),
+                                          schedule=self._schedule_paused, steam_down=self._steam_down)
+
     def _check_schedule(self, now: float) -> None:
         s = self.settings
         if now < self._next_schedule:
@@ -828,7 +891,7 @@ class Engine:
             if s.schedule_log and not first:
                 self.log(self.t("schedule_log_allowed" if state == "allowed" else "schedule_log_blocked",
                                 mode=name, until=until))
-            if state == "allowed" and opts[mode]["auto_start"] and not active:
+            if state == "allowed" and opts[mode]["auto_start"] and not active and not self._holds(mode):
                 self.log(self.t("schedule_log_autostart", mode=name))
                 self._want.append(mode)
             elif state != "allowed" and opts[mode]["outside"] == "stop" and active and not first:
@@ -910,6 +973,20 @@ class Engine:
                                        ach is not None, self._session_totals, random_seed=self._seed),
                 snap_p, snap_a)
 
+    def _morning_now(self) -> morning_report.Now:
+        """v4.3.9: this moment in numbers, for the good-morning report."""
+        pt_view, ach_view, snap_p, snap_a = self._views()
+        games = morning_desk.games_now(pt_view.rows, ach_view.rows) if self.games is not None else None
+        return morning_report.Now(games, len(snap_p.running) if snap_p else self._handed_over(PLAYTIME),
+                                  len(snap_a.running) if snap_a else self._handed_over(ACHIEVEMENTS),
+                                  sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_WAITING, ROW_OPEN)))
+
+    def _morning_phone(self, title: str, text: str, push: str) -> None:
+        """The own phone app reads the whole report from this PC; ``push`` may pass a foreign server."""
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.send("morning", title, push)
+
     @staticmethod
     def _state(row_state: str) -> str:
         return {ROW_RUNNING: "running", ROW_WAITING: "queued", ROW_OPEN: "queued", ROW_DONE: "done",
@@ -953,16 +1030,17 @@ class Engine:
                 "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
                 "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": slot_share.playtime_slots(s),
-                "standby": bool(snap_p and snap_p.waiting_for_games)},
+                "standby": bool(snap_p and snap_p.waiting_for_games), "paused": self._pause_reason(PLAYTIME)},
             "achievements": {
                 "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),
                 "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total, "eta": eta_a[0],
                 "eta_sub": eta_a[1], "running": snap_a is not None or self._handed_over(ACHIEVEMENTS) > 0, "slots": s.achievements_max_parallel,
-                "standby": bool(snap_a and snap_a.waiting_for_games)},
+                "standby": bool(snap_a and snap_a.waiting_for_games), "paused": self._pause_reason(ACHIEVEMENTS)},
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},
             "active": active,
+            "tripwire": self.tripwire.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
@@ -991,14 +1069,21 @@ class Engine:
     def remote_log(self, n: int) -> list[str]:
         return list(reversed(list(self.lines)[-n:]))
 
+    def remote_push(self, encrypted: bool) -> dict:
+        return self.phone_push.answer(encrypted)
+
     def remote_action(self, action: str, body: dict) -> dict:
         t = self.t
         if self.stop_event.is_set():
             return {"ok": False, "error": "closing"}
+        pushed = self.phone_push.action(action)
+        if pushed is not None:
+            return pushed
         if action in ("playtime_start", "achievements_start"):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:
                 return {"ok": False, "error": "confirm required"}
+            self.by_hand(mode)
             if mode not in self.runners and mode not in self._want:
                 self._want.append(mode)
             return {"ok": True, "message": t("remote_msg_pt_started" if mode == PLAYTIME else "remote_msg_ach_started")}
@@ -1039,6 +1124,7 @@ class Engine:
         if job is not None:
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}
+        self.by_hand(PLAYTIME)
         if appid in self.done:
             self.done.discard(appid)
             cfg.save_done(self.done)

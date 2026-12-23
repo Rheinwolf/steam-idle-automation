@@ -16,6 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
+from .stop_all import PARTS as _STOP_PARTS
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -25,12 +26,12 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -476,7 +477,7 @@ DEFAULT_EXCLUDED = {
 
 
 _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
-                         "tags", "owned")
+                         "deck", "beat", "proton", "tags", "owned")
 
 
 # AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
@@ -510,6 +511,26 @@ class Settings:
     slot_share_return_seconds: float = 30.0
     slot_share_slow_minutes: float = 30.0
     slot_share_slow_max: int = 0
+    # v4.3.8 rank hunter (rank_hunter.DEFAULTS explains every key)
+    rank_card: bool = True
+    rank_goal_mode: str = "list"
+    rank_goals: str = "10000; 20000; 50000; 100000; 250000; 500000; 1000000"
+    rank_step_hours: int = 2000
+    rank_step_rows: int = 5
+    rank_clock: str = "seconds"
+    rank_titles: bool = True
+    rank_pace: str = "auto"
+    rank_window_days: int = 7
+    rank_min_hours: int = 12
+    rank_history_days: int = 0
+    rank_count_free: bool = True
+    rank_count_apps: bool = True
+    rank_count_family: bool = False
+    rank_ladder: bool = False
+    rank_ladder_area: str = "country"
+    rank_ladder_hours: int = 24
+    rank_ladder_rows: int = 5
+    ladder_key: str = ""                   # own Steam Ladder key
     # v4.1.2 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -610,12 +631,11 @@ class Settings:
     update_log_tests: bool = False        # also the lines about new tests
     # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
     update_check_start: bool = True       # update_watch: look right after the start
-    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_check_day: str = "any"         # clock: any | mon ... sun
-    update_check_hour: int = 3
-    update_check_minute: int = 0
+    update_push_rest_hours: int = 24      # v4.2.8, push: look this often anyway
+    update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now
     update_quiet_minutes: int = 5         # unused/away: for this long
@@ -635,8 +655,19 @@ class Settings:
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
+    tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
     remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
     tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
+    # v4.4.0: "Stop everything" / "Stop everything and quit" (stop_all.py)
+    stop_all_buttons: str = "both"        # at the top of the window: "both" | "stop" | "quit" | "none"
+    stop_all_ask: str = "never"           # "never" | "running" | "always"
+    stop_all_parts: list = field(default_factory=lambda: list(_STOP_PARTS))
+    stop_all_hold: str = "manual"         # automatic starts afterwards: "manual" (rest) | "minutes" | "none"
+    stop_all_hold_minutes: int = 60
+    stop_quit_ask: str = "never"
+    stop_quit_wait_seconds: int = 15      # what games get to end cleanly before they are killed
+    stop_quit_resume: bool = True         # the next autostart carries on with what ran
+    stop_quit_server: bool = True         # also ends a server mode that runs on its own
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -753,6 +784,9 @@ class Settings:
     beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
     beat_column: bool = True               # show the times in the library
     beat_cache_days: int = 30              # ask IGDB again after this many days
+    # v4.3.3 ProtonDB ratings (protondb.DEFAULTS)
+    proton_cache_days: int = 30            # ask ProtonDB again after this many days
+    proton_pause_ms: int = 300             # pause between two questions
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
@@ -814,6 +848,44 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.2: buy orders, new prices for own listings, booster packs
+    market_orders_with_prices: bool = False
+    market_order_min_percent: int = 70
+    market_order_levels: int = 1
+    market_reprice_raise: bool = True
+    market_reprice_max_drop: int = 50
+    market_reprice_min_change: int = 1
+    market_reprice_min_days: int = 0
+    market_booster_keep: int = 0
+    market_booster_gems_keep: int = 0
+    market_booster_untradable: bool = False
+    market_booster_max: int = 10
+    # v4.3.4 missing cards at the exchange bot, only shown
+    market_trade_bot: bool = True
+    market_trade_auto: bool = False
+    market_trade_details: bool = True
+    market_trade_hours: int = 6
+    market_trade_filter: str = "all"
+    market_trade_max_missing: int = 0
+    market_trade_max_credits: int = 0
+    # v4.3.6 inventory tab (inventory.DEFAULTS explains every key); it sells by the market rules and these
+    inventory_filter: dict = field(default_factory=dict)
+    inventory_protect: list[str] = field(default_factory=list)      # never sold, never turned into gems
+    inventory_kinds: str = "card,foil,booster,background,emoticon,other"
+    inventory_keep_copies: int = 0
+    inventory_keep_foil: bool = False
+    inventory_min_price: float = 0.03
+    inventory_review_above: float = 2.0
+    inventory_daily_items: int = 0
+    inventory_daily_value: float = 0.0
+    inventory_fresh_hours: int = 6
+    inventory_autoload: bool = True
+    inventory_autoprice: bool = False
+    inventory_skip_games: str = ""
+    inventory_load_pause: float = 3.0
+    inventory_double: str = "market"
+    inventory_columns: list[str] = field(default_factory=lambda: [
+        "name", "game", "kind", "count", "net", "total", "state"])
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -855,6 +927,52 @@ class Settings:
     event_last_days: int = 2               # warn this many days before the end, 0-14
     event_desktop: bool = True             # message on the PC
     event_phone: bool = True               # message on the phone
+    # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
+    push_enabled: bool = False             # off: nothing goes to the ntfy server
+    push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
+    push_topic: str = ""                   # secret channel name, made by itself (stored encrypted)
+    push_token: str = ""                   # access token of an ntfy account, optional (stored encrypted)
+    push_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "notice",
+                                                          "offline"])   # + started
+    push_offline_minutes: int = 30         # alarm when the PC is silent that long, 20-1440
+    push_offline_running: bool = True      # only while a run is active
+    push_names: bool = True                # name the games
+    push_pc_name: bool = False             # name this PC
+    push_collect_minutes: int = 5          # finished games in one message, 0-120
+    push_priority: int = 3                 # 1 (silent) - 5 (urgent); the alarm has at least 4
+    push_quiet: bool = False               # no sound between push_quiet_from and push_quiet_to (hours, 0-23)
+    push_quiet_from: int = 22
+    push_quiet_to: int = 8
+    push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
+    push_day_max: int = 100                # messages per day, 1-1000
+    push_click: bool = True                # a tap opens the phone app of this program
+    # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
+    tripwire: bool = True
+    tripwire_stall: bool = True            # Steam counts no time for a running game
+    tripwire_diff: bool = True             # the app shows other hours than Steam
+    tripwire_minutes: int = 120            # running time without a new minute from Steam, 30-1440
+    tripwire_diff_hours: float = 3.0       # 0.5-100
+    tripwire_check_minutes: int = 10       # 5-120
+    tripwire_confirm: int = 3              # answers in a row before an alarm, 1-20
+    tripwire_learn: bool = True            # wait longer when Steam usually reports later
+    tripwire_repeat_hours: int = 24        # tell the same problem again, 0 = never (0-720)
+    tripwire_recovered: bool = True        # say so when it is fine again
+    tripwire_action: str = "notify"        # notify | restart (start the game again once)
+    tripwire_ignore: list[int] = field(default_factory=list)
+    tripwire_desktop: bool = True
+    tripwire_phone: bool = True
+    # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
+    morning_enabled: bool = True
+    morning_hour: int = 8                  # 0-23
+    morning_minute: int = 0                # 0-59
+    morning_days: list[int] = field(default_factory=lambda: list(range(7)))     # 0 = Monday
+    morning_late_hours: int = 6            # the PC was off: still send it this many hours later, 0-23
+    morning_parts: list[str] = field(default_factory=lambda: ["hours", "games", "free", "ach", "errors", "now", "total", "joke"])
+    morning_top: int = 3                   # names per line, 1-10
+    morning_skip_empty: bool = False       # no message when nothing has happened
+    morning_phone: bool = True             # message on the phone
+    morning_push_names: bool = False       # game names in what passes through the ntfy server
+    morning_desktop: bool = False          # message on the PC
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -910,6 +1028,8 @@ class Settings:
     store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
     store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
     store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_columns_rev: int = 0      # v4.3.3: 1 = the columns were checked for the new default ones
+    store_search_facts_limit: int = 200    # playthrough times / ProtonDB ratings fetched per click at most
     store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
     store_search_live: bool = True         # search while typing
     store_search_delay_ms: int = 400       # pause after the last key before searching
@@ -1033,6 +1153,8 @@ class Settings:
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
     qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
     qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
+    qt_inventory_panel: bool = True         # Inventory: the filter panel is open
+    qt_inventory_open: list[str] = field(default_factory=lambda: ["filter", "rules"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -1221,8 +1343,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
-        from . import beat_times as _bt
-        for key, value in _bt.options_from(settings).items():
+        from . import beat_times as _bt, protondb as _pdb
+        for key, value in {**_bt.options_from(settings), **_pdb.options_from(settings)}.items():
             setattr(settings, key, value)
         settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
         settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
@@ -1249,12 +1371,23 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
+    from . import inventory
+    for key, value in inventory.options_from(settings).items():
+        setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper
+    from . import event_helper, phone_push
+    for key, value in phone_push.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import tripwire
+    for key, value in tripwire.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import morning_report
+    for key, value in morning_report.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
@@ -1285,8 +1418,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    from . import family, licence
-    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items(),
+    settings.ladder_key = str(settings.ladder_key or "").strip()
+    from . import family, licence, rank_hunter, stop_all
+    for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+                       *family.options_from(settings).items(),
                        *licence.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
@@ -1346,6 +1481,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if settings.close_action not in CLOSE_ACTIONS:
         settings.close_action = "ask"
     settings.minimize_to_tray = settings.minimize_to_tray is True
+    settings.tray_always = settings.tray_always is not False
     settings.remember_window = settings.remember_window is not False
     settings.tray_hint_shown = settings.tray_hint_shown is True
     try:

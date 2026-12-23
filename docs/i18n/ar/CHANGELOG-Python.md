@@ -12,6 +12,85 @@
 - **ستة خيارات:** مثل عدد الألعاب في القائمة، أو إخفاء أسماء الألعاب، أو جمل عادية بدل المزاح.
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`)
 
+## [4.4.0] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+
+## [4.3.8] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +26 (`tests/test_rank_hunter.py`)
+
+## [4.3.7] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### إصلاح – قائمة ذاكرات التخزين المؤقت
+- النقر على أسماء الوسوم أو أسماء الورشة في قائمة ذاكرات التخزين المؤقت يعرض من جديد الغرض منها بدلًا من لا شيء.
+- **الاختبارات:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### إصلاح – تبقى النافذة على شاشتها
+- **بعد تحديث والنافذة مصغّرة:** كان يمكن أن تُفتح النافذة الصغيرة بعد ذلك على الشاشة الرئيسية. توضع الآن في مكانها أولًا ثم تُصغَّر.
+- **منقولة أو مخفية:** النافذة المكبّرة التي نُقلت إلى شاشة أخرى بمفاتيح Win + Shift + سهم تُفتح هناك في المرة التالية، والنافذة المخفية بجانب الساعة تحتفظ بآخر مكان لها.
+- **الاختبارات:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **الاختبارات:** +9 (`tests/test_update_auto.py`)
+
 ## [4.2.7] – 2026-12-23
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

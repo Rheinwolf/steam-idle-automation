@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import cache_store, catalog, handoff, price_target
+from steam_idle import cache_store, catalog, handoff, price_target, window_memory
 
 
 class GentleLoadTests(unittest.TestCase):
@@ -159,10 +159,12 @@ class RestartWindowTests(unittest.TestCase):
         app._free_catalog_items = [app_module.FreeItem(appid=1, subid=2, name="One")]
         app._free_scan_complete = True
         batches = []
+        looked = threading.Event()      # the limit only comes once "busy" was seen, also on a slow machine
 
         looked = threading.Event()      # the first batch lasts until the test has seen it at work
 
         def batch(*_a, **_kw):
+            looked.wait(10)
             batches.append(time.time())
             looked.wait(10)
             return app_module.BatchClaimStats(rate_limited=True, rate_limit_reason="limit")
@@ -237,6 +239,67 @@ class RestartWindowTests(unittest.TestCase):
             calls.clear()
             app._apply_zoomed((2000, 100, 1200, 800))
         self.assertEqual(calls[-4:], ["normal", "1200x800+2000+100", "idle", "zoomed"])
+
+    # -- v4.2.9: the update came while the window was minimized --------------------------------
+    MAIN = window_memory.Monitor(0, 0, 3840, 2160, primary=True, name="main")
+    RIGHT = window_memory.Monitor(3840, 103, 2560, 1440, name="right")
+
+    def _save(self, state: str, back=None, spot=None) -> "window_memory.WindowState":
+        app, saved = self.app, []
+        app.settings.remember_window = True
+        app._win_normal, app._win_spot = (4426, 103, 1202, 775), spot
+        with mock.patch.object(app.root, "state", lambda s=None: state), \
+                mock.patch.object(window_memory, "minimized_from_maximized", lambda _r: back), \
+                mock.patch.object(window_memory, "list_monitors", lambda *_a: [self.MAIN, self.RIGHT]), \
+                mock.patch.object(window_memory, "save", lambda _p, st: saved.append(st) or True):
+            app._save_window_state()
+        return saved[0]
+
+    def test_minimized_window_is_remembered_the_way_it_comes_back(self) -> None:
+        self.app._win_shown = "normal"
+        self.assertEqual(self._save("iconic", back=True).state, "zoomed")      # Windows says so
+        self.assertEqual(self._save("iconic", back=False).state, "normal")
+        self.app._win_shown = "zoomed"
+        self.assertEqual(self._save("iconic").state, "zoomed")                 # nobody says: as last seen
+        self.assertEqual(self._save("iconic").monitor, "right")
+
+    def test_maximized_window_moved_to_another_monitor_is_remembered_there(self) -> None:
+        st = self._save("zoomed", spot=(0, 0, 3840, 2100))
+        self.assertEqual((st.monitor, st.x, st.y, st.w, st.h), ("main", 586, 0, 1202, 775))
+        self.assertEqual(self._save("zoomed", spot=(3840, 103, 2560, 1400)).monitor, "right")
+
+    def test_small_window_is_moved_before_it_can_be_minimized(self) -> None:
+        app, order = self.app, []
+        app.settings.remember_window = True
+        saved = window_memory.WindowState(4426, 103, 1202, 775, "normal", "right", [3840, 103, 2560, 1440])
+        with mock.patch.object(window_memory, "load", lambda _p: saved), \
+                mock.patch.object(window_memory, "list_monitors", lambda *_a: [self.MAIN, self.RIGHT]), \
+                mock.patch.object(app.root, "geometry", lambda g=None: order.append(g)), \
+                mock.patch.object(app.root, "after", lambda ms, f=None, *a: order.append((ms, f))):
+            app._window_init()
+        self.assertEqual(order, ["1202x775+4426+103", (50, app.root.update_idletasks)])
+
+    def test_hiding_next_to_the_clock_saves_the_place_first(self) -> None:
+        app, seen = self.app, []
+        with mock.patch.object(app, "_save_window_state", lambda: seen.append(app._in_tray)), \
+                mock.patch.object(app, "_tray_sync", lambda: None):
+            app._tray_icon = None
+            self.assertFalse(app._hide_to_tray())
+        self.assertEqual(seen, [False])
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows only")
+    def test_real_windows_window_minimized_while_maximized(self) -> None:  # pragma: no cover - Windows CI
+        app = self.app
+        app.settings.remember_window = True
+        for state in ("zoomed", "normal"):
+            app.root.deiconify()
+            app.root.state(state)
+            app.root.update()
+            app.root.iconify()
+            app.root.update()
+            self.assertEqual(app.root.state(), "iconic")
+            self.assertEqual(window_memory.minimized_from_maximized(app.root), state == "zoomed")
+            self.assertEqual(app._window_state_name(), state)
 
 
 if __name__ == "__main__":

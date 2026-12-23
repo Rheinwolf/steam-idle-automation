@@ -59,11 +59,28 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Spielen auf einem anderen Gerät** (3.9.5): Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft, und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
 - **Rechtsklick** auf ein Spiel: nur dieses starten, überspringen, Store-Seite öffnen, AppID kopieren, eigenen Preis festlegen.
 
+## Stolperdraht: Spielzeit überwachen (4.3.7)
+
+- **Merkt es selbst:** Alle 10 Minuten fragt die App Steam nach dessen eigenen Stunden. Sie meldet sich, wenn trotz laufender Spiele zwei Stunden lang nichts dazukommt, wenn einzelne Spiele leer ausgehen oder wenn App und Steam mehr als 3 Stunden auseinanderliegen. Die Meldung kommt ins Protokoll, auf den PC und aufs Handy, danach folgt die Entwarnung.
+- **Kaum Fehlalarme:** Steam meldet oft verspätet. Deshalb zählt nur echte Laufzeit, eine Meldung braucht mehrere auffällige Prüfungen in Folge, nach einer Pause, einem schlafenden PC oder ausbleibenden Antworten von Steam beginnt das Warten neu, und die App lernt, wie spät Steam sonst dran ist.
+- **Deine Wahl:** Alle Grenzen stehen in den Einstellungen unter „Stolperdraht“. Auf Wunsch startet die App ein stummes Spiel einmal neu. Nötig ist der Steam-Web-API-Schlüssel; geliehene Familienspiele lassen sich nicht prüfen.
+
 ## Schutz
 
 - **Rückerstattungs-Schutz** (3.0.6): Spiele, die vor weniger als 14 Tagen gekauft **und** weniger als 2 Stunden gespielt wurden, bleiben unangetastet – Idlen kostet dich nie dein Rückgaberecht.
 - **Ausschlussliste:** Anti-Cheat-Spiele werden nie gestartet.
 - Steam erlaubt 32 Spiele gleichzeitig pro Konto; das Programm geht nie darüber.
+
+## Ein Knopf stoppt alles (4.4.0)
+
+- **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
+- **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
+- **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
+
+## 🏆 Ranglisten-Jäger (4.3.8)
+
+- **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
+- **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
 
 ## Geschätzte Zeit (ETA)
 

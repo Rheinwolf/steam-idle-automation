@@ -113,6 +113,9 @@ jobs:
         # The newest plugin file goes into every release by itself, with its own link in the notes.
         run: python3 packaging/gen_mcp_files.py --mcpb
 
+      - name: Steam Deck plugin (Decky, v4.3.5)
+        run: python3 packaging/steam_deck.py
+
       - name: Build release notes (packaging/release_notes.py)
         env:
           V: ${{ steps.v.outputs.version }}
@@ -128,11 +131,11 @@ jobs:
           tag="v${{ steps.v.outputs.version }}"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists – uploading the ZIP again."
-            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb --clobber
+            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
           else
             # v4.1.4: "pre-release" until the Windows files are attached (job "publish"). The programs only
             # ask for the latest finished release, so nobody is offered an update without a file.
-            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
+            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip \
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 
@@ -713,6 +716,37 @@ jobs:
           newest="$(bash packaging/newest_release.sh "$TAG")"
           echo "newest: $newest"
           gh release edit "$newest" --latest
+
+  ring:
+    # v4.2.8: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
+    # goes out; they look at GitHub themselves. If this fails they find it with their daily look.
+    needs: [release, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Wait until everybody can see the release, then ring
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          latest="https://github.com/${GITHUB_REPOSITORY}/releases/latest"
+          for _ in $(seq 20); do
+            seen="$(curl -sS -o /dev/null -w '%{redirect_url}' "$latest" || true)"
+            [ "${seen##*/tag/}" = "v$VERSION" ] && break
+            sleep 15
+          done
+          if [ "${seen##*/tag/}" != "v$VERSION" ]; then
+            echo "::notice::latest is ${seen##*/}, not v$VERSION: nobody is told"
+            exit 0
+          fi
+          sleep 60    # GitHub's list of releases is up to a minute behind
+          for wait in 20 60 120 0; do
+            if curl -fsS -m 20 -H "Title: Steam Idle Automation" -d "$VERSION" https://ntfy.sh/steam-idle-automation-releases-x7q4m2; then
+              exit 0
+            fi
+            sleep "$wait"
+          done
+          echo "::warning::ntfy did not take the message, the programs will find v$VERSION with their daily look"
 
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})

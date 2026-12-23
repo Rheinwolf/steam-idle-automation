@@ -172,3 +172,17 @@ ios_reset_design	Przywróć zalecany wygląd
 ios_notify_kinds	O czym powiadamiać
 ios_preview	Podgląd
 ios_done	Gotowe
+push_title	Push na telefon
+push_hint	Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
+push_enable	Wysyłaj wiadomości na telefon
+push_topic	Prywatny kanał (trzymaj w tajemnicy jak hasło)
+push_copy	Kopiuj kanał
+push_test	Wyślij test
+push_step1	1. Pobierz darmową aplikację ntfy.
+push_step2	2. Skopiuj kanał, dotknij + w ntfy i wklej go.
+push_step3	3. Wyślij test.
+push_get	Pobierz ntfy
+push_open	Otwórz kanał w ntfy
+push_copied	Kanał skopiowany
+push_plain	Kanał jest tajny i widoczny tylko przez szyfrowane połączenie. Włącz szyfrowanie na komputerze albo odczytaj go tam.
+push_twice	Własne powiadomienia tej aplikacji dla tego komputera zostały wyłączone, aby nic nie przychodziło podwójnie.

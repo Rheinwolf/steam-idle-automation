@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'card_farming.dart';
+import 'inventory.dart' show kInventoryDefaults;
+import 'inventory.dart' as inv show inventoryOptions;
 import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -12,7 +14,9 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
+import 'protondb.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
@@ -20,6 +24,7 @@ import 'account_switch.dart';
 import 'event_helper.dart';
 import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
+import 'morning_report.dart';
 import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
@@ -27,7 +32,10 @@ import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
+import 'rank_hunter.dart';
 import 'slot_share.dart';
+import 'stop_all.dart';
+import 'tripwire.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
@@ -57,6 +65,7 @@ class AppConfig {
     this.autostartDelay = 60,
     this.closeAction = 'ask',
     this.minimizeToTray = false,
+    this.trayAlways = true,
     this.rememberWindow = true,
     // Phone remote
     this.remoteEnabled = false,
@@ -104,8 +113,11 @@ class AppConfig {
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
+    this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.tripwire = kTripDefaults,
+    this.stopOptions = kStopDefaults,
     this.familyOptions = kFamilyDefaults,
     this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
@@ -113,6 +125,8 @@ class AppConfig {
     this.storePicturePlace = '',
     this.updateOptions = kUpdateDefaults,
     this.sgdbKey = '',
+    this.rankOptions = kRankDefaults,
+    this.ladderKey = '',
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -148,6 +162,7 @@ class AppConfig {
     this.cardsWarmupHours = 0,
     this.cardsWarmupParallel = 20,
     this.marketOptions = kMarketDefaults,
+    this.inventoryOptions = kInventoryDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -158,6 +173,8 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.morning,
+    this.push = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -265,6 +282,9 @@ class AppConfig {
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
 
+  /// v4.3.0: the icon next to the clock is there as long as the program runs (`tray_always`).
+  final bool trayAlways;
+
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
   final bool rememberWindow;
 
@@ -332,10 +352,19 @@ class AppConfig {
   /// v4.0.7: playthrough time as target and column (`beat_*`).
   final Map<String, Object> beatOptions;
 
+  /// v4.3.3: ProtonDB ratings (`proton_*`, see protondb.dart).
+  final Map<String, int> protonOptions;
+
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.4.0: "Stop everything" (`stop_all_*`, `stop_quit_*`, see stop_all.dart).
+  final Map<String, Object> stopOptions;
+
+  /// v4.3.7: the tripwire for the playtime (see tripwire.dart; same keys as Python).
+  final Map<String, Object> tripwire;
 
   /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
   final Map<String, Object> familyOptions;
@@ -353,6 +382,10 @@ class AppConfig {
   /// v4.1.4: updates and their change log (`update_*` keys, see updater.dart).
   final Map<String, Object> updateOptions;
   final String sgdbKey;
+
+  /// v4.3.8: rank hunter (`rank_*` keys, see rank_hunter.dart) and the own Steam Ladder key.
+  final Map<String, Object> rankOptions;
+  final String ladderKey;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -424,6 +457,7 @@ class AppConfig {
   final double cardsWarmupHours;
   final int cardsWarmupParallel;
   final Map<String, Object> marketOptions;
+  final Map<String, Object> inventoryOptions; // v4.3.6
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -444,6 +478,13 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
+  final MrOptions? morning;
+
+  /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
+  final Map<String, dynamic> push;
+
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -629,6 +670,7 @@ class ConfigStore {
     'claimed_free.json',
     'free_cache.json',
     'eta_stats.json',
+    'rank_hunter.json',
   ];
 
   /// Test hook: pretend the pointer file lives here.
@@ -820,6 +862,7 @@ class ConfigStore {
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             closeAction: const ['ask', 'tray', 'quit'].contains(raw['close_action']) ? raw['close_action'] as String : 'ask',
             minimizeToTray: raw['minimize_to_tray'] == true,
+            trayAlways: raw['tray_always'] != false,
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
@@ -866,8 +909,11 @@ class ConfigStore {
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
+            protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            tripwire: normalizeTripwire(raw),
+            stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),
             licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),
@@ -875,6 +921,8 @@ class ConfigStore {
             storePicturePlace: '${raw['spic_place'] ?? ''}'.trim(),
             updateOptions: AppUpdater.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
+            rankOptions: normalizeRank(raw),
+            ladderKey: '${raw['ladder_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
@@ -909,6 +957,7 @@ class ConfigStore {
             cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
             cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
             marketOptions: marketOptions(raw),
+            inventoryOptions: inv.inventoryOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,
@@ -919,6 +968,8 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            morning: MrOptions.fromConfig(raw),
+            push: pushOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

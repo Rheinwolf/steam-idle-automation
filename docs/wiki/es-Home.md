@@ -17,6 +17,7 @@ Piensa en un suplente educado: ocupa el asiento del juego para que el reloj siga
 | reclamar juegos y licencias gratis | [Free Packages](es-Free-Packages) |
 | usar cromos, lista de deseados, claves, partidas guardadas, espacio en disco … | [Herramientas extra](es-Extra-Tools) |
 | controlar el PC desde el móvil | [Mando desde el móvil](es-Phone-Remote) |
+| ver el estado del idle en mi Steam Deck | [Steam Deck](es-Phone-Remote#steam-deck-435) |
 | preguntar o controlar el programa desde una app de IA (Claude, ChatGPT …) | [Asistentes de IA (MCP)](es-AI-Assistants) |
 | usar comandos o ejecutarlo sin ventana en un servidor | [Línea de comandos y modo servidor](es-Command-Line-and-Server) |
 | consultar un ajuste | [Referencia de ajustes](es-Settings-Reference) |

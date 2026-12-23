@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, idle_review, other_device, play_detect
-from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, idle_review, play_detect
+from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -251,6 +251,18 @@ def _spic_hours(s: Settings) -> bool:
     return s.spic_when == "window"
 
 
+def _push_alarm(s: Settings) -> bool:
+    return s.push_enabled and "offline" in s.push_tell
+
+
+def _steps(s: Settings) -> bool:
+    return s.rank_goal_mode == "step"
+
+
+def _measured(s: Settings) -> bool:
+    return s.rank_pace in ("auto", "measured")
+
+
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
 
@@ -266,6 +278,10 @@ def _pace(key: str, label: str, low: float, high: float, step: float = 1, **kw) 
 def _extra(key: str, label: str, step: float = 1) -> Field:
     low, high = ax.LIMITS[key]
     return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
+
+
+def _rank(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *rh.LIMITS[key], step, **kw)
 
 
 def _share(key: str, label: str, step: float = 1) -> Field:
@@ -323,6 +339,25 @@ GROUPS: tuple[Group, ...] = (
             Part("account_backups", ("acc_open_backups",)),
         ), advanced=True),
     )),
+    Group("tripwire", "tw_title", "RINGER", (
+        Section(items=(
+            switch("tripwire", "tw_on"),
+            switch("tripwire_stall", "tw_stall", needs=on("tripwire")),
+            switch("tripwire_diff", "tw_diff", needs=on("tripwire")),
+            Part("tripwire", ("tw_check",)),
+        )),
+        Section(advanced=True, items=(
+            *(number(key, low, high, 0.5 if isinstance(default, float) else 1, key.replace("tripwire_", "tw_"),
+                     digits=1 if isinstance(default, float) else 0, needs=on("tripwire"))
+              for key, (default, low, high) in tripwire.LIMITS.items()),
+            choice("tripwire_action", _pairs("tw_action_", tripwire.ACTIONS), "tw_action", needs=on("tripwire_stall")),
+            Field("tripwire_ignore", IDS, "tw_ignore", clean=tripwire.parse_ids, needs=on("tripwire")),
+            switch("tripwire_learn", "tw_learn", needs=on("tripwire")),
+            switch("tripwire_recovered", "tw_recovered", needs=on("tripwire")),
+            switch("tripwire_desktop", "ev_desktop", needs=on("tripwire")),
+            switch("tripwire_phone", "ev_phone", needs=on("tripwire")),
+        )),
+    ), hint="tw_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -343,6 +378,24 @@ GROUPS: tuple[Group, ...] = (
               for key in ("event_days_before", "event_last_days")),
             switch("event_desktop", "ev_desktop"),
             switch("event_phone", "ev_phone"),
+        ), advanced=True),
+    )),
+    Group("morning", "mr_title", "MAIL", (
+        Section(items=(
+            switch("morning_enabled", "mr_enabled"),
+            *(number(key, *morning_report.LIMITS[key][1:], label=key.replace("morning_", "mr_"), needs=on("morning_enabled"))
+              for key in ("morning_hour", "morning_minute")),
+            Part("morning", ("mr_preview",)),
+        ), hint="mr_hint"),
+        Section(items=(
+            Field("morning_parts", MULTI, "mr_parts", choices=_pairs("mr_part_", morning_report.PARTS)),
+            number("morning_top", *morning_report.LIMITS["morning_top"][1:], label="mr_top"),
+            Field("morning_days", MULTI, "mr_days", choices=tuple((d, f"mr_day_{d}") for d in morning_report.DAYS)),
+            number("morning_late_hours", *morning_report.LIMITS["morning_late_hours"][1:], label="mr_late_hours"),
+            switch("morning_skip_empty", "mr_skip_empty"),
+            switch("morning_phone", "mr_phone"),
+            switch("morning_push_names", "mr_push_names", needs=on("morning_phone")),
+            switch("morning_desktop", "mr_desktop"),
         ), advanced=True),
     )),
     Group("run", "view_playtime", "PLAY", (
@@ -486,6 +539,34 @@ GROUPS: tuple[Group, ...] = (
             _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
     )),
+    Group("rank", "rk_title", "MARKET", (
+        Section(items=(
+            switch("rank_card"),
+            switch("rank_titles"),
+            choice("rank_goal_mode", _pairs("rank_goal_mode_", rh.GOAL_MODES)),
+            _rank("rank_step_hours", 500, needs=_steps),
+            _rank("rank_step_rows", needs=_steps),
+            Field("rank_goals", TEXT, hint="rk_goals_hint", clean=str.strip, check=rh.goals_ok),
+            choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
+            choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
+        )),
+        *((Section("rk_section_ladder", (
+            switch("rank_ladder"),
+            Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
+            Part("rank_key", ("rk_key_btn",)),
+            choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
+        ), "rk_ladder_hint"),) if rh.LADDER_READY else ()),
+        Section(advanced=True, items=(
+            _rank("rank_window_days", needs=_measured),
+            _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
+            _rank("rank_history_days", 30, hint="rk_history_hint"),
+            switch("rank_count_free"),
+            switch("rank_count_apps"),
+            switch("rank_count_family"),
+            *((_rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+               _rank("rank_ladder_rows", needs=on("rank_ladder"))) if rh.LADDER_READY else ()),
+        )),
+    )),
     Group("library", "group_library", "LIBRARY", (
         Section(items=(
             Field("extra_appids", IDS, hint="hint_extra_appids", clean=cfg.parse_excluded),
@@ -536,6 +617,8 @@ GROUPS: tuple[Group, ...] = (
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
             switch("remember_window"),
+            switch("tray_always", hint="tray_always_hint"),
+            Part("tray_icon", ("tray_taskbar_btn",)),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),
@@ -543,6 +626,20 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
+            choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
+            number("stop_all_hold_minutes", *stop_all.LIMITS["stop_all_hold_minutes"], 5, "stopall_hold_time",
+                   when=lambda s: s.stop_all_hold == "minutes"),
+        ), "stopall_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_ask_label"),
+            Field("stop_all_parts", MULTI, "stopall_parts", choices=_pairs("stopall_part_", stop_all.PARTS)),
+            choice("stop_quit_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_quit_ask_label"),
+            number("stop_quit_wait_seconds", *stop_all.LIMITS["stop_quit_wait_seconds"], 5, "stopall_wait"),
+            switch("stop_quit_resume", "stopall_quit_resume"),
+            switch("stop_quit_server", "stopall_quit_server"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
@@ -567,13 +664,11 @@ GROUPS: tuple[Group, ...] = (
             switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
             switch("update_check_start", needs=_fits("update_check_start")),
-            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), hint="update_check_plan_hint",
+                   needs=_fits("update_check_plan")),
             number("update_check_every", *updater.LIMITS["update_check_every"], when=_fits("update_check_every")),
             choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
                    when=_fits("update_check_unit")),
-            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), when=_fits("update_check_day")),
-            number("update_check_hour", *updater.LIMITS["update_check_hour"], when=_fits("update_check_hour")),
-            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, when=_fits("update_check_minute")),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
@@ -591,6 +686,9 @@ GROUPS: tuple[Group, ...] = (
             switch("update_tell_after", needs=_fits("update_tell_after")),
         ), advanced=True),
         Section(items=(
+            number("update_push_rest_hours", *updater.LIMITS["update_push_rest_hours"], when=_fits("update_push_rest_hours")),
+            number("update_push_spread_seconds", *updater.LIMITS["update_push_spread_seconds"], step=5,
+                   when=_fits("update_push_spread_seconds")),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),
@@ -680,6 +778,34 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
             choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
+        ), advanced=True),
+    )),
+    Group("push", "pp_title", "MESSAGE", (
+        Section(items=(
+            switch("push_enabled", "pp_enable"),
+            Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
+            Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),
+        ), hint="pp_hint"),
+        Section(items=(
+            number("push_offline_minutes", *phone_push.LIMITS["push_offline_minutes"][1:], 10, "pp_offline_minutes",
+                   needs=_push_alarm),
+            switch("push_offline_running", "pp_offline_running", needs=_push_alarm),
+            number("push_collect_minutes", *phone_push.LIMITS["push_collect_minutes"][1:], 1, "pp_collect",
+                   needs=on("push_enabled")),
+            number("push_priority", *phone_push.LIMITS["push_priority"][1:], 1, "pp_priority", needs=on("push_enabled")),
+            switch("push_quiet", "pp_quiet", needs=on("push_enabled")),
+            *(number(key, 0, 23, 1, key.replace("push_", "pp_"), when=on("push_quiet"), needs=on("push_enabled"))
+              for key in ("push_quiet_from", "push_quiet_to")),
+            switch("push_alarm_loud", "pp_alarm_loud", when=on("push_quiet"), needs=_push_alarm),
+            switch("push_names", "pp_names", needs=on("push_enabled")),
+            switch("push_pc_name", "pp_pc_name", needs=on("push_enabled")),
+            number("push_day_max", *phone_push.LIMITS["push_day_max"][1:], 10, "pp_day_max", needs=on("push_enabled")),
+            switch("push_click", "pp_click", needs=on("push_enabled")),
+            Field("push_topic", TEXT, "pp_topic", clean=str.strip,
+                  check=lambda x: not x.strip() or phone_push.valid_topic(x)),
+            Field("push_server", TEXT, "pp_server", clean=phone_push.clean_server,
+                  check=lambda x: bool(phone_push.clean_server(x))),
+            Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
     Group("ai", "ai_group", "ROBOT", (
@@ -780,10 +906,10 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
-    ("set_area_access", ("remote", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "ai", "cli")),
 )
 
 

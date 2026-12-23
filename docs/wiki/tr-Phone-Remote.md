@@ -60,6 +60,44 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Ayarlar → Tasarım** görünümü (otomatik, Liquid Glass, buzlu cam, düz kartlar), şeffaf ya da normal camı, vurgu rengini, arka planı (kutup ışığı, geçiş, oyun kapağı, düz), koyu/açık modu ve titreşimi seçer. **Gelişmiş** köşe yarıçapını, boşluğu, birleşmeyi, sekme ve durum çubuğunu (iOS 26), kapakları, halka ya da çubuğu, yenilemeyi, günlük boyutunu ve *durdurmadan önce sor*u açar. Önerilen değerler işaretlidir.
 - Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`).
 
+## Telefona anlık bildirim (4.3.1)
+
+Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
+
+1. Telefona ücretsiz ntfy uygulamasını kurun (App Store veya Google Play).
+2. Orada + simgesine dokunup aşağıdaki kanal adını girin.
+3. Bir deneme gönderin.
+
+- **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
+- **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar.
+- **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
+- **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+- ntfy.sh, internet adresi ve gün başına sınırlı sayıda iletiye izin verir. VPN arkasında bunu yabancılarla paylaşırsınız. Ücretsiz bir ntfy hesabı ve anahtarıyla kendi hakkınız olur.
+
+## Günaydın raporu (4.3.9)
+
+Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar. Yabancı bir push sunucusundan geçenler, orada oyun adlarına izin vermediğin sürece yalnızca sayı içerir.
+
+- **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
+- **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
+- **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
+- **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
+## Steam Deck (4.3.5)
+
+[Decky Loader](https://decky.xyz/) için bir eklenti, idle durumunu Oyun Modunda gösterir. Deck yalnızca bakar ve komut verir; idle hâlâ bilgisayarda çalışır.
+
+1. **Decky'yi edin:** henüz yoksa Decky Loader'ı Masaüstü Modunda kur.
+2. **Eklentiyi indir:** yine Masaüstü Modunda, sürümden `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` dosyasını indir. Arşivi açma.
+3. **Kur:** Oyun Moduna dön, **…** düğmesi → Decky (fiş simgesi) → dişli. Genel ayarlarda geliştirici modunu aç, sonra *Developer → Install Plugin from ZIP File → Browse*.
+4. **Eşleştir:** bilgisayarda telefon kumandasını aç. Eklentide *Ev ağında ara* seçeneğini kullan ya da adresi yaz, parmak izini bilgisayardakiyle karşılaştır ve 8 karakterlik kodu yaz.
+
+- **Gösterir:** ilerleme ve kalan süreyle oynama süresi, başarımlar ve ücretsiz paketler, çalışan oyunlar ve duraklatma nedeni. Simgedeki nokta her şeyi bir bakışta anlatır: yeşil = çalışıyor, sarı = bekliyor, gri = kapalı, kırmızı = bilgisayara ulaşılamıyor.
+- **Bildirimler:** hedefe ulaşıldı, her şey bitti, paketler eklendi, durduruldu; fazlası *Ayarlar*'da, diğer seçenekler *Gelişmiş* altında.
+- **Güvenlik:** telefon uygulamasıyla aynı şifreleme, sertifika denetimi ve tek kullanımlık kodlar. Eşleştirme, Deck'te yalnızca Deck kullanıcısının okuyabildiği bir dosyada durur; dosyanın kendisi şifreli değildir. Bilgisayarda *Yeni kod* ya da yeni bir parola, kaybolan Deck'i dışarıda bırakır.
+- **Güncellemeler:** Decky, ZIP'ten kurulan eklentileri kendiliğinden güncellemez. Yeni ZIP'i aynı şekilde kur; eşleştirme kalır.
+- **Dürüstçe:** şimdiye kadar gerçek bir Steam Deck olmadan test edildi. Kontrolcüyle kullanım, ekran klavyesi ve uyku modu sürpriz çıkması en olası yerlerdir.
+
 ## Yolda
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.

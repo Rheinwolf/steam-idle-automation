@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import autostart, control, handoff
+from . import autostart, control, handoff, stop_all
 from .cleanup import steam_is_running
 from .debug_log import LVL_WARN, dlog_info, dlog_warn
 from .remote_server import UiThreadBridge
@@ -25,6 +25,7 @@ RUNNER_MODES = {"playtime": MODE_IDLE, "achievements": MODE_ACHIEVEMENTS}
 
 class LifecycleMixin:
     def _lifecycle_init(self) -> None:
+        self.hold = stop_all.Hold()         # after "Stop everything", see engine_stop
         self._resume: list[str] = []        # modes to carry on with once Steam is there
         self._resume_since = 0.0
         self._resume_next = 0.0
@@ -70,6 +71,7 @@ class LifecycleMixin:
 
     def hand_over(self) -> tuple[list[handoff.HandoffJob], list[str]]:
         """Let go of the running games without stopping them, then end this engine."""
+        self._handing_over = True
         self.free_left = self.free.baton()
         jobs: list[handoff.HandoffJob] = []
         modes = [m for m in (*self._want, *self._resume) if m in MODES]
@@ -108,6 +110,7 @@ class LifecycleMixin:
         dlog_info("update", f"after update: {len(kept)}/{len(baton.jobs)} worker(s) claimed, modes={baton.modes}")
         if kept:
             self.log(self.t("update_games_kept", count=len(kept)))
+        self.hold.restore(baton.extra.get("stop_hold"), time.monotonic())     # what was stopped stays stopped
         self.resume(baton.modes)
         note = handoff.read_free_note(baton.extra)
         if note is not None:

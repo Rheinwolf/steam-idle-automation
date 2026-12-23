@@ -291,6 +291,7 @@ class ClassicWindowTest(unittest.TestCase):
         app._ff_load_missing = lambda: None
         app._ff_playing_now = lambda: False
         app.pipeline_active = app._account_busy = False
+        app._stop_holds = lambda _part: False
         app._run_free_watch = lambda found: app.claims.append([i.subid for i in found])
         return app
 

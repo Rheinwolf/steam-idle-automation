@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import ttk
 from typing import Callable, Optional
@@ -44,7 +45,9 @@ class AutoUpdateMixin:
         self._auto.see(front)
         idle = not (self._update_applying or self._update_downloading or getattr(self, "_update_checking", False))
         opts = update_tools.options(s)
-        if idle and update_auto.looks(s) and self._watch.due(opts):
+        looking = update_auto.looks(s)
+        self._watch.listen(opts, looking)
+        if idle and looking and self._watch.due(opts):
             self.on_check_updates(manual=False)
             return
         ready = self._update_ready
@@ -88,7 +91,7 @@ class AutoUpdateMixin:
     def _tied_up(self) -> bool:
         """Something runs that a new version could not carry on with, or that needs a moment to come to a break."""
         free = "" if not self.pipeline_active else update_auto.FREE_REST if self._free_rest else update_auto.FREE_BUSY
-        return bool(self._auto.free_blocks(free) or self._account_busy or self.card_farmer is not None or self._login_active
+        return bool(self._stop_quitting or self._auto.free_blocks(free) or self._account_busy or self.card_farmer is not None or self._login_active
                     or self._free_scan_active
                     or any(s is not None and s.fixed_seconds is not None
                            for s in (self.playtime_scheduler, self.ach_scheduler)))
@@ -102,11 +105,13 @@ class AutoUpdateMixin:
 
     def _restart_extra(self) -> dict:
         free = self._free_note()
+        rest = self._stop_hold.note(time.monotonic()) if self._stop_hold is not None else None
+        extra = {"stop_hold": rest} if rest else {}     # v4.4.0: what was stopped stays stopped
         try:
-            return update_tools.window_extra(self._window_stands(), f"tab{self.tabs.index('current')}",
-                                             self._update_quiet, free)
+            return {**update_tools.window_extra(self._window_stands(), f"tab{self.tabs.index('current')}",
+                                                self._update_quiet, free), **extra}
         except (AttributeError, tk.TclError):
-            return {"free": free} if free else {}
+            return {**({"free": free} if free else {}), **extra}
 
     def _free_note(self) -> Optional[dict]:
         """Free Packages is running: what the next version needs to carry on there (v4.2.3)."""
@@ -116,6 +121,8 @@ class AutoUpdateMixin:
 
     def _come_back(self, extra: dict, old: str) -> None:
         """Stand where the window of the old version stood, and never jump into the picture."""
+        if self._stop_hold is not None:
+            self._stop_hold.restore(extra.get("stop_hold"), time.monotonic())
         page, state = str(extra.get("page") or ""), str(extra.get("window") or "front")
         if page.startswith("tab") and page[3:].isdecimal() and int(page[3:]) < self.tabs.index("end"):
             self.tabs.select(int(page[3:]))
