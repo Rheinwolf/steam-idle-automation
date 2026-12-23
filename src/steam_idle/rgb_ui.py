@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tkinter as tk
+import webbrowser
 from collections import deque
 from tkinter import ttk
 
@@ -75,7 +76,7 @@ class RgbMixin:
             box.bind("<FocusOut>", lambda _e: save())
             box.bind("<Return>", lambda _e: save())
 
-        ttk.Label(grp, text=t("rgb_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+        ttk.Label(grp, text=t("rgb_hint") + "\n" + t("rgb_experimental"), style="Muted.TLabel", wraplength=780, justify="left"
                   ).grid(row=0, column=0, sticky="w", pady=(0, 4))
         check(grp, "rgb_sync").grid(row=1, column=0, sticky="w")
         self._rgb_state = tk.StringVar(value="")
@@ -90,6 +91,8 @@ class RgbMixin:
         row = ttk.Frame(grp)
         row.grid(row=5, column=0, sticky="w", pady=(6, 0))
         ttk.Button(row, text=t("rgb_search"), command=self._rgb.options_changed).pack(side="left", padx=(0, 6))
+        ttk.Button(row, text=t("rgb_report"), command=lambda: webbrowser.open(rgb_sync.REPORT_URL)
+                   ).pack(side="left", padx=(0, 6))
         adv_btn = ttk.Button(row, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
         adv_btn.pack(side="left")
 

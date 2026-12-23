@@ -4,9 +4,13 @@ from __future__ import annotations
 import contextlib
 import io
 
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QDesktopServices
+
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, CheckBox, FluentIcon as FIF
 
+from ..rgb_sync import REPORT_URL
 from .common import mnemonic_safe
 from .part_base import Part
 
@@ -14,13 +18,14 @@ from .part_base import Part
 class RgbDevices(Part):
     def build(self) -> None:
         self.rgb = self.win.live.engine.rgb
+        self.note(self.t("rgb_experimental"))
         self.state = BodyLabel("", self)
         self.state.setWordWrap(True)
         self.lay.addWidget(self.state)
         self.head = self.note(self.t("rgb_devices"))
         self.boxes: dict[str, CheckBox] = {}
         self.search = self.button("rgb_search", self._search, FIF.SYNC)
-        self.row(self.search)
+        self.row(self.search, self.button("rgb_report", lambda: QDesktopServices.openUrl(QUrl(REPORT_URL)), FIF.GITHUB))
         self.win.live.rgb.connect(lambda _n: self.sync())
 
     def _search(self) -> None:

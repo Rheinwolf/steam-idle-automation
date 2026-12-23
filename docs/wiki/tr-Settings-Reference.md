@@ -48,7 +48,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stop_quit_server` | açık | Arka plandaki sunucu modunu da kapat |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
-| `rgb_sync` (4.5.3) | kapalı | Python: PC aydınlatmasını uygulamayla eşitle |
+| `rgb_sync` (4.5.3) | kapalı | Python: PC aydınlatmasını uygulamayla eşitle. Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz. |
 | `rgb_source` | `auto` | Bağlantı: `auto` = Otomatik: OpenRGB, yoksa Windows, `openrgb` = Yalnızca OpenRGB, `windows` = Yalnızca Windows dinamik aydınlatması |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB sunucusunun adresi / OpenRGB sunucusunun bağlantı noktası |
 | `rgb_effect` | `app` | Efekt: `app` = Penceredeki gibi, `loop`, `comet`, `pulse`, `static` |

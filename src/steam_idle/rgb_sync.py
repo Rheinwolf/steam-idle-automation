@@ -25,6 +25,7 @@ from .qt_ui import designs
 from .rgb_openrgb import PORT, Device, DevicesChanged, OpenRgb, RgbError
 
 STATE_FILE = "rgb_restore.json"
+REPORT_URL = "https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose"
 
 SOURCES = ("auto", "openrgb", "windows")
 EFFECTS = ("app", *designs.GLOW_STYLES)

@@ -11,6 +11,7 @@
 - **İki yol, kurulacak bir şey yok:** zaten kullanıyorsan OpenRGB ile (orada “SDK Server”ı aç), yoksa yalnızca pencere öndeyken çalışan Windows dinamik aydınlatması ile.
 - **Eski aydınlatma geri gelir:** kapattığında, programdan çıktığında ve bir çökmeden sonra bir sonraki başlangıçta. Renkler asla cihazların belleğine yazılmaz.
 - **Varsayılan olarak kapalı, çok seçenekli:** efekt, renkler, yön, hız, parlaklık, tüm cihazlardan geçen tek ışık ya da her birinde tam tur, yalnızca oyunlar çalışırken ve her cihaz için bir onay kutusu. Her iki pencerede.
+- Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
 ## [4.4.0] – 2026-12-23

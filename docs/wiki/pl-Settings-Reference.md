@@ -48,7 +48,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
-| `rgb_sync` (4.5.3) | wył. | Python: Synchronizuj podświetlenie komputera z aplikacją |
+| `rgb_sync` (4.5.3) | wył. | Python: Synchronizuj podświetlenie komputera z aplikacją. Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie. |
 | `rgb_source` | `auto` | Połączenie: `auto` = Automatycznie: OpenRGB, w przeciwnym razie Windows, `openrgb` = Tylko OpenRGB, `windows` = Tylko dynamiczne oświetlenie Windows |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres serwera OpenRGB / Port serwera OpenRGB |
 | `rgb_effect` | `app` | Efekt: `app` = Jak w oknie, `loop`, `comet`, `pulse`, `static` |

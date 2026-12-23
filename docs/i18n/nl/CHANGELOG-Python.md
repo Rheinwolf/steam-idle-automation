@@ -11,6 +11,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Twee wegen, niets te installeren:** via OpenRGB als je dat al gebruikt (zet daar ‘SDK Server’ aan), anders via dynamische verlichting van Windows, die alleen werkt zolang het venster vooraan staat.
 - **De oude verlichting komt terug:** bij uitschakelen, bij afsluiten en na een crash bij de volgende start. De kleuren worden nooit in het geheugen van de apparaten geschreven.
 - **Standaard uit, met veel opties:** effect, kleuren, richting, snelheid, helderheid, één licht door alle apparaten of een hele ronde op elk, alleen zolang er games draaien, en een vinkje per apparaat. In beide vensters.
+- Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
 ## [4.4.0] – 2026-12-23

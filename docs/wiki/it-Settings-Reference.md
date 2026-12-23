@@ -48,7 +48,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stop_quit_server` | on | Chiudi anche una modalità server in background |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
-| `rgb_sync` (4.5.3) | no | Python: Sincronizza l'illuminazione del PC con l'app |
+| `rgb_sync` (4.5.3) | no | Python: Sincronizza l'illuminazione del PC con l'app. Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub. |
 | `rgb_source` | `auto` | Connessione: `auto` = Automatico: OpenRGB, altrimenti Windows, `openrgb` = Solo OpenRGB, `windows` = Solo l'illuminazione dinamica di Windows |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Indirizzo del server OpenRGB / Porta del server OpenRGB |
 | `rgb_effect` | `app` | Effetto: `app` = Come nella finestra, `loop`, `comet`, `pulse`, `static` |

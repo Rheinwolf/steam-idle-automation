@@ -11,6 +11,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Dois caminhos, nada para instalar:** pelo OpenRGB, se você já o usa (ligue nele o “SDK Server”), senão pela iluminação dinâmica do Windows, que só funciona enquanto a janela está na frente.
 - **A iluminação antiga volta:** ao desligar a opção, ao fechar o programa e, após uma falha, na próxima inicialização. As cores nunca são gravadas na memória dos dispositivos.
 - **Desligado de fábrica, com muitas opções:** efeito, cores, direção, velocidade, brilho, uma luz por todos os dispositivos ou uma volta completa em cada um, só enquanto há jogos rodando e uma caixa para cada dispositivo. Nas duas janelas.
+- Experimental: ainda não testado com dispositivos RGB reais. Funcionando ou não, conte para nós em uma issue no GitHub.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
 ## [4.4.0] – 2026-12-23
