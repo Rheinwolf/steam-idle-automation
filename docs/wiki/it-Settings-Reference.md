@@ -36,6 +36,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
+| `stop_all_buttons` | `both` | Pulsanti nella finestra (4.4.0): `both` = Entrambi (consigliato) / `stop` = Solo «Ferma tutto» / `quit` = Solo «Ferma tutto ed esci» / `none` = Nessuno (restano nel menu accanto all'orologio) |
+| `stop_all_hold` | `manual` | Avvii automatici dopo: `manual` = Fermi finché non avvio qualcosa (consigliato) / `minutes` = Fermi per un tempo fisso / `none` = Subito permessi (una pianificazione può riavviare) |
+| `stop_all_hold_minutes` | 60 | Minuti di pausa |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Cosa ferma «Ferma tutto»: `playtime` = Tempo di gioco / `achievements` = Achievement / `free` = Free Packages / `cards` = Carte collezionabili / `tools` = Mercato, codici e pulizia licenze / `events` = Assistente eventi / `pictures` = Caricamento immagini del negozio / `scans` = Ricerche (catalogo, lista gratis, prezzi, desideri) |
+| `stop_all_ask` | `never` | Chiedi prima di fermare: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_ask` | `never` | Chiedi prima di fermare e uscire: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_wait_seconds` | 15 | Secondi concessi ai giochi per chiudersi bene |
+| `stop_quit_resume` | on | Il prossimo avvio automatico riprende ciò che era in corso |
+| `stop_quit_server` | on | Chiudi anche una modalità server in background |
 | `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
@@ -155,6 +164,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (3.6.2) |
+| `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (4.2.6) |
+| `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (4.2.6) |
+| `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (4.2.6) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

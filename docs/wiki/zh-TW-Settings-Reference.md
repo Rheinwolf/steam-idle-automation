@@ -36,6 +36,15 @@
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
+| `stop_all_buttons` | `both` | 視窗中的按鈕 (4.4.0): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
+| `stop_all_hold` | `manual` | 之後的自動啟動: `manual` = 暫停，直到我手動啟動（建議） / `minutes` = 暫停固定時間 / `none` = 立即允許（排程可能再次啟動） |
+| `stop_all_hold_minutes` | 60 | 暫停分鐘數 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「全部停止」會停止哪些內容: `playtime` = 遊戲時間 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集換式卡牌 / `tools` = 市集、金鑰與授權清理 / `events` = 活動助手 / `pictures` = 載入商店圖片 / `scans` = 搜尋（目錄、免費清單、價格、願望清單） |
+| `stop_all_ask` | `never` | 停止前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_ask` | `never` | 停止並結束前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
+| `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
+| `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
@@ -155,6 +164,9 @@
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
 | `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (3.6.2) |
+| `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (4.2.6) |
+| `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (4.2.6) |
+| `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

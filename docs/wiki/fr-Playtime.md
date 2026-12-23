@@ -59,6 +59,12 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Jeu sur un autre appareil** (3.9.5): L'idle se met en pause quand un jeu tourne sur votre Steam Deck, portable ou second PC et reprend deux minutes après sa fermeture. Les jeux idlés par ce programme ne comptent jamais, même si Steam les affiche aussi « en jeu ».
 - **Clic droit** sur un jeu : lancer seulement celui-ci, ignorer, ouvrir la page du magasin, copier l'AppID, définir un prix.
 
+## Un seul bouton arrête tout (4.4.0)
+
+- **Tout arrêter :** met fin en un clic à tout ce qui tourne : jeux, succès, Free Packages, cartes à échanger, recherches et téléchargements. Le programme reste ouvert et les démarrages automatiques sont suspendus jusqu'à ce que tu lances toi-même quelque chose.
+- **Tout arrêter et quitter :** arrête tout proprement, enregistre, puis ferme vraiment le programme, y compris tout ce qui tourne en arrière-plan. Contrairement au X, il ne se réduit jamais simplement à côté de l'horloge.
+- **À toi de choisir :** ce qui est arrêté, s'il faut confirmer, combien de temps les démarrages automatiques sont suspendus et le temps laissé aux jeux pour se fermer. Les deux boutons se trouvent aussi dans le menu de l'icône à côté de l'horloge.
+
 ## Protection
 
 - **Protection remboursement** (3.0.6) : les jeux achetés il y a moins de 14 jours **et** joués moins de 2 heures ne sont pas touchés, pour ne jamais perdre votre droit au remboursement.

@@ -29,6 +29,9 @@ class FakeFree:
 
 
 class FakeEngine(ec.CatalogMixin):
+    by_hand = staticmethod(lambda _part: None)
+    _holds = staticmethod(lambda _part: False)       # "Stop everything" was not pressed
+
     def __init__(self, settings: cfg.Settings) -> None:
         self.settings, self.t, self.free = settings, Translator("en"), FakeFree()
         self.games = [Game(10, "Own", 0, achievements_total=5), Game(11, "Plain", 0, achievements_total=0)]
@@ -166,7 +169,7 @@ class CatalogTest(unittest.TestCase):
         self.assertIs(e.catalog, started[1])
         self.assertTrue((catalog.SteamCatalog(e.catalog_path())).complete)
 
-    def test_delete_and_move(self) -> None:
+    def test_delete(self) -> None:
         e = self.e
         e.update_catalog()
         self.assertTrue(e.until(lambda: e.catalog is not None and e.catalog.complete) and self.idle())
@@ -174,12 +177,6 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual((e.catalog, e.profile_statuses), (None, {}))
         self.assertEqual(cache_store.info(cfg.CACHE_DIR), {})
         self.assertIn("cache_wiped", e.free.calls)
-        self.scanned.clear()
-        e._caches_moving()
-        e._caches_moved()
-        self.assertTrue(e.until(lambda: e.catalog is not None) and self.idle())
-        self.assertIn("reread_cache", e.free.calls)
-        self.assertTrue(self.scanned)
 
     def test_rules(self) -> None:
         e = self.e

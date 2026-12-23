@@ -59,6 +59,12 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - **Gioco su un altro dispositivo** (3.9.5): L'idle va in pausa quando un gioco è in esecuzione sul tuo Steam Deck, portatile o secondo PC e riprende due minuti dopo la chiusura. I giochi in idle di questo programma non contano mai, anche se Steam li mostra come «in gioco».
 - **Clic destro** su un gioco: avvia solo questo, salta, apri la pagina del negozio, copia l'AppID, imposta un prezzo.
 
+## Un solo pulsante ferma tutto (4.4.0)
+
+- **Ferma tutto:** termina con un clic tutto ciò che è in corso: giochi, achievement, Free Packages, carte collezionabili, ricerche e download. Il programma resta aperto e gli avvii automatici restano fermi finché non avvii qualcosa tu.
+- **Ferma tutto ed esci:** termina tutto in modo pulito, salva e poi chiude davvero il programma, con tutto ciò che è in background. A differenza della X, non finisce mai semplicemente accanto all'orologio.
+- **Scegli tu:** che cosa viene fermato, se chiedere prima, per quanto tempo restano fermi gli avvii automatici e quanto tempo hanno i giochi per chiudersi. I due pulsanti sono anche nel menu dell'icona accanto all'orologio.
+
 ## Protezione
 
 - **Protezione rimborso** (3.0.6): i giochi comprati da meno di 14 giorni **e** giocati meno di 2 ore non vengono toccati, così non perdi mai il diritto al rimborso.

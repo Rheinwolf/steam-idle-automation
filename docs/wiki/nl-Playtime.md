@@ -59,6 +59,12 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Spelen op een ander apparaat** (3.9.5): Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
 - **Rechtsklik** op een game: alleen deze starten, overslaan, winkelpagina openen, AppID kopiëren, eigen prijs instellen.
 
+## Eén knop stopt alles (4.4.0)
+
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
 ## Bescherming
 
 - **Terugbetalingsbescherming** (3.0.6): games die minder dan 14 dagen geleden zijn gekocht **en** minder dan 2 uur gespeeld, blijven onaangeroerd – idlen kost je nooit je recht op terugbetaling.

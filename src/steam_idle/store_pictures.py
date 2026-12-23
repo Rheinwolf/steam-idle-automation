@@ -747,7 +747,7 @@ class StorePictures:
         self._next = 0.0                             # when to start again
         self._why = ""                               # how the last run ended
         self._used: Optional[dict[str, Any]] = None
-        self._moving = self._closed = False
+        self._moving = self._closed = self._held = False
         self._next_play, self._plays = 0.0, False
         self._moving_failed = 0.0
         self._chosen: tuple = ()
@@ -880,7 +880,7 @@ class StorePictures:
 
     def tick(self) -> None:
         """Once a second or so: start, stop or leave alone."""
-        if self._closed:
+        if self._closed or self._held:
             return
         opts = self.options
         if not self._moving and time.monotonic() >= self._moving_failed:
@@ -985,10 +985,12 @@ class StorePictures:
             self._next, self._why = 0.0, ""
         self._show(done=0, total=0, files=0, size=0)
 
-    def moving(self) -> None:
-        """The cache folder is about to change: let go of the file."""
-        self._halt(5.0)
-        self.archive.close()
+    def hold(self, on: bool) -> None:
+        """The file is being copied to another folder (v4.2.6): load nothing meanwhile. Not in the window thread."""
+        self._held = on
+        if on:
+            self._halt(30.0)
+            self.archive.close()
 
     def close(self) -> None:
         self._closed = True

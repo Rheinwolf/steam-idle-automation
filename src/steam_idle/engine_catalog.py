@@ -519,19 +519,6 @@ class CatalogMixin:
                     dlog_warn("cache", f"save: {exc}")
         self.free.save_cache()
 
-    def _caches_moving(self) -> None:
-        """Before the cache folder changes: save, then let go of everything that points to the old one."""
-        self.save_caches()
-        for doc in cm.CACHES:
-            self._forget(doc)
-
-    def _caches_moved(self) -> None:
-        self.tags = ss.TagNames(cfg.CACHE_DIR / ss.TAGS_FILE)
-        self.free.reread_cache()
-        self._scan_again()
-        self._maybe_start_catalog()
-        self._status_changed()
-
     # -- savegame places (Ludusavi) -----------------------------------------------------------------
     def ludusavi_manifest(self) -> ludusavi.Manifest:
         if self._ludusavi is None or self._ludusavi.path.parent != Path(cfg.CACHE_DIR):

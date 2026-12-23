@@ -4,6 +4,18 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.4.0] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +8 (`flutter_preview/test/stop_all_test.dart`)
+
+## [4.2.6] – 2026-12-22
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +15 (`test/folder_move_test.dart`)
+
 ## [4.2.5] – 2026-12-22
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

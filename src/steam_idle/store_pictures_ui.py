@@ -8,10 +8,10 @@ from __future__ import annotations
 import threading
 import time
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import messagebox, ttk
 from typing import Any, Callable
 
-from . import config as cfg, store_pictures as sp
+from . import store_pictures as sp
 from .cache_manager import describe_bytes
 from .engine_catalog import num
 from .engine_pictures import PlayWatch, disk_text, estimate_text, measured, state_text, wishes
@@ -102,10 +102,8 @@ class StorePicturesMixin:
         place = ttk.Frame(grp)
         place.pack(anchor="w", pady=(4, 0))
         ttk.Label(place, text=t("spic_folder")).pack(side="left")
-        ttk.Button(place, text=t("storage_browse"), style="Compact.TButton", command=self._spic_browse
+        ttk.Button(place, text=t("fold_manage"), style="Compact.TButton", command=lambda: self._folders_show()
                    ).pack(side="left", padx=(6, 0))
-        ttk.Button(place, text=t("cache_dir_default_btn"), style="Compact.TButton",
-                   command=lambda: self._spic_move("")).pack(side="left", padx=(6, 0))
         ttk.Label(grp, textvariable=self.vars["spic_path"], style="Muted.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w")
         toggle_button = ttk.Button(grp, text=t("pace_advanced") + " ▸", style="Compact.TButton")
@@ -218,18 +216,6 @@ class StorePicturesMixin:
             if not self.settings.catalog_cache:
                 return
         self._spic_set(spic_on=True, spic_paused=False)
-
-    def _spic_browse(self) -> None:
-        chosen = filedialog.askdirectory(parent=self.root, initialdir=str(self.store_pictures.archive.path.parent),
-                                         title=self.t("spic_folder"))
-        if chosen:
-            self._spic_move(chosen)
-
-    def _spic_move(self, folder: str) -> None:
-        if folder and cfg.check_cache_dir(folder) is None:
-            messagebox.showwarning(self.t("spic_folder"), self.t("cache_dir_refused", path=folder), parent=self.root)
-            return
-        self._spic_set(spic_folder=folder)
 
     def _spic_delete(self) -> None:
         st = self.store_pictures.status

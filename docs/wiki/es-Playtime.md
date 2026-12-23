@@ -59,6 +59,12 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Jugar en otro dispositivo** (3.9.5): El idle se pausa cuando un juego se ejecuta en tu Steam Deck, portátil o segundo PC y continúa dos minutos después de cerrarlo. Los juegos que este programa mantiene en idle nunca cuentan, aunque Steam también los muestre como «jugando».
 - **Clic derecho** en un juego: iniciar solo este, omitir, abrir la tienda, copiar el AppID, fijar un precio propio.
 
+## Un solo botón lo detiene todo (4.4.0)
+
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
 ## Protección
 
 - **Protección de reembolso** (3.0.6): los juegos comprados hace menos de 14 días **y** jugados menos de 2 horas no se tocan, para que nunca pierdas tu derecho a reembolso.

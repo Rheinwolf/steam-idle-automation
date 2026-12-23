@@ -9,6 +9,20 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Novo – Um só botão para tudo
+- **Parar tudo:** encerra com um clique tudo o que está em execução: jogos, conquistas, Free Packages, cartas colecionáveis, buscas e downloads. O programa continua aberto, e os inícios automáticos ficam suspensos até você iniciar algo.
+- **Parar tudo e sair:** encerra tudo de forma limpa, salva e depois fecha o programa de verdade, com tudo o que está em segundo plano. Ao contrário do X, ele nunca vai apenas para perto do relógio.
+- **Você escolhe:** o que é parado, se deve perguntar antes, por quanto tempo os inícios automáticos ficam suspensos e quanto tempo os jogos têm para fechar. Os dois botões também estão no menu do ícone perto do relógio.
+
+## [4.2.6] – 2026-12-22
+
+### Novo – Um só lugar para todas as pastas
+- **Cada pasta em seu próprio lugar:** configurações e progresso, caches, imagens da loja, cópias de jogos salvos, capturas de tela e registros ficam em uma única visão geral. Cada uma pode ter seu próprio lugar, ou tudo vai para uma só pasta. *Padrão* traz cada uma de volta a qualquer momento.
+- **Copiar, comparar e só então apagar:** escolha os novos lugares e confirme. O programa copia cada arquivo, compara a cópia com o original e só depois apaga o original. Se algo der errado, tudo fica onde estava. Para configurações e caches o programa reinicia uma vez; os jogos em execução continuam.
+- **Pronto para uma reinstalação:** se a pasta escolhida já tiver configurações ou caches do programa, ele pergunta se deve usá-los ou deixá-los de lado. Assim, caches em outra unidade podem ser usados de novo depois de reinstalar o Windows.
+
 ## [4.2.5] – 2026-12-22
 
 ### Corrigido – O tempo de jogo é contado uma só vez

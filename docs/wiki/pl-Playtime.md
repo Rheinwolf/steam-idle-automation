@@ -59,6 +59,12 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Granie na innym urządzeniu** (3.9.5): Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze, i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
 - **Prawy klik** na grze: uruchom tylko tę, pomiń, otwórz stronę sklepu, skopiuj AppID, ustaw własną cenę.
 
+## Jeden przycisk zatrzymuje wszystko (4.4.0)
+
+- **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
+- **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
+- **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
+
 ## Ochrona
 
 - **Ochrona zwrotu** (3.0.6): gry kupione mniej niż 14 dni temu **i** grane krócej niż 2 godziny pozostają nietknięte – idle nigdy nie odbierze ci prawa do zwrotu.

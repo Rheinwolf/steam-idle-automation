@@ -59,6 +59,12 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Spielen auf einem anderen Gerät** (3.9.5): Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft, und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
 - **Rechtsklick** auf ein Spiel: nur dieses starten, überspringen, Store-Seite öffnen, AppID kopieren, eigenen Preis festlegen.
 
+## Ein Knopf stoppt alles (4.4.0)
+
+- **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
+- **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
+- **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
+
 ## Schutz
 
 - **Rückerstattungs-Schutz** (3.0.6): Spiele, die vor weniger als 14 Tagen gekauft **und** weniger als 2 Stunden gespielt wurden, bleiben unangetastet – Idlen kostet dich nie dein Rückgaberecht.

@@ -36,6 +36,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
+| `stop_all_buttons` | `both` | Penceredeki düğmeler (4.4.0): `both` = İkisi de (önerilen) / `stop` = Yalnızca "Her şeyi durdur" / `quit` = Yalnızca "Her şeyi durdur ve çık" / `none` = Hiçbiri (saatin yanındaki menüde kalır) |
+| `stop_all_hold` | `manual` | Sonrasında otomatik başlatmalar: `manual` = Ben bir şey başlatana kadar beklesin (önerilen) / `minutes` = Belirli bir süre beklesin / `none` = Hemen serbest (bir zamanlama yeniden başlatabilir) |
+| `stop_all_hold_minutes` | 60 | Bekleme dakikası |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | "Her şeyi durdur" neyi durdurur: `playtime` = Oyun süresi / `achievements` = Başarımlar / `free` = Free Packages / `cards` = Takas kartları / `tools` = Pazar, anahtarlar ve lisans temizliği / `events` = Etkinlik yardımcısı / `pictures` = Mağaza resimlerinin yüklenmesi / `scans` = Aramalar (katalog, ücretsiz liste, fiyatlar, istek listesi) |
+| `stop_all_ask` | `never` | Durdurmadan önce sor: `never` = Asla, tek tık yeter (önerilen) / `running` = Yalnızca bir şey çalışıyorsa / `always` = Her zaman |
+| `stop_quit_ask` | `never` | Durdurup çıkmadan önce sor: `never` = Asla, tek tık yeter (önerilen) / `running` = Yalnızca bir şey çalışıyorsa / `always` = Her zaman |
+| `stop_quit_wait_seconds` | 15 | Oyunların düzgün kapanması için saniye |
+| `stop_quit_resume` | açık | Sonraki otomatik başlatma çalışanlara devam eder |
+| `stop_quit_server` | açık | Arka plandaki sunucu modunu da kapat |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
@@ -155,6 +164,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (3.6.2) |
+| `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (4.2.6) |
+| `move_compare` | `content` | taşınan kopya nasıl karşılaştırılır: `content` (içerik) veya `size` (boyut) (4.2.6) |
+| `move_originals` | `delete` | taşımadan sonra asıllar: `delete` (sil) veya `keep` (sakla) (4.2.6) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

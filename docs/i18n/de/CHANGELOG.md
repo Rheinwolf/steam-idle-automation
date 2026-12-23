@@ -9,6 +9,20 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.0] – 2026-12-23
+
+### Neu – Ein Knopf stoppt alles
+- **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
+- **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
+- **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
+
+## [4.2.6] – 2026-12-22
+
+### Neu – Eine zentrale Stelle für alle Ordner
+- **Jeder Ordner an seinem eigenen Ort:** Einstellungen und Fortschritt, Caches, Store-Bilder, Spielstand-Sicherungen, Screenshots und Protokolle stehen in einer Übersicht. Jede Kategorie kann ihren eigenen Ort haben, oder alles kommt in einen Ordner. *Standard* holt jede einzelne jederzeit zurück.
+- **Kopieren, vergleichen, erst dann löschen:** Neue Orte wählen und bestätigen. Das Programm kopiert jede Datei, vergleicht die Kopie mit dem Original und löscht das Original erst danach. Geht etwas schief, bleibt alles, wo es war. Für Einstellungen und Caches startet das Programm einmal neu; laufende Spiele laufen weiter.
+- **Bereit für eine Neuinstallation:** Liegen im gewählten Ordner schon Einstellungen oder Caches des Programms, fragt es, ob es sie übernehmen oder beiseitelegen soll. So lassen sich Caches auf einem anderen Laufwerk nach einer Neuinstallation von Windows weiter nutzen.
+
 ## [4.2.5] – 2026-12-22
 
 ### Behoben – Spielzeit wird nur einmal gezählt

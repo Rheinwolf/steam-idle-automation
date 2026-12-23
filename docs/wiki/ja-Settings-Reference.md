@@ -36,6 +36,15 @@
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `stop_all_buttons` | `both` | ウィンドウ内のボタン (4.4.0): `both` = 両方（推奨） / `stop` = 「すべて停止」のみ / `quit` = 「すべて停止して終了」のみ / `none` = なし（時計横のメニューには残ります） |
+| `stop_all_hold` | `manual` | その後の自動開始: `manual` = 自分で開始するまで休止（推奨） / `minutes` = 一定時間休止 / `none` = すぐに許可（スケジュールが再開することがあります） |
+| `stop_all_hold_minutes` | 60 | 休止する分数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「すべて停止」の対象: `playtime` = プレイ時間 / `achievements` = 実績 / `free` = Free Packages / `cards` = トレーディングカード / `tools` = マーケット、キー、ライセンス整理 / `events` = イベントヘルパー / `pictures` = ストア画像の読み込み / `scans` = 検索（カタログ、無料リスト、価格、ウィッシュリスト） |
+| `stop_all_ask` | `never` | 停止前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_ask` | `never` | 停止して終了する前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
+| `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
+| `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
@@ -155,6 +164,9 @@
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |
 | `cache_dir` | 空 | 全キャッシュ用の専用フォルダー。空 = `<データフォルダー>\cache` (3.6.2) |
+| `log_dir` | 空 | ログファイル用のフォルダー。空 = データフォルダー (4.2.6) |
+| `move_compare` | `content` | 移動したコピーの比較方法：`content`（内容）または `size`（サイズ） (4.2.6) |
+| `move_originals` | `delete` | 移動後の元ファイル：`delete`（削除）または `keep`（残す） (4.2.6) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

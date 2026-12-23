@@ -36,6 +36,15 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `remember_window` | activado | volver a abrir en el mismo monitor, lugar y tamaño, maximizada/pantalla completa como la última vez |
+| `stop_all_buttons` | `both` | Botones en la ventana (4.4.0): `both` = Ambos (recomendado) / `stop` = Solo «Detener todo» / `quit` = Solo «Detener todo y salir» / `none` = Ninguno (siguen en el menú junto al reloj) |
+| `stop_all_hold` | `manual` | Inicios automáticos después: `manual` = Descansan hasta que inicie algo (recomendado) / `minutes` = Descansan un tiempo fijo / `none` = Permitidos enseguida (un horario puede reiniciar) |
+| `stop_all_hold_minutes` | 60 | Minutos de descanso |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Qué detiene «Detener todo»: `playtime` = Tiempo de juego / `achievements` = Logros / `free` = Free Packages / `cards` = Cromos / `tools` = Mercado, claves y limpieza de licencias / `events` = Asistente de eventos / `pictures` = Carga de imágenes de la tienda / `scans` = Búsquedas (catálogo, lista gratis, precios, deseados) |
+| `stop_all_ask` | `never` | Preguntar antes de detener: `never` = Nunca, basta un clic (recomendado) / `running` = Solo si hay algo en marcha / `always` = Siempre |
+| `stop_quit_ask` | `never` | Preguntar antes de detener y salir: `never` = Nunca, basta un clic (recomendado) / `running` = Solo si hay algo en marcha / `always` = Siempre |
+| `stop_quit_wait_seconds` | 15 | Segundos para que los juegos se cierren bien |
+| `stop_quit_resume` | activado | El próximo inicio automático continúa lo que estaba en marcha |
+| `stop_quit_server` | activado | Cerrar también un modo servidor en segundo plano |
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
@@ -155,6 +164,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
+| `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |
+| `move_compare` | `content` | cómo se compara una copia movida: `content` (contenido) o `size` (tamaño) (4.2.6) |
+| `move_originals` | `delete` | originales tras mover: `delete` (borrar) o `keep` (conservar) (4.2.6) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

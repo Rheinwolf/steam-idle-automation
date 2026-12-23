@@ -36,6 +36,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
+| `stop_all_buttons` | `both` | Przyciski w oknie (4.4.0): `both` = Oba (zalecane) / `stop` = Tylko „Zatrzymaj wszystko” / `quit` = Tylko „Zatrzymaj wszystko i zakończ” / `none` = Żadne (zostają w menu obok zegara) |
+| `stop_all_hold` | `manual` | Automatyczne starty potem: `manual` = Wstrzymane, aż coś uruchomię (zalecane) / `minutes` = Wstrzymane na określony czas / `none` = Od razu dozwolone (harmonogram może znów ruszyć) |
+| `stop_all_hold_minutes` | 60 | Minuty przerwy |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Co zatrzymuje „Zatrzymaj wszystko”: `playtime` = Czas gry / `achievements` = Osiągnięcia / `free` = Free Packages / `cards` = Karty kolekcjonerskie / `tools` = Rynek, klucze i porządkowanie licencji / `events` = Pomocnik wydarzeń / `pictures` = Wczytywanie obrazów sklepu / `scans` = Wyszukiwania (katalog, lista darmowych, ceny, lista życzeń) |
+| `stop_all_ask` | `never` | Pytaj przed zatrzymaniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_ask` | `never` | Pytaj przed zatrzymaniem i zakończeniem: `never` = Nigdy, wystarczy jedno kliknięcie (zalecane) / `running` = Tylko gdy coś działa / `always` = Zawsze |
+| `stop_quit_wait_seconds` | 15 | Sekundy na poprawne zamknięcie gier |
+| `stop_quit_resume` | wł. | Następny autostart wznowi to, co działało |
+| `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
@@ -155,6 +164,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |
 | `cache_dir` | puste | własny folder na wszystkie cache; puste = `<folder danych>\cache` (3.6.2) |
+| `log_dir` | puste | własny folder na dzienniki; puste = folder danych (4.2.6) |
+| `move_compare` | `content` | jak porównywana jest przeniesiona kopia: `content` (zawartość) lub `size` (rozmiar) (4.2.6) |
+| `move_originals` | `delete` | oryginały po przeniesieniu: `delete` (usuń) lub `keep` (zachowaj) (4.2.6) |
 | `achievements_order` | `progress` | kolejność |
 
 ## Free Packages

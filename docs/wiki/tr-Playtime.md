@@ -59,6 +59,12 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - **Başka bir cihazda oynama** (3.9.5): Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
 - Bir oyuna **sağ tık**: yalnızca bunu başlat, atla, mağaza sayfasını aç, AppID'yi kopyala, kendi fiyatını belirle.
 
+## Tek düğme her şeyi durdurur (4.4.0)
+
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
 ## Koruma
 
 - **İade koruması** (3.0.6): 14 günden kısa süre önce satın alınan **ve** 2 saatten az oynanan oyunlara dokunulmaz, böylece idle size asla iade hakkınızı kaybettirmez.

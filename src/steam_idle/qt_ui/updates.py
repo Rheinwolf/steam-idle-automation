@@ -375,7 +375,7 @@ class Updates(QObject):
 
     def _look_for_setup(self) -> None:
         """Somebody started the Setup by hand: hand the games over, wait outside and come back."""
-        if self.after_exit is not None or self.setup.tick(self.win.settings.setup_live_update) is None:
+        if self.after_exit is not None or self.win.stopper.quitting or self.setup.tick(self.win.settings.setup_live_update) is None:
             return
         if self.swapping:
             self.setup.refuse()

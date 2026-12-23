@@ -59,6 +59,12 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Playing on another device** (3.9.5): Idling pauses when a game runs on your Steam Deck, laptop or second PC and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
 - **Right-click** a game: start only this one, skip, open the store page, copy the AppID, set an own price.
 
+## One button stops everything (4.4.0)
+
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
+
 ## Protection
 
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.
