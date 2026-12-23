@@ -37,6 +37,15 @@
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
+| `stop_all_buttons` | `both` | 視窗中的按鈕 (4.4.0): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
+| `stop_all_hold` | `manual` | 之後的自動啟動: `manual` = 暫停，直到我手動啟動（建議） / `minutes` = 暫停固定時間 / `none` = 立即允許（排程可能再次啟動） |
+| `stop_all_hold_minutes` | 60 | 暫停分鐘數 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「全部停止」會停止哪些內容: `playtime` = 遊戲時間 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集換式卡牌 / `tools` = 市集、金鑰與授權清理 / `events` = 活動助手 / `pictures` = 載入商店圖片 / `scans` = 搜尋（目錄、免費清單、價格、願望清單） |
+| `stop_all_ask` | `never` | 停止前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_ask` | `never` | 停止並結束前詢問: `never` = 從不，按一下即可（建議） / `running` = 僅在有工作執行時 / `always` = 一律 |
+| `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
+| `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
+| `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |

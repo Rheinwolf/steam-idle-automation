@@ -376,7 +376,7 @@ class Updates(QObject):
 
     def _look_for_setup(self) -> None:
         """Somebody started the Setup by hand: hand the games over, wait outside and come back."""
-        if self.after_exit is not None or self.setup.tick(self.win.settings.setup_live_update) is None:
+        if self.after_exit is not None or self.win.stopper.quitting or self.setup.tick(self.win.settings.setup_live_update) is None:
             return
         if self.swapping:
             self.setup.refuse()
@@ -396,7 +396,7 @@ class Updates(QObject):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
         tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet,
-                                                    self.win.live.engine.free_left))
+                                                    self.win.live.engine.free_left, self.win.live.engine.stop_note()))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 

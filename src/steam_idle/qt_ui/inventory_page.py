@@ -205,6 +205,8 @@ class InventoryPage(QWidget):
         self.view = "items"
         self.dialog: Optional[MarketDialog] = None
         self._asking = False
+        win.live.engine.stop_tools["inventory"] = (lambda: self.desk and self.desk.stop(),
+                                                   lambda: bool(self.desk and self.desk.busy))     # v4.4.0
         t, s = self.t, win.settings
 
         outer = QHBoxLayout(self)

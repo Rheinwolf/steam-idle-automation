@@ -71,6 +71,12 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Liste d'exclusion :** les jeux avec anti-triche ne sont jamais lancés.
 - Steam autorise 32 jeux simultanés par compte ; le programme ne dépasse jamais.
 
+## Un seul bouton arrête tout (4.4.0)
+
+- **Tout arrêter :** met fin en un clic à tout ce qui tourne : jeux, succès, Free Packages, cartes à échanger, recherches et téléchargements. Le programme reste ouvert et les démarrages automatiques sont suspendus jusqu'à ce que tu lances toi-même quelque chose.
+- **Tout arrêter et quitter :** arrête tout proprement, enregistre, puis ferme vraiment le programme, y compris tout ce qui tourne en arrière-plan. Contrairement au X, il ne se réduit jamais simplement à côté de l'horloge.
+- **À toi de choisir :** ce qui est arrêté, s'il faut confirmer, combien de temps les démarrages automatiques sont suspendus et le temps laissé aux jeux pour se fermer. Les deux boutons se trouvent aussi dans le menu de l'icône à côté de l'horloge.
+
 ## 🏆 Chasseur de classement (4.3.8)
 
 - **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.

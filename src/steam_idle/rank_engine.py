@@ -96,7 +96,7 @@ class RankMixin:
             try:
                 steam_id = account_id(s)
                 self.rank.note(steam_id, total_hours(games, opts), opts["rank_history_days"])
-                if self.rank.is_due(steam_id, opts, s.ladder_key.strip()):
+                if not self._holds("scans") and self.rank.is_due(steam_id, opts, s.ladder_key.strip()):
                     self.ask_ladder()
             except OSError as exc:
                 dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")

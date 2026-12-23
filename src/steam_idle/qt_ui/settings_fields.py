@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect
-from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -626,6 +626,20 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
+            choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
+            number("stop_all_hold_minutes", *stop_all.LIMITS["stop_all_hold_minutes"], 5, "stopall_hold_time",
+                   when=lambda s: s.stop_all_hold == "minutes"),
+        ), "stopall_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_ask_label"),
+            Field("stop_all_parts", MULTI, "stopall_parts", choices=_pairs("stopall_part_", stop_all.PARTS)),
+            choice("stop_quit_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_quit_ask_label"),
+            number("stop_quit_wait_seconds", *stop_all.LIMITS["stop_quit_wait_seconds"], 5, "stopall_wait"),
+            switch("stop_quit_resume", "stopall_quit_resume"),
+            switch("stop_quit_server", "stopall_quit_server"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),

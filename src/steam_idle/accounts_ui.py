@@ -46,7 +46,7 @@ class AccountsMixin:
         """Nothing may start while the account changes."""
         if self._account_busy:
             self._append(self.t("acc_busy"))
-        return self._account_busy
+        return self._account_busy or self._stop_quitting
 
     # -- widgets --------------------------------------------------------------------------
     def _build_accounts_group(self, inner: ttk.Frame) -> None:
@@ -362,6 +362,7 @@ class AccountsMixin:
         self._restore_target_form(self._target_signature())
         self._pace_reload()
         self._share_reload()
+        self._stop_reload()
         self._family_reload()
         self._spic_reload()
         family.set_current(family.UNKNOWN, None)

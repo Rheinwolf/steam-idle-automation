@@ -61,6 +61,12 @@ class CardRun:
     def start(self) -> None:
         self.farmer.start()
 
+    def ask_stop(self) -> None:
+        self.farmer.stop()
+
+    def card_jobs(self) -> list[Job]:
+        return list(self.farmer.jobs.values())
+
     def stop(self, wait: float = 15.0) -> None:
         self.farmer.stop()
         self._ended.wait(wait)
@@ -273,7 +279,7 @@ class ExtrasMixin:
                 continue
             name = t("schedule_mode_" + mode)
             active = CARDS in self.runners if mode == CARDS else self.free.claiming
-            if state == "allowed" and opts[mode]["auto_start"] and not active:
+            if state == "allowed" and opts[mode]["auto_start"] and not active and not self._holds(mode):
                 self.log(t("schedule_log_autostart", mode=name))
                 problem = self.start_cards() if mode == CARDS else {
                     "login": t("free_need_cookies"), "source": t("free_need_source")}.get(self.free.start_claiming(), "")
@@ -286,7 +292,7 @@ class ExtrasMixin:
     # -- wishlist ----------------------------------------------------------------------------------
     def _maybe_check_wishlist(self) -> None:
         hours = self.settings.wishlist_check_hours
-        if hours <= 0 or self._wish_busy:
+        if hours <= 0 or self._wish_busy or self._holds("scans"):
             return
         if self._wish_last is None:
             self._wish_last = wishlist.load_last_check(cfg.DATA_DIR / wishlist.ALERTS_FILE)
