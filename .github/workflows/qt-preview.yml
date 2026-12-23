@@ -1,29 +1,13 @@
 name: Qt window
-
-# Runs every test of the Qt window (PySide6 + QFluentWidgets, Qt Widgets only) on real Windows
-# and Linux, builds the portable .exe and checks that no Direct3D/OpenGL/Vulkan rendering library
-# gets loaded (that is what MSI Afterburner / RivaTuner hook).
-# The .exe is uploaded as the artifact "qt-preview-windows-x64" (kept 7 days).
+# Temporary: finds out why a deleted icon does not come back (reverted right after the run).
 on:
-  pull_request:
-    paths:
-      - "src/steam_idle/**"
-      - "packaging/build.py"
-      - "tests/test_qt_*.py"
-      - "requirements-qt.txt"
-      - ".github/workflows/qt-preview.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: qt-preview-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   windows-x64:
     runs-on: windows-latest
+    timeout-minutes: 6
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -34,85 +18,38 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install PySide6, QFluentWidgets and PyInstaller (own bootloader)
-        shell: pwsh
-        run: |
-          python -m pip install --upgrade pip wheel "cryptography>=44" qrcodegen==1.8.0
-          python -m pip install -r requirements-qt.txt
-          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
-          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
-          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
-          python packaging/check_bootloader.py
-          python -c "import PySide6; print('PySide6', PySide6.__version__)"
-
-      - name: Screen of this computer and the window sizes it allows
-        shell: bash
+      - shell: bash
+        env:
+          PYTHONPATH: src
         run: |
           python - <<'PY'
-          from PySide6.QtWidgets import QApplication, QWidget
-          app = QApplication([])
-          screen = app.primaryScreen()
-          print("screen", screen.size(), "free", screen.availableSize(), "scale", screen.devicePixelRatio(), screen.logicalDotsPerInch())
-          win = QWidget()
-          win.show()
-          for size in ((900, 600), (1300, 850), (900, 600), (2400, 700)):
-              win.resize(*size)
-              app.processEvents()
-              print(size, "->", win.size())
+          import ctypes, time
+          from steam_idle import tray
+          def show(*a): print(*a, flush=True)
+          for wait in (0, 0.5, 3):
+              seen = []
+              icon = tray.TrayIcon("diag", None, lambda *a: None, lambda a: None)
+              real_add = icon._add_icon
+              def add(icon=icon, real_add=real_add):
+                  ok = real_add(); seen.append((round(time.monotonic(), 2), ok, icon.error)); return ok
+              icon._add_icon = add
+              t = time.monotonic()
+              show("start", icon.start(), icon.error, round(time.monotonic() - t, 2), "hwnd", icon._hwnd, "thread", icon._thread.is_alive())
+              def call(how, flags):
+                  ctypes.set_last_error(0); t = time.monotonic()
+                  r = icon._shell32.Shell_NotifyIconW(how, ctypes.byref(icon._nid(flags)))
+                  return r, ctypes.get_last_error(), round(time.monotonic() - t, 3)
+              tip = tray.NIF_TIP; full = tray.NIF_MESSAGE | tray.NIF_ICON | tray.NIF_TIP | tray.NIF_SHOWTIP
+              time.sleep(wait)
+              show("wait", wait, "modify", call(1, tip), "delete", call(2, 0), "modify after delete", call(1, tip))
+              t = time.monotonic(); icon.check()
+              for n in range(30):
+                  time.sleep(0.2)
+                  if n % 5 == 0: show("  after check", round(time.monotonic() - t, 1), call(1, tip), "tray thread", seen)
+              show("  add from here", call(0, full), "modify", call(1, tip))
+              icon.check(); time.sleep(1); show("  second check", seen, call(1, tip))
+              icon.stop(); show("  stopped", icon.running)
           PY
-
-      - name: Qt tests on real Windows (incl. no GPU rendering DLL)
-        shell: bash
-        env:
-          PYTHONPATH: src;tests   # Windows separates with ";"
-        run: |
-          # one process per file: windows of earlier tests would stay in memory
-          bad=""
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n" || bad="$bad $n"; done
-          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
-
-      - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
-        run: python packaging/build.py --portable --smoke-test
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: qt-preview-windows-x64
-          path: dist/*-Portable.exe
-          if-no-files-found: error
-          retention-days: 7
-
-  linux-x64:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out (SHA-256 repository)
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install PySide6 and what Qt needs from the system
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
-          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0
-
-      - name: Qt tests
-        env:
-          PYTHONPATH: src:tests
-        run: |
-          # one process per file, see above
-          bad=""
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n" || bad="$bad $n"; done
-          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
