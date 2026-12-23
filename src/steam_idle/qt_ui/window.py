@@ -351,6 +351,7 @@ class MainWindow(FluentWindow):
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
         self.live.free_login.connect(self._login_renewed)
         self.live.account.connect(self._account_news)
+        self.live.login_wanted.connect(lambda _x: self.steam_login.restore())
 
         self.overview = OverviewPage(self)
         self.free = FreePage(self)
@@ -492,7 +493,6 @@ class MainWindow(FluentWindow):
         self.live.start()
         self.overview.refresh()
         self.overview.load()
-        QTimer.singleShot(3000, self.steam_login.restore)
         self.background.sync()
         self.updates.begin()
         in_background(self, control.find_running, self._other_program)

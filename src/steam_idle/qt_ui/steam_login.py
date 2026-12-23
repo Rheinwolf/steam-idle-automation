@@ -35,7 +35,7 @@ class SteamLogin(QObject):
             self.win.live.engine.log(text)
 
     def _set_busy(self, busy: bool) -> None:
-        self.busy = busy
+        self.busy = self.win.live.engine.login_busy = busy
         self.changed.emit()
 
     def _take(self, sessionid: str, secure: str) -> None:

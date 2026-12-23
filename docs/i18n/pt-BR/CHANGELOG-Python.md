@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.4.7] – 2026-12-23
+
+### Melhorado – Primeiro a janela, depois o resto
+- **A janela não trava mais depois do início:** a página de configurações, invisível, era montada a cada início e bloqueava a janela enquanto a biblioteca era lida. Agora isso acontece quando você abre a página. Em um teste com uma biblioteca de 8 segundos, a maior travada caiu de 8 segundos para meio segundo (Linux).
+- **Um após o outro:** primeiro vêm os jogos em execução e a visão geral. O login da Steam, o catálogo da Steam e a verificação do perfil seguem um a um. A biblioteca também não espera mais até 20 segundos pelo navegador invisível que renova o login. Nas configurações gerais você pode escolher *Tudo de uma vez* e ajustar as pausas.
+- **Corrigido – um início logo antes de uma atualização se perdia:** se você clicava em Iniciar e o programa reiniciava para atualizar enquanto ainda lia a biblioteca, a nova versão não sabia disso. Agora ela inicia os jogos. Depois de uma atualização, a biblioteca é lida uma vez em vez de duas.
+- **Testes:** +16 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Melhorado – Um quarto da memória

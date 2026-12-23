@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.4.7] – 2026-12-23
+
+### Migliorato – Prima la finestra, poi il resto
+- **La finestra non si blocca più dopo l'avvio:** la pagina delle impostazioni, invisibile, veniva costruita a ogni avvio e bloccava la finestra mentre si leggeva la libreria. Ora succede quando apri la pagina. In un test con una libreria da 8 secondi il blocco più lungo è sceso da 8 secondi a mezzo secondo (Linux).
+- **Uno dopo l'altro:** prima vengono i giochi in corso e la panoramica. Accesso a Steam, catalogo di Steam e controllo del profilo seguono uno alla volta. La libreria non aspetta più nemmeno fino a 20 secondi il browser invisibile che rinnova l'accesso. Nelle impostazioni generali puoi scegliere *Tutto insieme* e regolare le pause.
+- **Corretto – un avvio subito prima di un aggiornamento andava perso:** se premevi Avvia e il programma ripartiva per un aggiornamento mentre leggeva ancora la libreria, la nuova versione non ne sapeva nulla. Ora avvia lei i giochi. Dopo un aggiornamento la libreria viene letta una volta invece di due.
+- **Test:** +16 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
+
 ## [4.4.5] – 2026-12-23
 
 ### Migliorato – Un quarto della memoria

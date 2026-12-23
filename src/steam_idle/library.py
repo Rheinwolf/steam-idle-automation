@@ -924,6 +924,9 @@ def read_local_achievement_progress(steam: Optional[Path], steam_id: str) -> dic
 # trying them again and again is pointless (Steam Achievement Manager shows them as
 # "protected" for the same reason).
 ACH_PERMISSION_PROTECTED_MASK = 3
+# v4.4.7: the same as bytes, for a look before the slow parsing: an int32 or a text field
+_PROTECTED_FIELD = re.compile(rb"\x02permission\x00[^\x00\x04\x08\x0c\x10\x14\x18\x1c]|\x01permission\x00[^\x00]*[1-9]",
+                              re.IGNORECASE)
 
 
 def _as_int(value: object) -> int:
@@ -984,7 +987,10 @@ def read_protected_counts(steam: Optional[Path]) -> dict[int, int]:
             continue
         appid = int(aid_str)
         try:
-            names, _ = parse_protected_achievements(schema_path.read_bytes(), appid)
+            blob = schema_path.read_bytes()
+            if not _PROTECTED_FIELD.search(blob):
+                continue     # nearly every game: taking its schema apart took seconds at every start
+            names, _ = parse_protected_achievements(blob, appid)
         except (OSError, ValueError, struct.error, IndexError):
             continue
         if names:

@@ -33,6 +33,10 @@
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |
 | `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
+| `start_order` | `staged` | `staged` = 先窗口和概览，其余逐个加载，`together` = 全部同时加载 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概览显示后等待的秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：两部分之间的秒数 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：超过此秒数后没有概览也继续 (10–600) |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |

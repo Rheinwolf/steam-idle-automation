@@ -33,6 +33,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
 | `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
+| `start_order` | `staged` | `staged` = d'abord fenêtre et aperçu, le reste un par un, `together` = tout en même temps (4.4.7) |
+| `start_wait_seconds` | `3` | `staged` : secondes d'attente une fois l'aperçu affiché (0–120) |
+| `start_pause_seconds` | `2` | `staged` : secondes entre deux parties (0–60) |
+| `start_limit_seconds` | `90` | `staged` : continuer sans l'aperçu après ce nombre de secondes (10–600) |
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |

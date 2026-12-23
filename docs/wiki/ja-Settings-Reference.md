@@ -33,6 +33,10 @@
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |
 | `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
+| `start_order` | `staged` | `staged` = まずウィンドウと概要、残りは一つずつ、`together` = すべて同時に (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概要の表示後に待つ秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：次の処理までの間隔、秒 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：この秒数が過ぎたら概要なしで続行 (10–600) |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |

@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
 | 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
 | 4.4.5 | Muito menos memória: o catálogo da Steam fica só uma vez na RAM, ou só a parte ativa se você quiser | ✅ |
+| 4.4.7 | Início mais rápido do programa Python: primeiro janela, visão geral e jogos em execução, o resto um a um | ✅ |
 
 ## Comunidade
 

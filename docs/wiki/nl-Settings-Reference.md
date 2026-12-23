@@ -33,6 +33,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
+| `start_order` | `staged` | `staged` = eerst venster en overzicht, de rest één voor één, `together` = alles tegelijk (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
+| `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |

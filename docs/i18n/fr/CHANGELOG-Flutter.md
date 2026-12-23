@@ -4,6 +4,10 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.4.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.4.5] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
