@@ -61,6 +61,7 @@ struct RemoteView: View {
                         .siaZoomTarget(route)
                         .environment(\.zoom, zoom)
                 }
+                .siaSoftTop()
                 .scrollContentBackground(.hidden)
                 .background { PageBackdrop() } // the stack paints its own ground over the one of the window
                 .navigationTitle(model.current?.name ?? "")
