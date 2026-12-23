@@ -1,7 +1,7 @@
 {
  "defaults": {
   "limit_watch": true,
-  "limit_watch_action": "tell",
+  "limit_watch_action": "room",
   "limit_watch_pick": "most_left",
   "limit_watch_total": 32,
   "limit_watch_seconds": 5.0,
@@ -15,7 +15,7 @@
    {},
    {
     "limit_watch": true,
-    "limit_watch_action": "tell",
+    "limit_watch_action": "room",
     "limit_watch_pick": "most_left",
     "limit_watch_total": 32,
     "limit_watch_seconds": 5.0,
@@ -36,7 +36,7 @@
    },
    {
     "limit_watch": true,
-    "limit_watch_action": "tell",
+    "limit_watch_action": "room",
     "limit_watch_pick": "newest",
     "limit_watch_total": 32,
     "limit_watch_seconds": 2.0,
@@ -75,7 +75,7 @@
    },
    {
     "limit_watch": true,
-    "limit_watch_action": "tell",
+    "limit_watch_action": "room",
     "limit_watch_pick": "most_left",
     "limit_watch_total": 30,
     "limit_watch_seconds": 7.5,
@@ -84,12 +84,30 @@
     "limit_watch_desktop": true,
     "limit_watch_phone": true
    }
+  ],
+  [
+   {
+    "limit_watch_action": "tell"
+   },
+   {
+    "limit_watch": true,
+    "limit_watch_action": "tell",
+    "limit_watch_pick": "most_left",
+    "limit_watch_total": 32,
+    "limit_watch_seconds": 5.0,
+    "limit_watch_after_seconds": 0.0,
+    "limit_watch_repeat_minutes": 0.0,
+    "limit_watch_desktop": true,
+    "limit_watch_phone": true
+   }
   ]
  ],
  "looks": [
   {
    "name": "the 33rd game is reported once",
-   "options": {},
+   "options": {
+    "limit_watch_action": "tell"
+   },
    "steps": [
     {
      "now": 0,
@@ -131,7 +149,9 @@
   },
   {
    "name": "31 idle games leave room for one",
-   "options": {},
+   "options": {
+    "limit_watch_action": "tell"
+   },
    "steps": [
     {
      "now": 0,
@@ -160,7 +180,8 @@
   {
    "name": "nothing idles, nothing to report",
    "options": {
-    "limit_watch_total": 1
+    "limit_watch_total": 1,
+    "limit_watch_action": "tell"
    },
    "steps": [
     {
@@ -177,7 +198,9 @@
   },
   {
    "name": "places fill up while the game runs",
-   "options": {},
+   "options": {
+    "limit_watch_action": "tell"
+   },
    "steps": [
     {
      "now": 0,
@@ -203,7 +226,9 @@
   },
   {
    "name": "one missing look is not the end, two are",
-   "options": {},
+   "options": {
+    "limit_watch_action": "tell"
+   },
    "steps": [
     {
      "now": 0,
@@ -262,7 +287,8 @@
   {
    "name": "only after a while",
    "options": {
-    "limit_watch_after_seconds": 60
+    "limit_watch_after_seconds": 60,
+    "limit_watch_action": "tell"
    },
    "steps": [
     {
@@ -299,7 +325,8 @@
   {
    "name": "right before the pause there is no waiting",
    "options": {
-    "limit_watch_after_seconds": 60
+    "limit_watch_after_seconds": 60,
+    "limit_watch_action": "tell"
    },
    "steps": [
     {
@@ -320,7 +347,8 @@
   {
    "name": "tell again",
    "options": {
-    "limit_watch_repeat_minutes": 10
+    "limit_watch_repeat_minutes": 10,
+    "limit_watch_action": "tell"
    },
    "steps": [
     {
@@ -488,5 +516,44 @@
     }
    ]
   }
+ ],
+ "files": [
+  [
+   {},
+   "room"
+  ],
+  [
+   {
+    "limit_watch_action": "tell"
+   },
+   "room"
+  ],
+  [
+   {
+    "limit_watch_action": "tell",
+    "limit_watch_room_default": false
+   },
+   "room"
+  ],
+  [
+   {
+    "limit_watch_action": "tell",
+    "limit_watch_room_default": true
+   },
+   "tell"
+  ],
+  [
+   {
+    "limit_watch_action": "room"
+   },
+   "room"
+  ],
+  [
+   {
+    "limit_watch_action": "boom",
+    "limit_watch_room_default": true
+   },
+   "room"
+  ]
  ]
 }
