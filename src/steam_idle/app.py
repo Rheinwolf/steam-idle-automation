@@ -84,6 +84,8 @@ from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
+from .free_live import finds_first
+from .free_live_tab import FreeLiveMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
@@ -437,7 +439,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -498,6 +500,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
+        self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._spic_init()
         self._folders_init()
@@ -1105,7 +1108,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         watch_row.grid(row=6, column=1, sticky="we", pady=1)
         button_rows.wrap(watch_row)
         self._update_free_watch_status()
-        self._ff_build(flt_grp, 7)   # v3.9.4: rating, tags, languages, playtests, pause while playing
+        self._fl_build(flt_grp, 7)   # v4.2.7: live from Steam (rows 7 and 8)
+        self._ff_build(flt_grp, 9)   # v3.9.4: rating, tags, languages, playtests, pause while playing
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         self._free_filter_line = ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"],
@@ -3029,6 +3033,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             )
 
         self._maybe_run_free_watch()
+        self._fl_tick()
         self._maybe_run_wishlist_check()
 
         # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
@@ -6678,6 +6683,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                                         ach=self._num(prog.with_achievements),
                                         new=self._num(prog.new_or_changed)), component="catalog")
                 self._merge_catalog_into_free_cache()
+                self._fl_catalog_done()
                 if self.settings.catalog_cache:
                     self._restart_profile_scan_soft()
                 self._refresh_profile_status()
@@ -8241,7 +8247,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         else:
             id_str = f"Sub {item.subid}"
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
-        src_str = "SteamDB" if item.source == "import" else "Steam Store"
+        src_str = {"import": "SteamDB", "live": self.t("fl_source")}.get(item.source, "Steam Store")
         st_label, tags = self._free_row_style(status_code)
         return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
 
@@ -11394,8 +11400,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 return
             self._run_free_watch(manual=False)
 
-    def _run_free_watch(self, manual: bool = False) -> None:
-        """Ask Steam for current giveaways and claim the new ones (in the background)."""
+    def _run_free_watch(self, manual: bool = False, found: Optional[list[FreeItem]] = None) -> None:
+        """Ask Steam for current giveaways and claim the new ones (in the background).
+
+        ``found``: add these finds of the live listener instead of asking for giveaways.
+        """
         if self._free_watch_busy:
             return
         if self.pipeline_active and manual:
@@ -11405,7 +11414,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             self._sync_free_vars_to_settings()
         s = self.settings
         session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
-        claim = bool(s.free_watch_claim) and session.is_configured
+        claim = (bool(s.free_watch_claim) or found is not None) and session.is_configured
         owned_apps, _owned_subs, _hist = self._owned_sets_fast()
         owned_apps = set(owned_apps)
         self._free_watch_busy = True
@@ -11420,11 +11429,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             items: list[FreeItem] = []
             lines: list[str] = []
             try:
-                items = free_watch.find_giveaways()
+                items = free_watch.find_giveaways() if found is None else found
                 with self._claimed_lock:
                     hist = load_claimed(cfg.CLAIMED_FREE_FILE)
                 new = free_watch.select_new_giveaways(items, hist, owned_apps)
-                lines.append(t("free_watch_found", total=len(items), new=len(new)))
+                if found is None:
+                    lines.append(t("free_watch_found", total=len(items), new=len(new)))
                 if new and not claim:
                     names = ", ".join(i.display_name for i in new[:10])
                     lines.append(t("free_watch_report_only", names=names) if s.free_watch_claim
@@ -11483,15 +11493,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             except FreePackagesError as exc:
                 lines.append(t("free_watch_error", error=str(exc)))
             finally:
-                state = self._free_watch_state
-                state.remember(items, results)
-                try:
-                    free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
-                except OSError:
-                    pass
+                if found is None:
+                    state = self._free_watch_state
+                    state.remember(items, results)
+                    try:
+                        free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
+                    except OSError:
+                        pass
 
                 def done() -> None:
                     self._free_watch_busy = False
+                    if found is not None:
+                        self._fl_claimed(results)
                     for line in lines:
                         self._append(line)
                     if any(r == CLAIM_OK for r in results.values()):
@@ -11808,7 +11821,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
 
         for sid in imported:
             classify(FreeItem(subid=sid, source="import"))
-        for it in catalog:
+        for it in self._fl_items() + catalog:
             classify(it)
 
         # Put EVERY SINGLE package into the virtualized scrollable list:
@@ -11818,6 +11831,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._update_free_tab_buttons(count_status_tabs(all_entries))
         shown = filter_status_tab(all_entries, self._free_status_tab)
         shown = sort_view_entries(shown, self.settings.free_sort_by, self._free_random_seed)
+        shown = finds_first(shown, self._fl.front(), lambda e: e[0].key if e[1] == "waiting" else "")
         self.free_vtable.set_data(
             shown,
             self._format_free_entry,
@@ -12392,9 +12406,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             self._apply_manual_skip_overlay(history)
             with self._free_lock:
                 catalog = list(self._free_catalog_items)
+            finds = self._fl.items(flt)
+            known = {it.key for it in finds}
+            catalog = finds + [it for it in catalog if it.key not in known]
+
+            def in_order(rows: list[FreeItem]) -> list[FreeItem]:
+                return finds_first(sort_view_items(rows, self.settings.free_sort_by, self._free_random_seed),
+                                   self._fl.front(), lambda it: it.key)
+
             if not flt.skip_owned:
-                return sort_view_items([it for it in catalog if it.key not in history.skipped],
-                                       self.settings.free_sort_by, self._free_random_seed)
+                return in_order([it for it in catalog if it.key not in history.skipped])
             pending: list[FreeItem] = []
             for it in catalog:
                 if it.key in history.skipped or (it.playtest_of is not None and it.playtest_of in history.playtests):
@@ -12407,7 +12428,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                     continue
                 pending.append(it)
             # Claim in the order the list shows, so the visible top is taken first and moves.
-            return sort_view_items(pending, self.settings.free_sort_by, self._free_random_seed)
+            return in_order(pending)
 
         renew_times: list[float] = []
 
@@ -13568,6 +13589,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         else:
             self._closing = True
         self._spic_close()
+        self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
             try:
                 self.root.after_cancel(self._realtime_feed_after_id)  # type: ignore[arg-type]
@@ -13608,6 +13630,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
     def _window_init(self) -> None:
         """Put the window back where it was last time and start following its moves."""
         self._win_normal: Optional[tuple[int, int, int, int]] = None
+        self._win_shown = "normal"      # normal | zoomed: how it stood when it was last not minimized
+        self._win_spot: Optional[tuple[int, int, int, int]] = None  # where it stood while maximized
         self._win_fullscreen = False
         self._in_tray = False
         self._tray_icon: Optional[tray.TrayIcon] = None
@@ -13627,11 +13651,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             (x, y, w, h), mon, how = window_memory.restore_rect(saved, monitors, 640, 480)
             self.root.geometry(window_memory.format_geometry(x, y, w, h))
             self._win_normal = (x, y, w, h)
+            self._win_shown = "zoomed" if saved.state == "zoomed" else "normal"
             dlog_info("window", f"restored {saved.state} at {x},{y} {w}x{h} on {mon.name or 'monitor'} ({how})")
             if saved.state == "zoomed":
                 self.root.after(50, lambda: self._apply_zoomed((x, y, w, h)))
             elif saved.state == "fullscreen":
                 self.root.after(80, lambda: self._toggle_fullscreen(True))
+            else:
+                # Tk moves a window only when it is idle, and forgets the move when the window is
+                # minimized before that (after an update): it then came back on the main monitor.
+                self.root.after(50, self.root.update_idletasks)
         except Exception as exc:  # noqa: BLE001 - a bad file must never stop the start
             dlog_warn("window", f"could not restore the window position: {exc}")
 
@@ -13665,17 +13694,37 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         if self._win_fullscreen:
             return "fullscreen"
         try:
-            if self.root.state() == "zoomed" or bool(self.root.attributes("-zoomed")):
+            state = self.root.state()
+        except tk.TclError:
+            return "normal"
+        if state == "zoomed":
+            return "zoomed"
+        if state == "iconic":           # v4.2.9: remember how it comes back, not "small"
+            back = window_memory.minimized_from_maximized(self.root)
+            if back is not None:
+                return "zoomed" if back else "normal"
+            return getattr(self, "_win_shown", "normal")
+        try:
+            if bool(self.root.attributes("-zoomed")):   # Linux window managers
                 return "zoomed"
         except tk.TclError:
             pass
         return "normal"
 
     def _on_root_configure(self, event: tk.Event) -> None:
-        if event.widget is not self.root or self._win_fullscreen:
+        if event.widget is not self.root:
             return
         try:
-            if self.root.state() != "normal" or self._window_state_name() != "normal":
+            if self.root.state() not in ("normal", "zoomed"):
+                return
+            name = self._window_state_name()
+            if name != "normal":
+                self._win_spot = (self.root.winfo_rootx(), self.root.winfo_rooty(),
+                                  self.root.winfo_width(), self.root.winfo_height())
+            if name == "fullscreen":
+                return
+            self._win_shown = name
+            if name != "normal":
                 return
             rect = window_memory.parse_geometry(self.root.wm_geometry())
         except tk.TclError:
@@ -13703,8 +13752,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 return
             x, y, w, h = rect
             monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+            name, spot = self._window_state_name(), getattr(self, "_win_spot", None)
+            if name != "normal" and spot is not None:
+                x, y, w, h = window_memory.follow_monitor(rect, spot, monitors)
             mon = window_memory.monitor_of(x, y, w, h, monitors)
-            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=self._window_state_name(),
+            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=name,
                                               monitor=mon.name if mon else "",
                                               monitor_rect=[mon.x, mon.y, mon.w, mon.h] if mon else [])
             if window_memory.save(cfg.WINDOW_FILE, state):
@@ -13808,12 +13860,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
 
     def _hide_to_tray(self) -> bool:
         """Hide the window; the icon next to the clock brings it back. False = no tray here."""
+        self._save_window_state()       # before _in_tray: a hidden window is not saved
         self._in_tray = True
         self._tray_sync()
         if self._tray_icon is None:
             self._in_tray = False
             return False
-        self._save_window_state()
         self._tray_was_state = self._window_state_name()
         self.root.withdraw()
         if not self.settings.tray_hint_shown:

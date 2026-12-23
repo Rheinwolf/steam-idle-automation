@@ -299,6 +299,9 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages, Steam oturumu kayıtlı değilken de güncellemeden sonra devam ediyor | ✅ |
 | 4.2.5 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
 | 4.2.6 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
+| 4.2.7 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
+| 4.2.8 | Güncellemeler aranmak yerine push ile bildirilebilir; sabit arama saati kaldırıldı | ✅ |
+| 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
 | 4.3.3 | Mağaza aramasında ve koleksiyon kurallarında bitirme süresi, Steam Deck ve ProtonDB, “Ustalaşılan” ve “Yarım bırakılan” şablonları | ✅ |
 
 ## Topluluk

@@ -10,6 +10,7 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'free_live.dart';
 import 'beat_times.dart';
 import 'price_target.dart';
 import 'protondb.dart';
@@ -169,6 +170,7 @@ class AppConfig {
     this.cheats = const {},
     this.storeSearch = const {},
     this.freeFilter = const {},
+    this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.collectionsAutoRules = const [],
@@ -472,6 +474,8 @@ class AppConfig {
   final Map<String, dynamic> storeSearch;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
+  /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
+  final Map<String, Object> freeLive;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -942,6 +946,7 @@ class ConfigStore {
                 if (key.startsWith('store_search_')) key: value
             },
             freeFilter: ffNormalize(raw),
+            freeLive: liveNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],

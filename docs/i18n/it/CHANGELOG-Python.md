@@ -10,6 +10,25 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - Un clic sui nomi dei tag o del Workshop nell'elenco delle cache mostra di nuovo a cosa serve la cache, invece di niente.
 - **Test:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Corretto – La finestra resta sul suo monitor
+- **Dopo un aggiornamento con la finestra ridotta a icona:** una finestra piccola poteva poi aprirsi sul monitor principale. Ora viene messa al suo posto prima di essere ridotta a icona.
+- **Spostata o nascosta:** una finestra ingrandita spostata su un altro monitor con Win + Maiusc + freccia si apre lì la volta successiva, e una finestra nascosta accanto all'orologio mantiene il suo ultimo posto.
+- **Test:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

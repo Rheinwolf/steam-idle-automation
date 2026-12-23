@@ -25,6 +25,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (4.0.7) | i tuoi tempi per finire un gioco |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
+| `free_live.json` (4.2.7) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
 | `steam_idle.log` (+ parti) | file di log |
@@ -48,6 +49,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 ## Cosa va dove
 
 - Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB e GitHub (controllo aggiornamenti).
+- Se scegli il push per gli aggiornamenti (4.2.8), anche con ntfy.sh: vede il tuo indirizzo IP e la versione del programma. Dal programma non riceve altro.
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 

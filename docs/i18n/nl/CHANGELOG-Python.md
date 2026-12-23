@@ -10,6 +10,25 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - Een klik op de tagnamen of Workshop-namen in de cachelijst toont weer waar de cache voor is, in plaats van niets.
 - **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster blijft op zijn monitor
+- **Na een update terwijl het geminimaliseerd was:** een klein venster kon daarna op de hoofdmonitor openen. Het wordt nu eerst op zijn plek gezet en dan geminimaliseerd.
+- **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

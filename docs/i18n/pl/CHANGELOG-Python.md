@@ -10,6 +10,25 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - Kliknięcie nazw tagów lub nazw z Warsztatu na liście pamięci podręcznych znów pokazuje, do czego służy dana pamięć, zamiast niczego.
 - **Testy:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Naprawiono – Okno zostaje na swoim monitorze
+- **Po aktualizacji przy zminimalizowanym oknie:** małe okno mogło potem otworzyć się na głównym monitorze. Teraz najpierw trafia na swoje miejsce, a dopiero potem jest minimalizowane.
+- **Przeniesione lub ukryte:** zmaksymalizowane okno przeniesione na inny monitor skrótem Win + Shift + strzałka następnym razem otworzy się tam, a okno ukryte obok zegara zachowuje ostatnie miejsce.
+- **Testy:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Testy:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
+
 ## [4.2.6] – 2026-12-22
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

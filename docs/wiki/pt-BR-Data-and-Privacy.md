@@ -25,6 +25,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
+| `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
 | `steam_idle.log` (+ partes) | arquivo de log |
@@ -48,6 +49,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 ## O que vai para onde
 
 - O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB e GitHub (verificação de atualizações).
+- Se você escolher push para as atualizações (4.2.8), também com o ntfy.sh: ele vê o seu endereço IP e a versão do programa. Não recebe mais nada do programa.
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
 

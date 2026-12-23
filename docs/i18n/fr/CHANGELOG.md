@@ -16,6 +16,27 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Dans les règles de collections :** la durée pour finir, la part déjà jouée, les jours depuis la dernière partie et ProtonDB sont de nouvelles conditions : « vérifié sur Steam Deck et moins de 10 heures » tient en une règle. Parmi les nouveaux modèles : *Maîtrisés* (100 % des succès et plus de temps joué qu'il n'en faut pour finir) et *Abandonnés* (commencé, pas fini et laissé de côté depuis des mois).
 - **Respect des autres sites :** ProtonDB est interrogé un jeu à la fois, et seulement pour les jeux qui remplissent toutes les autres conditions. Les réponses sont conservées. Tant qu'une note manque, l'écriture des collections reste bloquée pour qu'aucun jeu n'en sorte par erreur. Les durées viennent d'IGDB avec ta propre clé gratuite ou de tes propres saisies.
 
+## [4.2.9] – 2026-12-23
+
+### Corrigé – La fenêtre revient comme elle était
+- **Après une mise à jour, fenêtre réduite :** si la fenêtre était réduite lorsqu'une mise à jour s'installait, elle revenait petite au lieu d'agrandie. Le programme retient maintenant son aspect d'avant la réduction.
+
+## [4.2.8] – 2026-12-23
+
+### Nouveau – Les mises à jour s'annoncent (push)
+- **Être prévenu au lieu de demander :** nouveau choix sous *Paramètres → Mises à jour → Pendant l'exécution* : « Dès qu'une version sort (push) ». Le programme garde une ligne ouverte vers le service gratuit ntfy.sh et est prévenu dès qu'une version est prête. Il vérifie, télécharge et contrôle toujours sur GitHub, et regarde lui-même une fois par jour au cas où un message se perdrait. Désactivé tant que vous ne le choisissez pas, car ntfy.sh voit votre adresse IP.
+- **Toutes les 5 minutes veut dire toutes les 5 minutes :** l'heure fixe avec jour, heure et minute a disparu. Si vous l'aviez choisie, l'intervalle réglé à côté s'applique maintenant.
+- **Seulement ce qui compte :** la fenêtre classique masque les options de mise à jour sans effet avec votre choix.
+
+## [4.2.7] – 2026-12-23
+
+### Nouveau – Les nouveaux paquets gratuits en direct de Steam
+- **Quelques minutes au lieu de la prochaine recherche :** Steam tient une liste publique de tout ce qui change dans son magasin. Le programme la lit désormais toutes les cinq minutes, et un nouveau paquet gratuit passe en tête de la file dans Free Packages, avant les milliers qui attendent déjà. Jusqu'ici, il n'apparaissait qu'après une nouvelle recherche complète.
+- **Sans connexion :** la liste est lue anonymement, sans votre compte, votre nom ni votre mot de passe. Seule la récupération demande votre connexion Steam, comme avant.
+- **Gratuit, mais pas encore sorti :** ces paquets sont retenus et ajoutés dès leur sortie. Ce qui s'est passé pendant que le programme était fermé est rattrapé au démarrage suivant.
+- **Le catalogue Steam reste frais lui aussi :** la même liste nomme chaque jeu, DLC et démo qui vient de changer. Si le catalogue Steam est activé, le programme les consulte dans le magasin et écrit les réponses directement dans le cache : prix, remise, date de sortie, évaluations, nouveaux titres. La mise à jour habituelle du catalogue continue pour ce que la liste de Steam ne couvre plus.
+- **À vous de choisir :** neuf options dans le nouveau cadre *En direct de Steam* de Free Packages : à quelle fréquence, ce qui passe en tête, ce qui est signalé, si les trouvailles sont récupérées aussitôt même quand Free Packages est arrêté (désactivé par défaut), et combien de temps tout est retenu.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nouveau – Un seul endroit pour tous les dossiers

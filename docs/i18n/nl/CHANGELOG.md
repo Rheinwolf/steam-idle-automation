@@ -16,6 +16,27 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **In de collectieregels:** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt).
 - **Rekening houden met andere sites:** ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
 
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster komt terug zoals het was
+- **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd.
+
+## [4.2.8] – 2026-12-23
+
+### Nieuw – Updates melden zich (push)
+- **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres.
+- **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat.
+- **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
+
+## [4.2.7] – 2026-12-23
+
+### Nieuw – Nieuwe gratis pakketten live van Steam
+- **Minuten in plaats van de volgende zoekronde:** Steam houdt een openbare lijst bij van alles wat in de winkel verandert. Het programma leest die nu elke vijf minuten, en een nieuw gratis pakket komt vooraan in de rij van Free Packages, vóór de duizenden die al wachten. Tot nu toe dook het pas op als de hele lijst opnieuw werd doorzocht.
+- **Zonder aanmelden:** de lijst wordt anoniem gelezen, zonder je account, naam of wachtwoord. Alleen voor het ophalen is zoals altijd je Steam-login nodig.
+- **Gratis, maar nog niet uit:** zulke pakketten worden onthouden en toegevoegd zodra ze verschijnen. Wat gebeurde terwijl het programma dicht was, wordt bij de volgende start ingehaald.
+- **Ook de Steam-catalogus blijft vers:** dezelfde lijst noemt elke game, DLC en demo die net is gewijzigd. Staat de Steam-catalogus aan, dan zoekt het programma ze op in de winkel en schrijft het de antwoorden meteen in de cache: prijs, korting, verschijningsdatum, recensies, nieuwe titels. De gewone catalogusupdate blijft lopen voor alles wat Steams lijst niet meer dekt.
+- **Jij beslist:** negen opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nieuw – Eén plek voor alle mappen

@@ -18,9 +18,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `steam_library` | `steamclient` | `steamclient` = le `steamclient64.dll` de Steam (recommandé) ; `game` = débogage : le `steam_api64.dll` d'un jeu, sinon celui de Steam. L'ancien `auto` devient `steamclient` |
 | `check_updates` | activé | `update_mode` = `off`: Chercher quand même de nouvelles versions et seulement me prévenir |
 | `update_mode` | `load` | Mises à jour automatiques: `off` = Désactivées, `load` = Télécharger seulement et me prévenir quand la mise à jour est prête (recommandé), `auto` = Installer tout seul, les jeux en cours continuent (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Chercher des mises à jour au démarrage du programme / Pendant l'exécution, chercher des mises à jour: `every` = Régulièrement, à intervalle fixe (recommandé), `clock` = À une heure fixe (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Chercher des mises à jour au démarrage du programme / Pendant l'exécution, chercher des mises à jour: `every` = Régulièrement, à intervalle fixe (recommandé), `push` = Dès qu'une version sort (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Chercher toutes les (1–999) / Unité: `minutes` = minutes, `hours` = heures, `days` = jours, `weeks` = semaines, `months` = mois (30 jours) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Jour: `any` = Tous les jours, `mon` = lundi, `tue` = mardi, `wed` = mercredi, `thu` = jeudi, `fri` = vendredi, `sat` = samedi, `sun` = dimanche / Heure (0 à 23) / Minute (0 à 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push : par sécurité, chercher quand même toutes les (heures) / Push : après le message, attendre un temps aléatoire d'au plus (secondes) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Bon moment: `unused` = Quand je n'utilise pas ce programme depuis un moment (recommandé), `away` = Quand personne n'est au PC (ni souris ni clavier), `no_games` = Quand aucun jeu ne tourne ici, `start` = Seulement juste après le démarrage du programme, `now` = Tout de suite, dès le téléchargement terminé / Attendre cette durée sans utilisation (minutes) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Installer seulement à certaines heures / De (heure, 0 à 23) / À (heure, 0 à 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Prévenir ce temps à l'avance (secondes, 0 = pas du tout) / « Plus tard » signifie : de nouveau après (heures) / Me dire ensuite ce qui a été installé (4.2.0) |
@@ -177,6 +177,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / désactivé / activé | numéros de langue Steam ; `any` ou `all`, seulement avec doublage complet, garder les titres sans données |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | activé / 0 | pause pendant que vous jouez ; minutes supplémentaires après la fermeture du jeu |
 | `free_watch_hours` / `free_watch_claim` | 0 / activé | veilleur |
+| `free_live` / `free_live_minutes` | activé / 5 | lire la liste des changements de Steam ; minutes entre deux lectures (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ce qui passe en tête / ce qui est signalé : `all`, `timed` (seulement avec une date de fin), `off` |
+| `free_live_claim` | désactivé | ajouter les trouvailles aussitôt, même si Free Packages est arrêté |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | activé / 6 / 30 | retenir les paquets pas encore sortis ; les revoir toutes les … heures ; oublier une trouvaille après … jours |
+| `free_live_catalog` | activé | écrire les jeux modifiés dans le catalogue Steam (nécessite `catalog_cache`) |
 | `pipeline_loop` | activé | boucle continue : paquets suivants après l’attente (les autres étapes de la pipeline ont été supprimées en 3.4.8) |
 
 ## Outils

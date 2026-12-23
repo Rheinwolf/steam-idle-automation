@@ -3382,6 +3382,12 @@ from .i18n_update_auto import TEXTS as _UPDATE_AUTO_TEXTS  # noqa: E402
 for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_LIVE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.6: a Setup that updates the running program, also in their own file (all 17 languages)
 from .i18n_setup_live import TEXTS as _SETUP_LIVE_TEXTS  # noqa: E402
 

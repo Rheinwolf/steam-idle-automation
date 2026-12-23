@@ -603,12 +603,11 @@ class Settings:
     update_log_tests: bool = False        # also the lines about new tests
     # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
     update_check_start: bool = True       # update_watch: look right after the start
-    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_check_day: str = "any"         # clock: any | mon ... sun
-    update_check_hour: int = 3
-    update_check_minute: int = 0
+    update_push_rest_hours: int = 24      # v4.2.8, push: look this often anyway
+    update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now
     update_quiet_minutes: int = 5         # unused/away: for this long
@@ -695,6 +694,16 @@ class Settings:
     free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    # v4.2.7: new free packages from Steam's own list of changes, read without an account (free_live.py)
+    free_live: bool = True
+    free_live_minutes: int = 5             # look every N minutes
+    free_live_first: str = "all"           # in front of the queue: all | timed (limited giveaways) | off
+    free_live_claim: bool = False          # add finds at once, also while Free Packages is not running
+    free_live_tell: str = "all"            # announce: all | timed | off
+    free_live_unreleased: bool = True      # remember packages that are not out yet
+    free_live_recheck_hours: int = 6       # look at those again every N hours
+    free_live_keep_days: int = 30          # drop a find nobody added after N days
+    free_live_catalog: bool = True         # write changed games into the Steam catalog (needs catalog_cache)
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
@@ -1135,6 +1144,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    from .free_live import normalize as _normalize_live
+    _normalize_live(settings)
     try:
         from . import wishlist as _wl
         settings.wishlist_check_hours = _wl.normalize_hours(settings.wishlist_check_hours)
