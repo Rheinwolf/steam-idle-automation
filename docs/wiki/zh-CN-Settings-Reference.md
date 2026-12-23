@@ -37,10 +37,25 @@
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
+| `stop_all_buttons` | `both` | 窗口中的按钮 (4.4.0): `both` = 两个都显示（推荐） / `stop` = 仅“全部停止” / `quit` = 仅“全部停止并退出” / `none` = 都不显示（时钟旁的菜单中仍有） |
+| `stop_all_hold` | `manual` | 之后的自动启动: `manual` = 暂停，直到我手动启动（推荐） / `minutes` = 暂停固定时间 / `none` = 立即允许（计划可能再次启动） |
+| `stop_all_hold_minutes` | 60 | 暂停分钟数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | “全部停止”会停止哪些内容: `playtime` = 游戏时间 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集换式卡牌 / `tools` = 市场、密钥和许可证清理 / `events` = 活动助手 / `pictures` = 加载商店图片 / `scans` = 搜索（目录、免费列表、价格、愿望单） |
+| `stop_all_ask` | `never` | 停止前询问: `never` = 从不，点一下即可（推荐） / `running` = 仅在有任务运行时 / `always` = 始终 |
+| `stop_quit_ask` | `never` | 停止并退出前询问: `never` = 从不，点一下即可（推荐） / `running` = 仅在有任务运行时 / `always` = 始终 |
+| `stop_quit_wait_seconds` | 15 | 留给游戏正常结束的秒数 |
+| `stop_quit_resume` | 开 | 下次自动启动时继续之前运行的内容 |
+| `stop_quit_server` | 开 | 同时结束后台的服务器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | 开 | 年度回顾: 计入仅解锁成就的运行 (Python, 4.4.1) |
+| `review_names` | 开 | 年度回顾: 显示游戏名称（保存的图片中也显示） (Python, 4.4.1) |
+| `review_humor` | 开 | 年度回顾: 带点幽默的推荐信 (Python, 4.4.1) |
+| `review_animate` | 开 | 年度回顾: 页面和印章带动画 (Python, 4.4.1) |
+| `review_remind` | 开 | 年度回顾: 新年前后提醒 (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 开 | Python: 滑动手感: `direct` = 立即开始，柔和停下（推荐）, `soft` = 柔和开始，柔和停下 / 保留已绘制的行（滚动更流畅，推荐） (4.1.5) |
 | `row_numbers` | 开 | Python: 为游戏列表的行编号（仅供滚动时参考，不影响排序） (4.1.9) |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
@@ -133,6 +148,15 @@
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 开 / 14 / 2.0 | 退款保护 |
 | `licence_check` / `licence_retry_days` | 开 / 7 | 跳过没有许可证的游戏 / 多少天后再次询问 Steam [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
+| `limit_watch` | 开 | 当我自己启动游戏而 Steam 位置已满时通知我 (4.4.2) |
+| `limit_watch_action` | `tell` | 此时的处理: `tell` = 仅通知 / `room` = 通知，并由一个挂机游戏让出位置 |
+| `limit_watch_pick` | `most_left` | 由哪个游戏让出位置: `most_left` = 离目标最远的 / `least_left` = 离目标最近的 / `newest` = 最后启动的 / `longest_run` = 运行时间最长的 |
+| `limit_watch_total` | 32 | 超过此游戏数即视为已满（1–32） |
+| `limit_watch_seconds` | 5 | 检查间隔（秒） |
+| `limit_watch_after_seconds` | 0 | 仅当我的游戏已运行（秒） |
+| `limit_watch_repeat_minutes` | 0 | 再次提醒间隔（分钟，0 = 每个游戏一次） |
+| `limit_watch_desktop` | 开 | 在此电脑上通知 |
+| `limit_watch_phone` | 开 | 在手机应用中通知 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
@@ -299,6 +323,15 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `morning_enabled` (4.3.9) | 开 | 早安报告: 发送报告 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 小时（0–23） / 分钟（0–59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 发送日期 |
+| `morning_late_hours` | 6 | 电脑当时关机：最多延后多少小时仍然发送（0 = 仅准时） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 报告内容: `hours` = 游玩时长, `games` = 时长最多的游戏, `free` = 新的免费游戏, `ach` = 新的成就, `errors` = 错误, `now` = 当前正在运行的内容, `total` = 总游玩时长, `joke` = 结尾一句话 |
+| `morning_top` | 3 | 每行最多显示的名称数 |
+| `morning_skip_empty` | 关 | 没有任何变化时不发送 |
+| `morning_phone` / `morning_desktop` | 开 / 关 | 发送到手机 / 在此电脑上显示 |
+| `morning_push_names` | 关 | 也通过外部推送服务器 (ntfy) 发送游戏名称 |
 
 ## AI 助手（MCP）
 | 键 | 默认值 | 含义 |

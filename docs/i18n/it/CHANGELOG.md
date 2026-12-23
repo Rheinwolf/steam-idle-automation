@@ -23,6 +23,38 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Un solo tempo di gioco totale:** Il riquadro «Tempo di gioco totale» conta gli stessi giochi e le stesse ore del cacciatore di classifica, quindi entrambi mostrano sempre lo stesso numero.
 - **Una sola lingua nella riga di stato:** Il motivo per cui Steam non accetta altri pacchetti gratuiti era sempre in inglese. Ora tutta la riga è nella tua lingua, in tutte le 17.
 
+## [4.4.3] – 2026-12-23
+
+### Corretto – L'accesso a Steam non ferma più il programma
+- **Rinnovato in tempo:** fino a tre ore prima che l'accesso a Steam scada, il programma ne ottiene uno nuovo in background, senza interrompere Free Packages. Per questo, spunta una volta *Ricordami* quando accedi. La piccola finestra del browser ora viene chiusa correttamente, così l'accesso resta davvero salvato.
+- **Aspetta solo Free Packages:** se devi comunque accedere di nuovo, tempo di gioco e achievement continuano. Dopo l'accesso Free Packages riprende dallo stesso pacchetto. Nessun messaggio blocca più tutto il programma.
+
+## [4.4.2] – 2026-12-23
+
+### Novità – Avvii tu un 33º gioco
+- **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.
+- **Fare posto (facoltativo):** se vuoi, il gioco in idle più lontano dal suo obiettivo fa posto. Conserva le sue ore e riprende appena chiudi il tuo gioco. Quale gioco si ferma, da quanti giochi in poi, quanto presto e quanto spesso vieni avvisato: tutto regolabile.
+
+## [4.4.1] – 2026-12-23
+
+### Novità – Ogni sessione viene registrata
+- **Entrambi i programmi prendono nota:** quale gioco era in esecuzione e quando, e quando è stato riscattato un pacchetto gratuito, ora resta per sempre in un piccolo file all'anno nella cartella dei dati (`play_history_2026.json`). Rimane sul tuo computer.
+
+## [4.4.0] – 2026-12-23
+
+### Novità – Un solo pulsante ferma tutto
+- **Ferma tutto:** termina con un clic tutto ciò che è in corso: giochi, achievement, Free Packages, carte collezionabili, ricerche e download. Il programma resta aperto e gli avvii automatici restano fermi finché non avvii qualcosa tu.
+- **Ferma tutto ed esci:** termina tutto in modo pulito, salva e poi chiude davvero il programma, con tutto ciò che è in background. A differenza della X, non finisce mai semplicemente accanto all'orologio.
+- **Scegli tu:** che cosa viene fermato, se chiedere prima, per quanto tempo restano fermi gli avvii automatici e quanto tempo hanno i giochi per chiudersi. I due pulsanti sono anche nel menu dell'icona accanto all'orologio.
+
+## [4.3.9] – 2026-12-23
+
+### Novità – Rapporto del buongiorno
+- **Ogni mattina sul telefono:** quante ore si sono aggiunte dall'ultimo rapporto e per quali giochi, nuovi giochi gratis, achievement, errori e che cosa è in esecuzione adesso. Il rapporto arriva nell'app del telefono e anche tramite ntfy se i messaggi push sono attivi.
+- **Niente viene contato due volte:** il programma ricorda un'immagine della tua libreria e la confronta la mattina dopo. Arresti, pause e aggiornamenti nel frattempo non cambiano nulla.
+- **Poco esce da casa tua:** ciò che passa dal server ntfy contiene solo numeri. I nomi dei giochi ci vanno solo se lo attivi tu.
+- **Decidi tu:** ora e giorni, contenuto, quanti nomi, con quanto ritardo può arrivare se il PC era spento, nessun messaggio se non è successo nulla. Un pulsante mostra il rapporto in qualsiasi momento.
+
 ## [4.3.8] – 2026-12-23
 
 ### Novità – Cacciatore di classifica

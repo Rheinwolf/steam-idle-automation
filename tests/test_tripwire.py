@@ -15,7 +15,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 
-from steam_idle import config as cfg, folder_move, i18n_tripwire, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
+from steam_idle import config as cfg, folder_move, i18n_tripwire, problems, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
 from steam_idle.library import Game, LibraryError  # noqa: E402
 from tripwire_scenarios import play  # noqa: E402
@@ -112,8 +112,10 @@ class DeskTests(Folder):
             self.assertFalse(desk.busy)
 
     def test_alarm_reaches_log_pc_and_phone_once(self) -> None:
+        problems.take()
         desk = self.desk()
         self.minutes(desk, 90)
+        self.assertEqual(problems.take(), [(problems.CHECK, "Ten"), (problems.CHECK, "Twenty")])     # good-morning report
         self.assertEqual(len(self.lines), 1)
         self.assertIn("2 games are running", self.lines[0])
         self.assertEqual((len(self.pc), len(self.phone)), (1, 1))
@@ -132,6 +134,7 @@ class DeskTests(Folder):
             self.minutes(desk, 20)
             self.steam = {k: v + 20 for k, v in self.steam.items()}
         self.assertEqual((self.lines, desk.state), ([], "ok"))
+        self.assertEqual(problems.take(), [])
         self.assertIn("2 games", desk.lines()[0])
 
     def test_restart_only_once_and_only_when_wanted(self) -> None:

@@ -91,6 +91,12 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Anhalten und weitermachen:** jederzeit anhalten, nach einem Neustart geht es dort weiter, wo es aufgehört hat. Beide Programme teilen sich die Datei und laden kein Bild doppelt. Vor dem Löschen wird immer gefragt.
 - **Mehr Arbeitsspeicher für Bilder:** 256 MB statt 64, bis zu 8 GB (`qt_pic_memory_mb`). Das klassische Python-Fenster zeigt selbst keine Bilder, kann sie aber für die anderen laden.
 
+## 🗃️ Jahresrückblick (4.4.1)
+- **Die Personalakte deines PCs:** Der Knopf *Jahresrückblick* auf der Statistikseite öffnet eine Akte mit fünf Blättern: Stechkarte, Schichten, Einsätze, Ehrungen, Zeugnis. Jedes Blatt lässt sich als Bild speichern.
+- **Nur Belegtes:** Gezählt werden aufgezeichnete Läufe und die Freischaltzeiten von Steam. Geschätzt wird nichts, und es steht dabei, ab welchem Tag es Daten gibt. Beim ersten Start liest das Programm ältere Läufe aus seinem eigenen Protokoll. Bei mehreren Steam-Konten lässt es das weg, weil im Protokoll nicht steht, wem ein Lauf gehört.
+- **Beide Programme schreiben mit:** Welches Spiel wann lief und wann ein Gratis-Paket abgeholt wurde, bleibt jetzt dauerhaft erhalten: eine kleine Datei pro Jahr im Datenordner (`play_history_2026.json`). Sie bleibt auf deinem Computer.
+- **Sechs Optionen:** Zum Beispiel die Anzahl der Spiele auf der Liste, Spielnamen verbergen oder nüchterne Sätze statt Augenzwinkern.
+
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

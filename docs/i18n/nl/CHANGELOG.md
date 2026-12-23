@@ -23,6 +23,38 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Eén totale speeltijd:** De tegel “Totale speeltijd” telt dezelfde games en uren als de ranglijstjager, dus beide tonen altijd hetzelfde getal.
 - **Eén taal in de statusregel:** Waarom Steam geen gratis pakketten meer aanneemt, stond er altijd in het Engels. Nu is de hele regel in jouw taal, in alle 17.
 
+## [4.4.3] – 2026-12-23
+
+### Opgelost – De Steam-aanmelding legt het programma niet meer stil
+- **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft.
+- **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen.
+
+## [4.4.2] – 2026-12-23
+
+### Nieuw – Je start zelf een 33e spel
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+
+## [4.4.1] – 2026-12-23
+
+### Nieuw – Elke sessie wordt vastgelegd
+- **Beide programma's schrijven mee:** welk spel wanneer draaide en wanneer een gratis pakket is opgehaald, blijft nu voorgoed bewaard in één klein bestand per jaar in de gegevensmap (`play_history_2026.json`). Het blijft op je computer.
+
+## [4.4.0] – 2026-12-23
+
+### Nieuw – Eén knop stopt alles
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
+## [4.3.9] – 2026-12-23
+
+### Nieuw – Goedemorgenrapport
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nieuw – Ranglijstjager

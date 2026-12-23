@@ -21,7 +21,7 @@ from collections.abc import MutableMapping
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Optional
 
-from . import cache_store
+from . import cache_store, give_way
 
 AUTO, FULL, PART = "auto", "full", "part"
 MODES = (AUTO, FULL, PART)
@@ -223,7 +223,9 @@ class DiskApps(MutableMapping):
         with self._lock:
             changed = dict(self._pinned)
         yield from changed.items()
-        for key, text in cache_store.iter_map(self.path, "apps"):
+        for n, (key, text) in enumerate(cache_store.iter_map(self.path, "apps")):
+            if n % 64 == 0:
+                give_way.breathe()      # the window goes first
             if words:
                 low = text.lower()
                 if not all(w in low for w in words):

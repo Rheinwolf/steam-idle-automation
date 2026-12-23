@@ -10,13 +10,48 @@
 - **記憶體大幅減少：** 使用整個 Steam 目錄（317,000 個應用程式）時，視窗原本佔用 1,393 MB，現在是 331 MB（在 Linux 上測量）。
 - **由你決定：** 「快取與 Steam 目錄」下有*自動*、*全部放在記憶體中*和*僅使用中的部分*（同一測試中為 210 MB）。*自動*在記憶體達到 24 GB 時保留全部；這個界限和保留的應用程式數都可以設定。選擇*僅使用中的部分*時，帶篩選的商店搜尋需要幾秒。
 - **遊戲處理程序更輕：** 每個遊戲的小處理程序不再載入設定。同時執行 32 個遊戲時很可觀。
-- **Tests:** +17 (`tests/test_catalog_memory.py`)
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### 修正
+- **新視窗與伺服器模式：** 對執行中的伺服器模式選擇「是」來結束時，以前只顯示已結束，實際並未結束。現在會真正結束。
 
 ## [4.4.4] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### 修正 – Qt
+- **新視窗（Qt）卡住的次數大幅減少：** 視窗繪製時，背景工作會讓路。
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### 新增 – 年度回顧
+- **你電腦的人事檔案:** 統計頁面上的 *年度回顧* 按鈕會開啟一份五頁的檔案：打卡單、班次、任務、表揚、推薦信。每一頁都可以儲存為圖片。
+- **只呈現有憑有據的內容:** 只統計已記錄的執行和 Steam 的成就解鎖時間，不做任何估算，並註明資料從哪一天開始。首次啟動時，會從程式自己的記錄檔讀取更早的執行。如果有多個 Steam 帳戶則略過，因為記錄檔沒有寫明執行屬於誰。
+- **六個選項:** 例如清單中的遊戲數量、隱藏遊戲名稱，或以平實的句子取代幽默。
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

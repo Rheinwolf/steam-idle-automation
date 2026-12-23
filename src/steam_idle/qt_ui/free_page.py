@@ -331,7 +331,7 @@ class FreePage(QWidget):
             self.free.stop_claiming()
             return
         self.win.flush()
-        self.win.live.call(self.free.start_claiming, self, self._started)
+        self.win.live.call(self.win.live.engine.start_free, self, self._started)
 
     def _started(self, answer: Any) -> None:
         if answer == "login":

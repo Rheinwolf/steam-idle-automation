@@ -10,13 +10,48 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Veel minder RAM:** met de hele Steam-catalogus (317.000 apps) gebruikte het venster 1.393 MB, nu 331 MB (gemeten op Linux).
 - **Jij kiest:** onder ‘Cache en Steam-catalogus’ staan *Automatisch*, *Alles in het RAM* en *Alleen het actieve deel* (210 MB in dezelfde test). *Automatisch* houdt alles vast vanaf 24 GB ingebouwd RAM; de grens en het aantal apps dat blijft zijn instelbaar. Met *Alleen het actieve deel* duurt zoeken met filters in de winkel een paar seconden.
 - **Lichtere spelprocessen:** het kleine proces van elk spel laadt de instellingen niet meer. Bij 32 spellen tegelijk telt dat op.
-- **Tests:** +17 (`tests/test_catalog_memory.py`)
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Opgelost
+- **Nieuw venster en servermodus:** wie een lopende servermodus met “Ja” wilde beëindigen, kreeg alleen de melding dat die beëindigd was. Nu stopt hij echt.
 
 ## [4.4.4] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Opgelost – Qt
+- **Het nieuwe venster (Qt) hangt veel minder vaak:** werk op de achtergrond gaat opzij zolang het venster tekent.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nieuw – Jaaroverzicht
+- **Het personeelsdossier van je pc:** de knop *Jaaroverzicht* op de statistiekpagina opent een dossier met vijf bladen: Prikkaart, Diensten, Taken, Eervol, Getuigschrift. Elk blad kan als afbeelding worden opgeslagen.
+- **Alleen wat bewezen is:** het telt vastgelegde sessies en de ontgrendeltijden van Steam, schat niets en vermeldt vanaf welke dag er gegevens zijn. Bij de eerste start leest het oudere sessies uit het eigen logboek van het programma. Bij meerdere Steam-accounts slaat het dat over, omdat het logboek niet zegt van wie een sessie was.
+- **Zes opties:** bijvoorbeeld het aantal spellen op de lijst, spelnamen verbergen of nuchtere zinnen in plaats van de knipoog.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

@@ -10,13 +10,48 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Molta meno RAM:** con l'intero catalogo Steam (317.000 app) la finestra occupava 1.393 MB, ora 331 MB (misurato su Linux).
 - **Scegli tu:** in «Cache e catalogo Steam» ci sono *Automatico*, *Tutto nella RAM* e *Solo la parte attiva* (210 MB nello stesso test). *Automatico* tiene tutto da 24 GB di RAM installata in su; il limite e il numero di app che restano si possono impostare. Con *Solo la parte attiva* una ricerca con filtri nel negozio richiede qualche secondo.
 - **Processi di gioco più leggeri:** il piccolo processo di ogni gioco non carica più le impostazioni. Con 32 giochi insieme si sente.
-- **Test:** +17 (`tests/test_catalog_memory.py`)
+- **Test:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corretto
+- **Nuova finestra e modalità server:** rispondendo «Sì» per terminare una modalità server attiva veniva solo detto che era terminata. Ora termina davvero.
 
 ## [4.4.4] – 2026-12-23
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Test:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Corretto – Qt
+- **La nuova finestra (Qt) si blocca molto meno spesso:** il lavoro in background si fa da parte mentre la finestra viene disegnata.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Novità – Riepilogo dell'anno
+- **Il fascicolo personale del tuo PC:** il pulsante *Riepilogo dell’anno* nella pagina delle statistiche apre un fascicolo di cinque pagine: Cartellino, Turni, Incarichi, Encomi, Referenze. Ogni pagina può essere salvata come immagine.
+- **Solo ciò che è provato:** conta le sessioni registrate e gli orari di sblocco di Steam, non stima nulla e dice da quale giorno ci sono dati. Al primo avvio legge le sessioni più vecchie dal registro del programma. Con più account Steam non lo fa, perché il registro non dice di chi era una sessione.
+- **Sei opzioni:** per esempio il numero di giochi nell'elenco, nascondere i nomi dei giochi o frasi sobrie invece della strizzata d'occhio.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

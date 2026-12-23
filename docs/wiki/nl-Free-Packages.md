@@ -10,6 +10,7 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 2. Log gewoon in (met Steam Guard). Het venster sluit vanzelf.
 3. De cookies staan in `config.json`, op elk systeem versleuteld met AES-256-GCM (sinds 3.7.9; daarvoor bewaarde Windows ze in Referentiebeheer), nooit als platte tekst. *Onthoud mij* vernieuwt ze elke 24 uur op de achtergrond.
 4. **Sinds 3.7.0** overleeft de aanmelding ook updates en herstarts: start het programma zonder cookies, dan leest het ze op de achtergrond uit de mini-browser (die zijn eigen Steam-aanmelding houdt). Het venster sluiten telt als *geannuleerd*.
+5. **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft. **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen. (4.4.3)
 
 ## Zoeken en filters
 

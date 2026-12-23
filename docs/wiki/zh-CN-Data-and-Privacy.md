@@ -28,6 +28,7 @@
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
 | `free_live.json` (4.2.7) | 实时发现和尚未发行的免费包（Steam 的变更列表） |
 | `phone_push.json` (4.3.1) | 待发送的推送消息、今日计数和离线警报的时间 |
+| `morning_report.json` (4.3.9) | 用于早安报告的游戏库快照，以及上一份报告 |
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |

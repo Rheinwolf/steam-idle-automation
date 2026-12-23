@@ -10,13 +10,48 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Mucha menos RAM:** con todo el catálogo de Steam (317.000 apps) la ventana ocupaba 1.393 MB, ahora 331 MB (medido en Linux).
 - **Tú eliges:** en «Caché y catálogo de Steam» hay *Automático*, *Todo en la RAM* y *Solo la parte activa* (210 MB en la misma prueba). *Automático* lo guarda todo a partir de 24 GB de RAM instalada; el límite y el número de apps que quedan se pueden ajustar. Con *Solo la parte activa*, una búsqueda con filtros en la tienda tarda unos segundos.
 - **Procesos de juego más ligeros:** el pequeño proceso de cada juego ya no carga los ajustes. Con 32 juegos a la vez se nota.
-- **Pruebas:** +17 (`tests/test_catalog_memory.py`)
+- **Pruebas:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corregido
+- **Ventana nueva y modo servidor:** al responder «Sí» para terminar un modo servidor en marcha solo se afirmaba que había terminado. Ahora termina de verdad.
 
 ## [4.4.4] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Corregido – Qt
+- **La ventana nueva (Qt) se bloquea mucho menos:** el trabajo en segundo plano cede el paso mientras la ventana se dibuja.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nuevo – Resumen del año
+- **El expediente laboral de tu PC:** el botón *Resumen del año* de la página de estadísticas abre un expediente con cinco hojas: Fichajes, Turnos, Tareas, Méritos, Informe. Cada hoja se puede guardar como imagen.
+- **Solo lo demostrado:** cuenta las sesiones registradas y las horas de desbloqueo de Steam, no estima nada e indica desde qué día hay datos. En el primer inicio lee sesiones anteriores del propio registro del programa. Con varias cuentas de Steam lo omite, porque el registro no dice de quién era cada sesión.
+- **Seis opciones:** por ejemplo, el número de juegos de la lista, ocultar los nombres de los juegos o frases sobrias en lugar del guiño.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

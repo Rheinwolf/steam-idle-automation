@@ -13,7 +13,8 @@ import 'unlock_pacing.dart';
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
-  final int maxSlots;
+  /// v4.4.2: fewer while the person plays a game of their own (see limit_watch.dart).
+  int maxSlots;
   final Map<int, String> _active = {};
 
   int get activeCount => _active.length;
@@ -114,7 +115,9 @@ class NativeWorkerManager {
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
+  Iterable<ActiveWorkerJob> get jobs => _jobs.values;
   bool get hasRunning => _jobs.isNotEmpty;
+  int get count => _jobs.length;
   bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);
   int activeCountForOwner(String owner) => _jobs.values.where((j) => j.owner == owner).length;
   Set<int> runningAppIdsForOwner(String owner) =>
@@ -394,13 +397,14 @@ class NativeWorkerManager {
     return true;
   }
 
-  Future<void> stopGame(int appid) async {
+  /// [grace]: how long the worker may take to end cleanly before it is killed.
+  Future<void> stopGame(int appid, {Duration grace = const Duration(seconds: 3)}) async {
     final job = _jobs[appid];
     if (job == null) return;
     try {
       await job.stopFile.writeAsString('stop');
     } catch (_) {}
-    Future<void>.delayed(const Duration(seconds: 3), () {
+    Future<void>.delayed(grace, () {
       if (_jobs[appid] == job) {
         job.kill();
       }
@@ -409,10 +413,17 @@ class NativeWorkerManager {
 
   /// Stops ONLY workers belonging to [owner] (`'idle'` or `'achievements'`),
   /// leaving the other mode running untouched!
-  Future<void> stopOwner(String owner) async {
+  Future<void> stopOwner(String owner, {Duration grace = const Duration(seconds: 3)}) async {
     final ids = _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toList();
     for (final id in ids) {
-      await stopGame(id);
+      await stopGame(id, grace: grace);
+    }
+  }
+
+  /// Whatever did not listen is ended the hard way (v4.4.0).
+  void killAll() {
+    for (final job in _jobs.values.toList()) {
+      job.kill();
     }
   }
 

@@ -743,6 +743,7 @@ class StorePictures:
         self._lock = threading.RLock()
         self._status = Status()
         self._worker: Optional[Worker] = None
+        self.held = False           # v4.4.0: "Stop everything" was pressed
         self._next = 0.0                             # when to start again
         self._why = ""                               # how the last run ended
         self._used: Optional[dict[str, Any]] = None
@@ -855,7 +856,7 @@ class StorePictures:
         """Why nothing may be loaded right now, "" = go."""
         if not opts["spic_on"]:
             return OFF
-        if opts["spic_paused"]:
+        if opts["spic_paused"] or self.held:
             return PAUSED
         if self._moving:
             return W_MOVING

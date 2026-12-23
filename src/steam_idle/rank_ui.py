@@ -298,12 +298,18 @@ class RankUiMixin:
     def _open_rank_settings(self) -> None:
         self.tabs.select(self.settings_tab)
 
-        def scroll() -> None:       # after the columns were laid out for this width
+        def scroll(left: int = 12, before: tuple = ()) -> None:
+            """The first look at the settings lays the columns out in several rounds: follow until it is quiet."""
             try:
-                canvas, group = self._settings_canvas, self._settings_groups["rank_group"]
-                self.root.update_idletasks()
-                whole = max(1, self._settings_inner.winfo_height())
-                canvas.yview_moveto(max(0, group.winfo_rooty() - self._settings_inner.winfo_rooty() - 8) / whole)
+                canvas, inner = self._settings_canvas, self._settings_inner
+                if self.tabs.select() != str(self.settings_tab):
+                    return
+                top = self._settings_groups["rank_group"].winfo_rooty() - inner.winfo_rooty()
+                now = (top, inner.winfo_height(), canvas.cget("scrollregion"))
+                if now != before:       # untouched once nothing moves any more, so the user can scroll away
+                    canvas.yview_moveto(max(0, top - 8) / max(1, inner.winfo_height()))
+                if left > 0:
+                    self.root.after(100, scroll, left - 1, now)
             except (tk.TclError, KeyError):
                 pass
         self.root.after(150, scroll)

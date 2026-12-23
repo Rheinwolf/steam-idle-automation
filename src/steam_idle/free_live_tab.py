@@ -45,7 +45,8 @@ class FreeLiveMixin:
             count=lambda ids: fetch_free_achievement_counts(ids, self.settings.api_key, self.settings.steam_id,
                                                             stop_event=self._fl.stop),
             catalog_on=lambda: self.settings.catalog_cache and self._catalog is not None,
-            take_apps=lambda items: self.events.put(("call", lambda: self._fl_catalog(items))))
+            take_apps=lambda items: self.events.put(("call", lambda: self._fl_catalog(items))),
+            rests=lambda: self._stop_holds("free"))
 
     # -- building ------------------------------------------------------------------------------
     def _fl_build(self, grp: ttk.Labelframe, row: int) -> None:
@@ -56,7 +57,7 @@ class FreeLiveMixin:
         self._fl_toggle_btn = ttk.Button(head, text="", style="Compact.TButton", command=self._fl_toggle)
         self._fl_toggle_btn.pack(side="left")
         self._fl_now_btn = ttk.Button(head, text=t("fl_now"), style="Compact.TButton",
-                                      command=lambda: self._fl.look_now())
+                                      command=self._fl_look_now)
         self._fl_now_btn.pack(side="left", padx=(8, 0))
         v["status"] = tk.StringVar(value="")
         ttk.Label(head, textvariable=v["status"], style="Muted.TLabel").pack(side="left", padx=(8, 0))
@@ -153,6 +154,10 @@ class FreeLiveMixin:
         if not self._account_busy:
             self._fl.tick()
 
+    def _fl_look_now(self) -> None:
+        self._stop_by_hand("free")
+        self._fl.look_now()
+
     def _fl_status(self) -> None:
         if not self._fl_vars:
             return
@@ -224,7 +229,7 @@ class FreeLiveMixin:
         """Add finds on their own; a running claimer takes them from the top of the list itself."""
         s = self.settings
         if not items or self.pipeline_active or self._account_busy or not s.free_sessionid \
-                or not s.free_steam_login_secure or self._ff_playing_now():
+                or not s.free_steam_login_secure or self._ff_playing_now() or self._stop_holds("free"):
             return
         hist = load_claimed(cfg.CLAIMED_FREE_FILE)
         if s.free_window_limit > 0 and hist.window_count(s.free_window_minutes) >= s.free_window_limit:

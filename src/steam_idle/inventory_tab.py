@@ -28,6 +28,8 @@ class InventoryTab(mw.MarketWindow):
         self.sort: dict[str, tuple[int, bool]] = {}
         self._waiting = False
         self._asking = False
+        app._stop_tools["inventory"] = (lambda: self.desk and self.desk.stop(),
+                                        lambda: bool(self.desk and self.desk.busy))      # v4.4.0
 
         self.hint = ttk.Label(tab, style="Muted.TLabel", wraplength=1000, justify="left")
         self.hint.pack(anchor="w")
