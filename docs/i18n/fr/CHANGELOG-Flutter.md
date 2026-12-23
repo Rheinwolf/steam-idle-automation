@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.1.7] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
+
 ## [2.1.6] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

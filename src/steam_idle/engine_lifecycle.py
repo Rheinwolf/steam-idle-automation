@@ -105,6 +105,7 @@ class LifecycleMixin:
         kept = [j for j in baton.jobs if handoff.same_process(j.pid, j.created)
                 and handoff.claim_worker(j.stop_file, me)]
         self._baton = baton
+        handoff.hold_places(self.slot_pool, kept)
         self._other_prober.memory.add(j.appid for j in baton.jobs)
         self._kept = {m: sum(1 for j in kept if j.mode == RUNNER_MODES[m]) for m in MODES}
         dlog_info("update", f"after update: {len(kept)}/{len(baton.jobs)} worker(s) claimed, modes={baton.modes}")

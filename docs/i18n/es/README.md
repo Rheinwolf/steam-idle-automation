@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 2.1.4 | Un solo almacén de imágenes para todas las ventanas; juegos, lista de deseados, inventario y precios visibles al iniciar; todas las cachés en una tabla | ✅ |
 | 2.1.5 | Conectar una carpeta de datos antigua tras un Windows nuevo: se reconoce y se fusiona, no se sobrescribe nada | ✅ |
 | 2.1.6 | Control remoto fuera de casa sin VPN: mediante un buzón en tu propia cuenta gratuita de Cloudflare; Tailscale sigue como opción con ayuda paso a paso | ✅ |
+| 2.1.7 | Los juegos en idle dejan sitio por sí solos cuando inicias un juego y siguen siendo 32; sin 33 juegos tras una actualización | ✅ |
 
 ## Comunidad
 
