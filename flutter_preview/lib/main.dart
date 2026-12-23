@@ -103,10 +103,12 @@ import 'core/store_search_texts.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
 import 'core/slot_share.dart';
+import 'core/stop_all.dart';
 import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
+import 'stop_all_view.dart';
 import 'store_pictures_card.dart';
 import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
@@ -346,6 +348,20 @@ class _PreviewShellState extends State<PreviewShell>
   String _extrasSid = '';
   // v4.0.9: shared places (slot_share.dart)
   Map<String, Object> _shareOpts = Map.of(kShareDefaults);
+  // v4.4.0: "Stop everything" (stop_all.dart)
+  Map<String, Object> _stopOpts = Map.of(kStopDefaults);
+  final StopHold _stopHold = StopHold();
+  final Stopwatch _stopClock = Stopwatch()..start();
+  final Map<String, int> _stopMarks = {}; // part -> how often it was stopped
+  final ValueNotifier<StopState> _stopState = ValueNotifier(kStopIdle);
+  final ValueNotifier<int> _stopLeft = ValueNotifier(1);
+  List<HandoffJob> _stopOrphans = []; // games of the previous version that were stopped before this one had them
+  double _stopUntil = 0; // "stopping …" is shown at most until then
+  Timer? _stopTimer;
+  Duration _stopGrace = const Duration(seconds: 3);
+  Set<String> _stopFresh = {}; // what "stopping …" is about: neither unticked parts nor new starts
+  bool _stopQuitting = false, _stopNow = false;
+  bool _keysBusy = false, _licencesBusy = false;
   Map<String, Object> _familyOpts = Map.of(kFamilyDefaults); // v4.1.2: family.dart
   final Set<int> _byHand = {}; // single games the user started: the family rules leave them alone
   Map<String, Object> _pictureOpts = Map.of(kPictureDefaults); // v4.1.1: picture_finder.dart
@@ -785,7 +801,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
-      if (_usingRealSteam) unawaited(_events.tick());
+      if (_usingRealSteam && !_holds('events')) unawaited(_events.tick());
     });
     unawaited(CheatDefinitions.load().then((d) {
       if (mounted) setState(() => _cheatDefs = d);
@@ -800,6 +816,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_checkSchedule());
       _schedTimer = Timer.periodic(kScheduleCheckEvery, (_) => unawaited(_checkSchedule()));
     });
+    _stopTimer = Timer.periodic(const Duration(seconds: 1), (_) => _stopTick());
     _cacheTimer = Timer.periodic(const Duration(seconds: kCacheTickSeconds), (_) => _cacheTick());
     // v3.7.7: the cache table updates itself while Settings are on screen
     _cacheLiveTimer = Timer.periodic(const Duration(seconds: 2), (_) {
@@ -809,6 +826,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (widget.autoLoadRealLibrary) {
       CoverCache.instance.archive = _storePictures.read;
       _spicTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        _storePictures.held = _holds('pictures');
         if (_usingRealSteam) unawaited(_storePictures.tick());
       });
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -1214,6 +1232,9 @@ class _PreviewShellState extends State<PreviewShell>
       case 'free_stop':
         if (_freeRunning) await _toggleFreeAutoClaim();
         return {'ok': true, 'message': tr('⏹ Free Packages gestoppt.')};
+      case 'stop_all':
+        await _stopParts(_stopChosen);
+        return {'ok': true, 'message': stopT('stopall_done')};
       case 'library_reload':
         if (_loadingSteam) return {'ok': true, 'message': tr('Bibliothek wird schon geladen…')};
         if (_playtimeRunning || _achRunning) {
@@ -1491,7 +1512,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Once a second: is it time to look, or a good moment to install?
   void _updateTick() {
     final watch = _updateWatch, auto = _updateAuto;
-    if (!mounted || _disposed || _closingForUpdate || watch == null || auto == null) return;
+    if (!mounted || _disposed || _closingForUpdate || _stopQuitting || watch == null || auto == null) return;
     auto.see(_windowFocused);
     final mode = _updateOpts['update_mode'], idle = !(_updateChecking || _updateDownloading || _swappingFiles);
     if (idle && (mode != kUpdateOff || _checkUpdates) && watch.due(_updateOpts)) {
@@ -1681,7 +1702,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// something went wrong, with the text for the update window.
   Future<String> _applySelfUpdate(UpdateInfo info, {bool quietly = false}) async {
     final zip = _updateZipPath;
-    if (zip == null || _closingForUpdate || _swappingFiles) return '';
+    if (zip == null || _closingForUpdate || _stopQuitting || _swappingFiles) return '';
     _swappingFiles = true;
     try {
       return await _swapAndRestart(info, zip, quietly: quietly);
@@ -1785,7 +1806,13 @@ class _PreviewShellState extends State<PreviewShell>
           versionFrom: kAppVersion,
           jobs: jobs,
           modes: modes,
-          extra: {'auto': quietly, 'page': _tab.name, 'window': window, if (free != null) 'free': free.toJson()},
+          extra: {
+            'auto': quietly,
+            'page': _tab.name,
+            'window': window,
+            if (free != null) 'free': free.toJson(),
+            'stop_hold': ?_stopHold.note(_stopSeconds),
+          },
         ),
       );
     } catch (e) {
@@ -1797,7 +1824,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Somebody started the Setup by hand: hand the games over, wait without a window and come back
   /// in the version that is installed then (v4.1.6).
   Future<void> _lookForSetup() async {
-    if (_closingForUpdate || _setupLive.tick(_setupLiveUpdate) == null) return;
+    if (_closingForUpdate || _stopQuitting || _setupLive.tick(_setupLiveUpdate) == null) return;
     if (_swappingFiles) {
       _setupLive.refuse();
       return;
@@ -1848,7 +1875,10 @@ class _PreviewShellState extends State<PreviewShell>
     // First of all, before anything slow: show that the games are still running.
     final data = Handoff.loadApp(Handoff.appFile(_dataDir));
     if (data != null && mounted) setState(() => _takeover = data.takeoverCounts());
-    if (data != null) unawaited(_comeBack(data));
+    if (data != null) {
+      _stopHold.restore(data.extra['stop_hold'], _stopSeconds); // what was stopped stays stopped
+      unawaited(_comeBack(data));
+    }
     try {
       await _takeOverRunning(data);
     } finally {
@@ -1877,6 +1907,7 @@ class _PreviewShellState extends State<PreviewShell>
       await Future<void>.delayed(const Duration(milliseconds: 250));
     }
     if (!mounted || _disposed || _handoffWaiting == null) return;
+    data = _handoffWaiting!; // without what "Stop everything" ended meanwhile
     _handoffWaiting = null;
     var adopted = 0;
     for (final rec in data.jobs) {
@@ -2853,8 +2884,11 @@ class _PreviewShellState extends State<PreviewShell>
     DebugLogger.instance.info('autostart', 'started at sign-in, waiting for Steam to resume $modes');
     _showToast(tr('Automatisch gestartet – warte auf Steam (dann {0} s), um weiter zu idlen …', [cfg.autostartDelay]));
     final started = DateTime.now();
+    final marks = Map.of(_stopMarks); // "Stop everything" while waiting calls it off
+    bool wanted(String mode) => modes.contains(mode) && !_stoppedSince(marks, mode);
     DateTime? steamSeen;
     while (mounted && !_disposed) {
+      if (!modes.any(wanted)) return;
       final now = DateTime.now();
       if (steamSeen == null && await Savegames.steamRunning()) steamSeen = now;
       final step = Autostart.resumeReady(now, started, steamSeen, cfg.autostartDelay);
@@ -2867,12 +2901,12 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (!mounted || _disposed) return;
     if (_games.isEmpty) await _loadRealSteamLibrary(silentIfEmpty: true);
-    if (!mounted) return;
-    final names = modes.map((m) => m == 'playtime' ? tr('Spielzeit') : tr('Achievements')).join(', ');
+    if (!mounted || !modes.any(wanted)) return;
+    final names = modes.where(wanted).map((m) => m == 'playtime' ? tr('Spielzeit') : tr('Achievements')).join(', ');
     _showToast(tr('Weiter nach dem Neustart: {0}', [names]));
     DebugLogger.instance.info('autostart', 'resuming $modes');
-    if (modes.contains('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
-    if (modes.contains('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
+    if (wanted('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
+    if (wanted('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
   }
 
   Widget _autostartRow(AppPalette p) {
@@ -3047,7 +3081,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Future<bool> confirmQuit() async {
-    if (_closingForUpdate) return true;
+    if (_closingForUpdate || _stopQuitting) return true;
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) return true;
@@ -3290,6 +3324,9 @@ class _PreviewShellState extends State<PreviewShell>
     _desktop.dispose();
     _freeWatchTimer?.cancel();
     _events.dispose();
+    _stopTimer?.cancel();
+    _stopState.dispose();
+    _stopLeft.dispose();
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -4031,6 +4068,243 @@ class _PreviewShellState extends State<PreviewShell>
           if (_schedRunning(m)) m,
       ];
 
+  // -- v4.4.0: stop everything / stop everything and quit -----------------------
+  double get _stopSeconds => _stopClock.elapsedMilliseconds / 1000;
+  List<String> get _stopChosen => (_stopOpts['stop_all_parts']! as List).cast<String>();
+
+  @override
+  bool get shuttingDown => _stopQuitting;
+
+  /// Nothing starts [part] by itself right now.
+  bool _holds(String part) => _stopQuitting || _stopHold.blocks(part);
+
+  bool _stoppedSince(Map<String, int> marks, String part) => marks[part] != _stopMarks[part];
+
+  /// The user starts [part]: automatic starts are allowed again.
+  void _byHandAgain(String part) {
+    _stopFresh.remove(part);
+    if (_stopHold.byHand(part)) _stopReleased(scans: false);
+  }
+
+  void _stopResume() {
+    if (_stopHold.release()) _stopReleased();
+  }
+
+  void _stopReleased({bool scans = true}) {
+    _addLog(stopT('stopall_resumed'), tag: 'stop');
+    _schedWatcher.reset(); // the schedule looks again as if the program had just started
+    _schedFirst = true;
+    unawaited(_checkSchedule());
+    if (scans && _usingRealSteam) unawaited(_startProfileScan()); // brings the catalog along
+    _stopShow();
+  }
+
+  /// Part -> how many things of it are still running (games count one by one).
+  Map<String, int> _stopCounts() {
+    int games(String mode, String owner, bool on) {
+      final old = _stopOrphans.where((j) => (j.mode == 'achievements') == (mode == 'achievements')).length;
+      final own = _workerMgr.activeCountForOwner(owner);
+      return old + (_takeover[mode] ?? 0) + math.max(own, on ? 1 : 0);
+    }
+
+    int one(bool on) => on ? 1 : 0;
+    return {
+      'playtime': games('playtime', 'idle', _playtimeRunning),
+      'achievements': games('achievements', 'achievements', _achRunning),
+      'free': one(_freeRunning || _freeLoopActive) + one(_freeWatchBusy),
+      'cards': _cardFarmer == null ? 0 : math.max(1, _workerMgr.activeCountForOwner('cards')),
+      'tools': one(_marketDesk?.busy.isNotEmpty ?? false) + one(_keysBusy) + one(_licencesBusy) +
+          _workerMgr.activeCountForOwner('test'),
+      'events': one(_events.running),
+      'pictures': one(_storePictures.running),
+      'scans': [_scanningFreeStore, _catalogRunning, _profileScanRunning, _catalogPricesRunning, _wishBusy]
+          .where((on) => on)
+          .length,
+    };
+  }
+
+  int _stopSum() {
+    final counts = _stopCounts();
+    return _stopFresh.fold(0, (sum, part) => sum + counts[part]!);
+  }
+
+  String _stopNames() {
+    final names = [for (final e in _stopCounts().entries) if (e.value > 0) stopT('stopall_part_${e.key}')];
+    return names.isEmpty ? stopT('stopall_nothing') : names.join(', ');
+  }
+
+  void _stopTick() {
+    if (_disposed || !mounted) return;
+    if (_stopHold.over(_stopSeconds)) _stopReleased();
+    _stopOrphans = [for (final j in _stopOrphans) if (Handoff.sameProcess(j.pid, j.created)) j];
+    if (_stopUntil > 0) {
+      _stopLate();
+      if (_stopQuitting) return;
+      if (_stopSeconds >= _stopUntil || _stopSum() == 0) {
+        _stopUntil = 0;
+        _stopFresh = {};
+        _addLog(stopT('stopall_done'), tag: 'stop');
+        unawaited(_afterRunCleanup());
+      }
+    }
+    _stopShow();
+  }
+
+  void _stopShow() {
+    var until = '';
+    if (_stopHold.active && _stopHold.until.isFinite) {
+      final t = DateTime.now().add(Duration(milliseconds: ((_stopHold.until - _stopSeconds) * 1000).round()));
+      until = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+    }
+    _stopState.value = (left: _stopUntil > 0 ? _stopSum() : 0, held: _stopHold.active, until: until);
+  }
+
+  /// A worker that was just being started when the button was pressed is caught here.
+  void _stopLate() {
+    for (final (part, owner) in const [('playtime', 'idle'), ('achievements', 'achievements'), ('cards', 'cards')]) {
+      if (_stopFresh.contains(part)) unawaited(_workerMgr.stopOwner(owner, grace: _stopGrace));
+    }
+  }
+
+  /// Games and packages the previous version left behind while the library is still being read.
+  void _stopWaiting(Set<String> parts) {
+    if (parts.contains('free')) _freeWaiting = null;
+    final waiting = _handoffWaiting;
+    if (waiting == null) return;
+    bool ours(String mode) => parts.contains(mode == 'achievements' ? 'achievements' : 'playtime');
+    for (final j in waiting.jobs.where((j) => ours(j.mode))) {
+      try {
+        File(j.stopFile).writeAsStringSync('stop');
+      } catch (_) {}
+      if (Handoff.sameProcess(j.pid, j.created)) _stopOrphans.add(j);
+    }
+    _handoffWaiting = HandoffData(
+      edition: waiting.edition,
+      oldPid: waiting.oldPid,
+      created: waiting.created,
+      versionFrom: waiting.versionFrom,
+      jobs: [for (final j in waiting.jobs) if (!ours(j.mode)) j],
+      modes: [for (final m in waiting.modes) if (!parts.contains(m)) m],
+      extra: {for (final e in waiting.extra.entries) if (e.key != 'free' || !parts.contains('free')) e.key: e.value},
+    );
+    _takeover = {for (final e in _takeover.entries) if (!parts.contains(e.key)) e.key: e.value};
+  }
+
+  /// Ends [which]. [forget]: the next autostart does not carry on with it.
+  Future<void> _stopParts(List<String> which, {bool hold = true, bool forget = true, Duration grace = const Duration(seconds: 3)}) async {
+    final parts = which.toSet();
+    _addLog('⏹ ${stopT('stopall_btn')}', tag: 'stop');
+    DebugLogger.instance.info('stop', 'parts ${parts.join(', ')}; now ${_stopCounts()}');
+    for (final part in parts) {
+      _stopMarks[part] = (_stopMarks[part] ?? 0) + 1;
+    }
+    if (hold) _stopHold.begin(parts, _stopOpts, _stopSeconds);
+    _stopUntil = _stopSeconds + 45;
+    _stopFresh = {...parts};
+    _stopGrace = grace;
+    _stopWaiting(parts);
+    if (forget) {
+      for (final mode in const ['playtime', 'achievements']) {
+        if (parts.contains(mode)) unawaited(Autostart.markStopped(_dataDir, mode));
+      }
+    }
+    setState(() {
+      // The loops first, they would fill the places again.
+      if (parts.contains('playtime')) {
+        _playtimeRunning = _playtimeStandby = false;
+        for (final g in _games) {
+          if (g.state == GameRunState.running) g.state = GameRunState.queued;
+        }
+      }
+      if (parts.contains('achievements')) _achRunning = _achStandby = false;
+      if (parts.contains('free')) _freeRunning = false;
+      if (parts.contains('scans')) {
+        _scanningFreeStore = false;
+        _catalogStop = _catalogPricesStop = true;
+        _profileScanAgain = false;
+      }
+    });
+    if (parts.contains('cards')) _cardFarmer?.stop();
+    if (parts.contains('tools')) _marketDesk?.stop();
+    if (parts.contains('events')) _events.stop();
+    if (parts.contains('pictures')) {
+      _storePictures.held = true; // for one look at least; the timer sets it again as the options want
+      unawaited(_storePictures.tick());
+    }
+    for (final (part, owner) in const [('playtime', 'idle'), ('achievements', 'achievements'), ('cards', 'cards'), ('tools', 'test')]) {
+      if (parts.contains(part)) await _workerMgr.stopOwner(owner, grace: grace);
+    }
+    if (mounted && !_disposed) _stopShow();
+  }
+
+  /// The question before it, if the options want one.
+  Future<bool> _stopAgreed(String option, String key, String title, List<String> parts) async {
+    final counts = _stopCounts();
+    if (!stopMustAsk(_stopOpts[option], running: parts.any((x) => counts[x]! > 0))) return true;
+    if (DesktopShell.supported && _desktop.inTray) await _desktop.showWindow(); // it needs a window behind it
+    if (!mounted) return false;
+    return _confirm(title: stopT(title), message: stopT(key, {'parts': _stopNames()}), okLabel: stopT(title), danger: true);
+  }
+
+  @override
+  Future<void> stopEverything() async {
+    if (_stopQuitting || _disposed) return;
+    if (!await _stopAgreed('stop_all_ask', 'stopall_ask', 'stopall_btn', _stopChosen)) return;
+    if (!_stopQuitting && mounted) await _stopParts(_stopChosen);
+  }
+
+  /// Everything ends, is saved, and no process of ours is left; then the program closes by itself.
+  @override
+  Future<void> stopEverythingAndQuit() async {
+    if (_stopQuitting || _closingForUpdate || _disposed) return;
+    if (!await _stopAgreed('stop_quit_ask', 'stopall_quit_ask', 'stopall_quit_btn', kStopParts)) return;
+    if (_stopQuitting || _closingForUpdate || !mounted) return;
+    setState(() => _stopQuitting = true);
+    _stopNow = false;
+    final wait = Duration(seconds: _stopOpts['stop_quit_wait_seconds']! as int);
+    var server = false;
+    if (_stopOpts['stop_quit_server'] == true) {
+      final other = ServerMode.find(_dataDir);
+      server = other != null;
+      unawaited(other?.end(wait).whenComplete(() => server = false));
+    }
+    int left() => _stopSum() + (server ? 1 : 0);
+    _stopLeft.value = math.max(1, left());
+    if (!(DesktopShell.supported && _desktop.inTray)) {
+      unawaited(showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => StopQuitDialog(
+            palette: AppPalette.of(widget.preset), left: _stopLeft, onNow: () => _stopNow = true),
+      ));
+    }
+    await _stopParts(kStopParts, hold: false, forget: _stopOpts['stop_quit_resume'] != true, grace: wait);
+    final until = _stopSeconds + wait.inSeconds + 10;
+    while (left() > 0 && !_stopNow && _stopSeconds < until) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      if (!mounted || _disposed) return;
+      _stopLeft.value = math.max(1, left());
+    }
+    _workerMgr.killAll();
+    for (final j in _stopOrphans) {
+      if (Handoff.sameProcess(j.pid, j.created)) Handoff.killPid(j.pid);
+    }
+    if (!DesktopShell.supported) return; // a test: there is no window to close
+    try {
+      await _eta.save(_userConfig.dataDirPath).timeout(const Duration(seconds: 3));
+      if (_usingRealSteam) await ConfigStore.savePatch(const {}).timeout(const Duration(seconds: 5)); // behind every open write
+      await _remote?.stop().timeout(const Duration(seconds: 2));
+      await _ai.stop().timeout(const Duration(seconds: 2));
+    } catch (e) {
+      DebugLogger.instance.warn('stop', 'while closing: $e');
+    }
+    DebugLogger.instance.info('stop', 'everything has stopped, closing');
+    try {
+      await _desktop.quit();
+    } catch (_) {}
+    exit(0);
+  }
+
   Future<void> _accStopAll() async {
     if (_playtimeRunning) await _togglePlaytimeBatch();
     if (_achRunning) await _toggleAchBatch();
@@ -4050,6 +4324,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (!ok || !mounted || _accBusy) return;
     }
     var modes = _accRunning;
+    final marks = Map.of(_stopMarks); // "Stop everything" while the library loads calls the start off
     setState(() => _accBusy = true);
     _workerMgr.blocked = true;
     AccOutcome out;
@@ -4108,7 +4383,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_accOpts.after == 'none' || !const {'lists', 'ok'}.contains(out.code)) return;
     if (_accOpts.after == 'last') modes = await ProfileStore(_dataDir).lastModes(a.steamId);
     for (final m in const ['playtime', 'achievements', 'cards', 'free']) {
-      if (modes.contains(m) && _usingRealSteam) await _schedStart(m);
+      if (modes.contains(m) && _usingRealSteam && !_stoppedSince(marks, m)) await _schedStart(m);
     }
   }
 
@@ -4541,7 +4816,7 @@ class _PreviewShellState extends State<PreviewShell>
         if (!first && _schedLog) {
           _addLog(tr('🕒 Zeitplan: {0} darf jetzt laufen (bis {1}).', [name, when]), tag: 'schedule');
         }
-        if (o.autoStart && !_schedRunning(mode)) {
+        if (o.autoStart && !_schedRunning(mode) && !_holds(mode)) {
           _addLog(tr('🕒 Zeitplan: starte {0}.', [name]), tag: 'schedule');
           await _schedStart(mode);
         }
@@ -5022,6 +5297,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
       return false;
     }
+    _byHandAgain('cards');
     final cfg = _userConfig;
     final dll = _steamDllPath!;
     late final CardFarmer farmer;
@@ -5391,8 +5667,11 @@ class _PreviewShellState extends State<PreviewShell>
           );
           if (!ok || !ctx.mounted) return;
           setD(() => busy = true);
+          final marks = Map.of(_stopMarks);
+          _licencesBusy = true;
           final removed = <int>{};
           for (var i = 0; i < picked.length; i++) {
+            if (_stoppedSince(marks, 'tools')) break;
             final l = picked[i];
             if (ctx.mounted) setD(() => status = tr('entferne {0}/{1}: {2} …', ['${i + 1}', '${picked.length}', l.name]));
             final (res, detail) = await LicenseCleanup.remove(cfg, l.packageId);
@@ -5406,6 +5685,7 @@ class _PreviewShellState extends State<PreviewShell>
             }
             if (i < picked.length - 1) await Future<void>.delayed(LicenseCleanup.removeDelay);
           }
+          _licencesBusy = false;
           final msg = tr('Lizenzen: {0} von {1} entfernt.', ['${removed.length}', '${picked.length}']);
           _addLog(msg, tag: 'free');
           if (!ctx.mounted) return;
@@ -7189,7 +7469,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _maybeRunWishlistCheck() {
-    if (!_usingRealSteam || _wishHours <= 0 || _wishBusy) return;
+    if (!_usingRealSteam || _wishHours <= 0 || _wishBusy || _holds('scans')) return;
     final last = _wishLastCheck;
     if (last == null) {
       _wishBusy = true;
@@ -7429,10 +7709,12 @@ class _PreviewShellState extends State<PreviewShell>
             stop = false;
             results.clear();
           });
+          final marks = Map.of(_stopMarks);
+          _keysBusy = true;
           final all = await KeyRedeem.redeemAll(
             List.of(keys),
             (k) => KeyRedeem.redeem(cfg, k),
-            shouldStop: () => stop,
+            shouldStop: () => stop || _stoppedSince(marks, 'tools'),
             onResult: (r) {
               final pkg = r.title.isEmpty ? '' : ' – ${r.title}';
               _addLog(tr('Keys: {0} → {1}{2}', [KeyRedeem.mask(r.key), _keyStateLabel(r.state), pkg]),
@@ -7445,6 +7727,7 @@ class _PreviewShellState extends State<PreviewShell>
               }
             },
           );
+          _keysBusy = false;
           await KeyRedeem.appendHistory(cfg.dataDirPath, all);
           final sum = KeyRedeem.summary(all);
           var msg = tr('Keys: {0} eingelöst, {1} nicht eingelöst, {2} wartend.', [
@@ -8474,6 +8757,7 @@ class _PreviewShellState extends State<PreviewShell>
           _paceOpts = Map.of(userState.config.paceOptions);
           _extraOpts = Map.of(userState.config.extrasOptions);
           _shareOpts = Map.of(userState.config.shareOptions);
+          _stopOpts = Map.of(userState.config.stopOptions);
           _familyOpts = Map.of(userState.config.familyOptions);
           _pictureOpts = Map.of(userState.config.pictureOptions);
           _spicOpts = Map.of(userState.config.storePictureOptions);
@@ -8818,7 +9102,10 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _toggleSingleGameIdle(PreviewGame g) async {
     if (_takeoverBlocks('playtime')) return;
     final isRunning = g.state == GameRunState.running;
-    if (!isRunning) _licenceRetry([g]);
+    if (!isRunning) {
+      _byHandAgain('playtime');
+      _licenceRetry([g]);
+    }
     if (_canRunNativeSteamworks) {
       if (isRunning) {
         await _workerMgr.stopGame(g.appid);
@@ -8877,6 +9164,7 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     if (_accBlocked()) return;
+    _byHandAgain('playtime');
     if (_canRunNativeSteamworks) {
       unawaited(Autostart.markRunning(_dataDir, 'playtime'));
       setState(() {
@@ -9172,6 +9460,7 @@ class _PreviewShellState extends State<PreviewShell>
       );
       if (!ok) return;
     }
+    _byHandAgain('achievements');
     setState(() {
       _achRunning = true;
       _achStandby = false;
@@ -9197,6 +9486,8 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// v4.1.1: the picture sources count at once; pictures that were missing are looked for again.
   void _storePicturesChanged(Map<String, Object> next) {
+    final starts = next['spic_on'] == true && next['spic_paused'] != true && (_spicOpts['spic_on'] != true || _spicOpts['spic_paused'] == true);
+    if (starts) _byHandAgain('pictures');
     setState(() => _spicOpts = next);
     CoverCache.instance.setMemory(next['qt_pic_memory_mb']! as int);
     _saveUiPref(next);
@@ -9386,6 +9677,7 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     if (_accBlocked()) return;
+    _byHandAgain('free');
     setState(() {
       _freeRunning = true;
       _freeClaimPauseReason = note?.reason ?? '';
@@ -10157,6 +10449,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _unlockSingleGameAch(PreviewGame g) async {
+    _byHandAgain('achievements'); // a run cannot get here while its part is held
     _licenceRetry([g]);
     // A manual retry outside a run gets a fresh chance (and a fresh message).
     if (!_achRunning) _achFailedIds.remove(g.appid);
@@ -10507,6 +10800,7 @@ class _PreviewShellState extends State<PreviewShell>
                         onPointerDown: (_) => _clearRowSelection(),
                         child: _buildTopBar(p),
                       ),
+                      StopBar(palette: p, state: _stopState, onResume: _stopResume),
                       UpdateNoticeBar(palette: p, notice: _updateNotice),
                       Expanded(
                         child: AnimatedSwitcher(
@@ -10650,33 +10944,42 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ],
           const SizedBox(height: 18),
-          _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning || (_takeover['playtime'] ?? 0) > 0),
-          _navItem(
-            p,
-            NavTab.achievements,
-            Icons.emoji_events_rounded,
-            tr('Achievements'),
-            _games.where((g) => g.hasOpenAchievements).length,
-            _achRunning,
+          // A low window scrolls the pages; the buttons below always stay in sight.
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning || (_takeover['playtime'] ?? 0) > 0),
+                _navItem(
+                  p,
+                  NavTab.achievements,
+                  Icons.emoji_events_rounded,
+                  tr('Achievements'),
+                  _games.where((g) => g.hasOpenAchievements).length,
+                  _achRunning,
+                ),
+                _navItem(
+                  p,
+                  NavTab.freePackages,
+                  Icons.card_giftcard_rounded,
+                  tr('Free Packages'),
+                  _freePackages.where((x) => x.state == FreePkgState.waiting).length,
+                  _freeRunning,
+                ),
+                _navItem(p, NavTab.stats, Icons.insights_rounded, tr('Statistik'), null, false),
+                _navItem(p, NavTab.saves, Icons.save_rounded, tr('Spielstände'), null, false),
+                _navItem(p, NavTab.storeSearch, Icons.travel_explore_rounded,
+                    ssT('ss_tab').replaceFirst(RegExp(r'^\S+\s+'), ''), null, _ssBusy),
+                const SizedBox(height: 6),
+                Divider(color: p.cardBorder),
+                const SizedBox(height: 6),
+                _navItem(p, NavTab.logs, Icons.terminal_rounded, 'Live-Log', _logs.length, false),
+                _navItem(p, NavTab.settings, Icons.palette_rounded, tr('Themes & Settings'), null, false),
+                ],
+              ),
+            ),
           ),
-          _navItem(
-            p,
-            NavTab.freePackages,
-            Icons.card_giftcard_rounded,
-            tr('Free Packages'),
-            _freePackages.where((x) => x.state == FreePkgState.waiting).length,
-            _freeRunning,
-          ),
-          _navItem(p, NavTab.stats, Icons.insights_rounded, tr('Statistik'), null, false),
-          _navItem(p, NavTab.saves, Icons.save_rounded, tr('Spielstände'), null, false),
-          _navItem(p, NavTab.storeSearch, Icons.travel_explore_rounded,
-              ssT('ss_tab').replaceFirst(RegExp(r'^\S+\s+'), ''), null, _ssBusy),
-          const SizedBox(height: 6),
-          Divider(color: p.cardBorder),
-          const SizedBox(height: 6),
-          _navItem(p, NavTab.logs, Icons.terminal_rounded, 'Live-Log', _logs.length, false),
-          _navItem(p, NavTab.settings, Icons.palette_rounded, tr('Themes & Settings'), null, false),
-          const Spacer(),
           // Compact 32-Slot Steam Pool
           Container(
             padding: const EdgeInsets.all(11),
@@ -10736,6 +11039,12 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ),
           const SizedBox(height: 8),
+          StopButtons(
+            palette: p,
+            shown: _stopOpts['stop_all_buttons'],
+            onStop: _stopQuitting ? null : () => unawaited(stopEverything()),
+            onQuit: _stopQuitting ? null : () => unawaited(stopEverythingAndQuit()),
+          ),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
@@ -12239,6 +12548,7 @@ class _PreviewShellState extends State<PreviewShell>
                           _showToast(tr('⏹ Store-Scan gestoppt.'));
                           return;
                         }
+                        _byHandAgain('scans');
                         await _startFreeStoreScan(filterSummary);
                       },
                       style: OutlinedButton.styleFrom(
@@ -12255,7 +12565,12 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     OutlinedButton.icon(
                       // "Alles neu laden": every Free Packages cache goes, counters start at 0.
-                      onPressed: _scanningFreeStore ? null : () => unawaited(_startFreeStoreScan(filterSummary, wipe: true)),
+                      onPressed: _scanningFreeStore
+                          ? null
+                          : () {
+                              _byHandAgain('scans');
+                              unawaited(_startFreeStoreScan(filterSummary, wipe: true));
+                            },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: p.accent,
                         side: BorderSide(color: p.cardBorder),
@@ -12701,6 +13016,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _startProfileScan() async {
+    if (_holds('scans')) return;
     if (!_achCountSteam || _profileScanRunning || _games.isEmpty) return;
     final cache = await _ensureProfileCache();
     if (!mounted || !_achCountSteam || _profileScanRunning || _games.isEmpty) return;
@@ -12715,6 +13031,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     _profileScanAgain = false;
     unawaited(_maybeStartCatalog());
+    final marks = Map.of(_stopMarks);
     final gen = _profileScanGen;
     _profileScanRunning = true;
     if (mounted) setState(() => _profileStatuses = cache.statuses());
@@ -12727,7 +13044,8 @@ class _PreviewShellState extends State<PreviewShell>
     try {
       await pfScan(totals, cache,
           pageDelay: Duration(milliseconds: (_profilePageDelay * 1000).round()),
-          shouldStop: () => _disposed || !_achCountSteam || gen != _profileScanGen || _profileScanAgain,
+          shouldStop: () =>
+              _disposed || !_achCountSteam || gen != _profileScanGen || _profileScanAgain || _stoppedSince(marks, 'scans'),
           onProgress: (pr) {
             final now = DateTime.now();
             if (pr.running && now.difference(last).inSeconds < 3) return;
@@ -12742,6 +13060,7 @@ class _PreviewShellState extends State<PreviewShell>
         restart = true; // "start over" was pressed / the catalog grew while this scan ran
         return;
       }
+      if (_stoppedSince(marks, 'scans')) return; // what is known is kept, the rest follows later
       final statuses = cache.statuses();
       final limited = totals.keys.where((a) => statuses[a] == kPfLimited).length;
       setState(() {
@@ -12791,6 +13110,7 @@ class _PreviewShellState extends State<PreviewShell>
       danger: true,
     );
     if (!ok || !mounted) return;
+    _byHandAgain('scans');
     _profileScanGen++; // a scan still running stops and its answers are dropped
     _profileCache?.detach(); // …and it may not write the old file back
     _profileCache = null;
@@ -12916,7 +13236,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _maybeStartCatalog() async {
-    if (!_catalogCache || _catalogRunning || !_usingRealSteam) return;
+    if (!_catalogCache || _catalogRunning || !_usingRealSteam || _holds('scans')) return;
     final firstLoad = _catalog == null;
     final cat = await _ensureCatalog();
     if (!mounted || !_catalogCache || _catalogRunning) return;
@@ -12946,6 +13266,7 @@ class _PreviewShellState extends State<PreviewShell>
         danger: true,
       );
       if (!ok || !mounted) return;
+      _byHandAgain('scans');
       _catalogGen++;
       _catalog?.detach();
       _catalog = null;
@@ -12959,6 +13280,7 @@ class _PreviewShellState extends State<PreviewShell>
       });
       _addLog(tr('Steam-Katalog und Profil-Cache gelöscht – alles wird neu aufgebaut.'), tag: 'catalog');
     }
+    _byHandAgain('scans');
     if (!_catalogCache) {
       setState(() => _catalogCache = true);
       _saveUiPref({'catalog_cache': true});
@@ -13009,7 +13331,7 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(tr('Der Steam-Katalog braucht deinen Steam-Web-API-Key und deine SteamID64 (Einstellungen → Konto).'), tag: 'catalog');
     } else if (prog.error.isNotEmpty) {
       _addLog(tr('Steam-Katalog: Steam nicht erreichbar – beim nächsten Mal geht es dort weiter, wo es aufgehört hat.'), tag: 'catalog', severity: 'warn');
-    } else {
+    } else if (!_catalogStop) {
       _addLog(tr('Steam-Katalog fertig: {0} Apps, {1} mit Achievements ({2} neu oder geändert).',
           [_fmtNum(prog.apps), _fmtNum(prog.withAchievements), _fmtNum(prog.newOrChanged)]), tag: 'catalog');
     }
@@ -13018,7 +13340,7 @@ class _PreviewShellState extends State<PreviewShell>
     _appDetailsCache = null; // picks up the catalog as its first source
     _mergeCatalogFreeCandidates();
     _storePictures.refresh();
-    if (_catalogCache) _restartProfileScanSoft();
+    if (_catalogCache && !_catalogStop) _restartProfileScanSoft();
   }
 
   /// v3.6.3: rows of the catalog statistics (also used by tests).
@@ -13353,7 +13675,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Every minute: refresh the caches whose rule is due (only complete, idle caches).
   void _cacheTick() {
-    if (_disposed) return;
+    if (_disposed || _holds('scans')) return;
     try {
       if (_cacheRules.isNotEmpty) {
         final refreshed = <String, double>{};
@@ -13403,6 +13725,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<bool> _refreshCache(String doc, {bool manual = true}) async {
     final action = kCacheAction[doc];
     final dir = CacheDir.of(_cacheDataDir);
+    if (manual) _byHandAgain('scans');
     _cacheMarkRefreshed(doc);
     switch (action) {
       case kCacheActionCatalog:
@@ -13599,6 +13922,7 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() => _catalogPrices = on);
     await ConfigStore.savePatch({'catalog_prices': on});
     if (on) {
+      _byHandAgain('scans');
       unawaited(_maybeStartCatalogPrices());
     } else {
       _catalogPricesStop = true;
@@ -13608,7 +13932,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Fill prices_cache for every paid app of the catalog, slowly, once a day at most.
   Future<void> _maybeStartCatalogPrices() async {
     final cat = _catalog;
-    if (!_catalogPrices || _catalogPricesRunning || cat == null || !cat.complete || _catalogRunning) return;
+    if (_holds('scans') || !_catalogPrices || _catalogPricesRunning || cat == null || !cat.complete || _catalogRunning) return;
     final now = DateTime.now().millisecondsSinceEpoch / 1000;
     final last = _cacheRefreshedAt('catalog_prices');
     if (last > 0 && now - last < PriceTarget.cacheMaxAge) return;
@@ -13619,7 +13943,7 @@ class _PreviewShellState extends State<PreviewShell>
       have = await PriceTarget.loadWholeCache(_cacheDataDir);
     } catch (_) {}
     _catalogPricesRunning = false;
-    if (_disposed || !_catalogPrices) return;
+    if (_disposed || !_catalogPrices || _holds('scans')) return;
     final fresh = {
       for (final e in have.entries)
         if (now - e.value.fetched < PriceTarget.cacheMaxAge && (e.value.lowestCents != null || itad.isEmpty)) e.key
@@ -13711,6 +14035,7 @@ class _PreviewShellState extends State<PreviewShell>
             setState(() => _catalogCache = v);
             _saveUiPref({'catalog_cache': v});
             if (v) {
+              _byHandAgain('scans');
               unawaited(_maybeStartCatalog());
               _restartProfileScanSoft();
             } else {
@@ -14155,6 +14480,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...UnlockPacing.normalize(_paceOpts),
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
+      ...normalizeStopAll(_stopOpts),
       ...normalizeFamily(_familyOpts),
       ...PictureFinder.normalize(_pictureOpts),
       ...normalizeStorePictures(_spicOpts),
@@ -15764,6 +16090,7 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: () {
                     setState(() => _catalogCache = true);
                     _saveUiPref({'catalog_cache': true});
+                    _byHandAgain('scans');
                     unawaited(_maybeStartCatalog());
                     _ssRun();
                   },
@@ -16979,7 +17306,10 @@ class _PreviewShellState extends State<PreviewShell>
                     (v) => setState(() => _achCountLibrary = v)),
                 _miniToggleChip(p, tr('Achievements zählen: wie das Steam-Profil'), _achCountSteam, (v) {
                   setState(() => _achCountSteam = v);
-                  if (v) unawaited(_startProfileScan());
+                  if (v) {
+                    _byHandAgain('scans');
+                    unawaited(_startProfileScan());
+                  }
                 }),
                 TextButton(
                   onPressed: _explainAchCounts,
@@ -17329,6 +17659,18 @@ class _PreviewShellState extends State<PreviewShell>
               busy: _liveRefreshBusy,
               onChanged: (o) => unawaited(_familyChanged(o)),
               onRefresh: () => unawaited(_familyChanged(_familyOpts, ask: true)),
+            ),
+          ]),
+          // Card 18 (v4.4.0): stop everything
+          _settingsCard(p, '⏹ ${stopT('stopall_btn')}', [
+            StopAllCard(
+              key: ValueKey('stop_card_$_accGen'),
+              palette: p,
+              options: _stopOpts,
+              onChanged: (o) {
+                setState(() => _stopOpts = o);
+                _saveUiPref(o);
+              },
             ),
           ]),
           ]),
@@ -18269,7 +18611,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _maybeRunFreeWatch() {
-    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam || _accBusy) return;
+    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam || _accBusy || _holds('free')) return;
     if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatchWhenQuiet());
   }
 
@@ -18282,7 +18624,7 @@ class _PreviewShellState extends State<PreviewShell>
         _ffWatchAfter = DateTime.now().add(const Duration(minutes: 1));
         return;
       }
-      if (!mounted || _freeWatchBusy || _freeRunning || _accBusy) return;
+      if (!mounted || _freeWatchBusy || _freeRunning || _accBusy || _holds('free')) return;
     }
     await _runFreeWatch();
   }
@@ -18294,6 +18636,8 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('Free Packages läuft gerade – der Lauf übernimmt das.'));
       return;
     }
+    if (manual) _byHandAgain('free');
+    final marks = Map.of(_stopMarks);
     setState(() => _freeWatchBusy = true);
     final dataDir = _userConfig.dataDirPath;
     final claim = _freeWatchClaim && _usingRealSteam && _userConfig.hasFreeSession;
@@ -18322,7 +18666,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (claim) {
         for (final pkg in fresh) {
-          if (!mounted) break;
+          if (!mounted || _stoppedSince(marks, 'free')) break;
           if (_freeRunning) {
             _addLog(tr('Wächter: der Free-Packages-Lauf wurde gestartet – er übernimmt den Rest.'), tag: 'free');
             break;

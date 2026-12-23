@@ -35,6 +35,7 @@ class StopMixin:
         self.stop_quitting = False
         self.stop_tools: dict[str, tuple[Callable[[], Any], Callable[[], bool]]] = {}   # open windows: stop, busy?
         self._stop_until = 0.0
+        self._stop_fresh: set[str] = set()  # what "stopping …" is about: neither unticked parts nor new starts
         self._stop_orphans: list[handoff.HandoffJob] = []
         self._stop_shown = StopState()
         self.free.rests = lambda: self._holds("free")
@@ -71,6 +72,7 @@ class StopMixin:
 
     def by_hand(self, part: str) -> None:
         """The user starts ``part``: automatic starts are allowed again."""
+        self._stop_fresh.discard(part)
         if self.hold.by_hand(part):
             self._stop_released(scans=False)
 
@@ -89,16 +91,19 @@ class StopMixin:
     def _stop_tick(self, now: float) -> None:
         if self.hold.over(now):
             self._stop_released()
-        if self._stop_until and (now >= self._stop_until or not sum(self.stop_counts().values())):
+        if self._stop_until and (now >= self._stop_until or not self._stop_left()):
             self._stop_until, self._stop_orphans = 0.0, []
             self.log(self.t("stopall_done"))
         self._stop_show()
+
+    def _stop_left(self) -> int:
+        return sum(n for part, n in self.stop_counts().items() if part in self._stop_fresh)
 
     def _stop_show(self) -> None:
         """Tell the window when the line under its title changes."""
         until = "" if not self.hold.active or math.isinf(self.hold.until) else time.strftime(
             "%H:%M", time.localtime(time.time() + self.hold.until - time.monotonic()))
-        state = StopState(sum(self.stop_counts().values()) if self._stop_until else 0, self.hold.active, until)
+        state = StopState(self._stop_left() if self._stop_until else 0, self.hold.active, until)
         if state != self._stop_shown:
             self._stop_shown = state
             self._emit("stop", state)
@@ -137,7 +142,7 @@ class StopMixin:
             self.store_pictures.tick()
         if "scans" in parts:
             self._stop_scans()
-        self._stop_until = time.monotonic() + STOP_SECONDS
+        self._stop_until, self._stop_fresh = time.monotonic() + STOP_SECONDS, set(parts)
         self._stop_show()
 
     def _stop_scans(self) -> None:

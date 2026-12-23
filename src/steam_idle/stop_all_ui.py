@@ -37,6 +37,7 @@ class StopAllMixin:
     _stop_hold: Optional[sa.Hold] = None
     _stop_marks: dict = {}
     _stop_tools: dict = {}
+    _stop_fresh: set = set()            # what "stopping …" is about: neither unticked parts nor new starts
     _stop_orphans: list = []
     _stop_until: float = 0.0            # "stopping …" is shown while something is left, at most until then
     _stop_quitting = False
@@ -163,7 +164,7 @@ class StopAllMixin:
 
     def _stop_left(self) -> int:
         try:
-            return sum(self._stop_counts().values())
+            return sum(n for part, n in self._stop_counts().items() if part in self._stop_fresh)
         except tk.TclError:
             return 0
 
@@ -178,6 +179,7 @@ class StopAllMixin:
 
     def _stop_by_hand(self, part: str) -> None:
         """The user starts ``part``: automatic starts are allowed again."""
+        self._stop_fresh = self._stop_fresh - {part}
         if self._stop_hold is not None and self._stop_hold.by_hand(part):
             self._stop_released(scans=False)
 
@@ -235,6 +237,7 @@ class StopAllMixin:
 
         ``forget``: the next automatic start does not carry on with it.
         """
+        self._stop_fresh = set(parts)
         for part in parts:
             self._stop_marks[part] = self._stop_marks.get(part, 0) + 1
         for mode in WORKERS:

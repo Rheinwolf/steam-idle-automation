@@ -122,6 +122,19 @@ class QtStopTests(unittest.TestCase):
         self.assertTrue(self.pump(5, lambda: not bar.isVisible()))
         self.assertFalse(self.engine.hold.active)
 
+    def test_unticked_parts_and_new_starts_do_not_count_as_stopping(self) -> None:
+        games, engine = self.play(480), self.engine
+        self.s.stop_all_parts = ["free"]
+        self.on_engine(engine.stop_all)
+        self.assertEqual(self.on_engine(lambda: (engine.stop_counts()["playtime"], engine._stop_left())), (1, 0))
+        self.assertIsNone(games[0].poll())
+        self.s.stop_all_parts = ["playtime"]
+        self.on_engine(engine.stop_all)
+        self.assertEqual(self.on_engine(engine._stop_left), 1)
+        self.on_engine(lambda: engine.by_hand("playtime"))
+        self.assertEqual(self.on_engine(engine._stop_left), 0)
+        self.assertTrue(self.pump(25, lambda: "playtime" not in engine.runners))
+
     def test_schedule_stays_quiet_until_the_user_starts_something(self) -> None:
         engine = self.engine
         engine._start_wanted = lambda: None

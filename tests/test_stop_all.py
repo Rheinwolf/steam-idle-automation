@@ -169,6 +169,19 @@ class ClassicWindowTests(unittest.TestCase):
         self.assertEqual(self.asked, [])
         self.assertFalse(self.gone)
 
+    def test_unticked_parts_and_new_starts_do_not_count_as_stopping(self) -> None:
+        self.app.settings.stop_all_parts = ["free"]
+        games = self.play(480)
+        self.app._stop_all()
+        self.assertEqual((self.app._stop_counts()["playtime"], self.app._stop_left()), (1, 0))
+        self.assertIsNone(games[0].poll())
+        self.app.settings.stop_all_parts = ["playtime"]
+        self.app._stop_all()
+        self.assertEqual(self.app._stop_left(), 1)
+        self.app._stop_by_hand("playtime")
+        self.assertEqual(self.app._stop_left(), 0)
+        self.assertTrue(self.pump(25, lambda: self.app.playtime_scheduler is None))
+
     def test_schedule_stays_quiet_until_the_user_starts_something(self) -> None:
         started = []
         self.app._schedule_start = started.append

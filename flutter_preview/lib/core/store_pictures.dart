@@ -992,7 +992,7 @@ class StorePictures {
 
   Future<String> _gate(Map<String, Object> o) async {
     if (o['spic_on'] != true) return PicState.off;
-    if (o['spic_paused'] == true) return PicState.paused;
+    if (o['spic_paused'] == true || held) return PicState.paused;
     if (_moving) return PicState.moving;
     if (o['spic_scope'] == 'store' && src.catalog() == null) {
       if (!src.catalogOn()) return PicState.catalogOff;
@@ -1015,6 +1015,8 @@ class StorePictures {
   }
 
   bool _ticking = false;
+  bool held = false; // v4.4.0: "Stop everything" was pressed
+  bool get running => _run != null;
 
   /// Once a second or so: start, stop or leave alone.
   Future<void> tick() async {
