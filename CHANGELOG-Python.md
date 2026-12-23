@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.5.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
 ## [4.4.7] – 2026-12-23
 
 ### Improved – Window first, everything else after

@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.5.5] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
 ## [4.4.7] – 2026-12-23
 
 ### Mejorado – Primero la ventana, después el resto

@@ -321,6 +321,7 @@ steam-idle serve playtime
 | 4.4.5 | Veel minder geheugen: de Steam-catalogus staat nog maar één keer in het RAM, of alleen het actieve deel | ✅ |
 | 4.4.6 | Bij Steam aanmelden vanaf de telefoon: één tik opent de Steam-app, Free Packages gaat verder | ✅ |
 | 4.4.7 | Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één | ✅ |
+| 4.5.5 | Winkelzoeker voor goedkope gamepakketten met de prijs per nieuwe game; aangevinkte games gaan samen in het Steam-winkelwagentje | ✅ |
 
 ## Community
 

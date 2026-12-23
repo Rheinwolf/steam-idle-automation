@@ -321,6 +321,7 @@ steam-idle serve playtime
 | 4.4.5 | Molta meno memoria: il catalogo Steam sta nella RAM una volta sola, o solo la sua parte attiva se vuoi | ✅ |
 | 4.4.6 | Accedere a Steam dal telefono: un tocco apre l'app di Steam e Free Packages riprende | ✅ |
 | 4.4.7 | Avvio più rapido del programma Python: prima finestra, panoramica e giochi in corso, il resto uno alla volta | ✅ |
+| 4.5.5 | Ricerca di pacchetti di giochi economici con il prezzo per gioco nuovo; i giochi segnati vanno insieme nel carrello di Steam | ✅ |
 
 ## Comunità
 

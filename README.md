@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 4.4.5 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
 | 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
 | 4.4.7 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
+| 4.5.5 | Store search for cheap game packs with the price per new game, and marked games go into the Steam cart together | ✅ |
 
 ## For developers
 

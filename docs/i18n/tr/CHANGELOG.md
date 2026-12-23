@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.5] – 2026-12-23
+
+### Yeni – Ucuz oyun paketleri bulma ve Steam sepetini doldurma
+- **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir.
+- **İşaretle ve topla:** iki listede de oyunları ve paketleri işaretle, örneğin 49 sentlik olanların hepsini; *Sepete koy* hepsini birlikte Steam sepetine koyar. Önce bugünkü fiyatlarla listeyi görürsün. Zaten sahip oldukların, sepette olanlar veya işaretli bir paketin içindekiler atlanır.
+- **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
+- **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
+
 ## [4.4.7] – 2026-12-23
 
 ### İyileştirildi – Önce pencere, sonra gerisi
