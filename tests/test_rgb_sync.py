@@ -352,7 +352,10 @@ class ClassicWindowTest(Base):
         server = Server(Box("Keyboard", 4), Box("Fan", 3))
         self.addCleanup(server.close)
         cfg.save_settings(Settings(language="en", rgb_port=server.port, rgb_source="openrgb", check_updates=False))
-        root = tk.Tk()
+        try:
+            root = tk.Tk()
+        except tk.TclError as exc:                    # a computer without a screen, like the other window tests
+            self.skipTest(f"no screen: {exc}")
         root.withdraw()
         self.addCleanup(root.destroy)
         apply_theme(root)
