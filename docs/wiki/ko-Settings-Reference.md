@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |
 | `update_mode` | `load` | 자동 업데이트: `off` = 끄기, `load` = 내려받기만 하고 준비되면 알림(권장), `auto` = 자동으로 설치하고 실행 중인 게임은 계속 유지 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `clock` = 정해진 시각에 (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | 프로그램 시작 시 업데이트 확인 / 실행 중 업데이트 확인: `every` = 일정한 간격으로 반복(권장), `push` = 새 버전이 나오는 즉시(푸시) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | 확인 간격 (1–999) / 단위: `minutes` = 분, `hours` = 시간, `days` = 일, `weeks` = 주, `months` = 개월(30일) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | 요일: `any` = 매일, `mon` = 월요일, `tue` = 화요일, `wed` = 수요일, `thu` = 목요일, `fri` = 금요일, `sat` = 토요일, `sun` = 일요일 / 시(0~23) / 분(0~59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 푸시: 만일을 위해 그래도 확인하는 간격(시간) / 푸시: 메시지를 받은 뒤 무작위로 기다리는 최대 시간(초) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
+| `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
@@ -61,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 켜짐 / 꺼짐 / 켜짐 / 켜짐 / 켜짐 | Steam 이벤트 – 할인에 보상이 있을 때 맞춤 대기열 둘러보기 / 할인이 없어도 둘러보기(보상 없음) / 할인에 있으면 오늘의 무료 스티커 받기 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 이벤트 – 확인 간격(시간) [1–48] / 이 시각 이전에는 하지 않음(0–23시) [0–23] / 하루 최대 대기열 수 [1–10] / 게임당 멈춤 시간(초) [1–60] / 며칠 전에 미리 알릴지(0 = 시작할 때만) [0–14] / 종료 며칠 전에 경고할지(0 = 안 함) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 이벤트 – 알림 받을 내용: `sale` = 대규모 할인 시작, `open` = 오늘 아직 받지 않은 아이템, `ending` = 받지 않은 아이템이 있는 할인의 종료, `awards` = Steam 어워드, `nextfest` = 무료 데모가 있는 Next Fest, `fest` = 테마 축제 |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | 켜짐 / 켜짐 / 켜짐 | 감시선 – 플레이 시간 감시 (권장) / Steam이 플레이 시간을 더하지 않으면 알림 / 앱과 Steam의 시간이 다르면 알림 |
+| `tripwire_minutes` | 120 | 감시선 – 알리기 전까지 시간이 늘지 않은 분 (30–1440, 권장 120) |
+| `tripwire_diff_hours` | 3 | 감시선 – 허용되는 시간 차이 (0.5–100, 권장 3) |
+| `tripwire_check_minutes` | 10 | 감시선 – Steam 확인 간격(분) (5–120, 권장 10) |
+| `tripwire_confirm` | 3 | 감시선 – 알리기 전 연속 확인 횟수 (1–20, 권장 3) |
+| `tripwire_repeat_hours` | 24 | 감시선 – 같은 문제를 …시간 뒤 다시 알림 (0 = 안 함, 권장 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
+| `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
 
 ## 라이브러리
 | 키 | 기본값 | 의미 |
@@ -126,6 +136,20 @@
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
+| `rank_card` | 켜짐 | 통계 페이지에 순위 사냥꾼 표시 (4.3.8) |
+| `rank_goal_mode` | `list` | 목표: `list` = 목록에서 / `step` = 일정 시간마다 |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 목표 목록. 세미콜론으로 구분하며 50k도 됩니다. 이름을 붙이면 라이벌이 됩니다: Friend = 40k. 라이벌은 두 방식 모두에서 적용됩니다. |
+| `rank_step_hours` | 2000 | … 시간마다 목표 하나 |
+| `rank_step_rows` | 5 | 표시할 개수 |
+| `rank_clock` | `seconds` | 카운트다운: `seconds` = 초 단위까지 / `minutes` = 분 단위까지 / `days` = 일 단위 |
+| `rank_titles` | 켜짐 | 내 칭호 표시 |
+| `rank_pace` | `auto` | 속도: `auto` = 자동 / `measured` = 앱에서 측정 / `two_weeks` = Steam의 최근 2주 / `plan` = 최선의 경우(모든 자리를 하루 종일) |
+| `rank_window_days` | 7 | 최근 … 일 측정 |
+| `rank_min_hours` | 12 | … 시간 후 측정값 신뢰 |
+| `rank_history_days` | 0 | 측정 기록을 … 일 보관. 0 = 영구. 기록은 시간당 숫자 하나, 나중에는 하루에 하나입니다. |
+| `rank_count_free` | 켜짐 | 무료 게임 포함 |
+| `rank_count_apps` | 켜짐 | 소프트웨어 포함 |
+| `rank_count_family` | 꺼짐 | 가족에게 빌린 게임 포함 |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |
@@ -207,7 +231,41 @@
 | `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
 | `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
 | `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
-| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_destroy_enabled` | off | 보석, 배지, 부스터 팩 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_orders_with_prices` | off | “가격 가져오기”에서 최고 구매 주문도 조회 (4.3.2) |
+| `market_order_min_percent` | 70 | 최저가의 이 비율 이상인 구매 주문에만 판매 (%, 0 = 항상) (4.3.2) |
+| `market_order_levels` | 1 | 사용할 구매 주문 가격 단계 수 (4.3.2) |
+| `market_reprice_raise` | on | 새 가격은 더 높아질 수도 있음 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 가격을 이보다 많이 내리지 않음 (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | 더 작은 가격 변경은 건너뜀 (1/100 단위) (4.3.2) |
+| `market_reprice_min_days` | 0 | 최소 이 일수가 지난 등록만 (4.3.2) |
+| `market_booster_keep` | 0 | 게임별로 열지 않고 남길 부스터 팩 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 남겨 둘 보석 (4.3.2) |
+| `market_booster_untradable` | off | 교환 불가 팩이 되는 보석도 사용 (4.3.2) |
+| `market_booster_max` | 10 | 한 번에 만들 최대 부스터 팩 (0 = 제한 없음) (4.3.2) |
+| `market_trade_bot` | on | 교환 봇에 있는 부족한 카드 표시 (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | 배지 목록에 표시: `all` 모든 배지, `some` 교환 봇에 카드가 있는 배지만, `complete` 부족한 카드가 모두 봇에 있는 배지만 (4.3.4) |
+| `market_trade_max_missing` | 0 | 이 필터에서 부족한 카드 최대 수 (0 = 상관없음) (4.3.4) |
+| `market_trade_max_credits` | 0 | 이 필터에서 카드당 최대 크레딧 (0 = 상관없음) (4.3.4) |
+| `market_trade_auto` | off | 배지를 불러올 때마다 교환 봇도 확인 (4.3.4) |
+| `market_trade_details` | on | “없는 카드”에서 봇의 게임 페이지도 읽기 (4.3.4) |
+| `market_trade_hours` | 6 | 봇 재고 사용 시간 (시간) (4.3.4) |
+| `inventory_filter` | {} | 필터 (4.3.6) |
+| `inventory_protect` | [] | 보호 / 보호 해제 (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “모두 판매”에 포함 (4.3.6) |
+| `inventory_keep_copies` | 0 | 아이템마다 보관할 개수 (4.3.6) |
+| `inventory_keep_foil` | off | 은박 카드는 절대 판매 안 함 (4.3.6) |
+| `inventory_min_price` | 0.03 | 구매자가 내는 최저 가격 (4.3.6) |
+| `inventory_review_above` | 2.0 | 이 가격을 넘으면 하나씩만 (0 = 끔) (4.3.6) |
+| `inventory_daily_items` | 0 | 하루 최대 개수 (0 = 제한 없음) (4.3.6) |
+| `inventory_daily_value` | 0.0 | 하루 최대 금액 (0 = 제한 없음) (4.3.6) |
+| `inventory_fresh_hours` | 6 | 판매 전 이보다 오래된 가격 다시 조회 (시간) (4.3.6) |
+| `inventory_autoload` | on | 이 페이지를 열 때 보관함 불러오기 (4.3.6) |
+| `inventory_autoprice` | off | 불러온 직후 가격 조회 (4.3.6) |
+| `inventory_skip_games` | "" | 이 게임들의 보관함은 불러오지 않기 (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | 보관함 사이 대기 시간 (초) (4.3.6) |
+| `inventory_double` | market | 두 번 클릭 (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 열 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -217,6 +275,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
 | `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
 | `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
+| `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

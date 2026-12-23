@@ -306,8 +306,17 @@ steam-idle serve playtime
 | 4.2.5 | Spielzeit wird nur einmal gezählt: richtige Stunden nach Update, Stopp und Pause | ✅ |
 | 4.2.6 | Alle Ordner in einer Übersicht: jeden an einen eigenen Ort verschieben, sicher kopiert und verglichen | ✅ |
 | 4.2.7 | Neue Gratis-Pakete kommen live aus Steams Änderungsliste und stehen ganz vorn in der Schlange | ✅ |
+| 4.2.8 | Updates können sich per Push melden, statt gesucht zu werden; die feste Such-Uhrzeit ist weg | ✅ |
 | 4.2.9 | Nach einem Update kommt das Fenster maximiert und auf seinem Monitor zurück, auch wenn es minimiert war | ✅ |
+| 4.3.0 | Das Symbol neben der Uhr ist da, solange das Programm läuft | ✅ |
 | 4.3.1 | Push-Meldungen aufs Handy, auch bei geschlossener Handy-App, dazu ein Alarm, wenn der PC verstummt | ✅ |
+| 4.3.2 | Karten-Markt: höchstes Kaufgebot, neue Preise für eigene Angebote, Booster-Packs herstellen und öffnen, Community-Anmeldung repariert | ✅ |
+| 4.3.3 | Durchspielzeit, Steam Deck und ProtonDB in der Store-Suche und den Sammlungs-Regeln, Vorlagen „Gemeistert“ und „Abgebrochen“ | ✅ |
+| 4.3.4 | Abzeichen zeigen, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat, mit Link (es werden keine Tauschangebote verschickt) | ✅ |
+| 4.3.5 | Steam Deck: Ein Decky-Plugin zeigt den Idle-Status im Spielmodus und startet oder stoppt den PC | ✅ |
+| 4.3.6 | Inventar als großer Reiter: filtern, schützen und alles verkaufen, was du nie nutzt | ✅ |
+| 4.3.7 | Stolperdraht: Die App merkt selbst, wenn Steam keine Spielzeit zählt oder andere Stunden zeigt | ✅ |
+| 4.3.8 | Ranglisten-Jäger auf der Statistikseite: Gesamtspielzeit, laufender Countdown zum nächsten Ziel, eigener Rang-Titel | ✅ |
 | 4.3.9 | Jeden Morgen ein Bericht aufs Handy: Stunden, neue Gratis-Spiele, Achievements und Fehler seit gestern | ✅ |
 
 ## Community

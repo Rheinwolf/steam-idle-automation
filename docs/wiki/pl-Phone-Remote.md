@@ -83,6 +83,21 @@ Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, 
 - **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
 - **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
 
+## Steam Deck (4.3.5)
+
+Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. Deck tylko patrzy i wydaje polecenia; idle nadal odbywa się na komputerze.
+
+1. **Zdobądź Decky:** zainstaluj Decky Loader w trybie pulpitu, jeśli jeszcze go nie masz.
+2. **Pobierz wtyczkę:** nadal w trybie pulpitu pobierz z wydania `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip`. Nie rozpakowuj.
+3. **Zainstaluj:** wróć do trybu gry, przycisk **…** → Decky (ikona wtyczki) → koło zębate. Włącz tryb programisty w ustawieniach ogólnych, potem *Developer → Install Plugin from ZIP File → Browse*.
+4. **Sparuj:** włącz na komputerze pilota w telefonie. We wtyczce wybierz *Szukaj w sieci domowej* albo wpisz adres, porównaj odcisk z tym na komputerze i wpisz 8-znakowy kod.
+
+- **Pokazuje:** czas gry, osiągnięcia i darmowe pakiety z postępem i pozostałym czasem, działające gry oraz powód wstrzymania. Kropka na ikonie mówi wszystko od razu: zielona = działa, żółta = czeka, szara = wyłączone, czerwona = komputer nieosiągalny.
+- **Powiadomienia:** cel osiągnięty, wszystko gotowe, dodane pakiety, zatrzymano; więcej w *Ustawieniach*, dalsze opcje w *Zaawansowane*.
+- **Bezpieczeństwo:** to samo szyfrowanie, sprawdzanie certyfikatu i kody jednorazowe co w aplikacji na telefon. Parowanie jest zapisane na Decku w pliku, który może czytać tylko użytkownik Decka; sam plik nie jest zaszyfrowany. *Nowy kod* lub nowe hasło na komputerze odcina zgubionego Decka.
+- **Aktualizacje:** Decky nie aktualizuje sam wtyczek z pliku ZIP. Zainstaluj nowy ZIP tak samo; parowanie zostaje.
+- **Szczerze:** dotąd testowano bez prawdziwego Steam Decka. Obsługa kontrolerem, klawiatura ekranowa i uśpienie to miejsca, gdzie niespodzianka jest najbardziej prawdopodobna.
+
 ## W drodze
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.

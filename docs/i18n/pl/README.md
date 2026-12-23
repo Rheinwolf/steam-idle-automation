@@ -301,8 +301,17 @@ steam-idle serve playtime
 | 4.2.5 | Czas gry jest liczony tylko raz: właściwe godziny po aktualizacji, zatrzymaniu i pauzie | ✅ |
 | 4.2.6 | Wszystkie foldery w jednym przeglądzie: każdy na własne miejsce, bezpiecznie skopiowany i porównany | ✅ |
 | 4.2.7 | Nowe darmowe pakiety przychodzą na żywo z listy zmian Steam i trafiają na początek kolejki | ✅ |
+| 4.2.8 | Aktualizacje mogą zgłaszać się przez push zamiast być wyszukiwane; stała godzina wyszukiwania zniknęła | ✅ |
 | 4.2.9 | Po aktualizacji okno wraca zmaksymalizowane i na swoim monitorze, nawet jeśli było zminimalizowane | ✅ |
+| 4.3.0 | Ikona obok zegara jest widoczna, dopóki program działa | ✅ |
 | 4.3.1 | Powiadomienia push na telefon, także przy zamkniętej aplikacji, oraz alarm, gdy komputer zamilknie | ✅ |
+| 4.3.2 | Rynek kart: najwyższe zlecenie kupna, nowe ceny własnych ofert, tworzenie i otwieranie zestawów kart, naprawione logowanie do społeczności | ✅ |
+| 4.3.3 | Czas ukończenia, Steam Deck i ProtonDB w wyszukiwarce sklepu i regułach kolekcji, szablony „Opanowane” i „Porzucone” | ✅ |
+| 4.3.4 | Odznaki pokazują, które brakujące karty ma na stanie bot SteamCardExchange, z odnośnikiem (żadne oferty wymiany nie są wysyłane) | ✅ |
+| 4.3.5 | Steam Deck: wtyczka Decky pokazuje stan idle w trybie gry oraz uruchamia i zatrzymuje komputer | ✅ |
+| 4.3.6 | Ekwipunek jako główna strona: filtruj, chroń i sprzedaj wszystko, czego nie używasz | ✅ |
+| 4.3.7 | Czujka: aplikacja sama zauważa, gdy Steam nie dolicza czasu gry lub pokazuje inne godziny | ✅ |
+| 4.3.8 | Łowca rankingów na stronie statystyk: łączny czas gry, odliczanie na żywo do następnego celu, własny tytuł | ✅ |
 | 4.3.9 | Co rano raport na telefonie: godziny, nowe darmowe gry, osiągnięcia i błędy od wczoraj | ✅ |
 
 ## Społeczność

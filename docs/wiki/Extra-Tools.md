@@ -9,8 +9,23 @@ Idles games that still have card drops and checks your badges page every 20 minu
 
 ## 🛒 Inventory & market (4.0.4)
 - **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
+- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer. one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`). (4.3.4)
 - **Selling only after your yes:** it is switched off until you allow it. Then you see the exact list with prices and confirm it, and Steam asks once more in its own phone app. One copy of every item and all foil cards stay, expensive items are only offered one at a time, there is a daily limit, and a sale whose answer got lost is never repeated.
 - **Adjustable:** price rule, lowest price, pauses, limits and more (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Tested with sample data, not yet with a real sale on Steam.
+
+### More for cards and market (4.3.2)
+- **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
+- **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
+- **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+- **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
+
+### Inventory as a page of its own (4.3.6)
+- **Everything in one list:** the new *Inventory* page in the main window shows all your Steam inventories together: cards, backgrounds, emoticons, booster packs and the items of your games. Each with its value after Steam's fees, as a list or summed up by game, with filters for game, kind, state and price.
+- **Clear it all out:** *Sell everything shown* offers whatever your filter leaves. Before that you see every item, the number of pieces and what you get after the fees; without your yes nothing is sold. Depending on the account Steam then wants each listing confirmed in its phone app. The program tells you so, but cannot do it for you.
+- **Favourites stay safe:** *Protect / unprotect* keeps an item from being sold, turned into gems or opened. *Never sell items of this game* leaves out a whole game. Items above a price you set (default 2) are only offered one at a time.
+- **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 
 ## 💖 Wishlist and deal alarm (3.1.9)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
@@ -41,8 +56,9 @@ Builds extra Steam collections by rules you tick: genre, playtime groups, instal
 
 ### Collections that fill themselves by rules (3.9.6)
 - **“All demos”, “all with 100 % achievements”, “everything rated 90 % or better”:** in *🏷 Tidy collections* each rule keeps one Steam collection filled – or one per genre, main tag, rating, type, release year or developer.
-- **Templates and rule editor:** 11 ready-made rules under *From template*, or your own from 23 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
+- **Templates and rule editor:** 16 ready-made rules under *From template*, or your own from 28 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
 - **Nothing without preview and backup:** the preview names every game that comes in (＋) or goes out (−), only changed collections are written, and the backup is compared with the original first. While store data is missing, writing is locked. Your own collections are never touched.
+- **In the collection rules (4.3.3):** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months). ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
 
 ## 🧹 Steam leftovers
 Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
@@ -77,6 +93,8 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
+
+**In the store search (4.3.3):** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
 
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).

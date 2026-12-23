@@ -1,8 +1,11 @@
 """Automatic updates (v4.2.0): when to look, the good moment, and the one permission for Program Files."""
+import io
 import json
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 import urllib.error
 import xml.etree.ElementTree as ET
@@ -15,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import i18n, self_update, update_auto as ua, update_permission as up, update_tools, updater  # noqa: E402
-from steam_idle import update_watch as uw  # noqa: E402
+from steam_idle import update_push, update_watch as uw  # noqa: E402
 from steam_idle.config import Settings, load_settings  # noqa: E402
 
 SHARED = json.loads((ROOT / "tests/fixtures/shared/update_auto.json").read_text(encoding="utf-8"))
@@ -54,7 +57,7 @@ class RulesTest(unittest.TestCase):
     def test_next_look(self):
         for case in SHARED["next"]:
             with self.subTest(case):
-                got = uw.next_look(opts(**case["opts"]), datetime.fromisoformat(case["last"]))
+                got = uw.next_look(opts(**case["opts"]), datetime.fromisoformat(case["last"]), case.get("told", False))
                 self.assertEqual(got.isoformat(), case["want"])
 
     def test_options_that_change_nothing_are_grey(self):
@@ -89,9 +92,13 @@ class SettingsTest(Folder):
         self.assertEqual((s.update_check_every, s.update_check_unit), (2, "weeks"))
 
     def test_nonsense_falls_back(self):
-        s = self.load(update_check_every=0, update_check_unit="years", update_check_hour=99, update_check_day=3, update_mode="maybe")
-        self.assertEqual((s.update_check_every, s.update_check_unit, s.update_check_hour, s.update_check_day, s.update_mode),
-                         (1, "hours", 23, "any", "load"))
+        s = self.load(update_check_every=0, update_check_unit="years", update_push_rest_hours=999, update_check_plan=3, update_mode="maybe")
+        self.assertEqual((s.update_check_every, s.update_check_unit, s.update_push_rest_hours, s.update_check_plan, s.update_mode),
+                         (1, "hours", 168, "every", "load"))
+
+    def test_fixed_time_of_day_becomes_the_interval_next_to_it(self):
+        s = self.load(update_check_plan="clock", update_check_hour=3, update_check_every=5, update_check_unit="minutes")
+        self.assertEqual((s.update_check_plan, uw.interval_minutes(update_tools.options(s))), ("every", 5))
 
     def test_level_moves_the_old_switch_along(self):
         s = Settings()
@@ -125,14 +132,6 @@ class WatchTest(Folder):
         self.assertTrue(self.watch().due(opts()))       # "when the program starts"
         self.later(days=1)
         self.assertTrue(self.watch().due(o))
-
-    def test_missed_fixed_time_is_caught_up(self):
-        o = opts(update_check_start=False, update_check_plan="clock", update_check_hour=3)
-        self.w.looked(o)
-        self.later(hours=19)
-        self.assertFalse(self.w.due(o))
-        self.later(hours=5)                 # the PC slept at 3 o'clock
-        self.assertTrue(self.w.due(o))
 
     def test_failure_is_repeated_soon_and_not_remembered(self):
         o = opts(update_check_every=1, update_check_unit="weeks")
@@ -178,6 +177,118 @@ class WatchTest(Folder):
             self.w.looked(fast, full=False)
         self.later(minutes=1)
         self.assertFalse(self.w.sign_is_enough(fast))       # once an hour it asks properly
+
+
+class PushTest(Folder):
+    """A free service rings when a version is out; the program then looks at GitHub as always (v4.2.8)."""
+
+    def setUp(self):
+        super().setUp()
+        self.now = datetime(2026, 12, 22, 7, 0)
+        self.line = update_push.Line(clock=lambda: self.now)
+        self.line.want = lambda on: None            # no real connection
+        self.w = uw.Watch(self.dir, clock=lambda: self.now, line=self.line)
+        self.o = opts(update_check_plan="push", update_push_spread_seconds=0)
+
+    def say(self, event="keepalive", version=""):
+        self.line.hear(json.dumps({"event": event, "time": 1797978171, "message": version}).encode())
+        self.w.listen(self.o, True)
+
+    def due_after(self, **t):
+        self.now += timedelta(**t)
+        return self.w.due(self.o)
+
+    def test_lines(self):
+        for case in SHARED["push"]:
+            with self.subTest(case["line"]):
+                self.assertEqual(list(update_push.read(case["line"].encode())), case["want"])
+
+    def test_open_line_saves_looks_and_a_ring_brings_one(self):
+        self.say("open")
+        self.w.looked(self.o)
+        self.assertFalse(self.due_after(hours=23))
+        self.say("message", "0.0.1")                # already have it
+        self.assertFalse(self.w.due(self.o))
+        self.say("message", "99.0.0")
+        self.assertTrue(self.w.due(self.o) and self.w.sign_is_enough(self.o))
+        self.w.looked(self.o)
+        self.assertFalse(self.due_after(hours=23))
+        self.assertTrue(self.due_after(hours=1))    # once a day anyway
+
+    def test_line_down_looks_every_hour(self):
+        self.w.looked(self.o)
+        self.assertFalse(self.due_after(minutes=59))
+        self.assertTrue(self.due_after(minutes=1))
+        self.say("open")                            # open again, but nobody knows what was missed before
+        self.assertTrue(self.w.due(self.o))
+        self.w.looked(self.o)
+        self.assertFalse(self.due_after(hours=2))
+
+    def test_short_gap_misses_nothing_a_long_one_does(self):
+        self.say("open")
+        since = self.line.covered
+        for hours, same in ((10, True), (12, False)):
+            self.line.open = False
+            self.now += timedelta(hours=hours)
+            self.say("open")
+            self.assertIs(self.line.covered == since, same)
+
+    def test_false_alarms_are_rare_and_cheap(self):
+        self.say("open")
+        self.w.looked(self.o)
+        looks = 0
+        for _ in range(3600):
+            self.now += timedelta(seconds=1)
+            self.say("message", "99.0.0")
+            if self.w.due(self.o):
+                looks += 1
+                self.assertTrue(self.w.sign_is_enough(self.o))      # only the number, not one of the 60 questions
+                self.w.looked(self.o, full=False)
+        self.assertEqual(looks, 12)
+
+    def test_announced_but_not_visible_yet_is_not_forgotten(self):
+        self.say("open")
+        self.w.looked(self.o)
+        self.say("message", "99.0.0")
+        self.w.looked(self.o, full=False)
+        self.assertTrue(self.due_after(minutes=60))
+        self.w.looked(self.o)
+        self.assertFalse(self.due_after(minutes=60))
+
+    def test_other_plan_hears_nothing(self):
+        self.o = opts()
+        self.w.looked(self.o)
+        self.say("message", "99.0.0")
+        self.assertFalse(self.w.due(self.o))
+
+    def test_connection(self):
+        asked = []
+
+        class Answer(io.BytesIO):
+            pass
+
+        def opener(req, timeout):
+            asked.append(req.full_url)
+            if len(asked) == 1:
+                return Answer(b'{"event":"open","time":50}\n{"event":"message","time":60,"message":"4.9.9"}\n')
+            if len(asked) == 2:
+                raise OSError("no internet")
+            done.set()
+            return Answer(b"")
+
+        done, waits = threading.Event(), []
+        line = update_push.Line(opener=opener, sleep=lambda s: (waits.append(s), time.sleep(0.001)))
+        line.want(True)
+        self.assertTrue(done.wait(10))
+        self.assertEqual(line.take(), "4.9.9")
+        line.want(False)
+        self.assertEqual(asked[:3], [update_push.URL] + [update_push.URL + "?since=60"] * 2)
+        self.assertTrue(all(5 <= w <= update_push.WAIT_MOST for w in waits))
+        self.assertEqual((line.open, line.take()), (False, ""))
+
+    def test_release_run_rings_the_same_bell(self):
+        text = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        self.assertIn(update_push.URL.removesuffix("/json"), text)
 
 
 class SignTest(unittest.TestCase):

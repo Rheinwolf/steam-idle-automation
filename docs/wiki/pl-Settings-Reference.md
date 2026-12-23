@@ -18,9 +18,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | `update_mode` = `off`: Mimo to szukaj nowych wersji i tylko powiadamiaj |
 | `update_mode` | `load` | Automatyczne aktualizacje: `off` = Wyłączone, `load` = Tylko pobieraj i powiadom, gdy aktualizacja będzie gotowa (zalecane), `auto` = Instaluj samodzielnie, uruchomione gry działają dalej (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Szukaj aktualizacji przy starcie programu / Podczas działania szukaj aktualizacji: `every` = Co pewien czas (zalecane), `clock` = O stałej godzinie (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Szukaj aktualizacji przy starcie programu / Podczas działania szukaj aktualizacji: `every` = Co pewien czas (zalecane), `push` = Gdy tylko pojawi się wersja (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Szukaj co (1–999) / Jednostka: `minutes` = minuty, `hours` = godziny, `days` = dni, `weeks` = tygodnie, `months` = miesiące (30 dni) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dzień: `any` = Codziennie, `mon` = poniedziałek, `tue` = wtorek, `wed` = środa, `thu` = czwartek, `fri` = piątek, `sat` = sobota, `sun` = niedziela / Godzina (0–23) / Minuta (0–59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: dla pewności i tak szukaj co (godziny) / Push: po wiadomości odczekaj losowo, najwyżej (sekundy) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Dobry moment: `unused` = Gdy przez chwilę nie używam tego programu (zalecane), `away` = Gdy nikogo nie ma przy komputerze (bez myszy i klawiatury), `no_games` = Gdy nie działa tu żadna gra, `start` = Tylko tuż po uruchomieniu programu, `now` = Od razu po pobraniu / Czekaj tyle bez używania (minuty) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instaluj tylko o określonych godzinach / Od (godzina, 0–23) / Do (godzina, 0–23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Uprzedź tyle wcześniej (sekundy, 0 = wcale) / „Później” oznacza: ponownie po (godziny) / Powiadom potem, co zainstalowano (4.2.0) |
@@ -35,6 +35,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
+| `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
@@ -61,6 +62,15 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | wł. / wył. / wł. / wł. / wł. | Wydarzenia Steam – Przeglądaj kolejkę odkryć, gdy wyprzedaż coś za to daje / Także bez wyprzedaży (nic nie daje) / Odbierz darmową naklejkę dnia, jeśli wyprzedaż ją ma / Wiadomość na tym komputerze / Wiadomość na telefonie |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Wydarzenia Steam – Godziny między sprawdzeniami [1–48] / Nie przed tą godziną (0–23) [0–23] / Najwyżej tyle kolejek dziennie [1–10] / Przerwa na grę w sekundach [1–60] / Zapowiadaj tyle dni wcześniej (0 = dopiero na początku) [0–14] / Ostrzegaj tyle dni przed końcem (0 = nigdy) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Wydarzenia Steam – Powiadamiaj o: `sale` = Początek dużej wyprzedaży, `open` = Przedmioty jeszcze do odebrania dziś, `ending` = Koniec wyprzedaży z brakującymi przedmiotami, `awards` = Steam Awards, `nextfest` = Next Fest z darmowymi demami, `fest` = Festiwale tematyczne |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | wł. / wł. / wł. | Czujka – Pilnuj czasu gry (zalecane) / Powiadom, gdy Steam nie dolicza czasu gry / Powiadom, gdy aplikacja i Steam pokazują różne godziny |
+| `tripwire_minutes` | 120 | Czujka – Minuty bez nowego czasu gry do alarmu (30–1440, zalecane 120) |
+| `tripwire_diff_hours` | 3 | Czujka – Dozwolona różnica w godzinach (0,5–100, zalecane 3) |
+| `tripwire_check_minutes` | 10 | Czujka – Pytaj Steam co … minut (5–120, zalecane 10) |
+| `tripwire_confirm` | 3 | Czujka – Kontrole z rzędu do alarmu (1–20, zalecane 3) |
+| `tripwire_repeat_hours` | 24 | Czujka – Przypomnij o tym samym problemie po … godzinach (0 = nigdy, zalecane 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | wł. / wł. / wł. / wł. | Czujka – Ucz się, jak późno zwykle zgłasza Steam, i w razie potrzeby czekaj dłużej (zalecane) / Powiadom też, gdy znów jest dobrze / Wiadomość na tym komputerze / Wiadomość na telefonie |
+| `tripwire_action` | `notify` (`restart`) | Czujka – Gdy pojedyncze gry nie dostają czasu: `notify` = Tylko powiadom (zalecane), `restart` = Powiadom i raz uruchom te gry ponownie |
+| `tripwire_ignore` | puste | Czujka – Nigdy nie sprawdzaj tych gier (AppID po przecinku) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |
@@ -126,6 +136,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
+| `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (4.3.8) |
+| `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista celów. Oddzielone średnikami, może być 50k. Z nazwą to rywal: Kolega = 40k. Rywale liczą się w obu trybach. |
+| `rank_step_hours` | 2000 | Cel co … godzin |
+| `rank_step_rows` | 5 | Ile z nich pokazać |
+| `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
+| `rank_titles` | wł. | Pokaż mój tytuł |
+| `rank_pace` | `auto` | Tempo: `auto` = automatycznie / `measured` = zmierzone przez aplikację / `two_weeks` = ostatnie dwa tygodnie według Steam / `plan` = najlepszy przypadek (wszystkie miejsca całą dobę) |
+| `rank_window_days` | 7 | Mierz z ostatnich … dni |
+| `rank_min_hours` | 12 | Ufaj pomiarowi po … godzinach |
+| `rank_history_days` | 0 | Przechowuj zmierzoną historię przez … dni. 0 = na zawsze. Historia to jedna liczba na godzinę, później jedna na dzień. |
+| `rank_count_free` | wł. | Licz darmowe gry |
+| `rank_count_apps` | wł. | Licz programy |
+| `rank_count_family` | wył. | Licz pożyczone gry rodzinne |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |
@@ -207,7 +231,41 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (4.0.4) |
 | `market_price_hours` | 12 | Używaj ceny przez (godziny) (4.0.4) |
 | `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (4.0.4) |
-| `market_destroy_enabled` | off | Zezwól na klejnoty i odznaki (nieodwracalne) (4.0.4) |
+| `market_destroy_enabled` | off | Zezwól na klejnoty, odznaki i zestawy kart (nieodwracalne) (4.0.4) |
+| `market_orders_with_prices` | off | „Pobierz ceny” pyta też o najwyższe zlecenie kupna (4.3.2) |
+| `market_order_min_percent` | 70 | Sprzedawaj zleceniu kupna dopiero od tej części najtańszej oferty (%, 0 = zawsze) (4.3.2) |
+| `market_order_levels` | 1 | Ile poziomów cen zleceń kupna wykorzystać (4.3.2) |
+| `market_reprice_raise` | on | Nowe ceny mogą być też wyższe (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nigdy nie obniżaj ceny o więcej niż (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Pomijaj mniejsze zmiany ceny (grosze) (4.3.2) |
+| `market_reprice_min_days` | 0 | Tylko oferty mające co najmniej tyle dni (4.3.2) |
+| `market_booster_keep` | 0 | Zestawy każdej gry, które zostają zamknięte (4.3.2) |
+| `market_booster_gems_keep` | 0 | Klejnoty, które mają zostać (4.3.2) |
+| `market_booster_untradable` | off | Używaj też klejnotów dających niewymienny zestaw (4.3.2) |
+| `market_booster_max` | 10 | Najwięcej zestawów tworzonych naraz (0 = bez limitu) (4.3.2) |
+| `market_trade_bot` | on | Pokazuj brakujące karty u bota wymiany (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Lista odznak pokazuje: `all` wszystkie odznaki, `some` tylko z kartami u bota, `complete` tylko gdy bot ma wszystkie brakujące karty (4.3.4) |
+| `market_trade_max_missing` | 0 | Z tym filtrem: najwięcej brakujących kart (0 = dowolnie) (4.3.4) |
+| `market_trade_max_credits` | 0 | Z tym filtrem: najwięcej kredytów za kartę (0 = dowolnie) (4.3.4) |
+| `market_trade_auto` | off | Pytaj bota przy każdym wczytaniu odznak (4.3.4) |
+| `market_trade_details` | on | „Brakujące karty” czyta też stronę gry u bota (4.3.4) |
+| `market_trade_hours` | 6 | Używaj zapasu bota przez (godziny) (4.3.4) |
+| `inventory_filter` | {} | Filtry (4.3.6) |
+| `inventory_protect` | [] | Chroń / zdejmij ochronę (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | „Sprzedaj wszystko” obejmuje (4.3.6) |
+| `inventory_keep_copies` | 0 | Egzemplarze każdego przedmiotu, które zostają (4.3.6) |
+| `inventory_keep_foil` | off | Nigdy nie sprzedawaj kart foliowanych (4.3.6) |
+| `inventory_min_price` | 0.03 | Najniższa cena, którą płaci kupujący (4.3.6) |
+| `inventory_review_above` | 2.0 | Powyżej tej ceny tylko pojedynczo (0 = wyłączone) (4.3.6) |
+| `inventory_daily_items` | 0 | Najwyżej sztuk dziennie (0 = bez limitu) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Najwyższa kwota dziennie (0 = bez limitu) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Przed sprzedażą pobierz ponownie ceny starsze niż (godziny) (4.3.6) |
+| `inventory_autoload` | on | Wczytaj ekwipunek po otwarciu tej strony (4.3.6) |
+| `inventory_autoprice` | off | Pobierz ceny zaraz po wczytaniu (4.3.6) |
+| `inventory_skip_games` | "" | Nie wczytuj ekwipunków tych gier (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Przerwa między dwoma ekwipunkami (sekundy) (4.3.6) |
+| `inventory_double` | market | Podwójne kliknięcie (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Kolumny (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -217,6 +275,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
 | `collections_auto_rules` | [] | własne reguły automatyczne dla kolekcji (3.9.6) |
 | `collections_min_size` | 2 | najmniejsza kolekcja reguł wbudowanych (3.9.6) |
+| `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
+| `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
+| `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

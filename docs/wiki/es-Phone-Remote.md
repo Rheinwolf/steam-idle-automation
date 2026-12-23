@@ -83,6 +83,21 @@ Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos ju
 - **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
 - **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
 
+## Steam Deck (4.3.5)
+
+Un plugin para [Decky Loader](https://decky.xyz/) muestra el estado del idle en el modo Juego. La Deck solo mira y da órdenes; el idle sigue ocurriendo en el PC.
+
+1. **Conseguir Decky:** instala Decky Loader en el modo Escritorio, si aún no lo tienes.
+2. **Descargar el plugin:** todavía en el modo Escritorio, descarga `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` de la versión. No lo descomprimas.
+3. **Instalar:** de vuelta en el modo Juego, botón **…** → Decky (icono de enchufe) → engranaje. Activa el modo desarrollador en los ajustes generales y elige *Developer → Install Plugin from ZIP File → Browse*.
+4. **Emparejar:** activa el mando desde el móvil en el PC. En el plugin elige *Buscar en la red local* o escribe la dirección, compara la huella con la del PC y escribe el código de 8 caracteres.
+
+- **Muestra:** tiempo de juego, logros y paquetes gratis con progreso y tiempo restante, los juegos en marcha y por qué algo está en pausa. Un punto en el icono lo resume: verde = en marcha, amarillo = en espera, gris = apagado, rojo = PC inaccesible.
+- **Avisos:** objetivo alcanzado, todo terminado, paquetes añadidos, detenido; más en *Ajustes* y otras opciones en *Avanzado*.
+- **Seguridad:** el mismo cifrado, comprobación del certificado y códigos de un solo uso que la app móvil. El emparejamiento se guarda en la Deck en un archivo que solo puede leer el usuario de la Deck; el archivo en sí no está cifrado. *Nuevo código* o una nueva contraseña en el PC deja fuera a una Deck perdida.
+- **Actualizaciones:** Decky no actualiza solo los plugins instalados desde un ZIP. Instala el nuevo ZIP igual; el emparejamiento se conserva.
+- **Con sinceridad:** hasta ahora probado sin una Steam Deck real. El manejo con el mando, el teclado en pantalla y la suspensión son los puntos donde es más probable una sorpresa.
+
 ## Fuera de casa
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.

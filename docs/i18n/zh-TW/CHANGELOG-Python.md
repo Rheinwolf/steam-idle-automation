@@ -10,11 +10,59 @@
 
 - **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
 
+## [4.3.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +26 (`tests/test_rank_hunter.py`)
+
+## [4.3.7] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 修正 – 快取清單
+- 在快取清單中點擊標籤名稱或工作坊名稱時，會重新顯示該快取的用途，而不是一片空白。
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
 ## [4.3.1] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
 ## [4.2.9] – 2026-12-23
 
@@ -22,6 +70,12 @@
 - **最小化時更新之後：** 小視窗之後可能會在主螢幕上開啟。現在會先放回原位，再最小化。
 - **移動或隱藏：** 用 Win + Shift + 方向鍵移到另一個螢幕的最大化視窗，下次會在那裡開啟；隱藏到時鐘旁邊的視窗也會保留最後的位置。
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
 
 ## [4.2.7] – 2026-12-23
 

@@ -59,11 +59,22 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - **Gioco su un altro dispositivo** (3.9.5): L'idle va in pausa quando un gioco è in esecuzione sul tuo Steam Deck, portatile o secondo PC e riprende due minuti dopo la chiusura. I giochi in idle di questo programma non contano mai, anche se Steam li mostra come «in gioco».
 - **Clic destro** su un gioco: avvia solo questo, salta, apri la pagina del negozio, copia l'AppID, imposta un prezzo.
 
+## Allarme: controlla il tempo di gioco (4.3.7)
+
+- **Se ne accorge da sola:** ogni 10 minuti l'app chiede a Steam le sue ore. Avvisa se per due ore non si aggiunge nulla con i giochi attivi, se singoli giochi restano a secco o se la differenza con Steam supera le 3 ore. Il messaggio arriva nel registro, sul PC e sul telefono, poi segue il cessato allarme.
+- **Quasi nessun falso allarme:** Steam spesso aggiorna in ritardo. Perciò conta solo il vero tempo di esecuzione, servono più controlli sospetti di fila, una pausa, un PC in sospensione o le mancate risposte di Steam fanno ripartire l'attesa, e l'app impara quanto tarda di solito Steam.
+- **Decidi tu:** tutti i limiti sono nelle impostazioni sotto «Allarme». Se vuoi, l'app riavvia una volta un gioco muto. Serve la chiave Steam Web API; i giochi in prestito dalla famiglia non si possono controllare.
+
 ## Protezione
 
 - **Protezione rimborso** (3.0.6): i giochi comprati da meno di 14 giorni **e** giocati meno di 2 ore non vengono toccati, così non perdi mai il diritto al rimborso.
 - **Lista di esclusione:** i giochi con anti-cheat non vengono mai avviati.
 - Steam consente 32 giochi contemporanei per account; il programma non li supera mai.
+
+## 🏆 Cacciatore di classifica (4.3.8)
+
+- **Tempo di gioco totale con conto alla rovescia in diretta:** la pagina delle statistiche somma offline le ore di tutta la tua libreria e conta al secondo quanto manca al prossimo obiettivo: 10.000, 20.000, 50.000 … oppure uno ogni 2.000 ore, come preferisci. Il conto alla rovescia avanza solo mentre i giochi sono in esecuzione.
+- **Il tuo ritmo reale:** il programma misura quante ore al giorno si accumulano davvero invece di supporre 32 giochi giorno e notte. Se il tuo obiettivo di tempo di gioco viene raggiunto prima della prossima tappa, te lo dice. C'è anche un titolo, da “Nuovo arrivato” a “Signore degli orologi”.
 
 ## Tempo stimato (ETA)
 

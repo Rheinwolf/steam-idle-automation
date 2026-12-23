@@ -5,9 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/collection_rules.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
+import 'package:steam_idle_preview/core/protondb.dart';
 
-void main() {
-  test('v3.9.6: the shared fixture gives the same collections as the Python app', () {
+/// The world of the shared fixture: everything, its games, its facts.
+(Map, List<TidyGame>, CollFacts) fixtureWorld() {
     final data = jsonDecode(File('../tests/fixtures/shared/collection_rules.json').readAsStringSync()) as Map;
     final games = [
       for (final g in (data['games'] as List).cast<Map>())
@@ -27,7 +28,20 @@ void main() {
       installed: (data['installed'] as List).cast<int>().toSet(),
       mine: {for (final e in (data['mine'] as Map).entries) '${e.key}': (e.value as List).cast<int>().toSet()},
       tagName: (t) => tags[t] ?? '#$t',
+      beat: {for (final e in (data['beat'] as Map).entries) int.parse('${e.key}'): (e.value as num?)?.toDouble()},
+      proton: {
+        for (final e in (data['proton'] as Map).entries)
+          int.parse('${e.key}'): ProtonRating('${e.value['tier']}', e.value['n'] as int),
+      },
+      played: {for (final e in (data['played'] as Map).entries) int.parse('${e.key}'): e.value as int},
+      now: (data['now'] as num).toDouble(),
     );
+    return (data, games, facts);
+}
+
+void main() {
+  test('v3.9.6: the shared fixture gives the same collections as the Python app', () {
+    final (data, games, facts) = fixtureWorld();
     final cases = (data['cases'] as List).cast<Map>();
     expect(cases.length, greaterThanOrEqualTo(25));
     for (final c in cases) {
@@ -35,6 +49,18 @@ void main() {
       expect({for (final x in got) x.name: x.added},
           {for (final e in (c['want'] as Map).entries) 'S · ${e.key}': e.value}, reason: '${c['what']}');
     }
+  });
+
+  test('v4.3.3: only facts that decide something are asked for', () {
+    final (data, games, facts) = fixtureWorld();
+    final cases = (data['open'] as List).cast<Map>();
+    expect(cases.length, greaterThanOrEqualTo(5));
+    for (final c in cases) {
+      expect(collOpenFacts(normalizeAutoRules(c['rules']), games, facts), c['want'], reason: '${c['what']}');
+    }
+    final got = collBuildAuto(
+        games, [collTemplate('mastered', 'M'), collTemplate('abandoned', 'A'), collTemplate('beaten', 'F')], facts);
+    expect({for (final x in got) x.name: x.added}, {'M': [1, 7], 'A': [3], 'F': [1]});
   });
 
   test('v3.9.6: broken rules are switched off, templates survive a save', () {

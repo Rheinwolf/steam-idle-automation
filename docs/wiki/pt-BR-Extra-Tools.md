@@ -9,8 +9,23 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 
 ## 🛒 Inventário e mercado (4.0.4)
 - **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
+- **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca. uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`). (4.3.4)
 - **Só vende depois do seu sim:** fica desligado até você permitir. Depois você vê a lista exata com os preços e confirma, e o Steam pergunta mais uma vez no próprio app do celular. Uma cópia de cada item e todas as cartas brilhantes ficam, itens caros só são oferecidos um por vez, há um limite diário, e uma venda cuja resposta se perdeu nunca é repetida.
 - **Ajustável:** regra de preço, preço mínimo, pausas, limites e mais (`market_*`, `cards_order`, `cards_warmup_*` em `config.json`). Testado com dados de exemplo, ainda não com uma venda real no Steam.
+
+### Mais para cartas e mercado (4.3.2)
+- **Maior ordem de compra:** o inventário mostra quanto alguém pagaria agora por um item. *Vender para ordens de compra* vende na hora por esse preço, mas só a partir de uma parte da oferta mais barata que você define (padrão 70 %).
+- **Preços novos para suas ofertas:** o programa calcula preços novos pela sua regra e mostra o antigo e o novo lado a lado. Só muda o que você confirma. Você define quanto um preço pode cair e a partir de que idade e de que diferença ele é alterado.
+- **Pacotes de cartas:** uma nova aba mostra para quais jogos você pode criar pacotes, quantas gemas custam e se vale a pena. Você cria e abre ali mesmo, depois de uma prévia e do seu sim. Como nada disso pode ser desfeito, fica desligado até você permitir.
+- **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
+- **“Não conectado” mesmo estando:** o Steam emite um login próprio para as páginas da comunidade. Agora o programa busca esse login sozinho pela janela de login; antes ele enviava o da loja, que o Steam recusa ali. A coleta de cartas e a contagem dos itens de promoção no ajudante de eventos tinham a mesma causa. Se o programa ainda não tem uma janela de login salva, entre mais uma vez.
+
+### O inventário ganhou uma página própria (4.3.6)
+- **Tudo em uma lista:** a nova página *Inventário* da janela principal reúne todos os seus inventários do Steam: cartas, fundos, emoticons, pacotes de cartas e os itens dos seus jogos. Com o valor após as taxas do Steam, em lista ou somado por jogo, e com filtros por jogo, tipo, estado e preço.
+- **Esvaziar tudo:** *Vender tudo o que é mostrado* oferece o que o seu filtro deixar. Antes você vê cada item, a quantidade e quanto recebe após as taxas; sem o seu sim nada é vendido. Dependendo da conta, o Steam pede depois que cada oferta seja confirmada no aplicativo de celular. O programa avisa, mas não pode fazer isso por você.
+- **Os favoritos ficam:** *Proteger / desproteger* impede que um item seja vendido, transformado em gemas ou aberto. *Nunca vender itens deste jogo* deixa um jogo inteiro de fora. O que passar de um preço definido por você (padrão 2) só é oferecido um por vez.
+- **Regras próprias:** preço mínimo, cópias que ficam, tipos, limites diários, pausas, colunas e clique duplo são ajustados na própria página. A janela do mercado mantém as regras dela, mais cautelosas. A lista pode ser salva como arquivo CSV.
+- **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
 
 ## 💖 Lista de desejos e alarme de ofertas (3.1.9)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
@@ -41,8 +56,9 @@ Cria coleções extras na Steam por regras que você marca: gênero, faixas de t
 
 ### Coleções que se enchem sozinhas por regras (3.9.6)
 - **“Todas as demos”, “todos com 100 % das conquistas”, “tudo com 90 % ou mais de aprovação”:** em *🏷 Organizar coleções*, cada regra mantém uma coleção da Steam cheia – ou uma por gênero, tag principal, avaliação, tipo, ano de lançamento ou desenvolvedora.
-- **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
+- **Modelos e editor de regras:** 16 regras prontas em *De um modelo* ou as suas próprias com 28 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
 - **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
+- **Nas regras de coleções (4.3.3):** o tempo para zerar, a parte já jogada, os dias desde a última partida e ProtonDB são novas condições, então “verificado no Steam Deck e menos de 10 horas” é uma única regra. Entre os novos modelos estão *Dominados* (100 % das conquistas e mais tempo jogado do que leva para zerar) e *Abandonados* (começado, não terminado e parado há meses). o ProtonDB é consultado um jogo por vez e só para jogos que cumprem todas as outras condições. As respostas ficam salvas. Enquanto faltar uma nota, a gravação das coleções fica bloqueada, para que nenhum jogo saia por engano. Os tempos vêm do IGDB com a sua própria chave gratuita ou dos tempos que você digitou.
 
 ## 🧹 Sobras da Steam
 Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinstalados (ligado por padrão, `cleanup_steam_leftovers`). Botões *Limpar sobras da Steam* e *Reiniciar Steam*.
@@ -77,6 +93,8 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 
 ## 🔎 Busca na loja (3.9.2)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
+
+**Na busca da loja (4.3.3):** duas novas colunas, o tempo para zerar um jogo e *ProtonDB* (quão bem um jogo roda no Linux e no Steam Deck). Ambas podem ser ordenadas, filtradas no formulário e digitadas na linha de busca, por exemplo `deck:verified beat<=10` ou `proton:gold`. O botão *Carregar tempos e ProtonDB* consulta os jogos da busca atual.
 
 ## 🔎 Busca em cada coluna (3.0.2)
 Toda tabela tem uma busca por coluna: texto, `!palavra` (sem), `>20`, `<5`, `5..10`, `a | b` (ou).

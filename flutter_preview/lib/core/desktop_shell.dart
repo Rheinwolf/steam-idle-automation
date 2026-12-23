@@ -28,6 +28,7 @@ abstract class DesktopShellHost {
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body);
   String get closeAction;
   bool get minimizeToTray;
+  bool get trayAlways;
   bool get rememberWindow;
   String get dataDir;
   /// Shows the "keep running or quit?" dialog. Returns 'tray', 'quit' or null (cancel).
@@ -91,6 +92,7 @@ class DesktopShell with WindowListener, TrayListener {
   final WindowPort _window = _RealWindow();
   Timer? _timer;
   String _lastTip = '';
+  final Stopwatch _sinceRefresh = Stopwatch()..start();
   final Completer<void> _started = Completer<void>();
 
   /// Real desktop run (not a widget test, not a phone).
@@ -305,7 +307,7 @@ class DesktopShell with WindowListener, TrayListener {
 
   // -- tray -------------------------------------------------------------------
   bool get _trayWanted =>
-      traySupported && (host.closeAction == 'tray' || host.minimizeToTray || inTray);
+      traySupported && (host.trayAlways || host.closeAction == 'tray' || host.minimizeToTray || inTray);
 
   Future<void> syncTray() async {
     if (!_ready) return;
@@ -315,13 +317,17 @@ class DesktopShell with WindowListener, TrayListener {
         trayManager.addListener(this);
         _trayShown = true;
         await _refreshTray();
-        _timer = Timer.periodic(const Duration(seconds: 3), (_) => unawaited(_refreshTray()));
+        _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+          // while the window itself shows everything, every 15 seconds is enough; a click refreshes anyway
+          if (inTray || _sinceRefresh.elapsed.inSeconds >= 15) unawaited(_refreshTray());
+        });
         DebugLogger.instance.info('tray', 'notification-area icon shown');
       } else if (!_trayWanted && _trayShown) {
         _timer?.cancel();
         trayManager.removeListener(this);
         await trayManager.destroy();
         _trayShown = false;
+        _lastTip = '';
       }
     } catch (e) {
       _trayShown = false;
@@ -362,6 +368,7 @@ class DesktopShell with WindowListener, TrayListener {
 
   Future<void> _refreshTray() async {
     if (!_trayShown) return;
+    _sinceRefresh.reset();
     Map<String, dynamic> status;
     try {
       status = host.remoteStatus();

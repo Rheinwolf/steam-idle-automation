@@ -59,11 +59,22 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - **Jeu sur un autre appareil** (3.9.5): L'idle se met en pause quand un jeu tourne sur votre Steam Deck, portable ou second PC et reprend deux minutes après sa fermeture. Les jeux idlés par ce programme ne comptent jamais, même si Steam les affiche aussi « en jeu ».
 - **Clic droit** sur un jeu : lancer seulement celui-ci, ignorer, ouvrir la page du magasin, copier l'AppID, définir un prix.
 
+## Fil d'alerte : surveiller le temps de jeu (4.3.7)
+
+- **Elle le remarque seule :** toutes les 10 minutes, l'application demande à Steam ses propres heures. Elle prévient si rien ne s'ajoute pendant deux heures alors que des jeux tournent, si certains jeux sont oubliés ou si l'écart avec Steam dépasse 3 heures. Le message arrive dans le journal, sur le PC et sur le téléphone, puis la fin d'alerte.
+- **Presque pas de fausses alertes :** Steam répond souvent en retard. Seul le vrai temps de marche compte, il faut plusieurs contrôles suspects d'affilée, une pause, un PC en veille ou des réponses manquantes de Steam relancent l'attente, et l'application apprend le retard habituel de Steam.
+- **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». Si vous le souhaitez, l'application relance une fois un jeu muet. La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
+
 ## Protection
 
 - **Protection remboursement** (3.0.6) : les jeux achetés il y a moins de 14 jours **et** joués moins de 2 heures ne sont pas touchés, pour ne jamais perdre votre droit au remboursement.
 - **Liste d'exclusion :** les jeux avec anti-triche ne sont jamais lancés.
 - Steam autorise 32 jeux simultanés par compte ; le programme ne dépasse jamais.
+
+## 🏆 Chasseur de classement (4.3.8)
+
+- **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.
+- **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
 
 ## Temps estimé (ETA)
 

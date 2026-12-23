@@ -17,6 +17,7 @@ Think of it as a polite stand-in: it sits in the game's seat so the clock keeps 
 | claim free games and licenses | [Free Packages](Free-Packages) |
 | use cards, wishlist, keys, savegames, disk space … | [Extra tools](Extra-Tools) |
 | control the PC from my phone | [Phone remote](Phone-Remote) |
+| see the idle status on my Steam Deck | [Steam Deck](Phone-Remote#steam-deck-435) |
 | ask or control the program from an AI app (Claude, ChatGPT …) | [AI assistants (MCP)](AI-Assistants) |
 | use typed commands or run it on a server without a window | [Command line & server mode](Command-Line-and-Server) |
 | look up one setting | [Settings reference](Settings-Reference) |

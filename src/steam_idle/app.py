@@ -83,6 +83,7 @@ from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .push_ui import PushMixin
+from .tripwire_ui import TripwireMixin
 from .morning_ui import MorningMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
@@ -98,8 +99,8 @@ from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
-from . import handoff, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import handoff, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -396,11 +397,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "morning_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "morning_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "morning_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -441,7 +442,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushMixin, MorningMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -505,6 +506,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._push_init()
+        self._tripwire_init()
         self._morning_init()
         self._spic_init()
         self._folders_init()
@@ -523,6 +525,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
+        self._rank = rank_hunter.Keeper(lambda: cfg.DATA_DIR / rank_hunter.FILE)
         self.ach_scheduler: Optional[Scheduler] = None
         self.ach_snapshot: Optional[Snapshot] = None
         self._pipeline_owns_playtime = False
@@ -672,12 +675,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
         self.tabs.add(self.store_search_tab, text=t("ss_tab"))
+        self.inventory_frame = ttk.Frame(self.tabs, padding=14)     # v4.3.6
+        self.tabs.add(self.inventory_frame, text=t("mk_tab_items"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
         self._build_store_search(self.store_search_tab)
+        self.inventory_page = inventory_tab.InventoryTab(self, self.inventory_frame)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -1502,6 +1508,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self.vars["minimize_to_tray"] = tk.BooleanVar(value=s.minimize_to_tray)
         ttk.Checkbutton(close_row, text=t("minimize_to_tray"), variable=self.vars["minimize_to_tray"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        if tray.is_supported():
+            self.vars["tray_always"] = tk.BooleanVar(value=s.tray_always)
+            ttk.Checkbutton(close_row, text=t("tray_always"), variable=self.vars["tray_always"],
+                            command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+            ttk.Button(close_row, text=t("tray_taskbar_btn"), command=self._open_taskbar_settings
+                       ).pack(side="left", padx=(8, 0))
         self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
         ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
@@ -1511,7 +1523,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="left", padx=(12, 0))
         button_rows.wrap(close_row)
         close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
-        ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
+        ttk.Label(extras, text=f"{t('close_action_hint')}\n{t('tray_always_hint')}" if tray.is_supported()
+                  else t("close_action_hint_notray"),
                   style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.2: two ways to count achievements, each can be shown or hidden
@@ -1643,6 +1656,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._build_accounts_group(inner)
         self._build_events_group(inner)
         self._build_push_group(inner)
+        self._build_tripwire_group(inner)
         self._build_morning_group(inner)
         self._build_schedule_group(inner)
 
@@ -3081,6 +3095,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
             self._event_desk.tick(now)
             self._push_tick(now)
             self._morning.tick(now)
+        self._tripwire.tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4124,6 +4139,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
+        playtime["paused"] = self._pause_reason("playtime") if pt_active else ""
+        achievements["paused"] = self._pause_reason("achievements") if ach_active else ""
         entries = getattr(self, "_free_all_entries", [])
         counts = {"waiting": 0, "claimed": 0, "skipped": 0}
         for _item, code, _detail in entries:
@@ -4147,6 +4164,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                      "total": len(entries), "claimed_session": self._free_session_claimed,
                      "pause_reason": "", "pause_until": None},
             "steam_events": self._event_desk.status(),
+            "tripwire": self._tripwire.status(),
             "active": active,
         }
 
@@ -4301,7 +4319,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token))
+                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token, s.ladder_key))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -4810,6 +4828,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._tripwire_apply()
         self._morning_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -5172,6 +5191,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
             self._feed_active_schedulers(self.games)
             self._render()
 
+    def _note_total(self, games: list[Game]) -> None:
+        """v4.3.8: remember the total playtime (at most once an hour) for the pace of the rank hunter."""
+        opts = rank_hunter.options_from(self.settings)
+        try:
+            self._rank.note(rank_engine.account_id(self.settings), rank_engine.total_hours(games, opts),
+                            opts["rank_history_days"])
+        except OSError as exc:
+            dlog_warn("rank", f"{rank_hunter.FILE}: {exc.__class__.__name__}")
+
     def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
         """Remember when each game first appeared and hold back games that may still be refunded."""
         path = cfg.DATA_DIR / refund_guard.FIRST_SEEN_FILE_NAME
@@ -5419,6 +5447,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                     self._savetab_scan()
             elif self.tabs.select() == str(self.store_search_tab):
                 self._ss_on_tab_shown()
+            elif self.tabs.select() == str(self.inventory_frame):
+                self.inventory_page.shown()
             elif self._settings_tab_open():
                 self._refresh_profile_status()
                 self._refresh_cache_overview(live=True)
@@ -5636,6 +5666,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
                 self._family_rules(merged, announce=not silent)
+                self._note_total(merged)
                 self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
@@ -8331,6 +8362,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
             if label == self.t("close_action_" + key):
                 s.close_action = key
         s.minimize_to_tray = bool(self.vars["minimize_to_tray"].get())
+        if "tray_always" in self.vars:
+            s.tray_always = bool(self.vars["tray_always"].get())
         s.remember_window = bool(self.vars["remember_window"].get())
         s.row_numbers = bool(self.vars["row_numbers"].get())
         self._show_row_numbers()
@@ -8343,6 +8376,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         """Takes effect at once (no Save click needed): the tray icon appears/disappears right away."""
         self._sync_window_vars_to_settings()
         self._save_settings()
+
+    def _open_taskbar_settings(self) -> None:
+        try:
+            tray.open_taskbar_settings()
+        except OSError as exc:
+            self._append(str(exc))
 
     def _sync_autostart_vars_to_settings(self) -> None:
         s = self.settings
@@ -8479,6 +8518,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
     @staticmethod
     def _community_opener(sessionid: str, login_secure: str):
         return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5): "" = it does not."""
+        return remote_server.pause_reason(mode, own_play=self._play_detector.paused, other=self._other_device_paused(),
+                                          schedule=getattr(self, "_schedule_paused", set()))
 
     def _other_device_paused(self) -> set[str]:
         """The functions that wait because a game runs on another device."""
@@ -13654,6 +13698,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._tray_icon: Optional[tray.TrayIcon] = None
         self._tray_panel: Optional[tray_panel.TrayPanel] = None
         self._tray_next_update = 0.0
+        self._tray_modes: Optional[tuple[bool, bool]] = None
+        self._tray_failed = False
         self._tray_status_cache: Optional[dict] = None
         self.root.bind("<Configure>", self._on_root_configure, add="+")
         self.root.bind("<Unmap>", self._on_root_unmap, add="+")
@@ -13783,10 +13829,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
 
     def _tray_wanted(self) -> bool:
         s = self.settings
-        return tray.is_supported() and (s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
+        return tray.is_supported() and (s.tray_always or s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
 
     def _tray_sync(self) -> None:
-        """Show the icon next to the clock while it is useful, remove it otherwise."""
+        """Show the icon next to the clock while it is wanted, remove it otherwise."""
         if self._tray_wanted():
             if self._tray_icon is None:
                 icon = tray.TrayIcon(f"{self.t('title')} v{__version__}", _find_icon("icon.ico"),
@@ -13795,9 +13841,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                 icon.set_menu(self._tray_menu(self._tray_status()))
                 if icon.start():
                     self._tray_icon = icon
+                    self._tray_failed = False
                     dlog_info("tray", "notification-area icon shown")
                 else:
-                    dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    if not self._tray_failed:       # the tick tries again, e.g. until the taskbar is there after sign-in
+                        dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    self._tray_failed = True
                     icon.stop()
         elif self._tray_icon is not None:
             self._tray_icon.stop()
@@ -13834,10 +13883,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         return items
 
     def _tray_tick(self, now: float) -> None:
-        if self._tray_icon is None or now < self._tray_next_update:
+        modes = (self.playtime_scheduler is not None, self.ach_scheduler is not None)
+        if now < self._tray_next_update and modes == self._tray_modes:
             return
-        self._tray_next_update = now + 3.0
+        self._tray_modes = modes
+        if self._tray_icon is None:
+            self._tray_next_update = now + 15.0
+            self._tray_sync()
+            return
+        self._tray_icon.check()
+        started = time.monotonic()
         status = self._tray_status()
+        self._tray_next_update = now + tray.refresh_pause(time.monotonic() - started, self._in_tray)
         self._tray_icon.set_menu(self._tray_menu(status))
         self._tray_icon.set_tooltip(f"{self.t('title')} – {tray_panel.summary_line(status, self.t)}")
 
@@ -13998,6 +14055,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._tripwire_apply()
         self._morning_apply()
         self._cli_apply()
         try:

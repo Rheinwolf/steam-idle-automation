@@ -313,8 +313,17 @@ steam-idle serve playtime
 | 4.2.5 | Playtime is counted once: right hours after an update, a stop or a pause | ✅ |
 | 4.2.6 | All folders in one overview: move each to a place of its own, safely copied and compared | ✅ |
 | 4.2.7 | New free packages arrive live from Steam's list of changes and go to the front of the queue | ✅ |
+| 4.2.8 | Updates can be announced by push instead of being searched for; the fixed search time is gone | ✅ |
 | 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
+| 4.3.0 | The icon next to the clock is there as long as the program runs | ✅ |
 | 4.3.1 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
+| 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
+| 4.3.3 | Playthrough time, Steam Deck and ProtonDB in the store search and the collection rules, templates “Mastered” and “Abandoned” | ✅ |
+| 4.3.4 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
+| 4.3.5 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
+| 4.3.6 | Inventory as a main page: filter, protect and sell everything you never use | ✅ |
+| 4.3.7 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
+| 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 
 ## For developers

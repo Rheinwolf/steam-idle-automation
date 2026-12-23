@@ -137,7 +137,7 @@ def _start_log(settings) -> None:
     logger.set_secrets((settings.api_key, settings.free_sessionid, settings.free_steam_login_secure,
                         settings.remote_token, settings.remote_pair_secret, settings.itad_key,
                         settings.igdb_client_secret, settings.ai_key, settings.sgdb_key,
-                        settings.push_topic, settings.push_token))
+                        settings.push_topic, settings.push_token, settings.ladder_key))
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,

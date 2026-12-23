@@ -59,11 +59,22 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Spelen op een ander apparaat** (3.9.5): Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
 - **Rechtsklik** op een game: alleen deze starten, overslaan, winkelpagina openen, AppID kopiëren, eigen prijs instellen.
 
+## Struikeldraad: speeltijd bewaken (4.3.7)
+
+- **Merkt het zelf:** elke 10 minuten vraagt de app Steam naar de eigen uren. De app meldt zich als er twee uur lang niets bijkomt terwijl er spellen draaien, als losse spellen niets krijgen of als app en Steam meer dan 3 uur verschillen. De melding komt in het logboek, op de pc en op de telefoon, daarna volgt het sein veilig.
+- **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
+- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+
 ## Bescherming
 
 - **Terugbetalingsbescherming** (3.0.6): games die minder dan 14 dagen geleden zijn gekocht **en** minder dan 2 uur gespeeld, blijven onaangeroerd – idlen kost je nooit je recht op terugbetaling.
 - **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
 - Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
+
+## 🏆 Ranglijstjager (4.3.8)
+
+- **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
+- **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
 
 ## Geschatte tijd (ETA)
 

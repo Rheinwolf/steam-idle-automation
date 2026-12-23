@@ -1079,6 +1079,17 @@ class Scheduler:
             job.request_stop()
         return len(extra)
 
+    def restart_games(self, appids: Iterable[int]) -> int:
+        """Stop these running games and start them again, with the time they already ran (v4.3.7)."""
+        wanted = set(appids)
+        with self._lock:
+            jobs = [j for j in self.jobs if j.game.appid in wanted and j.game.appid not in self._requeue]
+            self._requeue.update(j.game.appid for j in jobs)
+        for job in jobs:
+            job.request_stop()
+        self._wake.set()
+        return len(jobs)
+
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 

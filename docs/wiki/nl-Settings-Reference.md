@@ -18,9 +18,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | `update_mode` = `off`: Toch naar nieuwe versies zoeken en het alleen melden |
 | `update_mode` | `load` | Automatische updates: `off` = Uit, `load` = Alleen downloaden en melden wanneer de update klaarstaat (aanbevolen), `auto` = Vanzelf installeren, draaiende games gaan door (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Bij het starten naar updates zoeken / Tijdens het draaien naar updates zoeken: `every` = Steeds opnieuw met een tussenpoos (aanbevolen), `clock` = Op een vast tijdstip (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Bij het starten naar updates zoeken / Tijdens het draaien naar updates zoeken: `every` = Steeds opnieuw met een tussenpoos (aanbevolen), `push` = Zodra er een versie uitkomt (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Zoeken elke (1–999) / Eenheid: `minutes` = minuten, `hours` = uren, `days` = dagen, `weeks` = weken, `months` = maanden (30 dagen) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dag: `any` = Elke dag, `mon` = maandag, `tue` = dinsdag, `wed` = woensdag, `thu` = donderdag, `fri` = vrijdag, `sat` = zaterdag, `sun` = zondag / Uur (0 tot 23) / Minuut (0 tot 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: voor de zekerheid toch zoeken elke (uur) / Push: na het bericht een willekeurige tijd wachten, hooguit (seconden) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Goed moment: `unused` = Als ik dit programma een tijdje niet gebruik (aanbevolen), `away` = Als er niemand achter de pc zit (geen muis, geen toetsenbord), `no_games` = Als hier geen game draait, `start` = Alleen direct na het starten van het programma, `now` = Meteen, zodra de update is gedownload / Zo lang zonder gebruik wachten (minuten) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Alleen op bepaalde uren van de dag installeren / Van (uur, 0 tot 23) / Tot (uur, 0 tot 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Zo lang van tevoren melden (seconden, 0 = niet) / “Later” betekent: opnieuw na (uren) / Achteraf melden wat er is geïnstalleerd (4.2.0) |
@@ -35,6 +35,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
+| `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
@@ -61,6 +62,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | aan / uit / aan / aan / aan | Steam-evenementen – De ontdekkingswachtrij doorlopen als de uitverkoop er iets voor geeft / Ook zonder uitverkoop (levert niets op) / De gratis sticker van de dag ophalen, als de uitverkoop er een heeft / Melding op deze pc / Melding op de telefoon |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-evenementen – Uren tussen twee controles [1–48] / Niet vóór dit uur van de dag (0–23) [0–23] / Hoogstens zoveel wachtrijen per dag [1–10] / Pauze per spel in seconden [1–60] / Zoveel dagen vooraf aankondigen (0 = pas bij het begin) [0–14] / Zoveel dagen voor het einde waarschuwen (0 = nooit) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam-evenementen – Melden bij: `sale` = Begin van een grote uitverkoop, `open` = Items die vandaag nog openstaan, `ending` = Einde van een uitverkoop met open items, `awards` = Steam Awards, `nextfest` = Next Fest met gratis demo's, `fest` = Themafestivals |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | aan / aan / aan | Struikeldraad – Speeltijd bewaken (aanbevolen) / Melden als Steam geen speeltijd bijtelt / Melden als app en Steam verschillende uren tonen |
+| `tripwire_minutes` | 120 | Struikeldraad – Minuten zonder nieuwe speeltijd tot de melding (30–1440, aanbevolen 120) |
+| `tripwire_diff_hours` | 3 | Struikeldraad – Toegestaan verschil in uren (0,5–100, aanbevolen 3) |
+| `tripwire_check_minutes` | 10 | Struikeldraad – Steam elke … minuten vragen (5–120, aanbevolen 10) |
+| `tripwire_confirm` | 3 | Struikeldraad – Controles op rij tot de melding (1–20, aanbevolen 3) |
+| `tripwire_repeat_hours` | 24 | Struikeldraad – Na … uur opnieuw aan hetzelfde probleem herinneren (0 = nooit, aanbevolen 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
+| `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
+| `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |
@@ -126,6 +136,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | aan / `pause` (`notify`) / `playtime, achievements, cards` | Spelen op een ander apparaat |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
+| `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (4.3.8) |
+| `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lijst met doelen. Gescheiden door puntkomma's, 50k mag ook. Met een naam wordt het een rivaal: Vriend = 40k. Rivalen tellen in beide standen. |
+| `rank_step_hours` | 2000 | Een doel om de … uur |
+| `rank_step_rows` | 5 | Hoeveel ervan tonen |
+| `rank_clock` | `seconds` | Aftellen: `seconds` = op de seconde / `minutes` = op de minuut / `days` = in dagen |
+| `rank_titles` | aan | Mijn rangtitel tonen |
+| `rank_pace` | `auto` | Tempo: `auto` = automatisch / `measured` = gemeten door de app / `two_weeks` = laatste twee weken volgens Steam / `plan` = beste geval (alle plekken dag en nacht) |
+| `rank_window_days` | 7 | Meten over de laatste … dagen |
+| `rank_min_hours` | 12 | De meting vertrouwen na … uur |
+| `rank_history_days` | 0 | Gemeten verloop … dagen bewaren. 0 = voor altijd. Het verloop is één getal per uur, later één per dag. |
+| `rank_count_free` | aan | Gratis spellen meetellen |
+| `rank_count_apps` | aan | Programma's meetellen |
+| `rank_count_family` | uit | Geleende gezinsspellen meetellen |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |
@@ -207,7 +231,41 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (4.0.4) |
 | `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (4.0.4) |
 | `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (4.0.4) |
-| `market_destroy_enabled` | off | Edelstenen en badges toestaan (onomkeerbaar) (4.0.4) |
+| `market_destroy_enabled` | off | Edelstenen, badges en boosters toestaan (onomkeerbaar) (4.0.4) |
+| `market_orders_with_prices` | off | “Prijzen ophalen” vraagt ook de hoogste kooporder op (4.3.2) |
+| `market_order_min_percent` | 70 | Alleen aan een kooporder verkopen vanaf dit deel van het goedkoopste aanbod (%, 0 = altijd) (4.3.2) |
+| `market_order_levels` | 1 | Zoveel prijsniveaus van kooporders gebruiken (4.3.2) |
+| `market_reprice_raise` | on | Nieuwe prijzen mogen ook hoger zijn (4.3.2) |
+| `market_reprice_max_drop` | 50 | Een prijs nooit meer verlagen dan (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Kleinere prijswijzigingen overslaan (cent) (4.3.2) |
+| `market_reprice_min_days` | 0 | Alleen aanbiedingen van minstens zoveel dagen oud (4.3.2) |
+| `market_booster_keep` | 0 | Boosterpakketten per spel die dicht blijven (4.3.2) |
+| `market_booster_gems_keep` | 0 | Edelstenen die overblijven (4.3.2) |
+| `market_booster_untradable` | off | Ook edelstenen gebruiken die een niet-ruilbaar pakket geven (4.3.2) |
+| `market_booster_max` | 10 | Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet) (4.3.2) |
+| `market_trade_bot` | on | Ontbrekende kaarten bij de ruilbot tonen (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | De badgelijst toont: `all` alle badges, `some` alleen met kaarten bij de ruilbot, `complete` alleen als de ruilbot alle ontbrekende kaarten heeft (4.3.4) |
+| `market_trade_max_missing` | 0 | Met dit filter: hoogstens ontbrekende kaarten (0 = maakt niet uit) (4.3.4) |
+| `market_trade_max_credits` | 0 | Met dit filter: hoogstens tegoed per kaart (0 = maakt niet uit) (4.3.4) |
+| `market_trade_auto` | off | De ruilbot vragen telkens als de badges worden geladen (4.3.4) |
+| `market_trade_details` | on | “Ontbrekende kaarten” leest ook de pagina van het spel bij de ruilbot (4.3.4) |
+| `market_trade_hours` | 6 | De voorraad van de ruilbot gebruiken gedurende (uren) (4.3.4) |
+| `inventory_filter` | {} | Filter (4.3.6) |
+| `inventory_protect` | [] | Beschermen / vrijgeven (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Alles verkopen” omvat (4.3.6) |
+| `inventory_keep_copies` | 0 | Exemplaren van elk voorwerp die blijven (4.3.6) |
+| `inventory_keep_foil` | off | Glimmende kaarten nooit verkopen (4.3.6) |
+| `inventory_min_price` | 0.03 | Laagste prijs die de koper betaalt (4.3.6) |
+| `inventory_review_above` | 2.0 | Boven deze prijs alleen één voor één (0 = uit) (4.3.6) |
+| `inventory_daily_items` | 0 | Hoogstens stuks per dag (0 = geen limiet) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Hoogstens bedrag per dag (0 = geen limiet) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Vóór een verkoop prijzen opnieuw ophalen die ouder zijn dan (uren) (4.3.6) |
+| `inventory_autoload` | on | Inventaris laden wanneer deze pagina wordt geopend (4.3.6) |
+| `inventory_autoprice` | off | Prijzen meteen na het laden ophalen (4.3.6) |
+| `inventory_skip_games` | "" | Inventarissen van deze games niet laden (AppID's) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pauze tussen twee inventarissen (seconden) (4.3.6) |
+| `inventory_double` | market | Dubbelklik (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Kolommen (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -217,6 +275,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `collections_auto_rules` | [] | eigen automatische regels voor collecties (3.9.6) |
 | `collections_min_size` | 2 | kleinste collectie van de ingebouwde regels (3.9.6) |
+| `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
+| `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
+| `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

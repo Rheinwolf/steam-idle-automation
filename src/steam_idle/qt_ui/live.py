@@ -160,11 +160,6 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             get_logger().error("engine", f"{exc.__class__.__name__}: {exc}", exc_info=True)
             self._show(f"{exc.__class__.__name__}: {exc}")
 
-    def _phone_note(self, title: str, text: str) -> None:
-        if self._remote is not None:
-            self._remote.feed.emit("notice", title=title, text=text)
-        self.phone_push.notice(title, text)
-
     def _shutdown(self) -> None:
         self._control_stop()
         self.steam_events.stop(wait=5.0)
@@ -305,6 +300,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("tripwire") for k in keys):
+            self.tripwire.options_changed()
         if any(k.startswith("morning_") for k in keys):
             self.morning.options_changed()
         if any(k.startswith("schedule_") for k in keys):
@@ -614,6 +611,7 @@ class Live(QObject):
     store_pictures = Signal(object)   # store_pictures.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
+    tripwire = Signal(object)         # the tripwire has checked
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
 
@@ -631,7 +629,8 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
-                 "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "morning": self.morning,
+                 "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "tripwire": self.tripwire, "morning": self.morning,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

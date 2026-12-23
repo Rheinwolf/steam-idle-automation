@@ -83,6 +83,21 @@ Un breve messaggio ogni mattina: ore aggiunte dall'ultimo rapporto, nuovi giochi
 - **Poco esce da casa tua:** ciò che passa dal server ntfy contiene solo numeri. I nomi dei giochi ci vanno solo se lo attivi tu.
 - **Decidi tu:** ora e giorni, contenuto, quanti nomi, con quanto ritardo può arrivare se il PC era spento, nessun messaggio se non è successo nulla. Un pulsante mostra il rapporto in qualsiasi momento.
 
+## Steam Deck (4.3.5)
+
+Un plugin per [Decky Loader](https://decky.xyz/) mostra lo stato dell'idle in modalità Gioco. Il Deck guarda e dà comandi; l'idle avviene sempre sul PC.
+
+1. **Procurarsi Decky:** installa Decky Loader in modalità Desktop, se non lo hai già.
+2. **Scaricare il plugin:** sempre in modalità Desktop, scarica `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` dalla release. Non decomprimerlo.
+3. **Installare:** tornato in modalità Gioco, pulsante **…** → Decky (icona della spina) → ingranaggio. Attiva la modalità sviluppatore nelle impostazioni generali, poi *Developer → Install Plugin from ZIP File → Browse*.
+4. **Abbinare:** attiva il telecomando dal telefono sul PC. Nel plugin scegli *Cerca nella rete di casa* o scrivi l'indirizzo, confronta l'impronta con quella sul PC e scrivi il codice di 8 caratteri.
+
+- **Mostra:** tempo di gioco, achievement e pacchetti gratuiti con avanzamento e tempo rimanente, i giochi in esecuzione e perché qualcosa è in pausa. Un punto sull'icona lo riassume: verde = attivo, giallo = in attesa, grigio = spento, rosso = PC non raggiungibile.
+- **Notifiche:** obiettivo raggiunto, tutto completato, pacchetti aggiunti, fermato; il resto in *Impostazioni*, altre opzioni in *Avanzate*.
+- **Sicurezza:** stessa cifratura, stesso controllo del certificato e stessi codici monouso dell'app per telefono. L'abbinamento è salvato sul Deck in un file leggibile solo dall'utente del Deck; il file in sé non è cifrato. *Nuovo codice* o una nuova password sul PC esclude un Deck smarrito.
+- **Aggiornamenti:** Decky non aggiorna da solo i plugin installati da ZIP. Installa il nuovo ZIP allo stesso modo; l'abbinamento resta.
+- **Onestamente:** finora testato senza un vero Steam Deck. Uso con il controller, tastiera su schermo e standby sono i punti dove una sorpresa è più probabile.
+
 ## Fuori casa
 
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.

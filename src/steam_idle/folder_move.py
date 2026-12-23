@@ -65,8 +65,8 @@ E_READ, E_DIFFERENT, E_BUSY, E_CANCEL = "read", "different", "busy", "cancel"
 # -- which files are ours --------------------------------------------------------------------------
 _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live",
               "eta_stats", "first_seen",
-              "event_helper", "own_games", "own_prices", "own_times", "keys_redeemed", "licence", "market_log", "morning_report",
-              "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
+              "event_helper", "own_games", "own_prices", "tripwire", "own_times", "rank_hunter", "keys_redeemed",
+              "licence", "market_log", "morning_report", "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",
               "update_leftovers_flutter")
@@ -76,7 +76,7 @@ _DATA_FILE = re.compile(r"(?:" + "|".join(_DATA_JSON) + r")\.json" + _SIDE + r"|
                         r"|(?:lib)?steam_api(?:64)?\.(?:dll|so|dylib)", re.IGNORECASE)
 _DATA_DIRS = ("accounts", "collections_backup", "stats_backups", "steam_login_profile")
 _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("family.json", "workshop_details.json", "market_prices.json",
-                                         "ludusavi_manifest.json")
+                                         "trade_stock.json", "ludusavi_manifest.json")
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
