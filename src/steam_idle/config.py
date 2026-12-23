@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -476,7 +476,7 @@ DEFAULT_EXCLUDED = {
 
 
 _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
-                         "tags", "owned")
+                         "deck", "beat", "proton", "tags", "owned")
 
 
 # AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
@@ -766,6 +766,9 @@ class Settings:
     beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
     beat_column: bool = True               # show the times in the library
     beat_cache_days: int = 30              # ask IGDB again after this many days
+    # v4.3.3 ProtonDB ratings (protondb.DEFAULTS)
+    proton_cache_days: int = 30            # ask ProtonDB again after this many days
+    proton_pause_ms: int = 300             # pause between two questions
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
@@ -827,6 +830,44 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.2: buy orders, new prices for own listings, booster packs
+    market_orders_with_prices: bool = False
+    market_order_min_percent: int = 70
+    market_order_levels: int = 1
+    market_reprice_raise: bool = True
+    market_reprice_max_drop: int = 50
+    market_reprice_min_change: int = 1
+    market_reprice_min_days: int = 0
+    market_booster_keep: int = 0
+    market_booster_gems_keep: int = 0
+    market_booster_untradable: bool = False
+    market_booster_max: int = 10
+    # v4.3.4 missing cards at the exchange bot, only shown
+    market_trade_bot: bool = True
+    market_trade_auto: bool = False
+    market_trade_details: bool = True
+    market_trade_hours: int = 6
+    market_trade_filter: str = "all"
+    market_trade_max_missing: int = 0
+    market_trade_max_credits: int = 0
+    # v4.3.6 inventory tab (inventory.DEFAULTS explains every key); it sells by the market rules and these
+    inventory_filter: dict = field(default_factory=dict)
+    inventory_protect: list[str] = field(default_factory=list)      # never sold, never turned into gems
+    inventory_kinds: str = "card,foil,booster,background,emoticon,other"
+    inventory_keep_copies: int = 0
+    inventory_keep_foil: bool = False
+    inventory_min_price: float = 0.03
+    inventory_review_above: float = 2.0
+    inventory_daily_items: int = 0
+    inventory_daily_value: float = 0.0
+    inventory_fresh_hours: int = 6
+    inventory_autoload: bool = True
+    inventory_autoprice: bool = False
+    inventory_skip_games: str = ""
+    inventory_load_pause: float = 3.0
+    inventory_double: str = "market"
+    inventory_columns: list[str] = field(default_factory=lambda: [
+        "name", "game", "kind", "count", "net", "total", "state"])
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -887,6 +928,21 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
+    tripwire: bool = True
+    tripwire_stall: bool = True            # Steam counts no time for a running game
+    tripwire_diff: bool = True             # the app shows other hours than Steam
+    tripwire_minutes: int = 120            # running time without a new minute from Steam, 30-1440
+    tripwire_diff_hours: float = 3.0       # 0.5-100
+    tripwire_check_minutes: int = 10       # 5-120
+    tripwire_confirm: int = 3              # answers in a row before an alarm, 1-20
+    tripwire_learn: bool = True            # wait longer when Steam usually reports later
+    tripwire_repeat_hours: int = 24        # tell the same problem again, 0 = never (0-720)
+    tripwire_recovered: bool = True        # say so when it is fine again
+    tripwire_action: str = "notify"        # notify | restart (start the game again once)
+    tripwire_ignore: list[int] = field(default_factory=list)
+    tripwire_desktop: bool = True
+    tripwire_phone: bool = True
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -942,6 +998,8 @@ class Settings:
     store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
     store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
     store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_columns_rev: int = 0      # v4.3.3: 1 = the columns were checked for the new default ones
+    store_search_facts_limit: int = 200    # playthrough times / ProtonDB ratings fetched per click at most
     store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
     store_search_live: bool = True         # search while typing
     store_search_delay_ms: int = 400       # pause after the last key before searching
@@ -1065,6 +1123,8 @@ class Settings:
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
     qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
     qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
+    qt_inventory_panel: bool = True         # Inventory: the filter panel is open
+    qt_inventory_open: list[str] = field(default_factory=lambda: ["filter", "rules"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -1253,8 +1313,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
-        from . import beat_times as _bt
-        for key, value in _bt.options_from(settings).items():
+        from . import beat_times as _bt, protondb as _pdb
+        for key, value in {**_bt.options_from(settings), **_pdb.options_from(settings)}.items():
             setattr(settings, key, value)
         settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
         settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
@@ -1281,6 +1341,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
+    from . import inventory
+    for key, value in inventory.options_from(settings).items():
+        setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
@@ -1289,6 +1352,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in phone_push.options_from(settings).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import tripwire
+    for key, value in tripwire.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

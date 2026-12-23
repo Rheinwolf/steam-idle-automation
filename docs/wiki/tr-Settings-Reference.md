@@ -62,6 +62,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | açık / kapalı / açık / açık / açık | Steam etkinlikleri – İndirim bunun için bir şey veriyorsa keşif kuyruğunu gez / İndirim yokken de (bir şey kazandırmaz) / İndirimde varsa günün ücretsiz çıkartmasını al / Bu bilgisayarda ileti / Telefonda ileti |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam etkinlikleri – İki denetim arasındaki saat [1–48] / Günün bu saatinden önce değil (0–23) [0–23] / Günde en fazla kuyruk [1–10] / Oyun başına saniye olarak ara [1–60] / Şu kadar gün önce duyur (0 = yalnızca başlangıçta) [0–14] / Bitişten şu kadar gün önce uyar (0 = asla) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam etkinlikleri – Şunları bildir: `sale` = Büyük bir indirimin başlangıcı, `open` = Bugün hâlâ açık olan öğeler, `ending` = Açık öğeleri olan bir indirimin sonu, `awards` = Steam Awards, `nextfest` = Ücretsiz demolarla Next Fest, `fest` = Temalı festivaller |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | açık / açık / açık | Tuzak teli – Oyun süresini izle (önerilir) / Steam oyun süresi eklemezse haber ver / Uygulama ve Steam farklı saat gösterirse haber ver |
+| `tripwire_minutes` | 120 | Tuzak teli – Uyarıdan önce yeni süre olmadan geçen dakika (30–1440, önerilen 120) |
+| `tripwire_diff_hours` | 3 | Tuzak teli – İzin verilen saat farkı (0,5–100, önerilen 3) |
+| `tripwire_check_minutes` | 10 | Tuzak teli – Steam'e … dakikada bir sor (5–120, önerilen 10) |
+| `tripwire_confirm` | 3 | Tuzak teli – Uyarıdan önce art arda kontrol (1–20, önerilen 3) |
+| `tripwire_repeat_hours` | 24 | Tuzak teli – Aynı sorunu … saat sonra yeniden hatırlat (0 = asla, önerilen 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
+| `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
+| `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |
@@ -141,11 +150,6 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_count_free` | açık | Ücretsiz oyunları say |
 | `rank_count_apps` | açık | Programları say |
 | `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
-| `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. |
-| `ladder_key` | boş | Steam Ladder anahtarı. steamladder.com hesabından gelir. Şifrelenmiş olarak saklanır. |
-| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
-| `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
-| `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |
@@ -227,7 +231,41 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
 | `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
 | `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
-| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher, rozet ve destelere izin ver (geri alınamaz) (4.0.4) |
+| `market_orders_with_prices` | off | “Fiyatları al” en yüksek alım emrini de sorar (4.3.2) |
+| `market_order_min_percent` | 70 | Alım emrine yalnızca en ucuz teklifin bu oranından itibaren sat (%, 0 = her zaman) (4.3.2) |
+| `market_order_levels` | 1 | Alım emirlerinin kaç fiyat basamağı kullanılsın (4.3.2) |
+| `market_reprice_raise` | on | Yeni fiyatlar daha yüksek de olabilir (4.3.2) |
+| `market_reprice_max_drop` | 50 | Bir fiyatı asla şundan fazla düşürme (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Daha küçük fiyat değişikliklerini atla (kuruş) (4.3.2) |
+| `market_reprice_min_days` | 0 | Yalnızca en az bu kadar günlük ilanlar (4.3.2) |
+| `market_booster_keep` | 0 | Her oyundan kapalı kalacak desteler (4.3.2) |
+| `market_booster_gems_keep` | 0 | Saklanacak mücevher (4.3.2) |
+| `market_booster_untradable` | off | Takas edilemeyen deste veren mücevherleri de kullan (4.3.2) |
+| `market_booster_max` | 10 | Tek seferde en fazla deste (0 = sınırsız) (4.3.2) |
+| `market_trade_bot` | on | Takas botundaki eksik kartları göster (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Rozet listesi şunları gösterir: `all` tüm rozetler, `some` yalnızca takas botunda kartı olanlar, `complete` yalnızca bot tüm eksik kartlara sahipse (4.3.4) |
+| `market_trade_max_missing` | 0 | Bu filtreyle: en fazla eksik kart (0 = fark etmez) (4.3.4) |
+| `market_trade_max_credits` | 0 | Bu filtreyle: kart başına en fazla kredi (0 = fark etmez) (4.3.4) |
+| `market_trade_auto` | off | Rozetler her yüklendiğinde takas botuna sor (4.3.4) |
+| `market_trade_details` | on | “Eksik kartlar” botun oyun sayfasını da okur (4.3.4) |
+| `market_trade_hours` | 6 | Botun stokunu kullanma süresi (saat) (4.3.4) |
+| `inventory_filter` | {} | Filtre (4.3.6) |
+| `inventory_protect` | [] | Koru / korumayı kaldır (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Her şeyi sat” şunları içerir (4.3.6) |
+| `inventory_keep_copies` | 0 | Her eşyadan kalacak kopya (4.3.6) |
+| `inventory_keep_foil` | off | Parlak kartları asla satma (4.3.6) |
+| `inventory_min_price` | 0.03 | Alıcının ödeyeceği en düşük fiyat (4.3.6) |
+| `inventory_review_above` | 2.0 | Bu fiyatın üstünde yalnızca tek tek (0 = kapalı) (4.3.6) |
+| `inventory_daily_items` | 0 | Günde en fazla adet (0 = sınırsız) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Günde en fazla tutar (0 = sınırsız) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Satıştan önce şundan eski fiyatları yeniden sor (saat) (4.3.6) |
+| `inventory_autoload` | on | Bu sayfa açılınca envanteri yükle (4.3.6) |
+| `inventory_autoprice` | off | Yüklemeden hemen sonra fiyatları al (4.3.6) |
+| `inventory_skip_games` | "" | Bu oyunların envanterlerini yükleme (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | İki envanter arasındaki bekleme (saniye) (4.3.6) |
+| `inventory_double` | market | Çift tıklama (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Sütunlar (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
 | `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |
+| `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (4.3.3) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

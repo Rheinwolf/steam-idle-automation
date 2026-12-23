@@ -62,6 +62,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sì / no / sì / sì / sì | Eventi di Steam – Scorri la lista delle scoperte quando i saldi danno qualcosa in cambio / Anche senza saldi (non dà nulla) / Prendi l'adesivo gratuito del giorno, se i saldi ne hanno uno / Messaggio su questo PC / Messaggio sul telefono |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventi di Steam – Ore tra due controlli [1–48] / Non prima di quest'ora del giorno (0–23) [0–23] / Numero massimo di liste al giorno [1–10] / Pausa per gioco in secondi [1–60] / Annuncia con questi giorni di anticipo (0 = solo all'inizio) [0–14] / Avvisa questi giorni prima della fine (0 = mai) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Eventi di Steam – Avvisami per: `sale` = Inizio di grandi saldi, `open` = Oggetti ancora da prendere oggi, `ending` = Fine dei saldi con oggetti mancanti, `awards` = Steam Awards, `nextfest` = Next Fest con demo gratuite, `fest` = Festival a tema |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | sì / sì / sì | Allarme – Controlla il tempo di gioco (consigliato) / Avvisa se Steam non aggiunge tempo di gioco / Avvisa se l'app e Steam mostrano ore diverse |
+| `tripwire_minutes` | 120 | Allarme – Minuti senza nuovo tempo prima dell'avviso (30–1440, consigliato 120) |
+| `tripwire_diff_hours` | 3 | Allarme – Differenza ammessa in ore (0,5–100, consigliato 3) |
+| `tripwire_check_minutes` | 10 | Allarme – Chiedi a Steam ogni … minuti (5–120, consigliato 10) |
+| `tripwire_confirm` | 3 | Allarme – Controlli di fila prima dell'avviso (1–20, consigliato 3) |
+| `tripwire_repeat_hours` | 24 | Allarme – Ricorda lo stesso problema dopo … ore (0 = mai, consigliato 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sì / sì / sì / sì | Allarme – Impara quanto tarda di solito Steam e aspetta di più se serve (consigliato) / Avvisa anche quando torna tutto a posto / Messaggio su questo PC / Messaggio sul telefono |
+| `tripwire_action` | `notify` (`restart`) | Allarme – Se singoli giochi non ricevono tempo: `notify` = Avvisa soltanto (consigliato), `restart` = Avvisa e riavvia questi giochi una volta |
+| `tripwire_ignore` | vuoto | Allarme – Non controllare mai questi giochi (AppID separati da virgole) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |
@@ -141,11 +150,6 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_count_free` | sì | Conta i giochi gratuiti |
 | `rank_count_apps` | sì | Conta i programmi |
 | `rank_count_family` | no | Conta i giochi presi in prestito dalla famiglia |
-| `rank_ladder` | no | Chiedi il mio posto a Steam Ladder. Invia il tuo ID Steam e la tua chiave a steamladder.com, nient'altro. Tutto il resto qui sopra funziona anche senza. |
-| `ladder_key` | vuoto | Chiave di Steam Ladder. Viene dal tuo account su steamladder.com. Viene salvata cifrata. |
-| `rank_ladder_area` | `country` | Mostra i rivali: `country` = del mio paese / `world` = di tutto il mondo |
-| `rank_ladder_hours` | 24 | Chiedi di nuovo dopo … ore. 0 = solo con il pulsante. Steam Ladder si aggiorna circa ogni 8 ore. |
-| `rank_ladder_rows` | 5 | Quanti rivali mostrare |
 
 ## Obiettivi
 | Chiave | Predefinito | Significato |
@@ -227,7 +231,41 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (4.0.4) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (4.0.4) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (4.0.4) |
-| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (4.0.4) |
+| `market_destroy_enabled` | off | Consenti gemme, medaglie e pacchetti (non annullabile) (4.0.4) |
+| `market_orders_with_prices` | off | «Ottieni prezzi» chiede anche l’ordine d’acquisto più alto (4.3.2) |
+| `market_order_min_percent` | 70 | Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quanti livelli di prezzo degli ordini d’acquisto usare (4.3.2) |
+| `market_reprice_raise` | on | I nuovi prezzi possono anche salire (4.3.2) |
+| `market_reprice_max_drop` | 50 | Non abbassare mai un prezzo di più di (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignora variazioni di prezzo più piccole (centesimi) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo inserzioni vecchie almeno questi giorni (4.3.2) |
+| `market_booster_keep` | 0 | Pacchetti di ogni gioco che restano chiusi (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
+| `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
+| `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
+| `market_trade_bot` | on | Mostra le carte mancanti presso il bot di scambio (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | L'elenco delle medaglie mostra: `all` tutte le medaglie, `some` solo con carte presso il bot, `complete` solo se il bot ha tutte le carte mancanti (4.3.4) |
+| `market_trade_max_missing` | 0 | Con questo filtro: carte mancanti al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_max_credits` | 0 | Con questo filtro: crediti per carta al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_auto` | off | Controlla il bot a ogni caricamento delle medaglie (4.3.4) |
+| `market_trade_details` | on | "Carte mancanti" legge anche la pagina del gioco presso il bot (4.3.4) |
+| `market_trade_hours` | 6 | Usa le scorte del bot per (ore) (4.3.4) |
+| `inventory_filter` | {} | Filtri (4.3.6) |
+| `inventory_protect` | [] | Proteggi / sblocca (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «Vendi tutto» comprende (4.3.6) |
+| `inventory_keep_copies` | 0 | Copie di ogni oggetto che restano (4.3.6) |
+| `inventory_keep_foil` | off | Non vendere mai le carte foil (4.3.6) |
+| `inventory_min_price` | 0.03 | Prezzo minimo pagato dall'acquirente (4.3.6) |
+| `inventory_review_above` | 2.0 | Sopra questo prezzo solo uno alla volta (0 = disattivato) (4.3.6) |
+| `inventory_daily_items` | 0 | Pezzi al giorno al massimo (0 = senza limite) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Importo al giorno al massimo (0 = senza limite) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Prima di una vendita, richiedi di nuovo i prezzi più vecchi di (ore) (4.3.6) |
+| `inventory_autoload` | on | Carica l'inventario all'apertura di questa pagina (4.3.6) |
+| `inventory_autoprice` | off | Chiedi i prezzi subito dopo il caricamento (4.3.6) |
+| `inventory_skip_games` | "" | Non caricare gli inventari di questi giochi (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pausa tra due inventari (secondi) (4.3.6) |
+| `inventory_double` | market | Doppio clic (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Colonne (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |
+| `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (4.3.3) |
+| `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (4.3.3) |
+| `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (4.3.3) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

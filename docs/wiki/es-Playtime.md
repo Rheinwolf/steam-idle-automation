@@ -59,6 +59,12 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Jugar en otro dispositivo** (3.9.5): El idle se pausa cuando un juego se ejecuta en tu Steam Deck, portátil o segundo PC y continúa dos minutos después de cerrarlo. Los juegos que este programa mantiene en idle nunca cuentan, aunque Steam también los muestre como «jugando».
 - **Clic derecho** en un juego: iniciar solo este, omitir, abrir la tienda, copiar el AppID, fijar un precio propio.
 
+## Alarma: vigilar el tiempo de juego (4.3.7)
+
+- **Se da cuenta sola:** cada 10 minutos la aplicación pregunta a Steam por sus propias horas. Avisa si durante dos horas no se suma nada aunque haya juegos en marcha, si algunos juegos se quedan sin tiempo o si la diferencia con Steam supera las 3 horas. El aviso llega al registro, al PC y al móvil, y después el fin de la alarma.
+- **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
+- **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
+
 ## Protección
 
 - **Protección de reembolso** (3.0.6): los juegos comprados hace menos de 14 días **y** jugados menos de 2 horas no se tocan, para que nunca pierdas tu derecho a reembolso.
@@ -69,7 +75,6 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 
 - **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
 - **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
-- **Puesto en el país y en el mundo (opcional):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual.
 
 ## Tiempo estimado (ETA)
 

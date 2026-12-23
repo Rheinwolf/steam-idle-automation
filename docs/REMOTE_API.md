@@ -65,9 +65,9 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 {
   "api": 1, "app": "python", "version": "3.0.0", "host": "GAMING-PC", "time": 1766000000,
   "library": {"total": 1532, "loading": false, "source": "Steam Web API"},
-  "playtime": {"running": true, "standby": false, "slots": 32, "active": 32, "open": 410,
+  "playtime": {"running": true, "standby": false, "paused": "", "slots": 32, "active": 32, "open": 410,
                "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…"},
-  "achievements": {"running": false, "standby": false, "slots": 4, "active": 0, "open_games": 12,
+  "achievements": {"running": false, "standby": false, "paused": "", "slots": 4, "active": 0, "open_games": 12,
                    "unlocked": 3400, "total": 5100, "eta": "–", "eta_sub": ""},
   "free": {"running": false, "available": true, "waiting": 0, "claimed": 120, "skipped": 3,
            "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null},
@@ -78,6 +78,9 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 ```
 
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
+
+`paused` (since 4.3.5; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only) or `""` when it does not wait.
 
 ### `GET /api/v1/games`
 

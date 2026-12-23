@@ -359,7 +359,7 @@ class RankCard(SimpleCardWidget):
         self.ask_btn.setEnabled(not keeper.busy)
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
         if not s.rank_ladder:
-            text = t("rk_ladder_off")
+            text = t("rk_ladder_off") if rh.LADDER_READY else ""
         elif not s.ladder_key.strip():
             text = t("rk_ladder_no_key")
         elif keeper.error:

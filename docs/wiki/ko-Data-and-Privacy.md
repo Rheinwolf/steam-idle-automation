@@ -24,7 +24,7 @@
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
-| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답 |
+| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `free_live.json` (4.2.7) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
 | `phone_push.json` (4.3.1) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
@@ -50,7 +50,7 @@
 
 ## 무엇이 어디로 가나요
 
-- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/Steam Ladder, GitHub(업데이트 확인)와만 통신합니다.
+- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB, GitHub(업데이트 확인)와만 통신합니다.
 - 업데이트에 푸시를 선택하면(4.2.8) ntfy.sh와도 통신합니다. IP 주소와 프로그램 버전을 볼 수 있으며, 그 밖에는 프로그램에서 아무것도 받지 않습니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
@@ -58,7 +58,7 @@
 ## 비밀 정보
 
 - **Steam 비밀번호:** 전혀 필요 없고 저장되지도 않습니다.
-- **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal/SteamGridDB/Steam Ladder 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
+- **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal/SteamGridDB 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
 - **새 PC 또는 계정(3.7.9):** *설정 → 암호화 및 이사 → 이사 패키지 만들기*에서 비밀번호를 고르고, 데이터 폴더와 패키지를 복사한 뒤 새 PC에서 *이사 패키지 가져오기*를 누르세요.
 - `config.json`이나 설정 화면 스크린샷을 공유하지 마세요.
 

@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | مفعّل / معطّل / مفعّل / مفعّل / مفعّل | فعاليات Steam – تصفح قائمة الاكتشاف عندما تمنح التخفيضات شيئًا مقابل ذلك / حتى بدون تخفيضات (لا يمنح شيئًا) / أخذ الملصق المجاني لليوم إن وُجد في التخفيضات / رسالة على هذا الكمبيوتر / رسالة على الهاتف |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | فعاليات Steam – الساعات بين كل تحقق وآخر [1–48] / ليس قبل هذه الساعة من اليوم (0–23) [0–23] / أقصى عدد قوائم في اليوم [1–10] / التوقف لكل لعبة بالثواني [1–60] / الإعلان قبل هذا العدد من الأيام (0 = عند البداية فقط) [0–14] / التنبيه قبل النهاية بهذا العدد من الأيام (0 = أبدًا) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | فعاليات Steam – أخبرني عن: `sale` = بداية تخفيضات كبيرة, `open` = عناصر لم تؤخذ اليوم بعد, `ending` = نهاية تخفيضات مع عناصر متبقية, `awards` = جوائز Steam, `nextfest` = مهرجان Next Fest مع عروض تجريبية مجانية, `fest` = المهرجانات الموضوعية |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | مفعّل / مفعّل / مفعّل | سلك الإنذار – مراقبة وقت اللعب (موصى به) / نبّهني إذا لم يُضف Steam وقت لعب / نبّهني إذا اختلفت الساعات بين التطبيق وSteam |
+| `tripwire_minutes` | 120 | سلك الإنذار – دقائق بلا وقت جديد قبل التنبيه (30–1440، الموصى به 120) |
+| `tripwire_diff_hours` | 3 | سلك الإنذار – الفرق المسموح بالساعات (0.5–100، الموصى به 3) |
+| `tripwire_check_minutes` | 10 | سلك الإنذار – سؤال Steam كل … دقيقة (5–120، الموصى به 10) |
+| `tripwire_confirm` | 3 | سلك الإنذار – فحوص متتالية قبل التنبيه (1–20، الموصى به 3) |
+| `tripwire_repeat_hours` | 24 | سلك الإنذار – التذكير بالمشكلة نفسها بعد … ساعة (0 = أبدًا، الموصى به 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | مفعّل / مفعّل / مفعّل / مفعّل | سلك الإنذار – تعلّم تأخر Steam المعتاد والانتظار أطول عند الحاجة (موصى به) / نبّهني أيضًا عند عودة كل شيء إلى طبيعته / رسالة على هذا الكمبيوتر / رسالة على الهاتف |
+| `tripwire_action` | `notify` (`restart`) | سلك الإنذار – عندما لا تحصل ألعاب معينة على وقت: `notify` = التنبيه فقط (موصى به), `restart` = التنبيه وإعادة تشغيل هذه الألعاب مرة واحدة |
+| `tripwire_ignore` | فارغ | سلك الإنذار – عدم فحص هذه الألعاب أبدًا (أرقام AppID مفصولة بفواصل) |
 
 ## المكتبة
 | المفتاح | الافتراضي | المعنى |
@@ -141,11 +150,6 @@
 | `rank_count_free` | مفعّل | احتساب الألعاب المجانية |
 | `rank_count_apps` | مفعّل | احتساب البرامج |
 | `rank_count_family` | معطّل | احتساب ألعاب العائلة المستعارة |
-| `rank_ladder` | معطّل | سؤال Steam Ladder عن مركزي. يرسل معرّف Steam ومفتاحك إلى steamladder.com ولا شيء غير ذلك. كل ما سبق يعمل بدونه. |
-| `ladder_key` | فارغ | مفتاح Steam Ladder. يأتي من حسابك على steamladder.com. يُحفظ مشفّرًا. |
-| `rank_ladder_area` | `country` | إظهار المنافسين من: `country` = بلدي / `world` = العالم كله |
-| `rank_ladder_hours` | 24 | السؤال مجددًا بعد … ساعة. 0 = بالزر فقط. يحدّث Steam Ladder نفسه كل 8 ساعات تقريبًا. |
-| `rank_ladder_rows` | 5 | كم منافسًا يظهر |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |
@@ -227,7 +231,41 @@
 | `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (4.0.4) |
 | `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (4.0.4) |
 | `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (4.0.4) |
-| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (4.0.4) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات وحزم البطاقات (لا يمكن التراجع) (4.0.4) |
+| `market_orders_with_prices` | off | «جلب الأسعار» يسأل أيضًا عن أعلى طلب شراء (4.3.2) |
+| `market_order_min_percent` | 70 | البيع لطلب شراء فقط ابتداءً من هذه النسبة من أرخص عرض (%، 0 = دائمًا) (4.3.2) |
+| `market_order_levels` | 1 | عدد مستويات أسعار طلبات الشراء المستخدمة (4.3.2) |
+| `market_reprice_raise` | on | يمكن أن تكون الأسعار الجديدة أعلى أيضًا (4.3.2) |
+| `market_reprice_max_drop` | 50 | عدم خفض السعر أبدًا بأكثر من (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | تجاهل تغييرات السعر الأصغر (سنت) (4.3.2) |
+| `market_reprice_min_days` | 0 | فقط العروض التي مضى عليها هذا العدد من الأيام على الأقل (4.3.2) |
+| `market_booster_keep` | 0 | حزم كل لعبة التي تبقى مغلقة (4.3.2) |
+| `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
+| `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
+| `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
+| `market_trade_bot` | on | عرض البطاقات الناقصة لدى بوت التبادل (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | تعرض قائمة الشارات: `all` كل الشارات, `some` فقط ما له بطاقات لدى البوت, `complete` فقط إذا كانت كل البطاقات الناقصة لدى البوت (4.3.4) |
+| `market_trade_max_missing` | 0 | مع هذا المرشح: أقصى عدد للبطاقات الناقصة (0 = لا يهم) (4.3.4) |
+| `market_trade_max_credits` | 0 | مع هذا المرشح: أقصى رصيد لكل بطاقة (0 = لا يهم) (4.3.4) |
+| `market_trade_auto` | off | سؤال البوت عند كل تحميل للشارات (4.3.4) |
+| `market_trade_details` | on | «البطاقات الناقصة» يقرأ أيضًا صفحة اللعبة لدى البوت (4.3.4) |
+| `market_trade_hours` | 6 | مدة استخدام مخزون البوت (ساعات) (4.3.4) |
+| `inventory_filter` | {} | تصفية (4.3.6) |
+| `inventory_protect` | [] | حماية / إلغاء الحماية (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «بيع الكل» يشمل (4.3.6) |
+| `inventory_keep_copies` | 0 | عدد النسخ التي تبقى من كل عنصر (4.3.6) |
+| `inventory_keep_foil` | off | عدم بيع البطاقات اللامعة أبدًا (4.3.6) |
+| `inventory_min_price` | 0.03 | أدنى سعر يدفعه المشتري (4.3.6) |
+| `inventory_review_above` | 2.0 | فوق هذا السعر واحدًا واحدًا فقط (0 = متوقف) (4.3.6) |
+| `inventory_daily_items` | 0 | أقصى عدد قطع يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_daily_value` | 0.0 | أقصى مبلغ يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_fresh_hours` | 6 | قبل البيع، إعادة طلب الأسعار الأقدم من (ساعات) (4.3.6) |
+| `inventory_autoload` | on | تحميل المخزون عند فتح هذه الصفحة (4.3.6) |
+| `inventory_autoprice` | off | جلب الأسعار مباشرة بعد التحميل (4.3.6) |
+| `inventory_skip_games` | "" | عدم تحميل مخزونات هذه الألعاب (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | الفاصل بين مخزونين (ثوانٍ) (4.3.6) |
+| `inventory_double` | market | النقر المزدوج (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | الأعمدة (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
+| `store_search_facts_limit` | 200 | عدد الألعاب المستعلم عنها بنقرة واحدة على «تحميل أوقات الإنهاء وProtonDB» في بحث المتجر (4.3.3) |
+| `proton_cache_days` | 30 | الأيام قبل سؤال ProtonDB مجددًا عن لعبة (4.3.3) |
+| `proton_pause_ms` | 300 | التوقف بين سؤالين لـ ProtonDB بالمللي ثانية (4.3.3) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف

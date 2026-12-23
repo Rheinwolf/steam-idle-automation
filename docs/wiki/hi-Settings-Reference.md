@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | चालू / बंद / चालू / चालू / चालू | Steam इवेंट – जब सेल इसके बदले कुछ दे, तब डिस्कवरी कतार देखें / सेल के बिना भी (कुछ नहीं मिलता) / अगर सेल में हो, तो दिन का मुफ़्त स्टिकर लें / इस PC पर संदेश / फ़ोन पर संदेश |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam इवेंट – दो जाँचों के बीच घंटे [1–48] / दिन के इस घंटे से पहले नहीं (0–23) [0–23] / प्रतिदिन अधिकतम कतारें [1–10] / हर गेम पर विराम, सेकंड में [1–60] / इतने दिन पहले बताएँ (0 = सिर्फ़ शुरुआत पर) [0–14] / अंत से इतने दिन पहले चेताएँ (0 = कभी नहीं) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam इवेंट – इनके बारे में बताएँ: `sale` = बड़ी सेल की शुरुआत, `open` = आज बाकी आइटम, `ending` = बाकी आइटम वाली सेल का अंत, `awards` = Steam Awards, `nextfest` = मुफ़्त डेमो वाला Next Fest, `fest` = थीम वाले फ़ेस्ट |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | चालू / चालू / चालू | चौकीदार – खेल के समय पर नज़र रखें (अनुशंसित) / Steam समय न जोड़े तो बताएँ / ऐप और Steam के घंटे अलग हों तो बताएँ |
+| `tripwire_minutes` | 120 | चौकीदार – चेतावनी से पहले बिना नए समय के मिनट (30–1440, अनुशंसित 120) |
+| `tripwire_diff_hours` | 3 | चौकीदार – अनुमत अंतर घंटों में (0.5–100, अनुशंसित 3) |
+| `tripwire_check_minutes` | 10 | चौकीदार – हर … मिनट में Steam से पूछें (5–120, अनुशंसित 10) |
+| `tripwire_confirm` | 3 | चौकीदार – चेतावनी से पहले लगातार जाँचें (1–20, अनुशंसित 3) |
+| `tripwire_repeat_hours` | 24 | चौकीदार – उसी समस्या की याद … घंटे बाद दिलाएँ (0 = कभी नहीं, अनुशंसित 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | चालू / चालू / चालू / चालू | चौकीदार – Steam की सामान्य देरी सीखें और ज़रूरत हो तो ज़्यादा रुकें (अनुशंसित) / फिर ठीक होने पर भी बताएँ / इस PC पर संदेश / फ़ोन पर संदेश |
+| `tripwire_action` | `notify` (`restart`) | चौकीदार – जब कुछ गेम को समय न मिले: `notify` = केवल बताएँ (अनुशंसित), `restart` = बताएँ और इन गेम को एक बार फिर शुरू करें |
+| `tripwire_ignore` | ख़ाली | चौकीदार – इन गेम को कभी न जाँचें (AppID, अल्पविराम से अलग) |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -141,11 +150,6 @@
 | `rank_count_free` | चालू | मुफ़्त गेम गिनें |
 | `rank_count_apps` | चालू | सॉफ़्टवेयर गिनें |
 | `rank_count_family` | बंद | परिवार से उधार लिए गेम गिनें |
-| `rank_ladder` | बंद | मेरा स्थान Steam Ladder से पूछें. केवल आपकी Steam ID और कुंजी steamladder.com को भेजता है। ऊपर का सब कुछ इसके बिना भी चलता है। |
-| `ladder_key` | खाली | Steam Ladder कुंजी. steamladder.com पर आपके खाते से मिलती है। यह एन्क्रिप्ट करके सहेजी जाती है। |
-| `rank_ladder_area` | `country` | प्रतिद्वंद्वी दिखाएँ: `country` = मेरे देश से / `world` = पूरी दुनिया से |
-| `rank_ladder_hours` | 24 | … घंटे बाद फिर पूछें. 0 = केवल बटन से। Steam Ladder खुद लगभग हर 8 घंटे में अपडेट होता है। |
-| `rank_ladder_rows` | 5 | कितने प्रतिद्वंद्वी दिखाएँ |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -227,7 +231,41 @@
 | `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
 | `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
 | `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
-| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_destroy_enabled` | off | रत्न, बैज और बूस्टर पैक की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_orders_with_prices` | off | “मूल्य लाएँ” सबसे ऊँचा खरीद ऑर्डर भी पूछे (4.3.2) |
+| `market_order_min_percent` | 70 | खरीद ऑर्डर को तभी बेचें जब वह सबसे सस्ते प्रस्ताव के इस हिस्से तक हो (%, 0 = हमेशा) (4.3.2) |
+| `market_order_levels` | 1 | खरीद ऑर्डर के कितने मूल्य स्तर उपयोग हों (4.3.2) |
+| `market_reprice_raise` | on | नए मूल्य अधिक भी हो सकते हैं (4.3.2) |
+| `market_reprice_max_drop` | 50 | मूल्य कभी इससे अधिक न घटाएँ (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | इससे छोटे मूल्य बदलाव छोड़ें (सेंट) (4.3.2) |
+| `market_reprice_min_days` | 0 | केवल कम से कम इतने दिन पुरानी लिस्टिंग (4.3.2) |
+| `market_booster_keep` | 0 | हर गेम के बूस्टर पैक जो बंद रहें (4.3.2) |
+| `market_booster_gems_keep` | 0 | बचाकर रखे जाने वाले रत्न (4.3.2) |
+| `market_booster_untradable` | off | वे रत्न भी उपयोग करें जिनसे गैर-व्यापार योग्य पैक बनता है (4.3.2) |
+| `market_booster_max` | 10 | एक बार में अधिकतम बूस्टर पैक (0 = कोई सीमा नहीं) (4.3.2) |
+| `market_trade_bot` | on | ट्रेड बॉट पर मौजूद कम पड़ रहे कार्ड दिखाएँ (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | बैज सूची दिखाती है: `all` सभी बैज, `some` केवल जिनके कार्ड बॉट के पास हैं, `complete` केवल जब बॉट के पास सभी कम पड़ रहे कार्ड हों (4.3.4) |
+| `market_trade_max_missing` | 0 | इस फ़िल्टर के साथ: अधिकतम कम कार्ड (0 = कोई भी) (4.3.4) |
+| `market_trade_max_credits` | 0 | इस फ़िल्टर के साथ: प्रति कार्ड अधिकतम क्रेडिट (0 = कोई भी) (4.3.4) |
+| `market_trade_auto` | off | हर बार बैज लोड होने पर बॉट से भी पूछें (4.3.4) |
+| `market_trade_details` | on | “छूटे हुए कार्ड” बॉट का गेम पेज भी पढ़ता है (4.3.4) |
+| `market_trade_hours` | 6 | बॉट के स्टॉक का उपयोग (घंटे) (4.3.4) |
+| `inventory_filter` | {} | फ़िल्टर (4.3.6) |
+| `inventory_protect` | [] | सुरक्षित करें / सुरक्षा हटाएँ (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “सब बेचें” में शामिल (4.3.6) |
+| `inventory_keep_copies` | 0 | हर आइटम की रखी जाने वाली प्रतियाँ (4.3.6) |
+| `inventory_keep_foil` | off | फ़ॉइल कार्ड कभी न बेचें (4.3.6) |
+| `inventory_min_price` | 0.03 | ख़रीदार का न्यूनतम मूल्य (4.3.6) |
+| `inventory_review_above` | 2.0 | इस मूल्य से ऊपर केवल एक-एक (0 = बंद) (4.3.6) |
+| `inventory_daily_items` | 0 | प्रतिदिन अधिकतम नग (0 = कोई सीमा नहीं) (4.3.6) |
+| `inventory_daily_value` | 0.0 | प्रतिदिन अधिकतम राशि (0 = कोई सीमा नहीं) (4.3.6) |
+| `inventory_fresh_hours` | 6 | बेचने से पहले इससे पुराने मूल्य फिर पूछें (घंटे) (4.3.6) |
+| `inventory_autoload` | on | यह पेज खुलने पर इन्वेंटरी लोड करें (4.3.6) |
+| `inventory_autoprice` | off | लोड होते ही मूल्य लाएँ (4.3.6) |
+| `inventory_skip_games` | "" | इन गेम की इन्वेंटरी लोड न करें (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | दो इन्वेंटरी के बीच विराम (सेकंड) (4.3.6) |
+| `inventory_double` | market | डबल-क्लिक (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | कॉलम (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
+| `store_search_facts_limit` | 200 | स्टोर खोज में “पूरा करने का समय और ProtonDB लोड करें” के एक क्लिक पर पूछे जाने वाले गेम (4.3.3) |
+| `proton_cache_days` | 30 | किसी गेम के लिए ProtonDB से दोबारा पूछने तक के दिन (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB से दो सवालों के बीच का विराम, मिलीसेकंड में (4.3.3) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट

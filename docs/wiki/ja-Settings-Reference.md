@@ -62,6 +62,15 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
+| `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
+| `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
+| `tripwire_check_minutes` | 10 | 見張り番 – Steam に確認する間隔（5〜120 分、推奨 10） |
+| `tripwire_confirm` | 3 | 見張り番 – 知らせるまでの連続確認回数（1〜20、推奨 3） |
+| `tripwire_repeat_hours` | 24 | 見張り番 – 同じ問題を再度知らせるまでの時間（0 = しない、推奨 24） |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
+| `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
+| `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
 
 ## ライブラリ
 | キー | 初期値 | 意味 |
@@ -141,11 +150,6 @@
 | `rank_count_free` | オン | 無料ゲームを数える |
 | `rank_count_apps` | オン | ソフトウェアを数える |
 | `rank_count_family` | オフ | ファミリーから借りたゲームを数える |
-| `rank_ladder` | オフ | Steam Ladder に自分の順位を問い合わせる. Steam ID とキーだけを steamladder.com に送ります。上の機能はすべて、これなしでも使えます。 |
-| `ladder_key` | 空 | Steam Ladder のキー. steamladder.com のアカウントで取得します。暗号化して保存されます。 |
-| `rank_ladder_area` | `country` | ライバルの範囲: `country` = 自分の国 / `world` = 全世界 |
-| `rank_ladder_hours` | 24 | … 時間後に再度問い合わせる. 0 = ボタンのみ。Steam Ladder 自体は約8時間ごとに更新されます。 |
-| `rank_ladder_rows` | 5 | 表示するライバルの数 |
 
 ## 実績
 | キー | 初期値 | 意味 |
@@ -227,7 +231,41 @@
 | `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (4.0.4) |
 | `market_price_hours` | 12 | 価格を使う時間（時間） (4.0.4) |
 | `market_currency` | 3 | ウォレットが不明なときの通貨 (4.0.4) |
-| `market_destroy_enabled` | off | ジェムとバッジを許可（元に戻せません） (4.0.4) |
+| `market_destroy_enabled` | off | ジェム、バッジ、ブースターパックを許可（元に戻せません） (4.0.4) |
+| `market_orders_with_prices` | off | 「価格を取得」で最高の買い注文も調べる (4.3.2) |
+| `market_order_min_percent` | 70 | 最安の出品に対してこの割合以上の買い注文にだけ売る（%、0 = 常に） (4.3.2) |
+| `market_order_levels` | 1 | 使用する買い注文の価格段階の数 (4.3.2) |
+| `market_reprice_raise` | on | 新しい価格は高くなってもよい (4.3.2) |
+| `market_reprice_max_drop` | 50 | 価格を次より大きく下げない（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | これより小さい価格変更は見送る（1/100 単位） (4.3.2) |
+| `market_reprice_min_days` | 0 | この日数以上経った出品だけ (4.3.2) |
+| `market_booster_keep` | 0 | ゲームごとに開けずに残すパック (4.3.2) |
+| `market_booster_gems_keep` | 0 | 残しておくジェム (4.3.2) |
+| `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (4.3.2) |
+| `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (4.3.2) |
+| `market_trade_bot` | on | 交換ボットにある不足カードを表示（SteamCardExchange） (4.3.4) |
+| `market_trade_filter` | all | バッジ一覧の表示: `all` すべてのバッジ, `some` 交換ボットにカードがあるものだけ, `complete` 不足カードがすべてボットにあるものだけ (4.3.4) |
+| `market_trade_max_missing` | 0 | このフィルターでの不足カードの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_max_credits` | 0 | このフィルターでの1枚あたりクレジットの上限（0 = 制限なし） (4.3.4) |
+| `market_trade_auto` | off | バッジを読み込むたびに交換ボットも確認 (4.3.4) |
+| `market_trade_details` | on | 「足りないカード」でボットのゲームページも読む (4.3.4) |
+| `market_trade_hours` | 6 | ボットの在庫を使う時間（時間） (4.3.4) |
+| `inventory_filter` | {} | フィルター (4.3.6) |
+| `inventory_protect` | [] | 保護する / 解除する (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「すべて売る」に含めるもの (4.3.6) |
+| `inventory_keep_copies` | 0 | 各アイテムの手元に残す数 (4.3.6) |
+| `inventory_keep_foil` | off | フォイルカードは販売しない (4.3.6) |
+| `inventory_min_price` | 0.03 | 購入者が支払う最低価格 (4.3.6) |
+| `inventory_review_above` | 2.0 | この価格を超えたら1個ずつ（0 = オフ） (4.3.6) |
+| `inventory_daily_items` | 0 | 1日の最大個数（0 = 無制限） (4.3.6) |
+| `inventory_daily_value` | 0.0 | 1日の最大金額（0 = 無制限） (4.3.6) |
+| `inventory_fresh_hours` | 6 | 売る前に、これより古い価格を取り直す（時間） (4.3.6) |
+| `inventory_autoload` | on | このページを開いたらインベントリを読み込む (4.3.6) |
+| `inventory_autoprice` | off | 読み込み直後に価格を取得する (4.3.6) |
+| `inventory_skip_games` | "" | これらのゲームのインベントリを読み込まない（AppID） (4.3.6) |
+| `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (4.3.6) |
+| `inventory_double` | market | ダブルクリック (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
 | `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
 | `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |
+| `store_search_facts_limit` | 200 | ストア検索の「クリア時間と ProtonDB を読み込む」1 回で問い合わせるゲーム数 (4.3.3) |
+| `proton_cache_days` | 30 | 同じゲームを ProtonDB に再び問い合わせるまでの日数 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB への 2 回の問い合わせの間隔（ミリ秒） (4.3.3) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

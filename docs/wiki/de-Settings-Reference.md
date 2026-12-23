@@ -62,6 +62,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | an / aus / an / an / an | Steam-Events – Entdeckungsliste durchgehen, wenn der Sale dafür etwas gibt / Auch ohne Sale (bringt nichts) / Gratis-Sticker des Tages abholen, falls der Sale einen hat / Meldung auf diesem PC / Meldung auf dem Handy |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam-Events – Stunden zwischen zwei Event-Prüfungen [1–48] / Nicht vor dieser Uhrzeit (Stunde, 0–23) [0–23] / Höchstens so viele Listen pro Tag [1–10] / Pause pro Spiel in Sekunden [1–60] / So viele Tage vorher ankündigen (0 = erst zum Start) [0–14] / So viele Tage vor dem Ende warnen (0 = nie) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam-Events – Melden bei: `sale` = Beginn eines großen Sales, `open` = Heute noch offene Gegenstände, `ending` = Ende eines Sales mit offenen Gegenständen, `awards` = Steam-Awards-Abstimmung, `nextfest` = Next Fest mit Gratis-Demos, `fest` = Themen-Festivals |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | an / an / an | Stolperdraht – Spielzeit überwachen (empfohlen) / Melden, wenn Steam keine Spielzeit dazuzählt / Melden, wenn App und Steam verschiedene Stunden zeigen |
+| `tripwire_minutes` | 120 | Stolperdraht – Minuten ohne neue Spielzeit bis zur Meldung (30–1440, empfohlen 120) |
+| `tripwire_diff_hours` | 3 | Stolperdraht – Erlaubter Unterschied in Stunden (0,5–100, empfohlen 3) |
+| `tripwire_check_minutes` | 10 | Stolperdraht – Steam alle … Minuten fragen (5–120, empfohlen 10) |
+| `tripwire_confirm` | 3 | Stolperdraht – Auffällige Prüfungen in Folge bis zur Meldung (1–20, empfohlen 3) |
+| `tripwire_repeat_hours` | 24 | Stolperdraht – Nach … Stunden erneut an dasselbe Problem erinnern (0 = nie, empfohlen 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | an / an / an / an | Stolperdraht – Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen) / Auch melden, wenn wieder alles stimmt / Meldung auf diesem PC / Meldung auf dem Handy |
+| `tripwire_action` | `notify` (`restart`) | Stolperdraht – Wenn einzelne Spiele keine Spielzeit bekommen: `notify` = Nur melden (empfohlen), `restart` = Melden und diese Spiele einmal neu starten |
+| `tripwire_ignore` | leer | Stolperdraht – Diese Spiele nie prüfen (AppIDs, mit Komma getrennt) |
 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |
@@ -141,11 +150,6 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_count_free` | an | Kostenlose Spiele mitzählen |
 | `rank_count_apps` | an | Programme mitzählen |
 | `rank_count_family` | aus | Geliehene Familienspiele mitzählen |
-| `rank_ladder` | aus | Steam Ladder nach meinem Platz fragen. Schickt deine Steam-ID und deinen Schlüssel an steamladder.com, sonst nichts. Alles oben funktioniert auch ohne. |
-| `ladder_key` | leer | Steam-Ladder-Schlüssel. Kommt aus deinem Konto auf steamladder.com. Er wird verschlüsselt gespeichert. |
-| `rank_ladder_area` | `country` | Rivalen zeigen aus: `country` = meinem Land / `world` = der ganzen Welt |
-| `rank_ladder_hours` | 24 | Neu fragen nach … Stunden. 0 = nur mit dem Knopf. Steam Ladder selbst aktualisiert etwa alle 8 Stunden. |
-| `rank_ladder_rows` | 5 | So viele Rivalen zeigen |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |
@@ -227,7 +231,41 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `market_backoff_minutes` | 5 | Wartezeit nach „zu viele Anfragen“ (Minuten) (4.0.4) |
 | `market_price_hours` | 12 | Einen Preis verwenden für (Stunden) (4.0.4) |
 | `market_currency` | 3 | Währung, solange das Guthabenkonto unbekannt ist (4.0.4) |
-| `market_destroy_enabled` | off | Edelsteine und Abzeichen erlauben (nicht umkehrbar) (4.0.4) |
+| `market_destroy_enabled` | off | Edelsteine, Abzeichen und Booster erlauben (nicht umkehrbar) (4.0.4) |
+| `market_orders_with_prices` | off | „Preise holen“ fragt auch das höchste Kaufgebot ab (4.3.2) |
+| `market_order_min_percent` | 70 | An ein Kaufgebot nur ab diesem Anteil des günstigsten Angebots verkaufen (%, 0 = immer) (4.3.2) |
+| `market_order_levels` | 1 | So viele Preisstufen der Kaufgebote nutzen (4.3.2) |
+| `market_reprice_raise` | on | Neue Preise dürfen auch höher sein (4.3.2) |
+| `market_reprice_max_drop` | 50 | Einen Preis nie um mehr senken als (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Kleinere Preisänderungen auslassen (Cent) (4.3.2) |
+| `market_reprice_min_days` | 0 | Nur Angebote, die mindestens so viele Tage alt sind (4.3.2) |
+| `market_booster_keep` | 0 | Booster-Packs je Spiel, die geschlossen bleiben (4.3.2) |
+| `market_booster_gems_keep` | 0 | Edelsteine, die übrig bleiben sollen (4.3.2) |
+| `market_booster_untradable` | off | Auch Edelsteine nutzen, die ein nicht handelbares Pack ergeben (4.3.2) |
+| `market_booster_max` | 10 | Höchstens so viele Booster-Packs auf einmal herstellen (0 = keine Grenze) (4.3.2) |
+| `market_trade_bot` | on | Fehlende Karten beim Tauschbot anzeigen (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Die Abzeichen-Liste zeigt: `all` alle Abzeichen, `some` nur mit Karten beim Tauschbot, `complete` nur wenn der Tauschbot alle fehlenden Karten hat (4.3.4) |
+| `market_trade_max_missing` | 0 | Mit diesem Filter: höchstens fehlende Karten (0 = egal) (4.3.4) |
+| `market_trade_max_credits` | 0 | Mit diesem Filter: höchstens Guthaben je Karte (0 = egal) (4.3.4) |
+| `market_trade_auto` | off | Den Tauschbot bei jedem Laden der Abzeichen mit abfragen (4.3.4) |
+| `market_trade_details` | on | „Fehlende Karten“ liest auch die Seite des Spiels beim Tauschbot (4.3.4) |
+| `market_trade_hours` | 6 | Den Bestand des Tauschbots verwenden für (Stunden) (4.3.4) |
+| `inventory_filter` | {} | Filter (4.3.6) |
+| `inventory_protect` | [] | Schützen / freigeben (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | „Alles verkaufen“ umfasst (4.3.6) |
+| `inventory_keep_copies` | 0 | Exemplare jedes Gegenstands, die bleiben (4.3.6) |
+| `inventory_keep_foil` | off | Glanzkarten nie verkaufen (4.3.6) |
+| `inventory_min_price` | 0.03 | Niedrigster Preis, den der Käufer zahlt (4.3.6) |
+| `inventory_review_above` | 2.0 | Über diesem Preis nur einzeln (0 = aus) (4.3.6) |
+| `inventory_daily_items` | 0 | Höchstens Stück pro Tag (0 = ohne Grenze) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Höchstens Betrag pro Tag (0 = ohne Grenze) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Vor einem Verkauf Preise neu holen, die älter sind als (Stunden) (4.3.6) |
+| `inventory_autoload` | on | Inventar laden, wenn diese Seite geöffnet wird (4.3.6) |
+| `inventory_autoprice` | off | Preise gleich nach dem Laden holen (4.3.6) |
+| `inventory_skip_games` | "" | Inventare dieser Spiele nicht laden (AppIDs) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pause zwischen zwei Inventaren (Sekunden) (4.3.6) |
+| `inventory_double` | market | Doppelklick (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Spalten (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -237,6 +275,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | Sammlungen aufräumen |
 | `collections_auto_rules` | [] | eigene Auto-Regeln für Sammlungen (3.9.6) |
 | `collections_min_size` | 2 | kleinste Sammlung der eingebauten Regeln (3.9.6) |
+| `store_search_facts_limit` | 200 | Spiele, die ein Klick auf „Durchspielzeiten und ProtonDB laden“ in der Store-Suche abfragt (4.3.3) |
+| `proton_cache_days` | 30 | Tage, bis ProtonDB erneut nach einem Spiel gefragt wird (4.3.3) |
+| `proton_pause_ms` | 300 | Pause zwischen zwei Fragen an ProtonDB in Millisekunden (4.3.3) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

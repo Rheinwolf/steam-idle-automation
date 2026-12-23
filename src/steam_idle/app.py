@@ -83,6 +83,7 @@ from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
 from .push_ui import PushMixin
+from .tripwire_ui import TripwireMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .free_live import finds_first
@@ -98,7 +99,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, rank_engine, rank_hunter, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -395,11 +396,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -440,7 +441,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -504,6 +505,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
         self._push_init()
+        self._tripwire_init()
         self._spic_init()
         self._folders_init()
         self._other_watch = other_device.Watcher()
@@ -671,12 +673,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
         self.tabs.add(self.store_search_tab, text=t("ss_tab"))
+        self.inventory_frame = ttk.Frame(self.tabs, padding=14)     # v4.3.6
+        self.tabs.add(self.inventory_frame, text=t("mk_tab_items"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
         self._build_store_search(self.store_search_tab)
+        self.inventory_page = inventory_tab.InventoryTab(self, self.inventory_frame)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -1649,6 +1654,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._build_accounts_group(inner)
         self._build_events_group(inner)
         self._build_push_group(inner)
+        self._build_tripwire_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -3085,6 +3091,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         else:
             self._event_desk.tick(now)
             self._push_tick(now)
+        self._tripwire.tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4128,6 +4135,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
+        playtime["paused"] = self._pause_reason("playtime") if pt_active else ""
+        achievements["paused"] = self._pause_reason("achievements") if ach_active else ""
         entries = getattr(self, "_free_all_entries", [])
         counts = {"waiting": 0, "claimed": 0, "skipped": 0}
         for _item, code, _detail in entries:
@@ -4151,6 +4160,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                      "total": len(entries), "claimed_session": self._free_session_claimed,
                      "pause_reason": "", "pause_until": None},
             "steam_events": self._event_desk.status(),
+            "tripwire": self._tripwire.status(),
             "active": active,
         }
 
@@ -4814,6 +4824,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._tripwire_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -5431,6 +5442,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
                     self._savetab_scan()
             elif self.tabs.select() == str(self.store_search_tab):
                 self._ss_on_tab_shown()
+            elif self.tabs.select() == str(self.inventory_frame):
+                self.inventory_page.shown()
             elif self._settings_tab_open():
                 self._refresh_profile_status()
                 self._refresh_cache_overview(live=True)
@@ -8499,6 +8512,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
     @staticmethod
     def _community_opener(sessionid: str, login_secure: str):
         return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5): "" = it does not."""
+        return remote_server.pause_reason(mode, own_play=self._play_detector.paused, other=self._other_device_paused(),
+                                          schedule=getattr(self, "_schedule_paused", set()))
 
     def _other_device_paused(self) -> set[str]:
         """The functions that wait because a game runs on another device."""
@@ -14030,6 +14048,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushM
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
+        self._tripwire_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))

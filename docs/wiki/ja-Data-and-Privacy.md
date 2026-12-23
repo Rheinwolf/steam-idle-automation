@@ -24,7 +24,7 @@
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
-| `rank_hunter.json` (4.3.8) | 測定した総プレイ時間と Steam Ladder の最後の回答 |
+| `rank_hunter.json` (4.3.8) | 測定した総プレイ時間 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
 | `free_live.json` (4.2.7) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (4.3.1) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
@@ -50,7 +50,7 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/Steam Ladder と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB と GitHub（更新確認）**だけ**です。
 - アップデートでプッシュを選んだ場合（4.2.8）は ntfy.sh とも通信します。相手に見えるのは IP アドレスとプログラムのバージョンで、それ以外はプログラムから送られません。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。
@@ -58,7 +58,7 @@
 ## 秘密情報
 
 - **Steam パスワード:** 一切不要で、保存もされません。
-- **その他すべての秘密情報**（API キー、スマホのペアリング、AI キー、IsThereAnyDeal/SteamGridDB/Steam Ladder キー、記憶した Steam ログイン）: `config.json` に AES-256-GCM で暗号化して保存（`sia1:…`）。マスターキーはシステムの金庫（Windows DPAPI、macOS キーチェーン、Linux Secret Service）に、金庫がない場合は自分だけが読めるキーファイル（`master_key.json`）にあります。ログはキー・Cookie・コードを自動で隠します。
+- **その他すべての秘密情報**（API キー、スマホのペアリング、AI キー、IsThereAnyDeal/SteamGridDB キー、記憶した Steam ログイン）: `config.json` に AES-256-GCM で暗号化して保存（`sia1:…`）。マスターキーはシステムの金庫（Windows DPAPI、macOS キーチェーン、Linux Secret Service）に、金庫がない場合は自分だけが読めるキーファイル（`master_key.json`）にあります。ログはキー・Cookie・コードを自動で隠します。
 - **新しい PC やアカウント（3.7.9）:** *設定 → 暗号化と引っ越し → 引っ越しパッケージを作成* でパスワードを選び、データフォルダーとパッケージをコピーし、新しい PC で *引っ越しパッケージをインポート* します。
 - `config.json` や設定のスクリーンショットを共有しないでください。
 

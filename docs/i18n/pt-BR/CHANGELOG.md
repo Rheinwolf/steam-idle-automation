@@ -14,7 +14,54 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Novo – Caçador de ranking
 - **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
 - **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
-- **Posição no país e no mundo (opcional):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito.
+
+## [4.3.7] – 2026-12-23
+
+### Novo – O aplicativo vigia o próprio tempo de jogo
+- **Percebe sozinho:** a cada 10 minutos o aplicativo pergunta à Steam pelas horas dela. Ele avisa quando nada é somado por duas horas com jogos em execução, quando alguns jogos ficam sem tempo ou quando a diferença para a Steam passa de 3 horas. O aviso vai para o registro, o PC e o celular, e depois vem o fim do alarme.
+- **Quase sem alarmes falsos:** a Steam costuma atualizar com atraso. Por isso só conta o tempo real de execução, são necessárias várias verificações seguidas, uma pausa, um PC suspenso ou a falta de resposta da Steam reiniciam a espera, e o aplicativo aprende o atraso habitual da Steam.
+- **Você decide:** todos os limites estão nas configurações, em “Alarme”. Se quiser, o aplicativo reinicia uma vez um jogo parado. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
+
+## [4.3.6] – 2026-12-23
+
+### Novo – O inventário ganhou uma página própria
+- **Tudo em uma lista:** a nova página *Inventário* da janela principal reúne todos os seus inventários do Steam: cartas, fundos, emoticons, pacotes de cartas e os itens dos seus jogos. Com o valor após as taxas do Steam, em lista ou somado por jogo, e com filtros por jogo, tipo, estado e preço.
+- **Esvaziar tudo:** *Vender tudo o que é mostrado* oferece o que o seu filtro deixar. Antes você vê cada item, a quantidade e quanto recebe após as taxas; sem o seu sim nada é vendido. Dependendo da conta, o Steam pede depois que cada oferta seja confirmada no aplicativo de celular. O programa avisa, mas não pode fazer isso por você.
+- **Os favoritos ficam:** *Proteger / desproteger* impede que um item seja vendido, transformado em gemas ou aberto. *Nunca vender itens deste jogo* deixa um jogo inteiro de fora. O que passar de um preço definido por você (padrão 2) só é oferecido um por vez.
+- **Regras próprias:** preço mínimo, cópias que ficam, tipos, limites diários, pausas, colunas e clique duplo são ajustados na própria página. A janela do mercado mantém as regras dela, mais cautelosas. A lista pode ser salva como arquivo CSV.
+- **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
+
+## [4.3.5] – 2026-12-23
+
+### Novo – Status do idle no Steam Deck
+- **Direto no Modo de Jogo:** um plugin para o Decky Loader mostra no menu de acesso rápido (botão …) o que o PC está fazendo: tempo de jogo, conquistas, pacotes grátis, tempo restante e jogos em execução. Ele pode iniciar e parar e avisa quando algo termina.
+- **Criptografado como o app de celular:** a mesma verificação do certificado do PC e os mesmos códigos de uso único. Você compara a impressão digital uma vez e digita o código de 8 caracteres.
+- **Do seu jeito:** o que aparece, quais avisos chegam, a frequência e o idioma são ajustáveis, com valores recomendados.
+- **Ainda não testado em um Steam Deck real:** foi testado com a parte real do programa do PC e uma tela do Steam imitada. Avise o que estiver errado no seu Deck.
+
+## [4.3.4] – 2026-12-23
+
+### Adicionado – Cartas que faltam no bot de trocas
+- **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca.
+- **Leve para o site:** uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Novo – Duração, Steam Deck e ProtonDB como filtros
+- **Na busca da loja:** duas novas colunas, o tempo para zerar um jogo e *ProtonDB* (quão bem um jogo roda no Linux e no Steam Deck). Ambas podem ser ordenadas, filtradas no formulário e digitadas na linha de busca, por exemplo `deck:verified beat<=10` ou `proton:gold`. O botão *Carregar tempos e ProtonDB* consulta os jogos da busca atual.
+- **Nas regras de coleções:** o tempo para zerar, a parte já jogada, os dias desde a última partida e ProtonDB são novas condições, então “verificado no Steam Deck e menos de 10 horas” é uma única regra. Entre os novos modelos estão *Dominados* (100 % das conquistas e mais tempo jogado do que leva para zerar) e *Abandonados* (começado, não terminado e parado há meses).
+- **Cuidado com outros sites:** o ProtonDB é consultado um jogo por vez e só para jogos que cumprem todas as outras condições. As respostas ficam salvas. Enquanto faltar uma nota, a gravação das coleções fica bloqueada, para que nenhum jogo saia por engano. Os tempos vêm do IGDB com a sua própria chave gratuita ou dos tempos que você digitou.
+
+## [4.3.2] – 2026-12-23
+
+### Novo – Mais para cartas e mercado
+- **Maior ordem de compra:** o inventário mostra quanto alguém pagaria agora por um item. *Vender para ordens de compra* vende na hora por esse preço, mas só a partir de uma parte da oferta mais barata que você define (padrão 70 %).
+- **Preços novos para suas ofertas:** o programa calcula preços novos pela sua regra e mostra o antigo e o novo lado a lado. Só muda o que você confirma. Você define quanto um preço pode cair e a partir de que idade e de que diferença ele é alterado.
+- **Pacotes de cartas:** uma nova aba mostra para quais jogos você pode criar pacotes, quantas gemas custam e se vale a pena. Você cria e abre ali mesmo, depois de uma prévia e do seu sim. Como nada disso pode ser desfeito, fica desligado até você permitir.
+- **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
+
+### Corrigido – Inventário, cartas e mercado reconhecem seu login de novo
+- **“Não conectado” mesmo estando:** o Steam emite um login próprio para as páginas da comunidade. Agora o programa busca esse login sozinho pela janela de login; antes ele enviava o da loja, que o Steam recusa ali. A coleta de cartas e a contagem dos itens de promoção no ajudante de eventos tinham a mesma causa. Se o programa ainda não tem uma janela de login salva, entre mais uma vez.
 
 ## [4.3.1] – 2026-12-23
 

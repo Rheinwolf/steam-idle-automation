@@ -10,6 +10,11 @@ import 'safe_store.dart';
 /// Same rules and same file as `src/steam_idle/rank_hunter.py`; both apps are checked against
 /// `tests/fixtures/shared/rank_hunter.json`. No Flutter import in here.
 const String kRankFile = 'rank_hunter.json';
+/// Off until the conditions of the API are known (they stand behind the login of the site): no field in the
+/// settings, no request, whatever config.json says. Same switch as `LADDER_READY` of the Python app; only
+/// tests turn it on.
+bool rankLadderReady = false;
+
 const String kLadderUrl = 'https://steamladder.com/api/v1';
 const String kLadderKeyPage = 'https://steamladder.com/user/settings/api';
 
@@ -79,6 +84,7 @@ Map<String, Object> normalizeRank(Map<String, dynamic> values) {
       out[key] = (n == null || !n.isFinite ? fallback as int : n.toInt()).clamp(low, high);
     }
   });
+  if (!rankLadderReady) out['rank_ladder'] = false;
   return out;
 }
 

@@ -8,7 +8,43 @@
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
 
-- **Тесты:** +11 (`flutter_preview/test/rank_hunter_test.dart`)
+- **Тесты:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
+
+## [4.3.7] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +27 (`flutter_preview/test/tripwire_test.dart`)
+
+## [4.3.6] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +13 (`test/inventory_test.dart`)
+
+## [4.3.5] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
+## [4.3.2] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
 ## [4.3.1] – 2026-12-23
 

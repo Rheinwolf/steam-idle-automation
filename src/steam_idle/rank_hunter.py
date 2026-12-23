@@ -35,6 +35,9 @@ from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 from . import safe_store
 
 FILE = "rank_hunter.json"
+# Off until the conditions of the API are known (they stand behind the login of the site): no field in the
+# settings, no request, whatever config.json says. The Flutter app has the same switch (`rankLadderReady`).
+LADDER_READY = False
 LADDER_URL = "https://steamladder.com/api/v1"
 LADDER_KEY_PAGE = "https://steamladder.com/user/settings/api"
 
@@ -95,6 +98,8 @@ def normalize_options(values: Mapping) -> dict:
                 number = default
             low, high = LIMITS[key]
             out[key] = max(low, min(number, high))
+    if not LADDER_READY:
+        out["rank_ladder"] = False
     return out
 
 

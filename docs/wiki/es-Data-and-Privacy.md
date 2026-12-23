@@ -24,7 +24,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
 | `own_prices.json` | tus precios propios (objetivo precio por hora) |
 | `own_times.json` (4.0.7) | tus propios tiempos para terminar un juego |
-| `rank_hunter.json` (4.3.8) | tiempo de juego total medido y la última respuesta de Steam Ladder |
+| `rank_hunter.json` (4.3.8) | tiempo de juego total medido |
 | `free_watch.json`, `wishlist_alerts.json` | memoria del vigilante y de la alarma de ofertas |
 | `free_live.json` (4.2.7) | hallazgos en directo y paquetes gratuitos que aún no han salido (lista de cambios de Steam) |
 | `phone_push.json` (4.3.1) | mensajes push pendientes, contador de hoy y hora de la alarma de desconexión |
@@ -50,7 +50,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 ## Qué va adónde
 
-- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/Steam Ladder y GitHub (búsqueda de actualizaciones).
+- El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB y GitHub (búsqueda de actualizaciones).
 - Si eliges push para las actualizaciones (4.2.8), también con ntfy.sh: ve tu dirección IP y la versión del programa. No recibe nada más del programa.
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.
@@ -58,7 +58,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 ## Secretos
 
 - **Contraseña de Steam:** nunca hace falta, nunca se guarda.
-- **Todos los demás secretos** (clave API, emparejamiento del móvil, clave de IA, clave de IsThereAnyDeal/SteamGridDB/Steam Ladder, inicio de sesión de Steam recordado): en `config.json`, cifrados con AES-256-GCM (`sia1:…`). La clave maestra está en la bóveda del sistema (Windows DPAPI, llavero de macOS, Secret Service de Linux) o, sin ella, en un archivo de clave que solo tú puedes leer (`master_key.json`). El registro oculta claves, cookies y códigos automáticamente.
+- **Todos los demás secretos** (clave API, emparejamiento del móvil, clave de IA, clave de IsThereAnyDeal/SteamGridDB, inicio de sesión de Steam recordado): en `config.json`, cifrados con AES-256-GCM (`sia1:…`). La clave maestra está en la bóveda del sistema (Windows DPAPI, llavero de macOS, Secret Service de Linux) o, sin ella, en un archivo de clave que solo tú puedes leer (`master_key.json`). El registro oculta claves, cookies y códigos automáticamente.
 - **PC o cuenta nuevos (3.7.9):** *Ajustes → Cifrado y traslado → Crear paquete de traslado*, elige una contraseña, copia la carpeta de datos y el paquete, y luego *Importar paquete de traslado* en el nuevo PC.
 - No compartas `config.json` ni capturas de los ajustes.
 

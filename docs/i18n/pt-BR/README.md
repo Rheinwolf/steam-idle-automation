@@ -305,7 +305,13 @@ steam-idle serve playtime
 | 4.2.9 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
 | 4.3.0 | O ícone ao lado do relógio fica lá enquanto o programa estiver aberto | ✅ |
 | 4.3.1 | Mensagens push no celular, mesmo com o app fechado, e um alarme quando o PC para de responder | ✅ |
-| 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio e, se quiser, posição no país e no mundo | ✅ |
+| 4.3.2 | Mercado de cartas: maior ordem de compra, preços novos para as próprias ofertas, criar e abrir pacotes de cartas, login da comunidade reparado | ✅ |
+| 4.3.3 | Duração, Steam Deck e ProtonDB na busca da loja e nas regras de coleções, modelos “Dominados” e “Abandonados” | ✅ |
+| 4.3.4 | As insígnias mostram quais cartas que faltam o bot do SteamCardExchange tem em estoque, com link (nenhuma proposta de troca é enviada) | ✅ |
+| 4.3.5 | Steam Deck: um plugin do Decky mostra o status do idle no Modo de Jogo e inicia ou para o PC | ✅ |
+| 4.3.6 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
+| 4.3.7 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
+| 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
 
 ## Comunidade
 

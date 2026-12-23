@@ -76,7 +76,7 @@ class RankMixin:
     def ask_ladder(self) -> bool:
         s = self.settings
         steam_id, key = account_id(s), s.ladder_key.strip()
-        if not steam_id or not key or not s.rank_ladder:
+        if not rh.LADDER_READY or not steam_id or not key or not s.rank_ladder:
             return False
         return self.rank.fetch(steam_id, s.rank_ladder_area, key)
 

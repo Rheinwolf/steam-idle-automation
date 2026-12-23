@@ -62,13 +62,43 @@ class MarketWindowTest(unittest.TestCase):
         self.win.show_set()
         self.wait()
         self.assertIn("✗ Blue & Green", self.win.cards_text.get())
-        self.win.tabs.select(2)
+        self.win.tabs.select(2)          # boosters
+        self.app.root.update()
+        self.wait()
+        self.assertEqual(len(self.win.boosters.get_children()), 3)
+        self.win.tabs.select(3)
         self.app.root.update()
         self.wait()
         self.assertEqual(len(self.win.listings.get_children()), 2)
         self.win._sort_by("items", 3)
         self.win._sort_by("items", 3)
         self.assertEqual(self.win.items.get_children()[0].split("|")[0], "753-Gems")
+
+    def test_exchange_bot(self):
+        from steam_idle import trade_stock as ts
+        w = self.win
+        w.tabs.select(1)
+        self.app.root.update()
+        self.wait()
+        w.buttons["mk_trade_load"].invoke()
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list"])
+        w.badges.selection_set("440")
+        with mock.patch.object(mw.webbrowser, "open") as opened:
+            w.buttons["mk_trade_open"].invoke()
+        opened.assert_called_once_with(ts.game_url(440))
+        w.show_set()
+        self.wait()
+        self.assertIn(self.app.t("mk_trade_card", n=1, credits=9), w.cards_text.get())
+        self.assertEqual(w.badges.set("440", "mk_trade_col"), self.app.t("mk_trade_all", n=1))
+        for on in (False, True):
+            self.s.market_trade_bot = on
+            w.refresh()
+            self.assertEqual("mk_trade_col" in w.badges.cget("displaycolumns"), on)
+            self.assertEqual(bool(w.buttons["mk_trade_load"].winfo_manager()), on)
+        self.s.market_trade_filter = "complete"
+        w.refresh()
+        self.assertEqual(w.badges.get_children(), ("440",))
 
     def test_sale_only_after_yes(self):
         self.win.suggest()
@@ -83,6 +113,25 @@ class MarketWindowTest(unittest.TestCase):
                 self.wait()
                 self.wait()
             self.assertEqual(sum(x[0] == "sell" for x in self.client.sent), sold)
+
+    def test_new_price_and_boosters_only_after_yes(self):
+        self.s.market_sell_enabled = self.s.market_destroy_enabled = True
+        self.s.market_min_price = 0.01
+        for load in (self.desk.load_listings, self.desk.load_boosters):
+            load()
+            self.wait()
+        self.desk.listings = [mk.replace(x, price=10, net=8) for x in self.desk.listings]
+        self.win.refresh()
+        self.win.listings.selection_set("11")
+        self.win.boosters.selection_set("620")
+        for answer, sent in ((False, []), (True, ["reprice", "create"])):
+            with mock.patch.object(self.win, "ask_list", lambda *_a, a=answer: a):
+                self.win.reprice()
+                self.wait()
+                self.wait()
+                self.win.create()
+                self.wait()
+            self.assertEqual([x[0] for x in self.client.sent if x[0] != "price"], sent)
 
     def test_options_are_cleaned(self):
         self.assertEqual(set(self.win.controls), set(mk.DEFAULTS))

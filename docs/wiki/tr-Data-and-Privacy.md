@@ -24,7 +24,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
-| `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı |
+| `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `phone_push.json` (4.3.1) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
@@ -50,7 +50,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Ne nereye gider
 
-- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/Steam Ladder ve GitHub (güncelleme kontrolü) ile konuşur.
+- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB ve GitHub (güncelleme kontrolü) ile konuşur.
 - Güncellemeler için push seçerseniz (4.2.8) ntfy.sh ile de: IP adresinizi ve programın sürümünü görür. Programdan başka bir şey almaz.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
@@ -58,7 +58,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 ## Gizli bilgiler
 
 - **Steam parolası:** asla gerekmez, asla saklanmaz.
-- **Diğer tüm gizli bilgiler** (API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal/SteamGridDB/Steam Ladder anahtarı, hatırlanan Steam girişi): `config.json` içinde, AES-256-GCM ile şifreli (`sia1:…`). Ana anahtar sistemin kasasında (Windows DPAPI, macOS anahtar zinciri, Linux Secret Service) ya da kasa yoksa yalnızca senin okuyabildiğin bir anahtar dosyasında (`master_key.json`) durur. Günlük, anahtarları, çerezleri ve kodları otomatik gizler.
+- **Diğer tüm gizli bilgiler** (API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal/SteamGridDB anahtarı, hatırlanan Steam girişi): `config.json` içinde, AES-256-GCM ile şifreli (`sia1:…`). Ana anahtar sistemin kasasında (Windows DPAPI, macOS anahtar zinciri, Linux Secret Service) ya da kasa yoksa yalnızca senin okuyabildiğin bir anahtar dosyasında (`master_key.json`) durur. Günlük, anahtarları, çerezleri ve kodları otomatik gizler.
 - **Yeni PC veya hesap (3.7.9):** *Ayarlar → Şifreleme ve taşıma → Taşıma paketi oluştur*, bir parola seç, veri klasörünü ve paketi kopyala, ardından yeni PC'de *Taşıma paketini içe aktar*.
 - `config.json` dosyasını veya ayarların ekran görüntülerini paylaşma.
 

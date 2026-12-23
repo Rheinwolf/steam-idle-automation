@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'card_farming.dart';
+import 'inventory.dart' show kInventoryDefaults;
+import 'inventory.dart' as inv show inventoryOptions;
 import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -14,6 +16,7 @@ import 'free_live.dart';
 import 'beat_times.dart';
 import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
+import 'protondb.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
@@ -30,6 +33,7 @@ import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
 import 'rank_hunter.dart';
 import 'slot_share.dart';
+import 'tripwire.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
@@ -107,8 +111,10 @@ class AppConfig {
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
+    this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.tripwire = kTripDefaults,
     this.familyOptions = kFamilyDefaults,
     this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
@@ -153,6 +159,7 @@ class AppConfig {
     this.cardsWarmupHours = 0,
     this.cardsWarmupParallel = 20,
     this.marketOptions = kMarketDefaults,
+    this.inventoryOptions = kInventoryDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -341,10 +348,16 @@ class AppConfig {
   /// v4.0.7: playthrough time as target and column (`beat_*`).
   final Map<String, Object> beatOptions;
 
+  /// v4.3.3: ProtonDB ratings (`proton_*`, see protondb.dart).
+  final Map<String, int> protonOptions;
+
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.3.7: the tripwire for the playtime (see tripwire.dart; same keys as Python).
+  final Map<String, Object> tripwire;
 
   /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
   final Map<String, Object> familyOptions;
@@ -437,6 +450,7 @@ class AppConfig {
   final double cardsWarmupHours;
   final int cardsWarmupParallel;
   final Map<String, Object> marketOptions;
+  final Map<String, Object> inventoryOptions; // v4.3.6
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -881,8 +895,10 @@ class ConfigStore {
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
+            protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            tripwire: normalizeTripwire(raw),
             familyOptions: normalizeFamily(raw),
             licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),
@@ -926,6 +942,7 @@ class ConfigStore {
             cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
             cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
             marketOptions: marketOptions(raw),
+            inventoryOptions: inv.inventoryOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,

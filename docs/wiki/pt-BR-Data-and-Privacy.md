@@ -24,7 +24,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
-| `rank_hunter.json` (4.3.8) | tempo de jogo total medido e a última resposta do Steam Ladder |
+| `rank_hunter.json` (4.3.8) | tempo de jogo total medido |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
 | `phone_push.json` (4.3.1) | mensagens push pendentes, contagem de hoje e horário do alarme offline |
@@ -50,7 +50,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 
 ## O que vai para onde
 
-- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/Steam Ladder e GitHub (verificação de atualizações).
+- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB e GitHub (verificação de atualizações).
 - Se você escolher push para as atualizações (4.2.8), também com o ntfy.sh: ele vê o seu endereço IP e a versão do programa. Não recebe mais nada do programa.
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
@@ -58,7 +58,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 ## Segredos
 
 - **Senha da Steam:** nunca necessária, nunca salva.
-- **Todos os outros segredos** (chave de API, pareamento do celular, chave de IA, chave do IsThereAnyDeal/SteamGridDB/Steam Ladder, login da Steam lembrado): no `config.json`, criptografados com AES-256-GCM (`sia1:…`). A chave mestra fica no cofre do sistema (Windows DPAPI, chaveiro do macOS, Secret Service do Linux) ou, sem cofre, em um arquivo de chave que só você consegue ler (`master_key.json`). O log oculta chaves, cookies e códigos automaticamente.
+- **Todos os outros segredos** (chave de API, pareamento do celular, chave de IA, chave do IsThereAnyDeal/SteamGridDB, login da Steam lembrado): no `config.json`, criptografados com AES-256-GCM (`sia1:…`). A chave mestra fica no cofre do sistema (Windows DPAPI, chaveiro do macOS, Secret Service do Linux) ou, sem cofre, em um arquivo de chave que só você consegue ler (`master_key.json`). O log oculta chaves, cookies e códigos automaticamente.
 - **Novo PC ou conta (3.7.9):** *Configurações → Criptografia e mudança → Criar pacote de mudança*, escolha uma senha, copie a pasta de dados e o pacote e depois use *Importar pacote de mudança* no novo PC.
 - Não compartilhe o `config.json` nem capturas de tela das configurações.
 

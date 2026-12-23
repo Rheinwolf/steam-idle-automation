@@ -181,7 +181,7 @@ class _RankHunterCardState extends State<RankHunterCard> {
       'n': (r.pace.perDay / 24).round(),
     });
     final ladderNote = !on
-        ? rankT('rk_ladder_off')
+        ? (rankLadderReady ? rankT('rk_ladder_off') : '')
         : !h.hasKey()
             ? rankT('rk_ladder_no_key')
             : h.keeper.error.isNotEmpty
@@ -436,8 +436,10 @@ class _RankSettingsCardState extends State<RankSettingsCard> {
       const SizedBox(height: 6),
       _choice('rank_clock'),
       _choice('rank_pace'),
-      _switch('rank_ladder'),
-      Text(rankT('rk_ladder_hint'), style: small),
+      if (rankLadderReady) ...[
+        _switch('rank_ladder'),
+        Text(rankT('rk_ladder_hint'), style: small),
+      ],
       if (ladder) ...[
         const SizedBox(height: 6),
         Row(children: [

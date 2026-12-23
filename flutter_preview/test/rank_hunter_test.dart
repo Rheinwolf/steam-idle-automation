@@ -45,6 +45,14 @@ Ladder _ladder() => parseLadder(
     ));
 
 void main() {
+  setUp(() => rankLadderReady = true);
+  tearDown(() => rankLadderReady = false);
+
+  test('Steam Ladder is off for everyone until its conditions are known', () {
+    rankLadderReady = false;
+    expect(normalizeRank({'rank_ladder': true})['rank_ladder'], isFalse);
+  });
+
   test('options, goals, titles and clock as in the Python app', () {
     expect(kRankDefaults, _shared['defaults']);
     for (final c in _shared['options'] as List) {
@@ -214,6 +222,21 @@ void main() {
       expect(find.textContaining('#3 Near'), findsOneWidget);
       expect(find.byKey(const ValueKey('rk_hours')), findsNothing);
       await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('no word about Steam Ladder while it is not ready', (tester) async {
+      rankLadderReady = false;
+      final o = normalizeRank({'rank_ladder': true});
+      await show(tester, o, ladder: _ladder());
+      expect(find.byKey(const ValueKey('rank_world')), findsNothing);
+      expect(find.byKey(const ValueKey('rank_ladder_note')), findsNothing);
+      await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+              body: SingleChildScrollView(
+                  child: RankSettingsCard(
+                      palette: palette, options: o, ladderKey: TextEditingController(), onChanged: (_) {}, openUrl: (_) {})))));
+      expect(find.byKey(const ValueKey('rank_ladder')), findsNothing);
+      expect(find.textContaining('Steam Ladder'), findsNothing);
     });
 
     testWidgets('settings', (tester) async {

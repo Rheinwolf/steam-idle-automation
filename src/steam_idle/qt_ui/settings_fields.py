@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, phone_push, play_detect
-from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater
+from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -339,6 +339,25 @@ GROUPS: tuple[Group, ...] = (
             Part("account_backups", ("acc_open_backups",)),
         ), advanced=True),
     )),
+    Group("tripwire", "tw_title", "RINGER", (
+        Section(items=(
+            switch("tripwire", "tw_on"),
+            switch("tripwire_stall", "tw_stall", needs=on("tripwire")),
+            switch("tripwire_diff", "tw_diff", needs=on("tripwire")),
+            Part("tripwire", ("tw_check",)),
+        )),
+        Section(advanced=True, items=(
+            *(number(key, low, high, 0.5 if isinstance(default, float) else 1, key.replace("tripwire_", "tw_"),
+                     digits=1 if isinstance(default, float) else 0, needs=on("tripwire"))
+              for key, (default, low, high) in tripwire.LIMITS.items()),
+            choice("tripwire_action", _pairs("tw_action_", tripwire.ACTIONS), "tw_action", needs=on("tripwire_stall")),
+            Field("tripwire_ignore", IDS, "tw_ignore", clean=tripwire.parse_ids, needs=on("tripwire")),
+            switch("tripwire_learn", "tw_learn", needs=on("tripwire")),
+            switch("tripwire_recovered", "tw_recovered", needs=on("tripwire")),
+            switch("tripwire_desktop", "ev_desktop", needs=on("tripwire")),
+            switch("tripwire_phone", "ev_phone", needs=on("tripwire")),
+        )),
+    ), hint="tw_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -513,12 +532,12 @@ GROUPS: tuple[Group, ...] = (
             choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
             choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
         )),
-        Section("rk_section_ladder", (
+        *((Section("rk_section_ladder", (
             switch("rank_ladder"),
             Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
             Part("rank_key", ("rk_key_btn",)),
             choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
-        ), "rk_ladder_hint"),
+        ), "rk_ladder_hint"),) if rh.LADDER_READY else ()),
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
@@ -526,8 +545,8 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_free"),
             switch("rank_count_apps"),
             switch("rank_count_family"),
-            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
-            _rank("rank_ladder_rows", needs=on("rank_ladder")),
+            *((_rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+               _rank("rank_ladder_rows", needs=on("rank_ladder"))) if rh.LADDER_READY else ()),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (
@@ -843,7 +862,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire")),
     ("set_area_library", ("library", "folders", "cache", "editor")),
     ("set_area_program", ("look", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "ai", "cli")),

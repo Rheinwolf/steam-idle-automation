@@ -37,6 +37,33 @@ def shared_ladder():
     return rh.parse_ladder(*shared_answers(), "country", c["at"], last)
 
 
+def setUpModule():
+    rh.LADDER_READY = True      # the rules stay tested although the program does not offer it yet
+
+
+def tearDownModule():
+    rh.LADDER_READY = False
+
+
+class LadderNotReadyTest(unittest.TestCase):
+    def setUp(self):
+        rh.LADDER_READY = False
+        self.addCleanup(setattr, rh, "LADDER_READY", True)
+
+    def test_config_cannot_switch_it_on(self):
+        self.assertFalse(rh.normalize_options({"rank_ladder": True})["rank_ladder"])
+        engine = SimpleNamespace(settings=Settings(steam_id=SID, rank_ladder=True, ladder_key=KEY), rank=mock.Mock())
+        self.assertFalse(rank_engine.RankMixin.ask_ladder(engine))
+        engine.rank.fetch.assert_not_called()
+
+    def test_settings_do_not_mention_it(self):
+        from steam_idle.qt_ui import settings_fields
+        group = next(g for g in settings_fields.GROUPS if g.key == "rank")
+        names = repr(group)
+        self.assertIn("rank_goals", names)
+        self.assertNotIn("ladder", names)
+
+
 class SharedRulesTest(unittest.TestCase):
     def test_options(self):
         self.assertEqual(SHARED["defaults"], rh.DEFAULTS)

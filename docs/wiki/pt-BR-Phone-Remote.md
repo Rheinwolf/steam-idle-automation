@@ -74,6 +74,21 @@ Chega mesmo com o app do celular fechado ou quando você está fora de casa. O a
 - **Você decide:** desativado por padrão, porque as mensagens passam pelo servidor ntfy. Dá para ajustar o que é avisado, horas de silêncio, agrupamento, importância, limite diário, servidor próprio e mais, também no modo servidor sem janela.
 - O ntfy.sh limita as mensagens por endereço de internet e dia. Atrás de uma VPN, você divide esse limite com estranhos. Com uma conta ntfy gratuita e o token dela, você tem a sua própria cota.
 
+## Steam Deck (4.3.5)
+
+Um plugin para o [Decky Loader](https://decky.xyz/) mostra o status do idle no Modo de Jogo. O Deck só observa e dá comandos; o idle continua acontecendo no PC.
+
+1. **Obter o Decky:** instale o Decky Loader no Modo Desktop, se ainda não tiver.
+2. **Baixar o plugin:** ainda no Modo Desktop, baixe `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` da versão. Não descompacte.
+3. **Instalar:** de volta ao Modo de Jogo, botão **…** → Decky (ícone de tomada) → engrenagem. Ative o modo desenvolvedor nas configurações gerais e escolha *Developer → Install Plugin from ZIP File → Browse*.
+4. **Parear:** ative o controle pelo celular no PC. No plugin, escolha *Procurar na rede local* ou digite o endereço, compare a impressão digital com a do PC e digite o código de 8 caracteres.
+
+- **Mostra:** tempo de jogo, conquistas e pacotes grátis com progresso e tempo restante, os jogos em execução e por que algo está pausado. Um ponto no ícone resume: verde = em execução, amarelo = aguardando, cinza = desligado, vermelho = PC inacessível.
+- **Avisos:** meta atingida, tudo pronto, pacotes adicionados, parado; mais em *Configurações* e outras opções em *Avançado*.
+- **Segurança:** a mesma criptografia, verificação do certificado e códigos de uso único do app de celular. O pareamento fica no Deck em um arquivo que só o usuário do Deck pode ler; o arquivo em si não é criptografado. *Novo código* ou uma nova senha no PC bloqueia um Deck perdido.
+- **Atualizações:** o Decky não atualiza sozinho plugins instalados por ZIP. Instale o novo ZIP do mesmo jeito; o pareamento permanece.
+- **Com sinceridade:** até agora testado sem um Steam Deck real. O uso com o controle, o teclado na tela e a suspensão são os pontos mais prováveis para surpresas.
+
 ## Fora de casa
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.
