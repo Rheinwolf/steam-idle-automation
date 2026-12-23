@@ -3302,4 +3302,7 @@ const Map<String, String> arTexts = {
   'Spielepakete': 'حزم الألعاب',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'كل حزم وباقات متجر Steam مع السعر وعدد الألعاب. التحديث يسأل من جديد ولا يحذف شيئًا.',
   'die ersten {n} werden gezeigt': 'يُعرض أول {n}',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'تم النسخ والمقارنة. حذف الملفات القديمة: {done} من {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'سجل التغييرات',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'ما تغيّر في كل إصدار من هذا البرنامج، بلغتك. يُحمَّل من GitHub في الخلفية فور صدور إصدار جديد؛ ويظهر فورًا وحتى بدون إنترنت.',
 };

@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.1.3] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/folder_move_test.dart`, `flutter_preview/test/changelog_test.dart`)
+
 ## [2.1.2] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

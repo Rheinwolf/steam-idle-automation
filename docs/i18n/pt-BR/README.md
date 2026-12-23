@@ -329,6 +329,7 @@ steam-idle serve playtime
 | 2.1.0 | Lista de tempo de jogo com as abas Todos, Abertos, Concluídos e Pulados, sempre ao vivo | ✅ |
 | 2.1.1 | Busca por pacotes de jogos baratos com o preço por jogo novo; os jogos marcados vão juntos para o carrinho da Steam | ✅ |
 | 2.1.2 | Steam Ladder no caçador de ranking: sua posição no mundo, na região e no país, e quem você vai ultrapassar em seguida | ✅ |
+| 2.1.3 | Mover pastas: a barra anda o tempo todo; as janelas abrem onde o programa está; registro de alterações completo offline | ✅ |
 
 ## Comunidade
 

@@ -4,6 +4,12 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [2.1.3] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
 ## [2.1.2] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

@@ -3302,4 +3302,7 @@ const Map<String, String> nlTexts = {
   'Spielepakete': 'Spelpakketten',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'alle bundels en pakketten in de Steam-winkel met prijs en aantal spellen. Vernieuwen vraagt opnieuw en verwijdert niets.',
   'die ersten {n} werden gezeigt': 'de eerste {n} worden getoond',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Gekopieerd en vergeleken. Oude bestanden verwijderen: {done} van {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Wijzigingenlogboek',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'wat er in elke versie van dit programma is veranderd, in je eigen taal. Wordt op de achtergrond van GitHub geladen zodra er een nieuwe versie is; verschijnt meteen en ook zonder internet.',
 };

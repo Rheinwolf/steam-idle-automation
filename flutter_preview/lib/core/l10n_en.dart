@@ -3322,4 +3322,7 @@ const Map<String, String> enTexts = {
   'Spielepakete': 'Game packs',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'all bundles and packages of the Steam store with price and number of games. Refresh asks again and deletes nothing.',
   'die ersten {n} werden gezeigt': 'the first {n} are shown',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'Copied and compared. Deleting the old files: {done} of {total} ({percent} %)',
+  'Changelog (alle Versionen)': 'Change log',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'what changed in every version of this program, in your language. Loaded from GitHub in the background as soon as there is a new version; shown at once and also without the internet.',
 };

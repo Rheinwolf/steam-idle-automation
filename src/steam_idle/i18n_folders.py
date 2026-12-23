@@ -202,6 +202,16 @@ _ROWS = {
         "正在复制和比较：{done} / {total} 个文件（{percent} %）", "正在複製和比較：{done} / {total} 個檔案（{percent} %）",
         "복사 및 비교 중: 파일 {done} / {total}개({percent} %)", "النسخ والمقارنة: {done} من {total} ملفات ({percent} %)",
         "कॉपी और तुलना: {total} में से {done} फ़ाइलें ({percent} %)"),
+    "fold_deleting": (
+        "Copied and compared. Deleting the old files: {done} of {total} ({percent} %)", "Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)",
+        "Copié et comparé. Suppression des anciens fichiers : {done} sur {total} ({percent} %)", "Copiado y comparado. Borrando los archivos antiguos: {done} de {total} ({percent} %)",
+        "Copiato e confrontato. Eliminazione dei vecchi file: {done} di {total} ({percent} %)", "Copiado e comparado. Excluindo os arquivos antigos: {done} de {total} ({percent} %)",
+        "Gekopieerd en vergeleken. Oude bestanden verwijderen: {done} van {total} ({percent} %)", "Skopiowano i porównano. Usuwanie starych plików: {done} z {total} ({percent} %)",
+        "Скопировано и проверено. Удаление старых файлов: {done} из {total} ({percent} %)", "Скопійовано й перевірено. Видалення старих файлів: {done} з {total} ({percent} %)",
+        "Kopyalandı ve karşılaştırıldı. Eski dosyalar siliniyor: {done} / {total} (%{percent})", "コピーと比較が完了。古いファイルを削除中：{done} / {total}（{percent} %）",
+        "已复制并比较。正在删除旧文件：{done} / {total}（{percent} %）", "已複製並比較。正在刪除舊檔案：{done} / {total}（{percent} %）",
+        "복사 및 비교 완료. 이전 파일 삭제 중: {done} / {total}개({percent} %)", "تم النسخ والمقارنة. حذف الملفات القديمة: {done} من {total} ({percent} %)",
+        "कॉपी और तुलना पूरी। पुरानी फ़ाइलें हटाई जा रही हैं: {total} में से {done} ({percent} %)"),
     "fold_wait": (
         "Your folders are moving, one moment please …", "Deine Ordner ziehen um, einen Moment bitte …",
         "Vos dossiers déménagent, un instant …", "Tus carpetas se están mudando, un momento …", "Le tue cartelle si stanno spostando, un attimo …",

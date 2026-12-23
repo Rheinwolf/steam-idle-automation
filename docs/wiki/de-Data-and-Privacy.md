@@ -17,7 +17,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `cover_cache/` (1.6.8) | Spielbilder (Steam, SteamGridDB) |
 | `store_pictures.db` (1.7.4) | Bilder des ganzen Steam-Stores, nur wenn du sie eingeschaltet hast |
 | `family.json` (1.6.9) | Steam-Familie: Mitglieder, geteilte Spiele, zuletzt gespielt |
-| `changelog_cache.json` (1.7.1) | Änderungsprotokoll, von GitHub geladen |
+| `changelog_cache` / `steam_cache.db` (2.1.3) | Änderungsprotokoll, von GitHub geladen |
 | `own_games.json` (1.7.2) | deine eigenen Spiele der letzten Minuten, damit das nächste Programm sie nicht für ein anderes Gerät hält |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
 | `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |

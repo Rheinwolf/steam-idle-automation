@@ -9,7 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable, Optional
 
-from . import config as cfg, folder_desk as fd, folder_move as fm, window_choice
+from . import config as cfg, dialog_place, folder_desk as fd, folder_move as fm, window_choice
 from .cache_manager import describe_bytes
 
 
@@ -223,6 +223,7 @@ def finish_move(root: tk.Tk, app: type[FoldersMixin]) -> None:
     if not fm.pending():
         return
     t = fd.start_texts()
+    over = dialog_place.before_the_window(root)              # the file with the place moves along
     latest: list[fm.Progress] = [fm.Progress()]
     out: list[Any] = []
 
@@ -242,6 +243,8 @@ def finish_move(root: tk.Tk, app: type[FoldersMixin]) -> None:
         bar.pack(fill="x", pady=10)
         line = ttk.Label(frame, wraplength=460, justify="left")
         line.pack(anchor="w")
+        line.configure(text=fd.progress_text(t, latest[0]))
+        dialog_place.place_first(root, over)
         while worker.is_alive():
             bar.configure(value=round(1000 * latest[0].share))
             line.configure(text=fd.progress_text(t, latest[0]))

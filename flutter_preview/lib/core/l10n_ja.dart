@@ -3302,4 +3302,7 @@ const Map<String, String> jaTexts = {
   'Spielepakete': 'ゲームパック',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam ストアの全バンドルとパッケージの価格とゲーム数。更新は問い合わせ直すだけで、何も削除しません。',
   'die ersten {n} werden gezeigt': '最初の{n}件を表示',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'コピーと比較が完了。古いファイルを削除中：{done} / {total}（{percent} %）',
+  'Changelog (alle Versionen)': '変更履歴',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'このプログラムの各バージョンの変更点（使用中の言語）。新しいバージョンが出るとバックグラウンドで GitHub から読み込み、すぐに、オフラインでも表示されます。',
 };

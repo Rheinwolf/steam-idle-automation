@@ -23,6 +23,7 @@ const List<String> kCaches = [
   'steam_tags', // v1.4.9: tag names of the Store search
   'workshop_details', // v1.6.3: names and newest versions of Workshop items
   'ach_extras_cache', // v1.6.5: unlock times and worldwide rates
+  'changelog_cache', // v2.1.3: every change log of the program
 ];
 
 const String kCacheActionCatalog = 'catalog';
@@ -45,6 +46,7 @@ const Map<String, String> kCacheAction = {
   'steam_tags': kCacheActionEmpty,
   'workshop_details': kCacheActionEmpty,
   'ach_extras_cache': kCacheActionEmpty,
+  'changelog_cache': kCacheActionEmpty,
 };
 
 const String kCacheUnitAuto = 'auto';
@@ -139,7 +141,7 @@ double? cacheMaxAge(CacheRule rule, [String doc = '']) {
 const int kProfileMinAgeSeconds = 7 * 24 * 3600;
 
 /// v1.4.6: caches that only fill when something needs them (no background scan of their own).
-const Set<String> kCacheOnDemand = {'appdetails_cache', 'beat_times', 'protondb_cache', 'store_tags_cache', 'license_kinds_cache', 'workshop_details', 'ach_extras_cache', 'store_bundles'};
+const Set<String> kCacheOnDemand = {'appdetails_cache', 'beat_times', 'protondb_cache', 'store_tags_cache', 'license_kinds_cache', 'workshop_details', 'ach_extras_cache', 'store_bundles', 'changelog_cache'};
 
 /// v1.4.6: how far the Steam-profile check reaches (`profile_scan_scope` in config.json).
 const List<String> kProfileScanScopes = ['library', 'catalog'];

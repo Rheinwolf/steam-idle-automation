@@ -3302,4 +3302,7 @@ const Map<String, String> hiTexts = {
   'Spielepakete': 'गेम पैक',
   'alle Bundles und Pakete im Steam-Store mit Preis und Anzahl der Spiele. Aktualisieren fragt neu und löscht nichts.': 'Steam स्टोर के सभी बंडल और पैकेज, कीमत और गेम की संख्या के साथ। रीफ़्रेश फिर से पूछता है और कुछ नहीं हटाता।',
   'die ersten {n} werden gezeigt': 'पहले {n} दिखाए गए',
+  'Kopiert und verglichen. Alte Dateien löschen: {done} von {total} ({percent} %)': 'कॉपी और तुलना पूरी। पुरानी फ़ाइलें हटाई जा रही हैं: {total} में से {done} ({percent} %)',
+  'Changelog (alle Versionen)': 'बदलाव सूची',
+  'was sich in jeder Version dieses Programms geändert hat, in deiner Sprache. Wird im Hintergrund von GitHub geladen, sobald es eine neue Version gibt; erscheint sofort und auch ohne Internet.': 'इस प्रोग्राम के हर संस्करण में क्या बदला, आपकी भाषा में। नया संस्करण आते ही पृष्ठभूमि में GitHub से लोड होता है; तुरंत और बिना इंटरनेट के भी दिखता है।',
 };

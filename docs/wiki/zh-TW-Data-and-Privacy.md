@@ -17,7 +17,7 @@
 | `cover_cache/` (1.6.8) | 遊戲圖片 (Steam, SteamGridDB) |
 | `store_pictures.db` (1.7.4) | 整個 Steam 商店的圖片，僅在你開啟後 |
 | `family.json` (1.6.9) | Steam 家庭：成員、分享的遊戲、最近遊玩時間 |
-| `changelog_cache.json` (1.7.1) | 更新日誌, 從 GitHub 載入 |
+| `changelog_cache` / `steam_cache.db` (2.1.3) | 更新日誌, 從 GitHub 載入 |
 | `own_games.json` (1.7.2) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
