@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 1.9.3 | Ekwipunek jako główna strona: filtruj, chroń i sprzedaj wszystko, czego nie używasz | ✅ |
 | 1.9.4 | Czujka: aplikacja sama zauważa, gdy Steam nie dolicza czasu gry lub pokazuje inne godziny | ✅ |
 | 1.9.5 | Łowca rankingów na stronie statystyk: łączny czas gry, odliczanie na żywo do następnego celu, własny tytuł | ✅ |
+| 1.9.6 | Co rano raport na telefonie: godziny, nowe darmowe gry, osiągnięcia i błędy od wczoraj | ✅ |
 
 ## Społeczność
 

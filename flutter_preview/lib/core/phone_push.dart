@@ -21,6 +21,8 @@ const String kPushClick = 'steamidle://open';
 const String kPushAlarmId = 'sia-offline';
 
 const List<String> kPushTell = ['game', 'finished', 'stopped', 'standby', 'free', 'notice', 'offline', 'started'];
+/// Switched on and off in their own settings, not in "push_tell".
+const List<String> kPushOwnSwitch = ['morning'];
 const List<String> kPushDefaultTell = ['game', 'finished', 'stopped', 'standby', 'free', 'notice', 'offline'];
 const Map<String, bool> kPushSwitches = {
   'push_enabled': false,
@@ -48,6 +50,7 @@ const Map<String, String> _tags = {
   'standby': 'hourglass',
   'free': 'gift',
   'notice': 'bell',
+  'morning': 'sunrise',
   'started': 'arrow_forward',
   'offline': 'rotating_light',
   'back': 'satellite',
@@ -325,13 +328,13 @@ class PhonePush extends ChangeNotifier {
     _begin();
   }
 
-  /// One message of another part of the program. [kind] = an entry of [kPushTell].
+  /// One message of another part of the program. [kind] = an entry of [kPushTell] or [kPushOwnSwitch].
   ///
   /// False = not wanted (push or this kind is switched off), nothing happens and [done] stays silent.
   /// Otherwise [done] is called once: true = the server has taken it, false = given up (refused, too old,
   /// daily limit, program closing).
   bool send(String kind, String title, String text, {void Function(bool ok)? done}) {
-    if (_closing || !on('push_enabled') || !tell.contains(kind)) return false;
+    if (_closing || !on('push_enabled') || !(kPushOwnSwitch.contains(kind) || tell.contains(kind))) return false;
     _put(_Message(kind, text, title: title, done: done));
     return true;
   }

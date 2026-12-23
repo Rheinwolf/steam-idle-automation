@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
+import 'package:steam_idle_preview/core/problems.dart';
 import 'package:steam_idle_preview/core/tripwire.dart';
 import 'package:steam_idle_preview/core/tripwire_texts.dart';
 import 'package:steam_idle_preview/theme.dart';
@@ -132,8 +133,10 @@ void main() {
     }
 
     test('one alarm for log, PC and phone, not again after a restart of the app', () async {
+      Problems.take();
       var desk = make();
       await minutes(desk, 90);
+      expect(Problems.take().map((p) => p.$1), [Problems.check, Problems.check]); // good-morning report
       expect((log.length, pc.length, phone.length), (1, 1, 1));
       expect(desk.status()['state'], 'bad');
       expect(desk.status()['problems'], [10, 20]);

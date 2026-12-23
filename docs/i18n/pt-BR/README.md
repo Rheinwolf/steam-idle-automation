@@ -312,6 +312,7 @@ steam-idle serve playtime
 | 1.9.3 | Inventário como página principal: filtrar, proteger e vender tudo o que você nunca usa | ✅ |
 | 1.9.4 | Alarme: o aplicativo percebe sozinho quando a Steam não soma tempo de jogo ou mostra outras horas | ✅ |
 | 1.9.5 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
+| 1.9.6 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
 
 ## Comunidade
 
