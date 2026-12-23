@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.5.3] – 2026-12-23
+
+### Nieuw – De speeltijdlijst filteren
+- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages. In het klassieke en het nieuwe venster.
+- **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.5.2] – 2026-12-23
 
 ### Nieuw – Pc-verlichting in de kleuren van het venster

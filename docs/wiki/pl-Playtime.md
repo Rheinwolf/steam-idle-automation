@@ -15,6 +15,9 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 - gier, które wciąż można **zwrócić** (ochrona zwrotu, patrz niżej),
 - gier pominiętych prawym kliknięciem.
 
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages. W oknie klasycznym i nowym. (4.5.3)
+- **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
+
 ## Cel i limity
 
 | Ustawienie | Znaczenie |

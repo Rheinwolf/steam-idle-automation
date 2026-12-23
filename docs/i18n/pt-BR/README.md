@@ -326,6 +326,7 @@ steam-idle serve playtime
 | 4.5.0 | Nova janela fluida do programa Python: temas, páginas e listas respondem na hora, jogos em execução ficam verdes | ✅ |
 | 4.5.1 | Playlists com até 32 jogos favoritos que rodam até você parar, e um modo só para jogos pagos | ✅ |
 | 4.5.2 | Iluminação do PC (RGB): teclado, mouse e ventoinhas mostram a luz giratória da janela | ✅ |
+| 4.5.3 | Lista de tempo de jogo com as abas Todos, Abertos, Concluídos e Pulados, sempre ao vivo | ✅ |
 
 ## Comunidade
 

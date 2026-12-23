@@ -15,6 +15,9 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 - jogos que ainda podem ser **reembolsados** (proteção de reembolso, veja abaixo),
 - jogos pulados com clique direito.
 
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages. Na janela clássica e na nova. (4.5.3)
+- **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
+
 ## Alvo e limites
 
 | Configuração | Significado |

@@ -15,6 +15,9 @@ The queue contains your whole library – bought games, free licenses, installed
 - games that may still be **refunded** (refund protection, see below),
 - games you skipped by right-click.
 
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window. (4.5.3)
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+
 ## Target and limits
 
 | Setting | Meaning |

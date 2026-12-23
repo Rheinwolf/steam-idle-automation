@@ -331,6 +331,7 @@ steam-idle serve playtime
 | 4.5.0 | Flüssiges neues Fenster des Python-Programms: Designs, Seiten und Listen reagieren sofort, laufende Spiele sind grün | ✅ |
 | 4.5.1 | Playlists mit bis zu 32 Lieblingsspielen, die laufen, bis du sie stoppst, und ein Modus nur für bezahlte Spiele | ✅ |
 | 4.5.2 | PC-Beleuchtung (RGB): Tastatur, Maus und Lüfter zeigen den farbigen Umlauf des Fensters | ✅ |
+| 4.5.3 | Spielzeit-Liste mit den Reitern Alle, Offen, Fertig und Übersprungen, immer live | ✅ |
 
 ## Community
 

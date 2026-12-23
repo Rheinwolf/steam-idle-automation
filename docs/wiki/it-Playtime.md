@@ -15,6 +15,9 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 - i giochi ancora **rimborsabili** (protezione rimborso, vedi sotto),
 - i giochi saltati con il clic destro.
 
+- **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages. Nella finestra classica e in quella nuova. (4.5.3)
+- **Sempre in diretta:** un gioco che raggiunge l'obiettivo passa da solo da *Mancanti* a *Completati*. L'ordine scelto resta, e tempo di gioco e obiettivi ricordano ciascuno la propria scheda.
+
 ## Obiettivo e limiti
 
 | Impostazione | Significato |

@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.5.3] – 2026-12-23
+
+### Added – Filter the playtime list
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window.
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.5.2] – 2026-12-23
 
 ### Added – PC lighting in the colours of the window

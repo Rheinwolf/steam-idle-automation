@@ -15,6 +15,9 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 - los juegos que aún podrían **reembolsarse** (protección de reembolso, ver abajo),
 - los juegos omitidos con clic derecho.
 
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva. (4.5.3)
+- **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
+
 ## Objetivo y límites
 
 | Ajuste | Significado |

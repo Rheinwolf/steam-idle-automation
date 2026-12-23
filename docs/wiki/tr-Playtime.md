@@ -15,6 +15,9 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 - hâlâ **iade edilebilecek** oyunlar (iade koruması, aşağıya bakın),
 - sağ tıkla atladığınız oyunlar.
 
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede. (4.5.3)
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+
 ## Hedef ve sınırlar
 
 | Ayar | Anlamı |

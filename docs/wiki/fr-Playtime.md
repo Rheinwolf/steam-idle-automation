@@ -15,6 +15,9 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 - les jeux encore **remboursables** (protection remboursement, voir plus bas),
 - les jeux ignorés par clic droit.
 
+- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle. (4.5.3)
+- **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
+
 ## Cible et limites
 
 | Réglage | Signification |

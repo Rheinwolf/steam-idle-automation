@@ -15,6 +15,9 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 - games die nog **terugbetaald** kunnen worden (terugbetalingsbescherming, zie hieronder),
 - games die je met rechtsklik hebt overgeslagen.
 
+- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages. In het klassieke en het nieuwe venster. (4.5.3)
+- **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
+
 ## Doel en grenzen
 
 | Instelling | Betekenis |

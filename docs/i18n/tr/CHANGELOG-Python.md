@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.5.3] – 2026-12-23
+
+### Yeni – Oynama süresi listesini süzme
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede.
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.5.2] – 2026-12-23
 
 ### Yeni – PC aydınlatması pencerenin renklerinde

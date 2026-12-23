@@ -338,6 +338,7 @@ steam-idle serve playtime
 | 4.5.0 | Smooth new window of the Python program: designs, pages and lists react at once, running games are green | ✅ |
 | 4.5.1 | Playlists of up to 32 favourite games that run until you stop them, and a mode for paid games only | ✅ |
 | 4.5.2 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
+| 4.5.3 | Playtime list with the tabs All, Open, Done and Skipped, always live | ✅ |
 
 ## For developers
 

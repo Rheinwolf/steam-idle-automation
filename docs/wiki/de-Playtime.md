@@ -15,6 +15,9 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 - Spiele, die noch **erstattet** werden könnten (Rückerstattungs-Schutz, siehe unten),
 - Spiele, die du per Rechtsklick übersprungen hast.
 
+- **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages. Im klassischen und im neuen Fenster. (4.5.3)
+- **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
+
 ## Ziel und Grenzen
 
 | Einstellung | Bedeutung |

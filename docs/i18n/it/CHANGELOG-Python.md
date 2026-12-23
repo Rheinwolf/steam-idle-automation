@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.5.3] – 2026-12-23
+
+### Novità – Filtrare l'elenco del tempo di gioco
+- **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages. Nella finestra classica e in quella nuova.
+- **Sempre in diretta:** un gioco che raggiunge l'obiettivo passa da solo da *Mancanti* a *Completati*. L'ordine scelto resta, e tempo di gioco e obiettivi ricordano ciascuno la propria scheda.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.5.2] – 2026-12-23
 
 ### Novità – L'illuminazione del PC nei colori della finestra

@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.5.3] – 2026-12-23
+
+### Novo – Filtrar a lista de tempo de jogo
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages. Na janela clássica e na nova.
+- **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
 ## [4.5.2] – 2026-12-23
 
 ### Novo – A iluminação do PC nas cores da janela
