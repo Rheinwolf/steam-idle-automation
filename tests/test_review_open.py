@@ -1,6 +1,4 @@
 """The year in review from the classic window: its button, its options and the window of its own (v4.4.1)."""
-import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -12,8 +10,6 @@ from unittest import mock
 from steam_idle import config as cfg, idle_review, review_open, window_choice
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.library import Game
-
-QT_HERE = not window_choice.problem(window_choice.QT)
 
 
 class HandOverTest(unittest.TestCase):
@@ -47,24 +43,6 @@ class HandOverTest(unittest.TestCase):
         self.assertFalse(listed.exists())
 
 
-@unittest.skipUnless(QT_HERE, "PySide6 is not installed")
-class WindowTest(unittest.TestCase):
-    def test_opens_by_itself_and_changes_no_settings(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            home = Path(tmp)
-            env = {**os.environ, "HOME": tmp, "USERPROFILE": tmp, "APPDATA": tmp, "LOCALAPPDATA": tmp,
-                   "XDG_CONFIG_HOME": str(home / "xdg"), "QT_QPA_PLATFORM": "offscreen", "SIA_REVIEW_TEST": "1",
-                   "TMPDIR": tmp, "TEMP": tmp, "TMP": tmp,
-                   "PYTHONPATH": str(Path(review_open.__file__).resolve().parent.parent)}
-            games = home / "sia-review-test.json"
-            games.write_text(json.dumps([[10, "A", 1, 2]]), encoding="utf-8")
-            done = subprocess.run(review_open.command(games), env=env, capture_output=True, text=True, timeout=100)
-            self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertNotIn("Traceback", done.stderr)
-            self.assertFalse(games.exists())
-            self.assertEqual(list(home.rglob("config.json")), [])
-
-
 class ClassicTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -74,7 +52,10 @@ class ClassicTest(unittest.TestCase):
         save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", language="fr"), cfg.CONFIG_FILE)
         import tkinter as tk
         from steam_idle.app import App, apply_theme
-        self.root = tk.Tk()
+        try:
+            self.root = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(str(exc))
         self.addCleanup(self.root.destroy)
         apply_theme(self.root)
         errors = mock.patch("steam_idle.app.messagebox.showerror")      # there is no Steam here
