@@ -22,7 +22,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Pruebas:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **Pruebas:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 

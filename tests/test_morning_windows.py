@@ -1,14 +1,13 @@
-"""The good-morning report in both Python windows and in the server mode (v4.3.9)."""
+"""The good-morning report in the classic window and in the server mode (v4.3.9). The new window: test_qt_morning.py."""
 from __future__ import annotations
 
 import datetime as dt
-import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, morning_report as mr, problems
+from steam_idle import cache_store, config as cfg, morning_report as mr, problems
 from steam_idle.config import Settings
 from steam_idle.headless import Engine, Options
 from steam_idle.i18n import Translator
@@ -22,12 +21,6 @@ try:
     HAVE_TK = True
 except Exception:  # noqa: BLE001 - no Tk or no screen
     HAVE_TK = False
-try:
-    import PySide6  # noqa: F401
-    import qfluentwidgets  # noqa: F401
-    HAVE_QT = True
-except ImportError:
-    HAVE_QT = False
 
 
 class Base(unittest.TestCase):
@@ -35,6 +28,7 @@ class Base(unittest.TestCase):
         problems.take()
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         self.box = Path(box.name)
         for key in ("DATA_DIR", "CONFIG_FILE", "DONE_FILE", "ACHIEVEMENTS_DONE_FILE", "CLAIMED_FREE_FILE", "CACHE_DIR",
                     "ETA_STATS_FILE", "LOG_FILE"):
@@ -102,39 +96,6 @@ class ClassicWindowTest(Base):
         app.games = [Game(1, "Portal", 600)]
         app._morning_preview()
         self.assertIn("Spielzeit: +0 h", app._mr_sample.get())
-
-
-@unittest.skipUnless(HAVE_QT, "PySide6 is not installed")
-class NewWindowTest(Base):
-    def test_part(self):
-        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-        from PySide6.QtCore import QObject, Signal
-        from PySide6.QtWidgets import QApplication, QWidget
-        from steam_idle.qt_ui.live import QtEngine
-        from steam_idle.qt_ui.part_morning import MorningReport
-        app = QApplication.instance() or QApplication([])
-        notes = []
-
-        class Live(QObject):
-            morning = Signal(object)
-
-        class Win(QWidget):
-            pass
-        live, win, s = Live(), Win(), Settings(language="de", morning_desktop=True)
-        live.engine = QtEngine(s, lambda kind, data: (notes.append((kind, data)),
-                                                      live.morning.emit(data) if kind == "morning" else None))
-        live.post = lambda fn: fn()
-        live.engine.games = [Game(1, "Portal", 600)]
-        win.settings, win.live, win.t = s, live, Translator("de")
-        part = MorningReport(mock.Mock(win=win, t=win.t))
-        part.sync()
-        self.assertIn("Nächster Bericht", part.state.text())
-        part._preview()
-        self.assertIn("+0 h", part.sample.text())
-        self.a_night(live.engine.morning, lambda: setattr(live.engine, "games", [Game(1, "Portal", 720)]))
-        self.assertIn("Letzter Bericht", part.state.text())
-        self.assertIn("Portal (+2 h)", dict(notes)["event_note"][1])
-        app.processEvents()
 
 
 if __name__ == "__main__":

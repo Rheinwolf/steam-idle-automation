@@ -22,7 +22,7 @@
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
-- **테스트:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`)
+- **테스트:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [4.3.8] – 2026-12-23
 
